@@ -1,0 +1,366 @@
+/* ==========================================================================
+   Économétrie — script commun
+   Menu, démonstrations, glossaire en infobulle, générateurs intégrés,
+   recherche (Ctrl K), sommaire actif.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var ROOT = document.body.getAttribute('data-root') || '';
+  var ECO = (window.ECO = window.ECO || {});
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  ECO.esc = esc;
+  ECO.root = ROOT;
+
+  /* ---------- Menu (petits écrans) ---------- */
+  var bm = $('#bouton-menu'), plan = $('#plan');
+  if (bm && plan) {
+    var fp = document.createElement('button');
+    fp.type = 'button'; fp.className = 'fermer-plan'; fp.textContent = 'Fermer le plan ×';
+    plan.insertBefore(fp, plan.firstChild);
+    var setPlan = function (o) { plan.classList.toggle('ouvert', o); bm.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+    bm.addEventListener('click', function (e) { e.stopPropagation(); setPlan(!plan.classList.contains('ouvert')); });
+    fp.addEventListener('click', function () { setPlan(false); bm.focus(); });
+    document.addEventListener('click', function (e) { if (plan.classList.contains('ouvert') && !plan.contains(e.target)) setPlan(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setPlan(false); });
+  } else if (bm) { bm.style.display = 'none'; }
+  if (plan) {
+    var cur = $('a[aria-current="page"]', plan);
+    if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'center' }); } catch (e) {} window.scrollTo(0, 0); }
+  }
+
+  /* ---------- Démonstrations : tout déplier / replier ---------- */
+  var bd = $('[data-action="demos"]');
+  if (bd) {
+    bd.addEventListener('click', function () {
+      var ds = $$('details.demo');
+      var open = ds.some(function (d) { return !d.open; });
+      ds.forEach(function (d) { d.open = open; });
+      bd.textContent = open ? 'Replier toutes les démonstrations' : 'Déplier toutes les démonstrations';
+    });
+  }
+  // une ancre vers une démonstration l'ouvre
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+    var d = el && el.closest && el.closest('details');
+    if (d) d.open = true;
+  }
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+
+  /* ---------- Glossaire : première occurrence de chaque terme ---------- */
+  function linkGlossary() {
+    var G = window.GLOSSAIRE;
+    var prose = $('.prose');
+    if (!G || !prose || document.body.getAttribute('data-noglossaire') !== null) return;
+    var here = document.body.getAttribute('data-glossaire-page');
+    var entries = [];
+    G.forEach(function (g) {
+      (g.formes || [g.terme]).forEach(function (f) { entries.push({ g: g, f: f }); });
+    });
+    entries.sort(function (a, b) { return b.f.length - a.f.length; });
+    var done = {};
+    var walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        if (!n.nodeValue || n.nodeValue.length < 4) return NodeFilter.FILTER_REJECT;
+        if (p.closest('.katex, a, code, pre, h1, h2, h3, h4, summary, .etiquette, button, figcaption, .bulle, .tableau, .liste-sections, .footnotes, .vocabulaire'))
+          return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    var count = 0;
+    nodes.forEach(function (node) {
+      if (count > 40) return;
+      var text = node.nodeValue;
+      for (var i = 0; i < entries.length; i++) {
+        var e = entries[i];
+        if (done[e.g.id] || e.g.id === here) continue;
+        var acr = (e.f.match(/[A-ZÀ-Þ]/g) || []).length >= 2;
+        var re = new RegExp('(^|[^A-Za-zÀ-ÿ\\-])(' + e.f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-zÀ-ÿ])', acr ? '' : 'i');
+        var m = re.exec(text);
+        if (!m) continue;
+        var start = m.index + m[1].length;
+        var before = document.createTextNode(text.slice(0, start));
+        var after = document.createTextNode(text.slice(start + m[2].length));
+        var wrap = document.createElement('span');
+        wrap.className = 'terme-wrap';
+        var b = document.createElement('span');
+        b.setAttribute('role', 'button');
+        b.tabIndex = 0;
+        b.className = 'terme';
+        b.textContent = m[2];
+        b.setAttribute('aria-expanded', 'false');
+        b.setAttribute('data-g', e.g.id);
+        wrap.appendChild(b);
+        node.parentNode.insertBefore(before, node);
+        node.parentNode.insertBefore(wrap, node);
+        node.parentNode.insertBefore(after, node);
+        node.parentNode.removeChild(node);
+        done[e.g.id] = true;
+        count++;
+        node = after; text = after.nodeValue; i = -1;
+      }
+    });
+  }
+  var GIDX = {};
+  (window.GLOSSAIRE || []).forEach(function (g) { GIDX[g.id] = g; });
+  var openWrap = null, pinned = false;
+  function closeBulle() {
+    if (!openWrap) return;
+    var bl = $('.bulle', openWrap);
+    if (bl) bl.remove();
+    $('span.terme', openWrap).setAttribute('aria-expanded', 'false');
+    openWrap = null; pinned = false;
+  }
+  function openBulle(wrap) {
+    if (openWrap === wrap) return;
+    closeBulle();
+    var b = $('span.terme', wrap);
+    var g = GIDX[b.getAttribute('data-g')];
+    if (!g) return;
+    var d = document.createElement('span');
+    d.className = 'bulle';
+    d.setAttribute('role', 'tooltip');
+    d.id = 'bulle-' + g.id;
+    d.innerHTML = '<span class="bt">' + esc(g.terme) + (g.en ? ' <span>· ' + esc(g.en) + '</span>' : '') + '</span>' +
+      '<span>' + g.def + '</span>' +
+      '<a href="' + ROOT + 'glossaire.html#' + g.id + '">Ouvrir dans le glossaire →</a>';
+    wrap.appendChild(d);
+    b.setAttribute('aria-expanded', 'true');
+    b.setAttribute('aria-describedby', d.id);
+    // évite le débordement à droite
+    var r = d.getBoundingClientRect();
+    if (r.right > window.innerWidth - 12) d.style.left = Math.min(-12, window.innerWidth - 12 - r.right - 12) + 'px';
+    openWrap = wrap;
+  }
+  document.addEventListener('mouseover', function (ev) {
+    var w = ev.target.closest && ev.target.closest('.terme-wrap');
+    if (w) { if (!pinned) openBulle(w); }
+  });
+  document.addEventListener('mouseout', function (ev) {
+    var w = ev.target.closest && ev.target.closest('.terme-wrap');
+    if (w && !pinned && !(ev.relatedTarget && w.contains(ev.relatedTarget))) closeBulle();
+  });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('span.terme');
+    if (b) {
+      var w = b.parentNode;
+      if (openWrap === w && pinned) { closeBulle(); return; }
+      openBulle(w); pinned = true;
+      return;
+    }
+    if (openWrap && !(ev.target.closest && ev.target.closest('.bulle'))) closeBulle();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') closeBulle();
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('terme')) { ev.preventDefault(); ev.target.click(); }
+  });
+  document.addEventListener('focusin', function (ev) {
+    var b = ev.target.closest && ev.target.closest('span.terme');
+    if (b) openBulle(b.parentNode);
+  });
+  linkGlossary();
+
+  /* ---------- Générateurs intégrés ---------- */
+  function randomSeed() { return String(10000 + Math.floor(Math.random() * 89990000)); }
+  ECO.randomSeed = randomSeed;
+  $$('.generateur').forEach(function (box) {
+    var code = box.getAttribute('data-gen');
+    var q = box.getAttribute('data-q');
+    var full = $('[data-action="plein-ecran"]', box);
+    var lien = $('[data-action="lien"]', box);
+    var vide = $('.gvide', box);
+    var frame = null, seed = null;
+    function url(s, embed) {
+      var u = ROOT + 'generateurs/' + code + '.html?seed=' + s;
+      if (q) u += '&q=' + q;
+      if (embed) u += '&embed=1';
+      return u;
+    }
+    function load(s) {
+      seed = s;
+      if (!frame) {
+        frame = document.createElement('iframe');
+        frame.title = 'Générateur : ' + ($('strong', box) || {}).textContent;
+        if (vide) vide.remove();
+        box.appendChild(frame);
+      }
+      frame.src = url(s, true);
+      full.href = url(s, false);
+    }
+    lien.addEventListener('click', function () {
+      var u = new URL(url(seed, false), location.href).toString();
+      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { lien.textContent = 'Lien copié'; setTimeout(function () { lien.textContent = 'Copier le lien de cet énoncé'; }, 2000); }, function () { prompt('Lien de cet énoncé :', u); });
+    });
+    window.addEventListener('message', function (ev) {
+      if (!frame || ev.source !== frame.contentWindow) return;
+      var d = ev.data || {};
+      if (d.kitHeight) frame.style.height = Math.max(400, d.kitHeight + 8) + 'px';
+      if (d.kitSeed) { seed = d.kitSeed; full.href = url(d.kitSeed, false); }
+    });
+    var s0 = new URLSearchParams(location.search).get('seed-' + code);
+    var go = function () { load(s0 || randomSeed()); };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); }
+      }, { rootMargin: '400px' });
+      io.observe(box);
+    } else go();
+  });
+
+  /* ---------- Questions de compréhension ---------- */
+  $$('.comprehension').forEach(function (sec) {
+    var qs = $$('.qcm', sec), score = $('.qcm-score', sec);
+    function maj() {
+      var rep = qs.filter(function (q) { return q.classList.contains('repondu'); });
+      var ok = rep.filter(function (q) { return q.classList.contains('juste'); }).length;
+      score.textContent = rep.length ? ok + ' bonne' + (ok > 1 ? 's' : '') + ' réponse' + (ok > 1 ? 's' : '') + ' sur ' + rep.length + (rep.length < qs.length ? ' (' + (qs.length - rep.length) + ' restante' + (qs.length - rep.length > 1 ? 's' : '') + ')' : '') : '';
+    }
+    qs.forEach(function (q) {
+      var ok = Number(q.getAttribute('data-ok'));
+      $$('.qopt', q).forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (q.classList.contains('repondu')) return;
+          var i = Number(b.getAttribute('data-i'));
+          q.classList.add('repondu', i === ok ? 'juste' : 'faux');
+          b.classList.add(i === ok ? 'bon' : 'mauvais');
+          $$('.qopt', q)[ok].classList.add('bon');
+          $$('.qopt', q).forEach(function (x) { x.setAttribute('aria-disabled', 'true'); });
+          var ex = $('.qexp', q);
+          ex.hidden = false;
+          ex.insertAdjacentHTML('afterbegin', '<p class="qverdict">' + (i === ok ? 'Juste.' : 'Non : la bonne réponse est surlignée en vert.') + '</p>');
+          maj();
+        });
+      });
+    });
+    var rb = $('[data-action="qcm-reset"]', sec);
+    if (rb) rb.addEventListener('click', function () {
+      qs.forEach(function (q) {
+        q.classList.remove('repondu', 'juste', 'faux');
+        $$('.qopt', q).forEach(function (x) { x.classList.remove('bon', 'mauvais'); x.removeAttribute('aria-disabled'); });
+        var ex = $('.qexp', q); ex.hidden = true; var v = $('.qverdict', ex); if (v) v.remove();
+      });
+      maj();
+    });
+  });
+
+  /* ---------- Sommaire : section courante ---------- */
+  var links = $$('.sommaire a[href^="#"]');
+  if (links.length && 'IntersectionObserver' in window) {
+    var map = {};
+    links.forEach(function (a) { var el = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); if (el) map[el.id] = a; });
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove('actif'); });
+          var a = map[e.target.id]; if (a) a.classList.add('actif');
+        }
+      });
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    Object.keys(map).forEach(function (id) { io2.observe(document.getElementById(id)); });
+  }
+
+  /* ---------- Recherche (Ctrl K) ---------- */
+  var fond = null, input = null, list = null, sel = -1, results = [];
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function loadIndex(cb) {
+    if (window.RECHERCHE_PAGES) return cb();
+    var s = document.createElement('script');
+    s.src = ROOT + 'assets/js/recherche-index.js';
+    s.onload = cb;
+    document.head.appendChild(s);
+  }
+  function corpus() {
+    if (ECO._corpus) return ECO._corpus;
+    var c = [];
+    (window.RECHERCHE_PAGES || []).forEach(function (p) {
+      c.push({ t: (p.n ? p.n + ' ' : '') + p.t, c: p.c, u: ROOT + p.u, x: p.x, e: p.e, nt: norm(p.t + ' ' + (p.e || []).join(' ')), nx: norm(p.x) });
+    });
+    (window.GLOSSAIRE || []).forEach(function (g) {
+      c.push({ t: g.terme, c: 'Glossaire', u: ROOT + 'glossaire.html#' + g.id, x: g.texte || '', nt: norm(g.terme + ' ' + (g.en || '') + ' ' + (g.formes || []).join(' ')), nx: norm(g.texte || '') });
+    });
+    var D = window.ECO_DONNEES || {};
+    Object.keys(D.generateurs || {}).forEach(function (k) {
+      var g = D.generateurs[k];
+      c.push({ t: g.titre, c: 'Exercice à seed', u: ROOT + 'generateurs/' + k + '.html', x: g.notions, nt: norm(g.titre + ' ' + g.notions), nx: norm(g.notions) });
+    });
+    ECO._corpus = c;
+    return c;
+  }
+  function snippet(x, q) {
+    var nx = norm(x), i = nx.indexOf(q);
+    if (i < 0) return '';
+    var a = Math.max(0, i - 60), b = Math.min(x.length, i + q.length + 90);
+    var s = (a > 0 ? '…' : '') + x.slice(a, i) + '\u0000' + x.slice(i, i + q.length) + '\u0001' + x.slice(i + q.length, b) + (b < x.length ? '…' : '');
+    return esc(s).replace('\u0000', '<mark>').replace('\u0001', '</mark>');
+  }
+  function search(q) {
+    var nq = norm(q.trim());
+    if (nq.length < 2) { list.innerHTML = '<li class="rvide">Tapez au moins deux lettres : une notion, un test, un nom d’exercice…</li>'; results = []; return; }
+    var words = nq.split(/\s+/);
+    var scored = [];
+    corpus().forEach(function (it) {
+      var s = 0;
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        var inT = it.nt.indexOf(w) >= 0, inX = it.nx.indexOf(w) >= 0;
+        if (!inT && !inX) return;
+        s += inT ? 10 : 1;
+      }
+      if (it.nt.indexOf(nq) >= 0) s += 20;
+      if (it.c === 'Glossaire' && it.nt.indexOf(nq) === 0) s += 15;
+      scored.push({ it: it, s: s });
+    });
+    scored.sort(function (a, b) { return b.s - a.s; });
+    results = scored.slice(0, 30).map(function (r) { return r.it; });
+    sel = results.length ? 0 : -1;
+    if (!results.length) { list.innerHTML = '<li class="rvide">Aucun résultat.</li>'; return; }
+    list.innerHTML = results.map(function (it, i) {
+      var sn = snippet(it.x || '', words[0]);
+      return '<li><a href="' + it.u + '"' + (i === 0 ? ' class="sel"' : '') + '><div class="rc">' + esc(it.c) + '</div><div class="rt">' + esc(it.t) + '</div>' + (sn ? '<div class="rx">' + sn + '</div>' : '') + '</a></li>';
+    }).join('');
+  }
+  function openSearch() {
+    if (!fond) {
+      fond = document.createElement('div');
+      fond.className = 'rech-fond';
+      fond.innerHTML = '<div class="rech" role="dialog" aria-modal="true" aria-label="Recherche"><input type="search" placeholder="Rechercher une notion, un théorème, un exercice…" aria-label="Rechercher"><ol></ol></div>';
+      document.body.appendChild(fond);
+      input = $('input', fond); list = $('ol', fond);
+      fond.addEventListener('click', function (e) { if (e.target === fond) closeSearch(); });
+      input.addEventListener('input', function () { search(input.value); });
+      input.addEventListener('keydown', function (e) {
+        var as = $$('a', list);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!as.length) return;
+          sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + as.length) % as.length;
+          as.forEach(function (a, i) { a.classList.toggle('sel', i === sel); });
+          as[sel].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter' && as[sel]) { location.href = as[sel].href; }
+        else if (e.key === 'Escape') closeSearch();
+      });
+    }
+    fond.classList.add('ouvert');
+    input.value = '';
+    list.innerHTML = '<li class="rvide">Chargement de l’index…</li>';
+    loadIndex(function () { search(input.value); });
+    setTimeout(function () { input.focus(); }, 20);
+  }
+  function closeSearch() { if (fond) fond.classList.remove('ouvert'); }
+  var ob = $('#ouvrir-recherche');
+  if (ob) ob.addEventListener('click', openSearch);
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openSearch(); }
+    else if (e.key === '/' && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); openSearch(); }
+  });
+  ECO.openSearch = openSearch;
+})();
