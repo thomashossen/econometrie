@@ -774,7 +774,7 @@ P['B.6.4'] = dict(
     retenir=['En ACM, une valeur propre est le rapport de corrélation moyen entre l’axe et les variables.',
              'On interprète les axes par les modalités qui y contribuent le plus.'],
     qcm=[('En ACM, une valeur propre s’interprète comme :', ['une variance', 'le rapport de corrélation moyen entre l’axe et les variables', 'un effectif', 'une distance'], 1,
-          'C’est la proposition 97 du cours.')])
+          'C’est une proposition démontrée dans le cours : la valeur propre est la moyenne des rapports de corrélation des variables avec l’axe.')])
 P['B.7.1'] = dict(
     retenir=['La CAH part de classes réduites à un individu et fusionne à chaque étape les deux classes les plus proches.',
              'On obtient une hiérarchie de partitions, représentée par un dendrogramme.'],

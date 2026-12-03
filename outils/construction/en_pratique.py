@@ -119,3 +119,19 @@ EP['B.9.1'] = (['Les indicateurs techniques sont utilisés quotidiennement par l
                'Finance de marché, gestion d’actifs')
 EP['B.9.3'] = (['La value at risk et l’expected shortfall sont les mesures de risque imposées aux banques par la réglementation prudentielle. Le drawdown maximal est le chiffre que regarde en premier tout investisseur avant de confier son argent à une stratégie.'],
                'Gestion des risques, banque, gestion d’actifs')
+
+# --- Annexe D : compléments de cours -----------------------------------------
+EP['3.8.5'] = (['Le logit est le modèle des scores : score de crédit d’une banque, score d’appétence d’un client pour une offre, score de risque de départ d’un salarié ou d’un abonné. Ses rapports de cotes se communiquent facilement : « toutes choses égales par ailleurs, un client sans contact depuis six mois a une cote de résiliation deux fois plus élevée ».'],
+               'Banque, assurance, marketing client, RH')
+EP['3.8.7'] = (['Les effets marginaux traduisent un modèle logit ou probit en points de probabilité, la seule unité qui parle à un décideur : « une remise de 10 % augmente la probabilité d’achat de 4 points en moyenne ». Ils montrent aussi qu’une action a peu d’effet sur les clients déjà décidés ou totalement réfractaires : c’est l’idée du ciblage.'],
+               'Marketing, pricing, politiques publiques')
+EP['2.6.4'] = (['La courbe logistique est l’outil classique de prévision de la diffusion d’une innovation : adoption d’un nouveau produit, équipement des ménages, part de marché d’une technologie, nombre d’utilisateurs d’une application. Elle dit à quel moment la croissance va ralentir, une information clé pour dimensionner la production ou les recrutements.'],
+               'Marketing stratégique, prévision, conseil')
+EP['4.2.4'] = (['Le test de Chow répond à la question « est-ce que quelque chose a changé ? » : le comportement d’achat après une crise ou un changement de prix, la relation entre ancienneté et salaire avant et après un accord d’entreprise, l’efficacité des dépenses publicitaires avant et après le passage au numérique.'],
+               'Marketing, RH, finance, économie appliquée')
+EP['4.4.4'] = (['Les erreurs-types robustes sont devenues la norme dans les études appliquées : dès que les individus sont hétérogènes (petits et grands clients, petites et grandes entreprises), on les utilise pour éviter de présenter comme significatif un effet qui ne l’est pas.'],
+               'Études quantitatives, conseil, recherche')
+EP['4.2.6'] = (['Une prévision sans intervalle n’est qu’un chiffre. L’intervalle de prévision sert à dimensionner un stock, un budget ou un effectif : prévoir 1 000 ventes avec un intervalle de 950 à 1 050 n’appelle pas les mêmes décisions qu’un intervalle de 600 à 1 400.'],
+               'Supply chain, contrôle de gestion, finance')
+EP['3.7.4'] = (['Les critères d’information servent à choisir entre plusieurs modèles candidats sans se laisser séduire par celui qui contient le plus de variables. Ils sont utilisés aussi bien pour les modèles de prévision des ventes que pour les modèles de séries temporelles en finance.'],
+               'Data science, prévision, finance')

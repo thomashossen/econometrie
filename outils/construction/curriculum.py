@@ -22,7 +22,7 @@ GENERATEURS = {
                   epreuves=['CC1'], notions='Corrélation linéaire, estimateurs des MCO, résidus, analyse de la variance, R², estimateur de σ²'),
     'econ1': dict(titre='Modèle de régression linéaire simple', cours='econometrie', chap='2', page='2.6.3',
                   epreuves=['CC1'], notions='Estimateurs des MCO, R², variance estimée de b̂, prévision, modèle en logarithme'),
-    'econ4': dict(titre='Le modèle logistique', cours='econometrie', chap='2', page='2.6.3',
+    'econ4': dict(titre='Le modèle logistique', cours='econometrie', chap='2', page='2.6.4',
                   epreuves=['CC1'], notions='Linéarisation, MCO sur la variable transformée, SCE et SCT, prévision'),
     'econ2': dict(titre='Modèle de régression linéaire multiple', cours='econometrie', chap='3', page='3.2.2', q='1-5',
                   epreuves=['CC1'], portee='Questions 1 à 5 au CC1', notions='Matrice XᵀX, corrélation entre régresseurs, moyenne de Y, SCE, SCT, R²'),
@@ -36,9 +36,9 @@ GENERATEURS = {
                   epreuves=['CC2'], notions='Qualité de l’estimation, intervalle de confiance, test de Fisher sur un sous-ensemble, élasticité aux moyennes'),
     'econ7': dict(titre='Problème d’économétrie', cours='econometrie', chap='4', page='4.6',
                   epreuves=['Examen final'], notions='Forme matricielle, absence de biais, Fisher, Durbin-Watson, Chow, White, moindres carrés pondérés'),
-    'econ10': dict(titre='Modèle logit et rapport de cotes', cours='econometrie', chap='3', page='3.8.3',
+    'econ10': dict(titre='Modèle logit et rapport de cotes', cours='econometrie', chap='3', page='3.8.5',
                    epreuves=[], notions='Modèle logit, rapport de cotes, effets marginaux'),
-    'econ15': dict(titre='Test de Chow de changement structurel', cours='econometrie', chap='4', page='4.2.3',
+    'econ15': dict(titre='Test de Chow de changement structurel', cours='econometrie', chap='4', page='4.2.4',
                    epreuves=[], notions='Test de Fisher, modèle contraint et non contraint, rupture structurelle'),
     'econ14': dict(titre='Régressions apparemment indépendantes (SUR)', cours='econometrie', chap='3', page='3.5.1',
                    epreuves=[], notions='Moindres carrés généralisés, systèmes d’équations'),
@@ -70,7 +70,10 @@ DANS_LES_SUJETS = {
     '2.5.1': ['econ9', 'econ1'],
     '2.5.2': ['econ1', 'A.1.1'],
     '2.6.2': ['A.2.3'],
-    '2.6.3': ['econ1', 'econ4', 'A.1.3'],
+    '2.6.3': ['econ1', 'A.1.3'],
+    '2.6.4': ['econ4', 'A.1.3'], '2.6.5': ['econ4', 'A.1.3'],
+    '3.7.4': ['econ8'],
+    '3.8.5': ['econ10', 'A.2.5'], '3.8.7': ['econ10'], '3.8.8': ['A.2.5'],
     '3.2.1': ['econ2', 'econ7', 'A.3.2'],
     '3.2.2': ['econ2', 'econ7'],
     '3.3.1': ['econ7'],
@@ -84,7 +87,9 @@ DANS_LES_SUJETS = {
     '3.8.1': ['econ6'],
     '4.1.2': ['econ6', 'econ3'],
     '4.2.2': ['econ3', 'econ6', 'econ8', 'econ7', 'A.3.1'],
-    '4.2.3': ['econ6', 'econ8', 'econ7', 'econ2', 'A.3.4'],
+    '4.2.3': ['econ6', 'econ8', 'econ7', 'econ2'],
+    '4.2.4': ['econ15', 'econ7', 'A.3.4'], '4.2.5': ['econ15', 'A.3.4'],
+    '4.4.4': ['econ7'],
     '4.3.1': ['econ7'],
     '4.4.3': ['econ7'],
     'B.3.1': ['dm1'], 'B.3.2': ['dm1'],
@@ -145,6 +150,9 @@ FIGURES = {
     'B.7.3': ['cah'],
     'B.9.1': ['bollinger'],
     'B.9.3': ['drawdown'],
+    '2.6.4': ['logistique'],
+    '4.2.4': ['chow'],
+    '4.2.6': ['prevision'],
 }
 
 # Programme des épreuves (page Révisions)
@@ -177,3 +185,7 @@ EPREUVES = [
          format='La partie « Application de l’IA à la bourse » de l’annexe B.',
          tirage=0, exos=[], sections=['B.9'], refaire=[], flash=[]),
 ]
+
+
+# Renvois « Pour aller plus loin » (inutilisés : les compléments sont intégrés aux chapitres)
+COMPLEMENTS = {}

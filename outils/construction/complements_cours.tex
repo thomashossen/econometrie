@@ -1,0 +1,262 @@
+% Compléments de cours rédigés pour le site.
+% Chaque bloc \apres{x.y.z} est inséré après la sous-section x.y.z ; ses sous-sections
+% prennent les numéros suivants. Les énoncés de ces compléments ne sont pas numérotés.
+% Règle typographique : une ligne mathématique est annoncée par deux points et ne contient
+% jamais de ponctuation.
+
+\apres{2.6.3}
+
+\subsection{Le modèle logistique et les phénomènes de diffusion}
+
+Le taux d'équipement des ménages en un nouveau bien (magnétoscope, téléphone portable, voiture électrique), la part de marché d'une innovation ou le nombre cumulé d'utilisateurs d'un service suivent souvent la même dynamique : une croissance d'abord lente, réservée aux pionniers, puis une accélération par imitation, enfin un ralentissement à l'approche de la saturation. Cette courbe en S n'est pas linéaire, mais elle se ramène à un modèle linéaire simple par une transformation des variables, comme les modèles de la sous-section précédente. C'est le modèle utilisé dans l'exercice \lien{A.1.3}.
+
+\begin{defi}[Courbe logistique]
+Soit $a$ un réel strictement positif et $b$, $c$ deux réels, $c$ étant strictement positif. On appelle courbe logistique de paramètres $(a,b,c)$ la fonction $y$ définie sur $\R$ par :
+$$y(t)=\dfrac{a}{1+\ee^{-(b+ct)}}$$
+Le paramètre $a$ est le niveau de saturation, $c$ la vitesse de diffusion et $b$ un paramètre de position.
+\end{defi}
+
+\begin{prop}[Propriétés de la courbe logistique]
+La courbe logistique $y$ est strictement croissante sur $\R$, tend vers 0 en $-\infty$ et vers $a$ en $+\infty$, et vérifie pour tout réel $t$ l'équation différentielle suivante :
+$$y'(t)=c\,y(t)\left(1-\dfrac{y(t)}{a}\right)$$
+Elle admet un unique point d'inflexion, atteint à la date $t^*=-b/c$, en lequel $y(t^*)=a/2$. La croissance est donc la plus rapide lorsque la moitié du niveau de saturation est atteinte, et elle vaut alors $ac/4$.
+\end{prop}
+
+\begin{proof}
+Posons $g(t)=1+\ee^{-(b+ct)}$ pour tout réel $t$, de sorte que $y=a/g$. La fonction $g$ est dérivable, strictement positive et de dérivée $g'(t)=-c\,\ee^{-(b+ct)}$. Comme $c>0$, $\ee^{-(b+ct)}$ tend vers $+\infty$ en $-\infty$ et vers 0 en $+\infty$, donc $y$ tend vers 0 en $-\infty$ et vers $a$ en $+\infty$. La dérivée de $y$ vaut, pour tout réel $t$ :
+$$y'(t)=-\dfrac{a\,g'(t)}{g(t)^2}=\dfrac{ac\,\ee^{-(b+ct)}}{\big(1+\ee^{-(b+ct)}\big)^2}$$
+Cette quantité est strictement positive, donc $y$ est strictement croissante. Par ailleurs, on a $\dfrac{y(t)}{a}=\dfrac{1}{g(t)}$ et $1-\dfrac{y(t)}{a}=\dfrac{g(t)-1}{g(t)}=\dfrac{\ee^{-(b+ct)}}{g(t)}$, d'où l'on tire :
+$$c\,y(t)\left(1-\dfrac{y(t)}{a}\right)=c\times\dfrac{a}{g(t)}\times\dfrac{\ee^{-(b+ct)}}{g(t)}=y'(t)$$
+En dérivant cette équation différentielle, on obtient pour tout réel $t$ :
+$$y''(t)=c\,y'(t)\left(1-\dfrac{y(t)}{a}\right)-c\,y(t)\dfrac{y'(t)}{a}=c\,y'(t)\left(1-\dfrac{2y(t)}{a}\right)$$
+Comme $c\,y'(t)>0$, $y''(t)$ a le signe de $1-2y(t)/a$. Puisque $y$ est strictement croissante et continue, de limites 0 et $a$, elle prend une et une seule fois la valeur $a/2$ : $y''$ est strictement positive avant cette date et strictement négative après, ce qui en fait l'unique point d'inflexion. Or $y(t)=a/2$ équivaut à $\ee^{-(b+ct)}=1$, soit $b+ct=0$, c'est-à-dire $t=-b/c$. En ce point, l'équation différentielle donne $y'(t^*)=c\times\dfrac{a}{2}\times\dfrac{1}{2}=\dfrac{ac}{4}$.
+\end{proof}
+
+La courbe logistique dit donc à quel moment la diffusion va ralentir : tant que le taux d'équipement n'a pas atteint la moitié de son niveau de saturation, la croissance s'accélère ; au-delà, elle ralentit, même si le taux continue d'augmenter.
+
+\subsection{Linéarisation et estimation du modèle logistique}
+
+Lorsque le niveau de saturation $a$ est connu (par exemple $a=100$ pour un taux d'équipement exprimé en pourcentage), le modèle se linéarise. En effet, avec les notations de la sous-section précédente, on a $a-y(t)=\dfrac{a\,\ee^{-(b+ct)}}{1+\ee^{-(b+ct)}}$, donc $\dfrac{y(t)}{a-y(t)}=\ee^{b+ct}$, et en passant au logarithme :
+$$\ln\left(\dfrac{y_t}{a-y_t}\right)=b+ct$$
+On pose donc le modèle linéaire simple suivant, où $u_t$ vérifie les hypothèses de Gauss-Markov :
+$$\ln\left(\dfrac{y_t}{a-y_t}\right)=b+ct+u_t$$
+On estime alors $b$ et $c$ par les moindres carrés ordinaires, en régressant la variable transformée sur le temps, puis on en déduit la date estimée du point d'inflexion $\widehat{t}^*=-\widehat{b}/\widehat{c}$ et les valeurs ajustées du taux d'équipement :
+$$\widehat{y}_t=\dfrac{a}{1+\ee^{-(\widehat{b}+\widehat{c}t)}}$$
+Lorsque $a$ est inconnu, on peut l'estimer en essayant plusieurs valeurs et en retenant celle qui minimise la somme des carrés des résidus du modèle linéarisé, ou recourir aux moindres carrés non linéaires.
+
+La quantité $y/(a-y)$ rapporte la part déjà équipée à la part qui ne l'est pas encore : lorsque $a=1$, c'est la cote $p/(1-p)$ d'une proportion $p$, et son logarithme s'appelle le \emph{logit} de $p$. On retrouvera cette transformation au chapitre 3 avec le modèle logit (sous-section \lien{3.8.5}), qui explique un comportement individuel binaire à partir de caractéristiques individuelles et s'estime par maximum de vraisemblance, alors que le modèle logistique décrit l'évolution d'une proportion agrégée au cours du temps et s'estime, après linéarisation, par les moindres carrés.
+
+\apres{3.7.3}
+
+\subsection{Choisir entre plusieurs modèles : critères d'information}
+
+Deux modèles sont dits \emph{emboîtés} lorsque l'un s'obtient à partir de l'autre en imposant des contraintes linéaires sur ses coefficients, par exemple en supprimant des variables. On les compare alors par un test de Fisher (sous-section \lien{4.2.3}), ou par un test du rapport de vraisemblance pour les modèles estimés par maximum de vraisemblance. Lorsqu'ils ne le sont pas, par exemple lorsque l'on hésite entre un modèle en niveau et un modèle avec le logarithme d'un régresseur, ou entre deux ensembles de variables explicatives différents, aucun des deux n'est un cas particulier de l'autre et le test de Fisher ne s'applique plus. Le $R^2$ ne permet pas non plus de trancher, puisqu'il augmente mécaniquement avec le nombre de régresseurs. On recourt alors au $R^2$ ajusté ou, plus souvent, aux critères d'information.
+
+\begin{defi}[Critères d'Akaike et de Schwarz]
+Pour un modèle linéaire à $K$ coefficients estimé par les moindres carrés ordinaires sur $n$ observations, de somme des carrés des résidus $\text{SCR}$, on définit, à une constante près commune à tous les modèles estimés sur les mêmes données, le critère d'information d'Akaike et le critère bayésien de Schwarz par :
+$$\text{AIC}:=n\ln\left(\dfrac{\text{SCR}}{n}\right)+2K\qquad\text{et}\qquad\text{BIC}:=n\ln\left(\dfrac{\text{SCR}}{n}\right)+K\ln(n)$$
+Entre plusieurs modèles expliquant la même variable sur les mêmes observations, on retient celui dont le critère est le plus faible.
+\end{defi}
+
+Ces deux critères arbitrent entre la qualité de l'ajustement, mesurée par le premier terme, qui diminue quand la somme des carrés des résidus diminue, et la parcimonie, mesurée par le second, qui pénalise chaque coefficient supplémentaire. Ils dérivent de la log-vraisemblance maximale du modèle à perturbations gaussiennes, qui vaut :
+$$\ln\widehat{L}=-\dfrac{n}{2}\left(\ln\left(\dfrac{\text{SCR}}{n}\right)+1+\ln(2\pi)\right)$$
+Plus généralement, pour tout modèle estimé par maximum de vraisemblance, $\text{AIC}=-2\ln\widehat{L}+2K$ et $\text{BIC}=-2\ln\widehat{L}+K\ln(n)$, ce qui permet de les utiliser aussi pour comparer des modèles logit ou probit. Dès que $n\geq 8$, on a $\ln(n)>2$ : le critère de Schwarz pénalise davantage les coefficients supplémentaires et conduit à des modèles plus parcimonieux que celui d'Akaike. Le BIC est convergent, au sens où il sélectionne le vrai modèle avec une probabilité qui tend vers 1 lorsque celui-ci fait partie des modèles comparés ; l'AIC tend à retenir des modèles un peu trop grands mais souvent meilleurs en prévision.
+
+Deux précautions s'imposent. On ne compare que des modèles qui expliquent la même variable (on ne peut pas comparer directement un modèle en $Y$ et un modèle en $\ln(Y)$) sur exactement les mêmes observations. Et les valeurs des critères n'ont pas de sens isolément : seules comptent leurs différences. Sous \texttt{R}, les fonctions \texttt{AIC} et \texttt{BIC} appliquées à un objet \texttt{lm} ou \texttt{glm} les calculent directement, avec la constante complète.
+
+\apres{3.8.3}
+
+\subsection{Des limites du modèle de probabilité linéaire aux modèles à indice}
+
+Le modèle de probabilité linéaire de la sous-section précédente pose $\P(Y_i=1)=\textbf{x}_i^T\textbf{b}$, où $\textbf{x}_i^T$ désigne la $i$-ème ligne de la matrice $\textbf{X}$ des régresseurs. Il est simple à estimer et ses coefficients se lisent directement comme des effets sur la probabilité, mais il présente deux défauts : ses perturbations sont nécessairement hétéroscédastiques, puisque la variance d'une variable de Bernoulli de paramètre $p$ vaut $p(1-p)$, et surtout rien n'empêche $\textbf{x}_i^T\widehat{\textbf{b}}$ de sortir de l'intervalle $[0,1]$. Les modèles à indice corrigent ce second défaut en faisant passer la combinaison linéaire $\textbf{x}_i^T\textbf{b}$, appelée \emph{indice}, à travers une fonction à valeurs dans $[0,1]$.
+
+\begin{defi}[Modèle à indice]
+Soit $F$ une fonction de répartition continue et strictement croissante sur $\R$. On appelle modèle à indice de fonction de lien $F$ le modèle dans lequel les variables $Y_1,\ldots,Y_n$, à valeurs dans $\{0,1\}$, sont indépendantes et vérifient pour tout entier $i$ compris entre 1 et $n$ :
+$$\P(Y_i=1)=F(\textbf{x}_i^T\textbf{b})\qquad\text{et}\qquad\P(Y_i=0)=1-F(\textbf{x}_i^T\textbf{b})$$
+Le modèle est dit \emph{logit} lorsque $F$ est la fonction de répartition $\Lambda$ de la loi logistique, définie par $\Lambda(z)=1/(1+\ee^{-z})$, et \emph{probit} lorsque $F$ est la fonction de répartition $\Phi$ de la loi normale centrée réduite.
+\end{defi}
+
+Ces modèles ont une interprétation naturelle en termes de variable latente. Supposons qu'il existe une variable non observée $Y_i^*=\textbf{x}_i^T\textbf{b}+\varepsilon_i$ (une propension à acheter, une utilité, une fragilité financière) et que l'on observe seulement $Y_i=1$ si $Y_i^*>0$ et $Y_i=0$ sinon. Si $\varepsilon_i$ a une loi symétrique de fonction de répartition $F$, alors :
+$$\P(Y_i=1)=\P(\varepsilon_i>-\textbf{x}_i^T\textbf{b})=1-F(-\textbf{x}_i^T\textbf{b})=F(\textbf{x}_i^T\textbf{b})$$
+Le modèle logit correspond à des erreurs de loi logistique, le modèle probit à des erreurs gaussiennes. Comme seul le signe de $Y_i^*$ est observé, l'échelle de $\varepsilon_i$ n'est pas identifiable : on la fixe par convention (variance égale à 1 pour le probit, à $\pi^2/3$ pour le logit), ce qui explique que les coefficients des deux modèles n'aient pas la même échelle.
+
+\subsection{Le modèle logit}
+
+\begin{prop}[Propriétés de la fonction logistique]
+La fonction $\Lambda$ est dérivable sur $\R$, strictement croissante, à valeurs dans $]0,1[$, et vérifie pour tout réel $z$ les trois égalités suivantes :
+$$\Lambda'(z)=\Lambda(z)\big(1-\Lambda(z)\big)\qquad 1-\Lambda(z)=\Lambda(-z)\qquad \ln\left(\dfrac{\Lambda(z)}{1-\Lambda(z)}\right)=z$$
+\end{prop}
+
+\begin{proof}
+Pour tout réel $z$, $1+\ee^{-z}>1$, donc $\Lambda(z)\in\,]0,1[$. La fonction $\Lambda$ est dérivable comme inverse d'une fonction dérivable qui ne s'annule pas, et pour tout réel $z$ :
+$$\Lambda'(z)=\dfrac{\ee^{-z}}{(1+\ee^{-z})^2}=\dfrac{1}{1+\ee^{-z}}\times\dfrac{\ee^{-z}}{1+\ee^{-z}}$$
+Or $\dfrac{\ee^{-z}}{1+\ee^{-z}}=1-\dfrac{1}{1+\ee^{-z}}=1-\Lambda(z)$, d'où $\Lambda'(z)=\Lambda(z)(1-\Lambda(z))>0$, ce qui prouve la stricte croissance. Ensuite, $\Lambda(-z)=\dfrac{1}{1+\ee^{z}}=\dfrac{\ee^{-z}}{\ee^{-z}+1}=1-\Lambda(z)$. Enfin, $\dfrac{\Lambda(z)}{1-\Lambda(z)}=\dfrac{1}{\ee^{-z}}=\ee^{z}$, dont le logarithme vaut $z$.
+\end{proof}
+
+La dernière égalité donne la lecture la plus utile du modèle logit. Notons $p_i=\P(Y_i=1)$ ; le rapport $p_i/(1-p_i)$ est la \emph{cote} (en anglais \emph{odds}) de l'événement : une cote de 3 signifie que l'événement est trois fois plus probable que son contraire. Le modèle logit s'écrit alors :
+$$\ln\left(\dfrac{p_i}{1-p_i}\right)=b_0+b_1X_{1,i}+\cdots+b_kX_{k,i}$$
+Le logarithme de la cote est une fonction affine des régresseurs : le logit est un modèle linéaire, non pas pour la probabilité, mais pour le logarithme de la cote. On retrouve la transformation qui linéarise le modèle logistique (sous-section \lien{2.6.5}).
+
+\begin{prop}[Interprétation des coefficients d'un logit]
+Dans un modèle logit, si la variable $X_j$ augmente d'une unité, les autres régresseurs étant fixés, la cote $p_i/(1-p_i)$ est multipliée par $\ee^{b_j}$. Le nombre $\ee^{b_j}$ est appelé \emph{rapport des cotes} (\emph{odds ratio}).
+\end{prop}
+
+\begin{proof}
+Notons $z=\textbf{x}_i^T\textbf{b}$ l'indice avant la variation et $z'=z+b_j$ l'indice après une hausse d'une unité de $X_{j,i}$. D'après la proposition précédente, la cote vaut $\ee^{z}$ avant et $\ee^{z'}=\ee^{z}\ee^{b_j}$ après : elle est donc multipliée par $\ee^{b_j}$.
+\end{proof}
+
+Ainsi, un coefficient de $0{,}4$ sur une variable indicatrice « client ayant déjà contacté le service après-vente » signifie que, toutes choses égales par ailleurs, la cote de résiliation de ces clients est $\ee^{0{,}4}\approx 1{,}49$ fois celle des autres, soit environ 49~\% de plus. Le signe de $b_j$ donne le sens de l'effet sur la probabilité, mais l'ampleur de cet effet sur la probabilité elle-même dépend du point où l'on se trouve : c'est l'objet des effets marginaux.
+
+\subsection{Le modèle probit}
+
+Dans le modèle probit, la probabilité de l'événement s'écrit, pour tout entier $i$ compris entre 1 et $n$ :
+$$\P(Y_i=1)=\Phi(\textbf{x}_i^T\textbf{b})=\dint{-\infty}{\textbf{x}_i^T\textbf{b}}\dfrac{1}{\sqrt{2\pi}}\ee^{-t^2/2}\,\dd t$$
+La fonction $\Phi$ n'a pas d'expression explicite, et la cote n'a plus de forme simple : les coefficients d'un probit ne s'interprètent qu'à travers leur signe et les effets marginaux.
+
+En pratique, logit et probit donnent des probabilités prédites très proches, sauf dans les queues de distribution, la loi logistique ayant des queues un peu plus épaisses que la loi normale. Comme l'écart-type de la loi logistique vaut $\pi/\sqrt{3}\approx 1{,}81$, les coefficients d'un logit sont environ $1{,}6$ à $1{,}8$ fois plus grands que ceux d'un probit estimé sur les mêmes données. Le choix entre les deux relève surtout de l'usage : le logit est préféré quand on veut interpréter des rapports de cotes (scores de crédit, épidémiologie, marketing), le probit quand le modèle de variable latente gaussienne a un sens théorique ou s'insère dans un modèle plus large.
+
+\subsection{Effets marginaux dans les modèles logit et probit}
+
+\begin{prop}[Effet marginal dans un modèle à indice]
+Soit $F$ dérivable de dérivée $f$. Dans un modèle à indice de fonction de lien $F$, pour tout régresseur continu $X_j$ :
+$$\dfrac{\partial\,\P(Y_i=1)}{\partial X_{j,i}}=f(\textbf{x}_i^T\textbf{b})\,b_j$$
+En particulier, dans un modèle logit, cet effet vaut $p_i(1-p_i)\,b_j$, et dans un modèle probit, il vaut $\varphi(\textbf{x}_i^T\textbf{b})\,b_j$, où $\varphi$ est la densité de la loi normale centrée réduite.
+\end{prop}
+
+\begin{proof}
+La fonction $X_{j,i}\mapsto \textbf{x}_i^T\textbf{b}=b_0+b_1X_{1,i}+\cdots+b_kX_{k,i}$ est affine, de dérivée $b_j$. Par dérivation d'une fonction composée, la dérivée de $F(\textbf{x}_i^T\textbf{b})$ par rapport à $X_{j,i}$ vaut $F'(\textbf{x}_i^T\textbf{b})\times b_j=f(\textbf{x}_i^T\textbf{b})\,b_j$. Le cas du logit découle de $\Lambda'=\Lambda(1-\Lambda)$ et de $p_i=\Lambda(\textbf{x}_i^T\textbf{b})$, celui du probit de $\Phi'=\varphi$.
+\end{proof}
+
+Trois conséquences pratiques en découlent. D'abord, comme $f>0$, l'effet marginal a toujours le signe de $b_j$. Ensuite, il n'est pas constant : il dépend de l'individu, est maximal lorsque la probabilité vaut $1/2$ (pour le logit, $p(1-p)$ est alors égal à $1/4$, d'où la règle d'approximation « effet marginal maximal égal à $b_j/4$ ») et devient faible lorsque la probabilité est proche de 0 ou de 1 : une remise convainc peu un client déjà décidé ou complètement réfractaire. Enfin, il faut résumer cet effet par un seul nombre : on calcule soit l'effet marginal \emph{au point moyen}, en remplaçant $\textbf{x}_i$ par le vecteur des moyennes des régresseurs, soit l'\emph{effet marginal moyen}, moyenne sur l'échantillon des effets individuels $f(\textbf{x}_i^T\widehat{\textbf{b}})\,\widehat{b}_j$. Le second est aujourd'hui le plus utilisé. Pour une variable indicatrice, on calcule plutôt la différence des probabilités prédites lorsque l'indicatrice vaut 1 et lorsqu'elle vaut 0.
+
+\subsection{Estimation des modèles logit et probit et qualité de l'ajustement}
+
+Les modèles logit et probit ne sont pas linéaires en $\textbf{b}$ : on les estime par maximum de vraisemblance (voir sous-section \lien{5.3.1}). Comme $Y_i$ vaut 0 ou 1, la probabilité d'observer $Y_i$ s'écrit de façon compacte $F(\textbf{x}_i^T\textbf{b})^{Y_i}\big(1-F(\textbf{x}_i^T\textbf{b})\big)^{1-Y_i}$, et par indépendance la log-vraisemblance de l'échantillon vaut :
+$$\ln L(\textbf{b})=\dsum{i=1}{n}\Big[Y_i\ln F(\textbf{x}_i^T\textbf{b})+(1-Y_i)\ln\big(1-F(\textbf{x}_i^T\textbf{b})\big)\Big]$$
+
+\begin{prop}[Équations de vraisemblance du logit]
+Dans le modèle logit, le gradient de la log-vraisemblance vaut :
+$$\dfrac{\partial\ln L}{\partial\textbf{b}}(\textbf{b})=\dsum{i=1}{n}\big(Y_i-\Lambda(\textbf{x}_i^T\textbf{b})\big)\,\textbf{x}_i$$
+La log-vraisemblance est strictement concave. L'estimateur du maximum de vraisemblance $\widehat{\textbf{b}}$, lorsqu'il existe, est donc l'unique solution de l'équation $\dsum{i=1}{n}\big(Y_i-\Lambda(\textbf{x}_i^T\widehat{\textbf{b}})\big)\textbf{x}_i=\textbf{0}$. Si le modèle comporte une constante, la moyenne des probabilités prédites est égale à la fréquence observée de l'événement $\overline{\textbf{Y}}$.
+\end{prop}
+
+\begin{proof}
+Posons $z_i=\textbf{x}_i^T\textbf{b}$, de gradient $\textbf{x}_i$ par rapport à $\textbf{b}$. D'après $\Lambda'=\Lambda(1-\Lambda)$, le gradient de $\ln\Lambda(z_i)$ vaut $\big(1-\Lambda(z_i)\big)\textbf{x}_i$ et celui de $\ln(1-\Lambda(z_i))$ vaut $-\Lambda(z_i)\textbf{x}_i$. Le terme $i$ du gradient de la log-vraisemblance vaut donc $\big[Y_i(1-\Lambda(z_i))-(1-Y_i)\Lambda(z_i)\big]\textbf{x}_i=\big(Y_i-\Lambda(z_i)\big)\textbf{x}_i$, ce qui donne la première formule. En dérivant une seconde fois, la matrice hessienne vaut :
+$$\textbf{H}(\textbf{b})=-\dsum{i=1}{n}\Lambda(z_i)\big(1-\Lambda(z_i)\big)\textbf{x}_i\textbf{x}_i^T$$
+Pour tout vecteur $\textbf{v}$ non nul, on a :
+$$-\textbf{v}^T\textbf{H}(\textbf{b})\textbf{v}=\dsum{i=1}{n}\Lambda(z_i)\big(1-\Lambda(z_i)\big)(\textbf{x}_i^T\textbf{v})^2$$
+Cette somme est strictement positive, car les poids $\Lambda(z_i)(1-\Lambda(z_i))$ sont strictement positifs et $\textbf{X}\textbf{v}\neq\textbf{0}$ puisque $\textbf{X}$ est de plein rang colonne. La hessienne est donc définie négative et la log-vraisemblance strictement concave : un point critique, s'il existe, est l'unique maximum global. Enfin, si la première colonne de $\textbf{X}$ est la colonne de 1, la première équation de vraisemblance s'écrit $\dsum{i=1}{n}\big(Y_i-\Lambda(\textbf{x}_i^T\widehat{\textbf{b}})\big)=0$, ce qui est l'égalité annoncée après division par $n$.
+\end{proof}
+
+Ces équations ne se résolvent pas explicitement : les logiciels utilisent un algorithme itératif (méthode de Newton-Raphson), qui converge rapidement grâce à la concavité. Le maximum peut ne pas exister lorsqu'une combinaison des régresseurs sépare parfaitement les 0 et les 1 de l'échantillon : les coefficients divergent alors, et le logiciel signale un problème de convergence. On remarquera l'analogie avec les équations normales des moindres carrés, $\textbf{X}^T(\textbf{Y}-\textbf{X}\widehat{\textbf{b}})=\textbf{0}$ : dans les deux cas, les « résidus » sont orthogonaux aux régresseurs.
+
+Le coefficient de détermination n'a plus de sens dans ces modèles. On lui substitue des mesures fondées sur la vraisemblance. Notons $\ln L_0$ la log-vraisemblance maximale du modèle réduit à la constante, dans lequel la probabilité estimée est la même pour tous et vaut $\overline{\textbf{Y}}$, et $\ln L(\widehat{\textbf{b}})$ celle du modèle complet.
+
+\begin{defi}[Pseudo-$R^2$ et test du rapport de vraisemblance]
+Le pseudo-$R^2$ de McFadden est défini par $R^2_{\text{McF}}:=1-\ln L(\widehat{\textbf{b}})/\ln L_0$. La statistique du rapport de vraisemblance associée à $q$ contraintes est $LR:=2\big(\ln L_{\text{nc}}-\ln L_{\text{c}}\big)$, où $\ln L_{\text{nc}}$ et $\ln L_{\text{c}}$ sont les log-vraisemblances maximales des modèles non contraint et contraint.
+\end{defi}
+
+Comme les probabilités sont inférieures à 1, les log-vraisemblances sont négatives, et $\ln L_0\leq\ln L(\widehat{\textbf{b}})\leq 0$ puisque le modèle complet contient le modèle réduit : le pseudo-$R^2$ est donc compris entre 0 et 1. Il est en général bien plus faible qu'un $R^2$ de régression linéaire, et des valeurs de 0,2 à 0,4 traduisent déjà un bon ajustement. Sous l'hypothèse nulle que les $q$ contraintes sont vraies, la statistique $LR$ suit asymptotiquement une loi du $\chi^2$ à $q$ degrés de liberté : c'est l'équivalent, pour les modèles estimés par maximum de vraisemblance, du test de Fisher du chapitre 4. En particulier, le test de significativité globale compare le modèle complet au modèle réduit à la constante, avec $q=K-1$, où $K$ est le nombre de coefficients du modèle. Pour juger la capacité prédictive, on peut enfin classer chaque individu dans la catégorie 1 si sa probabilité prédite dépasse un seuil (souvent $1/2$, ou la fréquence observée $\overline{\textbf{Y}}$ lorsque l'événement est rare) et calculer le taux de bonnes prédictions, de préférence sur un échantillon de test. L'exercice \lien{A.2.5} met en œuvre un modèle logit.
+
+\apres{4.2.3}
+
+\subsection{Le test de Chow de stabilité des coefficients}
+
+Les coefficients d'un modèle sont-ils les mêmes pour deux sous-populations, ou avant et après une date donnée ? La relation entre dépenses publicitaires et ventes a-t-elle changé après le passage au commerce en ligne, la consommation des ménages réagit-elle de la même façon au revenu avant et après une crise, la rémunération de l'ancienneté est-elle la même pour les cadres et les non-cadres ? Le test de Chow (1960), application directe du test de Fisher de la sous-section précédente, répond à ces questions.
+
+On partitionne l'échantillon en deux sous-échantillons de tailles $n_1$ et $n_2$, avec $n_1+n_2=n$, $n_1>K$ et $n_2>K$, où $K$ est le nombre de coefficients du modèle, et l'on écrit le modèle sur chacun d'eux :
+$$\textbf{Y}_1=\textbf{X}_1\textbf{b}_1+\textbf{u}_1\qquad\text{et}\qquad \textbf{Y}_2=\textbf{X}_2\textbf{b}_2+\textbf{u}_2$$
+Les matrices $\textbf{X}_1$ et $\textbf{X}_2$ sont supposées de plein rang colonne, et le vecteur $\textbf{u}=(\textbf{u}_1,\textbf{u}_2)$ gaussien, centré, de matrice de variance-covariance $\sigma^2\textbf{I}_n$ : la variance des perturbations est la même dans les deux sous-échantillons. On veut tester l'hypothèse nulle de stabilité $(H_0):\textbf{b}_1=\textbf{b}_2$ contre l'hypothèse alternative $(H_1):\textbf{b}_1\neq\textbf{b}_2$.
+
+\begin{theo}[Test de Chow]
+Notons $\text{SCR}_1$ et $\text{SCR}_2$ les sommes des carrés des résidus des régressions estimées séparément sur chaque sous-échantillon, et $\text{SCR}_{\text{c}}$ celle de la régression estimée sur l'échantillon complet. Sous l'hypothèse nulle $\textbf{b}_1=\textbf{b}_2$, la statistique suivante suit une loi de Fisher à $(K,n-2K)$ degrés de liberté :
+$$F:=\dfrac{\big(\text{SCR}_{\text{c}}-(\text{SCR}_1+\text{SCR}_2)\big)/K}{(\text{SCR}_1+\text{SCR}_2)/(n-2K)}$$
+Au niveau $\alpha$, on rejette la stabilité des coefficients si $F$ dépasse le quantile d'ordre $1-\alpha$ de cette loi.
+\end{theo}
+
+\begin{proof}
+Écrivons les deux équations sous la forme d'un seul modèle à $2K$ coefficients, noté $\textbf{Y}=\textbf{Z}\boldsymbol{\beta}+\textbf{u}$ :
+$$\begin{pmatrix}\textbf{Y}_1\\ \textbf{Y}_2\end{pmatrix}=\begin{pmatrix}\textbf{X}_1&\textbf{0}\\ \textbf{0}&\textbf{X}_2\end{pmatrix}\begin{pmatrix}\textbf{b}_1\\ \textbf{b}_2\end{pmatrix}+\begin{pmatrix}\textbf{u}_1\\ \textbf{u}_2\end{pmatrix}$$
+La matrice $\textbf{Z}$ est de plein rang colonne $2K$, puisque ses deux blocs de colonnes ont des supports disjoints et que $\textbf{X}_1$ et $\textbf{X}_2$ sont de plein rang. Ce modèle vérifie les hypothèses de Gauss-Markov avec perturbations gaussiennes ; c'est le modèle non contraint. Les produits matriciels qui interviennent dans son estimateur des moindres carrés ordinaires sont diagonaux par blocs :
+$$\textbf{Z}^T\textbf{Z}=\begin{pmatrix}\textbf{X}_1^T\textbf{X}_1&\textbf{0}\\ \textbf{0}&\textbf{X}_2^T\textbf{X}_2\end{pmatrix}\qquad\text{et}\qquad\textbf{Z}^T\textbf{Y}=\begin{pmatrix}\textbf{X}_1^T\textbf{Y}_1\\ \textbf{X}_2^T\textbf{Y}_2\end{pmatrix}$$
+L'estimateur des moindres carrés ordinaires de ce modèle vaut donc :
+$$\widehat{\boldsymbol{\beta}}=(\textbf{Z}^T\textbf{Z})^{-1}\textbf{Z}^T\textbf{Y}=\begin{pmatrix}(\textbf{X}_1^T\textbf{X}_1)^{-1}\textbf{X}_1^T\textbf{Y}_1\\ (\textbf{X}_2^T\textbf{X}_2)^{-1}\textbf{X}_2^T\textbf{Y}_2\end{pmatrix}$$
+Ce sont exactement les estimateurs obtenus séparément sur chaque sous-échantillon. Les résidus du modèle non contraint sont donc ceux des deux régressions séparées, et sa somme des carrés des résidus vaut $\text{SCR}_{\text{nc}}=\text{SCR}_1+\text{SCR}_2$, avec $n-2K$ degrés de liberté.
+
+L'hypothèse nulle $\textbf{b}_1=\textbf{b}_2$ s'écrit $\textbf{R}\boldsymbol{\beta}=\textbf{0}$, où $\textbf{R}$ est la matrice de taille $K\times 2K$ formée de la matrice identité $\textbf{I}_K$ suivie de $-\textbf{I}_K$. Elle est de rang $K$ : il s'agit d'un ensemble de $q=K$ contraintes linéaires. Sous ces contraintes, les deux sous-échantillons partagent le même vecteur de coefficients $\textbf{b}$, et le modèle devient la régression sur l'échantillon complet :
+$$\begin{pmatrix}\textbf{Y}_1\\ \textbf{Y}_2\end{pmatrix}=\begin{pmatrix}\textbf{X}_1\\ \textbf{X}_2\end{pmatrix}\textbf{b}+\textbf{u}$$
+Sa somme des carrés des résidus est $\text{SCR}_{\text{c}}$. D'après le test de Fisher d'un ensemble de contraintes linéaires (sous-section précédente), sous l'hypothèse nulle, la statistique suivante suit une loi de Fisher à $(q,n-2K)$ degrés de liberté :
+$$\dfrac{(\text{SCR}_{\text{c}}-\text{SCR}_{\text{nc}})/q}{\text{SCR}_{\text{nc}}/(n-2K)}$$
+En remplaçant $q$ par $K$ et $\text{SCR}_{\text{nc}}$ par $\text{SCR}_1+\text{SCR}_2$, on obtient le résultat.
+\end{proof}
+
+L'intuition est celle de tout test de Fisher : si les coefficients sont les mêmes dans les deux sous-échantillons, imposer des coefficients communs ne dégrade presque pas l'ajustement, et $\text{SCR}_{\text{c}}$ est à peine supérieure à $\text{SCR}_1+\text{SCR}_2$. Une forte hausse de la somme des carrés des résidus lorsqu'on impose des coefficients communs signale au contraire une rupture structurelle. Deux précautions s'imposent : le test suppose la même variance des perturbations dans les deux sous-échantillons (on peut le vérifier par un test de Goldfeld-Quandt, sous-section \lien{4.4.1}), et la date de rupture doit être choisie \emph{a priori}, pour des raisons économiques, et non après avoir regardé les données. L'exercice \lien{A.3.4} met en œuvre ce test.
+
+\subsection{Le test de Chow avec des variables indicatrices}
+
+Le test de Chow peut s'écrire comme un test de Fisher ordinaire dans un seul modèle. Notons $D_i$ l'indicatrice qui vaut 1 si l'observation $i$ appartient au second sous-échantillon et 0 sinon, et considérons le modèle suivant :
+$$Y_i=b_0+b_1X_{1,i}+\cdots+b_kX_{k,i}+\delta_0D_i+\delta_1D_iX_{1,i}+\cdots+\delta_kD_iX_{k,i}+u_i$$
+Pour le premier sous-échantillon, les coefficients sont $b_0,\ldots,b_k$ ; pour le second, ils valent $b_0+\delta_0,\ldots,b_k+\delta_k$. Ce modèle est exactement le modèle non contraint de la démonstration précédente, écrit dans une autre base, et l'hypothèse de stabilité s'écrit $\delta_0=\delta_1=\cdots=\delta_k=0$ : le test de Fisher de nullité jointe des $K$ coefficients $\delta_j$ fournit la même statistique que le test de Chow.
+
+Cette écriture a deux avantages. Elle permet de lire directement, avec leur test de Student, les coefficients qui changent. Elle permet aussi de tester la stabilité d'une partie seulement des coefficients, par exemple de la seule pente de $X_1$, en ne testant que la nullité de $\delta_1$. On retrouve ici les variables d'interaction de la sous-section \lien{3.8.1}.
+
+\subsection{Prévision et intervalle de prévision}
+
+Une fois le modèle estimé, on souhaite souvent prévoir la valeur de la variable expliquée pour un nouvel individu ou une nouvelle date, caractérisé par un vecteur de régresseurs $\textbf{x}_0$ de taille $K$, dont la première composante vaut 1 si le modèle comporte une constante. On suppose que $Y_0=\textbf{x}_0^T\textbf{b}+u_0$, où $u_0$ est centrée, de variance $\sigma^2$ et non corrélée à $\textbf{u}$. La prévision naturelle est $\widehat{Y}_0:=\textbf{x}_0^T\widehat{\textbf{b}}$.
+
+\begin{prop}[Erreur de prévision]
+Sous les hypothèses de Gauss-Markov, l'erreur de prévision $e_0:=Y_0-\widehat{Y}_0$ est d'espérance nulle et de variance :
+$$\Var{e_0}=\sigma^2\left(1+\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0\right)$$
+\end{prop}
+
+\begin{proof}
+On a $e_0=\textbf{x}_0^T\textbf{b}+u_0-\textbf{x}_0^T\widehat{\textbf{b}}=u_0-\textbf{x}_0^T(\widehat{\textbf{b}}-\textbf{b})$. Comme $\E{u_0}=0$ et $\E{\widehat{\textbf{b}}}=\textbf{b}$, on obtient $\E{e_0}=0$. Ensuite, $\widehat{\textbf{b}}-\textbf{b}=(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{u}$ est une fonction linéaire de $\textbf{u}$, non corrélé à $u_0$ ; la covariance entre $u_0$ et $\textbf{x}_0^T(\widehat{\textbf{b}}-\textbf{b})$ est donc nulle, et l'on obtient :
+$$\Var{e_0}=\Var{u_0}+\textbf{x}_0^T\,\Var{\widehat{\textbf{b}}}\,\textbf{x}_0=\sigma^2+\sigma^2\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0$$
+\end{proof}
+
+L'erreur de prévision a deux sources : l'aléa propre à la nouvelle observation, $u_0$, que rien ne peut réduire, et l'erreur d'estimation des coefficients, mesurée par $\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0$, qui diminue quand la taille de l'échantillon augmente. Dans le modèle linéaire simple, ce second terme vaut :
+$$\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0=\dfrac{1}{n}+\dfrac{(x_0-\overline{\textbf{X}})^2}{\dsum{i=1}{n}(X_i-\overline{\textbf{X}})^2}$$
+La prévision est donc d'autant moins précise que $x_0$ est éloigné de la moyenne des observations, et l'extrapolation loin des données observées est particulièrement risquée.
+
+\begin{prop}[Intervalle de prévision]
+On suppose en outre que $(\textbf{u},u_0)$ est un vecteur gaussien, et l'on pose $v_0:=1+\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0$. Alors $(Y_0-\widehat{Y}_0)/(\widehat{\sigma}\sqrt{v_0})$ suit une loi de Student à $n-K$ degrés de liberté. En notant $t_{1-\alpha/2}$ le quantile d'ordre $1-\alpha/2$ de cette loi, l'intervalle suivant contient $Y_0$ avec une probabilité $1-\alpha$ :
+$$\left[\widehat{Y}_0-t_{1-\alpha/2}\,\widehat{\sigma}\sqrt{v_0}\ ;\ \widehat{Y}_0+t_{1-\alpha/2}\,\widehat{\sigma}\sqrt{v_0}\right]$$
+\end{prop}
+
+\begin{proof}
+L'erreur $e_0=u_0-\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{u}$ est une combinaison linéaire des composantes du vecteur gaussien $(\textbf{u},u_0)$ : elle est gaussienne, centrée et de variance $\sigma^2 v_0$, de sorte que $e_0/(\sigma\sqrt{v_0})$ suit une loi normale centrée réduite. Par ailleurs, on a vu à la sous-section \lien{4.1.2} que $(n-K)\widehat{\sigma}^2/\sigma^2$ suit une loi du $\chi^2$ à $n-K$ degrés de liberté et que le vecteur des résidus, dont $\widehat{\sigma}^2$ est fonction, est indépendant de $\widehat{\textbf{b}}$. Comme $u_0$ est en outre indépendant de $\textbf{u}$ (des variables gaussiennes non corrélées sont indépendantes), $e_0$, qui ne dépend que de $u_0$ et de $\widehat{\textbf{b}}$, est indépendante de $\widehat{\sigma}^2$. Le quotient suivant suit donc, par définition, une loi de Student à $n-K$ degrés de liberté :
+$$\dfrac{e_0/(\sigma\sqrt{v_0})}{\sqrt{\widehat{\sigma}^2/\sigma^2}}=\dfrac{e_0}{\widehat{\sigma}\sqrt{v_0}}$$
+L'intervalle s'en déduit en écrivant que $|e_0|\leq t_{1-\alpha/2}\,\widehat{\sigma}\sqrt{v_0}$ avec une probabilité $1-\alpha$.
+\end{proof}
+
+Il ne faut pas confondre cet intervalle avec l'intervalle de confiance de la valeur moyenne $\E{Y_0}=\textbf{x}_0^T\textbf{b}$, qui ne tient compte que de l'erreur d'estimation des coefficients et s'obtient en remplaçant $v_0$ par $\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0$. Le premier répond à la question « quelles seront les ventes de ce magasin le mois prochain ? », le second à la question « quelles sont en moyenne les ventes des magasins qui ont ces caractéristiques ? ». Le second rétrécit vers 0 quand $n$ augmente ; le premier ne descend jamais sous la largeur due à $u_0$. Sous \texttt{R}, la fonction \texttt{predict} renvoie l'un ou l'autre selon que l'on précise \texttt{interval = "prediction"} ou \texttt{interval = "confidence"}.
+
+\apres{4.4.3}
+
+\subsection{Erreurs-types robustes à l'hétéroscédasticité et à l'autocorrélation}
+
+En présence d'hétéroscédasticité, les estimateurs des moindres carrés ordinaires restent sans biais, mais la formule $\widehat{\sigma}^2(\textbf{X}^T\textbf{X})^{-1}$ de leur matrice de variance-covariance devient fausse, et avec elle les erreurs-types, les tests de Student et de Fisher et les intervalles de confiance. Lorsque la forme de l'hétéroscédasticité est connue, les moindres carrés généralisés (section \lien{3.5}) donnent des estimateurs plus précis. Lorsqu'elle ne l'est pas, on conserve souvent les moindres carrés ordinaires en corrigeant seulement leurs erreurs-types.
+
+\begin{prop}[Variance des MCO sous hétéroscédasticité]
+On suppose que $\textbf{X}$ est non stochastique, que $\E{\textbf{u}}=\textbf{0}$ et que $\E{\textbf{u}\textbf{u}^T}=\boldsymbol{\Sigma}$, où $\boldsymbol{\Sigma}$ est une matrice symétrique définie positive quelconque. Alors :
+$$\Var{\widehat{\textbf{b}}}=(\textbf{X}^T\textbf{X})^{-1}\,\textbf{X}^T\boldsymbol{\Sigma}\textbf{X}\,(\textbf{X}^T\textbf{X})^{-1}$$
+Si $\boldsymbol{\Sigma}=\sigma^2\textbf{I}_n$, on retrouve $\sigma^2(\textbf{X}^T\textbf{X})^{-1}$.
+\end{prop}
+
+\begin{proof}
+Comme $\textbf{Y}=\textbf{X}\textbf{b}+\textbf{u}$, on a $\widehat{\textbf{b}}=\textbf{b}+(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{u}$, donc $\E{\widehat{\textbf{b}}}=\textbf{b}$ et $\widehat{\textbf{b}}-\textbf{b}=\textbf{A}\textbf{u}$ avec $\textbf{A}=(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T$ non stochastique. Par suite, puisque $(\textbf{X}^T\textbf{X})^{-1}$ est symétrique :
+$$\Var{\widehat{\textbf{b}}}=\E{\textbf{A}\textbf{u}\textbf{u}^T\textbf{A}^T}=\textbf{A}\,\E{\textbf{u}\textbf{u}^T}\textbf{A}^T=(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\boldsymbol{\Sigma}\textbf{X}(\textbf{X}^T\textbf{X})^{-1}$$
+Si $\boldsymbol{\Sigma}=\sigma^2\textbf{I}_n$, l'expression se simplifie en $\sigma^2(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{X}(\textbf{X}^T\textbf{X})^{-1}=\sigma^2(\textbf{X}^T\textbf{X})^{-1}$.
+\end{proof}
+
+\subsubsection*{L'estimateur de White}
+
+Cette formule est dite « en sandwich ». Lorsque les perturbations sont indépendantes mais hétéroscédastiques, $\boldsymbol{\Sigma}$ est diagonale, de termes $\sigma_1^2,\ldots,\sigma_n^2$, et $\textbf{X}^T\boldsymbol{\Sigma}\textbf{X}$ est la somme des $\sigma_i^2\,\textbf{x}_i\textbf{x}_i^T$. On ne peut pas estimer chaque $\sigma_i^2$ à partir d'une seule observation, mais White (1980) a montré qu'il suffit de remplacer $\sigma_i^2$ par le carré du résidu $\widehat{u}_i^2$ pour obtenir un estimateur convergent de la matrice entière :
+$$\widehat{\Var{\widehat{\textbf{b}}}}_{\text{White}}=(\textbf{X}^T\textbf{X})^{-1}\left(\dsum{i=1}{n}\widehat{u}_i^2\,\textbf{x}_i\textbf{x}_i^T\right)(\textbf{X}^T\textbf{X})^{-1}$$
+Les racines carrées de ses termes diagonaux sont les \emph{erreurs-types robustes à l'hétéroscédasticité}. Les statistiques de Student construites avec elles suivent asymptotiquement une loi normale centrée réduite, que l'hétéroscédasticité soit présente ou non. En pratique, lorsque le test de White ou de Breusch-Pagan rejette l'homoscédasticité, on présente les coefficients des moindres carrés ordinaires avec leurs erreurs-types robustes ; sous \texttt{R}, la fonction \texttt{coeftest} du \emph{package} \texttt{lmtest}, combinée à \texttt{vcovHC} du \emph{package} \texttt{sandwich}, réalise ce calcul.
+
+\subsubsection*{L'estimateur de Newey-West}
+
+Lorsque les perturbations d'une série temporelle sont, en plus, autocorrélées (section \lien{4.3}), $\boldsymbol{\Sigma}$ n'est plus diagonale. Newey et West (1987) proposent de remplacer la matrice centrale du sandwich par la matrice suivante, où $L$ est le nombre de retards pris en compte et $w_\ell:=1-\ell/(L+1)$ :
+$$\dsum{t=1}{n}\widehat{u}_t^2\,\textbf{x}_t\textbf{x}_t^T+\dsum{\ell=1}{L}w_\ell\dsum{t=\ell+1}{n}\widehat{u}_t\widehat{u}_{t-\ell}\left(\textbf{x}_t\textbf{x}_{t-\ell}^T+\textbf{x}_{t-\ell}\textbf{x}_t^T\right)$$
+Les poids $w_\ell$, décroissants, garantissent que la matrice obtenue est semi-définie positive. Les erreurs-types correspondantes sont dites robustes à l'hétéroscédasticité et à l'autocorrélation (HAC). Elles ne remplacent pas une modélisation de la dynamique (sous-section \lien{3.5.3}), mais permettent de mener des tests valides lorsque l'on s'intéresse seulement aux coefficients du modèle.

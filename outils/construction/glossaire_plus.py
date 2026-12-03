@@ -113,6 +113,33 @@ NOUVEAUX = [
      'Un ordre au marché s’exécute immédiatement au meilleur prix disponible ; un ordre à cours limité ne s’exécute qu’au prix fixé ou à un prix plus favorable.'),
     ('run-up', 'Run-up', 'run-up', ['run-up'], 'B.9.3',
      'Plus forte hausse de la valeur d’une stratégie entre un creux et le sommet suivant ; c’est le symétrique du drawdown.'),
+    # --- Compléments de cours (annexe D) ------------------------------------
+    ('probit', 'Modèle probit', 'probit model', ['probit'], '3.8.6',
+     'Modèle d’une variable binaire dans lequel \\(\\mathbb{P}(Y_i=1)=\\Phi(\\textbf{x}_i^T\\textbf{b})\\), où \\(\\Phi\\) est la fonction de répartition de la loi normale centrée réduite.'),
+    ('modele-indice', 'Modèle à indice (variable latente)', 'index model, latent variable model', ['modèle à indice', 'modèles à indice', 'variable latente'], '3.8.4',
+     'Modèle d’une variable binaire dans lequel la probabilité de l’événement est une fonction de répartition appliquée à une combinaison linéaire des régresseurs ; on peut le lire comme le signe d’une variable continue non observée.'),
+    ('odds-ratio', 'Rapport des cotes (odds ratio)', 'odds ratio', ['rapport des cotes', 'odds ratio'], '3.8.5',
+     'Facteur \\(\\mathrm{e}^{b_j}\\) par lequel est multipliée la cote \\(p/(1-p)\\) d’un événement dans un modèle logit quand la variable \\(X_j\\) augmente d’une unité.'),
+    ('effet-marginal-moyen', 'Effet marginal moyen', 'average marginal effect', ['effet marginal moyen', 'effets marginaux moyens'], '3.8.7',
+     'Moyenne sur l’échantillon des effets marginaux individuels \\(f(\\textbf{x}_i^T\\widehat{\\textbf{b}})\\,\\widehat{b}_j\\) d’un régresseur dans un modèle logit ou probit.'),
+    ('pseudo-r2', 'Pseudo-R² de McFadden', 'McFadden pseudo R-squared', ['pseudo-R²', 'pseudo-R2', 'McFadden'], '3.8.8',
+     'Mesure d’ajustement des modèles estimés par maximum de vraisemblance : \\(1-\\ln L/\\ln L_0\\), où \\(L_0\\) est la vraisemblance du modèle réduit à la constante.'),
+    ('rapport-vraisemblance', 'Test du rapport de vraisemblance', 'likelihood ratio test', ['rapport de vraisemblance'], '3.8.8',
+     'Test de contraintes fondé sur \\(LR=2(\\ln L_{\\text{nc}}-\\ln L_{\\text{c}})\\), qui suit asymptotiquement une loi du \\(\\chi^2\\) dont le nombre de degrés de liberté est le nombre de contraintes.'),
+    ('courbe-logistique', 'Courbe logistique', 'logistic curve', ['courbe logistique', 'courbe en S'], '2.6.4',
+     'Courbe \\(t\\mapsto a/(1+\\mathrm{e}^{-(b+ct)})\\), croissante de 0 vers un niveau de saturation \\(a\\), avec un point d’inflexion en \\(t=-b/c\\) ; elle décrit la diffusion d’une innovation.'),
+    ('rupture-structurelle', 'Rupture structurelle', 'structural break', ['rupture structurelle', 'changement structurel', 'stabilité des coefficients'], '4.2.4',
+     'Changement des coefficients d’un modèle entre deux périodes ou deux sous-populations ; le test de Chow permet de la détecter.'),
+    ('hac', 'Erreurs-types HAC (Newey-West)', 'HAC standard errors', ['Newey-West', 'HAC'], '4.4.4',
+     'Erreurs-types des MCO robustes à la fois à l’hétéroscédasticité et à l’autocorrélation des perturbations.'),
+    ('intervalle-prevision', 'Intervalle de prévision', 'prediction interval', ['intervalle de prévision', 'intervalles de prévision'], '4.2.6',
+     'Intervalle qui contient une nouvelle observation \\(Y_0\\) avec une probabilité donnée ; il est plus large que l’intervalle de confiance de la valeur moyenne, car il tient compte de l’aléa propre à cette observation.'),
+    ('erreur-prevision', 'Erreur de prévision', 'forecast error', ['erreur de prévision', 'erreurs de prévision'], '4.2.6',
+     'Écart \\(Y_0-\\widehat{Y}_0\\) entre la valeur réalisée et la prévision ; sa variance vaut \\(\\sigma^2\\big(1+\\textbf{x}_0^T(\\textbf{X}^T\\textbf{X})^{-1}\\textbf{x}_0\\big)\\) dans le modèle linéaire.'),
+    ('modeles-emboites', 'Modèles emboîtés', 'nested models', ['modèles emboîtés', 'modèle emboîté', 'non emboîtés'], '3.7.4',
+     'Deux modèles sont emboîtés quand l’un s’obtient à partir de l’autre en imposant des contraintes sur ses coefficients ; on les compare par un test de Fisher.'),
+    ('criteres-information', 'Critères d’information (AIC, BIC)', 'information criteria', ['critère d’information', 'critères d’information', 'AIC', 'BIC', 'critère d’Akaike', 'critère de Schwarz'], '3.7.4',
+     'Critères \\(n\\ln(\\text{SCR}/n)+2K\\) (Akaike) et \\(n\\ln(\\text{SCR}/n)+K\\ln n\\) (Schwarz) qui arbitrent entre ajustement et nombre de coefficients ; on retient le modèle au critère le plus faible.'),
 ]
 
 EXEMPLES = {
@@ -167,10 +194,18 @@ EXEMPLES = {
     'elasticite-prix': 'Une élasticité de \\(-0{,}4\\) : la demande est peu sensible au prix, et une hausse de prix augmente le chiffre d’affaires.',
     'toutes-choses-egales': 'L’écart de salaire entre femmes et hommes à diplôme, ancienneté et poste identiques.',
     'groupe-temoin': 'Les agences où le nouveau mode d’organisation n’a pas été déployé.',
+    'odds-ratio': 'Un rapport des cotes de 2 pour les clients sans contact depuis six mois : leur cote de résiliation est deux fois plus élevée que celle des autres.',
+    'intervalle-prevision': 'Ventes du mois prochain comprises entre 950 et 1 050 unités avec 95 % de chances.',
+    'courbe-logistique': 'L’équipement des ménages en téléphone portable, lent au début, rapide ensuite, puis plafonnant.',
+    'criteres-information': 'Choisir entre un modèle de prévision des ventes à 3 variables et un modèle à 8 variables.',
     'causalite': 'Les ventes de glaces et les noyades sont corrélées, mais c’est la chaleur qui cause les deux.',
 }
 
+PAGES = {'logit': '3.8.5', 'logistique': '2.6.4', 'chow': '4.2.4', 'erreurs-robustes': '4.4.4'}
+
 VOIR = {
+    'logit': ['probit', 'odds-ratio', 'mpl', 'vraisemblance'],
+    'chow': ['rupture-structurelle', 'test-fisher', 'interaction'],
     'mco': ['residu', 'scr', 'equations-normales', 'gauss-markov'],
     'r2': ['r2-ajuste', 'sct', 'sce', 'scr', 'correlation'],
     'heteroscedasticite': ['homoscedasticite', 'test-white', 'breusch-pagan', 'mcp', 'erreurs-robustes'],

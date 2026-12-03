@@ -183,6 +183,8 @@ class Pre:
         return ''.join(out)
 
     def text(self, s):
+        # liens vers une page du site : \\lien{2.5}
+        s = re.sub(r'\\lien\{([^}]*)\}', lambda m: 'ZZLIENx%sZZ' % m.group(1).replace('.', '-'), s)
         # macros de texte
         for k, v in TEXT_MACROS.items():
             s = re.sub(re.escape(k) + r'(?![a-zA-Z])(\{\})?', v, s)
@@ -258,6 +260,32 @@ def front_matter():
     return out
 
 
+def inserer_complements(pages):
+    """Insère les sous-sections de complements_cours.tex à leur place dans les chapitres.
+
+    Chaque bloc commence par \\apres{2.6.3} : ses sous-sections suivent la sous-section 2.6.3
+    et prennent les numéros 2.6.4, 2.6.5, etc. Leurs énoncés ne sont pas numérotés, pour que
+    la numérotation des théorèmes reste celle du PDF.
+    """
+    chemin = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'complements_cours.tex')
+    src = T.strip_comments(open(chemin, encoding='utf-8').read())
+    blocs = re.split(r'\\apres\{([^}]*)\}', src)
+    for k in range(1, len(blocs), 2):
+        cible, texte = blocs[k].strip(), blocs[k + 1]
+        idx = next(i for i, p in enumerate(pages) if p.get('num') == cible)
+        ref = pages[idx]
+        base, n = cible.rsplit('.', 1)
+        n = int(n)
+        morceaux = re.split(r'\\subsection\{', texte)[1:]
+        for m in morceaux:
+            titre, j = T.read_group('{' + m, 0)
+            n += 1
+            idx += 1
+            pages.insert(idx, dict(kind='sub', chap=ref['chap'], num='%s.%d' % (base, n), title=titre, short=None,
+                                   body=m[j - 1:], course=ref['course'], sec=ref.get('sec'), file='complements_cours.tex',
+                                   complement=True))
+
+
 def main():
     state = dict(theo=0, envid=0, envs={}, labels={}, latex_imgs=[], cur_env=None, fig=0, tab=0)
     lab_ids = {}
@@ -305,6 +333,8 @@ def main():
                 pages.append(dict(kind='sub', chap=key, num='%s.%d' % (snum, sub_n) if snum else '',
                                   title=sub['title'], short=sub['short'], body=sub['body'],
                                   course=course, sec=snum, file=fname))
+
+    inserer_complements(pages)
 
     # ------------------------------------------------------------------
     # Pré-traitement de chaque page, en ordre (compteurs globaux)

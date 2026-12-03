@@ -311,12 +311,13 @@ G += [
 ]
 
 # Compléments (glossaire_plus.py)
-from glossaire_plus import NOUVEAUX as _N, EXEMPLES, VOIR
+from glossaire_plus import NOUVEAUX as _N, EXEMPLES, VOIR, PAGES as _P
 _ids = {g[0] for g in G}
 for _g in _N:
     if _g[0] in _ids:
         raise SystemExit('identifiant de glossaire en double : ' + _g[0])
     G.append(_g)
+G = [(g[0], g[1], g[2], g[3], _P.get(g[0], g[4]), g[5]) for g in G]
 for _k in list(EXEMPLES) + list(VOIR) + [x for v in VOIR.values() for x in v]:
     if _k not in {g[0] for g in G}:
         raise SystemExit('terme inconnu dans glossaire_plus : ' + _k)

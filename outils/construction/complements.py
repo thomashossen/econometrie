@@ -291,15 +291,6 @@ Q['5.3.2'] = [('Sans hypothèse de normalité des erreurs, le test de Student :'
 # =============================================================================
 # Conclusions de chapitre
 # =============================================================================
-R['2.7'] = ['Le modèle simple estime une pente et une constante par les MCO ; sous les hypothèses de Gauss-Markov, ces estimateurs sont sans biais et de variance minimale parmi les estimateurs linéaires sans biais.',
-            'La qualité de l’ajustement se lit dans le \\(R^2\\), égal au carré de la corrélation entre \\(X\\) et \\(Y\\) dans ce seul modèle.',
-            'Une seule variable explicative suffit rarement : la crainte du biais d’omission conduit au modèle multiple.']
-R['3.9'] = ['Le modèle multiple généralise tous les résultats du modèle simple grâce à l’écriture matricielle.',
-            'Quand les hypothèses de Gauss-Markov ne tiennent pas, on corrige : MCG ou MCQG pour l’hétéroscédasticité et l’autocorrélation, contraintes ou ridge pour la multicolinéarité.',
-            'Les variables dichotomiques et les interactions permettent de mesurer des écarts entre groupes et l’effet d’un traitement.']
-R['4.6'] = ['Un test confronte une hypothèse nulle aux données : on la rejette si la statistique tombe dans la région de rejet, c’est-à-dire si la p-value est inférieure au niveau du test.',
-            'Ne pas rejeter une hypothèse ne prouve pas qu’elle soit vraie.',
-            'Avant d’interpréter les tests de Student et de Fisher, on vérifie les hypothèses du modèle : normalité, absence d’autocorrélation, homoscédasticité, absence de multicolinéarité.']
 Q['2.7'] = [('Pourquoi passe-t-on du modèle simple au modèle multiple ?', ['pour augmenter mécaniquement le \\(R^2\\)', 'pour éviter le biais d’omission et isoler l’effet propre de chaque variable', 'parce que le modèle simple est faux', 'pour supprimer les perturbations'], 1,
              'Tenir compte des autres déterminants de \\(Y\\) permet d’estimer des effets « toutes choses égales par ailleurs ».')]
 Q['3.9'] = [('Face à des erreurs autocorrélées, la méthode adaptée est :', ['la ridge', 'les MCG ou MCQG', 'supprimer la constante', 'ajouter des indicatrices'], 1,
@@ -394,3 +385,109 @@ Q['B.9.2'] = [('Un ordre à cours limité :', ['s’exécute immédiatement au m
                'L’ordre au marché, lui, s’exécute immédiatement au prix disponible.')]
 Q['B.9.3'] = [('Le drawdown maximal d’une stratégie mesure :', ['son gain maximal', 'la plus forte baisse de sa valeur entre un sommet et le creux suivant', 'sa volatilité annuelle', 'le nombre de transactions'], 1,
                'C’est la perte maximale subie par un investisseur entré au pire moment.')]
+
+# =============================================================================
+# Compléments de cours (complements_cours.tex) — clés provisoires, remises à leur place en fin de fichier
+# =============================================================================
+R['D.1.1'] = ['Le modèle de probabilité linéaire peut prédire des probabilités hors de \\([0,1]\\) et a des perturbations hétéroscédastiques.',
+              'Un modèle à indice pose \\(\\mathbb{P}(Y_i=1)=F(\\textbf{x}_i^T\\textbf{b})\\), où \\(F\\) est une fonction de répartition : logistique pour le logit, normale pour le probit.',
+              'On peut le lire comme une variable latente \\(Y_i^*=\\textbf{x}_i^T\\textbf{b}+\\varepsilon_i\\) dont on n’observe que le signe.']
+Q['D.1.1'] = [('Quel défaut du modèle de probabilité linéaire les modèles logit et probit corrigent-ils ?', ['des coefficients biaisés par construction', 'des probabilités prédites qui peuvent sortir de \\([0,1]\\)', 'l’absence de constante', 'la multicolinéarité'], 1,
+               'La fonction de répartition \\(F\\) ramène toujours l’indice dans \\([0,1]\\).'),
+              ('Dans le modèle à variable latente, on observe :', ['\\(Y_i^*\\)', 'seulement le signe de \\(Y_i^*\\), c’est-à-dire \\(Y_i\\)', 'l’erreur \\(\\varepsilon_i\\)', 'la probabilité \\(p_i\\)'], 1,
+               'C’est pourquoi l’échelle de \\(\\varepsilon_i\\) doit être fixée par convention.')]
+R['D.1.2'] = ['Logit : \\(\\ln\\big(p_i/(1-p_i)\\big)=\\textbf{x}_i^T\\textbf{b}\\) ; le logarithme de la cote est linéaire.',
+              'Une hausse d’une unité de \\(X_j\\) multiplie la cote par \\(\\mathrm{e}^{b_j}\\), le rapport des cotes (odds ratio).',
+              'La fonction logistique vérifie \\(\\Lambda^{\\prime}=\\Lambda(1-\\Lambda)\\).']
+Q['D.1.2'] = [('Dans un logit, \\(b_j=0{,}7\\). Une hausse d’une unité de \\(X_j\\) multiplie la cote par environ :', ['0,7', '1,7', '2,0', '7'], 2,
+               '\\(\\mathrm{e}^{0{,}7}\\approx 2{,}01\\) : la cote double.'),
+              ('Un coefficient négatif dans un logit signifie que la probabilité de l’événement diminue quand la variable augmente.', VF, 0,
+               'L’effet marginal \\(p(1-p)b_j\\) a le signe de \\(b_j\\).'),
+              ('Une cote de 3 correspond à une probabilité de :', ['0,25', '0,33', '0,75', '3'], 2,
+               '\\(p/(1-p)=3\\) donne \\(p=3/4\\).')]
+R['D.1.3'] = ['Probit : \\(\\mathbb{P}(Y_i=1)=\\Phi(\\textbf{x}_i^T\\textbf{b})\\), avec \\(\\Phi\\) la fonction de répartition de la loi normale centrée réduite.',
+              'Logit et probit prédisent des probabilités très proches ; les coefficients du logit sont environ 1,6 à 1,8 fois plus grands.',
+              'Les coefficients d’un probit s’interprètent par leur signe et par les effets marginaux, pas par des rapports de cotes.']
+Q['D.1.3'] = [('Pourquoi les coefficients d’un logit sont-ils plus grands que ceux d’un probit sur les mêmes données ?', ['parce que le logit est biaisé', 'parce que la loi logistique a un écart-type d’environ 1,81, contre 1 pour la loi normale', 'parce que le probit n’a pas de constante', 'par hasard'], 1,
+               'L’échelle de l’erreur latente est fixée différemment dans les deux modèles.')]
+R['D.1.4'] = ['Effet marginal : \\(\\partial\\mathbb{P}(Y_i=1)/\\partial X_j=f(\\textbf{x}_i^T\\textbf{b})\\,b_j\\) ; il a le signe de \\(b_j\\) mais varie d’un individu à l’autre.',
+              'Pour un logit, il vaut \\(p_i(1-p_i)b_j\\) et ne dépasse pas \\(b_j/4\\).',
+              'On le résume par l’effet marginal moyen ou par l’effet au point moyen.']
+Q['D.1.4'] = [('Dans un logit, pour quel individu l’effet marginal de \\(X_j\\) est-il le plus fort ?', ['celui dont la probabilité prédite vaut \\(1/2\\)', 'celui dont la probabilité vaut 0,99', 'celui dont la probabilité vaut 0,01', 'il est le même pour tous'], 0,
+               '\\(p(1-p)\\) est maximal en \\(p=1/2\\).'),
+              ('Avec \\(b_j=0{,}8\\) dans un logit, l’effet marginal maximal de \\(X_j\\) sur la probabilité vaut :', ['0,8', '0,4', '0,2', '0,08'], 2,
+               '\\(b_j/4=0{,}2\\), soit 20 points de probabilité par unité de \\(X_j\\) au maximum.')]
+R['D.1.5'] = ['Logit et probit s’estiment par maximum de vraisemblance ; pour le logit, les équations s’écrivent \\(\\sum_i(Y_i-\\widehat{p}_i)\\textbf{x}_i=\\textbf{0}\\).',
+              'Avec une constante, la moyenne des probabilités prédites est égale à la fréquence observée.',
+              'Le pseudo-\\(R^2\\) de McFadden et le test du rapport de vraisemblance, de loi asymptotique \\(\\chi^2(q)\\), remplacent le \\(R^2\\) et le test de Fisher.']
+Q['D.1.5'] = [('La statistique \\(LR=2(\\ln L_{\\text{nc}}-\\ln L_{\\text{c}})\\) pour 3 contraintes suit asymptotiquement :', ['une loi de Fisher \\((3,n)\\)', 'une loi du \\(\\chi^2\\) à 3 degrés de liberté', 'une loi normale', 'une loi de Student à 3 degrés de liberté'], 1,
+               'C’est l’analogue du test de Fisher pour les modèles estimés par maximum de vraisemblance.'),
+              ('Un pseudo-\\(R^2\\) de McFadden de 0,25 traduit un mauvais modèle.', VF, 1,
+               'Les pseudo-\\(R^2\\) sont structurellement faibles : 0,2 à 0,4 indique déjà un bon ajustement.'),
+              ('Si une variable sépare parfaitement les 0 et les 1, l’estimateur du maximum de vraisemblance du logit :', ['est exact', 'n’existe pas : les coefficients divergent', 'vaut 0', 'est celui des MCO'], 1,
+               'La vraisemblance augmente sans fin quand le coefficient grandit.')]
+R['D.2.1'] = ['Courbe logistique : \\(y(t)=a/\\big(1+\\mathrm{e}^{-(b+ct)}\\big)\\), croissante de 0 vers le niveau de saturation \\(a\\).',
+              'Le point d’inflexion est atteint en \\(t^*=-b/c\\), quand la moitié de la saturation est atteinte ; la croissance y vaut \\(ac/4\\).']
+Q['D.2.1'] = [('Dans une courbe logistique de saturation \\(a=80\\), la croissance est la plus rapide lorsque \\(y\\) vaut :', ['20', '40', '60', '80'], 1,
+               'Au point d’inflexion, \\(y=a/2\\).'),
+              ('Avec \\(b=-6\\) et \\(c=0{,}5\\), le point d’inflexion est atteint à la date :', ['3', '6', '12', '−12'], 2,
+               '\\(t^*=-b/c=6/0{,}5=12\\).')]
+R['D.2.2'] = ['Si \\(a\\) est connu, \\(\\ln\\big(y_t/(a-y_t)\\big)=b+ct\\) : on estime \\(b\\) et \\(c\\) par les MCO.',
+              'Le modèle logistique décrit une proportion agrégée dans le temps ; le logit, un choix individuel binaire.']
+Q['D.2.2'] = [('Pour linéariser une courbe logistique de saturation \\(a\\) connue, on régresse sur le temps :', ['\\(\\ln(y_t)\\)', '\\(\\ln\\big(y_t/(a-y_t)\\big)\\)', '\\(y_t/a\\)', '\\(\\mathrm{e}^{y_t}\\)'], 1,
+               'Le logarithme de la cote est affine en \\(t\\).')]
+R['D.3.1'] = ['Le test de Chow teste l’égalité de tous les coefficients entre deux sous-échantillons (deux périodes, deux groupes).',
+              'Il suppose la même variance des perturbations dans les deux sous-échantillons et une date de rupture choisie a priori.']
+Q['D.3.1'] = [('L’hypothèse nulle du test de Chow est :', ['les deux sous-échantillons ont la même taille', 'les coefficients sont les mêmes dans les deux sous-échantillons', 'les perturbations sont normales', 'il y a une rupture'], 1,
+               '\\((H_0):\\textbf{b}_1=\\textbf{b}_2\\), c’est-à-dire la stabilité.')]
+R['D.3.2'] = ['La statistique \\(F=[(\\text{SCR}_{\\text{c}}-\\text{SCR}_1-\\text{SCR}_2)/K]\\,/\\,[(\\text{SCR}_1+\\text{SCR}_2)/(n-2K)]\\) suit une loi \\(\\mathcal{F}(K,n-2K)\\) sous l’hypothèse de stabilité.',
+              'C’est un test de Fisher : le modèle contraint est la régression sur tout l’échantillon, le modèle non contraint les deux régressions séparées.']
+Q['D.3.2'] = [('Avec \\(n=60\\) et \\(K=3\\), la statistique de Chow suit sous \\((H_0)\\) une loi de Fisher à :', ['\\((3,57)\\) degrés de liberté', '\\((3,54)\\) degrés de liberté', '\\((6,54)\\) degrés de liberté', '\\((2,57)\\) degrés de liberté'], 1,
+               '\\(K=3\\) contraintes et \\(n-2K=54\\) degrés de liberté au dénominateur.'),
+              ('\\(\\text{SCR}_{\\text{c}}=120\\), \\(\\text{SCR}_1=40\\), \\(\\text{SCR}_2=50\\), \\(n=60\\), \\(K=3\\). La statistique de Chow vaut :', ['3', '6', '10', '30'], 1,
+               '\\(\\dfrac{(120-90)/3}{90/54}=\\dfrac{10}{5/3}=6\\).')]
+R['D.3.3'] = ['Le test de Chow équivaut au test de Fisher de nullité des coefficients de l’indicatrice de groupe et de ses interactions avec chaque régresseur.',
+              'Cette écriture permet de voir quels coefficients changent et de tester la stabilité d’une partie seulement d’entre eux.']
+Q['D.3.3'] = [('Dans la formulation avec indicatrice \\(D\\), la pente de \\(X_1\\) dans le second sous-échantillon vaut :', ['\\(b_1\\)', '\\(\\delta_1\\)', '\\(b_1+\\delta_1\\)', '\\(b_1\\delta_1\\)'], 2,
+               'Le coefficient de \\(DX_1\\) est l’écart de pente entre les deux sous-échantillons.')]
+R['D.4.1'] = ['Sous hétéroscédasticité, les MCO restent sans biais mais leur variance vaut \\((\\textbf{X}^T\\textbf{X})^{-1}\\textbf{X}^T\\boldsymbol{\\Sigma}\\textbf{X}(\\textbf{X}^T\\textbf{X})^{-1}\\).',
+              'L’estimateur de White remplace \\(\\sigma_i^2\\) par \\(\\widehat{u}_i^2\\) : il donne les erreurs-types robustes à l’hétéroscédasticité.',
+              'On garde les coefficients des MCO et on corrige seulement les erreurs-types, donc les tests.']
+Q['D.4.1'] = [('Utiliser des erreurs-types robustes modifie :', ['les coefficients estimés', 'les erreurs-types et donc les tests, mais pas les coefficients', 'le \\(R^2\\)', 'les résidus'], 1,
+               'Les coefficients restent ceux des MCO.'),
+              ('Sous homoscédasticité, la formule en sandwich se réduit à :', ['\\(\\sigma^2\\textbf{I}\\)', '\\(\\sigma^2(\\textbf{X}^T\\textbf{X})^{-1}\\)', '\\((\\textbf{X}^T\\textbf{X})^{-1}\\)', '0'], 1,
+               'Avec \\(\\boldsymbol{\\Sigma}=\\sigma^2\\textbf{I}_n\\), les facteurs se simplifient.')]
+R['D.4.2'] = ['Les erreurs-types de Newey-West (HAC) sont robustes à l’hétéroscédasticité et à l’autocorrélation.',
+              'Elles pondèrent les produits croisés des résidus décalés par des poids décroissants avec le retard.']
+Q['D.4.2'] = [('Les erreurs-types HAC de Newey-West sont surtout utiles :', ['en coupe transversale sans hétéroscédasticité', 'en séries temporelles aux erreurs autocorrélées', 'pour les modèles logit', 'pour l’ACP'], 1,
+               'Elles corrigent les tests en présence d’autocorrélation et d’hétéroscédasticité.')]
+R['D.5.1'] = ['La prévision vaut \\(\\widehat{Y}_0=\\textbf{x}_0^T\\widehat{\\textbf{b}}\\) ; l’erreur de prévision a pour variance \\(\\sigma^2\\big(1+\\textbf{x}_0^T(\\textbf{X}^T\\textbf{X})^{-1}\\textbf{x}_0\\big)\\).',
+              'Elle combine l’aléa de la nouvelle observation, irréductible, et l’erreur d’estimation des coefficients.',
+              'La prévision est d’autant moins précise que \\(\\textbf{x}_0\\) s’éloigne des données observées.']
+Q['D.5.1'] = [('Quand la taille de l’échantillon tend vers l’infini, la variance de l’erreur de prévision tend vers :', ['0', '\\(\\sigma^2\\)', '\\(2\\sigma^2\\)', 'l’infini'], 1,
+               'L’erreur d’estimation disparaît, mais pas l’aléa \\(u_0\\) de la nouvelle observation.')]
+R['D.5.2'] = ['Intervalle de prévision : \\(\\widehat{Y}_0\\pm t_{1-\\alpha/2}(n-K)\\,\\widehat{\\sigma}\\,v_0^{1/2}\\), où \\(v_0=1+\\textbf{x}_0^T(\\textbf{X}^T\\textbf{X})^{-1}\\textbf{x}_0\\).',
+              'L’intervalle de confiance de la valeur moyenne, sans le « 1 + », est toujours plus étroit.']
+Q['D.5.2'] = [('Pour prévoir les ventes d’un magasin donné le mois prochain, on utilise :', ['l’intervalle de confiance de la valeur moyenne', 'l’intervalle de prévision', 'l’intervalle de confiance de la pente', 'le \\(R^2\\)'], 1,
+               'On prévoit une observation individuelle, qui comporte son propre aléa.'),
+              ('L’intervalle de prévision est plus large que l’intervalle de confiance de la valeur moyenne.', VF, 0,
+               'Il ajoute la variance \\(\\sigma^2\\) de la nouvelle perturbation.')]
+R['D.6.1'] = ['Modèles emboîtés : test de Fisher ou du rapport de vraisemblance ; modèles non emboîtés : \\(R^2\\) ajusté ou critères d’information.',
+              'On ne compare que des modèles qui expliquent la même variable sur les mêmes observations.']
+Q['D.6.1'] = [('Un modèle en niveau et un modèle où un régresseur est remplacé par son logarithme sont :', ['emboîtés', 'non emboîtés', 'identiques', 'incomparables'], 1,
+               'Aucun des deux n’est un cas particulier de l’autre : le test de Fisher ne s’applique pas.')]
+R['D.6.2'] = ['\\(\\text{AIC}=n\\ln(\\text{SCR}/n)+2K\\) et \\(\\text{BIC}=n\\ln(\\text{SCR}/n)+K\\ln n\\) : on retient le modèle au critère le plus faible.',
+              'Le BIC pénalise davantage les coefficients dès que \\(n\\geq 8\\) et choisit des modèles plus parcimonieux.']
+Q['D.6.2'] = [('Entre deux modèles, on retient celui dont l’AIC est :', ['le plus élevé', 'le plus faible', 'le plus proche de 0', 'positif'], 1,
+               'Un critère faible traduit un bon compromis entre ajustement et parcimonie.'),
+              ('Avec \\(n=100\\), ajouter un coefficient augmente la pénalité du BIC de :', ['2', '\\(\\ln 100\\approx 4{,}6\\)', '100', '1'], 1,
+               'La pénalité du BIC vaut \\(\\ln n\\) par coefficient, contre 2 pour l’AIC.')]
+
+
+# Les compléments de cours sont insérés dans les chapitres (complements_cours.tex) :
+# on regroupe ici leurs points et questions sous les numéros définitifs.
+_PLACE = {'D.1.1': '3.8.4', 'D.1.2': '3.8.5', 'D.1.3': '3.8.6', 'D.1.4': '3.8.7', 'D.1.5': '3.8.8', 'D.2.1': '2.6.4', 'D.2.2': '2.6.5', 'D.3.1': '4.2.4', 'D.3.2': '4.2.4', 'D.3.3': '4.2.5', 'D.5.1': '4.2.6', 'D.5.2': '4.2.6', 'D.4.1': '4.4.4', 'D.4.2': '4.4.4', 'D.6.1': '3.7.4', 'D.6.2': '3.7.4'}
+for _old, _new in _PLACE.items():
+    for _D in (R, Q):
+        if _old in _D:
+            _D.setdefault(_new, []).extend(_D.pop(_old))

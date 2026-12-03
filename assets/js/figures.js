@@ -778,6 +778,88 @@
     caption(fig, 'Valeur d’une stratégie partant de 100 (en bleu) et son plus haut historique (en pointillés). La zone rouge marque le drawdown maximal : la plus forte baisse entre un sommet et le creux qui le suit, c’est-à-dire la perte qu’aurait subie un investisseur entré au pire moment. Deux stratégies de même performance finale peuvent avoir des drawdowns très différents.');
   };
 
+  /* ---- Courbe logistique ---- */
+  F['logistique'] = function (fig) {
+    var gr = grille(fig);
+    var R = repere(gr, { x: [0, 30], y: [0, 105], xt: [0, 5, 10, 15, 20, 25, 30], yt: [0, 25, 50, 75, 100], xl: 'années', yl: 'taux d’équipement (%)', label: 'Courbe logistique et point d’inflexion' });
+    var sat = el('line', { stroke: GRIS, 'stroke-dasharray': '5 4' }, R.g), courbe = el('path', { fill: 'none', stroke: BLEU, 'stroke-width': 2.5 }, R.g);
+    var vert = el('line', { stroke: ROUGE, 'stroke-dasharray': '4 4' }, R.g), pt = el('circle', { r: 6, fill: ROUGE }, R.svg);
+    var c = cotes(gr, '<div class="fi-petit">Point d’inflexion t* = −b/c</div><div class="fi-grand" data-t></div><div class="fi-petit">Croissance maximale ac/4 : <span data-v></span> point(s) par an</div>');
+    var a = curseur(c, 'Saturation a (%)', 30, 100, 90), b = curseur(c, 'Position b', -12, 0, -6, 0.1), cc = curseur(c, 'Vitesse c', 0.1, 1.5, 0.5, 0.05);
+    function update() {
+      var A = a.v(), B = b.v(), Cc = cc.v(), pts = [];
+      for (var t = 0; t <= 30.001; t += 0.25) pts.push([t, A / (1 + Math.exp(-(B + Cc * t)))]);
+      courbe.setAttribute('d', chemin(pts, R.X, R.Y));
+      sat.setAttribute('x1', R.X(0)); sat.setAttribute('x2', R.X(30)); sat.setAttribute('y1', R.Y(A)); sat.setAttribute('y2', R.Y(A));
+      var ts = -B / Cc;
+      vert.setAttribute('x1', R.X(ts)); vert.setAttribute('x2', R.X(ts)); vert.setAttribute('y1', R.Y(0)); vert.setAttribute('y2', R.Y(A / 2));
+      pt.setAttribute('cx', R.X(Math.min(ts, 30))); pt.setAttribute('cy', R.Y(A / 2)); pt.setAttribute('visibility', ts <= 30 ? 'visible' : 'hidden');
+      c.querySelector('[data-t]').textContent = fr(ts, 1) + ' ans'; c.querySelector('[data-v]').textContent = fr(A * Cc / 4, 1);
+      a.aff(A); b.aff(fr(B, 1)); cc.aff(fr(Cc, 2));
+    }
+    lien([a.inp, b.inp, cc.inp], update); update();
+    caption(fig, 'Taux d’équipement y(t) = a / (1 + e^−(b + ct)). La courbe part de 0, s’accélère, puis ralentit à l’approche du niveau de saturation a (pointillés gris). Le point d’inflexion (en rouge) est atteint quand la moitié de la saturation est atteinte : c’est là que la diffusion est la plus rapide.');
+  };
+
+  /* ---- Test de Chow ---- */
+  F['chow'] = function (fig) {
+    var n1 = 30, n2 = 30, R0 = S.rng(97), X = [], E = [];
+    for (var i = 0; i < n1 + n2; i++) { X.push(1 + 9 * R0.u()); E.push(R0.normal()); }
+    var gr = grille(fig);
+    var R = repere(gr, { x: [0, 11], y: [-5, 35], xt: [0, 2, 4, 6, 8, 10], yt: [0, 10, 20, 30], label: 'Deux sous-échantillons, droites séparées et droite commune' });
+    var pts = X.map(function (x, i2) { return el('circle', { r: 3.5, fill: i2 < n1 ? GRIS : BLEU, 'fill-opacity': 0.75 }, R.g); });
+    var l1 = el('line', { stroke: GRIS, 'stroke-width': 2.5 }, R.g), l2 = el('line', { stroke: BLEU, 'stroke-width': 2.5 }, R.g), lc = el('line', { stroke: ROUGE, 'stroke-width': 2, 'stroke-dasharray': '6 5' }, R.g);
+    var c = cotes(gr, '<div class="fi-petit">Statistique de Chow F(2, 56)</div><div class="fi-grand" data-f></div><div class="fi-petit">p-value : <span data-p></span></div>' +
+      '<div class="fi-petit">SCR commune : <span data-c></span> · SCR₁ + SCR₂ : <span data-nc></span></div><div data-dec style="font-size:15px;margin-top:6px"></div>');
+    var dp = curseur(c, 'Changement de pente après la rupture', -1.5, 1.5, 0.6, 0.05), dc = curseur(c, 'Changement de constante', -6, 6, 0, 0.5);
+    function seg(l, d) { l.setAttribute('x1', R.X(0)); l.setAttribute('x2', R.X(11)); l.setAttribute('y1', R.Y(d.a)); l.setAttribute('y2', R.Y(d.a + 11 * d.b)); }
+    function scr(x, y, d) { return x.reduce(function (s, v, k) { var e = y[k] - d.a - d.b * v; return s + e * e; }, 0); }
+    function update() {
+      var Y = X.map(function (x, i2) { return i2 < n1 ? 5 + 2 * x + 2 * E[i2] : 5 + dc.v() + (2 + dp.v()) * x + 2 * E[i2]; });
+      X.forEach(function (x, i2) { pts[i2].setAttribute('cx', R.X(x)); pts[i2].setAttribute('cy', R.Y(Y[i2])); });
+      var x1 = X.slice(0, n1), y1 = Y.slice(0, n1), x2 = X.slice(n1), y2 = Y.slice(n1);
+      var d1 = droiteMCO(x1, y1), d2 = droiteMCO(x2, y2), dcm = droiteMCO(X, Y);
+      seg(l1, d1); seg(l2, d2); seg(lc, dcm);
+      var snc = scr(x1, y1, d1) + scr(x2, y2, d2), sc = scr(X, Y, dcm), K = 2, n = n1 + n2;
+      var Fs = ((sc - snc) / K) / (snc / (n - 2 * K)), p = 1 - S.fisherCdf(Fs, K, n - 2 * K);
+      c.querySelector('[data-f]').textContent = fr(Fs, 2); c.querySelector('[data-p]').textContent = p < 0.0001 ? '< 0,0001' : fr(p, 4);
+      c.querySelector('[data-c]').textContent = fr(sc, 1); c.querySelector('[data-nc]').textContent = fr(snc, 1);
+      var dec = c.querySelector('[data-dec]'); dec.textContent = p < 0.05 ? 'On rejette la stabilité des coefficients au niveau 5 %.' : 'On ne rejette pas la stabilité au niveau 5 %.';
+      dec.style.color = p < 0.05 ? ROUGE : VERT; dp.aff(fr(dp.v(), 2)); dc.aff(fr(dc.v(), 1));
+    }
+    lien([dp.inp, dc.inp], update); update();
+    caption(fig, 'Trente observations avant la rupture (en gris) et trente après (en bleu), avec leurs droites des MCO estimées séparément et la droite commune (pointillés rouges). Le test de Chow compare la somme des carrés des résidus de la droite commune à celle des deux droites séparées : plus la rupture est marquée, plus imposer une droite commune dégrade l’ajustement.');
+  };
+
+  /* ---- Intervalle de prévision ---- */
+  F['prevision'] = function (fig) {
+    var seed = 19;
+    var gr = grille(fig);
+    var R = repere(gr, { x: [0, 20], y: [-5, 40], xt: [0, 5, 10, 15, 20], yt: [0, 10, 20, 30, 40], label: 'Droite des MCO, intervalle de confiance et intervalle de prévision' });
+    var bP = el('path', { fill: 'rgba(36,72,199,.10)' }, R.g), bC = el('path', { fill: 'rgba(36,72,199,.26)' }, R.g), ligne = el('line', { stroke: BLEU, 'stroke-width': 2.5 }, R.g), gp = el('g', {}, R.g);
+    var marque = el('line', { stroke: ROUGE, 'stroke-dasharray': '4 4' }, R.g);
+    var c = cotes(gr, '<div class="fi-petit">Intervalle de prévision à 95 % en x₀</div><div class="fi-grand" data-ip style="font-size:26px"></div><div class="fi-petit">Intervalle de confiance de la moyenne : <span data-ic></span></div>');
+    var nn = curseur(c, 'Nombre d’observations', 5, 100, 15), x0 = curseur(c, 'Point de prévision x₀', 0, 20, 17, 0.5), nouveau = bouton(c, 'Nouvel échantillon →');
+    function update() {
+      var R2 = S.rng(seed), n = nn.v(), x = [], y = [];
+      for (var i = 0; i < n; i++) { var xi = 3 + 9 * R2.u(); x.push(xi); y.push(4 + 1.5 * xi + 3 * R2.normal()); }
+      var d = droiteMCO(x, y), s2 = x.reduce(function (s, v, k) { var e = y[k] - d.a - d.b * v; return s + e * e; }, 0) / (n - 2), q = S.studentQ(0.975, n - 2);
+      var hP = function (t) { return q * Math.sqrt(s2 * (1 + 1 / n + (t - d.mx) * (t - d.mx) / d.sxx)); }, hC = function (t) { return q * Math.sqrt(s2 * (1 / n + (t - d.mx) * (t - d.mx) / d.sxx)); };
+      var hautP = [], basP = [], hautC = [], basC = [];
+      for (var t = 0; t <= 20.001; t += 0.25) { var f = d.a + d.b * t; hautP.push([t, f + hP(t)]); basP.unshift([t, f - hP(t)]); hautC.push([t, f + hC(t)]); basC.unshift([t, f - hC(t)]); }
+      bP.setAttribute('d', chemin(hautP.concat(basP), R.X, R.Y) + 'Z'); bC.setAttribute('d', chemin(hautC.concat(basC), R.X, R.Y) + 'Z');
+      ligne.setAttribute('x1', R.X(0)); ligne.setAttribute('x2', R.X(20)); ligne.setAttribute('y1', R.Y(d.a)); ligne.setAttribute('y2', R.Y(d.a + 20 * d.b));
+      vider(gp); x.forEach(function (v, k) { el('circle', { cx: R.X(v), cy: R.Y(y[k]), r: 3.5, fill: NOIR }, gp); });
+      var X0 = x0.v(), f0 = d.a + d.b * X0;
+      marque.setAttribute('x1', R.X(X0)); marque.setAttribute('x2', R.X(X0)); marque.setAttribute('y1', R.Y(f0 - hP(X0))); marque.setAttribute('y2', R.Y(f0 + hP(X0)));
+      c.querySelector('[data-ip]').textContent = '[' + fr(f0 - hP(X0), 1) + ' ; ' + fr(f0 + hP(X0), 1) + ']';
+      c.querySelector('[data-ic]').textContent = '[' + fr(f0 - hC(X0), 1) + ' ; ' + fr(f0 + hC(X0), 1) + ']';
+      nn.aff(n); x0.aff(fr(X0, 1));
+    }
+    lien([nn.inp, x0.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
+    caption(fig, 'Les observations sont tirées entre x = 3 et x = 12. La bande foncée est l’intervalle de confiance de la valeur moyenne, la bande claire l’intervalle de prévision d’une nouvelle observation. Les deux s’élargissent quand on s’éloigne des données ; quand n augmente, le premier se resserre vers la droite, le second garde une largeur minimale due à l’aléa de la nouvelle observation.');
+  };
+
   document.querySelectorAll('.figure-int[data-figure]').forEach(function (div) {
     var fig = document.createElement('figure');
     fig.style.margin = '0'; fig.style.textAlign = 'left';

@@ -62,6 +62,11 @@ def math_tex(kind, inner):
     return re.sub(r'^\\\[|\\\]$', '', tex)
 
 
+# Formules un peu hautes : laissées dans le texte, débordement neutralisé (voir lhcheck.py)
+TASSE = {int(k): v for k, v in json.load(open(f'{W}/tasse.json')).items()}
+# Ponctuation qui suit une ligne mathématique : supprimée (une ligne mathématique est annoncée
+# par deux points et ne contient jamais de ponctuation)
+SPAN_P = re.compile(SPAN.pattern + r'([ \u00a0\u202f]*)([,.;:](?![\w.]))?', re.S)
 promoted_src = {}
 for p in PAGES:
     for kind, inner in SPAN.findall(p['html'] + p.get('title_html', '')):
@@ -80,18 +85,41 @@ for t, o in zip(promoted_src, json.load(open(f'{W}/promo_out.json'))):
 
 def render_math(h, allow_promote=True):
     def rep(m):
-        kind, inner = m.group(1), m.group(2)
+        kind, inner, sp, punct = m.group(1), m.group(2), m.group(3), m.group(4) or ''
         tex = math_tex(kind, inner)
         if kind == 'inline':
             if allow_promote and promoted_src.get(tex):
-                return '<span class="math-bloc">' + promoted_src[tex] + '</span>'
+                return '<span class="math-bloc">' + promoted_src[tex] + '</span>' + sp
+            k = MIDX.get((clean(tex, False), False))
             out = MATH.get((clean(tex, False), False))
-        else:
-            out = MATH.get((clean(tex, True), True))
+            if out is not None and k in TASSE and allow_promote:
+                a, b = TASSE[k]
+                out = '<span class="math-tasse" style="margin:-%spx 0 -%spx">%s</span>' % (a, b, out)
+            if out is None:
+                out = '<code>' + H.escape(tex) + '</code>'
+            return out + sp + punct
+        out = MATH.get((clean(tex, True), True))
         if out is None:
-            return '<code>' + H.escape(tex) + '</code>'
-        return out
-    return SPAN.sub(rep, h)
+            out = '<code>' + H.escape(tex) + '</code>'
+        return out + sp
+    return SPAN_P.sub(rep, h)
+
+
+def annonce_lignes(soup):
+    """Une formule passée sur une ligne à part est annoncée par deux points."""
+    for blk in soup.find_all('span', class_='math-bloc'):
+        prev = blk.previous_sibling
+        while isinstance(prev, NavigableString) and not str(prev).strip():
+            prev = prev.previous_sibling
+        if isinstance(prev, NavigableString):
+            t = str(prev).rstrip()
+            if not t.endswith(':'):
+                prev.replace_with(NavigableString(t + '\u00a0:'))
+        elif prev is not None:
+            prev.insert_after(NavigableString('\u00a0:'))
+        nxt = blk.next_sibling
+        if isinstance(nxt, NavigableString):
+            nxt.replace_with(NavigableString(re.sub(r'^[\s\u00a0\u202f]*[,.;:](?![\w.])', '', str(nxt))))
 
 
 # ---------------------------------------------------------------------------
@@ -225,8 +253,8 @@ def build_envs(h, page):
         info = ENVS.get(eid, {})
         if env in THEO:
             num = info.get('num', '')
-            anchor = '%s-%s' % (THEO_SLUG[env], num)
-            name = '%s %s' % (THEO[env], num)
+            anchor = '%s-%s' % (THEO_SLUG[env], num or 'c%d' % eid)
+            name = ('%s %s' % (THEO[env], num)) if num else THEO[env]
             enonces.append(dict(id=anchor, name=name, title=title, env=env, num=num))
             lab = '<b>%s</b>' % name + (' <span>(%s)</span>' % title if title else '')
             return '<div class="enonce %s" id="%s"><p class="etiquette">%s</p>' % (env, anchor, lab)
@@ -236,7 +264,7 @@ def build_envs(h, page):
             if last:
                 art = {'theo': 'du théorème', 'prop': 'de la proposition', 'lemme': 'du lemme', 'coro': 'du corollaire',
                        'defi': 'de la définition', 'axiome': 'de l’axiome'}[last[-1]['env']]
-                of = 'Démonstration %s %s' % (art, last[-1]['num'])
+                of = ('Démonstration %s %s' % (art, last[-1]['num'])).rstrip()
                 if last[-1]['title']:
                     of += ' (' + plain(render_math(last[-1]['title'], False)) + ')'
             enonces.append(dict(id='demo-%d' % eid, name='Démonstration', title='', env='proof', of=of))
@@ -246,6 +274,9 @@ def build_envs(h, page):
             label = BOXES[env] + (' : ' + title if title else '')
             return '<details class="repli %s"><summary>%s%s</summary><div class="contenu">' % (cls, CHEVRON, label)
         label = BOXES[env] + (' (%s)' % title if title else '')
+        if env == 'retenir':
+            # tout est à retenir : pas de cadre, un simple intertitre
+            return '<div class="retenir-chap"><h2 id="retenir-chapitre">%s</h2>' % label
         return '<div class="bloc %s"><p class="etiquette">%s</p>' % (env, label)
 
     return pat.sub(rep, h), enonces
@@ -278,7 +309,7 @@ def img_tag(src, style):
 def process_page(p):
     h = p['html']
     h = re.sub(r'<embed src="([^"]+)"(?: style="([^"]*)")? />', lambda m: img_tag(m.group(1), m.group(2)), h)
-    h = re.sub(r'<img src="([^"]+)"(?: style="([^"]*)")?[^>]*/?>', lambda m: img_tag(m.group(1), m.group(2)), h)
+    h = re.sub(r'<img src="(?!\.\./assets/)([^"]+)"(?: style="([^"]*)")?[^>]*/?>', lambda m: img_tag(m.group(1), m.group(2)), h)
     h, enonces = build_envs(h, p)
     h = render_math(h)
     # niveaux de titres : la page est le h1
@@ -347,9 +378,32 @@ def process_page(p):
             else:
                 label_txt = p['num']
             LABELS[lid] = (p['url'] if p['emit'] else p['target'], lid, label_txt)
-        new = re.sub(r'ZZLABEL(\w+)ZZ', lambda m: '⁣', s)
+        new = re.sub(r'ZZLABEL(\w+)ZZ', '', s)
         t.replace_with(NavigableString(new))
         par = None
+    # paragraphes vides (étiquettes seules, espaces) : supprimés
+    for para in soup.find_all('p'):
+        if para.get('class'):
+            continue
+        if not para.get_text().replace('\u2063', '').replace('\xa0', '').strip() and not para.find(True):
+            para.decompose()
+    # appel de note : jamais seul en début de ligne
+    for a in soup.find_all('a', class_='footnote-ref'):
+        prev = a.previous_sibling
+        if isinstance(prev, NavigableString):
+            txt = str(prev)
+            m = re.search(r'(\S+)\s*$', txt)
+            if m:
+                prev.replace_with(NavigableString(txt[:m.start()]))
+                w = soup.new_tag('span', attrs={'class': 'insec'})
+                a.insert_before(w)
+                w.append(NavigableString(m.group(1)))
+                w.append(a.extract())
+        elif prev is not None and getattr(prev, 'name', None) == 'span' and 'katex' in (prev.get('class') or []):
+            w = soup.new_tag('span', attrs={'class': 'insec'})
+            prev.insert_before(w)
+            w.append(prev.extract())
+            w.append(a.extract())
     for lid in p.get('title_labels', []):
         LABELS[lid] = (p['target'], '', p['num'])
     # étiquettes ancres réelles : on pose un id sur l'élément porteur
@@ -551,7 +605,10 @@ FIG_TITRES = {'mco-carres': 'Somme des carrés des résidus selon la pente',
               'acp-rotation': 'Trouver l’axe qui résume le mieux le nuage',
               'cah': 'Classification ascendante hiérarchique et dendrogramme',
               'bollinger': 'Bandes de Bollinger',
-              'drawdown': 'Drawdown maximal d’une stratégie'}
+              'drawdown': 'Drawdown maximal d’une stratégie',
+              'logistique': 'La courbe logistique et son point d’inflexion',
+              'chow': 'Le test de Chow face à une rupture',
+              'prevision': 'Intervalle de prévision et intervalle de confiance'}
 
 
 def retenir_html(num):
@@ -559,7 +616,7 @@ def retenir_html(num):
     if not d or not d.get('retenir'):
         return ''
     return ('<section class="bloc retenir" id="a-retenir" aria-labelledby="t-retenir"><h2 id="t-retenir">À retenir</h2>'
-            '<ul class="prose">' + ''.join('<li><p>%s</p></li>' % tx(x) for x in d['retenir']) + '</ul></section>')
+            '<ul class="prose liste-retenir">' + ''.join('<li><p>%s</p></li>' % tx(x) for x in d['retenir']) + '</ul></section>')
 
 
 def qcm_html(num):
@@ -718,6 +775,29 @@ def neighbours(p):
 SEARCH = []
 
 
+def colle_ponctuation(soup):
+    """Une formule en ligne et la ponctuation qui la suit ne sont jamais séparées par un retour à la ligne."""
+    def cible(t):
+        if t.name != 'span':
+            return False
+        cl = t.get('class') or []
+        return 'math-tasse' in cl or ('katex' in cl and t.find_parent(class_='math-tasse') is None)
+    for k in soup.find_all(cible):
+        if k.find_parent(class_='katex') or k.find_parent(class_='math-bloc') or k.find_parent(class_='insec'):
+            continue
+        nxt = k.next_sibling
+        if not isinstance(nxt, NavigableString):
+            continue
+        m = re.match(r'[\u00a0\u202f]?[,.;:!?)»\]]+', str(nxt))
+        if not m:
+            continue
+        w = soup.new_tag('span', attrs={'class': 'insec'})
+        k.insert_before(w)
+        w.append(k.extract())
+        w.append(NavigableString(m.group(0)))
+        nxt.replace_with(NavigableString(str(nxt)[m.end():]))
+
+
 def ep_html(num):
     d = EPR.EP.get(num)
     if not d:
@@ -734,7 +814,9 @@ def write_page(p):
     body = re.sub(r'ZZREF(\w+)ZZ', lambda m: ref_html(m.group(1), p['folder']), body)
     body = re.sub(r'ZZLIENx([\w-]+)ZZ', lambda m: '<a href="../%s">%s</a>' % (BYNUM[m.group(1).replace('-', '.')]['target'], m.group(1).replace('-', '.')), body)
     soup = BeautifulSoup(body, 'html.parser')
+    annonce_lignes(soup)
     typo_soup(soup)
+    colle_ponctuation(soup)
     _s2 = BeautifulSoup(str(soup), 'html.parser')
     for _k in _s2.select('.katex, .katex-display, pre, code'):
         _k.decompose()
@@ -744,6 +826,10 @@ def write_page(p):
     som = sommaire_html(p, soup, extra_toc)
     title_html = render_math(p['title_html'], False)
     content = str(soup)
+    comp = C.COMPLEMENTS.get(p['num'], []) if hasattr(C, 'COMPLEMENTS') else []
+    if comp:
+        content += '<p class="vers-complement">Pour aller plus loin : %s.</p>' % ', '.join(
+            '<a href="../%s">%s, %s</a>' % (BYNUM[k]['target'], H.escape(BYNUM[k]['plain']), k) for k in comp)
     intro_kids = ''
     if p['kind'] in ('chapter', 'section'):
         intro_kids = children_list(p)

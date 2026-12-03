@@ -88,7 +88,7 @@ button { font: inherit; }
 .plan .hp { color: var(--faint); }
 .plan .sep { height: 1px; background: var(--line); margin: 12px 10px; }
 .plan .fermer-plan { display: none; margin: 0 0 12px 10px; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-family: var(--sans); font-size: 14px; cursor: pointer; }
-.plan .titre-cours { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--faint); padding: 0 10px 10px; }
+.plan .titre-cours { font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--faint); padding: 0 10px 10px; }
 
 .page { padding: 48px 32px 96px; display: grid; grid-template-columns: minmax(0, 720px) 220px; gap: 56px; justify-content: start; }
 .article { min-width: 0; }
@@ -169,7 +169,7 @@ details.repli.corrige > summary svg { stroke: var(--ok); }
 
 /* Encadrés éditoriaux (sans cadre) */
 .bloc { margin: 32px 0; }
-.bloc > .etiquette { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; line-height: 20px; }
+.bloc > .etiquette { font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--accent); margin: 0 0 8px; line-height: 20px; }
 .bloc.retenir { background: var(--soft); border-radius: 14px; padding: 20px 24px; }
 
 /* ---------- Code, tableaux, figures, notes ---------- */
@@ -279,7 +279,7 @@ figure figcaption b { color: var(--ink); font-weight: 600; }
 .onglets { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
 .onglets button { min-height: 44px; padding: 0 2px; margin-right: 24px; border: 0; background: none; cursor: pointer; font-family: var(--sans); font-size: 15px; color: var(--muted); }
 .onglets button[aria-selected="true"] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
-.surtitre { font-family: var(--sans); font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 48px 0 0; line-height: 20px; }
+.surtitre { font-family: var(--sans); font-weight: 600; font-size: 15px; letter-spacing: 0; color: var(--muted); margin: 48px 0 0; line-height: 20px; }
 
 /* ---------- Recherche (Ctrl K) ---------- */
 .rech-fond { position: fixed; inset: 0; background: rgba(22,24,29,.35); z-index: 90; display: none; align-items: flex-start; justify-content: center; padding: 10vh 16px 16px; }
@@ -335,7 +335,7 @@ figure figcaption b { color: var(--ink); font-weight: 600; }
 
 /* ---------- À retenir, compréhension, vocabulaire ---------- */
 .bloc.retenir { margin: 48px 0; padding: 20px 28px 24px; }
-.bloc.retenir h2 { margin: 0 0 4px !important; font-size: 13px !important; line-height: 20px !important; letter-spacing: .04em !important; text-transform: uppercase; color: var(--accent) !important; }
+.bloc.retenir h2 { margin: 0 0 4px !important; font-size: 17px !important; line-height: 24px !important; letter-spacing: 0 !important; color: var(--accent) !important; }
 .bloc.retenir ul.prose { margin: 8px 0 0; }
 .comprehension { margin: 48px 0; }
 .qcm-score { font-family: var(--sans); font-size: 14px; color: var(--muted); margin: -8px 0 8px; min-height: 20px; }
@@ -377,13 +377,37 @@ figure figcaption b { color: var(--ink); font-weight: 600; }
 
 /* Encart « En pratique » */
 .en-pratique { margin: 8px 0 40px; padding: 4px 0 4px 22px; border-left: 3px solid var(--accent); }
-.en-pratique .ep-titre { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); line-height: 20px; margin-bottom: 6px; }
+.en-pratique .ep-titre { font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--accent); line-height: 24px; margin-bottom: 6px; }
 .en-pratique p { margin: 0; }
 .en-pratique p + p { margin-top: 12px; }
 .en-pratique .ep-metiers { margin-top: 12px; font-family: var(--sans); font-size: 14px; line-height: 22px; color: var(--muted); }
 
 /* Glossaire : exemple et renvois */
 .g-ex { display: block; margin-top: 8px; color: var(--ink-2); }
-.g-ex > span { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); margin-right: 6px; }
+.g-ex > span { font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--accent); margin-right: 6px; }
 .g-voir { margin-top: 6px; font-family: var(--sans); font-size: 14px; line-height: 22px; color: var(--muted); }
 .vocab .g-ex { margin-top: 6px; }
+
+/* Appels de notes : lisibles et jamais isolés en début de ligne */
+.insec { white-space: nowrap; }
+.footnote-ref { text-decoration: none; }
+.footnote-ref sup { font-size: 12px; font-weight: 600; padding: 0 1px; vertical-align: super; }
+
+/* Puce d'un élément de liste qui commence par une formule centrée : alignée sur la formule */
+.prose ul > li:has(> p:first-child > .math-bloc:first-child)::before,
+.prose ul > li:has(> .math-bloc:first-child)::before { top: calc(50% - 2.5px); }
+.prose ol > li:has(> p:first-child > .math-bloc:first-child)::before,
+.prose ol > li:has(> .math-bloc:first-child)::before { top: calc(50% - 16px); }
+
+/* Puces des listes « À retenir » identiques à celles du cours */
+.bloc.retenir ul.liste-retenir { list-style: none; padding-left: 22px; }
+.bloc.retenir ul.liste-retenir > li { position: relative; }
+.bloc.retenir ul.liste-retenir > li + li { margin-top: 8px; }
+.bloc.retenir ul.liste-retenir > li::before { content: ''; position: absolute; left: -18px; top: 14px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.retenir-chap { margin: 8px 0 0; }
+
+/* Renvoi vers un complément de cours */
+.prose p.vers-complement { margin-top: 32px; font-family: var(--sans); font-size: 15px; line-height: 24px; text-align: left; color: var(--muted); }
+
+/* Formule un peu haute laissée dans le texte : son débordement ne modifie pas l'interligne */
+.math-tasse { display: inline-block; }
