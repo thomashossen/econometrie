@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to principal component analysis (PCA) | Data mining</title>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../../" data-page="B.4" data-course="data-mining">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Econometrics</span></a><nav class="cours-onglets" aria-label="Choice of course"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Econometrics</a><a href="../data-mining/chapitre-1.html" aria-current="page">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html">Applied econometrics</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Search the site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Search</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Tools"><a href="../exercices.html">Exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a class="langue" href="../../data-mining/chapitre-4.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Course outline"><div class="titre-cours">Data mining</div>
+<div class="chap"><a href="../data-mining/a-propos-du-cours.html"><span class="n"></span><span>Course overview</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-1.html"><span class="n">1</span><span>Artificial intelligence does not exist</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/1-1-du-langage-a-linteraction-homme-machine.html">From language to human–machine interaction</a>
+</div>
+<div class="sec"><a href="../data-mining/1-2-intelligence-artificielle-faible-versus-intelligen.html">Weak versus strong artificial intelligence: the challenge of emotions</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-2.html"><span class="n">2</span><span>The main supervised machine learning models</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/2-1-principes-de-base-du-ml-applique-a-lapprentissage.html">Basic principles of ML applied to supervised learning</a>
+</div>
+<div class="sec"><a href="../data-mining/2-2-des-arbres-de-decision-aux-forets-aleatoires.html">From decision trees to random forests</a>
+</div>
+<div class="sec"><a href="../data-mining/2-3-premiere-approche-des-machines-a-support-vectoriel.html">A first look at support vector machines</a>
+</div>
+<div class="sec"><a href="../data-mining/2-4-introduction-aux-reseaux-de-neurones.html">Introduction to neural networks</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-3.html"><span class="n">3</span><span>From data warehouses to data mining: detecting interactions with ANOVA</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/3-1-analyse-de-variance-a-un-facteur.html">One-way analysis of variance</a>
+</div>
+<div class="sec"><a href="../data-mining/3-2-quelques-mots-sur-lanalyse-de-variance-a-deux-fact.html">A few words on two-way analysis of variance</a>
+</div>
+<div class="sec"><a href="../data-mining/3-3-conclusion-sur-les-apports-et-les-limites-de-lanov.html">Conclusion on the contributions and limits of ANOVA</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../data-mining/chapitre-4.html" aria-current="page"><span class="n">4</span><span>Introduction to principal component analysis (PCA)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/4-1-la-question-du-centrage-et-de-la-reduction-des-don.html">The question of centring and scaling the data</a>
+</div>
+<div class="sec"><a href="../data-mining/4-2-reduction-des-dimensions-du-nuage-des-individus.html">Reducing the dimensions of the cloud of individuals</a>
+</div>
+<div class="sec"><a href="../data-mining/4-3-reduction-des-dimensions-du-nuage-des-variables.html">Reducing the dimensions of the cloud of variables</a>
+</div>
+<div class="sec"><a href="../data-mining/4-4-mise-en-pratique-de-lacp.html">PCA in practice</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-5.html"><span class="n">5</span><span>Correspondence analysis (CA)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/5-1-du-tableau-de-contingence-a-lecart-a-lindependance.html">From the contingency table to the departure from independence</a>
+</div>
+<div class="sec"><a href="../data-mining/5-2-transformation-du-tableau-de-contingence.html">Transforming the contingency table</a>
+</div>
+<div class="sec"><a href="../data-mining/5-3-realisation-de-lafc.html">Carrying out the CA</a>
+</div>
+<div class="sec"><a href="../data-mining/5-4-interpretation-et-mise-en-uvre-dune-afc.html">Interpreting and carrying out a CA</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-6.html"><span class="n">6</span><span>A few words on multiple correspondence analysis (MCA)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/6-1-du-tableau-disjonctif-complet-au-tableau-de-burt.html">From the complete disjunctive table to the Burt table</a>
+</div>
+<div class="sec"><a href="../data-mining/6-2-lacm-comme-afc-du-tableau-disjonctif-complet.html">MCA as the CA of the complete disjunctive table</a>
+</div>
+<div class="sec"><a href="../data-mining/6-3-le-probleme-des-valeurs-propres-et-les-corrections.html">The eigenvalue problem and Benzécri’s corrections</a>
+</div>
+<div class="sec"><a href="../data-mining/6-4-interpretation-et-mise-en-pratique-de-lacm.html">Interpreting and applying MCA</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-7.html"><span class="n">7</span><span>Introduction to unsupervised classification: hierarchical agglomerative clustering (HAC)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/7-1-la-cah-un-algorithme-de-partitionnement.html">HAC, a partitioning algorithm</a>
+</div>
+<div class="sec"><a href="../data-mining/7-2-inertie-inter-classe-inertie-intra-classe-et-dista.html">Between-class inertia, within-class inertia and the Ward distance</a>
+</div>
+<div class="sec"><a href="../data-mining/7-3-infinite-dendrogram-mise-en-pratique-de-la-cah.html">Infinite Dendrogram: HAC in practice</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">All exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil">Chapter 4</div><h1 class="titre">Introduction to principal component analysis (PCA)</h1>
+<div class="prose">
+<p>Principal component analysis (PCA), developed in France in the 1960s by Benzécri, is an exploratory method for describing a large data table of the individuals / quantitative variables kind: it is therefore suited to the huge data sets found in <em>data warehouses</em>. This exploratory method simplifies the data set by reducing its dimensions, that is, the number of potential explanatory variables. More precisely, when individuals are described by a large number <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> of explanatory variables (concretely, more than two), no simple graphical representation can display the cloud of points formed by the data. Moreover, some variables may be redundant to some extent (as shown by the problem of near-multicollinearity already studied in econometrics) and thus blur the reading of the results. PCA therefore proposes to reduce the dimensions of a data table by projecting it onto a space of reduced dimension (along <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">p&lt;n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> new variables), in which all the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> axes making up this projection space are pairwise orthogonal (hence uncorrelated with one another). The challenge will obviously be to “choose well” the projection axes so as to preserve the information as much as possible, in order to make it easier to read. In other words, the aim is to propose the most relevant viewpoint on the data so as to convey the most information and “distort” reality as little as possible. This is ultimately the goal of any economic or statistical model: simplifying reality without travestying it, while being complete enough to give food for thought.</p>
+<figure data-num="4">
+<img alt="" loading="lazy" src="../../assets/img/cours/00-images-chameau.png" style="width:440px"/>
+<figcaption><b>Figure 4. </b>PCA offers various viewpoints on the data: how should the best one be chosen to render the information as faithfully as possible?</figcaption>
+</figure>
+<p>This is why the goal of PCA could be compared to that of professional photography, namely representing a multidimensional reality on a two-dimensional medium (the photo); thus, if we consider a camel, its photo, and hence the interpretation of its shape, will depend on the angle chosen: if we decide to look at it in profile, we will make out its two humps, its tail and its four legs. Such information would not be discernible, on the other hand, if the camel were photographed from the front, as the figure above shows.</p>
+<ul class="liste-sections"><li><a href="../data-mining/4-1-la-question-du-centrage-et-de-la-reduction-des-don.html"><span class="n">4.1</span>The question of centring and scaling the data</a></li><li><a href="../data-mining/4-2-reduction-des-dimensions-du-nuage-des-individus.html"><span class="n">4.2</span>Reducing the dimensions of the cloud of individuals</a></li><li><a href="../data-mining/4-3-reduction-des-dimensions-du-nuage-des-variables.html"><span class="n">4.3</span>Reducing the dimensions of the cloud of variables</a></li><li><a href="../data-mining/4-4-mise-en-pratique-de-lacp.html"><span class="n">4.4</span>PCA in practice</a></li></ul>
+</div>
+<section class="vocabulaire" id="vocabulaire"><h2>Vocabulary of the page</h2><dl class="vocab"><div><dt><a href="../glossaire.html#econometrie">Econometrics</a> <span>· Économétrie</span></dt><dd>Discipline that confronts economic models with data, using statistics, in order to estimate parameters, test hypotheses and make forecasts.<span class="g-ex"><span>Example</span> Estimating how much a product’s sales fall when its price rises by 1%.</span></dd></div><div><dt><a href="../glossaire.html#variable-explicative">Explanatory variable, regressor</a> <span>· Variable explicative</span></dt><dd>Variable <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> whose effect on the explained variable is measured.<span class="g-ex"><span>Example</span> Price, advertising budget, headcount or season.</span></dd></div><div><dt><a href="../glossaire.html#multicolinearite">Multicollinearity</a> <span>· Multicolinéarité</span></dt><dd>Linear dependence (exact or nearly exact) between the regressors. When exact, it makes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mtext mathvariant="bold">X</mtext><mi>T</mi></msup><mtext mathvariant="bold">X</mtext></mrow><annotation encoding="application/x-tex">\textbf{X}^T\textbf{X}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9173em;"></span><span class="mord"><span class="mord text"><span class="mord textbf">X</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9173em;"><span style="top:-3.139em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord textbf">X</span></span></span></span></span> non-invertible; when nearly exact, it inflates the variances of the estimators.<span class="g-ex"><span>Example</span> Television and billboard budgets that always rise together, during the same campaigns.</span></dd></div><div><dt><a href="../glossaire.html#composante-principale">Principal component</a> <span>· Composante principale</span></dt><dd>New variable, a linear combination of the initial variables, associated with a PCA axis.</dd></div><div><dt><a href="../glossaire.html#acp">Principal component analysis</a> <span>· Analyse en composantes principales (ACP)</span></dt><dd>Dimension reduction method that projects the individuals onto the axes of greatest inertia, obtained by diagonalizing the correlation or covariance matrix.<span class="g-ex"><span>Example</span> Summarizing a twenty-question satisfaction survey in two axes, price and perceived quality.</span></dd></div></dl></section><nav class="voisins" aria-label="Neighbouring pages"><a class="prec" href="../data-mining/3-3-conclusion-sur-les-apports-et-les-limites-de-lanov.html">← Conclusion on the contributions and limits of ANOVA</a><a class="suiv" href="../data-mining/4-1-la-question-du-centrage-et-de-la-reduction-des-don.html">The question of centring and scaling the data →</a></nav></article>
+<aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#vocabulaire">Vocabulary of the page</a></li></ol></aside></main>
+</div>
+<footer class="pied">© Thomas Hossen · All rights reserved</footer>
+<script src="../assets/js/donnees.js"></script>
+<script src="../assets/js/glossaire-donnees.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

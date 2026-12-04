@@ -90,7 +90,8 @@
     var s = round(x, d).toFixed(d);
     if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
     if (s === '-0') s = '0';
-    return s.replace('-', '−').replace('.', ',');
+    s = s.replace('-', '−');
+    return document.documentElement.lang === 'en' ? s : s.replace('.', ',');   /* anglais : point décimal */
   }
   function tx(x, d) { return fr(x, d).replace('−', '-').replace(',', '{,}'); }
   function parseNum(s) {

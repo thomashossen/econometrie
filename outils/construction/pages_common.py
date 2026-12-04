@@ -10,7 +10,11 @@ import subprocess
 import curriculum as C
 import glossaire as GL
 
-from config import WORK as W, OUT, HERE, GEN
+from config import WORK as W, OUT, HERE, GEN, LANG
+from i18n.ui import _
+if LANG == 'en':
+    from i18n.donnees import localiser as _localiser
+    _localiser()
 LITE = json.load(open(f'{W}/pages_lite.json'))['pages']
 
 
@@ -57,6 +61,9 @@ def plain_tex(s):
 
 GLOSS = []
 for gid, terme, en, formes, page, df in GL.G:
+    if LANG == 'en':
+        # en anglais : le terme anglais, et son équivalent français à côté
+        terme, en = en[0].upper() + en[1:], GL.FR[gid]
     GLOSS.append(dict(id=gid, terme=terme, en=en, formes=formes, page=page_url(page) or '',
                       def_=tex_html(df), texte=re.sub(r'\s+', ' ', plain_tex(df)),
                       ex=tex_html(GL.EXEMPLES[gid]) if gid in GL.EXEMPLES else '', voir=GL.VOIR.get(gid, [])))
@@ -70,20 +77,36 @@ open(f'{OUT}/assets/js/glossaire-donnees.js', 'w', encoding='utf-8').write(js)
 # ---------------------------------------------------------------------------
 flash_src = open(f'{OUT}/assets/js/flash.js', encoding='utf-8').read()
 FLASH_T = dict(re.findall(r"T\['([\w-]+)'\] = \{ titre: '((?:[^'\\]|\\.)*)'", flash_src))
+# (en anglais, flash.js est déjà traduit par i18n/js_en.py : les titres sont pris tels quels)
 flash_page = {}
 for num, ids in C.FLASH.items():
     for f in ids:
         flash_page.setdefault(f, num)
-flash = {f: dict(titre=FLASH_T.get(f, f), page=page_url(n), num=n, chap=n.split('.')[0]) for f, n in flash_page.items()}
+def chap_lab(num):
+    """Libellé affiché du chapitre d'une page : « Chapitre 3 », « Data mining · chapitre 4 »…"""
+    q = LITE.get(num, {})
+    ch = q.get('ch', '')
+    c = q.get('c', 'econometrie')
+    if not ch:
+        return _('Annexe') if c == 'econometrie' else C.COURSES[c]['titre']
+    lab = (_('Annexe') if ch.isalpha() else _('Chapitre')) + ' ' + ch
+    return lab if c == 'econometrie' else '%s · %s' % (C.COURSES[c]['titre'], lab.lower())
+
+
+flash = {f: dict(titre=FLASH_T.get(f, f), page=page_url(n), num=n, chap=n.split('.')[0], lab=chap_lab(n), cours=LITE.get(n, {}).get('c', 'econometrie'))
+         for f, n in flash_page.items()}
 gens = {}
 for k, g in C.GENERATEURS.items():
     gens[k] = dict(titre=g['titre'], cours=g['cours'], chap=g['chap'], epreuves=g['epreuves'], notions=g['notions'],
-                   portee=g.get('portee', ''), q=g.get('q', ''), page=page_url(g['page']), num=g['page'])
+                   portee=g.get('portee', ''), q=g.get('q', ''), page=page_url(g['page']), num=g['page'], lab=chap_lab(g['page']))
 corriges = []
 for num, q in LITE.items():
-    if q['k'] == 'sub' and (num.startswith('A.') or num.startswith('B.8.')):
+    # exercices de l'ancienne annexe A et QCM de data mining placés dans les pages de cours
+    if num in C.ANNEXE_DEPLACEE:
         sec = LITE.get('.'.join(num.split('.')[:2]), {})
-        corriges.append(dict(num=num, titre=q['t'], url=q['u'], theme=sec.get('t', ''),
+        hote = LITE.get(C.ANNEXE_DEPLACEE.get(num, ''), {})
+        corriges.append(dict(num=num, n=q.get('n', ''), titre=q['t'], url=q['u'],
+                             theme=hote.get('t', '') if hote else sec.get('t', ''),
                              cours='econometrie' if num.startswith('A.') else 'data-mining',
                              spade=('♠' in q['t'] or 'spadesuit' in q['t'])))
 corriges.sort(key=lambda c: [int(x) if x.isdigit() else x for x in re.split(r'\.', c['num'])])
@@ -93,10 +116,14 @@ def section_items(nums):
     out = []
     for n in nums:
         if n in LITE:
-            out.append(dict(num=n, titre=LITE[n]['t'], url=page_url(n)))
+            q = LITE[n]
+            if q.get('niv') == 'chapter' and q['c'] != 'econometrie':
+                out.append(dict(num=n, aff=q['n'], titre=_('Chapitre %s en entier : %s') % (q['n'], q['t']), url=page_url(n)))
+            else:
+                out.append(dict(num=n, aff=q['n'], titre=q['t'], url=page_url(n)))
         else:
             # chapitre entier
-            out.append(dict(num=n, titre='Chapitre %s en entier' % n, url='econometrie/chapitre-%s.html' % n.lower()))
+            out.append(dict(num=n, aff=n, titre=_('Chapitre %s en entier') % n, url='econometrie/chapitre-%s.html' % n.lower()))
     return out
 
 
@@ -107,7 +134,7 @@ def demos_for(nums):
         if not q:
             continue
         for dmo in q['demos']:
-            out.append(dict(titre=dmo['of'] or 'Démonstration', page=q['t'], url=q['u'] + '#' + dmo['id']))
+            out.append(dict(titre=dmo['of'] or _('Démonstration'), page=q['t'], url=q['u'] + '#' + dmo['id']))
     return out
 
 
@@ -122,7 +149,7 @@ import comprehension as CP
 comp = []
 for num, d in CP.P.items():
     if d.get('qcm') and num in LITE and LITE[num]['e']:
-        comp.append(dict(num=num, titre=LITE[num]['t'], url=LITE[num]['u'] + '#comprehension', n=len(d['qcm']),
+        comp.append(dict(num=num, aff=LITE[num]['n'], titre=LITE[num]['t'], url=LITE[num]['u'] + '#comprehension', n=len(d['qcm']),
                          chap=num.split('.')[0], cours=LITE[num]['c']))
 DATA = dict(comprehension=comp, generateurs=gens, flash=flash, corriges=corriges, epreuves=epreuves,
             cours={k: v['titre'] for k, v in C.COURSES.items()})
@@ -135,40 +162,100 @@ import render as R  # noqa: E402  (réutilise en-tête, pied et scripts)
 
 
 def common_page(fname, title, outil, body, scripts=(), noglossaire=True):
-    html = (R.head_html(title + ' | Économétrie', '') +
-            '<body data-root="" data-page="%s"%s>\n' % (fname, ' data-noglossaire' if noglossaire else '') +
-            R.header_html('', None, outil) +
+    html = (R.head_html(title + ' | ' + _('Économétrie'), '') +
+            '<body data-root="" data-shared="%s" data-page="%s"%s>\n' % ('../' if LANG == 'en' else '', fname, ' data-noglossaire' if noglossaire else '') +
+            R.header_html('', None, outil, chemin=fname) +
             '\n<main id="contenu" class="page-commune" style="max-width:1180px;margin:0 auto;padding:56px 32px 96px">\n' + body + '\n</main>\n'
-            '<footer class="pied">© Thomas Hossen · Tous droits réservés · Diffusion interdite sans autorisation écrite de l’auteur</footer>\n' +
+            '<footer class="pied">© Thomas Hossen · %s</footer>\n' % _('Tous droits réservés') +
             R.scripts_html('', scripts) + '\n</body>\n</html>\n')
     open(os.path.join(OUT, fname), 'w', encoding='utf-8').write(html)
 
 
 # Accueil
-cartes = ''.join('<a class="carte" href="%s"><div class="ct">%s</div><div class="cd">%s</div></a>' % (
-    R.first_url(k), v['titre'], H.escape(v['desc'])) for k, v in C.COURSES.items())
-common_page('index.html', 'Accueil', None, '''
-<h1 class="titre" style="margin-bottom:16px">Économétrie, data mining et économétrie appliquée</h1>
-<p class="chapeau">Le cours complet, découpé en pages courtes, avec ses démonstrations, un glossaire, des exercices corrigés et des générateurs d’exercices à seed pour s’entraîner sans fin.</p>
-<div class="accueil-cours">%s</div>
-<div class="accueil-cours" style="margin-top:8px">
-<a class="carte" href="exercices.html"><div class="ct">Exercices</div><div class="cd">Tous les exercices : générateurs, exercices corrigés, entraînements du cours. Recherche et filtres par épreuve.</div></a>
-<a class="carte" href="revisions.html"><div class="ct">Révisions</div><div class="cd">Le programme du CC1, du CC2, de l’examen final et du data mining, avec les démonstrations à savoir refaire.</div></a>
-<a class="carte" href="glossaire.html"><div class="ct">Glossaire</div><div class="cd">Les définitions du cours, en français et en anglais.</div></a>
+def figure_accueil():
+    """Nuage de points, droite de régression et résidus : l'emblème du cours."""
+    import random
+    rnd = random.Random(7)
+    pts = []
+    for k in range(18):
+        x = 30 + k * 21 + rnd.uniform(-6, 6)
+        y = 250 - 0.52 * (x - 30) + rnd.gauss(0, 22)
+        pts.append((x, y))
+    n = len(pts)
+    mx = sum(p[0] for p in pts) / n
+    my = sum(p[1] for p in pts) / n
+    b = sum((p[0] - mx) * (p[1] - my) for p in pts) / sum((p[0] - mx) ** 2 for p in pts)
+    a = my - b * mx
+    f = lambda x: a + b * x
+    res = ''.join('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#c9d3f4" stroke-width="1.5"/>' % (x, y, x, f(x)) for x, y in pts)
+    dots = ''.join('<circle cx="%.1f" cy="%.1f" r="5" fill="#16181d"/>' % (x, y) for x, y in pts)
+    grid = ''.join('<line x1="20" y1="%d" x2="420" y2="%d" stroke="#eceef2"/>' % (y, y) for y in (60, 120, 180, 240))
+    return ('<svg class="ah-figure" viewBox="0 0 440 300" role="img" aria-label="' + _('Nuage de points et droite de régression') + '">'
+            '%s%s<line x1="20" y1="%.1f" x2="420" y2="%.1f" stroke="#2448c7" stroke-width="3" stroke-linecap="round"/>%s'
+            '<line x1="20" y1="282" x2="420" y2="282" stroke="#16181d" stroke-width="1.2"/>'
+            '<line x1="20" y1="20" x2="20" y2="282" stroke="#16181d" stroke-width="1.2"/></svg>') % (grid, res, f(20), f(420), dots)
+
+
+def chapitres_du_cours(c):
+    out = []
+    for num, q in LITE.items():
+        if q['c'] == c and q.get('niv') == 'chapter' and q['e'] and q.get('n') != '' :
+            out.append((q['n'], q['t'], q['u']))
+    return out
+
+
+def nb_pages(c):
+    return sum(1 for q in LITE.values() if q['c'] == c and q['e'])
+
+
+cartes = []
+for i, (k, v) in enumerate(C.COURSES.items()):
+    chs = chapitres_du_cours(k)
+    lis = ''.join('<li><a href="%s"><span>%s</span>%s</a></li>' % (u, H.escape(n), H.escape(t)) for n, t, u in chs)
+    cartes.append('<article class="ah-carte"><div class="ah-idx">0%d</div><h3><a href="%s">%s</a></h3>'
+                  '<p>%s</p><div class="ah-meta">%d %s · %d pages</div><ol class="ah-chap">%s</ol>'
+                  '<a class="ah-go" href="%s">%s →</a></article>' % (
+                      i + 1, R.first_url(k), v['titre'], H.escape(v['desc']), len(chs), _('chapitres'), nb_pages(k), lis, R.first_url(k), _('Commencer')))
+n_qcm = sum(c['n'] for c in comp)
+chiffres = [(str(sum(nb_pages(k) for k in C.COURSES)), _('pages de cours')), (str(len(gens)), _('générateurs d’exercices')),
+            (str(n_qcm), _('questions de compréhension')), (str(len(GLOSS)), _('définitions au glossaire'))]
+common_page('index.html', _('Accueil'), None, '''
+<section class="ah-hero">
+<div class="ah-texte">
+<p class="ah-sur">%s</p>
+<h1>%s</h1>
+<p class="ah-chapeau">%s</p>
+<div class="ah-actions"><a class="bouton bleu" href="%s">%s</a><a class="bouton" href="revisions.html">%s</a></div>
 </div>
-<p class="chapeau" style="margin-top:48px;font-size:15px;line-height:26px;color:#5f6573">Astuce : <kbd>Ctrl</kbd> + <kbd>K</kbd> (ou <kbd>/</kbd>) ouvre la recherche depuis n’importe quelle page.</p>
-''' % cartes)
+%s
+</section>
+<div class="ah-chiffres">%s</div>
+<h2 class="ah-titre">%s</h2>
+<div class="ah-cours">%s</div>
+<h2 class="ah-titre">%s</h2>
+<div class="ah-outils">
+<a href="exercices.html"><strong>%s</strong><span>%s</span></a>
+<a href="revisions.html"><strong>%s</strong><span>%s</span></a>
+<a href="glossaire.html"><strong>%s</strong><span>%s</span></a>
+</div>
+''' % (_('Cours en ligne'), _('Économétrie, data mining et économétrie appliquée'),
+       _('Le cours complet en pages courtes : énoncés et démonstrations, figures interactives, questions de compréhension, et des générateurs d’exercices pour s’entraîner sur des données toujours nouvelles.'),
+       R.first_url('econometrie'), _('Commencer l’économétrie'), _('Préparer un examen'), figure_accueil(),
+       ''.join('<div><strong>%s</strong><span>%s</span></div>' % c for c in chiffres), _('Les cours'), ''.join(cartes), _('Pour s’entraîner'),
+       _('Exercices'), _('Générateurs, exercices corrigés et entraînements, filtrés par épreuve.'),
+       _('Révisions'), _('Le programme de chaque épreuve et les démonstrations à savoir refaire.'),
+       _('Glossaire'), _('Les définitions du cours, en français et en anglais.')))
 
 # Glossaire
 lettres = {}
 for g in GLOSS:
     l = g['terme'][0].upper().replace('É', 'E').replace('Œ', 'O')
     lettres.setdefault(l, []).append(g)
-gl_html = ['<h1 class="titre" style="margin-bottom:12px">Glossaire</h1>',
-           '<p class="chapeau">%d définitions, avec leur équivalent anglais et, pour les principales, un exemple d’usage. Dans le cours, les termes soulignés en pointillés affichent leur définition au survol ou au toucher.</p>' % len(GLOSS),
+gl_html = ['<h1 class="titre" style="margin-bottom:12px">%s</h1>' % _('Glossaire'),
+           '<p class="chapeau">%s</p>' % (_('%d définitions, avec leur équivalent anglais et, pour les principales, un exemple d’usage. Dans le cours, les termes soulignés en pointillés affichent leur définition au survol ou au toucher.') % len(GLOSS)),
            '<label style="display:flex;align-items:center;gap:10px;border:1px solid #d6d9e0;border-radius:12px;padding:0 16px;min-height:52px;margin:28px 0 8px;max-width:520px;font-family:var(--sans)">'
-           '<input type="search" id="filtre-glossaire" placeholder="Filtrer les termes…" style="flex:1;border:0;outline:none;font:inherit;font-size:16px" aria-label="Filtrer le glossaire"></label>',
-           '<nav aria-label="Lettres" style="display:flex;flex-wrap:wrap;gap:10px;font-family:var(--sans);font-size:14px;margin:16px 0 8px">' +
+           '<input type="search" id="filtre-glossaire" placeholder="' + _('Filtrer les termes…') + '" style="flex:1;border:0;outline:none;font:inherit;font-size:16px" aria-label="' + _('Filtrer le glossaire') + '"></label>',
+           '<nav aria-label="' + _('Lettres') + '" style="display:flex;flex-wrap:wrap;gap:10px;font-family:var(--sans);font-size:14px;margin:16px 0 8px">' +
            ''.join('<a href="#lettre-%s">%s</a>' % (l, l) for l in sorted(lettres)) + '</nav>',
            '<dl class="glossaire">']
 for l in sorted(lettres):
@@ -178,22 +265,23 @@ for l in sorted(lettres):
                        '<dt style="font-family:var(--sans);font-weight:600;font-size:17px">%s <span style="font-weight:400;color:var(--muted);font-size:15px">· %s</span></dt>'
                        '<dd style="margin:6px 0 0;font-size:17px;line-height:30px;max-width:720px">%s%s%s%s</dd></div>' % (
                            g['id'], H.escape((g['terme'] + ' ' + g['en'] + ' ' + ' '.join(g['formes'])).lower()), H.escape(g['terme']), H.escape(g['en']), g['def_'],
-                           (' <a href="%s" style="font-family:var(--sans);font-size:14px;white-space:nowrap">Voir dans le cours →</a>' % g['page']) if g['page'] else '',
-                           ('<div class="g-ex"><span>Exemple</span> %s</div>' % g['ex']) if g['ex'] else '',
-                           ('<div class="g-voir">Voir aussi : %s</div>' % ', '.join('<a href="#%s">%s</a>' % (v, H.escape(GT[v])) for v in g['voir'])) if g['voir'] else ''))
+                           (' <a href="%s" style="font-family:var(--sans);font-size:14px;white-space:nowrap">%s →</a>' % (g['page'], _('Voir dans le cours'))) if g['page'] else '',
+                           ('<div class="g-ex"><span>%s</span> %s</div>' % (_('Exemple'), g['ex'])) if g['ex'] else '',
+                           ('<div class="g-voir">' + _('Voir aussi') + ' : %s</div>' % ', '.join('<a href="#%s">%s</a>' % (v, H.escape(GT[v])) for v in g['voir'])) if g['voir'] else ''))
 gl_html.append('</dl><script>document.getElementById("filtre-glossaire").addEventListener("input",function(e){var q=e.target.value.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");document.querySelectorAll(".gterme").forEach(function(d){d.style.display=d.getAttribute("data-q").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").indexOf(q)>=0?"":"none"})})</script>')
-common_page('glossaire.html', 'Glossaire', 'glossaire', '\n'.join(gl_html))
+common_page('glossaire.html', _('Glossaire'), 'glossaire', '\n'.join(gl_html))
 
 # Exercices et Révisions : pages dynamiques
-common_page('exercices.html', 'Exercices', 'exercices', '''
-<h1 class="titre" style="margin-bottom:10px">Exercices</h1>
-<p class="chapeau">Les générateurs à seed, les exercices corrigés et les exercices d’entraînement du cours. Chaque variante a sa seed, et la seed est dans l’adresse : un lien suffit pour retrouver exactement le même énoncé.</p>
+common_page('exercices.html', _('Exercices'), 'exercices', '''
+<h1 class="titre" style="margin-bottom:10px">%s</h1>
+<p class="chapeau">%s</p>
 <div id="exercices-app"></div>
-''', scripts=('page-exercices.js',))
-common_page('revisions.html', 'Révisions', 'revisions', '''
-<h1 class="titre" style="margin-bottom:20px">Révisions</h1>
+''' % (_('Exercices'), _('Les générateurs à seed, les exercices corrigés et les exercices d’entraînement du cours. Chaque variante a sa seed, et la seed est dans l’adresse : un lien suffit pour retrouver exactement le même énoncé.')),
+            scripts=('page-exercices.js',))
+common_page('revisions.html', _('Révisions'), 'revisions', '''
+<h1 class="titre" style="margin-bottom:20px">%s</h1>
 <div id="revisions-app"></div>
-''', scripts=('page-revisions.js',))
+''' % _('Révisions'), scripts=('page-revisions.js',))
 
 # ---------------------------------------------------------------------------
 # Générateurs copiés, favicon, fichiers GitHub Pages
@@ -202,7 +290,7 @@ gdir = f'{OUT}/generateurs'
 os.makedirs(gdir, exist_ok=True)
 src = GEN
 THEME = '<link rel="stylesheet" href="../assets/css/generateur-theme.css">\n'
-for k in C.GENERATEURS:
+for k in (C.GENERATEURS if LANG == 'fr' else ()):   # générateurs partagés par les deux langues
     g = open(f'{src}/{k}.html', encoding='utf-8').read()
     i = g.rfind('</head>')
     open(f'{gdir}/{k}.html', 'w', encoding='utf-8').write(g[:i] + THEME + g[i:])

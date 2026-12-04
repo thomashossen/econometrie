@@ -1,0 +1,95 @@
+@@ Te64c116d1b
+From \emph{data warehouses} to \emph{data mining}: detecting interactions with ANOVA
+@@ 1c9a7a7510
+Knowing how to apply supervised \emph{machine learning} models such as random forests (RF), support vector machines (SVM) and neural networks (NN) is a valuable skill. But the problem is that most of the data available to economic agents are not labelled: for example, customer files do not necessarily indicate customers' preferences; yet it is from the study of customers' preferences (market research) that a new product can be proposed. We therefore generally face unlabelled data. This is where unsupervised learning becomes necessary: even without labels, one can, for example, develop a product recommendation engine designed to offer a visitor products in line with the tastes of customers with the same characteristics (geographical location, connection time\ldots). But since the data are not labelled, the model cannot compute success scores. Consequently, while supervised systems focus on regression tasks (mainly the econometrics of linear models) and classification tasks (RF, SVM and NN, for example), the unsupervised technique is used to group or cluster data according to their similarities or differences. A challenge all the more important in the era of \emph{big data}, when we have never faced so much data: the volume of digital data created or replicated worldwide reached 64~zettabytes (one zettabyte is a billion terabytes) in 2020, compared with 2~zettabytes ten years earlier; a figure expected to reach 180~zettabytes in 2025\footnote{Gaudiaut, T. (2021, 19 October). Le big bang du big data. \emph{Statistica}. ⟨1⟩.}. The challenge today is therefore no longer to find or create data, but to process the profusion of data available in “\emph{data warehouses}”. And it is in these \emph{data warehouses} that \emph{data mining} begins, namely the practice of searching large quantities of data for \emph{patterns} that go beyond simple analysis. The first step is then to detect whether, among the multiplicity of available variables, there might be possible groupings or interactions between variables. This is why we will study the method of analysis of variance (ANOVA).
+@@ T7108164abe
+One-way analysis of variance
+@@ 3336dee882
+With linear regression, we were able to quantify the interactions between a quantitative variable (or even a binary variable, in the linear probability model or the logit model) and one or more quantitative (or even binary) variables. But what happens when the explanatory variables are qualitative (level of preference for a product, age group, income bracket\ldots)? Suppose, for example, that we want to regress the price paid for a Netflix subscription on our preferences for the series \emph{Money Heist} (\emph{La Casa de Papel}). Of course, we could create a dummy variable for each category or class of a given qualitative variable (here, the preferences): for example, if preferences are measured by “I love it”, “I like it”, “I am indifferent”, “I don't really like it” and “I hate it”, we could create a dummy variable for the answer “I love it”, one for the answer “I like it”, one for the answer “I am indifferent” and one for the answer “I don't really like it” (be careful not to add to the model another dummy variable for “I hate it”, otherwise we would end up with a multicollinearity problem: knowing that the answer was not “I love it”, “I like it”, “I am indifferent” or “I don't really like it” necessarily implies that the answer was “I hate it”; adding this last variable would therefore be redundant). But we quickly see how cumbersome the process can become. ANOVA will make the work easier by offering a simplified procedure that is less cumbersome to carry out.
+@@ bd95d2cb61
+\subsubsection{Axiomatic framework of ANOVA and Levene's test of homogeneity of variances}
+@@ dda94f1530
+The goal is simpler and less ambitious than that of linear regression: it is only to examine whether the means of the variable to be explained (quantitative, recall) vary across classes. In our Netflix example, this would mean checking whether the average price paid for the monthly subscription varies with our level of preference for \emph{Money Heist}. Analysis of variance (ANOVA) therefore tests the effect of a qualitative explanatory variable ⟨1⟩, then called a \emph{factor} (rather than a regressor as in econometrics), with a finite number ⟨2⟩ of levels, on the means of a quantitative explained variable ⟨3⟩. We thus consider ⟨4⟩ joint observations (where ⟨5⟩ is a natural number at least equal to 2) ⟨6⟩. We assume that there are ⟨7⟩ (where ⟨8⟩ is a natural number at most equal to ⟨9⟩) categories or classes for the factor ⟨10⟩, denoted ⟨11⟩. For every integer ⟨12⟩ between 1 and ⟨13⟩, we denote by ⟨14⟩ the number of elements of ⟨15⟩ belonging to class ⟨16⟩ (so that ⟨17⟩). We can therefore reorder our data set:
+@@ b51b65ac97
+The process is then modelled, for every integer ⟨1⟩ between 1 and ⟨2⟩ and every integer ⟨3⟩ between 1 and ⟨4⟩, by ⟨5⟩, where ⟨6⟩ is a random variable with zero expectation. We assume that, for all classes ⟨7⟩ and ⟨8⟩, and all distinct integers ⟨9⟩ and ⟨10⟩ lying respectively between ⟨11⟩ and ⟨12⟩ and between ⟨13⟩ and ⟨14⟩, we have ⟨15⟩ (no correlation between the errors). We also assume that, for every class ⟨16⟩, there is a strictly positive real number ⟨17⟩ such that, for every integer ⟨18⟩ between 1 and ⟨19⟩, ⟨20⟩ (homoskedasticity within each class). Finally, we assume that, for every class ⟨21⟩ and every integer ⟨22⟩ between 1 and ⟨23⟩, ⟨24⟩ follows a normal distribution. This looks very much like the extended Gauss-Markov framework we have already studied in the econometrics course. And for good reason: for every class ⟨25⟩, let ⟨26⟩ be the dummy variable which, for every individual ⟨27⟩, takes the value ⟨28⟩ if, and only if, individual ⟨29⟩ belongs to class ⟨30⟩, and takes the value 0 otherwise. Then the model ⟨31⟩ can be rewritten ⟨32⟩, where the ⟨33⟩ are normally distributed, independent of one another and with zero expectation. The assumption of homoskedastic errors holds in such a multiple linear model without a constant if, and only if, ⟨34⟩. And this is precisely the assumption of \emph{homogeneity of variances} that must be added to the ANOVA framework.
+@@ b03a2016a7
+It therefore remains to test the null hypothesis ⟨1⟩ against the alternative hypothesis ⟨2⟩ that at least two groups have significantly different variances (each group being assumed homoskedastic). Levene (1960) proposed a procedure to test the assumption of homogeneity of variances, whose structure we state without proof:
+⟨3⟩
+\item We check that the different classes are independent of one another, to satisfy the assumption of no correlation between the errors. In practice, it suffices to check that the individuals within and between samples have indeed been chosen independently of one another (this is the case when, in a survey, the polling institute boasts of having selected “a representative sample of the French population”). We also check that the errors are normally distributed. Since, for each class ⟨4⟩, we assume ⟨5⟩ (where ⟨6⟩ is constant within that class), it suffices to check that the series ⟨7⟩ is normally distributed (with a Shapiro-Wilk test, for example).
+\item For every class ⟨8⟩ and every individual ⟨9⟩ of this class, we write ⟨10⟩, where ⟨11⟩ is the sample mean of the series ⟨12⟩. We thus obtain, for every class ⟨13⟩, a series of deviations ⟨14⟩. We then denote by ⟨15⟩ the sample mean of ⟨16⟩. The complete series of deviations \textbf{D} is then obtained by concatenating the vectors ⟨17⟩; we denote by ⟨18⟩ the sample mean of the deviations of all individuals. We then compute Levene's statistic:
+@@ dbeaa91084
+\item Under the null hypothesis of homogeneity of variances, Levene (1960) proved that ⟨1⟩ approximately follows a Fisher distribution with ⟨2⟩ and ⟨3⟩ degrees of freedom. We then fix a significance level ⟨4⟩, where ⟨5⟩ is a real number between 0 and 1 (that is, the test will be carried out at the confidence level ⟨6⟩). We will reject ⟨7⟩ if, and only if, ⟨8⟩ is greater than the ⟨9⟩ quantile of a Fisher distribution with ⟨10⟩ and ⟨11⟩ degrees of freedom, if, and only if, the ⟨12⟩-value of the test is less than ⟨13⟩. Obviously, in our case, the aim is therefore not to reject the null hypothesis, so as to show that the assumption of homogeneity of variances is not illegitimate.
+⟨14⟩
+@@ 3c302be32f
+\subsubsection{Test of equality of means and the ANOVA table}
+@@ 63507c3041
+Having checked the axiomatic framework of ANOVA, we can now test the null hypothesis ⟨1⟩ of \emph{homogeneity of means}, namely ⟨2⟩ in the model ⟨3⟩ or, quite equivalently under the assumption of homogeneity of variances, in the model ⟨4⟩. If we take the latter model, under the null hypothesis we obtain a model restricted by the ⟨5⟩ restrictions ⟨6⟩: ⟨7⟩. Now an individual ⟨8⟩ can only belong to a single class ⟨9⟩: for such an individual we therefore have ⟨10⟩ and ⟨11⟩ for every integer ⟨12⟩ between 1 and ⟨13⟩ different from ⟨14⟩. The restricted model therefore simplifies to ⟨15⟩. The ordinary least squares estimator ⟨16⟩ of ⟨17⟩ then satisfies ⟨18⟩, where ⟨19⟩ is the sample mean of the series ⟨20⟩. Indeed, we seek the value ⟨21⟩ that minimizes ⟨22⟩ (residual sum of squares). Now ⟨23⟩ if, and only if, ⟨24⟩ if, and only if, ⟨25⟩ if, and only if, ⟨26⟩, hence the result. The residual sum of squares of the restricted model can therefore be written ⟨27⟩, that is, ⟨28⟩, where TSS is the total sum of squares of the model estimated by OLS. Now, in this first (unrestricted) model, the analysis of variance equation gives the equality ⟨29⟩ (where ⟨30⟩ is the explained sum of squares of the unrestricted model). Consequently, the Fisher statistic for testing ⟨31⟩ against ⟨32⟩ can be simplified as follows:
+@@ 6b25cc7f57
+Let us try to rewrite the explained sum of squares and the residual sum of squares in a more readable way. To do so, we need to determine the exact value of the ordinary least squares estimators of the unrestricted model.
+⟨1⟩
+\item\textsc{Computing the ordinary least squares estimators.} We must compute by hand the ordinary least squares estimators of ⟨2⟩. The aim is therefore to minimize the sum of squared errors. Now we have:
+⟨3⟩
+⟨4⟩⟨5⟩
+@@ 8b5cb92dca
+To minimize the residual sum of squares, it is therefore necessary and sufficient to minimize each of the ⟨1⟩ “inner” sums of the previous expression. Let ⟨2⟩ be an integer between 1 and ⟨3⟩. Then, for every real number ⟨4⟩:
+@@ 473c3c3c08
+Hence the function ⟨1⟩ (a polynomial function of degree 2 whose leading coefficient, ⟨2⟩, is strictly positive) is minimal if, and only if, ⟨3⟩ if, and only if, ⟨4⟩ if, and only if, ⟨5⟩ if, and only if, ⟨6⟩. The ordinary least squares estimator of ⟨7⟩, which by definition minimizes the residual sum of squares, therefore satisfies ⟨8⟩.
+\item \textsc{Rewriting the ESS and the RSS of the restricted model.} Hence the residual sum of squares of the unrestricted model satisfies:
+@@ 626c29092e
+As for the explained sum of squares of the unrestricted model, we have:
+@@ 638cd7bd9c
+In ANOVA, ⟨1⟩ is then called the \emph{factor sum of squares} and ⟨2⟩ the \emph{residual sum of squares} (here the name is the same as in the econometrics course). The ratio ⟨3⟩ ⟨4⟩is then called the \emph{factor mean square} and is denoted ⟨5⟩, while the ratio ⟨6⟩ ⟨7⟩is called the \emph{residual mean square} and is denoted ⟨8⟩. The Fisher statistic for equality of the means across groups can thus be rewritten ⟨9⟩. We will therefore reject the null hypothesis of homogeneity of means at the significance level ⟨10⟩ (where ⟨11⟩ is a real number between 0 and 1; that is, we test at the confidence level ⟨12⟩) if, and only if, ⟨13⟩ is greater than the ⟨14⟩ quantile of a Fisher distribution with ⟨15⟩ and ⟨16⟩ degrees of freedom (denoted ⟨17⟩), if, and only if, the ⟨18⟩-value associated with this \emph{ANOVA test} is less than ⟨19⟩. All the elements of the ANOVA test are generally summarized in a table of the following form:
+@@ e2e07e5963
+⟨1⟩
+⟨2⟩
+⟨3⟩
+⟨4⟩{\textbf{Variation}}&\textbf{Sum of squares}&\textbf{Degrees of freedom}&\textbf{Mean squares}&\textbf{Fisher's \emph{F}}\\⟨5⟩
+Factor&⟨6⟩&⟨7⟩&⟨8⟩&⟨9⟩\\
+Residual&⟨10⟩&⟨11⟩&⟨12⟩\\
+Total&⟨13⟩&⟨14⟩&\phantom{⟨15⟩}
+⟨16⟩
+\caption{ANOVA table for a one-factor analysis}
+⟨17⟩
+@@ c300a5d767
+\subsubsection{An example of one-way ANOVA: road congestion}
+@@ e827db6dae
+Consider the following problem: we consider four different regions ⟨1⟩, ⟨2⟩, ⟨3⟩ and ⟨4⟩ (fairly similar in size, population and quality of infrastructure) and, for each of them, we measure the level of road congestion (on a scale from 1 to 100) at ten different points. We wonder whether some regions are significantly more or less congested than others. In other words, if for each of the regions ⟨5⟩ we denote respectively by ⟨6⟩ the average level of regional congestion, we want to test the null hypothesis ⟨7⟩ against the alternative hypothesis ⟨8⟩ that at least two regions have different average levels of road congestion.
+@@ 3c97646192
+⟨1⟩
+We start by defining our (fictitious) data set for the problem:
+@@ baef544413
+Let us start by visualizing the data, to see whether or not we can suspect an interaction between the region and the level of road congestion. To do so, we will use a \emph{box plot}. A box plot takes the form of a rectangle from which two segments (“whiskers”) extend, possibly with points beyond the ends of the whiskers:
+⟨1⟩
+\item The central value of the plot is the median: there are as many values above as below the median in the sample. Near the median there is sometimes a cross (optional): this is the sample mean.
+\item The edges of the rectangle mark the quartiles: the lower (resp. upper) edge is the first (resp. third) quartile, that is, 25~\%{} of the observations have smaller (resp. larger) values and 75~\%{} have larger (resp. smaller) values.
+\item The ends of the whiskers are computed using 1,5~times the interquartile range (the difference between the third quartile ⟨2⟩ and the first quartile ⟨3⟩). The end of the upper whisker is therefore at ⟨4⟩ and that of the lower whisker at ⟨5⟩, where ⟨6⟩ and ⟨7⟩ are respectively the minimum and the maximum of the series.
+\item Values outside the whiskers are shown as points. This does not necessarily mean that these observations are outliers; it does, however, indicate that such observations should be examined in more detail to check that they do not result from an error in transcribing the data.
+⟨8⟩
+@@ c34411dd50
+⟨1⟩
+When the code above is run, region ⟨2⟩ appears more congested than the other three⟨3⟩:
+⟨4⟩
+⟨5⟩
+⟨6⟩
+@@ e0dbf289bb
+But is this apparent difference significant? We need to look further into the results with an ANOVA test:
+@@ fc032565a0
+We then obtain the ANOVA table below. In particular, the Fisher statistic ⟨1⟩, which amounts to 5.991, corresponds to a ⟨2⟩-value of about 0.002, which is less than 0.05. We can therefore conclude, at the 95~\%{} confidence level, that there are at least two regions with different levels of road congestion:
+@@ 04820c60da
+⟨1⟩
+⟨2⟩
+⟨3⟩{\textbf{Variation}}&\textbf{Sum of squares}&\textbf{Degrees of freedom}&\textbf{Mean squares}&\textbf{Fisher's \emph{F}}\\⟨4⟩
+Region&1227&3&408.9&5.991\\
+Residual&2457&36&68.3&\\
+Total&3684&39&
+⟨5⟩
+⟨6⟩
+@@ 7bcbd2afef
+However, we have not said precisely which regions have different levels of congestion, which is a real shortcoming in practice. Fortunately, there are \emph{a posteriori} procedures to determine for which groups the differences in means are significant: \emph{post-hoc} tests. The theory underlying these tests, foremost among which is \emph{Tukey's HSD (honestly significant difference) test}, is beyond the scope of this course; Winer, Michels \&{} Brown (1991) nevertheless discuss what is at stake in these \emph{post hoc} tests. We will simply learn how to implement them in \texttt{R} and in \texttt{Python}, and above all how to comment on them:
+@@ b20223353e
+⟨1⟩
+In the software output, we then identify which differences are significant in view of the ⟨2⟩-value. Thus the difference between region ⟨3⟩ and region ⟨4⟩ is ⟨5⟩ (region ⟨6⟩ therefore has an average congestion index 11.4~points higher than region ⟨7⟩), and this difference is statistically significant at the 95~\%{} confidence level (the ⟨8⟩-value is about 0.0194, which is less than 0.05). Likewise, the difference between region ⟨9⟩ and region ⟨10⟩ is ⟨11⟩ (region ⟨12⟩ therefore has an average congestion index 15.0~points higher than region ⟨13⟩), and this difference is statistically significant at the 95~\%{} confidence level (the ⟨14⟩-value is about 0.001, which is less than 0.05). The other regional differences in road congestion, on the other hand, are not statistically significant at the 95~\%{} confidence level (⟨15⟩-values greater than 0.05):
+⟨16⟩
+⟨17⟩
+⟨18⟩
+⟨19⟩

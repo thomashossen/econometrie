@@ -1,0 +1,134 @@
+@@ c1ed00c31e
+The ⟨1⟩ statistic is therefore \emph{proportional to the grand total}: if each individual of the sample is duplicated, the table of relative frequencies ⟨2⟩ remains strictly identical, the structure of the relationship has not changed one iota, but the statistic ⟨3⟩ doubles. As a result, with a large enough sample, one always ends up rejecting the independence hypothesis, even for an economically insignificant relationship; this is a well-known flaw of statistical tests applied to large databases, and it is particularly troublesome in \emph{data mining}, where precisely colossal frequencies are handled. We are therefore led to normalize the statistic by the grand total, which gives the following definition, absolutely central to everything that follows: the \emph{Pearson ⟨4⟩} (or \emph{inertia of the table}, as we will soon understand) is the quantity:
+@@ fe3280b718
+This quantity now depends only on the table of relative frequencies ⟨1⟩, and not on the grand total: it is an intrinsic measure of the departure from independence. It is zero if, and only if, the two variables are independent in the sample, and we will prove later that it is bounded above by ⟨2⟩, this bound being reached when the relationship is functional, that is, when knowing the level of one of the two variables entirely determines that of the other. It is precisely this upper bound that justifies the definition of \emph{Cramér's ⟨3⟩}, a normalized indicator between 0 and 1 and therefore directly interpretable, defined by ⟨4⟩.
+@@ 5044e1386f
+Finally, it is very convenient to rewrite the ⟨1⟩ in matrix form. To do so, let us define the matrix of \emph{standardized departures from independence}:
+@@ 12520bb358
+This matrix is well defined since all the margins have been assumed strictly positive. The numerator ⟨1⟩ is none other than the table of departures from independence, expressed in frequencies; the preconditioning by ⟨2⟩ on the left and ⟨3⟩ on the right is the standardization whose necessity we justified above. With this notation, and still for the Frobenius inner product, we simply have:
+@@ ca652e8def
+This last expression should ring a familiar bell. In PCA, we established that the total inertia of the cloud was the trace of the variance-covariance matrix, itself equal to the sum of its eigenvalues, each measuring the share of inertia carried by a principal axis. Here, the ⟨1⟩, that is, the overall departure from independence, is written exactly as the trace of the matrix ⟨2⟩: it is therefore also the sum of the eigenvalues of a positive semi-definite symmetric matrix, and we may legitimately hope to decompose it along the corresponding eigen-axes. This is precisely the programme of correspondence analysis, and it is why the matrix ⟨3⟩ will be the pivotal matrix of this whole part, playing the role that the matrix ⟨4⟩ of standardized data played in PCA. To give this decomposition a geometric meaning, however, we still need to build the cloud of points we intend to project and to equip it with the right distance: this is the purpose of the next subsection.
+@@ T0f35a66125
+Transforming the contingency table
+@@ 199bc00780
+\subsubsection{Row profiles, column profiles and the ⟨1⟩ distance}
+@@ 711dd5701c
+Let us return to the contingency table ⟨1⟩ and the matrix ⟨2⟩ of relative frequencies introduced in the previous subsection, and ask ourselves how we could compare two levels of the variable ⟨3⟩, say ⟨4⟩ and ⟨5⟩. Directly comparing rows ⟨6⟩ and ⟨7⟩ of the table, that is, the families of frequencies ⟨8⟩ and ⟨9⟩, would make no sense: if level ⟨10⟩ is ten times more frequent than level ⟨11⟩ in the population, all the frequencies of row ⟨12⟩ will mechanically be larger than those of row ⟨13⟩, and the comparison would only recover this difference in frequencies, which we already knew. What interests us is not the \emph{volume} of each row but its \emph{composition}: how are the individuals with level ⟨14⟩ distributed among the levels ⟨15⟩ of the variable ⟨16⟩? It is this distribution, and it alone, that characterizes the specific behaviour of level ⟨17⟩. We are thus led to normalize each row by its marginal frequency, which gives the following definition.
+@@ 5e44c069f1
+For every integer ⟨1⟩ between 1 and ⟨2⟩, the \emph{row profile} of level ⟨3⟩ is the vector ⟨4⟩ of ⟨5⟩ defined by
+@@ c62c16f7d1
+In a perfectly symmetric way, for every integer ⟨1⟩ between 1 and ⟨2⟩, the \emph{column profile} of level ⟨3⟩ is the vector ⟨4⟩ of ⟨5⟩ with general term ⟨6⟩. In matrix form, the matrix whose rows are the row profiles is none other than ⟨7⟩, and the one whose rows are the column profiles is ⟨8⟩. These definitions have an immediate probabilistic reading: the ⟨9⟩-th component of ⟨10⟩ is the conditional frequency of level ⟨11⟩ \emph{given} level ⟨12⟩, that is, the empirical estimator of ⟨13⟩. A row profile is therefore a conditional probability distribution, and two levels of ⟨14⟩ will behave in the same way if, and only if, they condition ⟨15⟩ in the same way, in other words if they have the same profile. Note in passing that saying that the two variables are independent amounts exactly to saying that all the row profiles are identical and equal to the marginal profile ⟨16⟩ or, equivalently, that all the column profiles are identical and equal to the marginal profile ⟨17⟩; we will make extensive use of this remark.
+@@ 460759667e
+Since the components of a row profile are non-negative and sum to 1 (the computation is immediate: ⟨1⟩), the cloud of row profiles does not roam freely in ⟨2⟩: it is contained in the \emph{simplex} of ⟨3⟩, namely the set
+@@ 303d9b7d8d
+This simplex is included in the affine hyperplane with equation ⟨1⟩, which has dimension ⟨2⟩ and not ⟨3⟩. This is an observation whose significance should not be underestimated: the unit-sum constraint, which is the geometric translation of the fact that a profile is a probability distribution, costs the cloud one dimension. Since, moreover, a cloud of ⟨4⟩ points spans an affine subspace of dimension at most ⟨5⟩, the dimension of the cloud of row profiles is bounded above by ⟨6⟩. This number ⟨7⟩, which we will meet again later as the maximum number of factor axes in CA, is obviously not unrelated to the ⟨8⟩ degrees of freedom of the ⟨9⟩ test: in both cases, it is the margin constraint that prevents the data from filling the whole space available to them \emph{a priori}.
+@@ a9bbd8b9dd
+We must now equip this cloud with two ingredients: a weighting of its points, and a distance. Let us begin with the weighting. It would be clumsy to give the same importance to all the levels of ⟨1⟩: a profile computed on three individuals clearly does not have the same informative value as a profile computed on three thousand, and the former is moreover very unstable, since a single one of those three individuals changing level would be enough to upset it. Each row profile ⟨2⟩ is therefore assigned a \emph{mass} equal to its marginal frequency ⟨3⟩, and the \emph{cloud of row profiles} is the weighted set
+@@ 39f0f3583e
+the masses summing to 1 by construction. The \emph{cloud of column profiles} ⟨1⟩ is defined symmetrically, contained in the simplex ⟨2⟩ of ⟨3⟩. This weighting by the marginal masses, which may seem a mere convenience, is in fact indispensable, and we will give later a much deeper justification for it than the simple stability argument just invoked.
+@@ 657c2a0e37
+Let us now come to the distance, which is the delicate point. The natural reflex would be to compare two row profiles using the usual Euclidean distance of ⟨1⟩, namely ⟨2⟩ for its square. This reflex would however be very poor, because this distance \emph{crushes rare levels}. Consider indeed a level ⟨3⟩ with a small marginal frequency: all the components of the row profiles relating to this column will necessarily be small in absolute value, and the differences between profiles on this column will therefore be small too. The Euclidean distance, which sums raw differences, will practically “see” only the most frequent columns, even though rare levels are often the most discriminating: in survey data analysis, what distinguishes households is not owning a car, it is owning four. A numerical example will finish convincing us. Suppose that the column margins are ⟨4⟩ and consider three row profiles:
+@@ dddbbba226
+Profile ⟨1⟩ is the average profile. Profile ⟨2⟩ departs from it, since level ⟨3⟩ is {completely absent} from it whereas it should concern one individual in a hundred. Profile ⟨4⟩, for its part, departs from it in a trivial way, since it merely moves one percentage point from a very frequent level to another frequent level. Yet the squared Euclidean distance equals ⟨5⟩ in both cases: it is utterly unable to distinguish these two situations. Each difference must therefore be weighted by the inverse of the marginal frequency of the column concerned, which leads to the following definition: for all integers ⟨6⟩ and ⟨7⟩ between 1 and ⟨8⟩, the \emph{⟨9⟩ distance} between the row profiles ⟨10⟩ and ⟨11⟩ is the quantity ⟨12⟩ defined by:
+@@ b0768f993b
+The ⟨1⟩ distance between two column profiles is defined in the same way, replacing ⟨2⟩ by ⟨3⟩. In our example, we obtain ⟨4⟩ and ⟨5⟩, a ratio of about nine between the two: the ⟨6⟩ distance now sees perfectly well that ⟨7⟩ is an atypical profile and that ⟨8⟩ is not. We still need to make sure that this really is a distance, which the following lemma guarantees.
+@@ 4aaea1868f
+⟨1⟩[The ⟨2⟩ distance is indeed a distance]
+⟨3⟩
+⟨4⟩
+@@ fa5eb6bd37
+Let ⟨1⟩ be a positive integer and let ⟨2⟩ be a diagonal matrix of ⟨3⟩ all of whose diagonal elements are strictly positive. Then the map ⟨4⟩ defined on ⟨5⟩ by ⟨6⟩ is an inner product on ⟨7⟩. Consequently, the map ⟨8⟩ defined by ⟨9⟩ is a distance on ⟨10⟩. Moreover, denoting by ⟨11⟩ the diagonal matrix of the inverses of the square roots of the diagonal elements of ⟨12⟩, we have
+@@ 821ed145b6
+where ⟨1⟩ denotes the usual Euclidean norm of ⟨2⟩.
+⟨3⟩
+⟨4⟩
+@@ 73f7083486
+⟨1⟩
+Let ⟨2⟩ be a positive integer and let ⟨3⟩ be a diagonal matrix with strictly positive diagonal elements. The matrix ⟨4⟩ is therefore invertible and its inverse is ⟨5⟩, a diagonal matrix whose diagonal elements are also strictly positive.
+⟨6⟩
+\item \emph{Bilinearity.} The map ⟨7⟩ is linear in ⟨8⟩ for fixed ⟨9⟩ and linear in ⟨10⟩ for fixed ⟨11⟩, by bilinearity of the matrix product.
+\item \emph{Symmetry.} The quantity ⟨12⟩ is a real number, hence equal to its transpose: we thus have ⟨13⟩, the matrix ⟨14⟩ being diagonal and therefore symmetric.
+\item \emph{Positive definiteness.} For every vector ⟨15⟩ of ⟨16⟩, we have ⟨17⟩, a non-negative quantity as a sum of non-negative terms. This sum is zero if, and only if, each of its terms is zero, that is, if, and only if, ⟨18⟩ for every ⟨19⟩ (the ⟨20⟩ being strictly positive), hence if, and only if, ⟨21⟩ is the zero vector.
+⟨22⟩
+The map ⟨23⟩ is therefore indeed an inner product on ⟨24⟩. The associated norm, namely ⟨25⟩, is then a norm on ⟨26⟩, and the map ⟨27⟩ that associates with a pair of vectors the norm of their difference is therefore a distance on ⟨28⟩: it is symmetric, it separates points, and it satisfies the triangle inequality, these three properties being those of any distance derived from a norm. Finally, for all vectors ⟨29⟩ and ⟨30⟩ of ⟨31⟩, we have ⟨32⟩, hence
+@@ 381a617bf4
+which completes the proof, the matrix ⟨1⟩ being linear.
+⟨2⟩
+@@ ad09358784
+The last equality of this lemma is much more than a computational curiosity: it is the technical key to everything that follows. It means indeed that working with the ⟨1⟩ distance on the profiles amounts \emph{exactly} to working with the usual Euclidean distance on the profiles transformed by ⟨2⟩. In other words, CA is not a new theory that would have to be built from its foundations: it is a PCA, with all the machinery of orthogonal projections, the spectral theorem and the decomposition of inertia that we established when studying PCA, but carried out in a suitably stretched coordinate system. We say that we have changed the \emph{metric}. It is precisely this remark that explains the form of the pivotal matrix ⟨3⟩ introduced at the end of the previous subsection. Let us compute what becomes of the row profile ⟨4⟩ once centred on the average profile ⟨5⟩, expressed in the ⟨6⟩ metric and multiplied by the square root of its mass:
+@@ 897a33133b
+We have thus just proved a result that must be kept constantly in mind: \emph{the ⟨1⟩-th row of the matrix ⟨2⟩ is none other than the ⟨3⟩-th row profile, centred on the average profile, expressed in the ⟨4⟩ metric and weighted by the square root of its mass}. The computation being perfectly symmetric in rows and columns, the ⟨5⟩-th column of ⟨6⟩ is likewise the ⟨7⟩-th column profile, centred, expressed in the metric and weighted. The matrix ⟨8⟩ therefore contains, on its own, both clouds: this is why it will be the only object we diagonalize.
+@@ 06f0c0ba7f
+It remains to justify more seriously the somewhat out-of-the-blue choice of the metric ⟨1⟩ and of the weighting by masses. This justification lies in a remarkable property, called the \emph{principle of distributional equivalence}, which is in a sense the founding axiom of correspondence analysis. The idea is as follows. The division of a qualitative variable into levels is often a matter of convention, even of arbitrary classification: should public-sector managers be distinguished from private-sector ones? Should qualifications at the \emph{bac}⟨2⟩ and \emph{bac}⟨3⟩ levels be separated? An analysis method worthy of the name should not see its results upset by such choices, at least when the levels one hesitates to distinguish behave exactly in the same way with respect to the other variable, that is, when they have the same profile. In other words: merging two levels with the same profile should change nothing in the analysis. This is exactly what the following proposition guarantees.
+@@ 7f26b50484
+⟨1⟩[Principle of distributional equivalence]
+⟨2⟩
+⟨3⟩
+@@ 52bc34676d
+Let ⟨1⟩ and ⟨2⟩ be two natural numbers greater than or equal to 2 and let ⟨3⟩ be a contingency table with ⟨4⟩ rows and ⟨5⟩ columns, all of whose margins are strictly positive. Let ⟨6⟩ and ⟨7⟩ be two distinct integers between 1 and ⟨8⟩ such that the corresponding row profiles are equal, that is, such that ⟨9⟩. We denote by ⟨10⟩ the contingency table with ⟨11⟩ rows and ⟨12⟩ columns obtained by replacing rows ⟨13⟩ and ⟨14⟩ of ⟨15⟩ by their entrywise sum, and we denote by ⟨16⟩ the index of this new row. Then:
+⟨17⟩
+\item The column margins are unchanged, and the mass of row ⟨18⟩ is ⟨19⟩.
+\item The profile of row ⟨20⟩ is equal to the common profile ⟨21⟩, and the profiles of the other rows are unchanged, so that all the ⟨22⟩ distances between row profiles are unchanged.
+\item The column profiles are modified, but all the ⟨23⟩ distances between column profiles are unchanged.
+⟨24⟩
+⟨25⟩
+⟨26⟩
+@@ d678e8d9d5
+⟨1⟩
+We keep the notation of the statement. By assumption, rows ⟨2⟩ and ⟨3⟩ have the same profile: there is therefore a vector ⟨4⟩ of ⟨5⟩, with non-negative components summing to 1, such that
+@@ 3230b89222
+Let us also denote by ⟨1⟩ and ⟨2⟩ the relative frequencies of the table ⟨3⟩. Since the grand total is unchanged (we have only grouped individuals, neither adding nor removing any), we have ⟨4⟩ for every row ⟨5⟩ distinct from ⟨6⟩ and ⟨7⟩, and ⟨8⟩ for the merged row.
+⟨9⟩
+\item Let ⟨10⟩ be an integer between 1 and ⟨11⟩. The column margin of the new table is
+@@ c93627eb82
+The column margins are therefore indeed unchanged, and consequently so is the matrix ⟨1⟩, hence the metric of the cloud of row profiles. As for the mass of the merged row, it equals ⟨2⟩, since ⟨3⟩ sums to 1.
+\item The ⟨5⟩-th component of the profile of row ⟨4⟩ is ⟨6⟩: it is therefore indeed the common profile ⟨7⟩. Since the other rows have been modified neither in their frequencies nor in their margins, their profiles are unchanged. The cloud of row profiles of the new table is therefore identical to the old one, except that the two coincident points ⟨8⟩ and ⟨9⟩, with masses ⟨10⟩ and ⟨11⟩ respectively, have been replaced by a single point located at the same place and with mass ⟨12⟩. Since the metric is also unchanged by the previous point, all the ⟨13⟩ distances between row profiles are unchanged. Note in passing that the inertia of the cloud of row profiles is also preserved, since the contribution of the two coincident points, namely ⟨14⟩, is exactly that of the merged point ⟨15⟩.
+\item This is the substantive point. Let ⟨16⟩ and ⟨17⟩ be two integers between 1 and ⟨18⟩. By definition of the ⟨19⟩ distance between column profiles, which this time involves the metric ⟨20⟩, we have
+@@ 797c6fff2e
+In this sum, the terms corresponding to a row ⟨1⟩ distinct from ⟨2⟩ and ⟨3⟩ involve ⟨4⟩, ⟨5⟩, ⟨6⟩, ⟨7⟩ and ⟨8⟩, which are all unchanged by the merger according to the first two points: these terms are therefore identical in both tables. It is consequently enough to check that the sum of the two terms with indices ⟨9⟩ and ⟨10⟩ in the old table equals the single term with index ⟨11⟩ in the new one. To this end, let
+@@ 3f75b44f47
+On the one hand, substituting ⟨1⟩ and ⟨2⟩, the term with index ⟨3⟩ of the old table equals
+@@ 67c1429b56
+and the same computation gives ⟨1⟩ for the term with index ⟨2⟩: the sum of the two terms therefore equals ⟨3⟩. On the other hand, since ⟨4⟩ and ⟨5⟩, the term with index ⟨6⟩ of the new table equals
+@@ e9e6013974
+The two quantities coincide, which completes the proof.
+⟨1⟩
+⟨2⟩
+@@ 99ae98aba7
+This property means that a CA is insensitive to the level of detail of the classification adopted, as long as the levels that are grouped or distinguished have the same conditional behaviour. A socio-professional category can be split into as many sub-categories as desired: as long as these sub-categories have the same profile, the analysis will remain strictly identical, not only on the row side but also on the column side. This is a guarantee of objectivity that few statistical methods can offer, and one understands the importance Benzécri attached to it, since his lexical tables contained precisely thousands of words whose grouping into families was largely conventional. Let us finally stress that this result is in no way automatic and that it stems jointly from the ⟨1⟩ metric \emph{and} from the weighting by masses: it is indeed the combination of the factor ⟨2⟩ in the metric and the factor ⟨3⟩ coming from the profile that produced the linearity in ⟨4⟩ that we exploited in the proof. Had we used the usual Euclidean distance between column profiles, the same computation would have given ⟨5⟩ on one side and ⟨6⟩ on the other, two quantities that differ as soon as both masses are non-zero: the Euclidean distance therefore does not satisfy the principle of distributional equivalence, which disqualifies it once and for all. The ⟨7⟩ metric is decidedly not an arbitrary choice.
+@@ 4c511b39db
+\subsubsection{Inertia of the cloud of profiles and link with the chi-squared}
+@@ 5ff5fad448
+We now have two weighted clouds equipped with a distance. Before setting out to project them, we must, exactly as we did in PCA, locate their centre of gravity and measure their dispersion. Let us begin with the centre of gravity, whose determination is immediate but whose result is very instructive. The \emph{barycentre} of the cloud of row profiles is by definition the mean of the profiles weighted by their masses, namely ⟨1⟩, the masses summing to 1. Now, for every integer ⟨2⟩ between 1 and ⟨3⟩, the ⟨4⟩-th component of this vector equals
+@@ c09891a359
+The barycentre of the cloud of row profiles is therefore the column marginal profile, that is, ⟨1⟩. This result, which takes two lines, is of considerable significance: it tells us that the centre of the cloud is the \emph{average profile}, the one we would observe if all the levels of ⟨2⟩ behaved in the same way, in other words the one we would observe under the independence hypothesis. The barycentre of the cloud is therefore, literally, the “independence point”. It follows that the position of a row profile \emph{relative to the barycentre} measures exactly the departure from independence of the corresponding level: the further a point is from the centre, the more specific the behaviour of the level it represents. We thus have a geometric translation of the statistical problem posed in the previous subsection, and there is no need to search long for what should be measured. By symmetry, the barycentre of the cloud of column profiles is of course the row marginal profile ⟨3⟩.
+@@ 831f153f81
+Let us then recall the general definition of the inertia of a weighted cloud, which generalizes the one we gave in PCA: given a cloud of points ⟨1⟩ with masses ⟨2⟩ and equipped with a distance ⟨3⟩, the \emph{total inertia} of the cloud is the sum of the squared distances of each point to the barycentre, weighted by the masses. In PCA, the masses all equalled ⟨4⟩ and the distance was the usual Euclidean distance, which indeed gave ⟨5⟩. Here, the masses are the marginal frequencies and the distance is the ⟨6⟩ distance: we therefore set
+@@ 5f5af20ae7
+We are now in a position to establish the pivotal result of this whole part, the one that bridges the independence test of the first subsection and the geometry of the second.
+@@ ee06200bf5
+⟨1⟩[The inertia of the cloud of profiles is the departure from independence]
+⟨2⟩
+⟨3⟩
+@@ eee77a59ab
+Let ⟨1⟩ and ⟨2⟩ be two natural numbers greater than or equal to 2 and let ⟨3⟩ be a contingency table with ⟨4⟩ rows and ⟨5⟩ columns, with grand total ⟨6⟩ and all of whose margins are strictly positive. Then the total inertia of the cloud of row profiles satisfies
+@@ 9dbbab08c2
+where ⟨1⟩ denotes Pearson's ⟨2⟩ statistic and ⟨3⟩ the matrix of standardized departures from independence. Moreover, the cloud of column profiles has the same total inertia, that is, ⟨4⟩.
+⟨5⟩
+⟨6⟩
+@@ b4e9e2d68d
+⟨1⟩
+Let ⟨2⟩ and ⟨3⟩ be two natural numbers greater than or equal to 2 and let ⟨4⟩ be a contingency table with ⟨5⟩ rows and ⟨6⟩ columns satisfying the assumptions of the statement. Since the barycentre of the cloud of row profiles is ⟨7⟩, going back to the definition of the ⟨8⟩ distance we get:
+@@ 29d9e5939c
+We recognize here exactly the definition of the ⟨1⟩ given in the previous subsection, which we showed equals ⟨2⟩ and can be written ⟨3⟩ for the Frobenius inner product. We could in fact have obtained this result without any computation, by invoking the identity ⟨4⟩ established in the previous subsection: indeed, summing the squares over ⟨5⟩ for fixed ⟨6⟩, we get
+@@ 81a5e8233e
+by the lemma on the ⟨1⟩ distance, and it only remains to sum over ⟨2⟩ to obtain ⟨3⟩.
+@@ 3d0e7888a7
+It remains to establish the equality of the inertias of the two clouds. Since the barycentre of the cloud of column profiles is ⟨1⟩ and the corresponding metric is ⟨2⟩, the computation carried out above, in which we simply swap the roles of the indices ⟨3⟩ and ⟨4⟩ as well as those of the margins ⟨5⟩ and ⟨6⟩, gives:
+@@ 5fc30115c4
+This last double sum is identical to the one obtained for the cloud of row profiles, the order of summation being irrelevant since this is a finite sum of non-negative terms. We therefore indeed have ⟨1⟩.
+⟨2⟩
+@@ 474e60cb2e
+This result calls for several comments, since it is the heart of the whole method. The first is epistemological: we have just shown that the ⟨1⟩ statistic, which we had built for purely inferential purposes as a measure of the gap between an observed table and a theoretical table, \emph{is} an inertia, that is, a geometric quantity measuring the dispersion of a cloud of points around its centre. A contingency table whose two variables are independent is a table all of whose row profiles coincide with the barycentre: the cloud is reduced to a point, its inertia is zero, there is strictly nothing to see. Conversely, the stronger the relationship between the two variables, the further the profiles move away from the average profile, the more dispersed the cloud, and the more material there will be for graphical representation. Here we have a crystal-clear answer to the question raised at the end of the first subsection: decomposing the ⟨2⟩ means decomposing an inertia, and we have known how to decompose an inertia since PCA. It will suffice to look for the directions of space that carry the largest share of this inertia, that is, to diagonalize. Each eigenvalue ⟨3⟩ that we obtain will then represent a share of ⟨4⟩, hence a share of the ⟨5⟩, and we will be able to say without abuse of language that the ⟨6⟩-th factor axis “explains ⟨7⟩ per cent of the departure from independence”.
+@@ 5fc6aaa2d9
+The second comment concerns the equality of the inertias of the two clouds, which is not a mere ornament of symmetry. It means that the cloud of row profiles and the cloud of column profiles contain \emph{the same amount of information}, and that analysing one or the other amounts to looking at the same phenomenon from two different angles. In PCA, nothing of the kind was true: the cloud of individuals lived in ⟨1⟩ and that of the variables in ⟨2⟩, their total inertias had no reason to coincide (that of the cloud of individuals was ⟨3⟩ in standardized PCA), and we had to establish a specific lemma on the eigenvalues of ⟨4⟩ and ⟨5⟩ to link the two analyses. Here, the symmetry is perfect from the outset, and it is this symmetry that will legitimize the \emph{simultaneous} representation of the levels of both variables on the same graph, which PCA allowed only at the cost of considerable precautions. We will moreover see in the subsection devoted to duality that the two analyses share not only their total inertia but also each of their eigenvalues.

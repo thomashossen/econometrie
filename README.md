@@ -1,6 +1,6 @@
 # Économétrie, data mining, économétrie appliquée — site de cours
 
-Site statique : il fonctionne tel quel sur GitHub Pages, sans étape de compilation côté serveur.
+Site statique : il fonctionne tel quel sur GitHub Pages, sans étape de compilation côté serveur. Il existe en français et en anglais : le bouton FR / EN en haut de chaque page passe à la même page dans l’autre langue.
 
 ## Mise en ligne sur GitHub Pages
 
@@ -16,9 +16,10 @@ Le dossier `outils/construction/work` et le dossier `outils/construction/node_mo
 
 ```
 index.html                      accueil (choix du cours)
-econometrie/                    une page par sous-section : chapitres 1 à 5, annexe A (exercices corrigés), annexe C (tables)
-data-mining/                    annexe B, parties B.1 à B.8
-econometrie-appliquee/          annexe B, partie trading algorithmique
+en/                             version anglaise : mêmes noms de pages qu’en français (en/index.html, en/econometrie/…)
+econometrie/                    une page par sous-section : chapitres 1 à 5, puis les tables statistiques en annexe
+data-mining/                    chapitres 1 à 8 (parties B.1 à B.8 du PDF)
+econometrie-appliquee/          chapitre 1 : coder en R ou en Python (partie A.5 du PDF) ; chapitre 2 : trading algorithmique (partie B.9)
 exercices.html                  catalogue filtrable de tous les exercices (générateurs, entraînements, corrigés)
 revisions.html                  programme du CC1, du CC2, de l’examen final, du data mining et de l’économétrie appliquée
 glossaire.html                  glossaire FR / EN
@@ -32,6 +33,8 @@ assets/js/figures.js            figures interactives
 assets/js/donnees.js            données générées : générateurs, épreuves, entraînements (ne pas modifier à la main)
 assets/js/glossaire-donnees.js  glossaire généré (ne pas modifier à la main)
 assets/js/recherche-index.js    index de recherche généré
+en/assets/js/                   données, entraînements et figures de la version anglaise (générés)
+assets/img/latex-en/            dessins TikZ et tableaux compilés de la version anglaise
 assets/vendor/katex/            KaTeX 0.16.11 (licence MIT)
 assets/fonts/                   Inter et Source Serif 4 (licence SIL OFL), hébergées sur le site
 outils/construction/            scripts qui produisent le site à partir du LaTeX
@@ -57,11 +60,12 @@ Prérequis : Python 3 avec `beautifulsoup4` et `playwright` (`pip install beauti
 
 Ce que fait la construction :
 
-1. `convert.py` découpe le LaTeX en pages (une par sous-section, plus les pages « Présentation » tirées de l’avant-propos de `chap00_titlepage.tex`) et le convertit avec pandoc ; théorèmes, propositions, démonstrations et corrigés sont repérés et numérotés à la suite, compléments de cours compris (110 énoncés).
+1. `convert.py` découpe le LaTeX en pages (une par sous-section, plus les pages « Présentation » de `apropos.py`) et le convertit avec pandoc ; théorèmes, propositions, démonstrations et corrigés sont repérés et numérotés à la suite, compléments de cours compris. Chaque cours a sa propre numérotation (voir « Numérotation » ci-dessous).
 2. `mathcollect.py`, `katex_batch.js` : toutes les formules sont rendues à la construction par KaTeX.
-3. `lhcheck.py` : **contrôle de l’interligne**. Chaque formule placée dans le texte est mesurée ; celles qui agrandiraient la ligne restent dans le texte, leur léger débordement étant neutralisé ; les très rares formules trop hautes (trois aujourd’hui) passent sur une ligne à part, annoncée par deux points. Une ponctuation qui suivrait une ligne mathématique est supprimée. L’interligne du texte reste ainsi toujours de 32 px.
+3. `lhcheck.py` : **contrôle de l’interligne**. Chaque formule placée dans le texte est mesurée ; celles qui agrandiraient la ligne restent dans le texte, leur léger débordement étant neutralisé ; les très rares formules trop hautes (trois aujourd’hui) passent sur une ligne à part, annoncée par deux points. Une ponctuation qui suivrait une ligne mathématique est supprimée. Les formules des exercices ajoutés pour le site sont mesurées de la même façon pendant `build.py`. L’interligne du texte reste ainsi toujours de 32 px.
 4. `images.py`, `latex_imgs.py` : figures du cours (PDF en SVG) ; les dessins TikZ et les tableaux `blockarray` sont compilés avec `pdflatex`.
-5. `build.py` écrit les pages, le plan, les sommaires, les pages communes, les données JS et copie les générateurs.
+5. `build.py` écrit les pages, le plan, les sommaires, les pages communes, les données JS et copie les générateurs ; `typo_final.py` passe enfin sur toutes les pages pour l’espace insécable avant « : ; ! ? ». Une formule courte et la ponctuation qui la suit sont réunies dans un bloc insécable (`span.colle`), si bien qu’une virgule ou un point ne commence jamais une ligne.
+6. `construire_en.sh` refait les étapes 1 à 5 en anglais (`ECO_LANG=en`, dans `work_en`), puis `assembler_en.py` place le résultat dans `en/` (voir « Version anglaise »).
 
 ### Ce qui ne vient pas du LaTeX
 
@@ -72,7 +76,11 @@ Ce que fait la construction :
 - `outils/construction/en_pratique.py` : les encarts « En pratique » placés en tête de page (à quoi sert la notion, métiers concernés).
 - `outils/construction/glossaire_plus.py` : termes ajoutés au glossaire, exemples d’usage et renvois « Voir aussi ».
 - `outils/construction/complements_cours.tex` : compléments de cours rédigés pour le site en LaTeX (modèle logistique en 2.6.4–2.6.5, critères d’information en 3.7.4, modèles logit et probit en 3.8.4–3.8.8, test de Chow et prévision en 4.2.4–4.2.6, erreurs-types robustes en 4.4.4). Chaque bloc `\apres{2.6.3}` est inséré après la sous-section indiquée ; ses énoncés sont numérotés avec ceux du cours, si bien que la numérotation du site s’écarte de celle du PDF à partir de la définition 20 (sous-section 2.6.4). Règle de rédaction : une ligne mathématique est annoncée par deux points et ne contient jamais de ponctuation.
-- `outils/construction/apropos.py` : les pages « Présentation du cours », rédigées pour le site ; elles remplacent l’avant-propos du PDF. `\lien{2.5}` y crée un lien vers la page 2.5.
+- `outils/construction/apropos.py` : les pages « Présentation du cours », rédigées pour le site ; elles remplacent l’avant-propos du PDF. `\lien{2.5}` y crée un lien vers la page dont le numéro **dans le PDF** est 2.5 (le lien affiche le numéro du site).
+- `outils/construction/exercices_cours.py` : un court exercice corrigé après chaque rappel du chapitre 1 (liste `RAPPELS`, dans l’ordre des titres numérotés de chaque page).
+- `outils/construction/exercices_fin.py` : les exercices corrigés de fin de page, qui reprennent toutes les notions de la page (dictionnaire `FIN`, indexé par le numéro de la page dans le PDF). Les énoncés sont écrits en LaTeX léger : `\(…\)` pour une formule dans le texte, `\[…\]` pour une ligne mathématique, une ligne vide entre deux paragraphes.
+- `outils/construction/python_r.py` : l’équivalent Python (pandas, statsmodels, scipy, matplotlib) de chaque code R du chapitre « Apprendre à coder », dans l’ordre des encadrés ; un bouton R / Python dans l’encadré bascule de l’un à l’autre, et le choix est mémorisé d’une page à l’autre.
+- `outils/construction/curriculum.py`, `INTROS` : la courte introduction des pages de chapitre ; `ANNEXE_REMPLACEE` et `ANNEXE_DEPLACEE` : ce que sont devenus les exercices de l’ancienne annexe A (voir ci-dessous).
 - `outils/construction/convert.py`, liste `RETOUCHES` : passages du LaTeX retirés du site (aujourd’hui, une phrase de B.9.3 sur la notation du projet)
 - `assets/js/flash.js` : les exercices d’entraînement ; pour en ajouter un, copiez un bloc `T['…'] = { titre, gen }` et ajoutez son identifiant dans `FLASH` de `curriculum.py`.
 - `assets/js/figures.js` : les figures interactives.
@@ -81,10 +89,42 @@ Après une modification de ces fichiers Python, relancez simplement `python3 bui
 
 ## Corrections du LaTeX
 
-Le site est construit à partir d’une copie corrigée du LaTeX. Les 281 corrections (coquilles, accords, indices de sommation, et 47 hypothèses, formules ou conclusions inexactes) sont listées dans `outils/construction/corrections.py`, chacune avec son motif ; le détail lisible est dans `CORRECTIONS.md`, livré avec le dossier `05_chapitres` corrigé.
+Le site est construit à partir d’une copie corrigée du LaTeX. Les 310 corrections (coquilles, accords, indices de sommation, hypothèses, formules, codes R et conclusions inexactes) sont listées dans `outils/construction/corrections.py`, chacune avec son motif ; le détail lisible est dans `CORRECTIONS.md`, livré avec le dossier `05_chapitres` corrigé.
 
 - Si vous remplacez votre dossier `05_chapitres` par la version corrigée, il n’y a plus rien à faire : la construction lit directement vos fichiers.
 - Si vous préférez garder vos fichiers d’origine, `python3 appliquer_corrections.py SOURCE DESTINATION` (dans `outils/construction`) en produit une copie corrigée, avec `CORRECTIONS.md` ; indiquez alors `DESTINATION` comme `SRC` dans `config.py`. `python3 appliquer_corrections.py --verifier` dit si chaque correction trouve encore son texte dans `SRC` (sur un LaTeX déjà corrigé, toutes sont « introuvables », ce qui est normal).
+
+## Version anglaise
+
+La version anglaise est construite à partir du même LaTeX : chaque paragraphe est remplacé par sa traduction au moment de la conversion. Tout se trouve dans `outils/construction/i18n/` :
+
+- `en/*.txt` : les traductions du cours (une entrée `@@ clé` par paragraphe, la clé étant l’empreinte du paragraphe français ; les formules et les commandes sont masquées par des jetons `⟨1⟩`, `⟨2⟩`… à recopier tels quels) et des données (`en/donnees-*.txt` : points à retenir, questions, glossaire, exercices, programme) ;
+- `en/ui.dico` (interface), `en/maths.dico` (textes des formules), `en/code.dico` (commentaires et libellés des codes R et Python), `en/dessins.dico` (étiquettes des dessins TikZ), `en/js.dico` (textes des entraînements et des figures interactives) : une entrée `français ⟶ anglais` par ligne ;
+- `decoupe.py` (découpage en paragraphes), `traduire.py` (traduction des pages), `donnees.py` (traduction des données), `js_en.py` (version anglaise de `flash.js` et `figures.js`).
+
+Si le LaTeX change, un paragraphe modifié n’a plus de traduction : il reste en français dans la version anglaise et apparaît dans `work_en/traductions_manquantes.txt`. Pour compléter :
+
+```
+cd outils/construction
+python3 i18n/extraire.py             # écrit i18n/source/<lot>.txt : les paragraphes sans traduction
+python3 i18n/extraire_donnees.py     # idem pour les données
+python3 i18n/verifier.py             # contrôle les traductions (jetons, commandes, nombres)
+```
+
+Ajoutez les traductions dans un fichier `i18n/en/<nom>.txt`, au même format, puis relancez `sh construire_en.sh`. Dans les traductions du cours, les nombres sont recopiés à la française (`0,5`, `10~000`) : la conversion en écriture anglaise est automatique.
+
+Les générateurs d’exercices sont communs aux deux langues : la version anglaise les ouvre avec `?lang=en`.
+
+## Numérotation
+
+- **Économétrie** : chapitres 1 à 5, sections et sous-sections comme dans le PDF ; les titres de paragraphe non numérotés du LaTeX sont numérotés à la suite (1.2.1.1, 1.2.1.2…). Les énoncés (définitions, théorèmes, propositions…) sont numérotés de 1 à 90 sur l’ensemble du cours. Les tables statistiques (annexe C du PDF) forment une annexe sans numéro.
+- **Data mining** : les parties B.1 à B.8 du PDF deviennent les chapitres 1 à 8 ; énoncés numérotés de 1 à 20.
+- **Économétrie appliquée** : la partie A.5 du PDF (apprendre à coder) devient le chapitre 1, augmenté d’un exercice complet en R ou en Python (1.4) ; la partie B.9 (trading algorithmique) devient le chapitre 2.
+- Partout, les numéros de page du PDF restent les identifiants internes (`curriculum.py`, `comprehension.py`, `exercices_fin.py`…) ; seul l’affichage change.
+
+## Ancienne annexe A
+
+L’annexe A (exercices corrigés) n’existe plus en tant que telle. Les exercices déjà disponibles sous forme de générateur sont remplacés par ce générateur, placé dans la page du cours correspondante (`ANNEXE_REMPLACEE` : A.1.4 → econ5, A.2.4 → econ13, A.2.5 → econ10, A.3.1 → econ3, A.3.2 et A.3.3 → econ2, A.3.4 → econ15, A.3.5 → econ14, A.3.6 → econ11, A.4.1 et A.4.2 → econ6, A.4.3 → econ8, A.4.4 → econ12, A.4.5 et A.4.6 → econ7). Les exercices sans générateur sont insérés, avec leur corrigé, dans la page dont ils mettent en œuvre les notions (`ANNEXE_DEPLACEE` : A.1.1 → 2.5.2, A.1.2 → 2.5.1, A.1.3 → 2.6.5, A.2.1 → 3.1.2, A.2.2 → 3.7.3, A.2.3 → 3.7.2) ; les renvois du cours vers ces exercices pointent vers leur nouvelle place.
 
 ## Points à reprendre dans le LaTeX
 

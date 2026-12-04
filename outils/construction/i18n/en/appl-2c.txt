@@ -1,0 +1,193 @@
+@@ cb409f4b7c
+When \emph{backtesting} a strategy, what matters is not only comparing the initial investment with the final result. One must indeed study how the strategy evolved throughout the test period. In particular, there may be sharp jolts that distort the reading. What would you think of a strategy that made ⟨1⟩ over 10 years, and ⟨2⟩ last year? Would you accept it being presented to you as a strategy that “makes almost 14~\%{} a year on average”? Next year, do you really expect 14~\%{} given what happened over the last eleven years? Would you not say that last year was a stroke of luck? Conversely, suppose an investment more than doubled in four years, but that during this period your investment lost 80~\%{} of its value (a reference to Bitcoin between early 2018 and early 2022): would you have been serene during those four years?
+@@ f6cb395cc1
+It is to understand these points that the \emph{drawdown} and the \emph{run-up} were designed: while the former denotes the size of the fall recorded between the highest and the lowest point of an investment, a client account or a fund over a given period, the \emph{run-up} is the reverse: it is the size of the rise recorded between the lowest and the highest point of an investment, a client account or a fund over a given period. Both the \emph{drawdown} and the \emph{run-up} can be expressed either as a percentage or as a value. Thus the \emph{drawdown} answers the question “had I entered at the worst moment of the strategy and exited at the worst moment, how much would I have lost?”, while the \emph{run-up} answers the question “had I entered at the best moment of the strategy and exited at the best moment, how much would I have gained?”. Let us illustrate the concept with the following example: suppose a client account goes from 7000 to 9000~euros, then falls back to 6000~euros, before ending at 7500. In this case, the \emph{drawdown} is 3000~euros (⟨1⟩) and the \emph{run-up} is 2000~euros (⟨2⟩).
+@@ 8ef7c7e8e4
+⟨1⟩
+Now that we understand what the \emph{drawdown} and the \emph{run-up} are, we need to encode them. Let us return to our study:
+@@ 9fe3e36b60
+In cryptocurrencies, it is often said that one must be prepared to lose everything, given the extreme volatility of the market. Note, however, that professional \emph{traders} who trade products other than cryptocurrencies are sidelined for incompetence if their \emph{drawdown} exceeds 30~\%{} (sometimes even 20~\%) of the value of the portfolio entrusted to them\ldots
+⟨1⟩
+⟨2⟩
+@@ b21bdd43ec
+⟨1⟩
+To guide you through the short 5-point coding exercise, which you must carry out following the 140~lines of the previous code, the architecture of the code that superimposes the curve of the strategy's evolution and that of the Ethereum closing price is given above: only a few pieces of information are missing (seven exactly, indicated by ellipses); it is up to you to complete them so that the code returns the expected graph, shown below. What do you notice about the choice of scales of the graph? To what extent does the “double scale” of the vertical axis properly render the performance of the strategy relative to that of the underlying asset? Having answered this question in the introduction of your mini-report, you will have to analyse the performance of the strategy: you can then draw on the following part, on the criteria for assessing a good \emph{backtest}, to write your commentary of about one page.
+⟨2⟩
+@@ fd1b0380e1
+⟨1⟩
+Let us start with the lines of code to be added to the strategy:
+@@ 858d954a69
+Here is the graph, named “\texttt{plot.pdf}”, that we obtain:
+@@ a3107696d8
+Look at the missing parameters: on line 148, \texttt{main} gives the title of the graph: it is therefore easy to complete the missing character string given the graph (note that the syntax \texttt{"line 1 \textbackslash n line 2"} forces a line break). As for the other missing parameter on the same line, the typical syntax for plotting a curve is \texttt{plot(x,y)}, where \texttt{y} is the explained variable (vertical axis: here the closing price and the performance of the strategy) and \texttt{x} the explanatory variable (horizontal axis: the date). Then find in the database \texttt{db\_week} which column gives the relevant date for you: if it is indeed the variable \texttt{week}, it suffices to write \texttt{db\_week\$week} to refer to the column \texttt{week} of the database \texttt{db\_week}. The same remark applies to line 151, where the ellipses replace the time bounds of the horizontal axis: what is the earliest date and what is the latest date? By locating the date column again, you should be able to complete the missing elements without difficulty\ldots{} It remains to explain the role of the vector \texttt{lnames} on line 157, so named (the modeller's choice, for “\emph{legend names}”). Look at line 158 alongside the graph: the legend is shown on the graph in the box at the top left, according to the names defined by the option \texttt{legend = lnames}. What, then, are the two missing character strings?
+⟨1⟩
+@@ cb3f891d0f
+\textbf{Criteria for assessing a good \emph{backtest}}
+@@ 4846b55791
+First of all, be aware that it is rather unlikely that your strategy will lead to a good \emph{backtest} according to the criteria we are about to define. Let us come to the criteria for assessing a \emph{backtest}. Two aspects must be taken into account: on the one hand, the very structure of the strategy and of the \emph{backtest}, and on the other hand, the analysis of the results of the strategy. For the latter part, an investor with a prudent risk profile will not assess the same criteria as an investor with an aggressive risk profile. A distinction must therefore be made between these two profiles: we denote by ⟨1⟩ a “prudent” strategy, which smooths market fluctuations (the idea is not to lose when the market plunges, even if it means gaining little when the market rises), and by ⟨2⟩ an “aggressive” strategy, which amplifies market fluctuations (the idea this time is to gain a lot when the market soars, even if it means losing when the market plunges). We will adopt the following key: on the one hand, for the positive aspects of the \emph{backtest}, “⟨3⟩” will denote elements that are indispensable for a “{good}” strategy or a “{good}” \emph{backtest}, “⟨4⟩” elements that are important but not essential for a “{good}” strategy or a “{good}” \emph{backtest}, and “⟨5⟩” “{bonus}” elements that are not necessary for a “{good}” strategy or a “{good}” \emph{backtest}; on the other hand, for the negative aspects of the \emph{backtest}, “⟨6⟩” will indicate a negative point of a strategy, “⟨7⟩” a point that invites one to turn away from a strategy, and “⟨8⟩” a red line that requires the strategy to be rejected.
+@@ 2e39d25c3d
+⟨1⟩
+⟨2⟩
+\item\textsc{Structural information on the backtest}
+⟨3⟩
+\item Start and end dates of the \emph{backtest}⟨4⟩⟨5⟩
+\item Test period of at least 1~000 candles (15-minute \emph{timeframe}: about 35 000 points per year; 1-hour \emph{timeframe}: about 8~500 points per year)⟨6⟩⟨7⟩
+\item Test period of at least 10~000~candles (15-minute \emph{timeframe}: at least 4 months of study; 1-hour \emph{timeframe}: at least 13 months of study)⟨8⟩⟨9⟩
+\item Brokerage fees taken into account (equal to the maximum brokerage fees of the chosen broker)⟨10⟩⟨11⟩
+\item Brokerage fees slightly increased to account for market tensions (\emph{market order} not executed exactly at the current price, \emph{limit order} not executed because of a lack of liquidity, etc.)⟨12⟩⟨13⟩
+⟨14⟩
+@@ 70edfad34e
+⟨1⟩
+\item\textsc{Structural information on the strategy}
+⟨2⟩
+\item Brief description of the backtested strategy: asset or pair tested, \emph{timeframe}, “class” of strategy (rebounds, continuation, mean reversion, \emph{machine learning}, etc.), any \emph{stop-loss} and \emph{take-profit}⟨3⟩⟨4⟩
+\item Detailed description of the strategy: construction of the entry and exit conditions of positions⟨5⟩ ⟨6⟩
+\item Whether or not pyramiding of positions is allowed; if so, maximum number of simultaneous positions⟨7⟩⟨8⟩
+\item Whether or not leverage is possible; if so, maximum leverage⟨9⟩⟨10⟩
+\item Comparison of the strategy's performance with the historical performance of the underlying asset (comparison with a “\emph{buy-and-hold}” strategy)⟨11⟩⟨12⟩
+⟨13⟩
+@@ 6396c4eb2d
+⟨1⟩
+\item \textsc{Presentation of the backtest results}
+⟨2⟩
+\item Total number of positions taken, number (and percentage) of winning and losing positions, number of consecutive winning and losing positions, total performance in percent⟨3⟩⟨4⟩
+\item Performance of the best and worst positions, median performance of all positions, average performance and volatility of all positions, of winning positions and of losing positions⟨5⟩ ⟨6⟩
+\item Graph of the evolution of the strategy's performance⟨7⟩ ⟨8⟩
+\item Maximum \emph{run-up} and \emph{drawdown}⟨9⟩⟨10⟩
+\item Evolution of the \emph{run-up} and \emph{drawdown}⟨11⟩⟨12⟩
+\item \emph{Value-at-risk} at the 1~\%, 5~\%, 10~\%{} and 25~\% levels⟨13⟩⟨14⟩
+\item \emph{Value-at-risk} at the 99~\%, 95~\%, 90~\%{} and 75~\% levels⟨15⟩⟨16⟩
+⟨17⟩
+@@ 07c52e5573
+⟨1⟩
+\item \textsc{Raw analysis of the backtest results}
+⟨2⟩
+\item Total number of non-pyramided positions taken during the \emph{backtest} greater than or equal to 100⟨3⟩ ⟨4⟩⟨5⟩⟨6⟩
+\item Total number of non-pyramided positions taken during the \emph{backtest} greater than or equal to 400⟨7⟩⟨8⟩⟨9⟩⟨10⟩
+\item Maximum \emph{drawdown} below ⟨11⟩~\%⟨12⟩⟨13⟩⟨14⟩⟨15⟩
+\item Maximum \emph{drawdown} below ⟨16⟩~\%⟨17⟩⟨18⟩⟨19⟩⟨20⟩
+\item Percentage of positive positions ⟨21⟩~\%⟨22⟩⟨23⟩⟨24⟩⟨25⟩
+\item Performance of positions close to the MFE⟨26⟩ ⟨27⟩⟨28⟩⟨29⟩
+\item Max. \emph{run-up} greater (in abs. value) than max. \emph{drawdown}⟨30⟩⟨31⟩⟨32⟩⟨33⟩
+\item Gain of the best position greater (in absolute value) than the maximum loss of the worst position⟨34⟩⟨35⟩⟨36⟩⟨37⟩
+\item Ratio of average performance to volatility of positions ⟨38⟩⟨39⟩⟨40⟩⟨41⟩⟨42⟩
+\item Net median performance is positive, and the net average performance of winning positions is slightly greater (in absolute value) than the net performance of losing positions⟨43⟩⟨44⟩⟨45⟩⟨46⟩
+\item Net median performance is positive, and the net average performance of winning positions is much greater (in absolute value) than the net performance of losing positions⟨47⟩⟨48⟩⟨49⟩⟨50⟩
+\item Net median performance is positive, and the net average performance of winning positions is slightly smaller (in absolute value) than the net performance of losing positions⟨51⟩⟨52⟩⟨53⟩⟨54⟩
+\item Net median performance is (slightly) negative, and the net average performance of winning positions is (in absolute value) much greater than the net performance of losing positions⟨55⟩⟨56⟩⟨57⟩⟨58⟩
+⟨59⟩
+@@ 2bc5caff71
+⟨1⟩
+\item\textsc{Comparison with a buy-and-hold strategy}
+⟨2⟩
+\item At least one phase during the test period when the price of the underlying asset soared⟨3⟩⟨4⟩⟨5⟩⟨6⟩
+\item At least one phase during the test period when the price of the underlying asset plunged⟨7⟩⟨8⟩⟨9⟩⟨10⟩
+\item Performance of the strategy greater than that of a \emph{buy-and-hold} strategy over the \emph{backtest} period⟨11⟩⟨12⟩⟨13⟩⟨14⟩
+\item Not too much loss if the market plunges⟨15⟩⟨16⟩⟨17⟩⟨18⟩
+\item Large losses when the market plunges⟨19⟩⟨20⟩⟨21⟩⟨22⟩
+\item Large gains in favourable conditions⟨23⟩⟨24⟩⟨25⟩⟨26⟩
+\item Small gains in favourable conditions⟨27⟩⟨28⟩⟨29⟩⟨30⟩
+⟨31⟩
+⟨32⟩
+@@ a5ddd43e08
+⟨1⟩
+\textbf{Example of a \emph{backtest} analysis}
+@@ 71808bd62c
+We will now put to the test the set of specifications we have just detailed, to assess the \emph{backtest} of a strategy coded (in \texttt{Python}) that aims to speculate on rebounds in the price of a cryptocurrency, Aave. In other words, as soon as the price of Aave has fallen by more than a certain percentage (threshold), we buy Aave. No other information is given except that there is no leverage (although up to 24~positions can be held at the same time). The following information is given on the \emph{backtest} of this rather mysterious strategy:
+⟨1⟩
+\item \textsc{Summary}
+⟨2⟩
+\item Simulated fees: 0.26~\%{} (performance computed with fees of 0.325~\%)
+\item Total performance without reinvesting gains: 79.048~\%{} net
+\item Test period (DD/MM/YYYY): from 15/10/2020 to 15/10/2021
+\item Average monthly performance without reinvesting gains: 6.497~\%{} net
+⟨3⟩
+@@ c28c1fe97f
+\item \textsc{Structure of gains and losses}
+⟨1⟩
+\item Number of positions: 586
+\item Number of winning positions: 336
+\item Percentage of winning positions: 57.338~\%
+\item Number of losing positions: 250
+\item Percentage of losing positions: 42.662~\%
+\item Maximum number of consecutive winning positions: 23
+\item Maximum \emph{run-up}: 110.544~\%
+\item Maximum number of consecutive losing positions: 14
+\item Maximum \emph{drawdown}: ⟨2⟩~\%
+⟨3⟩
+@@ 94395bedf8
+\item \textsc{Mean and standard deviation of positions}
+⟨1⟩
+\item Average net performance of all positions: 0.135~\%
+\item Average net performance of winning positions: 0.945~\%
+\item Average net performance of losing positions: ⟨2⟩~\%
+\item Volatility of all positions: 1.289~\%
+\item Volatility of winning positions: 0.898~\%
+\item Volatility of losing positions: 0.863~\%
+⟨3⟩
+@@ fa56d36a63
+\item \textsc{{Value-at-risk}}
+⟨1⟩
+\item Net gain of the best position: 4.801~\%
+\item 1~\%{} of positions earned more than 4.180~\%{} net
+\item 5~\%{} of positions earned more than 2.203~\%{} net
+\item 10~\%{} of positions earned more than 1.494~\%{} net
+\item 25~\%{} of positions earned more than 0.825~\%{} net
+\item Net median performance: 0.177~\%
+\item 25~\%{} of positions lost more than ⟨2⟩~\%{} net
+\item 10~\%{} of positions lost more than ⟨3⟩~\%{} net
+\item 5~\%{} of positions lost more than ⟨4⟩~\%{} net
+\item 1~\%{} of positions lost more than ⟨5⟩~\%{} net
+\item Net loss of the worst position: ⟨6⟩~\%
+⟨7⟩
+⟨8⟩
+@@ aedf699c27
+Visually, the strategy evolved as follows relative to its underlying asset over the period:
+⟨1⟩
+⟨2⟩
+⟨3⟩
+@@ f435bf51c0
+So what should we think of this strategy? Let us turn to the analysis of the data:
+@@ 195706fe3c
+⟨1⟩
+\item \textsc{Structure of the {backtest}}
+⟨2⟩
+\item The simulated fees are higher than those charged on Binance: actual performance is therefore probably underestimated; this is positive.
+\item The study period of the \emph{backtest} (one year for a 1h \emph{timeframe}) is a little short: a few more months would have been welcome.
+\item {More} than 400 positions were taken, but pyramiding is allowed (up to 24 at the same time). What about the number of non-pyramided positions? Answer: 82, too low, and stated nowhere.
+\item The performance is obtained without leverage. This therefore means, since up to 24 positions can be pyramided, that only 1/24th of the portfolio is invested in each position (taken into account in the test).
+⟨3⟩
+@@ 38f00b0ff4
+\item \textsc{Structure of gains and losses}
+⟨1⟩
+\item The percentage of winning positions is respectable but will not be enough to convince a prudent investor; likewise, the \emph{drawdown} is too high for the prudent investor.
+\item Volatility is high relative to the average performance of positions. Moreover, the relative symmetry of gains and losses should not reassure the prudent investor, especially with a barely positive median performance.
+⟨2⟩
+@@ f2c06bc785
+\item \textsc{Comparison with a {buy-and-hold} strategy}
+⟨1⟩
+\item Between May and July 2021, the price of Aave collapsed but the strategy continued to make a little money: this point will reassure the prudent investor.
+\item On the other hand, performance has been sluggish since July 2021, even though the price of Aave started to rise again: this point will put off the aggressive investor.
+⟨2⟩
+⟨3⟩
+@@ 096eee9b5a
+Thus, even though the \emph{backtest} graph looks rather enticing (although one could criticize sluggish performance since May 2021), crucial structural information is missing to take a stance; moreover, both prudent and aggressive investors may see “\emph{red flags}” in this strategy. Yet if you had been presented with a robot making 6.5~\%{} net per month, would you have bought it?
+@@ 0369461c5d
+⟨1⟩
+You now know how to analyse a strategy, and all the points of a \emph{backtest} that must be analysed to determine its quality. It is now up to you to encode your own strategy. First, select the cryptocurrency that interests you (you will therefore modify line~4, since \emph{a priori} you will not choose Ethereum). Do not forget beforehand to modify the directory of your file, since the one shown on line~2 corresponds to your teacher's computer and not to yours! Next, you will choose to implement your strategy on a daily or weekly \emph{timeframe}: avoid the latter \emph{timeframe} if there are not at least 1000~weeks, which would be far too short for a relevant \emph{backtest} (note that there are only 244~test weeks in the \emph{backtest} of the three soldiers strategy, but this is a course to give you the keys to technical analysis; the strategy itself is worthless). In other words, on your side, you will have to use a daily \emph{timeframe}. From line~35 onwards, remember therefore to replace the mentions “\texttt{db\_week}” by “\texttt{db\_day}”, and to retitle the graphs by replacing “Ethereum” with the name of the cryptocurrency you have chosen on the one hand, and “weekly” with “daily” on the other. There remains the hardest part for you, namely establishing a “real” strategy, and therefore modifying the entry signal. For example, if your entry signal is that the RSI is above 70 \emph{and} the MACD is positive, replace line 65 (if you are on a daily \emph{timeframe}) by:
+@@ 4a04291f5e
+Note that the \emph{conjunction} “and” is expressed by the symbol “\&” in \texttt{R} as in \texttt{Python} (with \texttt{pandas}). Another example: if your entry signal is that the RSI is above 70 \emph{or} the MACD is positive, replace line 65 (if you are on a daily \emph{timeframe}) by:
+@@ 6d63498930
+Note that the \emph{disjunction} “or” is expressed by the symbol “|” in \texttt{R} as in \texttt{Python} (with \texttt{pandas}). It is up to you to do the same with the exit signal, so that you have a first complete strategy ready to be backtested and analysed by you.
+⟨1⟩
+@@ 411bf9a88f
+\textbf{Have you really grasped the essentials of the introductory course on algorithmic \emph{trading}?} To find out, check for example that you are able to answer the following questions in detail (at least one page per question):
+⟨1⟩
+\item Explain what short selling is. Give an example of a successful short sale and an example of a short sale that ended in a loss.
+\item Explain what leverage is on the stock market. Give an example. Quantify the liquidation threshold of a leveraged position.
+\item What is a limit order? What is a market order? What are the advantages and drawbacks of both options, and when should each be preferred?
+\item How is the MACD computed? In particular, recall the definition of an exponential moving average (MA) of order ⟨2⟩ for a sequence ⟨3⟩. How should the MACD be used?
+\item How are Bollinger bands (BB) computed? In particular, recall the definition of the simple MA of order ⟨4⟩ for a sequence ⟨5⟩. How should BB be used?
+\item What phenomena does the RSI reflect? Explain the strategy of betting on RSI divergences.
+\item Briefly define \emph{value-at-risk}, \emph{expected shortfall}, \emph{drawdown} and \emph{run-up}. What level of \emph{drawdown} should not be exceeded?
+⟨6⟩

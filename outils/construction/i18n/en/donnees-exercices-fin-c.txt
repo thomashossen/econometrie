@@ -1,0 +1,300 @@
+@@ Dd7d175255d
+(a) \(\widehat{b}\) is a linear combination of the \(Y_i\), hence of Gaussian disturbances: \(\widehat{b}\sim\mathcal N\left(b,\frac{\sigma^2}{10}\right)\).
+
+(b) With \(n-2=3\) degrees of freedom, \(\frac{3\,\widehat{\sigma^2}}{\sigma^2}\) follows a \(\chi^2\) distribution with 3 degrees of freedom. The independence of \(\widehat{b}\) and \(\widehat{\sigma^2}\) is what makes it possible to build the Student statistic, the ratio of a normal variable to the square root of an independent \(\chi^2\).
+@@ Daa36b8bc99
+The normality of the residuals of a regression is tested with the Shapiro-Wilk test, and a \(p\)-value of 0.03 is obtained.
+
+(a) State the null hypothesis and the alternative hypothesis of the test.
+
+(b) Conclude at the 95% confidence level, then at the 99% confidence level.
+
+(c) What do the type I error and the type II error represent in this context?
+@@ Da18bcbc354
+(a) \((H_0)\): the disturbances follow a normal distribution; \((H_1)\): they do not follow a normal distribution.
+
+(b) At the 95% confidence level (\(\alpha=0.05\)), \((H_0)\) is rejected since \(0.03<0.05\). At the 99% confidence level (\(\alpha=0.01\)), it is not rejected since \(0.03>0.01\).
+
+(c) The type I error consists in wrongly concluding that the disturbances are not Gaussian (false positive), with probability \(\alpha\). The type II error consists in accepting normality when it is false (false negative).
+@@ Dfc765272f1
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions. The disturbances are assumed Gaussian, and we found \(\widehat{\sigma^2}=1.2\).
+
+(a) If \(Z_1\), \(Z_2\) and \(Z_3\) are independent standard normal variables, what are the expectation and variance of \(Z_1^2+Z_2^2+Z_3^2\)?
+
+(b) Build a 95% confidence interval for \(\sigma^2\), given that the 2.5% and 97.5% quantiles of a \(\chi^2\) distribution with 3 degrees of freedom are about 0.216 and 9.348.
+@@ Daa093cb274
+(a) This sum follows a \(\chi^2\) distribution with 3 degrees of freedom. Each \(Z_i^2\) has expectation 1 and variance \(\mathbb{E}[Z_i^4]-1=3-1=2\): the sum has expectation 3 and variance 6.
+
+(b) Since \(\frac{3\,\widehat{\sigma^2}}{\sigma^2}\) follows a \(\chi^2\) distribution with 3 degrees of freedom, with probability 0.95:
+\[0.216\leq\dfrac{3\times 1.2}{\sigma^2}\leq 9.348\qquad\text{that is,}\qquad 0.385\leq\sigma^2\leq 16.7\]
+The interval is very wide: with three degrees of freedom, the variance is very poorly known.
+@@ D2ecdbe144e
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions. The disturbances are assumed Gaussian; we found \(\widehat{b}=0.8\) and a standard error of 0.346. The quantiles of a Student distribution with 3 degrees of freedom are 2.353 (at 95%) and 3.182 (at 97.5%).
+
+(a) At the 95% confidence level, test the hypothesis \((H_0):b=0\) against \((H_1):b\neq 0\).
+
+(b) Test \((H_0):b=0\) against \((H_1):b>0\) at the same level.
+
+(c) Give a 95% confidence interval for \(b\).
+@@ D997189f319
+(a) The Student statistic equals \(\widehat{t}=\frac{0.8}{0.346}\approx 2.31\). Since \(|\widehat{t}|<3.182\), \((H_0)\) is not rejected: the slope is not significantly different from 0 at the 95% confidence level (the two-sided \(p\)-value is about 0.10).
+
+(b) For the right-tailed test, \(\widehat{t}\) is compared with 2.353: \(2.31<2.353\), so \((H_0)\) is still not rejected, narrowly.
+
+(c) \(0.8\pm 3.182\times 0.346\), that is, about \([-0.30,1.90]\). The interval contains 0, which is consistent with the two-sided test.
+@@ Dacd7778eda
+(a) In the dataset (D) (\(n=5\), one regressor, \(R^2=0.64\)), compute the Fisher statistic of the test of overall significance. Compare it with the square of the Student statistic of the previous page (2.31), and conclude, given that the 95% quantile of the Fisher distribution with 1 and 3 degrees of freedom equals 10.13.
+
+(b) In another model estimated on \(n=30\) observations with \(K=4\) parameters, the residual sum of squares equals 50; imposing \(p=2\) constraints raises it to 62. Test these constraints at the 95% confidence level (the 95% quantile of the Fisher distribution with 2 and 26 degrees of freedom equals 3.37).
+@@ D772817569b
+(a) \(\widehat{F}=\frac{R^2}{1-R^2}\times\frac{n-(k+1)}{k}=\frac{0.64}{0.36}\times 3\approx 5.33\), which is indeed \(2.31^2\): with a single regressor, the overall Fisher test and the two-sided Student test coincide. Since \(5.33<10.13\), the hypothesis of a zero slope is not rejected.
+
+(b) \(\widehat{F}=\frac{(62-50)/2}{50/26}\approx 3.12<3.37\): the constraints are not rejected, and can therefore be imposed on the model.
+@@ D251cf2b234
+A consumption function \(C_t=b_0+b_1R_t+u_t\) is estimated over 45 years, and a break is suspected after a crisis: 20 years before, 25 after. The residual sums of squares are 120 over the whole period, 40 before the crisis and 50 after.
+
+(a) Write the null hypothesis of the Chow test.
+
+(b) Compute the statistic and conclude at the 95% confidence level (the 95% quantile of the Fisher distribution with 2 and 41 degrees of freedom equals 3.23).
+@@ D99a844b944
+(a) \((H_0)\): the coefficients are the same before and after the crisis (\(b_0\) and \(b_1\) unchanged).
+
+(b) The unrestricted model (two separate regressions) has a residual sum of squares of \(40+50=90\) and \(n-2K=45-4=41\) degrees of freedom; there are \(K=2\) constraints. Hence \(\widehat{F}=\frac{(120-90)/2}{90/41}\approx 6.83>3.23\): the stability of the coefficients is rejected; the crisis changed consumption behaviour.
+@@ D4ee3918a2d
+Take the example of the previous page with an indicator \(D_t\) equal to 1 after the crisis: \(C_t=b_0+b_1R_t+\delta_0D_t+\delta_1D_tR_t+u_t\).
+
+(a) Interpret \(\delta_0\) and \(\delta_1\).
+
+(b) Which hypothesis must be tested to recover the Chow test? With which distribution?
+
+(c) How can one test only for a change in the marginal propensity to consume?
+@@ Deca34f3430
+(a) Before the crisis, the constant is \(b_0\) and the slope \(b_1\); after the crisis, they become \(b_0+\delta_0\) and \(b_1+\delta_1\). \(\delta_0\) and \(\delta_1\) therefore measure the changes in constant and slope.
+
+(b) We test \((H_0):\delta_0=\delta_1=0\) with a Fisher test with 2 and \(n-4=41\) degrees of freedom: this is exactly the Chow test, and we recover \(\widehat{F}\approx 6.83\).
+
+(c) With a Student test on the coefficient \(\delta_1\) alone.
+@@ D02d817ae0b
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions. We have \(\widehat{a}=2.6\), \(\widehat{b}=0.8\) and \(\widehat{\sigma^2}=1.2\). We want to forecast \(Y_0\) for \(X_0=6\).
+
+(a) Compute the point forecast.
+
+(b) Compute the estimated variance of the forecast error, then a 95% prediction interval (the 97.5% quantile of a Student distribution with 3 degrees of freedom equals 3.182).
+@@ D813f720129
+(a) \(\widehat{Y}_0=2.6+0.8\times 6=7.4\).
+
+(b) The variance of the forecast error equals \(\sigma^2\left(1+\frac{1}{n}+\frac{(X_0-\overline{\textbf{X}})^2}{\sum(X_i-\overline{\textbf{X}})^2}\right)=\sigma^2\left(1+0.2+\frac{9}{10}\right)=2.1\,\sigma^2\), estimated by \(2.52\); the standard error is about 1.59. The prediction interval is \(7.4\pm 3.182\times 1.59\), that is, about \([2.35,12.45]\). It is wide: we are extrapolating outside the range of the observed \(X\), and the disturbance of the new observation adds to the uncertainty about the coefficients.
+@@ D152d2a45f3
+A regression with a constant and three regressors, estimated on 27 annual observations, gives a Durbin-Watson statistic equal to 1.072. At the 95% confidence level, the table gives \(d_L=1.162\) and \(d_U=1.651\).
+
+(a) Conclude.
+
+(b) Deduce an approximate estimate of the autocorrelation coefficient \(\rho\).
+
+(c) Why is this test unsuitable if one of the regressors is the lagged explained variable?
+@@ D8cafbc17b0
+(a) \(\text{DW}=1.072<d_L\): the hypothesis of no autocorrelation is rejected, and we conclude that there is positive first-order autocorrelation.
+
+(b) \(\text{DW}\approx 2(1-\widehat{\rho})\), hence \(\widehat{\rho}\approx 1-\frac{1.072}{2}\approx 0.46\).
+
+(c) The statistic is then biased towards 2: the test too often concludes that there is no autocorrelation. In this case, the Durbin test (1970) or the Breusch-Godfrey test is used.
+@@ D36151c2397
+On \(n=100\) residuals, the sample autocorrelations of orders 1 and 2 are \(\widehat{\rho}_1=0.25\) and \(\widehat{\rho}_2=0.10\).
+
+(a) Compute the Box-Pierce and Ljung-Box statistics up to order 2.
+
+(b) Conclude at the 95% confidence level, given that the 95% quantile of a \(\chi^2\) distribution with 2 degrees of freedom equals 5.99. What is the advantage of the Breusch-Godfrey test?
+@@ D29bfb046b6
+(a) \(\widehat{Q}=100\,(0.25^2+0.10^2)=7.25\) and \(\text{LB}=100\times 102\times\left(\frac{0.0625}{99}+\frac{0.01}{98}\right)\approx 7.48\).
+
+(b) Both statistics exceed 5.99: the absence of autocorrelation up to order 2 is rejected. The Breusch-Godfrey test, based on an auxiliary regression of the residuals on the regressors and the lagged residuals, remains valid when the lagged explained variable is among the regressors.
+@@ D0a0984d452
+To detect autocorrelation up to order 2 in a model with \(k=2\) regressors estimated on \(n=60\) observations, the residuals \(\widehat{u}_t\) are regressed on the constant, the two regressors, \(\widehat{u}_{t-1}\) and \(\widehat{u}_{t-2}\). This auxiliary regression has an \(R^2\) of 0.12.
+
+(a) Write the null hypothesis and the corresponding Fisher statistic, given that the residuals are orthogonal to the regressors of the initial model.
+
+(b) Conclude at the 95% confidence level (the 95% quantile of the Fisher distribution with 2 and 55 degrees of freedom equals 3.16).
+@@ Defb26809b0
+(a) \((H_0)\): the coefficients of \(\widehat{u}_{t-1}\) and \(\widehat{u}_{t-2}\) are zero. Since the residuals are orthogonal to the regressors, the restricted model has a zero \(R^2\), and the statistic reads \(\widehat{F}=\frac{R^2/2}{(1-R^2)/(60-5)}=\frac{0.06}{0.016}=3.75\).
+
+(b) \(3.75>3.16\): the absence of autocorrelation is rejected.
+@@ D42a4c467aa
+To test whether the variance of the disturbances increases with a regressor \(X\), the 40 observations are sorted by increasing values of \(X\), the 8 central observations are removed and the model (a constant and a slope) is estimated on each of the two subsamples of 16 observations. The residual sums of squares are 20 for the small values of \(X\) and 60 for the large ones.
+
+(a) Compute the Goldfeld-Quandt statistic.
+
+(b) Conclude at the 95% confidence level (the 95% quantile of the Fisher distribution with 14 and 14 degrees of freedom equals 2.48). Why are central observations removed?
+@@ De590f6e469
+(a) Each subsample has \(16-2=14\) degrees of freedom: \(\text{GQ}=\frac{60/14}{20/14}=3\).
+
+(b) \(3>2.48\): homoskedasticity is rejected; the variance of the disturbances increases with \(X\). Removing the central observations separates the two groups further and makes the test more powerful.
+@@ Dd4c22fdc05
+For a model with three regressors estimated on 80 observations, the regression of the squared residuals on a constant and the three regressors has an \(R^2\) of 0.12.
+
+(a) Compute the Breusch-Pagan statistic and conclude at the 95% confidence level (the 95% quantile of a \(\chi^2\) distribution with 3 degrees of freedom equals 7.81).
+
+(b) What is the advantage of this test over the Goldfeld-Quandt test?
+@@ Da0e102aa21
+(a) \(\text{BP}=nR^2_{\text{aux.}}=80\times 0.12=9.6>7.81\): homoskedasticity is rejected.
+
+(b) It allows several regressors, and not just one, to influence the variance of the disturbances, without requiring the observations to be sorted or the variance to be monotonic.
+@@ Dbfd7e6ec4a
+The White test is applied to a model with two regressors \(X_1\) and \(X_2\), estimated on 60 observations. The auxiliary regression has an \(R^2\) of 0.23.
+
+(a) Which variables does the auxiliary regression contain? How many degrees of freedom does the statistic have?
+
+(b) Conclude at the 95% confidence level (the 95% quantile of a \(\chi^2\) distribution with 5 degrees of freedom equals 11.07).
+@@ Dcf44b4bb07
+(a) \(\widehat{u}_i^2\) is regressed on a constant, \(X_1\), \(X_2\), \(X_1^2\), \(X_2^2\) and \(X_1X_2\), that is, \(2k+\frac{k(k-1)}{2}=5\) variables besides the constant: the statistic has 5 degrees of freedom.
+
+(b) \(\text{W}=60\times 0.23=13.8>11.07\): homoskedasticity is rejected. The model suffers from heteroskedasticity, and robust standard errors or weighted least squares will be used.
+@@ D4eaa6e675f
+The model without a constant \(Y_i=bX_i+u_i\) is estimated on three observations, with \(\textbf{X}=(1,2,3)^T\). The residuals are \((1,1,-1)\).
+
+(a) Check that the residuals are orthogonal to \(\textbf{X}\), then compute the estimated variance of \(\widehat{b}\) with the usual formula \(\widehat{\sigma^2}(\textbf{X}^T\textbf{X})^{-1}\).
+
+(b) Compute White’s estimator of this variance.
+
+(c) Are the ordinary least squares estimators biased in the presence of heteroskedasticity?
+@@ Dcd7e67dbd0
+(a) \(1+2-3=0\). With \(\text{RSS}=3\) and \(n-1=2\) degrees of freedom, \(\widehat{\sigma^2}=1.5\); since \(\textbf{X}^T\textbf{X}=14\), the usual variance equals \(\frac{1.5}{14}\approx 0.107\).
+
+(b) The “sandwich” formula gives:
+\[\widehat{\textbf{Var}}_{\text{W}}(\widehat{b})=\dfrac{\sum X_i^2\widehat{u}_i^2}{\left(\sum X_i^2\right)^2}=\dfrac{1+4+9}{196}\approx 0.071\]
+(c) No: they remain unbiased. It is the estimate of their variance, and hence the standard errors, the tests and the confidence intervals, that becomes wrong; robust standard errors correct this problem without changing the coefficients.
+@@ Db06f185bbf
+The correlation matrix of three regressors is the following:
+\[\textbf{R}=\begin{pmatrix}1&0.85&0.20\\0.85&1&0.40\\0.20&0.40&1\end{pmatrix}\]
+Qualify each correlation according to Cohen’s thresholds. Which pair is a problem? Why is examining \(\textbf{R}\) not enough to rule out any near-multicollinearity?
+@@ D7dfaff3afd
+\(r_{1,2}=0.85\) is strong, \(r_{2,3}=0.40\) moderate and \(r_{1,3}=0.20\) weak. The pair \((X_1,X_2)\) is a problem: its correlation exceeds 0.7. But the correlation matrix only detects links between two variables: a variable can be almost a linear combination of several others without any pairwise correlation being strong. Hence the global tests (Farrar-Glauber, condition index).
+@@ D17f8a2fe41
+A model with two regressors is estimated on \(n=50\) observations; the sample correlation between the regressors equals 0.6.
+
+(a) Compute the determinant \(D\) of the correlation matrix.
+
+(b) Compute the Farrar-Glauber statistic \(-\left(n-1-\frac{2k+5}{6}\right)\ln D\) and conclude at the 95% confidence level (the 95% quantile of a \(\chi^2\) distribution with 1 degree of freedom equals 3.84).
+@@ D7338b058a5
+(a) \(D=1-0.6^2=0.64\).
+
+(b) With \(k=2\): \(-\left(49-\frac{9}{6}\right)\ln 0.64\approx 47.5\times 0.446\approx 21.2\), for \(\frac{k(k-1)}{2}=1\) degree of freedom. Since \(21.2>3.84\), the orthogonality of the regressors is rejected: their correlation is significant. It remains to judge whether it is strong enough to hamper estimation.
+@@ D948eec413c
+The eigenvalues of the matrix \(\left(\textbf{X}^*\right)^T\textbf{X}^*\) (standardized regressors) range from \(\lambda_{\min}=0.01\) to \(\lambda_{\max}=2.5\).
+
+(a) Compute the condition index and interpret it with the Belsley, Kuh and Welsch thresholds.
+
+(b) What would it be if the regressors were orthogonal?
+@@ D240240058f
+(a) \(\eta=\sqrt{\frac{2.5}{0.01}}=\sqrt{250}\approx 15.8\), between 10 and 30: moderate multicollinearity.
+
+(b) If the regressors were orthogonal, the correlation matrix would be the identity and all its eigenvalues would be equal (to 1 for the correlation matrix, to a common constant for \(\left(\textbf{X}^*\right)^T\textbf{X}^*\)): the index would equal 1, its minimum value.
+@@ Defd87adafd
+The true model is \(Y_i=bX_i^*+u_i\), but we observe \(X_i=X_i^*+e_i\), where the measurement error \(e_i\) is centred, with variance 1, independent of \(X_i^*\) and of \(u_i\). The variable \(X^*\) has a variance of 4, and \(b=2\).
+
+(a) To what value does the least squares estimator of the slope in the regression of \(Y\) on \(X\) converge?
+
+(b) Why is this called attenuation bias? Which assumption is violated?
+@@ D3a3720c9cb
+(a) It converges to \(b\,\frac{\textbf{Var}(X^*)}{\textbf{Var}(X^*)+\textbf{Var}(e)}=2\times\frac{4}{5}=1.6\).
+
+(b) The estimate is pulled towards 0 (attenuated), all the more so as the measurement error is large relative to the variability of the true regressor. The observed regressor \(X\) is correlated with the disturbance of the rewritten model, \(u_i-be_i\): the exogeneity assumption is violated.
+@@ Dc4b0613690
+A pair \((X,Y)\) of variables with values in \(\{0,1\}\) has joint distribution \(\mathbb{P}([X=0]\cap[Y=0])=0.3\), \(\mathbb{P}([X=0]\cap[Y=1])=0.2\), \(\mathbb{P}([X=1]\cap[Y=0])=0.1\) and \(\mathbb{P}([X=1]\cap[Y=1])=0.4\).
+
+(a) Compute the marginal distributions of \(X\) and \(Y\).
+
+(b) Are \(X\) and \(Y\) independent? Compute \(\textbf{Cov}(X,Y)\).
+@@ Df689ff89ae
+(a) \(\mathbb{P}([X=1])=0.1+0.4=0.5\) and \(\mathbb{P}([Y=1])=0.2+0.4=0.6\).
+
+(b) \(\mathbb{P}([X=1]\cap[Y=1])=0.4\neq 0.5\times 0.6=0.3\): they are not independent. \(\textbf{Cov}(X,Y)=\mathbb{E}[XY]-\mathbb{E}[X]\mathbb{E}[Y]=0.4-0.3=0.1\).
+@@ Ddef77e2fca
+In a population, half the individuals belong to group \(G=0\) and the other half to group \(G=1\). Income \(X\) has expectation 10 and variance 4 in group 0, expectation 14 and variance 9 in group 1.
+
+(a) Compute \(\mathbb{E}[X]\) with the law of total expectation.
+
+(b) Compute \(\textbf{Var}(X)\) with the law of total variance, and interpret its two terms.
+@@ Da51f930a90
+(a) \(\mathbb{E}[X]=\mathbb{E}\big[\mathbb{E}[X|G]\big]=0.5\times 10+0.5\times 14=12\).
+
+(b) \(\mathbb{E}\big[\textbf{Var}(X|G)\big]=0.5\times 4+0.5\times 9=6.5\) (within-group variance) and \(\textbf{Var}\big(\mathbb{E}[X|G]\big)=0.5\times(10-12)^2+0.5\times(14-12)^2=4\) (between-group variance). Hence \(\textbf{Var}(X)=6.5+4=10.5\). This is the same decomposition as in analysis of variance.
+@@ D138bd591d6
+For each of the following situations, explain why the assumption \(\mathbb{E}[u_i|\textbf{X}]=0\) is doubtful.
+
+(a) Wages are regressed on the number of years of study, without any measure of individual ability.
+
+(b) The quantity demanded of a good is regressed on its price, using market data.
+
+(c) Consumption is regressed on a reported income, measured with error.
+@@ Dec3b2d9e4c
+(a) Ability, which is omitted, ends up in the disturbance and is correlated with the length of study: omitted variable.
+
+(b) The price is determined at the same time as the quantity, by supply and demand: a demand shock changes both the disturbance and the price (simultaneity).
+
+(c) The measurement error in income passes into the disturbance and is correlated with observed income. In all three cases, ordinary least squares are not consistent.
+@@ D3c4de668b9
+Let \(X_1,\ldots,X_n\) be independent, identically distributed variables with expectation \(\mu\) and variance \(\sigma^2\).
+
+(a) Show that \(\overline{X}_n\) is an unbiased and consistent estimator of \(\mu\).
+
+(b) Is the estimator \(X_1\) unbiased? consistent?
+
+(c) Give a biased but consistent estimator of \(\sigma^2\).
+@@ Da803a20892
+(a) \(\mathbb{E}[\overline{X}_n]=\mu\) and \(\textbf{Var}(\overline{X}_n)=\frac{\sigma^2}{n}\to 0\): by the Bienaymé-Chebyshev inequality, \(\overline{X}_n\) converges in probability to \(\mu\).
+
+(b) \(X_1\) is unbiased but not consistent: its distribution does not depend on \(n\), and it does not get closer to \(\mu\) as the sample grows.
+
+(c) The sample variance \(\frac{1}{n}\sum(X_i-\overline{X}_n)^2\) has expectation \(\frac{n-1}{n}\sigma^2\): it is biased, but converges to \(\sigma^2\). Unbiasedness and consistency are two distinct properties.
+@@ D7965c2494b
+In the model \(Y_i=a+bX_i+u_i\), the regressor \(X\) is endogenous. An instrument \(Z\) is available, with \(\widetilde{\textbf{Cov}}(Z,Y)=3\) and \(\widetilde{\textbf{Cov}}(Z,X)=1.5\).
+
+(a) Compute the instrumental variables estimator of \(b\).
+
+(b) What conditions must the instrument satisfy? What happens if \(\widetilde{\textbf{Cov}}(Z,X)\) is close to 0?
+@@ Dbeb73df57e
+(a) \(\widehat{b}_{\text{IV}}=\frac{\widetilde{\textbf{Cov}}(Z,Y)}{\widetilde{\textbf{Cov}}(Z,X)}=2\).
+
+(b) The instrument must be exogenous (uncorrelated with the disturbance) and relevant (correlated with the endogenous regressor). If \(\widetilde{\textbf{Cov}}(Z,X)\) is close to 0, the instrument is weak: the estimator becomes very imprecise, the denominator amplifying the slightest variation in \(\widetilde{\textbf{Cov}}(Z,Y)\).
+@@ Ddbcf6abf12
+Consider a market described by a demand equation \(Q_t=a_1+b_1P_t+u_t\) and a supply equation \(Q_t=a_2+b_2P_t+c_2W_t+v_t\), where \(W_t\) is an exogenous weather variable.
+
+(a) Why can the demand equation not be estimated by ordinary least squares?
+
+(b) Which variable can serve as an instrument to estimate demand? Can the supply equation be estimated in the same way?
+@@ Db3b4b2c277
+(a) Price and quantity are determined simultaneously: a demand shock \(u_t\) changes the equilibrium, and hence the price. \(P_t\) is correlated with \(u_t\) and the ordinary least squares estimator is not consistent.
+
+(b) \(W_t\) shifts supply without directly affecting demand: it moves the price along the demand curve, and can serve as an instrument (two-stage least squares estimation). The supply equation, on the other hand, is not identified: no variable excluded from supply shifts demand.
+@@ D8b78ecfead
+(a) We observe \(n=20\) independent Bernoulli variables with parameter \(p\), whose sum equals 8. Write the likelihood and compute the maximum likelihood estimator of \(p\).
+
+(b) In the Gaussian linear model, the maximum likelihood estimator of \(\textbf{b}\) coincides with the least squares estimator. Is this also the case for \(\sigma^2\)?
+@@ D4828609e5a
+(a) \(L(p)=p^8(1-p)^{12}\), so \(\ln L(p)=8\ln p+12\ln(1-p)\). The derivative \(\frac{8}{p}-\frac{12}{1-p}\) vanishes at \(p=\frac{8}{20}=0.4\), and the function is concave: \(\widehat{p}_{\text{ML}}=0.4\), the observed frequency.
+
+(b) No: maximum likelihood gives \(\frac{\text{RSS}}{n}\), which is biased, whereas the unbiased estimator divides by \(n-(k+1)\). Both are consistent.
+@@ Da3a5c92771
+A model estimated on a large sample gives \(\widehat{b}_1=2\) and \(\widehat{b}_2=4\), with estimated variances of 0.04 and 0.09 and an estimated covariance of 0.01. We are interested in the ratio \(\theta:=\frac{b_1}{b_2}\).
+
+(a) Estimate \(\theta\) and, using the delta method, its standard error.
+
+(b) Test \((H_0):\theta=0.5\) against \((H_1):\theta\neq 0.5\) at the 95% confidence level. What is the link between the Wald statistic and the Student statistic for a single constraint?
+@@ De13c278fbd
+(a) \(\widehat{\theta}=0.5\). The gradient of \((b_1,b_2)\mapsto\frac{b_1}{b_2}\) equals \(\left(\frac{1}{b_2},-\frac{b_1}{b_2^2}\right)=(0.25,-0.125)\) at the estimated point, hence:
+\[\widehat{\textbf{Var}}(\widehat{\theta})\approx 0.25^2\times 0.04+0.125^2\times 0.09-2\times 0.25\times 0.125\times 0.01\approx 0.00328\]
+The standard error is about 0.057.
+
+(b) The statistic equals \(\frac{0.5-0.5}{0.057}=0\): \((H_0)\) is not rejected. For a single constraint, the Wald statistic is the square of the (asymptotic) Student statistic, and follows a \(\chi^2\) distribution with 1 degree of freedom.
+@@ D9e9df678c4
+(a) What does the Turing test (1950) consist of? What does a machine need in order to pass it?
+
+(b) Why is understanding the development of language in humans of interest to designers of human-machine interfaces?
+@@ D6d05789c97
+(a) A human converses, without seeing it, with an interlocutor who may be a human or a computer, and must guess which. The machine passes the test if its answers cannot be distinguished from those of a human.
+
+(b) Because the aim is to give machines the ability to express themselves and understand as human beings do: knowing the mechanisms by which children acquire language (imitation, interaction, emotional context) helps to design systems capable of learning and interacting naturally.
+@@ De1f48fedd0
+(a) What is affective computing? What challenge does it raise for artificial intelligence?
+
+(b) Why is emotional feeling presented as what still distinguishes humans from machines? Name an ethical question raised by “artificial empathy”.

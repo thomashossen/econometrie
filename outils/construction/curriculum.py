@@ -2,15 +2,27 @@
 
 COURSES = {
     'econometrie': dict(titre='Économétrie', dossier='econometrie',
-                        desc='Régression linéaire simple et multiple, moindres carrés, tests statistiques. Chapitres 2 à 4 au programme ; chapitre 1 supposé acquis ; chapitre 5 hors programme.'),
+                        desc='Régression linéaire simple et multiple, moindres carrés, tests statistiques. Rappels mathématiques au chapitre 1, cœur du programme aux chapitres 2 à 4, théorie asymptotique de niveau M1 au chapitre 5.'),
     'data-mining': dict(titre='Data mining', dossier='data-mining',
                         desc='Intelligence artificielle, apprentissage supervisé, ANOVA, ACP, AFC, ACM et classification ascendante hiérarchique.'),
     'econometrie-appliquee': dict(titre='Économétrie appliquée', dossier='econometrie-appliquee',
-                                  desc='Application de l’intelligence artificielle à la bourse : indicateurs techniques, construction d’un algorithme de trading, évaluation des backtests.'),
+                                  desc='Programmer en R et en Python pour l’économétrie (prise en main, régressions, étude complète), puis application de l’intelligence artificielle à la bourse : indicateurs techniques, construction d’un algorithme de trading, évaluation des backtests.'),
 }
 
-# Chapitres hors programme (affichés en gris dans le plan)
+# Chapitres hors programme de L3 (affichés en gris dans le plan, avec la mention « M1 »)
 HORS_PROGRAMME = {'5'}
+
+# Ancienne annexe A (exercices) : supprimée.
+# - Les exercices qui existent aussi sur le site d'exercices sont remplacés par le générateur
+#   correspondant, intégré à la page de cours pertinente (renvois du LaTeX redirigés vers lui).
+# - Les autres sont placés à la fin de la page de cours dont ils relèvent.
+ANNEXE_REMPLACEE = {'A.1.4': 'econ5',
+                    'A.2.4': 'econ13', 'A.2.5': 'econ10', 'A.3.1': 'econ3', 'A.3.2': 'econ2', 'A.3.3': 'econ2',
+                    'A.3.4': 'econ15', 'A.3.5': 'econ14', 'A.3.6': 'econ11', 'A.4.1': 'econ6', 'A.4.2': 'econ6',
+                    'A.4.3': 'econ8', 'A.4.4': 'econ12', 'A.4.5': 'econ7', 'A.4.6': 'econ7'}
+# (les exercices A.1.1 à A.1.3 sont gardés : le chapitre 3 et le chapitre de R reprennent leurs données)
+ANNEXE_DEPLACEE = {'A.1.1': '2.5.2', 'A.1.2': '2.5.1', 'A.1.3': '2.6.5',
+                   'A.2.1': '3.1.2', 'A.2.2': '3.7.3', 'A.2.3': '3.7.2', 'B.8.8.1': 'B.1.2', 'B.8.8.2': 'B.2.4', 'B.8.8.3': 'B.7.3'}
 ACQUIS = {'1'}
 
 # ---------------------------------------------------------------------------
@@ -44,10 +56,17 @@ GENERATEURS = {
                    epreuves=[], notions='Moindres carrés généralisés, systèmes d’équations'),
     'econ11': dict(titre='Endogénéité et variables instrumentales', cours='econometrie', chap='5', page='5.2.2',
                    epreuves=[], notions='Endogénéité, variables instrumentales, doubles moindres carrés'),
-    'econ5': dict(titre='Le modèle chain ladder', cours='econometrie', chap='A', page='A.1.4',
+    'econ5': dict(titre='Le modèle chain ladder', cours='econometrie', chap='2', page='2.6.1',
                   epreuves=[], notions='Triangle de liquidation, coefficients de développement, provisions'),
-    'econ12': dict(titre='Problème d’économétrie appliquée avec R ou Python', cours='econometrie', chap='A', page='A.5.2',
-                   epreuves=[], notions='Lecture de sorties R ou Python, diagnostics, tests'),
+    'econ12': dict(titre='Problème d’économétrie appliquée avec R ou Python', cours='econometrie-appliquee', chap='A.5', page='A.5.3',
+                   epreuves=[], notions='Lecture de sorties R ou Python, diagnostics, tests',
+                   intro=["Cet exercice reprend toute la démarche de ce chapitre sur un jeu de données simulé : importation et description "
+                          "des données, estimation d'un modèle linéaire par les moindres carrés ordinaires, vérification des hypothèses de "
+                          "Gauss-Markov (normalité, autocorrélation et homoscédasticité des résidus, multicolinéarité), tests de "
+                          "significativité, puis interprétation des coefficients et prévision.",
+                          "Le corrigé peut être affiché en R ou en Python : l'énoncé et les données restent les mêmes, seul le code change. "
+                          "Chaque énoncé est repéré par sa seed, inscrite dans l'adresse de la page : il suffit de la conserver pour "
+                          "retrouver exactement les mêmes données."]),
     'dm1': dict(titre='Analyse de la variance (ANOVA)', cours='data-mining', chap='B', page='B.3.2',
                 epreuves=['Data mining (années paires)'], notions='ANOVA à un et deux facteurs, Levene, Shapiro-Wilk, Tukey'),
     'dm2': dict(titre='Analyse en composantes principales (ACP)', cours='data-mining', chap='B', page='B.4.4',
@@ -62,33 +81,33 @@ GENERATEURS = {
 
 # Pages du cours -> exercices d'examen qui mobilisent la notion (colonne de droite)
 DANS_LES_SUJETS = {
-    '2.2.2': ['econ9', 'econ1', 'econ4', 'A.1.1'],
+    '2.2.2': ['econ9', 'econ1', 'econ4'],
     '2.2.3': ['econ9', 'econ1'],
     '2.3.2': ['econ9', 'econ4', 'econ2'],
-    '2.3.3': ['econ9', 'econ1', 'A.1.1'],
+    '2.3.3': ['econ9', 'econ1'],
     '2.4.2': ['econ7'],
     '2.5.1': ['econ9', 'econ1'],
-    '2.5.2': ['econ1', 'A.1.1'],
+    '2.5.2': ['econ1'],
     '2.6.2': ['A.2.3'],
-    '2.6.3': ['econ1', 'A.1.3'],
-    '2.6.4': ['econ4', 'A.1.3'], '2.6.5': ['econ4', 'A.1.3'],
+    '2.6.3': ['econ1', 'econ4'],
+    '2.6.4': ['econ4'], '2.6.5': ['econ4'],
     '3.7.4': ['econ8'],
-    '3.8.5': ['econ10', 'A.2.5'], '3.8.7': ['econ10'], '3.8.8': ['A.2.5'],
-    '3.2.1': ['econ2', 'econ7', 'A.3.2'],
+    '3.8.5': ['econ10'], '3.8.7': ['econ10'], '3.8.8': ['econ10'],
+    '3.2.1': ['econ2', 'econ7'],
     '3.2.2': ['econ2', 'econ7'],
     '3.3.1': ['econ7'],
     '3.3.2': ['econ7'],
     '3.4.1': ['econ7', 'econ2'],
     '3.5.1': ['econ13', 'econ7'],
-    '3.5.2': ['econ13', 'econ7', 'A.2.4'],
+    '3.5.2': ['econ13', 'econ7'],
     '3.5.3': ['econ7'],
     '3.7.2': ['econ6', 'econ8'],
     '3.7.3': ['econ6', 'econ8'],
     '3.8.1': ['econ6'],
     '4.1.2': ['econ6', 'econ3'],
-    '4.2.2': ['econ3', 'econ6', 'econ8', 'econ7', 'A.3.1'],
+    '4.2.2': ['econ3', 'econ6', 'econ8', 'econ7'],
     '4.2.3': ['econ6', 'econ8', 'econ7', 'econ2'],
-    '4.2.4': ['econ15', 'econ7', 'A.3.4'], '4.2.5': ['econ15', 'A.3.4'],
+    '4.2.4': ['econ15', 'econ7'], '4.2.5': ['econ15'],
     '4.4.4': ['econ7'],
     '4.3.1': ['econ7'],
     '4.4.3': ['econ7'],
@@ -171,21 +190,68 @@ EPREUVES = [
          flash=['student-decision', 'intervalle-confiance', 'fisher-r2', 'fisher-scr', 'r2-ajuste', 'effet-marginal-quadratique']),
     dict(id='final', titre='Examen final', cours='econometrie', sous_titre='Un problème complet sur les chapitres 2 à 4',
          format='Le sujet est un problème du type « Problème d’économétrie » : écriture matricielle, propriétés des MCO, tests, autocorrélation, changement structurel, hétéroscédasticité. Le chapitre 5 est hors programme ; le chapitre 1 est supposé acquis.',
-         tirage=0, exos=['econ7', 'A.4.1', 'A.4.4', 'A.3.1', 'A.3.4'],
+         tirage=0, exos=['econ7', 'econ6', 'econ3', 'econ15', 'econ12'],
          sections=['2', '3', '4'],
          refaire=['2.2.2', '2.4.1', '2.4.2', '2.4.3', '3.2.1', '3.3.1', '3.3.2', '3.3.3', '3.5.1', '4.2.3'],
          flash=['fisher-r2', 'durbin-watson', 'student-decision', 'xtx-petit']),
     dict(id='dm', titre='Data mining', cours='data-mining', sous_titre='', alternance=True,
          format='Les années impaires, l’examen porte sur l’AFC et la CAH ; les années paires, sur l’ANOVA à deux facteurs et l’ACP.',
          tirage=0, exos_impaires=['dm4', 'dm3'], exos_paires=['dm1', 'dm2'],
-         sections=['B.1', 'B.2', 'B.3', 'B.4', 'B.5', 'B.6', 'B.7', 'B.8'],
+         sections=['B.1', 'B.2', 'B.3', 'B.4', 'B.5', 'B.6', 'B.7'],
          refaire=[],
          flash=['chi2-independance', 'distance-ward', 'centrer-reduire', 'valeurs-propres-sym']),
-    dict(id='appliquee', titre='Économétrie appliquée', cours='econometrie-appliquee', sous_titre='Le trading algorithmique',
-         format='La partie « Application de l’IA à la bourse » de l’annexe B.',
-         tirage=0, exos=[], sections=['B.9'], refaire=[], flash=[]),
+    dict(id='appliquee', titre='Économétrie appliquée', cours='econometrie-appliquee', sous_titre='Programmer en R et en Python, puis le trading algorithmique',
+         format='Le chapitre 1 (apprendre à coder en R et en Python, étude complète) et le chapitre 2 (application de l’intelligence artificielle à la bourse).',
+         tirage=0, exos=['econ12'], sections=['A.5', 'B.9'], refaire=[], flash=[]),
 ]
 
 
 # Renvois « Pour aller plus loin » (inutilisés : les compléments sont intégrés aux chapitres)
 COMPLEMENTS = {}
+
+# ---------------------------------------------------------------------------
+# Introductions des pages de chapitre qui n'en ont pas dans le LaTeX
+# (clé : identifiant de la page, c'est-à-dire son numéro dans le PDF)
+# ---------------------------------------------------------------------------
+INTROS = {
+    '1': [
+        "Ce chapitre présente l'économétrie, ses objectifs et les différents types de données qu'elle mobilise, "
+        "puis rassemble les outils mathématiques dont le reste du cours a besoin : calcul matriciel et algèbre linéaire, "
+        "analyse et optimisation, probabilités.",
+        "Ces rappels sont supposés acquis. Chacun est suivi d'un court exercice corrigé, pour vérifier qu'on le maîtrise "
+        "avant d'aborder les démonstrations des chapitres suivants.",
+    ],
+    '3': [
+        "Le modèle linéaire simple n'explique une variable que par une seule autre : dès qu'un facteur omis est corrélé "
+        "au régresseur, l'estimation de son effet est biaisée. Ce chapitre généralise donc la régression à plusieurs variables explicatives.",
+        "L'écriture matricielle donne les estimateurs des moindres carrés ordinaires et permet d'établir le théorème de Gauss-Markov. "
+        "On étudie ensuite ce qui se passe lorsque ses hypothèses sont relâchées (moindres carrés généralisés), comment imposer "
+        "des contraintes aux coefficients, comment interpréter et comparer des modèles, et comment utiliser des variables "
+        "dichotomiques, jusqu'aux modèles logit et probit.",
+    ],
+    '5': [
+        "Les chapitres précédents supposaient les régresseurs exogènes et les perturbations gaussiennes. Ce chapitre lève ces deux hypothèses.",
+        "Lorsqu'une variable explicative est corrélée aux perturbations (erreur de mesure, variable omise, simultanéité), "
+        "les moindres carrés ordinaires ne sont plus convergents : on présente alors la méthode des variables instrumentales "
+        "et les doubles moindres carrés. Sans l'hypothèse de normalité, l'inférence repose sur des résultats asymptotiques : "
+        "maximum de vraisemblance, tests de Student et de Fisher généralisés, test de Wald.",
+    ],
+    'A': [
+        "Cette annexe rassemble les exercices corrigés du cours, classés comme les chapitres : régression linéaire simple, "
+        "régression multiple, tests statistiques, puis interprétation de sorties de régression.",
+        "Le petit guide qui l'ouvre indique par quels exercices commencer selon l'épreuve préparée. Les corrigés sont repliés : "
+        "on gagne à chercher chaque question avant de les déplier.",
+    ],
+    'C': [
+        "Ces tables donnent les quantiles des lois de l'inférence statistique (loi normale centrée réduite, lois de Student, "
+        "de Fisher et du χ²) ainsi que les valeurs critiques du test de Durbin-Watson.",
+        "Ce sont elles qu'on utilise pour mener un test à la main, comme dans les exercices corrigés : on y lit la valeur "
+        "critique, que l'on compare à la statistique de test calculée.",
+    ],
+    'B.8': [
+        "Ce chapitre rassemble des sujets d'examen de data mining, avec leurs corrigés : ANOVA à un et à deux facteurs, "
+        "ACP non normée et normée, AFC, ACM et CAH, puis un QCM de révision.",
+        "Chaque sujet reprend la démarche complète d'une méthode, du calcul à l'interprétation : c'est le meilleur entraînement "
+        "avant l'épreuve.",
+    ],
+}

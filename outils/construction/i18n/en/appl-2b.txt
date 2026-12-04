@@ -1,0 +1,136 @@
+@@ 6a0f205c90
+Today, however, the most valuable information contained in this indicator comes from comparing its shape with the market price curve to detect convergences or divergences between the evolution of the MACD and prices. A frequently used strategy is the following: if a divergence is spotted between prices and the MACD line -- that is, if prices keep rising while the MACD, which is positive, has turned down (bearish divergence), or if prices keep falling while the MACD, which is negative, has turned up (bullish divergence) --, then the reversal (that is, the change of sign) of the MACD generally heralds a coming rise (in the case of a bullish divergence) or fall (in the case of a bearish divergence). Here are two examples spotted in the world of cryptocurrencies (on Bitcoin, more precisely):
+@@ 382c1b7baf
+⟨1⟩
+⟨2⟩
+⟨3⟩
+\caption{Example of a bullish MACD divergence on the BTC/USD pair. Chart created on {TradingView} (⟨4⟩).}
+⟨5⟩
+@@ 12072e8d22
+⟨1⟩
+⟨2⟩
+⟨3⟩
+\caption{Example of a bearish MACD divergence on the BTC/USD pair. Chart created on {TradingView} (⟨4⟩).}
+⟨5⟩
+@@ 6a2d6636ed
+⟨1⟩
+But how is the MACD computed, by the way? We start by computing a twelve-period exponential moving average\footnote{Let ⟨2⟩⟨3⟩ be a time series. Let ⟨4⟩ be a natural number at least equal to 2. The \emph{exponential moving average of order ⟨5⟩} is the time series defined by ⟨6⟩⟨7⟩ and, for every integer ⟨8⟩ at least equal to ⟨9⟩, by ⟨10⟩, with ⟨11⟩ the multiplier of the moving average.} (i.e. a multiplier of about 0.15) of the closing prices (\emph{close}), then a twenty-six-period moving average (i.e. a multiplier of about 0.07), again of the \emph{close} prices. The difference between these two exponential moving averages then forms the MACD line. Next, the MACD line is smoothed by applying a new 9-period exponential moving average to it (i.e. a multiplier of 0.20), the curve thus smoothed forming the signal line. Naturally, periods other than 9, 12 and 26 are possible, but these are the most common, alongside the parameters 3, 10 and 16 (for \emph{intraday trading} only).
+@@ d23bfde8c9
+⟨1⟩
+Let us continue the code built earlier by adding the corresponding MACD line and signal line, again pre-encoded in the \texttt{quantmod} \emph{package}. Once more, we can enlarge our database by adding the two new columns computed by the MACD indicator:
+@@ 4196f8cb8a
+It only remains to add the indicator to our chart:
+@@ d0e24db40a
+\textbf{Market strength indicators: the example of the RSI}
+@@ 2950201408
+Developed in 1978 by Wilder, the \emph{relative strength index} (RSI) is an index (a value between 0~\%{} and 100~\%) that aims to indicate the “strength” of the market, in particular to highlight situations of overheating (which can sometimes lead to speculative bubbles) or exhaustion (which sometimes bring \emph{panic selling} and genuine crises in their wake). Close to 100~\%, the RSI indeed reflects an overbought market; conversely, close to 0~\%, the RSI indicates that the market is oversold. More precisely, in a rising period, the RSI should oscillate between 50~\%{} and 100~\%, ideally around 75~\%, while in a falling period the RSI should rather lie between 0~\%{} and 50~\%, ideally around 25~\%. The indicator thus measures the speed at which the price of an asset changes and, when it approaches its extreme values, the investor can anticipate a market reaction returning to a neutral situation (the zone around 50~\%).
+@@ ea7b68b792
+Its computation is very simple: for a time horizon of ⟨1⟩ candlesticks, the RSI of order ⟨2⟩ is computed as ⟨3⟩, where ⟨4⟩ is the exponential moving average of order ⟨5⟩ of price rises and ⟨6⟩ that of price falls. In general, for hourly \emph{timeframes}, a 34-period RSI is used; for daily \emph{timeframes}, a 21-period RSI; and for weekly \emph{timeframes}, a 13-period RSI. The longer the RSI used, the narrower the overbought and oversold bounds: thus, for ⟨7⟩, an upper limit of 80~\%{} and a lower limit of 20~\% are used; for ⟨8⟩, an upper limit of 70~\%{} and a lower limit of 30~\%; for ⟨9⟩ between 8 and 13 inclusive, an upper limit of 75~\%{} and a lower limit of 25~\%; for ⟨10⟩, an upper limit of 72~\%{} and a lower limit of 28~\%; beyond that, one generally returns to the 70~\%{} and 30~\% bounds.
+@@ 0499fd6d89
+As with the MACD, divergences between prices and the RSI suggest buy and sell signals. Thus a bearish RSI divergence appears when the indicator does not make a new high while the price does; this divergence must appear (at least partly) in an overbought zone of the RSI. Conversely, a bullish RSI divergence appears when the indicator does not make a new low while the price does; this divergence must appear (at least partly) in an oversold zone. Here are two examples spotted in the world of cryptocurrencies (on DogeCoin and ShibaInu, more precisely):
+@@ 6740bb05cd
+⟨1⟩
+⟨2⟩
+⟨3⟩
+\caption{Example of a bullish RSI divergence on the SHIB/USDT pair (\emph{TradingView}).}
+⟨4⟩
+@@ 45f5ede5da
+⟨1⟩
+⟨2⟩
+⟨3⟩
+\caption{Example of a bearish RSI divergence on the DOGE/USD pair (\emph{TradingView}).}
+⟨4⟩
+@@ ff324e777f
+⟨1⟩
+⟨2⟩
+Here again, we complete the code built earlier by adding the RSI, pre-encoded in the \texttt{quantmod} \emph{package}, and we add the corresponding column to our database:
+@@ ece4367a02
+And here is the final result:
+@@ T8993627c30
+Good practice in building a \emph{trading} algorithm
+@@ aa7c39a71a
+\textbf{Choosing the \emph{features}}
+@@ 1b03ba54e9
+In the previous part, we outlined a few technical indicators. However, the use of the MACD and the RSI that we studied (spotting divergences) is chart analysis: a divergence \emph{is seen}; it is very hard to encode (and often very imperfectly). In algorithmic \emph{trading}, therefore, signals that are simpler to encode should be preferred (for example, the RSI exceeds a certain threshold, such as 70~\%): these will be weak signals, less effective than in chart analysis. This is why one should not hesitate to combine technical indicators: combining weak signals can form a strong signal (one could thus imagine a composite signal such as: (i) an RSI exceeding 70~\%{} and (ii) a MACD that has been falling for three candles, for example). But beware of multiplying signals: if the strategy is formalized as “I buy only if all my ⟨1⟩ technical indicators tell me to buy”, the risk is to have a strategy that is almost perfect in theory\ldots{} but takes a position only once every ten years in practice. Pointless, then: indeed, the goal of algorithmic \emph{trading} is to be able to take more positions and monitor more assets than a human eye could; if it is to take one position a year, a fundamental analysis of US stocks “by hand” will identify much better opportunities. The modeller must therefore strike a balance between multiplying technical indicators on the one hand, and the number of buy and sell signals each of them offers on the other.
+@@ f34051d9f7
+Naturally, if we mentioned three technical indicators in this course (Bollinger bands, MACD and RSI), it is because they are the three best-known indicators in the stock market world. But there are thousands of them: you will find a list of the most popular technical indicators at ⟨1⟩. To this list one could add Fibonacci retracements, pivot points, \emph{on-balance volume} (OBV), the Ichimoku indicator\ldots{} It is up to you to find out about them and choose the indicators that speak to \emph{you}. Plot them on a chart: in this respect, the free version of TradingView allows up to three technical indicators to be added to a chart. Test them, watch how they evolve “by eye”, combine them and conjecture \emph{patterns} (if you see any) that could constitute a buy or sell signal. Sometimes you will use “standard” technical indicators, and these will already be pre-encoded in the \texttt{quantmod} \emph{package} (indicators available at ⟨2⟩); at other times, you will use indicators available on TradingView but not in \texttt{quantmod}: it is up to you to re-encode them by hand. Note also that TradingView makes available to users the source code of the indicators used (in a language of its own but close to natural language); it is up to you to convert this code into \texttt{R} or \texttt{Python}. Finally, do not hesitate to design and encode your own technical indicators.
+@@ 0421449816
+⟨1⟩
+⟨2⟩
+⟨3⟩
+⟨4⟩
+\caption{Overview of the TradingView platform -- 1. Accessing an asset's chart}
+⟨5⟩
+@@ 13ccf2792e
+⟨1⟩
+⟨2⟩
+⟨3⟩
+⟨4⟩
+\caption{Overview of the TradingView platform -- 2. Chart options}
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ 41ba3c3a1e
+⟨1⟩
+⟨2⟩
+⟨3⟩
+⟨4⟩
+\caption{Technical indicators on TradingView -- 1. Adding an indicator}
+⟨5⟩
+@@ e631e9cdcc
+⟨1⟩
+⟨2⟩
+⟨3⟩
+⟨4⟩
+\caption{Technical indicators on TradingView -- 2. Displaying the source code}
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ 25805760de
+⟨1⟩
+\textbf{Taking the various fees into account}
+@@ dc9bce0894
+Since the future cannot be predicted exactly, a strategy is tested on past data (\emph{backtest}). And while past performance is no guarantee of future performance, the \emph{backtest}, especially when carried out with the same rigour as in ML (the idea of the 80~\%~/~20~\% split), at least makes it possible to filter strategies: if a given strategy performs poorly on past data, there is no point in spending more time on it. On the other hand, if the strategy looks promising, one then considers the risks of \emph{overfitting} and can then test the strategy live, first on a demo account with fictitious money, then with “real” money once the first live test is conclusive. For an \emph{intraday} strategy, a \emph{backtest} over at least one year (ideally four years or more) is recommended, and the live test phase on the demo account should last between three and six months. Strategies generally “expire” after three years at most: algorithmic \emph{trading} is therefore a full-time job, in which one must always think about new strategies for when the current ones become obsolete.
+@@ 6750ff62cf
+The problem with the \emph{backtest} is that it is based on past data that generally take no account at all of market frictions. Indeed, even when depositing or withdrawing funds between one's bank account and one's \emph{broker} account, one may pay fees (this is almost always the case for withdrawals from investment funds; for cryptocurrency \emph{brokers}, on the other hand, it is generally free unless top-ups and withdrawals are made by bank card). In addition, every time a buy or sell order is placed, the \emph{broker} takes a commission: 0.1~\%{} on Binance, 0.26~\%{} on Kraken (another cryptocurrency broker). In a \emph{backtest}, it is absolutely necessary to take these fees into account; otherwise, a position that might seem profitable \emph{a priori} could in fact turn out to be a losing one. For example, suppose the BTC price stands at 30~000~euros; by buying BTC for 15~000~euros on Kraken, we get ⟨1⟩, i.e. ⟨2⟩~BTC. If the BTC price moves to 30~100~euros and we then sell the 0.4987~BTC, we get ⟨3⟩~euros. While the BTC price rose by about 0.33~\%, we therefore lost about ⟨4⟩ of our portfolio ⟨5⟩. {More} generally, the \emph{break-even} of a position (fees included), that is, the rise ⟨6⟩ in price needed not to lose money on a platform charging fees per order (hence once when buying and once when selling) at the rate ⟨7⟩ (for⟨8⟩ fees of 0.50~\%{} per order, we therefore have ⟨9⟩), is computed as ⟨10⟩:⟨11⟩ for example, if we find ⟨12⟩, this means that a 1.01~\%{} rise in the price is needed to reach \emph{break-even}.
+@@ 3f3ef21820
+Another very important point: in general, the price shown in data sets downloaded by \emph{scraping} is an average price, that is, it does not correspond exactly to market reality. To understand this point, one must study how prices are formed on a \emph{broker}: brokers \emph{a priori} hold none of the assets traded on their platform (they may however hold some for speculation at company level) and merely act as intermediaries between \emph{sellers} and \emph{buyers}. Sellers propose the minimum price at which they are prepared to sell (which constitutes supply), while buyers propose the maximum price at which they are prepared to acquire the asset (which constitutes demand). The confrontation between supply and demand is then generally represented by an {order book}. The maximum price offered by all buyers constitutes the \emph{bid price}, while the minimum price offered by all sellers constitutes the \emph{ask price}. The gap between the \emph{ask} price and the \emph{bid} price constitutes the \emph{(bid-ask) spread}. The smaller the \emph{spread}, the more liquid the asset and the easier it is to execute an order. Consequently, the \emph{mid} price displayed in the middle of the order book, equal to the average of the \emph{bid} and the \emph{ask}, is artificial and does not necessarily correspond to market reality. For example, if the first seller is prepared to sell an asset ⟨1⟩ at 7~euros and the first buyer only wants to pay 5~euros to acquire it, the \emph{mid} price of 6~euros does not correspond to market reality. The \emph{bid-ask spread} is thus an excellent indicator of market \emph{liquidity}: the smaller the \emph{spread}, the faster the order placed will find a counterparty. There may however be variations in the execution price of orders if they are large. This is why one must distinguish between \emph{market orders} and \emph{limit orders} to avoid unpleasant surprises on \emph{brokers}:
+⟨2⟩
+\item\textsc{Limit order.} The limit order is secure: it states a maximum price at which one is prepared to buy, or a minimum price at which one is prepared to sell. For example, if a limit buy order for 1~BTC at 30~000~euros is placed, one will not buy until BTC is worth 30~000~euros or less. Conversely, if a limit sell order for 1~BTC at 40~000~euros is placed, one will not sell until BTC is worth at least 40~000~euros. The drawback of limit orders is that one does not know when they will be executed. Indeed, as long as the limit price is not reached, the order is not executed. It can therefore remain in the order book \emph{ad vitam æternam} unless it is cancelled: this is called a GTC order (\emph{good till cancelled}). In short, the limit order thus provides security through control of the price, at the cost of a risk of non-execution. Limit orders will therefore be preferred for illiquid markets, that is, with low trading volume or a high \emph{spread}, or for large orders (in order to keep control of the price).
+\item\textsc{Market order.} The market order opts for speed: taking priority over all limit orders, it is executed fully and instantly (provided there are enough buyers for a sell order or enough sellers for a buy order). Indeed, the order is executed whatever the price. Market orders therefore suffer from a total lack of control over prices. For example, suppose we want to buy 12~shares ⟨3⟩. Suppose also that the best sellers' limits are 5 shares ⟨4⟩ offered at 100 euros and 15 shares ⟨5⟩ offered at 150~euros. Then the market order will be executed as follows: 5 shares bought at 100 euros and 7 shares bought at 150~euros. In short, the market order thus allows fast, priority execution, at the cost of a lack of control over the transaction price. Market orders will therefore be preferred for very liquid markets, that is, with high trading volume and a low \emph{spread}, or for small orders (so as not to go deep into the order book).
+⟨6⟩
+As a rule, in algorithmic \emph{trading}, market orders are preferred: one must therefore take into account the \emph{spread} and the depth of the order book to know at what actual price an order will be executed. The problem is that this information is not included in the data obtained by \emph{scraping} (it is relatively confidential information that \emph{brokers} are reluctant to release). The average impact of the \emph{spread} and of order book depth on a buy or sell order must therefore be estimated roughly. If you have 10~000~euros or less and trade cryptocurrencies on Binance, doubling the order execution fees (0.2~\%{} per order rather than 0.1~\%) should be enough.
+@@ 171e897f86
+⟨1⟩
+⟨2⟩
+⟨3⟩
+\caption{Order book of the BTC/EUR pair on Kraken on 28 January 2021 at 9.22 p.m. How to read it: (A) 0.91317906~bitcoin is offered at a price of 27078.8~euros. (B) 9.91149689~bitcoins are offered at a price of 27071.9~euros or less. (C) 1.432779779~bitcoin is bid at a price of 27060.0~euros. (D) 1.00252 bitcoin is bid at a price of 27065.3~euros or more.}
+⟨4⟩
+@@ ca6fe324c4
+⟨1⟩
+\textbf{Encoding and \emph{backtesting} the strategy}
+@@ 2a4324eb86
+⟨1⟩
+You have devised a \emph{trading} strategy and want to \emph{backtest} it. In this exercise, we will test the following strategy (deliberately simple for teaching purposes; the probability that it gives good results in practice is close to 0): we consider the ETH/USDT pair on an hourly \emph{timeframe}; if three consecutive green candles are spotted (“three soldiers”, the name of this signal in market jargon), that is, three consecutive hours of rises, we take a \emph{long} position at the opening of the next candle (entry condition); we will sell our position at the close of the first red candle that appears (exit condition). We therefore continue the work already begun on the file \texttt{ETHUSDT\_1h.csv}. The first step is to encode our entry and exit conditions. The entry condition is relatively technical to encode: to compute the number of consecutive rises, we create a dummy variable \texttt{up} that takes the value 1 if the candle is green and 0 otherwise; we accumulate the number of green candles (cumulative sum) in a variable \texttt{soldat}, which must drop back to 0 as soon as ⟨2⟩. The entry signal then appears as soon as ⟨3⟩. For the exit signal, on the other hand (a red candle), the code is very simple:
+@@ 0353cda3ab
+A question then arises: if I spot a signal while I am already in a position (in our case, if four or more successive green candles are observed), should I reinforce my position by buying a new unit, or should I on the contrary do nothing until I have exited my current position? Note that if I buy a new unit when I have already bought one, I end up with a \emph{long} position of two units: I have therefore doubled my exposure to risk. Pyramiding positions is therefore generally associated with strong leverage; beginners will thus refrain from it. But then, how can we encode the fact that at most one position should be taken? It suffices to create a variable \texttt{position} that takes the value 1 (and does not exceed it, since we refuse pyramiding and leverage) as soon as a buy signal is spotted (indicated by the condition ⟨1⟩) and then drops back to 0 when the sell signal is spotted (indicated by the condition ⟨2⟩). The code is then (very) technical and requires coding a \texttt{for} loop (we will not comment on these lines and you can take the code as it is; just try to understand what each line does, which will be excellent training to make you a future “coder”):
+@@ c5d87a5a43
+\textbf{Warning!} The variable \texttt{signal} does not indicate exactly when we are in a position. Indeed, each time \texttt{signal} goes from 0 to 1, this means that a buy signal has been spotted. But it is spotted at the end of the candle, so we only take a position at the opening of the next candle. Likewise, when \texttt{signal} goes from 1 to 0, this means that we must sell our position because the candle has turned red. But we only confirm that a candle is red once the candle is complete; so we actually exit at the \emph{close} of the candle (or rather at the \emph{open} of the next candle, since the order is never placed instantly). If we want to create a dummy variable \texttt{long} indicating when we are \emph{long} in the market, we must therefore shift the variable \texttt{signals} by one row: thanks to the \texttt{stats} \emph{package}, we can precisely apply a \emph{lag} to a column of a database. We can then determine the performance of each position (and even the evolution of the cumulative gain or loss of the portfolio over time). Naturally, the platform's fees ⟨1⟩ must be taken into account (increased here since we know nothing about the \emph{spread}), expressed as a percentage: when we buy an asset at price ⟨2⟩, it is as if we actually paid ⟨3⟩ for it; when we sell it or sell it short, it is as if we actually sold it for ⟨4⟩.
+@@ 8dc2b928b8
+If your strategy involves \emph{short selling}, do not forget that the performance over a candle is computed as the difference ⟨1⟩ and not ⟨2⟩: we make money when the market has fallen between dates ⟨3⟩ and ⟨4⟩. Moreover, it is entirely possible to consider a strategy that takes both \emph{long} and \emph{short} positions but, for the sake of readability, keep the two parts clearly separate: a strategy can be excellent \emph{short} and disastrous \emph{long} (or the reverse); it is therefore important, in the \emph{backtest}, to treat these two parts as two different strategies (it is always easier to aggregate a portfolio strategy from several individual strategies than the reverse, which is almost impossible in practice in ⟨5⟩). Let us now turn precisely to the summary of the \emph{backtest}. In what has been done, we determined the evolution of our portfolio candle by candle. Let us start with a summary of each of our positions. We must first be able to number the positions. The code is again technical, but it allows us to summarize performance by position:
+@@ 6ba7a7dcea
+We can then compute many parameters useful for the summary: number of positions, of winning positions and of losing positions, percentage of winning and of losing positions, maximum number of consecutive gains and of consecutive losses, average duration of positions (beware: unless this course were to become inaccessible, the duration can only be expressed in whole days; this parameter will therefore not interest \emph{intraday traders} and \emph{scalping} enthusiasts), average net performance of all positions, of winning positions and of losing positions, volatility of all positions, of winning positions and of losing positions, distribution of performance (minimum, median and maximum performance, 1~\%, 5~\%, 95~\%{} and 99~\% quantiles):
+@@ Tcd99d70003
+\emph{Money management} indicators and criteria for assessing \emph{backtests}
+@@ 130ebbba21
+The measures we have just encoded already give a good idea of the quality, or lack thereof, of the algorithm we \emph{backtested}. It must however be borne in mind that these measures will be perceived differently depending on the investor's profile: for a millionaire, losing 1000~euros will not be perceived at all in the same way as for a person on minimum income support; even losing 10~\%{} of the value of one's portfolio may be perceived differently depending on whether one has a “prudent” profile or rather a gambler's. The key that distinguishes investors is risk aversion, that is, the attitude they adopt in a risky situation. When testing a strategy, it is therefore very important to determine which investor profile it is aimed at. In this part, we propose additional measures to assess the quality of a \emph{backtest}.
+@@ d085a01736
+⟨1⟩
+\textbf{\emph{Value at risk} (VaR) and \emph{expected shortfall} (ES)}
+@@ ab5dd42c61
+Once a portfolio strategy has been created, a major {\emph{money management}} indicator is the maximum loss that should not be exceeded with a given probability over a defined time horizon (one day for a daily strategy, for example): this is the \emph{{value at risk}} (VaR). For example, if a daily strategy shows a 99~\% VaR of 1200~dollars, this means that, {given the historical performance of the strategy}, there should be no more than a 1~\%{} risk that the strategy loses more than 1200~dollars in a day. The VaR can also be expressed as a percentage: a \emph{value at risk} (VaR) below ⟨1⟩ then means {total liquidation} of the portfolio with a risk equal to the VaR threshold. And even though the past is no guide to future performance, VaR is used by companies, regulators, investment funds and even some individuals to assess the amount of assets needed to {cover potential losses}. VaR is generally supplemented by the {\emph{expected shortfall}} (ES), that is, the expectation of the losses of a portfolio that exceed the VaR at a given level. Suppose my 99~\% VaR is 1200~dollars. In 1~\%{} of cases, I will therefore lose more than 1200~dollars in a day. How much on average? This is the answer the ES provides.
+@@ 3b844b8f41
+⟨1⟩
+If we go back to our code, we see that the 99~\%, 95~\%, 5~\%{} and 1~\% VaRs have already been computed: they are simply the 1~\%, 5~\%, 95~\% and 99~\% quantiles of the performance, respectively. What about the \emph{expected shortfall}? Let us compute, for example, the 1~\% ES, that is, the ES associated with the 1~\% VaR:
+@@ 6878f6276d
+\textbf{\emph{Drawdown} and \emph{run-up}}

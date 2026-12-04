@@ -1,0 +1,124 @@
+@@ T00461b71f9
+Simple linear regression
+@@ a134bbc30c
+Throughout this chapter, we will rely on concrete examples to strengthen the illustrative qualities of the course. Throughout this chapter, we assume that we have a bivariate data set (that is, one with two statistical variables). We assume that these two variables have a correlational link whose causality is \emph{a priori} supported by economic theory.
+@@ T519fde42be
+Introduction: building a regression model
+@@ T393ce649d3
+Building a “good” econometric model: an approach by example
+@@ 33de93b4b3
+⟨1⟩
+Suppose we have a cross-sectional data set with two variables: the average hourly wage in US dollars ⟨2⟩ of 13~American individuals in 1985, together with the number of years of schooling ⟨3⟩ completed by each individual. For each individual ⟨4⟩ of our data set, we denote by ⟨5⟩ the average hourly wage of individual ⟨6⟩ and by ⟨7⟩ the number of years of schooling completed by individual ⟨8⟩. We therefore have thirteen observations ⟨9⟩. Economic theory suggests that the higher the number of years of schooling, the higher the average hourly wage. There is therefore \emph{a priori} a causal link between the series ⟨10⟩ of average hourly wages and the series ⟨11⟩ of years of schooling completed. The econometrician can therefore set up a model of the type ⟨12⟩, where ⟨13⟩ is a random disturbance, resulting in particular from the experimental context of the social sciences and from all the unmeasurable variables that nevertheless influence wage formation (for example, motivation, the quality of human relationships, the weight of trade unions\ldots), and ⟨14⟩ and ⟨15⟩ are two real functions to be modelled. In other words, the modeller assumes that, for every individual ⟨16⟩ (where ⟨17⟩ here lies between 1 and 13), ⟨18⟩, where ⟨19⟩ is a random variable. How, then, should the functions ⟨20⟩ and ⟨21⟩ be modelled? This is a first challenge for the econometrician.
+@@ d1234c2ce2
+⟨1⟩
+⟨2⟩
+⟨3⟩
+⟨4⟩
+\phantom{l}  \textsc{Years of schooling} \phantom{l}&\textsc{Average hourly wage}\\⟨5⟩
+6&4,4567\\
+7&5,7700\\
+8&5,9787\\
+9&7,3317\\
+10&7,3182\\
+11&6,5844\\
+12&7,8182\\
+13&7,8351\\
+14&11,0223\\
+15&10,6738\\
+16&10,8361\\
+17&13,6150\\
+18&13,5310\\⟨6⟩
+⟨7⟩
+@@ 3b8530b031
+\caption{Correspondence between the average hourly wage in 1985, in US dollars, of 13 American individuals and the number of years of schooling completed by each of them. Fictitious cross-sectional data.}⟨1⟩
+⟨2⟩
+@@ f02bf67cbb
+⟨1⟩
+The first difficulty when facing a bivariate data set for which a correlation and \emph{a priori} a causal link are suspected (but this will have to be tested \emph{a posteriori}) is to visualize the data set as a scatter plot in the plane ⟨2⟩:
+@@ 28be775ac7
+⟨1⟩
+⟨2⟩
+⟨3⟩
+⟨4⟩
+\caption{Scatter plot of the average hourly wage in 1985, in US dollars, for 13 American individuals against the number of years of schooling completed by each of them. Data from table~⟨5⟩{} formatted with \texttt{STATA} 14.}
+⟨6⟩
+@@ 95b985915d
+⟨1⟩
+Here, the data set tends to suggest a linear relationship between these two variables. In other words, the model the econometrician will propose \emph{a priori} (and whose relevance will have to be tested \emph{a posteriori}) has the following form: for every individual ⟨2⟩ (where ⟨3⟩ here lies between 1 and 13), ⟨4⟩, where ⟨5⟩ is a real random variable with zero expectation. What meaning should be given to the parameters ⟨6⟩ and ⟨7⟩? We expect ⟨8⟩ to take a strictly positive value. Indeed, our model implies, for every integer ⟨9⟩ between 1 and 13, the equality ⟨10⟩ (since expectation is linear and ⟨11⟩ because the event ⟨12⟩ is here assumed to be deterministic). Hence ⟨13⟩ will be interpreted as the average wage of any individual ⟨14⟩ with no schooling: we therefore expect this value to be close to the minimum wage. We would then doubt the reliability of the model if the regression led to a negative estimate of the parameter ⟨15⟩\ldots{} Next, we note by linearity of expectation that, for every natural number ⟨16⟩ and every individual ⟨17⟩, we have on the one hand ⟨18⟩ and, on the other hand, ⟨19⟩. We therefore have ⟨20⟩. In other words, ⟨21⟩ represents, for any individual ⟨22⟩, the average change in the average hourly wage resulting from one additional year of schooling. We therefore expect this change to be positive. In the United States specifically, the value of ⟨23⟩ is very important to estimate: given that the cost of an additional year of study there is at least 50~000~dollars, the value of ⟨24⟩ can then be used in other models that aim to assess how useful students consider it to pay for an additional year of schooling compared with the possibility of entering the labour market a year earlier\ldots{}
+@@ 0294f9ac3b
+⟨1⟩
+Note right away that this model results from a choice by the modeller (modelling the impact of an additional year of study linearly) in view of this data set (very limited and rather artificial). Had we a large amount of “real” data, it might have been relevant to distinguish the impact of an additional year of schooling according to the school or university level at which the pupil or student is. Indeed, one may suspect that the impact of two additional years of schooling to go from the equivalent of ninth grade to the equivalent of eleventh grade will be much smaller than the impact of two additional years of study to go from a \emph{bachelor}'s to a master's degree\ldots{} For example, piecewise affine models (\emph{piecewise regression}) might be more appropriate. Naturally, such models go beyond the scope of our introductory course.
+@@ Td3eaa8bfaa
+Modelling the summary trend: fitting the scatter plot
+@@ 91ee371adf
+⟨1⟩
+Now that we have justified the relevance of our relationship ⟨2⟩ (where ⟨3⟩ is a random variable with zero expectation) for every individual ⟨4⟩ (where ⟨5⟩ here lies between 1 and ⟨6⟩), the coefficients ⟨7⟩ and ⟨8⟩ must be estimated. Note then that, for every individual ⟨9⟩, there is a difference (impossible to remove) between the \emph{theoretical model} ⟨10⟩, whose “true” coefficients will always be inherently unknown to us with precision, and the \emph{estimated model} ⟨11⟩ according to the fitting method chosen. At most, we can require, statistically, that the estimators ⟨12⟩ and ⟨13⟩ of the coefficients ⟨14⟩ and ⟨15⟩ respectively come as “close” as possible to the “true” value of ⟨16⟩ and ⟨17⟩. This is why we will require the chosen estimators to be unbiased, that is, ⟨18⟩ and ⟨19⟩, and to “stray little” from the true value of the parameter, that is, we expect ⟨20⟩ and ⟨21⟩ to tend to 0 as the size of our tested sample increases.
+@@ 4b638bf0ed
+We know that, for every individual ⟨1⟩, there is inherently an error between ⟨2⟩ and ⟨3⟩: it is ⟨4⟩. A “good fit” will be considered to be a fit that limits this error, and therefore “sticks” to the data as closely as possible. We must then bear in mind that we do not have just one error to minimize, but as many as there are individuals. Let ⟨5⟩ denote the number of individuals in our sample (⟨6⟩ in our first example). A first way of carrying out this fit would \emph{a priori} be to minimize ⟨7⟩, the \emph{sum of the errors}. The problem is that some errors are positive while others are negative. We could therefore have a zero sum of errors even though the errors are huge (example: ⟨8⟩ offsets ⟨9⟩, ⟨10⟩ offsets ⟨11⟩, and so on). A better approach would then be to minimize the \emph{sum of the absolute values} of the errors ⟨12⟩. Such a method is theoretically more relevant, insofar as this sum of the absolute values of the errors is zero if, and only if, each of the errors ⟨13⟩ is (unlike the first method). In practice, however, such a fit would be hard to implement since the absolute value function is not differentiable (at 0), so first- or second-order conditions cannot easily be computed.
+@@ 98a0efdc3a
+To avoid these problems, we can then minimize the \emph{sum of squared errors} ⟨1⟩. Such an approach, the foundation of the \emph{ordinary least squares} (OLS) \emph{method}, combines theoretical robustness (since the square of a number is zero if and only if that number is zero, this sum of squared errors is zero if and only if each error ⟨2⟩ is) and practical ease, since the square function is differentiable on ⟨3⟩. Concretely, what minimization program must we solve? We know, by definition of the error term, that ⟨4⟩ represents the gap between the \emph{observed value} in reality ⟨5⟩ of the average hourly wage and its \emph{theoretical value} ⟨6⟩ according to the above regression model (purged of the necessary individual random component). The aim of the ordinary least squares program is thus to minimize the sum of squared errors ⟨7⟩ with respect to the parameters ⟨8⟩ and ⟨9⟩. The resulting estimates, denoted ⟨10⟩ and ⟨11⟩ respectively, will yield a regression line with equation ⟨12⟩ which must (and this will have to be justified statistically and mathematically) approximate as closely as possible the theoretical line with equation ⟨13⟩. For every individual ⟨14⟩, the gap between the \emph{estimated value} ⟨15⟩ of the average hourly wage of individual ⟨16⟩ and its observed value in reality ⟨17⟩ is ⟨18⟩, the \emph{residual} of the ⟨19⟩-th observation. Note carefully that the residual ⟨20⟩, which can be estimated, differs by nature from the error ⟨21⟩, which is theoretical and unobserved. One could however show that the residual ⟨22⟩ is a “good estimate” of the error ⟨23⟩, but the practical interest of such a manipulation remains limited.
+@@ 55b5078a75
+⟨1⟩
+⟨2⟩
+⟨3⟩
+⟨4⟩
+⟨5⟩
+\caption{Illustration of the difference between the theoretical model ⟨6⟩, unobservable and associated with the error ⟨7⟩, and the estimated model ⟨8⟩, evaluated from the data by ordinary least squares and associated with the residual ⟨9⟩.}
+⟨10⟩
+@@ Tbdde640d1a
+The simple linear regression model: thoughts on the assumptions
+@@ fc60064b93
+⟨1⟩
+⟨2⟩[Simple linear model]
+⟨3⟩
+⟨4⟩
+@@ d3ad93f9bb
+Let ⟨1⟩ and ⟨2⟩ be two quantitative variables. Let ⟨3⟩ be an integer at least equal to 2. Suppose we have ⟨4⟩ joint observations ⟨5⟩ of the variables ⟨6⟩ and ⟨7⟩. A \emph{simple linear model using the variables ⟨8⟩ and ⟨9⟩} is any model of the form ⟨10⟩, for every integer ⟨11⟩ between 1 and ⟨12⟩, where ⟨13⟩ and ⟨14⟩ are real functions, ⟨15⟩ and ⟨16⟩ real numbers and ⟨17⟩ random variables with a second-order moment. The relationship between ⟨18⟩ and ⟨19⟩ is then said to be \emph{representable by a relationship that is linear in the parameters}.
+⟨20⟩
+@@ f70778c63a
+⟨1⟩
+In other words, we assume that there are two real numbers ⟨2⟩ and ⟨3⟩ such that, for every natural number ⟨4⟩ between 1 and ⟨5⟩, ⟨6⟩, where ⟨7⟩ and ⟨8⟩ are two real functions and ⟨9⟩ is a random variable. Naturally, one must check \emph{a priori} that such a model makes economic sense, as we saw in the first subsection: it is the modeller's responsibility, and not the purpose of econometrics, to justify this fundamental and indispensable step. In our first example, ⟨10⟩ and ⟨11⟩ were the identity function: we directly assumed ⟨12⟩ for every individual ⟨13⟩, without needing to \emph{transform} the variables ⟨14⟩ and ⟨15⟩. Yet the data may suggest other models (⟨16⟩, ⟨17⟩, ⟨18⟩\ldots). The relevance of such transformations will be discussed in subsection~⟨19⟩ of this chapter.
+@@ 97f422a11c
+Let us recall the main properties we hope for from the ordinary least squares estimators: unbiasedness, that is, the equalities ⟨1⟩ and ⟨2⟩ must hold, and consistency, that is, ⟨3⟩ and ⟨4⟩ must tend to 0 as the size of our tested sample increases. To obtain such results, we need to set an axiomatic framework, that is, a set of assumptions (on the error term ⟨5⟩ in this case), known as the \emph{Gauss-Markov assumptions}. The aim of this subsection will be to discuss the relevance of these assumptions and to examine in which cases a simple linear model is relevant given the structure of our data set.
+@@ 9fb6b8b6b8
+⟨1⟩
+⟨2⟩[No error on average]
+⟨3⟩
+⟨4⟩
+@@ c534d12638
+Consider a simple linear model using two quantitative variables ⟨1⟩ and ⟨2⟩, for which we have ⟨3⟩ joint observations ⟨4⟩, ⟨5⟩ being an integer at least equal to 2. In other words, we assume that there are two real numbers ⟨6⟩ and ⟨7⟩ such that, for every natural number ⟨8⟩ between 1 and ⟨9⟩, ⟨10⟩, where ⟨11⟩ and ⟨12⟩ are two real functions and ⟨13⟩ is a random variable with a second-order moment. The \emph{first Gauss-Markov assumption} is the following: for every natural number ⟨14⟩ between 1 and ⟨15⟩, we assume that ⟨16⟩.
+⟨17⟩
+@@ dafe5195ac
+This assumption is the first condition for correctly \emph{specifying} the model, and we in fact made it implicitly in our example when we wrote “for every individual ⟨1⟩, ⟨2⟩, where ⟨3⟩ is a real random variable with zero expectation”. Thanks to this assumption, we were able to interpret the coefficients ⟨4⟩ and ⟨5⟩ respectively as the average hourly wage of a person with no schooling and the gain, in terms of average hourly wage, from one additional year of schooling. It is therefore a useful assumption from an interpretive point of view. In any case, the assumption ⟨6⟩ for every individual ⟨7⟩ is, all things considered, only a normalization assumption. Indeed, suppose there are two real numbers ⟨8⟩ and ⟨9⟩ such that, for every individual ⟨10⟩, ⟨11⟩, where ⟨12⟩ is a random variable whose expectation ⟨13⟩ is constant across individuals. Then it suffices to note that ⟨14⟩ and we see, setting ⟨15⟩ and ⟨16⟩, that we fall back on the standard model. This assumption becomes relevant, however, when the error varies on average across ⟨17⟩individuals.
+@@ 6a348f6462
+The assumption of no error on average thus presupposes that the model has been \emph{correctly specified}, that is, in particular, that the model does not suffer from \emph{omitted variable bias}. Since the data set proposed in table~⟨1⟩ is fictitious, there was no reason to raise such questions. But, for example, our model regressing the average hourly wage ⟨2⟩ on the number of years of schooling ⟨3⟩ could not have been transposed as it stands if the population studied were all the civil servants of a given French ministry. Indeed, beyond the number of years of study, which does determine the civil servant's grade (A, B or C), staff pay is set according to a scale that depends on seniority. Hence a relationship of the type ⟨4⟩, for every civil servant ⟨5⟩ studied, would not satisfy the assumption ⟨6⟩. Indeed, for every civil servant ⟨7⟩, ⟨8⟩ “contains” in particular the seniority of employee ⟨9⟩, which has no reason to have a constant expectation across ⟨10⟩individuals.
+@@ 33c304d715
+The advantage of imposing a zero expectation on the random variable ⟨1⟩ lies in its interpretive value.
+Be careful, however: interpreting the coefficient ⟨2⟩ of a simple linear model of the type ⟨3⟩ for every individual ⟨4⟩, where ⟨5⟩ is a random variable with zero expectation, does not always make sense: suppose we regress the weight ⟨6⟩ in kilograms of a population of babies aged 0 to 2~years on their height ⟨7⟩ in centimetres, in the form ⟨8⟩ for every individual ⟨9⟩, where ⟨10⟩ is a random variable with zero expectation. Interpreting ⟨11⟩ as the average weight of a 0~cm baby does not really make sense. Given that a baby measures 50~cm at birth on average, it could be useful to \emph{respecify the model} by rewriting it ⟨12⟩, for every individual ⟨13⟩. Let then ⟨14⟩ and ⟨15⟩ for every individual ⟨16⟩. We then have a simple linear model written in the linear form ⟨17⟩ for every individual ⟨18⟩. The coefficient ⟨19⟩ is then interpreted as the average weight of a 50~cm baby (which makes sense), while ⟨20⟩ corresponds to the weight gained on average when a baby grows by 1~cm. Indeed, for every individual ⟨21⟩, we have ⟨22⟩:
+@@ 26757e5713
+⟨1⟩[No correlation between the errors]
+⟨2⟩
+⟨3⟩
+@@ ee69faaa52
+Consider a simple linear model using two quantitative variables ⟨1⟩ and ⟨2⟩, for which we have ⟨3⟩ joint observations ⟨4⟩, ⟨5⟩ being an integer at least equal to 2. In other words, we assume that there are two real numbers ⟨6⟩ and ⟨7⟩ such that, for every natural number ⟨8⟩ between 1 and ⟨9⟩, ⟨10⟩, where ⟨11⟩ and ⟨12⟩ are two real functions and ⟨13⟩ is a random variable with a second-order moment. The \emph{second Gauss-Markov assumption} is the following: for all distinct natural numbers ⟨14⟩ and ⟨15⟩ between 1 and ⟨16⟩, we assume that ⟨17⟩.
+⟨18⟩
+@@ 17ed20845c
+⟨1⟩
+This assumption means exactly that the individual errors (in the statistical sense) are uncorrelated, that is, satisfy the equality ⟨2⟩ for all distinct natural numbers ⟨3⟩ and ⟨4⟩ between 1 and ⟨5⟩. Indeed, by the König-Huygens formula, for all natural numbers ⟨6⟩ and ⟨7⟩ between 1 and ⟨8⟩, ⟨9⟩. The first assumption of zero errors on average then indeed gives the equality ⟨10⟩, for all natural numbers ⟨11⟩ and ⟨12⟩ between 1 and ⟨13⟩. The assumption of no correlation between the errors therefore tells us, for example, that if an individual ⟨14⟩ has a positive error, the chance of observing a positive error for another individual ⟨15⟩ is neither increased nor decreased: there is therefore no influential interaction between the different individuals of our model. This is a rather strong assumption that has no reason to hold \emph{a priori}.
+@@ 5d09fe866b
+In our example studying the average hourly wage as a function of the number of years of schooling, this assumption seems justified \emph{a priori}: the fact that a person ⟨1⟩ has a higher wage than predicted by the model (an error explained by reasons as diverse as the individual's ability to negotiate his wage, his work experience, his personal qualities, his motivation, a possible “helping hand” he might benefit from\ldots) does not \emph{a priori} make a colleague ⟨2⟩ more or less likely to have a wage higher or lower than predicted. On the other hand, if we regressed not the wage but the level of year-end bonuses on the length of schooling, assuming no correlation of the errors would be more hazardous. Indeed, year-end bonuses in large companies often come from a pool whose amount is predetermined at the level of the company's offices or departments. So if the research department of a large company has a budget of one million euros for the annual bonuses of its thousand employees, giving an employee ⟨3⟩ “more than predicted” (because of his performance, for example) will have repercussions on the other employees, who will see the pool intended for them \emph{a priori} reduced.
+@@ d4b5b2c27e
+Another example where this assumption is not necessarily relevant is that of \emph{time series}. Suppose for example that we regress the daily pollution index ⟨1⟩ in Paris on the number ⟨2⟩ of kilometres of traffic jams in Île-de-France. More precisely, suppose we have ⟨3⟩ joint observations ⟨4⟩ of the variables ⟨5⟩ and ⟨6⟩ where, for every natural number ⟨7⟩ between 1 and ⟨8⟩, ⟨9⟩ and ⟨10⟩ represent the daily pollution index in Paris and the number of kilometres of traffic jams in Île-de-France on day ⟨11⟩. One could imagine a simple linear model of the form ⟨12⟩ for every individual ⟨13⟩. Here, the individual errors (in our case, the daily errors) will probably be correlated. Indeed, suppose that on day ⟨14⟩ an unexpected pollution peak is observed (hence a large positive error term ⟨15⟩). Since the pollution will take time to dissipate, on day ⟨16⟩ a pollution peak will still be observed, as a consequence of the previous day's particles lingering in the air (hence a large positive error term ⟨17⟩): the error term ⟨18⟩ of day ⟨19⟩ will therefore be influenced by the error term ⟨20⟩ of the previous day. To make the model more relevant, the previous day's pollution level could be added as an explanatory variable. In other words, for every natural number ⟨21⟩ between 2 and ⟨22⟩, one could consider a model of the type ⟨23⟩, where ⟨24⟩ is a random variable with zero expectation. Such models (which are therefore not simple models, since there are here two explanatory variables and not one) are called \emph{autoregressive models} and are often used to model time series. We will come back to them in the chapter devoted to their study.
+@@ 91e0284e44
+The assumption of no correlation between the errors is also often violated in models with a spatial dimension. Suppose we regress the dummy variable ⟨1⟩ indicating whether one has caught measles during the last ten years (that is, for every individual ⟨2⟩, ⟨3⟩ takes the value~1 when individual ⟨4⟩ caught measles during the last ten years and the value~0 otherwise) on the dummy variable ⟨5⟩ indicating whether one has been vaccinated against measles (that is, for every individual ⟨6⟩, ⟨7⟩ takes the value~1 when individual ⟨8⟩ has been vaccinated and the value~0 otherwise). Medical studies have shown that, even if one is not vaccinated against measles, provided a sufficient proportion of the population is vaccinated (around 90-95~\%, for information), the risk of catching measles becomes almost zero. This is the principle of herd immunity: beyond a certain number of immune people, the virus stops circulating within the population. Hence unvaccinated people will catch measles less often than predicted: their error term will therefore be influenced by that of vaccinated people. The assumption of no correlation between the errors therefore turns out to be doubtful here.
+@@ 33ab1392aa
+⟨1⟩[Homoskedasticity]
+⟨2⟩
+⟨3⟩
+@@ a1ef9faf02
+Consider a simple linear model using two quantitative variables ⟨1⟩ and ⟨2⟩, for which we have ⟨3⟩ joint observations ⟨4⟩, ⟨5⟩ being an integer at least equal to 2. In other words, we assume that there are two real numbers ⟨6⟩ and ⟨7⟩ such that, for every natural number ⟨8⟩ between 1 and ⟨9⟩, ⟨10⟩, where ⟨11⟩ and ⟨12⟩ are two real functions and ⟨13⟩ is a random variable with a second-order moment. The \emph{third Gauss-Markov assumption} is the following: we assume that there is a real number ⟨14⟩ satisfying ⟨15⟩ for every integer ⟨16⟩ between 1 and ⟨17⟩.
+⟨18⟩
+@@ 9d60c32b2a
+\emph{Homoskedasticity} is thus observed when the dispersion of the residuals is homogeneous over the whole range of values of the explanatory variable. It is a desirable property since, if the residuals do correspond to measurement noise, there is no reason \emph{a priori} for their dispersion to change with the values of the predictor. The notion of homoskedasticity is opposed to that of \emph{heteroskedasticity}, which corresponds to the case where the variance of the error differs across observations. More precisely, in the case of heteroskedasticity, for every natural number ⟨1⟩ between 1 and ⟨2⟩, there is a strictly positive real number ⟨3⟩ satisfying ⟨4⟩ (⟨5⟩ may therefore differ from ⟨6⟩ when the integers ⟨7⟩ and ⟨8⟩ are distinct).
+@@ f0efab4242
+In reality, homoskedasticity is the Gauss-Markov assumption that is least often satisfied. Suppose we regress the monthly level of consumption ⟨1⟩ in euros on monthly net income ⟨2⟩ in euros for ⟨3⟩ individuals (⟨4⟩ being a positive integer): we therefore observe ⟨5⟩ (income, consumption) pairs denoted ⟨6⟩. Suppose there are two real numbers ⟨7⟩ and ⟨8⟩ satisfying, for every natural number ⟨9⟩ between 1 and ⟨10⟩, ⟨11⟩, where ⟨12⟩ is a random variable with zero expectation (this model is supported by Keynesian theory; it is precisely the one we mentioned in section~⟨13⟩ of the “Overview” chapter). Putting forward the homoskedasticity assumption in this case would mean assuming that the error term ⟨14⟩ does not depend on individual ⟨15⟩. Now consider an individual ⟨16⟩ receiving the RSA minimum income, i.e. about 550~euros a month. Such an individual will probably consume between 400 and 550~euros a month. If the model is well specified, his error should therefore be of the order of a hundred euros at most (if a model predicted less than 300~euros or more than 700~euros of monthly consumption, its relevance could indeed be questioned\ldots). In other words, the standard deviation of the error ⟨17⟩ should be of the order of a hundred euros at most. On the other hand, if we now consider a top executive earning about one million euros a month, it is reasonable to think that he will spend between 50~000~euros a month (if he is not a big spender) and 2~million euros a month (if, for example, he borrows). The error term ⟨18⟩ of such an individual may then be much larger than ⟨19⟩: an error of 10~000~euros on a salary of one million euros would indeed be negligible. Yet the standard deviation of ⟨20⟩ would here be of the order of several tens of thousands of euros: the variance of ⟨21⟩ and that of ⟨22⟩ are therefore of a completely different order. Modelling the link between income and consumption will therefore require taking heteroskedasticity into account.

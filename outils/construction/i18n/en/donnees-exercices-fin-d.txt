@@ -1,0 +1,320 @@
+@@ D7b342939de
+(a) It is the field, opened up by Picard (1997), that seeks to give computer systems the ability to recognize, interpret and simulate human emotions. The challenge is to capture emotions, for interactions that are more natural and better suited to the user’s state.
+
+(b) Emotions produce unexpected reactions, specific to each situation, which algorithms reproduce poorly. Among the ethical questions: who is responsible for a machine that simulates empathy (hence the idea of an “empathologist” profession)? How can it be prevented from being used to manipulate the user?
+@@ D4650967515
+We want to predict whether a customer will cancel his subscription from his history.
+
+(a) Is this supervised learning? What is a loss function, and the risk of a predictor?
+
+(b) A model has an error rate of 2% on the training data and 30% on the test data. What is happening? How should the data be split if they are dated?
+@@ Dbb01b0d5ad
+(a) Yes: labelled examples are available (past customers, for whom we know whether they cancelled). The loss function measures the cost of a wrong prediction; the risk is the expectation of this loss, that is, the average cost of the predictor’s errors.
+
+(b) This is overfitting: the model has learned the training data by heart, noise included, and generalizes poorly. With dated data, the model is trained on the oldest observations (for example 80%) and tested on the most recent ones (20%), so as never to use the future to predict the past.
+@@ D6ac9145de6
+A node of a decision tree contains 10 customers: 6 “stay” and 4 “leave”.
+
+(a) Compute the Gini index of the node.
+
+(b) A split produces two child nodes, one with 5 “stay” and 1 “leaves”, the other with 1 “stays” and 3 “leave”. Compute the average Gini index of the children, weighted by their sizes. Is the split useful?
+
+(c) What does a random forest add compared with a single tree?
+@@ Dfb33573ad0
+(a) \(G=1-0.6^2-0.4^2=0.48\).
+
+(b) First child: \(1-\left(\frac{5}{6}\right)^2-\left(\frac{1}{6}\right)^2\approx 0.278\); second child: \(1-0.25^2-0.75^2=0.375\). The weighted average equals \(0.6\times 0.278+0.4\times 0.375\approx 0.317<0.48\): the split makes the nodes more homogeneous, so it is useful.
+
+(c) The forest aggregates many trees, each trained on a randomly drawn sample (bagging): averaging their predictions greatly reduces the variance, and hence the overfitting, of a single tree.
+@@ D01d66fe464
+In the plane, a separating hyperplane has equation \(3x_1+4x_2-12=0\).
+
+(a) Compute the distance from the point \((0,0)\) to this hyperplane, and that from the point \((4,3)\).
+
+(b) What is the margin, and why maximize it? What can be done if the data are not linearly separable?
+@@ Df55f7258dd
+(a) The distance from \(\textbf{x}\) to the hyperplane equals \(\frac{|3x_1+4x_2-12|}{\sqrt{3^2+4^2}}\): \(\frac{12}{5}=2.4\) for \((0,0)\), and \(\frac{|12+12-12|}{5}=2.4\) for \((4,3)\). The two points are on either side, at the same distance.
+
+(b) The margin is the smallest distance between the hyperplane and the observations. Maximizing it gives a boundary as far as possible from both classes, and hence more tolerant of small variations in the data. If the data are not linearly separable, the kernel trick maps them into a higher-dimensional space where they become separable.
+@@ D1ae76190fe
+A neuron receives the inputs \(x_1=2\) and \(x_2=-1\), with weights \(w_1=0.5\), \(w_2=1\) and a bias of \(0.5\).
+
+(a) Compute the neuron’s input value, then its output with the ReLU activation function, then with the sigmoid.
+
+(b) What are the hidden layers and the gradient descent algorithm for?
+@@ Dd05119687f
+(a) The input equals \(0.5\times 2+1\times(-1)+0.5=0.5\). With ReLU, the output equals \(\max(0,0.5)=0.5\); with the sigmoid, \(\frac{1}{1+\mathrm{e}^{-0.5}}\approx 0.622\).
+
+(b) The hidden layers combine the inputs non-linearly, which makes it possible to approximate complex relationships (at the cost of difficult interpretation: it is a “black box”). Gradient descent iteratively adjusts the weights in the direction that lowers the loss function the most.
+@@ Df553a64c81
+We compare the average basket of three groups of 4 customers. The group means are 10, 12 and 17 (overall mean: 13), and the within-group sum of squares equals 60.
+
+(a) Compute the between-group sum of squares.
+
+(b) Test the equality of the three means at the 95% confidence level (the 95% quantile of the Fisher distribution with 2 and 9 degrees of freedom equals 4.26).
+
+(c) Which assumptions must be checked beforehand?
+@@ Dcefade3d9c
+(a) \(\text{SS}_{\text{between}}=4\big((10-13)^2+(12-13)^2+(17-13)^2\big)=104\).
+
+(b) With \(k=3\) groups and \(n=12\) observations: \(\widehat{F}=\frac{104/2}{60/9}=7.8>4.26\). The equality of the means is rejected: the group influences the average basket.
+
+(c) Normality of the variable in each group (Shapiro-Wilk test) and homogeneity of variances across groups (Levene test), as well as independence of the observations.
+@@ Decadb2fb68
+A two-way ANOVA crosses sex (\(k_1=2\) levels) and age bracket (\(k_2=3\) levels), with \(m=4\) individuals per cell. The sum of squares due to the first factor equals 30, the residual sum of squares 90.
+
+(a) Compute the Fisher statistic for the main effect of sex and conclude at the 95% confidence level (the 95% quantile of the Fisher distribution with 1 and 18 degrees of freedom equals 4.41).
+
+(b) What is an interaction effect? Give an example.
+@@ D74c65a4d6d
+(a) \(\widehat{F}^{(1)}=\frac{30/(2-1)}{90/(2\times 3\times 3)}=\frac{30}{5}=6>4.41\): there is a main effect of sex.
+
+(b) There is an interaction when the effect of one factor depends on the level of the other: for example, the gap in cinema attendance between men and women may be large among the young and zero among older people.
+@@ D4ee4a0af60
+We compare the means \(\mu_1\), \(\mu_2\) and \(\mu_3\) of three groups.
+
+(a) Write a linear regression model, with indicators, equivalent to one-way ANOVA.
+
+(b) Which regression test does the ANOVA Fisher test correspond to? What, then, is the point of ANOVA?
+@@ D438cc7fc1b
+(a) With \(D_2\) and \(D_3\) the indicators of groups 2 and 3: \(Y_i=\mu_1+(\mu_2-\mu_1)D_{2,i}+(\mu_3-\mu_1)D_{3,i}+u_i\). Group 1 serves as the reference.
+
+(b) To the test of overall significance of the model, \((H_0):\mu_2-\mu_1=\mu_3-\mu_1=0\). ANOVA adds nothing to regression, but its procedure is simpler to carry out and present, especially when the factors have many levels.
+@@ Df65bab6ed4
+A PCA is carried out on two variables: the height (in cm, variance 100) and the mass (in kg, variance 25) of 200 individuals.
+
+(a) Compute the total inertia of the centred cloud. Which variable dominates the analysis?
+
+(b) What becomes of the total inertia if the variables are standardized? When should one standardize?
+@@ D7809dbb62d
+(a) The total inertia is the trace of the variance-covariance matrix: \(100+25=125\). Height weighs four times as much as mass, solely because of the units.
+
+(b) After standardization, each variable has a variance of 1 and the inertia equals \(k=2\). One standardizes as soon as the variables do not have the same unit or have very different orders of magnitude: the PCA then works on the correlation matrix (standardized PCA).
+@@ D8e13fa3f01
+A standardized PCA on 4 variables gives the eigenvalues 2.2, 1.1, 0.5 and 0.2.
+
+(a) Check the sum of the eigenvalues.
+
+(b) What share of the inertia does the first factor plane represent?
+
+(c) How many axes should be retained according to the Kaiser criterion?
+@@ D84cf7b9d1c
+(a) \(2.2+1.1+0.5+0.2=4\): this is the total inertia of a standardized PCA, equal to the number of variables.
+
+(b) \(\frac{2.2+1.1}{4}=82.5\)%: the first plane gives a faithful picture of the cloud.
+
+(c) The axes whose eigenvalue exceeds the average, 1, are retained: two axes.
+@@ D7ab93eeb5a
+In a standardized PCA, the variable \(X_1\) has a correlation of 0.9 with the first principal component and 0.3 with the second.
+
+(a) What is the quality of representation of \(X_1\) on the first factor plane? Where does it lie on the correlation circle?
+
+(b) Two well-represented variables are close on the circle. What can be said about them? And if they are diametrically opposed?
+@@ Dd9530a57d4
+(a) Its squared cosine on the plane equals \(0.9^2+0.3^2=0.9\): the variable is very well represented, and its point is close to the circle of radius 1.
+
+(b) They are strongly and positively correlated. If diametrically opposed, they are strongly and negatively correlated. These readings hold only for variables close to the circle, that is, well represented on the plane.
+@@ D47e98bd840
+In the decathlon PCA, the 100 m time and the long jump distance are opposed on the first axis.
+
+(a) Why are these two variables negatively correlated, when both measure speed?
+
+(b) An athlete has a strongly positive coordinate on axis 1, on the long jump side. What can be said about him? Under what condition is this reading reliable?
+@@ D5c19203a48
+(a) A good sprinter has a low time, whereas a good jumper has a long distance: the two performances go in the same direction, but their measurements vary in opposite directions.
+
+(b) He is rather fast: he jumps far and runs fast (low 100 m time). The reading is reliable only if the athlete is well represented on the axis (high squared cosine); one also looks at his contribution to the construction of the axis.
+@@ D7045d71dbc
+The purchase channel (online, in store) and the age bracket (under 35, 35 and over) of 100 customers are cross-tabulated:
+\[\textbf{N}=\begin{pmatrix}30&20\\10&40\end{pmatrix}\]
+the rows corresponding to the channel and the columns to age.
+
+(a) Compute the expected counts under the independence hypothesis.
+
+(b) Compute the \(\chi^2\) statistic \(D^2\) and conclude at the 95% confidence level (the 95% quantile of a \(\chi^2\) distribution with 1 degree of freedom equals 3.84).
+@@ Dc06050408c
+(a) The row margins are 50 and 50, the column margins 40 and 60. The expected counts \(\frac{n_{i,\bullet}n_{\bullet,j}}{n}\) equal 20 and 30 on each row.
+
+(b) \(D^2=\frac{10^2}{20}+\frac{10^2}{30}+\frac{10^2}{20}+\frac{10^2}{30}\approx 16.7\), for \((2-1)(2-1)=1\) degree of freedom. Since \(16.7>3.84\), independence is rejected: the purchase channel depends on age.
+@@ D88a7ca8ae7
+Take the table \(\textbf{N}\) of the previous page (rows: online, in store; columns: under 35, 35 and over).
+
+(a) Compute the row profiles and the average profile.
+
+(b) Compute the \(\chi^2\) distance between the two row profiles, then the inertia of the cloud of row profiles. Check that it equals \(\frac{D^2}{n}\).
+@@ D0b8213c9bd
+(a) Row profiles: \((0.6,0.4)\) for online purchases and \((0.2,0.8)\) for in-store purchases. The average profile is the column margin, \(\textbf{c}=(0.4,0.6)\).
+
+(b) \(d^2_{\chi^2}=\frac{(0.6-0.2)^2}{0.4}+\frac{(0.4-0.8)^2}{0.6}=0.4+0.267\approx 0.667\). Each profile is at squared distance \(\frac{0.2^2}{0.4}+\frac{0.2^2}{0.6}\approx 0.167\) from the average profile and weighs 0.5, hence an inertia of \(0.167=\frac{16.7}{100}\).
+@@ D1b2b9b6d94
+(a) At most how many non-trivial factor axes does a CA of a contingency table with 4 rows and 6 columns have?
+
+(b) In the example of the \(2\times 2\) table of the previous pages, what is the non-trivial eigenvalue?
+
+(c) What does an eigenvalue equal to 1 mean?
+@@ D0932bec465
+(a) At most \(\min(4,6)-1=3\) axes.
+
+(b) There is only one axis, which carries all the inertia: \(\lambda_1=\phi^2=\frac{D^2}{n}\approx 0.167\).
+
+(c) The eigenvalues lie between 0 and 1. An eigenvalue equal to 1 reflects a perfect association on that axis: the levels split into groups that never cross (some rows are associated only with some columns).
+@@ D72dc02acb5
+In a CA, the first axis has eigenvalue \(\lambda_1=0.2\). A row level with mass \(f_{i,\bullet}=0.1\) has coordinate \(\psi_{i,1}=0.8\) on this axis and lies at squared \(\chi^2\) distance \(d^2=0.8\) from the average profile.
+
+(a) Compute its contribution to axis 1 and its squared cosine.
+
+(b) How should these two indicators be interpreted?
+@@ Db126e338e8
+(a) \(\text{CTR}_1(i)=\frac{0.1\times 0.64}{0.2}=0.32\) and \(\cos^2_1(i)=\frac{0.64}{0.8}=0.8\).
+
+(b) The level contributes 32% of the inertia of axis 1: it plays a large part in its construction and helps to interpret it. Its squared cosine of 0.8 indicates that it is well represented on this axis: its position on the plot faithfully reflects its profile.
+@@ D42330f7087
+Four customers are described by two qualitative variables: sex (M, F) and opinion of a product (yes, no, no opinion). The answers are: (M, yes), (F, yes), (F, no), (M, no opinion).
+
+(a) Write the complete disjunctive table. What does each row sum to? the whole table?
+
+(b) What do the diagonal and off-diagonal blocks of the Burt table contain?
+@@ D996aba65f6
+(a) With the columns M, F, yes, no, no opinion:
+\[\textbf{X}=\begin{pmatrix}1&0&1&0&0\\0&1&1&0&0\\0&1&0&1&0\\1&0&0&0&1\end{pmatrix}\]
+Each row sums to \(s=2\), the whole table to \(ns=8\).
+
+(b) The diagonal blocks are the diagonal matrices of the level counts (\(\text{diag}(2,2)\) for sex, \(\text{diag}(2,1,1)\) for opinion). The off-diagonal blocks are the contingency tables crossing the two variables.
+@@ Db75919a6f0
+An MCA covers three qualitative variables with 3, 2 and 4 levels respectively.
+
+(a) Compute the total inertia of the cloud and the inertia contributed by each variable.
+
+(b) A level is chosen by 10% of individuals. What inertia does it contribute? What should be remembered about rare levels?
+@@ D53364eab89
+(a) With \(J=9\) levels and \(s=3\) variables, \(I_T=\frac{J}{s}-1=2\). Each variable contributes \(\frac{J_v-1}{s}\): \(\frac{2}{3}\), \(\frac{1}{3}\) and 1, which do sum to 2.
+
+(b) It contributes \(\frac{1-0.1}{3}=0.3\), and this inertia increases as the frequency decreases. Rare levels, far from the centre of the cloud, risk dominating the analysis: they are often merged with other levels before running the MCA.
+@@ D6b04313c19
+An MCA on \(s=4\) variables gives a first eigenvalue \(\mu_1=0.5\) and a second \(\mu_2=0.3\).
+
+(a) Which axes does Benzécri advise retaining?
+
+(b) Compute the corrected eigenvalues and the corrected share of inertia of the first axis, assuming that no other axis exceeds the threshold.
+@@ D1e321d2a72
+(a) Those whose eigenvalue exceeds the average \(\frac{1}{s}=0.25\): both axes.
+
+(b) \(\mu_1^{\text{Benz}}=\left(\frac{4}{3}\right)^2(0.5-0.25)^2\approx 0.111\) and \(\mu_2^{\text{Benz}}=\left(\frac{4}{3}\right)^2(0.05)^2\approx 0.0044\). The corrected share of the first axis is about \(\frac{0.111}{0.1155}\approx 96\)%, far more than the raw share, which greatly underestimates the importance of the first axes.
+@@ D53f13d7414
+In an MCA on three variables, the correlation ratios between each variable and the first component are 0.6, 0.3 and 0.3.
+
+(a) Deduce the first eigenvalue.
+
+(b) Which variable structures the first axis most?
+@@ D238329f2cb
+(a) The eigenvalue is the average correlation ratio: \(\mu_1=\frac{0.6+0.3+0.3}{3}=0.4\).
+
+(b) The first variable, whose correlation ratio is the highest: it is the one that best discriminates the individuals along the axis.
+@@ D912045c763
+Four individuals described by a single variable, with values 0, 1, 5 and 6 (equal weights), are clustered by AHC.
+
+(a) What are the first two merges?
+
+(b) How many clusters should be retained, and why?
+@@ D6a391c9034
+(a) The closest individuals are merged first: 0 and 1, then 5 and 6 (same distance). We obtain two clusters, \(\{0,1\}\) and \(\{5,6\}\), which are joined only at the last step.
+
+(b) Two clusters: the last merge joins groups that are very far apart, which shows up as a large jump in the dendrogram. The tree is cut just before this jump.
+@@ D432500076a
+Take the four individuals with values 0, 1, 5 and 6, each with weight \(\frac{1}{4}\).
+
+(a) Compute the total inertia of the cloud.
+
+(b) For the partition \(\{0,1\}\), \(\{5,6\}\), compute the within-cluster and between-cluster inertias, and check Huygens’ theorem.
+
+(c) Compute the Ward distance between the two clusters. What do you observe?
+@@ D6a98430c42
+(a) The mean equals 3: \(I_T=\frac{1}{4}(9+4+4+9)=6.5\).
+
+(b) Each cluster has centre 0.5 or 5.5: \(I_W=\frac{1}{4}(4\times 0.25)=0.25\). Each cluster weighs 0.5 and its centre is 2.5 from the mean: \(I_B=2\times 0.5\times 2.5^2=6.25\). We do have \(I_T=I_B+I_W\).
+
+(c) \(d_W=\frac{0.5\times 0.5}{0.5+0.5}\times 5^2=6.25\): this is exactly the increase in within-cluster inertia caused by merging the two clusters, which Ward’s AHC seeks to minimize at each step.
+@@ Dddaca5b0c6
+In a dendrogram built with the Ward distance, the heights of the last five merges are 0.8, 1.1, 1.4, 6.2 and 9.5.
+
+(a) How many clusters should be retained?
+
+(b) Why is AHC often carried out on the first components of a PCA rather than on the raw variables?
+@@ Dc840ef0c51
+(a) The largest jump occurs between 1.4 and 6.2: the tree is cut just above 1.4, before the last two merges, which gives three clusters.
+
+(b) The first components concentrate the useful information and remove part of the noise; they are uncorrelated, which prevents a group of redundant variables from weighing too much in the distances.
+@@ D8e9317efbb
+Predict the result of the following commands, in R and then in Python (with numpy imported as np).
+
+(a) In R: x <- c(2, 4, 6) ; x[2] ; length(c(x, 1:3)). In Python: x = np.array([2, 4, 6]) ; x[1] ; len(np.concatenate([x, np.arange(1, 4)])).
+
+(b) In R: seq(from = 1, to = 2, by = 0.25). In Python: np.arange(1, 2.25, 0.25).
+
+(c) What major difference in indexing between the two languages do these examples bring out?
+@@ D076ba7a15e
+(a) Both return 4, then 6: the concatenated vector \((2,4,6,1,2,3)\) has six entries.
+
+(b) Both return \((1,1.25,1.5,1.75,2)\). In Python, the right-hand bound of arange is excluded, hence 2.25.
+
+(c) R counts from 1 (x[2] is the second entry), Python from 0 (x[1] is the second entry).
+@@ D5389f3b529
+A database db contains a quantity Y and a price X, both strictly positive.
+
+(a) Write the R command that estimates the log-log model \(\ln(Y)=a+b\ln(X)+u\), then the one that displays its results. Write the Python equivalent with statsmodels.
+
+(b) The estimate gives \(\widehat{b}=-1.3\) with a \(p\)-value below 0.001. Interpret.
+@@ D0a6c2a5c67
+(a) In R: reg <- lm(log(Y) ~ log(X), data = db), then summary(reg). In Python: reg = smf.ols("np.log(Y) ~ np.log(X)", data=db).fit(), then print(reg.summary()).
+
+(b) The coefficient of a log-log model is an elasticity: a 1% rise in price reduces the quantity by about 1.3%. Demand is elastic, and the effect is very significantly different from 0.
+@@ D41801ddf77
+We want to explain the number of medals won by each country at the Olympic Games.
+
+(a) Propose three explanatory variables and the expected sign of their effect.
+
+(b) Why use the logarithm of GDP rather than GDP itself? How can the host country be taken into account?
+
+(c) List, in order, the main steps of an econometric study.
+@@ D6c75741e82
+(a) For example GDP (positive effect: resources devoted to sport), population (positive effect: pool of athletes) and being the host country (positive effect).
+
+(b) GDP is very dispersed and its effect is probably diminishing: the logarithm reduces the weight of the very largest economies and allows the effect of a 1% rise in GDP to be read directly. The host country is identified by an indicator variable.
+
+(c) Literature and theoretical review, data collection, descriptive statistics and plots, choice of a model and check for the absence of multicollinearity, estimation, checking the assumptions (normality, autocorrelation, homoskedasticity), interpretation and tests, simplification and comparison of models, and finally forecasting.
+@@ D0a48164e27
+(a) The 20-session simple moving average of an asset equals 100 and the standard deviation of prices over the same period equals 5. Compute the Bollinger bands \(\text{BB}(20,20,2)\). What does a price that breaks out of the upper band suggest?
+
+(b) How is the MACD built? What does the crossing of the MACD line and its signal line signal?
+
+(c) Does an RSI of 85% indicate rather an overbought or an oversold situation?
+@@ Db10da46809
+(a) The bands equal \(100\pm 2\times 5\), that is, 90 and 110. A price above 110 is unusually high given recent volatility: this may be seen as overheating, or as the start of a large move.
+
+(b) The MACD is the difference between two exponential moving averages of the price, one fast (12 periods), the other slow (26); its signal line is an exponential moving average of it (9 periods). An upward crossing suggests a bullish reversal, a downward crossing a bearish reversal.
+
+(c) An RSI close to 100% reflects an overbought situation: the market is overheating, and a correction is possible.
+@@ Dc27f30f23d
+(a) Why should the data of a trading algorithm be split chronologically (training on the past, testing on the following period), and not at random?
+
+(b) An indicator computed with the day’s closing price is used to decide on a purchase at that same day’s opening. What is the problem?
+
+(c) Why should an algorithm that achieves an exceptional return in a backtest after hundreds of tuning attempts arouse suspicion?
+@@ Ddd0f0b8138
+(a) So as never to use future information: a random split mixes the periods and makes the evaluation too optimistic.
+
+(b) This is look-ahead bias: the decision uses information that is not yet known at the time it is taken. The backtest is then wrong.
+
+(c) By trying setting after setting, one ends up finding a combination that fits the past by chance: this is overfitting. The algorithm must be validated on a period that was not used for any tuning.
+@@ D214892ba4a
+(a) The value of a portfolio successively goes through 100, 150, 90 and then 120. Compute the maximum drawdown.
+
+(b) An asset is bought with a leverage of 5. By how much must the price fall (excluding fees) for the initial margin to be entirely lost?
+
+(c) Why compare a backtest with a buy-and-hold strategy on the same asset?
+@@ D0c3cbe05bc
+(a) The peak is 150 and the lowest point reached afterwards is 90: the maximum drawdown is \(\frac{150-90}{150}=40\)%.
+
+(b) With a leverage of 5, the position is worth five times the margin: a 20% fall in the price wipes out the equivalent of the margin, and the position is liquidated (in practice slightly earlier, because of fees and maintenance margins).
+
+(c) Because an algorithm is worthwhile only if it does better, at comparable risk, than simply holding the asset: a positive return during a strong rise may hide a strategy that is worse than buying and holding.

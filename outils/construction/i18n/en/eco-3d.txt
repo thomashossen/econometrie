@@ -1,0 +1,169 @@
+@@ be6c7aaa69
+However, beyond making series stationary, there are econometric models specifically designed for the study of time series, and it is on these that we will now focus. They make it possible to answer more complex questions about the “depth” of the temporal influence. For example, is the level of pollution also determined by the level of pollution two days earlier? Does the level of stock prices depend only on that of the previous day, or on all those of the last week, of the last month? We will thus study \emph{autoregressive processes}, whose first elements we will address in this chapter. The next chapter will allow us to deepen these notions through statistical tests specific to the detection of autocorrelation, which will also make it possible to build the “best” predictive model. Note, however, that since this is an introductory course, the study of time series will remain superficial, a more in-depth treatment of these phenomena, through AR, MA, ARMA, ARIMA, ARCH or GARCH models for example, being reserved for master's level.
+@@ fb166ab7f3
+⟨1⟩[Autoregressive process of order \emph{p}, white noise]
+⟨2⟩
+⟨3⟩
+@@ 4957599346
+Let ⟨1⟩ be a time series and ⟨2⟩ a natural number at least equal to 2. The time series ⟨3⟩ is said to follow an \emph{autoregressive process} of order ⟨4⟩, written ⟨5⟩, if, and only if, there are a family ⟨6⟩ of real numbers and a real number ⟨7⟩ satisfying, for every integer ⟨8⟩:
+@@ bb9066bfcd
+
+where the time series ⟨1⟩ is a \emph{white noise}, that is, a sequence of random variables having an expectation and a variance and satisfying the following three conditions:
+⟨2⟩
+\item For every integer ⟨3⟩, ⟨4⟩.
+\item There is a strictly positive real number ⟨5⟩ satisfying, for every integer ⟨6⟩, ⟨7⟩.
+\item For all distinct integers ⟨8⟩ and ⟨9⟩, ⟨10⟩.
+⟨11⟩
+⟨12⟩
+@@ db7b2baf10
+We thus speak of an \emph{autoregressive representation}, in the sense that, for every integer ⟨1⟩, ⟨2⟩ is determined by its past values ⟨3⟩; the fact that ⟨4⟩ is moreover determined by an error ⟨5⟩ indicates that ⟨6⟩ is a sequence of real random variables. The representation ⟨7⟩ is widely used to model stock market series, the time ⟨8⟩ being the current time, the times ⟨9⟩ being the last ⟨10⟩ prices, the aim being to predict as accurately as possible ⟨11⟩, the next price. In practice, such models are in fact rather ineffective, and statistical learning models (\emph{machine learning}) will be preferred to them. Naturally, such considerations go well beyond the bachelor's syllabus, and we will in fact focus only on autoregressive processes of order 1.
+@@ 51ca6fdd8f
+⟨1⟩[Autoregressive process of order 1]
+⟨2⟩
+⟨3⟩
+@@ a5031bcbdd
+Let ⟨1⟩ be a time series. The time series ⟨2⟩ is said to follow an \emph{autoregressive process} of order ⟨3⟩, written ⟨4⟩, if, and only if, there are a real number ⟨5⟩ satisfying ⟨6⟩, a real number ⟨7⟩ and a white noise ⟨8⟩ such that, for every integer ⟨9⟩, ⟨10⟩.
+⟨11⟩
+@@ c4bee93fb7
+With an autoregressive process of order 1, the advantage is that the variance-covariance matrix of the errors can be determined fairly easily. Indeed, let ⟨1⟩ be an autoregressive process of order 1. Then there are a real number ⟨2⟩ satisfying ⟨3⟩, a real number ⟨4⟩ and a white noise ⟨5⟩ such that, for every integer ⟨6⟩, ⟨7⟩. Let us then show by induction that, for every positive integer ⟨8⟩⟨9⟩:
+@@ cbdf89c42d
+⟨1⟩
+\item \textsc{Base case.} Let ⟨2⟩ be an integer. By definition of the process ⟨3⟩, we indeed have:
+@@ 170030055c
+\item \textsc{Inductive step.} Let ⟨1⟩ be a positive integer. Suppose that the autoregressive process ⟨2⟩ satisfies the relation ⟨3⟩. Let ⟨4⟩ be an integer. Then:
+@@ 6876208a71
+Since this relation holds for every integer ⟨1⟩, we have therefore indeed proved that:
+@@ b5a758eb61
+⟨1⟩
+By the principle of induction, we have therefore proved the following relation:
+@@ f592278c26
+Now ⟨1⟩. So ⟨2⟩ tends to ⟨3⟩ as the natural number ⟨4⟩ tends to ⟨5⟩. We then assume that ⟨6⟩ tends to 0 as the natural number ⟨7⟩ tends to ⟨8⟩. Likewise, we assume that the series with general term ⟨9⟩ converges to 0 as the natural number ⟨10⟩ tends to ⟨11⟩. Hence, under these assumptions, we get, for every integer ⟨12⟩, ⟨13⟩. The value ⟨14⟩ then corresponds to a kind of “long-run mean” of the time series ⟨15⟩. This concept was in fact used in \emph{trading} in the 1970s through \emph{mean reversion} strategies: the phenomenon of mean reversion refers to the idea that the prices of financial assets generally tend to return to their long-run historical mean after periods of significant deviation, upwards or downwards, from this long-run mean ⟨16⟩, which must then be estimated (the parameters ⟨17⟩ and ⟨18⟩ can indeed be estimated by ordinary least squares).
+@@ 889fab8b78
+⟨1⟩[Variance-covariance matrix of an AR(1) process]
+⟨2⟩
+⟨3⟩
+@@ 26b1565f30
+Let ⟨1⟩ be a time series following an {autoregressive process} of order ⟨2⟩. Then there are a real number ⟨3⟩ satisfying ⟨4⟩, a real number ⟨5⟩ and a white noise ⟨6⟩ (whose homoskedastic variance is denoted ⟨7⟩) such that, for every integer ⟨8⟩, ⟨9⟩.
+Assume that, for every integer ⟨10⟩, ⟨11⟩ has an expectation. Assume also that ⟨12⟩ and ⟨13⟩ tend to 0 as the natural number ⟨14⟩ tends to ⟨15⟩. Finally, assume that, for all integers ⟨16⟩ and ⟨17⟩ satisfying ⟨18⟩, ⟨19⟩ and ⟨20⟩ are independent. Let ⟨21⟩ be a positive integer. Then, for every integer ⟨22⟩, the variance-covariance matrix of ⟨23⟩ is the square matrix of order ⟨24⟩ given by:
+@@ 2dbeb22da8
+⟨1⟩
+Let ⟨2⟩ be a time series following an {autoregressive process} of order ⟨3⟩. Then there are a real number ⟨4⟩ satisfying ⟨5⟩, a real number ⟨6⟩ and a white noise ⟨7⟩ (whose homoskedastic variance is denoted ⟨8⟩) such that, for every integer ⟨9⟩, ⟨10⟩. Then:
+@@ 5119372702
+Assume that, for every integer ⟨1⟩, ⟨2⟩ has an expectation. Hence, by linearity of expectation and since ⟨3⟩ is a white noise (in particular, for every integer ⟨4⟩, ⟨5⟩ has zero expectation), we get:
+@@ dc6e319677
+Assume that ⟨1⟩ tends to 0 as the natural number ⟨2⟩ tends to ⟨3⟩. Since moreover ⟨4⟩, taking the limit as the natural number ⟨5⟩ tends to ⟨6⟩, for every integer ⟨7⟩, we get ⟨8⟩. We can now compute the variance of the ⟨9⟩. Indeed, for every integer ⟨10⟩ and every natural number ⟨11⟩:
+@@ d9d55ea063
+⟨1⟩
+Assume that, for all integers ⟨2⟩ and ⟨3⟩, ⟨4⟩ and ⟨5⟩ are independent. We therefore get, for every integer ⟨6⟩ and every natural number ⟨7⟩:
+@@ c6d940dc89
+Assume then that, for every integer ⟨1⟩, ⟨2⟩ tends to 0 as the natural number ⟨3⟩ tends to ⟨4⟩. Since moreover ⟨5⟩⟨6⟩, taking the limit as the natural number ⟨7⟩ tends to ⟨8⟩, for every integer ⟨9⟩, we get ⟨10⟩. We can finally ⟨11⟩determine the autocovariances. Indeed, for every integer ⟨12⟩, every natural number ⟨13⟩ between 1 and ⟨14⟩ and every natural number ⟨15⟩:
+@@ 1aebc019a9
+⟨1⟩
+In other words, for every integer ⟨2⟩, every natural number ⟨3⟩ between 1 and ⟨4⟩ and every natural number ⟨5⟩:
+@@ bb1376eaa1
+Now, for all distinct integers ⟨1⟩ and ⟨2⟩, ⟨3⟩ (white noise). Consequently, for every integer ⟨4⟩, every natural number ⟨5⟩ between 1 and ⟨6⟩ and every natural number ⟨7⟩ at least equal to ⟨8⟩, we get:
+@@ 5091f6edc2
+Now we assumed that, for every integer ⟨1⟩, ⟨2⟩ tends to 0 as the natural number ⟨3⟩ tends to ⟨4⟩. Since moreover ⟨5⟩, taking the limit as the natural number ⟨6⟩ tends to ⟨7⟩, for every integer ⟨8⟩⟨9⟩ and every natural number ⟨10⟩ between 1 and ⟨11⟩, we get ⟨12⟩. Thus, for every integer ⟨13⟩, the variance-covariance matrix of ⟨14⟩ is indeed given by:
+@@ f93ccc4c48
+Autoregressive processes, in particular those of order 1, are often used to model the error term of a multiple linear regression. Let ⟨1⟩ be a positive integer. Consider a multiple linear model using ⟨2⟩ quantitative variables ⟨3⟩ and ⟨4⟩, for which we have ⟨5⟩ joint observations ⟨6⟩ ⟨7⟩, ⟨8⟩ being an integer at least equal to ⟨9⟩. In other words, we assume that there are ⟨10⟩ real numbers ⟨11⟩ such that, for every integer ⟨12⟩ between 1 and ⟨13⟩, ⟨14⟩, where ⟨15⟩ and ⟨16⟩ are ⟨17⟩ real functions and ⟨18⟩ has an expectation and stems from an autoregressive process of order 1 without a constant. In other words, we assume that there is a real number ⟨19⟩ satisfying ⟨20⟩ such that, for every integer ⟨21⟩, ⟨22⟩, where ⟨23⟩ is a white noise, whose homoskedastic variance is denoted ⟨24⟩. We then assume that ⟨25⟩ and ⟨26⟩ tend to 0 as the natural number ⟨27⟩ tends to ⟨28⟩. We then know from the previous proof applied with ⟨29⟩ (autoregressive process without a constant) that ⟨30⟩ for every integer ⟨31⟩: the first Gauss-Markov assumption therefore holds. By the previous proposition, the variance-covariance matrix of ⟨32⟩ then satisfies:
+@@ 225da8857b
+We assume moreover that the family ⟨1⟩ is linearly independent. Consequently, the matrix ⟨2⟩ whose columns are the vectors ⟨3⟩ has rank ⟨4⟩ (fourth Gauss-Markov assumption). Now, when ⟨5⟩, the matrix is invertible (so ⟨6⟩ is not an eigenvalue of ⟨7⟩, so that ⟨8⟩ is positive definite, since it is always positive semi-definite anyway) and its inverse is (compute ⟨9⟩ to convince yourself):
+@@ 536d600f5d
+⟨1⟩
+It is then possible to apply the GLS method to the model: we then find as estimator of ⟨2⟩ the estimator ⟨3⟩. This construction can be made more explicit by exhibiting the associated transformed model. Let thus:
+@@ 7849d7f922
+The matrix ⟨1⟩, square of order ⟨2⟩, is known as the \emph{Prais-Winsten matrix}. One can then check that we do obtain the equalities ⟨3⟩ on the one hand, and ⟨4⟩ on the other (trivial computations left to the reader). The matrix ⟨5⟩ then leads to a transformed model ⟨6⟩ satisfying all the Gauss-Markov assumptions (see part~3.5.1). This model is naturally equivalent, by multiplying each side of the equation by ⟨7⟩, to writing ⟨8⟩. Setting then ⟨9⟩, ⟨10⟩ and ⟨11⟩, we obtain \emph{in fine} a transformed model ⟨12⟩ satisfying all the Gauss-Markov assumptions. In practice, however, an approximation of the Prais-Winsten matrix known as the \emph{Cochrane-Orcutt transformation} is very often used:
+@@ 9f4eca7013
+
+The matrix ⟨1⟩, of dimension ⟨2⟩, therefore concretely removes the first observation. In return, it yields a much more manageable form of the transformed model. Indeed, we obtain a \emph{model in quasi-first differences}:
+@@ 9fd72e4d07
+⟨1⟩
+However, as when we studied heteroskedasticity, the key parameter ⟨2⟩ is generally not known. It must then be estimated in order to apply the feasible generalized least squares method. The idea is to replace ⟨3⟩ by one of its estimators ⟨4⟩. We would then obtain a transformed model of the following form:
+@@ a0373fde78
+
+Note right away that the regressors are random variables and no longer data. Consequently, the ordinary least squares estimators of this transformed model are \emph{a priori} biased. Admittedly, intuitively, the central limit theorem tells us that if the estimator of ⟨1⟩ is a “good” estimator of ⟨2⟩, the resulting ordinary least squares estimators will be asymptotically unbiased. But one must bear in mind that FGLS methods lack robustness in small samples. This limitation being stated, how, concretely, can an estimate of ⟨3⟩ be proposed? Two methods are often used:
+⟨4⟩
+\item \textsc{The Cochrane-Orcutt method} is an iterative method. It first consists in estimating the untransformed model ⟨5⟩ by OLS (even though the assumption of no autocorrelation of the disturbances does not hold). We deduce the residuals ⟨6⟩ and then set a first estimate of ⟨7⟩:
+@@ a35c38c34e
+We then build the transformed variables: for every integer ⟨1⟩ between 2 and ⟨2⟩, we compute ⟨3⟩ and ⟨4⟩ (whatever the integer ⟨5⟩ between 1 and ⟨6⟩). We then apply OLS to the model specified in quasi-first differences, namely:
+@@ e4e61c5122
+
+We deduce the residuals ⟨1⟩ and then set a new estimate of ⟨2⟩:
+÷
+@@ cb6034c654
+We then build the transformed variables: for every integer ⟨1⟩ between 2 and ⟨2⟩, we compute ⟨3⟩ and ⟨4⟩ (whatever the integer ⟨5⟩ between 1 and ⟨6⟩). We then apply OLS to the model specified in quasi-first differences, namely:
+@@ 02ce5b4374
+
+We deduce the residuals ⟨1⟩ and then set a new estimate ⟨2⟩ of ⟨3⟩ following the same scheme. The iterations continue until the gap between two consecutive estimates of ⟨4⟩ is smaller than a very small value predefined by the experimenter.
+@@ e2319b7058
+\item \textsc{The Hildreth-Lu method} is a grid-search method. Consider the model in quasi-first differences:
+@@ 40e69b7c31
+
+The procedure consists in choosing a grid of possible values for ⟨1⟩, between ⟨2⟩ and ⟨3⟩. In practice, a step of ⟨4⟩ is used and the values ⟨5⟩ are considered. The model thus specified in quasi-first differences is then estimated for each of these values of ⟨6⟩, and the value of ⟨7⟩ that minimizes the sum of squared residuals is retained. To estimate ⟨8⟩ more precisely, the procedure is repeated around that value of ⟨9⟩, but this time with a step of 0.01, and so on until the desired precision for ⟨10⟩ is obtained. Like the Cochrane-Orcutt method, the Hildreth-Lu method is therefore a “technical” answer to a problem most often linked to misspecification of the model. This is why these numerical methods should be used as a last resort.
+⟨11⟩
+@@ Tb97ee00a57
+Multicollinearity and adding \emph{a priori} information
+@@ c35d885fa7
+The fourth Gauss-Markov assumption is fundamental in that it guarantees that the matrix ⟨1⟩ (with the usual notation) is invertible. It therefore ensures that the ordinary least squares estimators are well defined. Concretely, this assumption means that the explanatory variables ⟨2⟩ (again with the usual notation) are linearly independent. In practice, however, it is rare (barring an obvious specification error in the model) for variables to be perfectly related. Nevertheless, the economic variables involved are commonly more or less related to one another, without there being an exact linear relationship between them. There may therefore be “approximate” relationships between the explanatory variables, without the matrix ⟨3⟩ being non-invertible. Concretely, the determinant of ⟨4⟩ is close to 0, though non-zero; the ordinary least squares coefficients can therefore be estimated: this is called \emph{near-multicollinearity}. What are the consequences of such a phenomenon?
+@@ T9c7d40b6a1
+Effects of near-multicollinearity and first remedies
+@@ 7234f8a282
+In general, near-multicollinearity leads to great instability of the ordinary least squares estimators. Indeed, small changes in the data, just like adding or removing an explanatory variable, can lead to large changes in the estimates of the model's coefficients. These instabilities stem from purely numerical difficulties linked to inverting a matrix whose determinant is not zero, but almost: a tiny change in the values will have a large effect on the value of the determinant (since the latter is close to 0): the resulting estimates will then change a lot in absolute value. This numerical problem is compounded by an economic problem. Indeed, in a multiple linear model, the interpretation of the coefficient estimates only makes sense \emph{ceteris paribus}. Yet if changing the value of one regressor has, because of its strong (though not perfect) correlation with others, consequences for the values of other explanatory variables, it will be difficult or even impossible to distinguish the effects of each of these variables on the explained variable. Thus, while the ordinary least squares estimator remains statistically optimal (it remains BLUE), it is not very robust. This is why it is important to detect multicollinearity and near-multicollinearity problems (this point will be addressed in the next chapter), just as it is important to propose corrections to get round this problem.
+@@ 7e34c02343
+A first method might \emph{a priori} be to \emph{remove explanatory variables}. Indeed, by removing variables, the risks of multicollinearity and near-multicollinearity are limited. However, such a procedure is likely to generate a specification error in the model if the variable removed was an important variable for the model. We then face a risk of omitted variable bias, compounded by an economic risk: was it really relevant to remove this variable rather than another? Such a procedure is therefore to be avoided, except in special cases where one is certain that the action is relevant. A second, pedestrian method could be to \emph{transform the explanatory variables} into ratios or first differences, to reduce the extent of multicollinearity artificially. Beyond the need to make sure that such transformations are economically relevant (not every ratio makes sense, nor does every first difference), these transformations may moreover generate heteroskedasticity or autocorrelation problems in the error terms of the transformed model. Once again, such a method cannot be generalized. This is why we will turn to more appropriate methods: restricted least squares regression and \emph{ridge} regression.
+@@ T0096ec508c
+The restricted least squares (RLS) estimator
+@@ 2a84864d87
+To correct near-multicollinearity, \emph{a priori} information can be used. Indeed, one may expect links between the coefficients of a linear model. For example, consider regressing a Cobb-Douglas-type production function, that is, ⟨1⟩ (⟨2⟩ representing output, ⟨3⟩ the capital employed and ⟨4⟩ the level of labour used; in such a model, ⟨5⟩ and ⟨6⟩ represent respectively the elasticities of output with respect to capital and to labour). If we know that we want to estimate a production function with constant returns to scale, we know that the relationship ⟨7⟩ must hold. This relationship then constitutes a constraint that must be taken into account in the estimation. More generally, if ⟨8⟩ is the vector of the ⟨9⟩ coefficients to be estimated, a set of ⟨10⟩ constraints (where ⟨11⟩ is a positive integer) can be summarized in the form ⟨12⟩, where ⟨13⟩ is a matrix of dimensions ⟨14⟩ and ⟨15⟩ is a column vector with ⟨16⟩ rows. For example, consider a model ⟨17⟩ in which two constraints are imposed: ⟨18⟩ and ⟨19⟩. ⟨20⟩Then:
+@@ 5c31e5d24f
+What happens, then, when we want to estimate the vector ⟨1⟩ taking into account the constraint ⟨2⟩? The method is that of \emph{restricted least squares} (RLS).⟨3⟩
+@@ 5c56dbb926
+⟨1⟩[Restricted least squares estimator]
+⟨2⟩
+⟨3⟩
+@@ 24c7f461e7
+Let ⟨1⟩ be a positive integer. Consider a multiple linear model using ⟨2⟩ quantitative variables ⟨3⟩ and ⟨4⟩, for which we have ⟨5⟩ joint observations ⟨6⟩ ⟨7⟩, ⟨8⟩ being an integer at least equal to ⟨9⟩. In other words, we assume that there are ⟨10⟩ real numbers ⟨11⟩ such that, for every natural number ⟨12⟩ between 1 and ⟨13⟩, ⟨14⟩, where ⟨15⟩ and ⟨16⟩ are ⟨17⟩ real functions and ⟨18⟩ is a random variable with zero expectation (first Gauss-Markov assumption). We⟨19⟩ then set:
+@@ 38d43d63a6
+⟨1⟩
+We also set:
+@@ 9562ff5da2
+We assume moreover that the family ⟨1⟩ is linearly independent. Consequently, the matrix ⟨2⟩ whose columns are the vectors ⟨3⟩ has rank ⟨4⟩ (fourth Gauss-Markov assumption). Finally, we assume that there are a matrix ⟨5⟩ of rank ⟨6⟩ with ⟨7⟩ rows and ⟨8⟩ columns (where ⟨9⟩ is an integer between 1 and ⟨10⟩) and a vector ⟨11⟩ with ⟨12⟩ rows satisfying ⟨13⟩ (constraint on the coefficients). Then the estimator ⟨14⟩ solves the following constrained optimization program:
+@@ 96bf674999
+The estimator ⟨1⟩ of ⟨2⟩ is known as the \emph{restricted least squares estimator}.
+⟨3⟩
+@@ 9cfd672e17
+⟨1⟩
+The proof of this theorem requires both knowledge of optimization methods under equality constraints and the handling of matrix derivatives. Since these skills are not required in this course, the proof of this theorem is taken for granted. For the curious, note that the objective function, that is, the sum of squared residuals, can be rewritten in matrix form as ⟨2⟩. To solve the optimization program under equality constraints, we then set up the Lagrangian⟨3⟩ ⟨4⟩. The first-order condition is then given by ⟨5⟩ (which includes the constraint ⟨6⟩). Solving this first-order condition, using matrix derivatives, then leads to the value of ⟨7⟩ in the theorem.
+⟨8⟩
+@@ ae56ed2888
+Let ⟨1⟩⟨2⟩, a non-stochastic matrix. We then find ⟨3⟩. Recall next that, under the first and fourth Gauss-Markov assumptions, the ordinary least squares estimator ⟨4⟩ of ⟨5⟩ is unbiased. Hence, by linearity of expectation, ⟨6⟩. For the restricted least squares estimator to be unbiased, it therefore suffices that ⟨7⟩, that is, ⟨8⟩. In other words, if the constraints are valid, the RLS estimator will be unbiased; on the other hand, if the constraints are wrongly imposed, the RLS estimator will be biased, and the bias will be proportional to the difference ⟨9⟩⟨10⟩.
+@@ bbba1b4afd
+⟨1⟩
+⟨2⟩[Variance of the restricted least squares estimator]
+⟨3⟩
+⟨4⟩
+@@ c1a72ab2b6
+We assume moreover that the family ⟨1⟩ is linearly independent. Consequently, the matrix ⟨2⟩ whose columns are the vectors ⟨3⟩ has rank ⟨4⟩ (fourth Gauss-Markov assumption). We also assume that there is a strictly positive real number ⟨5⟩ for which the variance-covariance matrix of ⟨6⟩ satisfies ⟨7⟩, where ⟨8⟩ is the identity matrix of order ⟨9⟩ (second and third Gauss-Markov assumptions). Finally, we assume that there are a matrix ⟨10⟩ of rank ⟨11⟩ with ⟨12⟩ rows and ⟨13⟩ columns (where ⟨14⟩ is an integer between 1 and ⟨15⟩) and a vector ⟨16⟩ with ⟨17⟩ rows satisfying ⟨18⟩ (constraint on the coefficients). Then the restricted least squares estimator of ⟨19⟩, that is, ⟨20⟩, has variance-covariance matrix⟨21⟩:
+@@ d323144aa7
+Before starting the proof of this proposition, let us recall some results on the (left) bilinearity of the variance for random vectors. Let ⟨1⟩ be a {real random vector} with ⟨2⟩ columns and ⟨3⟩ rows. If the vector \textbf{Z} has an expectation and the random vector ⟨4⟩ also has an expectation, then the variance-covariance matrix ⟨5⟩ is well defined. The bilinearity properties of the variance of a random vector then follow from the linearity properties of expectation.
+⟨6⟩
+⟨7⟩
+\item Let ⟨8⟩ be a matrix with ⟨9⟩ columns and ⟨10⟩ rows made up of (non-random) real numbers. Then ⟨11⟩. Indeed:
+@@ d48e3e569a
+\item Let ⟨1⟩ be a matrix with ⟨2⟩ columns and ⟨3⟩ rows (where ⟨4⟩ is a positive integer). Assume that ⟨5⟩ is a non-random matrix. Then ⟨6⟩. Indeed:
+@@ d821d41a37
+⟨1⟩
+\textbf{Warning!} There is no usual formula for right linearity, that is, there is no formula for computing \emph{a priori} ⟨2⟩ when ⟨3⟩ is a non-stochastic matrix with ⟨4⟩ rows and ⟨5⟩ columns (where ⟨6⟩ is a positive integer).
+@@ 35904786b6
+⟨1⟩
+Let ⟨2⟩ be a positive integer. Consider a multiple linear model using ⟨3⟩ quantitative variables ⟨4⟩ and ⟨5⟩, for which we have ⟨6⟩ joint observations ⟨7⟩ ⟨8⟩, ⟨9⟩ being an integer at least equal to ⟨10⟩. In other words, we assume that there are ⟨11⟩ real numbers ⟨12⟩ such that, for every natural number ⟨13⟩ between 1 and ⟨14⟩, ⟨15⟩, where ⟨16⟩ and ⟨17⟩ are ⟨18⟩ real functions and ⟨19⟩ is a random variable with zero expectation (first Gauss-Markov assumption). We⟨20⟩ then set:
+@@ c00aa5cb72
+We also set:
+@@ d4a3573c85
+⟨1⟩
+We assume moreover that the family ⟨2⟩ is linearly independent. Consequently, the matrix ⟨3⟩ whose columns are the vectors ⟨4⟩ has rank ⟨5⟩ (fourth Gauss-Markov assumption). We also assume that there is a strictly positive real number ⟨6⟩ for which the variance-covariance matrix of ⟨7⟩ satisfies ⟨8⟩, where ⟨9⟩ is the identity matrix of order ⟨10⟩ (second and third Gauss-Markov assumptions). Finally, we assume that there are a matrix ⟨11⟩ of rank ⟨12⟩ with ⟨13⟩ rows and ⟨14⟩ columns (where ⟨15⟩ is an integer between 1 and ⟨16⟩) and a vector ⟨17⟩ with ⟨18⟩ rows satisfying ⟨19⟩ (constraint on the coefficients). Then the restricted least squares estimator of ⟨20⟩ satisfies ⟨21⟩.⟨22⟩ We then set the non-stochastic matrix ⟨23⟩. ⟨24⟩Then the relation ⟨25⟩ holds. We can then compute the variance of ⟨26⟩. We have:
+@@ 026f5245cd
+Now ⟨1⟩. Hence, by properties of transposition, we get:
+@@ 26a3092cd8
+⟨1⟩
+Indeed, the matrix ⟨2⟩ is symmetric, so its inverse is too. Hence the transpose of ⟨3⟩ is equal to itself. We then see that we obtain the equality ⟨4⟩. We then get⟨5⟩:

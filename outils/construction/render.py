@@ -20,7 +20,16 @@ from bs4 import BeautifulSoup, NavigableString
 import curriculum as C
 from convert import THEO, BOXES
 
-from config import WORK as W, OUT, HERE
+from config import WORK as W, OUT, HERE, LANG, REPO
+from i18n.ui import _
+if LANG == 'en':
+    from i18n.donnees import localiser as _localiser
+    with open(os.path.join(W, 'donnees_manquantes.txt'), 'w', encoding='utf-8') as _fh:
+        _fh.write('\n'.join(sorted(_localiser())))
+    from i18n.traduire import code as _code_en
+else:
+    def _code_en(s):
+        return s
 
 d = json.load(open(f'{W}/pages.json'))
 PAGES = d['pages']
@@ -35,19 +44,24 @@ MIDX = {(t, bool(dd)): k for k, (t, dd) in enumerate(MATH_IN)}
 
 exec(open(HERE + '/mathcollect.py').read().split('items={}')[0].split('d=json.load')[0])
 src_mc = open(HERE + '/mathcollect.py').read()
-exec(src_mc[src_mc.index('def clean'):src_mc.index('items={}')])
+exec(src_mc[src_mc.index('\ndef '):src_mc.index('items={}')])
 
 SPAN = re.compile(r'<span class="math (inline|display)">(.*?)</span>', re.S)
 
 
 def slugify(s, n=60):
+    s = s.replace('χ', 'khi').replace('α', 'alpha').replace('β', 'beta')
     s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
     s = re.sub(r'[^a-zA-Z0-9]+', '-', s).strip('-').lower()
     return s[:n].rstrip('-')
 
 
+SUP = str.maketrans('0123456789+-', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻')
+
+
 def plain(htmlstr):
-    s = re.sub(r'<span class="katex-mathml">.*?</span>', '', htmlstr, flags=re.S)
+    s = re.sub(r'<sup>([0-9+-]+)</sup>', lambda m: m.group(1).translate(SUP), htmlstr)
+    s = re.sub(r'<span class="katex-mathml">.*?</span>', '', s, flags=re.S)
     s = re.sub(r'<[^>]+>', '', s)
     return H.unescape(s).strip()
 
@@ -128,6 +142,8 @@ def annonce_lignes(soup):
 import comprehension as CP
 import en_pratique as EPR
 import glossaire as GL
+import python_r as PYR
+import exercices_cours as EXC
 
 def _strings():
     out = []
@@ -139,31 +155,111 @@ def _strings():
     out += list(GL.EXEMPLES.values())
     for paras, _m in EPR.EP.values():
         out += paras
+    for d in (EXC.RAPPELS, EXC.FIN):
+        for lst in d.values():
+            for en, co in lst:
+                out += [en, co]
     return out
 
 
 def _render_texts(strings):
     maths = []
     for s in strings:
-        maths += re.findall(r'\\\((.*?)\\\)', s)
+        maths += [(coupable(m), False) for m in re.findall(r'\\\((.*?)\\\)', s, re.S)]
+        maths += [(m.strip(), True) for m in re.findall(r'\\\[(.*?)\\\]', s, re.S)]
     uniq = list(dict.fromkeys(maths))
-    json.dump([[m, False] for m in uniq], open(f'{W}/extra_in.json', 'w'))
+    json.dump([[m, d] for m, d in uniq], open(f'{W}/extra_in.json', 'w'))
     subprocess.run(['node', KATEX_JS, f'{W}/extra_in.json', f'{W}/extra_out.json'], check=True)
     res = json.load(open(f'{W}/extra_out.json'))
-    return {m: (o.get('html') or H.escape(m)) for m, o in zip(uniq, res)}
+    for (m, d), o in zip(uniq, res):
+        if o.get('error'):
+            print('KATEX', m[:80], o['error'][:80])
+    out = {(m, d): (o.get('html') or H.escape(m)) for (m, d), o in zip(uniq, res)}
+    # Même traitement que le texte du cours (lhcheck.py) : une formule en ligne plus haute
+    # que la ligne est « tassée » par des marges négatives (au plus 10 px de chaque côté).
+    inl = [(m, d) for (m, d) in uniq if not d and out[(m, d)].startswith('<span class="katex')]
+    marges = _mesurer_hauteurs([out[k] for k in inl])
+    for k, mg in zip(inl, marges):
+        if mg is None:
+            continue
+        a, b = mg
+        if a > 10 or b > 10:
+            print('TROP HAUTE', k[0][:90])
+        out[k] = '<span class="math-tasse" style="margin:-%spx 0 -%spx">%s</span>' % (min(a, 10.5), min(b, 10.5), out[k])
+    return out
+
+
+def _mesurer_hauteurs(htmls):
+    cache_f = f'{W}/extra_lh.json'
+    try:
+        cache = json.load(open(cache_f))
+    except Exception:
+        cache = {}
+    manquants = [h for h in dict.fromkeys(htmls) if h not in cache]
+    if manquants:
+        from playwright.sync_api import sync_playwright
+        site = REPO + '/assets'
+        page = (f'<html><head><link rel="stylesheet" href="file://{site}/vendor/katex/katex.min.css">'
+                f'<link rel="stylesheet" href="file://{site}/css/site.css"></head><body>'
+                '<div class="prose" style="width:3000px"><p id="ref"><span class="r">Ab</span> cd</p>')
+        for k, h in enumerate(manquants):
+            page += f'<p id="m{k}"><span class="r">Ab</span> {h} cd</p>'
+        page += '</div></body></html>'
+        open(f'{W}/lh_extra.html', 'w').write(page)
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page()
+            pg.goto(f'file://{W}/lh_extra.html')
+            pg.wait_for_timeout(1500)
+            hs = pg.evaluate("[...document.querySelectorAll('p')].map(e=>[e.id,e.getBoundingClientRect().height,"
+                             "e.querySelector('.r').getBoundingClientRect().top-e.getBoundingClientRect().top])")
+            b.close()
+        ref = [x for x in hs if x[0] == 'ref'][0]
+        LH, R0 = ref[1], ref[2]
+        for id_, hgt, rt in hs:
+            if id_ == 'ref':
+                continue
+            k = int(id_[1:])
+            if hgt <= LH + 0.5:
+                cache[manquants[k]] = None
+            else:
+                a = max(rt - R0, 0)
+                cache[manquants[k]] = [round(a + 0.5, 1), round(max(hgt - LH - a, 0) + 0.5, 1)]
+        json.dump(cache, open(cache_f, 'w'))
+    return [cache[h] for h in htmls]
 
 
 KATEX_JS = HERE + '/katex_batch.js'
 _TEX = _render_texts(_strings())
 
 
+# ---------------------------------------------------------------------------
+# Typographie française dans les nœuds texte
+# ---------------------------------------------------------------------------
+from typo import NBSP, NNBSP, typo_text, typo_soup  # noqa: E402,F401
+
+
 def tx(s):
-    parts = re.split(r'(\\\(.*?\\\))', s)
-    return ''.join(_TEX.get(p[2:-2], H.escape(p)) if p.startswith('\\(') else H.escape(p, quote=False) for p in parts)
+    parts = re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])', s, flags=re.S)
+    out = []
+    for k, p in enumerate(parts):
+        if p.startswith('\\('):
+            out.append(_TEX.get((coupable(p[2:-2]), False), H.escape(p)))
+        elif p.startswith('\\['):
+            out.append('</p>' + _TEX.get((p[2:-2].strip(), True), H.escape(p)) + '<p>')
+        else:
+            t = H.escape(typo_text(p, k > 0), quote=False)
+            if k + 1 < len(parts) and parts[k + 1].startswith('\\(') and re.search(r'\s$', t) is None and t:
+                pass
+            out.append(t)
+    return re.sub(r'<p>\s*</p>', '', ''.join(out))
 
 
 GLOSS_PAGE = []
 for gid, terme, en, formes, page, df in GL.G:
+    if LANG == 'en':
+        # en anglais : le terme anglais d'abord, son équivalent français à côté
+        terme, en = en[0].upper() + en[1:], terme
     GLOSS_PAGE.append(dict(id=gid, terme=terme, en=en, formes=formes,
                            re=re.compile(r'(?<![A-Za-zÀ-ÿ])(' + '|'.join((re.escape(f) if sum(c.isupper() for c in f) >= 2 else '(?i:' + re.escape(f) + ')') for f in formes) + r')(?![A-Za-zÀ-ÿ])'),
                            html=tx(df), ex=tx(GL.EXEMPLES[gid]) if gid in GL.EXEMPLES else ''))
@@ -172,64 +268,66 @@ for gid, terme, en, formes, page, df in GL.G:
 # ---------------------------------------------------------------------------
 # Adresses des pages
 # ---------------------------------------------------------------------------
+def sans_point(t):
+    """Un titre ne se termine jamais par un point."""
+    return re.sub(r'(?<!\.\.)\.\s*$', '', t.rstrip())
+
+
 for i, p in enumerate(PAGES):
     p['i'] = i
-    p['plain'] = plain(render_math(p['title_html'], False))
+    p['title_html'] = sans_point(p['title_html'])
+    p['plain'] = typo_text(sans_point(plain(render_math(p['title_html'], False))))
     p['folder'] = C.COURSES[p['course']]['dossier']
     if p.get('apropos'):
         p['file'] = p['apropos']
-    elif p['kind'] == 'chapter':
-        p['file'] = 'chapitre-%s.html' % p['chap'].lower()
-    elif p['num']:
-        p['file'] = '%s-%s.html' % (p['num'].replace('.', '-').lower(), slugify(p['plain'], 50))
+    elif p['niv'] == 'chapter' and p['chap'] == 'C':
+        p['file'] = 'tables-statistiques.html'
+    elif p['niv'] == 'chapter':
+        p['file'] = 'chapitre-%s.html' % p['achap'].lower()
+    elif p['aff']:
+        p['file'] = '%s-%s.html' % (p['aff'].replace('.', '-').lower(), slugify(p['plain'], 50))
     else:
         p['file'] = '%s-%s.html' % (p['chap'].lower(), slugify(p['plain'], 50))
     p['url'] = '%s/%s' % (p['folder'], p['file'])
     # pages réellement écrites
-    p['emit'] = p['kind'] in ('chapter', 'sub') or (p['kind'] == 'section' and (p['has_intro'] or not p['has_subs']))
+    p['emit'] = p['niv'] in ('chapter', 'sub') or (p['niv'] == 'section' and (p.get('has_intro') or not p.get('has_subs')))
+
+# Noms de fichiers : ceux de la version française dans les deux langues (la bascule FR / EN garde le
+# chemin). La construction française les note dans work/fichiers.json ; l'anglaise les reprend.
+_FICHIERS = os.path.join(HERE, 'work', 'fichiers.json')
+if LANG == 'fr':
+    with open(_FICHIERS, 'w', encoding='utf-8') as _fh:
+        json.dump(['%s|%s|%s' % (p['num'], p.get('apropos') or '', p['file']) for p in PAGES], _fh)
+elif os.path.exists(_FICHIERS):
+    _fr = json.load(open(_FICHIERS, encoding='utf-8'))
+    assert len(_fr) == len(PAGES), 'structure différente entre les versions française et anglaise'
+    for p, _e in zip(PAGES, _fr):
+        _num, _ap, _f = _e.split('|')
+        assert _num == p['num'] and _ap == (p.get('apropos') or ''), (_num, p['num'])
+        p['file'] = _f
+        p['url'] = '%s/%s' % (p['folder'], p['file'])
 
 BYNUM = {p['num']: p for p in PAGES if p['num']}
+# Ancienne annexe A : une page remplacée par un générateur renvoie vers le générateur intégré à la
+# page de cours ; un exercice déplacé renvoie vers sa place dans la page hôte.
+for p in PAGES:
+    if p.get('remplace'):
+        g = C.GENERATEURS[p['remplace']]
+        hote = BYNUM[g['page']]
+        p['url'] = hote['url'] + '#exercice-' + p['remplace']
+        p['aff'] = hote['aff']
+    elif p.get('hote'):
+        hote = BYNUM[p['hote']]
+        p['ancre'] = 'exercice-' + p['num'].replace('.', '-').lower()
+        p['url'] = hote['url'] + '#' + p['ancre']
+        p['aff'] = hote['aff']
 # pour une section sans introduction : lien vers sa première sous-section
 for i, p in enumerate(PAGES):
-    if p['kind'] == 'section' and not p['emit']:
+    if p['niv'] == 'section' and not p['emit']:
         p['target'] = PAGES[i + 1]['url']
     else:
         p['target'] = p['url']
-# la section « trading » ouvre le cours d'économétrie appliquée
-for p in PAGES:
-    if p['course'] == 'econometrie-appliquee' and p['kind'] == 'section':
-        p['emit'] = True
-
 EMITTED = [p for p in PAGES if p['emit']]
-
-
-# ---------------------------------------------------------------------------
-# Typographie française dans les nœuds texte
-# ---------------------------------------------------------------------------
-NBSP, NNBSP = ' ', ' '
-
-
-def typo_text(s):
-    s = re.sub(r'[  ]([;!?])', NNBSP + r'\1', s)
-    s = re.sub(r'(?<=[^\s  (\[!?;])([;!?])(?=[\s )]|$)', NNBSP + r'\1', s)
-    s = re.sub(r' :(?=[\s ]|$)', NBSP + ':', s)
-    s = re.sub(r'(?<=[A-Za-zÀ-ÿ0-9»)\]])(:)(?=[\s ]|$)', NBSP + ':', s)
-    s = s.replace("'", '’')
-    return s
-
-
-def typo_soup(root):
-    for t in list(root.find_all(string=True)):
-        par = t.parent
-        if par is None:
-            continue
-        if par.find_parent(['code', 'pre', 'script', 'style']) or par.name in ('code', 'pre', 'script', 'style'):
-            continue
-        if par.find_parent(class_='katex') or (par.get('class') and 'katex' in ' '.join(par.get('class'))):
-            continue
-        new = typo_text(str(t))
-        if new != str(t):
-            t.replace_with(NavigableString(new))
 
 
 # ---------------------------------------------------------------------------
@@ -262,16 +360,19 @@ def build_envs(h, page):
             last = [e for e in enonces if e['env'] != 'proof']
             of = ''
             if last:
-                art = {'theo': 'du théorème', 'prop': 'de la proposition', 'lemme': 'du lemme', 'coro': 'du corollaire',
-                       'defi': 'de la définition', 'axiome': 'de l’axiome'}[last[-1]['env']]
-                of = ('Démonstration %s %s' % (art, last[-1]['num'])).rstrip()
+                if LANG == 'en':
+                    of = ('Proof of %s %s' % (THEO[last[-1]['env']], last[-1]['num'])).rstrip()
+                else:
+                    art = {'theo': 'du théorème', 'prop': 'de la proposition', 'lemme': 'du lemme', 'coro': 'du corollaire',
+                           'defi': 'de la définition', 'axiome': 'de l’axiome'}[last[-1]['env']]
+                    of = ('Démonstration %s %s' % (art, last[-1]['num'])).rstrip()
                 if last[-1]['title']:
                     of += ' (' + plain(render_math(last[-1]['title'], False)) + ')'
-            enonces.append(dict(id='demo-%d' % eid, name='Démonstration', title='', env='proof', of=of))
-            return '<details class="repli demo" id="demo-%d"><summary>%sDémonstration</summary><div class="contenu">' % (eid, CHEVRON)
+            enonces.append(dict(id='demo-%d' % eid, name=BOXES['proof'], title='', env='proof', of=of))
+            return '<details class="repli demo" id="demo-%d"><summary>%s%s</summary><div class="contenu">' % (eid, CHEVRON, BOXES['proof'])
         if env in ('meth', 'pouce'):
             cls = 'corrige' if env == 'meth' else 'pouce'
-            label = BOXES[env] + (' : ' + title if title else '')
+            label = BOXES[env] + (((': ' if LANG == 'en' else ' : ') + title) if title else '')
             return '<details class="repli %s"><summary>%s%s</summary><div class="contenu">' % (cls, CHEVRON, label)
         label = BOXES[env] + (' (%s)' % title if title else '')
         if env == 'retenir':
@@ -288,6 +389,7 @@ def build_envs(h, page):
 LABELS = {}       # id de label -> (url, ancre, texte)
 FIGNUM = [0]
 TABNUM = [0]
+FIGC, TABC = {}, {}   # numérotation des figures et tableaux propre à chaque cours
 
 
 def img_tag(src, style):
@@ -298,12 +400,118 @@ def img_tag(src, style):
         return '<img class="%s" src="../assets/img/latex/latex-%d.svg" alt="" loading="lazy">' % (cls, k)
     out = IMAGES.get(src)
     if not out:
-        return '<span class="manque">[figure absente de l’archive : %s]</span>' % H.escape(src.split('/')[-1])
+        return '<span class="manque">[%s : %%s]</span>' % _('figure absente de l’archive') % H.escape(src.split('/')[-1])
     st = ''
     m = re.search(r'width:\s*([\d.]+)\s*cm', style or '')
     if m:
         st = ' style="width:%dpx"' % round(float(m.group(1)) * 55)
     return '<img src="../assets/img/cours/%s" alt="" loading="lazy"%s>' % (out, st)
+
+
+def numeroter_titres(soup, p):
+    """Intertitres de la page (\\subsubsection, \\paragraph) : numérotés à la suite du numéro de
+    la page, sans point final. Les intertitres déjà repérés par une lettre (« a) ») gardent la leur."""
+    base = '' if (p.get('hote') or p.get('remplace')) else p['aff']
+    k2 = k3 = 0
+    vu_h2 = False
+    for h in soup.find_all(['h2', 'h3']):
+        if h.find_parent(class_='footnotes') or (h.get('id') or '').startswith('retenir'):
+            continue
+        for t in reversed(list(h.find_all(string=True))):
+            if t.strip():
+                t.replace_with(NavigableString(sans_point(str(t))))
+                break
+        txt = h.get_text(' ', strip=True)
+        if not base or re.match(r'^[a-zA-Z]\)\s', txt):
+            continue
+        if h.name == 'h2' or not vu_h2:
+            if h.name == 'h2':
+                vu_h2 = True
+            k2 += 1
+            k3 = 0
+            n = '%s.%d' % (base, k2)
+        else:
+            k3 += 1
+            n = '%s.%d.%d' % (base, k2, k3)
+        sp = soup.new_tag('span', attrs={'class': 'hn'})
+        sp.string = n
+        h.insert(0, ' ')
+        h.insert(0, sp)
+
+
+LANGUES = ('<span class="langages" role="group" aria-label="%s">' % _('Langage du code') +
+           '<button type="button" data-lang="r" aria-pressed="true">R</button>'
+           '<button type="button" data-lang="py" aria-pressed="false">Python</button></span>')
+
+
+def bascule_python(soup, p):
+    """Codes R accompagnés de leur équivalent Python : une bascule R / Python dans l'encadré."""
+    if p['num'] not in PYR.PAGES:
+        return
+    a, b = PYR.PAGES[p['num']]
+    pres = soup.find_all('pre')
+    assert len(pres) == b - a, (p['num'], len(pres), b - a)
+    boites = []
+    for k, pre in enumerate(pres):
+        pre['class'] = (pre.get('class') or []) + ['lang-r']
+        py = soup.new_tag('pre', attrs={'class': 'lang-py', 'hidden': ''})
+        code = soup.new_tag('code', attrs={'class': 'language-python'})
+        code.string = _code_en(PYR.PY[a + k])
+        py.append(code)
+        pre.insert_after(py)
+        boite = pre.find_parent('div', class_='code') or pre.find_parent('div', class_='code2')
+        if boite is not None and boite not in boites:
+            boites.append(boite)
+            et = boite.find('p', class_='etiquette')
+            if et is not None:
+                lab = et.get_text()
+                et.clear()
+                r = soup.new_tag('span', attrs={'class': 'lab-r'})
+                r.string = lab
+                y = soup.new_tag('span', attrs={'class': 'lab-py', 'hidden': ''})
+                y.string = lab.replace('sous R', 'en Python').replace('langage R', 'langage Python')
+                et.append(r)
+                et.append(y)
+                et.append(BeautifulSoup(LANGUES, 'html.parser'))
+        elif boite is None:
+            pre.insert_before(BeautifulSoup('<div class="bascule-code">' + LANGUES + '</div>', 'html.parser'))
+
+
+def paras(s):
+    h = ''.join('<p>%s</p>' % tx(x.strip()) for x in re.split(r'\n\s*\n', s.strip()))
+    return re.sub(r'<p>\s*</p>', '', h)
+
+
+def exo_html(etiquette, en, co, ident=''):
+    return ('<div class="bloc exo"%s><p class="etiquette">%s</p>%s'
+            '<details class="repli corrige"><summary>%s%s</summary><div class="contenu">%s</div></details></div>') % (
+                (' id="%s"' % ident) if ident else '', etiquette, paras(en), CHEVRON, BOXES['meth'], paras(co))
+
+
+def exercices_rappels(soup, p):
+    """Chapitre 1 : un court exercice corrigé après chaque élément rappelé (intertitre numéroté)."""
+    lst = EXC.RAPPELS.get(p['num'])
+    if not lst:
+        return
+    titres = [h for h in soup.find_all(['h2', 'h3'], recursive=False) if h.find('span', class_='hn')]
+    assert len(titres) == len(lst), (p['num'], len(titres), len(lst))
+    for k, (h, (en, co)) in enumerate(zip(titres, lst)):
+        n = h.find('span', class_='hn').get_text()
+        bloc = BeautifulSoup(exo_html(_('Exercice') + ' ' + n, en, co, 'exercice-' + n.replace('.', '-')), 'html.parser')
+        if k + 1 < len(titres):
+            titres[k + 1].insert_before(bloc)
+        else:
+            soup.append(bloc)
+
+
+def titre_renvoi(p):
+    """Texte d'un renvoi (\\ref) vers une page : son numéro, ou le titre de l'exercice pour
+    les exercices de l'ancienne annexe A (déplacés dans une page ou remplacés par un générateur)."""
+    if p.get('remplace'):
+        return _('« %s »') % C.GENERATEURS[p['remplace']]['titre']
+    if p.get('hote'):
+        return _('« %s »') % p['plain']
+    return p['aff']
 
 
 def process_page(p):
@@ -316,6 +524,8 @@ def process_page(p):
     h = re.sub(r'<(/?)h3([ >])', r'<\1h2\2', h)
     h = re.sub(r'<(/?)h4([ >])', r'<\1h3\2', h)
     soup = BeautifulSoup(h, 'html.parser')
+    numeroter_titres(soup, p)
+    exercices_rappels(soup, p)
     # paragraphes ne contenant que des images : centrés
     for para in soup.find_all('p'):
         kids = [k for k in para.contents if not (isinstance(k, str) and not k.strip())]
@@ -337,9 +547,10 @@ def process_page(p):
         cap = t.find('caption')
         if cap:
             TABNUM[0] += 1
-            t['data-num'] = str(TABNUM[0])
+            TABC[p['course']] = TABC.get(p['course'], 0) + 1
+            t['data-num'] = str(TABC[p['course']])
             b = soup.new_tag('b')
-            b.string = 'Tableau %d. ' % TABNUM[0]
+            b.string = _('Tableau') + ' %d. ' % TABC[p['course']]
             cap.insert(0, b)
         for el in t.find_all(['th', 'td']):
             if el.get('style'):
@@ -350,9 +561,10 @@ def process_page(p):
         cap = f.find('figcaption')
         if cap and cap.get_text(strip=True):
             FIGNUM[0] += 1
-            f['data-num'] = str(FIGNUM[0])
+            FIGC[p['course']] = FIGC.get(p['course'], 0) + 1
+            f['data-num'] = str(FIGC[p['course']])
             b = soup.new_tag('b')
-            b.string = 'Figure %d. ' % FIGNUM[0]
+            b.string = _('Figure') + ' %d. ' % FIGC[p['course']]
             cap.insert(0, b)
     # notes de bas de page
     for a in soup.find_all('aside', class_='footnotes'):
@@ -372,11 +584,11 @@ def process_page(p):
                 kind = enon.get('id', '').split('-')[0]
                 label_txt = text
             elif fig is not None:
-                label_txt = fig.get('data-num', p['num'])
+                label_txt = fig.get('data-num', p['aff'])
             elif tab is not None:
-                label_txt = tab.get('data-num', p['num'])
+                label_txt = tab.get('data-num', p['aff'])
             else:
-                label_txt = p['num']
+                label_txt = titre_renvoi(p)
             LABELS[lid] = (p['url'] if p['emit'] else p['target'], lid, label_txt)
         new = re.sub(r'ZZLABEL(\w+)ZZ', '', s)
         t.replace_with(NavigableString(new))
@@ -405,7 +617,8 @@ def process_page(p):
             w.append(prev.extract())
             w.append(a.extract())
     for lid in p.get('title_labels', []):
-        LABELS[lid] = (p['target'], '', p['num'])
+        LABELS[lid] = (p['target'], '', titre_renvoi(p))
+    bascule_python(soup, p)
     # étiquettes ancres réelles : on pose un id sur l'élément porteur
     p['soup'] = soup
     p['enonces'] = enonces
@@ -430,55 +643,56 @@ def ref_html(lid, from_folder):
 # Plan (navigation) par cours
 # ---------------------------------------------------------------------------
 def nav_tree(course):
+    """Plan d'un cours selon la numérotation affichée : chapitres > sections > sous-sections."""
     chaps = []
     cur = None
     for p in PAGES:
-        if p['course'] != course and not (course == 'econometrie-appliquee' and p['course'] == course):
+        if p['course'] != course or not p['niv']:
             continue
-        if p['kind'] == 'chapter' or (course == 'econometrie-appliquee' and p['kind'] == 'section'):
+        if p['niv'] == 'chapter':
             cur = dict(page=p, secs=[])
             chaps.append(cur)
-        elif p['kind'] == 'section':
+        elif p['niv'] == 'section':
             cur['secs'].append(dict(page=p, subs=[]))
         else:
-            if course == 'econometrie-appliquee':
-                cur['secs'].append(dict(page=p, subs=[]))
-            else:
-                cur['secs'][-1]['subs'].append(p)
+            cur['secs'][-1]['subs'].append(p)
     return chaps
+
+
+def chapitre_de(p):
+    """Page de chapitre (numérotation affichée) dont relève la page p."""
+    for q in PAGES:
+        if q['niv'] == 'chapter' and q['course'] == p['course'] and not q.get('apropos') and q['achap'] == p['achap']:
+            return q
+    return p
+
+
+def mot_chapitre(p):
+    return _('Annexe') if (p['achap'].isalpha() or not p['achap']) else _('Chapitre')
 
 
 NAV = {c: nav_tree(c) for c in C.COURSES}
 
 
 def chap_label(p):
-    k = p['chap']
-    if p.get('apropos'):
-        return ''
-    if p['course'] == 'econometrie-appliquee':
-        return ''
-    return k
+    return '' if p.get('apropos') else p['achap']
 
 
 def nav_html(page):
     course = page['course']
-    out = ['<nav class="plan" id="plan" aria-label="Plan du cours"><div class="titre-cours">%s</div>' % C.COURSES[course]['titre']]
+    out = ['<nav class="plan" id="plan" aria-label="%s"><div class="titre-cours">%s</div>' % (_('Plan du cours'), C.COURSES[course]['titre'])]
     for ch in NAV[course]:
         cp = ch['page']
-        opened = (cp['chap'] == page['chap'] and (course != 'econometrie-appliquee' or True))
+        opened = cp is chapitre_de(page)
         hp = cp['chap'] in C.HORS_PROGRAMME
         label = cp['plain']
-        if cp['chap'] == 'A':
-            label = 'Exercices corrigés'
         if cp['chap'] == 'C':
-            label = 'Tables statistiques'
-        if course == 'data-mining' and cp['chap'] == 'B':
-            label = 'Introduction à l’intelligence artificielle'
+            label = _('Tables statistiques')
         if cp.get('apropos'):
-            label = 'Présentation du cours'
-        note = ' <span class="hp">(hors programme)</span>' if hp else (' <span class="hp">(supposé acquis)</span>' if cp['chap'] in C.ACQUIS else '')
+            label = _('Présentation du cours')
+        note = ' <span class="hp">(M1)</span>' if hp else ''
         cur = ' aria-current="page"' if cp is page else ''
-        n = chap_label(cp) if course == 'econometrie' else ''
+        n = chap_label(cp)
         out.append('<div class="chap%s"><a href="../%s"%s><span class="n">%s</span><span>%s%s</span></a>' % (
             ' ouvert' if opened else '', cp['target'], cur, n, H.escape(label), note))
         out.append('<div class="secs">')
@@ -495,10 +709,7 @@ def nav_html(page):
                 out.append('</div>')
             out.append('</div>')
         out.append('</div></div>')
-    out.append('<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a>')
-    if course == 'econometrie':
-        c = [p for p in PAGES if p['chap'] == 'C' and p['kind'] == 'chapter'][0]
-        out.append('<a href="../%s">Tables statistiques</a>' % c['url'])
+    out.append('<div class="sep"></div><a href="../exercices.html">%s</a><a href="../revisions.html">%s</a><a href="../glossaire.html">%s</a>' % (_('Tous les exercices'), _('Révisions'), _('Glossaire')) + '')
     out.append('</nav>')
     return '\n'.join(out)
 
@@ -518,25 +729,36 @@ def first_url(course):
     return [c['page'] for c in NAV[course] if not c['page'].get('apropos')][0]['url']
 
 
-def header_html(prefix, course=None, outil=None):
+def bascule_langue(prefix, chemin):
+    """Lien vers la même page dans l'autre langue (même chemin, avec ou sans en/)."""
+    if not chemin:
+        return ''
+    if LANG == 'en':
+        return '<a class="langue" href="%s../%s" hreflang="fr" lang="fr" title="Version française">FR</a>' % (prefix, chemin)
+    return '<a class="langue" href="%sen/%s" hreflang="en" lang="en" title="English version">EN</a>' % (prefix, chemin)
+
+
+def header_html(prefix, course=None, outil=None, chemin=''):
     onglets = []
     for c, info in C.COURSES.items():
         cur = ' aria-current="page"' if c == course else ''
         onglets.append('<a href="%s%s"%s>%s</a>' % (prefix, first_url(c), cur, info['titre']))
     outils = []
-    for key, href, lab in [('exercices', 'exercices.html', 'Exercices'), ('revisions', 'revisions.html', 'Révisions'), ('glossaire', 'glossaire.html', 'Glossaire')]:
+    for key, href, lab in [('exercices', 'exercices.html', _('Exercices')), ('revisions', 'revisions.html', _('Révisions')), ('glossaire', 'glossaire.html', _('Glossaire'))]:
         cur = ' aria-current="page"' if outil == key else ''
         outils.append('<a href="%s%s"%s>%s</a>' % (prefix, href, cur, lab))
-    return ('<a class="saut" href="#contenu">Aller au contenu</a>\n<header class="barre"><div class="barre-in">'
-            '<button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button>'
-            '<a class="marque" href="%sindex.html">%s<span>Économétrie</span></a>'
-            '<nav class="cours-onglets" aria-label="Choix du cours">%s</nav>'
-            '<div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Rechercher dans le site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button></div>'
-            '<nav class="outils" aria-label="Outils">%s</nav></div></header>') % (prefix, LOGO, ''.join(onglets), ''.join(outils))
+    return ('<a class="saut" href="#contenu">%s</a>\n<header class="barre"><div class="barre-in">'
+            '<button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">%s</button>'
+            '<a class="marque" href="%sindex.html">%s<span>%s</span></a>'
+            '<nav class="cours-onglets" aria-label="%s">%s</nav>'
+            '<div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="%s"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>%s</span><kbd>Ctrl K</kbd></button></div>'
+            '<nav class="outils" aria-label="%s">%s%s</nav></div></header>') % (
+                _('Aller au contenu'), _('Menu'), prefix, LOGO, _('Économétrie'), _('Choix du cours'), ''.join(onglets),
+                _('Rechercher dans le site'), _('Rechercher'), _('Outils'), ''.join(outils), bascule_langue(prefix, chemin))
 
 
 def head_html(title, prefix, extra=''):
-    return ('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
+    return ('<!doctype html>\n<html lang="' + LANG + '">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<title>%s</title>\n'
             '<link rel="stylesheet" href="%sassets/vendor/katex/katex.min.css">\n'
@@ -559,27 +781,28 @@ def gen_block(code):
     portee = g.get('portee', '')
     return ('<section class="generateur" id="generateur-%s" data-gen="%s" data-q="%s" aria-label="%s">'
             '<div class="gbarre"><strong>%s</strong>%s'
-            '<button type="button" class="lien-bouton" data-action="lien" style="min-height:0">Copier le lien de cet énoncé</button>'
-            '<a href="../generateurs/%s.html" target="_blank" rel="noopener" data-action="plein-ecran">Plein écran ↗</a></div>'
-            '<div class="gvide">Le générateur se charge…</div></section>') % (
+            '<button type="button" class="lien-bouton" data-action="lien" style="min-height:0">%s</button>'
+            '<a href="../generateurs/%s.html%s" target="_blank" rel="noopener" data-action="plein-ecran">%s ↗</a></div>'
+            '<div class="gvide">%s</div></section>') % (
         code, code, q, H.escape(g['titre']), H.escape(g['titre']),
-        (' <span class="etiq">%s</span>' % H.escape(portee)) if portee else '', code)
+        (' <span class="etiq">%s</span>' % H.escape(portee)) if portee else '', _('Copier le lien de cet énoncé'),
+        code, '?lang=en' if LANG == 'en' else '', _('Plein écran'), _('Le générateur se charge…'))
 
 
 def sujets_html(num):
     items = C.DANS_LES_SUJETS.get(num, [])
     if not items:
         return ''
-    out = ['<h2>Dans les exercices d’examen</h2><ol class="examen">']
+    out = ['<h2>%s</h2><ol class="examen">' % _('Dans les exercices d’examen')]
     for it in items:
         if it in C.GENERATEURS:
             g = C.GENERATEURS[it]
             ep = ', '.join(g['epreuves'])
-            out.append('<li><a href="../generateurs/%s.html" target="_blank" rel="noopener">%s</a>%s</li>' % (
-                it, H.escape(g['titre']), (' <span>· %s</span>' % H.escape(ep)) if ep else ''))
+            out.append('<li><a href="../generateurs/%s.html%s" target="_blank" rel="noopener">%s</a>%s</li>' % (
+                it, '?lang=en' if LANG == 'en' else '', H.escape(g['titre']), (' <span>· %s</span>' % H.escape(ep)) if ep else ''))
         elif it in BYNUM:
             q = BYNUM[it]
-            out.append('<li><a href="../%s">%s</a> <span>· annexe A</span></li>' % (q['url'], H.escape(q['plain'])))
+            out.append('<li><a href="../%s">%s</a> <span>· %s</span></li>' % (q['target'], H.escape(q['plain']), _('exercice corrigé')))
     out.append('</ol>')
     return ''.join(out)
 
@@ -609,13 +832,14 @@ FIG_TITRES = {'mco-carres': 'Somme des carrés des résidus selon la pente',
               'logistique': 'La courbe logistique et son point d’inflexion',
               'chow': 'Le test de Chow face à une rupture',
               'prevision': 'Intervalle de prévision et intervalle de confiance'}
+FIG_TITRES = {k: _(v) for k, v in FIG_TITRES.items()}
 
 
 def retenir_html(num):
     d = CP.P.get(num)
     if not d or not d.get('retenir'):
         return ''
-    return ('<section class="bloc retenir" id="a-retenir" aria-labelledby="t-retenir"><h2 id="t-retenir">À retenir</h2>'
+    return ('<section class="bloc retenir" id="a-retenir" aria-labelledby="t-retenir"><h2 id="t-retenir">' + _('À retenir') + '</h2>'
             '<ul class="prose liste-retenir">' + ''.join('<li><p>%s</p></li>' % tx(x) for x in d['retenir']) + '</ul></section>')
 
 
@@ -623,14 +847,14 @@ def qcm_html(num):
     d = CP.P.get(num)
     if not d or not d.get('qcm'):
         return ''
-    out = ['<section class="comprehension" id="comprehension"><h2>Questions de compréhension</h2>'
+    out = ['<section class="comprehension" id="comprehension"><h2>' + _('Questions de compréhension') + '</h2>'
            '<p class="qcm-score" aria-live="polite"></p>']
     for i, (q, opts, k, e) in enumerate(d['qcm']):
         out.append('<div class="qcm" data-ok="%d"><p class="qq"><span class="qn">%d</span>%s</p><div class="qopts">' % (k, i + 1, tx(q)))
         for j, o in enumerate(opts):
             out.append('<button type="button" class="qopt" data-i="%d">%s</button>' % (j, tx(o)))
         out.append('</div><div class="qexp" hidden><p>%s</p></div></div>' % tx(e))
-    out.append('<p class="qcm-actions"><button type="button" class="lien-bouton" data-action="qcm-reset">Recommencer les questions</button></p></section>')
+    out.append('<p class="qcm-actions"><button type="button" class="lien-bouton" data-action="qcm-reset">' + _('Recommencer les questions') + '</button></p></section>')
     return ''.join(out)
 
 
@@ -645,8 +869,8 @@ def vocab_html(p, text):
     found.sort(key=lambda x: x[1]['terme'].lower().replace('é', 'e').replace('œ', 'oe'))
     items = ''.join('<div><dt><a href="../glossaire.html#%s">%s</a> <span>· %s</span></dt><dd>%s%s</dd></div>' % (
         g['id'], H.escape(g['terme']), H.escape(g['en']), g['html'],
-        ('<span class="g-ex"><span>Exemple</span> %s</span>' % g['ex']) if g['ex'] else '') for _, g in found)
-    return ('<section class="vocabulaire" id="vocabulaire"><h2>Vocabulaire de la page</h2>'
+        ('<span class="g-ex"><span>%s</span> %s</span>' % (_('Exemple'), g['ex'])) if g['ex'] else '') for _k, g in found)
+    return ('<section class="vocabulaire" id="vocabulaire"><h2>' + _('Vocabulaire de la page') + '</h2>'
             '<dl class="vocab">%s</dl></section>' % items), len(found)
 
 
@@ -660,24 +884,31 @@ def article_extras(p, text=''):
     rt = retenir_html(num)
     if rt:
         parts.append(rt)
-        toc.append(('a-retenir', 'À retenir'))
-    if p['kind'] != 'chapter':
+        toc.append(('a-retenir', _('À retenir')))
+    if p['niv'] != 'chapter' or p['course'] != 'econometrie':
         vb, n = vocab_html(p, text)
         if vb:
             parts.append(vb)
-            toc.append(('vocabulaire', 'Vocabulaire de la page'))
+            toc.append(('vocabulaire', _('Vocabulaire de la page')))
     qc = qcm_html(num)
     if qc:
         parts.append(qc)
-        toc.append(('comprehension', 'Questions de compréhension'))
+        toc.append(('comprehension', _('Questions de compréhension')))
+    fin = EXC.FIN.get(num, [])
+    if fin:
+        parts.append('<section class="exercices-fin" id="exercices"><h2>%s</h2><div class="prose">%s</div></section>' % (_('Exercices'), ''.join(
+            exo_html(_('Exercice') + (' %d' % (k + 1) if len(fin) > 1 else ''), en, co, 'exercice-%d' % (k + 1)) for k, (en, co) in enumerate(fin))))
+        toc.append(('exercices', _('Exercices')))
     fl = C.FLASH.get(num, [])
     if fl:
-        parts.append('<section class="entrainement" id="entrainement"><h2>Entraînement</h2>%s</section>' %
+        parts.append('<section class="entrainement" id="entrainement"><h2>' + _('Entraînement') + '</h2>%s</section>' %
                      ''.join('<div class="flash" data-flash="%s" id="flash-%s"></div>' % (f, f) for f in fl))
-        toc.append(('entrainement', 'Entraînement'))
+        toc.append(('entrainement', _('Entraînement')))
     gens = [k for k, g in C.GENERATEURS.items() if g['page'] == num]
     for g in gens:
-        parts.append('<h2 id="exercice-%s">Exercice d’examen : %s</h2>%s' % (g, H.escape(C.GENERATEURS[g]['titre'][0].lower() + C.GENERATEURS[g]['titre'][1:]), gen_block(g)))
+        intro = ''.join('<p>%s</p>' % tx(x) for x in C.GENERATEURS[g].get('intro', []))
+        parts.append('<h2 id="exercice-%s">%s : %s</h2>%s%s' % (g, _('Exercice d’examen') if C.GENERATEURS[g]['epreuves'] else _('Exercice'), H.escape(C.GENERATEURS[g]['titre'][0].lower() + C.GENERATEURS[g]['titre'][1:]),
+                                                         ('<div class="prose">%s</div>' % intro) if intro else '', gen_block(g)))
         toc.append(('exercice-' + g, C.GENERATEURS[g]['titre']))
     return ''.join(parts), toc
 
@@ -694,66 +925,67 @@ def sommaire_html(p, soup, extra_toc):
     for e in p['enonces']:
         if e['env'] == 'proof':
             continue
-        lab = e['name'] + (' : ' + plain(render_math(e['title'], False)) if e['title'] else '')
+        lab = e['name'] + ((': ' if LANG == 'en' else ' : ') + typo_text(sans_point(plain(render_math(e['title'], False)))) if e['title'] else '')
         items.append((e['id'], lab))
     # ordre du document
     order = {}
     s = str(soup)
-    for i, (a, _) in enumerate(items):
+    for i, (a, _t) in enumerate(items):
         k = s.find('id="%s"' % a)
         order[a] = k if k >= 0 else 10 ** 9 + i
     items.sort(key=lambda x: order[x[0]])
     items += extra_toc
     out = []
     if items:
-        out.append('<h2>Sur cette page</h2><ol>')
+        out.append('<h2>%s</h2><ol>' % _('Sur cette page'))
         for a, t in items[:30]:
             out.append('<li><a href="#%s">%s</a></li>' % (a, H.escape(t)))
         out.append('</ol>')
     out.append(sujets_html(p['num']))
-    return '<aside class="sommaire" aria-label="Sur cette page">%s</aside>' % ''.join(out)
+    return '<aside class="sommaire" aria-label="%s">%s</aside>' % (_('Sur cette page'), ''.join(out))
 
 
 def fil_html(p):
     if p.get('apropos'):
-        return '<div class="fil">%s · Présentation</div>' % C.COURSES[p['course']]['titre']
-    chap = [x for x in PAGES if x['kind'] == 'chapter' and x['chap'] == p['chap']][0]
-    if p['course'] == 'econometrie-appliquee':
-        return '<div class="fil">Économétrie appliquée%s</div>' % (' · ' + p['num'] if p['num'] else '')
-    if p['chap'].isalpha():
-        lab = 'Annexe %s · %s' % (p['chap'], chap['plain'])
-    else:
-        lab = 'Chapitre %s · %s' % (p['chap'], chap['plain'])
-    if p['kind'] == 'chapter':
-        return '<div class="fil">%s</div>' % ('Annexe ' + p['chap'] if p['chap'].isalpha() else 'Chapitre ' + p['chap'])
-    return '<div class="fil"><a href="../%s">%s</a>%s</div>' % (chap['url'], H.escape(lab), (' · ' + p['num']) if p['num'] else '')
+        return '<div class="fil">%s · %s</div>' % (C.COURSES[p['course']]['titre'], _('Présentation'))
+    chap = chapitre_de(p)
+    mot = mot_chapitre(p)
+    if p is chap:
+        return '<div class="fil">%s</div>' % ('%s %s' % (mot, p['achap'])).strip()
+    lab = ('%s %s' % (mot, p['achap'])).strip() + ' · ' + chap['plain']
+    return '<div class="fil"><a href="../%s">%s</a>%s</div>' % (chap['url'], H.escape(lab), (' · ' + p['aff']) if p['aff'] else '')
 
 
 def children_list(p):
-    """Liste des sections / sous-sections pour une page de chapitre ou de section."""
+    """Sommaire d'une page de chapitre (sections et sous-sections) ou de section (sous-sections)."""
     i = p['i']
     out = ['<ul class="liste-sections">']
-    if p['kind'] == 'chapter':
-        j = i + 1
-        while j < len(PAGES) and PAGES[j]['kind'] != 'chapter':
-            q = PAGES[j]
-            if q['kind'] == 'section' and q['course'] == p['course']:
-                out.append('<li><a href="../%s"><span class="n">%s</span>%s</a>' % (q['target'], q['num'], H.escape(q['plain'])))
+    suite = [q for q in PAGES[i + 1:]]
+    if p['niv'] == 'chapter':
+        for j, q in enumerate(suite):
+            if q['course'] != p['course'] or not q['niv']:
+                continue
+            if q['niv'] == 'chapter':
+                break
+            if q['niv'] == 'section':
+                out.append('<li><a href="../%s"><span class="n">%s</span>%s</a>' % (q['target'], q['aff'], H.escape(q['plain'])))
                 subs = []
-                k = j + 1
-                while k < len(PAGES) and PAGES[k]['kind'] == 'sub':
-                    subs.append(PAGES[k])
-                    k += 1
+                for r in suite[j + 1:]:
+                    if r['course'] != p['course']:
+                        continue
+                    if r['niv'] != 'sub':
+                        break
+                    subs.append(r)
                 if subs:
-                    out.append('<ul>' + ''.join('<li><a href="../%s">%s %s</a></li>' % (s['url'], s['num'], H.escape(s['plain'])) for s in subs) + '</ul>')
+                    out.append('<ul>' + ''.join('<li><a href="../%s"><span class="n">%s</span>%s</a></li>' % (r['url'], r['aff'], H.escape(r['plain'])) for r in subs) + '</ul>')
                 out.append('</li>')
-            j += 1
     else:
-        k = i + 1
-        while k < len(PAGES) and PAGES[k]['kind'] == 'sub':
-            s = PAGES[k]
-            out.append('<li><a href="../%s"><span class="n">%s</span>%s</a></li>' % (s['url'], s['num'], H.escape(s['plain'])))
-            k += 1
+        for r in suite:
+            if r['course'] != p['course']:
+                continue
+            if r['niv'] != 'sub':
+                break
+            out.append('<li><a href="../%s"><span class="n">%s</span>%s</a></li>' % (r['url'], r['aff'], H.escape(r['plain'])))
     out.append('</ul>')
     return ''.join(out) if len(out) > 2 else ''
 
@@ -763,7 +995,7 @@ def neighbours(p):
     k = seq.index(p)
     prev = seq[k - 1] if k > 0 else None
     nxt = seq[k + 1] if k + 1 < len(seq) else None
-    out = ['<nav class="voisins" aria-label="Pages voisines">']
+    out = ['<nav class="voisins" aria-label="%s">' % _('Pages voisines')]
     if prev:
         out.append('<a class="prec" href="../%s">← %s</a>' % (prev['url'], H.escape(prev['plain'])))
     if nxt:
@@ -776,14 +1008,18 @@ SEARCH = []
 
 
 def colle_ponctuation(soup):
-    """Une formule en ligne et la ponctuation qui la suit ne sont jamais séparées par un retour à la ligne."""
+    """Une formule en ligne et la ponctuation qui la suit ne sont jamais séparées par un retour à la ligne.
+    Formule courte (au plus trois blocs KaTeX) : formule et ponctuation sont réunies dans un
+    span.colle insécable. Formule longue : seul son dernier bloc rejoint la ponctuation dans le
+    span.colle, si bien que la formule elle-même reste sécable (après =, +, ou une virgule de premier
+    niveau), ce qui évite les grands blancs du texte justifié. Formule tassée haute : gluon (U+2060)."""
     def cible(t):
         if t.name != 'span':
             return False
         cl = t.get('class') or []
         return 'math-tasse' in cl or ('katex' in cl and t.find_parent(class_='math-tasse') is None)
     for k in soup.find_all(cible):
-        if k.find_parent(class_='katex') or k.find_parent(class_='math-bloc') or k.find_parent(class_='insec'):
+        if k.find_parent(class_='katex') or k.find_parent(class_='math-bloc'):
             continue
         nxt = k.next_sibling
         if not isinstance(nxt, NavigableString):
@@ -791,11 +1027,37 @@ def colle_ponctuation(soup):
         m = re.match(r'[\u00a0\u202f]?[,.;:!?)»\]]+', str(nxt))
         if not m:
             continue
-        w = soup.new_tag('span', attrs={'class': 'insec'})
-        k.insert_before(w)
-        w.append(k.extract())
-        w.append(NavigableString(m.group(0)))
-        nxt.replace_with(NavigableString(str(nxt)[m.end():]))
+        if len(k.select('.base')) <= 3:
+            # formule courte : la formule et sa ponctuation forment un bloc insécable
+            # (le gluon seul ne suffit pas toujours à Chromium après une boîte en ligne)
+            bloc = soup.new_tag('span', attrs={'class': 'colle'})
+            k.replace_with(bloc)
+            bloc.append(k)
+            bloc.append(NavigableString(m.group(0)))
+            reste = str(nxt)[m.end():]
+            if reste:
+                nxt.replace_with(NavigableString(reste))
+            else:
+                nxt.extract()
+        elif 'katex' in (k.get('class') or []) and k.select('.katex-html > .base'):
+            # formule longue : seul son dernier bloc est réuni à la ponctuation, dans une copie
+            # de l'enveloppe KaTeX ; le reste de la formule demeure sécable
+            dernier = k.select('.katex-html > .base')[-1]
+            enveloppe = soup.new_tag('span', attrs={'class': 'katex'})
+            corps = soup.new_tag('span', attrs={'class': 'katex-html', 'aria-hidden': 'true'})
+            enveloppe.append(corps)
+            corps.append(dernier.extract())
+            bloc = soup.new_tag('span', attrs={'class': 'colle'})
+            bloc.append(enveloppe)
+            bloc.append(NavigableString(m.group(0)))
+            k.insert_after(bloc)
+            reste = str(nxt)[m.end():]
+            if reste:
+                nxt.replace_with(NavigableString(reste))
+            else:
+                nxt.extract()
+        else:
+            nxt.replace_with(NavigableString('\u2060' + str(nxt)))
 
 
 def ep_html(num):
@@ -803,16 +1065,35 @@ def ep_html(num):
     if not d:
         return ''
     paras, metiers = d
-    return ('<aside class="en-pratique" aria-label="En pratique"><div class="ep-titre">En pratique</div>%s%s</aside>' % (
+    return ('<aside class="en-pratique" aria-label="%s"><div class="ep-titre">%s</div>%s%s</aside>' % (_('En pratique'), _('En pratique'),
         ''.join('<p>%s</p>' % tx(x) for x in paras),
-        ('<div class="ep-metiers">Métiers concernés : %s</div>' % H.escape(metiers)) if metiers else ''))
+        ('<div class="ep-metiers">%s : %s</div>' % (_('Métiers concernés'), H.escape(metiers))) if metiers else ''))
+
+
+def exercices_deplaces(p):
+    """Exercices de l'ancienne annexe A placés à la fin de cette page de cours."""
+    out = []
+    for q in PAGES:
+        if q.get('hote') != p['num']:
+            continue
+        s = str(q['soup'])
+        s = re.sub(r'<(/?)h3([ >])', r'<\1h4\2', s)
+        s = re.sub(r'<(/?)h2([ >])', r'<\1h3\2', s)
+        if q.get('qcm'):
+            # assertions repérées par des lettres capitales, comme dans le corrigé (« Réponses C, D et E »)
+            s = s.replace('<ol>', '<ol type="A">', 1)
+        titre = render_math(q['title_html'], False)
+        if len(titre) > 1 and titre[0].isupper() and titre[1].islower():
+            titre = titre[0].lower() + titre[1:]   # « Exercice : estimation de… », comme les autres titres d'exercice
+        out.append('<section class="exercice-cours" id="%s"><h2>%s : %s</h2>%s</section>' % (q['ancre'], _('Exercice'), titre, s))
+    return ''.join(out)
 
 
 def write_page(p):
     soup = p['soup']
-    body = ep_html(p['num']) + str(soup)
+    body = ep_html(p['num']) + str(soup) + exercices_deplaces(p)
     body = re.sub(r'ZZREF(\w+)ZZ', lambda m: ref_html(m.group(1), p['folder']), body)
-    body = re.sub(r'ZZLIENx([\w-]+)ZZ', lambda m: '<a href="../%s">%s</a>' % (BYNUM[m.group(1).replace('-', '.')]['target'], m.group(1).replace('-', '.')), body)
+    body = re.sub(r'ZZLIENx([\w-]+)ZZ', lambda m: '<a href="../%s">%s</a>' % (BYNUM[m.group(1).replace('-', '.')]['target'], BYNUM[m.group(1).replace('-', '.')]['aff']), body)
     soup = BeautifulSoup(body, 'html.parser')
     annonce_lignes(soup)
     typo_soup(soup)
@@ -822,18 +1103,25 @@ def write_page(p):
         _k.decompose()
     page_text = _s2.get_text(' ')
     extras, extra_toc = article_extras(p, page_text)
+    _e = BeautifulSoup(extras, 'html.parser')
+    colle_ponctuation(_e)
+    extras = str(_e)
     has_proof = bool(soup.select('details.demo'))
     som = sommaire_html(p, soup, extra_toc)
-    title_html = render_math(p['title_html'], False)
+    _t = BeautifulSoup(render_math(p['title_html'], False), 'html.parser')
+    typo_soup(_t)
+    title_html = str(_t)
     content = str(soup)
+    if p['niv'] == 'chapter' and not p.get('apropos') and not soup.get_text(strip=True) and p['num'] in C.INTROS:
+        content = ''.join('<p>%s</p>' % tx(x) for x in C.INTROS[p['num']]) + content
     comp = C.COMPLEMENTS.get(p['num'], []) if hasattr(C, 'COMPLEMENTS') else []
     if comp:
-        content += '<p class="vers-complement">Pour aller plus loin : %s.</p>' % ', '.join(
-            '<a href="../%s">%s, %s</a>' % (BYNUM[k]['target'], H.escape(BYNUM[k]['plain']), k) for k in comp)
+        content += '<p class="vers-complement">' + _('Pour aller plus loin') + ' : %s.</p>' % ', '.join(
+            '<a href="../%s">%s, %s</a>' % (BYNUM[k]['target'], H.escape(BYNUM[k]['plain']), BYNUM[k]['aff']) for k in comp)
     intro_kids = ''
-    if p['kind'] in ('chapter', 'section'):
+    if p['niv'] in ('chapter', 'section'):
         intro_kids = children_list(p)
-    bascule = '<div class="bascule-demos"><button type="button" data-action="demos">Déplier toutes les démonstrations</button></div>' if has_proof else ''
+    bascule = '<div class="bascule-demos"><button type="button" data-action="demos">%s</button></div>' % _('Déplier toutes les démonstrations') if has_proof else ''
     page_title = p['plain'] + (' | ' + C.COURSES[p['course']]['titre'])
     needs = []
     if C.FLASH.get(p['num']) or C.FIGURES.get(p['num']):
@@ -847,14 +1135,14 @@ def write_page(p):
         extra_js.append('figures.js')
     katex_js = '<script src="../assets/vendor/katex/katex.min.js"></script>\n' if extra_js else ''
     html_out = (head_html(page_title, '../') +
-                '<body data-root="../" data-page="%s" data-course="%s">\n' % (p['num'] or p['file'], p['course']) +
-                header_html('../', p['course']) +
+                '<body data-root="../" data-shared="%s" data-page="%s" data-course="%s">\n' % ('../../' if LANG == 'en' else '../', p['num'] or p['file'], p['course']) +
+                header_html('../', p['course'], chemin=p['url']) +
                 '\n<div class="cadre">\n' + nav_html(p) +
                 '\n<main class="page" id="contenu"><article class="article">\n' + fil_html(p) +
                 '<h1 class="titre">%s</h1>\n' % title_html + bascule +
                 '<div class="prose">\n' + content + intro_kids + '\n</div>\n' + extras + neighbours(p) +
                 '</article>\n' + som + '</main>\n</div>\n'
-                '<footer class="pied">© Thomas Hossen · Tous droits réservés · Diffusion interdite sans autorisation écrite de l’auteur</footer>\n' +
+                '<footer class="pied">© Thomas Hossen · %s</footer>\n' % _('Tous droits réservés') +
                 katex_js + scripts_html('../', extra_js) + '\n</body>\n</html>\n')
     path = os.path.join(OUT, p['url'])
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -864,8 +1152,8 @@ def write_page(p):
     for kx in soup.select('.katex'):
         pass
     txt = re.sub(r'\s+', ' ', BeautifulSoup(re.sub(r'<span class="katex">.*?</span></span></span>', ' ', content, flags=re.S), 'html.parser').get_text(' '))
-    SEARCH.append(dict(t=p['plain'], n=p['num'], c=C.COURSES[p['course']]['titre'], u=p['url'],
-                       e=[(e['name'] + (' : ' + plain(render_math(e['title'], False)) if e['title'] else '')) for e in p['enonces'] if e['env'] != 'proof'],
+    SEARCH.append(dict(t=p['plain'], n=p['aff'], c=C.COURSES[p['course']]['titre'], u=p['url'],
+                       e=[(e['name'] + ((': ' if LANG == 'en' else ' : ') + plain(render_math(e['title'], False)) if e['title'] else '')) for e in p['enonces'] if e['env'] != 'proof'],
                        x=txt[:6000]))
 
 
@@ -873,7 +1161,7 @@ for p in EMITTED:
     write_page(p)
 
 # données partagées pour les pages communes (exercices, révisions) et la recherche
-PAGES_LITE = {p['num']: dict(t=p['plain'], u=p['url'], c=p['course'], k=p['kind'], e=p['emit'],
+PAGES_LITE = {p['num']: dict(t=p['plain'], u=p['url'], c=p['course'], k=p['kind'], e=p['emit'], n=p['aff'], ch=p['achap'], niv=p['niv'],
                              demos=[dict(id=e['id'], of=e.get('of', '')) for e in p['enonces'] if e['env'] == 'proof'])
               for p in PAGES if p['num']}
 json.dump(dict(pages=PAGES_LITE), open(f'{W}/pages_lite.json', 'w'), ensure_ascii=False)

@@ -1,0 +1,168 @@
+@@ T0ad8f84999
+A few words on multiple correspondence analysis (MCA)
+@@ 77679178ab
+Correspondence analysis has allowed us to handle the cross of \emph{two} qualitative variables. That is already a lot, but still very little compared with the data available to the economist. An INSEE survey such as the Labour Force Survey, the Household Budget Survey or the SILC scheme contains dozens, sometimes hundreds of questions, the vast majority of which call for qualitative answers: sex, qualification, socio-professional category, type of contract, housing tenure status, heating system, ownership of a vehicle, frequency of going on holiday, subjective assessment of one's financial situation. The same goes for all the survey data produced by polling institutes, marketing departments or human resources departments. The natural question is therefore: how can ⟨1⟩ qualitative variables be analysed simultaneously, with ⟨2⟩ possibly large?
+@@ eebadcdc0a
+One might think of getting off lightly by chaining CAs two by two. The idea does not survive three seconds of scrutiny. First, the number of tables to produce is ⟨1⟩, i.e. ⟨2⟩ tables for only twenty variables: we would have replaced an analysis problem by a reading problem, and gained nothing. Second, and more seriously, each of these CAs produces its own axes, defined from its own table: the coordinates obtained are not comparable from one analysis to another, and there is no common space in which all the levels of all the variables could be placed. Finally, a two-by-two analysis is by construction blind to genuinely multivariate structures: it cannot see that a set of levels belonging to five different variables is systematically carried by the same individuals, which is however exactly what we are looking for when we want to bring out typical profiles or customer segments. There is in fact another limitation, more discreet but essential: in a CA, the individuals have disappeared. The contingency table has aggregated them into frequencies, and the points of the graph are levels, never people. Yet, when exploiting a survey, we also want to be able to locate respondents relative to one another, build typologies, and possibly classify.
+@@ ba27db6de7
+\emph{Multiple correspondence analysis} (MCA) meets these requirements, and it must be clearly understood that it is not a new method: it is CA itself, applied to a table suitably built from the ⟨1⟩ variables. Everything we proved in the previous part therefore remains valid, and it will only be a matter of drawing the consequences in this particular framework — hence the “a few words” of the title of this part. Historically, the method owes much to the British psychometrician Cyril Burt, who introduced as early as the 1950s the cross-table we are about to define, and to Louis Guttman; but here again it was the French school of data analysis that made it the systematic tool for exploiting questionnaires, notably under the impetus of Ludovic Lebart, Alain Morineau and Nicole Tabard. Its most famous use is no doubt the one Pierre Bourdieu made of it in \emph{La Distinction} (1979), where the social spaces represented are MCA factor planes. In applied economics, MCA is today the standard tool for building household typologies, for market segmentation and, more generally, for pre-processing survey data before a classification or a regression.
+@@ 646e8b54dc
+We will proceed in four steps. We will first build the table to work on, namely the complete disjunctive table, and its summary, the Burt table; we will then define MCA as the CA of this table and compute its inertia; we will then see that the eigenvalues obtained suffer from a structural flaw that must be corrected; we will conclude with the rules of interpretation and a practical application.
+@@ T513a9952cb
+From the complete disjunctive table to the Burt table
+@@ 12f3ab4492
+Consider then ⟨1⟩ individuals described by ⟨2⟩ qualitative variables ⟨3⟩, the variable ⟨4⟩ having ⟨5⟩ exhaustive and mutually exclusive levels. We denote by ⟨6⟩ the total number of levels, and we number them from 1 to ⟨7⟩ by concatenating the levels of ⟨8⟩, then those of ⟨9⟩, and so on. Finally, for every integer ⟨10⟩ between 1 and ⟨11⟩, we denote by ⟨12⟩ the number of individuals having level ⟨13⟩ and by ⟨14⟩ the corresponding frequency. We will assume, as always, that no level is empty, that is, that ⟨15⟩ for every ⟨16⟩.
+@@ 999380fdb5
+The difficulty is that these data do not naturally come in the form of a table of numbers: the raw table of a survey is a ⟨1⟩ table of \emph{labels}, such as “woman, manager, tenant”, on which no algebraic operation makes sense. The starting point of MCA is to recode it in the only way that is both numerical and lossless.
+@@ 6845452ac1
+The \emph{complete disjunctive table} (CDT) associated with these data is the matrix ⟨1⟩ with ⟨2⟩ rows and ⟨3⟩ columns defined by
+@@ 8d81a2e6f3
+In other words, each variable ⟨1⟩ is replaced by a block of ⟨2⟩ indicator columns, and these blocks are placed side by side: ⟨3⟩, where ⟨4⟩ denotes the block with ⟨5⟩ rows and ⟨6⟩ columns associated with the variable ⟨7⟩. The adjective “disjunctive” refers to the fact that, in each block, there is one and only one 1 per row, the levels of a given variable being mutually exclusive; the adjective “complete” refers to the fact that \emph{all} the levels are kept, including the last one, unlike the dummy-variable coding of regression, where one was omitted to avoid perfect collinearity\footnote{This is an important difference from what we did in econometrics. In regression, omitting a reference level was imperative, otherwise the regressor matrix would not have had full rank. Here, the resulting collinearity is not an obstacle but a structural property that MCA takes into account, and omitting a level would on the contrary break the symmetry in the treatment of the levels.}. Let us take a tiny example to fix ideas: five individuals described by their sex (two levels) and their qualification (three levels), the first being a man with a higher-education degree, the second a woman holding the baccalauréat, and so on. Here we have ⟨8⟩, ⟨9⟩, ⟨10⟩, ⟨11⟩ and ⟨12⟩, and the complete disjunctive table reads
+@@ d5a2264def
+the first two columns corresponding to the levels “man” and “woman”, the next three to the levels “no qualification”, “baccalauréat” and “higher education”. The elementary properties of this table are gathered in the following proposition; one can check that they can all be read off this example.
+@@ afd8ee6bdb
+⟨1⟩[Properties of the complete disjunctive table]
+⟨2⟩
+⟨3⟩
+@@ fa4a9b7893
+Let ⟨1⟩ be the complete disjunctive table associated with ⟨2⟩ individuals described by ⟨3⟩ qualitative variables with ⟨4⟩ levels in total, none of them empty. Then:
+⟨5⟩
+\item for every individual ⟨6⟩ and every variable ⟨7⟩, the sum of the terms of row ⟨8⟩ restricted to block ⟨9⟩ equals 1; consequently the sum of all the terms of row ⟨10⟩ equals ⟨11⟩, that is, ⟨12⟩;
+\item for every level ⟨13⟩, the sum of the terms of column ⟨14⟩ equals ⟨15⟩, that is, ⟨16⟩; moreover, the sum of the ⟨17⟩ within a given block equals ⟨18⟩;
+\item the sum of all the terms of ⟨19⟩ equals ⟨20⟩;
+\item denoting by ⟨21⟩ the associated table of relative frequencies, the row and column margins are respectively
+@@ 2a99fc2ef0
+⟨1⟩
+Let ⟨2⟩ be the complete disjunctive table associated with the data of the statement.
+⟨3⟩
+\item Let ⟨4⟩ be an individual and ⟨5⟩ a variable. Since the levels of ⟨6⟩ are exhaustive and mutually exclusive, individual ⟨7⟩ has one and only one of them: exactly one of the terms of row ⟨8⟩ of block ⟨9⟩ therefore equals 1, all the others being zero, and their sum equals 1. Summing over the ⟨10⟩ blocks, we get ⟨11⟩, which is exactly the relation ⟨12⟩.
+\item Let ⟨13⟩ be a level. By definition, ⟨14⟩ counts the number of individuals having level ⟨15⟩, that is, ⟨16⟩. Summing over the levels of a given block and using the previous point, we obtain ⟨17⟩.
+\item The sum of all the terms is obtained by summing the row sums, each equal to ⟨18⟩ by the first point: it therefore equals ⟨19⟩. (One can also sum the column sums: one obtains ⟨20⟩, which confirms the result.)
+\item The margins of the table of relative frequencies are obtained by dividing the row and column sums by the grand total ⟨21⟩. The row margin is therefore ⟨22⟩ for every individual, and the column margin is ⟨23⟩ for every level ⟨24⟩. One checks that these margins do sum to 1: for the rows, ⟨25⟩; for the columns, ⟨26⟩.
+⟨27⟩
+⟨28⟩
+@@ f1d4f84f4c
+Two of these properties deserve to be stressed, since they will govern everything that follows. The first is that \emph{all individuals have the same mass} ⟨1⟩: this is the direct consequence of the fact that each of them answers all the questions, and it means that the cloud of individuals of an MCA is equally weighted, exactly like that of a PCA. The second is that the mass of a level, namely ⟨2⟩, depends only on its frequency: a rare level will have a small mass, and we will see that this apparent moderation is deceptive.
+@@ 5e4280740d
+The complete disjunctive table is faithful but bulky: for a survey of ten thousand respondents and a hundred levels, it is a matrix with a million cells, whose direct reading obviously teaches nothing. We therefore associate with it a summary, which is to MCA what the correlation matrix was to PCA: the \emph{Burt table}, defined by
+@@ a20d1ad118
+It is a square matrix of order ⟨1⟩, symmetric by construction, whose structure is given by the following proposition.
+@@ 11ba34f4aa
+⟨1⟩[Structure of the Burt table]
+⟨2⟩
+⟨3⟩
+@@ 2c20e2e529
+Let ⟨1⟩ be the Burt table associated with the complete disjunctive table ⟨2⟩. Then ⟨3⟩ decomposes into ⟨4⟩ blocks ⟨5⟩ satisfying:
+⟨6⟩
+\item for all distinct indices ⟨7⟩ and ⟨8⟩, the block ⟨9⟩ is exactly the contingency table crossing the variables ⟨10⟩ and ⟨11⟩;
+\item for every index ⟨12⟩, the diagonal block ⟨13⟩ is the diagonal matrix of the frequencies of the levels of ⟨14⟩;
+\item the sum of all the terms of ⟨15⟩ equals ⟨16⟩.
+⟨17⟩
+⟨18⟩
+⟨19⟩
+@@ 73e16ffa5e
+⟨1⟩
+Let ⟨2⟩ and ⟨3⟩ be two variable indices, ⟨4⟩ a level of ⟨5⟩ and ⟨6⟩ a level of ⟨7⟩. By definition of the matrix product, we have
+@@ 8b2b8f40b4
+Now the product ⟨1⟩ equals 1 if individual ⟨2⟩ has both level ⟨3⟩ and level ⟨4⟩, and 0 otherwise: the sum therefore counts the number of individuals having both levels simultaneously.
+⟨5⟩
+\item If ⟨6⟩, this quantity is, by the very definition, the general term of the contingency table crossing ⟨7⟩ and ⟨8⟩.
+\item If ⟨9⟩, levels ⟨10⟩ and ⟨11⟩ belong to the same variable. When ⟨12⟩, no individual can have both, since they are mutually exclusive: the term is zero. When ⟨13⟩, we have ⟨14⟩ since ⟨15⟩ is 0 or 1, and the sum equals ⟨16⟩. The block ⟨17⟩ is therefore the diagonal matrix ⟨18⟩.
+\item The sum of all the terms of ⟨19⟩ equals ⟨20⟩, by the first point of the previous proposition.
+⟨21⟩
+⟨22⟩
+@@ 6933330336
+In the previous example, we thus obtain
+@@ 738da18c7e
+where we recognize in the upper left the diagonal matrix of frequencies by sex, in the lower right that of frequencies by qualification, and off the diagonal the contingency table crossing sex and qualification together with its transpose. The Burt table therefore achieves, in a single object, the juxtaposition of all the two-way contingency tables: it condenses the ⟨1⟩ bivariate crosses that we deemed unusable one by one, and it is in this sense that it is the analogue of the correlation matrix in PCA, which likewise condensed all the pairwise links between quantitative variables. The grand total ⟨2⟩ is worth noting in passing: it grows as the square of the number of variables, which suggests that the diagonal blocks, whose sum equals ⟨3⟩, will weigh all the less the larger ⟨4⟩ is. We will see that this observation is not insignificant.
+@@ 48e6074198
+It remains to check that we are indeed dealing with a generalization, that is, that the case ⟨1⟩ gives back the CA of the previous part. The result is true, but with a nuance to which we will have to return. Anticipating by a page the definition of MCA, which we will state in the next subsection as being the CA of the complete disjunctive table, let us state it right away, since its proof involves only the Burt table.
+@@ d6510047d1
+⟨1⟩[MCA generalizes CA]
+⟨2⟩
+⟨3⟩
+@@ 08f11691ab
+We denote by ⟨1⟩ the uncentred matrix associated with the complete disjunctive table, in the sense of the part devoted to CA, and by ⟨2⟩ the diagonal matrix of the frequencies of the levels. Then:
+⟨3⟩
+\item we have the identity ⟨4⟩;
+\item when ⟨5⟩, denoting by ⟨6⟩ the non-trivial eigenvalues of the CA of the contingency table ⟨7⟩ crossing the two variables, the eigenvalues of ⟨8⟩ are: the trivial value 1, the value 0, the ⟨9⟩ values ⟨10⟩ for ⟨11⟩ ranging from 1 to ⟨12⟩, and the value ⟨13⟩ with the complementary multiplicity. Moreover, the eigenvectors associated with the values ⟨14⟩ have as restriction to each of the two blocks of levels, up to a multiplicative factor, the eigenvectors of the ⟨15⟩-th axis of the CA of ⟨16⟩.
+⟨17⟩
+⟨18⟩
+⟨19⟩
+@@ 2ba5426bd1
+⟨1⟩
+We keep the notation of the statement.
+⟨2⟩
+\item By the proposition on the properties of the CDT, ⟨3⟩, hence ⟨4⟩, and ⟨5⟩, hence ⟨6⟩. We therefore get
+@@ c52664d870
+hence, transposing and multiplying, ⟨1⟩, the matrix ⟨2⟩ being diagonal and therefore symmetric.
+\item Suppose ⟨3⟩ and denote by ⟨4⟩ and ⟨5⟩ the numbers of levels of the two variables, by ⟨6⟩ the contingency table crossing them, by ⟨7⟩ and ⟨8⟩ the diagonal matrices of the frequencies of their levels. By the proposition on the structure of the Burt table, we have
+@@ 759a320eb5
+where we have set ⟨1⟩. Now this matrix is none other than the uncentred matrix of the CA of the table ⟨2⟩: indeed, its general term is ⟨3⟩, which is indeed equal to ⟨4⟩ after simplifying by ⟨5⟩. Let us then denote by ⟨6⟩ its non-zero singular values and by ⟨7⟩ the pairs of associated unit singular vectors, satisfying ⟨8⟩ and ⟨9⟩. For each index ⟨10⟩, one immediately checks that
+@@ 45c39ec3ed
+the second line being checked by distinguishing the two signs. The vectors ⟨1⟩ are therefore eigenvectors of ⟨2⟩ for the eigenvalues ⟨3⟩. Moreover, if ⟨4⟩ belongs to the kernel of ⟨5⟩, the vector ⟨6⟩ is an eigenvector for the eigenvalue 1, and likewise for ⟨7⟩ with ⟨8⟩ in the kernel of ⟨9⟩. We have thus exhibited ⟨10⟩ pairwise orthogonal eigenvectors, which exhausts the spectrum.
+@@ 9d66b71eff
+It only remains to identify the ⟨1⟩. We proved, in the subsection devoted to the trivial eigenvalue, that the eigenvalues of ⟨2⟩ are the trivial value 1, associated with the direction ⟨3⟩, and the eigenvalues ⟨4⟩ of the CA, associated with the same eigenvectors. The singular values of ⟨5⟩, which are their square roots, are therefore 1 and ⟨6⟩. Finally dividing by ⟨7⟩ in accordance with the first point, we obtain for ⟨8⟩ the eigenvalues ⟨9⟩ and ⟨10⟩ stemming from the trivial singular value, the pairs ⟨11⟩ stemming from the singular values ⟨12⟩, and the value ⟨13⟩ stemming from the kernel vectors. Since the eigenvectors associated with the ⟨14⟩ have components ⟨15⟩ on the first block and ⟨16⟩ on the second, and since these vectors are those of the ⟨17⟩-th axis of the CA of ⟨18⟩, the last assertion is established.
+⟨19⟩
+⟨20⟩
+@@ da869ac5e7
+Let us check this result on our five-individual example. The CA of the contingency table crossing sex and qualification yields a single non-trivial eigenvalue ⟨1⟩; the MCA of the complete disjunctive table, for its part, yields the eigenvalues ⟨2⟩, ⟨3⟩ and ⟨4⟩, and we indeed have ⟨5⟩ and ⟨6⟩. The conclusion is therefore twofold, and it must be stated carefully. On the one hand, MCA \emph{is} indeed a generalization of CA: for ⟨7⟩, it gives back exactly the same axes and the same relative positions of the levels, so that the graph produced is the same up to a change of scale. On the other hand, it does not give back the same eigenvalues: each eigenvalue ⟨8⟩ of the CA is split into ⟨9⟩ and ⟨10⟩, two numbers whose sum equals 1 and which are all the closer to ⟨11⟩ the smaller ⟨12⟩ is. In our example, a relationship that was “worth” ⟨13⟩ in CA ends up spread over two axes worth ⟨14⟩ and ⟨15⟩, and the share of inertia of the first axis, relative to the total inertia, is no longer at all the same. This is the first symptom of a structural flaw in MCA eigenvalues, which we will see in the third subsection is general and calls for a correction.
+@@ T8de93f2684
+MCA as the CA of the complete disjunctive table
+@@ 1f1088328a
+\emph{Multiple correspondence analysis} is the correspondence analysis of the complete disjunctive table ⟨1⟩. Strictly speaking, there is therefore nothing new to prove: all the results of the previous part apply as they stand, with ⟨2⟩ rows (the individuals) and ⟨3⟩ columns (the levels). The interest of this subsection lies elsewhere: it is a matter of translating these general results into the very particular case of a table containing only 0s and 1s, where they take a surprisingly simple form — and where they reveal an anomaly that we will have to deal with.
+@@ cfe1089152
+Let us take up the machinery again. By the proposition on the properties of the complete disjunctive table, the row masses all equal ⟨1⟩ and the column masses equal ⟨2⟩. The \emph{profile} of an individual ⟨3⟩ is obtained by dividing its row by its sum, which equals ⟨4⟩: it is therefore the vector ⟨5⟩ of ⟨6⟩ with components ⟨7⟩, that is, the uniform distribution over the ⟨8⟩ levels this individual has. The \emph{profile} of a level ⟨9⟩ is likewise obtained by dividing its column by ⟨10⟩: it is the vector ⟨11⟩ of ⟨12⟩ with components ⟨13⟩, that is, the uniform distribution over the individuals who have this level. Let us compute the distances.
+@@ ddda7360ce
+Let ⟨1⟩ and ⟨2⟩ be two individuals. Since the metric of the cloud of individuals is ⟨3⟩ and ⟨4⟩, we get
+@@ 5c44a03576
+Now the ⟨1⟩ equal 0 or 1, so that ⟨2⟩ equals 1 if one of the two individuals has level ⟨3⟩ and the other does not, and 0 in all other cases. Denoting by ⟨4⟩ the set of levels that one of the two individuals has and the other does not, we therefore obtain the remarkably telling formula
+@@ 90cceb9b9f
+Two individuals are therefore all the closer as they gave the same answers to the same questions, which is exactly what one expected from a distance between respondents. But the formula says more: each disagreement contributes ⟨1⟩ to the distance, that is, all the more as the level on which the disagreement bears is \emph{rare}. Two individuals who differ on a level shared by half the sample are not far apart; two individuals who differ on a level that only one of them, or nearly, has are extraordinarily far apart. This behaviour is in a sense desirable — a rare answer is an informative answer — but it quickly becomes pathological: if a level is ticked by only three respondents out of a thousand, the term ⟨2⟩ exceeds three hundred, and these three respondents end up projected to the outer reaches of space, where they will build the first axis on their own. Hence an imperative practical recommendation, to be applied \emph{before} launching the computation: levels whose frequency is too small are systematically merged, the usual practice being a threshold of the order of 2~\%{} of the total frequency, or they are treated as supplementary elements. The principle of distributional equivalence, proved in the previous part, guarantees that this merging has no consequence on the analysis as long as the merged levels have similar profiles.
+@@ ba7eccf2d9
+The computation is just as illuminating on the side of the levels, where the metric is this time ⟨1⟩. Let ⟨2⟩ and ⟨3⟩ be two levels. Expanding the square and denoting by ⟨4⟩ the number of individuals having both levels simultaneously, we get
+@@ d248974684
+where we have set ⟨1⟩ and used the fact that ⟨2⟩. Two levels are therefore close when they are held by the same individuals, the cross term ⟨3⟩ reducing the distance in proportion to the overlap. Note an instructive special case: if ⟨4⟩ and ⟨5⟩ are two levels of the \emph{same} variable, they are mutually exclusive, so ⟨6⟩ and the distance equals ⟨7⟩. The levels of a given variable are thus always far apart from one another, all the more so as they are rare — which is consistent, but explains why a variable with very unbalanced levels can on its own structure a factor plane. Let us finally come to the central result of this subsection, which concerns inertia.
+@@ 98de196512
+⟨1⟩[Inertia of a level, of a variable and of the whole cloud]
+⟨2⟩
+⟨3⟩
+@@ 3d02bafde2
+Let ⟨1⟩ be the complete disjunctive table associated with ⟨2⟩ individuals described by ⟨3⟩ qualitative variables with ⟨4⟩ levels in total, none of them empty. Then:
+⟨5⟩
+\item the distance from level ⟨6⟩ to the barycentre of the cloud of levels equals ⟨7⟩;
+\item the inertia contributed by level ⟨8⟩ equals ⟨9⟩;
+\item the inertia contributed by variable ⟨10⟩ equals ⟨11⟩;
+\item the total inertia of the cloud equals ⟨12⟩.
+⟨13⟩
+⟨14⟩
+⟨15⟩
+@@ f155f552dc
+⟨1⟩
+We keep the notation of the statement.
+⟨2⟩
+\item The barycentre of the cloud of levels is the row marginal profile, namely ⟨3⟩. The metric being ⟨4⟩, expanding the square and using ⟨5⟩ we get:
+@@ 8e8bce58bb
+that is, since ⟨1⟩,
+@@ ff6f446157
+\item The inertia contributed by a point is the product of its mass by the square of its distance to the barycentre. The mass of level ⟨1⟩ being ⟨2⟩, we get
+@@ 28b09cddfb
+\item Summing over the levels of variable ⟨1⟩, and using the fact that the frequencies of the levels of a given variable sum to 1, we obtain
+@@ 0d4a846260
+\item Finally, summing over the ⟨1⟩ variables, we get
+@@ a5ab995850
+Since the cloud of individuals has, by the proposition on the equality of inertias proved in the previous part, the same total inertia as that of the levels, the result holds for both.
+⟨1⟩
+⟨2⟩
+@@ 0d19dfbc0d
+We must take the measure of what we have just established, because it is truly astonishing. The total inertia of the cloud in an MCA — that is, if we are to believe everything we have said so far, the amount of information contained in the table, the overall departure from independence, what the analysis will set about decomposing — depends \emph{only} on the number of levels and the number of variables. It does not depend in any way on the relationships between the variables. Whether the ⟨1⟩ variables are mutually independent or all deterministic functions of one another, the total inertia equals ⟨2⟩ in both cases. In other words, unlike the ⟨3⟩ of CA, which was an honest measure of the departure from independence, the inertia of an MCA is not a measure of association: it is a characteristic of the \emph{coding}, and nothing else.
+@@ 29128dd8a3
+Two practical consequences follow immediately, even before addressing the question of eigenvalues. The first concerns rare levels, and confirms what the formula for distances suggested: since the inertia of a level equals ⟨1⟩, it is all the larger as the level is rare, and tends to its maximum ⟨2⟩ when ⟨3⟩ tends to 0. A level ticked by five respondents out of a thousand therefore contributes on its own almost as much inertia as can possibly be contributed, which is absurd since it gives information about almost nobody. The merging rule stated above is therefore not a methodologist's affectation: it is a necessity. The second consequence concerns the balance of the variables: since the inertia of a variable equals ⟨4⟩, a variable with eight levels will weigh seven times as much in the analysis as a dichotomous variable, whatever the relevance of either. When preparing the data, care should therefore be taken that the variables have comparable numbers of levels, if necessary by merging the levels of the most detailed ones. These are two points on which an MCA is decided well before the first computation.
+@@ T6ce0d9197e
+The eigenvalue problem and Benzécri's corrections
+@@ cd7fdd8a57
+If the total inertia of an MCA measures nothing, then the shares of inertia ⟨1⟩ measure nothing either — or rather, they measure something quite different from what one believes. Let us henceforth denote by ⟨2⟩ the non-trivial eigenvalues of the MCA, that is, of the CA of the complete disjunctive table. Let us begin by counting them. In each block ⟨3⟩, the columns sum to the vector ⟨4⟩: by forming the differences of these sums block by block, we obtain ⟨5⟩ independent linear relations between the columns of ⟨6⟩, so that the rank of ⟨7⟩ is bounded above by ⟨8⟩. Since the CA matrix ⟨9⟩ is obtained from ⟨10⟩ by subtracting the trivial direction, its rank is bounded above by ⟨11⟩, and this bound is reached as soon as the data show no additional linear dependence, which is the usual case. An MCA therefore has, in general, exactly ⟨12⟩ non-trivial axes. Now the total inertia equals ⟨13⟩: the \emph{average} eigenvalue of an MCA therefore equals
+@@ 02cb1e474c
+a disarmingly simple result in constant use, since it immediately provides a criterion for selecting axes: only the axes whose eigenvalue exceeds ⟨1⟩ are retained, which is the exact analogue of Kaiser's rule in standardized PCA and of the average inertia criterion in CA.
+@@ 5f3791d27a
+Let us now measure the extent of the problem in an ordinary situation. Suppose four variables with fourteen levels in total, i.e. ⟨1⟩ and ⟨2⟩. The total inertia equals ⟨3⟩, spread over ⟨4⟩ axes, and the average eigenvalue equals ⟨5⟩. Suppose that the first axis carries an eigenvalue ⟨6⟩, that is, two and a half times the average, which corresponds to a very marked structure. The raw share of inertia displayed by the software will nevertheless be ⟨7⟩, and the second axis, with ⟨8⟩, will display only ⟨9⟩. A reader used to PCA or CA, where a first plane rendering ⟨10⟩ of the inertia surprised no one, will conclude that there is nothing to see in this table and close the report. He will be wrong: the missing ⟨11⟩ do not correspond to any ignored structure, they correspond to the spurious inertia introduced by the coding itself, the inertia that point 4 of the previous proposition showed us to be independent of the relationships. \emph{The percentages of inertia of an MCA are therefore structurally pessimistic, and they can in no way be interpreted like those of a PCA or a CA.}

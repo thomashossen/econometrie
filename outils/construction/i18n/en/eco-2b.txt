@@ -1,0 +1,180 @@
+@@ ec3ed3dd63
+In practice, the plausibility of homoskedastic errors is not clear-cut. In our first example (the regression of the average hourly wage ⟨1⟩ on the number of years of schooling completed ⟨2⟩), one can imagine that wage variations among managers, who have the longest schooling, will be larger than wage variations among people with minimal schooling, often confined to unskilled and poorly paid jobs. The problem is that, on reflection, most models will \emph{a priori} be heteroskedastic\ldots{} More precisely, in practice, the errors will not be \emph{exactly} homoskedastic. But in reality, since the linear model is \emph{robust}, its results remain valid asymptotically, that is, provided the sample size is large enough (we will come back later to the asymptotic properties of least squares estimators), if the heteroskedasticity is “not too marked”. As a first approach, therefore (since this is an introductory course, there is no question of starting the second chapter with heteroskedasticity-robust models; that will come in due course\ldots), one can try a linear regression assuming homoskedasticity, then check \emph{a posteriori} that “we did not get it too wrong”. If homoskedasticity held, the errors (and hence the residuals, as we will see later) should have the same variance. If the residuals are plotted against the variable ⟨3⟩, one should not observe the residuals increasing or decreasing as ⟨4⟩ increases. In other words, the residuals should be distributed almost rectangularly, with a concentration of scores along the centre. In our case, there is a certain tendency for the ordinary least squares residuals to be lower than average for individuals with between 11 and 13~years of schooling, a reading reinforced by that of the 95~\% confidence interval (CI) determined for each of the residual values (the residuals for the corresponding individuals lying outside that confidence interval):
+@@ 509c9273e8
+⟨1⟩
+⟨2⟩
+⟨3⟩
+\caption{Residual plot of the regression of the average hourly wage on the length of schooling, against the average hourly wage: scatter plot and linear trend (with 95~\% CI). Data from table~⟨4⟩ formatted with \texttt{STATA} 14.}
+⟨5⟩
+@@ 139b728f89
+Naturally, this rough graphical approach to homoskedasticity is not satisfactory (even if it can give us a first idea), and we will later address more objective statistical techniques for testing the assumption of homoskedastic residuals, among them the Breusch-Pagan test, White's test and the Goldfeld-Quandt test.
+@@ T998355faa4
+Ordinary least squares: the algebraic point of view
+@@ T3edca814db
+Statistical reminders
+@@ a3e69ab687
+⟨1⟩
+As a preliminary to this very computational section, let us recall a few statistical definitions and results. Consider a quantitative variable ⟨2⟩ of which we observe ⟨3⟩ realizations (⟨4⟩ being a positive integer) denoted ⟨5⟩: the vector ⟨6⟩ then constitutes a \emph{statistical series}. The distribution of this vector may therefore depart from the theoretical distribution of the variable ⟨7⟩ if the \emph{sample} of the ⟨8⟩ individuals ⟨9⟩ that produced the observations ⟨10⟩ was selected non-randomly. This is the whole difference between the \emph{theoretical} and the \emph{empirical}: while theory belongs to the realm of probability (with vocabulary such as “density”, “expectation”\ldots), the empirical belongs to statistics (with vocabulary such as “frequency”, “sample mean”\ldots). In econometrics, we stand fundamentally on the side of statistics. But the challenge is to show that our empirical observations (and the statistical inferences drawn from them) come as close as possible to the theoretical model designed by the econometrician (and supported by economic theory), which itself remains inherently inaccessible and belongs to the world of probability\ldots
+@@ c357394f07
+The first statistical indicator of interest is the \emph{sample mean} of the statistical series ⟨1⟩, usually denoted ⟨2⟩ (as opposed to the expectation of the random variable ⟨3⟩, denoted ⟨4⟩). The sample mean is defined by ⟨5⟩. The aim of this indicator is to describe the \emph{characteristic} ⟨6⟩ for the sample with a single value representing the centre of the data of the statistical series ⟨7⟩: the sample mean is therefore a \emph{measure of central tendency}. Many statistical analyses use the mean as the standard measure of the centre of the data distribution. However, one of the drawbacks of the sample mean, seen as the central value of a sample, is that it is sensitive to \emph{extreme values}. A value clearly very different from the others is often called an \emph{outlier}. Whether or not it results from an error in collection or transcription, it cannot be considered representative. For example, suppose that in a sample of 10 values, all are of the order of 10 except one, which is of the order of 1000. Then the sample mean will be of the order of 100, and therefore very far from most of the values of the sample.
+@@ d30d61d667
+The second usual statistical indicator is the \emph{variance} of the statistical series ⟨1⟩, usually denoted ⟨2⟩ (as opposed to the variance of the random variable ⟨3⟩, denoted ⟨4⟩). The variance is defined as the mean of the squared deviations from the mean of the data. In other words, ⟨5⟩. Note then that the variance of a sample is zero if, and only if, for every integer ⟨6⟩ between 1 and ⟨7⟩, ⟨8⟩ (since a sum of squares is zero if, and only if, all the squares are). In other words, the variance of a sample is zero if, and only if, the sample is constant; this is the analogue of the property that the variance of a random variable is zero if, and only if, the random variable in question is deterministic. Moreover, the computation of the variance of a sample can be considerably simplified using the empirical König-Huygens formula, the analogue of the formula ⟨9⟩ known in probability.
+@@ f03cbb8b70
+⟨1⟩
+⟨2⟩[Empirical König-Huygens formula -- Variance]
+⟨3⟩
+⟨4⟩
+@@ ea6233aa97
+Let ⟨1⟩ be a quantitative variable of which we observe ⟨2⟩ realizations (⟨3⟩ being a positive integer) denoted ⟨4⟩. We denote by ⟨5⟩ and ⟨6⟩ the sample means of the statistical series ⟨7⟩ and of the statistical series ⟨8⟩ respectively. Then the variance of the statistical series ⟨9⟩ satisfies the equality ⟨10⟩.
+⟨11⟩
+@@ 25aa12ad8a
+⟨1⟩
+⟨2⟩
+Let ⟨3⟩ be a quantitative variable of which we observe ⟨4⟩ realizations (⟨5⟩ being a positive integer) denoted ⟨6⟩. We denote by ⟨7⟩ and ⟨8⟩ the sample means of the statistical series ⟨9⟩ and of the statistical series ⟨10⟩ respectively. Then ⟨11⟩we have:
+@@ 42f75bcd62
+⟨1⟩
+The higher the variance, the more dispersed the data. However, since the variance is a squared quantity, its units are also squared; this is why the variance is hard to use in practice. It is generally easier to interpret the \emph{standard deviation}, which is the square root of the variance. The standard deviation is used to determine the \emph{dispersion} of the data around the mean. A high standard deviation indicates that the data are dispersed. In general, for a normal distribution, about 68~\%{} of the values lie within one standard deviation of the mean, 95~\%{} of the values lie within two standard deviations and 99,7~\%{} of the values lie within three standard deviations.
+@@ c56d4f858a
+Finally, when we have another quantitative variable ⟨1⟩ of which we observe ⟨2⟩ realizations (⟨3⟩ being a positive integer) denoted ⟨4⟩ (forming a statistical series ⟨5⟩), it may be useful to study the \emph{covariance} between the statistical series ⟨6⟩ and ⟨7⟩, the last statistical indicator. Defined by ⟨8⟩, we will see later (through the notions of correlation coefficient and coefficient of determination) how the covariance between the series ⟨9⟩ and ⟨10⟩ is used to show the greater or lesser linear dependence between them.
+@@ 8341ce2fd7
+⟨1⟩
+⟨2⟩[Empirical König-Huygens formula -- Covariance]
+⟨3⟩
+⟨4⟩
+@@ 416a58ba8a
+Let ⟨1⟩ and ⟨2⟩ be two quantitative variables of which we observe ⟨3⟩ joint realizations (⟨4⟩ being a positive integer) denoted ⟨5⟩. We denote by ⟨6⟩, ⟨7⟩ and ⟨8⟩ the sample means of the statistical series ⟨9⟩, ⟨10⟩ and ⟨11⟩ respectively. Then the covariance between the statistical series ⟨12⟩ and ⟨13⟩ satisfies the equality ⟨14⟩.
+⟨15⟩
+@@ 3dcba862d3
+⟨1⟩
+⟨2⟩
+Let ⟨3⟩ and ⟨4⟩ be two quantitative variables of which we observe ⟨5⟩ joint realizations (⟨6⟩ being a positive integer) denoted ⟨7⟩. We denote by ⟨8⟩, ⟨9⟩ and ⟨10⟩ the sample means of the statistical series ⟨11⟩, ⟨12⟩ and ⟨13⟩ respectively. Then ⟨14⟩we have:
+@@ T0e97483664
+Solving the ordinary least squares (OLS) program
+@@ bd9c00efe9
+⟨1⟩
+⟨2⟩[Ordinary least squares estimators]
+⟨3⟩
+⟨4⟩
+@@ 7bbb41c50b
+Consider a simple linear model using two quantitative variables ⟨1⟩ and ⟨2⟩, for which we have ⟨3⟩ joint observations ⟨4⟩, ⟨5⟩ being an integer at least equal to 2. In other words, we assume that there are two real numbers ⟨6⟩ and ⟨7⟩ such that, for every natural number ⟨8⟩ between 1 and ⟨9⟩, ⟨10⟩, where ⟨11⟩ and ⟨12⟩ are two real functions and ⟨13⟩ is a random variable. Consider the following function ⟨14⟩:
+@@ 4388bfbceb
+Assume that the series ⟨1⟩ is not constant. Let ⟨2⟩ and ⟨3⟩ denote the sample means of the series ⟨4⟩ and ⟨5⟩ respectively, ⟨6⟩ the covariance between the series ⟨7⟩ and ⟨8⟩, and ⟨9⟩ the variance of the series ⟨10⟩. Then ⟨11⟩ has a minimum reached at a unique point ⟨12⟩ satisfying the following equalities:
+⟨13⟩
+@@ d76e96c9db
+Since ⟨1⟩ are random variables, ⟨2⟩ and ⟨3⟩ are estimators of the parameters ⟨4⟩ and ⟨5⟩ respectively, called \emph{ordinary least squares estimators}.
+⟨6⟩
+@@ 7cf81bd0d4
+⟨1⟩
+⟨2⟩
+Consider a simple linear model using two quantitative variables ⟨3⟩ and ⟨4⟩, for which we have ⟨5⟩ joint observations ⟨6⟩, ⟨7⟩ being a positive integer. In other words, we assume that there are two real numbers ⟨8⟩ and ⟨9⟩ such that, for every natural number ⟨10⟩ between 1 and ⟨11⟩, ⟨12⟩, where ⟨13⟩ and ⟨14⟩ are two real functions and ⟨15⟩ is a random variable. For every natural number ⟨16⟩ between ⟨17⟩ and ⟨18⟩, let ⟨19⟩ and ⟨20⟩. In other words, we assume that there are two real numbers ⟨21⟩ and ⟨22⟩ such that, for every natural number ⟨23⟩ between 1 and ⟨24⟩, ⟨25⟩, where ⟨26⟩ is a random variable. We also assume that the series ⟨27⟩ is not constant. Hence, without loss of generality, we can reason assuming that the regressed model is also \emph{linear in the variables} ⟨28⟩ and ⟨29⟩ (that is, we consider a model of the type ⟨30⟩ and not ⟨31⟩ for every individual ⟨32⟩): this lightens the notation. That said, let us determine the critical points of the following function ⟨33⟩:
+⟨34⟩
+@@ 692e49b2bb
+⟨1⟩
+\item\textsc{First-order condition.} The function ⟨2⟩ is of class ⟨3⟩ on ⟨4⟩, being a polynomial function. Hence, for every pair ⟨5⟩ of real numbers:
+⟨6⟩
+@@ a507bfd597
+Next, for every pair ⟨1⟩ of real numbers:
+⟨2⟩
+@@ 184c3c003d
+Now, for every pair ⟨1⟩ of real numbers, ⟨2⟩ holds if, and only if:
+@@ 2d7e3c3b70
+We then have, for every pair ⟨1⟩ of real numbers:
+@@ 49ed754b77
+The equations of this last system are the \emph{normal equations}. Let ⟨1⟩ denote the sample mean of the statistical series ⟨2⟩ and ⟨3⟩ that of the statistical series ⟨4⟩. Let also ⟨5⟩ denote the sample mean of ⟨6⟩ and ⟨7⟩ that of the statistical series ⟨8⟩. Then, dividing both sides of the two equations of the above system by ⟨9⟩, we obtain⟨10⟩:
+@@ 2918f9349e
+⟨1⟩
+Now, by the König-Huygens formulas, the equalities ⟨2⟩ and ⟨3⟩ hold. Moreover, the series ⟨4⟩ is assumed not to be constant. So ⟨5⟩ is non-zero. It is then possible to divide each side of the second equation of the system by this last term to obtain, \emph{in fine}:
+@@ fbf36c1646
+We then denote by ⟨1⟩ the unique solution of system ⟨2⟩. It remains to show that ⟨3⟩ is indeed a point of ⟨4⟩ that minimizes the function ⟨5⟩.
+\item\textsc{Second-order condition.} To determine whether the solutions of system ⟨6⟩ do lead to a minimum of the function ⟨7⟩, we determine the Hessian determinant ⟨8⟩ of the function ⟨9⟩ for every pair ⟨10⟩ of real numbers:
+⟨11⟩
+@@ d7e0ababb9
+We then find, for every pair ⟨1⟩ of real numbers:
+@@ ea485ebe19
+Now the statistical series ⟨1⟩ is not constant and contains at least two observations. So its variance is strictly positive. The Hessian determinant is therefore a strictly positive function. Consequently, every critical point of ⟨2⟩ is an extremum. Since ⟨3⟩ (the upper-left entry of the Hessian matrix) is positive, the critical point found is a minimum. Thus the pair ⟨4⟩ does minimize the function ⟨5⟩, as desired.\qedhere
+⟨6⟩
+⟨7⟩
+@@ T0183bfab26
+First properties of OLS estimators and a typology of points
+@@ e25819eb34
+⟨1⟩
+⟨2⟩[Linearity of ordinary least squares estimators]⟨3⟩
+⟨4⟩
+⟨5⟩
+@@ 44a0b094a3
+Consider a simple linear model using two quantitative variables ⟨1⟩ and ⟨2⟩, for which we have ⟨3⟩ joint observations ⟨4⟩, ⟨5⟩ being an integer at least equal to 2. In other words, we assume that there are two real numbers ⟨6⟩ and ⟨7⟩ such that, for every natural number ⟨8⟩ between 1 and ⟨9⟩, ⟨10⟩, where ⟨11⟩ and ⟨12⟩ are two real functions and ⟨13⟩ is a random variable. Assume that the series ⟨14⟩ is not constant. Then the ordinary least squares estimators ⟨15⟩ and ⟨16⟩ of the parameters ⟨17⟩ and ⟨18⟩ respectively are \emph{linear estimators}, that is, there are real numbers ⟨19⟩ on the one hand, and real numbers ⟨20⟩ on the other, satisfying the equalities ⟨21⟩ and ⟨22⟩.
+⟨23⟩
+@@ 262a4e0859
+⟨1⟩
+⟨2⟩
+Consider a simple linear model using two quantitative variables ⟨3⟩ and ⟨4⟩, for which we have ⟨5⟩ joint observations ⟨6⟩, ⟨7⟩ being a positive integer. In other words, we assume that there are two real numbers ⟨8⟩ and ⟨9⟩ such that, for every natural number ⟨10⟩ between 1 and ⟨11⟩, ⟨12⟩, where ⟨13⟩ and ⟨14⟩ are two real functions and ⟨15⟩ is a random variable. For every natural number ⟨16⟩ between ⟨17⟩ and ⟨18⟩, let ⟨19⟩ and ⟨20⟩. In other words, we assume that there are two real numbers ⟨21⟩ and ⟨22⟩ such that, for every natural number ⟨23⟩ between 1 and ⟨24⟩, ⟨25⟩, where ⟨26⟩ is a random variable. We also assume that the series ⟨27⟩ is not constant. Let then ⟨28⟩ and ⟨29⟩ denote the sample means of the statistical series ⟨30⟩, ⟨31⟩ respectively. We also denote by ⟨32⟩ the variance of the series ⟨33⟩ and by ⟨34⟩ the covariance between the series ⟨35⟩ and ⟨36⟩. By the previous theorem, the ordinary least squares estimators ⟨37⟩ and ⟨38⟩ of the parameters ⟨39⟩ and ⟨40⟩ satisfy the following equalities:
+@@ 3e68eda10a
+Note then that ⟨1⟩. Indeed:
+@@ 6484aa5184
+In the same way, we would find the equality ⟨1⟩.
+⟨2⟩
+⟨3⟩
+\item \textsc{Linearity of ⟨4⟩}. By definition of the variance and the covariance:
+@@ 1af36bf4a9
+\item\textsc{Linearity of ⟨1⟩}. Since the equality ⟨2⟩ holds, we get:
+@@ 920e3e0b5c
+⟨1⟩
+Thus the estimators ⟨2⟩ and ⟨3⟩ can indeed be written as linear combinations of the observed values ⟨4⟩: they are therefore indeed linear estimators.
+⟨5⟩
+@@ 76edf353f0
+⟨1⟩[Regression line and mean point]
+⟨2⟩
+⟨3⟩
+@@ f4b690409b
+Consider a simple linear model using two quantitative variables ⟨1⟩ and ⟨2⟩, for which we have ⟨3⟩ joint observations ⟨4⟩, ⟨5⟩ being an integer at least equal to 2. In other words, we assume that there are two real numbers ⟨6⟩ and ⟨7⟩ such that, for every natural number ⟨8⟩ between 1 and ⟨9⟩, ⟨10⟩, where ⟨11⟩ and ⟨12⟩ are two real functions and ⟨13⟩ is a random variable. Assume that the series ⟨14⟩ is not constant. Let ⟨15⟩ and ⟨16⟩ denote the ordinary least squares estimators of the parameters ⟨17⟩ and ⟨18⟩ respectively. Let ⟨19⟩ and ⟨20⟩ denote the sample means of the series ⟨21⟩ and ⟨22⟩ respectively. Then the \emph{regression line} with equation ⟨23⟩ passes through the mean point of the scatter plot, that is, through the point with coordinates ⟨24⟩. Moreover, the sample mean of the series of fitted values ⟨25⟩ is equal to that of the series ⟨26⟩.
+⟨27⟩
+@@ e6dc2fd1fd
+⟨1⟩
+⟨2⟩
+Consider a simple linear model using two quantitative variables ⟨3⟩ and ⟨4⟩, for which we have ⟨5⟩ joint observations ⟨6⟩, ⟨7⟩ being a positive integer. In other words, we assume that there are two real numbers ⟨8⟩ and ⟨9⟩ such that, for every natural number ⟨10⟩ between 1 and ⟨11⟩, ⟨12⟩, where ⟨13⟩ and ⟨14⟩ are two real functions and ⟨15⟩ is a random variable. For every natural number ⟨16⟩ between ⟨17⟩ and ⟨18⟩, let ⟨19⟩ and ⟨20⟩. In other words, we assume that there are two real numbers ⟨21⟩ and ⟨22⟩ such that, for every natural number ⟨23⟩ between 1 and ⟨24⟩, ⟨25⟩, where ⟨26⟩ is a random variable. We also assume that the series ⟨27⟩ is not constant. Let then ⟨28⟩ denote the sample mean of the statistical series ⟨29⟩ and ⟨30⟩ that of the statistical series ⟨31⟩. Let ⟨32⟩ and ⟨33⟩ denote the ordinary least squares estimators of the parameters ⟨34⟩ and ⟨35⟩ respectively. Let us evaluate the value taken by the regression line ⟨36⟩ at the point ⟨37⟩. By definition of ⟨38⟩, ⟨39⟩. Moreover, the sample mean of the series of fitted values ⟨40⟩ is equal to that of the series ⟨41⟩. Indeed, setting ⟨42⟩ for every integer ⟨43⟩ between 1 and ⟨44⟩, we get:
+@@ b3d4732eb7
+⟨1⟩
+Recall that, in the regression line with equation ⟨2⟩, the computation of ⟨3⟩ and that of ⟨4⟩ give respectively the intercept and the slope of the summary line. The different points ⟨5⟩ then contribute differently to the formation of the slope of the summary line. In the proof of proposition~⟨6⟩, we showed that the slope of the summary line ⟨7⟩ satisfied the following equality (denoting by ⟨8⟩ and ⟨9⟩ respectively the sample mean and the variance of the statistical series ⟨10⟩)⟨11⟩:
+⟨12⟩
+@@ e2ede3e8cf
+Hence points whose abscissa ⟨1⟩ is close to the mean value ⟨2⟩ have a relatively small coefficient ⟨3⟩. Their contribution ⟨4⟩ to the formation of the slope ⟨5⟩ is therefore smaller than that of points whose abscissa ⟨6⟩ is very far from the mean value ⟨7⟩ (which have a relatively large coefficient ⟨8⟩, and therefore a large contribution ⟨9⟩ to the formation of the slope ⟨10⟩). These differences make it possible to distinguish the nature of the points of the scatter plot according to their position relative to the mean point ⟨11⟩: points whose abscissa is very far from the mean value ⟨12⟩ are called \emph{influential points}; they are said to have high \emph{leverage}.
+@@ f4cbc701c1
+A particular problem then arises for influential points that are “poorly modelled” by the model, that is, points with a large residual. Recall indeed that, for every individual ⟨1⟩, the \emph{residual} ⟨2⟩ corresponds to the gap between the \emph{fitted value} ⟨3⟩ and its observed value in reality ⟨4⟩: ⟨5⟩. Hence points with a large residual in absolute value, called \emph{outliers}, are indeed poorly modelled points whose observation is poorly rendered by the regression line. Outlying and influential points then pose a real modelling problem, since they tend to distort the measurement of the slope ⟨6⟩ of the regression line. These points therefore contribute to a poor estimate of ⟨7⟩. The treatment of outliers will not be addressed in this part.
+@@ T4965ac4135
+Ordinary least squares: the geometric point of view
+@@ T58df3efd81
+Equivalence of the algebraic and geometric points of view
+@@ a14a70c70a
+In some econometrics courses, the least squares method is not introduced in the same way as here but from a geometric point of view. This geometric approach is often the one used to introduce the multiple linear model (with several independent variables instead of just one as in the simple linear model studied here). It should therefore be justified that these two approaches are equivalent.
+@@ a2077c1f15
+Consider a simple linear model using two quantitative variables ⟨1⟩ and ⟨2⟩, for which we have ⟨3⟩ joint observations ⟨4⟩, ⟨5⟩ being a positive integer. In other words, we assume that there are two real numbers ⟨6⟩ and ⟨7⟩ such that, for every natural number ⟨8⟩ between 1 and ⟨9⟩, ⟨10⟩, where ⟨11⟩ and ⟨12⟩ are two real functions and ⟨13⟩ is a random variable. For every natural number ⟨14⟩ between ⟨15⟩ and ⟨16⟩, let ⟨17⟩ and ⟨18⟩. In other words, we assume that there are two real numbers ⟨19⟩ and ⟨20⟩ such that, for every natural number ⟨21⟩ between 1 and ⟨22⟩, ⟨23⟩, where ⟨24⟩ is a random variable. We also assume that the series ⟨25⟩ is not constant. Let then ⟨26⟩, ⟨27⟩, ⟨28⟩ and ⟨29⟩. Our aim is therefore to estimate the real numbers ⟨30⟩ and ⟨31⟩ satisfying ⟨32⟩, that is, to determine the real numbers ⟨33⟩ and ⟨34⟩ such that ⟨35⟩ (a linear combination of the vectors ⟨36⟩ and ⟨37⟩) is “as close as possible” (in the sense of the Euclidean distance in ⟨38⟩) to ⟨39⟩. Hence ⟨40⟩ is the \emph{orthogonal projection} onto the plane ⟨41⟩ spanned by the vectors ⟨42⟩ and ⟨43⟩: we write ⟨44⟩. Since ⟨45⟩ is orthogonal to the plane ⟨46⟩, ⟨47⟩ is in particular orthogonal to the vector ⟨48⟩ and to the vector ⟨49⟩. Denoting by ⟨50⟩ the canonical inner product on ⟨51⟩, we must therefore satisfy the following system:
+@@ aeb02846ca
+Then, writing ⟨1⟩ for every integer ⟨2⟩ between 1 and ⟨3⟩, we get:
+@@ 564aa48352
+⟨1⟩
+We recognize here the same system of normal equations as in the previous subsection. The solutions ⟨2⟩ sought therefore satisfy, with the same notation as before:
+@@ b75759788c
+We therefore indeed see that ⟨1⟩ and ⟨2⟩, where ⟨3⟩ and ⟨4⟩ are the ordinary least squares estimators of the parameters ⟨5⟩ and ⟨6⟩ respectively: the algebraic and geometric points of view are therefore indeed equivalent and there is no consistency problem in our course. In other words, the ordinary least squares estimators satisfy the equation ⟨7⟩, that is, ⟨8⟩, where ⟨9⟩ is the estimate of the series ⟨10⟩ resulting from the ordinary least squares method. In particular, the two equations of system ⟨11⟩ hold:
+@@ T5136b83854
+Geometric properties of the residuals and analysis of variance
+@@ dcb76b6659
+⟨1⟩
+⟨2⟩[Orthogonality of the residuals]
+⟨3⟩
+⟨4⟩
+@@ 29c68cbe05
+Consider a simple linear model using two quantitative variables ⟨1⟩ and ⟨2⟩, for which we have ⟨3⟩ joint observations ⟨4⟩, ⟨5⟩ being an integer at least equal to 2. In other words, we assume that there are two real numbers ⟨6⟩ and ⟨7⟩ such that, for every natural number ⟨8⟩ between 1 and ⟨9⟩, ⟨10⟩, where ⟨11⟩ and ⟨12⟩ are two real functions and ⟨13⟩ is a random variable. Assume that the series ⟨14⟩ is not constant. Let ⟨15⟩ and ⟨16⟩ denote the ordinary least squares estimators of the parameters ⟨17⟩ and ⟨18⟩ respectively. For every natural number ⟨19⟩ between 1 and ⟨20⟩, let ⟨21⟩ be the fitted value of ⟨22⟩ by ordinary least squares, and ⟨23⟩ the corresponding residual. Then:
+@@ 8117787ed0
+⟨1⟩
+⟨2⟩
+Consider a simple linear model using two quantitative variables ⟨3⟩ and ⟨4⟩, for which we have ⟨5⟩ joint observations ⟨6⟩, ⟨7⟩ being a positive integer. In other words, we assume that there are two real numbers ⟨8⟩ and ⟨9⟩ such that, for every natural number ⟨10⟩ between 1 and ⟨11⟩, ⟨12⟩, where ⟨13⟩ and ⟨14⟩ are two real functions and ⟨15⟩ is a random variable. For every natural number ⟨16⟩ between ⟨17⟩ and ⟨18⟩, let ⟨19⟩ and ⟨20⟩. In other words, we assume that there are two real numbers ⟨21⟩ and ⟨22⟩ such that, for every natural number ⟨23⟩ between 1 and ⟨24⟩, ⟨25⟩, where ⟨26⟩ is a random variable. We also assume that the series ⟨27⟩ is not constant. Let then ⟨28⟩ denote the sample mean of the statistical series ⟨29⟩ and ⟨30⟩ that of the statistical series ⟨31⟩. We also write ⟨32⟩. Finally, let ⟨33⟩ and ⟨34⟩ denote the ordinary least squares estimators of the parameters ⟨35⟩ and ⟨36⟩ respectively, and ⟨37⟩ the estimate of the series ⟨38⟩ resulting from the ordinary least squares method. By the previous subsection, the equality ⟨39⟩ holds on the one hand. By definition of the canonical inner product on ⟨40⟩, denoting by ⟨41⟩ the residual of the ⟨42⟩-th observation for every individual ⟨43⟩, we get:
+@@ e074902680
+On the other hand, still by the previous subsection, the equality ⟨1⟩ holds. By definition of the canonical inner product on ⟨2⟩, we then get:
+@@ 0c94158a62
+Consequently, by linearity of the sum, it follows that:
+@@ 15a4259c97
+Thus the mean of the residuals of the observations by ordinary least squares is zero and, with the same notation as in the previous proof, the vector ⟨1⟩ is orthogonal to the vector ⟨2⟩. This last property then yields, by Pythagoras' theorem, the equality ⟨3⟩ (since ⟨4⟩), where ⟨5⟩ denotes the usual Euclidean norm on ⟨6⟩. In other words:
+@@ 776bf34755
+⟨1⟩
+A result similar to this relationship can be derived from the following equality:
+⟨2⟩

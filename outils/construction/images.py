@@ -1,5 +1,5 @@
 import json,re,os,subprocess,hashlib,glob
-from config import SRC, WORK, OUT as REPO
+from config import SRC, WORK, REPO
 OUT=REPO+'/assets/img/cours'
 os.makedirs(OUT,exist_ok=True)
 allfiles={}

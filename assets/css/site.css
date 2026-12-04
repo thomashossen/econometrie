@@ -121,6 +121,7 @@ h1.titre .num { color: var(--faint); font-weight: 500; margin-right: .3em; }
 .prose ol > li { counter-increment: it; position: relative; }
 .prose ol > li::before { content: '(' counter(it) ')'; position: absolute; left: -32px; width: 26px; text-align: right; font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--accent); }
 .prose ol ol > li::before { content: '(' counter(it, lower-alpha) ')'; }
+.prose ol[type="A"] > li::before { content: counter(it, upper-alpha) "."; }
 .prose ul { list-style: none; }
 .prose ul > li { position: relative; }
 .prose ul > li::before { content: ''; position: absolute; left: -18px; top: 14px; width: 5px; height: 5px; border-radius: 50%; background: var(--faint); }
@@ -153,8 +154,8 @@ details.repli > summary .pastille { font-weight: 500; font-size: 12px; border-ra
 details.repli > summary .pastille.exigible { color: var(--bad); background: var(--bad-soft); }
 details.repli > .contenu { padding: 8px 0 0 24px; }
 details.repli.demo > .contenu > p:last-child::after, details.repli.demo > .contenu > ul:last-child > li:last-child > p:last-child::after { content: '∎'; margin-left: .6em; }
-details.repli.corrige > summary { color: var(--ok); }
-details.repli.corrige > summary svg { stroke: var(--ok); }
+details.repli.corrige > summary { color: var(--accent); }
+details.repli.corrige > summary svg { stroke: var(--accent); }
 .bascule-demos { margin: -16px 0 24px; font-family: var(--sans); font-size: 13.5px; }
 .bascule-demos button { background: none; border: 0; padding: 0; color: var(--muted); cursor: pointer; }
 .bascule-demos button:hover { color: var(--accent); }
@@ -411,3 +412,75 @@ figure figcaption b { color: var(--ink); font-weight: 600; }
 
 /* Formule un peu haute laissée dans le texte : son débordement ne modifie pas l'interligne */
 .math-tasse { display: inline-block; }
+
+/* Sommaires de chapitre et de section : pas de puces, les numéros suffisent */
+.prose .liste-sections li::before { display: none; }
+.prose .liste-sections ul { padding-left: 0; }
+.prose .liste-sections li + li { margin-top: 0; }
+.liste-sections ul a .n { color: var(--faint); margin-right: 8px; }
+/* Numéros des intertitres de page */
+.article h2 .hn, .article h3 .hn { color: var(--faint); font-weight: 500; margin-right: 4px; }
+/* Exercices placés en fin de page de cours */
+.exercice-cours { margin-top: 56px; padding-top: 8px; border-top: 1px solid var(--line-2); }
+.exercice-cours > h2 { margin-top: 32px; }
+
+/* Bascule R / Python */
+.bloc.code > .etiquette, .bloc.code2 > .etiquette { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.langages { display: inline-flex; margin-left: auto; border: 1px solid var(--line); border-radius: 999px; padding: 2px; font-family: var(--sans); }
+.langages button { border: 0; background: transparent; font: 600 12.5px/1 var(--sans); color: var(--muted); padding: 6px 12px; border-radius: 999px; cursor: pointer; min-height: 0; }
+.langages button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.bascule-code { display: flex; justify-content: flex-end; margin: 16px 0 -8px; }
+pre[hidden], .lab-r[hidden], .lab-py[hidden] { display: none; }
+
+/* Accueil */
+.ah-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; align-items: center; padding: 24px 0 56px; border-bottom: 1px solid var(--line-2); }
+.ah-sur { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 14px; letter-spacing: .02em; }
+.ah-hero h1 { font-family: var(--sans); font-weight: 650; font-size: 48px; line-height: 54px; letter-spacing: -.025em; margin: 0; color: var(--ink); }
+.ah-chapeau { font-size: 19px; line-height: 32px; color: var(--ink-2); margin: 22px 0 0; max-width: 560px; }
+.ah-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+.ah-actions .bouton:not(.bleu) { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.ah-actions .bouton:not(.bleu):hover { border-color: var(--ink); }
+.ah-figure { width: 100%; height: auto; }
+.ah-chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 36px 0; border-bottom: 1px solid var(--line-2); font-family: var(--sans); }
+.ah-chiffres strong { display: block; font-size: 34px; line-height: 40px; font-weight: 650; letter-spacing: -.02em; color: var(--ink); }
+.ah-chiffres span { font-size: 14px; color: var(--muted); }
+.ah-titre { font-family: var(--sans); font-size: 13px !important; font-weight: 600; text-transform: none; color: var(--muted); margin: 56px 0 20px !important; letter-spacing: .02em; }
+.ah-cours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.ah-carte { border: 1px solid var(--line); border-radius: 16px; padding: 28px 28px 24px; display: flex; flex-direction: column; transition: border-color .15s, box-shadow .15s; }
+.ah-carte:hover { border-color: #c9d3f4; box-shadow: 0 10px 30px rgba(36, 72, 199, .07); }
+.ah-idx { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--accent); }
+.ah-carte h3 { font-family: var(--sans); font-size: 24px; line-height: 30px; font-weight: 650; letter-spacing: -.015em; margin: 10px 0 0; }
+.ah-carte h3 a { color: var(--ink); }
+.ah-carte > p { font-size: 16px; line-height: 27px; color: var(--muted); margin: 12px 0 0; }
+.ah-meta { font-family: var(--sans); font-size: 13px; color: var(--faint); margin-top: 16px; }
+.ah-chap { list-style: none; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line-2); font-family: var(--sans); font-size: 14px; line-height: 20px; flex: 1; }
+.ah-chap li + li { margin-top: 8px; }
+.ah-chap a { display: flex; gap: 10px; color: var(--ink-2); }
+.ah-chap a:hover { color: var(--accent); text-decoration: none; }
+.ah-chap span { color: var(--faint); min-width: 14px; }
+.ah-go { font-family: var(--sans); font-size: 14px; font-weight: 600; margin-top: 20px; }
+.ah-outils { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.ah-outils a { display: block; padding: 22px 0 0; border-top: 2px solid var(--ink); color: var(--ink); font-family: var(--sans); }
+.ah-outils a:hover { border-top-color: var(--accent); text-decoration: none; }
+.ah-outils strong { display: block; font-size: 18px; font-weight: 600; }
+.ah-outils span { display: block; font-family: var(--serif); font-size: 16px; line-height: 27px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 960px) {
+  .ah-hero { grid-template-columns: 1fr; gap: 32px; }
+  .ah-hero h1 { font-size: 36px; line-height: 42px; }
+  .ah-cours, .ah-outils { grid-template-columns: 1fr; }
+  .ah-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Exercices de rappel et exercices de fin de page */
+.bloc.exo { margin: 32px 0; padding: 20px 24px 8px; border: 1px solid var(--line); border-radius: 14px; }
+.bloc.exo > .etiquette { margin-bottom: 4px; }
+.bloc.exo details.repli { margin: 12px 0 8px; }
+.exercices-fin { margin-top: 56px; }
+.exercices-fin .bloc.exo:first-of-type { margin-top: 16px; }
+
+/* Formule courte et ponctuation qui la suit : jamais séparées par un retour à la ligne */
+.colle { white-space: nowrap; }
+
+/* Bascule de langue (FR / EN) */
+.outils a.langue { margin-left: 6px; padding: 3px 10px; border: 1px solid var(--accent-rule); border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; color: var(--accent); }
+.outils a.langue:hover { background: var(--accent-soft); text-decoration: none; }

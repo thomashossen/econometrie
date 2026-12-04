@@ -826,6 +826,50 @@ P['B.9.3'] = dict(
          ('L’expected shortfall est toujours au moins égale à la VaR au même niveau.', VF, 0,
           'C’est la moyenne des pertes au-delà de la VaR.')])
 
+# =============================================================================
+# Économétrie appliquée, chapitre 1 — Apprendre à coder en R et en Python
+# =============================================================================
+P['A.5.1'] = dict(
+    retenir=['R et Python manipulent des nombres, des chaînes de caractères (entre guillemets), des booléens et des tables de données ; le type d’un objet s’obtient par class(X) en R, type(X) en Python.',
+             'Les deux langages sont sensibles à la casse : nom et NOM désignent deux variables différentes.',
+             'Une table de données (data frame en R, DataFrame pandas en Python) a des colonnes (variables) et des lignes (individus) ; on l’importe d’un fichier CSV avec read.csv ou pandas.read_csv.',
+             'Grouper puis résumer des données se fait avec group_by et summarize (dplyr) en R, groupby et agg (pandas) en Python.',
+             'Les statistiques descriptives s’obtiennent avec mean, median, sd, quantile et summary en R, et avec les méthodes mean, median, std, quantile et describe de pandas.'],
+    qcm=[('Que renvoie l’instruction 2 < 3 ?', ['Le nombre 1', 'Un booléen qui vaut vrai', 'Une chaîne de caractères', 'Une erreur'], 1,
+          'Une comparaison produit un booléen : TRUE en R, True en Python.'),
+         ('Si la variable bonjour n’a pas été définie, écrire bonjour sans guillemets :', ['affiche le mot bonjour', 'provoque une erreur', 'crée une chaîne vide', 'renvoie FALSE'], 1,
+          'Sans guillemets, le programme cherche une variable nommée bonjour ; elle n’existe pas, d’où une erreur.'),
+         ('Les variables nom et NOM désignent le même objet.', VF, 1,
+          'R et Python sont sensibles à la casse : ce sont deux variables distinctes.'),
+         ('Quelle est l’instruction Python équivalente à summary(db) pour une table pandas db ?', ['db.info()', 'db.describe()', 'db.head()', 'db.sum()'], 1,
+          'describe() renvoie effectif, moyenne, écart-type, minimum, quartiles et maximum de chaque colonne numérique.'),
+         ('Pour calculer le volume total échangé selon que la variable Hausse vaut 0 ou 1, on :', ['trie la table selon Hausse', 'groupe la table selon Hausse puis somme les volumes', 'supprime les lignes où Hausse vaut 0', 'calcule la corrélation entre Hausse et Volume'], 1,
+          'C’est un regroupement suivi d’une agrégation : group_by puis summarize en R, groupby puis sum en Python.')])
+P['A.5.2'] = dict(
+    retenir=['Une régression linéaire s’écrit avec une formule Y ~ X1 + X2 : lm en R, ols de statsmodels en Python ; le résumé donne les estimations, les erreurs-types, les tests de Student, le R² et le test de Fisher.',
+             'Un modèle non linéaire en ses paramètres peut parfois être linéarisé (modèle logistique) avant d’être estimé par les moindres carrés ordinaires.',
+             'Avant d’interpréter un modèle, on vérifie ses hypothèses : normalité (Shapiro-Wilk), homoscédasticité (White), absence d’autocorrélation (Breusch-Godfrey), absence de multicolinéarité.',
+             'Une série temporelle s’étudie à l’aide de ses autocorrélations (ACF) et autocorrélations partielles (PACF) ; le choix d’un modèle ARMA peut se faire selon le critère d’information d’Akaike.'],
+    qcm=[('Dans la formule conso ~ revenu, la variable expliquée est :', ['revenu', 'conso', 'les deux', 'aucune'], 1,
+          'La variable à gauche du tilde est la variable expliquée.'),
+         ('La p-value du test de White vaut 0,35. Au seuil de 5 %, on :', ['rejette l’homoscédasticité', 'ne rejette pas l’homoscédasticité', 'rejette la normalité', 'conclut à l’autocorrélation'], 1,
+          'La p-value dépasse 0,05 : on ne rejette pas l’hypothèse nulle d’homoscédasticité.'),
+         ('Le test de Breusch-Godfrey détecte :', ['l’hétéroscédasticité', 'l’autocorrélation des erreurs à un ordre donné', 'la non-normalité', 'la multicolinéarité'], 1,
+          'Il teste l’absence d’autocorrélation des erreurs jusqu’à l’ordre choisi.'),
+         ('Du fait des arrondis de l’ordinateur, SCR + SCE et SCT peuvent différer d’environ 10⁻¹⁴ sans qu’il y ait d’erreur.', VF, 0,
+          'Un écart de l’ordre de la précision machine est normal ; un écart plus grand signale une erreur dans le code.')])
+P['A.5.3'] = dict(
+    retenir=['Une étude économétrique part d’une question de recherche et de la littérature, puis collecte les données et construit au besoin des variables proxy.',
+             'On décrit les données (statistiques descriptives, graphiques) et on vérifie l’absence de multicolinéarité avant d’estimer le modèle.',
+             'On n’interprète les coefficients qu’après avoir vérifié les hypothèses de Gauss-Markov ; on teste ensuite la significativité globale puis individuelle.',
+             'Pour comparer des modèles qui n’ont pas le même nombre de variables explicatives, on retient celui dont le R² ajusté est le plus élevé.'],
+    qcm=[('Pour comparer deux modèles ayant des nombres de régresseurs différents, on utilise :', ['le R²', 'le R² ajusté', 'la somme des résidus', 'le nombre d’observations'], 1,
+          'Le R² augmente mécaniquement avec le nombre de régresseurs ; le R² ajusté corrige cet effet.'),
+         ('Un coefficient non significatif oblige toujours à abandonner le modèle.', VF, 1,
+          'On peut retirer la variable et réestimer, ou la garder pour des raisons théoriques ; un modèle peut rester utile pour la prévision.'),
+         ('Dans quel ordre procède-t-on ?', ['Interpréter, puis vérifier les hypothèses', 'Vérifier les hypothèses, puis interpréter', 'Prévoir, puis estimer', 'Tester la significativité avant d’estimer'], 1,
+          'Les tests et les interprétations ne sont valables que si les hypothèses du modèle sont légitimes.')])
+
 # Compléments (complements.py) : points et questions supplémentaires
 from complements import R as _R, Q as _Q
 for _k, _v in _R.items():

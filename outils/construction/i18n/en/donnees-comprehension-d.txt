@@ -1,0 +1,676 @@
+@@ D57ac5c954d
+Limitations: estimated probabilities outside [0, 1] and unavoidable heteroskedasticity; hence the logit model.
+@@ D7d70492010
+In a linear probability model, \(\widehat b_1=0.05\) means:
+@@ D5abc6f500c
+the probability increases by 5 points for one unit of \(X\)
+@@ De8b0da02c5
+the probability equals 5%
+@@ D1a16539455
+the odds ratio equals 0.05
+@@ Dcf3bf1b977
+The coefficient is the marginal effect on the probability.
+@@ Df80a1f560a
+The linear probability model guarantees estimated probabilities between 0 and 1.
+@@ D6b5ef7a53a
+This is its main limitation: nothing prevents \(\widehat b_0+\widehat b_1X\) from falling outside [0, 1].
+@@ D97bd262609
+Why is the linear probability model heteroskedastic?
+@@ D4520c4209b
+Because \(\textbf{Var}(Y|X)=p(1-p)\) depends on \(X\)
+@@ D7d17290868
+Because \(n\) is small
+@@ Dd51a67995e
+Because \(Y\) is continuous
+@@ D4099f1fc21
+It is not
+@@ D23c4fb2fc4
+The variance of a Bernoulli variable depends on its probability, hence on \(X\).
+@@ Df124b4ce20
+The disturbances of a linear probability model are necessarily:
+@@ Dfdbd44a5f2
+homoskedastic
+@@ D8aab54b1a7
+heteroskedastic
+@@ D6e8fe60a02
+The variance of a Bernoulli variable with parameter \(p\) is \(p(1-p)\), which depends on the regressors.
+@@ Dac170c66cc
+If \(X\sim\mathcal N(\mu,\sigma^2)\), then \((X-\mu)/\sigma\sim\mathcal N(0,1)\).
+@@ D4fedd2bd00
+A linear combination of independent normal variables is normal (stability).
+@@ Dbbcfbdbca6
+For a Gaussian vector, zero covariance is equivalent to independence.
+@@ D3053e47d11
+\(\mathbb P(U\leq 1.96)\) for \(U\sim\mathcal N(0,1)\) is about:
+@@ Dd821f37f0a
+1.96 is the quantile of order 0.975: it is the critical value of the two-sided test at 5%.
+@@ D16ea03e81c
+For a Gaussian vector, two uncorrelated components are independent.
+@@ De0a3820059
+This is a property specific to Gaussian vectors.
+@@ D3cec4f31c9
+What does the central limit theorem say?
+@@ D839006288d
+The standardized sample mean tends in distribution to \(\mathcal N(0,1)\)
+@@ D85166a1827
+Every variable is normal
+@@ D28738bebe6
+The variance tends to 0
+@@ Dae436566e1
+The mean converges to 0
+@@ Df98fbe1b51
+Whatever the distribution (with finite variance), the standardized mean is approximately normal for large \(n\).
+@@ D7079aab738
+If \(X\sim\mathcal{N}(\mu,\sigma^2)\), \((X-\mu)/\sigma\) follows:
+@@ Dd4e2d2ea70
+\(\mathcal{N}(0,1)\)
+@@ Dac285fab8d
+\(\mathcal{N}(\mu,1)\)
+@@ D725c717850
+a Student distribution
+@@ D30dda0e934
+a \(\chi^2\) distribution
+@@ D22914c46d7
+Centring and standardizing a Gaussian variable gives the standard normal distribution.
+@@ Df94eef0dcd
+If the disturbances are normal, \(\widehat{\textbf{b}}\sim\mathcal N(\textbf{b},\sigma^2(\textbf{X}^T\textbf{X})^{-1})\).
+@@ Dbcb53f542f
+The residuals are also normal, and \(\widehat{\textbf{b}}\) is independent of \(\widehat{\textbf{u}}\).
+@@ Dc84cc897ba
+Extended Gauss-Markov = Gauss-Markov + normally distributed disturbances.
+@@ D8d5bb4bf0b
+Under normally distributed disturbances, \(\widehat b_j\) follows:
+@@ D7cc0295127
+a normal distribution
+@@ D5e00b32a90
+a Fisher distribution
+@@ D2a869f7f55
+It is a linear combination of the \(u_i\), which are normal.
+@@ D7121325309
+In the extended Gauss-Markov framework, \(\widehat{\textbf{b}}\) and the residuals are independent.
+@@ Dbd19e15a34
+This is what makes it possible to build the Student statistic.
+@@ Ddf369f7f4a
+Under normally distributed disturbances, \((n-K)\widehat{\sigma}^2/\sigma^2\) follows:
+@@ D502c67e5b2
+a \(\chi^2\) distribution with \(n-K\) degrees of freedom
+@@ Dd5040182d5
+This is what makes it possible to replace \(\sigma\) by \(\widehat{\sigma}\) in the tests.
+@@ D8213da0b32
+Under normally distributed disturbances, \(\widehat{\textbf{b}}\) follows a normal distribution.
+@@ D9e63f0e96d
+It is a linear transformation of the Gaussian vector \(\textbf{u}\).
+@@ D1a85301ed1
+A test sets \((H_0)\) against \((H_1)\); \((H_0)\) is rejected if the statistic falls in the rejection region.
+@@ Dbbfb77d3fa
+The type I risk \(\alpha\) is the probability of wrongly rejecting \((H_0)\).
+@@ Deaae3b5450
+Not rejecting \((H_0)\) does not prove that it is true. For the normality of the residuals, the course uses the Shapiro-Wilk and Kolmogorov-Smirnov tests.
+@@ D6522879a8d
+The type I risk is the probability:
+@@ D8a8b504c24
+of not rejecting \((H_0)\) when it is false
+@@ D29a46ba7f2
+of rejecting \((H_0)\) when it is true
+@@ D11b64c32e0
+that \((H_0)\) is true
+@@ Da33f902126
+that \((H_1)\) is true
+@@ De8e4d3afd5
+It is set in advance, often at 5%.
+@@ D5720c9e4cc
+Not rejecting \((H_0)\) proves that it is true.
+@@ Dd139c403b9
+It only means that the data do not contradict it enough.
+@@ D2397afec77
+A p-value of 0.03 leads, at the 5% level:
+@@ Db32bfb9332
+to rejecting \((H_0)\)
+@@ Ddddd3fa18d
+to not rejecting \((H_0)\)
+@@ Da440e2e862
+to accepting \((H_1)\) at the 1% level
+@@ Db28d47d022
+to running the test again
+@@ D6c49275ea9
+0.03 is below 0.05.
+@@ D8a38efb7af
+A p-value of 0.30 in the Shapiro-Wilk test leads, at the 5% level, to:
+@@ D433a576367
+rejecting normality
+@@ Dd591e53e34
+not rejecting normality
+@@ D17535375f4
+concluding with certainty that the errors are normal
+@@ D226b3e4bb9
+running the test again
+@@ Dd6253610ae
+The null hypothesis is not rejected; this does not prove that it is true.
+@@ Daeeb122639
+The sum of the squares of \(p\) independent standard normal variables follows a \(\chi^2(p)\).
+@@ D3806caee2e
+Under extended Gauss-Markov, \((n-k-1)\widehat{\sigma^2}/\sigma^2\sim\chi^2(n-k-1)\).
+@@ Dacca92f0be
+The \(\chi^2\) distribution takes positive values and is skewed; it is used to build the Student and Fisher distributions.
+@@ Dd17035933f
+If \(Z_1,\ldots,Z_5\) are i.i.d. \(\mathcal N(0,1)\), \(\sum Z_i^2\) follows:
+@@ D59ebbad679
+\(\mathcal N(0,5)\)
+@@ D3f12e8e46f
+\(\chi^2(5)\)
+@@ Dfa743ca882
+\(t(5)\)
+@@ D91f622b95a
+\(\mathcal F(1,5)\)
+@@ Df98c7f6003
+This is the definition of the \(\chi^2\) with 5 degrees of freedom.
+@@ Dfe208037d7
+The expectation of a \(\chi^2(p)\) equals:
+@@ D946661e7ef
+\(p\)
+@@ Dd9b0d5c35c
+\(2p\)
+@@ Dd045436c6c
+\(p^2\)
+@@ Db851d99962
+Each \(Z_i^2\) has expectation 1.
+@@ D531a6d5e8b
+A \(\chi^2\) distribution with \(\nu\) degrees of freedom is the distribution of:
+@@ D2a23173fba
+the sum of \(\nu\) squares of independent standard normal variables
+@@ D3b20c00ca3
+the mean of \(\nu\) normal variables
+@@ D2143cdb7e2
+a ratio of two normal variables
+@@ D27ace85834
+the sum of \(\nu\) Student variables
+@@ D9461f639d5
+This is its definition.
+@@ Dcaae5bac14
+The expectation of a \(\chi^2\) distribution with \(\nu\) degrees of freedom equals:
+@@ Dfccd4d7e48
+\(\nu\)
+@@ De550c37f28
+\(2\nu\)
+@@ Dc8f62ad370
+\(\sqrt{\nu}\)
+@@ D08437f428f
+Each squared standard normal variable has expectation 1.
+@@ Dab71727252
+\(\widehat t=(\widehat b_j-b_j)/\widehat\sigma_{\widehat b_j}\) follows a Student distribution with \(n-k-1\) degrees of freedom.
+@@ Dedb366b961
+Significance: we test \(b_j=0\); two-sided at 5%, it is rejected if \(|\widehat t|>t_{0.975}(n-k-1)\).
+@@ D0260da82d2
+Confidence interval: \(\widehat b_j\pm t_{1-\alpha/2}\,\widehat\sigma_{\widehat b_j}\); it contains \(b_j^0\) if and only if \(b_j=b_j^0\) is not rejected.
+@@ D9504e3f507
+\(\widehat b_1=0.6\), standard error 0.2, 60 degrees of freedom. The significance statistic equals:
+@@ D82607911a0
+\(0.6/0.2=3\), greater than about 2: \(b_1\) is significant at 5%.
+@@ D20b22215f2
+For \((H_1):b_1>0\), the rejection region is:
+@@ D03eb24153a
+\(|\widehat t|>t_{0.975}\)
+@@ Df8d76b2ca9
+\(\widehat t>t_{0.95}\)
+@@ D7412932f87
+\(\widehat t<t_{0.05}\)
+@@ D34cb4d437e
+\(\widehat t>t_{0.975}\)
+@@ D8f614aa495
+Right-tailed test: the whole risk \(\alpha\) is on the right.
+@@ D328707d60a
+The 95% confidence interval for \(b_1\) is \([0.1,0.9]\). At the 5% level (two-sided):
+@@ Daea14ada27
+\(b_1=0\) is rejected
+@@ D914245a824
+\(b_1=0\) is not rejected
+@@ D767349e8b3
+\(b_1=0.5\) is rejected
+@@ D7feb1244ef
+0 does not belong to the interval.
+@@ Dc3cf176c65
+When the number of degrees of freedom becomes large, the Student distribution approaches:
+@@ D7f04665d45
+the \(\chi^2\) distribution
+@@ Dfcb2eab73d
+the standard normal distribution
+@@ D414f799425
+the Fisher distribution
+@@ D19843c562a
+the uniform distribution
+@@ D0114a98fab
+Hence the critical value 1.96 for large samples.
+@@ D1405242056
+With many observations, the two-sided critical value at 5% tends to 1.96.
+@@ D40b8426eb0
+Test of \(q\) constraints: \(F=\frac{(\text{RSS}_r-\text{RSS})/q}{\text{RSS}/(n-k-1)}\sim\mathcal F(q,n-k-1)\) under \((H_0)\).
+@@ D00b42b4d10
+Overall significance (\(b_1=\cdots=b_k=0\)): \(F=\frac{R^2/k}{(1-R^2)/(n-k-1)}\).
+@@ D290cc9da74
+It is rejected if \(F\) exceeds the Fisher quantile; the Chow test is an application of it.
+@@ Db552e5fbe2
+For a single constraint, the Fisher test is equivalent to:
+@@ D6d887b431a
+the Durbin-Watson test
+@@ De549dfb8b2
+the two-sided Student test (\(F=t^2\))
+@@ D24c4e74891
+the White test
+@@ D3d364b28d5
+nothing
+@@ Dfbe5c1ce1b
+An \(\mathcal F(1,m)\) is the square of a \(t(m)\).
+@@ Ded9904bc4f
+\(R^2=0.5\), \(k=2\), \(n=43\). The overall significance statistic equals:
+@@ D0eaee8932b
+\(F=(0.5/2)/(0.5/40)=20\).
+@@ D262b85c5ab
+In the Fisher test, \(\text{RSS}_r\) is always:
+@@ Db576365d0f
+less than \(\text{RSS}\)
+@@ Df2cd61fb8e
+greater than or equal to \(\text{RSS}\)
+@@ D7daed99720
+equal to \(\text{RSS}\)
+@@ D38cb9d9de7
+Imposing constraints cannot improve the fit.
+@@ D41440a94d8
+The Chow test tests:
+@@ Dad009dbe6b
+autocorrelation
+@@ D6c815038d8
+the equality of the coefficients across two subsamples
+@@ De10d65ea62
+heteroskedasticity
+@@ Dfab9ba8d50
+Restricted model: a single set of coefficients; unrestricted: one set per subsample.
+@@ D0357d2b850
+The test of overall significance tests:
+@@ Df6b6d31b7c
+whether the constant is zero
+@@ D6c0fa979e4
+whether all the slopes are jointly zero
+@@ Dd695cf1af6
+It compares the full model with the model reduced to the constant.
+@@ D61f9994ee4
+Durbin-Watson tests for first-order autocorrelation; \(DW\approx 2(1-\widehat\rho)\), between 0 and 4.
+@@ Dd3b9b36f4e
+\(DW\) close to 2: no autocorrelation; close to 0: positive autocorrelation; close to 4: negative.
+@@ D4e75e235a0
+There is a region of uncertainty between \(d_L\) and \(d_U\); the test is not valid with the lagged explained variable (the Durbin test is then used).
+@@ D23f5de01db
+\(DW=0.6\) suggests:
+@@ D3c9bdeda13
+positive autocorrelation
+@@ Dea6ddb1c65
+negative autocorrelation
+@@ D3d91217110
+no autocorrelation
+@@ Da241c16a8f
+\(\widehat\rho\approx 1-0.6/2=0.7\).
+@@ D45109a621a
+The Durbin-Watson test detects third-order autocorrelation.
+@@ D10f142c33c
+It concerns only order 1; for higher orders, Box-Pierce, Ljung-Box or Breusch-Godfrey are used.
+@@ D1e5498d966
+If the model contains \(Y_{t-1}\) as a regressor, one uses:
+@@ D9cfd3d053c
+Durbin-Watson
+@@ D07f2e140f6
+the Durbin test
+@@ D4b0bdda760
+the White test
+@@ Df0cefac400
+the Chow test
+@@ Dfdf546d08b
+The Durbin-Watson statistic is then biased towards 2.
+@@ Dcb652deec9
+A Durbin-Watson statistic close to 0 indicates:
+@@ D1fa0ed8cf8
+positive autocorrelation of the errors
+@@ D74ba882b64
+\(DW\approx 2(1-\widehat{\rho})\): \(DW\) close to 0 corresponds to \(\widehat{\rho}\) close to 1.
+@@ D77a3be9d10
+Box-Pierce and Ljung-Box test the joint nullity of the autocorrelations up to order \(p\); they follow a \(\chi^2(p)\) under \((H_0)\).
+@@ D4769f675e7
+Ljung-Box corrects Box-Pierce for small samples.
+@@ Dff78490e43
+Breusch-Godfrey regresses the residuals on the regressors and their lags.
+@@ Dabef211f0e
+Under \((H_0)\), the Ljung-Box statistic of order \(p\) follows:
+@@ Db3040e989d
+\(\mathcal N(0,1)\)
+@@ D018e5701d1
+\(\chi^2(p)\)
+@@ Dafe0251e2d
+\(t(p)\)
+@@ D2c1076b0e3
+\(\mathcal F(p,n)\)
+@@ Dc12fb65dd7
+It is a weighted sum of \(p\) squared autocorrelations that are approximately normal.
+@@ D583baccded
+Ljung-Box improves on Box-Pierce for small samples.
+@@ D570afe5f9d
+Its weighting corrects the behaviour of Box-Pierce when \(n\) is small.
+@@ Dd0e44c1ae4
+The Ljung-Box test concerns:
+@@ D12472fd73a
+a single autocorrelation
+@@ D48e5f041f0
+several autocorrelations of the residuals at once
+@@ Dbe18285f30
+It accumulates the squares of the sample autocorrelations up to a given lag.
+@@ D8609f0f8b4
+The Breusch-Godfrey test remains valid when the model contains the lagged explained variable.
+@@ D9d34180df3
+This is its advantage over the Durbin-Watson test.
+@@ Debb25b5a67
+\(\widehat u_t\) is regressed on the regressors and \(\widehat u_{t-1},\ldots,\widehat u_{t-p}\), then the joint nullity of the coefficients of the lagged residuals is tested with a Fisher test.
+@@ D3dfe33946f
+The residuals are regressed on the regressors and on the lagged residuals, then the joint nullity of the coefficients of the lagged residuals is tested with a Fisher test.
+@@ D85737d3110
+This approach is that of the Breusch-Godfrey test, presented as a test of linear constraints.
+@@ D44515c025f
+To detect second-order autocorrelation with a Fisher test, one tests whether the following are zero:
+@@ D2b0e899ded
+the coefficients of \(\widehat u_{t-1}\) and \(\widehat u_{t-2}\)
+@@ D0ded271d2c
+all the coefficients
+@@ D639a15deca
+the \(R^2\)
+@@ D0980f86205
+There are two constraints, so \(q=2\).
+@@ D4509754a44
+In this approach, the null hypothesis is:
+@@ D07ff33484e
+the coefficients of the lagged residuals are all zero
+@@ D3a81b62b07
+the residuals are normal
+@@ D5789eb5481
+the \(R^2\) equals 1
+@@ D0d628cbbf3
+the constant is zero
+@@ D264427e881
+Under (H₀), the past of the residuals does not help to predict the current residuals: no autocorrelation.
+@@ D46d22dd002
+Goldfeld-Quandt: the observations are sorted by the suspect variable, the central observations are removed, and the model is estimated on the two subsamples.
+@@ D9bd73b59a1
+The residual variances are compared with a Fisher test.
+@@ D7b73101605
+The Goldfeld-Quandt test assumes we know which variable drives the variance: the observations are sorted by it before the two subsamples are compared.
+@@ Db61eb93a72
+The Goldfeld-Quandt test compares:
+@@ Df101c3cf52
+two means
+@@ D082e95f07e
+the residual variances of two subsamples
+@@ Db073123101
+two \(R^2\)
+@@ D9e1e0626e5
+two autocorrelations
+@@ D2f0681d95d
+Their ratio follows a Fisher distribution under homoskedasticity.
+@@ Dd8ce9cc358
+For Goldfeld-Quandt, the observations are first sorted by the variable suspected of influencing the variance.
+@@ D3fe9d2fe11
+This is the condition for the two subsamples to have different variances in the presence of heteroskedasticity.
+@@ D2046058c4d
+the RSS of two subsamples sorted by the suspected variable
+@@ D0aeae0f7da
+the means of two groups
+@@ D33eedaca4d
+two constants
+@@ D7ce8718132
+The ratio of the RSS (divided by their degrees of freedom) follows a Fisher distribution under homoskedasticity.
+@@ Dc327cb6ee8
+Breusch-Pagan: \(\widehat u_i^2\) is regressed on variables likely to explain the variance.
+@@ D82e5769c4b
+Statistic \(nR^2\) of this auxiliary regression, \(\chi^2\) under \((H_0)\); or a Fisher test of overall significance.
+@@ Dff00264dab
+The squared residuals are regressed on the regressors: if these significantly explain the squares, the variance is not constant.
+@@ D8daad5991d
+In the Breusch-Pagan test, the explained variable of the auxiliary regression is:
+@@ D242e3a56ee
+\(Y_i\)
+@@ Da80755ede4
+\(\widehat u_i\)
+@@ Dd1da0aed43
+\(\widehat u_i^2\)
+@@ D75787f70d8
+\(\widehat Y_i\)
+@@ D524ce75028
+We seek to explain the variance, hence the squared residuals.
+@@ D4007b636c9
+In the Breusch-Pagan test, one regresses:
+@@ D4ca5120793
+\(Y\) on the residuals
+@@ Dad30ad4134
+the squared residuals on the regressors
+@@ De383cef20a
+the residuals on their past
+@@ D7b4d8fb000
+\(X\) on \(Y\)
+@@ Dddb810fd08
+The null hypothesis is that the slopes of this auxiliary regression are zero.
+@@ D6c113ee147
+The statistic \(nR^2\) of the auxiliary regression asymptotically follows, under (H₀):
+@@ Dd69477a10f
+a uniform distribution
+@@ D06e8f7f5d1
+The number of degrees of freedom is the number of regressors of the auxiliary regression.
+@@ Dd285518ff9
+White: regression of \(\widehat u_i^2\) on the regressors, their squares and their cross-products.
+@@ D0852dafba5
+It does not assume any particular form of heteroskedasticity; \(nR^2\sim\chi^2\) under \((H_0)\).
+@@ Dea714f3fb6
+The White test adds to the regressors their squares and cross-products: it detects very general forms of heteroskedasticity, at the cost of many degrees of freedom.
+@@ Df615b7094d
+With two regressors \(X_1,X_2\), White’s auxiliary regression contains:
+@@ D77b556cb5a
+\(X_1,X_2\)
+@@ Dbf20eab9c4
+\(X_1,X_2,X_1^2,X_2^2,X_1X_2\)
+@@ D3a55f46fae
+\(X_1^2,X_2^2\)
+@@ D828871cb91
+\(Y\)
+@@ D019cc79a38
+The regressors, their squares and their cross-products (and a constant).
+@@ Dc43bcc911f
+The White test requires knowing which variable is responsible for the heteroskedasticity.
+@@ D61902a9301
+It does not, which is its advantage over Goldfeld-Quandt or Breusch-Pagan.
+@@ Dc8360510ef
+With two regressors \(X_1\) and \(X_2\), White’s auxiliary regression contains:
+@@ Db1e214f246
+\(X_1\) and \(X_2\) only
+@@ D5e4964178a
+\(X_1\), \(X_2\), \(X_1^2\), \(X_2^2\) and \(X_1X_2\)
+@@ D9eefc081a4
+the lagged residuals
+@@ Debcd673e2e
+no variable
+@@ Db2778d5a9a
+The levels, the squares and the cross-product.
+@@ Dc9af10a559
+Strong pairwise correlations signal a risk of near-multicollinearity.
+@@ D13c410e5ab
+Collinearity may involve three or more variables without any high pairwise correlation.
+@@ De06a3cd83b
+Weak pairwise correlations are not enough to rule out multicollinearity: a variable may be a combination of several others.
+@@ D2b57484130
+Pairwise correlations that are all weak guarantee the absence of multicollinearity.
+@@ D25a96874de
+A variable may be close to a combination of several others.
+@@ D0818e07ee8
+Pairwise correlations all below 0.5 guarantee the absence of multicollinearity.
+@@ Da548112cb3
+A variable may be almost a linear combination of several others without being strongly correlated with each of them.
+@@ D33390efdc8
+A correlation of 0.98 between two regressors suggests a risk of:
+@@ Df718ea77ac
+near-multicollinearity
+@@ D1bc1985738
+autocorrelation
+@@ D655f2f9fdf
+The two variables carry almost the same information.
+@@ Deaf27e17f4
+Farrar-Glauber studies the determinant of the correlation matrix of the regressors: 1 if orthogonal, 0 if collinear.
+@@ Da9884679d3
+The statistic (a function of \(\ln\det\)) follows a \(\chi^2\) under the orthogonality hypothesis.
+@@ D192f5ab97f
+The null hypothesis of the Farrar-Glauber test is the orthogonality of the regressors; the statistic rests on the determinant of the correlation matrix.
+@@ Df5dddd05a1
+The determinant of the correlation matrix equals 1 when the regressors are:
+@@ D761fed6ce4
+perfectly collinear
+@@ D8d2a4fa643
+The correlation matrix is then the identity.
+@@ Dd6e02a9ff8
+A determinant close to 0 signals strong multicollinearity.
+@@ D0077d8aa83
+The matrix is then almost non-invertible.
+@@ D9b9d3ab2dc
+A determinant of the correlation matrix close to 0 indicates:
+@@ D9090137b97
+almost orthogonal regressors
+@@ Db3dff4b9e2
+strong multicollinearity
+@@ Dd48621cbde
+zero residuals
+@@ Dc1f714985f
+a perfect model
+@@ Dbc91c1b5a1
+It equals 1 for orthogonal regressors and tends to 0 as they become linked.
+@@ D5004882162
+Condition index: square root of the ratio of the largest to the smallest eigenvalue of \(\textbf{X}^T\textbf{X}\) (normalized regressors).
+@@ D067bdff177
+A very small eigenvalue gives a high index: below 10, no problem; between 30 and 100, strong near-multicollinearity; above 100, very strong (Belsley, Kuh and Welsch thresholds).
+@@ D879ab04c45
+The condition index is the square root of the ratio between the largest and the smallest eigenvalue of the normalized matrix \(\textbf{X}^T\textbf{X}\).
+@@ D7aa626a293
+A very high condition index signals:
+@@ Dd3fe939358
+a good model
+@@ D39a3952690
+An almost zero eigenvalue reflects a near-dependence between columns.
+@@ D44ed0c3963
+A very small eigenvalue of the normalized \(\textbf{X}^T\textbf{X}\) signals:
+@@ D930d6de193
+near-collinearity among the regressors
+@@ D6af857a68b
+a high \(R^2\)
+@@ D1d0ef2c6c0
+normal errors
+@@ D019e37171d
+It corresponds to an almost zero linear combination of the columns.
+@@ D281a235bbd
+The stronger the multicollinearity, the larger the condition index.
+@@ Dbf04299ae1
+The ratio of the extreme eigenvalues explodes as the smallest tends to 0.
+@@ Db3b38a5786
+Understanding the development of human language is the key to credible human-machine interaction.
+@@ Dacc13e7d78
+Language rests on concepts and experience that the machine does not have.
+@@ D1ffe8b6a2e
+Human language is anchored in the experience of the body and of the world: this is what makes it so hard to give a machine real understanding.
+@@ D38b6abe8c7
+According to the course, what is the key to a machine expressing itself like a human?
+@@ D6ccf3da35c
+Computing power
+@@ D072a7ada0f
+Understanding the development of language
+@@ D1335461196
+The amount of memory
+@@ De591440a2a
+The number of sensors
+@@ D2f85e76360
+Understanding how language develops opens the door to a machine’s capacity for expression.
+@@ Da9e87218d1
+The Turing test assesses:
+@@ Db86d5886dd
+a machine’s computing speed
+@@ D003a915b5c
+a machine’s ability to pass itself off as a human in a conversation
+@@ Dc5f5c15bb1
+a machine’s memory
+@@ D3b871f1bb6
+a machine’s consciousness
+@@ D9b4f036ef3
+It concerns conversational behaviour, not real understanding.
+@@ D894c03fb5b
+Weak AI: simulating intelligent behaviour; strong AI: genuine, conscious intelligence.
+@@ D342fc08dc4
+Emotions play a fundamental role in human learning; affective computing seeks to recognize them.
+@@ D353d7bfc2f
+The Turing test (1950) assesses whether a machine can be distinguished from a human in a conversation.
+@@ D0938947d3e
+computing speed
+@@ D04e64daaf7
+whether a human can distinguish the machine from a human in conversation
+@@ D9d4be59305
+the machine’s ability to recognize images
+@@ D053165d4d6
+energy consumption
+@@ D52ce2a4559
+Proposed by Turing in 1950.
+@@ Ddaa968e511
+Affective computing seeks to recognize emotions.
+@@ Dec824799bc
+This is the field of affective computing.
+@@ D5a6c683fd1
+A language model that writes convincing texts is an example of strong AI.
+@@ D0102dad7dc
+It excels at one task without consciousness or general understanding: it is a weak AI.
+@@ Db60f252d44
+Supervised learning: a predictor \(f\) is learned from labelled examples \((X_i,Y_i)\).
+@@ D52986644ae
+\(f\) is chosen to minimize the risk, the expectation of a loss function.
+@@ D020902aa90
+The model is evaluated on data that were not used for training, to detect overfitting.
+@@ D7a2711e54c
+Why evaluate a model on a separate test sample?
+@@ Db6c2f19adb
+To speed up computations
+@@ Df2d91f8b7f
+To measure its ability to generalize and detect overfitting
+@@ D894d01fc52
+Because it is compulsory in R
+@@ D8496ad9a4f
+To increase the \(R^2\)
+@@ D87728ca432
+A model may fit the training data perfectly and predict new data poorly.
+@@ D5ac1a3adcd
+In supervised learning, the training data include the answer to be predicted.
+@@ D6fcca3e827
+This is what distinguishes supervised from unsupervised learning (PCA, AHC).
+@@ D94eac381e3
+In supervised learning, the training data contain:
+@@ D73db4cb639
+only the explanatory variables
+@@ D1ee74c7837
+the explanatory variables and the known answer
+@@ Df8182cc4ba
+only the answer
+@@ D40867e4fa9
+no data
+@@ D39fc418c17
+The model learns the relationship between the features and the observed answer.
+@@ D1330e26976
+Evaluating a model on the data used to train it overestimates its performance.
+@@ D99e9da978a
+This is why a test sample is set aside.
+@@ Dc10b0c0501
+A decision tree splits the data using simple rules; it is easy to read but unstable.
+@@ De7057f38f4
+A random forest aggregates many trees built on randomly drawn samples and subsets of variables.
+@@ D8c39fbb2c1
+Aggregation reduces variance and improves robustness.
+@@ D15c2d77db7
+What is the main flaw of a single decision tree?
+@@ D766e91ad81
+It is unreadable
+@@ D4cfa896841
+It is unstable: small variations in the data change it a lot
+@@ De25baeaed0
+It handles only two variables

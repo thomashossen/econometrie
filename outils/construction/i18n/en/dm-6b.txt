@@ -1,0 +1,113 @@
+@@ e457361efc
+It remains to locate this spurious inertia precisely in order to be able to subtract it. The Burt table will allow us to do so, thanks to the following result.
+@@ ac941cb7d4
+⟨1⟩[The eigenvalues of the Burt table are the squares of those of the CDT]
+⟨2⟩
+⟨3⟩
+@@ 54c3818299
+Let ⟨1⟩ be a complete disjunctive table and ⟨2⟩ the associated Burt table. We denote by ⟨3⟩ the uncentred matrix of the CA of the table ⟨4⟩, in the sense of the previous part. Then:
+⟨5⟩
+\item the margins of the table ⟨6⟩, by row as well as by column, coincide with the column margins of the table ⟨7⟩, namely ⟨8⟩;
+\item we have the identity ⟨9⟩;
+\item the eigenvalues of the CA of the Burt table are the squares ⟨10⟩ of the eigenvalues of the MCA, and the associated eigenvectors are the same. In particular, the two analyses provide, up to a scale factor, the same coordinates for the levels.
+⟨11⟩
+⟨12⟩
+⟨13⟩
+@@ 6f1d4d87dd
+⟨1⟩
+We keep the notation of the statement and denote ⟨2⟩.
+⟨3⟩
+\item Since the matrix ⟨4⟩ is symmetric, its row and column margins coincide. The sum of the terms of row ⟨5⟩ equals
+@@ 865fcf0408
+by the first point of the proposition on the properties of the complete disjunctive table. Since the sum of all the terms of ⟨1⟩ equals ⟨2⟩, the relative margin equals ⟨3⟩, which is indeed the column margin of ⟨4⟩.
+\item By the previous point, the two diagonal matrices of the margins of ⟨5⟩ both equal ⟨6⟩, hence ⟨7⟩. We therefore get
+@@ 7d887c5463
+and we recognize on the right-hand side the expression of ⟨1⟩ established in the first point of the proposition of the previous subsection.
+\item The matrix ⟨2⟩ is positive semi-definite and symmetric; its eigenvalues are, by definition, the eigenvalues of ⟨3⟩, that is, the trivial value 1 and the ⟨4⟩, associated with the same eigenvectors. Now we proved, in the subsection devoted to the trivial eigenvalue, that the only effect of centring is to replace by 0 the trivial eigenvalue associated with the direction ⟨5⟩: the matrix ⟨6⟩ is therefore symmetric, with the same eigenvectors as ⟨7⟩, and with eigenvalues 0 and ⟨8⟩. The eigenvalues of the CA of the Burt table, which are those of ⟨9⟩, therefore equal ⟨10⟩, the eigenvectors being unchanged.
+⟨11⟩
+⟨12⟩
+@@ e400b53244
+This result is doubly useful. From a practical point of view, it means that an MCA can be carried out without ever handling the complete disjunctive table, by diagonalizing the Burt table alone, which has size ⟨1⟩ and not ⟨2⟩: this is a considerable gain when ⟨3⟩ is several tens of thousands, and it is how practitioners proceeded before the advent of modern computing. On the other hand, the cloud of individuals is lost, since only the CDT allows it to be built. From a theoretical point of view, and this is what interests us here, it makes it possible to decompose the spurious inertia. Let us indeed compute the total inertia of the CA of the Burt table, which equals ⟨4⟩, by breaking it down by blocks. For a diagonal block, that is, for ⟨5⟩ and ⟨6⟩ belonging to the same variable ⟨7⟩, we have ⟨8⟩ and therefore, in relative frequencies, ⟨9⟩; the contribution of the block to the inertia then equals
+@@ 11c5d98b08
+separating the diagonal terms from the others. Now the second sum equals ⟨1⟩, and the first equals ⟨2⟩: the contribution of the diagonal block ⟨3⟩ therefore equals ⟨4⟩, and that of all the diagonal blocks equals ⟨5⟩. The same computation, carried out this time on an off-diagonal block ⟨6⟩ whose general term is the cross-frequency ⟨7⟩, gives a contribution of ⟨8⟩, where ⟨9⟩ denotes the inertia of the CA of the contingency table crossing ⟨10⟩ and ⟨11⟩. We thus arrive at the decomposition
+@@ 07ffde2e57
+That says it all. The diagonal blocks of the Burt table are diagonal matrices of frequencies: they contain strictly no information about the relationships between variables, they merely recall that each level is perfectly associated with itself. Their contribution ⟨1⟩ moreover depends, as it should, only on the coding. \emph{That} is the spurious inertia; and the genuine information lies entirely in the off-diagonal blocks, that is, in the ⟨2⟩ two-way contingency tables.
+@@ 3a68f12c92
+Hence the corrections proposed in the literature. The first, due to Benzécri himself, consists in retaining only the axes whose eigenvalue exceeds the average ⟨1⟩ — the others carrying, by construction, only coding noise — and in replacing each of these eigenvalues by
+@@ da16d511a2
+the corrected share of inertia of the ⟨1⟩-th axis then being ⟨2⟩ divided by the sum of the retained ⟨3⟩. This formula, which seems to come out of the blue, is in fact well justified: it is calibrated so that, in the case ⟨4⟩, it gives back exactly the eigenvalues of the CA. Indeed, we proved in the previous subsection that for ⟨5⟩ we have ⟨6⟩ for the useful axis, and we then get
+@@ f3fd8d9529
+Benzécri's correction is therefore nothing other than the inversion, generalized to arbitrary ⟨1⟩, of the relation that linked the two analyses in the two-variable case. Its effect is spectacular: in the numerical example mentioned above, with ⟨2⟩ and eigenvalues ⟨3⟩, ⟨4⟩, ⟨5⟩ and ⟨6⟩ exceeding the threshold ⟨7⟩, we obtain corrected values ⟨8⟩, ⟨9⟩, ⟨10⟩ and ⟨11⟩, i.e. shares of inertia of ⟨12⟩, ⟨13⟩, ⟨14⟩ and ⟨15⟩. The first axis, which displayed ⟨16⟩, now displays nearly ⟨17⟩.
+@@ 6f52a2f315
+It is even too good to be true, and this is precisely the criticism Michael Greenacre levelled at this correction. The problem does not lie in the numerator, which he takes over unchanged, but in the denominator: by dividing by the sum of the \emph{retained} corrected eigenvalues alone, Benzécri implicitly assumes that everything discarded was only noise, so that the percentages mechanically sum to 100~\%{} and give the illusion of a perfect rendering. Greenacre therefore proposes to keep in the denominator the genuinely relevant inertia, namely that of the off-diagonal blocks, corrected for the number of blocks. He thus defines the \emph{adjusted inertia}
+@@ de20356ef8
+and the adjusted shares of inertia ⟨1⟩. This quantity ⟨2⟩ has a crystal-clear interpretation, which follows immediately from the decomposition established above: substituting the expression of ⟨3⟩, we get
+@@ 77c6a8c1df
+that is, exactly the \emph{average of the inertias of the ⟨1⟩ two-way contingency tables}. This is entirely satisfactory conceptually: the inertia of an MCA, correctly measured, is the average bivariate relationship between the variables of the analysis. Since the sum of the retained ⟨2⟩ is generally less than ⟨3⟩, Greenacre's percentages are lower than Benzécri's and, above all, they do not sum to 100~\%: the remainder honestly represents the share of the average bivariate relationship that the factor model does not render.
+@@ 2f30e710f1
+What, in practice, should be reported in a dissertation or a report? Three things, in this order. First, the \emph{raw} eigenvalues, without percentages, since they are what is used to select axes by comparison with the threshold ⟨1⟩, and they alone are directly computed by software. Next, the shares of inertia \emph{adjusted in Greenacre's sense}, explicitly stating the correction used, otherwise the reader would not know what is meant. Benzécri's correction can be mentioned for comparison, but it should not be presented alone, since it is too flattering. Finally, and most importantly, one should recall that in MCA percentages of inertia are not the criterion of the quality of the analysis. In PCA, a first plane rendering ⟨2⟩ of the variance was in itself a guarantee of reliability; in MCA, the real quality criterion lies elsewhere: in the interpretability of the axes, in the consistency of the contributions, and in the stability of the results when the coding is slightly modified. An experienced practitioner looks at the raw eigenvalues to choose the number of axes, then forgets them and concentrates on the contributions.
+@@ Td3f39305df
+Interpreting and applying MCA
+@@ ae4facaa9f
+Since MCA is merely a CA, the transition formulas proved in the previous part apply to it, and it is worth writing them out explicitly because they take a particularly readable form here. Let ⟨1⟩ denote the coordinate of individual ⟨2⟩ on the ⟨3⟩-th axis and ⟨4⟩ that of level ⟨5⟩. Since the profile of individual ⟨6⟩ has components ⟨7⟩ and that of level ⟨8⟩ has components ⟨9⟩, the two quasi-barycentric formulas become
+@@ fa8444940b
+In other words, up to the stretching factor ⟨1⟩, each individual lies at the barycentre of the ⟨2⟩ levels he or she chose, and each level lies at the barycentre of the individuals who chose it. These two statements are the instructions for use of all the graphs we are going to produce, and they must be kept constantly in mind: a respondent is \emph{the mean of his or her answers}, a level is \emph{the mean of those who tick it}. It follows immediately that the levels will always be more dispersed than the individuals, since a barycentre always lies inside the cloud it summarizes, and that rare levels will be pushed to the periphery, since their barycentre involves few respondents.
+@@ 519cb3da7c
+An MCA is read on three graphs, not one. The first is the \emph{cloud of individuals}, where each respondent is a point, all with mass ⟨1⟩; two individuals are close in it when they gave the same answers, in accordance with the distance formula established above. This cloud is hardly readable as such as soon as ⟨2⟩ exceeds a few hundred, and it is never used with labels displayed: it is coloured by the levels of a variable, which is called \emph{habillage}, in order to see whether that variable actually separates the respondents; and above all, it is used as input to a classification, which will be the subject of the next part. The second is the \emph{cloud of levels}, which is the interpretation graph proper, and which is read exactly like that of a CA: we spot the levels whose contribution exceeds the average threshold ⟨3⟩, we name the opposition they draw, and we check the reliability of each position with the ⟨4⟩.
+@@ 2e0782c35d
+The third graph is specific to MCA and deserves attention, since it has no equivalent in CA: it is the \emph{graph of variables}, which no longer represents the levels but the variables themselves. The idea is to measure, for each variable ⟨1⟩ and each axis ⟨2⟩, how strongly the variable is linked to the axis. Since the variable is qualitative and the axis quantitative, the natural indicator is the \emph{correlation ratio} already met in analysis of variance, namely the share of the variance of the coordinates of the individuals on axis ⟨3⟩ that is explained by variable ⟨4⟩:
+@@ 0bb0a77782
+that is, the ratio of the between-level variance to the total variance. This number lies between 0 and 1, and each variable is therefore plotted in the unit square, with its ⟨1⟩ on the first axis as abscissa and its ⟨2⟩ on the second as ordinate. A variable located near the upper-right corner is strongly linked to both axes; a variable located near the origin is linked to neither and does not take part in the structure represented. The following proposition, which is immediate, gives this graph its full meaning.
+@@ 087b9a124c
+⟨1⟩[The eigenvalue is the average correlation ratio]
+⟨2⟩
+⟨3⟩
+@@ dbc5cde164
+Let ⟨1⟩ be the ⟨2⟩-th eigenvalue of an MCA involving ⟨3⟩ variables. Then
+@@ 6b02dcf9f9
+⟨1⟩
+By the second transition formula, ⟨2⟩ for every level ⟨3⟩. Moreover, since the individuals all have mass ⟨4⟩, the variance of the coordinates on the ⟨5⟩-th axis equals ⟨6⟩ by the proposition on principal components. The numerator of the correlation ratio, divided by ⟨7⟩, therefore equals
+@@ 50d2539aec
+and dividing by the total variance ⟨1⟩, we get ⟨2⟩, which is the first formula. Summing then over the ⟨3⟩ variables, that is, over all the levels, and recalling that the mass of a level equals ⟨4⟩, we obtain
+@@ 165ce32e68
+the last equality following from the fact that the weighted variance of the coordinates of the levels on the ⟨1⟩-th axis equals ⟨2⟩, as proved in the previous part. Hence the result.
+⟨3⟩
+@@ a6cf9636bc
+An MCA eigenvalue is therefore nothing other than the average, over the ⟨1⟩ variables, of their correlation ratios with the axis. A good axis is an axis to which many variables are strongly linked, and we understand at the same time why the eigenvalue can hardly exceed modest values: \emph{all} the variables would have to be almost determined by the axis. We also understand the value of the graph of variables, which shows at a glance whether an axis is carried by the questionnaire as a whole or by only two or three questions. Let us finally add that, as in CA, \emph{supplementary} elements can be declared. A supplementary qualitative variable has each of its levels placed at the barycentre of the individuals who have it, according to the second transition formula; a supplementary quantitative variable is represented by its correlations with the axes, in a correlation circle similar to that of PCA. This is the usual way of projecting, onto a structure built from the questionnaire, socio-demographic characteristics or an income that one did not want to include in the computation.
+@@ 3e8c73fbad
+⟨1⟩
+Consider a fictitious survey of 1\,000 households, described by five qualitative variables: the respondent's qualification (four levels), housing tenure status (three), type of employment contract (three), whether or not the household went on holiday during the year (two) and the number of vehicles in the household (three). We therefore have ⟨2⟩ and ⟨3⟩. So that the example can be reproduced without resorting to a random generator, the data are built from eighteen typical profiles replicated according to given frequencies:
+@@ 99bfffab3b
+No level falls below 120 individuals, i.e. 12~\%{} of the sample: the merging recommendation stated above is therefore satisfied and the analysis can be launched without further processing.
+@@ 5ccd465d47
+We obtain ten eigenvalues, in accordance with the formula ⟨1⟩, equal in decreasing order to ⟨2⟩, ⟨3⟩, ⟨4⟩, ⟨5⟩, ⟨6⟩, ⟨7⟩, ⟨8⟩, ⟨9⟩, ⟨10⟩ and ⟨11⟩. Their sum is exactly ⟨12⟩, which is indeed the value ⟨13⟩ predicted by the theory, and their average is ⟨14⟩. Only three axes exceed this threshold, the third only just. The raw shares of inertia displayed by the software are ⟨15⟩, ⟨16⟩ and ⟨17⟩: we now know that they must certainly not be read as PCA percentages. Let us therefore compute the corrections.
+@@ a7fc34ce88
+We find ⟨1⟩, of which ⟨2⟩ is attributable to the diagonal blocks of the Burt table alone, hence an adjusted inertia ⟨3⟩ — which, incidentally, one can check coincides with the average of the ten inertias ⟨4⟩ of the two-way cross-tables, as the theory requires. The corrected shares of inertia are then ⟨5⟩, ⟨6⟩ and ⟨7⟩ according to Benzécri, and ⟨8⟩, ⟨9⟩ and ⟨10⟩ according to Greenacre. The reading changes completely: where the raw percentages suggested a diffuse structure spread over some ten dimensions, the correction reveals that the first axis alone captures more than ⟨11⟩ of the average bivariate relationship, and that the third axis, although retained by the threshold rule ⟨12⟩, in fact weighs nothing. Note that Greenacre's percentages sum to ⟨13⟩ and not to ⟨14⟩: the missing ⟨15⟩ are the share of the relationship that the factor model does not render, and it is more honest to display it than to hide it.
+@@ 421276bcd0
+Let us interpret. The contribution threshold here is ⟨1⟩. On the first axis, seven levels exceed it: on the positive side, “social housing” (⟨2⟩), “fixed-term-temporary” (⟨3⟩), “no holiday” (⟨4⟩) and “no vehicle” (⟨5⟩); on the negative side, “holiday” (⟨6⟩), “owner” (⟨7⟩) and “two vehicles” (⟨8⟩). The axis therefore opposes, without any possible ambiguity, households living in social housing, in precarious employment, without a car and not going on holiday, to households that are owners, on stable contracts, with two cars and going on holiday. It is a standard-of-living axis or, if one prefers, a precariousness axis. The graph of variables confirms that it is indeed a general axis and not the business of one or two questions: the correlation ratios are ⟨9⟩ for housing, ⟨10⟩ for holidays, ⟨11⟩ for vehicles, ⟨12⟩ for the contract and ⟨13⟩ for qualification. Their average is ⟨14⟩, that is, exactly ⟨15⟩, which illustrates the proposition proved above.
+@@ a54101ff03
+The second axis, on the other hand, calls for the same caution as in CA. It is massively built by “private-sector tenant” (⟨1⟩) and “one vehicle” (⟨2⟩), both on the negative side, against “low qualification” (⟨3⟩), “two vehicles” (⟨4⟩) and “owner” (⟨5⟩) on the positive side. Yet the correlation ratios collapse for two of the five variables: ⟨6⟩ for the contract and ⟨7⟩ for holidays. In other words, this axis concerns only the ordinal variables of the analysis. And indeed, if the coordinates of the second axis are plotted against those of the first, we recover the characteristic U-shaped curve: housing goes from ⟨8⟩ (owner) to ⟨9⟩ (private-sector tenant) then ⟨10⟩ (social housing) on the first axis, while its coordinates on the second are ⟨11⟩, ⟨12⟩ and ⟨13⟩; car ownership behaves in the same way. The weighted correlation between the second factor and the square of the first reaches ⟨14⟩. We are therefore facing a Guttman effect, and the honest conclusion is that this questionnaire is essentially \emph{one-dimensional}: it measures a single thing, a standard of living, and the second axis is little more than the curvature of the first, its only substantive contribution being to distinguish intermediate situations (private-sector tenant, one vehicle) from extreme situations. As for the third axis, whose correlation ratio is ⟨15⟩ for qualification and less than ⟨16⟩ for all the other variables, it only opposes qualification levels to one another: the threshold rule ⟨17⟩ retained it, Benzécri's correction gives it ⟨18⟩, and one would be wrong to comment on it. This is a good illustration of the fact that the threshold ⟨19⟩ is only a coarse filter, to be systematically compared with the corrected inertias.
+@@ 24e9026608
+Finally, the cloud of individuals confirms this reading: the concentration ellipses associated with the four qualification levels unfold along the first axis, from the least qualified on the right to holders of long higher-education degrees on the left, with considerable overlap which recalls that qualification is the variable least well linked to this axis among the five. Note a peculiarity of our example: since the data were built by replicating eighteen typical profiles, the cloud in fact reduces to eighteen distinct points, each with high multiplicity. On real data, it would of course be diffuse. This apparent anomaly has the advantage of making the barycentric relation perfectly visible: each point of the cloud of individuals is exactly the mean, stretched by ⟨1⟩, of the five levels of the corresponding profile. Let us add, to conclude, that had we had a variable we did not wish to include in the computation — an age group, a region, a declared income — it would have sufficed to add the corresponding column and declare it through the \texttt{quali.sup} or \texttt{quanti.sup} argument of the \texttt{MCA} function: the structure of the axes would have remained strictly unchanged, and we could have read directly where this variable lies in the space thus built.
+⟨2⟩
+@@ daf4ca5492
+Let us take a step back, for we have now reached the end of a long journey. We now have, for each configuration of data, an explanatory method and, most often, an exploratory method that sheds light on it.
+@@ 94698c661a
+⟨1⟩
+⟨2⟩
+⟨3⟩
+⟨4⟩
+\textbf{Type of variables} & \textbf{Explanatory approach} & \textbf{Exploratory approach}\\
+⟨5⟩
+Quantitative with one another & Multiple linear regression & PCA\\
+One quantitative, several qualitative & ANOVA and \emph{post hoc} tests & --\\
+Two qualitative & ⟨6⟩ test of independence & CA\\
+More than two qualitative & -- & MCA\\
+⟨7⟩
+⟨8⟩
+⟨9⟩
+⟨10⟩
+@@ 1195ffd46c
+This table calls for two remarks. The first is that the right-hand column was built according to a single principle, which we have applied three times: form a weighted cloud of points, equip it with the metric suited to the nature of the data (scaled Euclidean in PCA, ⟨1⟩ in CA and MCA), look for its directions of greatest inertia, and project. It is always the same spectral theorem at work, and the proofs of the part on PCA have served us to the very end. The second is that the lower-left cell is empty, which is not an oversight: there is no simple global test of the mutual independence of ⟨2⟩ qualitative variables, and this is precisely why MCA, an exploratory method, is here the main tool and not an auxiliary one.
+@@ 00d308bbcd
+Something nevertheless remains to be done with these analyses. All of them ultimately provide a table of coordinates: the principal components of the individuals in PCA, those of the levels in CA, those of the respondents in MCA. Now these coordinates are \emph{quantitative} variables, few in number and uncorrelated with one another, which summarize the essence of the information contained in the original data. Nothing therefore prevents them from being used as the starting point of a new analysis — and in particular from trying to group individuals into homogeneous classes, which none of the previous methods can do. This is the purpose of classification, whose main method, hierarchical agglomerative clustering, we will now study. Let us note right away that the sequence “factor analysis followed by classification on the factor coordinates” is the standard approach of applied data analysis: it combines the denoising performed by the projection with the synthesizing power of the typology, and it is how, in practice, customer segmentations as well as household typologies are built.

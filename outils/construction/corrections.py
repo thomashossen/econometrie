@@ -306,3 +306,62 @@ C += [
     ("on n'en conclut qu'il n'y a pas de problème", "on en conclut qu'il n'y a pas de problème", "négation erronée"),
     ("(on n'en déduit donc que $b_0$", "(on en déduit donc que $b_0$", "négation erronée"),
 ]
+
+# --- Codes R du chapitre « Apprendre à coder en R » : vérifiés en réexécutant le code sur ozone.txt ---
+C += [
+    ("t2  <- (b2 - 2)  / s2       # Statistique de Student pour b2 = 1", "t2  <- (b2 - 1)  / s2       # Statistique de Student pour b2 = 1", "inexactitude : le test (iii) porte sur b2 = 1"),
+    (r"tandis que celle du test (iii) (\texttt{p2} dans le code) est très inférieure à 0.01 (de l'ordre de $10^{-8}$). Ainsi, on ne peut rejeter les hypothèses $(H_0^{a})$ et $(H_0^b)$ au seuil de confiance 99~\%{} (on en déduit donc que $b_0$ n'est pas significativement différent de 35 d'une part, et que $b_1$ n'est pas significativement supérieur à 2 d'autre part, au seuil de confiance 99~\%), mais on rejette l'hypothèse $(H_0^c)$ au seuil de confiance 99~\%{} (et on en déduit que $b_2$ est significativement inférieur à 1, au seuil de confiance 99~\%).",
+     r"et celle du test (iii) (\texttt{p2} dans le code) à ${0.1189>0.01}$. Ainsi, on ne peut rejeter aucune des hypothèses $(H_0^{a})$, $(H_0^b)$ et $(H_0^c)$ au seuil de confiance 99~\%{} : on en déduit que $b_0$ n'est pas significativement différent de 35, que $b_1$ n'est pas significativement supérieur à 2 et que $b_2$ n'est pas significativement inférieur à 1, au seuil de confiance 99~\%.",
+     "inexactitude : avec (H0) : b2 = 1, la p-value vaut 0,1189 (le code testait b2 = 2)"),
+    ("v12 <- s1*s1 + 9*s2*s2 - 6*cv # Variance estimée à rechercher", "v12 <- s1*s1 + 9*s2*s2 - 6*c12 # Variance estimée à rechercher", "variable inexistante (cv au lieu de c12)"),
+    ("bgtest(reg, order = 52) # Test de Breusch-Godfrey", "bgtest(reg, order = 12) # Test de Breusch-Godfrey", "inexactitude : le texte et le résultat (14,142) correspondent à l'ordre 12"),
+    ("rm(list = ls(all = TRUE)); gc; # Nettoie la mémoire de R", "rm(list = ls(all = TRUE)); gc(); # Nettoie la mémoire de R", "appel de fonction"),
+]
+
+# --- Chapitre 1 : rappels (relus en rédigeant les exercices de rappel) ---
+C += [
+    (r"Autrement dit, le noyau est le sous-espace propre associé à la valeur propre $\textbf{A}$", r"Autrement dit, lorsque $\textbf{A}$ est carrée, le noyau est le sous-espace propre associé à la valeur propre $0$", "inexactitude : valeur propre 0"),
+    (r"{\text{Ker}(\textbf{A}):=\{\textbf{X}\in\mathcal M_{n,1}(\R)", r"{\text{Ker}(\textbf{A}):=\{\textbf{X}\in\mathcal M_{p,1}(\R)", "inexactitude : X a p coordonnées"),
+    (r"(\lambda_1,\ldots,\lambda_p)\in\R^n\}", r"(\lambda_1,\ldots,\lambda_p)\in\R^p\}", "inexactitude : p coefficients"),
+    (r"\lambda_1\textbf{X}_1+\cdots+\lambda_n\textbf{X}_n=0$, on trouve nécessairement $\lambda_1=\cdots=\lambda_n=0$", r"\lambda_1\textbf{X}_1+\cdots+\lambda_k\textbf{X}_k=0$, on trouve nécessairement $\lambda_1=\cdots=\lambda_k=0$", "indice incohérent (k vecteurs)"),
+    (r"\text{dim}(\text{Ker}(\textbf{A}))+\text{rg}(\textbf{A})=n$", r"\text{dim}(\text{Ker}(\textbf{A}))+\text{rg}(\textbf{A})=p$", "inexactitude : théorème du rang (p colonnes)"),
+    (r"deux matrices de dimension $(m,p)$", r"une matrice de dimension $(m,p)$", "accord"),
+    (r"n'admettent aucune image par la fonction $h$", r"n'admettent aucun antécédent par la fonction $h$", "inexactitude : antécédent et non image"),
+    (r"admettent un unique antécédent par $f$ (si $y$ est un réel positif ou nuls,", r"admettent un unique antécédent par $h$ (si $y$ est un réel positif ou nul,", "notation et accord"),
+    (r"pour tout vecteur $\textbf{x}:=(x_1,\ldots,x_n)$ de réels, on a $q_{\textbf{A}}(\textbf{x})>0$", r"pour tout vecteur non nul $\textbf{x}:=(x_1,\ldots,x_n)$ de réels, on a $q_{\textbf{A}}(\textbf{x})>0$", "inexactitude : q(0) = 0"),
+    (r"\,\,\,g_k(x_1,\ldots,x_n)", r"\,\,\,g_\ell(x_1,\ldots,x_n)", "indice incohérent"),
+    ("Par analogie, n appelle", "Par analogie, on appelle", "coquille"),
+    (r"(d'existence d'un extremum local en $(x_0,y_0)$); tout point satisfaisant la condition du premier ordre sera alors appelé \emph{point critique} de la fonction $f$. Supposons que $(x_1^*", r"(d'existence d'un extremum local en $(x_1^*,\ldots,x_n^*)$); tout point satisfaisant la condition du premier ordre sera alors appelé \emph{point critique} de la fonction $f$. Supposons que $(x_1^*", "notation incohérente"),
+    ("avec un nombre fini de colonnes (\\og variables\\fg) et de colonnes (\\og individus\\fg{} au sens statistique)", "avec un nombre fini de colonnes (\\og variables\\fg) et de lignes (\\og individus\\fg{} au sens statistique)", "inexactitude : les individus sont en lignes"),
+]
+C += [
+    ("on modélise des phénomènes de sciences humaines et non de sciences humaines", "on modélise des phénomènes de sciences humaines et non de sciences exactes", "inexactitude : répétition fautive"),
+]
+C += [
+    # Codes R de l'annexe B (relus en exécutant le code : relecture de décembre 2026, suite)
+    ("train <- train_temp %>% select(temperature, humidity, wind, outl, game)\ntest  <- test_temp  %>% select(temperature, humidity, wind, outl, game)",
+     "train <- train_temp %>% select(temperature, humidity, wind, outl, play)\ntest  <- test_temp  %>% select(temperature, humidity, wind, outl, play)",
+     "code R : la variable à expliquer s'appelle play (game n'existe pas)"),
+    ('svm <- svm(play ~ ., data = train, kernel = "polynomial", degree = 4)',
+     'svm <- svm(play ~ ., data = train, kernel = "polynomial", degree = 2)',
+     "code R : le texte commente le noyau polynomial de degré 2"),
+    ("\\begin{lstlisting}[firstnumber = 53]\nmacd <- MACD(db_week_ts[,4], nFast = 12, nSlow = 26, nSig = 9, type = 'EMA')\ndb_week_macd <- merge(db_week_bb, macd)",
+     "\\begin{lstlisting}[firstnumber = 53]\nrsi <- RSI(db_week_ts[,4], n = 13, maType = 'EMA', wilder = TRUE)\ndb_week_rsi <- merge(db_week_macd, rsi)",
+     "code R : le bloc annoncé pour le RSI répétait le calcul du MACD"),
+    ("cat('Nombre de positions gagnantes :', nbPosPerd)", "cat('Nombre de positions perdantes :', nbPosPerd)",
+     "code R : libellé (positions perdantes)"),
+    ("Tout d'abord qu'il existe deux types de variables", "Rappelons tout d'abord qu'il existe deux types de variables", "construction"),
+    ("On rappelle qu'{variable} est une caractéristique", "On rappelle qu'une variable est une caractéristique", "mot manquant"),
+]
+C += [
+    ("db_day_ts$signals    <- db_day_ts$entree + db_day_ts$sortie \ndb_day_ts$signals[1] <- max(db_day_ts$signals[1],0)\nfor (i in 2:length(db_day_ts$signals)) {\n  db_day_ts$signals[i] = \n    max(0, min(1, as.numeric(db_day_ts$signals[i-1]) \n               + as.numeric(db_day_ts$signals[i])))}",
+     "db_week_ts$signals    <- db_week_ts$entree + db_week_ts$sortie \ndb_week_ts$signals[1] <- max(db_week_ts$signals[1],0)\nfor (i in 2:length(db_week_ts$signals)) {\n  db_week_ts$signals[i] = \n    max(0, min(1, as.numeric(db_week_ts$signals[i-1]) \n               + as.numeric(db_week_ts$signals[i])))}",
+     "code R : la stratégie est construite sur la base hebdomadaire (db_week_ts), pas journalière"),
+    ("db_week_ts$cumul   <- cumsum(ifelse(is.na(db_week_ts$perf), 0, db_week_ts$perf))\n\\end{lstlisting}",
+     "db_week_ts$cumul   <- cumsum(ifelse(is.na(db_week_ts$perf), 0, db_week_ts$perf))\npos <- as.numeric(db_week_ts$long); pos[is.na(pos)] <- 0\ndb_week_ts$posNb   <- ifelse(pos == 1, cumsum(diff(c(0, pos)) == 1), NA) # Numéro de position\n\\end{lstlisting}",
+     "code R : la variable posNb, utilisée ensuite pour synthétiser les positions, n'était jamais définie"),
+]
+C += [
+    ("{\\encercle{1. B} A-t-on déjà tenter de re-spécifier le modèle?}", "{\\encercle{1. B} A-t-on déjà tenté de re-spécifier le modèle?}", "participe passé"),
+    ("dans le cadre du modèle linéaire simple (chapitre 1)}}", "dans le cadre du modèle linéaire simple (chapitre 2)}}", "renvoi : le modèle linéaire simple est le chapitre 2"),
+]

@@ -12,8 +12,9 @@ import subprocess
 import unicodedata
 
 import texparse as T
+import retouches_site as RS
 
-from config import WORK
+from config import WORK, LANG
 os.makedirs(WORK, exist_ok=True)
 
 FILES = [
@@ -31,7 +32,13 @@ THEO = {'theo': 'Théorème', 'prop': 'Proposition', 'coro': 'Corollaire',
         'lemme': 'Lemme', 'defi': 'Définition', 'axiome': 'Axiome'}
 BOXES = {'proof': 'Démonstration', 'meth': 'Corrigé', 'appli': 'Exemple d’application',
          'retenir': 'Ce qu’il faut retenir du chapitre', 'pouce': 'Coup de pouce',
-         'code': 'Application en langage R', 'code2': 'Comment obtenir cette sortie sous R ?'}
+         'code': 'Application informatique', 'code2': 'Comment obtenir cette sortie ?'}
+if LANG == 'en':
+    THEO = {'theo': 'Theorem', 'prop': 'Proposition', 'coro': 'Corollary',
+            'lemme': 'Lemma', 'defi': 'Definition', 'axiome': 'Axiom'}
+    BOXES = {'proof': 'Proof', 'meth': 'Solution', 'appli': 'Worked example',
+             'retenir': 'Chapter summary', 'pouce': 'Hint',
+             'code': 'Computer application', 'code2': 'How to obtain this output'}
 
 PREAMBLE = r"""
 \newcommand{\mathds}[1]{\mathbb{#1}}
@@ -81,6 +88,13 @@ TEXT_MACROS = {
     r'\lci': 'loi de composition interne', r'\lce': 'loi de composition externe',
     r'\evn': 'espace vectoriel normé', r'\sev': 'sous-espace vectoriel', r'\ev': 'espace vectoriel',
 }
+if LANG == 'en':
+    TEXT_MACROS = {
+        r'\var': 'real random variable', r'\sce': 'complete system of events',
+        r'\APCR': 'from some rank onwards', r'\ssi': 'if, and only if, ',
+        r'\lci': 'internal composition law', r'\lce': 'external composition law',
+        r'\evn': 'normed vector space', r'\sev': 'vector subspace', r'\ev': 'vector space',
+    }
 
 
 def slugify(s, n=70):
@@ -164,7 +178,9 @@ class Pre:
                 num = ''
                 if env in THEO:
                     self.st['theo'] += 1
-                    num = str(self.st['theo'])
+                    cpt = self.st.setdefault('theo_cours', {})
+                    cpt[self.st.get('course')] = cpt.get(self.st.get('course'), 0) + 1
+                    num = str(cpt[self.st.get('course')])
                 stack.append((env, eid))
                 self.st['envs'][eid] = dict(env=env, num=num)
                 out.append('\n\nZZBEGINx%sx%dZZ\n\n' % (env, eid))
@@ -188,8 +204,12 @@ class Pre:
         # macros de texte
         for k, v in TEXT_MACROS.items():
             s = re.sub(re.escape(k) + r'(?![a-zA-Z])(\{\})?', v, s)
-        s = re.sub(r'\\og\s*(\{\})?\s*', '«~', s)
-        s = re.sub(r'\s*\\fg\s*(\{\})?', '~»', s)
+        if LANG == 'en':
+            s = re.sub(r'\\og\s*(\{\})?\s*', '“', s)
+            s = re.sub(r'\s*\\fg(\{\})?', '”', s)
+        else:
+            s = re.sub(r'\\og\s*(\{\})?\s*', '«~', s)
+            s = re.sub(r'\s*\\fg\s*(\{\})?', '~»', s)
         s = re.sub(r'\\up\{', r'\\textsuperscript{', s)
         for name in ['newpage', 'clearpage', 'pagebreak', 'strut', 'noindent', 'smallskip',
                      'medskip', 'bigskip', 'centering', 'raggedright', 'vfill', 'hfill',
@@ -199,7 +219,7 @@ class Pre:
             s = re.sub(r'\\' + name + r'(?![a-zA-Z])', '', s)
         for name, n in [('vspace', 1), ('hspace', 1), ('setlength', 2), ('addtocounter', 2),
                         ('setcounter', 2), ('phantom', 1), ('index', 1), ('addcontentsline', 3),
-                        ('enlargethispage', 1)]:
+                        ('enlargethispage', 1), ('cline', 1), ('cmidrule', 1)]:
             s = remove_cmd_with_args(s, name, n)
         s = re.sub(r'\\begin\{appendices\}|\\end\{appendices\}', '', s)
         s = re.sub(r'\\tikzstyle\{[^}]*\}\s*=\s*\[[^\]]*\]', '', s)
@@ -210,7 +230,7 @@ class Pre:
         # options d'enumitem
         s = re.sub(r'\\begin\{(itemize|enumerate|description)\}\[[^\]]*\]', r'\\begin{\1}', s)
         # \label -> ancre ; \ref et \pageref
-        s = re.sub(r'(page|à la page|en page)[~ ]\\pageref\{[^}]*\}', '', s)
+        s = re.sub(r'[~ ]*(page|à la page|en page)[~ ]\\pageref\{[^}]*\}', '', s)
         s = re.sub(r'\\pageref\{[^}]*\}', '', s)
         s = re.sub(r'\\label\{([^}]*)\}', lambda m: 'ZZLABEL%sZZ' % self.st['labid'](m.group(1)), s)
         s = re.sub(r'\\(?:ref|eqref)\{([^}]*)\}', lambda m: 'ZZREF%sZZ' % self.st['labid'](m.group(1)), s)
@@ -264,8 +284,7 @@ def inserer_complements(pages):
     """Insère les sous-sections de complements_cours.tex à leur place dans les chapitres.
 
     Chaque bloc commence par \\apres{2.6.3} : ses sous-sections suivent la sous-section 2.6.3
-    et prennent les numéros 2.6.4, 2.6.5, etc. Leurs énoncés ne sont pas numérotés, pour que
-    la numérotation des théorèmes reste celle du PDF.
+    et prennent les numéros 2.6.4, 2.6.5, etc. ; leurs énoncés sont numérotés avec ceux du cours.
     """
     chemin = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'complements_cours.tex')
     src = T.strip_comments(open(chemin, encoding='utf-8').read())
@@ -286,6 +305,121 @@ def inserer_complements(pages):
                                    complement=True))
 
 
+def _items(s):
+    """Contenu des \\item de premier niveau du premier environnement de liste de s."""
+    i = s.index('\\begin{enumerate}')
+    j = s.index('}', i) + 1
+    if s[j:j + 1] == '[':
+        j = s.index(']', j) + 1
+    prof, items, cur = 1, [], None
+    pat = re.compile(r'\\begin\{(enumerate|itemize)\}|\\end\{(enumerate|itemize)\}|\\item\b')
+    for m in pat.finditer(s, j):
+        if m.group(1):
+            prof += 1
+        elif m.group(2):
+            prof -= 1
+            if prof == 0:
+                if cur is not None:
+                    items.append(s[cur:m.start()])
+                return items
+        elif prof == 1:
+            if cur is not None:
+                items.append(s[cur:m.start()])
+            cur = m.end()
+    raise ValueError('liste non fermée')
+
+
+QCM_TITRES = ["QCM sur l'histoire, le développement et les enjeux de l'intelligence artificielle",
+              "QCM sur l'apprentissage statistique supervisé", "QCM sur l'analyse des données"]
+QCM_CONSIGNE = ("Indiquez, sans justifier vos réponses, quelle(s) assertion(s) est (sont) vraie(s) parmi les six "
+                "suivantes. Il peut y avoir de une à six bonnes réponses.")
+
+
+def eclater_qcm(pages):
+    """Le QCM de révision des annales de data mining (B.8.8) est découpé en trois exercices,
+    placés à la fin des pages de cours correspondantes (voir curriculum.ANNEXE_DEPLACEE)."""
+    i = next(k for k, p in enumerate(pages) if p['num'] == 'B.8.8')
+    q = pages[i]
+    corps = q['body']
+    k = corps.index('\\begin{meth}')
+    blocs, corriges = _items(corps[:k]), _items(corps[k:])
+    assert len(blocs) == 3 and len(corriges) == 3, (len(blocs), len(corriges))
+    for n, (bl, co) in enumerate(zip(blocs, corriges), 1):
+        enonce = bl[bl.index('\\begin{enumerate}'):bl.rindex('\\end{enumerate}') + len('\\end{enumerate}')]
+        body = QCM_CONSIGNE + '\n\n' + enonce + '\n\n\\begin{meth}\n' + co.strip() + '\n\\end{meth}\n'
+        pages.insert(i + n, dict(kind='sub', chap='B', num='B.8.8.%d' % n, title=QCM_TITRES[n - 1], short=None,
+                                 body=body, course='data-mining', sec='B.8', file=q['file'], qcm=True))
+    return pages
+
+
+def renumeroter(pages):
+    """Numérotation propre à chaque cours, distincte de celle du PDF.
+
+    `num` reste l'identifiant de la page (numéro du PDF) : toutes les données annexes
+    (programme, figures, questions…) y sont rattachées. `aff` est le numéro affiché,
+    `niv` le niveau affiché (chapter, section, sub) et `achap` le chapitre affiché.
+    - Économétrie : chapitres 1 à 5 inchangés ; l'annexe A (exercices) disparaît (voir
+      curriculum.ANNEXE_REMPLACEE et ANNEXE_DEPLACEE) ; tables statistiques en annexe non numérotée.
+    - Data mining : chaque section de l'ancienne annexe B devient un chapitre (B.3.1 -> 3.1).
+    - Économétrie appliquée : chapitre 1 « Apprendre à coder en R » (ancien A.5),
+      chapitre 2 « trading algorithmique » (ancien B.9).
+    """
+    import curriculum as CUR
+    for p in pages:
+        if p['course'] == 'econometrie' and p['kind'] == 'section' and p['chap'] == 'A' and not p['num']:
+            p['num'] = 'A.0'          # petit guide de révision, sans numéro dans le PDF
+        if p['num'] == 'A.5' or p['num'].startswith('A.5.'):
+            p['course'] = 'econometrie-appliquee'
+    # le chapitre R passe avant le trading
+    r = [p for p in pages if p['num'] == 'A.5' or p['num'].startswith('A.5.')]
+    reste = [p for p in pages if p not in r]
+    pos = next(i for i, p in enumerate(reste) if p['num'] == 'B.9')
+    pages = reste[:pos] + r + reste[pos:]
+    # exercices de l'ancienne annexe A placés à la fin d'une page de cours : juste après elle
+    for num, hote in CUR.ANNEXE_DEPLACEE.items():
+        q = next(p for p in pages if p['num'] == num)
+        pages.remove(q)
+        i = next(k for k, p in enumerate(pages) if p['num'] == hote)
+        q['hote'] = hote
+        pages.insert(i + 1, q)
+
+    def decale(n, k):  # A.1.2 -> A.2.2
+        t = n.split('.')
+        t[1] = str(int(t[1]) + k)
+        return '.'.join(t)
+
+    for p in pages:
+        n, c = p['num'], p['course']
+        p['niv'], p['aff'], p['achap'] = p['kind'], n, p['chap']
+        if p.get('apropos'):
+            p['niv'], p['aff'], p['achap'] = 'chapter', '', ''
+        elif c == 'econometrie':
+            if p['chap'] == 'A':
+                # annexe supprimée : remplacée par les générateurs ou intégrée aux pages de cours
+                p['niv'], p['aff'] = None, ''
+                if n in CUR.ANNEXE_REMPLACEE:
+                    p['remplace'] = CUR.ANNEXE_REMPLACEE[n]
+            elif p['chap'] == 'C':
+                # tables statistiques : une annexe sans numéro
+                p['achap'], p['aff'] = '', ''
+        elif c == 'data-mining':
+            if n == 'B.8' or n.startswith('B.8.'):
+                # annales supprimées : générateurs dans les pages, QCM découpé en trois exercices
+                p['niv'], p['aff'] = None, ''
+            elif p['kind'] == 'chapter':
+                p['niv'], p['aff'], p['achap'] = None, '', ''
+            else:
+                p['aff'] = n[2:]
+                p['achap'] = p['aff'].split('.')[0]
+                p['niv'] = 'chapter' if p['kind'] == 'section' else 'section'
+        else:
+            base = '1' if n.startswith('A.5') else '2'
+            p['aff'] = base + n[3:]
+            p['achap'] = base
+            p['niv'] = 'chapter' if p['kind'] == 'section' else 'section'
+    return pages
+
+
 def main():
     state = dict(theo=0, envid=0, envs={}, labels={}, latex_imgs=[], cur_env=None, fig=0, tab=0)
     lab_ids = {}
@@ -304,6 +438,11 @@ def main():
                 src, n_ = re.subn(pat, rep, src, flags=re.S)
                 if not n_:
                     print('RETOUCHE SANS EFFET', fname, pat[:40])
+        for f_, ancien, nouveau in RS.R:
+            if f_ == fname:
+                if ancien not in src:
+                    print('RETOUCHE SANS EFFET', fname, ancien[:60])
+                src = src.replace(ancien, nouveau)
         tree = T.split_structure(src)
         chap = dict(key=key, title=tree['title'], pages=[])
         appendix = key.isalpha()
@@ -335,12 +474,22 @@ def main():
                                   course=course, sec=snum, file=fname))
 
     inserer_complements(pages)
+    pages = eclater_qcm(pages)
+    pages = renumeroter(pages)
+    if LANG == 'en':
+        from i18n import traduire as TRAD
+        TRAD.traduire_pages(pages)
+        with open(os.path.join(WORK, 'traductions_manquantes.txt'), 'w') as fh:
+            fh.write('\n'.join('%s %s' % x for x in TRAD.MANQUANTS))
+        print('unités non traduites :', len(TRAD.MANQUANTS))
 
     # ------------------------------------------------------------------
     # Pré-traitement de chaque page, en ordre (compteurs globaux)
     # ------------------------------------------------------------------
     pre = Pre(state)
     for p in pages:
+        state['course'] = p['course']
+        p['corps'] = p['body']          # LaTeX brut de la page (base de la traduction)
         body = p['body']
         body = extract_special(body, state)
         parts = split_verbatim(body)

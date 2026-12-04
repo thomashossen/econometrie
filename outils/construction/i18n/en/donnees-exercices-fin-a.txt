@@ -1,0 +1,309 @@
+@@ Dd0bdbcdd67
+(a) In which year did econometrics become a discipline in its own right, and on what occasion?
+
+(b) Name two operational uses of econometrics mentioned on this page.
+
+(c) For what work did Robert Engle and Clive Granger receive the Nobel prize in 2003?
+@@ D4095914162
+(a) In 1930, with the founding of the Econometric Society by Ragnar Frisch, Charles Roos and Irving Fisher.
+
+(b) Macroeconometric models are used as simulation and decision-support tools (business cycle analysis, economic policy); in finance, econometrics helps to understand market dynamics.
+
+(c) For their methods of analysing economic time series, which improved forecasts of growth, interest rates and stock prices.
+@@ D967a274143
+We wish to study the link between household consumption \(C\) and income \(R\) using the model \(C=a+bR+u\).
+
+(a) What is the dependent variable? the explanatory variable? How are \(a\) and \(b\) interpreted in macroeconomics?
+
+(b) Why is a disturbance \(u\) added? Name two of its possible sources.
+
+(c) Why not regress income on consumption instead? How does this approach differ from data mining?
+@@ D0695d0f69e
+(a) \(C\) is the dependent (explained, endogenous) variable and \(R\) the explanatory variable (regressor, exogenous). \(a\) is autonomous consumption, \(b\) the marginal propensity to consume.
+
+(b) The relationship between consumption and income is not exact: \(u\) sums up measurement errors and the effect of variables that are not measurable or are omitted from the model.
+
+(c) Both regressions would show the same correlation, but only the first makes economic sense: it is income that determines consumption. The model starts from a theory that is tested, whereas data mining looks for the best fit without any theoretical foundation.
+@@ D4d7954c105
+For each of the following datasets, say whether it is cross-sectional data, a time series or panel data.
+
+(a) France’s monthly unemployment rate from 2000 to 2024.
+
+(b) The wages and degrees of 2000 employees surveyed in 2023.
+
+(c) The GDP and investment of the 27 European Union countries, every year from 2010 to 2023.
+@@ D59e84f9b36
+(a) A single “individual” (France) observed at several dates: this is a time series.
+
+(b) Several individuals observed at the same date: this is cross-sectional data.
+
+(c) Several individuals (the countries) observed at several dates: this is panel data.
+@@ D2c9959392d
+For each of the following tools, say in which part of the chapter 1 reminders it is found, and what it will be used for in the course: the König-Huygens formula, the Hessian matrix, orthogonal projection.
+@@ Dde8258ce25
+The König-Huygens formula (probability reminders) is used to compute variances and covariances, and hence the least squares estimators. The Hessian matrix (analysis reminders) makes it possible to check that the least squares estimators do minimize the residual sum of squares. Orthogonal projection (linear algebra reminders) gives the geometric interpretation of regression: the fitted values are the projection of the explained variable onto the space spanned by the regressors.
+@@ D02eef5d74f
+As on this page, we study the hourly wage \(Y_i\) and the number of years of schooling \(X_i\) of several individuals.
+
+(a) What is the explained variable? the explanatory variable? What sign is expected for \(b\) in the model \(Y_i=a+bX_i+u_i\)?
+
+(b) Name two determinants of wages that do not appear in the model. Where do they end up?
+
+(c) Why is a scatter plot not enough to conclude that schooling “causes” wages?
+@@ D025e3d2e41
+(a) Wages are explained by schooling. Human capital theory predicts that an additional year of study increases wages: we expect \(b>0\).
+
+(b) For example professional experience, sector of activity or age: these omitted factors end up in the disturbance \(u_i\).
+
+(c) The scatter plot shows a correlation. To speak of causality, a theoretical argument is needed, and one must make sure that no omitted factor correlated with schooling explains the observed link on its own.
+@@ D204e9ab8d2
+A line \(y=\alpha+\beta x\) is fitted to the scatter plot \((X_i,Y_i)\).
+
+(a) Define the deviation (the residual) between an observation and the line.
+
+(b) Why not choose the line that makes the sum of the deviations zero? Why are they squared rather than taken in absolute value?
+@@ D97a99c116e
+(a) For observation \(i\), the vertical deviation equals \(Y_i-(\alpha+\beta X_i)\).
+
+(b) Infinitely many lines (all those passing through the mean point) make the sum of the deviations zero, positive deviations offsetting negative ones: this criterion does not determine the line. Squares prevent this offsetting and heavily penalize large deviations; they give a differentiable function whose minimum can be computed explicitly, which the absolute value does not allow as simply.
+@@ Dbe9cf3770d
+For each of the following situations, say which Gauss-Markov assumption is likely to be violated.
+
+(a) Leisure spending is regressed on income: well-off households have much more dispersed spending than modest households.
+
+(b) Quarterly GDP is regressed on investment: a crisis affects several consecutive quarters.
+
+(c) A constant has been forgotten in a model where the explained variable is, on average, non-zero when the regressor is zero.
+@@ D56f6e5a7e2
+(a) The variance of the disturbance increases with income: the homoskedasticity assumption is violated (heteroskedasticity).
+
+(b) The disturbances of neighbouring quarters are linked: the assumption of no correlation between the errors is violated (autocorrelation).
+
+(c) The disturbance absorbs the omitted mean level: it no longer has zero expectation, and the zero-mean-error assumption is violated.
+@@ D5d64961128
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions.
+
+(a) Compute the sample means \(\overline{\textbf{X}}\) and \(\overline{\textbf{Y}}\).
+
+(b) Compute the sample variance of \(\textbf{X}\) from the definition, then with the König-Huygens formula.
+
+(c) Compute the sample covariance of \(\textbf{X}\) and \(\textbf{Y}\) in the same way.
+@@ D7483121d33
+(a) \(\overline{\textbf{X}}=\frac{15}{5}=3\) and \(\overline{\textbf{Y}}=\frac{25}{5}=5\).
+
+(b) From the definition: \(\widetilde{\textbf{Var}}(\textbf{X})=\frac{1}{5}(4+1+0+1+4)=2\). With König-Huygens: \(\overline{\textbf{X}^2}=\frac{1+4+9+16+25}{5}=11\), and \(11-3^2=2\).
+
+(c) From the definition: \(\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})=\frac{1}{5}\big((-2)(-2)+(-1)(0)+0\times(-1)+1\times 2+2\times 1\big)=1.6\). With König-Huygens: \(\overline{\textbf{XY}}=\frac{3+10+12+28+30}{5}=16.6\), and \(16.6-3\times 5=1.6\).
+@@ D652f2b72e1
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions.
+
+(a) Compute the ordinary least squares estimators \(\widehat{a}\) and \(\widehat{b}\).
+
+(b) Interpret \(\widehat{b}\), then forecast \(Y\) for \(X=6\).
+@@ D2b8d0259f0
+(a) With the results of the previous page:
+\[\widehat{b}=\dfrac{\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})}{\widetilde{\textbf{Var}}(\textbf{X})}=\dfrac{1.6}{2}=0.8\qquad\widehat{a}=\overline{\textbf{Y}}-\widehat{b}\,\overline{\textbf{X}}=5-0.8\times 3=2.6\]
+(b) When \(X\) increases by one unit, \(Y\) increases on average by 0.8 unit. For \(X=6\), the forecast equals \(2.6+0.8\times 6=7.4\).
+@@ D137584a4a7
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions.
+
+(a) Check that the regression line passes through the mean point of the scatter.
+
+(b) Show that \(\widehat{b}\) can be written \(\widehat{b}=\sum_{i=1}^5 w_iY_i\) with weights \(w_i\) depending only on \(\textbf{X}\), and compute them. Check that \(\sum w_i=0\) and \(\sum w_iX_i=1\).
+@@ Dd64f0e6f72
+(a) \(\widehat{a}+\widehat{b}\,\overline{\textbf{X}}=2.6+0.8\times 3=5=\overline{\textbf{Y}}\): the point \((3,5)\) is indeed on the line.
+
+(b) For every \(i\): \[w_i=\frac{X_i-\overline{\textbf{X}}}{\sum_j(X_j-\overline{\textbf{X}})^2}=\frac{X_i-3}{10}\] that is, \(w=(-0.2,-0.1,0,0.1,0.2)\). Then \(\sum w_iY_i=-0.6-0.5+0+0.7+1.2=0.8\), \(\sum w_i=0\) and \(\sum w_iX_i=-0.2-0.2+0+0.4+1=1\). These two properties of the weights are the ones used to show that \(\widehat{b}\) is unbiased.
+@@ D05ec1196e4
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions. Let \(\textbf{1}:=(1,1,1,1,1)^T\) and \(\widehat{\textbf{Y}}:=\widehat{a}\,\textbf{1}+\widehat{b}\,\textbf{X}\), with \(\widehat{a}=2.6\) and \(\widehat{b}=0.8\).
+
+(a) Compute \(\widehat{\textbf{Y}}\) and the vector of residuals \(\widehat{\textbf{u}}:=\textbf{Y}-\widehat{\textbf{Y}}\).
+
+(b) Check that \(\widehat{\textbf{u}}\) is orthogonal to \(\textbf{1}\) and to \(\textbf{X}\). Interpret geometrically.
+@@ D2a4c09eadf
+(a) \(\widehat{\textbf{Y}}=(3.4,4.2,5,5.8,6.6)\) and \(\widehat{\textbf{u}}=(-0.4,0.8,-1,1.2,-0.6)\).
+
+(b) \(\left<\widehat{\textbf{u}},\textbf{1}\right>=-0.4+0.8-1+1.2-0.6=0\) and \(\left<\widehat{\textbf{u}},\textbf{X}\right>=-0.4+1.6-3+4.8-3=0\). The vector \(\widehat{\textbf{Y}}\) is therefore the orthogonal projection of \(\textbf{Y}\) onto the plane \(\text{span}(\textbf{1},\textbf{X})\): minimizing the residual sum of squares means looking for the point of this plane closest to \(\textbf{Y}\).
+@@ D4403e40feb
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions. Recall that \(\widehat{a}=2.6\) and \(\widehat{b}=0.8\).
+
+(a) Compute the total sum of squares, the explained sum of squares and the residual sum of squares. Check the analysis of variance equation.
+
+(b) Deduce the coefficient of determination \(R^2\) and interpret it.
+@@ D4cb6380028
+(a) \(\text{TSS}=\sum(Y_i-5)^2=4+0+1+4+1=10\). The fitted values being \(3.4\), \(4.2\), 5, \(5.8\) and \(6.6\), \(\text{ESS}=2.56+0.64+0+0.64+2.56=6.4\). The residuals give \(\text{RSS}=0.16+0.64+1+1.44+0.36=3.6\). We do have \(10=6.4+3.6\).
+
+(b) \(R^2=\frac{\text{ESS}}{\text{TSS}}=0.64\): 64% of the variability of \(Y\) in the sample is explained by that of \(X\).
+@@ Dd2ca2ecca2
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions.
+
+(a) Compute the sample linear correlation coefficient between \(\textbf{X}\) and \(\textbf{Y}\).
+
+(b) Check that it gives back the \(R^2\) of the regression.
+
+(c) Does this link still hold in a model with several explanatory variables?
+@@ D0b7406464d
+(a) With \(\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})=1.6\), \(\widetilde{\textbf{Var}}(\textbf{X})=2\) and \(\widetilde{\textbf{Var}}(\textbf{Y})=\frac{10}{5}=2\): \(r=\frac{1.6}{\sqrt{2\times 2}}=0.8\).
+
+(b) \(r^2=0.64\), which is indeed the \(R^2\) found on the previous page.
+
+(c) No: in the multiple model, the \(R^2\) is the square of the correlation coefficient between \(Y\) and its fitted values, and not between \(Y\) and one of the regressors.
+@@ Db145dde0aa
+We write \(\widehat{b}=\sum_{i=1}^n w_iY_i\) with \(w_i:=(X_i-\overline{\textbf{X}})/\sum_j(X_j-\overline{\textbf{X}})^2\), the \(X_i\) being non-random.
+
+(a) Check that \(\sum w_i=0\) and \(\sum w_iX_i=1\).
+
+(b) Replacing \(Y_i\) by \(a+bX_i+u_i\), show that \(\mathbb{E}[\widehat{b}]=b\). Which Gauss-Markov assumption was used?
+@@ De92fae47c7
+(a) \(\sum(X_i-\overline{\textbf{X}})=0\) gives \(\sum w_i=0\). Then \(\sum(X_i-\overline{\textbf{X}})X_i=\sum(X_i-\overline{\textbf{X}})^2\), since \(\sum(X_i-\overline{\textbf{X}})\overline{\textbf{X}}=0\); hence \(\sum w_iX_i=1\).
+
+(b) \(\widehat{b}=a\sum w_i+b\sum w_iX_i+\sum w_iu_i=b+\sum w_iu_i\). By linearity of expectation, \(\mathbb{E}[\widehat{b}]=b+\sum w_i\,\mathbb{E}[u_i]=b\). Only the zero-mean-error assumption, \(\mathbb{E}[u_i]=0\), was used.
+@@ D6ff6da64ec
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions. Let \(\sigma^2\) denote the common variance of the disturbances.
+
+(a) Express \(\textbf{Var}(\widehat{b})\) and \(\textbf{Var}(\widehat{a})\) in terms of \(\sigma^2\).
+
+(b) The points \(X=0\) and \(X=6\) (with arbitrary \(Y\)) are added to the data. How does the variance of \(\widehat{b}\) change? What should be remembered when choosing observations?
+@@ Df538a2307e
+(a) \(n\,\widetilde{\textbf{Var}}(\textbf{X})=\sum(X_i-3)^2=10\) and \(\overline{\textbf{X}^2}=11\), hence:
+\[\textbf{Var}(\widehat{b})=\dfrac{\sigma^2}{10}=0.1\,\sigma^2\qquad\textbf{Var}(\widehat{a})=\dfrac{\sigma^2\times 11}{10}=1.1\,\sigma^2\]
+(b) With the seven values \(0,1,\ldots,6\), the mean remains 3 and \(\sum(X_i-3)^2=28\): the variance of \(\widehat{b}\) falls to \(\frac{\sigma^2}{28}\). The more dispersed the regressor (and the more observations there are), the more precisely the slope is estimated.
+@@ Df7c3ca8c45
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions. Consider the “naive” slope estimator \(\widetilde{b}:=\dfrac{Y_5-Y_1}{X_5-X_1}\), which uses only the two extreme points.
+
+(a) Show that \(\widetilde{b}\) is linear in \(Y\) and unbiased.
+
+(b) Compute its variance and compare it with that of \(\widehat{b}\). Was this predictable?
+@@ D37382dc05f
+(a) \(\widetilde{b}=\frac{1}{4}Y_5-\frac{1}{4}Y_1\) is a linear combination of the \(Y_i\). Substituting, \(\widetilde{b}=\frac{b(X_5-X_1)+u_5-u_1}{4}=b+\frac{u_5-u_1}{4}\), whose expectation is \(b\).
+
+(b) Since the disturbances are uncorrelated and have the same variance, \(\textbf{Var}(\widetilde{b})=\frac{2\sigma^2}{16}=0.125\,\sigma^2\), larger than \(\textbf{Var}(\widehat{b})=0.1\,\sigma^2\). This was predictable: by the Gauss-Markov theorem, \(\widehat{b}\) has the smallest variance among linear unbiased estimators. On this sample, \(\widetilde{b}\) incidentally equals \(\frac{6-3}{4}=0.75\).
+@@ D0959d5b5a3
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions. The residuals of the regression are \((-0.4,0.8,-1,1.2,-0.6)\).
+
+(a) Compute the unbiased estimator \(\widehat{\sigma^2}\) of the variance of the disturbances.
+
+(b) Why divide by \(n-2\) and not by \(n\)?
+@@ D38ee0dce5a
+(a) \(\text{RSS}=3.6\), so \(\widehat{\sigma^2}=\frac{3.6}{5-2}=1.2\).
+
+(b) Two parameters, \(a\) and \(b\), were estimated from the same data: the residuals satisfy two relations (their sum is zero and they are orthogonal to \(\textbf{X}\)), so that only \(n-2\) “degrees of freedom” remain. Dividing by \(n\) would underestimate \(\sigma^2\) on average: we would have \(\mathbb{E}\big[\frac{\text{RSS}}{n}\big]=\frac{n-2}{n}\sigma^2\).
+@@ D937b44196e
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions. We found \(\widehat{\sigma^2}=1.2\).
+
+(a) Compute the standard errors of \(\widehat{b}\) and \(\widehat{a}\).
+
+(b) Compare \(\widehat{b}\) with its standard error: does the effect of \(X\) seem clearly different from zero?
+@@ D2ed80709bc
+(a) \(\widehat{\textbf{Var}}(\widehat{b})=\frac{1.2}{10}=0.12\), hence a standard error of \(\sqrt{0.12}\approx 0.346\). Then \(\widehat{\textbf{Var}}(\widehat{a})=\frac{1.2\times 11}{10}=1.32\), hence a standard error of about 1.149.
+
+(b) \(\widehat{b}=0.8\) is only 2.3 times its standard error: with only five observations, the effect is imprecise. Chapter 4 will say whether it is significant, with a Student test.
+@@ Df60a7d6ed1
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions. Let \(\sigma^2\) denote the common variance of the disturbances.
+
+(a) Compute the variance of the residual \(\widehat{u_1}\) and that of the residual \(\widehat{u_3}\).
+
+(b) Why are the residuals of the extreme points less variable? Are the residuals homoskedastic?
+@@ D1a8b298b7e
+(a) With \(\sum(X_j-3)^2=10\):
+\[\textbf{Var}(\widehat{u_1})=\sigma^2\left(1-\dfrac{1}{5}-\dfrac{4}{10}\right)=0.4\,\sigma^2\qquad\textbf{Var}(\widehat{u_3})=\sigma^2\left(1-\dfrac{1}{5}-0\right)=0.8\,\sigma^2\]
+(b) A point far from the mean of \(X\) has high leverage: it “pulls” the line towards it, so that its residual stays small. The residuals therefore do not all have the same variance, even when the disturbances are homoskedastic, and they are in general correlated with one another.
+@@ D22537dda24
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions. This time we estimate the model without a constant \(Y_i=bX_i+u_i\).
+
+(a) Compute the least squares estimator \(\widehat{b}_c\) of this model and its variance.
+
+(b) Compare with the slope \(\widehat{b}=0.8\) and its variance \(0.1\,\sigma^2\) in the model with a constant. When can the constant be removed?
+@@ D260f3fb261
+(a) \(\widehat{b}_c=\dfrac{\sum X_iY_i}{\sum X_i^2}=\dfrac{83}{55}\approx 1.509\), and \(\textbf{Var}(\widehat{b}_c)=\dfrac{\sigma^2}{55}\approx 0.018\,\sigma^2\).
+
+(b) The line forced through the origin is much steeper: the constant absorbed the level of \(Y\) at \(X=0\). The variance is smaller, but the estimator is biased if the true constant is not zero. The constant is removed only if theory imposes \(a=0\) (for example, zero output without any factor of production).
+@@ De7c3f99144
+We estimated \(\widehat{Y}=1500+80X\), where \(Y\) is a monthly wage in euros and \(X\) experience in years.
+
+(a) What becomes of the estimates if wages are expressed in dollars, at a rate of 1.10 dollars to the euro?
+
+(b) And if experience is expressed in months?
+
+(c) Does the \(R^2\) change in these two cases?
+@@ D45d9f3a73d
+(a) Scaling the explained variable multiplies both estimators: \(\widehat{Y}'=1650+88X\).
+
+(b) Scaling the regressor (\(X'=12X\)) divides the slope by 12 and leaves the constant unchanged: \(\widehat{Y}=1500+\frac{80}{12}X'\approx 1500+6.67X'\).
+
+(c) No: a change of units changes neither the quality of the fit nor the correlation between the variables, and the \(R^2\) is unchanged.
+@@ D08d957d18f
+Interpret the slope in each of the following estimated models.
+
+(a) \(\ln(Y)=2+0.05X\), where \(Y\) is a wage and \(X\) the number of years of study.
+
+(b) \(Y=3+4\ln(X)\), where \(Y\) is a satisfaction score and \(X\) an income.
+
+(c) \(\ln(Y)=1+0.8\ln(X)\), where \(Y\) is a quantity produced and \(X\) a number of working hours.
+@@ Da93d8d2141
+(a) Log-level model: an additional year of study increases wages by about \(100\times 0.05=5\)%.
+
+(b) Level-log model: a 1% rise in income increases the score by about \(0.01\times 4=0.04\) point.
+
+(c) Log-log model: the slope is an elasticity. A 1% rise in hours worked increases output by about 0.8%.
+@@ D59decab95a
+The ownership rate (in %) of households for a new good is modelled by the logistic curve \(y(t)=\dfrac{a}{1+\mathrm{e}^{-(b+ct)}}\), with \(a=100\), \(b=-4\) and \(c=0.5\), \(t\) being measured in years.
+
+(a) What value does \(y(t)\) tend to as \(t\) tends to \(+\infty\)? Interpret.
+
+(b) When is diffusion fastest? What is the ownership rate then?
+@@ D469f024ebe
+(a) \(\mathrm{e}^{-(b+ct)}\) tends to 0, so \(y(t)\) tends to \(a=100\): in the long run, all households own the good (saturation level).
+
+(b) Growth is fastest at the inflection point, where \(b+ct=0\), that is, \(t=-\frac{b}{c}=8\) years. The ownership rate then equals \(\frac{a}{2}=50\)%.
+@@ D9814905af4
+The ownership rate \(y(t)\), in %, follows a logistic curve with saturation level \(a=100\). We observe \(y(0)=10\) and \(y(10)=50\).
+
+(a) Write the linearized model satisfied by \(z(t):=\ln\left(\dfrac{y(t)}{a-y(t)}\right)\).
+
+(b) Deduce \(b\) and \(c\), then forecast the ownership rate at \(t=20\).
+@@ D7752fc6bdb
+(a) We have \(z(t)=b+ct\): \(b\) and \(c\) can be estimated by ordinary least squares by regressing \(z\) on \(t\).
+
+(b) \(z(0)=\ln\frac{10}{90}=-\ln 9\approx -2.197\), so \(b\approx -2.197\). Then \(z(10)=\ln 1=0\), so \(c=\frac{\ln 9}{10}\approx 0.220\). At \(t=20\), \(z(20)=\ln 9\), hence:
+\[y(20)=\dfrac{100}{1+\mathrm{e}^{-\ln 9}}=\dfrac{100}{1+1/9}=90\]
+@@ Df04308fa95
+The true model is \(Y_i=1+2X_{1,i}+3X_{2,i}+u_i\), where \(u_i\) satisfies the Gauss-Markov assumptions. Yet \(Y\) is regressed on \(X_1\) alone. In the sample, the regression of \(X_2\) on \(X_1\) has a slope of 0.5.
+
+(a) What slope is obtained on average for \(X_1\)? What is the bias?
+
+(b) What would be the sign of the bias if \(X_1\) and \(X_2\) were negatively correlated? And if they were uncorrelated?
+@@ Dc10375ff14
+(a) The slope estimator in the simple model has expectation \(b_1+b_2\delta\), where \(\delta\) is the slope of \(X_2\) on \(X_1\): here \(2+3\times 0.5=3.5\). The omitted variable bias equals 1.5: \(X_1\) “picks up” part of the effect of \(X_2\).
+
+(b) With \(\delta<0\) and \(b_2>0\), the bias \(b_2\delta\) would be negative. If \(X_1\) and \(X_2\) are uncorrelated, \(\delta=0\): omitting \(X_2\) does not bias the estimate of \(b_1\) (it only increases the variance of the disturbances).
+@@ D7bba10593e
+Consider the dataset (M): four observations of two regressors \(X_1\), \(X_2\) and of a variable \(Y\), with \(\textbf{X}_1=(-1,1,-1,1)^T\), \(\textbf{X}_2=(-1,-1,1,1)^T\) and \(\textbf{Y}=(1,3,4,8)^T\). We study the model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\) under the Gauss-Markov assumptions, and let \(\textbf{X}\) denote the matrix whose columns are \(\textbf{1}\), \(\textbf{X}_1\) and \(\textbf{X}_2\).
+
+(a) Write the model in matrix form and give the dimensions of \(\textbf{X}\), \(\textbf{b}\) and \(\textbf{u}\).
+
+(b) Express in matrix form the assumptions of zero mean error, no correlation between the errors and homoskedasticity.
+@@ D80afaa6942
+(a) The model reads \(\textbf{Y}=\textbf{Xb}+\textbf{u}\), with \(\textbf{X}\) of dimensions \((4,3)\), \(\textbf{b}=(b_0,b_1,b_2)^T\) of dimensions \((3,1)\) and \(\textbf{u}\) of dimensions \((4,1)\).
+
+(b) Zero mean error reads \(\mathbb{E}[\textbf{u}]=\textbf{0}\). The other two assumptions are summed up in a single equality, \(\textbf{Var}(\textbf{u})=\sigma^2\textbf{I}_4\): the diagonal entries (variances) are all equal to \(\sigma^2\), the off-diagonal entries (covariances) are zero.
+@@ D1bb5a3e326
+We study the wages of 200 people using the model \(Y_i=b_0+b_1H_i+b_2F_i+u_i\), where \(H_i\) equals 1 if individual \(i\) is a man (0 otherwise) and \(F_i\) equals 1 if she is a woman (0 otherwise).
+
+(a) Show that the no-multicollinearity assumption is violated.
+
+(b) How should the model be corrected? How is the coefficient of the remaining indicator then interpreted?
+@@ Dab6aa36d8a
+(a) For every individual, \(H_i+F_i=1\): the sum of the columns \(\textbf{H}\) and \(\textbf{F}\) is equal to the column \(\textbf{1}\) of the constant. The columns of \(\textbf{X}\) are linearly dependent, \(\textbf{X}^T\textbf{X}\) is not invertible and the least squares estimators are not defined: this is the “dummy variable trap”.
+
+(b) One of the indicators is removed, for example \(F\): \(Y_i=b_0+b_1H_i+u_i\). Then \(b_0\) is the average wage of women (reference level) and \(b_1\) the average wage gap of men relative to women. One could also keep both indicators and remove the constant.
+@@ D6866e91620
+Consider the dataset (M): four observations of two regressors \(X_1\), \(X_2\) and of a variable \(Y\), with \(\textbf{X}_1=(-1,1,-1,1)^T\), \(\textbf{X}_2=(-1,-1,1,1)^T\) and \(\textbf{Y}=(1,3,4,8)^T\). We study the model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\) under the Gauss-Markov assumptions, and let \(\textbf{X}\) denote the matrix whose columns are \(\textbf{1}\), \(\textbf{X}_1\) and \(\textbf{X}_2\).
+
+(a) Compute \(\textbf{X}^T\textbf{X}\) and \(\textbf{X}^T\textbf{Y}\).
+
+(b) Deduce \(\widehat{\textbf{b}}=(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{Y}\).
+@@ D1343726fa8
+(a) The columns of \(\textbf{X}\) are pairwise orthogonal, each with squared norm 4:
+\[\textbf{X}^T\textbf{X}=\begin{pmatrix}4&0&0\\0&4&0\\0&0&4\end{pmatrix}\qquad\textbf{X}^T\textbf{Y}=\begin{pmatrix}16\\6\\8\end{pmatrix}\]
+(b) \((\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3\), so \(\widehat{\textbf{b}}=(4,1.5,2)^T\). When the regressors are orthogonal, each coefficient is obtained as in a simple regression.

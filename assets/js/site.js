@@ -7,6 +7,13 @@
   'use strict';
   var ROOT = document.body.getAttribute('data-root') || '';
   var ECO = (window.ECO = window.ECO || {});
+  /* Langue de la page : les textes de l'interface existent en français et en anglais ;
+     les générateurs, communs aux deux langues, sont à la racine du site. */
+  var EN = document.documentElement.lang === 'en';
+  function L(fr, en) { return EN ? en : fr; }
+  var SHARED = document.body.getAttribute('data-shared');
+  if (SHARED === null) SHARED = ROOT;
+  ECO.EN = EN; ECO.L = L; ECO.shared = SHARED;
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -18,7 +25,7 @@
   var bm = $('#bouton-menu'), plan = $('#plan');
   if (bm && plan) {
     var fp = document.createElement('button');
-    fp.type = 'button'; fp.className = 'fermer-plan'; fp.textContent = 'Fermer le plan ×';
+    fp.type = 'button'; fp.className = 'fermer-plan'; fp.textContent = L('Fermer le plan ×', 'Close the menu ×');
     plan.insertBefore(fp, plan.firstChild);
     var setPlan = function (o) { plan.classList.toggle('ouvert', o); bm.setAttribute('aria-expanded', o ? 'true' : 'false'); };
     bm.addEventListener('click', function (e) { e.stopPropagation(); setPlan(!plan.classList.contains('ouvert')); });
@@ -38,7 +45,7 @@
       var ds = $$('details.demo');
       var open = ds.some(function (d) { return !d.open; });
       ds.forEach(function (d) { d.open = open; });
-      bd.textContent = open ? 'Replier toutes les démonstrations' : 'Déplier toutes les démonstrations';
+      bd.textContent = open ? L('Replier toutes les démonstrations', 'Collapse all proofs') : L('Déplier toutes les démonstrations', 'Expand all proofs');
     });
   }
   // une ancre vers une démonstration l'ouvre
@@ -132,7 +139,7 @@
     d.id = 'bulle-' + g.id;
     d.innerHTML = '<span class="bt">' + esc(g.terme) + (g.en ? ' <span>· ' + esc(g.en) + '</span>' : '') + '</span>' +
       '<span>' + g.def + '</span>' +
-      '<a href="' + ROOT + 'glossaire.html#' + g.id + '">Ouvrir dans le glossaire →</a>';
+      '<a href="' + ROOT + 'glossaire.html#' + g.id + '">' + L('Ouvrir dans le glossaire', 'Open in the glossary') + ' →</a>';
     wrap.appendChild(d);
     b.setAttribute('aria-expanded', 'true');
     b.setAttribute('aria-describedby', d.id);
@@ -180,7 +187,7 @@
     var vide = $('.gvide', box);
     var frame = null, seed = null;
     function url(s, embed) {
-      var u = ROOT + 'generateurs/' + code + '.html?seed=' + s;
+      var u = SHARED + 'generateurs/' + code + '.html?seed=' + s + (EN ? '&lang=en' : '');
       if (q) u += '&q=' + q;
       if (embed) u += '&embed=1';
       return u;
@@ -189,7 +196,7 @@
       seed = s;
       if (!frame) {
         frame = document.createElement('iframe');
-        frame.title = 'Générateur : ' + ($('strong', box) || {}).textContent;
+        frame.title = L('Générateur : ', 'Generator: ') + ($('strong', box) || {}).textContent;
         if (vide) vide.remove();
         box.appendChild(frame);
       }
@@ -198,7 +205,7 @@
     }
     lien.addEventListener('click', function () {
       var u = new URL(url(seed, false), location.href).toString();
-      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { lien.textContent = 'Lien copié'; setTimeout(function () { lien.textContent = 'Copier le lien de cet énoncé'; }, 2000); }, function () { prompt('Lien de cet énoncé :', u); });
+      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { lien.textContent = L('Lien copié', 'Link copied'); setTimeout(function () { lien.textContent = L('Copier le lien de cet énoncé', 'Copy the link to this exercise'); }, 2000); }, function () { prompt(L('Lien de cet énoncé :', 'Link to this exercise:'), u); });
     });
     window.addEventListener('message', function (ev) {
       if (!frame || ev.source !== frame.contentWindow) return;
@@ -222,7 +229,10 @@
     function maj() {
       var rep = qs.filter(function (q) { return q.classList.contains('repondu'); });
       var ok = rep.filter(function (q) { return q.classList.contains('juste'); }).length;
-      score.textContent = rep.length ? ok + ' bonne' + (ok > 1 ? 's' : '') + ' réponse' + (ok > 1 ? 's' : '') + ' sur ' + rep.length + (rep.length < qs.length ? ' (' + (qs.length - rep.length) + ' restante' + (qs.length - rep.length > 1 ? 's' : '') + ')' : '') : '';
+      var reste = qs.length - rep.length;
+      score.textContent = !rep.length ? '' : EN
+        ? ok + ' correct answer' + (ok > 1 ? 's' : '') + ' out of ' + rep.length + (reste ? ' (' + reste + ' left)' : '')
+        : ok + ' bonne' + (ok > 1 ? 's' : '') + ' réponse' + (ok > 1 ? 's' : '') + ' sur ' + rep.length + (reste ? ' (' + reste + ' restante' + (reste > 1 ? 's' : '') + ')' : '');
     }
     qs.forEach(function (q) {
       var ok = Number(q.getAttribute('data-ok'));
@@ -236,7 +246,7 @@
           $$('.qopt', q).forEach(function (x) { x.setAttribute('aria-disabled', 'true'); });
           var ex = $('.qexp', q);
           ex.hidden = false;
-          ex.insertAdjacentHTML('afterbegin', '<p class="qverdict">' + (i === ok ? 'Juste.' : 'Non : la bonne réponse est surlignée en vert.') + '</p>');
+          ex.insertAdjacentHTML('afterbegin', '<p class="qverdict">' + (i === ok ? L('Juste.', 'Correct.') : L('Non : la bonne réponse est surlignée en vert.', 'No: the correct answer is highlighted in green.')) + '</p>');
           maj();
         });
       });
@@ -285,12 +295,12 @@
       c.push({ t: (p.n ? p.n + ' ' : '') + p.t, c: p.c, u: ROOT + p.u, x: p.x, e: p.e, nt: norm(p.t + ' ' + (p.e || []).join(' ')), nx: norm(p.x) });
     });
     (window.GLOSSAIRE || []).forEach(function (g) {
-      c.push({ t: g.terme, c: 'Glossaire', u: ROOT + 'glossaire.html#' + g.id, x: g.texte || '', nt: norm(g.terme + ' ' + (g.en || '') + ' ' + (g.formes || []).join(' ')), nx: norm(g.texte || '') });
+      c.push({ t: g.terme, c: L('Glossaire', 'Glossary'), u: ROOT + 'glossaire.html#' + g.id, x: g.texte || '', nt: norm(g.terme + ' ' + (g.en || '') + ' ' + (g.formes || []).join(' ')), nx: norm(g.texte || '') });
     });
     var D = window.ECO_DONNEES || {};
     Object.keys(D.generateurs || {}).forEach(function (k) {
       var g = D.generateurs[k];
-      c.push({ t: g.titre, c: 'Exercice à seed', u: ROOT + 'generateurs/' + k + '.html', x: g.notions, nt: norm(g.titre + ' ' + g.notions), nx: norm(g.notions) });
+      c.push({ t: g.titre, c: L('Exercice à seed', 'Seeded exercise'), u: SHARED + 'generateurs/' + k + '.html' + (EN ? '?lang=en' : ''), x: g.notions, nt: norm(g.titre + ' ' + g.notions), nx: norm(g.notions) });
     });
     ECO._corpus = c;
     return c;
@@ -304,7 +314,7 @@
   }
   function search(q) {
     var nq = norm(q.trim());
-    if (nq.length < 2) { list.innerHTML = '<li class="rvide">Tapez au moins deux lettres : une notion, un test, un nom d’exercice…</li>'; results = []; return; }
+    if (nq.length < 2) { list.innerHTML = '<li class="rvide">' + L('Tapez au moins deux lettres : une notion, un test, un nom d’exercice…', 'Type at least two letters: a concept, a test, an exercise name…') + '</li>'; results = []; return; }
     var words = nq.split(/\s+/);
     var scored = [];
     corpus().forEach(function (it) {
@@ -316,13 +326,13 @@
         s += inT ? 10 : 1;
       }
       if (it.nt.indexOf(nq) >= 0) s += 20;
-      if (it.c === 'Glossaire' && it.nt.indexOf(nq) === 0) s += 15;
+      if (it.c === L('Glossaire', 'Glossary') && it.nt.indexOf(nq) === 0) s += 15;
       scored.push({ it: it, s: s });
     });
     scored.sort(function (a, b) { return b.s - a.s; });
     results = scored.slice(0, 30).map(function (r) { return r.it; });
     sel = results.length ? 0 : -1;
-    if (!results.length) { list.innerHTML = '<li class="rvide">Aucun résultat.</li>'; return; }
+    if (!results.length) { list.innerHTML = '<li class="rvide">' + L('Aucun résultat.', 'No results.') + '</li>'; return; }
     list.innerHTML = results.map(function (it, i) {
       var sn = snippet(it.x || '', words[0]);
       return '<li><a href="' + it.u + '"' + (i === 0 ? ' class="sel"' : '') + '><div class="rc">' + esc(it.c) + '</div><div class="rt">' + esc(it.t) + '</div>' + (sn ? '<div class="rx">' + sn + '</div>' : '') + '</a></li>';
@@ -332,7 +342,7 @@
     if (!fond) {
       fond = document.createElement('div');
       fond.className = 'rech-fond';
-      fond.innerHTML = '<div class="rech" role="dialog" aria-modal="true" aria-label="Recherche"><input type="search" placeholder="Rechercher une notion, un théorème, un exercice…" aria-label="Rechercher"><ol></ol></div>';
+      fond.innerHTML = '<div class="rech" role="dialog" aria-modal="true" aria-label="' + L('Recherche', 'Search') + '"><input type="search" placeholder="' + L('Rechercher une notion, un théorème, un exercice…', 'Search for a concept, a theorem, an exercise…') + '" aria-label="' + L('Rechercher', 'Search') + '"><ol></ol></div>';
       document.body.appendChild(fond);
       input = $('input', fond); list = $('ol', fond);
       fond.addEventListener('click', function (e) { if (e.target === fond) closeSearch(); });
@@ -363,4 +373,27 @@
     else if (e.key === '/' && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); openSearch(); }
   });
   ECO.openSearch = openSearch;
+})();
+
+/* Bascule R / Python des encadrés de code (le choix est retenu d'une page à l'autre) */
+(function () {
+  'use strict';
+  var groupes = document.querySelectorAll('.langages');
+  if (!groupes.length) return;
+  function lire() { try { return localStorage.getItem('eco-langage') || 'r'; } catch (e) { return 'r'; } }
+  function appliquer(lang) {
+    document.querySelectorAll('pre.lang-r').forEach(function (el) { el.hidden = lang !== 'r'; });
+    document.querySelectorAll('pre.lang-py').forEach(function (el) { el.hidden = lang !== 'py'; });
+    document.querySelectorAll('.lab-r').forEach(function (el) { el.hidden = lang !== 'r'; });
+    document.querySelectorAll('.lab-py').forEach(function (el) { el.hidden = lang !== 'py'; });
+    document.querySelectorAll('.langages button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.langages button') : null;
+    if (!b) return;
+    var lang = b.getAttribute('data-lang');
+    try { localStorage.setItem('eco-langage', lang); } catch (err) { /* navigation privée */ }
+    appliquer(lang);
+  });
+  appliquer(lire());
 })();

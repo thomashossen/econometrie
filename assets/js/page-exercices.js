@@ -1,36 +1,47 @@
 /* Page « Exercices » : catalogue filtrable de tous les exercices */
 (function () {
   'use strict';
-  var D = window.ECO_DONNEES, ECO = window.ECO, esc = ECO.esc;
+  var D = window.ECO_DONNEES, ECO = window.ECO, esc = ECO.esc, L = ECO.L, EN = ECO.EN;
+  var TOUS = L('Tous', 'All'), TOUTES = L('Toutes', 'All exams');
+  var T = { gen: L('Générateur', 'Generator'), flash: L('Entraînement', 'Practice'), comp: L('Compréhension', 'Comprehension'), corr: L('Corrigé', 'Worked exercise') };
+  var LIBTYPE = {}; Object.keys(T).forEach(function (k) { LIBTYPE[T[k]] = k; });
   var app = document.getElementById('exercices-app');
   var P = new URLSearchParams(location.search);
-  var state = { q: P.get('q') || '', seed: '', cours: P.get('cours') || 'Tous', epreuve: P.get('epreuve') || 'Toutes', type: P.get('type') || 'Tous' };
-  var COURS = { econometrie: 'Économétrie', 'data-mining': 'Data mining', 'econometrie-appliquee': 'Économétrie appliquée' };
+  var state = { q: P.get('q') || '', seed: '', cours: P.get('cours') || TOUS, epreuve: P.get('epreuve') || TOUTES, type: P.get('type') || TOUS };
+  var COURS = D.cours;
+  var DM = 'Data mining';
 
   function examYear() { var d = new Date(); return d.getMonth() >= 7 ? d.getFullYear() + 1 : d.getFullYear(); }
   var pair = examYear() % 2 === 0;
   function epreuvesOf(g) {
     return g.epreuves.map(function (e) {
-      if (e.indexOf('Data mining') === 0) return (e.indexOf('paires') > 0 && e.indexOf('impaires') < 0) === pair ? 'Data mining ' + examYear() : null;
+      if (e.indexOf(DM) === 0) return (/paires|even/.test(e) && !/impaires|odd/.test(e)) === pair ? DM + ' ' + examYear() : null;
       return e;
     }).filter(Boolean);
   }
-  function chapLabel(c) { return /^\d$/.test(c) ? 'Chapitre ' + c : (c === 'A' ? 'Exercices corrigés' : 'Annexe ' + c); }
+  function chapLabel(c) { return /^\d$/.test(c) ? L('Chapitre ', 'Chapter ') + c : L('Annexe ', 'Appendix ') + c; }
+  function gen(k, seed, q) {
+    var a = [];
+    if (seed) a.push('seed=' + seed);
+    if (q) a.push('q=' + q);
+    if (EN) a.push('lang=en');
+    return ECO.shared + 'generateurs/' + k + '.html' + (a.length ? '?' + a.join('&') : '');
+  }
 
   var items = [];
   Object.keys(D.generateurs).forEach(function (k) {
     var g = D.generateurs[k];
-    items.push({ type: 'Générateur', titre: g.titre, notions: g.notions, cours: g.cours, ep: epreuvesOf(g), meta: chapLabel(g.chap) + (g.portee ? ' · ' + g.portee : ''),
-      href: function (seed) { return 'generateurs/' + k + '.html' + (seed ? '?seed=' + seed : '') + (g.q ? (seed ? '&' : '?') + 'q=' + g.q : ''); },
-      cours_url: g.page, action: 'Générer' });
+    items.push({ type: 'gen', titre: g.titre, notions: g.notions, cours: g.cours, ep: epreuvesOf(g), meta: (g.lab || chapLabel(g.chap)) + (g.portee ? ' · ' + g.portee : ''),
+      href: function (seed) { return gen(k, seed, g.q); },
+      cours_url: g.page, action: L('Générer', 'Generate') });
   });
   Object.keys(D.flash).forEach(function (k) {
     var f = D.flash[k];
-    var cours = /^B/.test(f.chap) ? 'data-mining' : 'econometrie';
+    var cours = f.cours || (/^B/.test(f.chap) ? 'data-mining' : 'econometrie');
     var ep = [];
-    D.epreuves.forEach(function (e) { if ((e.flash || []).indexOf(k) >= 0 && e.id !== 'dm') ep.push(e.titre); if (e.id === 'dm' && (e.flash || []).indexOf(k) >= 0) ep.push('Data mining ' + examYear()); });
-    items.push({ type: 'Entraînement', titre: f.titre, notions: 'Exercice court corrigé automatiquement, variantes illimitées.', cours: cours, ep: ep, meta: chapLabel(f.chap),
-      href: function (seed) { return f.page + '?flash=' + k + (seed ? '&seed=' + seed : '') + '#flash-' + k; }, action: 'S’entraîner' });
+    D.epreuves.forEach(function (e) { if ((e.flash || []).indexOf(k) >= 0 && e.id !== 'dm') ep.push(e.titre); if (e.id === 'dm' && (e.flash || []).indexOf(k) >= 0) ep.push(DM + ' ' + examYear()); });
+    items.push({ type: 'flash', titre: f.titre, notions: L('Exercice court corrigé automatiquement, variantes illimitées.', 'Short exercise, marked automatically, unlimited variants.'), cours: cours, ep: ep, meta: f.lab || chapLabel(f.chap),
+      href: function (seed) { return f.page + '?flash=' + k + (seed ? '&seed=' + seed : '') + '#flash-' + k; }, action: L('S’entraîner', 'Practise') });
   });
   function epOfNum(num) {
     var out = [];
@@ -38,62 +49,63 @@
       if (e.alternance) return;
       if ((e.sections || []).some(function (s) { return num === s.num || num.indexOf(s.num + '.') === 0; })) out.push(e.titre);
     });
-    if (/^B\.[1-8]/.test(num)) out.push('Data mining ' + examYear());
+    if (/^B\.[1-8]/.test(num)) out.push(DM + ' ' + examYear());
     return out;
   }
   (D.comprehension || []).forEach(function (c) {
-    items.push({ type: 'Compréhension', titre: c.titre, notions: c.n + ' questions à choix multiples, corrigées et expliquées.', cours: c.cours, ep: epOfNum(c.num), meta: c.num,
-      href: function () { return c.url; }, action: 'Répondre' });
+    items.push({ type: 'comp', titre: c.titre, notions: c.n + L(' questions à choix multiples, corrigées et expliquées.', ' multiple-choice questions, with answers and explanations.'), cours: c.cours, ep: epOfNum(c.num), meta: c.aff || c.num,
+      href: function () { return c.url; }, action: L('Répondre', 'Answer') });
   });
   D.corriges.forEach(function (c) {
-    items.push({ type: 'Corrigé', titre: c.titre.replace(/\s*\(♠\)\s*$/, ''), notions: c.theme + (c.spade ? ' · hors session 1' : ''), cours: c.cours, ep: [], meta: c.cours === 'econometrie' ? 'Exercices corrigés' : 'Annales de data mining',
-      href: function () { return c.url; }, action: 'Lire l’énoncé' });
+    items.push({ type: 'corr', titre: c.titre.replace(/\s*\(♠\)\s*$/, ''), notions: c.theme, cours: c.cours, ep: [], meta: L('Exercice de cours · ', 'Course exercise · ') + c.n,
+      href: function () { return c.url; }, action: L('Lire l’énoncé', 'Read the exercise') });
   });
   D.epreuves.forEach(function (e) {
     var codes = e.exos || (pair ? e.exos_paires : e.exos_impaires) || [];
     codes.forEach(function (code) {
       if (/^A\./.test(code)) {
         var c = D.corriges.filter(function (x) { return x.num === code; })[0];
-        var it = items.filter(function (x) { return x.type === 'Corrigé' && c && x.titre === c.titre; })[0];
+        var it = items.filter(function (x) { return x.type === 'corr' && c && x.titre === c.titre; })[0];
         if (it && it.ep.indexOf(e.titre) < 0) it.ep.push(e.titre);
       }
     });
   });
 
-  var ORDER = { 'CC1': 0, 'CC2': 1, 'Examen final': 2 };
-  function rank(it) { var r = 9; it.ep.forEach(function (e) { r = Math.min(r, ORDER[e] !== undefined ? ORDER[e] : 3); }); return r * 10 + ({ 'Générateur': 0, 'Entraînement': 1, 'Compréhension': 2, 'Corrigé': 3 }[it.type]); }
+  var ORDER = {};
+  D.epreuves.forEach(function (e, i) { if (e.id !== 'dm' && e.id !== 'appliquee') ORDER[e.titre] = i; });
+  function rank(it) { var r = 9; it.ep.forEach(function (e) { r = Math.min(r, ORDER[e] !== undefined ? ORDER[e] : 3); }); return r * 10 + ({ gen: 0, flash: 1, comp: 2, corr: 3 }[it.type]); }
   items.sort(function (a, b) { return rank(a) - rank(b); });
 
-  var epOptions = ['Toutes', 'CC1', 'CC2', 'Examen final', 'Data mining ' + examYear()];
+  var epOptions = [TOUTES].concat(Object.keys(ORDER), [DM + ' ' + examYear()]);
   function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function chips(key, opts) {
     return '<div role="group" aria-label="' + key + '" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">' + opts.map(function (o) {
-      return '<button type="button" class="puce" data-k="' + key + '" data-v="' + esc(o) + '" aria-pressed="' + (state[key] === o) + '">' + esc(o === 'Tous' && key === 'cours' ? 'Tous les cours' : o === 'Tous' ? 'Tous les types' : o === 'Toutes' ? 'Toutes les épreuves' : o) + '</button>';
+      return '<button type="button" class="puce" data-k="' + key + '" data-v="' + esc(o) + '" aria-pressed="' + (state[key] === o) + '">' + esc(o === TOUS && key === 'cours' ? L('Tous les cours', 'All courses') : o === TOUS ? L('Tous les types', 'All types') : o === TOUTES ? L('Toutes les épreuves', 'All exams') : o) + '</button>';
     }).join('') + '</div>';
   }
   function draw() {
     var q = norm(state.q.trim());
     var list = items.filter(function (it) {
-      if (state.cours !== 'Tous' && COURS[it.cours] !== state.cours) return false;
-      if (state.epreuve !== 'Toutes' && it.ep.indexOf(state.epreuve) < 0) return false;
-      if (state.type !== 'Tous' && it.type !== state.type) return false;
+      if (state.cours !== TOUS && COURS[it.cours] !== state.cours) return false;
+      if (state.epreuve !== TOUTES && it.ep.indexOf(state.epreuve) < 0) return false;
+      if (state.type !== TOUS && it.type !== LIBTYPE[state.type]) return false;
       if (q && norm(it.titre + ' ' + it.notions + ' ' + it.meta).indexOf(q) < 0) return false;
       return true;
     });
-    var col = { 'Générateur': '#2448c7', 'Entraînement': '#1f7a4d', 'Compréhension': '#6b3fa0', 'Corrigé': '#8a5a00' };
+    var col = { gen: '#2448c7', flash: '#1f7a4d', comp: '#6b3fa0', corr: '#8a5a00' };
     document.getElementById('ex-liste').innerHTML = list.length ? list.map(function (it) {
       var h = it.href(state.seed);
       return '<article class="ligne"><div style="flex:1 1 380px;min-width:0"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:4px">' +
-        '<span class="ltype" style="color:' + col[it.type] + '">' + it.type + '</span><span class="lm">' + esc(it.meta) + '</span></div>' +
+        '<span class="ltype" style="color:' + col[it.type] + '">' + T[it.type] + '</span><span class="lm">' + esc(it.meta) + '</span></div>' +
         '<div class="lt">' + esc(it.titre) + '</div><div class="ld">' + esc(it.notions) + '</div></div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:6px">' + it.ep.map(function (e) { return '<span class="etiq">' + esc(e) + '</span>'; }).join('') + '</div>' +
         '<div style="flex:0 1 230px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:14px">' +
         '<a href="' + h + '" style="font-weight:500">' + it.action + ' →</a>' +
-        (it.type !== 'Corrigé' && it.type !== 'Compréhension' ? '<button type="button" class="lien-bouton" style="min-height:0;font-size:13px;color:#5f6573" data-lien="' + esc(h) + '">Copier le lien</button>' : '') +
-        (it.cours_url ? '<a href="' + it.cours_url + '" style="font-size:13px;color:#5f6573">Voir dans le cours</a>' : '') +
+        (it.type !== 'corr' && it.type !== 'comp' ? '<button type="button" class="lien-bouton" style="min-height:0;font-size:13px;color:#5f6573" data-lien="' + esc(h) + '">' + L('Copier le lien', 'Copy the link') + '</button>' : '') +
+        (it.cours_url ? '<a href="' + it.cours_url + '" style="font-size:13px;color:#5f6573">' + L('Voir dans le cours', 'See in the course') + '</a>' : '') +
         '</div></article>';
-    }).join('') : '<p class="ld" style="padding:24px 0">Aucun exercice ne correspond.</p>';
-    document.getElementById('ex-compte').textContent = list.length + (list.length > 1 ? ' exercices' : ' exercice');
+    }).join('') : '<p class="ld" style="padding:24px 0">' + L('Aucun exercice ne correspond.', 'No exercise matches.') + '</p>';
+    document.getElementById('ex-compte').textContent = list.length + (list.length > 1 ? L(' exercices', ' exercises') : L(' exercice', ' exercise'));
     app.querySelectorAll('.puce').forEach(function (b) { b.setAttribute('aria-pressed', String(state[b.getAttribute('data-k')] === b.getAttribute('data-v'))); });
   }
   function blanc(id) {
@@ -104,13 +116,13 @@
     '<div style="display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 20px;font-family:var(--sans)">' +
     '<label style="flex:1 1 420px;display:flex;align-items:center;gap:10px;border:1px solid #d6d9e0;border-radius:12px;padding:0 16px;min-height:52px">' +
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>' +
-    '<input type="search" id="ex-q" placeholder="Durbin-Watson, élasticité, Lagrange, ACP…" aria-label="Rechercher un exercice" style="flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:16px"></label>' +
+    '<input type="search" id="ex-q" placeholder="' + L('Durbin-Watson, élasticité, Lagrange, ACP…', 'Durbin-Watson, elasticity, Lagrange, PCA…') + '" aria-label="' + L('Rechercher un exercice', 'Search for an exercise') + '" style="flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:16px"></label>' +
     '<label style="display:flex;align-items:center;gap:10px;border:1px solid #d6d9e0;border-radius:12px;padding:0 16px;min-height:52px;font-size:14px;color:#5f6573">Seed' +
-    '<input type="text" id="ex-seed" inputmode="numeric" placeholder="aléatoire" aria-label="Seed imposée" style="width:100px;border:0;outline:none;font:inherit;font-size:15px;color:#16181d"></label></div>' +
-    '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">' + chips('cours', ['Tous', 'Économétrie', 'Data mining', 'Économétrie appliquée']) + chips('epreuve', epOptions) + chips('type', ['Tous', 'Générateur', 'Entraînement', 'Compréhension', 'Corrigé']) + '</div>' +
+    '<input type="text" id="ex-seed" inputmode="numeric" placeholder="' + L('aléatoire', 'random') + '" aria-label="' + L('Seed imposée', 'Fixed seed') + '" style="width:100px;border:0;outline:none;font:inherit;font-size:15px;color:#16181d"></label></div>' +
+    '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">' + chips('cours', [TOUS].concat(Object.keys(COURS).map(function (k) { return COURS[k]; }))) + chips('epreuve', epOptions) + chips('type', [TOUS, T.gen, T.flash, T.comp, T.corr]) + '</div>' +
     '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-radius:14px;background:#f4f6fb;margin-bottom:28px;font-family:var(--sans)">' +
-    '<div><div style="font-weight:600;font-size:16px">CC blanc</div><div style="font-size:14px;color:#5f6573">Deux exercices tirés au sort parmi les quatre du programme, avec des seeds aléatoires.</div></div>' +
-    '<div style="display:flex;gap:10px"><a class="bouton bleu" href="revisions.html#cc1">CC1 blanc</a><a class="bouton bleu" href="revisions.html#cc2">CC2 blanc</a></div></div>' +
+    '<div><div style="font-weight:600;font-size:16px">' + L('CC blanc', 'Mock test') + '</div><div style="font-size:14px;color:#5f6573">' + L('Deux exercices tirés au sort parmi les quatre du programme, avec des seeds aléatoires.', 'Two exercises drawn at random from the four on the syllabus, with random seeds.') + '</div></div>' +
+    '<div style="display:flex;gap:10px"><a class="bouton bleu" href="revisions.html#cc1">' + L('CC1 blanc', 'Mock CC1') + '</a><a class="bouton bleu" href="revisions.html#cc2">' + L('CC2 blanc', 'Mock CC2') + '</a></div></div>' +
     '<div id="ex-compte" style="font-family:var(--sans);font-size:13px;color:#5f6573;margin-bottom:4px"></div><div id="ex-liste"></div>';
   var qi = document.getElementById('ex-q'); qi.value = state.q;
   qi.addEventListener('input', function () { state.q = qi.value; draw(); });
@@ -122,7 +134,7 @@
     var l = e.target.closest('[data-lien]');
     if (l) {
       var u = new URL(l.getAttribute('data-lien'), location.href).toString();
-      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { l.textContent = 'Lien copié'; }, function () { prompt('Lien :', u); });
+      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { l.textContent = L('Lien copié', 'Link copied'); }, function () { prompt(L('Lien :', 'Link:'), u); });
     }
   });
   draw();

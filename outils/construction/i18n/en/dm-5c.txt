@@ -1,0 +1,162 @@
+@@ 68d71b0000
+The third comment is practical and concerns the \emph{decomposition} of this inertia, from which most of the interpretation aids will be derived. Since the total inertia is written as the double sum of the ⟨1⟩, it can be broken down in three ways.
+⟨2⟩
+\item \emph{By cell.} The contribution of cell ⟨3⟩ to the total inertia is ⟨4⟩, and the sign of ⟨5⟩ is highly meaningful: it is positive when the observed frequency exceeds the expected frequency, that is, when levels ⟨6⟩ and ⟨7⟩ “attract” each other (they are associated more often than chance would have it), and negative when they “repel” each other. The table of the ⟨8⟩ therefore constitutes on its own a first, very rich reading of the departure from independence\footnote{Beware of the factor ⟨9⟩: the \emph{Pearson residuals} returned by statistical software, defined by ⟨10⟩, are exactly ⟨11⟩. It is the same information, expressed on the scale of the test rather than on that of the table of frequencies.}.
+\item \emph{By row.} The contribution of level ⟨12⟩ to the total inertia is ⟨13⟩, that is, the squared norm of the ⟨14⟩-th row of ⟨15⟩, and of course ⟨16⟩. This contribution is the product of two factors of very different natures: a mass and a distance from the centre. A level can therefore weigh heavily in the analysis either because it is very frequent, or because it is very atypical, or for both reasons at once. This is a point to which the greatest attention must be paid in practice: a level with a very small frequency but an extravagant profile can, on its own, monopolize the first factor axis and make the whole representation unreadable. It will then be treated as a supplementary level, or merged with a neighbouring level.
+\item \emph{By column.} Symmetrically, the contribution of level ⟨17⟩ is ⟨18⟩, the squared norm of the ⟨19⟩-th column of ⟨20⟩, and we also have ⟨21⟩.
+⟨22⟩
+The matrix ⟨23⟩ thus appears as the repository of all the relevant information: its cells carry the elementary departures from independence, its rows the contributions of the levels of ⟨24⟩, its columns those of the levels of ⟨25⟩, and its squared norm the overall departure. Only one thing therefore remains to be done, and it is the purpose of the next subsection: decomposing this matrix along its eigen-directions, so as to distribute the inertia ⟨26⟩ among a small number of axes that we can represent and interpret.
+@@ T10f7933cb7
+Carrying out the CA
+@@ f88d897c27
+\subsubsection{Reducing the dimensions of the cloud of row profiles}
+@@ 47e7f72aca
+We are finally in a position to take up again, within the framework just built, the approach that led us from raw data to principal components in PCA. The cloud ⟨1⟩ of row profiles lives in ⟨2⟩, it is centred on the average profile ⟨3⟩, each of its points ⟨4⟩ is assigned a mass ⟨5⟩, and the space is equipped with the metric ⟨6⟩. Since ⟨7⟩ is in general far too large for anything to be represented, the aim is to find a line, then a plane, then possibly a three-dimensional space, onto which to project this cloud while losing as little information as possible. The reasoning is strictly identical to that of the part devoted to PCA, with two differences: the points are no longer equally weighted (they carry masses ⟨8⟩ instead of the uniform mass ⟨9⟩), and the norm is no longer the usual Euclidean norm but the one associated with the inner product ⟨10⟩.
+@@ b6a41dae54
+Let us state the following notational convention, which we will use extensively: for a vector with non-negative components, the notation ⟨1⟩ will denote the vector of the square roots of its components. Thus ⟨2⟩ is the vector of ⟨3⟩ with components ⟨4⟩, and ⟨5⟩ is the vector of ⟨6⟩ with components ⟨7⟩. These two vectors are unit vectors for the usual Euclidean norm, since the sum of their squared components is the sum of the margins, namely 1. So let ⟨8⟩ be a vector of ⟨9⟩, assumed to be a unit vector for the ⟨10⟩ metric (that is, satisfying ⟨11⟩), and let ⟨12⟩ be the line it directs. We denote by ⟨13⟩ the orthogonal projection of ⟨14⟩ onto ⟨15⟩ \emph{with respect to the inner product ⟨16⟩}. For every integer ⟨17⟩ between 1 and ⟨18⟩, the quantity ⟨19⟩ represents the information on the profile ⟨20⟩ conveyed by the axis ⟨21⟩, while ⟨22⟩ is the “residual”, that is, what the axis does not say. We therefore look for the axis that makes these residuals as small as possible overall, each profile counting according to its mass, which is written exactly in the same mould as the PCA program ⟨23⟩⟨24⟩:
+@@ 72c58ea76c
+This program looks formidable, with its exotic metric and its masses. It is not: the change of variable that flattens it into an ordinary PCA is already known to us, since it is the one that brought out the matrix ⟨1⟩ at the end of the subsection devoted to profiles. Indeed, for every integer ⟨2⟩ between 1 and ⟨3⟩, let
+@@ 9a2f1f3f78
+We proved that the ⟨1⟩-th component of ⟨2⟩ is ⟨3⟩: in other words, ⟨4⟩ is the ⟨5⟩-th row of the matrix ⟨6⟩, and the matrix whose rows are the ⟨7⟩ is none other than ⟨8⟩ itself. Moreover, ⟨9⟩, so that the normalization constraint in the ⟨10⟩ metric becomes an ordinary Euclidean normalization constraint. It remains to check that the projection carries over as well. Now, for every vector ⟨11⟩ of ⟨12⟩, we have, by definition of the orthogonal projection onto a line,
+@@ 7dfbf1c0ac
+hence, applying ⟨1⟩ and noting that ⟨2⟩, the relation ⟨3⟩, where this time ⟨4⟩ denotes the usual orthogonal projection onto ⟨5⟩. The matrix ⟨6⟩ therefore preserves the structure of the problem, and since it is an isometry from ⟨7⟩ onto ⟨8⟩ by the lemma on the ⟨9⟩ distance, it also preserves norms. Multiplying each term of the sum by its mass, we therefore obtain the following equivalence between programs⟨10⟩:
+@@ 5037a087f3
+Now ⟨1⟩ is \emph{word for word} the PCA program ⟨2⟩, applied to the data table ⟨3⟩ (whose ⟨4⟩ rows are the ⟨5⟩) and no longer to the table ⟨6⟩. All the machinery established in PCA therefore applies as is, without any need to redo a single constrained maximization proof: this is the benefit of the detour through the metric. This is why we announced that the matrix ⟨7⟩ would be the only object we would have to diagonalize. Let us summarize the solution.
+@@ c66f9697bd
+⟨1⟩[Factor axes and principal components]
+⟨2⟩
+⟨3⟩
+@@ 04229cd4c0
+Let ⟨1⟩ be a contingency table with ⟨2⟩ rows and ⟨3⟩ columns all of whose margins are strictly positive, and let ⟨4⟩. We denote by ⟨5⟩ the eigenvalues of the positive semi-definite symmetric matrix ⟨6⟩, ranked in decreasing order, and by ⟨7⟩ an orthonormal basis of ⟨8⟩ made up of associated eigenvectors. Then:
+⟨9⟩
+\item for every integer ⟨10⟩, the ⟨11⟩-th factor axis of the cloud of row profiles, solution of program ⟨12⟩ under the constraints of orthogonality to the previous ⟨13⟩ axes, is directed by the vector ⟨14⟩;
+\item the coordinate of profile ⟨15⟩ on the ⟨16⟩-th axis, also called the \emph{principal coordinate}, is
+@@ 02338b2ea4
+where ⟨1⟩ denotes the matrix whose columns are the ⟨2⟩;
+\item for every integer ⟨3⟩, the weighted mean of the coordinates on the ⟨4⟩-th axis is zero and their weighted variance is ⟨5⟩, that is,
+@@ 42adbd4642
+so that ⟨1⟩ is the inertia of the cloud carried by the ⟨2⟩-th axis;
+\item the total inertia decomposes as ⟨3⟩.
+⟨4⟩
+⟨5⟩
+⟨6⟩
+@@ c33e77b62e
+⟨1⟩
+We keep the notation of the statement. The matrix ⟨2⟩ is real symmetric, hence diagonalizable in an orthonormal basis by the spectral theorem, and it is positive semi-definite since ⟨3⟩ for every vector ⟨4⟩: its eigenvalues are therefore non-negative real numbers, which justifies the numbering adopted.
+⟨5⟩
+\item By Pythagoras' theorem, valid in any Euclidean space, we have for every integer ⟨6⟩ and every unit vector ⟨7⟩ the decomposition ⟨8⟩. Since the left-hand side does not depend on ⟨9⟩, minimizing the sum of squared residuals amounts to maximizing the sum of squared projections. Now ⟨10⟩, so ⟨11⟩, and consequently
+@@ 1a36ba8825
+since the ⟨1⟩ are precisely the components of the vector ⟨2⟩. Program ⟨3⟩ is therefore equivalent to the program of maximizing the quadratic form ⟨4⟩ under the constraint ⟨5⟩. This is exactly the program encountered in PCA: forming the Lagrangian ⟨6⟩ and applying the two matrix differentiation lemmas already proved (the one giving ⟨7⟩ for symmetric ⟨8⟩, and the one giving ⟨9⟩), the first-order condition reads ⟨10⟩, that is, ⟨11⟩. The vector ⟨12⟩ sought is therefore a unit eigenvector of ⟨13⟩, and the value of the criterion at such a point is ⟨14⟩: the maximum is therefore reached for ⟨15⟩, that is, for ⟨16⟩. Iterating the procedure under the additional constraint of orthogonality to the axes already retained, exactly as in PCA, we successively obtain ⟨17⟩. Finally, returning to the initial variable via ⟨18⟩, the ⟨19⟩-th axis of the cloud of profiles is directed by ⟨20⟩.
+\item By definition of the orthogonal projection in the ⟨21⟩ metric onto a unit axis, the coordinate of the point ⟨22⟩ centred on ⟨23⟩ is ⟨24⟩. Now ⟨25⟩, hence
+@@ 9a2cbdb141
+the last equality following from the fact that ⟨1⟩ is the ⟨2⟩-th row of ⟨3⟩. Arranging these relations for all ⟨4⟩ and all ⟨5⟩, we indeed obtain ⟨6⟩.
+\item Let us first show that ⟨7⟩. Indeed, since ⟨8⟩, we have ⟨9⟩, hence
+@@ 4a2a215716
+since ⟨1⟩ (sum of the rows of ⟨2⟩) and ⟨3⟩ (sum of the margins). Consequently,
+@@ 92170df7dc
+which reflects the already known fact that the cloud is centred on its barycentre ⟨1⟩. As for the weighted variance, we get
+@@ 1378d4cd75
+the vector ⟨1⟩ being a unit vector. Since the inertia carried by an axis is, by definition, the weighted sum of the squared coordinates of the points projected onto this axis, we have indeed shown that ⟨2⟩ is the inertia carried by the ⟨3⟩-th axis.
+\item The trace of a real symmetric matrix is the sum of its eigenvalues counted with multiplicity, hence ⟨4⟩. Now, by definition of the trace and of the matrix product,
+@@ dfc2750ed3
+by the proposition established in the previous subsection.
+⟨1⟩
+⟨2⟩
+@@ 4781117556
+This last point deserves a moment's attention, because it closes the loop: we had shown that the inertia of the cloud of profiles was the departure from independence ⟨1⟩; we have just shown that this inertia is distributed exactly among the eigenvalues ⟨2⟩, each measuring what the ⟨3⟩-th factor axis retains of it. The ratio ⟨4⟩ is therefore interpreted as the \emph{share of the departure from independence explained by the ⟨5⟩-th axis}, and, exactly as in PCA, a \emph{scree plot} of the ⟨6⟩ is drawn to decide how many axes to retain. When the first two eigenvalues are enough to absorb most of ⟨7⟩, the cloud can be represented in a plane and we can assert that this plane renders the essence of the relationship between the two variables. We thus have the complete answer to the question left open by the ⟨8⟩ test: not only does a relationship exist, but it decomposes into a small number of interpretable dimensions whose relative importance can be quantified. Statisticians of the French school summed this up in a formula: CA \emph{decomposes the chi-squared}.
+@@ 03f4ebad90
+\subsubsection{Duality between the cloud of rows and the cloud of columns}
+@@ 9252e31b6e
+Everything that has just been done for the rows can obviously be redone for the columns, and it would be tedious to reproduce the computations. Let us simply observe that the ⟨1⟩-th column of ⟨2⟩ equals
+@@ e29d7ca23f
+which is the symmetric computation of the one carried out for the rows: the ⟨1⟩-th column of ⟨2⟩ is the ⟨3⟩-th column profile, centred on ⟨4⟩, expressed in the metric ⟨5⟩ and weighted by the square root of its mass. The data table for the analysis of the columns is therefore ⟨6⟩, and the previous proposition applies word for word by swapping the roles of ⟨7⟩ and ⟨8⟩, of ⟨9⟩ and ⟨10⟩, and replacing ⟨11⟩ by ⟨12⟩. The factor axes of the cloud of column profiles are therefore carried by the eigenvectors of ⟨13⟩, which we denote by ⟨14⟩, and the coordinates of the column profiles are given by ⟨15⟩.
+@@ b7fa6f14c0
+Now we have already proved, when studying the cloud of variables in PCA, a lemma stating that for any matrix ⟨1⟩, the matrices ⟨2⟩ and ⟨3⟩ have the same non-zero eigenvalues, and that if ⟨4⟩ is an eigenvector of ⟨5⟩ for a non-zero eigenvalue ⟨6⟩, then ⟨7⟩ is an eigenvector of ⟨8⟩ for the same eigenvalue. Applied to ⟨9⟩, this lemma tells us that the two analyses share exactly the same non-zero eigenvalues ⟨10⟩. This is perfectly consistent with the fact, established above, that the two clouds have the same total inertia ⟨11⟩: not only is the sum the same, but so is each of its terms. The ⟨12⟩-th axis of the cloud of rows and the ⟨13⟩-th axis of the cloud of columns explain the same share of the departure from independence; they describe, from two different points of view, one and the same phenomenon. Let us make this link precise.
+@@ b04fd0a821
+Since ⟨1⟩ is a unit vector and an eigenvector of ⟨2⟩ for the eigenvalue ⟨3⟩, we have ⟨4⟩, so that the vector
+@@ bd155b7f30
+is a \emph{unit} eigenvector of ⟨1⟩ associated with ⟨2⟩: we can therefore, and always will, choose the axes of the cloud of columns in this way. We recognize here exactly the relation ⟨3⟩ that linked, in PCA, the axes of the cloud of individuals to those of the cloud of variables. Multiplying on the left by ⟨4⟩, we also deduce the dual relation ⟨5⟩. These two purely algebraic relations translate, in terms of coordinates, into remarkably elegant formulas, called \emph{transition formulas}, which are as follows.
+@@ 32b718d363
+⟨1⟩[Transition formulas, or quasi-barycentric formulas]
+⟨2⟩
+⟨3⟩
+@@ 1212f93026
+Let ⟨1⟩ be a contingency table with ⟨2⟩ rows and ⟨3⟩ columns all of whose margins are strictly positive. We use the previous notation and assume that the axes of the cloud of columns are chosen according to ⟨4⟩. Then, for every integer ⟨5⟩ such that ⟨6⟩, every integer ⟨7⟩ between 1 and ⟨8⟩ and every integer ⟨9⟩ between 1 and ⟨10⟩:
+@@ a3e0999c44
+In other words, up to the stretching factor ⟨1⟩, the coordinate of a row profile on the ⟨2⟩-th axis is the barycentre of the coordinates of the column profiles, weighted by this row profile, and conversely.
+⟨3⟩
+⟨4⟩
+@@ 5baf9b2ab0
+⟨1⟩
+We keep the notation of the statement and fix an integer ⟨2⟩ such that ⟨3⟩.
+@@ aa6ed00e6f
+⟨1⟩
+\item \textbf{First step: the vector ⟨2⟩ is orthogonal to ⟨3⟩.} Let us first compute ⟨4⟩. Since ⟨5⟩, we have ⟨6⟩, hence
+@@ 2c7861bbbe
+since ⟨1⟩ and ⟨2⟩. The vector ⟨3⟩ therefore belongs to the kernel of ⟨4⟩, hence to that of ⟨5⟩, that is, to the eigenspace of ⟨6⟩ associated with the eigenvalue 0. Since ⟨7⟩ is real symmetric, its eigenspaces associated with distinct eigenvalues are orthogonal; the vector ⟨8⟩ being associated with ⟨9⟩, it is therefore orthogonal to ⟨10⟩, that is, ⟨11⟩. The symmetric computation, starting from ⟨12⟩ (a relation proved in the previous proposition), likewise shows that ⟨13⟩ is orthogonal to ⟨14⟩.
+@@ ef3df73a6b
+\item \textbf{Second step: expressing the coordinates.} By the dual relation ⟨1⟩ and by the definition of ⟨2⟩, we have for every integer ⟨3⟩:
+@@ 98a89bcd86
+\item \textbf{Third step: checking the first formula.} Let us start from the right-hand side of the relation to be established and substitute the expression of ⟨1⟩ obtained above:
+@@ d3b0d816de
+Let us also compute the left-hand side. By the previous proposition, we have ⟨1⟩, that is, writing out the general term of ⟨2⟩:
+@@ a0ecbc8f29
+Now the second sum is zero by the first step. The two sides therefore coincide, which establishes the first transition formula. The second is obtained by the strictly symmetric reasoning, starting from ⟨1⟩, writing ⟨2⟩ and using the orthogonality of ⟨3⟩ to ⟨4⟩.\qedhere
+⟨5⟩
+⟨6⟩
+@@ a2926b27bb
+These formulas are, on their own, the justification of the whole graphical apparatus of CA, and one must take the time to weigh their meaning. Let us forget the factor ⟨1⟩ for a moment and read the first relation: the coordinate of level ⟨2⟩ on an axis is the \emph{mean} of the coordinates of the levels ⟨3⟩, weighted by the row profile of ⟨4⟩, that is, by the way in which the individuals with ⟨5⟩ are distributed among the levels of ⟨6⟩. A row level is therefore located on the side of the column levels it over-represents, and opposite those it under-represents. The second relation says exactly the same thing in the other direction. In other words, each point is the barycentre of the points of the other cloud: it is this reciprocity that earned the method the name \emph{reciprocal averaging} among English-speaking authors, and which in fact provides a computation algorithm — one starts from arbitrary scores for the columns, deduces scores for the rows by weighted averaging, then starts again in the opposite direction, and the procedure converges to the first factor axis.
+@@ 97b062640c
+The practical consequence is considerable, and it is the point on which CA differs most clearly from PCA. In PCA, the cloud of individuals lived in ⟨1⟩ and the cloud of variables in ⟨2⟩: these two clouds simply did not inhabit the same space, and representing both on the same graph (the \emph{biplot}) meant superimposing two frames that were a priori unrelated, which was legitimate only thanks to the correspondence between axes that we had established, and which ruled out directly interpreting a distance between an individual and a variable. In CA, this is not the case: the two clouds have the same eigenvalues, their axes correspond one to one, and the transition formulas say that each point of one is at the barycentre of the points of the other. We can therefore simultaneously represent the ⟨3⟩ levels of ⟨4⟩ and the ⟨5⟩ levels of ⟨6⟩ in the same factor plane, and directly read the proximities between a row and a column: if the level “senior manager” appears near the level “long higher-education degree”, it is because the former over-represents the latter, and conversely.
+@@ 1b89bf8424
+One precaution is nevertheless necessary, and we will come back to it in the subsection devoted to interpretation aids. The factor ⟨1⟩ that we set aside is not insignificant: since we are going to prove that ⟨2⟩ lies between 0 and 1, this factor is greater than or equal to 1, which means that the cloud of rows is a \emph{stretched} version of the barycentre of the columns, and symmetrically. The two clouds are therefore not exactly on the same scale, and the distance between a row point and a column point is not a ⟨3⟩ distance: it has no direct metric interpretation. The correct reading of a CA graph is never “these two points are close, so these two levels are associated”, but always “this row point is located on the side of these column points, so this level of ⟨4⟩ over-represents these levels of ⟨5⟩”. The nuance may seem hair-splitting; it is in fact the source of almost all the interpretation errors made on correspondence analysis graphs.
+@@ 06b16bff78
+\subsubsection{The trivial eigenvalue and the bounds on inertia}
+@@ e57b7e2ebf
+Two points left open remain to be clarified. The first concerns centring: we built the matrix ⟨1⟩ by subtracting ⟨2⟩ from ⟨3⟩, which was justified geometrically (the cloud is centred on its barycentre before looking for its inertia axes), but whose algebraic effect we have not yet measured. The second concerns the upper bound ⟨4⟩, announced as early as the first subsection to justify the definition of Cramér's ⟨5⟩, and still not proved. It turns out that these two questions are settled in a single move. To this end, let us introduce the \emph{uncentred} matrix
+@@ 0ef08f7743
+⟨1⟩[Trivial eigenvalue, bounds on the eigenvalues and on inertia]
+⟨2⟩
+⟨3⟩
+@@ e414b6612c
+Let ⟨1⟩ be a contingency table with ⟨2⟩ rows and ⟨3⟩ columns all of whose margins are strictly positive. Then:
+⟨4⟩
+\item We have ⟨5⟩, and ⟨6⟩ is a unit eigenvector of ⟨7⟩ associated with the eigenvalue 1.
+\item We have ⟨8⟩; the two matrices coincide on the orthogonal complement of ⟨9⟩, and where ⟨10⟩ associates the eigenvalue 1 with the direction ⟨11⟩, the matrix ⟨12⟩ associates the eigenvalue 0 with it.
+\item All the eigenvalues of ⟨13⟩ belong to the interval ⟨14⟩.
+\item The rank of ⟨15⟩ is bounded above by ⟨16⟩, so that CA has at most ⟨17⟩ non-trivial factor axes.
+\item We have ⟨18⟩, with equality if, and only if, one of the two variables is a deterministic function of the other.
+⟨19⟩
+⟨20⟩
+⟨21⟩
+@@ a90f4c812c
+⟨1⟩
+We keep the notation of the statement.
+⟨2⟩
+\item We have ⟨3⟩ and ⟨4⟩, since ⟨5⟩. Hence ⟨6⟩, and therefore ⟨7⟩ by linearity. Moreover, since ⟨8⟩ and ⟨9⟩, we have ⟨10⟩; symmetrically, since ⟨11⟩, we have ⟨12⟩. Composing, we get ⟨13⟩, and the vector ⟨14⟩ is a unit vector, as already noted.
+\item Expanding, and using the two relations ⟨15⟩ and ⟨16⟩ as well as ⟨17⟩, we obtain:
+@@ b470917706
+Let then ⟨1⟩ be a vector orthogonal to ⟨2⟩: we have ⟨3⟩, so ⟨4⟩: the two matrices indeed coincide on the hyperplane ⟨5⟩. And we have ⟨6⟩, which completes the proof of the assertion. Thus the only algebraic effect of centring by ⟨7⟩ is to replace by 0 the eigenvalue 1 associated with the direction ⟨8⟩: ⟨9⟩ is called the \emph{trivial eigenvalue} of the problem.
+\item Let ⟨10⟩ be any vector of ⟨11⟩. Let ⟨12⟩, so that ⟨13⟩ for every ⟨14⟩, and let us compute the ⟨15⟩-th component of ⟨16⟩:
+@@ 3a6310c951
+We recognize in the last sum the mean of the ⟨1⟩ weighted by the row profile ⟨2⟩, which is a probability distribution. Since the square function is convex, Jensen's inequality (or, if one prefers, the Cauchy-Schwarz inequality applied to the vectors with components ⟨3⟩ and ⟨4⟩) gives
+@@ fdecfebf24
+hence, summing over ⟨1⟩ and swapping the finite sums:
+@@ c2b62b976f
+Thus, for every vector ⟨1⟩, we have ⟨2⟩. In particular, if ⟨3⟩ is an eigenvalue of ⟨4⟩ with associated unit eigenvector ⟨5⟩, we get ⟨6⟩. All the eigenvalues of ⟨7⟩ therefore lie in ⟨8⟩, and the same holds for those of ⟨9⟩ by the previous point, since these are either eigenvalues of ⟨10⟩ or zero.
+\item We established in the previous subsection the two relations ⟨11⟩ and ⟨12⟩. The kernel of ⟨13⟩ therefore contains the non-zero vector ⟨14⟩, hence has dimension at least 1, and the rank-nullity theorem gives ⟨15⟩. Likewise, the kernel of ⟨16⟩ contains the non-zero vector ⟨17⟩, hence ⟨18⟩. We therefore indeed have ⟨19⟩. Since the number of non-zero eigenvalues of ⟨20⟩, counted with multiplicity, equals the rank of ⟨21⟩, the analysis has at most ⟨22⟩ axes carrying non-zero inertia.
+\item Let us expand the square in the expression of the inertia of the cloud of row profiles. For every integer ⟨23⟩, we have
+@@ 4a52c3f814
+since ⟨1⟩ and ⟨2⟩ sum to 1. Multiplying by ⟨3⟩, summing over ⟨4⟩ and swapping the sums, we get:
+@@ 24fd9daefb
+Now the components ⟨1⟩ of a profile lie between 0 and 1, and therefore satisfy ⟨2⟩. We deduce, for every integer ⟨3⟩, the upper bound ⟨4⟩, hence
+@@ 8dcfd47474
+The symmetric reasoning, carried out on the cloud of column profiles which has the same inertia, gives ⟨1⟩: we therefore indeed have ⟨2⟩. Let us finally examine the case of equality, assuming for example ⟨3⟩. The equality ⟨4⟩ requires the bound ⟨5⟩ to be an equality for every pair ⟨6⟩ such that ⟨7⟩, hence for every pair since the margins are assumed strictly positive. Now ⟨8⟩ is equivalent to ⟨9⟩. Each row profile is then a vector with components in ⟨10⟩ summing to 1: it is therefore a Dirac mass, which means exactly that all the individuals with level ⟨11⟩ have one and the same level of ⟨12⟩, in other words that ⟨13⟩ is a deterministic function of ⟨14⟩. The converse is immediate by retracing the computations, each inequality then becoming an equality.
+⟨15⟩
+⟨16⟩
+@@ 009b7fd791
+Let us draw the consequences. The first is that centring is in no way a cosmetic artifice: without it, the first “principal direction” of the table would invariably be the direction ⟨1⟩, associated with the eigenvalue 1, which contains no information on the relationship between the two variables since it merely reflects the fact that the profiles are probability distributions, hence have a constant sum. This is the exact analogue of what is called in PCA the “size effect”: the first component of an uncentred PCA invariably measures the general volume of the data and not their structure. ⟨2⟩ is therefore called the \emph{trivial} eigenvalue of the problem, and subtracting ⟨3⟩ amounts exactly to removing it. In practice, some software diagonalizes ⟨4⟩ rather than ⟨5⟩ and simply ignores the first eigenvalue, which it sometimes displays: if an eigenvalue exactly equal to 1 appears at the top of the list, it is not a spectacular result, it is a trivial eigenvalue that must be discarded.
+@@ fb2fabfda1
+The second consequence concerns the interpretation of a non-trivial eigenvalue close to 1. According to the proof, an eigenvalue equal to 1 corresponds to a case of equality in Jensen's inequality, which requires the vector ⟨1⟩ to be constant on the support of each row profile, that is, ⟨2⟩ to take the same value for all the levels ⟨3⟩ actually associated with the same level ⟨4⟩. Consider then the bipartite graph whose vertices are the ⟨5⟩ levels and whose edges link ⟨6⟩ to ⟨7⟩ whenever ⟨8⟩: the previous condition means that ⟨9⟩ is constant on each connected component of this graph. Such a non-constant vector ⟨10⟩ exists if, and only if, this graph is not connected, that is, if, and only if, the table can be written, after permuting rows and columns, in block-diagonal form. A non-trivial eigenvalue equal to 1 therefore signals a \emph{partition} of the table into sub-populations that do not communicate: two groups of levels of ⟨11⟩ and two groups of levels of ⟨12⟩ such that no individual crosses the first group of one with the second group of the other. By continuity, an eigenvalue \emph{close} to 1 signals a quasi-partition, that is, a structure of almost watertight blocks, and one can then expect the first factor plane to oppose two clusters of levels very sharply. This situation is frequent in practice, and it is always good to be able to recognize it even before looking at the graph.
+@@ 1ca8850170
+The third consequence, finally, is that the upper bound ⟨1⟩ is now proved, which retrospectively legitimizes the definition of Cramér's ⟨2⟩ ⟨3⟩ given at the beginning of the part: it is indeed an indicator between 0 and 1, zero in the case of independence and equal to 1 in the case of a functional relationship, and therefore directly interpretable as the strength of a relationship, in the manner of a correlation coefficient for quantitative variables. Note that the bound ⟨4⟩ is also the maximum number of axes: in the case of a functional relationship, all the non-trivial eigenvalues are therefore equal to 1, the inertia is spread uniformly over all the axes, and no dimension reduction is possible. This is not a flaw of the method; on the contrary, it is consistent: when each level of ⟨5⟩ determines one and only one level of ⟨6⟩, there is no underlying structure to discover, only a one-to-one correspondence that a simple cross-table already makes visible. CA is designed for intermediate situations, those in which the relationship exists without being total — that is, in practice, for all the interesting situations.

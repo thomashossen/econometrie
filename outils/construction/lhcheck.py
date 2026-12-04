@@ -1,9 +1,9 @@
 import json,sys
 from playwright.sync_api import sync_playwright
-from config import WORK, OUT
+from config import WORK, OUT, REPO
 i=json.load(open(WORK+'/math_in.json'));o=json.load(open(WORK+'/math_out.json'))
 idx=[k for k,(t,d) in enumerate(i) if not d and 'html' in o[k]]
-site=OUT+'/assets'
+site=REPO+'/assets'
 html=f'<html><head><link rel="stylesheet" href="file://{site}/vendor/katex/katex.min.css"><link rel="stylesheet" href="file://{site}/css/site.css"></head><body><div class="prose" style="width:3000px">'
 html+='<p id="ref"><span class="r">Ab</span> cd</p>'
 for k in idx: html+=f'<p id="m{k}"><span class="r">Ab</span> {o[k]["html"]} cd</p>'

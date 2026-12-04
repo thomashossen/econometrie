@@ -1,0 +1,125 @@
+@@ T90f1da21be
+Introduction to principal component analysis (PCA)
+@@ 6542d153d0
+Principal component analysis (PCA), developed in France in the 1960s by Benzécri, is an exploratory method for describing a large data table of the individuals / quantitative variables kind: it is therefore suited to the huge data sets found in \emph{data warehouses}. This exploratory method simplifies the data set by reducing its dimensions, that is, the number of potential explanatory variables. More precisely, when individuals are described by a large number ⟨1⟩ of explanatory variables (concretely, more than two), no simple graphical representation can display the cloud of points formed by the data. Moreover, some variables may be redundant to some extent (as shown by the problem of near-multicollinearity already studied in econometrics) and thus blur the reading of the results. PCA therefore proposes to reduce the dimensions of a data table by projecting it onto a space of reduced dimension (along ⟨2⟩ new variables), in which all the ⟨3⟩ axes making up this projection space are pairwise orthogonal (hence uncorrelated with one another). The challenge will obviously be to “choose well” the projection axes so as to preserve the information as much as possible, in order to make it easier to read. In other words, the aim is to propose the most relevant viewpoint on the data so as to convey the most information and “distort” reality as little as possible. This is ultimately the goal of any economic or statistical model: simplifying reality without travestying it, while being complete enough to give food for thought.
+@@ cc82717393
+⟨1⟩
+⟨2⟩
+⟨3⟩
+\caption{PCA offers various viewpoints on the data: how should the best one be chosen to render the information as faithfully as possible?}
+⟨4⟩
+@@ fccee28e90
+This is why the goal of PCA could be compared to that of professional photography, namely representing a multidimensional reality on a two-dimensional medium (the photo); thus, if we consider a camel, its photo, and hence the interpretation of its shape, will depend on the angle chosen: if we decide to look at it in profile, we will make out its two humps, its tail and its four legs. Such information would not be discernible, on the other hand, if the camel were photographed from the front, as the figure above shows.
+@@ Tf073b8ab3b
+The question of centring and scaling the data
+@@ fe53865781
+Let ⟨1⟩ be a positive integer. Suppose we have ⟨2⟩ quantitative variables ⟨3⟩, for which we have ⟨4⟩ joint individual observations ⟨5⟩, ⟨6⟩ being an integer at least equal to ⟨7⟩. The data table is then represented as a matrix \textbf{X} defined in the same way as in econometrics:
+@@ 832a7fef77
+We then note that, for every integer ⟨1⟩ between 1 and ⟨2⟩, the vector ⟨3⟩ of ⟨4⟩ (where ⟨5⟩ denotes the transpose operator) represents the data of individual ⟨6⟩: it is the \emph{individual-point ⟨7⟩}. The set of individual-points ⟨8⟩ thus forms the \emph{cloud of individuals}. Likewise, for every integer ⟨9⟩ between 1 and ⟨10⟩, the vector ⟨11⟩ of ⟨12⟩ represents the data relating to the ⟨13⟩-th variable: it is the \emph{variable-point ⟨14⟩}. By analogy with the cloud of individuals, the set of variable-points ⟨15⟩ thus forms the \emph{cloud of variables}. Since, in practice, the dimensions ⟨16⟩ and ⟨17⟩ are very large in \emph{data mining}, the aim will be to reduce the dimension of the clouds of points (to 1, 2 or 3) while losing as little information as possible, which will make graphical representations easier to produce and to grasp.
+@@ 7ef150d843
+To do so, we sometimes start by centring and scaling our data: we then speak of \emph{standardized PCA}. For every integer ⟨1⟩ between 1 and ⟨2⟩, let ⟨3⟩ be the sample mean of the series ⟨4⟩: it is the mean point of the individuals for variable ⟨5⟩. Hence the vector ⟨6⟩ (⟨7⟩ for “centre of gravity”) made up of ⟨8⟩ gathers the mean points of the individuals for each of the ⟨9⟩ variables: this vector is called the \emph{barycentre} of the cloud of individuals. Let us summarize the notation:
+@@ bee40d46ec
+We can then define the matrix ⟨1⟩ of \emph{centred data}:
+@@ 376e38c34c
+We therefore have ⟨1⟩. Recall then that, for all natural numbers ⟨2⟩ and ⟨3⟩, the sample covariance between the variables ⟨4⟩ and ⟨5⟩ satisfies, by the König-Huygens formula:
+@@ 0b06449ac1
+In particular, when the integers ⟨1⟩ and ⟨2⟩ are equal, we have:
+@@ eca000ebc5
+The (sample) variance-covariance matrix ⟨1⟩ of the variables ⟨2⟩ therefore satisfies the following relation:
+⟨3⟩
+⟨4⟩⟨5⟩
+@@ b129d9862c
+
+For every integer ⟨2⟩ between 1 and ⟨3⟩, we then denote⟨1⟩ by ⟨4⟩ the ⟨5⟩-th diagonal element of the matrix ⟨6⟩: the value ⟨7⟩ then defines the sample standard deviation of the variable ⟨8⟩. We therefore define the matrix \textbf{Z} of \emph{standardized data} (centred and scaled) by:⟨9⟩
+⟨10⟩⟨11⟩
+@@ 3ec9917e11
+We then note that:
+@@ 2ffc170d50
+⟨1⟩
+For all integers ⟨2⟩ and ⟨3⟩ between 1 and ⟨4⟩, we then denote by ⟨5⟩ the sample linear correlation coefficient between columns ⟨6⟩ and ⟨7⟩. Hence, for all integers ⟨8⟩ and ⟨9⟩ between 1 and ⟨10⟩, we have:
+@@ 06cfbef76a
+In particular, for every integer ⟨1⟩, we have ⟨2⟩. We then find:
+@@ f99de28603
+If we denote by⟨1⟩ ⟨2⟩ the matrix of correlations between the columns and set ⟨3⟩, then we find ⟨4⟩. In practice, one often works on the matrix ⟨5⟩ of centred data. The advantage of centring and scaling the variables is that it allows variables with different units to be compared. But one may also prefer to work on the initial data ⟨6⟩ when they share the same units (for example, spending in euros on different food products): indeed, since scaling gives the same importance to each variable, it is rather advisable not to scale variables that share the same units. In the following part, we reason with the matrix ⟨7⟩ and the raw individual data ⟨8⟩. The reasoning is entirely analogous with the centred and scaled matrix ⟨9⟩, provided ⟨10⟩ is replaced by ⟨11⟩ and the ⟨12⟩ by ⟨13⟩. The method could even be applied to the matrix ⟨14⟩ (one then replaces⟨15⟩ ⟨16⟩ by \textbf{W} and the ⟨17⟩ by the corresponding rows of the matrix ⟨18⟩, namely the ⟨19⟩): this is in fact the method used by most statistical software.
+@@ T3fd5b0a0ac
+Reducing the dimensions of the cloud of individuals
+@@ e2e4cf3d9b
+In any case, let us not lose sight of our initial goal: finding projection axes within the cloud of individuals (in ⟨1⟩) onto which to project our data, so as to give a faithful (but simpler) picture of our data table ⟨2⟩. A projection axis is a line ⟨3⟩: if we denote by ⟨4⟩ a direction vector of this line, that is, an element of ⟨5⟩, then ⟨6⟩. How can we find the “best” possible projection line ⟨7⟩? If we denote by ⟨8⟩ the map from ⟨9⟩ to ⟨10⟩ that associates with every individual-point ⟨11⟩ its orthogonal projection onto ⟨12⟩, then ⟨13⟩ denotes the information on ⟨14⟩ conveyed by the axis ⟨15⟩, while ⟨16⟩ represents a kind of “residual”, the information on ⟨17⟩ that is not conveyed by the axis ⟨18⟩. The situation somewhat resembles that of ordinary least squares, where we sought to minimize the sum of squared residuals. This is roughly what we are now going to do, except that the “residual” of PCA is not a real number but a vector of ⟨19⟩. Yet we need a real measure of the “distance” between ⟨20⟩ and its projection ⟨21⟩ (here, in the end, we find the geometric approach to ordinary least squares again). This is where the usual Euclidean norm ⟨22⟩ comes in: the aim is therefore to find the “best” vector ⟨23⟩, which we will assume to have norm 1 for simplicity (unit vector), that solves the following program⟨24⟩:
+@@ 27a8c91693
+Now ⟨1⟩ and, as for any orthogonal projection, the vectors ⟨2⟩ and ⟨3⟩ are orthogonal. By Pythagoras' theorem, we therefore have the relation ⟨4⟩. Summing this relation over all individuals, we get⟨5⟩:
+@@ 766f3e7cbc
+When the data are centred, this relation will be reinterpreted by saying that the \emph{total inertia} of the cloud of individuals decomposes into an \emph{inertia carried} by the line ⟨1⟩ and a \emph{residual inertia}. Program ⟨2⟩ can therefore be rewritten equivalently, thanks to ⟨3⟩⟨4⟩:
+@@ 1c4a81c359
+In other words, minimizing the residual inertia amounts to maximizing the inertia carried by the axis ⟨1⟩, whose direction vector ⟨2⟩ is then called the first \emph{principal component} of the cloud of individuals. How, concretely, can ⟨3⟩ be determined? We already know that, for every integer ⟨4⟩ between 1 and ⟨5⟩, we have⟨6⟩:
+@@ cd68dd6e34
+⟨1⟩
+We must therefore solve the following optimization program⟨2⟩:
+@@ 8ecdd49e78
+For the standardized data, ⟨1⟩ is therefore replaced by ⟨2⟩, while if the correlation matrix is used, it is the latter that is substituted for ⟨3⟩. In all cases, solving this program requires the Lagrangian (a constrained optimization technique) and is therefore not required knowledge. We nevertheless give the proof for information. The first-order condition for constrained maximization requires the existence of a real number ⟨4⟩ satisfying ⟨5⟩. Before going further, let us prove the following lemma:
+@@ 28523ebead
+⟨1⟩[Matrix derivative]
+⟨2⟩
+⟨3⟩
+@@ 0bdd845e01
+Let ⟨1⟩ be a positive integer. Let ⟨2⟩ be a real symmetric matrix of size ⟨3⟩. Let ⟨4⟩ be the map from ⟨5⟩ to ⟨6⟩ defined, for every vector ⟨7⟩ of ⟨8⟩, by ⟨9⟩. Then the gradient of ⟨10⟩ satisfies, for every vector ⟨11⟩ of ⟨12⟩, ⟨13⟩.
+⟨14⟩
+@@ ea0da0e9cf
+⟨1⟩
+Let ⟨2⟩ be a positive integer. Let ⟨3⟩ be a real symmetric matrix of size ⟨4⟩. For all integers ⟨5⟩ and ⟨6⟩ between 1 and ⟨7⟩, we denote by ⟨8⟩ the entry in the ⟨9⟩-th row and ⟨10⟩-th column of the matrix ⟨11⟩. Let ⟨12⟩ be the map from ⟨13⟩ to ⟨14⟩ defined, for every vector ⟨15⟩ of ⟨16⟩ (whose components we denote by ⟨17⟩), by ⟨18⟩. Let ⟨19⟩ be a vector of ⟨20⟩. Then we have:
+@@ 86908b4848
+⟨1⟩
+This map is indeed of class ⟨2⟩, being a polynomial function of several variables. Let ⟨3⟩ be an integer between 1 and ⟨4⟩. Then we have:
+@@ 4b8e0f5846
+We therefore indeed have:
+@@ 27186e4953
+We now apply the lemma to ⟨1⟩ and to ⟨2⟩ (where ⟨3⟩ is the identity matrix of order ⟨4⟩): the equality ⟨5⟩ then becomes ⟨6⟩, that is, ⟨7⟩, which means exactly that ⟨8⟩ is an eigenvalue of ⟨9⟩ associated with the eigenvector ⟨10⟩. Our solution to the problem is therefore an eigenvector of ⟨11⟩. And the matrix ⟨12⟩ is precisely real and symmetric. It is therefore diagonalizable in an orthonormal basis. We denote by ⟨13⟩ its eigenvalues (not necessarily distinct), ordered so that ⟨14⟩ (we therefore rank them in decreasing order). But then the relation ⟨15⟩ can be rewritten ⟨16⟩, that is, since ⟨17⟩ is assumed to be a unit vector (so ⟨18⟩), ⟨19⟩. To maximize ⟨20⟩ (our objective function, the inertia carried by the line spanned by ⟨21⟩), it therefore suffices to take the largest eigenvalue ⟨22⟩ as ⟨23⟩ and then to take for ⟨24⟩ a unit eigenvector associated with ⟨25⟩. In other words, the first \emph{principal component} of our analysis is a unit eigenvector, denoted ⟨26⟩, associated with the largest eigenvalue of ⟨27⟩. It is therefore onto ⟨28⟩ that we will project our individual-points:
+@@ 3d3dbc3725
+⟨1⟩
+⟨2⟩
+⟨3⟩
+\caption{Projection of the individual-points onto the line spanned by the first principal component}
+⟨4⟩
+@@ 73c1b526bc
+⟨1⟩
+Naturally, ⟨2⟩ belongs to the plane of the experiment: it is therefore a linear combination of the variable-points ⟨3⟩, but “seen from another angle”. In other words, the vector ⟨4⟩ represents a new “abstract” variable, a combination of the original variables. It remains to be seen whether a single axis is enough to convey the information of the cloud of points sufficiently. In general it is rather insufficient, and we then look for a second principal axis, which must solve the same program ⟨5⟩, but this time we require it to be orthogonal to ⟨6⟩ (we would not want any redundant information). We will thus solve the following program⟨7⟩:
+@@ 0cef10380d
+Here again, solving this optimization program requires the Lagrangian and is therefore not required knowledge. We nevertheless give the proof for information. The first-order condition for constrained maximization requires the existence of two real numbers ⟨1⟩ and ⟨2⟩ satisfying ⟨3⟩. Let us prove a lemma to compute this gradient⟨4⟩:
+@@ edd6374d82
+Let ⟨1⟩ be a positive integer. Let ⟨2⟩ be a vector of ⟨3⟩. Let ⟨4⟩ be the map from ⟨5⟩ to ⟨6⟩ defined, for every vector ⟨7⟩ of ⟨8⟩, by ⟨9⟩. Then the gradient of ⟨10⟩ satisfies, for every vector ⟨11⟩ of ⟨12⟩, ⟨13⟩.
+⟨14⟩
+⟨15⟩
+@@ 33ad5bf42f
+⟨1⟩
+Let ⟨2⟩ be a positive integer. Let ⟨3⟩ be a vector of ⟨4⟩ (whose components we denote by ⟨5⟩). Let ⟨6⟩ be the map from ⟨7⟩ to ⟨8⟩ defined, for every vector ⟨9⟩ of ⟨10⟩, by ⟨11⟩. Let ⟨12⟩ be a vector of ⟨13⟩ (whose components we denote by ⟨14⟩). Then ⟨15⟩ (this is simply the inner product of the vectors ⟨16⟩ and ⟨17⟩). This map is indeed of class ⟨18⟩, being a polynomial function of several variables. Let ⟨19⟩ be an integer between 1 and ⟨20⟩. Then we have ⟨21⟩. We therefore indeed have⟨22⟩:
+@@ a539d20dc5
+Computing the gradients, we therefore find ⟨1⟩. We then multiply this relation by ⟨2⟩ and obtain ⟨3⟩. Given the orthogonality constraint ⟨4⟩ and the fact that the vector ⟨5⟩ has norm 1 (that is, the equality ⟨6⟩), this relation simplifies to the equality ⟨7⟩. Now ⟨8⟩ is an eigenvector of ⟨9⟩ associated with the eigenvalue ⟨10⟩. We therefore have ⟨11⟩. Transposing this relation, we obtain ⟨12⟩ (since ⟨13⟩ is symmetric, it is equal to its transpose). Thus ⟨14⟩ (by orthogonality of ⟨15⟩ and ⟨16⟩). We therefore get the relation ⟨17⟩, which means exactly that ⟨18⟩ must itself be an eigenvalue of ⟨19⟩. To maximize ⟨20⟩ (our objective function), it therefore suffices to take the largest eigenvalue after ⟨21⟩, that is, ⟨22⟩, as ⟨23⟩ and then to take for ⟨24⟩ a unit eigenvector associated with ⟨25⟩. In other words, the second {principal component} of our analysis is a unit eigenvector, denoted ⟨26⟩, associated with the eigenvalue ⟨27⟩ (if ⟨28⟩, this means that the eigenvalue ⟨29⟩ has multiplicity at least 2; but then there are at least two orthogonal eigenvectors associated with ⟨30⟩: it suffices not to take ⟨31⟩ again as the vector ⟨32⟩). We can then add ⟨33⟩ to our projection plane⟨34⟩:
+@@ ebbc72b436
+⟨1⟩
+⟨2⟩
+⟨3⟩
+\caption{Projection of the individual-points onto the plane spanned by the first two principal components}
+⟨4⟩
+@@ 2683d4cd21
+By iterating the process, we see that our cloud of individuals can be summarized along the eigenvectors of the matrix ⟨1⟩. And since the eigenvectors ⟨2⟩ of the matrix ⟨3⟩ form an orthonormal basis of ⟨4⟩, for every individual ⟨5⟩ of the cloud there are real numbers ⟨6⟩ satisfying ⟨7⟩; these real numbers satisfy, for every integer ⟨8⟩ between 1 and ⟨9⟩, ⟨10⟩ (coordinates of the orthogonal projection in the associated orthonormal basis). Overall, the projection of all the individual coordinates in the new frame satisfies ⟨11⟩, where ⟨12⟩ is the concatenation of the eigenvectors ⟨13⟩ (write out the computation to convince yourself). Of course, if all the eigenvectors are considered, we have replaced ⟨14⟩ variables ⟨15⟩ by ⟨16⟩ new dimensions ⟨17⟩. While the latter are admittedly pairwise orthogonal, we can hardly say that we have truly simplified the problem\ldots{} This is why we stop at one, two or three components (the one, two or three eigenvectors associated with the largest eigenvalues of the matrix ⟨18⟩) to summarize the information: the coordinates ⟨19⟩ and ⟨20⟩ (if we stop at two principal components) then form the “summary” of the information available for individual ⟨21⟩; our “reconstruction” of the information is then limited to ⟨22⟩. But how can we quantify how well we have summarized the available information? Clearly, the smaller the eigenvalue, the less it contributes to the inertia of the cloud (recall indeed that, if ⟨23⟩ is an eigenvector of ⟨24⟩ associated with the eigenvalue ⟨25⟩, then ⟨26⟩) measures, as the relation ⟨27⟩ indicated, the inertia carried by the line with direction vector ⟨28⟩, namely the ⟨29⟩-th principal axis (note that this result proves that the eigenvalues are all non-negative, since a norm is non-negative). Thus, in the special case where standardized data are used, we will prove that the quality of the reconstruction from the first ⟨30⟩ principal components ⟨31⟩ (associated with the eigenvalues ⟨32⟩)⟨33⟩ among all possible principal components ⟨34⟩ (associated with the eigenvalues ⟨35⟩) is assessed through the proportion ⟨36⟩, which represents the share of total inertia (equal to the sum of the eigenvalues) explained by the first ⟨37⟩ principal components. Moreover, still in the case where standardized data are used, we will prove that ⟨38⟩ represents the variance of the ⟨39⟩-th principal component of the problem. Indeed, using the notation of the previous part, namely ⟨40⟩ for the standardized data, the coordinates of the individuals in the frame formed by the principal components are ⟨41⟩. One can then prove that ⟨42⟩ is a centred matrix (exercise left to the reader). Hence, by analogy with the computation on page~⟨43⟩, the (sample) variance-covariance matrix of ⟨44⟩ satisfies⟨45⟩:
+@@ 28434c48fd
+Now, in our case, ⟨1⟩ is made up of an orthonormal basis of eigenvectors of ⟨2⟩, and hence of the correlation matrix ⟨3⟩ (since the matrices ⟨4⟩ and \textbf{R} are proportional, they have the same eigenelements). We therefore have ⟨5⟩ (write out the computation to convince yourself, remembering that the columns of ⟨6⟩ have norm 1). This result means exactly that the variance of the ⟨7⟩-th principal component is ⟨8⟩. Because of the choice of the ⟨9⟩ (ranked in decreasing order), the principal components are thus such that the variance of the first is maximal, followed by that of the second, and so on. Here we find the idea that the eigenvalue of each axis measures the “share of inertia” it explains. Let us prove it⟨10⟩:
+@@ 8b4ad55074
+⟨1⟩[Explained inertia in PCA]
+⟨2⟩
+⟨3⟩
+@@ 26fb7a9139
+Let ⟨1⟩ be a positive integer. Suppose we have ⟨2⟩ quantitative variables ⟨3⟩, for which we have ⟨4⟩ joint individual observations ⟨5⟩, ⟨6⟩ being an integer at least equal to ⟨7⟩. The data table is then represented as a matrix \textbf{X} with ⟨8⟩ rows and ⟨9⟩ columns. For every integer ⟨10⟩ between 1 and ⟨11⟩, we denote by ⟨12⟩ the sample mean of ⟨13⟩. We also denote by ⟨14⟩ the variance-covariance matrix of ⟨15⟩ and, in particular, by ⟨16⟩ its diagonal elements. Then the \emph{total inertia of the cloud of individuals} satisfies⟨17⟩:
+@@ f2be689c07
+In particular, if ⟨1⟩ is standardized, then ⟨2⟩.
+⟨3⟩
+@@ 961eb49b73
+⟨1⟩
+⟨2⟩
+Let ⟨3⟩ be a positive integer. Suppose we have ⟨4⟩ quantitative variables ⟨5⟩, for which we have ⟨6⟩ joint observations ⟨7⟩, ⟨8⟩ being an integer at least equal to ⟨9⟩. The data table is then represented as a matrix \textbf{X} with ⟨10⟩ rows and ⟨11⟩ columns. For every integer ⟨12⟩ between 1 and ⟨13⟩, we denote by ⟨14⟩ the sample mean of ⟨15⟩. We also denote by ⟨16⟩ the variance-covariance matrix of ⟨17⟩ and, in particular, by ⟨18⟩ its diagonal elements. Then the {total inertia of the cloud of individuals} indeed satisfies:
+@@ c9f523ad00
+Consequently, if ⟨1⟩ is standardized, then ⟨2⟩, a matrix which then also corresponds to the correlation matrix of ⟨3⟩. Now a correlation matrix has 1s on its diagonal. Its trace is therefore necessarily ⟨4⟩, since ⟨5⟩ has ⟨6⟩ columns.
+⟨7⟩
+@@ defb5d2b6e
+Note that, for the matrix ⟨1⟩ in which the data are centred, we have:
+@@ 01bef2d33a
+We thus recover the definition of the total inertia of the cloud that we had given when interpreting the relation ⟨1⟩ earlier. Hence the total inertia of the cloud of standardized data is ⟨2⟩. But we also have ⟨3⟩. Now the trace is invariant under cyclic permutation. We therefore have ⟨4⟩. And since the matrix ⟨5⟩ is orthonormal, ⟨6⟩. Thus the total inertia of the cloud is indeed equal to the sum of the eigenvalues, itself equal to ⟨7⟩. We can therefore decompose the variance of the cloud of individuals ⟨8⟩ into the variance explained by the first axis ⟨9⟩, the variance explained by the second axis ⟨10⟩, and so on (since the ⟨11⟩, as we have seen, correspond to the variances of the principal components): ⟨12⟩ therefore indeed represents the percentage of inertia (or of total variance) explained by the ⟨13⟩-th principal component, while ⟨14⟩ indeed represents the share of total inertia (or of total variance) explained by the first ⟨15⟩ principal components, as announced. And since the eigenvalues are non-negative, the equality ⟨16⟩ implies that each eigenvalue lies between 0 and ⟨17⟩.

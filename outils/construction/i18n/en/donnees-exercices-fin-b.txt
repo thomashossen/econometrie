@@ -1,0 +1,281 @@
+@@ De8f7c5c4a5
+Consider the dataset (M): four observations of two regressors \(X_1\), \(X_2\) and of a variable \(Y\), with \(\textbf{X}_1=(-1,1,-1,1)^T\), \(\textbf{X}_2=(-1,-1,1,1)^T\) and \(\textbf{Y}=(1,3,4,8)^T\). We study the model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\) under the Gauss-Markov assumptions, and let \(\textbf{X}\) denote the matrix whose columns are \(\textbf{1}\), \(\textbf{X}_1\) and \(\textbf{X}_2\). We obtained \(\widehat{\textbf{b}}=(4,1.5,2)^T\).
+
+(a) Compute the fitted values and the residuals, then check that \(\textbf{X}^T\widehat{\textbf{u}}=\textbf{0}\).
+
+(b) Compute the coefficient of determination.
+@@ D46f0bb75f4
+(a) \(\widehat{\textbf{Y}}=(0.5,3.5,4.5,7.5)^T\) and \(\widehat{\textbf{u}}=(0.5,-0.5,-0.5,0.5)^T\). The sum of the residuals is zero, and \(\left<\widehat{\textbf{u}},\textbf{X}_1\right>=\left<\widehat{\textbf{u}},\textbf{X}_2\right>=0\): the residuals are orthogonal to each column of \(\textbf{X}\).
+
+(b) \(\text{RSS}=4\times 0.25=1\) and \(\text{TSS}=\sum(Y_i-4)^2=9+1+0+16=26\), hence \(R^2=1-\frac{1}{26}\approx 0.962\).
+@@ D9d4c877955
+Consider the dataset (M): four observations of two regressors \(X_1\), \(X_2\) and of a variable \(Y\), with \(\textbf{X}_1=(-1,1,-1,1)^T\), \(\textbf{X}_2=(-1,-1,1,1)^T\) and \(\textbf{Y}=(1,3,4,8)^T\). We study the model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\) under the Gauss-Markov assumptions, and let \(\textbf{X}\) denote the matrix whose columns are \(\textbf{1}\), \(\textbf{X}_1\) and \(\textbf{X}_2\).
+
+(a) Compute the projection matrix \(\textbf{H}:=\textbf{X}(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\) and its diagonal entries (the leverages).
+
+(b) Check that their sum equals \(k+1\). Is any point influential according to the rule \(h_{i,i}>2\overline{h}\)?
+@@ D8ec1fcfccb
+(a) Since \((\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3\), we have \(\textbf{H}=\frac{1}{4}\textbf{X}\textbf{X}^T\). Each row of \(\textbf{X}\) has three entries equal to \(\pm 1\), so \(h_{i,i}=\frac{3}{4}\) for every \(i\).
+
+(b) \(\text{Tr}(\textbf{H})=4\times\frac{3}{4}=3=k+1\). The average leverage equals \(\frac{3}{4}\) and no leverage exceeds \(2\times\frac{3}{4}=1.5\): no point is influential according to this rule (a leverage cannot exceed 1 anyway).
+@@ D89bcdcfbcc
+Recall that \(\widehat{\textbf{b}}=\textbf{b}+(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{u}\) in the model \(\textbf{Y}=\textbf{Xb}+\textbf{u}\) with a constant.
+
+(a) Deduce that \(\widehat{\textbf{b}}\) is unbiased when \(\mathbb{E}[\textbf{u}]=\textbf{0}\).
+
+(b) Now assume \(\mathbb{E}[u_i]=c\neq 0\) for every \(i\). Show that only the constant is biased, and by how much.
+@@ D9c30035d9f
+(a) Since the matrix \(\textbf{X}\) is non-random, \(\mathbb{E}[\widehat{\textbf{b}}]=\textbf{b}+(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\mathbb{E}[\textbf{u}]=\textbf{b}\).
+
+(b) Then \(\mathbb{E}[\textbf{u}]=c\,\textbf{1}\), and \(\textbf{1}\) is the first column of \(\textbf{X}\): \(\textbf{1}=\textbf{X}\textbf{e}_1\) with \(\textbf{e}_1=(1,0,\ldots,0)^T\). So \((\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T c\,\textbf{1}=c\,\textbf{e}_1\): \(\mathbb{E}[\widehat{b}_0]=b_0+c\), and the slopes remain unbiased. A constant mean error is absorbed by the constant.
+@@ D997ba840d3
+Consider the dataset (M): four observations of two regressors \(X_1\), \(X_2\) and of a variable \(Y\), with \(\textbf{X}_1=(-1,1,-1,1)^T\), \(\textbf{X}_2=(-1,-1,1,1)^T\) and \(\textbf{Y}=(1,3,4,8)^T\). We study the model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\) under the Gauss-Markov assumptions, and let \(\textbf{X}\) denote the matrix whose columns are \(\textbf{1}\), \(\textbf{X}_1\) and \(\textbf{X}_2\). Let \(\sigma^2\) denote the common variance of the disturbances.
+
+(a) Give the variance-covariance matrix of \(\widehat{\textbf{b}}\).
+
+(b) Deduce \(\textbf{Var}(\widehat{b}_1+\widehat{b}_2)\). Why are the covariances zero here?
+@@ Dc51aea0a83
+(a) \(\textbf{Var}(\widehat{\textbf{b}})=\sigma^2(\textbf{X}^T\textbf{X})^{-1}=\frac{\sigma^2}{4}\textbf{I}_3\).
+
+(b) \(\textbf{Var}(\widehat{b}_1+\widehat{b}_2)=\frac{\sigma^2}{4}+\frac{\sigma^2}{4}+2\times 0=\frac{\sigma^2}{2}\). The covariances are zero because the columns of \(\textbf{X}\) are orthogonal: \(\textbf{X}^T\textbf{X}\) is diagonal. With correlated regressors, the estimators would be correlated too.
+@@ D14e8677f61
+Consider the dataset (M): four observations of two regressors \(X_1\), \(X_2\) and of a variable \(Y\), with \(\textbf{X}_1=(-1,1,-1,1)^T\), \(\textbf{X}_2=(-1,-1,1,1)^T\) and \(\textbf{Y}=(1,3,4,8)^T\). We study the model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\) under the Gauss-Markov assumptions, and let \(\textbf{X}\) denote the matrix whose columns are \(\textbf{1}\), \(\textbf{X}_1\) and \(\textbf{X}_2\). Consider the estimator \(\widetilde{b}_1:=\frac{1}{2}(Y_2-Y_1)\), which uses only the first two observations.
+
+(a) Show that it is linear and unbiased.
+
+(b) Compare its variance with that of \(\widehat{b}_1\), which equals \(\frac{\sigma^2}{4}\).
+@@ Daa53a98caa
+(a) \(\widetilde{b}_1\) is a linear combination of the \(Y_i\). Observations 1 and 2 have the same value of \(X_2\) (\(-1\)) and values of \(X_1\) that differ by 2: \(Y_2-Y_1=2b_1+u_2-u_1\), hence \(\widetilde{b}_1=b_1+\frac{u_2-u_1}{2}\), whose expectation is \(b_1\).
+
+(b) \(\textbf{Var}(\widetilde{b}_1)=\frac{2\sigma^2}{4}=\frac{\sigma^2}{2}\), twice that of \(\widehat{b}_1\). This is in line with the Gauss-Markov theorem: the ordinary least squares estimator is the best linear unbiased estimator (it uses all the information in the sample).
+@@ D07459adad3
+Consider the dataset (M): four observations of two regressors \(X_1\), \(X_2\) and of a variable \(Y\), with \(\textbf{X}_1=(-1,1,-1,1)^T\), \(\textbf{X}_2=(-1,-1,1,1)^T\) and \(\textbf{Y}=(1,3,4,8)^T\). We study the model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\) under the Gauss-Markov assumptions, and let \(\textbf{X}\) denote the matrix whose columns are \(\textbf{1}\), \(\textbf{X}_1\) and \(\textbf{X}_2\). The residuals are \((0.5,-0.5,-0.5,0.5)\).
+
+(a) Compute the unbiased estimator \(\widehat{\sigma^2}\).
+
+(b) How many degrees of freedom are left? What would happen with only three observations?
+@@ D0550d24c52
+(a) \(\text{RSS}=1\) and \(n-(k+1)=4-3=1\), so \(\widehat{\sigma^2}=1\).
+
+(b) Only one degree of freedom is left. With three observations, there would be as many parameters as observations: the plane would pass exactly through the three points, all the residuals would be zero and \(\sigma^2\) could not be estimated (division by 0).
+@@ D76776a0932
+Consider the dataset (M): four observations of two regressors \(X_1\), \(X_2\) and of a variable \(Y\), with \(\textbf{X}_1=(-1,1,-1,1)^T\), \(\textbf{X}_2=(-1,-1,1,1)^T\) and \(\textbf{Y}=(1,3,4,8)^T\). We study the model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\) under the Gauss-Markov assumptions, and let \(\textbf{X}\) denote the matrix whose columns are \(\textbf{1}\), \(\textbf{X}_1\) and \(\textbf{X}_2\). We obtained \(\widehat{\sigma^2}=1\).
+
+(a) Compute the estimator of the variance-covariance matrix of \(\widehat{\textbf{b}}\).
+
+(b) Deduce the standard errors of the three coefficients.
+@@ D1edd428e93
+(a) \(\widehat{\textbf{Var}}(\widehat{\textbf{b}})=\widehat{\sigma^2}(\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3\).
+
+(b) Each standard error equals \(\sqrt{0.25}=0.5\). In chapter 4, these values will be compared with the estimates \(4\), \(1.5\) and \(2\) to test their significance.
+@@ Dd54e319a69
+Consider the dataset (M): four observations of two regressors \(X_1\), \(X_2\) and of a variable \(Y\), with \(\textbf{X}_1=(-1,1,-1,1)^T\), \(\textbf{X}_2=(-1,-1,1,1)^T\) and \(\textbf{Y}=(1,3,4,8)^T\). We study the model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\) under the Gauss-Markov assumptions, and let \(\textbf{X}\) denote the matrix whose columns are \(\textbf{1}\), \(\textbf{X}_1\) and \(\textbf{X}_2\). Let \(\sigma^2\) denote the variance of the disturbances and \(\textbf{H}\) the projection matrix, whose diagonal entries all equal \(\frac{3}{4}\).
+
+(a) Compute the variance of each residual.
+
+(b) Are the residuals uncorrelated with one another?
+@@ D7e776c1758
+(a) \(\textbf{Var}(\widehat{\textbf{u}})=\sigma^2(\textbf{I}_4-\textbf{H})\), so \(\textbf{Var}(\widehat{u}_i)=\sigma^2\left(1-\frac{3}{4}\right)=\frac{\sigma^2}{4}\): the residuals are much less variable than the disturbances.
+
+(b) No: the off-diagonal entries of \(\textbf{I}_4-\textbf{H}\) are not zero. For example \(h_{1,2}=\frac{1}{4}(1-1+1)=\frac{1}{4}\), hence \(\textbf{Cov}(\widehat{u}_1,\widehat{u}_2)=-\frac{\sigma^2}{4}\). The residuals are linked, since they satisfy \(\textbf{X}^T\widehat{\textbf{u}}=\textbf{0}\).
+@@ Dae71196d81
+Consider the model \(Y_i=bX_i+u_i\), where the \(X_i\) are strictly positive and where the disturbances, uncorrelated and centred, satisfy \(\textbf{Var}(u_i)=\sigma^2X_i^2\).
+
+(a) Write the matrix \(\boldsymbol{\Omega}\) such that \(\textbf{Var}(\textbf{u})=\sigma^2\boldsymbol{\Omega}\).
+
+(b) By dividing the equation by \(X_i\), obtain a homoskedastic model, and deduce the generalized least squares estimator of \(b\).
+@@ D788eb1e4c5
+(a) \(\boldsymbol{\Omega}=\text{diag}(X_1^2,\ldots,X_n^2)\).
+
+(b) \(\dfrac{Y_i}{X_i}=b+\dfrac{u_i}{X_i}\), and \(\textbf{Var}\left(\frac{u_i}{X_i}\right)=\sigma^2\): the transformed model is homoskedastic, with a constant as its only parameter. Its least squares estimator is the mean of the explained variable:
+\[\widehat{b}_{\text{GLS}}=\dfrac{1}{n}\sum_{i=1}^{n}\dfrac{Y_i}{X_i}\]
+This is the generalized least squares estimator: less weight is given to the noisiest observations.
+@@ D68746d76e8
+We suspect that the variance of the disturbances of a model \(\textbf{Y}=\textbf{Xb}+\textbf{u}\) is proportional to the square of a regressor \(Z\), without knowing the proportionality coefficient. Describe the steps of estimation by feasible generalized least squares. Why is it called “feasible”?
+@@ D5b57eb4ce5
+The model is first estimated by ordinary least squares (an unbiased estimator, but without minimal variance) and the residuals are retrieved. The form of the heteroskedasticity is then estimated, for example by regressing \(\widehat{u}_i^2\) on \(Z_i^2\), which yields an estimator \(\widehat{\boldsymbol{\Omega}}\) of \(\boldsymbol{\Omega}\). Finally, the generalized least squares formula is applied with \(\widehat{\boldsymbol{\Omega}}\) in place of \(\boldsymbol{\Omega}\), which amounts to weighting each observation by the inverse of its estimated variance. It is called “feasible” because \(\boldsymbol{\Omega}\) is estimated rather than known: the good properties of the estimator are then guaranteed only asymptotically.
+@@ Dbd504e3a6c
+The disturbances of a model follow an AR(1) process: \(u_t=0.5\,u_{t-1}+\varepsilon_t\), where \((\varepsilon_t)\) is a white noise with variance \(0.75\).
+
+(a) Compute \(\textbf{Var}(u_t)\), \(\textbf{Cov}(u_t,u_{t-1})\) and \(\textbf{Cov}(u_t,u_{t-2})\).
+
+(b) Write the variance-covariance matrix of \((u_1,u_2,u_3)\). Which Gauss-Markov assumptions are violated?
+@@ De864741be6
+(a) \(\textbf{Var}(u_t)=\frac{0.75}{1-0.5^2}=1\), then \(\textbf{Cov}(u_t,u_{t-j})=0.5^j\): 0.5 for \(j=1\) and 0.25 for \(j=2\).
+
+(b) We obtain:
+\[\textbf{Var}\begin{pmatrix}u_1\\u_2\\u_3\end{pmatrix}=\begin{pmatrix}1&0.5&0.25\\0.5&1&0.5\\0.25&0.5&1\end{pmatrix}\]
+The disturbances remain homoskedastic, but they are correlated: the assumption of no correlation between the errors is violated.
+@@ D27d4fb6d71
+In a model with two regressors, we take for granted that the variance of \(\widehat{b}_1\) can be written: \[\textbf{Var}(\widehat{b}_1)=\frac{\sigma^2}{n\,\widetilde{\textbf{Var}}(\textbf{X}_1)\,(1-r_{12}^2)}\] where \(r_{12}\) is the sample correlation between \(X_1\) and \(X_2\).
+
+(a) By how much is this variance multiplied when \(r_{12}\) goes from 0 to 0.95?
+
+(b) Name two symptoms of near-multicollinearity and two remedies.
+@@ Dc69191fbca
+(a) By \(\frac{1}{1-0.95^2}\approx 10.3\): the standard error is multiplied by about 3.2.
+
+(b) Symptoms: unstable coefficients (which change a lot when an observation or a variable is added or removed), a high \(R^2\) while no coefficient is significant, counter-intuitive signs. Remedies: removing a redundant variable, combining variables, increasing the sample, introducing a priori information (restricted least squares) or using ridge regression.
+@@ Da0703166bf
+A Cobb-Douglas production function is estimated in logarithmic form, \(\ln(Y_i)=b_0+b_1\ln(K_i)+b_2\ln(L_i)+u_i\), and we want to impose constant returns to scale.
+
+(a) Write the constraint in the form \(\textbf{Rb}=\textbf{r}\).
+
+(b) Show that it can be imposed by estimating a transformed model by ordinary least squares, to be specified.
+@@ D56461a1277
+(a) The constraint is \(b_1+b_2=1\), that is, \(\textbf{R}=(0,1,1)\) and \(\textbf{r}=1\) (a single constraint, \(p=1\)).
+
+(b) Replacing \(b_2\) by \(1-b_1\): \(\ln(Y_i)-\ln(L_i)=b_0+b_1\big(\ln(K_i)-\ln(L_i)\big)+u_i\), that is, \(\ln\left(\frac{Y_i}{L_i}\right)=b_0+b_1\ln\left(\frac{K_i}{L_i}\right)+u_i\). Labour productivity is regressed on capital intensity, and \(\widehat{b}_2=1-\widehat{b}_1\) is then deduced. The result coincides with the restricted least squares estimator.
+@@ Dbc6803d5bb
+Consider the dataset (M): four observations of two regressors \(X_1\), \(X_2\) and of a variable \(Y\), with \(\textbf{X}_1=(-1,1,-1,1)^T\), \(\textbf{X}_2=(-1,-1,1,1)^T\) and \(\textbf{Y}=(1,3,4,8)^T\). We study the model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\) under the Gauss-Markov assumptions, and let \(\textbf{X}\) denote the matrix whose columns are \(\textbf{1}\), \(\textbf{X}_1\) and \(\textbf{X}_2\). The slopes are estimated by ridge regression with parameter \(\lambda>0\), keeping the constant \(\widehat{b}_0=4\) (the regressors being centred).
+
+(a) Show that \(\widehat{b}_{j,\text{ridge}}=\dfrac{4}{4+\lambda}\widehat{b}_j\) for \(j=1,2\), and compute the estimates for \(\lambda=4\).
+
+(b) Compare the variance and the bias of the ridge estimator with those of ordinary least squares.
+@@ D0aff94215b
+(a) For the slopes, \(\textbf{X}^T\textbf{X}+\lambda\textbf{I}\) equals \((4+\lambda)\textbf{I}_2\), so \(\widehat{b}_{j,\text{ridge}}=\frac{\left<\textbf{X}_j,\textbf{Y}\right>}{4+\lambda}=\frac{4}{4+\lambda}\widehat{b}_j\). For \(\lambda=4\), the slopes are halved: \(0.75\) and \(1\).
+
+(b) The variance is multiplied by \(\left(\frac{4}{4+\lambda}\right)^2<1\), but the estimator is biased towards 0: its expectation equals \(\frac{4}{4+\lambda}b_j\). Ridge regression trades a little bias for a lot of variance, which is attractive under near-multicollinearity.
+@@ D8a04a2d805
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions. In the model without a constant, we obtained \(\widehat{b}_c=\frac{83}{55}\).
+
+(a) Compute the sum of the residuals of this model. Is it zero?
+
+(b) Why is the \(R^2\) reported by software for a model without a constant misleading?
+@@ D22cf1cd813
+(a) \(\sum\widehat{u}_i=\sum Y_i-\widehat{b}_c\sum X_i=25-\frac{83}{55}\times 15\approx 2.36\neq 0\). Without a constant, the column \(\textbf{1}\) is not in the space onto which we project: there is no reason for the residuals to sum to zero.
+
+(b) The analysis of variance equation \(\text{TSS}=\text{ESS}+\text{RSS}\) no longer holds. Software then computes an “uncentred” \(R^2\), which compares variability around 0 rather than around the mean: it is generally very high and cannot be compared with the \(R^2\) of a model with a constant.
+@@ D9748ac5989
+Interpret the marginal effects in the following estimated models.
+
+(a) \(\widehat{Y}=10+2X_1+0.5X_2-0.1X_2^2\): effect of \(X_2\)? For which value of \(X_2\) does it become negative?
+
+(b) \(\widehat{Y}=1+2X_1+3X_2+0.5X_1X_2\): effect of \(X_1\) when \(X_2=4\)?
+
+(c) \(\widehat{\ln(Y)}=3+0.4\ln(X_1)+0.02X_2\): effects of \(X_1\) and \(X_2\)?
+@@ D68a8e1115f
+(a) The marginal effect equals \(\frac{\partial Y}{\partial X_2}=0.5-0.2X_2\): positive as long as \(X_2<2.5\), negative beyond. \(Y\) first increases and then decreases with \(X_2\): this is a threshold effect.
+
+(b) \(\frac{\partial Y}{\partial X_1}=2+0.5X_2\), that is, 4 when \(X_2=4\): with an interaction, the effect of \(X_1\) depends on the level of \(X_2\).
+
+(c) A 1% rise in \(X_1\) increases \(Y\) by about 0.4% (elasticity); a one-unit rise in \(X_2\) increases \(Y\) by about 2%, all else being equal.
+@@ D0cb07e28c1
+A model with a constant estimated on \(n=5\) observations with \(k=1\) regressor has an \(R^2\) of 0.64. A second regressor is added, and the \(R^2\) rises to 0.70.
+
+(a) Compute the adjusted \(R^2\) of both models.
+
+(b) Which model should be preferred? Why can the \(R^2\) not be compared directly?
+@@ Dac0b2a0bbe
+(a) With \(\overline{R^2}=1-\frac{(1-R^2)(n-1)}{n-(k+1)}\): for the first model, \(1-\frac{0.36\times 4}{3}=0.52\); for the second, \(1-\frac{0.30\times 4}{2}=0.40\).
+
+(b) The adjusted \(R^2\) falls: adding the second regressor does not improve the fit enough to make up for the degree of freedom lost, and the first model is preferred. The \(R^2\) mechanically increases as soon as a variable is added, even a useless one: it cannot be used to compare models of different sizes.
+@@ D7ece7068d7
+We compare two models explaining the same variable on the same \(n=50\) observations. Model A has \(K=3\) parameters and a residual sum of squares of 200; model B has \(K=5\) parameters and a residual sum of squares of 190.
+
+(a) Compute the AIC and BIC of both models.
+
+(b) Which model should be retained?
+@@ D65ed91a72d
+(a) With \(\text{AIC}=n\ln\left(\frac{\text{RSS}}{n}\right)+2K\) and \(\text{BIC}=n\ln\left(\frac{\text{RSS}}{n}\right)+K\ln(n)\):
+\[\text{AIC}_A=50\ln 4+6\approx 75.3\qquad\text{AIC}_B=50\ln 3.8+10\approx 76.8\]
+\[\text{BIC}_A=50\ln 4+3\ln 50\approx 81.1\qquad\text{BIC}_B=50\ln 3.8+5\ln 50\approx 86.3\]
+(b) Both criteria are lower for model A: it is retained. The fall in the residual sum of squares made possible by B’s two additional parameters does not make up for the penalty they entail.
+@@ D5557731289
+The monthly wage \(Y\) (in euros) is estimated as a function of experience \(E\) (in years) and of the indicator \(H\) (1 for a man, 0 for a woman): \(\widehat{Y}=1200+50E+200H+20E\times H\).
+
+(a) Write the estimated equation for women, then for men.
+
+(b) What is the estimated wage gap between a man and a woman with ten years of experience?
+@@ De85dbf2619
+(a) For women (\(H=0\)): \(\widehat{Y}=1200+50E\). For men (\(H=1\)): \(\widehat{Y}=1400+70E\). The indicator shifts the constant, the interaction changes the slope: each year of experience brings men 20 euros more.
+
+(b) The gap equals \(200+20\times 10=400\) euros a month in favour of men.
+@@ D246e28f893
+A hiring subsidy policy is introduced in one region (treated group) and not in a neighbouring region (control group). The average employment rate (in %) is 60 before and 66 after in the treated region, 58 before and 61 after in the control region.
+
+(a) Compute the difference-in-differences estimator of the effect of the policy.
+
+(b) Write the regression that yields this estimator. What identifying assumption is made?
+@@ Da56db71c49
+(a) \((66-60)-(61-58)=6-3=3\) percentage points.
+
+(b) \(Y_{i,t}=b_0+b_1T_i+b_2P_t+b_3T_iP_t+u_{i,t}\), where \(T_i\) indicates the treated group and \(P_t\) the period after the reform: \(\widehat{b}_3\) is the difference-in-differences estimator. “Parallel trends” are assumed: without the policy, employment would have evolved in the same way in both regions.
+@@ Df5a2a77935
+The linear probability model \(\mathbb{P}(Y_i=1)=b_0+b_1X_i\) is estimated by ordinary least squares, where \(Y_i\) equals 1 if customer \(i\) buys and \(X_i\) is his income in thousands of euros. We obtain \(\widehat{b}_0=0.2\) and \(\widehat{b}_1=0.05\).
+
+(a) Interpret \(\widehat{b}_1\) and compute the predicted probability for \(X=10\) and for \(X=20\).
+
+(b) What are the two flaws of this model brought out here?
+@@ D153abbf634
+(a) An extra thousand euros of income increases the probability of purchase by 5 points. The predicted probability equals 0.7 for \(X=10\), but 1.2 for \(X=20\).
+
+(b) The predictions may fall outside \([0,1]\), which makes no sense for a probability. Moreover, the disturbance is heteroskedastic: its variance \(p_i(1-p_i)\) depends on \(X_i\). This is what motivates logit and probit models.
+@@ Db88683c1f0
+A binary choice is modelled by a latent variable \(Y_i^*=\textbf{x}_i^T\textbf{b}+\varepsilon_i\), with \(Y_i=1\) if \(Y_i^*>0\) and \(Y_i=0\) otherwise. The distribution of \(\varepsilon_i\) is symmetric, with cumulative distribution function \(F\).
+
+(a) Show that \(\mathbb{P}(Y_i=1)=F(\textbf{x}_i^T\textbf{b})\).
+
+(b) Why does this model fix the main flaw of the linear probability model?
+@@ D7d7e671d43
+(a) \(\mathbb{P}(Y_i=1)=\mathbb{P}(\varepsilon_i>-\textbf{x}_i^T\textbf{b})=1-F(-\textbf{x}_i^T\textbf{b})=F(\textbf{x}_i^T\textbf{b})\), the last equality following from the symmetry of the distribution.
+
+(b) A cumulative distribution function takes its values in \([0,1]\): the predicted probabilities always lie between 0 and 1, whatever \(\textbf{x}_i\). With \(F=\Lambda\) we obtain the logit, with \(F=\Phi\) the probit.
+@@ D50ff14a3cd
+An estimated logit model gives \(\mathbb{P}(Y=1)=\Lambda(-1+0.5X)\), with \(\Lambda(z)=\dfrac{1}{1+\mathrm{e}^{-z}}\).
+
+(a) Compute the predicted probability for \(X=2\) and for \(X=4\).
+
+(b) Interpret the coefficient 0.5 using the odds ratio.
+@@ D7d227c8403
+(a) For \(X=2\), the index equals 0 and the probability \(\Lambda(0)=0.5\). For \(X=4\), the index equals 1 and the probability \(\Lambda(1)=\frac{1}{1+\mathrm{e}^{-1}}\approx 0.731\).
+
+(b) In a logit, \(\ln\frac{p}{1-p}=-1+0.5X\): each additional unit of \(X\) multiplies the odds \(\frac{p}{1-p}\) by \(\mathrm{e}^{0.5}\approx 1.65\), that is, a 65% increase. The coefficient cannot be read directly as an effect on the probability.
+@@ D4890a79cb7
+An estimated probit model gives \(\mathbb{P}(Y=1)=\Phi(-1+0.5X)\), where \(\Phi\) is the cumulative distribution function of the standard normal distribution.
+
+(a) Compute the predicted probability for \(X=2\) and for \(X=4\) (given \(\Phi(1)\approx 0.841\)).
+
+(b) A logit estimated on the same data would give coefficients about 1.6 times larger. Why?
+@@ Da9474ab7d8
+(a) For \(X=2\), \(\Phi(0)=0.5\); for \(X=4\), \(\Phi(1)\approx 0.841\).
+
+(b) The standard logistic distribution has a variance of \(\frac{\pi^2}{3}\approx 3.3\), against 1 for the standard normal distribution: its quantiles are about \(\sqrt{3.3}\approx 1.8\) times larger, and in practice the coefficients of a logit are 1.6 to 1.8 times those of a probit. The predicted probabilities, on the other hand, are very close.
+@@ D9270b0ea72
+Take the logit \(\mathbb{P}(Y=1)=\Lambda(-1+0.5X)\) and the probit \(\mathbb{P}(Y=1)=\Phi(-1+0.5X)\) of the previous pages.
+
+(a) Compute the marginal effect of \(X\) at \(X=4\) in the logit, then in the probit (given \(\varphi(1)\approx 0.242\)).
+
+(b) At which point is the marginal effect largest?
+@@ Dc186e3a017
+(a) In the logit, the marginal effect equals \(\Lambda(z)\big(1-\Lambda(z)\big)b\) with \(z=1\): \(0.731\times 0.269\times 0.5\approx 0.098\). In the probit, it equals \(\varphi(z)b=0.242\times 0.5\approx 0.121\). One more unit of \(X\) increases the probability by about 10 to 12 points.
+
+(b) The density is largest at 0: the marginal effect is therefore largest where the index is zero, that is, at \(X=2\), where the probability equals 0.5. It then equals \(0.25\times 0.5=0.125\) in the logit.
+@@ D946268d3ff
+A logit with three regressors, estimated on 120 observations, has a log-likelihood of \(-40\). The model reduced to the constant alone has a log-likelihood of \(-60\).
+
+(a) Compute McFadden’s pseudo-\(R^2\).
+
+(b) Test the joint nullity of the three coefficients of the regressors at the 5% level (the 95% quantile of a \(\chi^2\) distribution with 3 degrees of freedom equals 7.81).
+@@ D6aac27fd19
+(a) \(R^2_{\text{McF}}=1-\frac{-40}{-60}=\frac{1}{3}\approx 0.33\).
+
+(b) The likelihood ratio statistic equals \(LR=2\big(-40-(-60)\big)=40\), to be compared with 7.81. The null hypothesis is rejected: the regressors are jointly significant.
+@@ Db82c32087b
+(a) Let \(X\sim\mathcal N(10,4)\). Compute \(\mathbb{P}([X\leq 12])\) and \(\mathbb{P}([8\leq X\leq 12])\), given that \(\Phi(1)\approx 0.841\).
+
+(b) Let \(Y\sim\mathcal N(5,9)\), independent of \(X\). What is the distribution of \(X+Y\)? of \(2X-3\)?
+
+(c) 100 independent observations are drawn from a distribution with expectation 2 and variance 9. What does the central limit theorem say about their mean? Estimate the probability that it exceeds 2.6.
+@@ De6c017e2f7
+(a) \(\frac{X-10}{2}\) follows a standard normal distribution: \(\mathbb{P}([X\leq 12])=\Phi(1)\approx 0.841\) and \(\mathbb{P}([8\leq X\leq 12])=\Phi(1)-\Phi(-1)=2\Phi(1)-1\approx 0.683\).
+
+(b) By stability of the normal distribution: \(X+Y\sim\mathcal N(15,13)\) (the variances add up thanks to independence) and \(2X-3\sim\mathcal N(17,16)\).
+
+(c) The mean \(\overline{X}_{100}\) approximately follows the distribution \(\mathcal N\left(2,\frac{9}{100}\right)\), with standard deviation 0.3. So \(\mathbb{P}([\overline{X}_{100}>2.6])\approx 1-\Phi(2)\approx 0.023\).
+@@ D2c21eed34d
+Take the dataset (D): five joint observations of \(X\) and \(Y\), with \(\textbf{X}=(1,2,3,4,5)\) and \(\textbf{Y}=(3,5,4,7,6)\). We study the model \(Y_i=a+bX_i+u_i\) under the Gauss-Markov assumptions. We add the assumption of normally distributed disturbances, with variance \(\sigma^2\).
+
+(a) What is the distribution of \(\widehat{b}\)?
+
+(b) What is the distribution of \(\dfrac{3\,\widehat{\sigma^2}}{\sigma^2}\)? Why is the independence between \(\widehat{b}\) and \(\widehat{\sigma^2}\) important?

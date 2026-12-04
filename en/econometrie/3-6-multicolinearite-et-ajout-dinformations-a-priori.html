@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multicollinearity and adding a priori information | Econometrics</title>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../../" data-page="3.6" data-course="econometrie">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Econometrics</span></a><nav class="cours-onglets" aria-label="Choice of course"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html" aria-current="page">Econometrics</a><a href="../data-mining/chapitre-1.html">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html">Applied econometrics</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Search the site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Search</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Tools"><a href="../exercices.html">Exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a class="langue" href="../../econometrie/3-6-multicolinearite-et-ajout-dinformations-a-priori.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Course outline"><div class="titre-cours">Econometrics</div>
+<div class="chap"><a href="../econometrie/a-propos-du-cours.html"><span class="n"></span><span>Course overview</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../econometrie/chapitre-1.html"><span class="n">1</span><span>Overview</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie/1-1-quest-ce-que-leconometrie.html">What is econometrics?</a>
+<div class="subs">
+<a href="../econometrie/1-1-1-historique-et-developpement-de-la-discipline.html">History and development of the discipline</a>
+<a href="../econometrie/1-1-2-les-objectifs-de-leconometrie.html">The aims of econometrics</a>
+<a href="../econometrie/1-1-3-les-differents-types-de-donnees.html">The different types of data</a>
+<a href="../econometrie/1-1-4-pre-requis.html">Prerequisites</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/1-2-rappels-sur-les-matrices-et-lalgebre-lineaire.html">Reminders on matrices and linear algebra</a>
+<div class="subs">
+<a href="../econometrie/1-2-1-calcul-matriciel-definitions-et-operations-element.html">Matrix calculus: definitions and elementary operations</a>
+<a href="../econometrie/1-2-2-diagonalisation-des-matrices-carrees.html">Diagonalization of square matrices</a>
+<a href="../econometrie/1-2-3-quelques-rappels-dalgebre-lineaire-et-dalgebre-bil.html">A few reminders of linear and bilinear algebra</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/1-3-1-fonctions-usuelles-lineaires-quadratiques-et-expon.html">Reminders of analysis</a>
+<div class="subs">
+<a href="../econometrie/1-3-1-fonctions-usuelles-lineaires-quadratiques-et-expon.html">Usual functions: linear, quadratic and exponential</a>
+<a href="../econometrie/1-3-2-fonctions-de-plusieurs-variables.html">Functions of several variables</a>
+<a href="../econometrie/1-3-3-optimisation-de-fonctions-a-plusieurs-variables.html">Optimization of functions of several variables</a>
+<a href="../econometrie/1-3-4-complements-sur-loptimisation.html">Further topics in optimization</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/1-4-1-mesures-de-probabilite-et-variables-aleatoires.html">Reminders on probability</a>
+<div class="subs">
+<a href="../econometrie/1-4-1-mesures-de-probabilite-et-variables-aleatoires.html">Probability measures and random variables</a>
+<a href="../econometrie/1-4-2-moments-dune-variable-aleatoire-et-dun-vecteur-ale.html">Moments of a random variable and of a random vector</a>
+<a href="../econometrie/1-4-3-convergence-de-variables-aleatoires.html">Convergence of random variables</a>
+</div>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie/chapitre-2.html"><span class="n">2</span><span>Simple linear regression</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Introduction: building a regression model</a>
+<div class="subs">
+<a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Building a “good” econometric model: an approach by example</a>
+<a href="../econometrie/2-1-2-modeliser-la-tendance-resumante-lajustement-du-nua.html">Modelling the summary trend: fitting the scatter plot</a>
+<a href="../econometrie/2-1-3-le-modele-de-regression-lineaire-simple-reflexions.html">The simple linear regression model: thoughts on the assumptions</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/2-2-1-rappel-de-statistiques.html">Ordinary least squares: the algebraic point of view</a>
+<div class="subs">
+<a href="../econometrie/2-2-1-rappel-de-statistiques.html">Statistical reminders</a>
+<a href="../econometrie/2-2-2-resolution-du-programme-des-moindres-carres-ordina.html">Solving the ordinary least squares (OLS) program</a>
+<a href="../econometrie/2-2-3-premieres-proprietes-des-estimateurs-des-mco-et-ty.html">First properties of OLS estimators and a typology of points</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/2-3-1-equivalence-des-points-de-vue-algebrique-et-geomet.html">Ordinary least squares: the geometric point of view</a>
+<div class="subs">
+<a href="../econometrie/2-3-1-equivalence-des-points-de-vue-algebrique-et-geomet.html">Equivalence of the algebraic and geometric points of view</a>
+<a href="../econometrie/2-3-2-proprietes-geometriques-des-residus-et-analyse-de.html">Geometric properties of the residuals and analysis of variance</a>
+<a href="../econometrie/2-3-3-lien-entre-coefficient-de-determination-et-coeffic.html">Link between the coefficient of determination and the linear correlation coefficient</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/2-4-le-theoreme-de-gauss-markov.html">The Gauss-Markov theorem</a>
+<div class="subs">
+<a href="../econometrie/2-4-1-esperance-des-estimateurs-des-moindres-carres-ordi.html">Expectation of the ordinary least squares (OLS) estimators</a>
+<a href="../econometrie/2-4-2-calcul-de-la-variance-des-estimateurs-des-mco.html">Computing the variance of the OLS estimators</a>
+<a href="../econometrie/2-4-3-minimalite-de-la-variance-des-estimateurs-des-mco.html">Minimality of the variance of the OLS estimators</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/2-5-1-estimateur-de-la-variance-de-lalea-sous-hypothese.html">Estimating variances</a>
+<div class="subs">
+<a href="../econometrie/2-5-1-estimateur-de-la-variance-de-lalea-sous-hypothese.html">Estimator of the disturbance variance under homoskedasticity</a>
+<a href="../econometrie/2-5-2-erreur-type-des-estimateurs-des-moindres-carres-or.html">Standard error of the ordinary least squares estimators</a>
+<a href="../econometrie/2-5-3-esperance-et-variance-des-residus.html">Expectation and variance of the residuals</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/2-6-1-statut-de-la-constante-et-modeles-lineaires-simple.html">Choosing and interpreting simple linear models</a>
+<div class="subs">
+<a href="../econometrie/2-6-1-statut-de-la-constante-et-modeles-lineaires-simple.html">Status of the constant and simple linear models without a constant</a>
+<a href="../econometrie/2-6-2-effet-de-changements-dunites.html">Effect of changes of units</a>
+<a href="../econometrie/2-6-3-modeles-linearisables-et-interpretation-de-la-pent.html">Linearizable models and interpretation of the slope of the regression line</a>
+<a href="../econometrie/2-6-4-le-modele-logistique-et-les-phenomenes-de-diffusio.html">The logistic model and diffusion phenomena</a>
+<a href="../econometrie/2-6-5-linearisation-et-estimation-du-modele-logistique.html">Linearizing and estimating the logistic model</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/2-7-conclusion-sur-le-modele-lineaire-simple.html">Conclusion on the simple linear model</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../econometrie/chapitre-3.html"><span class="n">3</span><span>Multiple linear regression</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie/3-1-1-le-biais-domission-ou-les-limites-du-modele-lineai.html">Introduction to the multiple linear model</a>
+<div class="subs">
+<a href="../econometrie/3-1-1-le-biais-domission-ou-les-limites-du-modele-lineai.html">Omitted variable bias, or the limits of the simple linear model</a>
+<a href="../econometrie/3-1-2-le-modele-de-regression-lineaire-multiple-premiere.html">The multiple linear regression model: first assumptions</a>
+<a href="../econometrie/3-1-3-labsence-de-multicolinearite-une-specificite-du-mo.html">No multicollinearity: a specific feature of the multiple model</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/3-2-1-approche-algebrique-lutilisation-de-matrices.html">Ordinary least squares</a>
+<div class="subs">
+<a href="../econometrie/3-2-1-approche-algebrique-lutilisation-de-matrices.html">Algebraic approach: using matrices</a>
+<a href="../econometrie/3-2-2-premieres-proprietes-des-estimateurs-des-mco.html">First properties of the OLS estimators</a>
+<a href="../econometrie/3-2-3-matrices-de-projection-et-typologie-des-points.html">Projection matrices and a typology of points</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/3-3-le-theoreme-de-gauss-markov.html">The Gauss-Markov theorem</a>
+<div class="subs">
+<a href="../econometrie/3-3-1-esperance-des-estimateurs-des-moindres-carres-ordi.html">Expectation of the ordinary least squares (OLS) estimators</a>
+<a href="../econometrie/3-3-2-calcul-de-la-variance-des-estimateurs-des-mco.html">Computing the variance of the OLS estimators</a>
+<a href="../econometrie/3-3-3-minimalite-de-la-variance-des-estimateurs-des-mco.html">Minimality of the variance of the OLS estimators</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/3-4-1-estimateur-de-la-variance-de-lalea-sous-lhypothese.html">Estimating variances</a>
+<div class="subs">
+<a href="../econometrie/3-4-1-estimateur-de-la-variance-de-lalea-sous-lhypothese.html">Estimator of the disturbance variance under the homoskedasticity assumption</a>
+<a href="../econometrie/3-4-2-erreur-type-des-estimateurs-des-moindres-carres-or.html">Standard error of the ordinary least squares estimators</a>
+<a href="../econometrie/3-4-3-esperance-et-variance-des-residus.html">Expectation and variance of the residuals</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/3-5-1-estimateur-des-moindres-carres-generalises-mcg.html">Relaxing the Gauss-Markov assumptions</a>
+<div class="subs">
+<a href="../econometrie/3-5-1-estimateur-des-moindres-carres-generalises-mcg.html">The generalized least squares (GLS) estimator</a>
+<a href="../econometrie/3-5-2-heteroscedasticite-des-perturbations-et-moindres-c.html">Heteroskedastic disturbances and feasible generalized least squares</a>
+<a href="../econometrie/3-5-3-introduction-aux-series-temporelles-et-phenomenes.html">Introduction to time series and autocorrelation phenomena</a>
+</div>
+</div>
+<div class="sec ouvert"><a href="../econometrie/3-6-multicolinearite-et-ajout-dinformations-a-priori.html" aria-current="page">Multicollinearity and adding a priori information</a>
+<div class="subs">
+<a href="../econometrie/3-6-1-effets-de-la-quasi-multicolinearite-et-premieres-s.html">Effects of near-multicollinearity and first remedies</a>
+<a href="../econometrie/3-6-2-lestimateur-des-moindres-carres-sous-contrainte-mc.html">The restricted least squares (RLS) estimator</a>
+<a href="../econometrie/3-6-3-la-regression-ridge.html">Ridge regression</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/3-7-1-modeles-lineaires-multiples-sans-constante.html">Interpreting models and their limits</a>
+<div class="subs">
+<a href="../econometrie/3-7-1-modeles-lineaires-multiples-sans-constante.html">Multiple linear models without a constant</a>
+<a href="../econometrie/3-7-2-interpretation-des-effets-marginaux.html">Interpreting marginal effects</a>
+<a href="../econometrie/3-7-3-des-limites-du-coefficient-de-determination-au-r2.html">From the limits of the coefficient of determination to the adjusted R²</a>
+<a href="../econometrie/3-7-4-choisir-entre-plusieurs-modeles-criteres-dinformat.html">Choosing between several models: information criteria</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/3-8-utilisation-de-variables-dichotomiques.html">Using dummy variables</a>
+<div class="subs">
+<a href="../econometrie/3-8-1-regresseurs-dichotomiques-et-application-aux-varia.html">Dummy regressors and application to interaction variables</a>
+<a href="../econometrie/3-8-2-estimer-leffet-dun-traitement-le-modele-diff-in-di.html">Estimating the effect of a “treatment”: the diff-in-diff model</a>
+<a href="../econometrie/3-8-3-estimation-de-variables-dichotomiques-le-modele-de.html">Estimating dummy variables: the linear probability model</a>
+<a href="../econometrie/3-8-4-des-limites-du-modele-de-probabilite-lineaire-aux.html">From the limits of the linear probability model to index models</a>
+<a href="../econometrie/3-8-5-le-modele-logit.html">The logit model</a>
+<a href="../econometrie/3-8-6-le-modele-probit.html">The probit model</a>
+<a href="../econometrie/3-8-7-effets-marginaux-dans-les-modeles-logit-et-probit.html">Marginal effects in logit and probit models</a>
+<a href="../econometrie/3-8-8-estimation-des-modeles-logit-et-probit-et-qualite.html">Estimating logit and probit models and goodness of fit</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/3-9-conclusion-sur-le-modele-lineaire-multiple.html">Conclusion on the multiple linear model</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie/chapitre-4.html"><span class="n">4</span><span>Statistical tests</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie/4-1-1-rappels-de-premiere-et-deuxieme-annees-sur-la-loi.html">On the assumption of normally distributed disturbances</a>
+<div class="subs">
+<a href="../econometrie/4-1-1-rappels-de-premiere-et-deuxieme-annees-sur-la-loi.html">First- and second-year reminders on the normal distribution</a>
+<a href="../econometrie/4-1-2-lois-suivies-par-les-estimateurs-des-mco-et-de-la.html">Distributions of the OLS estimators and of the homoskedastic variance estimator</a>
+<a href="../econometrie/4-1-3-premiere-approche-des-tests-tester-la-normalite-de.html">A first approach to tests: testing the normality of the disturbances</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/4-2-1-la-loi-du-khi2.html">Testing the significance of regression coefficients</a>
+<div class="subs">
+<a href="../econometrie/4-2-1-la-loi-du-khi2.html">The χ2 distribution</a>
+<a href="../econometrie/4-2-2-loi-de-student-et-test-de-significativite-individu.html">Student’s distribution and the individual significance test</a>
+<a href="../econometrie/4-2-3-loi-de-fisher-et-test-dun-ensemble-de-contraintes.html">Fisher’s distribution and testing a set of linear constraints</a>
+<a href="../econometrie/4-2-4-le-test-de-chow-de-stabilite-des-coefficients.html">The Chow test of coefficient stability</a>
+<a href="../econometrie/4-2-5-le-test-de-chow-avec-des-variables-indicatrices.html">The Chow test with indicator variables</a>
+<a href="../econometrie/4-2-6-prevision-et-intervalle-de-prevision.html">Forecasting and prediction intervals</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/4-3-tester-labsence-dautocorrelation-entre-les-erreurs.html">Testing for no autocorrelation in the errors</a>
+<div class="subs">
+<a href="../econometrie/4-3-1-le-test-de-durbin-watson-1950-et-le-test-de-durbin.html">The Durbin-Watson test (1950) and the Durbin test (1970)</a>
+<a href="../econometrie/4-3-2-les-tests-de-box-pierce-1970-ljung-box-1978-et-bre.html">The Box-Pierce (1970), Ljung-Box (1978) and Breusch-Godfrey (1978) tests</a>
+<a href="../econometrie/4-3-3-utiliser-un-test-de-fisher-pour-detecter-lautocorr.html">Using a Fisher test to detect autocorrelation</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/4-4-tester-lhomoscedasticite-des-perturbations.html">Testing the homoskedasticity of the disturbances</a>
+<div class="subs">
+<a href="../econometrie/4-4-1-le-test-de-goldfeld-quandt-1965.html">The Goldfeld-Quandt test (1965)</a>
+<a href="../econometrie/4-4-2-le-test-de-breusch-pagan-1979-et-sa-variante-avec.html">The Breusch-Pagan test (1979) and its Fisher-test variant</a>
+<a href="../econometrie/4-4-3-le-test-de-white-1980-et-sa-variante-avec-un-test.html">The White test (1980) and its Fisher-test variant</a>
+<a href="../econometrie/4-4-4-erreurs-types-robustes-a-lheteroscedasticite-et-a.html">Heteroskedasticity- and autocorrelation-robust standard errors</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/4-5-detecter-les-risques-de-quasi-multicolinearite.html">Detecting the risks of near-multicollinearity</a>
+<div class="subs">
+<a href="../econometrie/4-5-1-letude-de-la-matrice-des-correlations-entre-les-re.html">Examining the correlation matrix of the regressors</a>
+<a href="../econometrie/4-5-2-le-test-de-farrar-glauber-1967.html">The Farrar-Glauber test (1967)</a>
+<a href="../econometrie/4-5-3-lindice-de-conditionnement-de-belsley-kuh-et-welsc.html">The Belsley, Kuh and Welsch condition index (1980)</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/4-6-conclusion-sur-la-statistique-inferentielle.html">Conclusion on inferential statistics</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie/chapitre-5.html"><span class="n">5</span><span>Endogeneity of the regressors and non-normal errors <span class="hp">(M1)</span></span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie/5-1-1-la-question-des-erreurs-de-mesure.html">Endogeneity versus exogeneity of the explanatory variables</a>
+<div class="subs">
+<a href="../econometrie/5-1-1-la-question-des-erreurs-de-mesure.html">The question of measurement errors</a>
+<a href="../econometrie/5-1-2-complements-sur-les-probabilites-multidimensionnel.html">Further results on multivariate probability</a>
+<a href="../econometrie/5-1-3-esperance-conditionnee-par-une-variable-aleatoire.html">Expectation conditional on a random variable</a>
+<a href="../econometrie/5-1-4-lhypothese-dexogeneite-des-variables-explicatives.html">The assumption of exogenous explanatory variables</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/5-2-1-proprietes-asymptotiques-des-estimateurs-des-mco.html">Estimation methods under endogeneity</a>
+<div class="subs">
+<a href="../econometrie/5-2-1-proprietes-asymptotiques-des-estimateurs-des-mco.html">Asymptotic properties of the OLS estimators</a>
+<a href="../econometrie/5-2-2-la-methode-des-variables-instrumentales.html">The instrumental variables method</a>
+<a href="../econometrie/5-2-3-application-introduction-aux-modeles-a-equations-s.html">Application: an introduction to simultaneous equation models</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/5-3-1-maximum-de-vraisemblance-et-distribution-asymptoti.html">Advanced statistical tests</a>
+<div class="subs">
+<a href="../econometrie/5-3-1-maximum-de-vraisemblance-et-distribution-asymptoti.html">Maximum likelihood and the asymptotic distribution of the OLS estimators</a>
+<a href="../econometrie/5-3-2-tests-asymptotiques-student-fisher-wald.html">Asymptotic tests: Student, Fisher, Wald</a>
+</div>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie/tables-statistiques.html"><span class="n"></span><span>Statistical tables</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie/c-table-de-la-loi-normale-centree-reduite.html">Table of the standard normal distribution</a>
+</div>
+<div class="sec"><a href="../econometrie/c-table-de-la-loi-de-student.html">Table of the Student distribution</a>
+</div>
+<div class="sec"><a href="../econometrie/c-tables-de-la-loi-de-fisher.html">Tables of the Fisher distribution</a>
+</div>
+<div class="sec"><a href="../econometrie/c-table-de-la-loi-du-khi2.html">Table of the χ² distribution</a>
+</div>
+<div class="sec"><a href="../econometrie/c-valeurs-critiques-du-test-de-durbin-watson.html">Critical values of the Durbin-Watson test</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">All exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../econometrie/chapitre-3.html">Chapter 3 · Multiple linear regression</a> · 3.6</div><h1 class="titre">Multicollinearity and adding <em>a priori</em> information</h1>
+<div class="prose">
+<p>The fourth Gauss-Markov assumption is fundamental in that it guarantees that the matrix <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mtext mathvariant="bold">X</mtext><mi>T</mi></msup><mtext mathvariant="bold">X</mtext></mrow><annotation encoding="application/x-tex">\textbf{X}^T\textbf{X}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9173em;"></span><span class="mord"><span class="mord text"><span class="mord textbf">X</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9173em;"><span style="top:-3.139em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord textbf">X</span></span></span></span></span> (with the usual notation) is invertible. It therefore ensures that the ordinary least squares estimators are well defined. Concretely, this assumption means that the explanatory variables <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>X</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>X</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(X_1,\ldots,X_k)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> (again with the usual notation) are linearly independent. In practice, however, it is rare (barring an obvious specification error in the model) for variables to be perfectly related. Nevertheless, the economic variables involved are commonly more or less related to one another, without there being an exact linear relationship between them. There may therefore be “approximate” relationships between the explanatory variables, without the matrix <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mtext mathvariant="bold">X</mtext><mi>T</mi></msup><mtext mathvariant="bold">X</mtext></mrow><annotation encoding="application/x-tex">\textbf{X}^T\textbf{X}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9173em;"></span><span class="mord"><span class="mord text"><span class="mord textbf">X</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9173em;"><span style="top:-3.139em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord textbf">X</span></span></span></span></span> being non-invertible. Concretely, the determinant of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mtext mathvariant="bold">X</mtext><mi>T</mi></msup><mtext mathvariant="bold">X</mtext></mrow><annotation encoding="application/x-tex">\textbf{X}^T\textbf{X}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9173em;"></span><span class="mord"><span class="mord text"><span class="mord textbf">X</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9173em;"><span style="top:-3.139em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord textbf">X</span></span></span></span></span> is close to 0, though non-zero; the ordinary least squares coefficients can therefore be estimated: this is called <em>near-multicollinearity</em>. What are the consequences of such a phenomenon?</p>
+<ul class="liste-sections"><li><a href="../econometrie/3-6-1-effets-de-la-quasi-multicolinearite-et-premieres-s.html"><span class="n">3.6.1</span>Effects of near-multicollinearity and first remedies</a></li><li><a href="../econometrie/3-6-2-lestimateur-des-moindres-carres-sous-contrainte-mc.html"><span class="n">3.6.2</span>The restricted least squares (RLS) estimator</a></li><li><a href="../econometrie/3-6-3-la-regression-ridge.html"><span class="n">3.6.3</span>Ridge regression</a></li></ul>
+</div>
+<section class="vocabulaire" id="vocabulaire"><h2>Vocabulary of the page</h2><dl class="vocab"><div><dt><a href="../glossaire.html#determinant">Determinant</a> <span>· Déterminant</span></dt><dd>Number associated with a square matrix; for a <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times 2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> matrix, it equals <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">ad-bc</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mord mathnormal">c</span></span></span></span>.</span> It is non-zero if, and only if, the matrix is invertible.</dd></div><div><dt><a href="../glossaire.html#estimateur">Estimator</a> <span>· Estimateur</span></dt><dd>Function of the observations used to approximate an unknown parameter. It is a random variable; its value on the sample is an estimate.</dd></div><div><dt><a href="../glossaire.html#variable-explicative">Explanatory variable, regressor</a> <span>· Variable explicative</span></dt><dd>Variable <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> whose effect on the explained variable is measured.<span class="g-ex"><span>Example</span> Price, advertising budget, headcount or season.</span></dd></div><div><dt><a href="../glossaire.html#gauss-markov">Gauss–Markov assumptions</a> <span>· Hypothèses de Gauss-Markov</span></dt><dd>Zero mean error, no correlation between the errors, homoskedasticity (and, for the multiple model, no multicollinearity). Under these assumptions, OLS estimators are BLUE.</dd></div><div><dt><a href="../glossaire.html#independance">Independence</a> <span>· Indépendance</span></dt><dd>Two variables are independent if the joint distribution is the product of the marginal distributions: knowing one gives no information about the other.</dd></div><div><dt><a href="../glossaire.html#inversible">Invertible matrix</a> <span>· Matrice inversible</span></dt><dd>Square matrix <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="bold">A</mtext></mrow><annotation encoding="application/x-tex">\textbf{A}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6861em;"></span><span class="mord text"><span class="mord textbf">A</span></span></span></span></span> for which there is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mtext mathvariant="bold">A</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\textbf{A}^{-1}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8901em;"></span><span class="mord"><span class="mord text"><span class="mord textbf">A</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8901em;"><span style="top:-3.139em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span> such that <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="bold">A</mtext><msup><mtext mathvariant="bold">A</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mtext mathvariant="bold">I</mtext></mrow><annotation encoding="application/x-tex">\textbf{A}\textbf{A}^{-1}=\textbf{I}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8901em;"></span><span class="mord text"><span class="mord textbf">A</span></span><span class="mord"><span class="mord text"><span class="mord textbf">A</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8901em;"><span style="top:-3.139em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6861em;"></span><span class="mord text"><span class="mord textbf">I</span></span></span></span></span>.</span> This is the case if, and only if, its determinant is non-zero.</dd></div><div><dt><a href="../glossaire.html#multicolinearite">Multicollinearity</a> <span>· Multicolinéarité</span></dt><dd>Linear dependence (exact or nearly exact) between the regressors. When exact, it makes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mtext mathvariant="bold">X</mtext><mi>T</mi></msup><mtext mathvariant="bold">X</mtext></mrow><annotation encoding="application/x-tex">\textbf{X}^T\textbf{X}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9173em;"></span><span class="mord"><span class="mord text"><span class="mord textbf">X</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9173em;"><span style="top:-3.139em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord textbf">X</span></span></span></span></span> non-invertible; when nearly exact, it inflates the variances of the estimators.<span class="g-ex"><span>Example</span> Television and billboard budgets that always rise together, during the same campaigns.</span></dd></div><div><dt><a href="../glossaire.html#mco">Ordinary least squares (OLS)</a> <span>· Moindres carrés ordinaires (MCO)</span></dt><dd>Estimation method that retains the parameters minimizing the residual sum of squares. In the simple model, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>b</mi><mo stretchy="true">^</mo></mover><mo>=</mo><mover accent="true"><mtext mathvariant="bold">Cov</mtext><mo stretchy="true">~</mo></mover><mo stretchy="false">(</mo><mtext mathvariant="bold">X</mtext><mo separator="true">,</mo><mspace></mspace><mtext mathvariant="bold">Y</mtext><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mover accent="true"><mtext mathvariant="bold">Var</mtext><mo stretchy="true">~</mo></mover><mo stretchy="false">(</mo><mtext mathvariant="bold">X</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\widehat{b}=\widetilde{\textbf{Cov}}(\textbf{X},\allowbreak \textbf{Y})/\widetilde{\textbf{Var}}(\textbf{X})</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9344em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9344em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">b</span></span><span class="svg-align" style="top:-3.6944em;"><span class="pstrut" style="height:3em;"></span><span style="height:0.24em;"><svg height="0.24em" preserveaspectratio="none" viewbox="0 0 1062 239" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M529 0h5l519 115c5 1 9 5 9 10 0 1-1 2-1 3l-4 22
+c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"></path></svg></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1961em;vertical-align:-0.25em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9461em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord text"><span class="mord textbf">Cov</span></span></span><span class="svg-align" style="top:-3.6861em;"><span class="pstrut" style="height:3em;"></span><span style="height:0.26em;"><svg height="0.26em" preserveaspectratio="none" viewbox="0 0 600 260" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M200 55.538c-77 0-168 73.953-177 73.953-3 0-7
+-2.175-9-5.437L2 97c-1-2-2-4-2-6 0-4 2-7 5-9l20-12C116 12 171 0 207 0c86 0
+ 114 68 191 68 78 0 168-68 177-68 4 0 7 2 9 5l12 19c1 2.175 2 4.35 2 6.525 0
+ 4.35-2 7.613-5 9.788l-19 13.05c-92 63.077-116.937 75.308-183 76.128
+-68.267.847-113-73.952-191-73.952z"></path></svg></span></span></span></span></span></span><span class="mopen">(</span><span class="mord text"><span class="mord textbf">X</span></span><span class="mpunct">,</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.1667em;"></span></span><span class="base"><span class="strut" style="height:1.1961em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord textbf">Y</span></span><span class="mclose">)</span><span class="mord">/</span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9461em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord text"><span class="mord textbf">Var</span></span></span><span class="svg-align" style="top:-3.6861em;"><span class="pstrut" style="height:3em;"></span><span style="height:0.26em;"><svg height="0.26em" preserveaspectratio="none" viewbox="0 0 600 260" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M200 55.538c-77 0-168 73.953-177 73.953-3 0-7
+-2.175-9-5.437L2 97c-1-2-2-4-2-6 0-4 2-7 5-9l20-12C116 12 171 0 207 0c86 0
+ 114 68 191 68 78 0 168-68 177-68 4 0 7 2 9 5l12 19c1 2.175 2 4.35 2 6.525 0
+ 4.35-2 7.613-5 9.788l-19 13.05c-92 63.077-116.937 75.308-183 76.128
+-68.267.847-113-73.952-191-73.952z"></path></svg></span></span></span></span></span></span><span class="mopen">(</span><span class="mord text"><span class="mord textbf">X</span></span><span class="mclose">)</span></span></span></span> and <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>a</mi><mo stretchy="true">^</mo></mover><mo>=</mo><mover accent="true"><mtext mathvariant="bold">Y</mtext><mo stretchy="true">‾</mo></mover><mo>−</mo><mover accent="true"><mi>b</mi><mo stretchy="true">^</mo></mover><mtext> </mtext><mover accent="true"><mtext mathvariant="bold">X</mtext><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\widehat{a}=\overline{\textbf{Y}}-\widehat{b}\,\overline{\textbf{X}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6706em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6706em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">a</span></span><span class="svg-align" style="top:-3.4306em;"><span class="pstrut" style="height:3em;"></span><span style="height:0.24em;"><svg height="0.24em" preserveaspectratio="none" viewbox="0 0 1062 239" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M529 0h5l519 115c5 1 9 5 9 10 0 1-1 2-1 3l-4 22
+c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"></path></svg></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.0833em;"></span><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8861em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord textbf">Y</span></span></span></span><span style="top:-3.8061em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9344em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9344em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">b</span></span><span class="svg-align" style="top:-3.6944em;"><span class="pstrut" style="height:3em;"></span><span style="height:0.24em;"><svg height="0.24em" preserveaspectratio="none" viewbox="0 0 1062 239" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M529 0h5l519 115c5 1 9 5 9 10 0 1-1 2-1 3l-4 22
+c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"></path></svg></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8861em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord textbf">X</span></span></span></span><span style="top:-3.8061em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span>.</span><span class="g-ex"><span>Example</span> This is the method used by a spreadsheet’s linear trendline.</span></dd></div></dl></section><nav class="voisins" aria-label="Neighbouring pages"><a class="prec" href="../econometrie/3-5-3-introduction-aux-series-temporelles-et-phenomenes.html">← Introduction to time series and autocorrelation phenomena</a><a class="suiv" href="../econometrie/3-6-1-effets-de-la-quasi-multicolinearite-et-premieres-s.html">Effects of near-multicollinearity and first remedies →</a></nav></article>
+<aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#vocabulaire">Vocabulary of the page</a></li></ol></aside></main>
+</div>
+<footer class="pied">© Thomas Hossen · All rights reserved</footer>
+<script src="../assets/js/donnees.js"></script>
+<script src="../assets/js/glossaire-donnees.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

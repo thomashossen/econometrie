@@ -1,0 +1,79 @@
+@@ dddc87d475
+The log-likelihood is strictly concave. The maximum likelihood estimator ⟨1⟩, when it exists, is therefore the unique solution of the equation ⟨2⟩. If the model includes a constant, the mean of the predicted probabilities is equal to the observed frequency of the event ⟨3⟩.
+⟨4⟩
+@@ bcc48fe61d
+⟨1⟩
+Let ⟨2⟩, with gradient ⟨3⟩ with respect to ⟨4⟩. By ⟨5⟩, the gradient of ⟨6⟩ equals ⟨7⟩ and that of ⟨8⟩ equals ⟨9⟩. The term ⟨10⟩ of the gradient of the log-likelihood therefore equals ⟨11⟩, which gives the first formula. Differentiating a second time, the Hessian matrix equals:
+@@ eb4a522a40
+For every non-zero vector ⟨1⟩:
+@@ 9b8aa18496
+This sum is strictly positive, because the weights ⟨1⟩ are strictly positive and ⟨2⟩ since ⟨3⟩ has full column rank. The Hessian is therefore negative definite and the log-likelihood strictly concave: a critical point, if it exists, is the unique global maximum. Finally, if the first column of ⟨4⟩ is the column of 1s, the first likelihood equation reads ⟨5⟩, which is the announced equality after dividing by ⟨6⟩.
+⟨7⟩
+@@ 733d29c4a6
+These equations cannot be solved explicitly: software uses an iterative algorithm (the Newton-Raphson method), which converges quickly thanks to concavity. The maximum may fail to exist when a combination of the regressors perfectly separates the 0s and 1s of the sample: the coefficients then diverge, and the software reports a convergence problem. Note the analogy with the least squares normal equations, ⟨1⟩: in both cases, the “residuals” are orthogonal to the regressors.
+@@ 3384ebbd52
+The coefficient of determination no longer makes sense in these models. It is replaced by likelihood-based measures. Let ⟨1⟩ denote the maximum log-likelihood of the model reduced to the constant, in which the estimated probability is the same for everyone and equals ⟨2⟩, and ⟨3⟩ that of the full model.
+@@ c7e43df3c3
+⟨1⟩[Pseudo-⟨2⟩ and likelihood ratio test]
+McFadden's pseudo-⟨3⟩ is defined by ⟨4⟩. The likelihood ratio statistic associated with ⟨5⟩ constraints is ⟨6⟩, where ⟨7⟩ and ⟨8⟩ are the maximum log-likelihoods of the unrestricted and restricted models.
+⟨9⟩
+@@ 77995c5180
+Since probabilities are smaller than 1, log-likelihoods are negative, and ⟨1⟩ since the full model contains the reduced model: the pseudo-⟨2⟩ therefore lies between 0 and 1. It is generally much lower than the ⟨3⟩ of a linear regression, and values of 0,2 to 0,4 already reflect a good fit. Under the null hypothesis that the ⟨4⟩ constraints are true, the statistic ⟨5⟩ asymptotically follows a ⟨6⟩ distribution with ⟨7⟩ degrees of freedom: this is the counterpart, for models estimated by maximum likelihood, of the Fisher test of chapter 4. In particular, the test of overall significance compares the full model with the model reduced to the constant, with ⟨8⟩, where ⟨9⟩ is the number of coefficients of the model. Finally, to assess predictive ability, each individual can be classified in category 1 if his predicted probability exceeds a threshold (often ⟨10⟩, or the observed frequency ⟨11⟩ when the event is rare) and the rate of correct predictions computed, preferably on a test sample. Exercise ⟨12⟩ implements a logit model.
+@@ Tbb5af9ed57
+Conclusion on the multiple linear model
+@@ 214798724b
+⟨1⟩
+\textsc{\textbf{Part A. The multiple linear regression model and ordinary least squares.}} Let ⟨2⟩ be a positive integer. Consider a multiple linear model using ⟨3⟩ quantitative variables ⟨4⟩ and ⟨5⟩, for which we have ⟨6⟩ joint observations ⟨7⟩, ⟨8⟩ being an integer at least equal to ⟨9⟩. In other words, we assume that there are ⟨10⟩ real numbers ⟨11⟩ such that, for every natural number ⟨12⟩ between 1 and ⟨13⟩, ⟨14⟩ (standard model) or ⟨15⟩ (model without a constant), where ⟨16⟩ and ⟨17⟩ are ⟨18⟩ real functions and ⟨19⟩ is a random variable (disturbance). We define the following vectors of ⟨20⟩:
+@@ 13e25d20b5
+Let ⟨1⟩ denote the matrix of size ⟨2⟩ made up of the columns ⟨3⟩, and ⟨4⟩ the matrix of size ⟨5⟩ made up of the columns ⟨6⟩. Then the standard model can be rewritten ⟨7⟩, while the model without a constant can be rewritten ⟨8⟩.
+@@ 11414c6874
+⟨1⟩
+\item \textsc{Gauss-Markov assumptions for the multiple linear regression model.} We assume that the disturbances are centred, that is, for every integer ⟨2⟩ between 1 and ⟨3⟩, we assume that ⟨4⟩: in matrix form, this assumption reads ⟨5⟩. We assume moreover that there is a strictly positive real number ⟨6⟩ satisfying, for every integer ⟨7⟩ between 1 and ⟨8⟩, ⟨9⟩: this is the homoskedasticity assumption. We also assume that the individual disturbances are uncorrelated, in other words, we assume that for all distinct integers ⟨10⟩ and ⟨11⟩ between 1 and ⟨12⟩, ⟨13⟩. These two assumptions are summarized by the matrix formula ⟨14⟩ (variance-covariance matrix), where ⟨15⟩ denotes the identity matrix of order ⟨16⟩. Finally, we assume that the matrix ⟨17⟩ has rank ⟨18⟩ (for the standard model) or that the matrix ⟨19⟩ has rank ⟨20⟩ (for the model without a constant): this is the assumption of no multicollinearity among the regressors.
+@@ 6dda7bb4ad
+\item \textsc{Ordinary least squares estimators.} For every integer ⟨1⟩ between 0 and ⟨2⟩ (for the standard model) or between 1 and ⟨3⟩ (for the model without a constant), let ⟨4⟩ denote the ordinary least squares estimator of ⟨5⟩. Let ⟨6⟩ (resp. ⟨7⟩) be the column vector made up of the values ⟨8⟩ (resp. ⟨9⟩). Then ⟨10⟩ (standard model) and ⟨11⟩ (model without a constant), where ⟨12⟩ denotes the matrix transpose operator. The ordinary least squares estimators are unbiased estimators of the parameters ⟨13⟩ (standard model) or ⟨14⟩ (model without a constant) with minimal variance among all linear unbiased estimators (that is, linear combinations of ⟨15⟩) of these parameters. We therefore have, on the one hand, ⟨16⟩ (standard model) and ⟨17⟩ (model without a constant) and, on the other hand, the variance-covariance matrices of ⟨18⟩ (standard model) and ⟨19⟩ (model without a constant) are given respectively by ⟨20⟩ and ⟨21⟩.
+@@ e44edd0774
+\item \textsc{Residuals and coefficient of determination ⟨1⟩.} For every natural number ⟨2⟩ between 1 and ⟨3⟩, let ⟨4⟩ (standard model) or ⟨5⟩ (model without a constant) be the fitted value of ⟨6⟩ by ordinary least squares, and ⟨7⟩ the corresponding residual. Let ⟨8⟩ be the vector made up of the values ⟨9⟩. Then, writing ⟨10⟩ for the canonical inner product on ⟨11⟩ and ⟨12⟩ for the associated norm, we find ⟨13⟩ for every integer ⟨14⟩ between 1 and ⟨15⟩. Moreover, for the standard model only (and therefore not for the model without a constant), we also find ⟨16⟩. In the standard model, we then obtain the following analysis of variance equation:
+@@ 9437da5656
+We can therefore define the coefficient of determination of the standard model (and only for this one, not for the model without a constant) ⟨1⟩ (note that ⟨2⟩), which then denotes the share of the variation in ⟨3⟩ explained by the variation in ⟨4⟩ in the sample. The ⟨5⟩ of a model ranges between 0 and 1 and, unlike in the simple linear regression model, this value no longer corresponds to the square of any correlation coefficient (which is not even defined for more than two variables anyway): the ⟨6⟩ is thus akin to a generalization of the notion of linear correlation coefficient to more than two variables; indeed, the closer the ⟨7⟩ is to 1, the more exact the “linear relationship” between ⟨8⟩ and its regressors ⟨9⟩ (low dispersion of the scatter plot around the regression equation). It should be noted, however, that the ⟨10⟩ of a model mechanically increases when regressors are added. It is therefore misleading to seek to maximize the ⟨11⟩ at all costs. To strike a balance between the model's precision and the number of variables, one ⟨12⟩then penalizes the value of the ⟨13⟩ as variables are added, using the adjusted ⟨14⟩: ⟨15⟩. Thus, the ⟨16⟩ is used to compare the quality of two models only when they include the same number of variables; when choosing between two models with different numbers of regressors, their adjusted ⟨17⟩ must therefore always be compared: the one with the maximal adjusted ⟨18⟩ will be chosen. Finally, the residuals make it possible to estimate the homoskedastic variance ⟨19⟩ of the disturbances: an unbiased estimator of ⟨20⟩ is thus given by ⟨21⟩⟨22⟩ (standard model) or by ⟨23⟩ (model without a constant). ⟨24⟩The variance-covariance matrix of the ordinary least squares estimators can then be estimated: ⟨25⟩ (standard model) ⟨26⟩or ⟨27⟩ (model without a constant).
+⟨28⟩
+@@ aaaca9445f
+\textsc{\textbf{Part B. Relaxing the Gauss-Markov assumptions and corrections.}} The Gauss-Markov assumptions sometimes fail to hold. This then affects the above-mentioned results on the ordinary least squares method, as recalled in the following table, which states the assumptions needed to obtain the main results mentioned above (for the model with a constant, the content of this part being the same for the model without a constant, replacing ⟨1⟩ by ⟨2⟩ and ⟨3⟩ by ⟨4⟩).
+@@ caef6095c4
+\setstretch{1.5}
+{⟨1⟩
+⟨2⟩
+⟨3⟩⟨4⟩
+⟨5⟩{}&Assumption~1&Assumption~2&Assumption~3&Assumption~4\\
+⟨6⟩{}&⟨7⟩&⟨8⟩&⟨9⟩&⟨10⟩*\\⟨11⟩
+⟨12⟩			&No&No&No&Yes\\
+Linearity of ⟨13⟩											&No&No&No&Yes\\
+Orthogonality** of the residuals ⟨14⟩								&No&No&No&Yes\\
+@@ d9553a1345
+Unbiasedness of ⟨1⟩									&Yes&No&No&Yes\\
+Unbiasedness of ⟨2⟩					&Yes&Yes&Yes&Yes\\
+@@ 465e0c16c6
+⟨1⟩ (simplification)		&Yes&Yes&Yes&Yes\\
+⟨2⟩ (estimation)	&Yes&Yes&Yes&Yes\\
+OLS estimator ⟨3⟩ BLUE								&Yes&Yes&Yes&Yes\\⟨4⟩
+⟨5⟩
+⟨6⟩}
+@@ 94be9546e0
+{⟨1⟩*\textbf{Note:} in the standard model, ⟨2⟩, while in the model without a constant, ⟨3⟩. **\textbf{Warning!} When estimating a model without a constant, the equality ⟨4⟩ no longer holds. Hence the sum of the residuals is no longer necessarily equal to 0, and the analysis of variance equation, which in particular allows the ⟨5⟩ to be defined, is no longer valid.}
+@@ 15dd97416a
+⟨1⟩
+\item \textsc{Heteroskedasticity and / or correlation between the disturbances.} When the assumption of homoskedasticity and / or of no autocorrelation of the errors is violated, the variance-covariance matrix of the errors is no longer ⟨2⟩ but ⟨3⟩, where ⟨4⟩ is a diagonal matrix and ⟨5⟩ is a strictly positive real number. The ordinary least squares estimator is then no longer the best linear unbiased estimator, and the BLUE generalized least squares estimator ⟨6⟩ is preferred to it; its variance-covariance matrix, optimal among all linear unbiased estimators of ⟨7⟩, is given by ⟨8⟩. Problem: the matrix ⟨9⟩ is not always known to the modeller; it is then estimated by a matrix ⟨10⟩: the estimator ⟨11⟩ is then the feasible generalized least squares estimator, which is \emph{a priori} neither linear nor unbiased (but asymptotically unbiased and consistent).
+@@ 09dc862b82
+\item \textsc{Near-multicollinearity and ridge regression}. When the regressors are highly correlated with one another, the determinant of the matrix ⟨1⟩ is very close to 0, and the coefficients estimated by ordinary least squares are unstable (changing one data point can greatly change the estimates): the ordinary least squares method is therefore not very effective in practice (unless a very large sample is available). The coefficients can then be stabilized artificially by adding to the matrix ⟨2⟩ a penalty ⟨3⟩ (in the standard model) or ⟨4⟩ (in the model without a constant). The resulting estimator ⟨5⟩ (with ⟨6⟩ for the standard model and ⟨7⟩ for the model without a constant) is called the “\emph{ridge} estimator”. The variance of this estimator is smaller than that of the ordinary least squares estimator, but the \emph{ridge} estimator is biased, the bias being an increasing function of ⟨8⟩. The “right” ⟨9⟩ can be chosen manually (the smallest ⟨10⟩ that stabilizes the coefficients, determined graphically using the “\emph{ridge} trace”) or with \emph{machine learning} methods.
+@@ 6de5b9a252
+\item \textsc{The restricted least squares method.} When we infer that regressors are highly correlated with one another, we know that moving one regressor will on average change another to some degree: there are therefore \emph{a priori} links between the coefficients. Suppose there are ⟨1⟩ such links: these constraints are summarized in an equation of the form ⟨2⟩, where ⟨3⟩ is a matrix with ⟨4⟩ rows and ⟨5⟩ columns and ⟨6⟩ a vector with ⟨7⟩ rows. An estimate of the coefficients that takes these constraints into account is given by the restricted least squares estimator ⟨8⟩. When the constraints ⟨9⟩ are indeed valid, the restricted least squares (RLS) estimator is unbiased and its variance-covariance matrix is even smaller than that of the OLS estimator (but the RLS estimator is not linear).
+⟨10⟩
+@@ 5f0cb7fc0f
+\textsc{\textbf{Part C. Econometrics in practice}}
+⟨1⟩
+\item\textsc{Interpreting the usual marginal effects.} In a level-level model of the type ⟨2⟩ (resp. a level-log model of the type ⟨3⟩, a log-level model of the type ⟨4⟩, a log-log model of the type ⟨5⟩), ⟨6⟩ is interpreted, as in the simple linear model, as the expected average change, in units (resp. in hundredths of units, in hundreds of percent, in percent), in ⟨7⟩ resulting from a change, all else being equal, of one unit (resp. of 1~\%, of one unit, of 1~\%) in ⟨8⟩. More generally, the marginal effect of the variable ⟨9⟩ for any specification, that is, the expected average change, in units, in ⟨10⟩ resulting from a one-unit change, all else being equal, in the variable ⟨11⟩, is computed as ⟨12⟩.
+@@ 20993e473d
+\item \textsc{Modelling a threshold effect.} One may think that a variable ⟨1⟩ will have a marginal effect that differs according to its value (first positive then negative, or first negative then positive). We therefore suspect that there is a threshold ⟨2⟩ beyond which the marginal effect of the variable in question reverses. Either this threshold is unknown \emph{a priori}, in which case a quadratic ⟨3⟩specification of the type ⟨4⟩ is used; the marginal effect then satisfies ⟨5⟩, while the critical threshold is determined by ⟨6⟩. ⟨7⟩Or this threshold is already known \emph{ex ante} (from earlier studies or \emph{a priori} assumptions), in which case a dummy variable ⟨8⟩ can be used, which takes the value 1 if, and only if, ⟨9⟩ exceeds the defined threshold, and the value 0 if, and only if, ⟨10⟩ is below this threshold. Hence, in a model of the type ⟨11⟩, ⟨12⟩ models the expected average effect on ⟨13⟩ of exceeding, all else being equal, the threshold ⟨14⟩ defined \emph{a priori}. More generally, dummy variables can be used to describe the impact of belonging to one group rather than another (for example, ⟨15⟩ may equal 1 if the individual is a man and 0 otherwise: ⟨16⟩ then quantifies gender discrimination).
+@@ 3c8a2e3207
+\item \textsc{Modelling an interaction effect.} Sometimes, the threshold or segmentation described in the previous point also affects the other coefficients of the model. For example, the value of the variable ⟨1⟩ may change the marginal effect of another variable ⟨2⟩. To quantify such differentiated effects, an interaction variable ⟨3⟩ is used. Thus, in a model of the type ⟨4⟩, the marginal effect of the variable ⟨5⟩ on ⟨6⟩ depends on the value of the dummy variable ⟨7⟩: ⟨8⟩ for individuals satisfying ⟨9⟩ and ⟨10⟩ for individuals satisfying ⟨11⟩.
+⟨12⟩
+⟨13⟩

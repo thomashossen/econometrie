@@ -1,0 +1,676 @@
+@@ Dcc1c397353
+A consequence of the Cauchy-Schwarz inequality.
+@@ Dd94e332630
+\(\widehat b=\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})/\widetilde{\textbf{Var}}(\textbf{X})\) and \(\widehat a=\overline{\textbf{Y}}-\widehat b\,\overline{\textbf{X}}\).
+@@ D10f5d3d3b8
+They are obtained by setting the two partial derivatives of the sum of squares to zero (normal equations), then checking that the Hessian determinant is positive.
+@@ Ddb8bab7fba
+The series \(\textbf{X}\) must not be constant, otherwise \(\widetilde{\textbf{Var}}(\textbf{X})=0\).
+@@ De50345bbd6
+If \(\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})=6\) and \(\widetilde{\textbf{Var}}(\textbf{X})=3\), \(\widehat b\) equals:
+@@ D94d6dfd25f
+\(\widehat b=6/3=2\).
+@@ D39ad801585
+The sign of \(\widehat b\) is always that of the covariance between \(\textbf{X}\) and \(\textbf{Y}\).
+@@ D0f7d2c6e84
+The variance in the denominator is strictly positive.
+@@ D039438eba5
+Why is the Hessian computed in the proof?
+@@ D71963f1ccd
+To find \(\widehat a\)
+@@ D9eb6ff74ba
+To check that the critical point is indeed a minimum
+@@ D978c8b3453
+To show that the estimators are unbiased
+@@ D01e6e5e5d0
+To compute the R²
+@@ Db6f965d7c7
+The first-order condition gives a critical point; the positive Hessian determinant (and \(2n>0\)) ensures that it is a minimum.
+@@ Db6561b3213
+What happens if all the observations have the same \(X_i\)?
+@@ D67fd3a09c9
+\(\widehat b=0\)
+@@ D1fdca52978
+\(\widehat b\) is not defined
+@@ D22c574a0c4
+\(\widehat a=0\)
+@@ Db6c123cd74
+nothing in particular
+@@ Ded0de4fe28
+The sample variance of \(\textbf{X}\) is zero: we cannot divide by it.
+@@ Dc43fc2e86b
+\(\widehat a\) and \(\widehat b\) are linear estimators: linear combinations of the \(Y_i\).
+@@ D56d8fa83ea
+The OLS line passes through the mean point \((\overline{\textbf{X}},\overline{\textbf{Y}})\); the mean of the \(\widehat Y_i\) is \(\overline{\textbf{Y}}\).
+@@ D71caf2c74f
+Points whose regressor value is far from \(\overline{\textbf{X}}\) weigh most on the slope (influential points); those with a large residual are outliers.
+@@ D603c5b339e
+The OLS line (model with a constant) always passes through:
+@@ D6036033aa6
+the origin
+@@ D2a78beb749
+the mean point
+@@ D5f94466a95
+the first point
+@@ D634469f5e5
+the most distant point
+@@ De4c6a2e06a
+\(\widehat a+\widehat b\,\overline{\textbf{X}}=\overline{\textbf{Y}}\).
+@@ D15b54152a2
+A point whose regressor value is very far from the mean is said to be:
+@@ Ddae0200947
+centred
+@@ D94d143c8f2
+residual
+@@ D757a580595
+Its weight \(\beta_i\), proportional to \(X_i-\overline{\textbf{X}}\), is large: it has high leverage.
+@@ Db13bbbb9e0
+An outlier is a point poorly reproduced by the model, that is, with a large residual in absolute value.
+@@ D032bc0f4ed
+This is the course’s definition; combined with high leverage, it distorts the slope.
+@@ D28d0326089
+The sum of the OLS residuals of a model with a constant equals:
+@@ Da180ffdf06
+the RSS
+@@ D9753756cf7
+This is the first normal equation; it is no longer guaranteed without a constant.
+@@ D08f217aec5
+Geometrically, \(\widehat{\textbf{Y}}\) is the orthogonal projection of \(\textbf{Y}\) onto the plane spanned by \(\textbf{1}\) and \(\textbf{X}\).
+@@ Defec4e67d2
+Minimizing the sum of squares amounts to minimizing the Euclidean distance between \(\textbf{Y}\) and this plane.
+@@ D80549e2853
+The two points of view, algebraic and geometric, give the same estimators.
+@@ D74f8e73a3c
+In \(\mathbb R^n\), \(\widehat{\textbf{Y}}\) is:
+@@ Dbb301b5de9
+the orthogonal projection of \(\textbf{Y}\) onto the plane spanned by \(\textbf{1}\) and \(\textbf{X}\)
+@@ De5906d1d96
+the projection of \(\textbf{X}\) onto \(\textbf{Y}\)
+@@ D6fdf1897e3
+the vector of residuals
+@@ D297c449eaa
+any vector of the plane
+@@ Da184f2ce7c
+It is the point of the plane closest to \(\textbf{Y}\) in the Euclidean sense.
+@@ D6a025a78b5
+The algebraic and geometric points of view may give different estimators.
+@@ D47caeeaf26
+They are equivalent: minimizing the sum of squares means minimizing a Euclidean distance.
+@@ D17ec1f008d
+Geometrically, the vector of fitted values \(\widehat{\textbf{Y}}\) is:
+@@ Da60c466907
+the orthogonal projection of \(\textbf{Y}\) onto the plane spanned by \(\mathbf{1}\) and \(\textbf{X}\)
+@@ D307e4d6539
+a vector orthogonal to \(\textbf{X}\)
+@@ D495f0c337d
+the vector \(\textbf{Y}\) itself
+@@ Daad6db6334
+OLS looks for the point of the plane closest to \(\textbf{Y}\): its orthogonal projection.
+@@ D61387e7e1b
+The vector of residuals is orthogonal to the vector \(\textbf{X}\) of observations of the regressor.
+@@ D8dd6117a24
+This is the second normal equation: \(\sum_i X_i\widehat{u}_i=0\).
+@@ Deea6ddcabb
+The residuals are orthogonal to \(\textbf{1}\) and to \(\textbf{X}\): \(\sum\widehat u_i=0\) and \(\sum X_i\widehat u_i=0\).
+@@ D1938770ad2
+Analysis of variance equation (with a constant): \(\text{TSS}=\text{ESS}+\text{RSS}\).
+@@ Db73e55461a
+\(R^2=\text{ESS}/\text{TSS}=1-\text{RSS}/\text{TSS}\), between 0 and 1.
+@@ De0257577b7
+In a model with a constant, the sum of the OLS residuals equals:
+@@ Ddb9cc2206c
+\(\text{RSS}\)
+@@ D85063bf008
+it depends on the sample
+@@ D2237bd38df
+The residual is orthogonal to the vector \(\textbf{1}\).
+@@ D2dccfb2dd0
+If \(\text{TSS}=200\) and \(\text{RSS}=50\), the \(R^2\) equals:
+@@ D7dbafaf14d
+\(R^2=1-50/200=0.75\).
+@@ D89d183fabb
+The equation \(\text{TSS}=\text{ESS}+\text{RSS}\) also holds for a model without a constant.
+@@ D2a250dd963
+It rests on the orthogonality of the residuals to the vector \(\textbf{1}\), which is no longer guaranteed without a constant.
+@@ D269b1776dc
+\(R^2=1-\text{RSS}/\text{TSS}=1-50/200=0.75\).
+@@ Db93fb79c32
+In the simple model with a constant, and only in that case, \(R^2\) is the square of the linear correlation coefficient between \(\textbf{X}\) and \(\textbf{Y}\).
+@@ D5000604f3c
+A high \(R^2\) measures goodness of fit, not causality.
+@@ D218edc8f88
+Correlation is not causation: a third variable may explain both.
+@@ D2709247c40
+If \(r=-0.8\) in a simple model, \(R^2\) equals:
+@@ D3366cc9465
+\(R^2=r^2=0.64\).
+@@ D45e7a6857a
+An \(R^2\) close to 1 proves that \(X\) causes \(Y\).
+@@ D75831889b6
+It measures the linear fit; causality is a matter of theory and specification.
+@@ D05587eb475
+The relation \(R^2=r^2\) holds in a multiple linear model.
+@@ D198bab0250
+It is specific to the simple model with a constant.
+@@ Df50b564d7d
+If \(r=-0.9\) between \(X\) and \(Y\), the \(R^2\) of the simple linear model equals:
+@@ Dd3d548debe
+In the simple model with a constant, \(R^2=r^2\).
+@@ D4ddbfc81d4
+Under \(\mathbb E[u_i]=0\) (and deterministic \(X\)), \(\mathbb E[\widehat a]=a\) and \(\mathbb E[\widehat b]=b\): OLS estimators are unbiased.
+@@ D0d635390d5
+The proof writes \(\widehat b=b+\sum\beta_iu_i\), then uses linearity of expectation.
+@@ Dea672b0dcc
+Unbiased means “right on average over the possible samples”, not “right on the sample”.
+@@ D8961390368
+Which assumption is enough for OLS to be unbiased?
+@@ D8cd1751d47
+Homoskedasticity
+@@ Dbe88ec7f22
+No correlation between the errors
+@@ Dfc68851f6f
+Zero mean error \(\mathbb E[u_i]=0\)
+@@ D2e27c0d7c0
+Normality of the errors
+@@ D07812d0f14
+The proof uses only linearity of expectation and \(\mathbb E[u_i]=0\).
+@@ D6bb8245ac8
+An unbiased estimator gives the true value of the parameter on every sample.
+@@ Dc17ebc1f5a
+This is true on average: its expectation is equal to the parameter.
+@@ D2198b18ac4
+Under the Gauss-Markov assumptions, \(\mathbb{E}[\widehat{b}]\) equals:
+@@ D93711e3893
+\(b\)
+@@ D5aadd631d4
+\(\widehat{b}\)
+@@ D6d9a35156f
+\(\sigma^2\)
+@@ Dbb6e80b981
+The OLS estimators are unbiased.
+@@ Da59f12ac83
+Unbiasedness means that the estimate obtained on a given sample is exact.
+@@ Dae4166879a
+It means that the estimator is right on average over all possible samples.
+@@ D0d210a83ec
+\(\textbf{Var}(\widehat b)=\sigma^2/\sum(X_i-\overline{\textbf{X}})^2=\sigma^2/(n\,\widetilde{\textbf{Var}}(\textbf{X}))\).
+@@ D5611537bf7
+Precision increases with \(n\) and with the dispersion of the \(X_i\); it falls when \(\sigma^2\) increases.
+@@ De0d5ae07f7
+The computation uses no correlation between the errors and homoskedasticity.
+@@ Dac7f9dce75
+To estimate the slope more precisely, it is better to have \(X_i\) that are:
+@@ D61d3ea67f3
+very close to one another
+@@ Ddd9d8969b3
+very dispersed
+@@ D014ed8147f
+all equal
+@@ Da367c134da
+centred at 0
+@@ D33a83b8473
+The variance of \(\widehat b\) is inversely proportional to \(\sum(X_i-\overline{\textbf{X}})^2\).
+@@ D75aa210ba2
+If the sample size is quadrupled (same dispersion of \(X\)), the standard deviation of \(\widehat b\):
+@@ Df663aa502d
+is divided by 4
+@@ D3b83f4764e
+is divided by 2
+@@ D53c2c9f9ec
+does not change
+@@ D795adffe7c
+is multiplied by 2
+@@ D599248f863
+The variance is divided by 4, so the standard deviation by 2.
+@@ De2bef37bc2
+The course’s computation of \(\textbf{Var}(\widehat b)\) uses the homoskedasticity assumption.
+@@ Dc75d1fc9a7
+Without it, the variance takes another form (see GLS in chapter 3).
+@@ Dc8d4990f86
+The variance of \(\widehat{b}\) in the simple model equals:
+@@ D64debc3ee4
+\(\sigma^2/(n\widetilde{\mathbf{Var}}(X))\)
+@@ D2219cb4b82
+\(\sigma^2\widetilde{\mathbf{Var}}(X)\)
+@@ D099221eccc
+\(\sigma^2/n\)
+@@ D0a19aa5e1c
+\(n\sigma^2\)
+@@ D1dd3358b01
+It decreases as \(n\) increases and as the \(X_i\) are more dispersed.
+@@ D617797bc54
+Gauss-Markov theorem: under the Gauss-Markov assumptions, OLS estimators are BLUE.
+@@ D344250b933
+BLUE: minimal variance among linear unbiased estimators.
+@@ D18d7c958d0
+The theorem says nothing about non-linear or biased estimators.
+@@ D4a8cdcf053
+What does BLUE mean?
+@@ Daa31b51d7a
+Biased but with minimal variance
+@@ De3c220eac0
+Best linear unbiased estimator
+@@ Dfd589745bd
+Maximum likelihood estimator
+@@ Db83461f254
+Consistent estimator
+@@ D07058ecf66
+Best Linear Unbiased Estimator: minimal variance among linear unbiased estimators.
+@@ D05b45d8860
+The Gauss-Markov theorem requires normally distributed errors.
+@@ Dc947a00f84
+It requires only assumptions on the first two moments of the errors.
+@@ D7b49a2d99c
+If homoskedasticity is violated, OLS estimators:
+@@ D3fff8e6460
+become biased
+@@ D1607a54dd4
+remain unbiased but no longer have minimal variance
+@@ Da3c497e173
+are no longer defined
+@@ Dc82853c7d0
+remain BLUE
+@@ D31abf9af74
+Unbiasedness depends only on \(\mathbb E[u_i]=0\); it is optimality that is lost.
+@@ D8d721708a5
+BLUE means:
+@@ D754de44be7
+best linear unbiased estimator
+@@ Da670d68f12
+estimator with no variance
+@@ D8e78d1c4b2
+biased but consistent estimator
+@@ D02ec10e9f2
+Bayesian estimator
+@@ D9accb0c0f2
+Best Linear Unbiased Estimator: minimal variance among linear unbiased estimators.
+@@ D8df0b91d8f
+\(\widehat{\sigma^2}=\text{RSS}/(n-2)\) is the unbiased estimator of \(\sigma^2\) in the simple model.
+@@ Dab0f88d3ff
+We divide by \(n-2\) because two parameters have been estimated (two degrees of freedom lost).
+@@ D745cf369fc
+Dividing by \(n\) would give an estimator biased downwards.
+@@ D1c81b9a030
+Simple model, \(n=22\), \(\text{RSS}=40\). \(\widehat{\sigma^2}\) equals:
+@@ D0401987413
+Why divide by \(n-2\)?
+@@ D51765cb391
+By convention
+@@ D254cf24bba
+To obtain an unbiased estimator, since two parameters have been estimated
+@@ D3899e73c78
+So that \(R^2\) is between 0 and 1
+@@ D25cd33966d
+Because the first two residuals are zero
+@@ Df12f3d1981
+\(\mathbb E[\text{RSS}]=(n-2)\sigma^2\).
+@@ D3a504faa89
+Why is the RSS divided by \(n-2\) and not by \(n\) in the simple model?
+@@ Dc9414ed5ef
+by convention
+@@ Db0fa7beae9
+to obtain an unbiased estimator of \(\sigma^2\), since two parameters have been estimated
+@@ D0cbb7f5fd5
+so that the \(R^2\) is positive
+@@ D7c8bd91bc3
+because \(n\geq 2\)
+@@ Dfe43cde381
+Estimating \(a\) and \(b\) uses up two degrees of freedom.
+@@ D3755a8e8c4
+\(\widehat{\sigma}^2\) measures:
+@@ D2850eff084
+the dispersion of the \(X_i\)
+@@ Dc3f7650802
+the dispersion of the disturbances around the line
+@@ Daba46461e7
+the variance of \(Y\)
+@@ D50d92720e3
+It is an estimator of the common variance of the disturbances.
+@@ Dd2de4ca159
+The standard error \(\widehat\sigma_{\widehat b}\) of \(\widehat b\) is the square root of \(\widehat{\sigma^2}/\sum(X_i-\overline{\textbf{X}})^2\).
+@@ D564d4a1e1e
+The unknown \(\sigma^2\) is replaced by its unbiased estimator.
+@@ D0b015eb6c3
+It is the one reported in regression tables and used for tests.
+@@ Dbf42a867e3
+With \(\widehat{\sigma^2}=4\) and \(\sum(X_i-\overline{\textbf{X}})^2=100\), the standard error of \(\widehat b\) equals:
+@@ De27c2ecdb8
+\(\sqrt{4/100}=0.2\).
+@@ D9e757624ea
+The standard error measures the precision of the coefficient estimate.
+@@ D9fa8b2de36
+It is the estimate of the standard deviation of the estimator.
+@@ De25579021b
+If the sample size is quadrupled, all else being equal, the standard error of \(\widehat{b}\) is:
+@@ D2e826c7cab
+multiplied by 4
+@@ D13125f8297
+divided by 2
+@@ D9884c94b07
+divided by 4
+@@ Db01cb301eb
+unchanged
+@@ D8a371a79d2
+The variance is in \(1/n\), the standard error in \(1/\sqrt{n}\).
+@@ Daef9015d6f
+\(\mathbb E[\widehat u_i]=0\), but the residuals do not all have the same variance and are correlated with one another, even if the errors are not.
+@@ D342bc16706
+\(\textbf{Var}(\widehat u_i)=\sigma^2(1-h_i)\), where \(h_i=1/n+(X_i-\overline{\textbf{X}})^2/\sum_j(X_j-\overline{\textbf{X}})^2\): it is smaller for influential points.
+@@ D495bffdcab
+The residuals inherit exactly the properties of the errors (same variance, uncorrelated).
+@@ Dfecbee0340
+The residuals are linked by the orthogonality constraints: they are correlated and have unequal variances.
+@@ D696858bd78
+For a highly influential point, the variance of the residual is:
+@@ Dd6c858f5bd
+larger
+@@ D5c0f087cc7
+smaller
+@@ D32a5831fa6
+the same
+@@ D5f64dd5c9e
+The line passes close to this point; the term \((X_i-\overline{\textbf{X}})^2\) reduces the variance of the residual.
+@@ Dd97a91d186
+The OLS residuals are, in general:
+@@ Da9feeb7b23
+independent and with the same variance
+@@ D43a6e8edb2
+correlated with one another and with different variances
+@@ Db970270b50
+all zero
+@@ D7648a70b10
+equal to the disturbances
+@@ Df4f0e5a3ea
+Even when the disturbances are homoskedastic, the variance of a residual depends on the leverage of the point.
+@@ D84d7246449
+A point very far from \(\overline{X}\) has a residual whose variance is:
+@@ D5415843fe0
+The line passes close to high-leverage points: their residual varies less.
+@@ D5d294c42f7
+Without a constant, \(\widehat b=\sum X_iY_i/\sum X_i^2\): the line passes through the origin.
+@@ D14a02bd48d
+The analysis of variance equation and the usual interpretation of the \(R^2\) no longer hold.
+@@ De3f29acca5
+The constant is removed only if theory requires it; keeping it costs only one degree of freedom.
+@@ D197029f8ee
+In a model without a constant, \(\widehat b\) equals:
+@@ Df8afae4149
+\(\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})/\widetilde{\textbf{Var}}(\textbf{X})\)
+@@ Df2a2f07d9b
+\(\sum X_iY_i/\sum X_i^2\)
+@@ D98561a3d45
+\(\overline{\textbf{Y}}/\overline{\textbf{X}}\)
+@@ D2bfb5aa839
+\(\sum Y_i/\sum X_i\)
+@@ D269201945d
+The first-order condition gives \(\sum X_i(Y_i-bX_i)=0\).
+@@ D74f9fd0201
+In a model without a constant, the sum of the residuals is always zero.
+@@ D1ee6797b12
+Orthogonality to the vector \(\textbf{1}\) is no longer imposed by the normal equations.
+@@ D202b8c290d
+In a model without a constant, the usual \(R^2\):
+@@ Dbbb41b66e0
+may fall outside \([0,1]\)
+@@ D6e39ed45e5
+always equals 1
+@@ Ded5cc7bafd
+is always larger
+@@ D3586e979e9
+equals \(r^2\)
+@@ D17dbdaefff
+The analysis of variance equation no longer holds without a constant.
+@@ De117e34a77
+Removing the constant is justified when:
+@@ Dfc1652464c
+the \(R^2\) increases
+@@ D6d40b2c4e0
+theory requires \(Y\) to be zero when \(X\) is zero
+@@ D7be3944d56
+the constant is negative
+@@ D007fe64b40
+n is small
+@@ De633e3e64e
+It is a theoretical choice, not a statistical adjustment.
+@@ D4a6275419c
+If \(X\) is multiplied by \(c\), the slope is divided by \(c\); the constant does not change.
+@@ D8d3b4aa049
+If \(Y\) is multiplied by \(c\), the slope and the constant are multiplied by \(c\).
+@@ D093802b72b
+The \(R^2\) and the Student statistics are invariant to changes of units.
+@@ D0175da40d8
+We switch from \(X\) in euros to \(X\) in thousands of euros. The estimated slope:
+@@ D953146f47a
+is divided by 1000
+@@ De5ba204625
+is multiplied by 1000
+@@ Dfbd6324f1f
+changes sign
+@@ D68d8291d3e
+One unit of the new variable is worth 1000 units of the old one: the effect is 1000 times larger.
+@@ D1b475633b4
+A change in the units of \(Y\) changes the \(R^2\).
+@@ Dff1d8184cc
+ESS and TSS are multiplied by the same factor; their ratio is unchanged.
+@@ D5b3680ce8c
+If \(Y\) is expressed in thousands of euros instead of euros, the \(R^2\):
+@@ Dfc142176d7
+is divided by 1000
+@@ Da8ed336094
+is unchanged
+@@ D73395d6110
+is multiplied by 1000
+@@ D65c839f944
+becomes negative
+@@ Defa1a29486
+The \(R^2\) does not depend on the units.
+@@ D33ec5e16bb
+Level-level: \(\Delta Y=b\,\Delta X\); log-log: \(b\) is an elasticity; log-level: \(100b\)% per unit of \(X\); level-log: \(b/100\) units of \(Y\) for 1% of \(X\).
+@@ De2cf3f384c
+A model that is non-linear in the variables can be linearized by transformation (logarithms, logistic).
+@@ D69dd5734a9
+The logistic model \(\ln\frac{\tau_{\max}-\tau_t}{\tau_t-\tau_{\min}}=a+bt\) is handled by OLS on the transformed variable.
+@@ D4ead1a3acb
+In \(\ln Y=a+0.8\ln X\), a 10% rise in \(X\) changes \(Y\) by about:
+@@ D57a582c81b
+0.08 unit
+@@ Ded56cbe7ec
+The coefficient is an elasticity: \(0.8\times 10\%=8\%\).
+@@ D7cfb866641
+In \(\ln Y=a+0.03X\), one more unit of \(X\) changes \(Y\) by about:
+@@ Dc02aec1fd7
+0.03 unit
+@@ D1bc4c34a75
+Log-level model: \(100\times 0.03=3\%\).
+@@ D1ab35794d0
+In \(Y=a+5\ln X\), a 1% rise in \(X\) changes \(Y\) by about:
+@@ D6d6964727b
+5 units
+@@ D7076d6f8fc
+0.05 unit
+@@ Dc37487769a
+500 units
+@@ D827e9cf675
+Level-log model: \(\Delta Y\approx b\times 0.01=0.05\).
+@@ D4888227b3f
+The logistic model can be estimated by OLS after transforming the explained variable.
+@@ D1405ca745c
+The transformation \(\ln\frac{\tau_{\max}-\tau_t}{\tau_t-\tau_{\min}}\) makes it linear in \(a\) and \(b\).
+@@ Dab1c60dd06
+In \(\ln(Y)=a+b\ln(X)+u\), \(b=0.5\) means that a 1% rise in \(X\):
+@@ D87566c5469
+increases \(Y\) by 0.5 unit
+@@ D2c86b6e7a6
+increases \(Y\) by about 0.5%
+@@ Dbb873e0cc5
+increases \(Y\) by 50%
+@@ D9f52067f0f
+has no effect
+@@ D5683248043
+Log-log model: \(b\) is an elasticity.
+@@ D57f808b7a5
+In \(Y=a+b\ln(X)+u\), a 1% rise in \(X\) changes \(Y\) by about:
+@@ D44d558a149
+\(b/100\)
+@@ Df9459a6466
+\(100b\)
+@@ D109570ac0c
+\(b\)%
+@@ Dd96a80c7a9
+Level-log model: \(\Delta Y\approx b\,\Delta\ln X = b\times 0.01\).
+@@ D7713e20403
+Omitting a relevant variable correlated with the included regressors biases the estimates of their coefficients.
+@@ D2114708435
+The bias has the sign of the product (effect of the omitted variable) × (correlation between the omitted variable and the regressor).
+@@ Dd1f46db4c1
+Hence the need for several explanatory variables.
+@@ D829dcf8617
+Wages depend on education and experience, which are negatively correlated. Wages are regressed on education alone. The effect of education is:
+@@ Df8476fe631
+overestimated
+@@ Da161e4ba7c
+underestimated
+@@ Dfaea095fc7
+unbiased
+@@ D80a00e54fa
+impossible to estimate
+@@ D7475d75533
+Experience has a positive effect and is negatively correlated with education: the bias is negative.
+@@ D0e046e1b24
+Omitting a variable uncorrelated with the other regressors creates a bias in their coefficients.
+@@ D0bb9ec2a0a
+Without correlation with the included regressors, omission causes no bias (but increases the variance of the errors).
+@@ De122c4a12e
+Omitted variable bias appears if the omitted variable:
+@@ Df7d69c03b8
+is correlated with the retained regressor and influences \(Y\)
+@@ D8682568588
+is independent of everything
+@@ Ded0425e589
+does not influence \(Y\)
+@@ Ddfda841bf7
+is a constant
+@@ D87b4cb5cb0
+Both conditions are necessary.
+@@ Dbe6d37de02
+If the omitted variable has a positive influence on \(Y\) and is positively correlated with \(X\), the coefficient of \(X\) is:
+@@ D6861f8861d
+Part of the effect of the omitted variable is attributed to \(X\).
+@@ D333de49691
+Multiple model: \(Y_i=b_0+b_1X_{1,i}+\cdots+b_kX_{k,i}+u_i\), that is, \(\textbf{Y}=\textbf{Xb}+\textbf{u}\).
+@@ De06b47a24f
+\(\textbf{X}\) has size \(n\times(k+1)\); its first column is the vector \(\textbf{1}\).
+@@ D972b36bf42
+Same assumptions as in the simple model: \(\mathbb E[\textbf{u}]=\textbf{0}\), \(\textbf{Var}(\textbf{u})=\sigma^2\textbf{I}_n\).
+@@ D9693dbe302
+With \(k=3\) explanatory variables, a constant and \(n=50\) observations, \(\textbf{X}\) has size:
+@@ Db8facef4dd
+\(50\times 3\)
+@@ D6eae60f4d4
+\(50\times 4\)
+@@ D9ff7180c02
+\(4\times 50\)
+@@ Dc16556ceae
+\(3\times 50\)
+@@ D4a4a01286a
+One column of 1s plus one column per explanatory variable.
+@@ Dccebf8bc5d
+The assumptions of no correlation and homoskedasticity are written together as \(\textbf{Var}(\textbf{u})=\sigma^2\textbf{I}_n\).
+@@ D0e79306b07
+Constant diagonal (homoskedasticity) and zero off-diagonal entries (no correlation).
+@@ Db3b07b84c3
+In a model with \(k\) regressors and a constant, how many coefficients are estimated?
+@@ D8c864ee90a
+\(n-k\)
+@@ D6d8970b5d8
+The \(k\) slopes and the constant.
+@@ D4510fdf86e
+No multicollinearity: no column of \(\textbf{X}\) is a linear combination of the others, that is, \(\text{rank}(\textbf{X})=k+1\).
+@@ D3a216567cf
+It guarantees that \(\textbf{X}^T\textbf{X}\) is invertible.
+@@ D795e9c33f5
+It requires at least as many observations as parameters: \(n\geq k+1\).
+@@ D545d10655c
+Income in euros and income in cents are both included. Which assumption is violated?
+@@ D6e8891e478
+No multicollinearity
+@@ Deeebf48c4f
+Zero mean error
+@@ De8f8827310
+None
+@@ D353696d90d
+One column is exactly proportional to another: \(\textbf{X}\) no longer has full rank.
+@@ D2df4277d67
+A “man” indicator and a “woman” indicator are included along with a constant. What happens?
+@@ D107309e51c
+Nothing
+@@ D4ab295aa4c
+Perfect multicollinearity: their sum is the column of 1s
+@@ D7bc2b482b9
+Heteroskedasticity
+@@ De9293fdf1e
+The coefficients are more precise
+@@ D34ae1e5d6e
+This is the dummy variable trap: one level (or the constant) must be removed.
+@@ D79498f6e60
+Strict multicollinearity makes:
+@@ D9ae17f65ef
+\(\textbf{X}^T\textbf{X}\) non-invertible
+@@ D01dd1b67c7
+the residuals zero
+@@ D19f4765af0
+the \(R^2\) equal to 0
+@@ D51e18d22e3
+the disturbances heteroskedastic
+@@ D9e3354656c
+One column is a linear combination of the others: \(\textbf{X}\) no longer has full rank.
+@@ D28360cd39e
+Including an indicator for each of the two levels of a binary variable in addition to the constant causes:
+@@ D34da7370ef
+heteroskedasticity
+@@ Dbd4ccad482
+strict multicollinearity
+@@ D88313a5633
+omitted variable bias
+@@ Dd9cb6ecc88
+The two indicators sum to the column of 1s: this is the dummy variable trap.
+@@ D8296300802
+\(\widehat{\textbf{b}}=(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{Y}\).
+@@ D0acdb53a53
+Normal equations: \(\textbf{X}^T\textbf{X}\,\widehat{\textbf{b}}=\textbf{X}^T\textbf{Y}\).
+@@ D4e069990c9
+The first entry of \(\textbf{X}^T\textbf{X}\) equals \(n\); the others are sums of products of the columns.
+@@ D8292df7c30
+What is \(\widehat{\textbf{b}}\)?
+@@ D7870305969
+\(\textbf{X}^T\textbf{Y}(\textbf{X}^T\textbf{X})^{-1}\)
+@@ D99ca9dda2d
+\((\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{Y}\)
+@@ Dc43c3c220f
+\((\textbf{X}\textbf{X}^T)^{-1}\textbf{X}\textbf{Y}\)
+@@ Dc785db8d29
+\(\textbf{X}^{-1}\textbf{Y}\)
+@@ D5be6edd88e
+A formula to know by heart; \(\textbf{X}\) is not square, hence not invertible.
+@@ Dc26d415de0
+The top-left entry of \(\textbf{X}^T\textbf{X}\) equals:
+@@ D71f48ea642
+\(\sum X_{1,i}\)
+@@ D921da7f36a
+It is the inner product of the column of 1s with itself.
+@@ Da14471da24
+The entry of \(\textbf{X}^T\textbf{X}\) in row 1, column 2 equals:
+@@ D085d21ca5d
+\(\sum X_{1,i}^2\)
+@@ De5fcb4a6c7
+\(\overline{\textbf{X}}_1\)
+@@ D2994ab47f8
+Inner product of the column of 1s and the column \(X_1\).
+@@ De8529875e3
+The OLS estimator of the multiple model reads:
+@@ Dbd06685a75
+\(\textbf{X}^T\textbf{Y}\)
+@@ Dc451b09c2b
+\((\textbf{X}\textbf{X}^T)^{-1}\textbf{Y}\)
+@@ Da5c177dd63
+The normal equations \(\textbf{X}^T\textbf{X}\widehat{\textbf{b}}=\textbf{X}^T\textbf{Y}\) are solved.

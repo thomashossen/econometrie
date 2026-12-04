@@ -1,0 +1,158 @@
+@@ T49693a1e0e
+Endogeneity of the regressors and non-normal errors
+@@ Td032dec9ba
+Endogeneity \emph{versus} exogeneity of the explanatory variables
+@@ Tbc0d9df82c
+The question of measurement errors
+@@ 8718416453
+When studying linear regression models, we implicitly assume that the matrix ⟨1⟩ of explanatory variables is non-random: this means that the regressors are observed perfectly, without error or randomness. In reality, however, there may be transcription errors in the data (an employee reports earning 1000~euros a month, and the person surveying him records 10~000~euros in his data file) or measurement errors (in physics, for example, measuring instruments have a certain precision and are not exact). In other words, if a variable to be explained ⟨2⟩ is regressed on an explanatory variable ⟨3⟩, in reality the measurement of an observation ⟨4⟩ of the variable ⟨5⟩ for an individual ⟨6⟩ must be decomposed into, on the one hand, “the true value of ⟨7⟩” (which is therefore not observed), written ⟨8⟩, and on the other hand a random term written ⟨9⟩, which aggregates the measurement or transcription error. To what extent can this measurement generate an estimation bias? For example, consider a simple linear regression model estimated from ⟨10⟩ individuals (where ⟨11⟩ is an integer at least equal to 2). We then have ⟨12⟩ joint observations ⟨13⟩ of the variable to be explained ⟨14⟩ and of the explanatory variable ⟨15⟩, observed with a measurement or transcription error. We then seek to estimate the model ⟨16⟩ for every individual ⟨17⟩, where ⟨18⟩ is a random variable satisfying the Gauss-Markov assumptions, and where ⟨19⟩. We will assume that (i)~for every individual ⟨20⟩, ⟨21⟩ (on average, the measurement or transcription error is zero; this means that there is no systematic error), (ii)~there is a strictly positive real number ⟨22⟩ satisfying, for every individual ⟨23⟩, ⟨24⟩ (homoskedastic measurement errors\footnote{This is a fairly reasonable assumption. For example, when measuring a distance with a tape measure graduated every millimetre, the precision is ⟨25⟩~millimetre, and this measurement error does not depend on whether one is measuring a 10-centimetre piece of furniture or a 15-metre one. In physics, on the other hand, the assumption is perhaps more debatable: when a satellite in orbit falls back to Earth, the uncertainty about the geographical area where it may land is all the greater as its altitude was high. In such a case, the homoskedasticity assumption is probably violated.}), (iii)~for all distinct individuals ⟨26⟩ and ⟨27⟩, ⟨28⟩ (this means that measurement errors do not affect one another\footnote{Once again, the assumption is reasonable: it is not because a modeller wrongly transcribed one individual's wage in his Excel file that he will wrongly transcribe the next individual's. There is no reason for errors to carry over\ldots{} unless a value is omitted, which then shifts the whole column! In practice, the modeller must therefore pay particular attention to “gaps” in his data.}), (iv)~for all individuals ⟨29⟩ and ⟨30⟩ (not necessarily distinct), ⟨31⟩ (the model error is independent of the measurement error: these are two random terms of completely different natures). Let us show that, under these conditions, the ordinary least squares estimator ⟨32⟩ of ⟨33⟩ is biased. Let ⟨34⟩ (resp. ⟨35⟩, ⟨36⟩, ⟨37⟩ and ⟨38⟩) denote the sample mean of the statistical series ⟨39⟩ (resp. ⟨40⟩, ⟨41⟩, ⟨42⟩ and ⟨43⟩). Then ⟨44⟩ and ⟨45⟩. Hence:⟨46⟩
+@@ c58e7c7415
+But since the variable ⟨1⟩ (and hence the sample mean ⟨2⟩) is random, the denominator cannot be “taken out” of the expectation. \emph{A priori}, there is therefore no reason for the expectation of the above quotient to be zero: we therefore have ⟨3⟩. There is thus a bias in the estimation of ⟨4⟩, known as \emph{endogeneity bias}.
+@@ T38a0887ba5
+Further results on multivariate probability
+@@ 850655a87c
+\paragraph{Distribution of a random vector.} Let ⟨1⟩ be a probability space. Let ⟨2⟩ be a natural number at least equal to ⟨3⟩ and ⟨4⟩ a family of real random variables defined on this space. Then the \emph{distribution} of the random vector ⟨5⟩ links the elements of its support ⟨6⟩ to the probability measure ⟨7⟩. In particular, if ⟨8⟩ are discrete, the distribution of the vector ⟨9⟩ is given by ⟨10⟩ (this is a subset of ⟨11⟩): each distinct outcome is associated with a probability, which moreover satisfies the condition ⟨12⟩.⟨13⟩ If now ⟨14⟩ have densities, one can no longer speak of the probability of obtaining a given outcome: each outcome is then associated with a \emph{joint density} ⟨15⟩, that is, a function from ⟨16⟩ to ⟨17⟩, non-negative and continuous (except possibly at a finite number of points), which satisfies the equality ⟨18⟩. ⟨19⟩More precisely, for every family ⟨20⟩ of elements of ⟨21⟩, ⟨22⟩. Moreover, when the variables ⟨23⟩ are mutually independent, one shows that, for every family ⟨24⟩ of ⟨25⟩, ⟨26⟩, where ⟨27⟩ are respective densities of ⟨28⟩.
+@@ b98cf61cbe
+\paragraph{Multivariate law of the unconscious statistician.} Let ⟨1⟩ be a probability space. Let ⟨2⟩ and ⟨3⟩ be two random variables defined on this space. Let ⟨4⟩ be a function from ⟨5⟩ to ⟨6⟩. If the function ⟨7⟩ has an expectation, then⟨8⟩:
+@@ c38c824f7e
+More generally, if ⟨1⟩ (with ⟨2⟩ a natural number at least equal to ⟨3⟩) is a family of random variables defined on ⟨4⟩, if ⟨5⟩ is a function from ⟨6⟩ to ⟨7⟩ and if the function ⟨8⟩ has an expectation, then⟨9⟩:
+@@ c0c89cae0a
+\paragraph{Conditional density.} Let ⟨1⟩ be a probability space. Let ⟨2⟩ and ⟨3⟩ be two continuous random variables defined on this space, with respective densities ⟨4⟩ and ⟨5⟩. Assume that the joint distribution of ⟨6⟩ and ⟨7⟩ is well defined and is the distribution of a variable with a density. ⟨8⟩Hence, for every real number ⟨9⟩ of ⟨10⟩ and every real number ⟨11⟩ of ⟨12⟩, the density ⟨13⟩ of the joint distribution of ⟨14⟩ and ⟨15⟩ satisfies ⟨16⟩.
+For every real number ⟨17⟩ of ⟨18⟩ satisfying ⟨19⟩, there is a continuous random variable whose density is given, for every real number ⟨20⟩ of ⟨21⟩ and every real number ⟨22⟩ of ⟨23⟩, by⟨24⟩:
+@@ 66d8eb8220
+The function ⟨1⟩ is then, for every element ⟨2⟩ of ⟨3⟩ satisfying ⟨4⟩, the \emph{conditional density} of ⟨5⟩ given ⟨6⟩. By abuse of language, ⟨7⟩ sometimes denotes the continuous random variable a density of which is given by ⟨8⟩. Similarly, for every real number ⟨9⟩ of ⟨10⟩ satisfying ⟨11⟩, there is a continuous random variable whose density, called the {conditional density} of ⟨12⟩ given ⟨13⟩, is given, for all real numbers ⟨14⟩ of ⟨15⟩ and ⟨16⟩ of ⟨17⟩, by:
+@@ d4686a9390
+\paragraph{Further results on expectation conditional on an event.} Let ⟨1⟩ be a probability space. Let ⟨2⟩ and ⟨3⟩ be two real random variables defined on this space. When ⟨4⟩ is a discrete random variable, for every element ⟨5⟩ of ⟨6⟩, let ⟨7⟩ ⟨8⟩(we then recover the definition of the {conditional expectation of ⟨9⟩ given an event} from the first chapter, according to whether ⟨10⟩ is itself discrete or continuous). When ⟨11⟩ and ⟨12⟩ have densities, the \emph{conditional expectation of ⟨13⟩ given the event} ⟨14⟩ is defined by ⟨15⟩⟨16⟩: this is a function of the real variable ⟨17⟩. Why such a definition, which seems very far from the definition in the discrete case? To check that the definition is not inconsistent, let us allow ourselves a few approximations to bring out the analogy in the definition of ⟨18⟩ when ⟨19⟩ is discrete and when ⟨20⟩ is continuous. We know that when ⟨21⟩ is a continuous random variable, ⟨22⟩. It is therefore hard to apply the first definition. Rather than considering ⟨23⟩, let us then consider ⟨24⟩, where ⟨25⟩ is a “very small” strictly positive real number (so that the function ⟨26⟩ can be regarded as almost constant on the small interval ⟨27⟩). Then, applying the first definition and using the law of the unconscious statistician⟨28⟩:
+@@ 70f1405ccf
+We can thus recover the definition of ⟨1⟩ by approximating it by ⟨2⟩: it is as if ⟨3⟩ were a kind of “limit” of ⟨4⟩ as ⟨5⟩ tends to ⟨6⟩ (the above computation could indeed be made more rigorous by taking a “real” limit, but that is not the point here).
+⟨7⟩
+@@ Te8ead17c77
+Expectation conditional on a random variable
+@@ 985c97048b
+Let ⟨1⟩ be a probability space. Let ⟨2⟩ and ⟨3⟩ be two real random variables defined on this space. Assume that the function ⟨4⟩ is defined almost everywhere on ⟨5⟩. The \emph{expectation of ⟨6⟩ conditional on the random variable ⟨7⟩} is then defined as the real random variable given by ⟨8⟩. Note, then, that the expectation conditional on a random variable is no longer a real number, but a random variable. By analogy, the notion of \emph{conditional variance} can be defined. With the same assumptions as before, assume moreover that the function ⟨9⟩ is defined almost everywhere on the set ⟨10⟩. Hence the real function ⟨11⟩ is defined almost everywhere on ⟨12⟩ and defines the \emph{variance of ⟨13⟩ conditional on the event ⟨14⟩}, written ⟨15⟩. The \emph{variance of ⟨16⟩ conditional on the random variable ⟨17⟩} is then defined as the real random variable given by ⟨18⟩: we therefore have ⟨19⟩. Here again, the variance conditional on a random variable is itself a random variable and not a real number.
+@@ 179d7fa34b
+⟨1⟩[Law of total expectation, or Adam's law]
+⟨2⟩
+@@ f18ccb1185
+Let ⟨1⟩ be a probability space. Let ⟨2⟩ and ⟨3⟩ be two real random variables defined on this space. Assume that the random variable ⟨4⟩ has a conditional expectation with respect to ⟨5⟩, and that the random variable ⟨6⟩ (as a function of ⟨7⟩) also has an expectation. Then the random variable ⟨8⟩ has an expectation and ⟨9⟩.
+⟨10⟩
+@@ 32d6fc9c6d
+⟨1⟩[Proof (partial)]
+Let ⟨2⟩ be a probability space. Let ⟨3⟩ and ⟨4⟩ be two real random variables defined on this space. In this proof we will assume that the random variables ⟨5⟩ and ⟨6⟩ are discrete. Assume then that the function ⟨7⟩ is defined almost everywhere on ⟨8⟩, the support of the random variable ⟨9⟩. Assume also that the variable ⟨10⟩ (as a random variable that is a function of ⟨11⟩) has an expectation. In this case, for every element ⟨12⟩ of ⟨13⟩:
+@@ b3466fe890
+So the random variable ⟨1⟩ is the random variable whose support is equal to ⟨2⟩ and which satisfies, for every element ⟨3⟩ of ⟨4⟩, ⟨5⟩. We therefore have, since we assumed that ⟨6⟩ has an expectation⟨7⟩:
+@@ 4124cf2507
+⟨1⟩[Conditional expectation of a measurable function]
+⟨2⟩
+@@ 0c57535862
+Let ⟨1⟩ be a probability space. Let ⟨2⟩ be a real random variable defined on this space. Let ⟨3⟩ be a measurable function from ⟨4⟩ to ⟨5⟩. Then the random variable ⟨6⟩ has a conditional expectation with respect to ⟨7⟩ and ⟨8⟩.
+⟨9⟩
+@@ 8bd30f2317
+⟨1⟩[Proof (partial)] Let ⟨2⟩ be a probability space. Let ⟨3⟩ be a real random variable defined on this space. In this proof we will assume ⟨4⟩ to be discrete. Let ⟨5⟩ be a function from ⟨6⟩ to ⟨7⟩. In this case, for every element ⟨8⟩ of ⟨9⟩⟨10⟩:
+@@ fa56ba9bc0
+We therefore have, for every element ⟨1⟩ of ⟨2⟩, ⟨3⟩. We therefore indeed get the equality ⟨4⟩, as announced.
+⟨5⟩
+@@ 61f952e28e
+In particular, when ⟨1⟩ (identity of ⟨2⟩), we find ⟨3⟩. Moreover, when ⟨4⟩ (where ⟨5⟩ is a real number), we find ⟨6⟩.
+@@ dd650f09c4
+⟨1⟩[“Generalized linearity” of conditional expectation]
+⟨2⟩
+@@ dda8d4865a
+Let ⟨1⟩ be a probability space. Let ⟨2⟩ and ⟨3⟩ be two real random variables defined on this space. Let ⟨4⟩ be a function from ⟨5⟩ to ⟨6⟩. Assume that the random variable ⟨7⟩ has a conditional expectation with respect to ⟨8⟩. Then the random variable ⟨9⟩ has a conditional expectation with respect to ⟨10⟩ and ⟨11⟩.
+⟨12⟩
+@@ 74c6ca9799
+⟨1⟩[Proof (partial)]
+Let ⟨2⟩ be a probability space. Let ⟨3⟩ and ⟨4⟩ be two real random variables defined on this space. Let ⟨5⟩ be a function from ⟨6⟩ to ⟨7⟩. Assume that the random variable ⟨8⟩ has a conditional expectation with respect to ⟨9⟩. In this case, for every element ⟨10⟩ of ⟨11⟩⟨12⟩:
+@@ a53c990b8b
+We therefore have, for every element ⟨1⟩ of ⟨2⟩, ⟨3⟩. We therefore indeed get the equality ⟨4⟩, as announced.
+⟨5⟩
+@@ 0324ddaeba
+⟨1⟩[Linearity of conditional expectation]
+⟨2⟩
+@@ 6d914ba538
+Let ⟨1⟩ be a probability space. Let ⟨2⟩, ⟨3⟩ and ⟨4⟩ be real random variables defined on this space. Assume that ⟨5⟩ and ⟨6⟩ have an expectation conditional on ⟨7⟩. Let ⟨8⟩ and ⟨9⟩ be two real numbers. Then the random variable ⟨10⟩ has a conditional expectation with respect to ⟨11⟩ and ⟨12⟩.
+⟨13⟩
+@@ a26cdc25c4
+⟨1⟩[Proof (partial)]
+Let ⟨2⟩ be a probability space. Let ⟨3⟩, ⟨4⟩ and ⟨5⟩ be real random variables defined on this space. Assume that ⟨6⟩ and ⟨7⟩ have an expectation conditional on ⟨8⟩. Let ⟨9⟩ and ⟨10⟩ be two real numbers. Assume that ⟨11⟩ and ⟨12⟩ have an expectation conditional on ⟨13⟩. In this case, for every element ⟨14⟩ of ⟨15⟩, using in particular the law of total probability⟨16⟩:
+@@ 5d92d892c7
+We therefore have, for every element ⟨1⟩ of ⟨2⟩, ⟨3⟩. We therefore indeed get the equality ⟨4⟩, as announced.
+⟨5⟩
+@@ be5c827c7c
+⟨1⟩[Conditional expectation and independence]
+⟨2⟩
+@@ 8cf90ec049
+Let ⟨1⟩ be a probability space. Let ⟨2⟩ and ⟨3⟩ be two real random variables defined on this space. Assume that ⟨4⟩ has a conditional expectation with respect to ⟨5⟩, and that the random variables ⟨6⟩ and ⟨7⟩ are independent. Then ⟨8⟩ is a constant random variable and ⟨9⟩ has an expectation satisfying ⟨10⟩.
+⟨11⟩
+@@ ba1abdf3b2
+⟨1⟩[Proof (partial)]
+Let ⟨2⟩ be a probability space. Let ⟨3⟩ and ⟨4⟩ be two real random variables defined on this space. Assume that the random variable ⟨5⟩ has an expectation conditional on ⟨6⟩.
+⟨7⟩
+\item\textsc{Discrete case.} Assume that the random variables ⟨8⟩ and ⟨9⟩ are discrete. Let ⟨10⟩ be an element of ⟨11⟩. Then⟨12⟩:
+@@ 0c3c25f27e
+
+\item\textsc{Continuous case.} Assume that the random variables ⟨1⟩ and ⟨2⟩ are continuous. Let then ⟨3⟩ and ⟨4⟩ denote respective densities of ⟨5⟩ and ⟨6⟩, and ⟨7⟩ their joint density. Let ⟨8⟩ be an element of ⟨9⟩. Then, by definition of the joint density of ⟨10⟩ and ⟨11⟩⟨12⟩:
+@@ fc50be4d4c
+⟨1⟩
+In both cases, we therefore have, for every real number ⟨2⟩ of ⟨3⟩, ⟨4⟩ (a value independent of ⟨5⟩): ⟨6⟩ is therefore a constant random variable satisfying ⟨7⟩.
+⟨8⟩
+⟨9⟩
+@@ e6a0db4874
+⟨1⟩[Conditional König-Huygens formula]
+⟨2⟩
+@@ 6b882c7180
+Let ⟨1⟩ be a probability space. Let ⟨2⟩ and ⟨3⟩ be two real random variables defined on this space. Assume that the random variable ⟨4⟩ has a conditional expectation and variance with respect to ⟨5⟩. Then ⟨6⟩.
+⟨7⟩
+⟨8⟩
+@@ 7c37dad212
+⟨1⟩
+Let ⟨2⟩ be a probability space. Let ⟨3⟩ and ⟨4⟩ be two real random variables defined on this space. Assume that the random variable ⟨5⟩ has a conditional expectation and variance with respect to ⟨6⟩. Then we indeed have⟨7⟩:
+@@ d223a20720
+⟨1⟩[Law of total variance, or Eve's law]
+⟨2⟩
+@@ 65efca8968
+Let ⟨1⟩ be a probability space. Let ⟨2⟩ and ⟨3⟩ be two real random variables defined on this space. Assume that the random variable ⟨4⟩ has a conditional expectation and variance with respect to ⟨5⟩, and that the random variables ⟨6⟩ and ⟨7⟩ (as functions of ⟨8⟩) have a variance and an expectation respectively. Then the random variable ⟨9⟩ has a variance and ⟨10⟩.
+⟨11⟩
+@@ 5ab215fa9a
+⟨1⟩
+Let ⟨2⟩ be a probability space. Let ⟨3⟩ and ⟨4⟩ be two real random variables defined on this space. Assume that the random variable ⟨5⟩ has a conditional expectation and variance with respect to ⟨6⟩, and that the random variables ⟨7⟩ and ⟨8⟩ (as functions of ⟨9⟩) have a variance and an expectation respectively. Then we indeed have:
+@@ 060769eb0a
+⟨1⟩
+Results on conditional expectations regularly appear in insurance econometrics. Let us give a canonical example, known as the “Poisson-Gamma mixture”. Let ⟨2⟩ be the real random variable corresponding to an insured person's annual number of claims (⟨3⟩ therefore takes its values in ⟨4⟩). Let ⟨5⟩ denote the risk factor associated with this insured person (the higher ⟨6⟩, the higher the insured person's claim frequency): we assume that ⟨7⟩ is a random variable following a Gamma distribution with parameters ⟨8⟩ and ⟨9⟩, where ⟨10⟩ and ⟨11⟩ are two strictly positive real numbers. In other words, for every real number ⟨12⟩, the density ⟨13⟩ of ⟨14⟩ is given by:
+@@ 5049ac8504
+One then proves that ⟨1⟩ has an expectation and a variance, with ⟨2⟩ and ⟨3⟩ (proof left to the reader). Finally, we assume that, conditional on the event ⟨4⟩ (where ⟨5⟩ is any strictly positive real number), the number of claims ⟨6⟩ follows a Poisson distribution with parameter ⟨7⟩. Now we know that a random variable following a Poisson distribution with parameter ⟨8⟩ has expectation and variance ⟨9⟩ (proof left to the reader). We then take for granted that the fact that the variable ⟨10⟩ follows a Poisson distribution conditional on the event ⟨11⟩ (although this event has probability zero, the distribution of ⟨12⟩ being continuous) does not prevent ⟨13⟩ from being well defined (but this would require a course in measure theory far more advanced than the present document: indeed, the reminders on probability did not define the conditional expectation ⟨14⟩ where ⟨15⟩ is discrete and ⟨16⟩ continuous*), and that, for every strictly positive real number ⟨17⟩, ⟨18⟩ and ⟨19⟩. We therefore have ⟨20⟩ and ⟨21⟩. Hence, by the law of total expectation⟨22⟩:
+@@ 4cb0c2e176
+Having computed the average number of claims per year for the insured person (which makes it possible to assess how much, on average, the insurer will have to reimburse the insured person each year, given the average cost of an accident), we can compute ⟨1⟩ (the dispersion of the number of claims is, for the insurer, a measure of its risk). By the law of total variance⟨2⟩:
+@@ 9c76425619
+\rule{2in}{0.5pt}
+@@ 8ee9ef0390
+\setstretch{1.0}
+⟨1⟩{* If one wishes to avoid resorting to measure theory while having some intuition for this result, one could define the “distribution of ⟨2⟩ conditional on the event ⟨3⟩”, for every natural number ⟨4⟩, by ⟨5⟩.⟨6⟩ Saying that ⟨7⟩ follows, conditional on the event ⟨8⟩, a Poisson distribution with parameter ⟨9⟩ (whatever the strictly positive real number ⟨10⟩) then means that, for every natural number ⟨11⟩, ⟨12⟩ (distribution of a Poisson variable with parameter ⟨13⟩). The expectation of ⟨14⟩ conditional on the event ⟨15⟩ can then be defined as usual for the expectation of a discrete variable conditional on an event:
+@@ 121c356e56
+
+We thus define a function ⟨1⟩ and, as before, we set ⟨2⟩ by ⟨3⟩. We can then apply the law of total expectation and arrive at the relation ⟨4⟩.}
+⟨5⟩
+@@ Tf37d104c0c
+The assumption of exogenous explanatory variables
+@@ d2ea332d83
+In a general linear regression model ⟨1⟩ with ⟨2⟩ explanatory variables ⟨3⟩ (where ⟨4⟩ is a positive integer, ⟨5⟩ denotes the number of individuals observed in the sample and where, for every integer ⟨6⟩ between 1 and ⟨7⟩, ⟨8⟩ denotes the statistical series made up of the individual observations of the variable ⟨9⟩), if one is not sure that the regressors ⟨10⟩ are observed exactly, one should therefore assume that they are exogenous, that is, that they satisfy the assumption ⟨11⟩ for all individuals ⟨12⟩ and ⟨13⟩ and every integer ⟨14⟩ between 1 and ⟨15⟩. This is, however, an assumption that will have to be tested statistically because, if it is violated, the estimates will suffer from {endogeneity bias}. Indeed, in the latter case, the variations in the regressors ⟨16⟩ will be linked to those of the variable to be explained ⟨17⟩ in two different ways: on the one hand through the linear combination ⟨18⟩ and on the other hand through changes in the disturbance ⟨19⟩. In other words, the intuitive idea is the following: if the regressors ⟨20⟩ are “moved”, one “moves” both the part ⟨21⟩ that drives the formation of ⟨22⟩ and the part ⟨23⟩ which also enters the formation of ⟨24⟩. Thus, the coefficients of the vector ⟨25⟩ no longer capture all the variation generated by the variations in the regressors, so the ordinary least squares estimator ⟨26⟩ of the coefficient associated with the variable ⟨27⟩ no longer measures the impact on ⟨28⟩, all else being equal, of a one-unit change in ⟨29⟩ (since it has not captured the “movement” in the error term ⟨30⟩). It will therefore no longer be unbiased.
+@@ 95c6da20cb
+⟨1⟩[Linear regression model -- Gauss-Markov assumptions]
+⟨2⟩
+@@ 4743f7dccd
+Let ⟨1⟩ be a positive integer. Consider ⟨2⟩ quantitative variables ⟨3⟩ (possibly random) and ⟨4⟩, for which we have ⟨5⟩ joint observations ⟨6⟩, ⟨7⟩ being an integer at least equal to ⟨8⟩. A \emph{multiple linear model using the variables ⟨9⟩ and ⟨10⟩} is then any model of the form ⟨11⟩, where ⟨12⟩ and ⟨13⟩ are ⟨14⟩ real functions and ⟨15⟩ random variables with a second-order moment. We define the following vectors of ⟨16⟩⟨17⟩:
+@@ 89d214b204
+We assume that the following assumptions, which we will call the \emph{generalized Gauss-Markov assumptions}, hold:
+⟨1⟩
+\item \textsc{No multicollinearity.} We assume that the family ⟨2⟩ is linearly independent: the matrix ⟨3⟩ whose columns are the vectors ⟨4⟩ therefore has rank ⟨5⟩.
+\item \textsc{Zero mean error and exogenous regressors.} For every integer ⟨6⟩ between 1 and ⟨7⟩, we assume that, for every integer ⟨8⟩ between 1 and ⟨9⟩ and every integer ⟨10⟩ between 1 and ⟨11⟩, ⟨12⟩: we write ⟨13⟩.
+⟨14⟩
+\item \textsc{No correlation between the errors.} For all distinct integers ⟨15⟩ and ⟨16⟩ between 1 and ⟨17⟩, we assume that, for every integer ⟨18⟩ between 1 and ⟨19⟩, ⟨20⟩: we write ⟨21⟩.
+\item \textsc{Homoskedastic disturbances.} We assume that there is a strictly positive real number ⟨22⟩ such that, for all integers ⟨23⟩ and ⟨24⟩ between 1 and ⟨25⟩ and every integer ⟨26⟩ between 1 and ⟨27⟩, ⟨28⟩: we write ⟨29⟩.
+⟨30⟩
+⟨31⟩
+⟨32⟩
+@@ 5e62370d30
+In econometrics, the exogeneity assumption is therefore written in the form ⟨1⟩, for all individuals ⟨2⟩ and ⟨3⟩, not necessarily distinct, and every integer ⟨4⟩ between 1 and ⟨5⟩. What, then, is the link between this formulation and the assumption ⟨6⟩ of our preamble, which looks easier to understand? Let ⟨7⟩ and ⟨8⟩ be two individuals, not necessarily distinct, and ⟨9⟩ an integer between 1 and ⟨10⟩. Let us show that making the assumption ⟨11⟩ implies the relation ⟨12⟩. Suppose then that ⟨13⟩. First, by the law of total probability, ⟨14⟩. Note that we recover the “usual” zero-mean-error assumption of the multiple linear model studied in chapter~3. Hence ⟨15⟩, by the König-Huygens formula, that is, ⟨16⟩. It therefore suffices to prove that ⟨17⟩. Now, by the law of total expectation and by linearity of conditional expectation, ⟨18⟩. The relation ⟨19⟩ therefore indeed holds, as announced.
+@@ 6988db0d33
+⟨1⟩ Under the generalized Gauss-Markov assumptions, all the results and proofs of chapter~3 carry over, \emph{modulo} the fact that the moments of the estimators are replaced by conditional moments (with the usual notation, ⟨2⟩ thus becomes ⟨3⟩, ⟨4⟩ becomes ⟨5⟩, etc.). The results of chapter~4 also carry over to the general case \emph{mutatis mutandis} (we will not dwell further on the rather hazy notion of “conditional random variable” ⟨6⟩). We will only remember that the distributions of the random variables mentioned become the distributions of these same random variables conditional on ⟨7⟩ (in other words, we reason for fixed ⟨8⟩), and that the statistical test procedures studied then remain valid in the general case. But such conceptual difficulties are avoided by assuming ⟨9⟩ independent of ⟨10⟩ (which is indeed the case when ⟨11⟩ is assumed deterministic, as in chapters~3 and 4): in this case, under the generalized Gauss-Markov assumptions, ⟨12⟩, ⟨13⟩ and ⟨14⟩. But for this assumption of independence between ⟨15⟩ and ⟨16⟩ to be legitimate, the exogeneity of ⟨17⟩ is absolutely essential. Indeed, if ⟨18⟩ is endogenous, ⟨19⟩. There is therefore no reason for the equality ⟨20⟩ to hold. And if a covariance between two random variables is non-zero, they are not independent\ldots{} This is why it is essential to check beforehand that the explanatory variables are exogenous.

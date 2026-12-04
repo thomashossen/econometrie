@@ -1,0 +1,104 @@
+@@ T417cdaa434
+A few words on two-way analysis of variance
+@@ 60f1804d33
+Of course, in practice, one rarely deals with a single explanatory factor: sex \emph{and} age group may both affect, for example, how often one goes to the cinema. Moreover, there may even be interaction effects between the two factors. This is indeed what we showed in the econometrics course when we studied interaction variables. Here again, one could imagine creating as many dummy variables as there are classes in a factor ⟨1⟩, in a factor ⟨2⟩, and for all the ⟨3⟩ possible interactions\footnote{Recall that if ⟨4⟩ is a finite set, then ⟨5⟩ denotes the number of elements of the set ⟨6⟩. One can for example prove the inequalities ⟨7⟩ and ⟨8⟩, and prove the equality ⟨9⟩.} between the factors ⟨10⟩ and ⟨11⟩. But here again we would quickly reach an explosive number of regressors for a linear regression model. Once more, the role of ANOVA will be to offer a two-factor procedure that is less cumbersome to carry out (even if, here again, it will be less ambitious than multiple linear regression).
+@@ e6ba592cf5
+⟨1⟩
+\subsubsection{Axiomatic framework of two-way ANOVA}
+@@ c70e44a8d8
+The axiomatic framework is analogous to that of one-way ANOVA. The aim is to test the effect of two factors ⟨1⟩ and ⟨2⟩, with finite numbers of levels ⟨3⟩ and ⟨4⟩ respectively, on the means of a quantitative explained variable ⟨5⟩. We thus consider ⟨6⟩ joint observations (where ⟨7⟩ is a natural number at least equal to 2) ⟨8⟩. We assume that there are ⟨9⟩ (where ⟨10⟩ is a natural number at most equal to ⟨11⟩) categories or classes for the variable ⟨12⟩, denoted ⟨13⟩, and ⟨14⟩ (where ⟨15⟩ is a natural number at most equal to ⟨16⟩) categories or classes for the variable ⟨17⟩, denoted ⟨18⟩. For every integer ⟨19⟩ between 1 and ⟨20⟩ and every integer ⟨21⟩ between 1 and ⟨22⟩, we denote by ⟨23⟩ the number of elements of ⟨24⟩ belonging to both classes ⟨25⟩ and ⟨26⟩, ⟨27⟩ the number of elements of ⟨28⟩ belonging to class ⟨29⟩ and ⟨30⟩ the number of elements of ⟨31⟩ belonging to class ⟨32⟩ (so that ⟨33⟩, but also ⟨34⟩ and ⟨35⟩).
+@@ b73e6ee63b
+The process is then modelled, for every integer ⟨1⟩ between 1 and ⟨2⟩, every integer ⟨3⟩ between 1 and ⟨4⟩ and every integer ⟨5⟩ between 1 and ⟨6⟩, by ⟨7⟩, where ⟨8⟩ is a random variable with zero expectation. We assume that, for all classes ⟨9⟩ and ⟨10⟩ of the first factor, all classes ⟨11⟩ and ⟨12⟩ of the second, and all distinct integers ⟨13⟩ and ⟨14⟩ lying respectively between ⟨15⟩ and ⟨16⟩ and between ⟨17⟩ and ⟨18⟩, we have ⟨19⟩ (no correlation between the errors). We also assume that, for every class ⟨20⟩ of the first factor and every class ⟨21⟩ of the second, there is a strictly positive real number ⟨22⟩ such that, for every integer ⟨23⟩ between 1 and ⟨24⟩, ⟨25⟩ (homoskedasticity within each cell). Finally, we assume that, for every class ⟨26⟩ of the first factor, every class ⟨27⟩ of the second, and every integer ⟨28⟩ between 1 and ⟨29⟩, ⟨30⟩ follows a normal distribution. This again looks like the extended Gauss-Markov framework we have already studied in the econometrics course. And for good reason: for every class ⟨31⟩ of the first factor, let ⟨32⟩ be the dummy variable which, for every individual ⟨33⟩, takes the value ⟨34⟩ if, and only if, individual ⟨35⟩ belongs to class ⟨36⟩. Likewise, for every class ⟨37⟩ of the first factor, let ⟨38⟩ be the dummy variable which, for every individual ⟨39⟩, takes the value ⟨40⟩ if, and only if, individual ⟨41⟩ belongs to class ⟨42⟩. To model the possible interaction effect between the two factors (as we did in econometrics), finally define, for every class ⟨43⟩ of the first factor and every class ⟨44⟩ of the second, ⟨45⟩ (the variable thus takes the value 1 if, and only if, individual ⟨46⟩ belongs to both classes ⟨47⟩ and ⟨48⟩). Then the model ⟨49⟩ can be rewritten as follows⟨50⟩:
+@@ d0eb1b2834
+with ⟨1⟩ for all classes ⟨2⟩ of the first factor and ⟨3⟩ of the second factor. Note that the restrictions are imposed to avoid problems of perfect multicollinearity between the regressors. Moreover, the ⟨4⟩ are assumed to be normally distributed, independent of one another and with zero expectation. The assumption of homoskedastic errors holds in such a multiple linear model without a constant if, and only if, the equality ⟨5⟩ holds. Here again, this assumption of \emph{homogeneity of variances} must be added to the ANOVA framework. As for one-way ANOVA, we can test the null hypothesis ⟨6⟩ (⟨7⟩ restrictions) against the alternative hypothesis ⟨8⟩ that at least two cells of the sample have significantly different variances; a hypothesis that can again be tested with a Levene test defined analogously to the previous part.
+@@ cca89704fe
+For simplicity, it is generally assumed that there is an integer ⟨1⟩ such that, for every class ⟨2⟩ of the first factor and every class ⟨3⟩ of the second, ⟨4⟩ (all cells contain the same number of individuals; this is called a \emph{balanced design}): we then have ⟨5⟩, ⟨6⟩ and ⟨7⟩. We then set, for every class ⟨8⟩ of the first factor and every class ⟨9⟩ of the second:
+@@ b32d4c2cc7
+One can then prove (we take it for granted) that the restricted least squares estimators of the parameters satisfy, for every class ⟨1⟩ of the first factor and ⟨2⟩ of the second, ⟨3⟩ (estimator of the \emph{grand mean}), ⟨4⟩ (estimators relating to the adjustment for the first factor), ⟨5⟩ (estimators relating to the adjustment for the second factor) and ⟨6⟩ (estimators relating to the adjustment for the interaction between the first and the second factor). Now we know that the residual sum of squares of the model ⟨7⟩ satisfies, by definition:
+⟨8⟩
+⟨9⟩⟨10⟩
+@@ ffc8409aa6
+Let us then decompose the total sum of squares of the model. We have:
+@@ 83727256c4
+Let us check that the last triple sum of the expression, namely ⟨1⟩, is zero. Indeed, recall that the sum of the deviations from the mean of a series is zero. We therefore have, first:
+@@ 2918d4b89e
+Moreover, we have:
+@@ 44ab095d2f
+Finally, we have:
+@@ b3afe20f02
+On the one hand, we have:
+@@ 7714d18459
+⟨1⟩
+On the other hand,⟨2⟩ we have:
+@@ dda8c2feef
+We therefore indeed have⟨1⟩:
+@@ 80af8e46c2
+We have therefore proved that ⟨1⟩ is zero. We then set⟨2⟩:
+@@ 21fc208251
+The analysis of variance equation can then be decomposed as ⟨1⟩. In other words, the explained sum of squares (ESS) satisfies ⟨2⟩ (by identification). Thus the total sum of squares (TSS), which measures the sum of squared deviations from the grand mean, all causes combined, decomposes into a sum of squares explained by the levels of the first factor (⟨3⟩), which measures the \emph{main effect of the first factor}, a sum of squares explained by the levels of the second factor (⟨4⟩), which measures the \emph{main effect of the second factor}, a sum of squares explained by the combination of the two factors (⟨5⟩), which measures the \emph{interaction effect} between the two factors, and a residual sum of squares (⟨6⟩), which represents the part of the dispersion due to \emph{individual fluctuations}. Three Fisher tests can then be carried out:
+⟨7⟩
+\item\textsc{Main ⟨8⟩effect of the first factor.} We want to test the null hypothesis ⟨9⟩ (no significant differences between the levels of the first factor) against the alternative hypothesis that at least one of the coefficients among ⟨10⟩ is non-zero. Note that we have not required ⟨11⟩ to be zero in the null hypothesis, because we have already imposed in the model that the sum of the ⟨12⟩ be zero (restricted least squares): there are therefore only ⟨13⟩ restrictions to test. We take for granted that, under the null hypothesis ⟨14⟩, ⟨15⟩⟨16⟩ follows a Fisher distribution with ⟨17⟩ and ⟨18⟩ degrees of freedom. Hence we can reject the null hypothesis ⟨19⟩, and thus conclude that there is a main effect of the first factor at the confidence level ⟨20⟩ (where ⟨21⟩ is a real number between 0 and 1), if, and only if, ⟨22⟩ is greater than the ⟨23⟩ quantile of a Fisher distribution with ⟨24⟩ and ⟨25⟩ degrees of freedom, if, and only if, the ⟨26⟩-value of the associated test is less than ⟨27⟩.
+\item\textsc{Main ⟨28⟩effect of the second factor.} We want to test the null hypothesis ⟨29⟩ (no significant differences between the levels of the second factor) against the alternative hypothesis that at least one of the coefficients among ⟨30⟩ is non-zero. Note that we have not required ⟨31⟩ to be zero in the null hypothesis, because we have already imposed in the model that the sum of the ⟨32⟩ be zero (restricted least squares): there are therefore only ⟨33⟩ restrictions to test. We take for granted that, under the null hypothesis ⟨34⟩, ⟨35⟩⟨36⟩ follows a Fisher distribution with ⟨37⟩ and ⟨38⟩ degrees of freedom. Hence we can reject the null hypothesis ⟨39⟩, and thus conclude that there is a main effect of the second factor at the confidence level ⟨40⟩ (where ⟨41⟩ is a real number between 0 and 1), if, and only if, ⟨42⟩ is greater than the ⟨43⟩ quantile of a Fisher distribution with ⟨44⟩ and ⟨45⟩ degrees of freedom, if, and only if, the ⟨46⟩-value of the associated test is less than ⟨47⟩.
+\item\textsc{Interaction effect between the factors.} We want to test the null hypothesis ⟨48⟩ that the interaction effects between the first and the second factor are zero against the alternative hypothesis that at least one of the interactions is statistically significant. We take for granted that, under the null hypothesis ⟨49⟩, ⟨50⟩ follows a Fisher distribution with ⟨51⟩ and ⟨52⟩ degrees of freedom. Hence we can reject the null hypothesis ⟨53⟩, and thus conclude that there is an interaction effect between the two factors at the confidence level ⟨54⟩ (where ⟨55⟩ is a real number between 0 and 1), if, and only if, ⟨56⟩ is greater than the ⟨57⟩ quantile of a Fisher distribution with ⟨58⟩ and ⟨59⟩ degrees of freedom, if, and only if, the ⟨60⟩-value of the associated test is less than ⟨61⟩.
+⟨62⟩
+All the elements of the ANOVA tests are summarized in a table of the following form:
+@@ 1cc43e2f15
+⟨1⟩
+⟨2⟩
+⟨3⟩
+⟨4⟩{\textbf{Variation}}&\textbf{Sum of squares}&\textbf{Degrees of freedom}&\textbf{Mean squares}&\textbf{Fisher's \emph{F}}\\⟨5⟩
+Factor 1&⟨6⟩&⟨7⟩&⟨8⟩&⟨9⟩\\
+Factor 2&⟨10⟩&⟨11⟩&⟨12⟩&⟨13⟩\\
+Interaction&⟨14⟩&⟨15⟩&⟨16⟩&⟨17⟩\\
+Residual&⟨18⟩&⟨19⟩&⟨20⟩\\
+Total&⟨21⟩&⟨22⟩&\phantom{⟨23⟩}
+⟨24⟩
+\caption{ANOVA table for a two-factor analysis}
+⟨25⟩
+@@ ee86e0847b
+⟨1⟩
+\textbf{Remark.} \emph{A priori}, one might think that program ⟨2⟩ on page ⟨3⟩ contains a total of ⟨4⟩ restrictions. In fact, one of them is redundant. Indeed, suppose that:
+@@ 6961f0b9d7
+Let us show that we necessarily have ⟨1⟩. Indeed⟨2⟩:
+@@ a9c5f340ff
+Program ⟨1⟩ on page ⟨2⟩ can thus be rewritten:
+@@ 7112833834
+There are therefore ⟨1⟩ interaction restrictions. Since there are ⟨2⟩ interaction variables in the model, the number of degrees of freedom in the Fisher test of the interaction effect is therefore ⟨3⟩. We can then deduce the number of degrees of freedom of the residual sum of squares. Indeed, the number of degrees of freedom of the residual sum of squares in a multiple regression model with ⟨4⟩ parameters (including any constant) and ⟨5⟩ restrictions is ⟨6⟩ (see proposition~⟨7⟩ on page~⟨8⟩ of chapter 3 and proposition~⟨9⟩ on page~⟨10⟩ of chapter 4), where ⟨11⟩ is the number of observations. Here there are ⟨12⟩ parameters and ⟨13⟩ restrictions. \emph{In fine}, the number of degrees of freedom of the residual sum of squares is indeed ⟨14⟩. Now we assumed \emph{supra} that the number of individuals in each category was constant, equal to ⟨15⟩: we therefore have ⟨16⟩, hence ⟨17⟩. This result explains why the degrees of freedom of the denominator in the Fisher tests are indeed ⟨18⟩.
+@@ 138f3e6493
+⟨1⟩
+\subsubsection{Applying ANOVA to cognitive psychology}
+@@ f69dd30990
+ANOVA is rarely taught in econometrics in France, whereas it almost always is in the English-speaking world. In France, surprising as it may seem, it is on the other hand systematically taught in bachelor's and master's programmes in psychology (and also in biostatistics courses in medicine); perhaps because ANOVA is less ambitious than linear regression, but still makes it possible to bring out effects between a qualitative variable and a quantitative response without resorting to the whole econometric formalism of dummy variables? Let us look at an example: a psychologist measured the anxiety level of a group of participants using electrodes placed in the palm of the hand (electrodermal response). Theory predicts that electrodermal response and anxiety are positively correlated. In the data file, the electrodermal response is recorded as a score that can range from 25 to 200 points (the higher the score, the higher the anxiety). During the measurement of the electrodermal response, participants were exposed both to images and to background music. The images could show scenes of joy, of anger or neutral scenes. The music was either the soundtrack of a Disney film or the soundtrack of a horror film. All participants were exposed to every possible combination of images and sounds. The aim of the analysis is to test the influence of images and sounds on the participants' anxiety scores.
+@@ 85baa048b8
+⟨1⟩
+We start by entering the data set:
+@@ 78a53af713
+Since these are real data, it is essential to check that the assumptions of ANOVA do hold, in particular the assumption of normally distributed errors and that of homogeneity of variances:
+@@ 8c7985fc16
+The software carries out the normality test of the errors by testing the normality of each joint level. Each time, the associated ⟨1⟩-value is above the 0.05 threshold (for example, for the ten people who saw a joyful image with a horror film soundtrack, the Shapiro-Wilk test of normality of the electrodermal response (EDR) gives a ⟨2⟩-value of 0.0691, which is greater than 0.05, meaning that we cannot reject the hypothesis that the EDR is normally distributed in this case); the assumption of normally distributed errors is therefore legitimate. As for Levene's test of homogeneity of variances, the associated ⟨3⟩-value is 0.101, which is greater than 0.05, so we cannot reject the null hypothesis of homogeneity of variances: this assumption was therefore legitimate. The theoretical framework of ANOVA having been checked, we can now study the effect of the factors:
+@@ 378d6914db
+⟨1⟩
+We thus obtain the following ANOVA table:
+@@ d4d15fd250
+⟨1⟩
+⟨2⟩
+⟨3⟩{\textbf{Variation}}&\textbf{Sum of squares}&\textbf{Degrees of freedom}&\textbf{Mean squares}&\textbf{Fisher's \emph{F}}\\⟨4⟩
+Image&5~023&2&2~512&5.282\\
+Sound&17~170&1&17~170&36.113\\
+Image ⟨5⟩ Sound&3~014&2&1~507&3.170\\
+Residual&25~675&54&475&\\
+Total&50~882&59&&
+⟨6⟩
+⟨7⟩
+@@ d2dbe72c31
+The ⟨1⟩-value of the significance test of the image factor is 0.008, well below 0.05, which allows us to conclude that there is a main effect of the type of image viewed on the EDR at the 95~\%{} confidence level. Likewise, the ⟨2⟩-value of the significance test of the sound factor is of the order of ⟨3⟩, well below 0.05, which allows us to conclude that there is a main effect of the soundtrack heard on the EDR at the 95~\%{} confidence level. Moreover, there is a statistically significant interaction at the 95~\%{} confidence level between the soundtrack and the image viewed in forming the EDR (interaction effect), as shown by the ⟨4⟩-value of the significance test of the interaction effect between image and sound, which is ⟨5⟩. More precisely, which levels lead to statistically significant differences in mean EDR? \emph{Post hoc} tests again answer this question:
+@@ 662e45a01a
+We then obtain the following output. For example, a person who saw a joyful image has an EDR on average 22.05~points higher than if they had seen a neutral image. This difference is statistically significant at the 99~\%{} confidence level (⟨1⟩-value of about 0.006, less than 0.01). Likewise, a person who heard a soundtrack from a Disney film has an EDR on average 33.83~points higher than if they had heard a soundtrack from a horror film. This difference is statistically significant at the 99~\%{} confidence level (⟨2⟩-value of the order of ⟨3⟩, far below 0.01). Finally, a person who saw an image of an angry person while hearing a soundtrack from a Disney film has an EDR on average 50.8~points higher than if they had seen a joyful image while listening to a soundtrack from a horror film. This difference is statistically significant at the 99~\%{} confidence level (⟨4⟩-value of the order of ⟨5⟩, far below 0.01). On the other hand, the 17.6-point difference in EDR between having heard a horror film soundtrack with a joyful image and having heard a Disney soundtrack with a neutral visual background (for example) is not significant, the ⟨6⟩-value of the associated \emph{post hoc} test being about 0.47, well above the 0.05 threshold (for a 95~\%{} confidence level).
+@@ 54d7822dde
+Rather than commenting on each effect (there would remain seven statistically significant interaction effects to comment on, and strictly speaking it would also be necessary to mention that the six remaining interaction effects are not statistically significant), they can be visualized more pleasantly with the \texttt{ggplot} \emph{package}, which produces more complex and more attractive graphics in \texttt{R} (in \texttt{Python}, the \texttt{seaborn} library plays this role):
+@@ 750fe88abf
+Each central point corresponds to the mean ⟨1⟩ of the EDR for each joint level ⟨2⟩ of the soundtrack and ⟨3⟩ of the image, the bars showing the bounds ⟨4⟩ and ⟨5⟩, where ⟨6⟩ is the sample standard deviation of the EDR for the corresponding levels ⟨7⟩ and ⟨8⟩. The scatter of points makes it possible to assess visually the distribution of the EDR within our sample:
+@@ Tfa3ddddbb2
+Conclusion on the contributions and limits of ANOVA
+@@ e725e35b85
+Basically, then, ANOVA does not allow us to do more than multiple linear regression. Worse still, ANOVA is, all things considered, just a special case of it. An ANOVA can indeed be reduced to a multiple linear model by multiplying dummy variables. So why devote a whole part of an AI course to studying ANOVA? Because an econometric model has to be built: it stems from prior thought, from the modeller's conception based on data already analysed (descriptive statistics) or on economic theory. Yet we have seen that the major problem companies face today is the profusion of data: what should we do with all our data? Do any variables stand out? The goal is therefore data \emph{mining}: it is not reasonably possible to plan an econometric model \emph{a priori}, since sometimes we do not even know all the variables we may have at our disposal in our \emph{data warehouses}. The challenge is therefore \emph{exploratory}. In this respect, ANOVA holds up better than linear regression: we pick one or two grouping variables (factors) and a quantitative response, and we examine whether or not there is an interaction; a quick, effective procedure that is ultimately quite appropriate when facing a plethoric data set. But we would like to go further in our data mining: once interactions have been brought out, what about “proximities” with other variables or other individuals? We need to \emph{visualize} the issues better. From \emph{data mining} to \emph{data visualization} (“\emph{dataviz}”), there is only one step: let us now turn to data analysis from a more visual perspective: principal component analysis (PCA).
