@@ -1,0 +1,211 @@
+\chapter{Time series}
+
+\section{Stationary processes}
+
+A time series is a sequence of observations of the same quantity at successive dates: quarterly gross domestic product, the monthly unemployment rate, the daily price of a share. Unlike the cross-sectional data of the previous chapters, the observations cannot be assumed to be independent: what happens today depends on what happened yesterday. This section defines the probabilistic framework used to study this dependence: stochastic processes, the notion of stationarity and the autocorrelation functions.
+
+\subsection{Stochastic processes and stationarity}
+
+\subsubsection{Stochastic process and path}
+
+We observe a series $x_1,\ldots,x_n$ over $n$ dates. To make inference possible, it is regarded as the realisation of random variables $X_1,\ldots,X_n$, themselves taken from an infinite sequence of variables indexed by time.
+
+\begin{defi}[Stochastic process]
+Let $(\Omega,\mathcal A,\P)$ be a probability space. A \emph{stochastic process} (in discrete time) is any sequence $(X_t)_{t\in\Z}$ of real random variables defined on this space. For every element $\omega$ of $\Omega$, the sequence of real numbers $(X_t(\omega))_{t\in\Z}$ is called a \emph{path} of the process. When all the variables $X_t$ have a second moment, the process is said to be \emph{second-order}, and for all integers $t$ and $s$ we define its mean function $m(t):=\E{X_t}$ and its autocovariance function $\gamma(t,s):=\Cov{X_t,X_s}$.
+\end{defi}
+
+An observed series is therefore only one path, and indeed only a piece of a path. There is only one observation of each variable $X_t$: without a further assumption, it is impossible to estimate $\E{X_t}$, since one cannot average over a single value. Stationarity is precisely the assumption that allows the average over realisations, which is out of reach, to be replaced by the average over time.
+
+\subsubsection{Strict stationarity and weak stationarity}
+
+\begin{defi}[Stationarity]
+Let $(X_t)_{t\in\Z}$ be a stochastic process.
+\begin{itemize}
+\item It is \emph{strictly stationary} if, for every non-zero natural number $k$, all integers $t_1,\ldots,t_k$ and every integer $h$, the random vectors $(X_{t_1},\ldots,X_{t_k})$ and $(X_{t_1+h},\ldots,X_{t_k+h})$ have the same distribution.
+\item It is \emph{weakly stationary} (or second-order stationary) if it is second-order, if its expectation does not depend on the date, and if the covariance between two dates depends only on the gap between them: there exist a real number $\mu$ and a function $\gamma$ from $\Z$ to $\R$ such that, for all integers $t$ and $h$, $\E{X_t}=\mu$ and $\Cov{X_t,X_{t+h}}=\gamma(h)$.
+\end{itemize}
+\end{defi}
+
+In the rest of the chapter, the word \emph{stationary} used alone refers to weak stationarity. This assumption is easier to check and is enough for the whole theory based on first- and second-order moments, that is, for least squares estimators and for linear forecasting.
+
+\begin{prop}[Link between the two notions]
+A second-order strictly stationary process is weakly stationary. The converse is false in general, but it holds for Gaussian processes, that is, those whose vectors $(X_{t_1},\ldots,X_{t_k})$ are all Gaussian.
+\end{prop}
+
+\begin{proof}
+Assume $(X_t)_{t\in\Z}$ is strictly stationary and second-order. For every integer $t$, $X_t$ has the same distribution as $X_0$, so $\E{X_t}=\E{X_0}$. For all integers $t$ and $h$, the pair $(X_t,X_{t+h})$ has the same distribution as the pair $(X_0,X_h)$, obtained by a shift of $-t$ dates, so $\Cov{X_t,X_{t+h}}=\Cov{X_0,X_h}$, which depends only on $h$. The process is therefore weakly stationary. Conversely, the distribution of a Gaussian vector is entirely determined by its expectation vector and its variance-covariance matrix. If the process is Gaussian and weakly stationary, the vectors $(X_{t_1},\ldots,X_{t_k})$ and $(X_{t_1+h},\ldots,X_{t_k+h})$ both have as expectation the vector whose coordinates all equal $\mu$, and as variance-covariance matrix the matrix with general term $\gamma(t_j-t_i)$: they therefore have the same distribution.
+\end{proof}
+
+\subsubsection{White noise, random walk and deterministic trend}
+
+\begin{defi}[White noise]
+Let $\sigma$ be a strictly positive real number. A process $(\varepsilon_t)_{t\in\Z}$ is a \emph{white noise} with variance $\sigma^2$ if, for all distinct integers $t$ and $s$, $\E{\varepsilon_t}=0$, $\Var{\varepsilon_t}=\sigma^2$ and $\Cov{\varepsilon_t,\varepsilon_s}=0$. It is called a \emph{strong white noise} when the variables $\varepsilon_t$ are moreover independent and identically distributed, and a \emph{Gaussian white noise} when they also follow the distribution $\mathcal N(0,\sigma^2)$.
+\end{defi}
+
+A white noise is stationary, with $\mu=0$, $\gamma(0)=\sigma^2$ and $\gamma(h)=0$ for every non-zero integer $h$. It contains no dynamics: knowing the past does not help to forecast the present linearly. It is the elementary building block from which all the models of this chapter will be constructed. The disturbances of the linear model under the Gauss-Markov assumptions (section \lien{2.4}) form precisely a white noise.
+
+\begin{prop}[The random walk is not stationary]
+Let $(\varepsilon_t)_{t\geq 1}$ be a white noise with variance $\sigma^2$. The \emph{random walk} $(X_t)_{t\geq 0}$ is defined by $X_0:=0$ and $X_t:=X_{t-1}+\varepsilon_t$ for every non-zero natural number $t$. Then, for all natural numbers $t$ and $h$:
+$$\E{X_t}=0\qquad\Var{X_t}=t\sigma^2\qquad\Cov{X_t,X_{t+h}}=t\sigma^2$$
+The variance depends on the date: the random walk is not stationary.
+\end{prop}
+
+\begin{proof}
+By an immediate induction, $X_t=\varepsilon_1+\cdots+\varepsilon_t$ for every non-zero natural number $t$. By linearity of expectation, $\E{X_t}=0$. Since the $\varepsilon_j$ are pairwise uncorrelated, the variance of their sum is the sum of their variances, namely $t\sigma^2$. Finally, $X_{t+h}=X_t+\varepsilon_{t+1}+\cdots+\varepsilon_{t+h}$, and the variables $\varepsilon_{t+1},\ldots,\varepsilon_{t+h}$ are uncorrelated with $X_t$, which depends only on $\varepsilon_1,\ldots,\varepsilon_t$: hence $\Cov{X_t,X_{t+h}}=\Var{X_t}=t\sigma^2$.
+\end{proof}
+
+The random walk is the reference model for stock prices and exchange rates: each shock $\varepsilon_t$ is added for good to the level of the series, so the dispersion of the possible paths grows with time. Another example of non-stationarity is the \emph{deterministic trend} $X_t:=a+bt+\varepsilon_t$, with non-zero $b$: its variance is constant, equal to $\sigma^2$, but its expectation $a+bt$ depends on the date. The two situations do not call for the same treatment, as will be seen in subsection \lien{6.3.1}.
+
+\begin{vigilance}[A series that “oscillates around a value” is not necessarily stationary]
+Stationarity is a property of the process, not of the observed path. A random walk can remain within the same range for several years, and a very persistent stationary process can stray away from it for a long time. The plot of the series gives clues (trend, rising variance, seasonality), but only tests, such as those of section \lien{6.3}, allow a conclusion.
+\end{vigilance}
+
+\subsection{Autocovariance and autocorrelation functions}
+
+\subsubsection{Autocovariance and autocorrelation}
+
+\begin{defi}[Autocovariance and autocorrelation functions]
+Let $(X_t)_{t\in\Z}$ be a stationary process. Its \emph{autocovariance function} is the function $\gamma$ defined, for every integer $h$, by $\gamma(h):=\Cov{X_t,X_{t+h}}$. When $\gamma(0)>0$, its \emph{autocorrelation function} is the function $\rho$ defined, for every integer $h$, by $\rho(h):=\gamma(h)/\gamma(0)$. The plot of $h\mapsto\rho(h)$ for $h\geq 1$ is called the \emph{correlogram}.
+\end{defi}
+
+Since $\Var{X_t}=\Var{X_{t+h}}=\gamma(0)$, the number $\rho(h)$ is the linear correlation coefficient between $X_t$ and $X_{t+h}$. It measures the memory of the process: $\rho(1)$ close to 1 means that a high value today is very likely to be followed by a high value tomorrow.
+
+\begin{prop}[Properties of the autocovariance function]
+Let $(X_t)_{t\in\Z}$ be a stationary process with autocovariance function $\gamma$. Then:
+\begin{enumerate}
+\item $\gamma(0)\geq 0$ and, for every integer $h$, $\gamma(-h)=\gamma(h)$ and $|\gamma(h)|\leq\gamma(0)$;
+\item the function $\gamma$ is \emph{positive semi-definite}: for every non-zero natural number $k$, all integers $t_1,\ldots,t_k$ and all real numbers $a_1,\ldots,a_k$:
+$$\dsum{i=1}{k}\dsum{j=1}{k}a_ia_j\gamma(t_j-t_i)\geq 0$$
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+We have $\gamma(0)=\Var{X_t}\geq 0$. By symmetry of the covariance and stationarity, $\gamma(-h)=\Cov{X_{t+h},X_t}=\Cov{X_t,X_{t+h}}=\gamma(h)$. The Cauchy-Schwarz inequality applied to the centred variables gives $|\Cov{X_t,X_{t+h}}|\leq\sqrt{\Var{X_t}\Var{X_{t+h}}}=\gamma(0)$. Finally, by bilinearity of the covariance, the variance of the linear combination $a_1X_{t_1}+\cdots+a_kX_{t_k}$ is:
+$$\Var{\dsum{i=1}{k}a_iX_{t_i}}=\dsum{i=1}{k}\dsum{j=1}{k}a_ia_j\Cov{X_{t_i},X_{t_j}}=\dsum{i=1}{k}\dsum{j=1}{k}a_ia_j\gamma(t_j-t_i)$$
+A variance being non-negative, so is this double sum.
+\end{proof}
+
+The second property means that, for every integer $k$, the matrix $\boldsymbol{\Gamma}_k$ with general term $\gamma(j-i)$, the variance-covariance matrix of the vector $(X_{t+1},\ldots,X_{t+k})$, is symmetric and positive semi-definite. Not every function can therefore be an autocorrelation function: for example, there is no stationary process with $\rho(1)=\rho(2)=-0{,}9$, because the corresponding matrix $\boldsymbol{\Gamma}_3$ would have a negative determinant.
+
+\subsubsection{Partial autocorrelation}
+
+In a very persistent process, $X_t$ and $X_{t-2}$ are correlated even if $X_{t-2}$ influences $X_t$ only through $X_{t-1}$. The partial autocorrelation measures the link between $X_t$ and $X_{t-h}$ once what passes through the intermediate dates has been removed, exactly as the coefficient of a multiple regression measures an effect all else being equal (section \lien{3.1}).
+
+\begin{defi}[Partial autocorrelation]
+Let $(X_t)_{t\in\Z}$ be a centred stationary process and $h$ a non-zero natural number. Let $\alpha_{h,1}X_{t-1}+\cdots+\alpha_{h,h}X_{t-h}$ denote the best linear approximation of $X_t$ by $X_{t-1},\ldots,X_{t-h}$, that is, the linear combination that minimises the mean squared error $\E{\left(X_t-\alpha_1X_{t-1}-\cdots-\alpha_hX_{t-h}\right)^2}$. The \emph{partial autocorrelation of order} $h$ is the last coefficient $r(h):=\alpha_{h,h}$.
+\end{defi}
+
+\begin{prop}[Computing the partial autocorrelation]
+The coefficients $\alpha_{h,1},\ldots,\alpha_{h,h}$ solve the linear system $\boldsymbol{\Gamma}_h\boldsymbol{\alpha}_h=\boldsymbol{\gamma}_h$, where $\boldsymbol{\gamma}_h$ is the column vector with coordinates $\gamma(1),\ldots,\gamma(h)$. In particular:
+$$r(1)=\rho(1)\qquad r(2)=\dfrac{\rho(2)-\rho(1)^2}{1-\rho(1)^2}$$
+\end{prop}
+
+\begin{proof}
+The function $\boldsymbol{\alpha}\mapsto\E{(X_t-\boldsymbol{\alpha}^T\textbf{Z}_t)^2}$, where $\textbf{Z}_t$ is the vector with coordinates $X_{t-1},\ldots,X_{t-h}$, expands as $\gamma(0)-2\boldsymbol{\alpha}^T\boldsymbol{\gamma}_h+\boldsymbol{\alpha}^T\boldsymbol{\Gamma}_h\boldsymbol{\alpha}$, since $\E{X_t\textbf{Z}_t}=\boldsymbol{\gamma}_h$ and $\E{\textbf{Z}_t\textbf{Z}_t^T}=\boldsymbol{\Gamma}_h$. It is a convex quadratic function, since $\boldsymbol{\Gamma}_h$ is positive semi-definite; its gradient $-2\boldsymbol{\gamma}_h+2\boldsymbol{\Gamma}_h\boldsymbol{\alpha}$ vanishes exactly when $\boldsymbol{\Gamma}_h\boldsymbol{\alpha}=\boldsymbol{\gamma}_h$ (these are the least squares normal equations, written with the theoretical moments). For $h=1$, we obtain $\gamma(0)\alpha_{1,1}=\gamma(1)$, that is $r(1)=\rho(1)$. For $h=2$, dividing by $\gamma(0)$, the system reads:
+$$\begin{pmatrix}1&\rho(1)\\\rho(1)&1\end{pmatrix}\begin{pmatrix}\alpha_{2,1}\\\alpha_{2,2}\end{pmatrix}=\begin{pmatrix}\rho(1)\\\rho(2)\end{pmatrix}$$
+When $|\rho(1)|<1$, this system has determinant $1-\rho(1)^2\neq 0$, and Cramer's rule gives $\alpha_{2,2}=(\rho(2)-\rho(1)^2)/(1-\rho(1)^2)$.
+\end{proof}
+
+The pair formed by the correlogram and the partial correlogram is the identification tool for the models of section \lien{6.2}: we shall see that the autocorrelation of a moving average process of order $q$ vanishes after $q$ lags, and that its partial autocorrelation vanishes after $p$ lags for an autoregressive process of order $p$.
+
+\subsection{Lag operator and linear filters}
+
+\subsubsection{The lag operator}
+
+\begin{defi}[Lag operator and difference operator]
+The \emph{lag operator} $L$ maps a process $(X_t)_{t\in\Z}$ to the process shifted by one date: $LX_t:=X_{t-1}$. For every natural number $k$, we write $L^kX_t:=X_{t-k}$, with $L^0X_t=X_t$. For every polynomial $P(z)=a_0+a_1z+\cdots+a_pz^p$ with real coefficients, we set $P(L)X_t:=a_0X_t+a_1X_{t-1}+\cdots+a_pX_{t-p}$. The \emph{difference operator} is $\Delta:=1-L$, so that $\Delta X_t=X_t-X_{t-1}$.
+\end{defi}
+
+This notation turns relations between dates into computations on polynomials. Thus the random walk of subsection \lien{6.1.1} is written $\Delta X_t=\varepsilon_t$, and the relation $X_t=\phi X_{t-1}+\varepsilon_t$ is written $(1-\phi L)X_t=\varepsilon_t$. Polynomial operators compose as polynomials multiply: $P(L)Q(L)X_t=(PQ)(L)X_t$, which makes it possible to factorise a recurrence relation.
+
+\subsubsection{Linear filters}
+
+\begin{prop}[Filtering a stationary process]
+Let $(X_t)_{t\in\Z}$ be a stationary process with mean $\mu$ and autocovariance function $\gamma_X$, and $(\psi_j)_{j\in\Z}$ an absolutely summable real sequence, that is, one satisfying $\dsum{j\in\Z}{}|\psi_j|<+\infty$. Then, for every integer $t$, the series $Y_t:=\dsum{j\in\Z}{}\psi_jX_{t-j}$ converges almost surely and in mean square, and the process $(Y_t)_{t\in\Z}$ is stationary, with mean $\mu\dsum{j\in\Z}{}\psi_j$ and autocovariance function given, for every integer $h$, by:
+$$\gamma_Y(h)=\dsum{j\in\Z}{}\dsum{k\in\Z}{}\psi_j\psi_k\,\gamma_X(h+j-k)$$
+\end{prop}
+
+\begin{proof}[Proof (for a finite sum)]
+We prove the formula when only finitely many coefficients $\psi_j$ are non-zero; the general case follows by passing to the limit, which absolute summability justifies. By linearity of expectation, $\E{Y_t}=\dsum{j}{}\psi_j\E{X_{t-j}}=\mu\dsum{j}{}\psi_j$, which does not depend on $t$. By bilinearity of the covariance:
+$$\Cov{Y_t,Y_{t+h}}=\dsum{j}{}\dsum{k}{}\psi_j\psi_k\Cov{X_{t-j},X_{t+h-k}}=\dsum{j}{}\dsum{k}{}\psi_j\psi_k\,\gamma_X(h+j-k)$$
+This quantity depends only on $h$: the process $(Y_t)_{t\in\Z}$ is stationary.
+\end{proof}
+
+Applied to a white noise with variance $\sigma^2$, for which $\gamma_X(h+j-k)$ is zero unless $k=j+h$, the formula simplifies to $\gamma_Y(h)=\sigma^2\dsum{j\in\Z}{}\psi_j\psi_{j+h}$. All the autocovariances of the processes of section \lien{6.2} will be computed in this way.
+
+\subsubsection{Inverting a polynomial in $L$}
+
+Let $\phi$ be a real number with $|\phi|<1$. For every natural number $k$, we have the identity $(1-\phi L)(1+\phi L+\cdots+\phi^kL^k)=1-\phi^{k+1}L^{k+1}$. As $k$ tends to $+\infty$, the term $\phi^{k+1}L^{k+1}X_t=\phi^{k+1}X_{t-k-1}$ tends to 0 in mean square for every stationary process, since its second moment is bounded by $\phi^{2(k+1)}\E{X_0^2}$. We can therefore write:
+$$(1-\phi L)^{-1}=\dsum{j=0}{+\infty}\phi^jL^j$$
+More generally, a polynomial $P(L)$ whose complex roots all have modulus strictly greater than 1 factorises into a product of terms $(1-L/z_i)$ with $|1/z_i|<1$, and can be inverted into an absolutely summable series of powers of $L$. This criterion of roots outside the unit circle governs the stationarity and invertibility of ARMA processes.
+
+\subsubsection{Wold's theorem}
+
+\begin{theo}[Wold decomposition]
+Let $(X_t)_{t\in\Z}$ be a centred, non-deterministic stationary process, that is, one such that the best linear forecast of $X_t$ from its whole past has an error with strictly positive variance. Then $X_t$ can be written uniquely as:
+$$X_t=\dsum{j=0}{+\infty}\psi_j\varepsilon_{t-j}+V_t$$
+where $\psi_0=1$, $\dsum{j=0}{+\infty}\psi_j^2<+\infty$, $(\varepsilon_t)_{t\in\Z}$ is the white noise of one-step forecast errors, called the \emph{innovation process}, and $(V_t)_{t\in\Z}$ is a deterministic process (perfectly predictable linearly from its past), uncorrelated with the innovations.
+\end{theo}
+
+This theorem, due to \citet{Wold1938}, is admitted. It justifies the whole approach of this chapter: up to a deterministic component (a perfectly regular seasonality, for example), every stationary process is an infinite moving average of its innovations. The ARMA models of the next section are parsimonious approximations of this infinite moving average, which describe it with a small number of parameters.
+
+\subsection{Estimating the moments and testing for white noise}
+
+\subsubsection{The sample mean}
+
+\begin{prop}[Variance of the sample mean]
+Let $(X_t)_{t\in\Z}$ be a stationary process with mean $\mu$ and autocovariance function $\gamma$, and $\overline{X}_n:=\frac{1}{n}\dsum{t=1}{n}X_t$. Then $\E{\overline{X}_n}=\mu$ and:
+$$\Var{\overline{X}_n}=\dfrac{1}{n}\dsum{h=-(n-1)}{n-1}\left(1-\dfrac{|h|}{n}\right)\gamma(h)$$
+If moreover $\dsum{h\in\Z}{}|\gamma(h)|<+\infty$, then $n\Var{\overline{X}_n}$ tends to $\dsum{h\in\Z}{}\gamma(h)$ as $n$ tends to $+\infty$, and $\overline{X}_n$ converges in mean square, hence in probability, to $\mu$.
+\end{prop}
+
+\begin{proof}
+Unbiasedness follows from linearity of expectation. By bilinearity of the covariance, $\Var{\overline{X}_n}=\frac{1}{n^2}\dsum{t=1}{n}\dsum{s=1}{n}\gamma(s-t)$. Group the pairs $(t,s)$ by their gap $h=s-t$, between $-(n-1)$ and $n-1$: the gap $h$ is reached by exactly $n-|h|$ pairs. Hence:
+$$\Var{\overline{X}_n}=\dfrac{1}{n^2}\dsum{h=-(n-1)}{n-1}(n-|h|)\gamma(h)=\dfrac{1}{n}\dsum{h=-(n-1)}{n-1}\left(1-\dfrac{|h|}{n}\right)\gamma(h)$$
+If $\dsum{h\in\Z}{}|\gamma(h)|$ is finite, each term $(1-|h|/n)\gamma(h)\mathds{1}_{|h|<n}$ tends to $\gamma(h)$ and is bounded in absolute value by $|\gamma(h)|$: by dominated convergence for series, $n\Var{\overline{X}_n}$ tends to $\dsum{h\in\Z}{}\gamma(h)$. The variance of $\overline{X}_n$ therefore tends to 0, which is convergence in mean square; the Bienaymé-Chebyshev inequality gives convergence in probability.
+\end{proof}
+
+The quantity $\dsum{h\in\Z}{}\gamma(h)$ is called the \emph{long-run variance}. With positive autocorrelations, it exceeds $\gamma(0)$: the sample mean is less precise than if the observations were independent, because each new observation partly repeats the information of the previous one. This is exactly the phenomenon corrected by the Newey-West estimator of subsection \lien{4.4.4}, which estimates this long-run variance.
+
+\subsubsection{Sample autocovariances and autocorrelations}
+
+\begin{defi}[Sample autocorrelations]
+From the observations $X_1,\ldots,X_n$, we define, for every integer $h$ between 0 and $n-1$, the sample autocovariance and the sample autocorrelation of order $h$ by:
+$$\widehat{\gamma}(h):=\dfrac{1}{n}\dsum{t=1}{n-h}\left(X_t-\overline{X}_n\right)\left(X_{t+h}-\overline{X}_n\right)\qquad\widehat{\rho}(h):=\dfrac{\widehat{\gamma}(h)}{\widehat{\gamma}(0)}$$
+\end{defi}
+
+We divide by $n$, and not by the number $n-h$ of terms in the sum: the estimator is slightly biased, but this convention guarantees that the matrix of the $\widehat{\gamma}(j-i)$ remains positive semi-definite, like that of the true autocovariances. The sample partial autocorrelations $\widehat{r}(h)$ are obtained by replacing the $\gamma(h)$ by the $\widehat{\gamma}(h)$ in the system of subsection \lien{6.1.2}, or, in an asymptotically equivalent way, as the last coefficient of the least squares regression of $X_t$ on a constant and $X_{t-1},\ldots,X_{t-h}$.
+
+\subsubsection{Confidence bands of the correlogram}
+
+\begin{theo}[Asymptotic distribution of the autocorrelations of a strong white noise]
+If $(X_t)_{t\in\Z}$ is a strong white noise with finite variance, then, for every non-zero natural number $H$, the vector $\sqrt{n}\,\left(\widehat{\rho}(1),\ldots,\widehat{\rho}(H)\right)$ converges in distribution to the centred normal distribution with variance-covariance matrix $\textbf{I}_H$.
+\end{theo}
+
+This result is admitted. It means that, for a white noise, each sample autocorrelation approximately follows the distribution $\mathcal N(0,1/n)$. The bands $\pm 1{,}96/\sqrt{n}$ are therefore drawn on the correlogram: under the white noise hypothesis, about 95~\% of the bars should stay inside them. For $n=100$, the bands are $\pm 0{,}196$. More generally, for a moving average process of order $q$, \emph{Bartlett's formula} gives, for every integer $h$ strictly greater than $q$, an asymptotic variance of $\widehat{\rho}(h)$ equal to $\left(1+2\rho(1)^2+\cdots+2\rho(q)^2\right)/n$: the bands widen when testing that the autocorrelations beyond order $q$ are zero. Likewise, for an autoregressive process of order $p$, the sample partial autocorrelations of order greater than $p$ approximately follow the distribution $\mathcal N(0,1/n)$.
+
+\subsubsection{Portmanteau tests}
+
+Looking at twenty bars one by one mechanically leads to finding one outside the bands one time in twenty, even for a white noise. \emph{Portmanteau} tests jointly test that the first $H$ autocorrelations are zero. By the previous theorem, under the strong white noise hypothesis, $n\left(\widehat{\rho}(1)^2+\cdots+\widehat{\rho}(H)^2\right)$ is the sum of the squares of $H$ asymptotically independent standard normal variables: this is the statistic of \citet{BoxPierce1970}, which asymptotically follows a $\chi^2$ distribution with $H$ degrees of freedom. \citet{LjungBox1978} propose a version that is better calibrated in small samples:
+$$Q_{\text{LB}}:=n(n+2)\dsum{h=1}{H}\dfrac{\widehat{\rho}(h)^2}{n-h}$$
+The white noise hypothesis is rejected at level $\alpha$ when $Q_{\text{LB}}$ exceeds the quantile of order $1-\alpha$ of the $\chi^2$ distribution with $H$ degrees of freedom. When the test is applied to the residuals of an estimated ARMA$(p,q)$ model, the number $p+q$ of estimated parameters is subtracted from the number of degrees of freedom. These tests were already presented, for the residuals of a regression, in subsection \lien{4.3.2}.
+
+\begin{code}
+We simulate a Gaussian white noise and a random walk, then plot their correlograms and apply the Ljung-Box test:
+
+\begin{lstlisting}
+set.seed(123)
+n <- 200
+eps <- rnorm(n)              # Bruit blanc gaussien
+marche <- cumsum(eps)        # Marche aléatoire
+par(mfrow = c(2, 2))
+acf(eps, main = "Bruit blanc")
+pacf(eps, main = "Bruit blanc")
+acf(marche, main = "Marche aléatoire")
+pacf(marche, main = "Marche aléatoire")
+Box.test(eps, lag = 10, type = "Ljung-Box")     # On ne rejette pas le bruit blanc
+Box.test(marche, lag = 10, type = "Ljung-Box")  # On rejette très nettement
+\end{lstlisting}
+\end{code}
+
+The correlogram of the random walk decays very slowly from a value close to 1, and its partial autocorrelation of order 1 is close to 1 while the following ones are negligible: this is the visual signature of a unit root, which section \lien{6.3} will teach how to test.

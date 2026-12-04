@@ -24,6 +24,7 @@ FILES = [
     ('chap03_modele_lineaire_multiple.tex', '3'),
     ('chap04_tests_statistiques.tex', '4'),
     ('chap05_master.tex', '5'),
+    ('site:ts', '6'),
     ('chap97_exercices.tex', 'A'),
     ('chap98_intro_ia.tex', 'B'),
     ('ia:IA2', 'IA2'),
@@ -607,7 +608,14 @@ def main():
 
     pages = front_matter()
     for fname, key in FILES:
-        src = IA.chapitre(fname[3:]) if fname.startswith('ia:') else T.load_chapter(fname)
+        if fname.startswith('ia:'):
+            src = IA.chapitre(fname[3:])
+        elif fname == 'site:ts':
+            # chapitre 6 (séries temporelles), rédigé pour le site : ts/ts1.tex à ts/ts4.tex
+            src = T.strip_comments(''.join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ts', 'ts%d.tex' % k), encoding='utf-8').read() + '\n'
+                                           for k in range(1, 5)))
+        else:
+            src = T.load_chapter(fname)
         # liens personnels (stockage en ligne) du LaTeX : neutralisés avant les retouches, qui les remplacent
         src = re.sub(r'\\url\{https://1drv\.ms/[^}]*\}', r'\\url{LIEN-PERSONNEL}', src)
         for f_, pat, rep in RETOUCHES:
@@ -625,6 +633,12 @@ def main():
         # chemins de travail personnels dans les codes : remplacés par un dossier neutre
         src = re.sub(r'~/[^/\s"]+/Documents/[^"\n]*', '~/Documents/donnees', src)
         tree = T.split_structure(src)
+        # conclusions des chapitres 2 à 4 : fiches de révision rédigées pour le site (fiches/ficheK.tex)
+        if key in ('2', '3', '4'):
+            fiche = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fiches', 'fiche%s.tex' % key)
+            secs = [s_ for s_ in tree['sections'] if s_['title'].startswith('Conclusion')]
+            assert len(secs) == 1 and not secs[0]['subs'], 'conclusion du chapitre %s introuvable' % key
+            secs[0]['body'] = '\n\n' + T.strip_comments(open(fiche, encoding='utf-8').read()) + '\n'
         chap = dict(key=key, title=tree['title'], pages=[])
         appendix = key.isalpha()
 
@@ -664,6 +678,11 @@ def main():
     for p in pages:
         if p.get('course') != 'intelligence-artificielle' and p.get('body'):
             p['body'] = IA._BC.traiter(p['body'])
+    # cours d'intelligence artificielle : parties numérotées et paragraphes plus courts (ia_parties.py)
+    import ia_parties as IAP
+    for p in pages:
+        if p.get('course') == 'intelligence-artificielle' and p.get('body') and p.get('num'):
+            p['body'] = IAP.restructurer(p['num'], p['body'])
     if LANG == 'en':
         from i18n import traduire as TRAD
         TRAD.traduire_pages(pages)

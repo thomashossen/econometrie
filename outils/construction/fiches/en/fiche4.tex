@@ -1,0 +1,125 @@
+This sheet gathers the tests of the chapter in a form that can be used directly for revision: for each of them, the hypothesis tested, the statistic, its distribution under the null hypothesis and the decision rule. Each heading refers to the page of the course where the test is justified.
+
+\begin{retenir}
+Adding the assumption of normally distributed disturbances to the Gauss-Markov assumptions gives the exact distribution of the estimators, and hence tests and confidence intervals. A test opposes a null hypothesis to an alternative hypothesis, using a statistic whose distribution is known under the null hypothesis; the null is rejected when the statistic takes a value that is too improbable. Student and Fisher tests concern the coefficients; the Durbin-Watson, Ljung-Box and Breusch-Godfrey tests concern autocorrelation; the Goldfeld-Quandt, Breusch-Pagan and White tests concern heteroskedasticity. The correlation matrix, the Farrar-Glauber test and the condition number measure the risk of near multicollinearity.
+\end{retenir}
+
+\subsubsection{The framework: normally distributed disturbances}
+
+We take the model $\textbf{Y}=\textbf{Xb}+\textbf{u}$ of chapter 3, with $K$ parameters, and assume in addition $\textbf{u}\sim\mathcal N(\textbf{0},\sigma^2\textbf{I}_n)$. We then obtain (subsection \lien{4.1.2}):
+$$\widehat{\textbf{b}}\sim\mathcal N\left(\textbf{b},\sigma^2\left(\textbf{X}^T\textbf{X}\right)^{-1}\right)\qquad\dfrac{(n-K)\,\widehat{\sigma^2}}{\sigma^2}\sim\chi^2(n-K)$$
+and these two statistics are independent. Replacing $\sigma^2$ by $\widehat{\sigma^2}$ leads from the normal distribution to the Student distribution, and from the $\chi^2$ to the Fisher distribution (section \lien{4.2}). Normality of the residuals is checked with the Shapiro-Wilk or Kolmogorov-Smirnov tests (subsection \lien{4.1.3}); in large samples, the tests remain approximately valid without it.
+
+\subsubsection{The logic of a test}
+
+A test opposes a null hypothesis $(H_0)$, the absence of an effect, to an alternative hypothesis $(H_1)$. Two errors are possible (subsection \lien{4.1.3}).
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+ & $(H_0)$ not rejected & $(H_0)$ rejected\\
+\hline
+$(H_0)$ true & correct decision, probability $1-\alpha$ & type I error, risk $\alpha$\\
+$(H_1)$ true & type II error, risk $\beta$ & correct decision, power $1-\beta$\\
+\hline
+\end{tabular}
+\end{center}
+
+The level $\alpha$, often 5~\%, is set in advance. The $p$-value is the probability, under $(H_0)$, of obtaining a statistic at least as extreme as the one observed: $(H_0)$ is rejected at level $\alpha$ if and only if the $p$-value is below $\alpha$.
+
+\subsubsection{The six steps of a test}
+
+The following example tests $(H_0):b_0=1$ against $(H_1):b_0\neq 1$ in a model with $K=3$ parameters estimated on $n=43$ observations.
+\begin{enumerate}[leftmargin=*]
+\item \textsc{Hypotheses.} $(H_0):b_0=1$ against $(H_1):b_0\neq 1$: the test is two-sided.
+\item \textsc{Statistic.} $\widehat{t}:=(\widehat{b}_0-1)/\widehat{\sigma}_{\widehat{b}_0}$, where $\widehat{\sigma}_{\widehat{b}_0}$ is the standard error of $\widehat{b}_0$.
+\item \textsc{Distribution under $(H_0)$.} Student distribution with $n-K=40$ degrees of freedom.
+\item \textsc{Critical value.} At the 5~\% level, the quantile of order $0{,}975$ is $t_{0{,}975}(40)=2{,}021$.
+\item \textsc{Decision.} With $\widehat{t}=-4{,}803$, we have $|\widehat{t}|>2{,}021$: $(H_0)$ is rejected at the 5~\% level.
+\item \textsc{Conclusion in plain words.} The constant of the model is significantly different from 1.
+\end{enumerate}
+
+\subsubsection{Tests on the coefficients}
+
+We write $t_{\gamma}$ for the quantile of order $\gamma$ of the Student distribution with $n-K$ degrees of freedom and $f_{\gamma}$ for that of the relevant Fisher distribution. For a Student test, the rule depends on the alternative: $(H_0):b_j=\beta$ is rejected if $|\widehat{t}|>t_{1-\alpha/2}$ against $b_j\neq\beta$, if $\widehat{t}>t_{1-\alpha}$ against $b_j>\beta$, and if $\widehat{t}<-t_{1-\alpha}$ against $b_j<\beta$ (subsection \lien{4.2.2}).
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+Test & Null hypothesis & Statistic & Distribution under $(H_0)$\\
+\hline
+Student & $b_j=\beta$ & $\widehat{t}=(\widehat{b}_j-\beta)/\widehat{\sigma}_{\widehat{b}_j}$ & $\mathcal T(n-K)$\\
+Fisher (\lien{4.2.3}) & $\textbf{Rb}=\textbf{r}$, $p$ constraints & $\widehat{F}=\dfrac{(\text{SCR}_{\text{C}}-\text{SCR}_{\text{NC}})/p}{\text{SCR}_{\text{NC}}/(n-K)}$ & $\mathcal F(p,n-K)$\\
+Overall significance & $b_1=\cdots=b_k=0$ & $\widehat{F}=\dfrac{R^2}{1-R^2}\times\dfrac{n-K}{k}$ & $\mathcal F(k,n-K)$\\
+Chow (\lien{4.2.4}) & same coefficients over two sub-periods & $\widehat{F}=\dfrac{(\text{SCR}_{\text{c}}-\text{SCR}_1-\text{SCR}_2)/K}{(\text{SCR}_1+\text{SCR}_2)/(n-2K)}$ & $\mathcal F(K,n-2K)$\\
+\hline
+\end{tabular}
+\end{center}
+
+For the three Fisher tests, $(H_0)$ is rejected if $\widehat{F}>f_{1-\alpha}$. The same tools give the prediction interval for a new observation $Y_0$, with regressors $\textbf{x}_0$, at level $1-\alpha$ (subsection \lien{4.2.5}):
+$$\left[\widehat{Y}_0-t_{1-\alpha/2}\,\widehat{\sigma}\sqrt{1+\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0}\ ;\ \widehat{Y}_0+t_{1-\alpha/2}\,\widehat{\sigma}\sqrt{1+\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0}\right]$$
+
+\subsubsection{Testing for the absence of autocorrelation of the disturbances}
+
+These tests mainly concern time series. The null hypothesis is the absence of autocorrelation of the disturbances, up to order 1 or up to a chosen order $p$ (section \lien{4.3}).
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+Test & Statistic & Distribution under $(H_0)$ & Domain of validity\\
+\hline
+Durbin-Watson (\lien{4.3.1}) & $\text{DW}=\dfrac{\sum_{t=2}^n(\widehat{u}_t-\widehat{u}_{t-1})^2}{\sum_{t=1}^n\widehat{u}_t^2}\approx 2(1-\widehat{\rho})$ & tables of $d_L$ and $d_U$ & order 1, constant, no $Y_{t-1}$ among the regressors\\
+Durbin & $H=\left(1-\dfrac{\text{DW}}{2}\right)\sqrt{\dfrac{n}{1-n\widehat{\textbf{Var}}(\widehat{\phi})}}$ & $\mathcal N(0,1)$ & order 1 with $Y_{t-1}$ among the regressors\\
+Ljung-Box (\lien{4.3.2}) & $\text{LB}=n(n+2)\sum_{\ell=1}^p\dfrac{\widehat{\rho}_\ell^2}{n-\ell}$ & $\chi^2(p)$ & order $p$, no $Y_{t-1}$\\
+Breusch-Godfrey & $\text{BG}=(n-p)R^2_{\text{aux.}}$ & $\chi^2(p)$ & order $p$, even with $Y_{t-1}$\\
+\hline
+\end{tabular}
+\end{center}
+
+For the Durbin-Watson test, the absence of autocorrelation is rejected if $\text{DW}<d_L$ (positive autocorrelation) or $\text{DW}>4-d_L$ (negative autocorrelation); it is not rejected if $d_U<\text{DW}<4-d_U$; in between, the test is inconclusive. The Box-Pierce statistic, $n(\widehat{\rho}_1^2+\cdots+\widehat{\rho}_p^2)$, has the same asymptotic distribution as the Ljung-Box statistic, but is less suited to small samples. In the Breusch-Godfrey auxiliary regression, the residuals are regressed on their $p$ past values. In the Durbin statistic, $\widehat{\textbf{Var}}(\widehat{\phi})$ is the estimated variance of the coefficient of $Y_{t-1}$.
+
+\subsubsection{Testing for homoskedasticity of the disturbances}
+
+The null hypothesis is that the variances of the disturbances are equal (section \lien{4.4}). The Breusch-Pagan and White tests are based on an auxiliary regression of $\widehat{u}_i^2$, with coefficient of determination $R^2_{\text{aux.}}$.
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+Test & Idea & Statistic & Distribution under $(H_0)$\\
+\hline
+Goldfeld-Quandt (\lien{4.4.1}) & variance monotonic in one regressor $X_j$ & $\text{GQ}=\text{SCR}_{\sup}/\text{SCR}_{\inf}$ & $\mathcal F(d,d)$, $d=\frac{n-q}{2}-K$\\
+Breusch-Pagan (\lien{4.4.2}) & $\widehat{u}_i^2$ regressed on $X_1,\ldots,X_k$ & $\text{BP}=nR^2_{\text{aux.}}$ & $\chi^2(k)$\\
+White (\lien{4.4.3}) & $\widehat{u}_i^2$ regressed on the $X_j$, their squares and their products & $\text{W}=nR^2_{\text{aux.}}$ & $\chi^2\left(2k+\frac{k(k-1)}{2}\right)$\\
+\hline
+\end{tabular}
+\end{center}
+
+For the Goldfeld-Quandt test, the observations are sorted by $X_j$, $q$ central observations are removed and the model is estimated on each of the two sub-samples. In all cases, homoskedasticity is rejected if the statistic exceeds the quantile of order $1-\alpha$ of its distribution. In case of rejection, White's robust standard errors make it possible to keep OLS while carrying out valid tests (subsection \lien{4.4.4}).
+
+\subsubsection{Detecting near multicollinearity}
+
+Near multicollinearity is not a hypothesis that is tested in the strict sense, but a risk that is measured (section \lien{4.5}).
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Tool & Computation & Usual thresholds\\
+\hline
+Correlation matrix (\lien{4.5.1}) & correlations $r_{i,j}$ between regressors & likely problem if $|r_{i,j}|>0{,}7$\\
+Farrar-Glauber (\lien{4.5.2}) & $\text{FG}=-\left(n-1-\frac{2K+5}{6}\right)\ln(D)$, $D=\det(\textbf{R})$ & orthogonality rejected if FG exceeds the quantile of $\chi^2\left(\frac{K(K-1)}{2}\right)$\\
+Condition number (\lien{4.5.3}) & $\eta=\sqrt{\lambda_{\max}/\lambda_{\min}}$, eigenvalues of $\textbf{X}^T\textbf{X}$ & weak below 10, moderate from 10 to 30, strong from 30 to 100, very strong beyond\\
+\hline
+\end{tabular}
+\end{center}
+
+The correlation matrix only detects links between pairs of regressors; the other two tools also detect linear relationships between three or more regressors.
+
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Concluding that $(H_0)$ is true because it is not rejected: there is merely not enough evidence to reject it.
+\item Reading the $p$-value as the probability that $(H_0)$ is true.
+\item Taking the quantile of order $1-\alpha$ instead of $1-\alpha/2$ in a two-sided test, or getting the degrees of freedom $n-K$ wrong.
+\item Confusing statistical significance with economic importance: a tiny effect can be significant in a large sample.
+\item Applying the Durbin-Watson test to a model that contains the lagged dependent variable.
+\end{itemize}
+\end{vigilance}

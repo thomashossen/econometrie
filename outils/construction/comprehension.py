@@ -970,8 +970,16 @@ def _plat(s):
     return _re.sub(r'\s+', ' ', s).strip()
 
 
+import ia_qcm as _IQ  # répartition des questions entre les pages de chaque section
 for _num, _blocs in _IA.qcm().items():
+    _rang = 0
     for _titre, _items in _blocs:
         for _q, _opts, _justes, _e in _items:
-            P.setdefault(_num, dict(retenir=[], qcm=[])).setdefault('qcm', []).append(
+            _dest = _IQ.PAGE.get((_num, _rang), _num)
+            _rang += 1
+            P.setdefault(_dest, dict(retenir=[], qcm=[])).setdefault('qcm', []).append(
                 (_plat(_q), [_plat(o) for o in _opts], list(_justes), _plat(_e)))
+
+# Chapitre 6 (séries temporelles) : ts/ts_qcm.py
+from ts.ts_qcm import FR as _TS_P  # noqa: E402
+P.update(_TS_P)

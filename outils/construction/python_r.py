@@ -318,3 +318,9 @@ from python_dm import BLOCS as _BLOCS  # noqa: E402
 for _page, _blocs in _BLOCS:
     PAGES[_page] = (len(PY), len(PY) + len(_blocs))
     PY.extend(_blocs)
+
+# Chapitre 6 (séries temporelles) : voir python_ts.py
+from python_ts import BLOCS as _BLOCS_TS  # noqa: E402
+for _page, _blocs in _BLOCS_TS:
+    PAGES[_page] = (len(PY), len(PY) + len(_blocs))
+    PY.extend(_blocs)

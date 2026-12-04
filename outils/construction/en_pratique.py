@@ -135,3 +135,7 @@ EP['4.2.5'] = (['Une prévision sans intervalle n’est qu’un chiffre. L’int
                'Supply chain, contrôle de gestion, finance')
 EP['3.7.4'] = (['Les critères d’information servent à choisir entre plusieurs modèles candidats sans se laisser séduire par celui qui contient le plus de variables. Ils sont utilisés aussi bien pour les modèles de prévision des ventes que pour les modèles de séries temporelles en finance.'],
                'Data science, prévision, finance')
+
+# Chapitre 6 (séries temporelles) : ts/ts_misc.py
+from ts.ts_misc import EP_FR as _TS_EP  # noqa: E402
+EP.update(_TS_EP)

@@ -224,3 +224,8 @@ VOIR = {
     'anova': ['levene', 'tukey', 'effet-principal', 'effet-interaction'],
     'var': ['expected-shortfall', 'drawdown'],
 }
+
+# Chapitre 6 (séries temporelles) : ts/ts_misc.py
+from ts.ts_misc import GL_FR as _TS_GL, PAGES as _TS_PAGES  # noqa: E402
+NOUVEAUX.extend(_TS_GL)
+PAGES.update(_TS_PAGES)

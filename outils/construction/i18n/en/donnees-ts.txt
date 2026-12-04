@@ -1,0 +1,1268 @@
+### Chapitre 6 (séries temporelles) : données traduites (généré par ts/gen_trad.py)
+@@ Db51a85874c
+An observed series is one path of a stochastic process; there is only one observation of each variable \(X_t\).
+@@ Ddb481bac64
+Weak stationarity: constant expectation, and covariance between two dates that depends only on the gap between them.
+@@ D24c18f025d
+White noise is stationary; a random walk is not, because its variance \(t\sigma^2\) grows with time.
+@@ D325c67c175
+Why is the stationarity assumption needed?
+@@ D79d53d6158
+To estimate moments by averages over time, from a single path
+@@ D11b6fb4c61
+To make the observations independent
+@@ D4e83dd3b6c
+To make the series Gaussian
+@@ De2ac65117c
+To give the series a trend
+@@ De0a27273e3
+Only one realisation of each \(X_t\) is observed: without stationarity, the average over realisations cannot be replaced by an average over dates.
+@@ D25c03fca00
+The random walk \(X_t=X_{t-1}+\varepsilon_t\), with \(X_0=0\), has variance:
+@@ D6d9a35156f
+\(\sigma^2\)
+@@ D6ab6c8c910
+\(t\sigma^2\)
+@@ D6dd92dd80c
+\(\sigma^2/(1-t)\)
+@@ Dcea4250ad9
+\(t^2\sigma^2\)
+@@ D08cab76708
+We have \(X_t=\varepsilon_1+\cdots+\varepsilon_t\), a sum of \(t\) uncorrelated shocks with variance \(\sigma^2\).
+@@ D98961b36c9
+A weakly stationary process is always strictly stationary.
+@@ D36990b0ee9
+True
+@@ D81e43ac5f8
+False
+@@ Da040ef83c0
+False in general: weak stationarity only concerns first- and second-order moments. The two notions coincide for Gaussian processes.
+@@ D0384fbe1f0
+\(\rho(h)=\gamma(h)/\gamma(0)\) is the correlation between \(X_t\) and \(X_{t+h}\); \(\gamma(-h)=\gamma(h)\) and \(|\rho(h)|\leq 1\).
+@@ D3c0c3b2586
+The autocovariance function is positive semi-definite: the matrices \(\boldsymbol{\Gamma}_k\) are positive semi-definite.
+@@ D33bc389fc3
+The partial autocorrelation \(r(h)\) measures the link between \(X_t\) and \(X_{t-h}\) once the effect of the intermediate dates is removed; \(r(2)=\frac{\rho(2)-\rho(1)^2}{1-\rho(1)^2}\).
+@@ Da2fa94c571
+For a stationary process, we always have:
+@@ Defcc9f6ddf
+\(\gamma(-h)=-\gamma(h)\)
+@@ De1b35336b6
+\(\gamma(-h)=\gamma(h)\)
+@@ D6d2a77f806
+\(\gamma(h)\geq 0\)
+@@ Df71a642eaa
+\(\gamma(h)\) decreasing
+@@ D3a0c1dd855
+\(\gamma(-h)=\textbf{Cov}(X_{t+h},X_t)=\textbf{Cov}(X_t,X_{t+h})=\gamma(h)\): the function is even. It can be negative.
+@@ D179c61a3a4
+If \(\rho(1)=0.5\) and \(\rho(2)=0.25\), the partial autocorrelation of order 2 equals:
+@@ Dc0d5b14c95
+\(r(2)=\frac{0.25-0.25}{1-0.25}=0\): this is the signature of an AR(1), for which \(X_{t-2}\) adds nothing once \(X_{t-1}\) is known.
+@@ De8c7fd5d7d
+There exists a stationary process with \(\rho(1)=\rho(2)=-0.9\).
+@@ Da6989be275
+The autocorrelation matrix of order 3 would have a negative determinant: it would not be positive semi-definite.
+@@ Dd513c52af4
+The lag operator satisfies \(LX_t=X_{t-1}\); \(\Delta=1-L\) is the difference operator.
+@@ Dfbff96ca5b
+A linear filter with absolutely summable coefficients turns a stationary process into a stationary process.
+@@ Dce4a7d81f5
+Wold’s theorem: every non-deterministic stationary process is an infinite moving average of its innovations, plus a deterministic component.
+@@ Da106e73271
+The relation \(X_t=0.5X_{t-1}+\varepsilon_t\) can be written:
+@@ Df02bfb7e34
+\((1+0.5L)X_t=\varepsilon_t\)
+@@ D15aadeca2b
+\((1-0.5L)X_t=\varepsilon_t\)
+@@ D5468f0ad50
+\(0.5LX_t=\varepsilon_t\)
+@@ D7da6df2eb8
+\(\Delta X_t=0.5\varepsilon_t\)
+@@ D4b396533e6
+Move \(0.5X_{t-1}=0.5LX_t\) to the left-hand side: \(X_t-0.5LX_t=(1-0.5L)X_t\).
+@@ D6d53a9f512
+For \(|\phi|<1\), the inverse of \(1-\phi L\) is:
+@@ D7a2365e3c4
+\(1+\phi L\)
+@@ Df96800e05b
+\(\sum_{j\geq 0}\phi^jL^j\)
+@@ D33ae50a164
+\(\sum_{j\geq 0}(-\phi)^jL^j\)
+@@ D2397ba139a
+\(1/(1-\phi)\)
+@@ Ded84cecf3d
+It is the geometric series in \(\phi L\), which converges because \(|\phi|<1\).
+@@ D4365eeae56
+Wold’s theorem states that every stationary process is an ARMA process of finite order.
+@@ D76d3f110c8
+It states an infinite moving average representation; ARMA models are parsimonious approximations of it.
+@@ D0c9692bb16
+\(n\,\textbf{Var}(\overline{X}_n)\) tends to the long-run variance \(\sum_h\gamma(h)\), larger than \(\gamma(0)\) when autocorrelations are positive.
+@@ D3993d57d16
+For strong white noise, \(\widehat{\rho}(h)\) is approximately \(\mathcal N(0,1/n)\): bands \(\pm 1.96/\sqrt{n}\).
+@@ Dfcd7b0a957
+The Ljung-Box test jointly tests that the first \(H\) autocorrelations are zero; on the residuals of an ARMA\((p,q)\), use \(H-p-q\) degrees of freedom.
+@@ D504e776ff5
+With \(n=400\) observations of a white noise, the 95% confidence bands of the correlogram are about:
+@@ D6ce64e369e
+\(\pm 0.05\)
+@@ D1ca8cbe735
+\(\pm 0.098\)
+@@ D080bc9a274
+\(\pm 0.196\)
+@@ D5c86d2732f
+\(\pm 1.96\)
+@@ Da4731ed6ac
+\(1.96/\sqrt{400}=1.96/20=0.098\).
+@@ D9f547e6440
+Why divide by \(n\), rather than \(n-h\), in \(\widehat{\gamma}(h)\)?
+@@ D3618794e69
+To obtain an unbiased estimator
+@@ D4999ec86e0
+So that the matrix of estimated autocovariances remains positive semi-definite
+@@ Db5228ed13b
+Because \(h\) is always zero
+@@ D1f2be50dfd
+To speed up the computation
+@@ D80814b3468
+This convention introduces a slight bias but guarantees, as for the true autocovariances, a positive semi-definite matrix.
+@@ D589c3b766d
+With 20 sample autocorrelations of a white noise, it is normal for about one of them to fall outside the 95% bands.
+@@ D0077134b31
+Each one falls outside with probability about 5%: out of 20, one is expected. This is why a joint test is used.
+@@ Da2b77f201c
+An MA\((q)\) is always stationary; \(\gamma(h)=\sigma^2\sum_{j=0}^{q-h}\theta_j\theta_{j+h}\) for \(h\leq q\), and 0 beyond.
+@@ D5f5487d13f
+For an MA(1), \(\rho(1)=\theta/(1+\theta^2)\), always between \(-1/2\) and \(1/2\).
+@@ D7b0642c53a
+The invertible representation is retained (roots of \(\Theta\) outside the unit disc, \(|\theta|<1\) for an MA(1)), which makes the model identifiable.
+@@ Dc3c44df762
+For \(X_t=\varepsilon_t+0.5\varepsilon_{t-1}\), \(\rho(1)\) equals:
+@@ D8a4dbd4879
+\(\rho(1)=0.5/(1+0.25)=0.4\).
+@@ D6e33a65b58
+The autocorrelation of an MA(2) is zero:
+@@ Db6020a96d3
+from order 1 onwards
+@@ D7de1191fdc
+from order 2 onwards
+@@ D77ce28b2ea
+from order 3 onwards
+@@ Dfd201a8929
+\(\gamma(h)=0\) for \(h>q=2\): \(X_t\) and \(X_{t+3}\) share no shock.
+@@ D5fb42bf6a7
+The MA(1) processes with \(\theta=2\) and \(\theta=0.5\) have the same autocorrelation.
+@@ D3125988615
+\(\theta/(1+\theta^2)\) takes the same value at \(\theta\) and at \(1/\theta\): \(2/5=0.5/1.25=0.4\). The invertible \(\theta=0.5\) is retained.
+@@ Dcd63eb0b4d
+AR(1) with \(|\phi|<1\): \(\mu=c/(1-\phi)\), \(\gamma(0)=\sigma^2/(1-\phi^2)\) and \(\rho(h)=\phi^h\).
+@@ D5581d66dd4
+An AR\((p)\) is stationary if and only if all the roots of \(\Phi\) have modulus strictly greater than 1.
+@@ Dc3516a4b57
+Yule-Walker equations: \(\rho(h)=\phi_1\rho(h-1)+\cdots+\phi_p\rho(h-p)\); the partial autocorrelation is zero beyond order \(p\).
+@@ D015a386cf4
+For \(X_t=2+0.6X_{t-1}+\varepsilon_t\), the mean equals:
+@@ D5e12eaa40c
+\(\mu=c/(1-\phi)=2/0.4=5\).
+@@ D9568c5b85a
+Which of these AR(2) processes is stationary?
+@@ D6049c938e8
+\(\phi_1=0.5\), \(\phi_2=0.6\)
+@@ D05909ccf3f
+\(\phi_1=0.5\), \(\phi_2=0.3\)
+@@ Dd4056e116e
+\(\phi_1=1.2\), \(\phi_2=-0.1\)
+@@ D893791a3fc
+\(\phi_1=0\), \(\phi_2=1\)
+@@ D5a2c177156
+We need \(\phi_1+\phi_2<1\), \(\phi_2-\phi_1<1\) and \(|\phi_2|<1\): only \((0.5, 0.3)\) satisfies all three.
+@@ D89a956e68b
+For an AR(2), the partial autocorrelation of order 2 equals \(\phi_2\).
+@@ Ded869c5153
+For an AR\((p)\), \(r(p)=\phi_p\) and \(r(h)=0\) beyond.
+@@ Daf5d912d79
+An ARMA\((p,q)\) is written \(\Phi(L)X_t=c+\Theta(L)\varepsilon_t\), with no common root between \(\Phi\) and \(\Theta\).
+@@ D8191e71d0d
+Roots of \(\Phi\) outside the unit disc: causality (infinite moving average); roots of \(\Theta\) outside the unit disc: invertibility.
+@@ D77814a194b
+AR: partial autocorrelation cut off after \(p\); MA: autocorrelation cut off after \(q\); ARMA: both decay gradually.
+@@ D9a9d90c527
+A correlogram that decays geometrically and a partial correlogram that is zero after the first lag suggest:
+@@ D20a53cf411
+an MA(1)
+@@ De5def6b0ff
+an AR(1)
+@@ D3f56960518
+a white noise
+@@ D3c8a0b618d
+a random walk
+@@ Da73d3026b5
+A partial autocorrelation cut off after \(p=1\) and a decaying autocorrelation: this is the signature of an AR(1).
+@@ D116b5c2df1
+For an ARMA(1,1), \(\psi_1\) equals:
+@@ D07f891108d
+\(\phi\)
+@@ Ddc7a0ff2bf
+\(\theta\)
+@@ D7cf6483f8b
+\(\phi+\theta\)
+@@ D8c9136a7dd
+\(\phi\theta\)
+@@ Dd5d73e483e
+Identifying \((1-\phi L)\sum\psi_jL^j=1+\theta L\) gives \(\psi_1-\phi=\theta\).
+@@ D754ebfe389
+The process \((1-0.5L)X_t=(1-0.5L)\varepsilon_t\) is an ARMA(1,1).
+@@ Db4ee9d9828
+The two polynomials share a root: after simplification, \(X_t=\varepsilon_t\) is a white noise.
+@@ D7f8ef78941
+The Box-Jenkins method: stationarisation, identification, estimation, validation, and back to identification if needed.
+@@ D8222ec78f6
+An AR is estimated by least squares; as soon as there is an MA part, maximum likelihood is used.
+@@ D6b50bc3b44
+For an AR(1), \(\sqrt{n}(\widehat{\phi}-\phi)\) converges in distribution to \(\mathcal N(0,1-\phi^2)\); valid models are compared with the AIC or the BIC.
+@@ D0ca28d4f5e
+The residuals of an ARMA(2,1) give a Ljung-Box statistic with 10 lags. How many degrees of freedom should be used?
+@@ Df137e861af
+Subtract the number \(p+q=3\) of estimated parameters: \(10-3=7\).
+@@ Df8a051e923
+For \(\phi=0.8\) and \(n=100\), the asymptotic standard error of \(\widehat{\phi}\) is about:
+@@ D0bc01c0b58
+\(\sqrt{(1-0.64)/100}=\sqrt{0.0036}=0.06\).
+@@ D78fd11ea3f
+The BIC generally leads to more parsimonious models than the AIC.
+@@ Ddc33036826
+Its penalty \(\ln(n)\) per parameter exceeds 2 as soon as \(n\geq 8\).
+@@ Decddd4de61
+The best forecast in the mean squared error sense is the conditional expectation given the past.
+@@ D0cb38ba6b4
+AR(1): \(\widehat{X}_T(h)=\mu+\phi^h(X_T-\mu)\), and the error variance \(\sigma^2(1-\phi^{2h})/(1-\phi^2)\) tends to \(\gamma(0)\).
+@@ D1b6e3c62b8
+In general, the error at horizon \(h\) has variance \(\sigma^2(\psi_0^2+\cdots+\psi_{h-1}^2)\); an MA\((q)\) is forecast by its mean beyond \(q\).
+@@ D074668d26d
+For an AR(1) with mean 10, \(\phi=0.5\) and \(X_T=14\), the two-step-ahead forecast is:
+@@ Db2274c993f
+\(10+0.5^2\times(14-10)=10+1=11\).
+@@ Da6d18e9856
+As the horizon tends to infinity, the forecast of a stationary process tends to:
+@@ D2d7efc01eb
+the last observation
+@@ Dcde049c9a6
+its mean
+@@ Dda5bf62500
+infinity
+@@ Dfb751cd4ad
+The term \(\phi^h(X_T-\mu)\) vanishes: in the long run, the past no longer carries information.
+@@ Dad63b36285
+The forecast error variance of a stationary AR(1) grows without bound with the horizon.
+@@ Dfd1a784db7
+It grows but stays bounded by \(\gamma(0)=\sigma^2/(1-\phi^2)\), which is its limit.
+@@ D03468dd223
+TS process: deterministic trend and transitory shocks; DS process (random walk with drift): permanent shocks and growing variance.
+@@ D6f0cd2ebe4
+A TS process is detrended, an I(1) process is differenced; differencing a TS process creates a non-invertible MA.
+@@ D37d247825c
+Regressing two independent random walks on each other gives a spurious regression: high \(R^2\), significant t-statistic, low Durbin-Watson.
+@@ D6ace18a518
+In a DS model, the effect of a shock on the level of the series is:
+@@ D2e2d55f11c
+negative
+@@ D19797c948e
+Each shock is added for good: \(X_t=X_0+bt+\varepsilon_1+\cdots+\varepsilon_t\).
+@@ Dc4197f5efd
+If \(X_t=a+bt+\varepsilon_t\), the series \(\Delta X_t\) is:
+@@ D44c272970c
+an MA(1) with parameter \(-1\)
+@@ D6983d67604
+\(\Delta X_t=b+\varepsilon_t-\varepsilon_{t-1}\): a non-invertible MA(1).
+@@ D0d7ee9809e
+According to Phillips, in a spurious regression the t-statistic of the slope diverges as \(n\) grows.
+@@ D1a1b77cfd4
+It diverges at rate \(\sqrt{n}\): a false rejection becomes almost certain on long series.
+@@ De50f6f290e
+Under the unit-root hypothesis, \(\widehat{\rho}\) is superconsistent: it is \(n(\widehat{\rho}-1)\) that has a limit distribution, which is not Gaussian.
+@@ Da52abed270
+The Dickey-Fuller test is left-tailed; its critical values (\(-1.94\), \(-2.86\), \(-3.41\) at 5%) depend on the specification.
+@@ D0aa329a3ed
+The ADF test adds lags of \(\Delta X_t\) to whiten the residuals; the KPSS test takes stationarity as the null hypothesis.
+@@ Ddb28eeef05
+In the regression with a constant, \(t_{\widehat{\gamma}}=-2.40\). At the 5% level:
+@@ D099107e542
+the unit root is rejected
+@@ D516cdb8876
+the unit root is not rejected
+@@ D1fb0a9cc02
+a trend is concluded
+@@ D5779149a1b
+the test does not apply
+@@ Da0da46070a
+The critical value is \(-2.86\): \(-2.40>-2.86\), so \((H_0)\) is not rejected. With the normal distribution, it would have been wrongly rejected.
+@@ D5549346bb9
+Under \((H_0):\rho=1\), \(\mathbb E[\sum_{t=1}^n X_{t-1}^2]\) is of order:
+@@ Dba46618ec0
+\(n\)
+@@ Dcd87b3cb79
+\(\sqrt{n}\)
+@@ Da07176bc50
+\(n^2\)
+@@ Ddf771a53ef
+\(\ln n\)
+@@ D966da2de44
+It equals \(\sigma^2n(n-1)/2\): this is what makes the estimator superconsistent.
+@@ Dadd0454747
+Not rejecting the unit root proves that the series is a random walk.
+@@ Ddca30e216a
+The tests have low power against very persistent alternatives; ADF and KPSS are combined.
+@@ D99734b054a
+ARIMA\((p,d,q)\): the difference of order \(d\) is a stationary and invertible ARMA\((p,q)\).
+@@ Dd9725daea4
+Random walk with drift: \(\widehat{X}_T(h)=X_T+hb\), and the error variance \(h\sigma^2\) grows without bound.
+@@ D108cfb24de
+For a seasonal monthly series, the difference \(X_t-X_{t-12}\) and SARIMA models are used.
+@@ D6a50f807b3
+For a random walk with drift \(b=0.2\) and \(X_T=50\), the 10-step-ahead forecast is:
+@@ Df81bc30b95
+\(X_T+hb=50+10\times 0.2=52\).
+@@ D8ff5042ae7
+The forecast interval of a random walk widens like:
+@@ D79b1673f4f
+\(h\)
+@@ D433f09d10a
+\(\sqrt{h}\)
+@@ D492fff679b
+\(\ln h\)
+@@ Dff9fb262d3
+it stays constant
+@@ Df6e72e929c
+The error variance is \(h\sigma^2\): the standard deviation, hence the half-width, is proportional to \(\sqrt{h}\).
+@@ D66a714bd64
+An ARIMA(1,1,0) process has a full autoregressive polynomial with a root equal to 1.
+@@ D18193e6cfe
+The full polynomial is \(\Phi(z)(1-z)\): differencing introduces the unit root.
+@@ Dddcf74e56e
+A VAR\((p)\) explains each variable by \(p\) lags of all the variables; it is estimated equation by equation by OLS.
+@@ D49e8ff54a3
+A VAR(1) is stationary when all the eigenvalues of \(\textbf{A}\) have modulus strictly less than 1.
+@@ D402bf5808e
+Granger causality: the past of one variable improves the forecast of the other; it is tested with a Fisher test.
+@@ Da61a5f31d1
+How many coefficients does a VAR(2) with 3 variables and constants have?
+@@ D66718b1dba
+Each equation has \(1+3\times 2=7\) coefficients, so 21 for three equations.
+@@ D6d13f74c8d
+The VAR(1) with matrix \(\textbf{A}=\begin{pmatrix}0.5&0\\0&1.1\end{pmatrix}\) is:
+@@ D9d889eb336
+non-stationary
+@@ Db4fea75081
+difference stationary
+@@ D42f6644855
+The eigenvalue \(1.1\) has modulus greater than 1.
+@@ D17fa8bf6b0
+If \(X_2\) Granger-causes \(X_1\), then \(X_2\) has a causal effect on \(X_1\).
+@@ D99dfd85de9
+Granger causality concerns predictive ability: a variable that anticipates the future can predict it without causing it.
+@@ D5ae4e7eed0
+Two I(1) series are cointegrated if a linear combination \(Y_t-\beta X_t\) is stationary: it is a long-run equilibrium relationship.
+@@ D3f10084a4d
+Engle-Granger method: OLS in levels, then ADF on the residuals with specific critical values (\(-3.34\) at 5% for two variables).
+@@ De189fb9403
+Error correction model: \(\Delta Y_t=\delta+\lambda\widehat{z}_{t-1}+\gamma_0\Delta X_t+\cdots\), with \(\lambda<0\) the speed of adjustment.
+@@ D29e6bd0499
+In the Engle-Granger method, the null hypothesis of the test on the residuals is:
+@@ D8b54f6d5fa
+cointegration
+@@ D06903014a3
+no cointegration
+@@ D14187901ad
+stationarity of \(X\)
+@@ D73f864afb8
+normality
+@@ D1324819107
+A unit root is tested in the residuals, that is, the absence of a stationary relationship between the series.
+@@ D343062414a
+With \(\lambda=-0.5\), the half-life of a deviation from equilibrium is:
+@@ D0d417f8dc4
+0.5 period
+@@ D6768439750
+1 period
+@@ D3f6624734f
+2 periods
+@@ D89d674adc5
+5 periods
+@@ Db7b779aadb
+\(\ln(0.5)/\ln(1-0.5)=1\): half of the deviation is corrected in one period.
+@@ D1f8605458c
+The critical values of the test on the residuals are more negative than those of the usual Dickey-Fuller test.
+@@ Dfb69c80d0c
+OLS chooses \(\widehat{\beta}\) to make the residuals as small as possible: they look more stationary than they are.
+@@ D06368869ec
+Stylised facts of returns: no autocorrelation, strong autocorrelation of squares, heavy tails.
+@@ D02491c5258
+ARCH(1): \(\varepsilon_t=\sigma_t\eta_t\), \(\sigma_t^2=\omega+\alpha\varepsilon_{t-1}^2\); it is a white noise with variance \(\omega/(1-\alpha)\), and \(\varepsilon_t^2\) follows an AR(1).
+@@ D64eace7c2c
+Kurtosis of an ARCH(1): \(3(1-\alpha^2)/(1-3\alpha^2)>3\); Engle’s test regresses \(\widehat{\varepsilon}_t^2\) on its lags (\(nR^2\sim\chi^2(q)\)).
+@@ Dc106f3b3f8
+For an ARCH(1) with \(\omega=0.2\) and \(\alpha=0.6\), the unconditional variance equals:
+@@ D2386ab013e
+\(\omega/(1-\alpha)=0.2/0.4=0.5\).
+@@ D47c2ae11c9
+A stationary ARCH(1) process is:
+@@ D65412005ef
+autocorrelated
+@@ D2a53df6673
+a strong white noise
+@@ D27718966a2
+a weak but not strong white noise
+@@ D83c6308373
+Its values are uncorrelated but not independent: the variance depends on the previous shock.
+@@ Ddce970dc53
+Engle’s test with 5 lags on 500 residuals gives \(R^2=0.03\). The statistic is 15, above 11.07: the absence of ARCH effects is rejected.
+@@ D2f55efeced
+\(nR^2=500\times 0.03=15>11.07\), the 95% quantile of the \(\chi^2\) distribution with 5 degrees of freedom.
+@@ D6d0505bc8c
+GARCH(1,1): \(\sigma_t^2=\omega+\alpha\varepsilon_{t-1}^2+\beta\sigma_{t-1}^2\); if \(\alpha+\beta<1\), the variance is \(\omega/(1-\alpha-\beta)\).
+@@ D11c0d010bd
+\(\alpha+\beta\) measures persistence; the squares follow an ARMA(1,1) and the variance forecast reverts to its mean at rate \((\alpha+\beta)^{h-1}\).
+@@ D40e0e3aabe
+Estimation by (quasi-)maximum likelihood; the forecast volatility is used to compute value at risk.
+@@ Dfb1eacf8f3
+For \(\omega=0.02\), \(\alpha=0.08\) and \(\beta=0.9\), the unconditional variance equals:
+@@ D306316ae4e
+With \(\alpha+\beta=0.95\), the half-life of a volatility shock is about:
+@@ Ded5c079815
+5 days
+@@ D6a84d88cbb
+13.5 days
+@@ D571ad335cc
+20 days
+@@ Dfe44fb859e
+95 days
+@@ Da0ad98d935
+\(\ln(0.5)/\ln(0.95)\approx 13.5\).
+@@ D3d6e62a837
+In an IGARCH model (\(\alpha+\beta=1\)), the unconditional variance is finite.
+@@ Df47a0b6e44
+It does not exist: volatility shocks are permanent.
+@@ D763cc1dafc
+Before any modelling, plot the series and test its order of integration.
+@@ Dcf0a01800a
+Stationary series: ARMA or VAR; cointegrated I(1) series: error correction model; non-cointegrated I(1) series: model in differences.
+@@ D5edc12c8f8
+Always validate the residuals (white noise, ARCH effects) and evaluate the forecasts out of sample.
+@@ Df4e06df64c
+Two non-cointegrated I(1) series should be modelled:
+@@ D70c434a502
+in levels
+@@ Dcbf531c097
+in differences
+@@ D88e2bcfe87
+with an error correction model
+@@ De10a62074a
+with a regression on time
+@@ Dd81f1900ec
+In levels, the regression would be spurious; without cointegration, there is no error correction term.
+@@ Dace6991924
+If the residuals of an ARMA are uncorrelated but their squares are correlated, one adds:
+@@ D0211e2bf76
+AR lags
+@@ D64eb7d062a
+MA lags
+@@ De9a27f493f
+a GARCH model for the variance
+@@ D0b5ad38554
+a trend
+@@ Ddfcac9ed13
+Autocorrelation of the squares signals conditional heteroskedasticity.
+@@ Df8570eb96a
+A model that fits the estimation sample very well necessarily forecasts well.
+@@ D30539560b0
+An overly rich model may overfit: forecasts are evaluated on data that were not used for estimation.
+@@ Deb99d541dd
+Let \((\varepsilon_t)_{t\in\mathbb Z}\) be a white noise with variance \(\sigma^2\) and \(a\), \(b\) two real numbers. Say whether each of the following processes is weakly stationary, by computing its expectation and its autocovariance function.
+
+(a) \(X_t=a+\varepsilon_t\)
+
+(b) \(Y_t=a+bt+\varepsilon_t\), with \(b\neq 0\)
+
+(c) \(Z_t=\varepsilon_t\varepsilon_{t-1}\), assuming the white noise is strong
+@@ D247292d49b
+(a) \(\mathbb E[X_t]=a\) and \(\textbf{Cov}(X_t,X_{t+h})=\textbf{Cov}(\varepsilon_t,\varepsilon_{t+h})\), which equals \(\sigma^2\) if \(h=0\) and 0 otherwise: the process is stationary.
+
+(b) \(\mathbb E[Y_t]=a+bt\) depends on \(t\): the process is not stationary, although its autocovariance function is that of a white noise.
+
+(c) By independence, \(\mathbb E[Z_t]=\mathbb E[\varepsilon_t]\mathbb E[\varepsilon_{t-1}]=0\) and \(\mathbb E[Z_t^2]=\mathbb E[\varepsilon_t^2]\mathbb E[\varepsilon_{t-1}^2]=\sigma^4\). For \(h\geq 1\), \(\mathbb E[Z_tZ_{t+h}]=\mathbb E[\varepsilon_t\varepsilon_{t-1}\varepsilon_{t+h}\varepsilon_{t+h-1}]\) contains the factor \(\varepsilon_{t+h}\), which is independent of the other three and centred: it is zero. \((Z_t)\) is therefore a white noise with variance \(\sigma^4\), although its successive values are not independent (they share \(\varepsilon_{t}\)).
+@@ D617d33a4a1
+Let \((X_t)_{t\geq 0}\) be the random walk \(X_0=0\), \(X_t=X_{t-1}+\varepsilon_t\), where \((\varepsilon_t)\) is a white noise with variance \(\sigma^2\).
+
+(a) Compute the correlation coefficient between \(X_t\) and \(X_{t+h}\) for \(t\geq 1\) and \(h\geq 0\).
+
+(b) What is its value for \(t=100\) and \(h=10\)? Comment.
+@@ D07e206f0e8
+(a) From the course, \(\textbf{Cov}(X_t,X_{t+h})=t\sigma^2\), \(\textbf{Var}(X_t)=t\sigma^2\) and \(\textbf{Var}(X_{t+h})=(t+h)\sigma^2\). The correlation is therefore:
+\[\dfrac{t\sigma^2}{\sqrt{t\sigma^2(t+h)\sigma^2}}=\sqrt{\dfrac{t}{t+h}}\]
+(b) \(\sqrt{100/110}\approx 0.95\). The correlation depends on the date \(t\), not only on the gap \(h\), which confirms non-stationarity; it tends to 1 as \(t\) grows, \(h\) being fixed. This is why the sample correlogram of a random walk decays very slowly.
+@@ D396e594329
+A stationary process has autocorrelations \(\rho(1)=0.6\) and \(\rho(2)=0.2\).
+
+(a) Compute the partial autocorrelation of order 2.
+
+(b) Are these values compatible with an AR(1) process?
+@@ De3bf5f6704
+(a) From the course:
+\[r(2)=\dfrac{\rho(2)-\rho(1)^2}{1-\rho(1)^2}=\dfrac{0.2-0.36}{1-0.36}=\dfrac{-0.16}{0.64}=-0.25\]
+(b) For an AR(1) with parameter \(\phi\), we would have \(\rho(1)=\phi=0.6\) and \(\rho(2)=\phi^2=0.36\), hence \(r(2)=0\). With \(\rho(2)=0.2\), the autocorrelation decays faster than a geometric sequence: the values are not those of an AR(1).
+@@ D1167e39f34
+Let \(\rho\) be a real number. We look for the condition under which there exists a stationary process with \(\rho(1)=\rho(2)=\rho\).
+
+(a) Write the matrix \(\textbf{R}_3\) of correlations between \(X_t\), \(X_{t+1}\) and \(X_{t+2}\), and compute its determinant.
+
+(b) Deduce that the condition \(\rho\geq -1/2\) is necessary.
+@@ Daabec9611c
+(a) We have:
+\[\textbf{R}_3=\begin{pmatrix}1&\rho&\rho\\\rho&1&\rho\\\rho&\rho&1\end{pmatrix}\]
+Expanding, \(\det(\textbf{R}_3)=1-3\rho^2+2\rho^3=(1-\rho)^2(1+2\rho)\).
+
+(b) \(\textbf{R}_3\) is a variance-covariance matrix (up to the factor \(\gamma(0)\)): it is positive semi-definite, so its determinant, the product of its eigenvalues, is non-negative. Since \((1-\rho)^2\geq 0\), we need \(1+2\rho\geq 0\) when \(\rho\neq 1\), that is \(\rho\geq -1/2\). Equal and strongly negative autocorrelations of orders 1 and 2 are therefore impossible.
+@@ D7d74dcde99
+Write with the lag operator, then expand, the following relations.
+
+(a) \((1-0.5L)(1+0.3L)X_t=\varepsilon_t\)
+
+(b) \(\Delta^2X_t=\varepsilon_t\)
+
+(c) \((1-L^{4})X_t=\varepsilon_t\): what does this relation represent for a quarterly series?
+@@ Dce78a1fc1f
+(a) \((1-0.5L)(1+0.3L)=1-0.2L-0.15L^2\), hence \(X_t=0.2X_{t-1}+0.15X_{t-2}+\varepsilon_t\): this is an AR(2), stationary since the roots \(2\) and \(-10/3\) of the polynomial have modulus greater than 1.
+
+(b) \(\Delta^2=(1-L)^2=1-2L+L^2\), hence \(X_t=2X_{t-1}-X_{t-2}+\varepsilon_t\): the change \(\Delta X_t\) is itself a random walk, and \(X_t\) is integrated of order 2.
+
+(c) \(X_t=X_{t-4}+\varepsilon_t\): the value of a quarter is that of the same quarter of the previous year, plus a shock. This is a seasonal random walk, made stationary by the seasonal difference \(X_t-X_{t-4}\).
+@@ D3a38616a67
+Let \((\varepsilon_t)\) be a white noise with variance \(\sigma^2\) and \(Y_t:=\frac{1}{3}(\varepsilon_{t-1}+\varepsilon_t+\varepsilon_{t+1})\) a centred moving average.
+
+(a) Compute the autocovariance function of \((Y_t)\).
+
+(b) Does smoothing a white noise with a moving average create autocorrelation?
+@@ D9169e7e8cd
+(a) It is a filter with \(\psi_{-1}=\psi_0=\psi_1=\frac{1}{3}\). From the course, \(\gamma_Y(h)=\sigma^2\sum_j\psi_j\psi_{j+h}\), hence:
+\[\gamma_Y(0)=\dfrac{\sigma^2}{3}\qquad\gamma_Y(1)=\dfrac{2\sigma^2}{9}\qquad\gamma_Y(2)=\dfrac{\sigma^2}{9}\]
+and \(\gamma_Y(h)=0\) for \(|h|\geq 3\).
+
+(b) Yes: \(\rho_Y(1)=2/3\) and \(\rho_Y(2)=1/3\), whereas the white noise was not autocorrelated. Smoothing a series mechanically creates regular oscillations (the Slutsky effect): this should be kept in mind before interpreting the cycles of a smoothed series.
+@@ D5d2f1492e9
+We have \(n=100\) observations. The first five sample autocorrelations are \(0.25\), \(0.12\), \(-0.05\), \(0.08\) and \(0.02\).
+
+(a) Which ones fall outside the 95% confidence bands of a white noise?
+
+(b) Compute the Ljung-Box statistic with 5 lags and conclude at the 5% level (the 95% quantile of the \(\chi^2\) distribution with 5 degrees of freedom is 11.07).
+@@ Db3c3638e98
+(a) The bands are \(\pm 1.96/\sqrt{100}=\pm 0.196\): only the first autocorrelation, \(0.25\), falls outside.
+
+(b) We compute the terms \(\widehat{\rho}(h)^2/(100-h)\): \(0.0625/99\), \(0.0144/98\), \(0.0025/97\), \(0.0064/96\) and \(0.0004/95\), whose sum is about \(0.000875\). Hence:
+\[Q_{\text{LB}}=100\times 102\times 0.000875\approx 8.92\]
+Since \(8.92<11.07\), the white noise hypothesis is not rejected at the 5% level, despite the first autocorrelation being significant on its own: the others are too small for the whole set to be significant.
+@@ Df663ce1453
+An AR(1) process has parameter \(\phi=0.8\) and variance \(\gamma(0)=1\).
+
+(a) Compute the long-run variance \(\sum_{h\in\mathbb Z}\gamma(h)\).
+
+(b) Deduce, for \(n=400\), the approximate standard deviation of the sample mean, and compare it with the one obtained with 400 independent observations.
+@@ D69403feb92
+(a) \(\gamma(h)=0.8^{|h|}\), hence:
+\[\sum_{h\in\mathbb Z}\gamma(h)=1+2\sum_{h=1}^{+\infty}0.8^h=1+2\times\dfrac{0.8}{0.2}=9\]
+(b) \(\textbf{Var}(\overline{X}_n)\approx 9/400\), a standard deviation of \(3/20=0.15\), against \(1/20=0.05\) for independent observations. Everything happens as if only \(400/9\approx 44\) independent observations were available: strong autocorrelation reduces the information accordingly.
+@@ D038706fc16
+Consider \(X_t=10+\varepsilon_t+0.4\varepsilon_{t-1}-0.3\varepsilon_{t-2}\), where \((\varepsilon_t)\) is a white noise with variance 4.
+
+(a) Compute \(\mathbb E[X_t]\), \(\gamma(0)\), \(\gamma(1)\), \(\gamma(2)\) and \(\gamma(3)\).
+
+(b) Deduce \(\rho(1)\) and \(\rho(2)\).
+@@ D67d86c916a
+(a) \(\mathbb E[X_t]=10\). With \(\theta_0=1\), \(\theta_1=0.4\) and \(\theta_2=-0.3\):
+\[\gamma(0)=4(1+0.16+0.09)=5\qquad\gamma(1)=4(0.4-0.12)=1.12\qquad\gamma(2)=4\times(-0.3)=-1.2\]
+and \(\gamma(3)=0\), since \(3>q=2\).
+
+(b) \(\rho(1)=1.12/5=0.224\) and \(\rho(2)=-1.2/5=-0.24\).
+@@ Df0390513c1
+A sample correlogram, computed on a large number of observations, shows a single significant autocorrelation: \(\widehat{\rho}(1)=-0.4\).
+
+(a) Which model should be proposed? Estimate its parameter, keeping the invertible solution.
+
+(b) What would be concluded if \(\widehat{\rho}(1)=-0.6\) had been obtained?
+@@ D2501600f72
+(a) An autocorrelation cut off after the first lag suggests an MA(1). Solve \(\theta/(1+\theta^2)=-0.4\), that is \(0.4\theta^2+\theta+0.4=0\), whose roots are \(\theta=-0.5\) and \(\theta=-2\) (their product is 1). The invertible solution \(\widehat{\theta}=-0.5\) is retained.
+
+(b) For an MA(1), \(|\rho(1)|\leq 1/2\): the equation would have no real solution (its discriminant \(1-4\times 0.36\) is negative). An MA(1) cannot produce this value; another model must be considered, or the significance of the following autocorrelations questioned.
+@@ Dd8e69bc0b1
+Consider the AR(2) \(X_t=0.5X_{t-1}+0.3X_{t-2}+\varepsilon_t\), where \((\varepsilon_t)\) is a white noise with variance 1.
+
+(a) Check that it is stationary.
+
+(b) Compute \(\rho(1)\), \(\rho(2)\) and \(\rho(3)\) with the Yule-Walker equations.
+
+(c) Compute \(\gamma(0)\) and the partial autocorrelations \(r(1)\), \(r(2)\) and \(r(3)\).
+@@ D0f4f059b89
+(a) \(\phi_1+\phi_2=0.8<1\), \(\phi_2-\phi_1=-0.2<1\) and \(|\phi_2|=0.3<1\): the three conditions hold.
+
+(b) For \(h=1\), \(\rho(1)=\phi_1+\phi_2\rho(1)\), hence \(\rho(1)=0.5/0.7\approx 0.714\). Then:
+\[\rho(2)=0.5\rho(1)+0.3\approx 0.657\qquad\rho(3)=0.5\rho(2)+0.3\rho(1)\approx 0.543\]
+(c) The second Yule-Walker equation gives \(\gamma(0)=\phi_1\gamma(1)+\phi_2\gamma(2)+\sigma^2\), that is \(\gamma(0)(1-0.5\rho(1)-0.3\rho(2))=1\), hence \(\gamma(0)\approx 1/(1-0.357-0.197)\approx 2.24\). Finally \(r(1)=\rho(1)\approx 0.714\), \(r(2)=\phi_2=0.3\) and \(r(3)=0\).
+@@ D3f78efa03c
+Consider the AR(2) \(X_t=\phi_1X_{t-1}+\phi_2X_{t-2}+\varepsilon_t\), with polynomial \(\Phi(z)=1-\phi_1z-\phi_2z^2\). Let \(\lambda_1\) and \(\lambda_2\) be the inverses of its roots, so that \(\Phi(z)=(1-\lambda_1z)(1-\lambda_2z)\).
+
+(a) Express \(\phi_1\) and \(\phi_2\) in terms of \(\lambda_1\) and \(\lambda_2\).
+
+(b) Assume \(\lambda_1\) and \(\lambda_2\) are real. Show that the stationarity condition \(|\lambda_1|<1\) and \(|\lambda_2|<1\) implies \(\phi_1+\phi_2<1\) and \(\phi_2-\phi_1<1\).
+@@ Dca4671aa4a
+(a) Expanding, \((1-\lambda_1z)(1-\lambda_2z)=1-(\lambda_1+\lambda_2)z+\lambda_1\lambda_2z^2\), hence \(\phi_1=\lambda_1+\lambda_2\) and \(\phi_2=-\lambda_1\lambda_2\).
+
+(b) We have \(1-\phi_1-\phi_2=\Phi(1)=(1-\lambda_1)(1-\lambda_2)\), a product of two strictly positive numbers when \(|\lambda_1|<1\) and \(|\lambda_2|<1\): hence \(\phi_1+\phi_2<1\). Likewise, \(1+\phi_1-\phi_2=\Phi(-1)=(1+\lambda_1)(1+\lambda_2)>0\), hence \(\phi_2-\phi_1<1\). Finally, \(|\phi_2|=|\lambda_1||\lambda_2|<1\): the three conditions of the stationarity triangle are recovered.
+@@ Dd9efebebd1
+Consider the ARMA(1,1) \(X_t=0.8X_{t-1}+\varepsilon_t-0.3\varepsilon_{t-1}\), with \(\sigma^2=1\).
+
+(a) Is the process stationary? Invertible?
+
+(b) Compute \(\psi_1\), \(\psi_2\) and \(\psi_3\), then \(\gamma(0)\), \(\rho(1)\) and \(\rho(2)\).
+@@ D739b90ece7
+(a) Yes to both: \(|\phi|=0.8<1\) and \(|\theta|=0.3<1\), and there is no common root since \(\phi\neq-\theta\).
+
+(b) \(\psi_j=(\phi+\theta)\phi^{j-1}\) with \(\phi+\theta=0.5\): \(\psi_1=0.5\), \(\psi_2=0.4\) and \(\psi_3=0.32\). Then:
+\[\gamma(0)=\dfrac{1+2\times 0.8\times(-0.3)+0.09}{1-0.64}=\dfrac{0.61}{0.36}\approx 1.694\]
+\[\rho(1)=\dfrac{0.5\times(1-0.24)}{0.61}=\dfrac{0.38}{0.61}\approx 0.623\qquad\rho(2)=0.8\rho(1)\approx 0.498\]
+@@ D03654b1f23
+For each of the following cases, observed on a large sample, propose a model.
+
+(a) Significant autocorrelations at lags 1 and 2 only; partial autocorrelations decaying with alternating signs.
+
+(b) Autocorrelations decaying slowly and steadily; partial autocorrelations significant at lags 1 and 2 only.
+
+(c) Both correlograms decay gradually, without a sharp cut-off.
+@@ D8e03da549a
+(a) The autocorrelation is cut off after 2 lags: an MA(2).
+
+(b) The partial autocorrelation is cut off after 2 lags: an AR(2).
+
+(c) No cut-off: an ARMA\((p,q)\), starting with the ARMA(1,1). Several candidates are estimated and their information criteria and residuals compared.
+@@ D703d3e561e
+On \(n=200\) centred observations, we obtain \(\sum X_tX_{t-1}=144\) and \(\sum X_{t-1}^2=240\) (sums for \(t\) from 2 to 200), and \(\widehat{\rho}(1)=0.6\).
+
+(a) Compute the least squares estimator of \(\phi\) in an AR(1) and compare it with the Yule-Walker estimator.
+
+(b) Build an asymptotic 95% confidence interval for \(\phi\).
+@@ D0aa1b6cba5
+(a) \(\widehat{\phi}=144/240=0.6\). The Yule-Walker estimator of an AR(1) is \(\widehat{\rho}(1)=0.6\): the two estimators differ only by boundary terms, negligible when \(n\) is large.
+
+(b) The asymptotic standard error is \(\sqrt{(1-\widehat{\phi}^2)/n}=\sqrt{0.64/200}\approx 0.0566\), hence the interval:
+\[\left[0.6-1.96\times 0.0566\,;\,0.6+1.96\times 0.0566\right]\approx[0.489\,;\,0.711]\]
+@@ D2226595f83
+Three models were estimated on \(n=150\) observations. Let \(k\) be the number of estimated coefficients (including the constant) and \(\widehat{\sigma}^2\) the residual variance: AR(1), \(k=2\), \(\widehat{\sigma}^2=1.20\); AR(2), \(k=3\), \(\widehat{\sigma}^2=1.10\); ARMA(2,1), \(k=4\), \(\widehat{\sigma}^2=1.09\).
+
+(a) Compute the AIC and BIC of each model, with \(\text{AIC}=n\ln\widehat{\sigma}^2+2k\) and \(\text{BIC}=n\ln\widehat{\sigma}^2+k\ln(n)\).
+
+(b) Which model should be retained? What still needs to be checked?
+@@ D1504f21c58
+(a) With \(\ln(150)\approx 5.01\), we obtain: AR(1), \(\text{AIC}\approx 27.35+4=31.35\) and \(\text{BIC}\approx 37.37\); AR(2), \(\text{AIC}\approx 14.30+6=20.30\) and \(\text{BIC}\approx 29.33\); ARMA(2,1), \(\text{AIC}\approx 12.93+8=20.93\) and \(\text{BIC}\approx 32.97\).
+
+(b) Both criteria retain the AR(2): the improvement in fit of the ARMA(2,1) does not offset its extra parameter. It remains to check that its residuals form a white noise (Ljung-Box with \(H-2\) degrees of freedom) and that its coefficients are significant.
+@@ D795662d02b
+The quarterly unemployment rate follows the AR(1) \(X_t=1+0.875X_{t-1}+\varepsilon_t\), with \(\sigma=0.2\) point. The last observed rate is \(X_T=9\)%.
+
+(a) Compute the long-run mean of the process.
+
+(b) Forecast the rate at horizons of 1, 4 and 8 quarters.
+
+(c) Give the 95% forecast interval at a one-quarter horizon, then the standard deviation of the error at a four-quarter horizon.
+@@ Dfde961b970
+(a) \(\mu=1/(1-0.875)=8\)%.
+
+(b) \(\widehat{X}_T(h)=8+0.875^h\times(9-8)\): \(8.875\)% at one quarter, \(8+0.586=8.586\)% at four quarters and \(8+0.344=8.344\)% at eight quarters. The forecast gradually reverts to 8%.
+
+(c) At horizon 1, the error has standard deviation \(\sigma=0.2\), hence the interval \([8.875-0.392\,;\,8.875+0.392]=[8.48\,;\,9.27]\). At horizon 4, the error variance is:
+\[0.04\times\dfrac{1-0.875^8}{1-0.875^2}\approx 0.04\times\dfrac{0.656}{0.234}\approx 0.112\]
+a standard deviation of about \(0.335\) point.
+@@ Dcfd750a023
+Let \(X_t=\mu+\varepsilon_t+\theta\varepsilon_{t-1}\) be an invertible MA(1), and assume the past shocks are known.
+
+(a) Compute \(\widehat{X}_T(1)\) and \(\widehat{X}_T(2)\).
+
+(b) Compute the variances of the corresponding forecast errors.
+@@ D2815621454
+(a) \(X_{T+1}=\mu+\varepsilon_{T+1}+\theta\varepsilon_T\), where \(\varepsilon_T\) is known: \(\widehat{X}_T(1)=\mu+\theta\varepsilon_T\). \(X_{T+2}=\mu+\varepsilon_{T+2}+\theta\varepsilon_{T+1}\) depends only on future shocks: \(\widehat{X}_T(2)=\mu\).
+
+(b) The one-step error is \(\varepsilon_{T+1}\), with variance \(\sigma^2\); the two-step error is \(\varepsilon_{T+2}+\theta\varepsilon_{T+1}\), with variance \(\sigma^2(1+\theta^2)=\gamma(0)\). Beyond one step, the forecast is the mean and the uncertainty is that of the series itself.
+@@ Dcf8605ed9a
+Let \(X_t=X_0+bt+\varepsilon_1+\cdots+\varepsilon_t\) (DS process) and \(Y_t=a+bt+\varepsilon_t\) (TS process), where \((\varepsilon_t)\) is a white noise with variance \(\sigma^2\).
+
+(a) A shock \(\varepsilon_s=1\) occurs at date \(s\). What is its effect on \(X_{s+h}\) and on \(Y_{s+h}\), for \(h\geq 1\)?
+
+(b) \(X_t\) is regressed on a constant and \(t\) by least squares. Are the residuals stationary?
+@@ Df01959e508
+(a) The shock \(\varepsilon_s\) appears in every \(X_{s+h}\): its effect is permanent, equal to 1 at all horizons. It appears in \(Y_{s+h}\) only for \(h=0\): its effect is zero from the next date onwards.
+
+(b) No: the regression removes the trend \(bt\), but not the sum \(\varepsilon_1+\cdots+\varepsilon_t\), whose variance grows with \(t\). The residuals remain a random walk (up to an adjustment): removing a trend is not enough to make a DS process stationary.
+@@ D18d8cdf241
+Two quarterly series over 30 years are regressed on each other: \(R^2=0.82\), t-statistic of the slope equal to 23, Durbin-Watson statistic equal to 0.15.
+
+(a) What should be thought of this regression?
+
+(b) What approach should be adopted?
+@@ D3a5b63713a
+(a) The \(R^2\) clearly exceeds the Durbin-Watson statistic, which is very close to 0: the residuals are very strongly autocorrelated, and the regression is probably spurious. The t-statistic, computed as if the residuals were a white noise, is worthless.
+
+(b) First test each series for a unit root. If they are I(1), test their cointegration (subsection 6.4.2): if they are cointegrated, the relationship in levels makes sense, and an error correction model is estimated; otherwise, their differences are regressed.
+@@ D01a5a22950
+The logarithm of a country's quarterly GDP, over 120 quarters, gives the following augmented Dickey-Fuller regression with constant and trend (standard errors in parentheses):
+\[\widehat{\Delta X_t}=\underset{(0.021)}{0.052}+\underset{(0.0001)}{0.0002\,t}-\underset{(0.0185)}{0.0518}X_{t-1}+\underset{(0.09)}{0.31}\Delta X_{t-1}\]
+(a) Compute the test statistic and conclude at the 5% level.
+
+(b) Why not compare the statistic with the quantile of the Student distribution?
+@@ Dc7bba2594b
+(a) \(t_{\widehat{\gamma}}=-0.0518/0.0185=-2.80\). In the regression with constant and trend, the 5% critical value is about \(-3.41\) (slightly lower in small samples). Since \(-2.80>-3.41\), the unit root is not rejected: log GDP is compatible with an I(1) process, and shocks have a lasting effect on it.
+
+(b) Under the null hypothesis, the statistic does not follow a Student distribution, even asymptotically: its distribution, tabulated by Dickey and Fuller, is shifted to the left. With the quantile \(-1.64\), the unit root would have been wrongly rejected.
+@@ D7a38d62b68
+Under the hypothesis \(\rho=1\), with \(X_0=0\) and a strong white noise with variance \(\sigma^2\), we showed that \(\sum_{t=1}^nX_{t-1}\varepsilon_t=\frac{1}{2}\left(X_n^2-\sum_{t=1}^n\varepsilon_t^2\right)\).
+
+(a) Compute the expectation of both sides and check that they are equal.
+
+(b) Deduce that \(\frac{1}{n\sigma^2}\sum_{t=1}^nX_{t-1}\varepsilon_t\) is bounded below by \(-\frac{1}{2n\sigma^2}\sum_{t=1}^n\varepsilon_t^2\), which tends to \(-\frac{1}{2}\). What is the most frequent sign of \(\widehat{\rho}-1\)?
+@@ D996b0afa72
+(a) On the left, each term has zero expectation (\(\varepsilon_t\) is independent of \(X_{t-1}\)). On the right, \(\mathbb E[X_n^2]=n\sigma^2\) and \(\mathbb E[\sum\varepsilon_t^2]=n\sigma^2\): the difference has zero expectation.
+
+(b) Since \(X_n^2\geq 0\), \(\sum X_{t-1}\varepsilon_t\geq-\frac{1}{2}\sum\varepsilon_t^2\); divided by \(n\sigma^2\), the lower bound tends to \(-\frac{1}{2}\) by the law of large numbers. The normalised numerator converges to \((Z^2-1)/2\), which is negative as soon as \(|Z|<1\), that is with probability about 68%. Since the denominator is positive, \(\widehat{\rho}-1\) is negative about two times out of three: under the unit root, the estimator tends to underestimate \(\rho\).
+@@ D16f8c91ba0
+The logarithm of a stock index follows a random walk with drift: \(\Delta X_t=0.0004+\varepsilon_t\) (daily data), with \(\sigma=0.012\).
+
+(a) Forecast the log of the index in 250 trading days, given \(X_T=8\).
+
+(b) Compute the standard deviation of the forecast error and the 95% forecast interval for the log of the index, then for the index itself.
+@@ D958781d6ef
+(a) \(\widehat{X}_T(250)=8+250\times 0.0004=8.1\).
+
+(b) The standard deviation is \(0.012\sqrt{250}\approx 0.190\), hence the interval \([8.1-0.372\,;\,8.1+0.372]=[7.728\,;\,8.472]\) for the log. Taking the exponential, an increasing function, the interval for the index is \([\mathrm{e}^{7.728}\,;\,\mathrm{e}^{8.472}]\approx[2\,270\,;\,4\,780]\), around a central value \(\mathrm{e}^{8.1}\approx 3\,290\): one year ahead, the uncertainty is considerable.
+@@ D0da7b71d0f
+A monthly series \(X_t\) satisfies \((1-L)(1-L^{12})X_t=(1-0.4L)(1-0.6L^{12})\varepsilon_t\).
+
+(a) Which transformations make the series stationary?
+
+(b) Expand the right-hand side and write \(W_t:=(1-L)(1-L^{12})X_t\) in terms of the shocks.
+
+(c) At which lags is the autocorrelation of \(W_t\) non-zero?
+@@ D22511bc241
+(a) A first difference and a seasonal difference of order 12: this is the Box-Jenkins airline model.
+
+(b) \((1-0.4L)(1-0.6L^{12})=1-0.4L-0.6L^{12}+0.24L^{13}\), hence:
+\[W_t=\varepsilon_t-0.4\varepsilon_{t-1}-0.6\varepsilon_{t-12}+0.24\varepsilon_{t-13}\]
+(c) \(W_t\) is an MA(13) whose only non-zero coefficients are those of orders 0, 1, 12 and 13. The non-zero autocovariances are those of the lags \(h\) at which two of these orders differ by \(h\): \(h=1\), 11, 12 and 13.
+@@ D563ccec737
+Consider the VAR(1) \(\textbf{X}_t=\textbf{A}\textbf{X}_{t-1}+\boldsymbol{\varepsilon}_t\) with:
+\[\textbf{A}=\begin{pmatrix}0.5&0.2\\0&0.8\end{pmatrix}\]
+(a) Is the process stationary?
+
+(b) Does \(X_1\) Granger-cause \(X_2\)? And \(X_2\), \(X_1\)?
+
+(c) Compute the response of \(X_1\), one and two periods later, to a unit shock on \(\varepsilon_2\) (without orthogonalisation).
+@@ D1c67e84df3
+(a) \(\textbf{A}\) is triangular: its eigenvalues are its diagonal terms, \(0.5\) and \(0.8\), with modulus less than 1; the process is stationary.
+
+(b) In the equation of \(X_2\), the coefficient of \(X_{1,t-1}\) is zero: \(X_1\) does not Granger-cause \(X_2\). In the equation of \(X_1\), the coefficient of \(X_{2,t-1}\) is \(0.2\): \(X_2\) Granger-causes \(X_1\).
+
+(c) The responses are given by the second column of \(\textbf{A}^j\). We have:
+\[\textbf{A}^2=\begin{pmatrix}0.25&0.26\\0&0.64\end{pmatrix}\]
+The response of \(X_1\) is \(0.2\) after one period and \(0.26\) after two: it first increases, because the shock persists in \(X_2\), which keeps acting on \(X_1\).
+@@ Ddc2a566db5
+To test whether \(X_2\) Granger-causes \(X_1\) in a VAR(4) estimated on \(n=200\) observations, the full equation of \(X_1\) (9 coefficients) is compared with the equation without the lags of \(X_2\) (5 coefficients). The residual sums of squares are \(\text{SCR}_C=520\) for the restricted equation and \(\text{SCR}_{NC}=490\) for the full equation.
+
+(a) Compute the Fisher statistic.
+
+(b) Conclude at the 5% level, given that the 95% quantile of the Fisher distribution with 4 and 191 degrees of freedom is about 2.42.
+@@ Dd24f6b076a
+(a) With \(q=4\) restrictions and \(n-k=200-9=191\) degrees of freedom:
+\[F=\dfrac{(520-490)/4}{490/191}=\dfrac{7.5}{2.565}\approx 2.92\]
+(b) Since \(2.92>2.42\), the non-causality hypothesis is rejected: the past of \(X_2\) significantly improves the forecast of \(X_1\). This does not prove that \(X_2\) has a causal effect on \(X_1\).
+@@ D7cb58d9c48
+We study the price of the same product on two markets, \(P_{1,t}\) and \(P_{2,t}\), both I(1). Regressing \(P_1\) on \(P_2\) gives \(\widehat{P}_{1,t}=0.4+0.97P_{2,t}\), and the augmented Dickey-Fuller test without constant on the residuals gives a statistic of \(-4.2\).
+
+(a) Are the two prices cointegrated at the 5% level?
+
+(b) Give an economic interpretation of the estimated relationship.
+@@ D98c9bc5a04
+(a) For two variables with a constant, the asymptotic 5% critical value of the Engle-Granger test is \(-3.34\). Since \(-4.2<-3.34\), the absence of cointegration is rejected: the two prices are cointegrated.
+
+(b) In the long run, \(P_1\approx 0.4+0.97P_2\): the two prices move together, with a roughly constant gap (transport or transaction cost). Arbitrage between the two markets prevents their gap from drifting durably: this is the law of one price.
+@@ Df630afdebd
+The error correction model estimated between consumption \(C_t\) and income \(R_t\) (in logarithms, quarterly data) is:
+\[\widehat{\Delta C_t}=0.002+0.35\Delta R_t-0.15\left(C_{t-1}-0.9R_{t-1}\right)\]
+(a) Interpret the coefficients 0.35, \(-0.15\) and 0.9.
+
+(b) Compute the half-life of a deviation from equilibrium.
+@@ D70d9ed417d
+(a) 0.9 is the long-run elasticity of consumption with respect to income. 0.35 is the short-run elasticity: a 1% rise in income raises consumption by 0.35% within the quarter. \(-0.15\) is the speed of adjustment: each quarter, 15% of the deviation from equilibrium is corrected; if consumption is above its equilibrium level, it slows down.
+
+(b) \(\ln(0.5)/\ln(0.85)\approx 4.3\) quarters, a little over a year.
+@@ D087b811e9b
+Consider an ARCH(1) with \(\omega=0.4\) and \(\alpha=0.5\).
+
+(a) Compute the unconditional variance and the kurtosis.
+
+(b) Yesterday's shock is \(\varepsilon_{t-1}=3\). Compute the conditional variance of \(\varepsilon_t\) and a 95% interval for \(\varepsilon_t\) conditional on the past.
+@@ Dc88b9883d7
+(a) \(\textbf{Var}(\varepsilon_t)=0.4/0.5=0.8\). Since \(3\alpha^2=0.75<1\), the fourth moment is finite, and:
+\[3\,\dfrac{1-0.25}{1-0.75}=3\times\dfrac{0.75}{0.25}=9\]
+the tails are much heavier than those of a normal distribution.
+
+(b) \(\sigma_t^2=0.4+0.5\times 9=4.9\), so \(\sigma_t\approx 2.21\). Conditional on the past, \(\varepsilon_t\) follows \(\mathcal N(0\,;4.9)\), hence the interval \([-4.34\,;\,4.34]\), more than twice as wide as in a calm period, when \(\sigma_t^2\) is close to \(\omega=0.4\).
+@@ Df8492e848f
+On 1,000 daily returns, the squared residuals are regressed on their first three lags, giving \(R^2=0.024\).
+
+(a) Carry out Engle's test at the 5% level, given that the 95% quantile of the \(\chi^2\) distribution with 3 degrees of freedom is 7.81.
+
+(b) Can returns be uncorrelated and yet dependent?
+@@ D2f3829d2e4
+(a) \(nR^2=1\,000\times 0.024=24>7.81\): the absence of ARCH effects is rejected.
+
+(b) Yes: in an ARCH model, returns form a white noise (no autocorrelation), but their variance depends on the past, so their squares are autocorrelated. Absence of correlation does not imply independence.
+@@ D1b32d7f82d
+A GARCH(1,1) estimated on daily returns (in %) gives \(\omega=0.02\), \(\alpha=0.09\) and \(\beta=0.89\).
+
+(a) Compute the unconditional variance and the corresponding annual volatility (250 days).
+
+(b) Compute the half-life of a volatility shock.
+
+(c) The forecast variance for tomorrow is \(\sigma_{T+1}^2=3\). Forecast the variance in 10 days.
+@@ D01db20574c
+(a) \(\overline{\sigma}^2=0.02/(1-0.98)=1\), a daily volatility of 1% and an annual volatility of \(\sqrt{250}\approx 15.8\)%.
+
+(b) \(\ln(0.5)/\ln(0.98)\approx 34.3\) days.
+
+(c) \(\mathbb E[\sigma_{T+10}^2|\mathcal F_T]=1+0.98^9\times(3-1)\approx 1+0.834\times 2\approx 2.67\): the variance slowly reverts to 1.
+@@ D27ff5dd1c9
+Take the previous GARCH again. A 10-million-euro portfolio has, conditional on the past, a daily return with distribution \(\mathcal N(0,\sigma_{T+1}^2)\), in %.
+
+(a) Compute the one-day 99% value at risk when \(\sigma_{T+1}^2=3\), then when \(\sigma_{T+1}^2=1\).
+
+(b) Why would a historical volatility computed over five years give a less responsive measure?
+@@ D55c9c520a2
+(a) With the quantile \(2.33\): \(2.33\times\sqrt{3}\times 0.01\times 10\) million, about \(404\,000\) euros in a turbulent period, against \(2.33\times 1\times 0.01\times 10\) million, that is \(233\,000\) euros in a normal period.
+
+(b) An average over five years gives the same weight to old and recent observations: it reacts little to a sudden rise in turbulence. The GARCH gives more weight to recent shocks (\(\alpha\)) and to yesterday's volatility (\(\beta\)), and adjusts the risk measure immediately.
+@@ Dd48121913c
+For each of the following series, state the modelling approach to follow.
+
+(a) The monthly number of hotel nights in a region, over fifteen years.
+
+(b) The three-month and ten-year interest rates, monthly, over thirty years.
+
+(c) The daily returns of a stock, over ten years.
+@@ Db57ce76871
+(a) A seasonal series, probably with a trend: logarithm, seasonal difference (and possibly a first difference), then identification of a SARIMA model, validated on the residuals and evaluated by forecasting the last years.
+
+(b) Two probably I(1) series: test their unit root, then their cointegration (term structure theory). If they are cointegrated, estimate an error correction model; otherwise, a VAR on their differences.
+
+(c) Returns are generally stationary and weakly autocorrelated: check the absence of autocorrelation, then test for ARCH effects on their squares and estimate a GARCH for the volatility.
+@@ Dde6363b4e0
+stationarity of three processes
+@@ Dd14165c622
+correlation in a random walk
+@@ Dd4b6e4ebc3
+partial autocorrelation of order 2
+@@ Dcee64ba885
+admissible autocorrelations
+@@ Df182a662ce
+computations with the lag operator
+@@ D249aade104
+smoothing a white noise
+@@ Db4ca696553
+confidence bands and Ljung-Box test
+@@ Dbb746bd499
+long-run variance and precision of the mean
+@@ D6dd8a2b638
+moments of an MA(2)
+@@ D435176b545
+identifying and estimating an MA(1)
+@@ Dba5695d55b
+autocorrelations of an AR(2)
+@@ D9869432ffc
+the stationarity triangle
+@@ Dd870e2b54e
+moments of an ARMA(1,1)
+@@ D899eb065db
+identifying a model from the correlograms
+@@ D988768d842
+estimating an AR(1) and its confidence interval
+@@ D0ec0b0c367
+choosing a model with the AIC and the BIC
+@@ D05a7549291
+forecasting an unemployment rate
+@@ D31d24b9d9b
+forecasting an MA(1)
+@@ Dfbb51f1793
+effect of a shock: deterministic or stochastic trend
+@@ D0749619e09
+diagnosing a spurious regression
+@@ Dae1a358988
+augmented Dickey-Fuller test on GDP
+@@ D5363bf1db2
+asymmetry of the estimator under the unit root
+@@ Daef0cd592d
+forecasting a stock index one year ahead
+@@ D82d6bee972
+the airline model
+@@ D64b8afd757
+stationarity, causality and responses in a VAR(1)
+@@ Dd49ff81579
+testing Granger causality
+@@ D006f882009
+cointegration of two prices
+@@ Dbbd5ca7ef1
+reading an error correction model
+@@ Dd1bde8f90e
+variance and kurtosis of an ARCH(1)
+@@ D95a5076ae2
+Engle's test on returns
+@@ Dd790779c6e
+persistence and forecasting of a GARCH(1,1)
+@@ Db5af668895
+conditional value at risk
+@@ Dd8789dbad2
+choosing a modelling approach
+@@ Daa3b3e5b34
+Every business forecast rests on a stationarity assumption, stated or not: forecasting next quarter’s sales from past quarters assumes that the mechanism generating them remains stable. Recognising a non-stationary series (trend, break, rising variance) avoids mechanically projecting an average that is meaningless.
+@@ D80dae78645
+Management control, forecasting, economic research
+@@ D1adac0bb5c
+The correlogram is the first chart to draw for a series of sales, traffic or complaints: a spike at lag 7 on daily data reveals a day-of-week effect, a spike at lag 12 on monthly data an annual seasonality. It is also the tool for checking the residuals of any forecasting model.
+@@ D51cc9a1cff
+Data analysis, supply chain, marketing
+@@ Decd1a5a33f
+Autoregressive models are used to forecast quantities that revert to a mean: unemployment rate, capacity utilisation, inventories, payment delays. The half-life of a shock, derived from the autoregressive coefficient, indicates how long a disturbance takes to fade.
+@@ Dbffea21dbd
+Forecasting, central banking, inventory management
+@@ D27ee085c02
+The Box-Jenkins approach is the one used by forecasting departments in firms and public bodies: forecasting electricity demand, calls to a customer service centre, sales of a product. Software partly automates it, but validating the residuals and choosing between models remain the analyst’s job.
+@@ D6991a7916a
+Demand forecasting, energy, logistics
+@@ Ddf5e68e84d
+A forecast without an interval is incomplete: to size a safety stock, a workforce or a cash buffer, the uncertainty of the forecast matters as much as its central value. The interval widens with the horizon, which is why forecasts should be revised regularly.
+@@ D9229010094
+Supply chain, treasury, planning
+@@ D1024a1864e
+Correlating two series that both grow over time, turnover and advertising budget, headcount and IT spending, almost always gives a high correlation that proves nothing. Before concluding that there is a link, check that the relationship holds for the changes, and not only for the levels.
+@@ Dc771b37104
+Research, management control, audit
+@@ Dbf10dd03d7
+Unit-root tests settle concrete questions: is a fall in sales after a crisis lasting or temporary? Does the price of a raw material revert to a reference level? The answer guides investment decisions and the indexation clauses of contracts.
+@@ D767bc0763e
+Purchasing, corporate finance, economic research
+@@ D566042525e
+VAR models are the tool of central banks and research departments to measure the effect of an interest rate shock on activity and inflation, or of a rise in the oil price on production costs. Impulse response functions summarise this effect quarter after quarter.
+@@ D9a754f9014
+Central banking, macroeconomic research, insurance
+@@ D030b54cd69
+Cointegration underpins arbitrage strategies between related assets (two stocks from the same sector, an index and its futures contract) and the negotiation of indexed contracts: if two prices are cointegrated, their gap reverts to its mean, and an abnormal gap is an opportunity or a warning sign.
+@@ D56993da311
+Financial markets, purchasing, energy
+@@ D2faf11d0c6
+GARCH models are at the heart of market risk management: computing value at risk, adjusting position limits and margin calls, pricing options. They make it possible to tighten requirements when volatility rises, rather than after the event.
+@@ Dcf466c9ae0
+Risk management, banking, trading floor
+@@ D7ac063d771
+Stochastic process
+@@ D9828f16618
+stochastic process
+@@ D9575646f7e
+stochastic process
+@@ D2b1ac322c4
+stochastic processes
+@@ D99d62652a8
+Sequence of random variables indexed by time, \((X_t)_{t\in\mathbb Z}\). An observed series is one path of it, that is a single realisation: there is only one observation of each variable \(X_t\). To estimate the moments of the process from this single path, it is assumed to be stationary, which allows the average over realisations to be replaced by an average over time.
+@@ D0448460ea0
+Random walk
+@@ De30204aa7e
+random walk
+@@ Dd11b2db57a
+random walk
+@@ D5e3807da13
+random walks
+@@ Da94eb742bd
+Process defined by \(X_t=X_{t-1}+\varepsilon_t\), where \((\varepsilon_t)\) is a white noise: each shock is added for good to the level of the series. Its variance, \(t\sigma^2\) from \(X_0=0\), grows with time, so it is not stationary; its first difference is a white noise. It is the reference model for stock prices and exchange rates, and the null hypothesis of unit-root tests.
+@@ Da0888d4c0c
+Correlogram
+@@ D99bcc9a657
+correlogram
+@@ Df26763c956
+correlograms
+@@ Daf763f9934
+correlogram
+@@ Da1a26c29fd
+correlograms
+@@ Dd8a812a387
+autocorrelation function
+@@ D6ac28e3911
+Chart of the autocorrelations \(\rho(h)\) of a stationary process, or of their estimates \(\widehat{\rho}(h)\), against the lag \(h\). The bands \(\pm 1.96/\sqrt{n}\), which delimit the values compatible with a white noise, are drawn on it. Its shape guides model identification: cut-off after \(q\) lags for an MA\((q)\), gradual decay for an autoregressive process, very slow decay for a non-stationary series.
+@@ Dfe2feb1449
+Partial autocorrelation
+@@ Dd7c94cfa2f
+partial autocorrelation
+@@ De212869847
+partial autocorrelation
+@@ Dcda4b19961
+partial autocorrelations
+@@ D3384625244
+Correlation between \(X_t\) and \(X_{t-h}\) once the effect of the intermediate values \(X_{t-1},\ldots,X_{t-h+1}\) is removed: it is the last coefficient of the best linear approximation of \(X_t\) by its \(h\) past values. For an autoregressive process of order \(p\), it is zero beyond order \(p\), which makes it the tool for identifying autoregressive models.
+@@ Dbf9d1ff635
+Lag operator
+@@ D05833c36f7
+lag operator
+@@ D30c1feae7e
+lag operator
+@@ Dbcbab19a95
+Operator \(L\) that maps a process to its value at the previous date: \(LX_t=X_{t-1}\), and more generally \(L^kX_t=X_{t-k}\). It allows time series models to be written as polynomials, \(\Phi(L)X_t=\Theta(L)\varepsilon_t\), and handled with the rules of polynomial algebra; the difference operator is written \(\Delta=1-L\).
+@@ D15261a9bfd
+Wold’s theorem
+@@ Df65c985cb9
+Wold decomposition
+@@ D316c3958fe
+Wold’s theorem
+@@ D3bea7a9489
+Wold decomposition
+@@ Dda85e1670f
+Result stating that every non-deterministic stationary process can be written as an infinite moving average of its innovations, the one-step forecast errors, plus a perfectly predictable component. It justifies the use of ARMA models, which approximate this infinite moving average with a small number of parameters.
+@@ D0846b99cac
+Portmanteau test
+@@ D2a69b0daa8
+portmanteau test
+@@ D4b1ec50989
+portmanteau test
+@@ D4a2fa2a723
+portmanteau tests
+@@ D6bad4ea6dd
+Joint test that the first \(H\) autocorrelations of a series or of the residuals of a model are zero, based on the sum of their squares: Box-Pierce statistic \(n\sum\widehat{\rho}(h)^2\) or Ljung-Box statistic, better calibrated in small samples. Under the white noise hypothesis, it approximately follows a \(\chi^2\) distribution with \(H\) degrees of freedom, minus the number of estimated parameters when applied to residuals.
+@@ Dc03e1d132c
+Moving average process
+@@ D1dfd549a1d
+moving average process
+@@ Da0a22de216
+moving average process
+@@ D4b91d8b01d
+moving average processes
+@@ D6f03ceaace
+moving average of order
+@@ D0e6f3f638e
+MA\((q)\) process defined by \(X_t=\mu+\varepsilon_t+\theta_1\varepsilon_{t-1}+\cdots+\theta_q\varepsilon_{t-q}\), a combination of the last \(q+1\) shocks of a white noise. It is always stationary, and its autocorrelation is zero beyond lag \(q\): a shock influences the series for only \(q\) periods. Its invertible representation is retained, in which the shocks can be recovered from the past values of the series.
+@@ D3578da9b8a
+Invertibility
+@@ D74a27de503
+invertibility
+@@ D11360f5617
+invertible in the sense
+@@ De41a55c55b
+invertible representation
+@@ D4ee7e9ed92
+Property of a moving average or ARMA process whose polynomial \(\Theta\) has all its roots with modulus strictly greater than 1: the shocks \(\varepsilon_t\) can then be expressed as a combination of the past values of the series. It makes the model identifiable, since two MA(1) processes with parameters \(\theta\) and \(1/\theta\) have the same autocorrelation, and it gives the shocks their meaning as innovations.
+@@ D2b84bd98f2
+Autoregressive process
+@@ D0607f54819
+autoregressive process
+@@ D73e62ab21b
+autoregressive process
+@@ D9eb1a61890
+autoregressive processes
+@@ Dfb7ad09ab4
+autoregressive model
+@@ D54c07b17c8
+autoregressive models
+@@ Df4492f875a
+AR\((p)\) process defined by \(X_t=c+\phi_1X_{t-1}+\cdots+\phi_pX_{t-p}+\varepsilon_t\): the current value depends linearly on the \(p\) previous values and on a shock. It is stationary when the roots of the polynomial \(1-\phi_1z-\cdots-\phi_pz^p\) have modulus strictly greater than 1; its autocorrelation then decays gradually, and its partial autocorrelation vanishes beyond \(p\).
+@@ D3fbb04c268
+Yule-Walker equations
+@@ Dbdf64ad8f0
+Yule-Walker equations
+@@ Dc25b7288aa
+Yule-Walker equations
+@@ D3d4eee1627
+Yule-Walker
+@@ D5540307079
+Relations \(\rho(h)=\phi_1\rho(h-1)+\cdots+\phi_p\rho(h-p)\) satisfied by the autocorrelation of a stationary autoregressive process, for every lag \(h\geq 1\). They allow the autocorrelations to be computed from the coefficients and, conversely, the coefficients to be estimated from the sample autocorrelations (Yule-Walker estimators).
+@@ D157a6f2214
+ARMA process
+@@ Dd38d4d3610
+ARMA process
+@@ Db21633da94
+ARMA process
+@@ D7ecdcc961e
+ARMA model
+@@ D5f447a3ceb
+ARMA models
+@@ D44d13f6990
+Stationary process satisfying \(\Phi(L)X_t=c+\Theta(L)\varepsilon_t\), which combines an autoregressive part of order \(p\) and a moving average part of order \(q\). It is causal when the roots of \(\Phi\) lie outside the unit disc, invertible when those of \(\Theta\) do. It describes varied dynamics with few parameters, and is the basic model for forecasting stationary series.
+@@ D48b75e0267
+Box-Jenkins method
+@@ D26ac1e56a2
+Box-Jenkins method
+@@ D6a3be04159
+Box-Jenkins method
+@@ D9083e198a0
+Box-Jenkins approach
+@@ D9fcb85a136
+Box and Jenkins
+@@ Ddb1350790f
+Approach to modelling a time series in four iterative steps: stationarisation (logarithm, differences), identification of the orders from the simple and partial correlograms, estimation of the candidate models, then validation by examining the residuals and comparing information criteria. If no model is satisfactory, one goes back to identification.
+@@ D2a19bb4ea8
+Unit root
+@@ Daf106771f9
+unit root
+@@ Ddc4b83008f
+unit root
+@@ D64beb734eb
+unit roots
+@@ Da85c2e775f
+Root equal to 1 of the autoregressive polynomial of a process, as in the random walk \(X_t=X_{t-1}+\varepsilon_t\). A unit-root process is not stationary: shocks have permanent effects and its variance grows with time; it is made stationary by differencing. Unit-root tests, such as the Dickey-Fuller test, test this hypothesis.
+@@ D6729a57bb0
+Dickey-Fuller test
+@@ D4df180d7e4
+Dickey-Fuller test
+@@ D1869c0ac55
+Dickey-Fuller test
+@@ D4e494ce380
+augmented Dickey-Fuller
+@@ D4fc7325b46
+Dickey-Fuller tests
+@@ Dfa6ec6a65a
+ADF test
+@@ D31b40b12a2
+Test of the null hypothesis of a unit root based on the t-statistic of \(\gamma\) in the regression \(\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+\cdots+\varepsilon_t\). Under the null hypothesis, the statistic does not follow a Student distribution: its critical values, more negative (\(-2.86\) at 5% with a constant), depend on the specification. The augmented version adds lags of \(\Delta X_t\) to whiten the residuals.
+@@ D87740f253f
+Integrated process
+@@ Df1d9ca2e75
+integrated process
+@@ Da1b3918491
+integrated process
+@@ D493d748441
+integrated processes
+@@ D8071136138
+integrated of order
+@@ D6bbfd95254
+integrated of order
+@@ Db71553d2fe
+ARIMA
+@@ D290d0163a0
+Process that must be differenced \(d\) times to become stationary; it is written I\((d)\). A random walk is I(1), a stationary process I(0). An ARIMA\((p,d,q)\) process is a process whose difference of order \(d\) is an ARMA\((p,q)\). The forecasts of an integrated process do not revert to any mean, and their uncertainty grows without bound with the horizon.
+@@ Dc02e12e7e7
+Spurious regression
+@@ Dc286609d06
+spurious regression
+@@ D6c86d2c131
+spurious regression
+@@ D6fb329599a
+spurious regressions
+@@ Df8bd4c0d15
+Regression between independent non-stationary series that produces seemingly significant results: high \(R^2\), very large t-statistics, Durbin-Watson statistic close to 0. The residuals, themselves non-stationary, invalidate the usual inference. It is avoided by testing the order of integration of the series, then their cointegration, before any regression in levels.
+@@ Daee7799c08
+Vector autoregression (VAR)
+@@ D9e0dad730a
+vector autoregression (VAR)
+@@ D0a6185873a
+VAR model
+@@ D73b45497ec
+VAR models
+@@ D919bff854b
+vector autoregressive
+@@ D13c47fd4c7
+vector autoregression
+@@ D61350b0696
+Model in which each variable of a system is explained by the past values of all the variables: \(\textbf{X}_t=\textbf{c}+\textbf{A}_1\textbf{X}_{t-1}+\cdots+\textbf{A}_p\textbf{X}_{t-p}+\boldsymbol{\varepsilon}_t\). It is estimated equation by equation by ordinary least squares and is used to forecast, to test Granger causality and to compute the responses of the system to shocks.
+@@ D06c94de683
+Granger causality
+@@ D51511ac8aa
+Granger causality
+@@ De16811c345
+Granger causality
+@@ D023c333521
+Granger-causes
+@@ D9a45322a0d
+A variable Granger-causes another if its past improves the forecast of the other beyond what the latter’s own past allows. In a VAR, it is tested by a Fisher test that the coefficients of the lags of the first variable in the equation of the second are zero. It concerns predictive ability, not causality in the economic sense.
+@@ D935cadc108
+Impulse response function
+@@ D67dbe893ca
+impulse response function
+@@ D9ba6113d4b
+impulse response
+@@ D6195eb9f73
+impulse responses
+@@ D871985e5af
+response functions
+@@ D8a8dbc7748
+Effect of a shock on one variable of a system, measured on each variable over the following periods. In a VAR(1), the effect after \(j\) periods of a unit shock is given by the matrix \(\textbf{A}^j\). Since the shocks of the equations are correlated, they are orthogonalised, often by the Cholesky decomposition, which requires choosing an ordering of the variables.
+@@ De97ca32a89
+Cointegration
+@@ D61dfe4904d
+cointegration
+@@ Dd85739380e
+cointegrated
+@@ D61557553c8
+cointegrated
+@@ D9ebca3bc07
+Property of series integrated of order 1 of which a linear combination is stationary: each drifts with its own shocks, but their gap remains stable, which reflects a long-run equilibrium relationship (consumption and income, the price of a good on two markets). It is tested with the Engle-Granger or the Johansen method, and modelled by an error correction model.
+@@ D3351042505
+Error correction model
+@@ Db4109df875
+error correction model
+@@ D70e057f9e0
+error correction model
+@@ D8e4240b233
+error correction models
+@@ D2830553d6d
+error correction
+@@ De60e4616d9
+Model in differences that includes the previous period’s deviation from the long-run equilibrium: \(\Delta Y_t=\delta+\lambda(Y_{t-1}-\beta X_{t-1})+\gamma_0\Delta X_t+\cdots\). The negative coefficient \(\lambda\) measures the speed at which the deviation is corrected; \(\gamma_0\) measures the short-run effect. Two I(1) series are cointegrated if, and only if, they admit such a representation.
+@@ D8330d1f7e7
+ARCH model
+@@ D96a707ef6b
+ARCH model
+@@ D7bada11cdf
+ARCH model
+@@ D528e9ba352
+ARCH models
+@@ D1d6235dd6b
+ARCH effects
+@@ D20550c3223
+ARCH effect
+@@ D2801df40b2
+Autoregressive conditional heteroskedasticity model, introduced by Engle in 1982: \(\varepsilon_t=\sigma_t\eta_t\), with \(\sigma_t^2=\omega+\alpha\varepsilon_{t-1}^2\). Today’s variance depends on the size of recent shocks. The process is a white noise, but its squares are autocorrelated and its distribution has heavy tails, like that of financial returns.
+@@ D0fe294a1c2
+GARCH model
+@@ D6c8d82ba94
+GARCH model
+@@ Ddae0049863
+GARCH model
+@@ D12c942a9f9
+GARCH models
+@@ Dd202b5d1df
+GARCH(1,1)
+@@ Dbff84862bc
+Generalisation of the ARCH model due to Bollerslev, in which the conditional variance also depends on its own past value: \(\sigma_t^2=\omega+\alpha\varepsilon_{t-1}^2+\beta\sigma_{t-1}^2\). The sum \(\alpha+\beta\) measures the persistence of volatility; if it is less than 1, the unconditional variance is \(\omega/(1-\alpha-\beta)\). It is the standard model of the volatility of financial assets.
+@@ Dcf7f2c3fd2
+Volatility
+@@ D3434304478
+volatility
+@@ D83bce68946
+volatilities
+@@ Dd39747174d
+Standard deviation of an asset’s returns, the usual measure of its risk, often expressed on an annual basis. Conditional volatility, the one expected for the next period given the past, varies over time: turbulent and calm periods come in clusters. GARCH models forecast it, and it is used to compute value at risk and to price options.
+@@ Df545020000
+The data in the previous chapters were observations independent of one another. A time series, by contrast, remembers its past: this chapter teaches how to describe this dependence, test it and use it to forecast.
+@@ Df39b058c56
+Stationarity and the autocorrelation functions are defined first, then ARMA processes and the Box-Jenkins approach are studied. Non-stationary series follow (unit root, spurious regression, cointegration), then models with several series (VAR, Granger causality) and the modelling of volatility (ARCH, GARCH).
+@@ D17e85cb3dc
+Second-order autoregressive process: identification, estimation and forecasting
+@@ D15fcb4f102
+Yule-Walker equations, autocorrelations and partial autocorrelations, information criteria, forecasting
+@@ D5b27cf36c5
+Unit root, cointegration and error correction model
+@@ D2f253f9084
+Dickey-Fuller tests, spurious regression, Engle-Granger test, error correction model
+@@ Df23d437827
+Conditional volatility: ARCH and GARCH models, value at risk
+@@ D2958a2fb7c
+Stylised facts, ARCH and GARCH models, volatility forecasting, value at risk, backtesting

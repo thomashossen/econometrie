@@ -1,0 +1,258 @@
+\section{ARMA processes}
+
+Wold's theorem represents every stationary process as an infinite moving average of its innovations, but infinitely many coefficients cannot be estimated. ARMA processes (\emph{autoregressive moving average}) approximate this representation with a small number of parameters, by combining two mechanisms: dependence on the past values of the process (autoregressive part) and dependence on past shocks (moving average part). This section studies their properties, then presents the approach of \citet{BoxJenkins1970} to identify them, estimate them and use them for forecasting.
+
+\subsection{Moving average processes}
+
+\subsubsection{Definition and moments}
+
+\begin{defi}[Moving average process]
+Let $q$ be a non-zero natural number, $\mu,\theta_1,\ldots,\theta_q$ real numbers with $\theta_q\neq 0$, and $(\varepsilon_t)_{t\in\Z}$ a white noise with variance $\sigma^2$. The process defined, for every integer $t$, by:
+$$X_t=\mu+\varepsilon_t+\theta_1\varepsilon_{t-1}+\cdots+\theta_q\varepsilon_{t-q}$$
+is called a \emph{moving average process of order} $q$, written MA$(q)$. With $\Theta(z):=1+\theta_1z+\cdots+\theta_qz^q$, it is written $X_t=\mu+\Theta(L)\varepsilon_t$.
+\end{defi}
+
+\begin{prop}[Moments of an MA$(q)$ process]
+An MA$(q)$ process is stationary, whatever the values of its coefficients. Setting $\theta_0:=1$, its mean is $\mu$ and its autocovariance function is given, for every natural number $h$, by:
+$$\gamma(h)=\begin{cases}\sigma^2\dsum{j=0}{q-h}\theta_j\theta_{j+h}&\text{si }h\leq q\\0&\text{si }h>q\end{cases}$$
+In particular, $\gamma(0)=\sigma^2\left(1+\theta_1^2+\cdots+\theta_q^2\right)$, and the autocorrelation of an MA$(q)$ process is zero beyond order $q$.
+\end{prop}
+
+\begin{proof}
+It is a finite linear filter applied to the white noise, with $\psi_j=\theta_j$ for $0\leq j\leq q$ and $\psi_j=0$ otherwise. From subsection \lien{6.1.3}, the process is stationary, with mean $\mu$, and $\gamma(h)=\sigma^2\dsum{j}{}\psi_j\psi_{j+h}$. For $h\leq q$, the non-zero products $\psi_j\psi_{j+h}$ are those for which $0\leq j$ and $j+h\leq q$, that is $0\leq j\leq q-h$. For $h>q$, no pair qualifies: $X_t$ and $X_{t+h}$ are combinations of shocks that have no date in common, and their covariance is zero.
+\end{proof}
+
+This sharp cut-off of the correlogram after $q$ lags is the signature of a moving average process: a shock influences the series for exactly $q$ periods, then disappears. A delivery delay that disrupts production for two months, or accounting adjustments spread over three quarters, generate such short dynamics.
+
+\subsubsection{The MA(1) process and invertibility}
+
+\begin{prop}[Autocorrelation of an MA(1)]
+For the process $X_t=\mu+\varepsilon_t+\theta\varepsilon_{t-1}$, we have $\gamma(0)=\sigma^2(1+\theta^2)$, $\gamma(1)=\sigma^2\theta$ and $\gamma(h)=0$ for every integer $h\geq 2$. Thus $\rho(1)=\theta/(1+\theta^2)$, and we always have $|\rho(1)|\leq 1/2$, with equality if and only if $|\theta|=1$.
+\end{prop}
+
+\begin{proof}
+The first two formulas are the case $q=1$ of the previous proposition. For the inequality, $1+\theta^2-2|\theta|=(1-|\theta|)^2\geq 0$, hence $|\theta|\leq(1+\theta^2)/2$, that is $|\rho(1)|\leq 1/2$, with equality exactly when $|\theta|=1$.
+\end{proof}
+
+A sample correlogram with a single significant bar, of value $0{,}8$, therefore cannot come from an MA(1). Moreover, the function $\theta\mapsto\theta/(1+\theta^2)$ takes the same value at $\theta$ and at $1/\theta$: the MA(1) processes with parameters $\theta$ and $1/\theta$ (with adjusted noise variances) have exactly the same autocovariance function, and therefore, if they are Gaussian, the same distribution. For the model to be identifiable, the so-called \emph{invertible} representation is retained by convention.
+
+\begin{defi}[Invertibility]
+An MA$(q)$ process $X_t=\mu+\Theta(L)\varepsilon_t$ is said to be \emph{invertible} if all the complex roots of the polynomial $\Theta$ have modulus strictly greater than 1. For an MA(1), this amounts to $|\theta|<1$.
+\end{defi}
+
+When $|\theta|<1$, the inversion of subsection \lien{6.1.3} gives $\varepsilon_t=(1+\theta L)^{-1}(X_t-\mu)=\dsum{j=0}{+\infty}(-\theta)^j(X_{t-j}-\mu)$: the current shock can be reconstructed from the past values of the series. The $\varepsilon_t$ are then the innovations in the sense of Wold's theorem, which gives the shocks an economic meaning and makes forecasting possible.
+
+\subsection{Autoregressive processes}
+
+\subsubsection{The AR(1) process}
+
+\begin{defi}[Autoregressive process]
+Let $p$ be a non-zero natural number, $c,\phi_1,\ldots,\phi_p$ real numbers with $\phi_p\neq 0$, and $(\varepsilon_t)_{t\in\Z}$ a white noise with variance $\sigma^2$. An \emph{autoregressive process of order} $p$, written AR$(p)$, is any stationary process $(X_t)_{t\in\Z}$ satisfying, for every integer $t$:
+$$X_t=c+\phi_1X_{t-1}+\cdots+\phi_pX_{t-p}+\varepsilon_t$$
+where $\varepsilon_t$ is uncorrelated with $X_{t-1},X_{t-2},\ldots$ With $\Phi(z):=1-\phi_1z-\cdots-\phi_pz^p$, the relation is written $\Phi(L)X_t=c+\varepsilon_t$.
+\end{defi}
+
+\begin{theo}[The AR(1) process]
+Let $c$ and $\phi$ be two real numbers with $|\phi|<1$. The equation $X_t=c+\phi X_{t-1}+\varepsilon_t$ has a unique stationary solution, given by:
+$$X_t=\dfrac{c}{1-\phi}+\dsum{j=0}{+\infty}\phi^j\varepsilon_{t-j}$$
+Its mean is $\mu=c/(1-\phi)$, and, for every natural number $h$:
+$$\gamma(0)=\dfrac{\sigma^2}{1-\phi^2}\qquad\gamma(h)=\phi^h\gamma(0)\qquad\rho(h)=\phi^h$$
+\end{theo}
+
+\begin{proof}
+\textsc{Uniqueness.} Let $(X_t)_{t\in\Z}$ be a stationary solution and $\mu$ its mean. Taking the expectation of the equation, $\mu=c+\phi\mu$, so $\mu=c/(1-\phi)$, and the centred process $Y_t:=X_t-\mu$ satisfies $Y_t=\phi Y_{t-1}+\varepsilon_t$. Iterating this relation $k$ times, we obtain:
+$$Y_t=\phi^{k}Y_{t-k}+\dsum{j=0}{k-1}\phi^j\varepsilon_{t-j}$$
+The first term has a second moment equal to $\phi^{2k}\gamma(0)$, which tends to 0 as $k$ tends to $+\infty$ since $|\phi|<1$. The partial sum therefore converges in mean square to $Y_t$: every stationary solution equals the stated series.
+
+\textsc{Existence.} Since $\dsum{j\geq 0}{}|\phi|^j=1/(1-|\phi|)$ is finite, the series $\dsum{j\geq 0}{}\phi^j\varepsilon_{t-j}$ defines, by subsection \lien{6.1.3}, a stationary process, and one checks directly that it satisfies the equation: $\phi\dsum{j\geq 0}{}\phi^j\varepsilon_{t-1-j}+\varepsilon_t=\dsum{j\geq 0}{}\phi^j\varepsilon_{t-j}$.
+
+\textsc{Moments.} The filter formula applied with $\psi_j=\phi^j$ gives $\gamma(h)=\sigma^2\dsum{j=0}{+\infty}\phi^j\phi^{j+h}=\sigma^2\phi^h\dsum{j=0}{+\infty}\phi^{2j}=\dfrac{\sigma^2\phi^h}{1-\phi^2}$, hence the three formulas.
+\end{proof}
+
+The autocorrelation of an AR(1) decays geometrically: a shock never disappears completely, but its influence fades at rate $\phi^h$. With $\phi=0{,}9$, 35~\% of the shock still remains after ten periods; with $\phi=-0{,}5$, the series alternates in sign from one period to the next. The \emph{half-life} of a shock, the number of periods after which its effect is halved, is $\ln(1/2)/\ln|\phi|$. When $|\phi|=1$, we recover the random walk, which has no stationary solution: this is the unit-root case, studied in section \lien{6.3}.
+
+\subsubsection{Stationarity of an AR$(p)$}
+
+\begin{theo}[Stationarity condition]
+The equation $\Phi(L)X_t=c+\varepsilon_t$ has a unique stationary solution of the form $X_t=\mu+\dsum{j=0}{+\infty}\psi_j\varepsilon_{t-j}$, with $\dsum{j\geq 0}{}|\psi_j|<+\infty$, if and only if all the complex roots of the polynomial $\Phi$ have modulus strictly greater than 1. Then $\mu=c/\Phi(1)=c/(1-\phi_1-\cdots-\phi_p)$.
+\end{theo}
+
+\begin{proof}[Proof (direct implication, idea)]
+Let $z_1,\ldots,z_p$ be the roots of $\Phi$, with modulus strictly greater than 1. Since $\Phi(0)=1$, we have the factorisation $\Phi(z)=(1-z/z_1)\cdots(1-z/z_p)$, and each factor $(1-L/z_i)$ can be inverted into an absolutely summable series, since $|1/z_i|<1$ (subsection \lien{6.1.3}). The product of absolutely summable series being absolutely summable, $\Phi(L)^{-1}$ is well defined, and $X_t=\Phi(L)^{-1}(c+\varepsilon_t)=c/\Phi(1)+\Phi(L)^{-1}\varepsilon_t$ is the required stationary solution.
+\end{proof}
+
+For an AR(2), $X_t=c+\phi_1X_{t-1}+\phi_2X_{t-2}+\varepsilon_t$, one shows (see the exercises) that the condition is equivalent to the following three inequalities, which delimit a triangle in the plane of the coefficients:
+$$\phi_1+\phi_2<1\qquad\phi_2-\phi_1<1\qquad|\phi_2|<1$$
+When the roots of $\Phi$ are complex, that is when $\phi_1^2+4\phi_2<0$, the autocorrelation decays while oscillating like a damped sine wave: an AR(2) can thus reproduce cycles, such as the business cycle.
+
+\subsubsection{The Yule-Walker equations}
+
+\begin{prop}[Yule-Walker equations]
+Let $(X_t)_{t\in\Z}$ be a stationary AR$(p)$ process. Then, for every non-zero natural number $h$:
+$$\gamma(h)=\phi_1\gamma(h-1)+\cdots+\phi_p\gamma(h-p)\qquad\text{et}\qquad\gamma(0)=\phi_1\gamma(1)+\cdots+\phi_p\gamma(p)+\sigma^2$$
+Dividing by $\gamma(0)$, the autocorrelation satisfies the same linear recurrence as the process: $\rho(h)=\phi_1\rho(h-1)+\cdots+\phi_p\rho(h-p)$ for every integer $h\geq 1$.
+\end{prop}
+
+\begin{proof}
+Let $Y_t:=X_t-\mu$ be the centred process, which satisfies $Y_t=\phi_1Y_{t-1}+\cdots+\phi_pY_{t-p}+\varepsilon_t$. Multiply this equality by $Y_{t-h}$ and take the expectation. For $h\geq 1$, $Y_{t-h}$ is a function of the shocks prior to $t$, with which $\varepsilon_t$ is uncorrelated: $\E{\varepsilon_tY_{t-h}}=0$, and there remains $\gamma(h)=\phi_1\gamma(h-1)+\cdots+\phi_p\gamma(h-p)$. For $h=0$, $\E{\varepsilon_tY_t}=\E{\varepsilon_t(\phi_1Y_{t-1}+\cdots+\varepsilon_t)}=\sigma^2$, hence the second equality.
+\end{proof}
+
+Written for $h=1,\ldots,p$, these equations form the system $\boldsymbol{\Gamma}_p\boldsymbol{\phi}=\boldsymbol{\gamma}_p$, with the notation of subsection \lien{6.1.2}. They work both ways: knowing the coefficients, one deduces the autocorrelations; knowing the sample autocorrelations, one deduces estimators of the coefficients, called Yule-Walker estimators. For an AR(2), the equations for $h=1$ and $h=2$ give for example $\rho(1)=\phi_1/(1-\phi_2)$ and $\rho(2)=\phi_1\rho(1)+\phi_2$.
+
+\begin{prop}[Partial autocorrelation of an AR$(p)$]
+For a stationary AR$(p)$ process, $r(p)=\phi_p$ and $r(h)=0$ for every integer $h>p$.
+\end{prop}
+
+\begin{proof}
+Let $h\geq p$. The vector $(\phi_1,\ldots,\phi_p,0,\ldots,0)$ of $\R^h$ satisfies the $h$ Yule-Walker equations $\gamma(k)=\dsum{i=1}{h}\alpha_i\gamma(k-i)$, for $k=1,\ldots,h$, since the coefficients of index greater than $p$ are zero. It is therefore the solution of the system $\boldsymbol{\Gamma}_h\boldsymbol{\alpha}=\boldsymbol{\gamma}_h$ that defines the coefficients of the best linear approximation, this solution being unique as soon as $\boldsymbol{\Gamma}_h$ is invertible, which is the case for a non-deterministic process. Its last coefficient is $\phi_p$ if $h=p$, and 0 if $h>p$.
+\end{proof}
+
+The partial autocorrelation therefore plays for autoregressive processes the role that the autocorrelation plays for moving averages: it vanishes after $p$ lags, whereas the autocorrelation decays gradually.
+
+\subsection{ARMA processes}
+
+\subsubsection{Definition and representations}
+
+\begin{defi}[ARMA$(p,q)$ process]
+Let $p$ and $q$ be two natural numbers. An \emph{ARMA}$(p,q)$ \emph{process} is any stationary process $(X_t)_{t\in\Z}$ satisfying, for every integer $t$, $\Phi(L)X_t=c+\Theta(L)\varepsilon_t$, that is:
+$$X_t-\phi_1X_{t-1}-\cdots-\phi_pX_{t-p}=c+\varepsilon_t+\theta_1\varepsilon_{t-1}+\cdots+\theta_q\varepsilon_{t-q}$$
+where $(\varepsilon_t)_{t\in\Z}$ is a white noise and the polynomials $\Phi$ and $\Theta$ have no common root.
+\end{defi}
+
+The two conditions seen above combine. If the roots of $\Phi$ have modulus strictly greater than 1, the process has the infinite moving average representation $X_t=\mu+\Phi(L)^{-1}\Theta(L)\varepsilon_t=\mu+\dsum{j\geq 0}{}\psi_j\varepsilon_{t-j}$: it is stationary and called \emph{causal}. If the roots of $\Theta$ have modulus strictly greater than 1, it has the infinite autoregressive representation $\Theta(L)^{-1}\Phi(L)(X_t-\mu)=\varepsilon_t$: it is invertible. The condition of no common root avoids redundant representations: $(1-0{,}5L)X_t=(1-0{,}5L)\varepsilon_t$ simply describes the white noise $X_t=\varepsilon_t$.
+
+\subsubsection{The ARMA(1,1) process}
+
+\begin{prop}[Moments of an ARMA(1,1)]
+Let $X_t=c+\phi X_{t-1}+\varepsilon_t+\theta\varepsilon_{t-1}$, with $|\phi|<1$ and $\phi+\theta\neq 0$. The coefficients of its infinite moving average representation are $\psi_0=1$ and $\psi_j=(\phi+\theta)\phi^{j-1}$ for every integer $j\geq 1$, and:
+$$\gamma(0)=\sigma^2\,\dfrac{1+2\phi\theta+\theta^2}{1-\phi^2}\qquad\rho(1)=\dfrac{(\phi+\theta)(1+\phi\theta)}{1+2\phi\theta+\theta^2}\qquad\rho(h)=\phi^{h-1}\rho(1)\ \text{pour }h\geq 1$$
+\end{prop}
+
+\begin{proof}
+We look for the $\psi_j$ such that $(1-\phi L)\dsum{j\geq 0}{}\psi_jL^j=1+\theta L$. Identifying the coefficients of the powers of $L$, we obtain $\psi_0=1$, $\psi_1-\phi\psi_0=\theta$, and $\psi_j-\phi\psi_{j-1}=0$ for $j\geq 2$. Hence $\psi_1=\phi+\theta$ and $\psi_j=(\phi+\theta)\phi^{j-1}$. The filter formula then gives:
+$$\gamma(0)=\sigma^2\left(1+(\phi+\theta)^2\dsum{j=1}{+\infty}\phi^{2(j-1)}\right)=\sigma^2\left(1+\dfrac{(\phi+\theta)^2}{1-\phi^2}\right)=\sigma^2\,\dfrac{1+2\phi\theta+\theta^2}{1-\phi^2}$$
+Likewise, $\gamma(1)=\sigma^2\dsum{j\geq 0}{}\psi_j\psi_{j+1}=\sigma^2(\phi+\theta)\left(1+\dfrac{(\phi+\theta)\phi}{1-\phi^2}\right)=\sigma^2\,\dfrac{(\phi+\theta)(1+\phi\theta)}{1-\phi^2}$, hence $\rho(1)$. Finally, for $h\geq 2$, multiplying the centred equation by $X_{t-h}-\mu$ and taking the expectation, the terms in $\varepsilon_t$ and $\varepsilon_{t-1}$ disappear, since they are uncorrelated with $X_{t-h}$: there remains $\gamma(h)=\phi\gamma(h-1)$, hence $\rho(h)=\phi^{h-1}\rho(1)$.
+\end{proof}
+
+\subsubsection{Signatures of the autocorrelations}
+
+The following table summarises the behaviour of the two correlograms, which guides the choice of the orders $p$ and $q$.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Process & Autocorrelation $\rho(h)$ & Partial autocorrelation $r(h)$\\
+\hline
+MA$(q)$ & zero for $h>q$ & exponential or damped sine-wave decay\\
+AR$(p)$ & exponential or damped sine-wave decay & zero for $h>p$\\
+ARMA$(p,q)$ & damped decay after the first $q$ lags & damped decay after the first $p$ lags\\
+\hline
+\end{tabular}
+\end{center}
+
+In practice, the boundary is not always so sharp: an AR(1) with parameter $0{,}3$ has an autocorrelation of order 2 of $0{,}09$, indistinguishable from zero on 100 observations. Several models are often plausible; they are all estimated, then compared using information criteria and an examination of the residuals.
+
+\subsection{The Box-Jenkins method}
+
+\subsubsection{The four steps}
+
+\citet{BoxJenkins1970} proposed an iterative approach in four steps, still followed today.
+\begin{enumerate}
+\item \textsc{Stationarisation.} The series is transformed to make it stationary: logarithm to stabilise a variance that grows with the level, first differences to remove a stochastic trend (section \lien{6.3}), seasonal differences $X_t-X_{t-12}$ for a monthly seasonality.
+\item \textsc{Identification.} Plausible orders $p$ and $q$ are chosen from the simple and partial correlograms, with the table of subsection \lien{6.2.3}.
+\item \textsc{Estimation.} The coefficients of the candidate models are estimated.
+\item \textsc{Validation.} One checks that the residuals form a white noise and that the coefficients are significant, then the valid models are compared. If none is suitable, one goes back to step 2.
+\end{enumerate}
+
+\subsubsection{Estimation}
+
+For an AR$(p)$, the simplest method is to regress $X_t$ on a constant and $X_{t-1},\ldots,X_{t-p}$ by ordinary least squares, over the dates $t=p+1,\ldots,n$. The regressors are random and not independent of past disturbances: the results of chapters 2 to 4, established for non-stochastic regressors, do not apply as such. They remain true asymptotically.
+
+\begin{theo}[Asymptotic distribution of the estimator of an AR(1)]
+Let $(X_t)_{t\in\Z}$ be a centred AR(1) process, $X_t=\phi X_{t-1}+\varepsilon_t$, with $|\phi|<1$ and a strong white noise $(\varepsilon_t)_{t\in\Z}$ with variance $\sigma^2$. The least squares estimator $\widehat{\phi}:=\dsum{t=2}{n}X_tX_{t-1}\Big/\dsum{t=2}{n}X_{t-1}^2$ satisfies:
+$$\sqrt{n}\,\left(\widehat{\phi}-\phi\right)\overset{\mathcal L}{\underset{n\to+\infty}{\longrightarrow}}\mathcal N\left(0,1-\phi^2\right)$$
+\end{theo}
+
+\begin{proof}[Proof (sketch)]
+Replacing $X_t$ by $\phi X_{t-1}+\varepsilon_t$, we obtain:
+$$\sqrt{n}\,\left(\widehat{\phi}-\phi\right)=\dfrac{\frac{1}{\sqrt{n}}\dsum{t=2}{n}X_{t-1}\varepsilon_t}{\frac{1}{n}\dsum{t=2}{n}X_{t-1}^2}$$
+In the denominator, a law of large numbers for ergodic stationary processes gives the convergence in probability of $\frac{1}{n}\dsum{t=2}{n}X_{t-1}^2$ to $\gamma(0)=\sigma^2/(1-\phi^2)$. In the numerator, the terms $X_{t-1}\varepsilon_t$ are centred and uncorrelated with one another, because $\varepsilon_t$ is independent of the whole past; their variance is $\E{X_{t-1}^2}\E{\varepsilon_t^2}=\gamma(0)\sigma^2$. A central limit theorem for such sequences (martingale differences) shows that the numerator converges in distribution to $\mathcal N(0,\gamma(0)\sigma^2)$. Slutsky's lemma concludes: the asymptotic variance is $\gamma(0)\sigma^2/\gamma(0)^2=\sigma^2/\gamma(0)=1-\phi^2$.
+\end{proof}
+
+The usual t-statistics therefore remain asymptotically normal. Note that precision increases as $|\phi|$ approaches 1: the asymptotic variance $1-\phi^2$ tends to 0. At the limit $\phi=1$, the rate of convergence changes completely, which is the starting point of unit-root tests (subsection \lien{6.3.2}).
+
+As soon as a moving average part is present, $\varepsilon_{t-1}$ is not observed and the regression is no longer possible. The model is then estimated by Gaussian maximum likelihood (subsection \lien{5.3.1}): the likelihood is computed recursively, by reconstructing the successive shocks $\varepsilon_t=X_t-c-\phi_1X_{t-1}-\cdots-\theta_1\varepsilon_{t-1}-\cdots$ from initial values, then maximised numerically. The estimators obtained are consistent and asymptotically normal, even if the noise is not Gaussian.
+
+\subsubsection{Model choice and validation}
+
+Among several valid models, the one that minimises an information criterion is retained (subsection \lien{3.7.4}). For an ARMA$(p,q)$ estimated on $n$ observations, with estimated residual variance $\widehat{\sigma}^2$, we use:
+$$\text{AIC}=n\ln\widehat{\sigma}^2+2(p+q+1)\qquad\text{BIC}=n\ln\widehat{\sigma}^2+(p+q+1)\ln(n)$$
+The BIC, which is more severe, leads to more parsimonious models; the AIC is often preferred for forecasting. Validation concerns the residuals $\widehat{\varepsilon}_t$: their correlogram must stay within the bands, and the Ljung-Box test with $H$ lags, carried out with $H-p-q$ degrees of freedom, must not reject the white noise hypothesis. Their normality and the possible presence of conditional heteroskedasticity (section \lien{6.5}) are also examined.
+
+\begin{code}
+We simulate an ARMA(1,1) process, estimate it by maximum likelihood and validate the residuals:
+
+\begin{lstlisting}
+set.seed(2026)
+x <- arima.sim(model = list(ar = 0.7, ma = 0.4), n = 300)
+par(mfrow = c(1, 2)); acf(x); pacf(x)     # Identification
+m1 <- arima(x, order = c(1, 0, 0))        # AR(1)
+m2 <- arima(x, order = c(1, 0, 1))        # ARMA(1,1)
+m3 <- arima(x, order = c(2, 0, 0))        # AR(2)
+c(AIC(m1), AIC(m2), AIC(m3))              # On retient le plus faible
+c(BIC(m1), BIC(m2), BIC(m3))
+m2                                        # Coefficients et erreurs-types
+Box.test(residuals(m2), lag = 12, type = "Ljung-Box", fitdf = 2)
+\end{lstlisting}
+\end{code}
+
+The function \texttt{auto.arima} of the \emph{package} \texttt{forecast} automates the search for the orders by minimising an information criterion; it does not exempt one from looking at the plots and the residuals.
+
+\subsection{Forecasting}
+
+\subsubsection{The best forecast}
+
+The process is observed up to date $T$ and we wish to forecast $X_{T+h}$. A forecast is a function $g(X_T,X_{T-1},\ldots)$ of past values; its quality is measured by the mean squared error $\E{(X_{T+h}-g)^2}$.
+
+\begin{prop}[Optimality of the conditional expectation]
+Let $X$ be a square-integrable random variable and $\textbf{Z}$ a random vector. For every function $g$ such that $g(\textbf{Z})$ is square-integrable:
+$$\E{\left(X-g(\textbf{Z})\right)^2}=\E{\left(X-\E{X|\textbf{Z}}\right)^2}+\E{\left(\E{X|\textbf{Z}}-g(\textbf{Z})\right)^2}$$
+The best forecast of $X$ from $\textbf{Z}$ in the mean squared error sense is therefore the conditional expectation $\E{X|\textbf{Z}}$.
+\end{prop}
+
+\begin{proof}
+Let $m(\textbf{Z}):=\E{X|\textbf{Z}}$ and expand $(X-g)^2=(X-m)^2+2(X-m)(m-g)+(m-g)^2$. The cross product has zero expectation: since $m(\textbf{Z})-g(\textbf{Z})$ is a function of $\textbf{Z}$, the law of total expectation (subsection \lien{5.1.3}) gives $\E{(X-m)(m-g)}=\E{(m-g)\E{X-m|\textbf{Z}}}=0$, since $\E{X-m|\textbf{Z}}=m(\textbf{Z})-m(\textbf{Z})=0$. The second term being non-negative, the error is minimal for $g=m$.
+\end{proof}
+
+For a causal and invertible ARMA process with strong white noise, the information contained in $X_T,X_{T-1},\ldots$ is the same as that contained in $\varepsilon_T,\varepsilon_{T-1},\ldots$, and future shocks are independent of the past. The optimal forecast is therefore computed by replacing, in the model equation, future shocks by 0 and future values by their forecasts. It is written $\widehat{X}_T(h)$.
+
+\subsubsection{Forecasting an AR(1)}
+
+\begin{prop}[Forecasting an AR(1)]
+Let $X_t=c+\phi X_{t-1}+\varepsilon_t$, with $|\phi|<1$, with mean $\mu=c/(1-\phi)$. For every non-zero natural number $h$:
+$$\widehat{X}_T(h)=\mu+\phi^h\left(X_T-\mu\right)\qquad\Var{X_{T+h}-\widehat{X}_T(h)}=\sigma^2\,\dfrac{1-\phi^{2h}}{1-\phi^2}$$
+\end{prop}
+
+\begin{proof}
+Iterating the centred equation $X_{t}-\mu=\phi(X_{t-1}-\mu)+\varepsilon_{t}$ from date $T$, we obtain:
+$$X_{T+h}-\mu=\phi^h(X_T-\mu)+\dsum{j=0}{h-1}\phi^j\varepsilon_{T+h-j}$$
+The first term is known at date $T$. The shocks $\varepsilon_{T+1},\ldots,\varepsilon_{T+h}$ are independent of the past and have zero expectation: the conditional expectation of the sum is zero, hence the forecast. The forecast error is the sum $\dsum{j=0}{h-1}\phi^j\varepsilon_{T+h-j}$, whose variance is $\sigma^2\dsum{j=0}{h-1}\phi^{2j}=\sigma^2(1-\phi^{2h})/(1-\phi^2)$.
+\end{proof}
+
+The forecast reverts geometrically to the mean $\mu$, and the error variance increases with the horizon, tending to $\gamma(0)=\sigma^2/(1-\phi^2)$: in the long run, the best forecast of a stationary process is its mean, and the uncertainty is that of the series itself. Under the normality assumption, the 95~\% forecast interval is:
+$$\left[\widehat{X}_T(h)-1{,}96\,\sigma\sqrt{\dfrac{1-\phi^{2h}}{1-\phi^2}}\,;\,\widehat{X}_T(h)+1{,}96\,\sigma\sqrt{\dfrac{1-\phi^{2h}}{1-\phi^2}}\right]$$
+
+\subsubsection{General case}
+
+For a causal ARMA process with representation $X_t=\mu+\dsum{j\geq 0}{}\psi_j\varepsilon_{t-j}$, the same reasoning shows that the forecast error at horizon $h$ is $\dsum{j=0}{h-1}\psi_j\varepsilon_{T+h-j}$, with variance $\sigma^2\left(\psi_0^2+\psi_1^2+\cdots+\psi_{h-1}^2\right)$. For an MA$(q)$, the forecast equals the mean $\mu$ as soon as $h>q$: beyond $q$ periods, the past no longer brings any information. In practice, the parameters are replaced by their estimates, which adds an uncertainty that the usual intervals neglect; finally, a forecasting model is evaluated on data that were not used to estimate it, by comparing the out-of-sample forecast errors of several models.
+
+\begin{code}
+We forecast the ARMA(1,1) model estimated above 12 periods ahead:
+
+\begin{lstlisting}
+p <- predict(m2, n.ahead = 12)
+borne_inf <- p$pred - 1.96 * p$se
+borne_sup <- p$pred + 1.96 * p$se
+ts.plot(x, p$pred, borne_inf, borne_sup, lty = c(1, 1, 2, 2), col = c(1, 2, 4, 4))
+\end{lstlisting}
+\end{code}

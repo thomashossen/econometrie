@@ -266,7 +266,7 @@
           v.hidden = true;
           var ex = $('.qexp', q);
           ex.hidden = false;
-          ex.insertAdjacentHTML('afterbegin', '<p class="qverdict">' + (juste ? L('Juste.', 'Correct.') : L('Pas tout à fait : les bonnes réponses sont en vert.', 'Not quite: the correct answers are in green.')) + '</p>');
+          ex.insertAdjacentHTML('afterbegin', '<p class="qverdict">' + (juste ? L('Juste.', 'Correct.') : L('Pas tout à fait : les bonnes réponses sont en vert, les réponses cochées à tort en rouge.', 'Not quite: the correct answers are in green, the wrongly ticked answers in red.')) + '</p>');
           maj();
         });
         return;
@@ -282,7 +282,7 @@
           $$('.qopt', q).forEach(function (x) { x.setAttribute('aria-disabled', 'true'); });
           var ex = $('.qexp', q);
           ex.hidden = false;
-          ex.insertAdjacentHTML('afterbegin', '<p class="qverdict">' + (i === ok ? L('Juste.', 'Correct.') : L('Non : la bonne réponse est surlignée en vert.', 'No: the correct answer is highlighted in green.')) + '</p>');
+          ex.insertAdjacentHTML('afterbegin', '<p class="qverdict">' + (i === ok ? L('Juste.', 'Correct.') : L('Non : la réponse choisie est en rouge, la bonne réponse en vert.', 'No: the chosen answer is in red, the correct answer in green.')) + '</p>');
           maj();
         });
       });

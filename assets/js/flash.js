@@ -424,6 +424,151 @@
     };
   } };
 
+  /* ---------------- Chapitre 6 : séries temporelles ---------------- */
+  var CHI2_95 = [0, 3.841, 5.991, 7.815, 9.488, 11.070, 12.592, 14.067, 15.507, 16.919, 18.307, 19.675, 21.026];
+  function par(v, d) { return v < 0 ? '(' + tx(v, d) + ')' : tx(v, d); }
+  function coefs(R, a, b) { var x; do { x = R.pick([-1, 1]) * R.int(a, b) / 10; } while (x === 0); return x; }
+
+  T['ljung-box'] = { titre: 'Test de Ljung-Box', gen: function (R) {
+    var n = R.pick([60, 80, 100, 120, 150, 200]), r = [R.real(-0.3, 0.3, 2), R.real(-0.25, 0.25, 2), R.real(-0.2, 0.2, 2)];
+    var termes = r.map(function (x, h) { return x * x / (n - h - 1); });
+    var Q = n * (n + 2) * (termes[0] + termes[1] + termes[2]), q = CHI2_95[3], rej = Q > q ? 0 : 1;
+    return {
+      enonce: p('Sur une série de \\(n=' + n + '\\) observations, les trois premières autocorrélations empiriques valent \\(\\widehat{\\rho}(1)=' + tx(r[0]) + '\\), \\(\\widehat{\\rho}(2)=' + tx(r[1]) + '\\) et \\(\\widehat{\\rho}(3)=' + tx(r[2]) + '\\). Calculer la statistique de Ljung-Box avec \\(H=3\\) retards et conclure au niveau 5 %, sachant que le quantile d’ordre 0,95 de la loi du \\(\\chi^2\\) à 3 degrés de liberté vaut \\(' + tx(q, 3) + '\\).'),
+      champs: [num(Q, 'Q_{\\text{LB}}', 0.05), choix(rej, 'Décision', ['On rejette l’hypothèse de bruit blanc', 'On ne rejette pas l’hypothèse de bruit blanc'])],
+      corrige: '\\[Q_{\\text{LB}}=n(n+2)\\sum_{h=1}^{3}\\frac{\\widehat{\\rho}(h)^2}{n-h}=' + n + '\\times' + (n + 2) + '\\times\\left(\\frac{' + par(r[0]) + '^2}{' + (n - 1) + '}+\\frac{' + par(r[1]) + '^2}{' + (n - 2) + '}+\\frac{' + par(r[2]) + '^2}{' + (n - 3) + '}\\right)=' + tx(Q, 3) + '\\]' +
+        p('Sous l’hypothèse de bruit blanc, \\(Q_{\\text{LB}}\\) suit asymptotiquement une loi du \\(\\chi^2\\) à 3 degrés de liberté. Comme \\(' + tx(Q, 3) + (rej === 0 ? '>' : '\\leq ') + tx(q, 3) + '\\), ' + (rej === 0 ? 'on rejette l’hypothèse de bruit blanc au niveau 5 % : la série a une mémoire exploitable.' : 'on ne rejette pas l’hypothèse de bruit blanc au niveau 5 %.'))
+    };
+  } };
+
+  T['ma1-acf'] = { titre: 'Autocorrélations d’un processus MA(1)', gen: function (R) {
+    var mu = R.int(-5, 10), th = coefs(R, 1, 9), s2 = R.pick([1, 2, 4, 9]);
+    var g0 = s2 * (1 + th * th), g1 = s2 * th, r1 = th / (1 + th * th);
+    return {
+      enonce: p('Soit le processus \\(X_t=' + mu + '+\\varepsilon_t' + sgn(th) + '\\,\\varepsilon_{t-1}\\), où \\((\\varepsilon_t)\\) est un bruit blanc de variance \\(\\sigma^2=' + s2 + '\\). Calculer sa variance, son autocovariance d’ordre 1 et ses autocorrélations d’ordres 1 et 2.'),
+      champs: [num(g0, '\\gamma(0)', 0.005), num(g1, '\\gamma(1)', 0.005), num(r1, '\\rho(1)', 0.002), num(0, '\\rho(2)', 0.002)],
+      corrige: '\\[\\gamma(0)=\\sigma^2(1+\\theta^2)=' + s2 + '\\times(1+' + par(th) + '^2)=' + tx(g0) + '\\qquad\\gamma(1)=\\sigma^2\\theta=' + tx(g1) + '\\]' +
+        '\\[\\rho(1)=\\frac{\\theta}{1+\\theta^2}=\\frac{' + tx(th) + '}{' + tx(1 + th * th) + '}=' + tx(r1) + '\\]' +
+        p('Pour \\(h\\geq 2\\), \\(X_t\\) et \\(X_{t+h}\\) ne font intervenir aucun choc commun : \\(\\rho(2)=0\\). On vérifie que \\(|\\rho(1)|\\leq 1/2\\), comme pour tout MA(1).')
+    };
+  } };
+
+  T['ar1-moments'] = { titre: 'Moments d’un processus AR(1)', gen: function (R) {
+    var c = R.nz(-4, 6), phi = coefs(R, 2, 9), s2 = R.pick([1, 2, 4, 9]), h = R.int(2, 4);
+    var mu = c / (1 - phi), g0 = s2 / (1 - phi * phi), rh = Math.pow(phi, h);
+    return {
+      enonce: p('Soit le processus stationnaire \\(X_t=' + c + sgn(phi) + '\\,X_{t-1}+\\varepsilon_t\\), où \\((\\varepsilon_t)\\) est un bruit blanc de variance \\(\\sigma^2=' + s2 + '\\). Calculer son espérance, sa variance et son autocorrélation d’ordre ' + h + '.'),
+      champs: [num(mu, '\\mu', 0.005), num(g0, '\\gamma(0)', 0.005), num(rh, '\\rho(' + h + ')', 0.002)],
+      corrige: p('Comme \\(|\\phi|=' + tx(Math.abs(phi)) + '<1\\), le processus admet une solution stationnaire, et :') +
+        '\\[\\mu=\\frac{c}{1-\\phi}=\\frac{' + c + '}{' + tx(1 - phi) + '}=' + tx(mu) + '\\qquad\\gamma(0)=\\frac{\\sigma^2}{1-\\phi^2}=\\frac{' + s2 + '}{' + tx(1 - phi * phi) + '}=' + tx(g0) + '\\qquad\\rho(' + h + ')=\\phi^{' + h + '}=' + tx(rh) + '\\]' +
+        p(phi < 0 ? 'Le coefficient étant négatif, l’autocorrélation change de signe à chaque retard.' : 'L’autocorrélation décroît géométriquement, sans changer de signe.')
+    };
+  } };
+
+  T['yule-walker-ar2'] = { titre: 'Équations de Yule-Walker d’un AR(2)', gen: function (R) {
+    var f1, f2;
+    do { f1 = coefs(R, 1, 12); f2 = coefs(R, 1, 8); } while (!(f1 + f2 < 0.95 && f2 - f1 < 0.95 && Math.abs(f2) < 0.95));
+    var r1 = f1 / (1 - f2), r2 = f1 * r1 + f2, cplx = f1 * f1 + 4 * f2 < 0;
+    return {
+      enonce: p('Soit le processus \\(X_t=' + tx(f1) + '\\,X_{t-1}' + sgn(f2) + '\\,X_{t-2}+\\varepsilon_t\\), où \\((\\varepsilon_t)\\) est un bruit blanc. Vérifier qu’il est stationnaire, puis calculer ses autocorrélations d’ordres 1 et 2.'),
+      champs: [num(r1, '\\rho(1)', 0.002), num(r2, '\\rho(2)', 0.002)],
+      corrige: p('Les trois conditions sont satisfaites : \\(\\phi_1+\\phi_2=' + tx(f1 + f2) + '<1\\), \\(\\phi_2-\\phi_1=' + tx(f2 - f1) + '<1\\) et \\(|\\phi_2|=' + tx(Math.abs(f2)) + '<1\\). Les équations de Yule-Walker pour \\(h=1\\) et \\(h=2\\), avec \\(\\rho(0)=1\\) et \\(\\rho(-1)=\\rho(1)\\), donnent :') +
+        '\\[\\rho(1)=\\phi_1+\\phi_2\\rho(1)\\quad\\text{donc}\\quad\\rho(1)=\\frac{\\phi_1}{1-\\phi_2}=\\frac{' + tx(f1) + '}{' + tx(1 - f2) + '}=' + tx(r1) + '\\]' +
+        '\\[\\rho(2)=\\phi_1\\rho(1)+\\phi_2=' + par(f1) + '\\times' + par(r1) + '+' + par(f2) + '=' + tx(r2) + '\\]' +
+        p(cplx ? 'Comme \\(\\phi_1^2+4\\phi_2<0\\), les racines du polynôme autorégressif sont complexes : l’autocorrélation décroît en oscillant.' : 'Comme \\(\\phi_1^2+4\\phi_2\\geq 0\\), les racines du polynôme autorégressif sont réelles : l’autocorrélation décroît sans cycle pseudo-périodique.')
+    };
+  } };
+
+  T['arma11-moments'] = { titre: 'Représentation et autocorrélations d’un ARMA(1,1)', gen: function (R) {
+    var phi, th;
+    do { phi = coefs(R, 2, 8); th = coefs(R, 2, 8); } while (Math.abs(phi + th) < 0.05);
+    var psi1 = phi + th, psi2 = psi1 * phi, r1 = (phi + th) * (1 + phi * th) / (1 + 2 * phi * th + th * th), r2 = phi * r1;
+    return {
+      enonce: p('Soit le processus \\(X_t=' + tx(phi) + '\\,X_{t-1}+\\varepsilon_t' + sgn(th) + '\\,\\varepsilon_{t-1}\\), où \\((\\varepsilon_t)\\) est un bruit blanc. Calculer les coefficients \\(\\psi_1\\) et \\(\\psi_2\\) de sa représentation moyenne mobile infinie, puis ses autocorrélations d’ordres 1 et 2.'),
+      champs: [num(psi1, '\\psi_1', 0.002), num(psi2, '\\psi_2', 0.002), num(r1, '\\rho(1)', 0.002), num(r2, '\\rho(2)', 0.002)],
+      corrige: '\\[\\psi_1=\\phi+\\theta=' + tx(psi1) + '\\qquad\\psi_2=(\\phi+\\theta)\\phi=' + tx(psi2) + '\\]' +
+        '\\[\\rho(1)=\\frac{(\\phi+\\theta)(1+\\phi\\theta)}{1+2\\phi\\theta+\\theta^2}=\\frac{' + tx(psi1) + '\\times' + tx(1 + phi * th) + '}{' + tx(1 + 2 * phi * th + th * th) + '}=' + tx(r1) + '\\qquad\\rho(2)=\\phi\\,\\rho(1)=' + tx(r2) + '\\]' +
+        p('Au-delà du premier retard, l’autocorrélation décroît géométriquement au taux \\(\\phi\\), comme celle d’un AR(1), mais à partir d’une valeur \\(\\rho(1)\\) qui dépend aussi de \\(\\theta\\).')
+    };
+  } };
+
+  T['prevision-ar1'] = { titre: 'Prévision d’un AR(1) et intervalle de prévision', gen: function (R) {
+    var mu = R.int(-5, 20), phi = R.pick([1, -1, 1]) * R.int(3, 9) / 10, s = R.pick([0.5, 1, 1.5, 2]), h = R.int(2, 4);
+    var c = mu * (1 - phi), xT = mu + R.pick([-1, 1]) * R.int(2, 8) * s;
+    var f = mu + Math.pow(phi, h) * (xT - mu), v = s * s * (1 - Math.pow(phi, 2 * h)) / (1 - phi * phi), e = 1.96 * Math.sqrt(v);
+    return {
+      enonce: p('On a estimé le modèle \\(X_t=' + tx(c) + sgn(phi) + '\\,X_{t-1}+\\varepsilon_t\\), avec \\(\\sigma=' + tx(s) + '\\), et la dernière observation est \\(X_T=' + tx(xT) + '\\). Calculer la prévision à l’horizon \\(h=' + h + '\\) et l’intervalle de prévision à 95 %, sous l’hypothèse de normalité.'),
+      champs: [num(f, '\\widehat{X}_T(' + h + ')', 0.01), num(f - e, '\\text{borne inf.}', 0.02), num(f + e, '\\text{borne sup.}', 0.02)],
+      corrige: p('L’espérance du processus est \\(\\mu=c/(1-\\phi)=' + tx(mu) + '\\). La prévision revient vers la moyenne au taux \\(\\phi^h\\) :') +
+        '\\[\\widehat{X}_T(' + h + ')=\\mu+\\phi^{' + h + '}(X_T-\\mu)=' + tx(mu) + '+' + par(Math.pow(phi, h)) + '\\times' + par(xT - mu) + '=' + tx(f, 3) + '\\]' +
+        '\\[\\operatorname{V}\\left(X_{T+' + h + '}-\\widehat{X}_T(' + h + ')\\right)=\\sigma^2\\,\\frac{1-\\phi^{' + (2 * h) + '}}{1-\\phi^2}=' + tx(v, 4) + '\\]' +
+        p('L’intervalle de prévision à 95 % est donc \\(' + tx(f, 3) + '\\pm 1{,}96\\times\\sqrt{' + tx(v, 4) + '}\\), soit \\([' + tx(f - e, 3) + '\\,;\\,' + tx(f + e, 3) + ']\\).')
+    };
+  } };
+
+  T['dickey-fuller'] = { titre: 'Test de Dickey-Fuller augmenté', gen: function (R) {
+    var sp = R.int(0, 2), cv = [-1.94, -2.86, -3.41][sp];
+    var se = R.real(0.02, 0.07, 3), t = R.real(-5, -0.5, 2), g = S.round(t * se, 4), tt = g / se, rej = tt < cv ? 0 : 1;
+    var reg = ['\\Delta X_t=\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+\\varepsilon_t', '\\Delta X_t=\\alpha+\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+\\varepsilon_t', '\\Delta X_t=\\alpha+\\beta t+\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+\\varepsilon_t'][sp];
+    var nom = ['sans constante', 'avec constante', 'avec constante et tendance'][sp];
+    return {
+      enonce: p('On estime par les moindres carrés la régression \\(' + reg + '\\) sur 200 observations, et l’on obtient \\(\\widehat{\\gamma}=' + tx(g) + '\\) avec une erreur-type de \\(' + tx(se) + '\\). Calculer la statistique du test et conclure au niveau 5 %. On donne les valeurs critiques asymptotiques à 5 % : \\(-1{,}94\\) sans constante, \\(-2{,}86\\) avec constante, \\(-3{,}41\\) avec constante et tendance.'),
+      champs: [num(tt, 't_{\\widehat{\\gamma}}', 0.01), choix(rej, 'Décision', ['On rejette la racine unitaire', 'On ne rejette pas la racine unitaire'])],
+      corrige: '\\[t_{\\widehat{\\gamma}}=\\frac{\\widehat{\\gamma}}{\\widehat{\\sigma}_{\\widehat{\\gamma}}}=\\frac{' + tx(g) + '}{' + tx(se) + '}=' + tx(tt, 3) + '\\]' +
+        p('La régression est ' + nom + ' : la valeur critique est \\(' + tx(cv) + '\\), et non le quantile de la loi normale. Le test est unilatéral à gauche. Comme \\(' + tx(tt, 3) + (rej === 0 ? '<' : '\\geq ') + tx(cv) + '\\), ' + (rej === 0 ? 'on rejette l’hypothèse de racine unitaire au niveau 5 % : la série est stationnaire, autour d’une constante ou d’une tendance selon la spécification.' : 'on ne rejette pas l’hypothèse de racine unitaire au niveau 5 %, ce qui ne prouve pas qu’elle existe : le test est peu puissant.'))
+    };
+  } };
+
+  T['prevision-marche'] = { titre: 'Prévision d’une marche aléatoire avec dérive', gen: function (R) {
+    var b = R.pick([-1, 1, 1]) * R.int(1, 8) / 10, s = R.pick([0.5, 1, 1.5, 2, 3]), xT = R.int(50, 150), h = R.pick([4, 9, 16, 25]);
+    var f = xT + h * b, e = 1.96 * s * Math.sqrt(h);
+    return {
+      enonce: p('Une série suit le modèle \\(X_t=' + tx(b) + '+X_{t-1}+\\varepsilon_t\\), où \\((\\varepsilon_t)\\) est un bruit blanc gaussien d’écart-type \\(\\sigma=' + tx(s) + '\\). La dernière observation est \\(X_T=' + xT + '\\). Calculer la prévision à l’horizon \\(h=' + h + '\\) et les bornes de l’intervalle de prévision à 95 %.'),
+      champs: [num(f, '\\widehat{X}_T(' + h + ')', 0.01), num(f - e, '\\text{borne inf.}', 0.02), num(f + e, '\\text{borne sup.}', 0.02)],
+      corrige: '\\[\\widehat{X}_T(' + h + ')=X_T+hb=' + xT + '+' + h + '\\times' + par(b) + '=' + tx(f) + '\\qquad\\operatorname{V}\\left(X_{T+' + h + '}-\\widehat{X}_T(' + h + ')\\right)=h\\sigma^2=' + tx(h * s * s) + '\\]' +
+        p('L’intervalle de prévision à 95 % est \\(' + tx(f) + '\\pm 1{,}96\\times ' + tx(s) + '\\times\\sqrt{' + h + '}\\), soit \\([' + tx(f - e, 3) + '\\,;\\,' + tx(f + e, 3) + ']\\). Sa largeur croît comme \\(\\sqrt{h}\\), sans limite : il n’y a pas de force de rappel.')
+    };
+  } };
+
+  T['demi-vie-mce'] = { titre: 'Vitesse d’ajustement dans un modèle à correction d’erreur', gen: function (R) {
+    var lam = -R.int(5, 60) / 100, k = R.int(2, 6), d0 = R.int(2, 10);
+    var hl = Math.log(0.5) / Math.log(1 + lam), rest = d0 * Math.pow(1 + lam, k);
+    return {
+      enonce: p('Dans un modèle à correction d’erreur estimé sur données trimestrielles, le coefficient de la force de rappel vaut \\(\\widehat{\\lambda}=' + tx(lam) + '\\). Un choc place la série \\(' + d0 + '\\) points au-dessus de son niveau d’équilibre. En l’absence de nouveaux chocs, calculer l’écart restant après ' + k + ' trimestres, puis la demi-vie de l’écart, en trimestres.'),
+      champs: [num(rest, 'z_{' + k + '}', 0.005), num(hl, '\\text{demi-vie}', 0.02)],
+      corrige: p('L’écart vérifie \\(z_t=(1+\\lambda)z_{t-1}\\), donc \\(z_t=(1+\\lambda)^tz_0\\) :') +
+        '\\[z_{' + k + '}=' + d0 + '\\times' + tx(1 + lam) + '^{' + k + '}=' + tx(rest) + '\\qquad\\text{demi-vie}=\\frac{\\ln(1/2)}{\\ln(1+\\lambda)}=\\frac{\\ln(0{,}5)}{\\ln(' + tx(1 + lam) + ')}=' + tx(hl, 3) + '\\]' +
+        p('Plus \\(\\lambda\\) est proche de 0, plus le retour à l’équilibre est lent.')
+    };
+  } };
+
+  T['arch1-kurtosis'] = { titre: 'Variance et kurtosis d’un processus ARCH(1)', gen: function (R) {
+    var w = R.pick([0.1, 0.2, 0.4, 0.5, 1]), a = R.int(1, 5) / 10;
+    var v = w / (1 - a), k = 3 * (1 - a * a) / (1 - 3 * a * a);
+    return {
+      enonce: p('Les rendements journaliers d’un actif, en pourcentage, suivent le modèle \\(\\varepsilon_t=\\sigma_t\\eta_t\\), avec \\(\\sigma_t^2=' + tx(w) + '+' + tx(a) + '\\,\\varepsilon_{t-1}^2\\) et \\((\\eta_t)\\) indépendants de loi \\(\\mathcal N(0,1)\\). Calculer la variance non conditionnelle des rendements et leur coefficient de kurtosis.'),
+      champs: [num(v, '\\operatorname{V}(\\varepsilon_t)', 0.005), num(k, '\\text{kurtosis}', 0.01)],
+      corrige: '\\[\\operatorname{V}(\\varepsilon_t)=\\frac{\\omega}{1-\\alpha}=\\frac{' + tx(w) + '}{' + tx(1 - a) + '}=' + tx(v) + '\\]' +
+        p('Comme \\(3\\alpha^2=' + tx(3 * a * a) + '<1\\), le moment d’ordre 4 est fini et :') +
+        '\\[\\frac{\\operatorname{E}(\\varepsilon_t^4)}{\\operatorname{E}(\\varepsilon_t^2)^2}=3\\,\\frac{1-\\alpha^2}{1-3\\alpha^2}=3\\times\\frac{' + tx(1 - a * a) + '}{' + tx(1 - 3 * a * a) + '}=' + tx(k, 3) + '\\]' +
+        p('Le coefficient dépasse 3 : la loi non conditionnelle des rendements a des queues plus épaisses que la loi normale, alors que leur loi conditionnelle est normale.')
+    };
+  } };
+
+  T['garch-variance'] = { titre: 'Prévision de volatilité et valeur en risque avec un GARCH(1,1)', gen: function (R) {
+    var w = R.pick([0.02, 0.03, 0.05, 0.08]), a = R.int(5, 12) / 100, b = R.int(80, 92) / 100;
+    if (a + b > 0.98) b = S.round(0.97 - a, 2);
+    var s2T = R.real(0.5, 3, 2), eT = R.pick([-1, 1]) * R.real(0.5, 4, 1), h = R.int(5, 20);
+    var sbar = w / (1 - a - b), s21 = w + a * eT * eT + b * s2T, fh = sbar + Math.pow(a + b, h - 1) * (s21 - sbar), VaR = 2.33 * Math.sqrt(s21) / 100 * 1e6;
+    return {
+      enonce: p('Les rendements journaliers d’un portefeuille, en pourcentage, suivent un GARCH(1,1) : \\(\\sigma_t^2=' + tx(w) + '+' + tx(a) + '\\,\\varepsilon_{t-1}^2+' + tx(b) + '\\,\\sigma_{t-1}^2\\). Au jour \\(T\\), on a observé \\(\\varepsilon_T=' + tx(eT) + '\\) et l’on connaît \\(\\sigma_T^2=' + tx(s2T) + '\\). Calculer la variance non conditionnelle, la variance conditionnelle de demain, sa prévision à l’horizon \\(h=' + h + '\\), puis la valeur en risque à 99 % sur un jour, en euros, d’une position de 1 million d’euros.'),
+      champs: [num(sbar, '\\overline{\\sigma}^2', 0.005), num(s21, '\\sigma_{T+1}^2', 0.005), num(fh, '\\operatorname{E}(\\sigma_{T+' + h + '}^2|\\mathcal F_T)', 0.005), num(VaR, '\\text{VaR}', 50)],
+      corrige: '\\[\\overline{\\sigma}^2=\\frac{\\omega}{1-\\alpha-\\beta}=\\frac{' + tx(w) + '}{' + tx(1 - a - b) + '}=' + tx(sbar) + '\\qquad\\sigma_{T+1}^2=' + tx(w) + '+' + tx(a) + '\\times' + par(eT) + '^2+' + tx(b) + '\\times' + tx(s2T) + '=' + tx(s21) + '\\]' +
+        '\\[\\operatorname{E}(\\sigma_{T+' + h + '}^2|\\mathcal F_T)=\\overline{\\sigma}^2+(\\alpha+\\beta)^{' + (h - 1) + '}\\left(\\sigma_{T+1}^2-\\overline{\\sigma}^2\\right)=' + tx(fh) + '\\]' +
+        p('La volatilité de demain est \\(\\sigma_{T+1}=\\sqrt{' + tx(s21) + '}=' + tx(Math.sqrt(s21)) + '\\) %, et la valeur en risque à 99 % est \\(2{,}33\\times' + tx(Math.sqrt(s21)) + '\\,\\%\\times 1\\,000\\,000=' + tx(VaR, 0) + '\\) euros. La persistance \\(\\alpha+\\beta=' + tx(a + b) + '\\) mesure la vitesse à laquelle la prévision revient vers \\(\\overline{\\sigma}^2\\).')
+    };
+  } };
+
   ECO.FLASH = T;
 
   /* ---------------- Rendu d'un exercice ---------------- */

@@ -1,0 +1,1515 @@
+### Chapitre 6 (séries temporelles), généré par ts/aligner.py à partir de ts/en/
+### page Séries temporelles
+@@ T0cd1a2f464
+Time series
+### page Processus stationnaires
+@@ Td74bae0864
+Stationary processes
+@@ 5bf7bac72a
+A time series is a sequence of observations of the same quantity at successive dates: quarterly gross domestic product, the monthly unemployment rate, the daily price of a share. Unlike the cross-sectional data of the previous chapters, the observations cannot be assumed to be independent: what happens today depends on what happened yesterday. This section defines the probabilistic framework used to study this dependence: stochastic processes, the notion of stationarity and the autocorrelation functions.
+@@ 4b1d3dc1e1
+A time series is a sequence of observations of the same quantity at successive dates: quarterly gross domestic product, the monthly unemployment rate, the daily price of a share. Unlike the cross-sectional data of the previous chapters, the observations cannot be assumed to be independent: what happens today depends on what happened yesterday. This section defines the probabilistic framework used to study this dependence: stochastic processes, the notion of stationarity and the autocorrelation functions.
+### page Processus stochastiques et stationnarité
+@@ T19f1ded2df
+Stochastic processes and stationarity
+@@ 3548d5bd22
+\subsubsection{Stochastic process and path}
+@@ 921a116c8b
+\subsubsection{Stochastic process and path}
+@@ a191ea8107
+We observe a series ⟨1⟩ over ⟨2⟩ dates. To make inference possible, it is regarded as the realisation of random variables ⟨3⟩, themselves taken from an infinite sequence of variables indexed by time.
+@@ e7369e6329
+We observe a series ⟨1⟩ over ⟨2⟩ dates. To make inference possible, it is regarded as the realisation of random variables ⟨3⟩, themselves taken from an infinite sequence of variables indexed by time.
+@@ 916d84e2ea
+⟨1⟩[Stochastic process]
+Let ⟨2⟩ be a probability space. A \emph{stochastic process} (in discrete time) is any sequence ⟨3⟩ of real random variables defined on this space. For every element ⟨4⟩ of ⟨5⟩, the sequence of real numbers ⟨6⟩ is called a \emph{path} of the process. When all the variables ⟨7⟩ have a second moment, the process is said to be \emph{second-order}, and for all integers ⟨8⟩ and ⟨9⟩ we define its mean function ⟨10⟩ and its autocovariance function ⟨11⟩.
+⟨12⟩
+@@ c618b5e2ce
+⟨1⟩[Stochastic process]
+Let ⟨2⟩ be a probability space. A \emph{stochastic process} (in discrete time) is any sequence ⟨3⟩ of real random variables defined on this space. For every element ⟨4⟩ of ⟨5⟩, the sequence of real numbers ⟨6⟩ is called a \emph{path} of the process. When all the variables ⟨7⟩ have a second moment, the process is said to be \emph{second-order}, and for all integers ⟨8⟩ and ⟨9⟩ we define its mean function ⟨10⟩ and its autocovariance function ⟨11⟩.
+⟨12⟩
+@@ eb0a59cdcb
+An observed series is therefore only one path, and indeed only a piece of a path. There is only one observation of each variable ⟨1⟩: without a further assumption, it is impossible to estimate ⟨2⟩, since one cannot average over a single value. Stationarity is precisely the assumption that allows the average over realisations, which is out of reach, to be replaced by the average over time.
+@@ 8ef8a9d86b
+An observed series is therefore only one path, and indeed only a piece of a path. There is only one observation of each variable ⟨1⟩: without a further assumption, it is impossible to estimate ⟨2⟩, since one cannot average over a single value. Stationarity is precisely the assumption that allows the average over realisations, which is out of reach, to be replaced by the average over time.
+@@ 07d721eb35
+\subsubsection{Strict stationarity and weak stationarity}
+@@ a60a53e29c
+\subsubsection{Strict stationarity and weak stationarity}
+@@ 47fd48331e
+⟨1⟩[Stationarity]
+Let ⟨2⟩ be a stochastic process.
+⟨3⟩
+\item It is \emph{strictly stationary} if, for every non-zero natural number ⟨4⟩, all integers ⟨5⟩ and every integer ⟨6⟩, the random vectors ⟨7⟩ and ⟨8⟩ have the same distribution.
+\item It is \emph{weakly stationary} (or second-order stationary) if it is second-order, if its expectation does not depend on the date, and if the covariance between two dates depends only on the gap between them: there exist a real number ⟨9⟩ and a function ⟨10⟩ from ⟨11⟩ to ⟨12⟩ such that, for all integers ⟨13⟩ and ⟨14⟩, ⟨15⟩ and ⟨16⟩.
+⟨17⟩
+⟨18⟩
+@@ 24edc845d0
+⟨1⟩[Stationarity]
+Let ⟨2⟩ be a stochastic process.
+⟨3⟩
+\item It is \emph{strictly stationary} if, for every non-zero natural number ⟨4⟩, all integers ⟨5⟩ and every integer ⟨6⟩, the random vectors ⟨7⟩ and ⟨8⟩ have the same distribution.
+\item It is \emph{weakly stationary} (or second-order stationary) if it is second-order, if its expectation does not depend on the date, and if the covariance between two dates depends only on the gap between them: there exist a real number ⟨9⟩ and a function ⟨10⟩ from ⟨11⟩ to ⟨12⟩ such that, for all integers ⟨13⟩ and ⟨14⟩, ⟨15⟩ and ⟨16⟩.
+⟨17⟩
+⟨18⟩
+@@ 6f8656bc30
+In the rest of the chapter, the word \emph{stationary} used alone refers to weak stationarity. This assumption is easier to check and is enough for the whole theory based on first- and second-order moments, that is, for least squares estimators and for linear forecasting.
+@@ f43cbeff78
+In the rest of the chapter, the word \emph{stationary} used alone refers to weak stationarity. This assumption is easier to check and is enough for the whole theory based on first- and second-order moments, that is, for least squares estimators and for linear forecasting.
+@@ f6ad32061a
+⟨1⟩[Link between the two notions]
+A second-order strictly stationary process is weakly stationary. The converse is false in general, but it holds for Gaussian processes, that is, those whose vectors ⟨2⟩ are all Gaussian.
+⟨3⟩
+@@ 0a05cea3ca
+⟨1⟩[Link between the two notions]
+A second-order strictly stationary process is weakly stationary. The converse is false in general, but it holds for Gaussian processes, that is, those whose vectors ⟨2⟩ are all Gaussian.
+⟨3⟩
+@@ 06c62e88bb
+⟨1⟩
+Assume ⟨2⟩ is strictly stationary and second-order. For every integer ⟨3⟩, ⟨4⟩ has the same distribution as ⟨5⟩, so ⟨6⟩. For all integers ⟨7⟩ and ⟨8⟩, the pair ⟨9⟩ has the same distribution as the pair ⟨10⟩, obtained by a shift of ⟨11⟩ dates, so ⟨12⟩, which depends only on ⟨13⟩. The process is therefore weakly stationary. Conversely, the distribution of a Gaussian vector is entirely determined by its expectation vector and its variance-covariance matrix. If the process is Gaussian and weakly stationary, the vectors ⟨14⟩ and ⟨15⟩ both have as expectation the vector whose coordinates all equal ⟨16⟩, and as variance-covariance matrix the matrix with general term ⟨17⟩: they therefore have the same distribution.
+⟨18⟩
+@@ bf3946d026
+⟨1⟩
+Assume ⟨2⟩ is strictly stationary and second-order. For every integer ⟨3⟩, ⟨4⟩ has the same distribution as ⟨5⟩, so ⟨6⟩. For all integers ⟨7⟩ and ⟨8⟩, the pair ⟨9⟩ has the same distribution as the pair ⟨10⟩, obtained by a shift of ⟨11⟩ dates, so ⟨12⟩, which depends only on ⟨13⟩. The process is therefore weakly stationary. Conversely, the distribution of a Gaussian vector is entirely determined by its expectation vector and its variance-covariance matrix. If the process is Gaussian and weakly stationary, the vectors ⟨14⟩ and ⟨15⟩ both have as expectation the vector whose coordinates all equal ⟨16⟩, and as variance-covariance matrix the matrix with general term ⟨17⟩: they therefore have the same distribution.
+⟨18⟩
+@@ 1e4b9cee79
+\subsubsection{White noise, random walk and deterministic trend}
+@@ 52212fd931
+\subsubsection{White noise, random walk and deterministic trend}
+@@ b54062d1fa
+⟨1⟩[White noise]
+Let ⟨2⟩ be a strictly positive real number. A process ⟨3⟩ is a \emph{white noise} with variance ⟨4⟩ if, for all distinct integers ⟨5⟩ and ⟨6⟩, ⟨7⟩, ⟨8⟩ and ⟨9⟩. It is called a \emph{strong white noise} when the variables ⟨10⟩ are moreover independent and identically distributed, and a \emph{Gaussian white noise} when they also follow the distribution ⟨11⟩.
+⟨12⟩
+@@ df75402686
+⟨1⟩[White noise]
+Let ⟨2⟩ be a strictly positive real number. A process ⟨3⟩ is a \emph{white noise} with variance ⟨4⟩ if, for all distinct integers ⟨5⟩ and ⟨6⟩, ⟨7⟩, ⟨8⟩ and ⟨9⟩. It is called a \emph{strong white noise} when the variables ⟨10⟩ are moreover independent and identically distributed, and a \emph{Gaussian white noise} when they also follow the distribution ⟨11⟩.
+⟨12⟩
+@@ 39d2f27d0a
+A white noise is stationary, with ⟨1⟩, ⟨2⟩ and ⟨3⟩ for every non-zero integer ⟨4⟩. It contains no dynamics: knowing the past does not help to forecast the present linearly. It is the elementary building block from which all the models of this chapter will be constructed. The disturbances of the linear model under the Gauss-Markov assumptions (section ⟨5⟩) form precisely a white noise.
+@@ 5230cf568f
+A white noise is stationary, with ⟨1⟩, ⟨2⟩ and ⟨3⟩ for every non-zero integer ⟨4⟩. It contains no dynamics: knowing the past does not help to forecast the present linearly. It is the elementary building block from which all the models of this chapter will be constructed. The disturbances of the linear model under the Gauss-Markov assumptions (section ⟨5⟩) form precisely a white noise.
+@@ 147245c231
+⟨1⟩[The random walk is not stationary]
+Let ⟨2⟩ be a white noise with variance ⟨3⟩. The \emph{random walk} ⟨4⟩ is defined by ⟨5⟩ and ⟨6⟩ for every non-zero natural number ⟨7⟩. Then, for all natural numbers ⟨8⟩ and ⟨9⟩:
+@@ e4383064e3
+⟨1⟩[The random walk is not stationary]
+Let ⟨2⟩ be a white noise with variance ⟨3⟩. The \emph{random walk} ⟨4⟩ is defined by ⟨5⟩ and ⟨6⟩ for every non-zero natural number ⟨7⟩. Then, for all natural numbers ⟨8⟩ and ⟨9⟩:
+@@ 5d9829798c
+The variance depends on the date: the random walk is not stationary.
+⟨1⟩
+@@ 4f0a0c2d97
+The variance depends on the date: the random walk is not stationary.
+⟨1⟩
+@@ 95867a76c2
+The variance depends on the date: the random walk is not stationary.
+⟨1⟩
+@@ 3d8c72ef34
+⟨1⟩
+By an immediate induction, ⟨2⟩ for every non-zero natural number ⟨3⟩. By linearity of expectation, ⟨4⟩. Since the ⟨5⟩ are pairwise uncorrelated, the variance of their sum is the sum of their variances, namely ⟨6⟩. Finally, ⟨7⟩, and the variables ⟨8⟩ are uncorrelated with ⟨9⟩, which depends only on ⟨10⟩: hence ⟨11⟩.
+⟨12⟩
+@@ baa35aaae2
+⟨1⟩
+By an immediate induction, ⟨2⟩ for every non-zero natural number ⟨3⟩. By linearity of expectation, ⟨4⟩. Since the ⟨5⟩ are pairwise uncorrelated, the variance of their sum is the sum of their variances, namely ⟨6⟩. Finally, ⟨7⟩, and the variables ⟨8⟩ are uncorrelated with ⟨9⟩, which depends only on ⟨10⟩: hence ⟨11⟩.
+⟨12⟩
+@@ 68525d9d5d
+The random walk is the reference model for stock prices and exchange rates: each shock ⟨1⟩ is added for good to the level of the series, so the dispersion of the possible paths grows with time. Another example of non-stationarity is the \emph{deterministic trend} ⟨2⟩, with non-zero ⟨3⟩: its variance is constant, equal to ⟨4⟩, but its expectation ⟨5⟩ depends on the date. The two situations do not call for the same treatment, as will be seen in subsection ⟨6⟩.
+@@ a1c070179a
+The random walk is the reference model for stock prices and exchange rates: each shock ⟨1⟩ is added for good to the level of the series, so the dispersion of the possible paths grows with time. Another example of non-stationarity is the \emph{deterministic trend} ⟨2⟩, with non-zero ⟨3⟩: its variance is constant, equal to ⟨4⟩, but its expectation ⟨5⟩ depends on the date. The two situations do not call for the same treatment, as will be seen in subsection ⟨6⟩.
+@@ 0cb0bd8767
+⟨1⟩[A series that “oscillates around a value” is not necessarily stationary]
+Stationarity is a property of the process, not of the observed path. A random walk can remain within the same range for several years, and a very persistent stationary process can stray away from it for a long time. The plot of the series gives clues (trend, rising variance, seasonality), but only tests, such as those of section ⟨2⟩, allow a conclusion.
+⟨3⟩
+@@ e836d07e91
+⟨1⟩[A series that “oscillates around a value” is not necessarily stationary]
+Stationarity is a property of the process, not of the observed path. A random walk can remain within the same range for several years, and a very persistent stationary process can stray away from it for a long time. The plot of the series gives clues (trend, rising variance, seasonality), but only tests, such as those of section ⟨2⟩, allow a conclusion.
+⟨3⟩
+### page Fonctions d'autocovariance et d'autocorrélation
+@@ T31cc4a59e1
+Autocovariance and autocorrelation functions
+@@ 6d4df73a71
+\subsubsection{Autocovariance and autocorrelation}
+@@ 8dead3dc74
+\subsubsection{Autocovariance and autocorrelation}
+@@ a98bc98145
+⟨1⟩[Autocovariance and autocorrelation functions]
+Let ⟨2⟩ be a stationary process. Its \emph{autocovariance function} is the function ⟨3⟩ defined, for every integer ⟨4⟩, by ⟨5⟩. When ⟨6⟩, its \emph{autocorrelation function} is the function ⟨7⟩ defined, for every integer ⟨8⟩, by ⟨9⟩. The plot of ⟨10⟩ for ⟨11⟩ is called the \emph{correlogram}.
+⟨12⟩
+@@ a6f753be60
+⟨1⟩[Autocovariance and autocorrelation functions]
+Let ⟨2⟩ be a stationary process. Its \emph{autocovariance function} is the function ⟨3⟩ defined, for every integer ⟨4⟩, by ⟨5⟩. When ⟨6⟩, its \emph{autocorrelation function} is the function ⟨7⟩ defined, for every integer ⟨8⟩, by ⟨9⟩. The plot of ⟨10⟩ for ⟨11⟩ is called the \emph{correlogram}.
+⟨12⟩
+@@ 3b1b78cf40
+Since ⟨1⟩, the number ⟨2⟩ is the linear correlation coefficient between ⟨3⟩ and ⟨4⟩. It measures the memory of the process: ⟨5⟩ close to 1 means that a high value today is very likely to be followed by a high value tomorrow.
+@@ 05ea385b92
+Since ⟨1⟩, the number ⟨2⟩ is the linear correlation coefficient between ⟨3⟩ and ⟨4⟩. It measures the memory of the process: ⟨5⟩ close to 1 means that a high value today is very likely to be followed by a high value tomorrow.
+@@ 7ce2eea683
+⟨1⟩[Properties of the autocovariance function]
+Let ⟨2⟩ be a stationary process with autocovariance function ⟨3⟩. Then:
+⟨4⟩
+\item ⟨5⟩ and, for every integer ⟨6⟩, ⟨7⟩ and ⟨8⟩;
+\item the function ⟨9⟩ is \emph{positive semi-definite}: for every non-zero natural number ⟨10⟩, all integers ⟨11⟩ and all real numbers ⟨12⟩:
+@@ 466dccb52b
+⟨1⟩[Properties of the autocovariance function]
+Let ⟨2⟩ be a stationary process with autocovariance function ⟨3⟩. Then:
+⟨4⟩
+\item ⟨5⟩ and, for every integer ⟨6⟩, ⟨7⟩ and ⟨8⟩;
+\item the function ⟨9⟩ is \emph{positive semi-definite}: for every non-zero natural number ⟨10⟩, all integers ⟨11⟩ and all real numbers ⟨12⟩:
+@@ 8c870317aa
+⟨1⟩
+We have ⟨2⟩. By symmetry of the covariance and stationarity, ⟨3⟩. The Cauchy-Schwarz inequality applied to the centred variables gives ⟨4⟩. Finally, by bilinearity of the covariance, the variance of the linear combination ⟨5⟩ is:
+@@ e5ecf1cfc8
+⟨1⟩
+We have ⟨2⟩. By symmetry of the covariance and stationarity, ⟨3⟩. The Cauchy-Schwarz inequality applied to the centred variables gives ⟨4⟩. Finally, by bilinearity of the covariance, the variance of the linear combination ⟨5⟩ is:
+@@ 9f67d8ffeb
+A variance being non-negative, so is this double sum.
+⟨1⟩
+@@ 02d4cde543
+A variance being non-negative, so is this double sum.
+⟨1⟩
+@@ ab0913a528
+A variance being non-negative, so is this double sum.
+⟨1⟩
+@@ c7a56a636e
+The second property means that, for every integer ⟨1⟩, the matrix ⟨2⟩ with general term ⟨3⟩, the variance-covariance matrix of the vector ⟨4⟩, is symmetric and positive semi-definite. Not every function can therefore be an autocorrelation function: for example, there is no stationary process with ⟨5⟩, because the corresponding matrix ⟨6⟩ would have a negative determinant.
+@@ 3a43e67796
+The second property means that, for every integer ⟨1⟩, the matrix ⟨2⟩ with general term ⟨3⟩, the variance-covariance matrix of the vector ⟨4⟩, is symmetric and positive semi-definite. Not every function can therefore be an autocorrelation function: for example, there is no stationary process with ⟨5⟩, because the corresponding matrix ⟨6⟩ would have a negative determinant.
+@@ 52a8c7e32e
+\subsubsection{Partial autocorrelation}
+@@ 49fd004ab4
+\subsubsection{Partial autocorrelation}
+@@ a09a43c828
+In a very persistent process, ⟨1⟩ and ⟨2⟩ are correlated even if ⟨3⟩ influences ⟨4⟩ only through ⟨5⟩. The partial autocorrelation measures the link between ⟨6⟩ and ⟨7⟩ once what passes through the intermediate dates has been removed, exactly as the coefficient of a multiple regression measures an effect all else being equal (section ⟨8⟩).
+@@ 604721f37a
+In a very persistent process, ⟨1⟩ and ⟨2⟩ are correlated even if ⟨3⟩ influences ⟨4⟩ only through ⟨5⟩. The partial autocorrelation measures the link between ⟨6⟩ and ⟨7⟩ once what passes through the intermediate dates has been removed, exactly as the coefficient of a multiple regression measures an effect all else being equal (section ⟨8⟩).
+@@ e1c16148a3
+⟨1⟩[Partial autocorrelation]
+Let ⟨2⟩ be a centred stationary process and ⟨3⟩ a non-zero natural number. Let ⟨4⟩ denote the best linear approximation of ⟨5⟩ by ⟨6⟩, that is, the linear combination that minimises the mean squared error ⟨7⟩. The \emph{partial autocorrelation of order} ⟨8⟩ is the last coefficient ⟨9⟩.
+⟨10⟩
+@@ bc37634143
+⟨1⟩[Partial autocorrelation]
+Let ⟨2⟩ be a centred stationary process and ⟨3⟩ a non-zero natural number. Let ⟨4⟩ denote the best linear approximation of ⟨5⟩ by ⟨6⟩, that is, the linear combination that minimises the mean squared error ⟨7⟩. The \emph{partial autocorrelation of order} ⟨8⟩ is the last coefficient ⟨9⟩.
+⟨10⟩
+@@ 34bb5315d0
+⟨1⟩[Computing the partial autocorrelation]
+The coefficients ⟨2⟩ solve the linear system ⟨3⟩, where ⟨4⟩ is the column vector with coordinates ⟨5⟩. In particular:
+@@ f2e2025c38
+⟨1⟩[Computing the partial autocorrelation]
+The coefficients ⟨2⟩ solve the linear system ⟨3⟩, where ⟨4⟩ is the column vector with coordinates ⟨5⟩. In particular:
+@@ 9e1d617fea
+⟨1⟩
+The function ⟨2⟩, where ⟨3⟩ is the vector with coordinates ⟨4⟩, expands as ⟨5⟩, since ⟨6⟩ and ⟨7⟩. It is a convex quadratic function, since ⟨8⟩ is positive semi-definite; its gradient ⟨9⟩ vanishes exactly when ⟨10⟩ (these are the least squares normal equations, written with the theoretical moments). For ⟨11⟩, we obtain ⟨12⟩, that is ⟨13⟩. For ⟨14⟩, dividing by ⟨15⟩, the system reads:
+@@ c9b800f4f3
+⟨1⟩
+The function ⟨2⟩, where ⟨3⟩ is the vector with coordinates ⟨4⟩, expands as ⟨5⟩, since ⟨6⟩ and ⟨7⟩. It is a convex quadratic function, since ⟨8⟩ is positive semi-definite; its gradient ⟨9⟩ vanishes exactly when ⟨10⟩ (these are the least squares normal equations, written with the theoretical moments). For ⟨11⟩, we obtain ⟨12⟩, that is ⟨13⟩. For ⟨14⟩, dividing by ⟨15⟩, the system reads:
+@@ 59d7c74516
+When ⟨1⟩, this system has determinant ⟨2⟩, and Cramer's rule gives ⟨3⟩.
+⟨4⟩
+@@ c2cbc34f07
+When ⟨1⟩, this system has determinant ⟨2⟩, and Cramer's rule gives ⟨3⟩.
+⟨4⟩
+@@ ad1bff09ea
+When ⟨1⟩, this system has determinant ⟨2⟩, and Cramer's rule gives ⟨3⟩.
+⟨4⟩
+@@ edb3f79436
+The pair formed by the correlogram and the partial correlogram is the identification tool for the models of section ⟨1⟩: we shall see that the autocorrelation of a moving average process of order ⟨2⟩ vanishes after ⟨3⟩ lags, and that its partial autocorrelation vanishes after ⟨4⟩ lags for an autoregressive process of order ⟨5⟩.
+@@ 2739893d8f
+The pair formed by the correlogram and the partial correlogram is the identification tool for the models of section ⟨1⟩: we shall see that the autocorrelation of a moving average process of order ⟨2⟩ vanishes after ⟨3⟩ lags, and that its partial autocorrelation vanishes after ⟨4⟩ lags for an autoregressive process of order ⟨5⟩.
+### page Opérateur retard et filtres linéaires
+@@ Td563ccd92e
+Lag operator and linear filters
+@@ 127d5c6bce
+\subsubsection{The lag operator}
+@@ eebec54f7a
+\subsubsection{The lag operator}
+@@ aca2f6b8d3
+⟨1⟩[Lag operator and difference operator]
+The \emph{lag operator} ⟨2⟩ maps a process ⟨3⟩ to the process shifted by one date: ⟨4⟩. For every natural number ⟨5⟩, we write ⟨6⟩, with ⟨7⟩. For every polynomial ⟨8⟩ with real coefficients, we set ⟨9⟩. The \emph{difference operator} is ⟨10⟩, so that ⟨11⟩.
+⟨12⟩
+@@ 3761e5787b
+⟨1⟩[Lag operator and difference operator]
+The \emph{lag operator} ⟨2⟩ maps a process ⟨3⟩ to the process shifted by one date: ⟨4⟩. For every natural number ⟨5⟩, we write ⟨6⟩, with ⟨7⟩. For every polynomial ⟨8⟩ with real coefficients, we set ⟨9⟩. The \emph{difference operator} is ⟨10⟩, so that ⟨11⟩.
+⟨12⟩
+@@ caf23ce20b
+This notation turns relations between dates into computations on polynomials. Thus the random walk of subsection ⟨1⟩ is written ⟨2⟩, and the relation ⟨3⟩ is written ⟨4⟩. Polynomial operators compose as polynomials multiply: ⟨5⟩, which makes it possible to factorise a recurrence relation.
+@@ 49849fc29b
+This notation turns relations between dates into computations on polynomials. Thus the random walk of subsection ⟨1⟩ is written ⟨2⟩, and the relation ⟨3⟩ is written ⟨4⟩. Polynomial operators compose as polynomials multiply: ⟨5⟩, which makes it possible to factorise a recurrence relation.
+@@ e48c43747d
+\subsubsection{Linear filters}
+@@ 203720e74a
+\subsubsection{Linear filters}
+@@ 6e8b6ee3fc
+⟨1⟩[Filtering a stationary process]
+Let ⟨2⟩ be a stationary process with mean ⟨3⟩ and autocovariance function ⟨4⟩, and ⟨5⟩ an absolutely summable real sequence, that is, one satisfying ⟨6⟩. Then, for every integer ⟨7⟩, the series ⟨8⟩ converges almost surely and in mean square, and the process ⟨9⟩ is stationary, with mean ⟨10⟩ and autocovariance function given, for every integer ⟨11⟩, by:
+@@ 303665369b
+⟨1⟩[Filtering a stationary process]
+Let ⟨2⟩ be a stationary process with mean ⟨3⟩ and autocovariance function ⟨4⟩, and ⟨5⟩ an absolutely summable real sequence, that is, one satisfying ⟨6⟩. Then, for every integer ⟨7⟩, the series ⟨8⟩ converges almost surely and in mean square, and the process ⟨9⟩ is stationary, with mean ⟨10⟩ and autocovariance function given, for every integer ⟨11⟩, by:
+@@ 6a0db02c81
+⟨1⟩[Proof (for a finite sum)]
+We prove the formula when only finitely many coefficients ⟨2⟩ are non-zero; the general case follows by passing to the limit, which absolute summability justifies. By linearity of expectation, ⟨3⟩, which does not depend on ⟨4⟩. By bilinearity of the covariance:
+@@ d70701727e
+⟨1⟩[Proof (for a finite sum)]
+We prove the formula when only finitely many coefficients ⟨2⟩ are non-zero; the general case follows by passing to the limit, which absolute summability justifies. By linearity of expectation, ⟨3⟩, which does not depend on ⟨4⟩. By bilinearity of the covariance:
+@@ d66bda76c3
+This quantity depends only on ⟨1⟩: the process ⟨2⟩ is stationary.
+⟨3⟩
+@@ ee89cf02fa
+This quantity depends only on ⟨1⟩: the process ⟨2⟩ is stationary.
+⟨3⟩
+@@ 9b84871c6b
+This quantity depends only on ⟨1⟩: the process ⟨2⟩ is stationary.
+⟨3⟩
+@@ 7d636f1d1f
+Applied to a white noise with variance ⟨1⟩, for which ⟨2⟩ is zero unless ⟨3⟩, the formula simplifies to ⟨4⟩. All the autocovariances of the processes of section ⟨5⟩ will be computed in this way.
+@@ 6505ae221a
+Applied to a white noise with variance ⟨1⟩, for which ⟨2⟩ is zero unless ⟨3⟩, the formula simplifies to ⟨4⟩. All the autocovariances of the processes of section ⟨5⟩ will be computed in this way.
+@@ 39ff4d487b
+\subsubsection{Inverting a polynomial in ⟨1⟩}
+@@ 7df165d1ce
+\subsubsection{Inverting a polynomial in ⟨1⟩}
+@@ 8b1e809dd9
+Let ⟨1⟩ be a real number with ⟨2⟩. For every natural number ⟨3⟩, we have the identity ⟨4⟩. As ⟨5⟩ tends to ⟨6⟩, the term ⟨7⟩ tends to 0 in mean square for every stationary process, since its second moment is bounded by ⟨8⟩. We can therefore write:
+@@ abbe2bba0d
+Let ⟨1⟩ be a real number with ⟨2⟩. For every natural number ⟨3⟩, we have the identity ⟨4⟩. As ⟨5⟩ tends to ⟨6⟩, the term ⟨7⟩ tends to 0 in mean square for every stationary process, since its second moment is bounded by ⟨8⟩. We can therefore write:
+@@ 9e54c42273
+More generally, a polynomial ⟨1⟩ whose complex roots all have modulus strictly greater than 1 factorises into a product of terms ⟨2⟩ with ⟨3⟩, and can be inverted into an absolutely summable series of powers of ⟨4⟩. This criterion of roots outside the unit circle governs the stationarity and invertibility of ARMA processes.
+@@ 6ab6235b0e
+More generally, a polynomial ⟨1⟩ whose complex roots all have modulus strictly greater than 1 factorises into a product of terms ⟨2⟩ with ⟨3⟩, and can be inverted into an absolutely summable series of powers of ⟨4⟩. This criterion of roots outside the unit circle governs the stationarity and invertibility of ARMA processes.
+@@ bcee160d58
+More generally, a polynomial ⟨1⟩ whose complex roots all have modulus strictly greater than 1 factorises into a product of terms ⟨2⟩ with ⟨3⟩, and can be inverted into an absolutely summable series of powers of ⟨4⟩. This criterion of roots outside the unit circle governs the stationarity and invertibility of ARMA processes.
+@@ e5ef5ca1eb
+\subsubsection{Wold's theorem}
+@@ 821457e930
+\subsubsection{Wold's theorem}
+@@ eac5e07261
+⟨1⟩[Wold decomposition]
+Let ⟨2⟩ be a centred, non-deterministic stationary process, that is, one such that the best linear forecast of ⟨3⟩ from its whole past has an error with strictly positive variance. Then ⟨4⟩ can be written uniquely as:
+@@ 119864ff2b
+⟨1⟩[Wold decomposition]
+Let ⟨2⟩ be a centred, non-deterministic stationary process, that is, one such that the best linear forecast of ⟨3⟩ from its whole past has an error with strictly positive variance. Then ⟨4⟩ can be written uniquely as:
+@@ 2fc035f30a
+where ⟨1⟩, ⟨2⟩, ⟨3⟩ is the white noise of one-step forecast errors, called the \emph{innovation process}, and ⟨4⟩ is a deterministic process (perfectly predictable linearly from its past), uncorrelated with the innovations.
+⟨5⟩
+@@ 59c1962314
+where ⟨1⟩, ⟨2⟩, ⟨3⟩ is the white noise of one-step forecast errors, called the \emph{innovation process}, and ⟨4⟩ is a deterministic process (perfectly predictable linearly from its past), uncorrelated with the innovations.
+⟨5⟩
+@@ 4400d3ddfa
+where ⟨1⟩, ⟨2⟩, ⟨3⟩ is the white noise of one-step forecast errors, called the \emph{innovation process}, and ⟨4⟩ is a deterministic process (perfectly predictable linearly from its past), uncorrelated with the innovations.
+⟨5⟩
+@@ 29e844e470
+This theorem, due to \citet{Wold1938}, is admitted. It justifies the whole approach of this chapter: up to a deterministic component (a perfectly regular seasonality, for example), every stationary process is an infinite moving average of its innovations. The ARMA models of the next section are parsimonious approximations of this infinite moving average, which describe it with a small number of parameters.
+@@ ebe38a1893
+This theorem, due to \citet{Wold1938}, is admitted. It justifies the whole approach of this chapter: up to a deterministic component (a perfectly regular seasonality, for example), every stationary process is an infinite moving average of its innovations. The ARMA models of the next section are parsimonious approximations of this infinite moving average, which describe it with a small number of parameters.
+### page Estimation des moments et tests de bruit blanc
+@@ Te60bffe20d
+Estimating the moments and testing for white noise
+@@ e5adc287ca
+\subsubsection{The sample mean}
+@@ 8175d08aee
+\subsubsection{The sample mean}
+@@ 6758226168
+⟨1⟩[Variance of the sample mean]
+Let ⟨2⟩ be a stationary process with mean ⟨3⟩ and autocovariance function ⟨4⟩, and ⟨5⟩. Then ⟨6⟩ and:
+@@ 8e33261061
+⟨1⟩[Variance of the sample mean]
+Let ⟨2⟩ be a stationary process with mean ⟨3⟩ and autocovariance function ⟨4⟩, and ⟨5⟩. Then ⟨6⟩ and:
+@@ 859a1fde7e
+If moreover ⟨1⟩, then ⟨2⟩ tends to ⟨3⟩ as ⟨4⟩ tends to ⟨5⟩, and ⟨6⟩ converges in mean square, hence in probability, to ⟨7⟩.
+⟨8⟩
+@@ 12f680167c
+If moreover ⟨1⟩, then ⟨2⟩ tends to ⟨3⟩ as ⟨4⟩ tends to ⟨5⟩, and ⟨6⟩ converges in mean square, hence in probability, to ⟨7⟩.
+⟨8⟩
+@@ aadb07351c
+If moreover ⟨1⟩, then ⟨2⟩ tends to ⟨3⟩ as ⟨4⟩ tends to ⟨5⟩, and ⟨6⟩ converges in mean square, hence in probability, to ⟨7⟩.
+⟨8⟩
+@@ 11a82d3838
+⟨1⟩
+Unbiasedness follows from linearity of expectation. By bilinearity of the covariance, ⟨2⟩. Group the pairs ⟨3⟩ by their gap ⟨4⟩, between ⟨5⟩ and ⟨6⟩: the gap ⟨7⟩ is reached by exactly ⟨8⟩ pairs. Hence:
+@@ f205c106b4
+⟨1⟩
+Unbiasedness follows from linearity of expectation. By bilinearity of the covariance, ⟨2⟩. Group the pairs ⟨3⟩ by their gap ⟨4⟩, between ⟨5⟩ and ⟨6⟩: the gap ⟨7⟩ is reached by exactly ⟨8⟩ pairs. Hence:
+@@ ea718b8829
+If ⟨1⟩ is finite, each term ⟨2⟩ tends to ⟨3⟩ and is bounded in absolute value by ⟨4⟩: by dominated convergence for series, ⟨5⟩ tends to ⟨6⟩. The variance of ⟨7⟩ therefore tends to 0, which is convergence in mean square; the Bienaymé-Chebyshev inequality gives convergence in probability.
+⟨8⟩
+@@ b4fd74ff82
+If ⟨1⟩ is finite, each term ⟨2⟩ tends to ⟨3⟩ and is bounded in absolute value by ⟨4⟩: by dominated convergence for series, ⟨5⟩ tends to ⟨6⟩. The variance of ⟨7⟩ therefore tends to 0, which is convergence in mean square; the Bienaymé-Chebyshev inequality gives convergence in probability.
+⟨8⟩
+@@ 20acec87fb
+If ⟨1⟩ is finite, each term ⟨2⟩ tends to ⟨3⟩ and is bounded in absolute value by ⟨4⟩: by dominated convergence for series, ⟨5⟩ tends to ⟨6⟩. The variance of ⟨7⟩ therefore tends to 0, which is convergence in mean square; the Bienaymé-Chebyshev inequality gives convergence in probability.
+⟨8⟩
+@@ ad664968d2
+The quantity ⟨1⟩ is called the \emph{long-run variance}. With positive autocorrelations, it exceeds ⟨2⟩: the sample mean is less precise than if the observations were independent, because each new observation partly repeats the information of the previous one. This is exactly the phenomenon corrected by the Newey-West estimator of subsection ⟨3⟩, which estimates this long-run variance.
+@@ 32a7daf093
+The quantity ⟨1⟩ is called the \emph{long-run variance}. With positive autocorrelations, it exceeds ⟨2⟩: the sample mean is less precise than if the observations were independent, because each new observation partly repeats the information of the previous one. This is exactly the phenomenon corrected by the Newey-West estimator of subsection ⟨3⟩, which estimates this long-run variance.
+@@ 41a6db51a6
+\subsubsection{Sample autocovariances and autocorrelations}
+@@ c73b46bda0
+\subsubsection{Sample autocovariances and autocorrelations}
+@@ f1b4a9acb8
+⟨1⟩[Sample autocorrelations]
+From the observations ⟨2⟩, we define, for every integer ⟨3⟩ between 0 and ⟨4⟩, the sample autocovariance and the sample autocorrelation of order ⟨5⟩ by:
+@@ 4f43308f19
+⟨1⟩[Sample autocorrelations]
+From the observations ⟨2⟩, we define, for every integer ⟨3⟩ between 0 and ⟨4⟩, the sample autocovariance and the sample autocorrelation of order ⟨5⟩ by:
+@@ 9b8a6ddf60
+We divide by ⟨1⟩, and not by the number ⟨2⟩ of terms in the sum: the estimator is slightly biased, but this convention guarantees that the matrix of the ⟨3⟩ remains positive semi-definite, like that of the true autocovariances. The sample partial autocorrelations ⟨4⟩ are obtained by replacing the ⟨5⟩ by the ⟨6⟩ in the system of subsection ⟨7⟩, or, in an asymptotically equivalent way, as the last coefficient of the least squares regression of ⟨8⟩ on a constant and ⟨9⟩.
+@@ 979b939a4d
+We divide by ⟨1⟩, and not by the number ⟨2⟩ of terms in the sum: the estimator is slightly biased, but this convention guarantees that the matrix of the ⟨3⟩ remains positive semi-definite, like that of the true autocovariances. The sample partial autocorrelations ⟨4⟩ are obtained by replacing the ⟨5⟩ by the ⟨6⟩ in the system of subsection ⟨7⟩, or, in an asymptotically equivalent way, as the last coefficient of the least squares regression of ⟨8⟩ on a constant and ⟨9⟩.
+@@ 33bc37af3c
+\subsubsection{Confidence bands of the correlogram}
+@@ e9b6ccf117
+\subsubsection{Confidence bands of the correlogram}
+@@ 18149799c6
+⟨1⟩[Asymptotic distribution of the autocorrelations of a strong white noise]
+If ⟨2⟩ is a strong white noise with finite variance, then, for every non-zero natural number ⟨3⟩, the vector ⟨4⟩ converges in distribution to the centred normal distribution with variance-covariance matrix ⟨5⟩.
+⟨6⟩
+@@ 41e2703bec
+⟨1⟩[Asymptotic distribution of the autocorrelations of a strong white noise]
+If ⟨2⟩ is a strong white noise with finite variance, then, for every non-zero natural number ⟨3⟩, the vector ⟨4⟩ converges in distribution to the centred normal distribution with variance-covariance matrix ⟨5⟩.
+⟨6⟩
+@@ 3a95be5fe7
+This result is admitted. It means that, for a white noise, each sample autocorrelation approximately follows the distribution ⟨1⟩. The bands ⟨2⟩ are therefore drawn on the correlogram: under the white noise hypothesis, about 95~\% of the bars should stay inside them. For ⟨3⟩, the bands are ⟨4⟩. More generally, for a moving average process of order ⟨5⟩, \emph{Bartlett's formula} gives, for every integer ⟨6⟩ strictly greater than ⟨7⟩, an asymptotic variance of ⟨8⟩ equal to ⟨9⟩: the bands widen when testing that the autocorrelations beyond order ⟨10⟩ are zero. Likewise, for an autoregressive process of order ⟨11⟩, the sample partial autocorrelations of order greater than ⟨12⟩ approximately follow the distribution ⟨13⟩.
+@@ eaf8e31d3e
+This result is admitted. It means that, for a white noise, each sample autocorrelation approximately follows the distribution ⟨1⟩. The bands ⟨2⟩ are therefore drawn on the correlogram: under the white noise hypothesis, about 95~\% of the bars should stay inside them. For ⟨3⟩, the bands are ⟨4⟩. More generally, for a moving average process of order ⟨5⟩, \emph{Bartlett's formula} gives, for every integer ⟨6⟩ strictly greater than ⟨7⟩, an asymptotic variance of ⟨8⟩ equal to ⟨9⟩: the bands widen when testing that the autocorrelations beyond order ⟨10⟩ are zero. Likewise, for an autoregressive process of order ⟨11⟩, the sample partial autocorrelations of order greater than ⟨12⟩ approximately follow the distribution ⟨13⟩.
+@@ 326f143754
+\subsubsection{Portmanteau tests}
+@@ 7bed8a6767
+\subsubsection{Portmanteau tests}
+@@ a93b790cd2
+Looking at twenty bars one by one mechanically leads to finding one outside the bands one time in twenty, even for a white noise. \emph{Portmanteau} tests jointly test that the first ⟨1⟩ autocorrelations are zero. By the previous theorem, under the strong white noise hypothesis, ⟨2⟩ is the sum of the squares of ⟨3⟩ asymptotically independent standard normal variables: this is the statistic of \citet{BoxPierce1970}, which asymptotically follows a ⟨4⟩ distribution with ⟨5⟩ degrees of freedom. \citet{LjungBox1978} propose a version that is better calibrated in small samples:
+@@ efab988557
+Looking at twenty bars one by one mechanically leads to finding one outside the bands one time in twenty, even for a white noise. \emph{Portmanteau} tests jointly test that the first ⟨1⟩ autocorrelations are zero. By the previous theorem, under the strong white noise hypothesis, ⟨2⟩ is the sum of the squares of ⟨3⟩ asymptotically independent standard normal variables: this is the statistic of \citet{BoxPierce1970}, which asymptotically follows a ⟨4⟩ distribution with ⟨5⟩ degrees of freedom. \citet{LjungBox1978} propose a version that is better calibrated in small samples:
+@@ f94d360de5
+The white noise hypothesis is rejected at level ⟨1⟩ when ⟨2⟩ exceeds the quantile of order ⟨3⟩ of the ⟨4⟩ distribution with ⟨5⟩ degrees of freedom. When the test is applied to the residuals of an estimated ARMA⟨6⟩ model, the number ⟨7⟩ of estimated parameters is subtracted from the number of degrees of freedom. These tests were already presented, for the residuals of a regression, in subsection ⟨8⟩.
+@@ 26e12783cd
+The white noise hypothesis is rejected at level ⟨1⟩ when ⟨2⟩ exceeds the quantile of order ⟨3⟩ of the ⟨4⟩ distribution with ⟨5⟩ degrees of freedom. When the test is applied to the residuals of an estimated ARMA⟨6⟩ model, the number ⟨7⟩ of estimated parameters is subtracted from the number of degrees of freedom. These tests were already presented, for the residuals of a regression, in subsection ⟨8⟩.
+@@ 4dcb87851e
+The white noise hypothesis is rejected at level ⟨1⟩ when ⟨2⟩ exceeds the quantile of order ⟨3⟩ of the ⟨4⟩ distribution with ⟨5⟩ degrees of freedom. When the test is applied to the residuals of an estimated ARMA⟨6⟩ model, the number ⟨7⟩ of estimated parameters is subtracted from the number of degrees of freedom. These tests were already presented, for the residuals of a regression, in subsection ⟨8⟩.
+@@ c5e245c026
+⟨1⟩
+We simulate a Gaussian white noise and a random walk, then plot their correlograms and apply the Ljung-Box test:
+@@ 37b5447cc8
+⟨1⟩
+We simulate a Gaussian white noise and a random walk, then plot their correlograms and apply the Ljung-Box test:
+@@ 93ce5dfc84
+The correlogram of the random walk decays very slowly from a value close to 1, and its partial autocorrelation of order 1 is close to 1 while the following ones are negligible: this is the visual signature of a unit root, which section ⟨1⟩ will teach how to test.
+@@ 70b6779f07
+The correlogram of the random walk decays very slowly from a value close to 1, and its partial autocorrelation of order 1 is close to 1 while the following ones are negligible: this is the visual signature of a unit root, which section ⟨1⟩ will teach how to test.
+### page Processus ARMA
+@@ T157a6f2214
+ARMA processes
+@@ 24c7110e7d
+Wold's theorem represents every stationary process as an infinite moving average of its innovations, but infinitely many coefficients cannot be estimated. ARMA processes (\emph{autoregressive moving average}) approximate this representation with a small number of parameters, by combining two mechanisms: dependence on the past values of the process (autoregressive part) and dependence on past shocks (moving average part). This section studies their properties, then presents the approach of \citet{BoxJenkins1970} to identify them, estimate them and use them for forecasting.
+@@ a7c5b1e168
+Wold's theorem represents every stationary process as an infinite moving average of its innovations, but infinitely many coefficients cannot be estimated. ARMA processes (\emph{autoregressive moving average}) approximate this representation with a small number of parameters, by combining two mechanisms: dependence on the past values of the process (autoregressive part) and dependence on past shocks (moving average part). This section studies their properties, then presents the approach of \citet{BoxJenkins1970} to identify them, estimate them and use them for forecasting.
+### page Processus moyennes mobiles
+@@ Ta0be590eb7
+Moving average processes
+@@ e05e3d580e
+\subsubsection{Definition and moments}
+@@ 5e8715dcfb
+\subsubsection{Definition and moments}
+@@ 8444d603af
+⟨1⟩[Moving average process]
+Let ⟨2⟩ be a non-zero natural number, ⟨3⟩ real numbers with ⟨4⟩, and ⟨5⟩ a white noise with variance ⟨6⟩. The process defined, for every integer ⟨7⟩, by:
+@@ ceb6179177
+⟨1⟩[Moving average process]
+Let ⟨2⟩ be a non-zero natural number, ⟨3⟩ real numbers with ⟨4⟩, and ⟨5⟩ a white noise with variance ⟨6⟩. The process defined, for every integer ⟨7⟩, by:
+@@ 1bbfc67c78
+is called a \emph{moving average process of order} ⟨1⟩, written MA⟨2⟩. With ⟨3⟩, it is written ⟨4⟩.
+⟨5⟩
+@@ 61a88a7baf
+is called a \emph{moving average process of order} ⟨1⟩, written MA⟨2⟩. With ⟨3⟩, it is written ⟨4⟩.
+⟨5⟩
+@@ d8ff634370
+is called a \emph{moving average process of order} ⟨1⟩, written MA⟨2⟩. With ⟨3⟩, it is written ⟨4⟩.
+⟨5⟩
+@@ 43aa82a099
+⟨1⟩[Moments of an MA⟨2⟩ process]
+An MA⟨3⟩ process is stationary, whatever the values of its coefficients. Setting ⟨4⟩, its mean is ⟨5⟩ and its autocovariance function is given, for every natural number ⟨6⟩, by:
+@@ a12ac4e0bb
+⟨1⟩[Moments of an MA⟨2⟩ process]
+An MA⟨3⟩ process is stationary, whatever the values of its coefficients. Setting ⟨4⟩, its mean is ⟨5⟩ and its autocovariance function is given, for every natural number ⟨6⟩, by:
+@@ 3259add6df
+In particular, ⟨1⟩, and the autocorrelation of an MA⟨2⟩ process is zero beyond order ⟨3⟩.
+⟨4⟩
+@@ a20180b0ce
+In particular, ⟨1⟩, and the autocorrelation of an MA⟨2⟩ process is zero beyond order ⟨3⟩.
+⟨4⟩
+@@ a9b73ec84a
+In particular, ⟨1⟩, and the autocorrelation of an MA⟨2⟩ process is zero beyond order ⟨3⟩.
+⟨4⟩
+@@ b952ae0111
+⟨1⟩
+It is a finite linear filter applied to the white noise, with ⟨2⟩ for ⟨3⟩ and ⟨4⟩ otherwise. From subsection ⟨5⟩, the process is stationary, with mean ⟨6⟩, and ⟨7⟩. For ⟨8⟩, the non-zero products ⟨9⟩ are those for which ⟨10⟩ and ⟨11⟩, that is ⟨12⟩. For ⟨13⟩, no pair qualifies: ⟨14⟩ and ⟨15⟩ are combinations of shocks that have no date in common, and their covariance is zero.
+⟨16⟩
+@@ 3ee8410f51
+⟨1⟩
+It is a finite linear filter applied to the white noise, with ⟨2⟩ for ⟨3⟩ and ⟨4⟩ otherwise. From subsection ⟨5⟩, the process is stationary, with mean ⟨6⟩, and ⟨7⟩. For ⟨8⟩, the non-zero products ⟨9⟩ are those for which ⟨10⟩ and ⟨11⟩, that is ⟨12⟩. For ⟨13⟩, no pair qualifies: ⟨14⟩ and ⟨15⟩ are combinations of shocks that have no date in common, and their covariance is zero.
+⟨16⟩
+@@ f6cb1263b4
+This sharp cut-off of the correlogram after ⟨1⟩ lags is the signature of a moving average process: a shock influences the series for exactly ⟨2⟩ periods, then disappears. A delivery delay that disrupts production for two months, or accounting adjustments spread over three quarters, generate such short dynamics.
+@@ f8b58f2753
+This sharp cut-off of the correlogram after ⟨1⟩ lags is the signature of a moving average process: a shock influences the series for exactly ⟨2⟩ periods, then disappears. A delivery delay that disrupts production for two months, or accounting adjustments spread over three quarters, generate such short dynamics.
+@@ 28729d5dec
+\subsubsection{The MA(1) process and invertibility}
+@@ 987a773cad
+\subsubsection{The MA(1) process and invertibility}
+@@ 0f76ca5ebc
+⟨1⟩[Autocorrelation of an MA(1)]
+For the process ⟨2⟩, we have ⟨3⟩, ⟨4⟩ and ⟨5⟩ for every integer ⟨6⟩. Thus ⟨7⟩, and we always have ⟨8⟩, with equality if and only if ⟨9⟩.
+⟨10⟩
+@@ 32ad17821f
+⟨1⟩[Autocorrelation of an MA(1)]
+For the process ⟨2⟩, we have ⟨3⟩, ⟨4⟩ and ⟨5⟩ for every integer ⟨6⟩. Thus ⟨7⟩, and we always have ⟨8⟩, with equality if and only if ⟨9⟩.
+⟨10⟩
+@@ 10c7a19ef1
+⟨1⟩
+The first two formulas are the case ⟨2⟩ of the previous proposition. For the inequality, ⟨3⟩, hence ⟨4⟩, that is ⟨5⟩, with equality exactly when ⟨6⟩.
+⟨7⟩
+@@ 81d924e687
+⟨1⟩
+The first two formulas are the case ⟨2⟩ of the previous proposition. For the inequality, ⟨3⟩, hence ⟨4⟩, that is ⟨5⟩, with equality exactly when ⟨6⟩.
+⟨7⟩
+@@ 87bf66606d
+A sample correlogram with a single significant bar, of value ⟨1⟩, therefore cannot come from an MA(1). Moreover, the function ⟨2⟩ takes the same value at ⟨3⟩ and at ⟨4⟩: the MA(1) processes with parameters ⟨5⟩ and ⟨6⟩ (with adjusted noise variances) have exactly the same autocovariance function, and therefore, if they are Gaussian, the same distribution. For the model to be identifiable, the so-called \emph{invertible} representation is retained by convention.
+@@ d490de094b
+A sample correlogram with a single significant bar, of value ⟨1⟩, therefore cannot come from an MA(1). Moreover, the function ⟨2⟩ takes the same value at ⟨3⟩ and at ⟨4⟩: the MA(1) processes with parameters ⟨5⟩ and ⟨6⟩ (with adjusted noise variances) have exactly the same autocovariance function, and therefore, if they are Gaussian, the same distribution. For the model to be identifiable, the so-called \emph{invertible} representation is retained by convention.
+@@ 5225baa4c6
+⟨1⟩[Invertibility]
+An MA⟨2⟩ process ⟨3⟩ is said to be \emph{invertible} if all the complex roots of the polynomial ⟨4⟩ have modulus strictly greater than 1. For an MA(1), this amounts to ⟨5⟩.
+⟨6⟩
+@@ 8369af7b23
+⟨1⟩[Invertibility]
+An MA⟨2⟩ process ⟨3⟩ is said to be \emph{invertible} if all the complex roots of the polynomial ⟨4⟩ have modulus strictly greater than 1. For an MA(1), this amounts to ⟨5⟩.
+⟨6⟩
+@@ fe04783ff5
+When ⟨1⟩, the inversion of subsection ⟨2⟩ gives ⟨3⟩: the current shock can be reconstructed from the past values of the series. The ⟨4⟩ are then the innovations in the sense of Wold's theorem, which gives the shocks an economic meaning and makes forecasting possible.
+@@ 5a4b528802
+When ⟨1⟩, the inversion of subsection ⟨2⟩ gives ⟨3⟩: the current shock can be reconstructed from the past values of the series. The ⟨4⟩ are then the innovations in the sense of Wold's theorem, which gives the shocks an economic meaning and makes forecasting possible.
+### page Processus autorégressifs
+@@ T72f2888874
+Autoregressive processes
+@@ 883f54527a
+\subsubsection{The AR(1) process}
+@@ d8c9d7f938
+\subsubsection{The AR(1) process}
+@@ fad7d92205
+⟨1⟩[Autoregressive process]
+Let ⟨2⟩ be a non-zero natural number, ⟨3⟩ real numbers with ⟨4⟩, and ⟨5⟩ a white noise with variance ⟨6⟩. An \emph{autoregressive process of order} ⟨7⟩, written AR⟨8⟩, is any stationary process ⟨9⟩ satisfying, for every integer ⟨10⟩:
+@@ 019f756221
+⟨1⟩[Autoregressive process]
+Let ⟨2⟩ be a non-zero natural number, ⟨3⟩ real numbers with ⟨4⟩, and ⟨5⟩ a white noise with variance ⟨6⟩. An \emph{autoregressive process of order} ⟨7⟩, written AR⟨8⟩, is any stationary process ⟨9⟩ satisfying, for every integer ⟨10⟩:
+@@ 6dea62a1d2
+where ⟨1⟩ is uncorrelated with ⟨2⟩ With ⟨3⟩, the relation is written ⟨4⟩.
+⟨5⟩
+@@ cf155688e8
+where ⟨1⟩ is uncorrelated with ⟨2⟩ With ⟨3⟩, the relation is written ⟨4⟩.
+⟨5⟩
+@@ 208c35f159
+where ⟨1⟩ is uncorrelated with ⟨2⟩ With ⟨3⟩, the relation is written ⟨4⟩.
+⟨5⟩
+@@ 5b6f420385
+⟨1⟩[The AR(1) process]
+Let ⟨2⟩ and ⟨3⟩ be two real numbers with ⟨4⟩. The equation ⟨5⟩ has a unique stationary solution, given by:
+@@ e390b43392
+⟨1⟩[The AR(1) process]
+Let ⟨2⟩ and ⟨3⟩ be two real numbers with ⟨4⟩. The equation ⟨5⟩ has a unique stationary solution, given by:
+@@ 9fd5e09710
+Its mean is ⟨1⟩, and, for every natural number ⟨2⟩:
+@@ 46bb41672f
+Its mean is ⟨1⟩, and, for every natural number ⟨2⟩:
+@@ 23e06692bd
+Its mean is ⟨1⟩, and, for every natural number ⟨2⟩:
+@@ 37ca64e0f7
+⟨1⟩
+\textsc{Uniqueness.} Let ⟨2⟩ be a stationary solution and ⟨3⟩ its mean. Taking the expectation of the equation, ⟨4⟩, so ⟨5⟩, and the centred process ⟨6⟩ satisfies ⟨7⟩. Iterating this relation ⟨8⟩ times, we obtain:
+@@ aebf7dabe6
+⟨1⟩
+\textsc{Uniqueness.} Let ⟨2⟩ be a stationary solution and ⟨3⟩ its mean. Taking the expectation of the equation, ⟨4⟩, so ⟨5⟩, and the centred process ⟨6⟩ satisfies ⟨7⟩. Iterating this relation ⟨8⟩ times, we obtain:
+@@ 358d1a1e36
+The first term has a second moment equal to ⟨1⟩, which tends to 0 as ⟨2⟩ tends to ⟨3⟩ since ⟨4⟩. The partial sum therefore converges in mean square to ⟨5⟩: every stationary solution equals the stated series.
+@@ 3e8ba1ddee
+The first term has a second moment equal to ⟨1⟩, which tends to 0 as ⟨2⟩ tends to ⟨3⟩ since ⟨4⟩. The partial sum therefore converges in mean square to ⟨5⟩: every stationary solution equals the stated series.
+@@ 45d0b7d758
+The first term has a second moment equal to ⟨1⟩, which tends to 0 as ⟨2⟩ tends to ⟨3⟩ since ⟨4⟩. The partial sum therefore converges in mean square to ⟨5⟩: every stationary solution equals the stated series.
+@@ d39c809a00
+\textsc{Existence.} Since ⟨1⟩ is finite, the series ⟨2⟩ defines, by subsection ⟨3⟩, a stationary process, and one checks directly that it satisfies the equation: ⟨4⟩.
+@@ b6434e8885
+\textsc{Existence.} Since ⟨1⟩ is finite, the series ⟨2⟩ defines, by subsection ⟨3⟩, a stationary process, and one checks directly that it satisfies the equation: ⟨4⟩.
+@@ 7bdda50516
+\textsc{Moments.} The filter formula applied with ⟨1⟩ gives ⟨2⟩, hence the three formulas.
+⟨3⟩
+@@ 959e88f5ca
+\textsc{Moments.} The filter formula applied with ⟨1⟩ gives ⟨2⟩, hence the three formulas.
+⟨3⟩
+@@ ba0d672c9b
+The autocorrelation of an AR(1) decays geometrically: a shock never disappears completely, but its influence fades at rate ⟨1⟩. With ⟨2⟩, 35~\% of the shock still remains after ten periods; with ⟨3⟩, the series alternates in sign from one period to the next. The \emph{half-life} of a shock, the number of periods after which its effect is halved, is ⟨4⟩. When ⟨5⟩, we recover the random walk, which has no stationary solution: this is the unit-root case, studied in section ⟨6⟩.
+@@ 991e4ff690
+The autocorrelation of an AR(1) decays geometrically: a shock never disappears completely, but its influence fades at rate ⟨1⟩. With ⟨2⟩, 35~\% of the shock still remains after ten periods; with ⟨3⟩, the series alternates in sign from one period to the next. The \emph{half-life} of a shock, the number of periods after which its effect is halved, is ⟨4⟩. When ⟨5⟩, we recover the random walk, which has no stationary solution: this is the unit-root case, studied in section ⟨6⟩.
+@@ fca7940fa7
+\subsubsection{Stationarity of an AR⟨1⟩}
+@@ 5f414e5d49
+\subsubsection{Stationarity of an AR⟨1⟩}
+@@ 44523bc947
+⟨1⟩[Stationarity condition]
+The equation ⟨2⟩ has a unique stationary solution of the form ⟨3⟩, with ⟨4⟩, if and only if all the complex roots of the polynomial ⟨5⟩ have modulus strictly greater than 1. Then ⟨6⟩.
+⟨7⟩
+@@ a289952add
+⟨1⟩[Stationarity condition]
+The equation ⟨2⟩ has a unique stationary solution of the form ⟨3⟩, with ⟨4⟩, if and only if all the complex roots of the polynomial ⟨5⟩ have modulus strictly greater than 1. Then ⟨6⟩.
+⟨7⟩
+@@ 9e5a5c4d77
+⟨1⟩[Proof (direct implication, idea)]
+Let ⟨2⟩ be the roots of ⟨3⟩, with modulus strictly greater than 1. Since ⟨4⟩, we have the factorisation ⟨5⟩, and each factor ⟨6⟩ can be inverted into an absolutely summable series, since ⟨7⟩ (subsection ⟨8⟩). The product of absolutely summable series being absolutely summable, ⟨9⟩ is well defined, and ⟨10⟩ is the required stationary solution.
+⟨11⟩
+@@ 2fe9bebe63
+⟨1⟩[Proof (direct implication, idea)]
+Let ⟨2⟩ be the roots of ⟨3⟩, with modulus strictly greater than 1. Since ⟨4⟩, we have the factorisation ⟨5⟩, and each factor ⟨6⟩ can be inverted into an absolutely summable series, since ⟨7⟩ (subsection ⟨8⟩). The product of absolutely summable series being absolutely summable, ⟨9⟩ is well defined, and ⟨10⟩ is the required stationary solution.
+⟨11⟩
+@@ 1c75acd89d
+For an AR(2), ⟨1⟩, one shows (see the exercises) that the condition is equivalent to the following three inequalities, which delimit a triangle in the plane of the coefficients:
+@@ 69ccbd4fa6
+For an AR(2), ⟨1⟩, one shows (see the exercises) that the condition is equivalent to the following three inequalities, which delimit a triangle in the plane of the coefficients:
+@@ 39a2291140
+When the roots of ⟨1⟩ are complex, that is when ⟨2⟩, the autocorrelation decays while oscillating like a damped sine wave: an AR(2) can thus reproduce cycles, such as the business cycle.
+@@ 16c6024f75
+When the roots of ⟨1⟩ are complex, that is when ⟨2⟩, the autocorrelation decays while oscillating like a damped sine wave: an AR(2) can thus reproduce cycles, such as the business cycle.
+@@ 065461e49b
+When the roots of ⟨1⟩ are complex, that is when ⟨2⟩, the autocorrelation decays while oscillating like a damped sine wave: an AR(2) can thus reproduce cycles, such as the business cycle.
+@@ f2a2ce2b1d
+\subsubsection{The Yule-Walker equations}
+@@ ef654abc31
+\subsubsection{The Yule-Walker equations}
+@@ 2c7f899f9f
+⟨1⟩[Yule-Walker equations]
+Let ⟨2⟩ be a stationary AR⟨3⟩ process. Then, for every non-zero natural number ⟨4⟩:
+@@ 2a247fe7e1
+⟨1⟩[Yule-Walker equations]
+Let ⟨2⟩ be a stationary AR⟨3⟩ process. Then, for every non-zero natural number ⟨4⟩:
+@@ b915fb4c7d
+Dividing by ⟨1⟩, the autocorrelation satisfies the same linear recurrence as the process: ⟨2⟩ for every integer ⟨3⟩.
+⟨4⟩
+@@ b87d2fd665
+Dividing by ⟨1⟩, the autocorrelation satisfies the same linear recurrence as the process: ⟨2⟩ for every integer ⟨3⟩.
+⟨4⟩
+@@ e88b3b57e2
+Dividing by ⟨1⟩, the autocorrelation satisfies the same linear recurrence as the process: ⟨2⟩ for every integer ⟨3⟩.
+⟨4⟩
+@@ 311c49628a
+⟨1⟩
+Let ⟨2⟩ be the centred process, which satisfies ⟨3⟩. Multiply this equality by ⟨4⟩ and take the expectation. For ⟨5⟩, ⟨6⟩ is a function of the shocks prior to ⟨7⟩, with which ⟨8⟩ is uncorrelated: ⟨9⟩, and there remains ⟨10⟩. For ⟨11⟩, ⟨12⟩, hence the second equality.
+⟨13⟩
+@@ a1507ddbfc
+⟨1⟩
+Let ⟨2⟩ be the centred process, which satisfies ⟨3⟩. Multiply this equality by ⟨4⟩ and take the expectation. For ⟨5⟩, ⟨6⟩ is a function of the shocks prior to ⟨7⟩, with which ⟨8⟩ is uncorrelated: ⟨9⟩, and there remains ⟨10⟩. For ⟨11⟩, ⟨12⟩, hence the second equality.
+⟨13⟩
+@@ 869a3efe64
+Written for ⟨1⟩, these equations form the system ⟨2⟩, with the notation of subsection ⟨3⟩. They work both ways: knowing the coefficients, one deduces the autocorrelations; knowing the sample autocorrelations, one deduces estimators of the coefficients, called Yule-Walker estimators. For an AR(2), the equations for ⟨4⟩ and ⟨5⟩ give for example ⟨6⟩ and ⟨7⟩.
+@@ e345bbe9f1
+Written for ⟨1⟩, these equations form the system ⟨2⟩, with the notation of subsection ⟨3⟩. They work both ways: knowing the coefficients, one deduces the autocorrelations; knowing the sample autocorrelations, one deduces estimators of the coefficients, called Yule-Walker estimators. For an AR(2), the equations for ⟨4⟩ and ⟨5⟩ give for example ⟨6⟩ and ⟨7⟩.
+@@ 6b80a9bb13
+⟨1⟩[Partial autocorrelation of an AR⟨2⟩]
+For a stationary AR⟨3⟩ process, ⟨4⟩ and ⟨5⟩ for every integer ⟨6⟩.
+⟨7⟩
+@@ c12d797fbb
+⟨1⟩[Partial autocorrelation of an AR⟨2⟩]
+For a stationary AR⟨3⟩ process, ⟨4⟩ and ⟨5⟩ for every integer ⟨6⟩.
+⟨7⟩
+@@ 690bc3d5d6
+⟨1⟩
+Let ⟨2⟩. The vector ⟨3⟩ of ⟨4⟩ satisfies the ⟨5⟩ Yule-Walker equations ⟨6⟩, for ⟨7⟩, since the coefficients of index greater than ⟨8⟩ are zero. It is therefore the solution of the system ⟨9⟩ that defines the coefficients of the best linear approximation, this solution being unique as soon as ⟨10⟩ is invertible, which is the case for a non-deterministic process. Its last coefficient is ⟨11⟩ if ⟨12⟩, and 0 if ⟨13⟩.
+⟨14⟩
+@@ 99dea28c4c
+⟨1⟩
+Let ⟨2⟩. The vector ⟨3⟩ of ⟨4⟩ satisfies the ⟨5⟩ Yule-Walker equations ⟨6⟩, for ⟨7⟩, since the coefficients of index greater than ⟨8⟩ are zero. It is therefore the solution of the system ⟨9⟩ that defines the coefficients of the best linear approximation, this solution being unique as soon as ⟨10⟩ is invertible, which is the case for a non-deterministic process. Its last coefficient is ⟨11⟩ if ⟨12⟩, and 0 if ⟨13⟩.
+⟨14⟩
+@@ 53f3078850
+The partial autocorrelation therefore plays for autoregressive processes the role that the autocorrelation plays for moving averages: it vanishes after ⟨1⟩ lags, whereas the autocorrelation decays gradually.
+@@ 834cdf10d6
+The partial autocorrelation therefore plays for autoregressive processes the role that the autocorrelation plays for moving averages: it vanishes after ⟨1⟩ lags, whereas the autocorrelation decays gradually.
+### page Processus ARMA
+@@ T157a6f2214
+ARMA processes
+@@ 9b78593053
+\subsubsection{Definition and representations}
+@@ 24354d305f
+\subsubsection{Definition and representations}
+@@ 2cda01b87c
+⟨1⟩[ARMA⟨2⟩ process]
+Let ⟨3⟩ and ⟨4⟩ be two natural numbers. An \emph{ARMA}⟨5⟩ \emph{process} is any stationary process ⟨6⟩ satisfying, for every integer ⟨7⟩, ⟨8⟩, that is:
+@@ 637d64ec14
+⟨1⟩[ARMA⟨2⟩ process]
+Let ⟨3⟩ and ⟨4⟩ be two natural numbers. An \emph{ARMA}⟨5⟩ \emph{process} is any stationary process ⟨6⟩ satisfying, for every integer ⟨7⟩, ⟨8⟩, that is:
+@@ 5130fb09a2
+where ⟨1⟩ is a white noise and the polynomials ⟨2⟩ and ⟨3⟩ have no common root.
+⟨4⟩
+@@ 05ffc6a8e2
+where ⟨1⟩ is a white noise and the polynomials ⟨2⟩ and ⟨3⟩ have no common root.
+⟨4⟩
+@@ 7e6cf96edd
+where ⟨1⟩ is a white noise and the polynomials ⟨2⟩ and ⟨3⟩ have no common root.
+⟨4⟩
+@@ 6a7d25ac1d
+The two conditions seen above combine. If the roots of ⟨1⟩ have modulus strictly greater than 1, the process has the infinite moving average representation ⟨2⟩: it is stationary and called \emph{causal}. If the roots of ⟨3⟩ have modulus strictly greater than 1, it has the infinite autoregressive representation ⟨4⟩: it is invertible. The condition of no common root avoids redundant representations: ⟨5⟩ simply describes the white noise ⟨6⟩.
+@@ 0d0d796a92
+The two conditions seen above combine. If the roots of ⟨1⟩ have modulus strictly greater than 1, the process has the infinite moving average representation ⟨2⟩: it is stationary and called \emph{causal}. If the roots of ⟨3⟩ have modulus strictly greater than 1, it has the infinite autoregressive representation ⟨4⟩: it is invertible. The condition of no common root avoids redundant representations: ⟨5⟩ simply describes the white noise ⟨6⟩.
+@@ 0668227303
+\subsubsection{The ARMA(1,1) process}
+@@ 596082615f
+\subsubsection{The ARMA(1,1) process}
+@@ 9faac7598b
+⟨1⟩[Moments of an ARMA(1,1)]
+Let ⟨2⟩, with ⟨3⟩ and ⟨4⟩. The coefficients of its infinite moving average representation are ⟨5⟩ and ⟨6⟩ for every integer ⟨7⟩, and:
+@@ f775478162
+⟨1⟩[Moments of an ARMA(1,1)]
+Let ⟨2⟩, with ⟨3⟩ and ⟨4⟩. The coefficients of its infinite moving average representation are ⟨5⟩ and ⟨6⟩ for every integer ⟨7⟩, and:
+@@ 59cfdf7e76
+⟨1⟩
+We look for the ⟨2⟩ such that ⟨3⟩. Identifying the coefficients of the powers of ⟨4⟩, we obtain ⟨5⟩, ⟨6⟩, and ⟨7⟩ for ⟨8⟩. Hence ⟨9⟩ and ⟨10⟩. The filter formula then gives:
+@@ d16c05abc0
+⟨1⟩
+We look for the ⟨2⟩ such that ⟨3⟩. Identifying the coefficients of the powers of ⟨4⟩, we obtain ⟨5⟩, ⟨6⟩, and ⟨7⟩ for ⟨8⟩. Hence ⟨9⟩ and ⟨10⟩. The filter formula then gives:
+@@ d75296e351
+Likewise, ⟨1⟩, hence ⟨2⟩. Finally, for ⟨3⟩, multiplying the centred equation by ⟨4⟩ and taking the expectation, the terms in ⟨5⟩ and ⟨6⟩ disappear, since they are uncorrelated with ⟨7⟩: there remains ⟨8⟩, hence ⟨9⟩.
+⟨10⟩
+@@ 78fbe1b7f2
+Likewise, ⟨1⟩, hence ⟨2⟩. Finally, for ⟨3⟩, multiplying the centred equation by ⟨4⟩ and taking the expectation, the terms in ⟨5⟩ and ⟨6⟩ disappear, since they are uncorrelated with ⟨7⟩: there remains ⟨8⟩, hence ⟨9⟩.
+⟨10⟩
+@@ 9addb4359c
+Likewise, ⟨1⟩, hence ⟨2⟩. Finally, for ⟨3⟩, multiplying the centred equation by ⟨4⟩ and taking the expectation, the terms in ⟨5⟩ and ⟨6⟩ disappear, since they are uncorrelated with ⟨7⟩: there remains ⟨8⟩, hence ⟨9⟩.
+⟨10⟩
+@@ bcac2e5128
+\subsubsection{Signatures of the autocorrelations}
+@@ 25b98276b8
+\subsubsection{Signatures of the autocorrelations}
+@@ 18ccbb8db5
+The following table summarises the behaviour of the two correlograms, which guides the choice of the orders ⟨1⟩ and ⟨2⟩.
+@@ fea30d9617
+The following table summarises the behaviour of the two correlograms, which guides the choice of the orders ⟨1⟩ and ⟨2⟩.
+@@ 7269d5f294
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Process & Autocorrelation ⟨4⟩ & Partial autocorrelation ⟨5⟩\\
+⟨6⟩
+MA⟨7⟩ & zero for ⟨8⟩ & exponential or damped sine-wave decay\\
+AR⟨9⟩ & exponential or damped sine-wave decay & zero for ⟨10⟩\\
+ARMA⟨11⟩ & damped decay after the first ⟨12⟩ lags & damped decay after the first ⟨13⟩ lags\\
+⟨14⟩
+⟨15⟩
+⟨16⟩
+@@ 6cd8e7cb7a
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Process & Autocorrelation ⟨4⟩ & Partial autocorrelation ⟨5⟩\\
+⟨6⟩
+MA⟨7⟩ & zero for ⟨8⟩ & exponential or damped sine-wave decay\\
+AR⟨9⟩ & exponential or damped sine-wave decay & zero for ⟨10⟩\\
+ARMA⟨11⟩ & damped decay after the first ⟨12⟩ lags & damped decay after the first ⟨13⟩ lags\\
+⟨14⟩
+⟨15⟩
+⟨16⟩
+@@ a1212f9c5b
+In practice, the boundary is not always so sharp: an AR(1) with parameter ⟨1⟩ has an autocorrelation of order 2 of ⟨2⟩, indistinguishable from zero on 100 observations. Several models are often plausible; they are all estimated, then compared using information criteria and an examination of the residuals.
+@@ 135724c404
+In practice, the boundary is not always so sharp: an AR(1) with parameter ⟨1⟩ has an autocorrelation of order 2 of ⟨2⟩, indistinguishable from zero on 100 observations. Several models are often plausible; they are all estimated, then compared using information criteria and an examination of the residuals.
+### page La méthode de Box et Jenkins
+@@ T48a7c137d7
+The Box-Jenkins method
+@@ 7d91886696
+\subsubsection{The four steps}
+@@ 217c995159
+\subsubsection{The four steps}
+@@ 1f3ce7950e
+\citet{BoxJenkins1970} proposed an iterative approach in four steps, still followed today.
+⟨1⟩
+\item \textsc{Stationarisation.} The series is transformed to make it stationary: logarithm to stabilise a variance that grows with the level, first differences to remove a stochastic trend (section ⟨2⟩), seasonal differences ⟨3⟩ for a monthly seasonality.
+\item \textsc{Identification.} Plausible orders ⟨4⟩ and ⟨5⟩ are chosen from the simple and partial correlograms, with the table of subsection ⟨6⟩.
+\item \textsc{Estimation.} The coefficients of the candidate models are estimated.
+\item \textsc{Validation.} One checks that the residuals form a white noise and that the coefficients are significant, then the valid models are compared. If none is suitable, one goes back to step 2.
+⟨7⟩
+@@ 34d6529296
+\citet{BoxJenkins1970} proposed an iterative approach in four steps, still followed today.
+⟨1⟩
+\item \textsc{Stationarisation.} The series is transformed to make it stationary: logarithm to stabilise a variance that grows with the level, first differences to remove a stochastic trend (section ⟨2⟩), seasonal differences ⟨3⟩ for a monthly seasonality.
+\item \textsc{Identification.} Plausible orders ⟨4⟩ and ⟨5⟩ are chosen from the simple and partial correlograms, with the table of subsection ⟨6⟩.
+\item \textsc{Estimation.} The coefficients of the candidate models are estimated.
+\item \textsc{Validation.} One checks that the residuals form a white noise and that the coefficients are significant, then the valid models are compared. If none is suitable, one goes back to step 2.
+⟨7⟩
+@@ 59114b02a9
+\subsubsection{Estimation}
+@@ 823c974419
+\subsubsection{Estimation}
+@@ 31c91e4b9e
+For an AR⟨1⟩, the simplest method is to regress ⟨2⟩ on a constant and ⟨3⟩ by ordinary least squares, over the dates ⟨4⟩. The regressors are random and not independent of past disturbances: the results of chapters 2 to 4, established for non-stochastic regressors, do not apply as such. They remain true asymptotically.
+@@ a8786e97f7
+For an AR⟨1⟩, the simplest method is to regress ⟨2⟩ on a constant and ⟨3⟩ by ordinary least squares, over the dates ⟨4⟩. The regressors are random and not independent of past disturbances: the results of chapters 2 to 4, established for non-stochastic regressors, do not apply as such. They remain true asymptotically.
+@@ 6f8c1d5565
+⟨1⟩[Asymptotic distribution of the estimator of an AR(1)]
+Let ⟨2⟩ be a centred AR(1) process, ⟨3⟩, with ⟨4⟩ and a strong white noise ⟨5⟩ with variance ⟨6⟩. The least squares estimator ⟨7⟩ satisfies:
+@@ b5a357156f
+⟨1⟩[Asymptotic distribution of the estimator of an AR(1)]
+Let ⟨2⟩ be a centred AR(1) process, ⟨3⟩, with ⟨4⟩ and a strong white noise ⟨5⟩ with variance ⟨6⟩. The least squares estimator ⟨7⟩ satisfies:
+@@ f543d968ec
+⟨1⟩[Proof (sketch)]
+Replacing ⟨2⟩ by ⟨3⟩, we obtain:
+@@ 52e7ed5bcd
+⟨1⟩[Proof (sketch)]
+Replacing ⟨2⟩ by ⟨3⟩, we obtain:
+@@ 5179d2b621
+In the denominator, a law of large numbers for ergodic stationary processes gives the convergence in probability of ⟨1⟩ to ⟨2⟩. In the numerator, the terms ⟨3⟩ are centred and uncorrelated with one another, because ⟨4⟩ is independent of the whole past; their variance is ⟨5⟩. A central limit theorem for such sequences (martingale differences) shows that the numerator converges in distribution to ⟨6⟩. Slutsky's lemma concludes: the asymptotic variance is ⟨7⟩.
+⟨8⟩
+@@ bbcc87508a
+In the denominator, a law of large numbers for ergodic stationary processes gives the convergence in probability of ⟨1⟩ to ⟨2⟩. In the numerator, the terms ⟨3⟩ are centred and uncorrelated with one another, because ⟨4⟩ is independent of the whole past; their variance is ⟨5⟩. A central limit theorem for such sequences (martingale differences) shows that the numerator converges in distribution to ⟨6⟩. Slutsky's lemma concludes: the asymptotic variance is ⟨7⟩.
+⟨8⟩
+@@ 5f08ed4f5a
+In the denominator, a law of large numbers for ergodic stationary processes gives the convergence in probability of ⟨1⟩ to ⟨2⟩. In the numerator, the terms ⟨3⟩ are centred and uncorrelated with one another, because ⟨4⟩ is independent of the whole past; their variance is ⟨5⟩. A central limit theorem for such sequences (martingale differences) shows that the numerator converges in distribution to ⟨6⟩. Slutsky's lemma concludes: the asymptotic variance is ⟨7⟩.
+⟨8⟩
+@@ 343a512598
+The usual t-statistics therefore remain asymptotically normal. Note that precision increases as ⟨1⟩ approaches 1: the asymptotic variance ⟨2⟩ tends to 0. At the limit ⟨3⟩, the rate of convergence changes completely, which is the starting point of unit-root tests (subsection ⟨4⟩).
+@@ 8a3af0d304
+The usual t-statistics therefore remain asymptotically normal. Note that precision increases as ⟨1⟩ approaches 1: the asymptotic variance ⟨2⟩ tends to 0. At the limit ⟨3⟩, the rate of convergence changes completely, which is the starting point of unit-root tests (subsection ⟨4⟩).
+@@ 36cd6e4b79
+As soon as a moving average part is present, ⟨1⟩ is not observed and the regression is no longer possible. The model is then estimated by Gaussian maximum likelihood (subsection ⟨2⟩): the likelihood is computed recursively, by reconstructing the successive shocks ⟨3⟩ from initial values, then maximised numerically. The estimators obtained are consistent and asymptotically normal, even if the noise is not Gaussian.
+@@ 9eb0386f52
+As soon as a moving average part is present, ⟨1⟩ is not observed and the regression is no longer possible. The model is then estimated by Gaussian maximum likelihood (subsection ⟨2⟩): the likelihood is computed recursively, by reconstructing the successive shocks ⟨3⟩ from initial values, then maximised numerically. The estimators obtained are consistent and asymptotically normal, even if the noise is not Gaussian.
+@@ 45296095d9
+\subsubsection{Model choice and validation}
+@@ 2fade51a05
+\subsubsection{Model choice and validation}
+@@ da71514f44
+Among several valid models, the one that minimises an information criterion is retained (subsection ⟨1⟩). For an ARMA⟨2⟩ estimated on ⟨3⟩ observations, with estimated residual variance ⟨4⟩, we use:
+@@ 63c8b78cbb
+Among several valid models, the one that minimises an information criterion is retained (subsection ⟨1⟩). For an ARMA⟨2⟩ estimated on ⟨3⟩ observations, with estimated residual variance ⟨4⟩, we use:
+@@ 0941831924
+The BIC, which is more severe, leads to more parsimonious models; the AIC is often preferred for forecasting. Validation concerns the residuals ⟨1⟩: their correlogram must stay within the bands, and the Ljung-Box test with ⟨2⟩ lags, carried out with ⟨3⟩ degrees of freedom, must not reject the white noise hypothesis. Their normality and the possible presence of conditional heteroskedasticity (section ⟨4⟩) are also examined.
+@@ 82fbfa5ab4
+The BIC, which is more severe, leads to more parsimonious models; the AIC is often preferred for forecasting. Validation concerns the residuals ⟨1⟩: their correlogram must stay within the bands, and the Ljung-Box test with ⟨2⟩ lags, carried out with ⟨3⟩ degrees of freedom, must not reject the white noise hypothesis. Their normality and the possible presence of conditional heteroskedasticity (section ⟨4⟩) are also examined.
+@@ 66160b1ca4
+The BIC, which is more severe, leads to more parsimonious models; the AIC is often preferred for forecasting. Validation concerns the residuals ⟨1⟩: their correlogram must stay within the bands, and the Ljung-Box test with ⟨2⟩ lags, carried out with ⟨3⟩ degrees of freedom, must not reject the white noise hypothesis. Their normality and the possible presence of conditional heteroskedasticity (section ⟨4⟩) are also examined.
+@@ 3a39ec3140
+⟨1⟩
+We simulate an ARMA(1,1) process, estimate it by maximum likelihood and validate the residuals:
+@@ a75d776841
+⟨1⟩
+We simulate an ARMA(1,1) process, estimate it by maximum likelihood and validate the residuals:
+@@ df8c246293
+The function \texttt{auto.arima} of the \emph{package} \texttt{forecast} automates the search for the orders by minimising an information criterion; it does not exempt one from looking at the plots and the residuals.
+@@ 01019bfd44
+The function \texttt{auto.arima} of the \emph{package} \texttt{forecast} automates the search for the orders by minimising an information criterion; it does not exempt one from looking at the plots and the residuals.
+### page Prévision
+@@ Ta153d367ca
+Forecasting
+@@ 634823b8e5
+\subsubsection{The best forecast}
+@@ a03b1eb7ed
+\subsubsection{The best forecast}
+@@ 34e45dace6
+The process is observed up to date ⟨1⟩ and we wish to forecast ⟨2⟩. A forecast is a function ⟨3⟩ of past values; its quality is measured by the mean squared error ⟨4⟩.
+@@ 5873f11504
+The process is observed up to date ⟨1⟩ and we wish to forecast ⟨2⟩. A forecast is a function ⟨3⟩ of past values; its quality is measured by the mean squared error ⟨4⟩.
+@@ 6dc233509f
+⟨1⟩[Optimality of the conditional expectation]
+Let ⟨2⟩ be a square-integrable random variable and ⟨3⟩ a random vector. For every function ⟨4⟩ such that ⟨5⟩ is square-integrable:
+@@ 29a916dd68
+⟨1⟩[Optimality of the conditional expectation]
+Let ⟨2⟩ be a square-integrable random variable and ⟨3⟩ a random vector. For every function ⟨4⟩ such that ⟨5⟩ is square-integrable:
+@@ 6df8eff244
+The best forecast of ⟨1⟩ from ⟨2⟩ in the mean squared error sense is therefore the conditional expectation ⟨3⟩.
+⟨4⟩
+@@ 3fee8b081b
+The best forecast of ⟨1⟩ from ⟨2⟩ in the mean squared error sense is therefore the conditional expectation ⟨3⟩.
+⟨4⟩
+@@ 73638a69b2
+The best forecast of ⟨1⟩ from ⟨2⟩ in the mean squared error sense is therefore the conditional expectation ⟨3⟩.
+⟨4⟩
+@@ 6de7886822
+⟨1⟩
+Let ⟨2⟩ and expand ⟨3⟩. The cross product has zero expectation: since ⟨4⟩ is a function of ⟨5⟩, the law of total expectation (subsection ⟨6⟩) gives ⟨7⟩, since ⟨8⟩. The second term being non-negative, the error is minimal for ⟨9⟩.
+⟨10⟩
+@@ 7dcedc2ef9
+⟨1⟩
+Let ⟨2⟩ and expand ⟨3⟩. The cross product has zero expectation: since ⟨4⟩ is a function of ⟨5⟩, the law of total expectation (subsection ⟨6⟩) gives ⟨7⟩, since ⟨8⟩. The second term being non-negative, the error is minimal for ⟨9⟩.
+⟨10⟩
+@@ d626b1a749
+For a causal and invertible ARMA process with strong white noise, the information contained in ⟨1⟩ is the same as that contained in ⟨2⟩, and future shocks are independent of the past. The optimal forecast is therefore computed by replacing, in the model equation, future shocks by 0 and future values by their forecasts. It is written ⟨3⟩.
+@@ 314ebfbc2c
+For a causal and invertible ARMA process with strong white noise, the information contained in ⟨1⟩ is the same as that contained in ⟨2⟩, and future shocks are independent of the past. The optimal forecast is therefore computed by replacing, in the model equation, future shocks by 0 and future values by their forecasts. It is written ⟨3⟩.
+@@ 232dfe3cdb
+\subsubsection{Forecasting an AR(1)}
+@@ 9d51e3c59b
+\subsubsection{Forecasting an AR(1)}
+@@ 2d8f7b0627
+⟨1⟩[Forecasting an AR(1)]
+Let ⟨2⟩, with ⟨3⟩, with mean ⟨4⟩. For every non-zero natural number ⟨5⟩:
+@@ 79d646e56c
+⟨1⟩[Forecasting an AR(1)]
+Let ⟨2⟩, with ⟨3⟩, with mean ⟨4⟩. For every non-zero natural number ⟨5⟩:
+@@ db1a7dc835
+⟨1⟩
+Iterating the centred equation ⟨2⟩ from date ⟨3⟩, we obtain:
+@@ 1c8a733e43
+⟨1⟩
+Iterating the centred equation ⟨2⟩ from date ⟨3⟩, we obtain:
+@@ 4162a183e2
+The first term is known at date ⟨1⟩. The shocks ⟨2⟩ are independent of the past and have zero expectation: the conditional expectation of the sum is zero, hence the forecast. The forecast error is the sum ⟨3⟩, whose variance is ⟨4⟩.
+⟨5⟩
+@@ 30556a4467
+The first term is known at date ⟨1⟩. The shocks ⟨2⟩ are independent of the past and have zero expectation: the conditional expectation of the sum is zero, hence the forecast. The forecast error is the sum ⟨3⟩, whose variance is ⟨4⟩.
+⟨5⟩
+@@ 9b5b3fa809
+The first term is known at date ⟨1⟩. The shocks ⟨2⟩ are independent of the past and have zero expectation: the conditional expectation of the sum is zero, hence the forecast. The forecast error is the sum ⟨3⟩, whose variance is ⟨4⟩.
+⟨5⟩
+@@ 1d7218a4d1
+The forecast reverts geometrically to the mean ⟨1⟩, and the error variance increases with the horizon, tending to ⟨2⟩: in the long run, the best forecast of a stationary process is its mean, and the uncertainty is that of the series itself. Under the normality assumption, the 95~\% forecast interval is:
+@@ f3f34b8b55
+The forecast reverts geometrically to the mean ⟨1⟩, and the error variance increases with the horizon, tending to ⟨2⟩: in the long run, the best forecast of a stationary process is its mean, and the uncertainty is that of the series itself. Under the normality assumption, the 95~\% forecast interval is:
+@@ b83b887657
+\subsubsection{General case}
+@@ 1cb5bdec75
+\subsubsection{General case}
+@@ 10363f2cdd
+For a causal ARMA process with representation ⟨1⟩, the same reasoning shows that the forecast error at horizon ⟨2⟩ is ⟨3⟩, with variance ⟨4⟩. For an MA⟨5⟩, the forecast equals the mean ⟨6⟩ as soon as ⟨7⟩: beyond ⟨8⟩ periods, the past no longer brings any information. In practice, the parameters are replaced by their estimates, which adds an uncertainty that the usual intervals neglect; finally, a forecasting model is evaluated on data that were not used to estimate it, by comparing the out-of-sample forecast errors of several models.
+@@ 4c72093c89
+For a causal ARMA process with representation ⟨1⟩, the same reasoning shows that the forecast error at horizon ⟨2⟩ is ⟨3⟩, with variance ⟨4⟩. For an MA⟨5⟩, the forecast equals the mean ⟨6⟩ as soon as ⟨7⟩: beyond ⟨8⟩ periods, the past no longer brings any information. In practice, the parameters are replaced by their estimates, which adds an uncertainty that the usual intervals neglect; finally, a forecasting model is evaluated on data that were not used to estimate it, by comparing the out-of-sample forecast errors of several models.
+@@ 1e7b7435ed
+⟨1⟩
+We forecast the ARMA(1,1) model estimated above 12 periods ahead:
+@@ 8d2fc61cab
+⟨1⟩
+We forecast the ARMA(1,1) model estimated above 12 periods ahead:
+### page Non-stationnarité et racine unitaire
+@@ Tf591c8e4a1
+Non-stationarity and unit roots
+@@ db79097353
+Most macroeconomic and financial quantities are not stationary: gross domestic product, prices or stock prices have a trend, and their dispersion grows with time. Before modelling them, one must know which kind of non-stationarity is involved, because the appropriate treatment depends on it, and a wrong diagnosis can lead to meaningless regressions. This section distinguishes deterministic and stochastic trends, shows the dangers of regressions between non-stationary series, then presents unit-root tests.
+@@ 948792b1ea
+Most macroeconomic and financial quantities are not stationary: gross domestic product, prices or stock prices have a trend, and their dispersion grows with time. Before modelling them, one must know which kind of non-stationarity is involved, because the appropriate treatment depends on it, and a wrong diagnosis can lead to meaningless regressions. This section distinguishes deterministic and stochastic trends, shows the dangers of regressions between non-stationary series, then presents unit-root tests.
+### page Tendance déterministe et tendance stochastique
+@@ T71924ab9d5
+Deterministic trend and stochastic trend
+@@ dac04df251
+\subsubsection{Two growth models}
+@@ 61a986d509
+\subsubsection{Two growth models}
+@@ 0f344ac6b7
+Consider two ways of describing a series that grows on average by ⟨1⟩ per period, ⟨2⟩ denoting a white noise with variance ⟨3⟩:
+⟨4⟩
+\item the \emph{trend stationary} model (TS): ⟨5⟩, where ⟨6⟩ is a centred stationary process, for example an AR(1);
+\item the \emph{difference stationary} model (DS), or random walk with drift: ⟨7⟩, that is ⟨8⟩.
+⟨9⟩
+Iterating the second equation from an initial value ⟨10⟩, we obtain ⟨11⟩: the two models have the same average trend ⟨12⟩, but their behaviour is very different. In the TS model, a shock modifies the series only temporarily, and the series returns to its trend line; in the DS model, each shock is added for good to the level of the series, which never returns to a reference path, and the variance ⟨13⟩ grows without bound. Knowing whether a recession has a permanent effect on the level of output, or whether the economy then catches up with its trend, amounts precisely to deciding between these two models.
+@@ a71fcc9a57
+Consider two ways of describing a series that grows on average by ⟨1⟩ per period, ⟨2⟩ denoting a white noise with variance ⟨3⟩:
+⟨4⟩
+\item the \emph{trend stationary} model (TS): ⟨5⟩, where ⟨6⟩ is a centred stationary process, for example an AR(1);
+\item the \emph{difference stationary} model (DS), or random walk with drift: ⟨7⟩, that is ⟨8⟩.
+⟨9⟩
+Iterating the second equation from an initial value ⟨10⟩, we obtain ⟨11⟩: the two models have the same average trend ⟨12⟩, but their behaviour is very different. In the TS model, a shock modifies the series only temporarily, and the series returns to its trend line; in the DS model, each shock is added for good to the level of the series, which never returns to a reference path, and the variance ⟨13⟩ grows without bound. Knowing whether a recession has a permanent effect on the level of output, or whether the economy then catches up with its trend, amounts precisely to deciding between these two models.
+@@ 41a2ceda3e
+⟨1⟩[Integrated process]
+A process is said to be \emph{integrated of order} ⟨2⟩, written I⟨3⟩, if it must be differenced ⟨4⟩ times to become stationary: ⟨5⟩ is stationary, but ⟨6⟩ is not. A stationary process is I(0); a random walk is I(1).
+⟨7⟩
+@@ 67fa5b3067
+⟨1⟩[Integrated process]
+A process is said to be \emph{integrated of order} ⟨2⟩, written I⟨3⟩, if it must be differenced ⟨4⟩ times to become stationary: ⟨5⟩ is stationary, but ⟨6⟩ is not. A stationary process is I(0); a random walk is I(1).
+⟨7⟩
+@@ ddb790ce90
+\subsubsection{How to make a series stationary}
+@@ 6c903f78c5
+\subsubsection{How to make a series stationary}
+@@ e31b341256
+⟨1⟩[Differencing a trend-stationary process]
+If ⟨2⟩, with ⟨3⟩ a white noise, then ⟨4⟩: the differenced series is an MA(1) with parameter ⟨5⟩, stationary but not invertible.
+⟨6⟩
+@@ 3cd2a48c08
+⟨1⟩[Differencing a trend-stationary process]
+If ⟨2⟩, with ⟨3⟩ a white noise, then ⟨4⟩: the differenced series is an MA(1) with parameter ⟨5⟩, stationary but not invertible.
+⟨6⟩
+@@ ace8adf5f3
+⟨1⟩
+We have ⟨2⟩. It is an MA(1) process with mean ⟨3⟩ and parameter ⟨4⟩, whose polynomial ⟨5⟩ has a root of modulus 1: it is not invertible, and its autocorrelation of order 1 is ⟨6⟩, the extreme value for an MA(1).
+⟨7⟩
+@@ 0a78377ec3
+⟨1⟩
+We have ⟨2⟩. It is an MA(1) process with mean ⟨3⟩ and parameter ⟨4⟩, whose polynomial ⟨5⟩ has a root of modulus 1: it is not invertible, and its autocorrelation of order 1 is ⟨6⟩, the extreme value for an MA(1).
+⟨7⟩
+@@ 35b28c8ba4
+The two treatment errors therefore have opposite consequences. Differencing a TS process (over-differencing) creates an artificial negative autocorrelation and a non-invertible model, which is difficult to estimate. Removing a linear trend from a DS process leaves a residual that remains non-stationary, since the sum ⟨1⟩ is unaffected. The rule is therefore as follows: a deterministic trend is removed from a TS process by regression on time, and an I(1) process is differenced. The tests of subsection ⟨2⟩ are used to make this choice.
+@@ c0381623ea
+The two treatment errors therefore have opposite consequences. Differencing a TS process (over-differencing) creates an artificial negative autocorrelation and a non-invertible model, which is difficult to estimate. Removing a linear trend from a DS process leaves a residual that remains non-stationary, since the sum ⟨1⟩ is unaffected. The rule is therefore as follows: a deterministic trend is removed from a TS process by regression on time, and an I(1) process is differenced. The tests of subsection ⟨2⟩ are used to make this choice.
+@@ 333a011214
+\subsubsection{Spurious regression}
+@@ ff51d7aa62
+\subsubsection{Spurious regression}
+@@ 199db31e45
+When two series are non-stationary, regressing one on the other can produce spectacular and entirely false results. \citet{GrangerNewbold1974} simulated two independent random walks ⟨1⟩ and ⟨2⟩ and estimated the regression ⟨3⟩ by ordinary least squares: although the two series are unrelated, the usual t-test at the 5~\% level rejected ⟨4⟩ in about three quarters of the cases, with often high coefficients of determination and a very low Durbin-Watson statistic.
+@@ f3fb5c499b
+When two series are non-stationary, regressing one on the other can produce spectacular and entirely false results. \citet{GrangerNewbold1974} simulated two independent random walks ⟨1⟩ and ⟨2⟩ and estimated the regression ⟨3⟩ by ordinary least squares: although the two series are unrelated, the usual t-test at the 5~\% level rejected ⟨4⟩ in about three quarters of the cases, with often high coefficients of determination and a very low Durbin-Watson statistic.
+@@ bbb46a0880
+\citet{Phillips1986} gave the theoretical explanation: in such a regression, ⟨1⟩ does not converge to 0 but to a random variable, the ⟨2⟩ has a non-degenerate limit distribution, and the t-statistic diverges at rate ⟨3⟩, so that the probability of rejecting ⟨4⟩ tends to 1 as the sample size increases. The mechanism is simple: the residuals ⟨5⟩ are themselves a random walk, hence strongly autocorrelated, and the usual standard errors, computed as if the residuals were a white noise, are far too small.
+@@ c79fda6ec6
+\citet{Phillips1986} gave the theoretical explanation: in such a regression, ⟨1⟩ does not converge to 0 but to a random variable, the ⟨2⟩ has a non-degenerate limit distribution, and the t-statistic diverges at rate ⟨3⟩, so that the probability of rejecting ⟨4⟩ tends to 1 as the sample size increases. The mechanism is simple: the residuals ⟨5⟩ are themselves a random walk, hence strongly autocorrelated, and the usual standard errors, computed as if the residuals were a white noise, are far too small.
+@@ 5dabcb3bd4
+⟨1⟩[A high ⟨2⟩ and a low Durbin-Watson statistic should raise an alarm]
+Granger and Newbold proposed a rule of thumb: when the coefficient of determination exceeds the Durbin-Watson statistic, the regression is suspect. Before regressing series in levels, their order of integration is therefore tested. Two I(1) series can be related in levels only if they are cointegrated (subsection ⟨3⟩); otherwise, one works on their differences.
+⟨4⟩
+@@ 62f0763f9e
+⟨1⟩[A high ⟨2⟩ and a low Durbin-Watson statistic should raise an alarm]
+Granger and Newbold proposed a rule of thumb: when the coefficient of determination exceeds the Durbin-Watson statistic, the regression is suspect. Before regressing series in levels, their order of integration is therefore tested. Two I(1) series can be related in levels only if they are cointegrated (subsection ⟨3⟩); otherwise, one works on their differences.
+⟨4⟩
+### page Les tests de racine unitaire de Dickey et Fuller
+@@ T862fad2f45
+Dickey-Fuller unit-root tests
+@@ 4f1dbab6c6
+\subsubsection{The statistical problem}
+@@ aed3efd0aa
+\subsubsection{The statistical problem}
+@@ 4e3fe2ec74
+Consider the model ⟨1⟩, with ⟨2⟩ and ⟨3⟩ a strong white noise with variance ⟨4⟩. We wish to test the unit-root null hypothesis ⟨5⟩, under which ⟨6⟩ is a random walk, against the stationary alternative ⟨7⟩. The least squares estimator is:
+@@ f89550fbbf
+Consider the model ⟨1⟩, with ⟨2⟩ and ⟨3⟩ a strong white noise with variance ⟨4⟩. We wish to test the unit-root null hypothesis ⟨5⟩, under which ⟨6⟩ is a random walk, against the stationary alternative ⟨7⟩. The least squares estimator is:
+@@ 5d19abc547
+The theorem of subsection ⟨1⟩ does not apply: its asymptotic variance ⟨2⟩ is zero for ⟨3⟩. Under the null hypothesis, the estimator converges faster than usual, and its limit distribution is not Gaussian.
+@@ 080cb3f59b
+The theorem of subsection ⟨1⟩ does not apply: its asymptotic variance ⟨2⟩ is zero for ⟨3⟩. Under the null hypothesis, the estimator converges faster than usual, and its limit distribution is not Gaussian.
+@@ d02d711e12
+The theorem of subsection ⟨1⟩ does not apply: its asymptotic variance ⟨2⟩ is zero for ⟨3⟩. Under the null hypothesis, the estimator converges faster than usual, and its limit distribution is not Gaussian.
+@@ 1c5944cd5b
+⟨1⟩[Orders of magnitude under the unit-root hypothesis]
+Under ⟨2⟩:
+@@ 7a82678cec
+⟨1⟩[Orders of magnitude under the unit-root hypothesis]
+Under ⟨2⟩:
+@@ dc313b4863
+Moreover, we have the following identity:
+@@ 37c8946b3c
+Moreover, we have the following identity:
+@@ 1789fd33fa
+Moreover, we have the following identity:
+@@ 68dd908a85
+⟨1⟩
+Under ⟨2⟩, ⟨3⟩ is a random walk, with variance ⟨4⟩ (subsection ⟨5⟩), hence ⟨6⟩. Since ⟨7⟩ is independent of ⟨8⟩, which depends only on earlier shocks, ⟨9⟩. For ⟨10⟩, the product ⟨11⟩ depends only on shocks prior to ⟨12⟩, so ⟨13⟩: the terms of the sum are uncorrelated, and its variance is the sum of the ⟨14⟩, namely ⟨15⟩. Finally, squaring ⟨16⟩, we have ⟨17⟩; summing for ⟨18⟩ from 1 to ⟨19⟩, the terms telescope and, since ⟨20⟩, we get ⟨21⟩.
+⟨22⟩
+@@ 07141b89a9
+⟨1⟩
+Under ⟨2⟩, ⟨3⟩ is a random walk, with variance ⟨4⟩ (subsection ⟨5⟩), hence ⟨6⟩. Since ⟨7⟩ is independent of ⟨8⟩, which depends only on earlier shocks, ⟨9⟩. For ⟨10⟩, the product ⟨11⟩ depends only on shocks prior to ⟨12⟩, so ⟨13⟩: the terms of the sum are uncorrelated, and its variance is the sum of the ⟨14⟩, namely ⟨15⟩. Finally, squaring ⟨16⟩, we have ⟨17⟩; summing for ⟨18⟩ from 1 to ⟨19⟩, the terms telescope and, since ⟨20⟩, we get ⟨21⟩.
+⟨22⟩
+@@ 5c9a48ce64
+The numerator of ⟨1⟩ is therefore of order ⟨2⟩ (its standard deviation is of order ⟨3⟩), and the denominator of order ⟨4⟩: it is ⟨5⟩, not ⟨6⟩, that has a non-degenerate limit distribution. The estimator is said to be \emph{superconsistent}. The identity also shows why this limit distribution is asymmetric: divided by ⟨7⟩, the numerator is written ⟨8⟩. By the central limit theorem, ⟨9⟩ converges in distribution to ⟨10⟩, and the law of large numbers sends the second term to 1: the normalised numerator converges in distribution to ⟨11⟩, with ⟨12⟩ standard normal. This variable is bounded below by ⟨13⟩ and its distribution, that of a shifted ⟨14⟩ with one degree of freedom, is strongly asymmetric: under the null hypothesis, ⟨15⟩ is most often less than 1.
+@@ 3cd14545ea
+The numerator of ⟨1⟩ is therefore of order ⟨2⟩ (its standard deviation is of order ⟨3⟩), and the denominator of order ⟨4⟩: it is ⟨5⟩, not ⟨6⟩, that has a non-degenerate limit distribution. The estimator is said to be \emph{superconsistent}. The identity also shows why this limit distribution is asymmetric: divided by ⟨7⟩, the numerator is written ⟨8⟩. By the central limit theorem, ⟨9⟩ converges in distribution to ⟨10⟩, and the law of large numbers sends the second term to 1: the normalised numerator converges in distribution to ⟨11⟩, with ⟨12⟩ standard normal. This variable is bounded below by ⟨13⟩ and its distribution, that of a shifted ⟨14⟩ with one degree of freedom, is strongly asymmetric: under the null hypothesis, ⟨15⟩ is most often less than 1.
+@@ 09920d46a9
+\subsubsection{The three Dickey-Fuller regressions}
+@@ c686ce7db7
+\subsubsection{The three Dickey-Fuller regressions}
+@@ 277c849b72
+\citet{DickeyFuller1979} tabulated the distribution of the t-statistic ⟨1⟩ under ⟨2⟩. In practice, the model is written in differences, setting ⟨3⟩, and one chooses between three specifications according to the shape of the series:
+⟨4⟩
+\item without constant: ⟨5⟩;
+\item with constant: ⟨6⟩;
+\item with constant and trend: ⟨7⟩.
+⟨8⟩
+We test ⟨9⟩ against ⟨10⟩ with the t-statistic ⟨11⟩ computed by the software. The test is left-tailed, and the unit root is rejected when ⟨12⟩ is below the Dickey-Fuller critical value, which depends on the specification and not on the Student distribution. The asymptotic critical values are as follows \citep{MacKinnon2010}:
+@@ 4f05ceb26d
+\citet{DickeyFuller1979} tabulated the distribution of the t-statistic ⟨1⟩ under ⟨2⟩. In practice, the model is written in differences, setting ⟨3⟩, and one chooses between three specifications according to the shape of the series:
+⟨4⟩
+\item without constant: ⟨5⟩;
+\item with constant: ⟨6⟩;
+\item with constant and trend: ⟨7⟩.
+⟨8⟩
+We test ⟨9⟩ against ⟨10⟩ with the t-statistic ⟨11⟩ computed by the software. The test is left-tailed, and the unit root is rejected when ⟨12⟩ is below the Dickey-Fuller critical value, which depends on the specification and not on the Student distribution. The asymptotic critical values are as follows \citep{MacKinnon2010}:
+@@ 1e606f1503
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Specification & 1~\% & 5~\% & 10~\%\\
+⟨4⟩
+(1) without constant & ⟨5⟩ & ⟨6⟩ & ⟨7⟩\\
+(2) with constant & ⟨8⟩ & ⟨9⟩ & ⟨10⟩\\
+(3) with constant and trend & ⟨11⟩ & ⟨12⟩ & ⟨13⟩\\
+⟨14⟩
+Normal distribution (for comparison) & ⟨15⟩ & ⟨16⟩ & ⟨17⟩\\
+⟨18⟩
+⟨19⟩
+⟨20⟩
+@@ d2477c1e11
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Specification & 1~\% & 5~\% & 10~\%\\
+⟨4⟩
+(1) without constant & ⟨5⟩ & ⟨6⟩ & ⟨7⟩\\
+(2) with constant & ⟨8⟩ & ⟨9⟩ & ⟨10⟩\\
+(3) with constant and trend & ⟨11⟩ & ⟨12⟩ & ⟨13⟩\\
+⟨14⟩
+Normal distribution (for comparison) & ⟨15⟩ & ⟨16⟩ & ⟨17⟩\\
+⟨18⟩
+⟨19⟩
+⟨20⟩
+@@ ee9ba97bb9
+These values are clearly more negative than the quantiles of the normal distribution: using the Student table would lead to rejecting the unit root far too often. In small samples, the critical values are a little more negative still; software computes them from the formulas of \citet{MacKinnon2010}. The choice of specification matters: regression (3) suits a series with a trend, for which the alternative is a TS process; regression (2) a series without a trend but with a non-zero mean; regression (1) is suitable only for series that are centred by nature, such as certain spreads or returns.
+@@ 9d0da607ba
+These values are clearly more negative than the quantiles of the normal distribution: using the Student table would lead to rejecting the unit root far too often. In small samples, the critical values are a little more negative still; software computes them from the formulas of \citet{MacKinnon2010}. The choice of specification matters: regression (3) suits a series with a trend, for which the alternative is a TS process; regression (2) a series without a trend but with a non-zero mean; regression (1) is suitable only for series that are centred by nature, such as certain spreads or returns.
+@@ 1fc548095d
+\subsubsection{The augmented Dickey-Fuller test}
+@@ 27a8f5446f
+\subsubsection{The augmented Dickey-Fuller test}
+@@ 067168d8d0
+If the disturbances of the regression are autocorrelated, the distribution of the statistic is modified. \citet{SaidDickey1984} showed that it is enough to add lags of the differenced variable to the regression to absorb this autocorrelation, even when the true dynamics is an ARMA of unknown order:
+@@ cf58bfbc35
+If the disturbances of the regression are autocorrelated, the distribution of the statistic is modified. \citet{SaidDickey1984} showed that it is enough to add lags of the differenced variable to the regression to absorb this autocorrelation, even when the true dynamics is an ARMA of unknown order:
+@@ af920a0441
+This is the \emph{augmented} Dickey-Fuller test (ADF), whose statistic ⟨1⟩ asymptotically has the same critical values as the simple test. The number ⟨2⟩ of lags is chosen with an information criterion or by starting from a large number and removing the last lag as long as it is not significant; one then checks that the residuals of the regression form a white noise.
+@@ 9d47f9d20e
+This is the \emph{augmented} Dickey-Fuller test (ADF), whose statistic ⟨1⟩ asymptotically has the same critical values as the simple test. The number ⟨2⟩ of lags is chosen with an information criterion or by starting from a large number and removing the last lag as long as it is not significant; one then checks that the residuals of the regression form a white noise.
+@@ 6dacad34c5
+This is the \emph{augmented} Dickey-Fuller test (ADF), whose statistic ⟨1⟩ asymptotically has the same critical values as the simple test. The number ⟨2⟩ of lags is chosen with an information criterion or by starting from a large number and removing the last lag as long as it is not significant; one then checks that the residuals of the regression form a white noise.
+@@ 31873cd8d1
+⟨1⟩[Not rejecting the unit root does not prove that it exists]
+Dickey-Fuller tests have low power against very persistent stationary alternatives: over fifty years of data, an AR(1) with parameter ⟨2⟩ is very hard to distinguish from a random walk. The test of \citet{KPSS1992} reverses the roles, taking stationarity as the null hypothesis. One concludes with more confidence when the two tests agree: rejection by the ADF and non-rejection by the KPSS for a stationary series, the reverse for an I(1) series.
+⟨3⟩
+@@ 67b2c8d8ba
+⟨1⟩[Not rejecting the unit root does not prove that it exists]
+Dickey-Fuller tests have low power against very persistent stationary alternatives: over fifty years of data, an AR(1) with parameter ⟨2⟩ is very hard to distinguish from a random walk. The test of \citet{KPSS1992} reverses the roles, taking stationarity as the null hypothesis. One concludes with more confidence when the two tests agree: rejection by the ADF and non-rejection by the KPSS for a stationary series, the reverse for an I(1) series.
+⟨3⟩
+@@ eb50c2dc29
+⟨1⟩
+We test for a unit root on a random walk with drift and on a trend-stationary process:
+@@ 0427a35e41
+⟨1⟩
+We test for a unit root on a random walk with drift and on a trend-stationary process:
+### page Modèles ARIMA et prévision des séries intégrées
+@@ T8c6f2cf563
+ARIMA models and forecasting integrated series
+@@ a12a9ddb35
+\subsubsection{ARIMA processes}
+@@ 905823f5f4
+\subsubsection{ARIMA processes}
+@@ 39bfc10141
+⟨1⟩[ARIMA process]
+A process ⟨2⟩ follows an ARIMA⟨3⟩ model if its difference of order ⟨4⟩ is a stationary and invertible ARMA⟨5⟩ process: ⟨6⟩.
+⟨7⟩
+@@ 7ffa9f61d0
+⟨1⟩[ARIMA process]
+A process ⟨2⟩ follows an ARIMA⟨3⟩ model if its difference of order ⟨4⟩ is a stationary and invertible ARMA⟨5⟩ process: ⟨6⟩.
+⟨7⟩
+@@ 6679463fc4
+The full autoregressive polynomial ⟨1⟩ therefore has ⟨2⟩ roots equal to 1, hence the name unit root. The usual economic series are I(0) or I(1); price indices are sometimes regarded as I(2), their growth rate, inflation, being itself I(1). For a seasonal monthly series, the seasonal difference ⟨3⟩ is also used, together with SARIMA models, which add polynomials in ⟨4⟩. The so-called \og airline\fg{} model of Box and Jenkins, ⟨5⟩, remains a reference for monthly series of traffic or sales.
+@@ 645ff0282c
+The full autoregressive polynomial ⟨1⟩ therefore has ⟨2⟩ roots equal to 1, hence the name unit root. The usual economic series are I(0) or I(1); price indices are sometimes regarded as I(2), their growth rate, inflation, being itself I(1). For a seasonal monthly series, the seasonal difference ⟨3⟩ is also used, together with SARIMA models, which add polynomials in ⟨4⟩. The so-called \og airline\fg{} model of Box and Jenkins, ⟨5⟩, remains a reference for monthly series of traffic or sales.
+@@ 1ad3dae696
+\subsubsection{Forecasting a random walk with drift}
+@@ f9bb3c3519
+\subsubsection{Forecasting a random walk with drift}
+@@ 5b972f8534
+⟨1⟩[Forecasting a random walk with drift]
+Let ⟨2⟩, with ⟨3⟩ a strong white noise with variance ⟨4⟩. For every non-zero natural number ⟨5⟩:
+@@ 23f94feffd
+⟨1⟩[Forecasting a random walk with drift]
+Let ⟨2⟩, with ⟨3⟩ a strong white noise with variance ⟨4⟩. For every non-zero natural number ⟨5⟩:
+@@ 7b8e73c8a6
+⟨1⟩
+Iterating the equation, ⟨2⟩. Future shocks are independent of the past and centred: the optimal forecast is ⟨3⟩, and the forecast error, a sum of ⟨4⟩ uncorrelated shocks, has variance ⟨5⟩.
+⟨6⟩
+@@ b5f5121135
+⟨1⟩
+Iterating the equation, ⟨2⟩. Future shocks are independent of the past and centred: the optimal forecast is ⟨3⟩, and the forecast error, a sum of ⟨4⟩ uncorrelated shocks, has variance ⟨5⟩.
+⟨6⟩
+@@ a4401a4da4
+The comparison with subsection ⟨1⟩ is instructive. For a stationary process, the forecast reverts to the mean and the error variance remains bounded by ⟨2⟩. For an integrated process, the forecast starts from the last observation, without any restoring force, and the forecast interval widens indefinitely, like ⟨3⟩. Forecasting an exchange rate ten years ahead thus has almost no content: the 95~\% interval becomes so wide that it rules out few scenarios. For a general ARIMA⟨4⟩, the differenced series is forecast with the method of subsection ⟨5⟩, then the forecasts of the differences are cumulated from ⟨6⟩.
+@@ ccfc69aa85
+The comparison with subsection ⟨1⟩ is instructive. For a stationary process, the forecast reverts to the mean and the error variance remains bounded by ⟨2⟩. For an integrated process, the forecast starts from the last observation, without any restoring force, and the forecast interval widens indefinitely, like ⟨3⟩. Forecasting an exchange rate ten years ahead thus has almost no content: the 95~\% interval becomes so wide that it rules out few scenarios. For a general ARIMA⟨4⟩, the differenced series is forecast with the method of subsection ⟨5⟩, then the forecasts of the differences are cumulated from ⟨6⟩.
+@@ 97feab2f8e
+⟨1⟩
+We estimate an ARIMA(1,1,0) model on an integrated series and forecast it:
+@@ 63eaa6cdfc
+⟨1⟩
+We estimate an ARIMA(1,1,0) model on an integrated series and forecast it:
+### page Modèles multivariés : VAR et cointégration
+@@ Tf22719f8ab
+Multivariate models: VAR and cointegration
+@@ 688d67f41d
+Economic series rarely evolve alone: the interest rate, inflation and output react to one another, with delays. This section extends autoregressive processes to vectors of series, presents the notion of Granger causality and the functions of response to shocks, then deals with the case of non-stationary series linked by a long-run equilibrium relationship: cointegration.
+@@ f9412b83dc
+Economic series rarely evolve alone: the interest rate, inflation and output react to one another, with delays. This section extends autoregressive processes to vectors of series, presents the notion of Granger causality and the functions of response to shocks, then deals with the case of non-stationary series linked by a long-run equilibrium relationship: cointegration.
+### page Modèles vectoriels autorégressifs
+@@ Ta4cdd11a83
+Vector autoregressive models
+@@ 0de6b08c0b
+\subsubsection{Definition and stationarity}
+@@ 14d1c0086e
+\subsubsection{Definition and stationarity}
+@@ 63f02e008a
+⟨1⟩[VAR model]
+Let ⟨2⟩ and ⟨3⟩ be two non-zero natural numbers. A process ⟨4⟩ with values in ⟨5⟩ follows a \emph{vector autoregressive} model of order ⟨6⟩, written VAR⟨7⟩, if it satisfies, for every integer ⟨8⟩:
+@@ 462e425d38
+⟨1⟩[VAR model]
+Let ⟨2⟩ and ⟨3⟩ be two non-zero natural numbers. A process ⟨4⟩ with values in ⟨5⟩ follows a \emph{vector autoregressive} model of order ⟨6⟩, written VAR⟨7⟩, if it satisfies, for every integer ⟨8⟩:
+@@ 4f7741d787
+where ⟨1⟩ is a vector of ⟨2⟩, ⟨3⟩ are square matrices of order ⟨4⟩, and ⟨5⟩ is a vector white noise: centred vectors, with the same symmetric positive definite variance-covariance matrix ⟨6⟩, and uncorrelated between two distinct dates.
+⟨7⟩
+@@ ea32e13056
+where ⟨1⟩ is a vector of ⟨2⟩, ⟨3⟩ are square matrices of order ⟨4⟩, and ⟨5⟩ is a vector white noise: centred vectors, with the same symmetric positive definite variance-covariance matrix ⟨6⟩, and uncorrelated between two distinct dates.
+⟨7⟩
+@@ 4d4da4002d
+where ⟨1⟩ is a vector of ⟨2⟩, ⟨3⟩ are square matrices of order ⟨4⟩, and ⟨5⟩ is a vector white noise: centred vectors, with the same symmetric positive definite variance-covariance matrix ⟨6⟩, and uncorrelated between two distinct dates.
+⟨7⟩
+@@ 857b426b3e
+Each variable is explained by the past values of all the variables of the system. With two variables and one lag, a VAR(1) is thus written:
+@@ b58ba1ef18
+Each variable is explained by the past values of all the variables of the system. With two variables and one lag, a VAR(1) is thus written:
+@@ 8e8291819d
+The shocks ⟨1⟩ and ⟨2⟩ of the same date can be correlated: it is through this contemporaneous correlation that the instantaneous interactions between the variables pass. \citet{Sims1980} made this model, which imposes no a priori restriction taken from economic theory, the standard tool of empirical macroeconomics.
+@@ 0d8dd4974b
+The shocks ⟨1⟩ and ⟨2⟩ of the same date can be correlated: it is through this contemporaneous correlation that the instantaneous interactions between the variables pass. \citet{Sims1980} made this model, which imposes no a priori restriction taken from economic theory, the standard tool of empirical macroeconomics.
+@@ dbbd9c73a1
+The shocks ⟨1⟩ and ⟨2⟩ of the same date can be correlated: it is through this contemporaneous correlation that the instantaneous interactions between the variables pass. \citet{Sims1980} made this model, which imposes no a priori restriction taken from economic theory, the standard tool of empirical macroeconomics.
+@@ b4eeb2025b
+⟨1⟩[Stationarity of a VAR(1)]
+Consider the VAR(1) ⟨2⟩, and assume ⟨3⟩ is diagonalisable. If all the eigenvalues of ⟨4⟩ have modulus strictly less than 1, then ⟨5⟩ is invertible and the process has the following unique stationary solution:
+@@ 103ab9ef15
+⟨1⟩[Stationarity of a VAR(1)]
+Consider the VAR(1) ⟨2⟩, and assume ⟨3⟩ is diagonalisable. If all the eigenvalues of ⟨4⟩ have modulus strictly less than 1, then ⟨5⟩ is invertible and the process has the following unique stationary solution:
+@@ 797a24e2d1
+⟨1⟩
+The real number 1 is not an eigenvalue of ⟨2⟩, so ⟨3⟩ is invertible, and ⟨4⟩ satisfies ⟨5⟩; the centred process ⟨6⟩ therefore satisfies ⟨7⟩. Write ⟨8⟩, with ⟨9⟩ diagonal with diagonal terms ⟨10⟩. Then ⟨11⟩, and each coefficient of ⟨12⟩ is a fixed linear combination of the ⟨13⟩, hence bounded in absolute value by ⟨14⟩, where ⟨15⟩ is a constant and ⟨16⟩ the largest modulus of the eigenvalues. The series of coefficients are therefore absolutely summable, and the series ⟨17⟩ defines, coordinate by coordinate, a stationary process that satisfies the equation. For uniqueness, we iterate as for the AR(1): ⟨18⟩, and the first term tends to ⟨19⟩ in mean square since ⟨20⟩ tends to the zero matrix.
+⟨21⟩
+@@ d69b8daf96
+⟨1⟩
+The real number 1 is not an eigenvalue of ⟨2⟩, so ⟨3⟩ is invertible, and ⟨4⟩ satisfies ⟨5⟩; the centred process ⟨6⟩ therefore satisfies ⟨7⟩. Write ⟨8⟩, with ⟨9⟩ diagonal with diagonal terms ⟨10⟩. Then ⟨11⟩, and each coefficient of ⟨12⟩ is a fixed linear combination of the ⟨13⟩, hence bounded in absolute value by ⟨14⟩, where ⟨15⟩ is a constant and ⟨16⟩ the largest modulus of the eigenvalues. The series of coefficients are therefore absolutely summable, and the series ⟨17⟩ defines, coordinate by coordinate, a stationary process that satisfies the equation. For uniqueness, we iterate as for the AR(1): ⟨18⟩, and the first term tends to ⟨19⟩ in mean square since ⟨20⟩ tends to the zero matrix.
+⟨21⟩
+@@ 6144f861e1
+The result remains true without the diagonalisability assumption, and it extends to the VAR⟨1⟩: it is written as a VAR(1) of dimension ⟨2⟩ by stacking ⟨3⟩, and the condition concerns the eigenvalues of the matrix thus formed, called the companion matrix.
+@@ 2a9d8ab1cc
+The result remains true without the diagonalisability assumption, and it extends to the VAR⟨1⟩: it is written as a VAR(1) of dimension ⟨2⟩ by stacking ⟨3⟩, and the condition concerns the eigenvalues of the matrix thus formed, called the companion matrix.
+@@ 59114b02a9
+\subsubsection{Estimation}
+@@ 823c974419
+\subsubsection{Estimation}
+@@ 70c8f413be
+All the equations of a VAR have the same regressors: a constant and the first ⟨1⟩ lags of all the variables. In this case, the generalised least squares estimator of the whole system, which takes into account the correlation between the shocks of the different equations, coincides with ordinary least squares applied equation by equation (it is a special case of the SUR model, subsection ⟨2⟩). Each equation is therefore estimated separately by ordinary least squares, then the matrix ⟨3⟩ by the sample variance-covariance matrix of the residuals. The number of coefficients, ⟨4⟩, grows quickly: with 5 variables and 4 lags, there are 105. The order ⟨5⟩ is chosen with an information criterion, and in practice one restricts oneself to a few variables.
+@@ 9c73f0b257
+All the equations of a VAR have the same regressors: a constant and the first ⟨1⟩ lags of all the variables. In this case, the generalised least squares estimator of the whole system, which takes into account the correlation between the shocks of the different equations, coincides with ordinary least squares applied equation by equation (it is a special case of the SUR model, subsection ⟨2⟩). Each equation is therefore estimated separately by ordinary least squares, then the matrix ⟨3⟩ by the sample variance-covariance matrix of the residuals. The number of coefficients, ⟨4⟩, grows quickly: with 5 variables and 4 lags, there are 105. The order ⟨5⟩ is chosen with an information criterion, and in practice one restricts oneself to a few variables.
+@@ 93eb9d1c4c
+\subsubsection{Granger causality}
+@@ c99ce50c62
+\subsubsection{Granger causality}
+@@ d1c651a815
+⟨1⟩[Granger causality]
+⟨2⟩ is said \emph{not to Granger-cause} ⟨3⟩ if the forecast of ⟨4⟩ from the past of both variables is not better, in the mean squared error sense, than the forecast from the past of ⟨5⟩ alone.
+⟨6⟩
+@@ 712b218d9d
+⟨1⟩[Granger causality]
+⟨2⟩ is said \emph{not to Granger-cause} ⟨3⟩ if the forecast of ⟨4⟩ from the past of both variables is not better, in the mean squared error sense, than the forecast from the past of ⟨5⟩ alone.
+⟨6⟩
+@@ 2e7e6a1529
+This definition, due to \citet{Granger1969}, concerns predictive ability, not causality in the economic sense. In a VAR, ⟨1⟩ does not Granger-cause ⟨2⟩ if and only if all the coefficients of the lags of ⟨3⟩ in the equation of ⟨4⟩ are zero. It is therefore tested with a Fisher test that these ⟨5⟩ coefficients are zero (subsection ⟨6⟩), by comparing the full equation with the restricted equation, which contains only the lags of ⟨7⟩.
+@@ 66d7336d61
+This definition, due to \citet{Granger1969}, concerns predictive ability, not causality in the economic sense. In a VAR, ⟨1⟩ does not Granger-cause ⟨2⟩ if and only if all the coefficients of the lags of ⟨3⟩ in the equation of ⟨4⟩ are zero. It is therefore tested with a Fisher test that these ⟨5⟩ coefficients are zero (subsection ⟨6⟩), by comparing the full equation with the restricted equation, which contains only the lags of ⟨7⟩.
+@@ b421fe0377
+⟨1⟩[Granger causality is not causality]
+Orders of Christmas cards precede Christmas and Granger-cause Christmas. A variable that correctly anticipates the future, such as a stock price or a confidence indicator, predicts real variables without causing them. Conversely, an absence of Granger causality can hide a real instantaneous effect, or an effect transmitted by a third variable missing from the system.
+⟨2⟩
+@@ 75828caec1
+⟨1⟩[Granger causality is not causality]
+Orders of Christmas cards precede Christmas and Granger-cause Christmas. A variable that correctly anticipates the future, such as a stock price or a confidence indicator, predicts real variables without causing them. Conversely, an absence of Granger causality can hide a real instantaneous effect, or an effect transmitted by a third variable missing from the system.
+⟨2⟩
+@@ 7dea4417c8
+\subsubsection{Impulse response functions}
+@@ ff7e8a981b
+\subsubsection{Impulse response functions}
+@@ e4d3e48084
+The moving average representation of the VAR(1), ⟨1⟩, shows that a shock ⟨2⟩ changes ⟨3⟩ by ⟨4⟩. The term ⟨5⟩ of ⟨6⟩ therefore measures the effect, after ⟨7⟩ periods, of a unit shock on variable ⟨8⟩ on variable ⟨9⟩: this is the \emph{impulse response function}. Since the shocks of two equations are generally correlated, it is not realistic to vary one without the other. They are orthogonalised using the Cholesky decomposition ⟨10⟩, with ⟨11⟩ lower triangular: the shocks ⟨12⟩ are uncorrelated with variance 1, and the responses to these shocks are the columns of ⟨13⟩. The result depends on the ordering of the variables: the first variable can affect all the others instantaneously, the last one affects the others only with a lag. This ordering is an identifying assumption, which must be justified economically.
+@@ 1cdc8fb1e5
+The moving average representation of the VAR(1), ⟨1⟩, shows that a shock ⟨2⟩ changes ⟨3⟩ by ⟨4⟩. The term ⟨5⟩ of ⟨6⟩ therefore measures the effect, after ⟨7⟩ periods, of a unit shock on variable ⟨8⟩ on variable ⟨9⟩: this is the \emph{impulse response function}. Since the shocks of two equations are generally correlated, it is not realistic to vary one without the other. They are orthogonalised using the Cholesky decomposition ⟨10⟩, with ⟨11⟩ lower triangular: the shocks ⟨12⟩ are uncorrelated with variance 1, and the responses to these shocks are the columns of ⟨13⟩. The result depends on the ordering of the variables: the first variable can affect all the others instantaneously, the last one affects the others only with a lag. This ordering is an identifying assumption, which must be justified economically.
+@@ 8171b06c75
+⟨1⟩
+We estimate a VAR on two simulated series, test Granger causality and plot the impulse responses:
+@@ 1a43ea8799
+⟨1⟩
+We estimate a VAR on two simulated series, test Granger causality and plot the impulse responses:
+### page Cointégration et modèle à correction d'erreur
+@@ T8d86fe07d9
+Cointegration and error correction model
+@@ 18d266c0ab
+\subsubsection{Definition}
+@@ 834d540ffc
+\subsubsection{Definition}
+@@ 3b8fabf0d1
+Spurious regression (subsection ⟨1⟩) shows that two arbitrary I(1) series cannot be regressed in levels. There are, however, I(1) series that are genuinely linked: household consumption and income, the prices of the same good on two markets, the spot price of a commodity and its futures price. Each drifts with its own shocks, but their gap remains stationary, because an economic force, arbitrage or saving behaviour, pulls the two series back towards each other.
+@@ 1abc871f82
+Spurious regression (subsection ⟨1⟩) shows that two arbitrary I(1) series cannot be regressed in levels. There are, however, I(1) series that are genuinely linked: household consumption and income, the prices of the same good on two markets, the spot price of a commodity and its futures price. Each drifts with its own shocks, but their gap remains stationary, because an economic force, arbitrage or saving behaviour, pulls the two series back towards each other.
+@@ 28cf1ba6b2
+⟨1⟩[Cointegration]
+Two processes ⟨2⟩ and ⟨3⟩ integrated of order 1 are said to be \emph{cointegrated} if there exists a real number ⟨4⟩ such that the process ⟨5⟩ is stationary. The vector ⟨6⟩ is then called the \emph{cointegrating vector}, and the relation ⟨7⟩ is interpreted as a long-run equilibrium relationship.
+⟨8⟩
+@@ 028e6cf758
+⟨1⟩[Cointegration]
+Two processes ⟨2⟩ and ⟨3⟩ integrated of order 1 are said to be \emph{cointegrated} if there exists a real number ⟨4⟩ such that the process ⟨5⟩ is stationary. The vector ⟨6⟩ is then called the \emph{cointegrating vector}, and the relation ⟨7⟩ is interpreted as a long-run equilibrium relationship.
+⟨8⟩
+@@ ba91d07b6f
+\citet{EngleGranger1987} gave this notion its statistical framework; they show for example that consumption and income, or short and long interest rates, are cointegrated.
+@@ 555f457d60
+\citet{EngleGranger1987} gave this notion its statistical framework; they show for example that consumption and income, or short and long interest rates, are cointegrated.
+@@ 39805655d4
+\subsubsection{The Engle-Granger two-step method}
+@@ 282a669643
+\subsubsection{The Engle-Granger two-step method}
+@@ fc2ea8c270
+⟨1⟩
+\item With the tests of subsection ⟨2⟩, one checks that both series are I(1). The long-run relationship ⟨3⟩ is then estimated by ordinary least squares. When the series are cointegrated, the estimator ⟨4⟩ is superconsistent, like the Dickey-Fuller estimator: it converges at rate ⟨5⟩, not ⟨6⟩.
+\item The stationarity of the residuals ⟨7⟩ is tested with an augmented Dickey-Fuller test without constant, the residuals being centred by construction. The null hypothesis is the absence of cointegration (the residuals have a unit root). The critical values are not those of subsection ⟨8⟩: since ⟨9⟩ was chosen to make the residuals as small as possible, they look more stationary than they are, and the critical values are more negative. For two variables and a constant in the long-run relationship, they are asymptotically ⟨10⟩, ⟨11⟩ and ⟨12⟩ at the 1~\%, 5~\% and 10~\% levels \citep{MacKinnon2010}.
+⟨13⟩
+@@ 1eb03a2b44
+⟨1⟩
+\item With the tests of subsection ⟨2⟩, one checks that both series are I(1). The long-run relationship ⟨3⟩ is then estimated by ordinary least squares. When the series are cointegrated, the estimator ⟨4⟩ is superconsistent, like the Dickey-Fuller estimator: it converges at rate ⟨5⟩, not ⟨6⟩.
+\item The stationarity of the residuals ⟨7⟩ is tested with an augmented Dickey-Fuller test without constant, the residuals being centred by construction. The null hypothesis is the absence of cointegration (the residuals have a unit root). The critical values are not those of subsection ⟨8⟩: since ⟨9⟩ was chosen to make the residuals as small as possible, they look more stationary than they are, and the critical values are more negative. For two variables and a constant in the long-run relationship, they are asymptotically ⟨10⟩, ⟨11⟩ and ⟨12⟩ at the 1~\%, 5~\% and 10~\% levels \citep{MacKinnon2010}.
+⟨13⟩
+@@ f3e841e6df
+The t-statistics of the first step cannot be used to test hypotheses on ⟨1⟩: their distribution is not standard. When more than two variables are involved, there may be several cointegrating relationships; the maximum likelihood method of \citet{Johansen1988}, based on the VAR, makes it possible to determine their number and estimate them jointly.
+@@ 73b7a2d414
+The t-statistics of the first step cannot be used to test hypotheses on ⟨1⟩: their distribution is not standard. When more than two variables are involved, there may be several cointegrating relationships; the maximum likelihood method of \citet{Johansen1988}, based on the VAR, makes it possible to determine their number and estimate them jointly.
+@@ 7496a80de9
+\subsubsection{The error correction model}
+@@ e21d741bf3
+\subsubsection{The error correction model}
+@@ fb36d70b12
+If the series are cointegrated, the deviation from equilibrium in the previous period, ⟨1⟩, is stationary, and it can be used as a regressor in a model in differences, with no risk of spurious regression:
+@@ 6acc750193
+If the series are cointegrated, the deviation from equilibrium in the previous period, ⟨1⟩, is stationary, and it can be used as a regressor in a model in differences, with no risk of spurious regression:
+@@ bb8bbcc845
+This is the \emph{error correction model}. The coefficient ⟨1⟩ measures the short-run effect of a change in ⟨2⟩ on ⟨3⟩, and ⟨4⟩, which must be negative, the speed at which ⟨5⟩ corrects the deviation from equilibrium: if ⟨6⟩ is above its equilibrium level (⟨7⟩), it tends to fall. The Granger representation theorem, established by \citet{EngleGranger1987}, shows that the converse is true: two I(1) series are cointegrated if and only if they admit an error correction representation, in which at least one of the two variables reacts to the deviation from equilibrium.
+@@ 84799dd9ae
+This is the \emph{error correction model}. The coefficient ⟨1⟩ measures the short-run effect of a change in ⟨2⟩ on ⟨3⟩, and ⟨4⟩, which must be negative, the speed at which ⟨5⟩ corrects the deviation from equilibrium: if ⟨6⟩ is above its equilibrium level (⟨7⟩), it tends to fall. The Granger representation theorem, established by \citet{EngleGranger1987}, shows that the converse is true: two I(1) series are cointegrated if and only if they admit an error correction representation, in which at least one of the two variables reacts to the deviation from equilibrium.
+@@ 5edd332ff1
+This is the \emph{error correction model}. The coefficient ⟨1⟩ measures the short-run effect of a change in ⟨2⟩ on ⟨3⟩, and ⟨4⟩, which must be negative, the speed at which ⟨5⟩ corrects the deviation from equilibrium: if ⟨6⟩ is above its equilibrium level (⟨7⟩), it tends to fall. The Granger representation theorem, established by \citet{EngleGranger1987}, shows that the converse is true: two I(1) series are cointegrated if and only if they admit an error correction representation, in which at least one of the two variables reacts to the deviation from equilibrium.
+@@ afcef7d13a
+⟨1⟩[Half-life of a deviation from equilibrium]
+Assume ⟨2⟩ and consider a deviation ⟨3⟩ that is no longer disturbed by any shock and for which ⟨4⟩ remains constant. Then ⟨5⟩, and the deviation is halved after ⟨6⟩ periods when ⟨7⟩.
+⟨8⟩
+@@ 20a7c64c07
+⟨1⟩[Half-life of a deviation from equilibrium]
+Assume ⟨2⟩ and consider a deviation ⟨3⟩ that is no longer disturbed by any shock and for which ⟨4⟩ remains constant. Then ⟨5⟩, and the deviation is halved after ⟨6⟩ periods when ⟨7⟩.
+⟨8⟩
+@@ 6ee8644877
+⟨1⟩
+If ⟨2⟩ remains constant, ⟨3⟩ and ⟨4⟩. In the absence of shocks and of a constant term, the model gives ⟨5⟩, that is ⟨6⟩, hence ⟨7⟩ by induction. The condition ⟨8⟩ guarantees ⟨9⟩, hence convergence to equilibrium. If moreover ⟨10⟩, the factor ⟨11⟩ is strictly positive, and the equality ⟨12⟩ gives ⟨13⟩.
+⟨14⟩
+@@ 2b5a097d87
+⟨1⟩
+If ⟨2⟩ remains constant, ⟨3⟩ and ⟨4⟩. In the absence of shocks and of a constant term, the model gives ⟨5⟩, that is ⟨6⟩, hence ⟨7⟩ by induction. The condition ⟨8⟩ guarantees ⟨9⟩, hence convergence to equilibrium. If moreover ⟨10⟩, the factor ⟨11⟩ is strictly positive, and the equality ⟨12⟩ gives ⟨13⟩.
+⟨14⟩
+@@ 43e353a0d6
+With ⟨1⟩ on quarterly data, half of a deviation from equilibrium is corrected in ⟨2⟩ quarters.
+@@ 7637b8daf5
+With ⟨1⟩ on quarterly data, half of a deviation from equilibrium is corrected in ⟨2⟩ quarters.
+@@ 5fd3208bda
+⟨1⟩
+We simulate two cointegrated series, apply the Engle-Granger method, then estimate the error correction model:
+@@ 1b45c4ad8e
+⟨1⟩
+We simulate two cointegrated series, apply the Engle-Granger method, then estimate the error correction model:
+### page Hétéroscédasticité conditionnelle : modèles ARCH et GARCH
+@@ Tc1d428ed92
+Conditional heteroskedasticity: ARCH and GARCH models
+@@ b49edb7b11
+ARMA models describe the dynamics of the conditional mean of a series and assume that the variance of its innovations is constant. Yet, on financial markets, turbulent periods and calm periods follow one another: today's variance depends on the size of recent shocks. \citet{Engle1982} proposed to model this dependence, which earned him the Nobel prize in 2003; \citet{Bollerslev1986} generalised his model. These models are today at the heart of risk measurement.
+@@ 21caf99452
+ARMA models describe the dynamics of the conditional mean of a series and assume that the variance of its innovations is constant. Yet, on financial markets, turbulent periods and calm periods follow one another: today's variance depends on the size of recent shocks. \citet{Engle1982} proposed to model this dependence, which earned him the Nobel prize in 2003; \citet{Bollerslev1986} generalised his model. These models are today at the heart of risk measurement.
+### page Le modèle ARCH
+@@ Td502bec3e0
+The ARCH model
+@@ f42893d23f
+\subsubsection{The stylised facts of financial returns}
+@@ e5dfc06803
+\subsubsection{The stylised facts of financial returns}
+@@ b2ebfb7d9f
+The daily returns ⟨1⟩ of a financial asset show three regularities, observed on almost all markets. They are weakly or not autocorrelated: yesterday's return hardly helps to forecast today's. By contrast, their squares ⟨2⟩, or their absolute values, are strongly and persistently autocorrelated: large moves, up or down, come in clusters (\emph{volatility clustering}). Finally, their distribution has heavier tails than the normal distribution: its kurtosis coefficient ⟨3⟩, equal to 3 for a centred normal distribution, often exceeds 5. A strong Gaussian white noise reproduces none of these facts; a weak white noise can reproduce them all.
+@@ 26a4574f61
+The daily returns ⟨1⟩ of a financial asset show three regularities, observed on almost all markets. They are weakly or not autocorrelated: yesterday's return hardly helps to forecast today's. By contrast, their squares ⟨2⟩, or their absolute values, are strongly and persistently autocorrelated: large moves, up or down, come in clusters (\emph{volatility clustering}). Finally, their distribution has heavier tails than the normal distribution: its kurtosis coefficient ⟨3⟩, equal to 3 for a centred normal distribution, often exceeds 5. A strong Gaussian white noise reproduces none of these facts; a weak white noise can reproduce them all.
+@@ e7d6924b49
+\subsubsection{The ARCH(1) model}
+@@ a1ce1c0f11
+\subsubsection{The ARCH(1) model}
+@@ 498698ae32
+⟨1⟩[ARCH(1) process]
+Let ⟨2⟩ and ⟨3⟩ be two real numbers with ⟨4⟩ and ⟨5⟩, and ⟨6⟩ a sequence of independent variables with the same distribution ⟨7⟩. The process ⟨8⟩ follows an ARCH(1) model (\emph{autoregressive conditional heteroskedasticity}) if it satisfies, for every integer ⟨9⟩:
+@@ ecc872d498
+⟨1⟩[ARCH(1) process]
+Let ⟨2⟩ and ⟨3⟩ be two real numbers with ⟨4⟩ and ⟨5⟩, and ⟨6⟩ a sequence of independent variables with the same distribution ⟨7⟩. The process ⟨8⟩ follows an ARCH(1) model (\emph{autoregressive conditional heteroskedasticity}) if it satisfies, for every integer ⟨9⟩:
+@@ b5dfa81bb3
+where ⟨1⟩ is independent of ⟨2⟩
+⟨3⟩
+@@ d8b8d6beb9
+where ⟨1⟩ is independent of ⟨2⟩
+⟨3⟩
+@@ 16f6c026ef
+where ⟨1⟩ is independent of ⟨2⟩
+⟨3⟩
+@@ 15149fadbb
+Conditional on the past, ⟨1⟩ therefore follows the distribution ⟨2⟩: its conditional variance ⟨3⟩ is all the larger as the previous shock was large.
+@@ d1c9a3378f
+Conditional on the past, ⟨1⟩ therefore follows the distribution ⟨2⟩: its conditional variance ⟨3⟩ is all the larger as the previous shock was large.
+@@ b88f98a7e1
+⟨1⟩[Properties of the ARCH(1) process]
+Let ⟨2⟩ be a stationary ARCH(1) process. Then:
+⟨3⟩
+\item ⟨4⟩ is a white noise, with variance ⟨5⟩;
+\item the process of squares ⟨6⟩ satisfies the relation of an AR(1): ⟨7⟩, where ⟨8⟩ has zero expectation and is uncorrelated with the past;
+\item if moreover ⟨9⟩, the fourth moment is finite and the kurtosis coefficient is:
+@@ 8798d63599
+⟨1⟩[Properties of the ARCH(1) process]
+Let ⟨2⟩ be a stationary ARCH(1) process. Then:
+⟨3⟩
+\item ⟨4⟩ is a white noise, with variance ⟨5⟩;
+\item the process of squares ⟨6⟩ satisfies the relation of an AR(1): ⟨7⟩, where ⟨8⟩ has zero expectation and is uncorrelated with the past;
+\item if moreover ⟨9⟩, the fourth moment is finite and the kurtosis coefficient is:
+@@ 9239d80ec2
+which is strictly greater than 3 as soon as ⟨1⟩.
+⟨2⟩
+⟨3⟩
+@@ cd0e61ba40
+which is strictly greater than 3 as soon as ⟨1⟩.
+⟨2⟩
+⟨3⟩
+@@ 909a4f9b42
+which is strictly greater than 3 as soon as ⟨1⟩.
+⟨2⟩
+⟨3⟩
+@@ 1ec713e137
+⟨1⟩
+Let ⟨2⟩ denote the information contained in ⟨3⟩; the variable ⟨4⟩ is known at ⟨5⟩, and ⟨6⟩ is independent of ⟨7⟩.
+@@ 69f6b79cad
+⟨1⟩
+Let ⟨2⟩ denote the information contained in ⟨3⟩; the variable ⟨4⟩ is known at ⟨5⟩, and ⟨6⟩ is independent of ⟨7⟩.
+@@ ef960e9785
+1. We have ⟨1⟩, so ⟨2⟩ by the law of total expectation. For ⟨3⟩, ⟨4⟩: the ⟨5⟩ are uncorrelated. Finally, ⟨6⟩; by stationarity, ⟨7⟩, hence ⟨8⟩.
+@@ 289f7084dc
+1. We have ⟨1⟩, so ⟨2⟩ by the law of total expectation. For ⟨3⟩, ⟨4⟩: the ⟨5⟩ are uncorrelated. Finally, ⟨6⟩; by stationarity, ⟨7⟩, hence ⟨8⟩.
+@@ 21ab955970
+2. By definition of ⟨1⟩, ⟨2⟩, and ⟨3⟩: ⟨4⟩ has zero expectation and is uncorrelated with any function of the past.
+@@ ea2612397d
+2. By definition of ⟨1⟩, ⟨2⟩, and ⟨3⟩: ⟨4⟩ has zero expectation and is uncorrelated with any function of the past.
+@@ 253a01af95
+3. Since ⟨1⟩ for a standard normal distribution, ⟨2⟩. By stationarity, writing ⟨3⟩ for the fourth moment, ⟨4⟩. Hence:
+@@ 7153c32f7f
+3. Since ⟨1⟩ for a standard normal distribution, ⟨2⟩. By stationarity, writing ⟨3⟩ for the fourth moment, ⟨4⟩. Hence:
+@@ 023f8665f8
+Since ⟨1⟩ as soon as ⟨2⟩, this ratio is strictly greater than 3.
+⟨3⟩
+@@ 980ced5b60
+Since ⟨1⟩ as soon as ⟨2⟩, this ratio is strictly greater than 3.
+⟨3⟩
+@@ 2567835219
+Since ⟨1⟩ as soon as ⟨2⟩, this ratio is strictly greater than 3.
+⟨3⟩
+@@ 3fccb08d7f
+The model therefore reproduces the three stylised facts: no autocorrelation of returns, autocorrelation of squares, heavy tails, even though the conditional distribution is normal. The process is a weak white noise, but not a strong white noise: its values are uncorrelated, but they are not independent.
+@@ 6b959d44f6
+The model therefore reproduces the three stylised facts: no autocorrelation of returns, autocorrelation of squares, heavy tails, even though the conditional distribution is normal. The process is a weak white noise, but not a strong white noise: its values are uncorrelated, but they are not independent.
+@@ e695e83ad6
+\subsubsection{Testing for ARCH effects}
+@@ e385db23ee
+\subsubsection{Testing for ARCH effects}
+@@ d55f555d2a
+From the previous proposition, in the presence of an ARCH effect, the squared residuals are autocorrelated. The Lagrange multiplier test of \citet{Engle1982} consists in regressing ⟨1⟩ on a constant and ⟨2⟩, where the ⟨3⟩ are the residuals of the model for the mean. Under the null hypothesis of no ARCH effect, the statistic ⟨4⟩ of this auxiliary regression asymptotically follows a ⟨5⟩ distribution with ⟨6⟩ degrees of freedom. The principle is that of the Breusch-Pagan test (subsection ⟨7⟩), but here the explanatory variables of the variance are the squares of past shocks. The Ljung-Box test can also be applied to the squared residuals.
+@@ d6941fb958
+From the previous proposition, in the presence of an ARCH effect, the squared residuals are autocorrelated. The Lagrange multiplier test of \citet{Engle1982} consists in regressing ⟨1⟩ on a constant and ⟨2⟩, where the ⟨3⟩ are the residuals of the model for the mean. Under the null hypothesis of no ARCH effect, the statistic ⟨4⟩ of this auxiliary regression asymptotically follows a ⟨5⟩ distribution with ⟨6⟩ degrees of freedom. The principle is that of the Breusch-Pagan test (subsection ⟨7⟩), but here the explanatory variables of the variance are the squares of past shocks. The Ljung-Box test can also be applied to the squared residuals.
+### page Le modèle GARCH et la prévision de la volatilité
+@@ T8cad1fb467
+The GARCH model and volatility forecasting
+@@ 03404a62a3
+\subsubsection{The GARCH(1,1) model}
+@@ bbb7dc56e4
+\subsubsection{The GARCH(1,1) model}
+@@ c6e9cfcfa8
+To reproduce the strong persistence of volatility, an ARCH needs many lags. \citet{Bollerslev1986} proposed adding its own past value to the variance equation.
+@@ 5bb09b084a
+To reproduce the strong persistence of volatility, an ARCH needs many lags. \citet{Bollerslev1986} proposed adding its own past value to the variance equation.
+@@ 477473c96f
+⟨1⟩[GARCH(1,1) process]
+Let ⟨2⟩, ⟨3⟩ and ⟨4⟩. The process ⟨5⟩ follows a GARCH(1,1) model (\emph{generalized} ARCH) if it satisfies ⟨6⟩, with ⟨7⟩ independent with distribution ⟨8⟩ and, for every integer ⟨9⟩:
+@@ 8027dd41d2
+⟨1⟩[GARCH(1,1) process]
+Let ⟨2⟩, ⟨3⟩ and ⟨4⟩. The process ⟨5⟩ follows a GARCH(1,1) model (\emph{generalized} ARCH) if it satisfies ⟨6⟩, with ⟨7⟩ independent with distribution ⟨8⟩ and, for every integer ⟨9⟩:
+@@ a89c62e697
+⟨1⟩[Properties of the GARCH(1,1)]
+If ⟨2⟩, the stationary GARCH(1,1) process is a white noise with variance ⟨3⟩, and the process of squares satisfies the relation of an ARMA(1,1):
+@@ 7adfa11f1e
+⟨1⟩[Properties of the GARCH(1,1)]
+If ⟨2⟩, the stationary GARCH(1,1) process is a white noise with variance ⟨3⟩, and the process of squares satisfies the relation of an ARMA(1,1):
+@@ aca14d216f
+where ⟨1⟩ has zero expectation and is uncorrelated with the past. The forecast of the conditional variance at horizon ⟨2⟩ is:
+@@ 6b4b417f64
+where ⟨1⟩ has zero expectation and is uncorrelated with the past. The forecast of the conditional variance at horizon ⟨2⟩ is:
+@@ fa27e83126
+where ⟨1⟩ has zero expectation and is uncorrelated with the past. The forecast of the conditional variance at horizon ⟨2⟩ is:
+@@ 6b5ecc2c4f
+⟨1⟩
+As for the ARCH(1), ⟨2⟩, hence the absence of autocorrelation, and ⟨3⟩. By stationarity, ⟨4⟩ satisfies ⟨5⟩, hence ⟨6⟩. Replacing ⟨7⟩ by ⟨8⟩ and ⟨9⟩ by ⟨10⟩ in the variance equation, we obtain ⟨11⟩, which is the stated relation. Finally, for ⟨12⟩, ⟨13⟩, since ⟨14⟩. The gap ⟨15⟩ therefore satisfies ⟨16⟩, hence ⟨17⟩, with ⟨18⟩, the variance ⟨19⟩ being known at date ⟨20⟩.
+⟨21⟩
+@@ 7e91394495
+⟨1⟩
+As for the ARCH(1), ⟨2⟩, hence the absence of autocorrelation, and ⟨3⟩. By stationarity, ⟨4⟩ satisfies ⟨5⟩, hence ⟨6⟩. Replacing ⟨7⟩ by ⟨8⟩ and ⟨9⟩ by ⟨10⟩ in the variance equation, we obtain ⟨11⟩, which is the stated relation. Finally, for ⟨12⟩, ⟨13⟩, since ⟨14⟩. The gap ⟨15⟩ therefore satisfies ⟨16⟩, hence ⟨17⟩, with ⟨18⟩, the variance ⟨19⟩ being known at date ⟨20⟩.
+⟨21⟩
+@@ 4cbe4c07ba
+The sum ⟨1⟩ measures the \emph{persistence} of volatility. On daily stock returns, ⟨2⟩ is typically estimated around ⟨3⟩ to ⟨4⟩ and ⟨5⟩ around ⟨6⟩ to ⟨7⟩, with a persistence close to 1: a volatility shock fades slowly, with a half-life of ⟨8⟩ days, about 69 days for ⟨9⟩. When ⟨10⟩ (IGARCH model), the unconditional variance no longer exists, and volatility shocks are permanent; the RiskMetrics method, which estimates volatility with an exponential moving average of squared returns, is the special case ⟨11⟩, ⟨12⟩, ⟨13⟩.
+@@ 8fff721c24
+The sum ⟨1⟩ measures the \emph{persistence} of volatility. On daily stock returns, ⟨2⟩ is typically estimated around ⟨3⟩ to ⟨4⟩ and ⟨5⟩ around ⟨6⟩ to ⟨7⟩, with a persistence close to 1: a volatility shock fades slowly, with a half-life of ⟨8⟩ days, about 69 days for ⟨9⟩. When ⟨10⟩ (IGARCH model), the unconditional variance no longer exists, and volatility shocks are permanent; the RiskMetrics method, which estimates volatility with an exponential moving average of squared returns, is the special case ⟨11⟩, ⟨12⟩, ⟨13⟩.
+@@ 0afc0860e8
+\subsubsection{Estimation and use for risk measurement}
+@@ 62542241db
+\subsubsection{Estimation and use for risk measurement}
+@@ 6192ad6fcb
+The parameters ⟨1⟩, ⟨2⟩ and ⟨3⟩ are estimated by maximum likelihood. Conditional on ⟨4⟩, the Gaussian log-likelihood of the observations is:
+@@ f204b5bc09
+The parameters ⟨1⟩, ⟨2⟩ and ⟨3⟩ are estimated by maximum likelihood. Conditional on ⟨4⟩, the Gaussian log-likelihood of the observations is:
+@@ 9187be84ba
+where the ⟨1⟩ are computed recursively from the observations. It is maximised numerically. Even if the conditional distribution is not normal, this method, called quasi-maximum likelihood, gives consistent estimators; robust standard errors are then used, or a Student distribution for ⟨2⟩ to better account for heavy tails.
+@@ 9cc9f38e2a
+where the ⟨1⟩ are computed recursively from the observations. It is maximised numerically. Even if the conditional distribution is not normal, this method, called quasi-maximum likelihood, gives consistent estimators; robust standard errors are then used, or a Student distribution for ⟨2⟩ to better account for heavy tails.
+@@ 6b079138ca
+where the ⟨1⟩ are computed recursively from the observations. It is maximised numerically. Even if the conditional distribution is not normal, this method, called quasi-maximum likelihood, gives consistent estimators; robust standard errors are then used, or a Student distribution for ⟨2⟩ to better account for heavy tails.
+@@ 17a9e0d3ef
+The forecast conditional variance is used directly to measure risk. If tomorrow's return follows, conditional on the past, the distribution ⟨1⟩, the 99~\% value at risk of a position of amount ⟨2⟩ is ⟨3⟩: it is the loss that is exceeded only once in a hundred. Unlike a historical volatility computed over a long period, GARCH volatility reacts immediately to a period of turbulence, which raises the capital requirement just when risk increases. The risk indicators of a trading algorithm (subsection ⟨4⟩) can thus be conditioned on the forecast volatility.
+@@ f854505509
+The forecast conditional variance is used directly to measure risk. If tomorrow's return follows, conditional on the past, the distribution ⟨1⟩, the 99~\% value at risk of a position of amount ⟨2⟩ is ⟨3⟩: it is the loss that is exceeded only once in a hundred. Unlike a historical volatility computed over a long period, GARCH volatility reacts immediately to a period of turbulence, which raises the capital requirement just when risk increases. The risk indicators of a trading algorithm (subsection ⟨4⟩) can thus be conditioned on the forecast volatility.
+@@ c32dae6f16
+⟨1⟩
+We simulate a GARCH(1,1) process, check for ARCH effects, then estimate the model by maximum likelihood:
+@@ e0b3b1120a
+⟨1⟩
+We simulate a GARCH(1,1) process, check for ARCH effects, then estimate the model by maximum likelihood:
+### page Conclusion : démarche d'analyse d'une série temporelle
+@@ T12a5091548
+Conclusion: how to analyse a time series
+@@ 0cca4ac7c0
+The tools of this chapter fit together in an approach that applies to any observed series. The diagram below summarises it.
+@@ 07515dfc97
+The tools of this chapter fit together in an approach that applies to any observed series. The diagram below summarises it.
+@@ 339bfb26db
+Several series are handled in the same way: the order of integration of each is tested; if they are stationary, a VAR is estimated; if they are I(1) and cointegrated, an error correction model; if they are I(1) without being cointegrated, a VAR on their differences. Finally, when the variance of the residuals varies over time, the conditional mean and variance are modelled jointly by an ARMA-GARCH model.
+@@ 2b0f0c43b6
+Several series are handled in the same way: the order of integration of each is tested; if they are stationary, a VAR is estimated; if they are I(1) and cointegrated, an error correction model; if they are I(1) without being cointegrated, a VAR on their differences. Finally, when the variance of the residuals varies over time, the conditional mean and variance are modelled jointly by an ARMA-GARCH model.
+@@ 3b4b72908c
+⟨1⟩
+A process is weakly stationary when its mean is constant and the covariance between two dates depends only on their gap; this is the assumption that allows its moments to be estimated by averages over time. Its autocorrelation and partial autocorrelation functions summarise its memory.
+@@ 83dcde85d3
+⟨1⟩
+A process is weakly stationary when its mean is constant and the covariance between two dates depends only on their gap; this is the assumption that allows its moments to be estimated by averages over time. Its autocorrelation and partial autocorrelation functions summarise its memory.
+@@ a2c1068183
+An MA⟨1⟩ process is always stationary, and its autocorrelation is zero beyond ⟨2⟩ lags. An AR⟨3⟩ process is stationary when the roots of its autoregressive polynomial have modulus strictly greater than 1; its autocorrelation satisfies the Yule-Walker equations and its partial autocorrelation is zero beyond ⟨4⟩ lags. The Box-Jenkins approach chains stationarisation, identification, estimation and validation; the best forecast is the conditional expectation, which reverts to the mean for a stationary process.
+@@ 471708281e
+An MA⟨1⟩ process is always stationary, and its autocorrelation is zero beyond ⟨2⟩ lags. An AR⟨3⟩ process is stationary when the roots of its autoregressive polynomial have modulus strictly greater than 1; its autocorrelation satisfies the Yule-Walker equations and its partial autocorrelation is zero beyond ⟨4⟩ lags. The Box-Jenkins approach chains stationarisation, identification, estimation and validation; the best forecast is the conditional expectation, which reverts to the mean for a stationary process.
+@@ a3ce0e24af
+A random walk has a variance that grows with time and permanent shocks; regression between independent integrated series is spurious. Dickey-Fuller tests test the unit root with specific critical values, more negative than those of the normal distribution. Two I(1) series of which a linear combination is stationary are cointegrated, and are represented by an error correction model.
+@@ 0c5b733495
+A random walk has a variance that grows with time and permanent shocks; regression between independent integrated series is spurious. Dickey-Fuller tests test the unit root with specific critical values, more negative than those of the normal distribution. Two I(1) series of which a linear combination is stationary are cointegrated, and are represented by an error correction model.
+@@ 45d5d0b935
+VAR models describe the joint dynamics of several stationary series; Granger causality concerns predictive ability. ARCH and GARCH models describe a conditional variance that depends on past shocks, and reproduce the volatility clusters and heavy tails of financial returns.
+⟨1⟩
+@@ f2b668c778
+VAR models describe the joint dynamics of several stationary series; Granger causality concerns predictive ability. ARCH and GARCH models describe a conditional variance that depends on past shocks, and reproduce the volatility clusters and heavy tails of financial returns.
+⟨1⟩

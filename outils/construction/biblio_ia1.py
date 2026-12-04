@@ -5,7 +5,8 @@ l'ancien chapitre 1 de data mining) : même traitement que le reste du cours (ia
   de Zahavi ; Vigliocco ; Tomasello chez Harvard University Press ; Piaget chez International
   Universities Press ; Dumouchel et Damiano au Seuil), avec un lien vers la source quand il existe ;
 - les appels dans le texte deviennent des \\citep / \\citet, rendus en liens « (Auteur, année) » ;
-- les listes « Références bibliographiques » de fin de page sont regénérées à partir de ces entrées.
+- les listes « Références bibliographiques » de fin de page sont retirées : ces références figurent dans
+  la liste de la page de présentation du cours.
 """
 import re
 import unicodedata
@@ -133,10 +134,12 @@ def traiter(src):
     listes = list(re.finditer(r'\\(?:textbf|subsubsection)\{Références bibliographiques\}\s*\\begin\{description\}.*?\\end\{description\}', t, re.S))
     if len(listes) != 2:
         raise SystemExit('biblio_ia1 : deux listes de références attendues, %d trouvées' % len(listes))
+    # les listes de fin de page sont retirées : toutes ces références figurent dans la liste de la page
+    # de présentation du cours (apropos.py), et les appels du texte restent liés à leur source
     morceaux, pos = [], 0
     for m, cles in zip(listes, (LISTE_11, LISTE_12)):
-        morceaux.append(appels(t[pos:m.start()]))
-        morceaux.append('\\subsubsection{Références}\n\n' + liste(cles))
+        assert all(k in ENTREES for k in cles)
+        morceaux.append(appels(t[pos:m.start()]).rstrip() + '\n\n')
         pos = m.end()
     morceaux.append(appels(t[pos:]))
     return src[:a] + ''.join(morceaux) + src[b:]

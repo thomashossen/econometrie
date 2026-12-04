@@ -2,7 +2,7 @@
 
 COURSES = {
     'econometrie': dict(titre='Économétrie', dossier='econometrie',
-                        desc='Régression linéaire simple et multiple, moindres carrés, tests statistiques. Rappels mathématiques au chapitre 1, cœur du programme aux chapitres 2 à 4, théorie asymptotique de niveau M1 au chapitre 5.'),
+                        desc='Régression linéaire simple et multiple, moindres carrés, tests statistiques. Rappels mathématiques au chapitre 1, cœur du programme aux chapitres 2 à 4, théorie asymptotique et séries temporelles de niveau M1 aux chapitres 5 et 6.'),
     'intelligence-artificielle': dict(titre='Intelligence artificielle', dossier='intelligence-artificielle',
                                       desc='Ce que recouvre l’IA, puis l’IA générative en pratique : choisir un modèle, en maîtriser le coût et la gouvernance, l’exécuter en local, rédiger ses invites, bâtir une application en Python et concevoir des agents.'),
     'data-mining': dict(titre='Data mining', dossier='data-mining',
@@ -12,7 +12,7 @@ COURSES = {
 }
 
 # Chapitres hors programme de L3 (affichés en gris dans le plan, avec la mention « M1 »)
-HORS_PROGRAMME = {'5'}
+HORS_PROGRAMME = {'5', '6'}
 
 # Ancienne annexe A (exercices) : supprimée.
 # - Les exercices qui existent aussi sur le site d'exercices sont remplacés par le générateur
@@ -75,6 +75,12 @@ GENERATEURS = {
                           "Le corrigé peut être affiché en R ou en Python : l'énoncé et les données restent les mêmes, seul le code change. "
                           "Chaque énoncé est repéré par sa seed, inscrite dans l'adresse de la page : il suffit de la conserver pour "
                           "retrouver exactement les mêmes données."]),
+    'econ16': dict(titre='Processus autorégressif d’ordre 2 : identification, estimation et prévision', cours='econometrie', chap='6', page='6.2.5',
+                   epreuves=[], notions='Équations de Yule-Walker, autocorrélations simples et partielles, critères d’information, prévision'),
+    'econ17': dict(titre='Racine unitaire, cointégration et modèle à correction d’erreur', cours='econometrie', chap='6', page='6.4.2',
+                   epreuves=[], notions='Tests de Dickey-Fuller, régression fallacieuse, test d’Engle et Granger, modèle à correction d’erreur'),
+    'econ18': dict(titre='Volatilité conditionnelle : modèles ARCH et GARCH, valeur en risque', cours='econometrie', chap='6', page='6.5.2',
+                   epreuves=[], notions='Faits stylisés, modèles ARCH et GARCH, prévision de la volatilité, valeur en risque, contrôle a posteriori'),
     'dm1': dict(titre='Analyse de la variance (ANOVA)', cours='data-mining', chap='B', page='B.3.2',
                 epreuves=['Data mining (années paires)'], notions='ANOVA à un et deux facteurs, Levene, Shapiro-Wilk, Tukey'),
     'dm2': dict(titre='Analyse en composantes principales (ACP)', cours='data-mining', chap='B', page='B.4.4',
@@ -150,6 +156,16 @@ FLASH = {
     'B.4.1': ['centrer-reduire'],
     'B.5.1': ['chi2-independance'],
     'B.7.2': ['distance-ward'],
+    '6.1.4': ['ljung-box'],
+    '6.2.1': ['ma1-acf'],
+    '6.2.2': ['ar1-moments', 'yule-walker-ar2'],
+    '6.2.3': ['arma11-moments'],
+    '6.2.5': ['prevision-ar1'],
+    '6.3.2': ['dickey-fuller'],
+    '6.3.3': ['prevision-marche'],
+    '6.4.2': ['demi-vie-mce'],
+    '6.5.1': ['arch1-kurtosis'],
+    '6.5.2': ['garch-variance'],
 }
 
 # Figures interactives (assets/js/figures.js)
@@ -182,6 +198,11 @@ FIGURES = {
     '2.6.4': ['logistique'],
     '4.2.4': ['chow'],
     '4.2.5': ['prevision'],
+    '6.2.3': ['acf-pacf'],
+    '6.2.5': ['prevision-ar'],
+    '6.3.1': ['regression-fallacieuse'],
+    '6.3.2': ['dickey-fuller'],
+    '6.5.2': ['garch'],
 }
 
 # Programme des épreuves (page Révisions)
@@ -199,8 +220,8 @@ EPREUVES = [
          refaire=['3.3.1', '3.3.2', '3.4.1', '3.5.1', '4.1.2', '4.2.2', '4.2.3'],
          flash=['student-decision', 'intervalle-confiance', 'fisher-r2', 'fisher-scr', 'r2-ajuste', 'effet-marginal-quadratique']),
     dict(id='final', titre='Examen final', cours='econometrie', sous_titre='Un problème complet sur les chapitres 2 à 4',
-         format='Le sujet est un problème du type « Problème d’économétrie » : écriture matricielle, propriétés des MCO, tests, autocorrélation, changement structurel, hétéroscédasticité. Le chapitre 5 est hors programme ; le chapitre 1 est supposé acquis.',
-         tirage=0, exos=['econ7', 'econ6', 'econ3', 'econ15', 'econ12'],
+         format='Le sujet est un problème du type « Problème d’économétrie » : écriture matricielle, propriétés des MCO, tests, autocorrélation, changement structurel, hétéroscédasticité. Les chapitres 5 et 6 sont hors programme ; le chapitre 1 est supposé acquis.',
+         tirage=0, exos=['econ7', 'econ6', 'econ3'],
          sections=['2', '3', '4'],
          refaire=['2.2.2', '2.4.1', '2.4.2', '2.4.3', '3.2.1', '3.3.1', '3.3.2', '3.3.3', '3.5.1', '4.2.3'],
          flash=['fisher-r2', 'durbin-watson', 'student-decision', 'xtx-petit']),
@@ -245,6 +266,14 @@ INTROS = {
         "les moindres carrés ordinaires ne sont plus convergents : on présente alors la méthode des variables instrumentales "
         "et les doubles moindres carrés. Sans l'hypothèse de normalité, l'inférence repose sur des résultats asymptotiques : "
         "maximum de vraisemblance, tests de Student et de Fisher généralisés, test de Wald.",
+    ],
+    '6': [
+        "Les données des chapitres précédents étaient des observations indépendantes les unes des autres. Une série temporelle, "
+        "au contraire, garde la mémoire de son passé : c'est cette dépendance que ce chapitre apprend à décrire, à tester et à "
+        "exploiter pour prévoir.",
+        "On définit d'abord la stationnarité et les fonctions d'autocorrélation, puis on étudie les processus ARMA et la démarche "
+        "de Box et Jenkins. On traite ensuite les séries non stationnaires (racine unitaire, régression fallacieuse, cointégration), "
+        "les modèles à plusieurs séries (VAR, causalité au sens de Granger) et la modélisation de la volatilité (ARCH, GARCH).",
     ],
     'A': [
         "Cette annexe rassemble les exercices corrigés du cours, classés comme les chapitres : régression linéaire simple, "

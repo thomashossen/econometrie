@@ -1245,7 +1245,12 @@ FIG_TITRES = {'mco-carres': 'Somme des carrés des résidus selon la pente',
               'autocorrelation': 'Autocorrélation des perturbations et corrélogramme',
               'dw-zones': 'Les zones de décision du test de Durbin-Watson',
               'multicolinearite': 'Quasi-multicolinéarité : des estimateurs instables',
-              'projection': 'Les moindres carrés comme projection orthogonale'}
+              'projection': 'Les moindres carrés comme projection orthogonale',
+              'acf-pacf': 'Autocorrélogrammes simple et partiel d’un processus ARMA',
+              'prevision-ar': 'Prévoir un AR(1) : retour à la moyenne ou marche aléatoire',
+              'regression-fallacieuse': 'Régression fallacieuse entre deux marches aléatoires indépendantes',
+              'dickey-fuller': 'La distribution de Dickey-Fuller',
+              'garch': 'Grappes de volatilité dans un modèle GARCH(1,1)'}
 FIG_TITRES = {k: _(v) for k, v in FIG_TITRES.items()}
 
 # Emplacement des figures interactives dans le fil du texte : (page, figure) -> (balise, rang), la figure
@@ -1282,6 +1287,11 @@ FIG_PLACE = {
     ('B.4.2', 'acp-rotation'): ('figure', 1),
     ('B.9.1', 'bollinger'): ('p', 8),
     ('B.9.3', 'drawdown'): ('p', 4),
+    ('6.2.3', 'acf-pacf'): ('p', 3),
+    ('6.2.5', 'prevision-ar'): ('p', 3),
+    ('6.3.1', 'regression-fallacieuse'): ('p', 5),
+    ('6.3.2', 'dickey-fuller'): ('p', 5),
+    ('6.5.2', 'garch'): ('p', 2),
 }
 
 
@@ -1377,11 +1387,8 @@ def article_extras(p, text=''):
     if rt:
         parts.append(rt)
         toc.append(('a-retenir', _('À retenir')))
-    if p['niv'] != 'chapter' or p['course'] != 'econometrie':
-        vb, n = vocab_html(p, text)
-        if vb:
-            parts.append(vb)
-            toc.append(('vocabulaire', _('Vocabulaire de la page')))
+    # Pas de section « Vocabulaire de la page » : le survol d'un terme affiche sa définition, et le lien
+    # « Ouvrir dans le glossaire » donne le détail.
     qc = qcm_html(num)
     if qc:
         parts.append(qc)
@@ -1415,7 +1422,8 @@ def article_extras(p, text=''):
     gens = [k for k, g in C.GENERATEURS.items() if g['page'] == num]
     for g in gens:
         intro = ''.join('<p>%s</p>' % tx(x) for x in C.GENERATEURS[g].get('intro', []))
-        parts.append('<h2 id="exercice-%s">%s : %s</h2>%s%s' % (g, _('Exercice d’examen') if C.GENERATEURS[g]['epreuves'] else _('Exercice'), H.escape(C.GENERATEURS[g]['titre'][0].lower() + C.GENERATEURS[g]['titre'][1:]),
+        # le type (« Problème », « Problème d'examen ») en surtitre, le titre du problème en intertitre
+        parts.append('<h2 id="exercice-%s" class="titre-probleme"><span class="fi-kicker">%s</span>%s</h2>%s%s' % (g, _('Problème d’examen') if C.GENERATEURS[g]['epreuves'] else _('Problème'), H.escape(C.GENERATEURS[g]['titre']),
                                                          ('<div class="prose">%s</div>' % intro) if intro else '', gen_block(g)))
         toc.append(('exercice-' + g, C.GENERATEURS[g]['titre']))
     return ''.join(parts), toc

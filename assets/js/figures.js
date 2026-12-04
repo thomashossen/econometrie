@@ -1148,6 +1148,286 @@
     caption(fig, 'Avec trois observations, les vecteurs 1 = (1, 1, 1), X = (1, 2, 3) et Y = (1, Y₂, 4) vivent dans un espace de dimension 3. Les MCO projettent orthogonalement Y sur le plan engendré par 1 et X : la projection est Ŷ = â1 + b̂X, et le vecteur des résidus û = Y − Ŷ est orthogonal au plan, donc à 1 et à X (ses produits scalaires avec eux sont nuls). Modifiez Y₂ et faites tourner la figure.');
   };
 
+  /* =====================================================================
+     Chapitre 6 : séries temporelles
+     ===================================================================== */
+  function graduations(lo, hi, n) {
+    var pas = (hi - lo) / (n || 4), p10 = Math.pow(10, Math.floor(Math.log(pas) / Math.LN10)), r = pas / p10;
+    pas = (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * p10;
+    var out = [];
+    for (var v = Math.ceil(lo / pas) * pas; v <= hi + 1e-9; v += pas) out.push(Math.abs(v) < 1e-9 ? 0 : v);
+    return out;
+  }
+  function bornes(vals, marge) {
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), d = (hi - lo) || 1;
+    return [lo - d * (marge || 0.08), hi + d * (marge || 0.08)];
+  }
+  function normales(seed, m) { var R = S.rng(seed), a = new Float64Array(m); for (var i = 0; i < m; i++) a[i] = R.normal(); return a; }
+  /* autocorrélations théoriques d'un ARMA(2,1) par la représentation MA(∞), puis partielles (Durbin-Levinson) */
+  function acfArma(f1, f2, th, H) {
+    var J = 600, psi = [1, f1 + th];
+    for (var j = 2; j < J; j++) psi.push(f1 * psi[j - 1] + f2 * psi[j - 2]);
+    var g = [];
+    for (var h = 0; h <= H; h++) { var s = 0; for (j = 0; j + h < J; j++) s += psi[j] * psi[j + h]; g.push(s); }
+    return g.map(function (v) { return v / g[0]; });
+  }
+  function pacf(r, H) {
+    var out = [], phi = [];
+    for (var k = 1; k <= H; k++) {
+      var num = r[k], den = 1;
+      for (var j = 1; j < k; j++) { num -= phi[j - 1] * r[k - j]; den -= phi[j - 1] * r[j]; }
+      var a = Math.abs(den) < 1e-12 ? 0 : num / den, nv = [];
+      for (j = 1; j < k; j++) nv.push(phi[j - 1] - a * phi[k - j - 1]);
+      nv.push(a); phi = nv; out.push(a);
+    }
+    return out;
+  }
+  function acfEmp(x, H) {
+    var m = moyenne(x), g0 = 0, out = [1];
+    x.forEach(function (v) { g0 += (v - m) * (v - m); });
+    for (var h = 1; h <= H; h++) { var s = 0; for (var t = h; t < x.length; t++) s += (x[t] - m) * (x[t - h] - m); out.push(s / g0); }
+    return out;
+  }
+  function choixListe(c, label, options) {
+    var l = document.createElement('label');
+    l.innerHTML = label + (document.documentElement.lang === 'en' ? ' ' : ' ') + '<select>' + options.map(function (o, i) { return '<option value="' + i + '">' + o + '</option>'; }).join('') + '</select>';
+    c.appendChild(l);
+    return l.querySelector('select');
+  }
+  function histogramme(svg, X, Y, vals, a, b, larg, couleur) {
+    var nb = Math.round((b - a) / larg), cpt = new Array(nb).fill(0);
+    vals.forEach(function (v) { var k = Math.floor((Math.min(Math.max(v, a), b - 1e-9) - a) / larg); cpt[k]++; });
+    var g = el('g', {}, svg);
+    cpt.forEach(function (n, k) {
+      var dens = n / vals.length / larg;
+      el('rect', { x: X(a + k * larg) + 0.5, y: Y(dens), width: Math.max(0, X(a + (k + 1) * larg) - X(a + k * larg) - 1), height: Math.max(0, Y(0) - Y(dens)), fill: couleur, 'fill-opacity': 0.55 }, g);
+    });
+    return g;
+  }
+  function densiteNormale(X, Y, a, b) {
+    var pts = [];
+    for (var v = a; v <= b + 1e-9; v += (b - a) / 200) pts.push([v, Math.exp(-v * v / 2) / Math.sqrt(2 * Math.PI)]);
+    return chemin(pts, X, Y);
+  }
+
+  /* ---- Autocorrélogrammes simple et partiel d'un ARMA ---- */
+  F['acf-pacf'] = function (fig) {
+    var seed = 4, n = 200, H = 12;
+    var gr = grille(fig);
+    var svg = el('svg', { viewBox: '0 0 480 430', class: 'fi-graphe', role: 'img', 'aria-label': 'Trajectoire simulée et autocorrélogrammes simple et partiel' }, gr);
+    var c = cotes(gr, '<div class="fi-petit">Processus</div><div class="fi-grand" data-type style="font-size:26px"></div><div class="fi-petit" data-stat style="margin-top:6px"></div>');
+    var f1 = curseur(c, 'Coefficient φ₁', -1.5, 1.5, 0.7, 0.05), f2 = curseur(c, 'Coefficient φ₂', -0.9, 0.9, 0, 0.05), th = curseur(c, 'Coefficient θ', -0.9, 0.9, 0, 0.05);
+    var nouveau = bouton(c, 'Nouvelle trajectoire →');
+    var g = el('g', {}, svg);
+    function panneau(x0, x1, y0, y1, titre) {
+      var X = function (h) { return x0 + (h - 0.5) / H * (x1 - x0); }, Y = function (v) { return (y0 + y1) / 2 - v * (y1 - y0) / 2; };
+      return { X: X, Y: Y, x0: x0, x1: x1, y0: y0, y1: y1, titre: titre };
+    }
+    var PA = panneau(44, 250, 200, 400, 'autocorrélation ρ(h)'), PP = panneau(274, 470, 200, 400, 'autocorrélation partielle r(h)');
+    function update() {
+      vider(g);
+      var a = f1.v(), b = f2.v(), t = th.v();
+      var stat = a + b < 1 && b - a < 1 && Math.abs(b) < 1, inv = Math.abs(t) < 1;
+      var type = (b !== 0 ? 'AR(2)' : (a !== 0 ? 'AR(1)' : '')) ;
+      if (t !== 0) type = b !== 0 ? 'ARMA(2,1)' : (a !== 0 ? 'ARMA(1,1)' : 'MA(1)');
+      if (!type) type = 'bruit blanc';
+      c.querySelector('[data-type]').textContent = type;
+      c.querySelector('[data-stat]').textContent = stat ? (b !== 0 && a * a + 4 * b < 0 ? 'Stationnaire, racines complexes : cycles amortis' : 'Stationnaire') : 'Non stationnaire : hors du triangle φ₁ + φ₂ < 1, φ₂ − φ₁ < 1, |φ₂| < 1';
+      f1.aff(fr(a, 2)); f2.aff(fr(b, 2)); th.aff(fr(t, 2));
+      /* trajectoire */
+      var e = normales(seed, n + 100), x = [], x1 = 0, x2 = 0;
+      for (var k = 0; k < n + 100; k++) {
+        var v = a * x1 + b * x2 + e[k] + t * (k ? e[k - 1] : 0);
+        if (!isFinite(v) || Math.abs(v) > 1e6) v = Math.sign(v || 1) * 1e6;
+        x2 = x1; x1 = v; if (k >= 100) x.push(v);
+      }
+      var bo = bornes(x), Xs = function (k) { return 44 + k / (n - 1) * 426; }, Ys = function (v) { return 150 - (v - bo[0]) / (bo[1] - bo[0]) * 136; };
+      el('line', { x1: 44, x2: 470, y1: 150, y2: 150, stroke: '#c9ccd4' }, g);
+      txt(g, 44, 10, 'Trajectoire simulée (' + n + ' dates)', 'start');
+      el('path', { d: chemin(x.map(function (v, k) { return [k, v]; }), Xs, Ys), fill: 'none', stroke: BLEU, 'stroke-width': 1.3 }, g);
+      /* corrélogrammes */
+      var rt = stat ? acfArma(a, b, t, H) : null, pt = rt ? pacf(rt, H) : null, re = acfEmp(x, H), pe = pacf(re, H), bande = 1.96 / Math.sqrt(n);
+      [[PA, rt ? rt.slice(1) : null, re.slice(1)], [PP, pt, pe]].forEach(function (q) {
+        var P = q[0];
+        el('line', { x1: P.x0, x2: P.x1, y1: P.Y(0), y2: P.Y(0), stroke: '#c9ccd4' }, g);
+        [-1, -0.5, 0.5, 1].forEach(function (v) { el('line', { x1: P.x0, x2: P.x1, y1: P.Y(v), y2: P.Y(v), stroke: '#f0f1f4' }, g); });
+        if (P === PA) [-1, 0, 1].forEach(function (v) { txt(g, P.x0 - 6, P.Y(v) + 4, fr(v, 1), 'end'); });
+        el('rect', { x: P.x0, y: P.Y(bande), width: P.x1 - P.x0, height: P.Y(-bande) - P.Y(bande), fill: 'rgba(36,72,199,.07)' }, g);
+        txt(g, P.x0, P.y0 - 8, P.titre, 'start');
+        for (var h = 1; h <= H; h++) {
+          var w = (P.x1 - P.x0) / H;
+          el('rect', { x: P.X(h) - w * 0.32, y: P.Y(Math.max(0, q[2][h - 1])), width: w * 0.28, height: Math.abs(P.Y(q[2][h - 1]) - P.Y(0)), fill: GRIS, 'fill-opacity': 0.55 }, g);
+          if (q[1]) el('rect', { x: P.X(h) + w * 0.02, y: P.Y(Math.max(0, q[1][h - 1])), width: w * 0.3, height: Math.abs(P.Y(q[1][h - 1]) - P.Y(0)), fill: BLEU }, g);
+          if (h % 3 === 0) txt(g, P.X(h), P.y1 + 16, h);
+        }
+      });
+    }
+    lien([f1.inp, f2.inp, th.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
+    caption(fig, 'Processus Xₜ = φ₁Xₜ₋₁ + φ₂Xₜ₋₂ + εₜ + θεₜ₋₁. En bleu, les autocorrélations théoriques ; en gris, celles estimées sur la trajectoire simulée ; la bande est ±1,96/√n. Pour un MA(1) (φ₁ = φ₂ = 0), l’autocorrélation s’annule après un retard et l’autocorrélation partielle décroît ; pour un AR(1) ou un AR(2) (θ = 0), c’est l’inverse. Les estimations s’écartent des valeurs théoriques d’une trajectoire à l’autre.');
+  };
+
+  /* ---- Prévision d'un AR(1) : retour à la moyenne ou marche aléatoire ---- */
+  F['prevision-ar'] = function (fig) {
+    var seed = 12, n = 80, Hm = 40;
+    var gr = grille(fig), zone = document.createElement('div');
+    zone.style.flex = '1 1 340px'; zone.style.maxWidth = '480px'; gr.appendChild(zone);
+    var c = cotes(gr, '<div class="fi-petit">Demi-largeur de l’intervalle à 95 % à l’horizon 40</div><div class="fi-grand" data-l></div><div class="fi-petit">Horizon 1 : <span data-l1></span></div><div class="fi-petit">Limite quand h → ∞ : <span data-linf></span></div>');
+    var phi = curseur(c, 'Coefficient φ', 0, 1, 0.8, 0.05), nouveau = bouton(c, 'Nouvelle trajectoire →');
+    function update() {
+      var p = phi.v(), e = normales(seed, n + 200), x = [], v = 0;
+      for (var k = 0; k < n + 200; k++) { v = p * v + e[k]; if (k >= 200) x.push(v); }
+      if (p === 1) { x = []; v = 0; for (k = 200; k < n + 200; k++) { v += e[k]; x.push(v); } }
+      var xT = x[n - 1], fc = [], lar = [];
+      for (var h = 0; h <= Hm; h++) {
+        fc.push(Math.pow(p, h) * xT);
+        lar.push(1.96 * Math.sqrt(p === 1 ? h : (1 - Math.pow(p, 2 * h)) / (1 - p * p)));
+      }
+      var bo = bornes(x.concat(fc.map(function (f, h) { return f + lar[h]; }), fc.map(function (f, h) { return f - lar[h]; })));
+      vider(zone);
+      var R = repere(zone, { x: [0, n + Hm], y: bo, xt: [0, 20, 40, 60, 80, 100, 120], yt: graduations(bo[0], bo[1]), xf: function (v) { return v; }, xl: 'date', label: 'Trajectoire, prévisions et intervalle de prévision à 95 %' });
+      R.svg.style.width = '100%';
+      var haut = fc.map(function (f, h) { return [n - 1 + h, f + lar[h]]; }), bas = fc.map(function (f, h) { return [n - 1 + h, f - lar[h]]; }).reverse();
+      el('path', { d: chemin(haut.concat(bas), R.X, R.Y) + 'Z', fill: 'rgba(217,142,4,.16)' }, R.g);
+      el('line', { x1: R.X(0), x2: R.X(n + Hm), y1: R.Y(0), y2: R.Y(0), stroke: '#c9ccd4', 'stroke-dasharray': '4 4' }, R.g);
+      el('path', { d: chemin(x.map(function (v, k) { return [k, v]; }), R.X, R.Y), fill: 'none', stroke: BLEU, 'stroke-width': 1.6 }, R.g);
+      el('path', { d: chemin(fc.map(function (f, h) { return [n - 1 + h, f]; }), R.X, R.Y), fill: 'none', stroke: ORANGE, 'stroke-width': 2.2 }, R.g);
+      c.querySelector('[data-l]').textContent = fr(lar[Hm], 2);
+      c.querySelector('[data-l1]').textContent = fr(lar[1], 2);
+      c.querySelector('[data-linf]').textContent = p === 1 ? 'aucune, la largeur croît comme √h' : fr(1.96 / Math.sqrt(1 - p * p), 2);
+      phi.aff(fr(p, 2));
+    }
+    lien([phi.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
+    caption(fig, 'Processus Xₜ = φXₜ₋₁ + εₜ de moyenne nulle, avec σ = 1, observé jusqu’à la date 80, puis prévu sur 40 périodes. Pour φ < 1, la prévision revient vers la moyenne et l’intervalle se stabilise à ±1,96σ/√(1 − φ²). Pour φ = 1, marche aléatoire, la prévision reste égale à la dernière observation et l’intervalle s’élargit sans limite.');
+  };
+
+  /* ---- Régression fallacieuse entre marches aléatoires indépendantes ---- */
+  F['regression-fallacieuse'] = function (fig) {
+    var seed = 31, M = 400;
+    var gr = grille(fig), zone = document.createElement('div');
+    zone.style.flex = '1 1 340px'; zone.style.maxWidth = '480px'; gr.appendChild(zone);
+    var c = cotes(gr, '<div class="fi-petit">Proportion de rejets de b = 0 au niveau 5 %</div><div class="fi-grand" data-rej></div><div class="fi-petit">R² médian : <span data-r2></span></div>');
+    var nn = curseur(c, 'Nombre d’observations n', 20, 400, 100, 10);
+    var mode = choixListe(c, 'Variables', ['en niveau (marches aléatoires)', 'en différences (bruits blancs)']);
+    var nouveau = bouton(c, 'Nouveaux tirages →');
+    function update() {
+      var n = nn.v(), diff = mode.value === '1', R = S.rng(seed), ts = [], r2 = [];
+      for (var m = 0; m < M; m++) {
+        var x = 0, y = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+        for (var t = 0; t < n; t++) {
+          var ex = R.normal(), ey = R.normal();
+          if (diff) { x = ex; y = ey; } else { x += ex; y += ey; }
+          sx += x; sy += y; sxx += x * x; syy += y * y; sxy += x * y;
+        }
+        var cxx = sxx - sx * sx / n, cyy = syy - sy * sy / n, cxy = sxy - sx * sy / n, b = cxy / cxx;
+        var s2 = Math.max(cyy - b * cxy, 1e-12) / (n - 2);
+        ts.push(b / Math.sqrt(s2 / cxx)); r2.push(cxy * cxy / (cxx * cyy));
+      }
+      vider(zone);
+      var R2 = repere(zone, { x: [-12, 12], y: [0, 0.45], xt: [-12, -8, -4, 0, 4, 8, 12], yt: [0, 0.1, 0.2, 0.3, 0.4], xf: function (v) { return fr(v, 0); }, xl: 'statistique t de la pente', label: 'Distribution de la statistique t sur 400 régressions' });
+      R2.svg.style.width = '100%';
+      histogramme(R2.g, R2.X, R2.Y, ts, -12, 12, 0.5, BLEU);
+      el('path', { d: densiteNormale(R2.X, R2.Y, -12, 12), fill: 'none', stroke: ROUGE, 'stroke-width': 2 }, R2.g);
+      [-1.96, 1.96].forEach(function (v) { el('line', { x1: R2.X(v), x2: R2.X(v), y1: R2.Y(0), y2: R2.Y(0.45), stroke: ROUGE, 'stroke-dasharray': '4 4' }, R2.g); });
+      var rej = ts.filter(function (v) { return Math.abs(v) > 1.96; }).length / M;
+      r2.sort(function (u, v) { return u - v; });
+      c.querySelector('[data-rej]').textContent = fr(100 * rej, 0) + ' %';
+      c.querySelector('[data-rej]').style.color = rej > 0.1 ? ROUGE : VERT;
+      c.querySelector('[data-r2]').textContent = fr(r2[M / 2], 3);
+      nn.aff(n);
+    }
+    lien([nn.inp, mode], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
+    caption(fig, 'On régresse 400 fois Y sur X, deux séries indépendantes simulées, et l’on trace la distribution de la statistique t de la pente, comparée à la loi normale (en rouge). En niveau, les deux séries sont des marches aléatoires : la statistique est très dispersée, et l’on rejette à tort b = 0 dans la majorité des cas, d’autant plus souvent que n est grand. En différences, les séries sont des bruits blancs et le test retrouve son niveau de 5 %.');
+  };
+
+  /* ---- Distribution de Dickey-Fuller ---- */
+  F['dickey-fuller'] = function (fig) {
+    var seed = 77, M = 1000, n = 100, E = normales(seed, M * n);
+    var gr = grille(fig), zone = document.createElement('div');
+    zone.style.flex = '1 1 340px'; zone.style.maxWidth = '480px'; gr.appendChild(zone);
+    var c = cotes(gr, '<div class="fi-petit">Rejets avec la valeur critique de Dickey-Fuller</div><div class="fi-grand" data-df></div><div class="fi-petit">Rejets avec le quantile de la loi normale (−1,645) : <span data-n></span></div><div class="fi-petit">Valeur critique de Dickey-Fuller à 5 % : <span data-cv></span></div>');
+    var spec = choixListe(c, 'Régression', ['sans constante', 'avec constante', 'avec constante et tendance']);
+    spec.value = '1';
+    var rho = curseur(c, 'Vraie valeur de ρ', 0.8, 1, 1, 0.01), nouveau = bouton(c, 'Nouveaux tirages →');
+    var CV = [-1.94, -2.86, -3.41];
+    function tstat(x, sp) {
+      /* régression de ΔXₜ sur (1, t) éventuels et Xₜ₋₁ ; statistique t du coefficient de Xₜ₋₁ */
+      var k = sp + 1, A = [], bvec = [], i, j, T = x.length - 1, rows = [];
+      for (var t = 1; t <= T; t++) { var r = []; if (sp >= 1) r.push(1); if (sp === 2) r.push(t); r.push(x[t - 1]); rows.push([r, x[t] - x[t - 1]]); }
+      for (i = 0; i < k; i++) { A.push(new Array(k).fill(0)); bvec.push(0); }
+      rows.forEach(function (q) { for (i = 0; i < k; i++) { bvec[i] += q[0][i] * q[1]; for (j = 0; j < k; j++) A[i][j] += q[0][i] * q[0][j]; } });
+      var inv = inverse(A), beta = inv.map(function (l) { return l.reduce(function (s, v, j) { return s + v * bvec[j]; }, 0); }), scr = 0;
+      rows.forEach(function (q) { var f = 0; for (i = 0; i < k; i++) f += beta[i] * q[0][i]; scr += (q[1] - f) * (q[1] - f); });
+      return beta[k - 1] / Math.sqrt(scr / (T - k) * inv[k - 1][k - 1]);
+    }
+    function inverse(A) {
+      var k = A.length, M2 = A.map(function (l, i) { return l.concat(A.map(function (_, j) { return i === j ? 1 : 0; })); });
+      for (var i = 0; i < k; i++) {
+        var p = i; for (var r = i + 1; r < k; r++) if (Math.abs(M2[r][i]) > Math.abs(M2[p][i])) p = r;
+        var tmp = M2[i]; M2[i] = M2[p]; M2[p] = tmp;
+        var d = M2[i][i]; for (var j = 0; j < 2 * k; j++) M2[i][j] /= d;
+        for (r = 0; r < k; r++) if (r !== i) { var f = M2[r][i]; for (j = 0; j < 2 * k; j++) M2[r][j] -= f * M2[i][j]; }
+      }
+      return M2.map(function (l) { return l.slice(k); });
+    }
+    function update() {
+      var sp = Number(spec.value), r = rho.v(), ts = [];
+      for (var m = 0; m < M; m++) {
+        var x = [0];
+        for (var t = 1; t < n; t++) x.push(r * x[t - 1] + E[m * n + t]);
+        ts.push(tstat(x, sp));
+      }
+      vider(zone);
+      var R = repere(zone, { x: [-6, 4], y: [0, 0.6], xt: [-6, -4, -2, 0, 2, 4], yt: [0, 0.2, 0.4, 0.6], xf: function (v) { return fr(v, 0); }, xl: 'statistique t du coefficient γ', label: 'Distribution de la statistique de Dickey-Fuller' });
+      R.svg.style.width = '100%';
+      histogramme(R.g, R.X, R.Y, ts, -6, 4, 0.25, BLEU);
+      el('path', { d: densiteNormale(R.X, R.Y, -6, 4), fill: 'none', stroke: ROUGE, 'stroke-width': 2 }, R.g);
+      el('line', { x1: R.X(CV[sp]), x2: R.X(CV[sp]), y1: R.Y(0), y2: R.Y(0.6), stroke: BLEU, 'stroke-width': 2 }, R.g);
+      el('line', { x1: R.X(-1.645), x2: R.X(-1.645), y1: R.Y(0), y2: R.Y(0.6), stroke: ROUGE, 'stroke-dasharray': '4 4' }, R.g);
+      var a = ts.filter(function (v) { return v < CV[sp]; }).length / M, b = ts.filter(function (v) { return v < -1.645; }).length / M;
+      c.querySelector('[data-df]').textContent = fr(100 * a, 1) + ' %';
+      c.querySelector('[data-n]').textContent = fr(100 * b, 1) + ' %';
+      c.querySelector('[data-cv]').textContent = fr(CV[sp], 2);
+      rho.aff(fr(r, 2));
+    }
+    lien([rho.inp, spec], update); nouveau.addEventListener('click', function () { seed = graine(); E = normales(seed, M * n); update(); }); update();
+    caption(fig, 'Mille séries de 100 observations sont simulées selon Xₜ = ρXₜ₋₁ + εₜ, et l’on calcule pour chacune la statistique du test de Dickey-Fuller. Pour ρ = 1, hypothèse nulle, la distribution (en bleu) est décalée vers la gauche par rapport à la loi normale (en rouge) : la valeur critique de Dickey-Fuller (trait bleu) rejette dans 5 % des cas, le quantile de la loi normale (trait rouge) bien plus souvent. Pour ρ < 1, la proportion de rejets mesure la puissance du test, faible tant que ρ reste proche de 1.');
+  };
+
+  /* ---- Volatilité d'un GARCH(1,1) ---- */
+  F['garch'] = function (fig) {
+    var seed = 21, n = 750;
+    var gr = grille(fig), zone = document.createElement('div');
+    zone.style.flex = '1 1 340px'; zone.style.maxWidth = '480px'; gr.appendChild(zone);
+    var c = cotes(gr, '<div class="fi-petit">Persistance α + β</div><div class="fi-grand" data-p></div><div class="fi-petit">Demi-vie d’un choc de volatilité : <span data-hl></span></div><div class="fi-petit">Kurtosis des rendements : <span data-k></span></div><div class="fi-petit">Autocorrélation d’ordre 1 des rendements : <span data-r1></span></div><div class="fi-petit">Autocorrélation d’ordre 1 de leurs carrés : <span data-r2></span></div>');
+    var al = curseur(c, 'Coefficient α', 0, 0.3, 0.08, 0.01), be = curseur(c, 'Coefficient β', 0, 0.97, 0.9, 0.01), nouveau = bouton(c, 'Nouvelle trajectoire →');
+    function update() {
+      var a = al.v(), b = be.v();
+      if (a + b > 0.995) { b = Math.round((0.995 - a) * 100) / 100; be.inp.value = b; }
+      var w = 1 - a - b, eta = normales(seed, n + 200), eps = [], sig = [], s2 = 1, e = 0;
+      for (var t = 0; t < n + 200; t++) {
+        s2 = w + a * e * e + b * s2; e = Math.sqrt(s2) * eta[t];
+        if (t >= 200) { eps.push(e); sig.push(Math.sqrt(s2)); }
+      }
+      var lim = Math.max(4, Math.min(12, Math.ceil(Math.max.apply(null, eps.map(Math.abs)))));
+      vider(zone);
+      var R = repere(zone, { x: [0, n], y: [-lim, lim], xt: [0, 250, 500, 750], yt: graduations(-lim, lim), xf: function (v) { return v; }, xl: 'jour', label: 'Rendements simulés et bande de ±2 écarts-types conditionnels' });
+      R.svg.style.width = '100%';
+      var haut = sig.map(function (s, t) { return [t, 2 * s]; }), bas = sig.map(function (s, t) { return [t, -2 * s]; }).reverse();
+      el('path', { d: chemin(haut.concat(bas), R.X, R.Y) + 'Z', fill: 'rgba(217,142,4,.18)' }, R.g);
+      el('path', { d: chemin(eps.map(function (v, t) { return [t, v]; }), R.X, R.Y), fill: 'none', stroke: BLEU, 'stroke-width': 0.9 }, R.g);
+      var m2 = moyenne(eps.map(function (v) { return v * v; })), m4 = moyenne(eps.map(function (v) { return v * v * v * v; }));
+      var r1 = acfEmp(eps, 1)[1], r2 = acfEmp(eps.map(function (v) { return v * v; }), 1)[1];
+      c.querySelector('[data-p]').textContent = fr(a + b, 2);
+      c.querySelector('[data-hl]').textContent = a + b > 0 ? fr(Math.log(0.5) / Math.log(a + b), 1) + ' j' : '—';
+      c.querySelector('[data-k]').textContent = fr(m4 / (m2 * m2), 2);
+      c.querySelector('[data-r1]').textContent = fr(r1, 2);
+      c.querySelector('[data-r2]').textContent = fr(r2, 2);
+      al.aff(fr(a, 2)); be.aff(fr(b, 2));
+    }
+    lien([al.inp, be.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
+    caption(fig, 'Rendements εₜ = σₜηₜ avec σₜ² = ω + αεₜ₋₁² + βσₜ₋₁², la constante ω = 1 − α − β fixant la variance non conditionnelle à 1. La bande orange est ±2σₜ. Avec α = 0, la volatilité est constante et l’on retrouve un bruit blanc gaussien, de kurtosis proche de 3. Avec α > 0, les fortes variations se regroupent, les carrés des rendements deviennent autocorrélés alors que les rendements ne le sont pas, et le kurtosis dépasse 3. Plus α + β est proche de 1, plus les épisodes de turbulence durent.');
+  };
+
   document.querySelectorAll('.figure-int[data-figure]').forEach(function (div) {
     var fig = document.createElement('figure');
     fig.style.margin = '0'; fig.style.textAlign = 'left';

@@ -117,10 +117,8 @@ def section_items(nums):
     for n in nums:
         if n in LITE:
             q = LITE[n]
-            if q.get('niv') == 'chapter' and q['c'] != 'econometrie':
-                out.append(dict(num=n, aff=q['n'], titre=_('Chapitre %s en entier : %s') % (q['n'], q['t']), url=page_url(n)))
-            else:
-                out.append(dict(num=n, aff=q['n'], titre=q['t'], url=page_url(n)))
+            # le numéro est affiché à côté du titre : pas de « Chapitre n en entier »
+            out.append(dict(num=n, aff=q['n'], titre=q['t'], url=page_url(n)))
         else:
             # chapitre entier
             out.append(dict(num=n, aff=n, titre=_('Chapitre %s en entier') % n, url='econometrie/chapitre-%s.html' % n.lower()))
@@ -246,7 +244,7 @@ common_page('index.html', _('Accueil'), None, '''
        _('De la théorie à la pratique : modéliser, tester et prévoir à partir des données.'),
        R.first_url('econometrie'), _('Commencer l’économétrie'), _('Préparer un examen'), figure_accueil(),
        _('Les cours'), ''.join(cartes), _('Pour s’entraîner'),
-       _('Exercices'), _('Générateurs, exercices corrigés et entraînements, filtrés par épreuve.'),
+       _('Exercices'), _('Problèmes, exercices, questions de compréhension et entraînements, filtrés par épreuve.'),
        _('Révisions'), _('Le programme de chaque épreuve et les démonstrations à savoir refaire.'),
        _('Glossaire'), _('Les définitions du cours, en français et en anglais.')))
 

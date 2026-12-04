@@ -1,0 +1,149 @@
+Cette fiche rassemble les résultats du chapitre sous une forme directement utilisable pour réviser. Chaque rubrique renvoie à la page du cours où la notion est démontrée et illustrée.
+
+\begin{retenir}
+Le modèle linéaire simple décrit une variable $Y$ par une fonction affine d'une seule variable $X$, à une perturbation près. Les moindres carrés ordinaires choisissent la droite qui minimise la somme des carrés des résidus ; elle passe par le point moyen du nuage. Sous les hypothèses de Gauss-Markov, ces estimateurs sont sans biais et de variance minimale parmi les estimateurs linéaires sans biais. Le coefficient de détermination mesure la part de la variabilité de $Y$ expliquée par $X$. La lecture de la pente dépend de la spécification, en niveau ou en logarithme.
+\end{retenir}
+
+\subsubsection{Le modèle et ses hypothèses}
+
+On dispose de $n\geq 2$ observations $(X_1,Y_1),\ldots,(X_n,Y_n)$, la série $(X_1,\ldots,X_n)$ n'étant pas constante. Le modèle s'écrit, pour tout entier $i$ de $\llbracket 1,n\rrbracket$ :
+$$Y_i=a+bX_i+u_i$$
+Les paramètres $a$ et $b$ sont inconnus, et la perturbation $u_i$ résume tout ce qui influence $Y_i$ en dehors de $X_i$. Les hypothèses de Gauss-Markov portent sur ces perturbations (sous-section \lien{2.1.3}).
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Hypothèse & Formulation & Ce qu'elle garantit\\
+\hline
+Perturbations centrées & $\E{u_i}=0$ pour tout $i$ & l'absence de biais des estimateurs\\
+Homoscédasticité & $\Var{u_i}=\sigma^2$ pour tout $i$ & les formules de variance et l'optimalité\\
+Absence d'autocorrélation & $\E{u_iu_j}=0$ pour tous $i\neq j$ & les formules de variance et l'optimalité\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{Les estimateurs des moindres carrés ordinaires}
+
+Les estimateurs $\widehat{a}$ et $\widehat{b}$ minimisent la somme des carrés des résidus $\dsum{i=1}{n}(Y_i-a-bX_i)^2$ (sous-section \lien{2.2.2}). En notant $\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})$ la covariance empirique et $\widetilde{\textbf{Var}}(\textbf{X})$ la variance empirique, on obtient :
+$$\widehat{b}=\dfrac{\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})}{\widetilde{\textbf{Var}}(\textbf{X})}=\dfrac{\dsum{i=1}{n}(X_i-\overline{\textbf{X}})(Y_i-\overline{\textbf{Y}})}{\dsum{i=1}{n}(X_i-\overline{\textbf{X}})^2}\qquad\widehat{a}=\overline{\textbf{Y}}-\widehat{b}\,\overline{\textbf{X}}$$
+On note $\widehat{Y}_i:=\widehat{a}+\widehat{b}X_i$ la valeur ajustée et $\widehat{u}_i:=Y_i-\widehat{Y}_i$ le résidu. Trois propriétés algébriques en découlent (sous-sections \lien{2.2.3} et \lien{2.3.2}) :
+\begin{itemize}[leftmargin=*]
+\item la droite de régression passe par le point moyen $(\overline{\textbf{X}},\overline{\textbf{Y}})$ du nuage ;
+\item la somme des résidus est nulle : $\dsum{i=1}{n}\widehat{u}_i=0$ ;
+\item les résidus sont orthogonaux à la variable explicative et aux valeurs ajustées : $\dsum{i=1}{n}X_i\widehat{u}_i=0$ et $\dsum{i=1}{n}\widehat{Y}_i\widehat{u}_i=0$.
+\end{itemize}
+Il ne faut pas confondre le modèle théorique $Y_i=a+bX_i+u_i$, dont les éléments sont inconnus, et le modèle estimé $Y_i=\widehat{a}+\widehat{b}X_i+\widehat{u}_i$, calculé sur l'échantillon.
+
+\subsubsection{La qualité de l'ajustement}
+
+La variabilité totale de $Y$ se décompose en une partie expliquée par le modèle et une partie résiduelle (sous-section \lien{2.3.2}) :
+$$\underbrace{\dsum{i=1}{n}(Y_i-\overline{\textbf{Y}})^2}_{\text{SCT}}=\underbrace{\dsum{i=1}{n}(\widehat{Y}_i-\overline{\textbf{Y}})^2}_{\text{SCE}}+\underbrace{\dsum{i=1}{n}\widehat{u}_i^2}_{\text{SCR}}$$
+Le coefficient de détermination $R^2:=\text{SCE}/\text{SCT}=1-\text{SCR}/\text{SCT}$ est compris entre 0 et 1. Dans le modèle linéaire simple, il est égal au carré du coefficient de corrélation linéaire entre $X$ et $Y$ (sous-section \lien{2.3.3}). Il mesure la qualité de l'ajustement, non la validité du modèle ni l'existence d'une relation causale.
+
+\subsubsection{Les propriétés statistiques des estimateurs}
+
+Sous les hypothèses de Gauss-Markov, les estimateurs des moindres carrés ordinaires vérifient les propriétés suivantes (section \lien{2.4}).
+\begin{itemize}[leftmargin=*]
+\item \textsc{Absence de biais.} $\E{\widehat{a}}=a$ et $\E{\widehat{b}}=b$ ; seule la nullité de l'espérance des perturbations est nécessaire.
+\item \textsc{Variances.} En notant $\overline{\textbf{X}^2}$ la moyenne des $X_i^2$ :
+$$\Var{\widehat{b}}=\dfrac{\sigma^2}{n\widetilde{\textbf{Var}}(\textbf{X})}\qquad\Var{\widehat{a}}=\dfrac{\sigma^2\,\overline{\textbf{X}^2}}{n\widetilde{\textbf{Var}}(\textbf{X})}$$
+La pente est d'autant plus précise que l'échantillon est grand, que les $X_i$ sont dispersés et que les perturbations sont peu bruitées.
+\item \textsc{Optimalité.} D'après le théorème de Gauss-Markov, $\widehat{a}$ et $\widehat{b}$ sont les estimateurs linéaires sans biais de variance minimale (BLUE).
+\item \textsc{Estimation de $\sigma^2$.} Un estimateur sans biais de la variance des perturbations est $\widehat{\sigma^2}:=\text{SCR}/(n-2)$, deux paramètres ayant été estimés (sous-section \lien{2.5.1}). En remplaçant $\sigma^2$ par $\widehat{\sigma^2}$ dans les formules de variance, on obtient les variances estimées, dont les racines carrées sont les erreurs-types de $\widehat{a}$ et $\widehat{b}$ (sous-section \lien{2.5.2}).
+\end{itemize}
+
+\subsubsection{L'interprétation de la pente}
+
+Les transformations logarithmiques permettent d'estimer des relations non linéaires avec les mêmes outils (sous-section \lien{2.6.3}). La lecture de $\widehat{b}$ dépend alors de la spécification.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Modèle & Spécification & Lecture de $\widehat{b}$\\
+\hline
+niveau-niveau & $Y_i=a+bX_i+u_i$ & $X$ augmente d'une unité : $Y$ varie de $\widehat{b}$ unités\\
+niveau-log & $Y_i=a+b\ln(X_i)+u_i$ & $X$ augmente de 1~\% : $Y$ varie de $0{,}01\,\widehat{b}$ unité\\
+log-niveau & $\ln(Y_i)=a+bX_i+u_i$ & $X$ augmente d'une unité : $Y$ varie d'environ $100\,\widehat{b}$~\%\\
+log-log & $\ln(Y_i)=a+b\ln(X_i)+u_i$ & $X$ augmente de 1~\% : $Y$ varie de $\widehat{b}$~\% (élasticité)\\
+\hline
+\end{tabular}
+\end{center}
+
+Un changement d'unités ne modifie ni la qualité de l'ajustement ni les conclusions (sous-section \lien{2.6.2}) : si $Y$ est multipliée par un réel non nul $c$, $\widehat{a}$ et $\widehat{b}$ sont multipliés par $c$ ; si $X$ est multipliée par $c$, $\widehat{b}$ est divisé par $c$ et $\widehat{a}$ est inchangé ; le $R^2$ reste le même. Enfin, dans un modèle sans constante, $\widehat{b}=\dsum{i=1}{n}X_iY_i\Big/\dsum{i=1}{n}X_i^2$, la somme des résidus n'est plus nulle en général et le $R^2$ usuel perd son sens (sous-section \lien{2.6.1}).
+
+\subsubsection{Méthode type pour un exercice de régression simple}
+
+\begin{enumerate}[leftmargin=*]
+\item Calculer les moyennes $\overline{\textbf{X}}$ et $\overline{\textbf{Y}}$, puis $\dsum{i=1}{n}(X_i-\overline{\textbf{X}})^2$ et $\dsum{i=1}{n}(X_i-\overline{\textbf{X}})(Y_i-\overline{\textbf{Y}})$.
+\item En déduire $\widehat{b}$, puis $\widehat{a}=\overline{\textbf{Y}}-\widehat{b}\,\overline{\textbf{X}}$, et écrire l'équation de la droite estimée.
+\item Calculer les valeurs ajustées et les résidus ; vérifier que leur somme est nulle.
+\item Calculer la SCR, puis $\widehat{\sigma^2}=\text{SCR}/(n-2)$ et les erreurs-types de $\widehat{a}$ et $\widehat{b}$.
+\item Calculer le $R^2$, par exemple comme $1-\text{SCR}/\text{SCT}$ ou comme le carré du coefficient de corrélation.
+\item Interpréter $\widehat{b}$ avec les unités et la spécification du modèle, sans parler de causalité si rien ne la justifie.
+\end{enumerate}
+
+\subsubsection{La démarche de modélisation}
+
+L'organigramme suivant résume les questions à se poser avant de recourir au modèle linéaire simple. Les chapitres suivants traitent les cas où l'une des hypothèses n'est pas satisfaite.
+
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black]
+\tikzstyle{io} = [rectangle, trapezium left angle=70, trapezium right angle=110, minimum width=3cm, minimum height=1cm, text centered, draw=black]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black]
+\tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black]
+
+\tikzstyle{question} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black]
+\tikzstyle{action} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black]
+
+\tikzstyle{arrow} = [->,>=stealth]
+
+\begin{tikzpicture}[node distance=3.5cm]
+
+\node[text width=6cm,minimum height=2cm,minimum width=6cm] (lin) [question] {\encercle{1. A} Visuellement, le nuage de points $(X_1,Y_1),\ldots,(X_n,Y_n)$ ($n\geq 2$) suggère-t-il une relation de dépendance linéaire entre $X$ et $Y$?};
+
+\node[text width=3.5cm,minimum height=2cm,minimum width=3.5cm] (spec) [question, right= 4cm of lin] {\encercle{1. B} A-t-on déjà tenté de re-spécifier le modèle?};
+
+\node[text width=8cm,minimum height=2cm,minimum width=8cm] (transform) [action, above of= spec] {On transforme les variables $Y$ et / ou $X$ si c'est pertinent: $X\leftarrow\ln(X)$, $Y\leftarrow \ln(Y)$, $X\leftarrow X^2$, etc. ($\ln$ donne des interprétations des variables en termes de pourcentage)};
+
+\node[text width=3.5cm,minimum height=2cm,minimum width=3.5cm] (echec) [action, below of=spec] {La modélisation linéaire n'est pas pertinente};
+
+\node[text width=6cm,minimum height=2cm,minimum width=6cm] (modele) [action, below of=lin] {On spécifie le modèle sous la forme $Y_i=a+bX_i+u_i$ pour tout $i$ de $\llbracket 1,n\rrbracket$, où $u_i$ est une variable aléatoire};
+
+\node[text width=6cm,minimum height=2cm,minimum width=6cm] (errnulle) [question, below of=modele] {\encercle{2} Est-ce que les variables aléatoires $u_1,\ldots,u_n$ sont \emph{a priori} d'espérance nulle?};
+
+\node[text width=7.5cm,minimum height=2cm,minimum width=7.5cm] (mult) [action, right= 2cm of errnulle] {On ajoute au modèle de nouvelles variables explicatives et on applique les méthodes du modèle linéaire multiple (chapitre 3)};
+
+\node[text width=6cm,minimum height=2cm,minimum width=6cm] (autocorr) [question, below of=errnulle] {\encercle{3} Est-ce que les perturbations $u_i$ et $u_j$ sont \emph{a priori} décorrélées pour tous entiers $i$ et $j$ distincts de $\llbracket 1,n\rrbracket$?};
+
+\node[text width=7.5cm,minimum height=2cm,minimum width=7.5cm] (ar) [action, right= 2cm of autocorr] {On a recours à des modèles auto-régressifs (s'il s'agit de séries temporelles), des modèles d'économétrie spatiales (si le cadre est pertinent)\ldots{} (cours de master 1 et 2)};
+
+\node[text width=6cm,minimum height=2cm,minimum width=6cm] (homosc) [question, below of=autocorr] {\encercle{4} Est-ce que les perturbations $u_1,\ldots,u_n$ vérifient \emph{a priori} l'hypothèse d'homoscédasticité?};
+
+\node[text width=7.5cm,minimum height=2cm,minimum width=7.5cm] (heterosc) [action, right= 2cm of homosc] {On a recours à des modèles robustes à l'hétéroscédasticité des perturbations (chapitres 3 et 4)};
+
+\node[text width=6cm,minimum height=2cm,minimum width=6cm] (mco) [action, below of=homosc] {\textbf{On applique la méthode des moindres carrés ordinaires dans le cadre du modèle linéaire simple (chapitre 2)}};
+
+\draw [arrow](lin) -- node[anchor=north] {non} (spec);
+\draw [arrow](transform) -| (lin);
+\draw [arrow](spec) -- node[anchor=east] {non} (transform);
+\draw [arrow](spec) -- node[anchor=east] {oui} (echec);
+\draw [arrow](lin) -- node[anchor=east] {oui} (modele);
+\draw [arrow](modele) -- (errnulle);
+\draw [arrow](errnulle) --  node[anchor=north] {non} (mult);
+\draw [arrow](errnulle) -- node[anchor=east] {oui} (autocorr);
+\draw [arrow](autocorr) -- node[anchor=north] {non} (ar);
+\draw [arrow](autocorr) -- node[anchor=east] {oui} (homosc);
+\draw [arrow](homosc) -- node[anchor=north] {non} (heterosc);
+\draw [arrow](homosc) -- node[anchor=east] {oui} (mco);
+
+\end{tikzpicture}
+\label{kimochi}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Confondre les paramètres $a$ et $b$, inconnus, avec leurs estimations $\widehat{a}$ et $\widehat{b}$, ou les perturbations $u_i$ avec les résidus $\widehat{u}_i$.
+\item Diviser la SCR par $n$ au lieu de $n-2$ pour estimer $\sigma^2$.
+\item Voir dans un $R^2$ élevé la preuve d'une relation causale, ou dans un $R^2$ faible la preuve d'une absence de lien.
+\item Lire $\widehat{b}$ comme une élasticité dans un modèle niveau-niveau, ou oublier le facteur $100$ dans un modèle log-niveau.
+\item Utiliser le $R^2$ usuel dans un modèle sans constante.
+\end{itemize}
+\end{vigilance}

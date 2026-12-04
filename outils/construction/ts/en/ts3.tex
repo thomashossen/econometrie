@@ -1,0 +1,150 @@
+\section{Non-stationarity and unit roots}
+
+Most macroeconomic and financial quantities are not stationary: gross domestic product, prices or stock prices have a trend, and their dispersion grows with time. Before modelling them, one must know which kind of non-stationarity is involved, because the appropriate treatment depends on it, and a wrong diagnosis can lead to meaningless regressions. This section distinguishes deterministic and stochastic trends, shows the dangers of regressions between non-stationary series, then presents unit-root tests.
+
+\subsection{Deterministic trend and stochastic trend}
+
+\subsubsection{Two growth models}
+
+Consider two ways of describing a series that grows on average by $b$ per period, $(\varepsilon_t)_{t\geq 1}$ denoting a white noise with variance $\sigma^2$:
+\begin{itemize}
+\item the \emph{trend stationary} model (TS): $X_t=a+bt+u_t$, where $(u_t)_{t\in\Z}$ is a centred stationary process, for example an AR(1);
+\item the \emph{difference stationary} model (DS), or random walk with drift: $X_t=b+X_{t-1}+\varepsilon_t$, that is $\Delta X_t=b+\varepsilon_t$.
+\end{itemize}
+Iterating the second equation from an initial value $X_0$, we obtain $X_t=X_0+bt+\varepsilon_1+\cdots+\varepsilon_t$: the two models have the same average trend $bt$, but their behaviour is very different. In the TS model, a shock modifies the series only temporarily, and the series returns to its trend line; in the DS model, each shock is added for good to the level of the series, which never returns to a reference path, and the variance $t\sigma^2$ grows without bound. Knowing whether a recession has a permanent effect on the level of output, or whether the economy then catches up with its trend, amounts precisely to deciding between these two models.
+
+\begin{defi}[Integrated process]
+A process is said to be \emph{integrated of order} $d$, written I$(d)$, if it must be differenced $d$ times to become stationary: $\Delta^dX_t$ is stationary, but $\Delta^{d-1}X_t$ is not. A stationary process is I(0); a random walk is I(1).
+\end{defi}
+
+\subsubsection{How to make a series stationary}
+
+\begin{prop}[Differencing a trend-stationary process]
+If $X_t=a+bt+\varepsilon_t$, with $(\varepsilon_t)_{t\in\Z}$ a white noise, then $\Delta X_t=b+\varepsilon_t-\varepsilon_{t-1}$: the differenced series is an MA(1) with parameter $\theta=-1$, stationary but not invertible.
+\end{prop}
+
+\begin{proof}
+We have $\Delta X_t=(a+bt+\varepsilon_t)-(a+b(t-1)+\varepsilon_{t-1})=b+\varepsilon_t-\varepsilon_{t-1}$. It is an MA(1) process with mean $b$ and parameter $\theta=-1$, whose polynomial $1-z$ has a root of modulus 1: it is not invertible, and its autocorrelation of order 1 is $-1/2$, the extreme value for an MA(1).
+\end{proof}
+
+The two treatment errors therefore have opposite consequences. Differencing a TS process (over-differencing) creates an artificial negative autocorrelation and a non-invertible model, which is difficult to estimate. Removing a linear trend from a DS process leaves a residual that remains non-stationary, since the sum $\varepsilon_1+\cdots+\varepsilon_t$ is unaffected. The rule is therefore as follows: a deterministic trend is removed from a TS process by regression on time, and an I(1) process is differenced. The tests of subsection \lien{6.3.2} are used to make this choice.
+
+\subsubsection{Spurious regression}
+
+When two series are non-stationary, regressing one on the other can produce spectacular and entirely false results. \citet{GrangerNewbold1974} simulated two independent random walks $(X_t)$ and $(Y_t)$ and estimated the regression $Y_t=a+bX_t+u_t$ by ordinary least squares: although the two series are unrelated, the usual t-test at the 5~\% level rejected $b=0$ in about three quarters of the cases, with often high coefficients of determination and a very low Durbin-Watson statistic.
+
+\citet{Phillips1986} gave the theoretical explanation: in such a regression, $\widehat{b}$ does not converge to 0 but to a random variable, the $R^2$ has a non-degenerate limit distribution, and the t-statistic diverges at rate $\sqrt{n}$, so that the probability of rejecting $b=0$ tends to 1 as the sample size increases. The mechanism is simple: the residuals $u_t=Y_t-a-bX_t$ are themselves a random walk, hence strongly autocorrelated, and the usual standard errors, computed as if the residuals were a white noise, are far too small.
+
+\begin{vigilance}[A high $R^2$ and a low Durbin-Watson statistic should raise an alarm]
+Granger and Newbold proposed a rule of thumb: when the coefficient of determination exceeds the Durbin-Watson statistic, the regression is suspect. Before regressing series in levels, their order of integration is therefore tested. Two I(1) series can be related in levels only if they are cointegrated (subsection \lien{6.4.2}); otherwise, one works on their differences.
+\end{vigilance}
+
+\subsection{Dickey-Fuller unit-root tests}
+
+\subsubsection{The statistical problem}
+
+Consider the model $X_t=\rho X_{t-1}+\varepsilon_t$, with $X_0=0$ and $(\varepsilon_t)_{t\geq 1}$ a strong white noise with variance $\sigma^2$. We wish to test the unit-root null hypothesis $(H_0):\rho=1$, under which $(X_t)$ is a random walk, against the stationary alternative $(H_1):|\rho|<1$. The least squares estimator is:
+$$\widehat{\rho}=\dfrac{\dsum{t=1}{n}X_{t-1}X_t}{\dsum{t=1}{n}X_{t-1}^2}\qquad\text{d'où}\qquad\widehat{\rho}-1=\dfrac{\dsum{t=1}{n}X_{t-1}\varepsilon_t}{\dsum{t=1}{n}X_{t-1}^2}\ \text{sous }(H_0)$$
+The theorem of subsection \lien{6.2.4} does not apply: its asymptotic variance $1-\rho^2$ is zero for $\rho=1$. Under the null hypothesis, the estimator converges faster than usual, and its limit distribution is not Gaussian.
+
+\begin{prop}[Orders of magnitude under the unit-root hypothesis]
+Under $(H_0)$:
+$$\E{\dsum{t=1}{n}X_{t-1}^2}=\sigma^2\,\dfrac{n(n-1)}{2}\qquad\E{\dsum{t=1}{n}X_{t-1}\varepsilon_t}=0\qquad\Var{\dsum{t=1}{n}X_{t-1}\varepsilon_t}=\sigma^4\,\dfrac{n(n-1)}{2}$$
+Moreover, we have the following identity:
+$$\dsum{t=1}{n}X_{t-1}\varepsilon_t=\dfrac{1}{2}\left(X_n^2-\dsum{t=1}{n}\varepsilon_t^2\right)$$
+\end{prop}
+
+\begin{proof}
+Under $(H_0)$, $X_{t-1}$ is a random walk, with variance $(t-1)\sigma^2$ (subsection \lien{6.1.1}), hence $\E{\dsum{t=1}{n}X_{t-1}^2}=\sigma^2\dsum{t=1}{n}(t-1)=\sigma^2n(n-1)/2$. Since $\varepsilon_t$ is independent of $X_{t-1}$, which depends only on earlier shocks, $\E{X_{t-1}\varepsilon_t}=\E{X_{t-1}}\E{\varepsilon_t}=0$. For $s<t$, the product $X_{s-1}\varepsilon_sX_{t-1}$ depends only on shocks prior to $t$, so $\E{X_{s-1}\varepsilon_sX_{t-1}\varepsilon_t}=\E{X_{s-1}\varepsilon_sX_{t-1}}\E{\varepsilon_t}=0$: the terms of the sum are uncorrelated, and its variance is the sum of the $\E{X_{t-1}^2}\E{\varepsilon_t^2}=(t-1)\sigma^4$, namely $\sigma^4n(n-1)/2$. Finally, squaring $X_t=X_{t-1}+\varepsilon_t$, we have $X_t^2-X_{t-1}^2=2X_{t-1}\varepsilon_t+\varepsilon_t^2$; summing for $t$ from 1 to $n$, the terms telescope and, since $X_0=0$, we get $X_n^2=2\dsum{t=1}{n}X_{t-1}\varepsilon_t+\dsum{t=1}{n}\varepsilon_t^2$.
+\end{proof}
+
+The numerator of $\widehat{\rho}-1$ is therefore of order $n$ (its standard deviation is of order $n\sigma^2/\sqrt{2}$), and the denominator of order $n^2$: it is $n(\widehat{\rho}-1)$, not $\sqrt{n}(\widehat{\rho}-1)$, that has a non-degenerate limit distribution. The estimator is said to be \emph{superconsistent}. The identity also shows why this limit distribution is asymmetric: divided by $n\sigma^2$, the numerator is written $\frac{1}{2}\left((X_n/\sqrt{n}\sigma)^2-\frac{1}{n\sigma^2}\dsum{t=1}{n}\varepsilon_t^2\right)$. By the central limit theorem, $X_n/(\sqrt{n}\sigma)$ converges in distribution to $\mathcal N(0,1)$, and the law of large numbers sends the second term to 1: the normalised numerator converges in distribution to $(Z^2-1)/2$, with $Z$ standard normal. This variable is bounded below by $-1/2$ and its distribution, that of a shifted $\chi^2$ with one degree of freedom, is strongly asymmetric: under the null hypothesis, $\widehat{\rho}$ is most often less than 1.
+
+\subsubsection{The three Dickey-Fuller regressions}
+
+\citet{DickeyFuller1979} tabulated the distribution of the t-statistic $t_{\widehat{\rho}}:=(\widehat{\rho}-1)/\widehat{\sigma}_{\widehat{\rho}}$ under $(H_0)$. In practice, the model is written in differences, setting $\gamma:=\rho-1$, and one chooses between three specifications according to the shape of the series:
+\begin{enumerate}
+\item without constant: $\Delta X_t=\gamma X_{t-1}+\varepsilon_t$;
+\item with constant: $\Delta X_t=\alpha+\gamma X_{t-1}+\varepsilon_t$;
+\item with constant and trend: $\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+\varepsilon_t$.
+\end{enumerate}
+We test $(H_0):\gamma=0$ against $(H_1):\gamma<0$ with the t-statistic $t_{\widehat{\gamma}}=\widehat{\gamma}/\widehat{\sigma}_{\widehat{\gamma}}$ computed by the software. The test is left-tailed, and the unit root is rejected when $t_{\widehat{\gamma}}$ is below the Dickey-Fuller critical value, which depends on the specification and not on the Student distribution. The asymptotic critical values are as follows \citep{MacKinnon2010}:
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+Specification & 1~\% & 5~\% & 10~\%\\
+\hline
+(1) without constant & $-2{,}57$ & $-1{,}94$ & $-1{,}62$\\
+(2) with constant & $-3{,}43$ & $-2{,}86$ & $-2{,}57$\\
+(3) with constant and trend & $-3{,}96$ & $-3{,}41$ & $-3{,}13$\\
+\hline
+Normal distribution (for comparison) & $-2{,}33$ & $-1{,}64$ & $-1{,}28$\\
+\hline
+\end{tabular}
+\end{center}
+
+These values are clearly more negative than the quantiles of the normal distribution: using the Student table would lead to rejecting the unit root far too often. In small samples, the critical values are a little more negative still; software computes them from the formulas of \citet{MacKinnon2010}. The choice of specification matters: regression (3) suits a series with a trend, for which the alternative is a TS process; regression (2) a series without a trend but with a non-zero mean; regression (1) is suitable only for series that are centred by nature, such as certain spreads or returns.
+
+\subsubsection{The augmented Dickey-Fuller test}
+
+If the disturbances of the regression are autocorrelated, the distribution of the statistic is modified. \citet{SaidDickey1984} showed that it is enough to add lags of the differenced variable to the regression to absorb this autocorrelation, even when the true dynamics is an ARMA of unknown order:
+$$\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+\delta_1\Delta X_{t-1}+\cdots+\delta_k\Delta X_{t-k}+\varepsilon_t$$
+This is the \emph{augmented} Dickey-Fuller test (ADF), whose statistic $t_{\widehat{\gamma}}$ asymptotically has the same critical values as the simple test. The number $k$ of lags is chosen with an information criterion or by starting from a large number and removing the last lag as long as it is not significant; one then checks that the residuals of the regression form a white noise.
+
+\begin{vigilance}[Not rejecting the unit root does not prove that it exists]
+Dickey-Fuller tests have low power against very persistent stationary alternatives: over fifty years of data, an AR(1) with parameter $0{,}95$ is very hard to distinguish from a random walk. The test of \citet{KPSS1992} reverses the roles, taking stationarity as the null hypothesis. One concludes with more confidence when the two tests agree: rejection by the ADF and non-rejection by the KPSS for a stationary series, the reverse for an I(1) series.
+\end{vigilance}
+
+\begin{code}
+We test for a unit root on a random walk with drift and on a trend-stationary process:
+
+\begin{lstlisting}
+library(urca)
+set.seed(7)
+n <- 200
+ds <- cumsum(0.3 + rnorm(n))                              # Marche aléatoire avec dérive
+ts_ <- 5 + 0.3 * (1:n) + arima.sim(list(ar = 0.6), n)     # Tendance déterministe
+summary(ur.df(ds, type = "trend", selectlags = "AIC"))     # Statistique tau3 et valeurs critiques
+summary(ur.df(ts_, type = "trend", selectlags = "AIC"))
+summary(ur.df(diff(ds), type = "drift", selectlags = "AIC"))  # La différence est stationnaire
+summary(ur.kpss(ds, type = "tau"))                         # Test KPSS (hypothèse nulle : stationnarité)
+\end{lstlisting}
+\end{code}
+
+\subsection{ARIMA models and forecasting integrated series}
+
+\subsubsection{ARIMA processes}
+
+\begin{defi}[ARIMA process]
+A process $(X_t)$ follows an ARIMA$(p,d,q)$ model if its difference of order $d$ is a stationary and invertible ARMA$(p,q)$ process: $\Phi(L)\Delta^dX_t=c+\Theta(L)\varepsilon_t$.
+\end{defi}
+
+The full autoregressive polynomial $\Phi(z)(1-z)^d$ therefore has $d$ roots equal to 1, hence the name unit root. The usual economic series are I(0) or I(1); price indices are sometimes regarded as I(2), their growth rate, inflation, being itself I(1). For a seasonal monthly series, the seasonal difference $\Delta_{12}X_t:=X_t-X_{t-12}$ is also used, together with SARIMA models, which add polynomials in $L^{12}$. The so-called \og airline\fg{} model of Box and Jenkins, $\Delta\Delta_{12}\ln X_t=(1+\theta L)(1+\Theta L^{12})\varepsilon_t$, remains a reference for monthly series of traffic or sales.
+
+\subsubsection{Forecasting a random walk with drift}
+
+\begin{prop}[Forecasting a random walk with drift]
+Let $X_t=b+X_{t-1}+\varepsilon_t$, with $(\varepsilon_t)$ a strong white noise with variance $\sigma^2$. For every non-zero natural number $h$:
+$$\widehat{X}_T(h)=X_T+hb\qquad\Var{X_{T+h}-\widehat{X}_T(h)}=h\sigma^2$$
+\end{prop}
+
+\begin{proof}
+Iterating the equation, $X_{T+h}=X_T+hb+\varepsilon_{T+1}+\cdots+\varepsilon_{T+h}$. Future shocks are independent of the past and centred: the optimal forecast is $X_T+hb$, and the forecast error, a sum of $h$ uncorrelated shocks, has variance $h\sigma^2$.
+\end{proof}
+
+The comparison with subsection \lien{6.2.5} is instructive. For a stationary process, the forecast reverts to the mean and the error variance remains bounded by $\gamma(0)$. For an integrated process, the forecast starts from the last observation, without any restoring force, and the forecast interval widens indefinitely, like $\sqrt{h}$. Forecasting an exchange rate ten years ahead thus has almost no content: the 95~\% interval becomes so wide that it rules out few scenarios. For a general ARIMA$(p,1,q)$, the differenced series is forecast with the method of subsection \lien{6.2.5}, then the forecasts of the differences are cumulated from $X_T$.
+
+\begin{code}
+We estimate an ARIMA(1,1,0) model on an integrated series and forecast it:
+
+\begin{lstlisting}
+set.seed(11)
+y <- cumsum(arima.sim(list(ar = 0.5), n = 200))   # Série I(1) dont la différence est un AR(1)
+m <- arima(y, order = c(1, 1, 0))
+m
+p <- predict(m, n.ahead = 24)
+ts.plot(ts(y), p$pred, p$pred - 1.96 * p$se, p$pred + 1.96 * p$se,
+        lty = c(1, 1, 2, 2), col = c(1, 2, 4, 4))  # L'intervalle s'élargit sans limite
+\end{lstlisting}
+\end{code}

@@ -1299,3 +1299,7 @@ FIN.setdefault('3.1.3', []).append(EXO_RANG)
 from ia_exercices import FIN as _FIN_IA  # noqa: E402
 for _k, _v in _FIN_IA.items():
     FIN.setdefault(_k, []).extend(_v)
+
+# Chapitre 6 (séries temporelles) : ts/ts_exos.py
+from ts.ts_exos import FR as _TS_FIN  # noqa: E402
+FIN.update(_TS_FIN)

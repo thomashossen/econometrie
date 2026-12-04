@@ -15,7 +15,7 @@ Ce cours est une introduction complète et rigoureuse à l'économétrie, c'est-
 
 Les chapitres 2, 3 et 4 forment le cœur du cours : le modèle de régression linéaire simple, le modèle de régression linéaire multiple et les tests statistiques. L'objectif est d'acquérir le niveau requis pour suivre sans difficulté les cours d'économétrie de master les plus exigeants. Tous les résultats y sont démontrés : savoir d'où vient une formule est le meilleur moyen de savoir quand on a le droit de s'en servir, et quand on ne l'a pas.
 
-Le chapitre 1 rassemble les rappels de mathématiques et de probabilités sur lesquels tout le reste s'appuie ; chaque rappel y est suivi d'un court exercice corrigé. Le chapitre 5 (endogénéité, variables instrumentales, maximum de vraisemblance) prolonge le cours au niveau M1, pour ceux qui poursuivront en master. Les exercices corrigés sont placés dans les pages du cours, au plus près des notions qu'ils mettent en œuvre, et les tables statistiques sont réunies en annexe.
+Le chapitre 1 rassemble les rappels de mathématiques et de probabilités sur lesquels tout le reste s'appuie ; chaque rappel y est suivi d'un court exercice corrigé. Les chapitres 5 (théorie asymptotique, endogénéité, variables instrumentales, maximum de vraisemblance) et 6 (séries temporelles) prolongent le cours au niveau M1, pour ceux qui poursuivront en master. Les exercices corrigés sont placés dans les pages du cours, au plus près des notions qu'ils mettent en œuvre, et les tables statistiques sont réunies en annexe.
 
 \subsection*{Ce que vous saurez faire}
 
@@ -38,6 +38,8 @@ Le chapitre 1 rassemble les rappels de mathématiques et de probabilités sur le
 \item \textbf{Lever les hypothèses de Gauss-Markov.} Autocorrélation des erreurs, fréquente en séries temporelles, et hétéroscédasticité, fréquente quand les individus sont hétérogènes : moindres carrés généralisés, modèle autorégressif d'ordre 1, moindres carrés pondérés (section \lien{3.5} et exercice d'examen de la page \lien{A.2.4}).
 \item \textbf{Multicolinéarité et interprétation.} Moindres carrés sous contrainte et régression \emph{ridge} (section \lien{3.6}), effets de seuil, variables dichotomiques, variables d'interaction, doubles différences et modèle de probabilité linéaire (sections \lien{3.7} et \lien{3.8}), puis le modèle logit de l'exercice de la page \lien{A.2.5}.
 \item \textbf{Tests statistiques.} Principe d'un test, tests de normalité, test de Student et test de Fisher (sections \lien{4.1} et \lien{4.2}), puis tests d'absence d'autocorrélation, d'homoscédasticité et de détection de la multicolinéarité (sections \lien{4.3} à \lien{4.5}).
+\item \textbf{Fiches de révision.} Les conclusions des chapitres 2, 3 et 4 (sections \lien{2.7}, \lien{3.10} et \lien{4.6}) résument chacune leur chapitre : hypothèses, formules, tableaux des tests, méthodes types et erreurs fréquentes.
+\item \textbf{Pour aller plus loin.} Au niveau M1, théorie asymptotique, endogénéité et maximum de vraisemblance (chapitre 5), puis séries temporelles : stationnarité, processus ARMA, tests de racine unitaire, cointégration, modèles VAR et GARCH (chapitre 6).
 \item \textbf{Sujets types.} Les exercices d'examen, placés dans les pages des chapitres 2 à 4 et regroupés sur la page \href{../exercices.html}{Exercices}, préparent à l'épreuve : interprétation d'une sortie de régression, exercices calculatoires mettant en œuvre des tests de Student et de Fisher. Chaque énoncé est tiré au hasard, avec son corrigé.
 \end{enumerate}
 
@@ -47,7 +49,7 @@ Les modalités d'évaluation dépendent de la formation dans laquelle le cours e
 
 \subsection*{Comment utiliser ce site}
 
-Chaque page correspond à une sous-section du cours. Les démonstrations sont repliées pour ne pas interrompre la lecture : un clic les déplie, et un bouton en haut de page les déplie toutes. Les termes soulignés en pointillés affichent leur définition au survol ou au toucher ; ils sont tous repris dans le \href{../glossaire.html}{glossaire}. En fin de page, on trouve les points à retenir, le vocabulaire de la page, des exercices corrigés qui reprennent toutes ses notions, des questions de compréhension corrigées, des exercices d'entraînement dont les valeurs changent à chaque tirage et, le cas échéant, un générateur d'exercices d'examen. Chaque énoncé généré a un numéro (la \emph{seed}), inscrit dans l'adresse de la page : la partager, c'est partager exactement le même énoncé. La recherche porte sur tout le cours.
+Chaque page correspond à une sous-section du cours. Les démonstrations sont repliées pour ne pas interrompre la lecture : un clic les déplie, et un bouton en haut de page les déplie toutes. Les termes soulignés en pointillés affichent leur définition au survol ou au toucher ; ils sont tous repris dans le \href{../glossaire.html}{glossaire}. En fin de page, on trouve les points à retenir, des exercices corrigés qui reprennent toutes ses notions, des questions de compréhension corrigées, des exercices d'entraînement dont les valeurs changent à chaque tirage et, le cas échéant, un problème d'examen dont l'énoncé est tiré au hasard. Chaque énoncé tiré a un numéro (la \emph{seed}), inscrit dans l'adresse de la page : la partager, c'est partager exactement le même énoncé. La recherche porte sur tout le cours.
 
 \subsection*{Les langages R et Python}
 

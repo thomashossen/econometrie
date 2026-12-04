@@ -1,0 +1,211 @@
+\chapter{Séries temporelles}
+
+\section{Processus stationnaires}
+
+Une série temporelle est une suite d'observations d'une même grandeur à des dates successives : produit intérieur brut trimestriel, taux de chômage mensuel, cours quotidien d'une action. Contrairement aux données en coupe transversale des chapitres précédents, les observations ne peuvent pas être supposées indépendantes : ce qui se passe aujourd'hui dépend de ce qui s'est passé hier. Cette section définit le cadre probabiliste qui permet d'étudier cette dépendance : les processus stochastiques, la notion de stationnarité et les fonctions d'autocorrélation.
+
+\subsection{Processus stochastiques et stationnarité}
+
+\subsubsection{Processus stochastique et trajectoire}
+
+On observe une série $x_1,\ldots,x_n$ sur $n$ dates. Pour pouvoir faire de l'inférence, on la considère comme la réalisation de variables aléatoires $X_1,\ldots,X_n$, elles-mêmes extraites d'une suite infinie de variables indexée par le temps.
+
+\begin{defi}[Processus stochastique]
+Soit $(\Omega,\mathcal A,\P)$ un espace probabilisé. On appelle \emph{processus stochastique} (à temps discret) toute suite $(X_t)_{t\in\Z}$ de variables aléatoires réelles définies sur cet espace. Pour tout élément $\omega$ de $\Omega$, la suite de réels $(X_t(\omega))_{t\in\Z}$ est appelée une \emph{trajectoire} du processus. Lorsque toutes les variables $X_t$ admettent un moment d'ordre deux, on dit que le processus est \emph{du second ordre}, et l'on définit, pour tous entiers relatifs $t$ et $s$, sa fonction moyenne $m(t):=\E{X_t}$ et sa fonction d'autocovariance $\gamma(t,s):=\Cov{X_t,X_s}$.
+\end{defi}
+
+Une série observée n'est donc qu'une trajectoire, et même qu'un morceau de trajectoire. On ne dispose que d'une seule observation de chaque variable $X_t$ : sans hypothèse supplémentaire, il est impossible d'estimer $\E{X_t}$, puisqu'on ne peut pas faire de moyenne sur une seule valeur. La stationnarité est précisément l'hypothèse qui permet de remplacer la moyenne sur les réalisations, inaccessible, par la moyenne au cours du temps.
+
+\subsubsection{Stationnarité stricte et stationnarité faible}
+
+\begin{defi}[Stationnarité]
+Soit $(X_t)_{t\in\Z}$ un processus stochastique.
+\begin{itemize}
+\item Il est dit \emph{strictement stationnaire} si, pour tout entier naturel non nul $k$, pour tous entiers relatifs $t_1,\ldots,t_k$ et pour tout entier relatif $h$, les vecteurs aléatoires $(X_{t_1},\ldots,X_{t_k})$ et $(X_{t_1+h},\ldots,X_{t_k+h})$ ont la même loi.
+\item Il est dit \emph{faiblement stationnaire} (ou stationnaire au second ordre) s'il est du second ordre, si son espérance ne dépend pas de la date, et si la covariance entre deux dates ne dépend que de l'écart entre ces dates : il existe un réel $\mu$ et une fonction $\gamma$ de $\Z$ dans $\R$ telles que, pour tous entiers relatifs $t$ et $h$, on ait $\E{X_t}=\mu$ et $\Cov{X_t,X_{t+h}}=\gamma(h)$.
+\end{itemize}
+\end{defi}
+
+Dans la suite du chapitre, le mot \emph{stationnaire} employé seul désigne la stationnarité faible. Cette hypothèse est plus facile à vérifier et suffit pour toute la théorie fondée sur les moments d'ordre un et deux, c'est-à-dire pour les estimateurs des moindres carrés et pour la prévision linéaire.
+
+\begin{prop}[Lien entre les deux notions]
+Un processus strictement stationnaire du second ordre est faiblement stationnaire. La réciproque est fausse en général, mais elle est vraie pour les processus gaussiens, c'est-à-dire ceux dont tous les vecteurs $(X_{t_1},\ldots,X_{t_k})$ sont gaussiens.
+\end{prop}
+
+\begin{proof}
+Supposons $(X_t)_{t\in\Z}$ strictement stationnaire et du second ordre. Pour tout entier relatif $t$, $X_t$ a la même loi que $X_0$, donc $\E{X_t}=\E{X_0}$. Pour tous entiers relatifs $t$ et $h$, le couple $(X_t,X_{t+h})$ a la même loi que le couple $(X_0,X_h)$, obtenu par un décalage de $-t$ dates, donc $\Cov{X_t,X_{t+h}}=\Cov{X_0,X_h}$, qui ne dépend que de $h$. Le processus est donc faiblement stationnaire. Réciproquement, la loi d'un vecteur gaussien est entièrement déterminée par son vecteur d'espérances et sa matrice de variance-covariance. Si le processus est gaussien et faiblement stationnaire, les vecteurs $(X_{t_1},\ldots,X_{t_k})$ et $(X_{t_1+h},\ldots,X_{t_k+h})$ ont tous deux pour espérance le vecteur dont toutes les coordonnées valent $\mu$, et pour matrice de variance-covariance la matrice de terme général $\gamma(t_j-t_i)$ : ils ont donc la même loi.
+\end{proof}
+
+\subsubsection{Bruit blanc, marche aléatoire et tendance déterministe}
+
+\begin{defi}[Bruit blanc]
+Soit $\sigma$ un réel strictement positif. Un processus $(\varepsilon_t)_{t\in\Z}$ est un \emph{bruit blanc} de variance $\sigma^2$ si, pour tous entiers relatifs $t$ et $s$ distincts, on a $\E{\varepsilon_t}=0$, $\Var{\varepsilon_t}=\sigma^2$ et $\Cov{\varepsilon_t,\varepsilon_s}=0$. On parle de \emph{bruit blanc fort} lorsque les variables $\varepsilon_t$ sont de plus indépendantes et de même loi, et de \emph{bruit blanc gaussien} lorsqu'elles suivent en outre la loi $\mathcal N(0,\sigma^2)$.
+\end{defi}
+
+Un bruit blanc est stationnaire, avec $\mu=0$, $\gamma(0)=\sigma^2$ et $\gamma(h)=0$ pour tout entier $h$ non nul. Il ne contient aucune dynamique : connaître le passé n'aide pas à prévoir linéairement le présent. C'est la brique élémentaire à partir de laquelle on construira tous les modèles de ce chapitre. Les perturbations du modèle linéaire sous les hypothèses de Gauss-Markov (section \lien{2.4}) forment justement un bruit blanc.
+
+\begin{prop}[La marche aléatoire n'est pas stationnaire]
+Soit $(\varepsilon_t)_{t\geq 1}$ un bruit blanc de variance $\sigma^2$. On définit la \emph{marche aléatoire} $(X_t)_{t\geq 0}$ par $X_0:=0$ et $X_t:=X_{t-1}+\varepsilon_t$ pour tout entier naturel non nul $t$. Alors, pour tous entiers naturels $t$ et $h$, on a :
+$$\E{X_t}=0\qquad\Var{X_t}=t\sigma^2\qquad\Cov{X_t,X_{t+h}}=t\sigma^2$$
+La variance dépend de la date : la marche aléatoire n'est pas stationnaire.
+\end{prop}
+
+\begin{proof}
+Par une récurrence immédiate, $X_t=\varepsilon_1+\cdots+\varepsilon_t$ pour tout entier naturel non nul $t$. Par linéarité de l'espérance, $\E{X_t}=0$. Les $\varepsilon_j$ étant deux à deux non corrélés, la variance de leur somme est la somme de leurs variances, soit $t\sigma^2$. Enfin, $X_{t+h}=X_t+\varepsilon_{t+1}+\cdots+\varepsilon_{t+h}$, et les variables $\varepsilon_{t+1},\ldots,\varepsilon_{t+h}$ ne sont pas corrélées avec $X_t$, qui ne dépend que de $\varepsilon_1,\ldots,\varepsilon_t$ : on a donc $\Cov{X_t,X_{t+h}}=\Var{X_t}=t\sigma^2$.
+\end{proof}
+
+La marche aléatoire est le modèle de référence des cours boursiers et des taux de change : chaque choc $\varepsilon_t$ s'ajoute définitivement au niveau de la série, si bien que la dispersion des trajectoires possibles grandit avec le temps. Un autre exemple de non-stationnarité est la \emph{tendance déterministe} $X_t:=a+bt+\varepsilon_t$, avec $b$ non nul : sa variance est constante, égale à $\sigma^2$, mais son espérance $a+bt$ dépend de la date. Les deux situations n'appellent pas le même traitement, comme on le verra à la sous-section \lien{6.3.1}.
+
+\begin{vigilance}[Une série qui « oscille autour d'une valeur » n'est pas forcément stationnaire]
+La stationnarité est une propriété du processus, pas de la trajectoire observée. Une marche aléatoire peut rester plusieurs années dans un même intervalle, et un processus stationnaire très persistant peut s'en éloigner longtemps. Le graphique de la série donne des indices (tendance, variance qui augmente, saisonnalité), mais seuls des tests, comme ceux de la section \lien{6.3}, permettent de conclure.
+\end{vigilance}
+
+\subsection{Fonctions d'autocovariance et d'autocorrélation}
+
+\subsubsection{Autocovariance et autocorrélation}
+
+\begin{defi}[Fonctions d'autocovariance et d'autocorrélation]
+Soit $(X_t)_{t\in\Z}$ un processus stationnaire. Sa \emph{fonction d'autocovariance} est la fonction $\gamma$ définie, pour tout entier relatif $h$, par $\gamma(h):=\Cov{X_t,X_{t+h}}$. Lorsque $\gamma(0)>0$, sa \emph{fonction d'autocorrélation} est la fonction $\rho$ définie, pour tout entier relatif $h$, par $\rho(h):=\gamma(h)/\gamma(0)$. Le graphique de $h\mapsto\rho(h)$ pour $h\geq 1$ est appelé \emph{autocorrélogramme}.
+\end{defi}
+
+Comme $\Var{X_t}=\Var{X_{t+h}}=\gamma(0)$, le réel $\rho(h)$ est le coefficient de corrélation linéaire entre $X_t$ et $X_{t+h}$. Il mesure la mémoire du processus : $\rho(1)$ proche de 1 signifie qu'une valeur élevée aujourd'hui est très probablement suivie d'une valeur élevée demain.
+
+\begin{prop}[Propriétés de la fonction d'autocovariance]
+Soit $(X_t)_{t\in\Z}$ un processus stationnaire de fonction d'autocovariance $\gamma$. Alors :
+\begin{enumerate}
+\item $\gamma(0)\geq 0$ et, pour tout entier relatif $h$, $\gamma(-h)=\gamma(h)$ et $|\gamma(h)|\leq\gamma(0)$ ;
+\item la fonction $\gamma$ est \emph{de type positif} : pour tout entier naturel non nul $k$, tous entiers relatifs $t_1,\ldots,t_k$ et tous réels $a_1,\ldots,a_k$, on a :
+$$\dsum{i=1}{k}\dsum{j=1}{k}a_ia_j\gamma(t_j-t_i)\geq 0$$
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+On a $\gamma(0)=\Var{X_t}\geq 0$. Par symétrie de la covariance et stationnarité, $\gamma(-h)=\Cov{X_{t+h},X_t}=\Cov{X_t,X_{t+h}}=\gamma(h)$. L'inégalité de Cauchy-Schwarz appliquée aux variables centrées donne $|\Cov{X_t,X_{t+h}}|\leq\sqrt{\Var{X_t}\Var{X_{t+h}}}=\gamma(0)$. Enfin, par bilinéarité de la covariance, la variance de la combinaison linéaire $a_1X_{t_1}+\cdots+a_kX_{t_k}$ s'écrit :
+$$\Var{\dsum{i=1}{k}a_iX_{t_i}}=\dsum{i=1}{k}\dsum{j=1}{k}a_ia_j\Cov{X_{t_i},X_{t_j}}=\dsum{i=1}{k}\dsum{j=1}{k}a_ia_j\gamma(t_j-t_i)$$
+Une variance étant positive, cette double somme l'est aussi.
+\end{proof}
+
+La seconde propriété signifie que, pour tout entier $k$, la matrice $\boldsymbol{\Gamma}_k$ de terme général $\gamma(j-i)$, matrice de variance-covariance du vecteur $(X_{t+1},\ldots,X_{t+k})$, est symétrique et semi-définie positive. Toute fonction ne peut donc pas être une fonction d'autocorrélation : par exemple, il n'existe aucun processus stationnaire vérifiant $\rho(1)=\rho(2)=-0{,}9$, car la matrice $\boldsymbol{\Gamma}_3$ correspondante aurait un déterminant négatif.
+
+\subsubsection{Autocorrélation partielle}
+
+Dans un processus très persistant, $X_t$ et $X_{t-2}$ sont corrélés même si $X_{t-2}$ n'influence $X_t$ qu'à travers $X_{t-1}$. L'autocorrélation partielle mesure le lien entre $X_t$ et $X_{t-h}$ une fois retiré ce qui transite par les dates intermédiaires, exactement comme le coefficient d'une régression multiple mesure un effet toutes choses égales par ailleurs (section \lien{3.1}).
+
+\begin{defi}[Autocorrélation partielle]
+Soit $(X_t)_{t\in\Z}$ un processus stationnaire centré et $h$ un entier naturel non nul. On note $\alpha_{h,1}X_{t-1}+\cdots+\alpha_{h,h}X_{t-h}$ la meilleure approximation linéaire de $X_t$ par $X_{t-1},\ldots,X_{t-h}$, c'est-à-dire la combinaison linéaire qui minimise l'erreur quadratique moyenne $\E{\left(X_t-\alpha_1X_{t-1}-\cdots-\alpha_hX_{t-h}\right)^2}$. L'\emph{autocorrélation partielle d'ordre} $h$ est le dernier coefficient $r(h):=\alpha_{h,h}$.
+\end{defi}
+
+\begin{prop}[Calcul de l'autocorrélation partielle]
+Les coefficients $\alpha_{h,1},\ldots,\alpha_{h,h}$ sont solutions du système linéaire $\boldsymbol{\Gamma}_h\boldsymbol{\alpha}_h=\boldsymbol{\gamma}_h$, où $\boldsymbol{\gamma}_h$ est le vecteur colonne de coordonnées $\gamma(1),\ldots,\gamma(h)$. En particulier, on a :
+$$r(1)=\rho(1)\qquad r(2)=\dfrac{\rho(2)-\rho(1)^2}{1-\rho(1)^2}$$
+\end{prop}
+
+\begin{proof}
+La fonction $\boldsymbol{\alpha}\mapsto\E{(X_t-\boldsymbol{\alpha}^T\textbf{Z}_t)^2}$, où $\textbf{Z}_t$ est le vecteur de coordonnées $X_{t-1},\ldots,X_{t-h}$, se développe en $\gamma(0)-2\boldsymbol{\alpha}^T\boldsymbol{\gamma}_h+\boldsymbol{\alpha}^T\boldsymbol{\Gamma}_h\boldsymbol{\alpha}$, puisque $\E{X_t\textbf{Z}_t}=\boldsymbol{\gamma}_h$ et $\E{\textbf{Z}_t\textbf{Z}_t^T}=\boldsymbol{\Gamma}_h$. C'est une fonction quadratique convexe, puisque $\boldsymbol{\Gamma}_h$ est semi-définie positive ; son gradient $-2\boldsymbol{\gamma}_h+2\boldsymbol{\Gamma}_h\boldsymbol{\alpha}$ s'annule exactement lorsque $\boldsymbol{\Gamma}_h\boldsymbol{\alpha}=\boldsymbol{\gamma}_h$ (ce sont les équations normales des moindres carrés, écrites avec les moments théoriques). Pour $h=1$, on obtient $\gamma(0)\alpha_{1,1}=\gamma(1)$, soit $r(1)=\rho(1)$. Pour $h=2$, en divisant par $\gamma(0)$, le système s'écrit :
+$$\begin{pmatrix}1&\rho(1)\\\rho(1)&1\end{pmatrix}\begin{pmatrix}\alpha_{2,1}\\\alpha_{2,2}\end{pmatrix}=\begin{pmatrix}\rho(1)\\\rho(2)\end{pmatrix}$$
+Lorsque $|\rho(1)|<1$, ce système a pour déterminant $1-\rho(1)^2\neq 0$, et la formule de Cramer donne $\alpha_{2,2}=(\rho(2)-\rho(1)^2)/(1-\rho(1)^2)$.
+\end{proof}
+
+Le couple formé par l'autocorrélogramme et l'autocorrélogramme partiel est l'outil d'identification des modèles de la section \lien{6.2} : on verra que l'autocorrélation d'un processus moyenne mobile d'ordre $q$ s'annule après $q$ retards, et que son autocorrélation partielle s'annule après $p$ retards pour un processus autorégressif d'ordre $p$.
+
+\subsection{Opérateur retard et filtres linéaires}
+
+\subsubsection{L'opérateur retard}
+
+\begin{defi}[Opérateur retard et opérateur de différence]
+L'\emph{opérateur retard} $L$ (\emph{lag operator}) associe à un processus $(X_t)_{t\in\Z}$ le processus décalé d'une date : $LX_t:=X_{t-1}$. Pour tout entier naturel $k$, on note $L^kX_t:=X_{t-k}$, avec $L^0X_t=X_t$. Pour tout polynôme $P(z)=a_0+a_1z+\cdots+a_pz^p$ à coefficients réels, on pose $P(L)X_t:=a_0X_t+a_1X_{t-1}+\cdots+a_pX_{t-p}$. L'\emph{opérateur de différence} est $\Delta:=1-L$, de sorte que $\Delta X_t=X_t-X_{t-1}$.
+\end{defi}
+
+Cette notation transforme les relations entre dates en calculs sur des polynômes. Ainsi, la marche aléatoire de la sous-section \lien{6.1.1} s'écrit $\Delta X_t=\varepsilon_t$, et la relation $X_t=\phi X_{t-1}+\varepsilon_t$ s'écrit $(1-\phi L)X_t=\varepsilon_t$. Les opérateurs polynomiaux se composent comme les polynômes se multiplient : $P(L)Q(L)X_t=(PQ)(L)X_t$, ce qui permet de factoriser une relation de récurrence.
+
+\subsubsection{Filtres linéaires}
+
+\begin{prop}[Filtrage d'un processus stationnaire]
+Soit $(X_t)_{t\in\Z}$ un processus stationnaire de moyenne $\mu$ et de fonction d'autocovariance $\gamma_X$, et $(\psi_j)_{j\in\Z}$ une suite réelle absolument sommable, c'est-à-dire vérifiant $\dsum{j\in\Z}{}|\psi_j|<+\infty$. Alors, pour tout entier relatif $t$, la série $Y_t:=\dsum{j\in\Z}{}\psi_jX_{t-j}$ converge presque sûrement et en moyenne quadratique, et le processus $(Y_t)_{t\in\Z}$ est stationnaire, de moyenne $\mu\dsum{j\in\Z}{}\psi_j$ et de fonction d'autocovariance donnée, pour tout entier relatif $h$, par :
+$$\gamma_Y(h)=\dsum{j\in\Z}{}\dsum{k\in\Z}{}\psi_j\psi_k\,\gamma_X(h+j-k)$$
+\end{prop}
+
+\begin{proof}[Démonstration (pour une somme finie)]
+On démontre la formule lorsque seuls un nombre fini de coefficients $\psi_j$ sont non nuls ; le cas général s'en déduit par passage à la limite, que l'absolue sommabilité justifie. Par linéarité de l'espérance, $\E{Y_t}=\dsum{j}{}\psi_j\E{X_{t-j}}=\mu\dsum{j}{}\psi_j$, qui ne dépend pas de $t$. Par bilinéarité de la covariance :
+$$\Cov{Y_t,Y_{t+h}}=\dsum{j}{}\dsum{k}{}\psi_j\psi_k\Cov{X_{t-j},X_{t+h-k}}=\dsum{j}{}\dsum{k}{}\psi_j\psi_k\,\gamma_X(h+j-k)$$
+Cette quantité ne dépend que de $h$ : le processus $(Y_t)_{t\in\Z}$ est stationnaire.
+\end{proof}
+
+Appliquée à un bruit blanc de variance $\sigma^2$, pour lequel $\gamma_X(h+j-k)$ est nul sauf si $k=j+h$, la formule se simplifie en $\gamma_Y(h)=\sigma^2\dsum{j\in\Z}{}\psi_j\psi_{j+h}$. Toutes les autocovariances des processus de la section \lien{6.2} se calculeront ainsi.
+
+\subsubsection{Inverser un polynôme en $L$}
+
+Soit $\phi$ un réel vérifiant $|\phi|<1$. Pour tout entier naturel $k$, on a l'identité $(1-\phi L)(1+\phi L+\cdots+\phi^kL^k)=1-\phi^{k+1}L^{k+1}$. Lorsque $k$ tend vers $+\infty$, le terme $\phi^{k+1}L^{k+1}X_t=\phi^{k+1}X_{t-k-1}$ tend vers 0 en moyenne quadratique pour tout processus stationnaire, puisque son moment d'ordre deux est borné par $\phi^{2(k+1)}\E{X_0^2}$. On peut donc écrire :
+$$(1-\phi L)^{-1}=\dsum{j=0}{+\infty}\phi^jL^j$$
+Plus généralement, un polynôme $P(L)$ dont toutes les racines complexes sont de module strictement supérieur à 1 se factorise en un produit de termes $(1-L/z_i)$ avec $|1/z_i|<1$, et s'inverse en une série absolument sommable de puissances de $L$. C'est ce critère des racines hors du cercle unité qui gouverne la stationnarité et l'inversibilité des processus ARMA.
+
+\subsubsection{Le théorème de Wold}
+
+\begin{theo}[Décomposition de Wold]
+Soit $(X_t)_{t\in\Z}$ un processus stationnaire centré et non déterministe, c'est-à-dire tel que la meilleure prévision linéaire de $X_t$ à partir de tout son passé ait une erreur de variance strictement positive. Alors $X_t$ s'écrit de façon unique :
+$$X_t=\dsum{j=0}{+\infty}\psi_j\varepsilon_{t-j}+V_t$$
+où $\psi_0=1$, $\dsum{j=0}{+\infty}\psi_j^2<+\infty$, $(\varepsilon_t)_{t\in\Z}$ est le bruit blanc des erreurs de prévision à un pas, appelé \emph{processus des innovations}, et $(V_t)_{t\in\Z}$ est un processus déterministe (parfaitement prévisible linéairement à partir de son passé), non corrélé avec les innovations.
+\end{theo}
+
+Ce théorème, dû à \citet{Wold1938}, est admis. Il justifie toute l'approche de ce chapitre : à une composante déterministe près (une saisonnalité parfaitement régulière, par exemple), tout processus stationnaire est une moyenne mobile infinie de ses innovations. Les modèles ARMA de la section suivante sont des approximations parcimonieuses de cette moyenne mobile infinie, qui la décrivent avec un petit nombre de paramètres.
+
+\subsection{Estimation des moments et tests de bruit blanc}
+
+\subsubsection{La moyenne empirique}
+
+\begin{prop}[Variance de la moyenne empirique]
+Soit $(X_t)_{t\in\Z}$ un processus stationnaire de moyenne $\mu$ et de fonction d'autocovariance $\gamma$, et $\overline{X}_n:=\frac{1}{n}\dsum{t=1}{n}X_t$. Alors $\E{\overline{X}_n}=\mu$ et :
+$$\Var{\overline{X}_n}=\dfrac{1}{n}\dsum{h=-(n-1)}{n-1}\left(1-\dfrac{|h|}{n}\right)\gamma(h)$$
+Si de plus $\dsum{h\in\Z}{}|\gamma(h)|<+\infty$, alors $n\Var{\overline{X}_n}$ tend vers $\dsum{h\in\Z}{}\gamma(h)$ lorsque $n$ tend vers $+\infty$, et $\overline{X}_n$ converge en moyenne quadratique, donc en probabilité, vers $\mu$.
+\end{prop}
+
+\begin{proof}
+L'absence de biais découle de la linéarité de l'espérance. Par bilinéarité de la covariance, $\Var{\overline{X}_n}=\frac{1}{n^2}\dsum{t=1}{n}\dsum{s=1}{n}\gamma(s-t)$. Regroupons les couples $(t,s)$ selon leur écart $h=s-t$, compris entre $-(n-1)$ et $n-1$ : l'écart $h$ est atteint par exactement $n-|h|$ couples. D'où :
+$$\Var{\overline{X}_n}=\dfrac{1}{n^2}\dsum{h=-(n-1)}{n-1}(n-|h|)\gamma(h)=\dfrac{1}{n}\dsum{h=-(n-1)}{n-1}\left(1-\dfrac{|h|}{n}\right)\gamma(h)$$
+Si $\dsum{h\in\Z}{}|\gamma(h)|$ est fini, chaque terme $(1-|h|/n)\gamma(h)\mathds{1}_{|h|<n}$ tend vers $\gamma(h)$ et est majoré en valeur absolue par $|\gamma(h)|$ : par convergence dominée pour les séries, $n\Var{\overline{X}_n}$ tend vers $\dsum{h\in\Z}{}\gamma(h)$. La variance de $\overline{X}_n$ tend donc vers 0, ce qui est la convergence en moyenne quadratique ; l'inégalité de Bienaymé-Tchebychev donne la convergence en probabilité.
+\end{proof}
+
+La quantité $\dsum{h\in\Z}{}\gamma(h)$ est appelée \emph{variance de long terme}. Avec des autocorrélations positives, elle dépasse $\gamma(0)$ : la moyenne empirique est moins précise que si les observations étaient indépendantes, car chaque nouvelle observation répète en partie l'information de la précédente. C'est exactement le phénomène que corrige l'estimateur de Newey-West de la sous-section \lien{4.4.4}, qui estime cette variance de long terme.
+
+\subsubsection{Autocovariances et autocorrélations empiriques}
+
+\begin{defi}[Autocorrélations empiriques]
+À partir des observations $X_1,\ldots,X_n$, on définit, pour tout entier $h$ compris entre 0 et $n-1$, l'autocovariance empirique et l'autocorrélation empirique d'ordre $h$ par :
+$$\widehat{\gamma}(h):=\dfrac{1}{n}\dsum{t=1}{n-h}\left(X_t-\overline{X}_n\right)\left(X_{t+h}-\overline{X}_n\right)\qquad\widehat{\rho}(h):=\dfrac{\widehat{\gamma}(h)}{\widehat{\gamma}(0)}$$
+\end{defi}
+
+On divise par $n$, et non par le nombre $n-h$ de termes de la somme : l'estimateur est légèrement biaisé, mais cette convention garantit que la matrice des $\widehat{\gamma}(j-i)$ reste semi-définie positive, comme celle des vraies autocovariances. Les autocorrélations partielles empiriques $\widehat{r}(h)$ s'obtiennent en remplaçant les $\gamma(h)$ par les $\widehat{\gamma}(h)$ dans le système de la sous-section \lien{6.1.2}, ou, de façon équivalente asymptotiquement, comme le dernier coefficient de la régression par les moindres carrés de $X_t$ sur une constante et $X_{t-1},\ldots,X_{t-h}$.
+
+\subsubsection{Bandes de confiance du corrélogramme}
+
+\begin{theo}[Loi asymptotique des autocorrélations d'un bruit blanc fort]
+Si $(X_t)_{t\in\Z}$ est un bruit blanc fort de variance finie, alors, pour tout entier naturel non nul $H$, le vecteur $\sqrt{n}\,\left(\widehat{\rho}(1),\ldots,\widehat{\rho}(H)\right)$ converge en loi vers la loi normale centrée de matrice de variance-covariance $\textbf{I}_H$.
+\end{theo}
+
+Ce résultat est admis. Il signifie que, pour un bruit blanc, chaque autocorrélation empirique suit approximativement la loi $\mathcal N(0,1/n)$. On trace donc sur le corrélogramme les bandes $\pm 1{,}96/\sqrt{n}$ : sous l'hypothèse de bruit blanc, environ 95~\% des barres doivent rester à l'intérieur. Pour $n=100$, les bandes valent $\pm 0{,}196$. Plus généralement, pour un processus moyenne mobile d'ordre $q$, la \emph{formule de Bartlett} donne, pour tout entier $h$ strictement supérieur à $q$, une variance asymptotique de $\widehat{\rho}(h)$ égale à $\left(1+2\rho(1)^2+\cdots+2\rho(q)^2\right)/n$ : les bandes s'élargissent quand on teste la nullité des autocorrélations au-delà de l'ordre $q$. De même, pour un processus autorégressif d'ordre $p$, les autocorrélations partielles empiriques d'ordre supérieur à $p$ suivent approximativement la loi $\mathcal N(0,1/n)$.
+
+\subsubsection{Tests portmanteau}
+
+Regarder vingt barres une à une conduit mécaniquement à en trouver une hors des bandes une fois sur vingt, même pour un bruit blanc. Les tests \emph{portmanteau} testent globalement la nullité des $H$ premières autocorrélations. D'après le théorème précédent, sous l'hypothèse de bruit blanc fort, $n\left(\widehat{\rho}(1)^2+\cdots+\widehat{\rho}(H)^2\right)$ est la somme des carrés de $H$ variables asymptotiquement normales centrées réduites indépendantes : c'est la statistique de \citet{BoxPierce1970}, qui suit asymptotiquement une loi du $\chi^2$ à $H$ degrés de liberté. \citet{LjungBox1978} en proposent une version mieux calibrée en petit échantillon :
+$$Q_{\text{LB}}:=n(n+2)\dsum{h=1}{H}\dfrac{\widehat{\rho}(h)^2}{n-h}$$
+On rejette l'hypothèse de bruit blanc au niveau $\alpha$ lorsque $Q_{\text{LB}}$ dépasse le quantile d'ordre $1-\alpha$ de la loi du $\chi^2$ à $H$ degrés de liberté. Lorsqu'on applique le test aux résidus d'un modèle ARMA$(p,q)$ estimé, on retire au nombre de degrés de liberté le nombre $p+q$ de paramètres estimés. Ces tests ont déjà été présentés, pour les résidus d'une régression, à la sous-section \lien{4.3.2}.
+
+\begin{code}
+On simule un bruit blanc gaussien et une marche aléatoire, puis on trace leurs autocorrélogrammes et l'on applique le test de Ljung-Box :
+
+\begin{lstlisting}
+set.seed(123)
+n <- 200
+eps <- rnorm(n)              # Bruit blanc gaussien
+marche <- cumsum(eps)        # Marche aléatoire
+par(mfrow = c(2, 2))
+acf(eps, main = "Bruit blanc")
+pacf(eps, main = "Bruit blanc")
+acf(marche, main = "Marche aléatoire")
+pacf(marche, main = "Marche aléatoire")
+Box.test(eps, lag = 10, type = "Ljung-Box")     # On ne rejette pas le bruit blanc
+Box.test(marche, lag = 10, type = "Ljung-Box")  # On rejette très nettement
+\end{lstlisting}
+\end{code}
+
+Le corrélogramme de la marche aléatoire décroît très lentement à partir d'une valeur proche de 1, et son autocorrélation partielle d'ordre 1 est proche de 1 alors que les suivantes sont négligeables : c'est la signature visuelle d'une racine unitaire, que la section \lien{6.3} apprendra à tester.

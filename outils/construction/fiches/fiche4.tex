@@ -1,0 +1,125 @@
+Cette fiche rassemble les tests du chapitre sous une forme directement utilisable pour réviser : pour chacun, l'hypothèse testée, la statistique, sa loi sous l'hypothèse nulle et la règle de décision. Chaque rubrique renvoie à la page du cours où le test est justifié.
+
+\begin{retenir}
+Ajouter l'hypothèse de normalité des perturbations aux hypothèses de Gauss-Markov donne la loi exacte des estimateurs, et donc des tests et des intervalles de confiance. Un test oppose une hypothèse nulle à une hypothèse alternative, à l'aide d'une statistique dont la loi est connue sous l'hypothèse nulle ; on rejette celle-ci lorsque la statistique prend une valeur trop improbable. Les tests de Student et de Fisher portent sur les coefficients ; les tests de Durbin-Watson, Ljung-Box et Breusch-Godfrey sur l'autocorrélation ; les tests de Goldfeld-Quandt, Breusch-Pagan et White sur l'hétéroscédasticité. La matrice des corrélations, le test de Farrar-Glauber et l'indice de conditionnement mesurent le risque de quasi-multicolinéarité.
+\end{retenir}
+
+\subsubsection{Le cadre : la normalité des perturbations}
+
+On reprend le modèle $\textbf{Y}=\textbf{Xb}+\textbf{u}$ du chapitre 3, avec $K$ paramètres, et l'on suppose de plus $\textbf{u}\sim\mathcal N(\textbf{0},\sigma^2\textbf{I}_n)$. On obtient alors (sous-section \lien{4.1.2}) :
+$$\widehat{\textbf{b}}\sim\mathcal N\left(\textbf{b},\sigma^2\left(\textbf{X}^T\textbf{X}\right)^{-1}\right)\qquad\dfrac{(n-K)\,\widehat{\sigma^2}}{\sigma^2}\sim\chi^2(n-K)$$
+et ces deux statistiques sont indépendantes. Remplacer $\sigma^2$ par $\widehat{\sigma^2}$ fait passer de la loi normale à la loi de Student, et du $\chi^2$ à la loi de Fisher (section \lien{4.2}). La normalité des résidus se vérifie avec les tests de Shapiro-Wilk ou de Kolmogorov-Smirnov (sous-section \lien{4.1.3}) ; en grand échantillon, les tests restent valables approximativement sans elle.
+
+\subsubsection{La logique d'un test}
+
+Un test oppose une hypothèse nulle $(H_0)$, l'absence d'effet, à une hypothèse alternative $(H_1)$. Deux erreurs sont possibles (sous-section \lien{4.1.3}).
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+ & On ne rejette pas $(H_0)$ & On rejette $(H_0)$\\
+\hline
+$(H_0)$ vraie & bonne décision, probabilité $1-\alpha$ & erreur de première espèce, risque $\alpha$\\
+$(H_1)$ vraie & erreur de seconde espèce, risque $\beta$ & bonne décision, puissance $1-\beta$\\
+\hline
+\end{tabular}
+\end{center}
+
+Le niveau $\alpha$, souvent 5~\%, est fixé à l'avance. La $p$-value est la probabilité, sous $(H_0)$, d'obtenir une statistique au moins aussi extrême que celle observée : on rejette $(H_0)$ au niveau $\alpha$ si et seulement si la $p$-value est inférieure à $\alpha$.
+
+\subsubsection{Les six étapes d'un test}
+
+L'exemple suivant teste $(H_0):b_0=1$ contre $(H_1):b_0\neq 1$ dans un modèle à $K=3$ paramètres estimé sur $n=43$ observations.
+\begin{enumerate}[leftmargin=*]
+\item \textsc{Hypothèses.} $(H_0):b_0=1$ contre $(H_1):b_0\neq 1$ : le test est bilatéral.
+\item \textsc{Statistique.} $\widehat{t}:=(\widehat{b}_0-1)/\widehat{\sigma}_{\widehat{b}_0}$, où $\widehat{\sigma}_{\widehat{b}_0}$ est l'erreur-type de $\widehat{b}_0$.
+\item \textsc{Loi sous $(H_0)$.} Loi de Student à $n-K=40$ degrés de liberté.
+\item \textsc{Valeur critique.} Au niveau 5~\%, le quantile d'ordre $0{,}975$ vaut $t_{0{,}975}(40)=2{,}021$.
+\item \textsc{Décision.} Avec $\widehat{t}=-4{,}803$, on a $|\widehat{t}|>2{,}021$ : on rejette $(H_0)$ au niveau 5~\%.
+\item \textsc{Conclusion en français.} La constante du modèle est significativement différente de 1.
+\end{enumerate}
+
+\subsubsection{Les tests sur les coefficients}
+
+On note $t_{\gamma}$ le quantile d'ordre $\gamma$ de la loi de Student à $n-K$ degrés de liberté et $f_{\gamma}$ celui de la loi de Fisher concernée. Pour un test de Student, la règle dépend de l'alternative : on rejette $(H_0):b_j=\beta$ si $|\widehat{t}|>t_{1-\alpha/2}$ contre $b_j\neq\beta$, si $\widehat{t}>t_{1-\alpha}$ contre $b_j>\beta$, et si $\widehat{t}<-t_{1-\alpha}$ contre $b_j<\beta$ (sous-section \lien{4.2.2}).
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+Test & Hypothèse nulle & Statistique & Loi sous $(H_0)$\\
+\hline
+Student & $b_j=\beta$ & $\widehat{t}=(\widehat{b}_j-\beta)/\widehat{\sigma}_{\widehat{b}_j}$ & $\mathcal T(n-K)$\\
+Fisher (\lien{4.2.3}) & $\textbf{Rb}=\textbf{r}$, $p$ contraintes & $\widehat{F}=\dfrac{(\text{SCR}_{\text{C}}-\text{SCR}_{\text{NC}})/p}{\text{SCR}_{\text{NC}}/(n-K)}$ & $\mathcal F(p,n-K)$\\
+Significativité globale & $b_1=\cdots=b_k=0$ & $\widehat{F}=\dfrac{R^2}{1-R^2}\times\dfrac{n-K}{k}$ & $\mathcal F(k,n-K)$\\
+Chow (\lien{4.2.4}) & mêmes coefficients sur deux sous-périodes & $\widehat{F}=\dfrac{(\text{SCR}_{\text{c}}-\text{SCR}_1-\text{SCR}_2)/K}{(\text{SCR}_1+\text{SCR}_2)/(n-2K)}$ & $\mathcal F(K,n-2K)$\\
+\hline
+\end{tabular}
+\end{center}
+
+Pour les trois tests de Fisher, on rejette $(H_0)$ si $\widehat{F}>f_{1-\alpha}$. Les mêmes outils donnent l'intervalle de prévision d'une nouvelle observation $Y_0$, de régresseurs $\textbf{x}_0$, au niveau $1-\alpha$ (sous-section \lien{4.2.5}) :
+$$\left[\widehat{Y}_0-t_{1-\alpha/2}\,\widehat{\sigma}\sqrt{1+\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0}\ ;\ \widehat{Y}_0+t_{1-\alpha/2}\,\widehat{\sigma}\sqrt{1+\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0}\right]$$
+
+\subsubsection{Tester l'absence d'autocorrélation des perturbations}
+
+Ces tests concernent surtout les séries temporelles. L'hypothèse nulle est l'absence d'autocorrélation des perturbations, jusqu'à l'ordre 1 ou jusqu'à un ordre $p$ choisi (section \lien{4.3}).
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+Test & Statistique & Loi sous $(H_0)$ & Domaine de validité\\
+\hline
+Durbin-Watson (\lien{4.3.1}) & $\text{DW}=\dfrac{\sum_{t=2}^n(\widehat{u}_t-\widehat{u}_{t-1})^2}{\sum_{t=1}^n\widehat{u}_t^2}\approx 2(1-\widehat{\rho})$ & tables de $d_L$ et $d_U$ & ordre 1, constante, pas de $Y_{t-1}$ parmi les régresseurs\\
+Durbin & $H=\left(1-\dfrac{\text{DW}}{2}\right)\sqrt{\dfrac{n}{1-n\widehat{\textbf{Var}}(\widehat{\phi})}}$ & $\mathcal N(0,1)$ & ordre 1 avec $Y_{t-1}$ parmi les régresseurs\\
+Ljung-Box (\lien{4.3.2}) & $\text{LB}=n(n+2)\sum_{\ell=1}^p\dfrac{\widehat{\rho}_\ell^2}{n-\ell}$ & $\chi^2(p)$ & ordre $p$, pas de $Y_{t-1}$\\
+Breusch-Godfrey & $\text{BG}=(n-p)R^2_{\text{aux.}}$ & $\chi^2(p)$ & ordre $p$, même avec $Y_{t-1}$\\
+\hline
+\end{tabular}
+\end{center}
+
+Pour le test de Durbin-Watson, on rejette l'absence d'autocorrélation si $\text{DW}<d_L$ (autocorrélation positive) ou $\text{DW}>4-d_L$ (autocorrélation négative) ; on ne la rejette pas si $d_U<\text{DW}<4-d_U$ ; entre les deux, le test ne permet pas de conclure. La statistique de Box-Pierce, $n(\widehat{\rho}_1^2+\cdots+\widehat{\rho}_p^2)$, a la même loi asymptotique que celle de Ljung-Box, mais convient moins bien aux petits échantillons. Dans la régression auxiliaire de Breusch-Godfrey, on régresse les résidus sur leurs $p$ valeurs passées. Dans la statistique de Durbin, $\widehat{\textbf{Var}}(\widehat{\phi})$ est la variance estimée du coefficient de $Y_{t-1}$.
+
+\subsubsection{Tester l'homoscédasticité des perturbations}
+
+L'hypothèse nulle est l'égalité des variances des perturbations (section \lien{4.4}). Les tests de Breusch-Pagan et de White reposent sur une régression auxiliaire de $\widehat{u}_i^2$, de coefficient de détermination $R^2_{\text{aux.}}$.
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+Test & Idée & Statistique & Loi sous $(H_0)$\\
+\hline
+Goldfeld-Quandt (\lien{4.4.1}) & variance monotone en un régresseur $X_j$ & $\text{GQ}=\text{SCR}_{\sup}/\text{SCR}_{\inf}$ & $\mathcal F(d,d)$, $d=\frac{n-q}{2}-K$\\
+Breusch-Pagan (\lien{4.4.2}) & $\widehat{u}_i^2$ régressé sur $X_1,\ldots,X_k$ & $\text{BP}=nR^2_{\text{aux.}}$ & $\chi^2(k)$\\
+White (\lien{4.4.3}) & $\widehat{u}_i^2$ régressé sur les $X_j$, leurs carrés et leurs produits & $\text{W}=nR^2_{\text{aux.}}$ & $\chi^2\left(2k+\frac{k(k-1)}{2}\right)$\\
+\hline
+\end{tabular}
+\end{center}
+
+Pour le test de Goldfeld-Quandt, on classe les observations selon $X_j$, on retire $q$ observations centrales et l'on estime le modèle sur chacun des deux sous-échantillons. Dans tous les cas, on rejette l'homoscédasticité si la statistique dépasse le quantile d'ordre $1-\alpha$ de sa loi. En cas de rejet, les erreurs-types robustes de White permettent de conserver les MCO tout en menant des tests valides (sous-section \lien{4.4.4}).
+
+\subsubsection{Détecter la quasi-multicolinéarité}
+
+La quasi-multicolinéarité n'est pas une hypothèse que l'on teste au sens strict, mais un risque que l'on mesure (section \lien{4.5}).
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Outil & Calcul & Seuils usuels\\
+\hline
+Matrice des corrélations (\lien{4.5.1}) & corrélations $r_{i,j}$ entre régresseurs & problème probable si $|r_{i,j}|>0{,}7$\\
+Farrar-Glauber (\lien{4.5.2}) & $\text{FG}=-\left(n-1-\frac{2K+5}{6}\right)\ln(D)$, $D=\det(\textbf{R})$ & rejet de l'orthogonalité si FG dépasse le quantile de $\chi^2\left(\frac{K(K-1)}{2}\right)$\\
+Indice de conditionnement (\lien{4.5.3}) & $\eta=\sqrt{\lambda_{\max}/\lambda_{\min}}$, valeurs propres de $\textbf{X}^T\textbf{X}$ & faible sous 10, moyenne de 10 à 30, forte de 30 à 100, très forte au-delà\\
+\hline
+\end{tabular}
+\end{center}
+
+La matrice des corrélations ne détecte que les liens entre paires de régresseurs ; les deux autres outils détectent aussi les relations linéaires entre trois régresseurs ou plus.
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Conclure que $(H_0)$ est vraie parce qu'on ne la rejette pas : on manque seulement d'éléments pour la rejeter.
+\item Lire la $p$-value comme la probabilité que $(H_0)$ soit vraie.
+\item Prendre le quantile d'ordre $1-\alpha$ au lieu de $1-\alpha/2$ dans un test bilatéral, ou se tromper dans les degrés de liberté $n-K$.
+\item Confondre significativité statistique et importance économique : un effet minuscule peut être significatif sur un grand échantillon.
+\item Appliquer le test de Durbin-Watson à un modèle contenant la variable expliquée retardée.
+\end{itemize}
+\end{vigilance}

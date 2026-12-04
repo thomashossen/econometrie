@@ -127,3 +127,7 @@ TITRES = {
 from ia_exercices import TITRES as _T_IA  # noqa: E402
 for _k, _v in _T_IA.items():
     TITRES.setdefault(_k, []).extend(_v)
+
+# Chapitre 6 (séries temporelles) : ts/ts_exos.py
+from ts.ts_exos import TFR as _TS_T  # noqa: E402
+TITRES.update(_TS_T)

@@ -1,0 +1,149 @@
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
+
+\begin{retenir}
+The simple linear model describes a variable $Y$ by an affine function of a single variable $X$, up to a disturbance. Ordinary least squares choose the line that minimises the sum of squared residuals; it passes through the mean point of the scatter plot. Under the Gauss-Markov assumptions, these estimators are unbiased and have minimum variance among linear unbiased estimators. The coefficient of determination measures the share of the variability of $Y$ explained by $X$. How the slope is read depends on the specification, in levels or in logarithms.
+\end{retenir}
+
+\subsubsection{The model and its assumptions}
+
+We have $n\geq 2$ observations $(X_1,Y_1),\ldots,(X_n,Y_n)$, the series $(X_1,\ldots,X_n)$ not being constant. The model is written, for every integer $i$ in $\llbracket 1,n\rrbracket$:
+$$Y_i=a+bX_i+u_i$$
+The parameters $a$ and $b$ are unknown, and the disturbance $u_i$ captures everything that influences $Y_i$ apart from $X_i$. The Gauss-Markov assumptions concern these disturbances (subsection \lien{2.1.3}).
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Assumption & Statement & What it guarantees\\
+\hline
+Zero-mean disturbances & $\E{u_i}=0$ for every $i$ & unbiasedness of the estimators\\
+Homoskedasticity & $\Var{u_i}=\sigma^2$ for every $i$ & the variance formulas and optimality\\
+No autocorrelation & $\E{u_iu_j}=0$ for all $i\neq j$ & the variance formulas and optimality\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{The ordinary least squares estimators}
+
+The estimators $\widehat{a}$ and $\widehat{b}$ minimise the sum of squared residuals $\dsum{i=1}{n}(Y_i-a-bX_i)^2$ (subsection \lien{2.2.2}). Writing $\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})$ for the sample covariance and $\widetilde{\textbf{Var}}(\textbf{X})$ for the sample variance, we obtain:
+$$\widehat{b}=\dfrac{\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})}{\widetilde{\textbf{Var}}(\textbf{X})}=\dfrac{\dsum{i=1}{n}(X_i-\overline{\textbf{X}})(Y_i-\overline{\textbf{Y}})}{\dsum{i=1}{n}(X_i-\overline{\textbf{X}})^2}\qquad\widehat{a}=\overline{\textbf{Y}}-\widehat{b}\,\overline{\textbf{X}}$$
+We write $\widehat{Y}_i:=\widehat{a}+\widehat{b}X_i$ for the fitted value and $\widehat{u}_i:=Y_i-\widehat{Y}_i$ for the residual. Three algebraic properties follow (subsections \lien{2.2.3} and \lien{2.3.2}):
+\begin{itemize}[leftmargin=*]
+\item the regression line passes through the mean point $(\overline{\textbf{X}},\overline{\textbf{Y}})$ of the scatter plot;
+\item the residuals sum to zero: $\dsum{i=1}{n}\widehat{u}_i=0$;
+\item the residuals are orthogonal to the explanatory variable and to the fitted values: $\dsum{i=1}{n}X_i\widehat{u}_i=0$ and $\dsum{i=1}{n}\widehat{Y}_i\widehat{u}_i=0$.
+\end{itemize}
+The theoretical model $Y_i=a+bX_i+u_i$, whose elements are unknown, must not be confused with the estimated model $Y_i=\widehat{a}+\widehat{b}X_i+\widehat{u}_i$, computed on the sample.
+
+\subsubsection{Goodness of fit}
+
+The total variability of $Y$ splits into a part explained by the model and a residual part (subsection \lien{2.3.2}):
+$$\underbrace{\dsum{i=1}{n}(Y_i-\overline{\textbf{Y}})^2}_{\text{SCT}}=\underbrace{\dsum{i=1}{n}(\widehat{Y}_i-\overline{\textbf{Y}})^2}_{\text{SCE}}+\underbrace{\dsum{i=1}{n}\widehat{u}_i^2}_{\text{SCR}}$$
+The coefficient of determination $R^2:=\text{SCE}/\text{SCT}=1-\text{SCR}/\text{SCT}$ lies between 0 and 1. In the simple linear model, it equals the square of the linear correlation coefficient between $X$ and $Y$ (subsection \lien{2.3.3}). It measures the goodness of fit, not the validity of the model nor the existence of a causal relationship.
+
+\subsubsection{Statistical properties of the estimators}
+
+Under the Gauss-Markov assumptions, the ordinary least squares estimators have the following properties (section \lien{2.4}).
+\begin{itemize}[leftmargin=*]
+\item \textsc{Unbiasedness.} $\E{\widehat{a}}=a$ and $\E{\widehat{b}}=b$; only the zero mean of the disturbances is needed.
+\item \textsc{Variances.} Writing $\overline{\textbf{X}^2}$ for the mean of the $X_i^2$:
+$$\Var{\widehat{b}}=\dfrac{\sigma^2}{n\widetilde{\textbf{Var}}(\textbf{X})}\qquad\Var{\widehat{a}}=\dfrac{\sigma^2\,\overline{\textbf{X}^2}}{n\widetilde{\textbf{Var}}(\textbf{X})}$$
+The slope is all the more precise as the sample is large, the $X_i$ are dispersed and the disturbances have little noise.
+\item \textsc{Optimality.} By the Gauss-Markov theorem, $\widehat{a}$ and $\widehat{b}$ are the minimum-variance linear unbiased estimators (BLUE).
+\item \textsc{Estimating $\sigma^2$.} An unbiased estimator of the variance of the disturbances is $\widehat{\sigma^2}:=\text{SCR}/(n-2)$, two parameters having been estimated (subsection \lien{2.5.1}). Replacing $\sigma^2$ by $\widehat{\sigma^2}$ in the variance formulas gives the estimated variances, whose square roots are the standard errors of $\widehat{a}$ and $\widehat{b}$ (subsection \lien{2.5.2}).
+\end{itemize}
+
+\subsubsection{Interpreting the slope}
+
+Logarithmic transformations make it possible to estimate non-linear relationships with the same tools (subsection \lien{2.6.3}). How $\widehat{b}$ is read then depends on the specification.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Model & Specification & Reading of $\widehat{b}$\\
+\hline
+level-level & $Y_i=a+bX_i+u_i$ & $X$ increases by one unit: $Y$ changes by $\widehat{b}$ units\\
+level-log & $Y_i=a+b\ln(X_i)+u_i$ & $X$ increases by 1~\%: $Y$ changes by $0{,}01\,\widehat{b}$ unit\\
+log-level & $\ln(Y_i)=a+bX_i+u_i$ & $X$ increases by one unit: $Y$ changes by about $100\,\widehat{b}$~\%\\
+log-log & $\ln(Y_i)=a+b\ln(X_i)+u_i$ & $X$ increases by 1~\%: $Y$ changes by $\widehat{b}$~\% (elasticity)\\
+\hline
+\end{tabular}
+\end{center}
+
+A change of units alters neither the goodness of fit nor the conclusions (subsection \lien{2.6.2}): if $Y$ is multiplied by a non-zero real number $c$, $\widehat{a}$ and $\widehat{b}$ are multiplied by $c$; if $X$ is multiplied by $c$, $\widehat{b}$ is divided by $c$ and $\widehat{a}$ is unchanged; the $R^2$ stays the same. Finally, in a model without a constant, $\widehat{b}=\dsum{i=1}{n}X_iY_i\Big/\dsum{i=1}{n}X_i^2$, the residuals no longer sum to zero in general and the usual $R^2$ loses its meaning (subsection \lien{2.6.1}).
+
+\subsubsection{Standard method for a simple regression exercise}
+
+\begin{enumerate}[leftmargin=*]
+\item Compute the means $\overline{\textbf{X}}$ and $\overline{\textbf{Y}}$, then $\dsum{i=1}{n}(X_i-\overline{\textbf{X}})^2$ and $\dsum{i=1}{n}(X_i-\overline{\textbf{X}})(Y_i-\overline{\textbf{Y}})$.
+\item Deduce $\widehat{b}$, then $\widehat{a}=\overline{\textbf{Y}}-\widehat{b}\,\overline{\textbf{X}}$, and write the equation of the estimated line.
+\item Compute the fitted values and the residuals; check that the residuals sum to zero.
+\item Compute the RSS, then $\widehat{\sigma^2}=\text{SCR}/(n-2)$ and the standard errors of $\widehat{a}$ and $\widehat{b}$.
+\item Compute the $R^2$, for example as $1-\text{SCR}/\text{SCT}$ or as the square of the correlation coefficient.
+\item Interpret $\widehat{b}$ with the units and the specification of the model, without speaking of causality unless something justifies it.
+\end{enumerate}
+
+\subsubsection{The modelling approach}
+
+The following flowchart summarises the questions to ask before using the simple linear model. The following chapters deal with the cases where one of the assumptions is not satisfied.
+
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black]
+\tikzstyle{io} = [rectangle, trapezium left angle=70, trapezium right angle=110, minimum width=3cm, minimum height=1cm, text centered, draw=black]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black]
+\tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black]
+
+\tikzstyle{question} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black]
+\tikzstyle{action} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black]
+
+\tikzstyle{arrow} = [->,>=stealth]
+
+\begin{tikzpicture}[node distance=3.5cm]
+
+\node[text width=6cm,minimum height=2cm,minimum width=6cm] (lin) [question] {\encercle{1. A} Visuellement, le nuage de points $(X_1,Y_1),\ldots,(X_n,Y_n)$ ($n\geq 2$) suggère-t-il une relation de dépendance linéaire entre $X$ et $Y$?};
+
+\node[text width=3.5cm,minimum height=2cm,minimum width=3.5cm] (spec) [question, right= 4cm of lin] {\encercle{1. B} A-t-on déjà tenté de re-spécifier le modèle?};
+
+\node[text width=8cm,minimum height=2cm,minimum width=8cm] (transform) [action, above of= spec] {On transforme les variables $Y$ et / ou $X$ si c'est pertinent: $X\leftarrow\ln(X)$, $Y\leftarrow \ln(Y)$, $X\leftarrow X^2$, etc. ($\ln$ donne des interprétations des variables en termes de pourcentage)};
+
+\node[text width=3.5cm,minimum height=2cm,minimum width=3.5cm] (echec) [action, below of=spec] {La modélisation linéaire n'est pas pertinente};
+
+\node[text width=6cm,minimum height=2cm,minimum width=6cm] (modele) [action, below of=lin] {On spécifie le modèle sous la forme $Y_i=a+bX_i+u_i$ pour tout $i$ de $\llbracket 1,n\rrbracket$, où $u_i$ est une variable aléatoire};
+
+\node[text width=6cm,minimum height=2cm,minimum width=6cm] (errnulle) [question, below of=modele] {\encercle{2} Est-ce que les variables aléatoires $u_1,\ldots,u_n$ sont \emph{a priori} d'espérance nulle?};
+
+\node[text width=7.5cm,minimum height=2cm,minimum width=7.5cm] (mult) [action, right= 2cm of errnulle] {On ajoute au modèle de nouvelles variables explicatives et on applique les méthodes du modèle linéaire multiple (chapitre 3)};
+
+\node[text width=6cm,minimum height=2cm,minimum width=6cm] (autocorr) [question, below of=errnulle] {\encercle{3} Est-ce que les perturbations $u_i$ et $u_j$ sont \emph{a priori} décorrélées pour tous entiers $i$ et $j$ distincts de $\llbracket 1,n\rrbracket$?};
+
+\node[text width=7.5cm,minimum height=2cm,minimum width=7.5cm] (ar) [action, right= 2cm of autocorr] {On a recours à des modèles auto-régressifs (s'il s'agit de séries temporelles), des modèles d'économétrie spatiales (si le cadre est pertinent)\ldots{} (cours de master 1 et 2)};
+
+\node[text width=6cm,minimum height=2cm,minimum width=6cm] (homosc) [question, below of=autocorr] {\encercle{4} Est-ce que les perturbations $u_1,\ldots,u_n$ vérifient \emph{a priori} l'hypothèse d'homoscédasticité?};
+
+\node[text width=7.5cm,minimum height=2cm,minimum width=7.5cm] (heterosc) [action, right= 2cm of homosc] {On a recours à des modèles robustes à l'hétéroscédasticité des perturbations (chapitres 3 et 4)};
+
+\node[text width=6cm,minimum height=2cm,minimum width=6cm] (mco) [action, below of=homosc] {\textbf{On applique la méthode des moindres carrés ordinaires dans le cadre du modèle linéaire simple (chapitre 2)}};
+
+\draw [arrow](lin) -- node[anchor=north] {non} (spec);
+\draw [arrow](transform) -| (lin);
+\draw [arrow](spec) -- node[anchor=east] {non} (transform);
+\draw [arrow](spec) -- node[anchor=east] {oui} (echec);
+\draw [arrow](lin) -- node[anchor=east] {oui} (modele);
+\draw [arrow](modele) -- (errnulle);
+\draw [arrow](errnulle) --  node[anchor=north] {non} (mult);
+\draw [arrow](errnulle) -- node[anchor=east] {oui} (autocorr);
+\draw [arrow](autocorr) -- node[anchor=north] {non} (ar);
+\draw [arrow](autocorr) -- node[anchor=east] {oui} (homosc);
+\draw [arrow](homosc) -- node[anchor=north] {non} (heterosc);
+\draw [arrow](homosc) -- node[anchor=east] {oui} (mco);
+
+\end{tikzpicture}
+\label{kimochi}
+
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Confusing the unknown parameters $a$ and $b$ with their estimates $\widehat{a}$ and $\widehat{b}$, or the disturbances $u_i$ with the residuals $\widehat{u}_i$.
+\item Dividing the RSS by $n$ instead of $n-2$ to estimate $\sigma^2$.
+\item Taking a high $R^2$ as proof of a causal relationship, or a low $R^2$ as proof that there is no relationship.
+\item Reading $\widehat{b}$ as an elasticity in a level-level model, or forgetting the factor $100$ in a log-level model.
+\item Using the usual $R^2$ in a model without a constant.
+\end{itemize}
+\end{vigilance}

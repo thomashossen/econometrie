@@ -1,0 +1,119 @@
+Cette fiche rassemble les résultats du chapitre sous une forme directement utilisable pour réviser. Chaque rubrique renvoie à la page du cours où la notion est démontrée et illustrée.
+
+\begin{retenir}
+Le modèle linéaire multiple explique $Y$ par plusieurs régresseurs à la fois, ce qui permet de raisonner toutes choses égales par ailleurs et d'éviter le biais d'omission. L'écriture matricielle donne une formule unique pour les estimateurs des moindres carrés ordinaires, qui restent sans biais et optimaux sous les hypothèses de Gauss-Markov. Quand l'homoscédasticité ou l'absence d'autocorrélation tombent, les moindres carrés généralisés prennent le relais ; quand les régresseurs sont presque colinéaires, les estimations deviennent instables. Les variables dichotomiques, les termes quadratiques et les interactions enrichissent l'interprétation, et les modèles logit et probit traitent le cas d'une variable expliquée binaire.
+\end{retenir}
+
+\subsubsection{L'écriture matricielle et les hypothèses}
+
+On observe $n$ individus et $k$ régresseurs $X_1,\ldots,X_k$. Avec une constante, on pose $K:=k+1$ le nombre de paramètres, $\textbf{X}$ la matrice de taille $n\times K$ dont la première colonne ne contient que des 1, $\textbf{b}:=(b_0,\ldots,b_k)^T$ et $\textbf{u}:=(u_1,\ldots,u_n)^T$. Le modèle s'écrit :
+$$\textbf{Y}=\textbf{Xb}+\textbf{u}$$
+Les hypothèses de Gauss-Markov deviennent (sous-sections \lien{3.1.2} et \lien{3.1.3}) :
+\begin{itemize}[leftmargin=*]
+\item $\E{\textbf{u}}=\textbf{0}$ : les perturbations sont centrées ;
+\item $\Var{\textbf{u}}=\sigma^2\textbf{I}_n$ : homoscédasticité et absence d'autocorrélation, réunies en une seule égalité ;
+\item $\text{rg}(\textbf{X})=K$ : aucun régresseur n'est une combinaison linéaire exacte des autres (absence de multicolinéarité).
+\end{itemize}
+Dans un modèle sans constante, il suffit de retirer la colonne de 1 et de prendre $K:=k$ (sous-section \lien{3.7.1}).
+
+\subsubsection{Les estimateurs des moindres carrés ordinaires}
+
+Les estimateurs minimisent $\|\textbf{Y}-\textbf{Xb}\|^2$ et s'écrivent (sous-section \lien{3.2.1}) :
+$$\widehat{\textbf{b}}=\left(\textbf{X}^T\textbf{X}\right)^{-1}\textbf{X}^T\textbf{Y}$$
+Le vecteur des valeurs ajustées $\widehat{\textbf{Y}}=\textbf{X}\widehat{\textbf{b}}$ est la projection orthogonale de $\textbf{Y}$ sur l'espace engendré par les colonnes de $\textbf{X}$, et les résidus vérifient $\textbf{X}^T\widehat{\textbf{u}}=\textbf{0}$ : ils sont orthogonaux à chaque régresseur et, avec une constante, de somme nulle (sous-section \lien{3.2.3}). Sous les hypothèses de Gauss-Markov (sections \lien{3.3} et \lien{3.4}) :
+$$\E{\widehat{\textbf{b}}}=\textbf{b}\qquad\Var{\widehat{\textbf{b}}}=\sigma^2\left(\textbf{X}^T\textbf{X}\right)^{-1}\qquad\widehat{\sigma^2}=\dfrac{\text{SCR}}{n-K}$$
+L'estimateur $\widehat{\sigma^2}$ est sans biais, et l'erreur-type de $\widehat{b}_j$ est la racine carrée du terme diagonal correspondant de $\widehat{\sigma^2}\left(\textbf{X}^T\textbf{X}\right)^{-1}$. Le théorème de Gauss-Markov garantit que $\widehat{\textbf{b}}$ est le meilleur estimateur linéaire sans biais.
+
+\subsubsection{Ce que garantit chaque hypothèse}
+
+Les résultats du chapitre ne demandent pas tous les mêmes hypothèses. Le tableau suivant indique, pour chacun, celles dont il a besoin.
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+Résultat & Hypothèses nécessaires\\
+\hline
+Existence et unicité de $\widehat{\textbf{b}}$, orthogonalité des résidus & $\text{rg}(\textbf{X})=K$\\
+Absence de biais de $\widehat{\textbf{b}}$ & $\text{rg}(\textbf{X})=K$ et $\E{\textbf{u}}=\textbf{0}$\\
+$\Var{\widehat{\textbf{b}}}=\sigma^2\left(\textbf{X}^T\textbf{X}\right)^{-1}$ et $\widehat{\sigma^2}$ sans biais & les précédentes et $\Var{\textbf{u}}=\sigma^2\textbf{I}_n$\\
+Optimalité (théorème de Gauss-Markov) & toutes les hypothèses de Gauss-Markov\\
+Lois de Student et de Fisher des statistiques de test & toutes, et la normalité des perturbations (chapitre 4)\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{La qualité de l'ajustement et le choix entre modèles}
+
+Avec une constante, l'équation d'analyse de la variance $\text{SCT}=\text{SCE}+\text{SCR}$ reste vraie et définit $R^2:=1-\text{SCR}/\text{SCT}$. Ce coefficient augmente mécaniquement quand on ajoute un régresseur, même sans lien avec $Y$ : il ne sert à comparer que des modèles ayant le même nombre de paramètres. Pour comparer des modèles de tailles différentes, on utilise le $R^2$ ajusté, à maximiser, ou les critères d'information, à minimiser (sous-sections \lien{3.7.3} et \lien{3.7.4}) :
+$$\overline{R^2}=1-\dfrac{(1-R^2)(n-1)}{n-K}\qquad\text{AIC}=n\ln\left(\dfrac{\text{SCR}}{n}\right)+2K\qquad\text{BIC}=n\ln\left(\dfrac{\text{SCR}}{n}\right)+K\ln(n)$$
+Le BIC pénalise davantage les paramètres supplémentaires et conduit à des modèles plus parcimonieux.
+
+\subsubsection{Quand les hypothèses ne sont pas satisfaites}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Problème & Conséquence pour les MCO & Remède\\
+\hline
+Variable pertinente omise & biais d'omission si elle est corrélée aux régresseurs (\lien{3.1.1}) & l'ajouter au modèle\\
+Hétéroscédasticité & sans biais mais non optimal, erreurs-types fausses (\lien{3.5.2}) & MCG ou MCQG, erreurs-types robustes\\
+Autocorrélation & sans biais mais non optimal, erreurs-types fausses (\lien{3.5.3}) & MCG ou MCQG, erreurs-types robustes\\
+Quasi-multicolinéarité & variances élevées, estimations instables (\lien{3.6.1}) & plus de données, MCC, régression ridge\\
+\hline
+\end{tabular}
+\end{center}
+
+Lorsque $\Var{\textbf{u}}=\sigma^2\boldsymbol{\Omega}$ avec $\boldsymbol{\Omega}$ connue, l'estimateur des moindres carrés généralisés est le meilleur estimateur linéaire sans biais (sous-section \lien{3.5.1}) ; quand $\boldsymbol{\Omega}$ doit être estimée, on parle de moindres carrés quasi-généralisés. Face à une quasi-multicolinéarité, on peut imposer des contraintes $\textbf{Rb}=\textbf{r}$ connues a priori (moindres carrés contraints, sous-section \lien{3.6.2}) ou pénaliser la taille des coefficients (régression ridge, sous-section \lien{3.6.3}) :
+$$\widehat{\textbf{b}}_{\text{MCG}}=\left(\textbf{X}^T\boldsymbol{\Omega}^{-1}\textbf{X}\right)^{-1}\textbf{X}^T\boldsymbol{\Omega}^{-1}\textbf{Y}\qquad\widehat{\textbf{b}}_{\text{ridge}}=\left(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_K\right)^{-1}\textbf{X}^T\textbf{Y}$$
+L'estimateur ridge est biaisé, mais sa variance est plus faible : le paramètre $\lambda>0$ règle cet arbitrage.
+
+\subsubsection{L'interprétation des coefficients}
+
+Dans un modèle multiple, chaque coefficient mesure l'effet d'un régresseur toutes choses égales par ailleurs, c'est-à-dire à valeurs fixées des autres régresseurs (sous-section \lien{3.7.2}). Les lectures en niveau et en logarithme du chapitre 2 restent valables. Les spécifications suivantes reviennent souvent.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Spécification & Terme du modèle & Lecture\\
+\hline
+Effet quadratique & $b_1X_i+b_2X_i^2$ & effet marginal $b_1+2b_2X_i$, qui s'annule en $X^*=-b_1/(2b_2)$\\
+Variable dichotomique & $b_jD_i$ & écart moyen de $Y$ entre le groupe $D_i=1$ et le groupe $D_i=0$\\
+Interaction & $b_1X_i+b_2D_i+b_3X_iD_i$ & effet de $X$ égal à $b_1$ si $D_i=0$ et à $b_1+b_3$ si $D_i=1$\\
+Doubles différences & $b_1T_i+b_2P_t+b_3T_iP_t$ & $b_3$ mesure l'effet du traitement (\lien{3.8.2})\\
+\hline
+\end{tabular}
+\end{center}
+
+Avec $m$ modalités, on introduit $m-1$ variables dichotomiques à côté de la constante : introduire les $m$ rendrait la matrice $\textbf{X}$ de rang insuffisant (sous-section \lien{3.8.1}).
+
+\subsubsection{Une variable expliquée binaire}
+
+Quand $Y_i$ vaut 0 ou 1, on modélise la probabilité $p_i:=\P(Y_i=1)$ en fonction des régresseurs $\textbf{x}_i$ (section \lien{3.9}).
+\begin{itemize}[leftmargin=*]
+\item \textsc{Modèle de probabilité linéaire.} $p_i=\textbf{x}_i^T\textbf{b}$, estimé par les MCO : simple à lire, mais les probabilités estimées peuvent sortir de $[0,1]$ et les perturbations sont hétéroscédastiques (sous-sections \lien{3.8.3} et \lien{3.8.4}).
+\item \textsc{Modèles logit et probit.} $p_i=F(\textbf{x}_i^T\textbf{b})$, avec $F=\Lambda$, fonction logistique, ou $F=\Phi$, fonction de répartition de la loi normale centrée réduite. Ils sont estimés par maximum de vraisemblance (sous-section \lien{3.9.4}).
+\item \textsc{Effets marginaux.} L'effet d'une variation de $X_j$ sur la probabilité dépend de l'individu (sous-section \lien{3.9.3}) :
+$$\dfrac{\partial p_i}{\partial X_{j,i}}=f(\textbf{x}_i^T\textbf{b})\,b_j$$
+où $f$ est la densité associée à $F$. Le signe de $b_j$ donne le sens de l'effet, mais pas son ampleur ; dans le modèle logit, $b_j$ est l'effet sur le logarithme du rapport de chances $\ln(p_i/(1-p_i))$.
+\end{itemize}
+
+\subsubsection{Méthode type pour un calcul matriciel}
+
+\begin{enumerate}[leftmargin=*]
+\item Écrire la matrice $\textbf{X}$, sans oublier la colonne de 1 si le modèle a une constante, et le vecteur $\textbf{Y}$.
+\item Calculer $\textbf{X}^T\textbf{X}$, matrice symétrique de taille $K\times K$, puis son inverse, et le vecteur $\textbf{X}^T\textbf{Y}$.
+\item En déduire $\widehat{\textbf{b}}=\left(\textbf{X}^T\textbf{X}\right)^{-1}\textbf{X}^T\textbf{Y}$ ; vérifier le résultat sur une observation.
+\item Calculer les résidus, la SCR, puis $\widehat{\sigma^2}=\text{SCR}/(n-K)$.
+\item Lire les variances estimées sur la diagonale de $\widehat{\sigma^2}\left(\textbf{X}^T\textbf{X}\right)^{-1}$ et en déduire les erreurs-types.
+\item Calculer le $R^2$ et le $R^2$ ajusté, puis interpréter chaque coefficient toutes choses égales par ailleurs.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Oublier la colonne de 1 dans $\textbf{X}$, ou diviser la SCR par $n-k$ au lieu de $n-(k+1)$ dans un modèle avec constante.
+\item Comparer les $R^2$ de modèles qui n'ont pas le même nombre de régresseurs.
+\item Introduire autant de variables dichotomiques que de modalités en gardant la constante.
+\item Croire que l'hétéroscédasticité biaise les estimateurs des MCO : elle fausse leurs erreurs-types et leur fait perdre l'optimalité.
+\item Lire le coefficient d'un modèle logit ou probit comme un effet marginal sur la probabilité.
+\end{itemize}
+\end{vigilance}

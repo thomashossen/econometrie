@@ -3,7 +3,7 @@
   'use strict';
   var D = window.ECO_DONNEES, ECO = window.ECO, esc = ECO.esc, L = ECO.L, EN = ECO.EN;
   var TOUS = L('Tous', 'All'), TOUTES = L('Toutes', 'All exams');
-  var T = { gen: L('Générateur', 'Generator'), flash: L('Entraînement', 'Practice'), comp: L('Compréhension', 'Comprehension'), corr: L('Corrigé', 'Worked exercise') };
+  var T = { gen: L('Problème', 'Problem'), flash: L('Entraînement', 'Practice'), comp: L('Compréhension', 'Comprehension'), corr: L('Exercices', 'Exercises') };
   var LIBTYPE = {}; Object.keys(T).forEach(function (k) { LIBTYPE[T[k]] = k; });
   var app = document.getElementById('exercices-app');
   var P = new URLSearchParams(location.search);
