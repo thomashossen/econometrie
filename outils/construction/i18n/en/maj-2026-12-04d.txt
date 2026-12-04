@@ -1,0 +1,45 @@
+@@ 5719a981fe
+⟨1⟩
+\subsubsection{Money management indicators: the example of Bollinger bands}
+@@ 3d35baaf42
+\subsubsection{Trend indicators: the example of the MACD}
+@@ 48c6bc1c32
+\subsubsection{Market strength indicators: the example of the RSI}
+@@ cbc9b61ff8
+\subsubsection{Choosing the \emph{features}}
+@@ 80ff1d536d
+⟨1⟩
+\subsubsection{Taking the various fees into account}
+@@ 50db06d7b3
+⟨1⟩
+\subsubsection{Coding and \emph{backtesting} the strategy}
+@@ 3d235390b4
+⟨1⟩
+\subsubsection{\emph{Value at risk} (VaR) and \emph{expected shortfall} (ES)}
+@@ 3b0100fea9
+\subsubsection{\emph{Drawdown} and \emph{run-up}}
+@@ 25750c48d4
+\subsubsection{The criteria for evaluating a good \emph{backtest}}
+@@ e4af5c9195
+⟨1⟩
+\subsubsection{Example of a \emph{backtest} analysis}
+@@ T22052b77a9
+Plotting the strategy against the price of Ethereum
+@@ 3198430b7b
+This short coding exercise extends the code of the three soldiers strategy built in the previous parts (140~lines). We want to plot, on the same chart, the curve of the strategy's performance and that of the closing price of Ethereum. The structure of the code is given below: only a few pieces of information are missing (seven in \texttt{R}, five in \texttt{Python}), marked by ellipses.
+@@ 449c5529bb
+The expected chart, saved as \og\texttt{plot.pdf}\fg, is the following:
+@@ e29d2d4a8b
+⟨1⟩
+\item Fill in the missing information so that the code returns the expected chart.
+\item What do you notice about the choice of scales in the chart? To what extent does the \og double scale\fg{} of the vertical axis faithfully convey the performance of the strategy relative to that of the underlying asset?
+\item Analyse the performance of the strategy in about one page, drawing on the criteria for evaluating a good \emph{backtest} presented on this page.
+⟨2⟩
+@@ 2ec00180f8
+⟨1⟩
+\textsc{Question 1.} On line 148, the \texttt{main} argument gives the title of the chart, which can be read on the expected chart (the syntax \texttt{"line 1 \textbackslash n line 2"} forces a line break). The typical syntax for plotting a curve is \texttt{plot(x, y)}, where \texttt{y} is the variable shown on the vertical axis (the closing price, then the performance of the strategy) and \texttt{x} the variable on the horizontal axis, the date: this is the \texttt{week} column of the \texttt{db\_week} data frame, hence \texttt{db\_week\$week} on lines 148 and 154. On line 151, the limits of the horizontal axis are the earliest and the latest dates of this same column. Finally, the vector \texttt{lnames} on line 157 (for \emph{legend names}) contains the two labels of the legend, displayed at the top left by line 158. The completed code is therefore the following:
+@@ dcb665d691
+\textsc{Question 2.} The two curves do not have the same scale: the price of Ethereum is read on the left axis (in blue, from 0 to about 4500~USDT), the cumulative performance of the strategy on the right axis (in red, from 0 to about 900~\%). Each scale is chosen so that its curve fills the whole height of the chart: the double scale therefore makes it possible to compare the \emph{timing} of the two evolutions (when the strategy gains as the price rises, how it reacts when the price falls), but not their \emph{magnitude}. The relative height of the two curves depends only on the choice of scales and says nothing about the performance of one relative to the other. To compare performances, they must be expressed in the same unit: the price goes from about 300 to about 3000~USDT, a rise of the order of 900~\%{} for simply holding Ethereum (\emph{buy-and-hold}), whereas the strategy ends at around 450~\%. Read too quickly, the chart therefore flatters the strategy.
+@@ 266a79b56f
+\textsc{Question 3.} Elements of an answer. The final performance is lower than that of simply holding Ethereum. The long horizontal plateaus of the red curve show that the strategy is rarely in a position: most of the gains are concentrated in a few weeks (early 2018, late 2021). On the other hand, it preserved most of its gains during the 2018 price fall, which simple holding would not have done. Its \emph{drawdown}, however, is very high (more than 400~percentage points between 2020 and spring 2021), well beyond the 20 to 30~\%{} threshold tolerated for a professional \emph{trader}. Finally, the test period (244~weeks) is short for a weekly \emph{timeframe}: the strategy serves as an example for learning how to build and analyse a \emph{backtest}, not as a strategy to be implemented.
+⟨1⟩

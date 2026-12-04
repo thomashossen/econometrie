@@ -10,6 +10,61 @@ SCR = 3,6 ; SCE = 6,4 ; SCT = 10 ; R² = 0,64 ; σ̂² = 1,2 ; erreurs-types 0,3
 
 D = r"""On reprend le jeu de données (D) : cinq observations conjointes de \(X\) et de \(Y\), avec \(\textbf{X}=(1,2,3,4,5)\) et \(\textbf{Y}=(3,5,4,7,6)\). On étudie le modèle \(Y_i=a+bX_i+u_i\) sous les hypothèses de Gauss-Markov."""
 
+EXO_RANG = (r"""Soit \(k\) un entier naturel non nul et \(n\) un entier naturel au moins égal à \(k+1\). Soit \(\textbf{X}\) une matrice à \(n\) lignes et \(k\) colonnes. On note \(\textbf{X}_1,\ldots,\textbf{X}_k\) les vecteurs formant les colonnes de \(\textbf{X}\), et \(\textbf{1}\) le vecteur colonne à \(n\) lignes ne contenant que des 1. Pour tout entier \(j\) compris entre 1 et \(k\), on note \(m_j\) la moyenne empirique du vecteur \(\textbf{X}_j\) et \(s_j\) la racine carrée de la variance empirique du vecteur \(\textbf{X}_j\), puis on pose \(\textbf{X}_j^*:=\dfrac{\textbf{X}_j-m_j\textbf{1}}{s_j}\) (vecteur centré et réduit). Soit \(\textbf{X}^*\) la matrice à \(n\) lignes et \(k\) colonnes formée par les colonnes \(\textbf{X}_1^*,\ldots,\textbf{X}_k^*\). On suppose que la famille \((\textbf{1},\textbf{X}_1,\ldots,\textbf{X}_k)\) est libre.
+
+1. Montrer que \(\textbf{X}^*\) est de rang \(k\) si et seulement si \(\textbf{X}\) est de rang \(k\).
+
+2. Montrer, sans utiliser les formules sur la transposition matricielle, que la matrice \(\textbf{X}^T\textbf{X}\) est symétrique.
+
+3. Montrer que, si \(\textbf{X}\) est de rang \(k\), alors \(\textbf{X}^T\textbf{X}\) est inversible.
+
+4. Montrer qu'on a \(\text{rg}(\textbf{X}^T\textbf{X})\leq\min\big(\text{rg}(\textbf{X}^T),\text{rg}(\textbf{X})\big)\).
+
+5. Montrer que, si \(\textbf{X}^T\textbf{X}\) est inversible, alors \(\textbf{X}\) est de rang \(k\).
+
+6. Montrer que la matrice \(\textbf{R}\) des corrélations entre les vecteurs \(\textbf{X}_1,\ldots,\textbf{X}_k\) est proportionnelle à \((\textbf{X}^*)^T\textbf{X}^*\).
+
+7. En déduire que \(\textbf{X}\) est de rang \(k\) si et seulement si \(\textbf{R}\) est inversible.""",
+r"""Remarquons d'abord que les vecteurs \(\textbf{X}_j^*\) sont bien définis. En effet, pour tout entier \(j\) compris entre 1 et \(k\), la famille \((\textbf{1},\textbf{X}_j)\) est libre, puisqu'elle est extraite de la famille libre \((\textbf{1},\textbf{X}_1,\ldots,\textbf{X}_k)\) : le vecteur \(\textbf{X}_j\) n'est donc pas colinéaire à \(\textbf{1}\), c'est-à-dire que ses coordonnées ne sont pas toutes égales. Sa variance empirique est donc strictement positive, et l'on a \(s_j>0\). Rappelons par ailleurs que le rang d'une matrice est la dimension de l'espace vectoriel engendré par ses colonnes : une matrice à \(k\) colonnes est de rang \(k\) si et seulement si ses colonnes forment une famille libre. Notons enfin \(x_{i,j}\) le coefficient de \(\textbf{X}\) situé à la ligne \(i\) et à la colonne \(j\), et \(x^*_{i,j}:=(x_{i,j}-m_j)/s_j\) celui de \(\textbf{X}^*\).
+
+1. Montrons d'abord que, si \(\textbf{X}^*\) est de rang \(k\), alors \(\textbf{X}\) est de rang \(k\). Supposons \(\textbf{X}^*\) de rang \(k\), et soit \((\lambda_1,\ldots,\lambda_k)\) une famille de réels telle que \(\lambda_1\textbf{X}_1+\cdots+\lambda_k\textbf{X}_k=\textbf{0}\). Comme \(\textbf{X}_j=s_j\textbf{X}_j^*+m_j\textbf{1}\) pour tout entier \(j\) compris entre 1 et \(k\), on a :
+\[\sum_{j=1}^{k}\lambda_js_j\textbf{X}_j^*+\left(\sum_{j=1}^{k}\lambda_jm_j\right)\textbf{1}=\textbf{0}\]
+Or chaque vecteur \(\textbf{X}_j^*\) est centré : la somme de ses \(n\) coordonnées est nulle. En sommant les \(n\) coordonnées de l'égalité précédente, il vient donc \(n\sum_{j=1}^{k}\lambda_jm_j=0\), soit \(\sum_{j=1}^{k}\lambda_jm_j=0\), puis \(\sum_{j=1}^{k}\lambda_js_j\textbf{X}_j^*=\textbf{0}\). Comme \(\textbf{X}^*\) est de rang \(k\), ses colonnes forment une famille libre : on a donc \(\lambda_js_j=0\) pour tout entier \(j\) compris entre 1 et \(k\), et, puisque \(s_j>0\), \(\lambda_j=0\). La famille \((\textbf{X}_1,\ldots,\textbf{X}_k)\) est donc libre, c'est-à-dire que \(\textbf{X}\) est de rang \(k\).
+
+Réciproquement, supposons \(\textbf{X}\) de rang \(k\), et soit \((\mu_1,\ldots,\mu_k)\) une famille de réels telle que \(\mu_1\textbf{X}_1^*+\cdots+\mu_k\textbf{X}_k^*=\textbf{0}\). En remplaçant chaque \(\textbf{X}_j^*\) par son expression, on obtient :
+\[\sum_{j=1}^{k}\dfrac{\mu_j}{s_j}\textbf{X}_j-\left(\sum_{j=1}^{k}\dfrac{\mu_jm_j}{s_j}\right)\textbf{1}=\textbf{0}\]
+C'est une combinaison linéaire nulle des vecteurs de la famille \((\textbf{1},\textbf{X}_1,\ldots,\textbf{X}_k)\), qui est libre par hypothèse : tous ses coefficients sont nuls. En particulier, \(\mu_j/s_j=0\), donc \(\mu_j=0\), pour tout entier \(j\) compris entre 1 et \(k\). La famille \((\textbf{X}_1^*,\ldots,\textbf{X}_k^*)\) est donc libre, c'est-à-dire que \(\textbf{X}^*\) est de rang \(k\). On a bien montré l'équivalence.
+
+C'est dans ce second sens qu'intervient l'hypothèse de liberté de la famille \((\textbf{1},\textbf{X}_1,\ldots,\textbf{X}_k)\), plus forte que le simple fait que \(\textbf{X}\) soit de rang \(k\). Sans elle, la réciproque peut être fausse : avec \(n=3\), \(\textbf{X}_1=(1,2,3)^T\) et \(\textbf{X}_2=\textbf{X}_1+\textbf{1}=(2,3,4)^T\), la matrice \(\textbf{X}\) est de rang 2, mais \(\textbf{X}_1^*=\textbf{X}_2^*\), de sorte que \(\textbf{X}^*\) est de rang 1 : centrer les variables fait disparaître toute différence de niveau entre elles.
+
+2. Notons \(\textbf{A}:=\textbf{X}^T\textbf{X}\), qui est une matrice carrée d'ordre \(k\), et \(a_{j,l}\) son coefficient situé à la ligne \(j\) et à la colonne \(l\). Par définition de la transposée, le coefficient de \(\textbf{X}^T\) situé à la ligne \(j\) et à la colonne \(i\) est \(x_{i,j}\). Par définition du produit matriciel, on a donc, pour tous entiers \(j\) et \(l\) compris entre 1 et \(k\) :
+\[a_{j,l}=\sum_{i=1}^{n}x_{i,j}\,x_{i,l}\]
+En échangeant les rôles de \(j\) et \(l\), on obtient de même \(a_{l,j}=\sum_{i=1}^{n}x_{i,l}\,x_{i,j}\). La multiplication des réels étant commutative, on a \(x_{i,j}x_{i,l}=x_{i,l}x_{i,j}\) pour tout entier \(i\), donc \(a_{j,l}=a_{l,j}\) pour tous entiers \(j\) et \(l\) compris entre 1 et \(k\) : la matrice \(\textbf{X}^T\textbf{X}\) est symétrique. On remarque au passage que \(a_{j,l}\) est le produit scalaire des colonnes \(\textbf{X}_j\) et \(\textbf{X}_l\) : \(\textbf{X}^T\textbf{X}\) est la matrice des produits scalaires des colonnes de \(\textbf{X}\).
+
+3. Supposons \(\textbf{X}\) de rang \(k\). La matrice \(\textbf{X}^T\textbf{X}\) étant carrée d'ordre \(k\), il suffit de montrer que son noyau est réduit au vecteur nul : d'après le théorème du rang, elle est alors de rang \(k\), donc inversible. Soit \(\textbf{v}\) un vecteur de \(\R^k\) tel que \(\textbf{X}^T\textbf{X}\textbf{v}=\textbf{0}\). En multipliant à gauche par \(\textbf{v}^T\), on obtient \(\textbf{v}^T\textbf{X}^T\textbf{X}\textbf{v}=0\), c'est-à-dire \((\textbf{X}\textbf{v})^T(\textbf{X}\textbf{v})=0\). En notant \(w_1,\ldots,w_n\) les coordonnées du vecteur \(\textbf{w}:=\textbf{X}\textbf{v}\), cela s'écrit :
+\[w_1^2+w_2^2+\cdots+w_n^2=0\]
+Une somme de carrés de réels n'est nulle que si chacun d'eux est nul : on a donc \(\textbf{X}\textbf{v}=\textbf{0}\). Or \(\textbf{X}\textbf{v}=v_1\textbf{X}_1+\cdots+v_k\textbf{X}_k\) est une combinaison linéaire des colonnes de \(\textbf{X}\), qui forment une famille libre puisque \(\textbf{X}\) est de rang \(k\). Tous les coefficients \(v_j\) sont donc nuls, et \(\textbf{v}=\textbf{0}\). Le noyau de \(\textbf{X}^T\textbf{X}\) est réduit au vecteur nul, et \(\textbf{X}^T\textbf{X}\) est inversible.
+
+4. Rappelons que le rang d'une matrice \(\textbf{M}\) est la dimension de son image \(\text{Im}(\textbf{M})\), et que, d'après le théorème du rang, si \(\textbf{M}\) possède \(p\) colonnes, on a \(\text{rg}(\textbf{M})+\dim\text{Ker}(\textbf{M})=p\).
+
+D'une part, tout vecteur de l'image de \(\textbf{X}^T\textbf{X}\) s'écrit \(\textbf{X}^T\textbf{X}\textbf{v}=\textbf{X}^T(\textbf{X}\textbf{v})\) pour un certain vecteur \(\textbf{v}\) de \(\R^k\) : il appartient donc à l'image de \(\textbf{X}^T\). On a ainsi \(\text{Im}(\textbf{X}^T\textbf{X})\subset\text{Im}(\textbf{X}^T)\), d'où \(\text{rg}(\textbf{X}^T\textbf{X})\leq\text{rg}(\textbf{X}^T)\).
+
+D'autre part, si un vecteur \(\textbf{v}\) de \(\R^k\) vérifie \(\textbf{X}\textbf{v}=\textbf{0}\), alors \(\textbf{X}^T\textbf{X}\textbf{v}=\textbf{X}^T\textbf{0}=\textbf{0}\) : on a donc \(\text{Ker}(\textbf{X})\subset\text{Ker}(\textbf{X}^T\textbf{X})\), d'où \(\dim\text{Ker}(\textbf{X})\leq\dim\text{Ker}(\textbf{X}^T\textbf{X})\). Les matrices \(\textbf{X}\) et \(\textbf{X}^T\textbf{X}\) ayant toutes deux \(k\) colonnes, le théorème du rang donne :
+\[\text{rg}(\textbf{X}^T\textbf{X})=k-\dim\text{Ker}(\textbf{X}^T\textbf{X})\leq k-\dim\text{Ker}(\textbf{X})=\text{rg}(\textbf{X})\]
+En réunissant les deux inégalités, on obtient \(\text{rg}(\textbf{X}^T\textbf{X})\leq\min\big(\text{rg}(\textbf{X}^T),\text{rg}(\textbf{X})\big)\). Le raisonnement de la question 3 montre d'ailleurs que \(\text{Ker}(\textbf{X}^T\textbf{X})\subset\text{Ker}(\textbf{X})\), si bien que les deux noyaux sont égaux et que \(\text{rg}(\textbf{X}^T\textbf{X})=\text{rg}(\textbf{X})\).
+
+5. Supposons \(\textbf{X}^T\textbf{X}\) inversible. Étant carrée d'ordre \(k\), elle est alors de rang \(k\). D'après la question 4, on a donc \(k=\text{rg}(\textbf{X}^T\textbf{X})\leq\text{rg}(\textbf{X})\). Par ailleurs, le rang de \(\textbf{X}\) est au plus égal à son nombre de colonnes, à savoir \(k\). On a donc \(\text{rg}(\textbf{X})=k\).
+
+6. Notons \(r_{j,l}\) le coefficient de \(\textbf{R}\) situé à la ligne \(j\) et à la colonne \(l\), c'est-à-dire le coefficient de corrélation linéaire empirique entre les vecteurs \(\textbf{X}_j\) et \(\textbf{X}_l\). Par définition, c'est le rapport de leur covariance empirique au produit de leurs écarts-types empiriques. Pour tous entiers \(j\) et \(l\) compris entre 1 et \(k\), on a donc :
+\[r_{j,l}=\dfrac{\dfrac{1}{n}\sum_{i=1}^{n}(x_{i,j}-m_j)(x_{i,l}-m_l)}{s_js_l}=\dfrac{1}{n}\sum_{i=1}^{n}\dfrac{x_{i,j}-m_j}{s_j}\times\dfrac{x_{i,l}-m_l}{s_l}=\dfrac{1}{n}\sum_{i=1}^{n}x^*_{i,j}\,x^*_{i,l}\]
+D'après le calcul de la question 2, appliqué à la matrice \(\textbf{X}^*\), la dernière somme est le coefficient de \((\textbf{X}^*)^T\textbf{X}^*\) situé à la ligne \(j\) et à la colonne \(l\). On a donc :
+\[\textbf{R}=\dfrac{1}{n}(\textbf{X}^*)^T\textbf{X}^*\]
+La matrice des corrélations est donc proportionnelle à \((\textbf{X}^*)^T\textbf{X}^*\), avec un coefficient de proportionnalité égal à \(1/n\). On vérifie que ses termes diagonaux valent bien 1 : on a \(r_{j,j}=\frac{1}{n}\sum_{i=1}^{n}(x^*_{i,j})^2\), qui est la variance empirique du vecteur centré réduit \(\textbf{X}_j^*\), égale à 1.
+
+7. D'après la question 6, on a \(\textbf{R}=\frac{1}{n}(\textbf{X}^*)^T\textbf{X}^*\), donc \(\det(\textbf{R})=n^{-k}\det\big((\textbf{X}^*)^T\textbf{X}^*\big)\) : la matrice \(\textbf{R}\) est inversible si et seulement si \((\textbf{X}^*)^T\textbf{X}^*\) l'est. Les questions 3 et 5 n'utilisent que le fait que \(\textbf{X}\) est une matrice à \(n\) lignes et \(k\) colonnes : on peut donc les appliquer à la matrice \(\textbf{X}^*\), ce qui montre que \((\textbf{X}^*)^T\textbf{X}^*\) est inversible si et seulement si \(\textbf{X}^*\) est de rang \(k\). Enfin, d'après la question 1, \(\textbf{X}^*\) est de rang \(k\) si et seulement si \(\textbf{X}\) est de rang \(k\). En enchaînant ces trois équivalences, on obtient que \(\textbf{X}\) est de rang \(k\) si et seulement si \(\textbf{R}\) est inversible.
+
+Ce résultat éclaire l'hypothèse d'absence de multicolinéarité : lorsque le modèle comporte une constante, l'absence de relation linéaire exacte entre la constante et les régresseurs équivaut à l'inversibilité de la matrice des corrélations des régresseurs. C'est pourquoi l'on examine cette matrice, et en particulier son déterminant, pour détecter une quasi-multicolinéarité : un déterminant proche de 0 signale des régresseurs presque liés.""")
+
 FIN = {
     # ================================================================== chapitre 1
     '1.1.1': [
@@ -270,8 +325,6 @@ FIN = {
          r"""(a) \(\mathrm{e}^{-(b+ct)}\) tend vers 0, donc \(y(t)\) tend vers \(a=100\) : à long terme, tous les ménages sont équipés (niveau de saturation).
 
 (b) La croissance est la plus rapide au point d'inflexion, où \(b+ct=0\), soit \(t=-\frac{b}{c}=8\) ans. Le taux d'équipement vaut alors \(\frac{a}{2}=50\) %."""),
-    ],
-    '2.6.5': [
         (r"""Le taux d'équipement \(y(t)\), en %, suit une courbe logistique de niveau de saturation \(a=100\). On observe \(y(0)=10\) et \(y(10)=50\).
 
 (a) Écrire le modèle linéarisé vérifié par \(z(t):=\ln\left(\dfrac{y(t)}{a-y(t)}\right)\).
@@ -551,7 +604,7 @@ Les perturbations restent homoscédastiques, mais elles sont corrélées : l'hyp
 
 (b) Une fonction de répartition prend ses valeurs dans \([0,1]\) : les probabilités prédites sont toujours comprises entre 0 et 1, quel que soit \(\textbf{x}_i\). Avec \(F=\Lambda\) on obtient le logit, avec \(F=\Phi\) le probit."""),
     ],
-    '3.8.5': [
+    '3.9.1': [
         (r"""Un modèle logit estimé donne \(\mathbb{P}(Y=1)=\Lambda(-1+0{,}5X)\), avec \(\Lambda(z)=\dfrac{1}{1+\mathrm{e}^{-z}}\).
 
 (a) Calculer la probabilité prédite pour \(X=2\) et pour \(X=4\).
@@ -561,7 +614,7 @@ Les perturbations restent homoscédastiques, mais elles sont corrélées : l'hyp
 
 (b) Dans un logit, \(\ln\frac{p}{1-p}=-1+0{,}5X\) : chaque unité supplémentaire de \(X\) multiplie la cote \(\frac{p}{1-p}\) par \(\mathrm{e}^{0{,}5}\approx 1{,}65\), soit une hausse de 65 %. Le coefficient ne se lit pas directement comme un effet sur la probabilité."""),
     ],
-    '3.8.6': [
+    '3.9.2': [
         (r"""Un modèle probit estimé donne \(\mathbb{P}(Y=1)=\Phi(-1+0{,}5X)\), où \(\Phi\) est la fonction de répartition de la loi normale centrée réduite.
 
 (a) Calculer la probabilité prédite pour \(X=2\) et pour \(X=4\) (on donne \(\Phi(1)\approx 0{,}841\)).
@@ -571,7 +624,7 @@ Les perturbations restent homoscédastiques, mais elles sont corrélées : l'hyp
 
 (b) La loi logistique standard a une variance de \(\frac{\pi^2}{3}\approx 3{,}3\), contre 1 pour la loi normale centrée réduite : ses quantiles sont environ \(\sqrt{3{,}3}\approx 1{,}8\) fois plus grands, et en pratique les coefficients d'un logit sont 1,6 à 1,8 fois ceux d'un probit. Les probabilités prédites, elles, sont très proches."""),
     ],
-    '3.8.7': [
+    '3.9.3': [
         (r"""On reprend le logit \(\mathbb{P}(Y=1)=\Lambda(-1+0{,}5X)\) et le probit \(\mathbb{P}(Y=1)=\Phi(-1+0{,}5X)\) des pages précédentes.
 
 (a) Calculer l'effet marginal de \(X\) en \(X=4\) dans le logit, puis dans le probit (on donne \(\varphi(1)\approx 0{,}242\)).
@@ -581,7 +634,7 @@ Les perturbations restent homoscédastiques, mais elles sont corrélées : l'hyp
 
 (b) La densité est maximale en 0 : l'effet marginal l'est donc là où l'indice s'annule, c'est-à-dire en \(X=2\), où la probabilité vaut 0,5. Il vaut alors \(0{,}25\times 0{,}5=0{,}125\) dans le logit."""),
     ],
-    '3.8.8': [
+    '3.9.4': [
         (r"""Un logit à trois régresseurs, estimé sur 120 observations, a une log-vraisemblance de \(-40\). Le modèle réduit à la seule constante a une log-vraisemblance de \(-60\).
 
 (a) Calculer le pseudo-\(R^2\) de McFadden.
@@ -674,8 +727,6 @@ L'intervalle est très large : avec trois degrés de liberté, la variance est t
          r"""(a) \((H_0)\) : les coefficients sont les mêmes avant et après la crise (\(b_0\) et \(b_1\) inchangés).
 
 (b) Le modèle non contraint (deux régressions séparées) a une somme des carrés des résidus de \(40+50=90\) et \(n-2K=45-4=41\) degrés de liberté ; les contraintes sont au nombre de \(K=2\). D'où \(\widehat{F}=\frac{(120-90)/2}{90/41}\approx 6{,}83>3{,}23\) : on rejette la stabilité des coefficients, la crise a modifié le comportement de consommation."""),
-    ],
-    '4.2.5': [
         (r"""On reprend l'exemple de la page précédente avec une indicatrice \(D_t\) valant 1 après la crise : \(C_t=b_0+b_1R_t+\delta_0D_t+\delta_1D_tR_t+u_t\).
 
 (a) Interpréter \(\delta_0\) et \(\delta_1\).
@@ -689,7 +740,7 @@ L'intervalle est très large : avec trois degrés de liberté, la variance est t
 
 (c) Par un test de Student sur le seul coefficient \(\delta_1\)."""),
     ],
-    '4.2.6': [
+    '4.2.5': [
         (D + r""" On a \(\widehat{a}=2{,}6\), \(\widehat{b}=0{,}8\) et \(\widehat{\sigma^2}=1{,}2\). On veut prévoir \(Y_0\) pour \(X_0=6\).
 
 (a) Calculer la prévision ponctuelle.
@@ -1240,3 +1291,6 @@ Chaque ligne somme à \(s=2\), le tableau entier à \(ns=8\).
 (c) Parce qu'un algorithme n'a d'intérêt que s'il fait mieux, à risque comparable, que la simple détention de l'actif : un rendement positif en période de forte hausse peut cacher une stratégie moins bonne que l'achat suivi de la conservation."""),
     ],
 })
+
+# Exercice sur le rang de X, de XᵀX et de la matrice des corrélations (absence de multicolinéarité)
+FIN.setdefault('3.1.3', []).append(EXO_RANG)

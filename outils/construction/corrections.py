@@ -365,3 +365,15 @@ C += [
     ("{\\encercle{1. B} A-t-on déjà tenter de re-spécifier le modèle?}", "{\\encercle{1. B} A-t-on déjà tenté de re-spécifier le modèle?}", "participe passé"),
     ("dans le cadre du modèle linéaire simple (chapitre 1)}}", "dans le cadre du modèle linéaire simple (chapitre 2)}}", "renvoi : le modèle linéaire simple est le chapitre 2"),
 ]
+# ------------------------------------------------------------------ Annexe C (tables statistiques)
+C += [
+    ("suivant une loi de Student à $n_N$ degrés de liberté au numérateur", "suivant une loi de Fisher à $n_N$ degrés de liberté au numérateur", "loi de Fisher, non de Student"),
+    ("vérifiant $\\P(T\\geq f_{n_N,n_D})=0.99$", "vérifiant $\\P(F<f_{n_N,n_D})=0.99$", "variable F, probabilité de l'événement complémentaire"),
+    ("vérifiant $\\P(T\\geq f_{n_N,n_D})=0.95$", "vérifiant $\\P(F<f_{n_N,n_D})=0.95$", "variable F, probabilité de l'événement complémentaire"),
+    ("vérifiant $\\P(T\\geq f_{n_N,n_D})=0.9$", "vérifiant $\\P(F<f_{n_N,n_D})=0.9$", "variable F, probabilité de l'événement complémentaire"),
+    ("loi de Fisher à 9 et 3 degrés de liberté", "loi de Fisher à 3 degrés de liberté au numérateur et 9 au dénominateur", "ordre des degrés de liberté"),
+    ("loi de Fisher à 9 et 10 degrés de liberté", "loi de Fisher à 10 degrés de liberté au numérateur et 9 au dénominateur", "ordre des degrés de liberté"),
+    ("Cette statistique a une valeur compris entre 0 et 4", "Cette statistique a une valeur comprise entre 0 et 4", "accord"),
+    ("si $\\text{DW}$ appartient $[d_U,4-d_U]$", "si $\\text{DW}$ appartient à $[d_U,4-d_U]$", "préposition"),
+    ("à l'absence autocorrélation d'ordre 1", "à l'absence d'autocorrélation d'ordre 1", "préposition"),
+]

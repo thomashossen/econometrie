@@ -37,7 +37,7 @@
     if (titre) html += '<h2 style="font-family:var(--sans);font-weight:600;font-size:28px;line-height:36px;letter-spacing:-.01em;margin:0 0 10px">' + esc(titre) + '</h2>';
     html += '<p class="chapeau" style="margin:0">' + esc(e.format) + '</p>';
     if (e.tirage) {
-      html += '<div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:20px;font-family:var(--sans)"><button type="button" class="bouton bleu" data-blanc>' + (EN ? 'Draw my mock ' + esc(e.titre) : 'Tirer mon ' + esc(e.titre) + ' blanc') + '</button><span id="blanc-res" style="display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px"></span></div>';
+      html += '<div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:20px;font-family:var(--sans)"><button type="button" class="bouton bleu" data-blanc>' + (EN ? 'Draw a mock ' + esc(e.titre) : 'Tirer un ' + esc(e.titre) + ' blanc') + '</button><span id="blanc-res" style="display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px"></span></div>';
     }
     if (exos && exos.length) {
       html += '<h3 class="surtitre">' + L('Exercices au programme', 'Exercises on the syllabus') + '</h3><div>';
@@ -75,7 +75,7 @@
       if (e.alternance ? /^B\.[1-8]/.test(c.num) : (e.sections || []).some(function (s) { return c.num === s.num || c.num.indexOf(s.num + '.') === 0; })) { nq += c.n; np++; }
     });
     if (nq) html += '<h3 class="surtitre">' + L('Questions de compréhension', 'Comprehension questions') + '</h3><a href="exercices.html?type=' + encodeURIComponent(L('Compréhension', 'Comprehension')) + '&epreuve=' + encodeURIComponent(e.alternance ? 'Data mining ' + Y : e.titre) + '" style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eceef2;color:#16181d;font-family:var(--sans);font-size:15px;line-height:22px"><span>' + (EN ? nq + ' questions on ' + np + ' syllabus pages' : nq + ' questions sur ' + np + ' pages du programme') + '</span><span style="color:#2448c7">→</span></a>';
-    html += '<p style="font-family:var(--sans);font-size:13px;color:#8a8f9b;margin-top:32px">' + L('Les cases cochées restent enregistrées dans ce navigateur.', 'Ticked boxes are saved in this browser.') + '</p></aside></div>';
+    html += '</aside></div>';
     app.innerHTML = html;
   }
   app.addEventListener('click', function (ev) {

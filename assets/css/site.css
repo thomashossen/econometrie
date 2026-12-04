@@ -134,7 +134,7 @@ sup, sub { line-height: 0; }
 .katex { font-size: 1.05em; }
 .prose .katex-display, .katex-display { margin: 0; padding: 16px 0; overflow-x: auto; overflow-y: hidden; }
 .math-bloc { margin: 0; }
-.math-svg { display: block; margin: 16px auto; max-width: 100%; }
+.math-svg { display: block; margin: 16px auto; max-width: 100%; height: auto; }
 .math-svg.inline { display: inline-block; margin: 0; vertical-align: middle; max-height: 32px; }
 
 /* ---------- Énoncés : théorèmes, propositions, définitions… ---------- */
@@ -227,12 +227,12 @@ figure figcaption b { color: var(--ink); font-weight: 600; }
 .flash .graine { font-family: var(--sans); font-size: 12.5px; color: var(--faint); margin-top: 10px; }
 
 /* ---------- Générateur intégré ---------- */
-.generateur { margin: 48px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.generateur .gbarre { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: 14px; }
-.generateur .gbarre strong { flex: 1 1 220px; font-weight: 600; }
+.generateur { margin: 24px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.generateur .gbarre { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; padding: 18px 24px 0; font-family: var(--sans); font-size: 14px; }
+.generateur .gbarre strong { flex: 1 1 220px; font-weight: 600; font-size: 16px; color: var(--accent); }
 .generateur .gbarre label { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 .generateur .gbarre input { width: 92px; padding: 6px 8px; border: 1px solid #d6d9e0; border-radius: 6px; font: inherit; color: var(--ink); }
-.generateur iframe { display: block; width: 100%; height: 900px; border: 0; background: #fbfbfc; }
+.generateur iframe { display: block; width: 100%; height: 900px; border: 0; background: #fff; }
 .generateur .gvide { padding: 22px; font-family: var(--sans); font-size: 14px; color: var(--muted); background: #fbfbfc; }
 
 /* ---------- Figures interactives ---------- */
@@ -374,7 +374,7 @@ figure figcaption b { color: var(--ink); font-weight: 600; }
 /* Figures du cours : toujours centrées */
 .prose p.illustration { text-align: center; text-indent: 0; margin: 28px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .prose p.illustration img { display: block; margin: 0 auto; }
-.prose img.figure-latex { display: block; margin: 24px auto; }
+.prose img.figure-latex { display: block; margin: 24px auto; max-width: 100%; height: auto; }
 
 /* Encart « En pratique » */
 .en-pratique { margin: 8px 0 40px; padding: 4px 0 4px 22px; border-left: 3px solid var(--accent); }
@@ -484,3 +484,23 @@ pre[hidden], .lab-r[hidden], .lab-py[hidden] { display: none; }
 /* Bascule de langue (FR / EN) */
 .outils a.langue { margin-left: 6px; padding: 3px 10px; border: 1px solid var(--accent-rule); border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; color: var(--accent); }
 .outils a.langue:hover { background: var(--accent-soft); text-decoration: none; }
+/* tables de régression (type stargazer) : filets horizontaux seulement, erreurs-types sous le coefficient */
+.tableau table.reg { border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); font-variant-numeric: tabular-nums; }
+.tableau table.reg td { border-bottom: 0; padding: 2px 18px; }
+.tableau table.reg td:not(:first-child) { text-align: center !important; white-space: nowrap; }
+.tableau table.reg tr.entete td { padding-top: 6px; color: var(--muted); }
+.tableau table.reg tr.fin-entete td { color: var(--ink); font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
+.tableau table.reg tr.coef td { padding-top: 9px; }
+.tableau table.reg tr.et td { font-size: 13px; color: var(--muted); padding-bottom: 3px; }
+.tableau table.reg tr.debut-stat td { border-top: 1px solid var(--ink); padding-top: 9px; }
+.tableau table.reg tr.stat td { padding-top: 5px; padding-bottom: 5px; }
+.tableau table.reg tr:last-child td { padding-bottom: 9px; }
+.tableau table.reg .nb sup { font-size: 0.72em; margin-left: 1px; }
+
+/* Tableaux de texte : nom des modèles en petites capitales, sans gras */
+.prose table td .smallcaps { font-family: inherit; font-weight: 400; font-size: inherit; font-variant: small-caps; letter-spacing: .02em; }
+
+/* Tables statistiques à nombreuses colonnes : plus compactes, première colonne fixe au défilement */
+.prose table.large { font-size: 13.5px; }
+.prose table.large th, .prose table.large td { padding: 6px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prose table.large tr > :first-child { position: sticky; left: 0; background: #fff; box-shadow: 1px 0 0 var(--line); z-index: 1; }

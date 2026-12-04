@@ -554,4 +554,17 @@ plt.close()''',
     ]),
 ]
 
+# Le code à trous du graphique (stratégie et cours de l'Ethereum) est passé dans l'exercice de fin de
+# page « Superposer la stratégie et le cours de l'Ethereum » (page B.9.3.1, hébergée par B.9.3),
+# avec sa version complétée pour le corrigé.
+_b93 = dict(TRADING)['B.9.3']
+_trous = next(b for b in _b93 if 'ax1.set_title("...")' in b)
+_b93.remove(_trous)
+_complet = (_trous.replace('ax1.plot(db_week["..."]', 'ax1.plot(db_week["week"]')
+            .replace('ax1.set_title("...")', 'ax1.set_title("Étude de la stratégie des trois soldats :\\nl\'exemple d\'Ethereum (ETH)")')
+            .replace('ax2.plot(db_week["..."]', 'ax2.plot(db_week["week"]')
+            .replace('fig.legend(["...", "..."]', 'fig.legend(["Prix de clôture de l\'Ethereum (en USDT)", "Performance cumulée de la stratégie (en %)"]'))
+assert '"..."' not in _complet
+TRADING.append(('B.9.3.1', [_trous, _complet]))
+
 BLOCS = DM + TRADING

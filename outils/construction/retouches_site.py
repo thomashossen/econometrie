@@ -111,4 +111,57 @@ R = [
     (B, r"un futur \og \texttt{R}-codeur\fg", r"un futur \og codeur\fg"),
     (B, r"s'exprime par le symbole \og\&\fg{} sous \texttt{R}.", r"s'exprime par le symbole \og\&\fg{} en \texttt{R} comme en \texttt{Python} (avec \texttt{pandas})."),
     (B, r"s'exprime par le symbole \og |\fg{} sous \texttt{R}.", r"s'exprime par le symbole \og |\fg{} en \texttt{R} comme en \texttt{Python} (avec \texttt{pandas})."),
+
+    # ------------------------------------------------------------------ intertitres (phrases en gras -> \subsubsection)
+    (B, "\\textbf{Tout d’abord, si le langage se développe initialement chez l’enfant au travers de l'expérience sensorimotrice (Wellsby \\&{} Pexman, 2014), ce développement, pour être abouti, doit être complété par le jeu symbolique (Creaghe \\emph{et al.}, 2020).}",
+        "\\subsubsection{De l'expérience sensorimotrice au jeu symbolique}\n\nTout d’abord, si le langage se développe initialement chez l’enfant au travers de l'expérience sensorimotrice (Wellsby \\&{} Pexman, 2014), ce développement, pour être abouti, doit être complété par le jeu symbolique (Creaghe \\emph{et al.}, 2020)."),
+    (B, '\\textbf{Les déterminants du langage demeurent toutefois complexes (Wellsby \\&{} Pexman, 2014; Creaghe \\emph{et al.}, 2020), ce qui explique pourquoi les maximes de la conversation sont si dures à suivre pour la machine (Saygin \\&{} Cicekli, 2002).}',
+        '\\subsubsection{Des maximes de la conversation difficiles à suivre pour une machine}\n\nLes déterminants du langage demeurent toutefois complexes (Wellsby \\&{} Pexman, 2014; Creaghe \\emph{et al.}, 2020), ce qui explique pourquoi les maximes de la conversation sont si dures à suivre pour la machine (Saygin \\&{} Cicekli, 2002).'),
+    (B, "\\textbf{De la difficulté d'informatiser les émotions}",
+        "\\subsubsection{De la difficulté d'informatiser les émotions}"),
+    (B, '\\textbf{De la difficulté de mimer la conscience phénoménale sur les machines}',
+        '\\subsubsection{De la difficulté de mimer la conscience phénoménale sur les machines}'),
+    (B, "\\textbf{Comment doter une machine d'émotions?}",
+        "\\subsubsection{Comment doter une machine d'émotions?}"),
+    (B, "\\textbf{Vers l'empathie artificielle?}",
+        "\\subsubsection{Vers l'empathie artificielle?}"),
+    (B, "\\textbf{Les indicateurs d'aide au \\emph{money management}: l'exemple des bandes de Bollinger}",
+        "\\subsubsection{Les indicateurs d'aide au \\emph{money management}: l'exemple des bandes de Bollinger}"),
+    (B, "\\textbf{Les indicateurs de tendance: l'exemple du MACD}",
+        "\\subsubsection{Les indicateurs de tendance: l'exemple du MACD}"),
+    (B, "\\textbf{Les indicateurs d'intensité du marché: l'exemple du RSI}",
+        "\\subsubsection{Les indicateurs d'intensité du marché: l'exemple du RSI}"),
+    (B, '\\textbf{Le choix des \\emph{features}}',
+        '\\subsubsection{Le choix des \\emph{features}}'),
+    (B, '\\textbf{La prise en compte des différents frais}',
+        '\\subsubsection{La prise en compte des différents frais}'),
+    (B, '\\textbf{Encoder et \\emph{backtester} la stratégie}',
+        '\\subsubsection{Encoder et \\emph{backtester} la stratégie}'),
+    (B, '\\textbf{\\emph{Value at risk} (VaR) et \\emph{expected shortfall} (ES)}',
+        '\\subsubsection{\\emph{Value at risk} (VaR) et \\emph{expected shortfall} (ES)}'),
+    (B, '\\textbf{\\emph{Drawdown} et \\emph{run-up}}',
+        '\\subsubsection{\\emph{Drawdown} et \\emph{run-up}}'),
+    (B, "\\textbf{Les critères d'évaluation d'un bon \\emph{backtest}}",
+        "\\subsubsection{Les critères d'évaluation d'un bon \\emph{backtest}}"),
+    (B, "\\textbf{Exemple d'analyse d'un \\emph{backtest}}",
+        "\\subsubsection{Exemple d'analyse d'un \\emph{backtest}}"),
+    (B, r'\textbf{Références bibliographiques}', r'\subsubsection{Références bibliographiques}'),
+    # ------------------------------------------------------------------ déterminants (1.2) : formules centrées
+    ('chap01_prise_de_vue.tex', "On retient en particulier le calcul du déterminant pour les matrices carrées d'ordre 2 et d'ordre 3. On a:\n\\begin{itemize}[leftmargin=*]\n\\item $\\text{det}\\left(\\begin{pmatrix}\\color{red}{a}&\\color{blue}{b}\\\\\\color{blue}{c}&\\color{red}{d}\\end{pmatrix}\\right)={\\color{red}{ad}}-{\\color{blue}{bc}}$: si $ad-bc\\ne 0$, alors on a $\\begin{pmatrix}a&b\\\\c&d\n\\end{pmatrix}^{-1}=\\dfrac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\n\\end{pmatrix}$\n\\item $\\text{det}\\left(\\begin{pmatrix}\\color{red}{a}&\\color{blue}{b}&\\color{green!50!black!50}{c}\\\\\\color{green!50!black!50}{d}&\\color{red}{e}&\\color{blue}{f}\\\\\\color{blue}{g}&\\color{green!50!black!50}{h}&\\color{red}{i}\\end{pmatrix}\\right)={{\\color{red}{aei}}+{\\color{blue}{bfg}}+{\\color{green!50!black!50}{cdh}}-{\\color{red}{a}\\color{blue}{f}\\color{green!50!black!50}{h}}-{\\color{red}{b}\\color{blue}{d}\\color{green!50!black!50}{i}}-{\\color{red}{c}\\color{blue}{e}\\color{green!50!black!50}{g}}}$.\n\\end{itemize}",
+        "On retient en particulier le calcul du déterminant pour les matrices carrées d'ordre 2 et d'ordre 3. On a:\n$$\\text{det}\\begin{pmatrix}\\color{#b3261e}{a}&\\color{#2448c7}{b}\\\\\\color{#2448c7}{c}&\\color{#b3261e}{d}\\end{pmatrix}={\\color{#b3261e}{ad}}-{\\color{#2448c7}{bc}}\\qquad\\qquad\\text{det}\\begin{pmatrix}\\color{#b3261e}{a}&\\color{#2448c7}{b}&\\color{#1f7a4d}{c}\\\\\\color{#1f7a4d}{d}&\\color{#b3261e}{e}&\\color{#2448c7}{f}\\\\\\color{#2448c7}{g}&\\color{#1f7a4d}{h}&\\color{#b3261e}{i}\\end{pmatrix}={\\color{#b3261e}{aei}}+{\\color{#2448c7}{bfg}}+{\\color{#1f7a4d}{cdh}}-{\\color{#b3261e}{a}\\color{#2448c7}{f}\\color{#1f7a4d}{h}}-{\\color{#b3261e}{b}\\color{#2448c7}{d}\\color{#1f7a4d}{i}}-{\\color{#b3261e}{c}\\color{#2448c7}{e}\\color{#1f7a4d}{g}}$$\nDe plus, pour une matrice carrée d'ordre 2 définie comme ci-dessus, si $ad-bc\\neq 0$, alors cette matrice est inversible et on a:\n$$\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}^{-1}=\\dfrac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$$"),
+    # ------------------------------------------------------------------ chapitre 2 : intertitres (a), (b)… -> \subsubsection
+] + [('chap02_modele_lineaire_simple.tex', '\\textsc{(%s) %s.} ' % (l, t), '\\subsubsection{%s}\n\n' % t) for l, t in [
+    ('a', "Effet d'une dilatation de la variable dépendante"), ('b', "Effet d'une dilatation du régresseur"),
+    ('c', "Effet d'une translation de la variable dépendante"), ('d', "Effet d'une translation du régresseur"),
+    ('a', "Le modèle log-niveau"), ('b', "Le modèle niveau-log"), ('c', "Le modèle log-log")]] + [
+    ('chap02_modele_lineaire_simple.tex', "\\label{secsec}\n\nComment interpréter la pente de la droite de régression",
+        "\\label{secsec}\n\n\\subsubsection{Le modèle niveau-niveau}\n\nComment interpréter la pente de la droite de régression"),
+    ('chap03_modele_lineaire_multiple.tex', "\\section{Conclusion sur le modèle linéaire multiple}",
+        "\\section{Les modèles logit et probit}\n\nLorsque la variable expliquée est dichotomique, le modèle de probabilité linéaire présente les défauts mis en évidence dans la sous-section \\lien{3.8.4}. Les modèles logit et probit y remédient en faisant passer l'indice linéaire $\\textbf{x}_i^T\\textbf{b}$ par une fonction de répartition. Cette section présente ces deux modèles, l'interprétation de leurs coefficients par les rapports de cotes et les effets marginaux, puis leur estimation par maximum de vraisemblance et la mesure de la qualité de l'ajustement.\n\n\\section{Conclusion sur le modèle linéaire multiple}"),
+    ('chap03_modele_lineaire_multiple.tex', "Reprenons le premier exercice relatif au modèle de régression simple (sous-section~\\ref{ex1simple}), à savoir celui où l'on estimait",
+        "Reprenons l'exercice d'examen sur le modèle de régression linéaire simple (\\ref{ex1simple}), dans sa version consacrée aux ventes d'engrais (seed 1), où l'on estimait"),
 ]
+
+# Chapitre 1 : notions complémentaires (limites, convolution, conditionnement, théorème central limite)
+from retouches_ch1 import R_CH1  # noqa: E402
+R += R_CH1

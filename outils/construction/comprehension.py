@@ -876,3 +876,75 @@ for _k, _v in _R.items():
     P.setdefault(_k, dict(retenir=[], qcm=[])).setdefault('retenir', []).extend(_v)
 for _k, _v in _Q.items():
     P.setdefault(_k, dict(retenir=[], qcm=[])).setdefault('qcm', []).extend(_v)
+
+# =============================================================================
+# QCM de révision des annales de data mining (ancien B.8.8) : chaque assertion devient une question
+# vrai / faux de la page qui traite la notion. Puis les questions de révision du trading (ancienne liste
+# « Avez-vous bien retenu l'essentiel ? » de la page 2.3 d'économétrie appliquée).
+# =============================================================================
+_QCM_PLUS = {
+    'B.1': [
+        ('Aujourd’hui, les superordinateurs réalisent plus d’un million de fois plus d’opérations par seconde que le cerveau humain.', VF, 1,
+         'Le rapport est plutôt de l’ordre de 10 000, comme en témoigne le superordinateur japonais Fugaku (2020) ; et cette puissance ne suffit pas à faire une intelligence artificielle forte.')],
+    'B.1.1': [
+        ('Les maximes de la conversation (Saygin et Cicekli, 2002) sont la pertinence, la perspicacité, l’honnêteté intellectuelle et l’écoute de l’autre.', VF, 1,
+         'L’écoute de l’autre n’en fait pas partie : il s’agit de produire des réponses pertinentes, perspicaces, suffisamment mais pas excessivement informatives, et honnêtes.'),
+        ('La théorie de la cognition incarnée montre l’importance de l’expérience sensori-motrice dans le développement cognitif de l’enfant.', VF, 0,
+         'L’émotion et l’expérience sensori-motrice sont à la source du développement cognitif humain : c’est ce qui rend l’intelligence humaine si difficile à reproduire.')],
+    'B.1.2': [
+        ('L’informatique affective (Picard, 1997) désigne une nouvelle frontière de l’intelligence artificielle : retranscrire les émotions.', VF, 0,
+         'L’incapacité à comprendre et retranscrire les émotions humaines reste l’obstacle principal ; c’est l’objet de l’informatique affective.'),
+        ('La théorie de l’intelligence artificielle forte supposerait notamment de créer une intelligence artificielle sensible.', VF, 0,
+         'Une IA forte devrait être indistinguable d’un humain, ce qui suppose de reproduire aussi les émotions et la conscience.'),
+        ('Les assistants vocaux (Siri, Alexa, Google Home) sont des exemples d’intelligences artificielles fortes.', VF, 1,
+         'Ce sont des intelligences artificielles faibles : ils se heurtent toujours au plafond de verre des émotions.')],
+    'B.2.1': [
+        ('L’accuracy d’un modèle de classification se calcule en divisant la somme des éléments diagonaux de la matrice de confusion par la somme de tous ses éléments.', VF, 0,
+         'La diagonale contient les observations correctement prédites : l’accuracy est la proportion d’observations bien classées.')],
+    'B.2.2': [
+        ('Les arbres de décision sont faciles à interpréter et stables quand on modifie légèrement l’échantillon.', VF, 1,
+         'Ils sont faciles à lire, mais une petite modification des données peut changer toute la classification : d’où les forêts aléatoires.'),
+        ('Le nombre optimal d’arbres d’une forêt aléatoire est le plus petit nombre d’arbres à partir duquel l’erreur out-of-bag passe sous un seuil fixé à l’avance.', VF, 1,
+         'C’est le plus petit nombre d’arbres à partir duquel l’erreur OOB se stabilise, sans seuil fixé à l’avance.')],
+    'B.2.3': [
+        ('Pour une classification en deux classes par SVM, on code au préalable la variable à classer par les valeurs −1 et 1.', VF, 0,
+         'La prédiction vaut 1 ou −1 selon le côté de l’hyperplan où se trouve le point : la variable doit donc être codée dans \\(\\{-1,1\\}\\) et non dans \\(\\{0,1\\}\\).'),
+        ('Grâce au kernel trick, on peut toujours rendre des données linéairement séparables.', VF, 1,
+         'Plonger les données dans un espace de dimension supérieure aide souvent, mais ne garantit pas la séparabilité linéaire.')],
+    'B.2.4': [
+        ('Chaque neurone d’un réseau peut être vu comme un modèle de régression linéaire sur les sorties des neurones de la couche précédente, activé si la valeur calculée dépasse un seuil.', VF, 0,
+         'C’est la description du cours : une combinaison linéaire des entrées, suivie d’une fonction d’activation.')],
+    'B.4.2': [
+        ('Une ACP cherche à maximiser l’inertie projetée du nuage des individus et celle du nuage des variables, en les projetant dans des espaces de dimension réduite.', VF, 0,
+         'On projette chacun des deux nuages sur des axes qui conservent le plus d’inertie possible.'),
+        ('En ACP normée, un vecteur propre est la corrélation entre deux composantes principales, et la valeur propre associée un axe de projection.', VF, 1,
+         'C’est l’inverse : les vecteurs propres donnent les directions des axes, les valeurs propres l’inertie qu’ils expliquent.'),
+        ('En ACP normée, la valeur propre associée à une composante principale est à la fois sa variance empirique et l’inertie du nuage portée par l’axe.', VF, 0,
+         'Les deux coïncident : c’est ce qui permet de lire les valeurs propres comme des parts d’inertie.')],
+    'B.4.3': [
+        ('Le cercle des corrélations permet de visualiser les corrélations entre les variables de départ et les composantes principales, ainsi que les corrélations entre variables de départ.', VF, 0,
+         'Une variable proche du bord est bien représentée ; deux variables bien représentées et proches l’une de l’autre sont corrélées positivement.')],
+    'B.7.2': [
+        ('À chaque étape, la stratégie d’agrégation de Ward cherche à la fois à maximiser et à minimiser l’inertie intra-classe.', VF, 1,
+         'L’assertion se contredit : Ward fusionne les deux classes dont la réunion fait le moins augmenter l’inertie intra-classe, donc le moins baisser l’inertie inter-classe.')],
+    'B.7.3': [
+        ('En CAH, le choix de la stratégie d’agrégation (distance de Ward, du minimum ou du maximum) a un impact sur la classification finale.', VF, 0,
+         'Le lien minimum tend à produire des classes allongées, le lien maximum des classes compactes ; Ward regroupe d’abord les petites classes.')],
+    'B.9.3': [
+        ('On vend à découvert 1 BTC à 40 000 euros ; le cours remonte à 50 000 euros au moment de racheter. Quel est le résultat de l’opération ?', ['Un gain de 10 000 euros', 'Une perte de 10 000 euros', 'Une perte de 50 000 euros', 'Aucun gain ni perte'], 1,
+         'Il faut 50 000 euros pour rembourser le bitcoin emprunté, vendu 40 000 euros : la perte est de 10 000 euros. La vente à découvert ne gagne que si le cours baisse.'),
+        ('Avec un levier de 10, la position est liquidée dès que le cours baisse d’environ :', ['1 %', '10 %', '50 %', '90 %'], 1,
+         'Avec un levier \\(n\\), une baisse de \\(100/n\\) % suffit à perdre tout le capital engagé ; les frais de courtage rendent même le seuil un peu plus proche.'),
+        ('Un ordre au marché :', ['s’exécute immédiatement, sans contrôle du prix d’exécution', 's’exécute seulement à un prix fixé ou meilleur', 'est toujours gratuit', 'n’est possible que sur les actions'], 0,
+         'Il est prioritaire et rapide ; l’ordre limite, lui, contrôle le prix, au risque de ne pas être exécuté. On privilégie l’ordre limite pour de gros volumes ou un spread élevé.'),
+        ('Une moyenne mobile exponentielle d’ordre \\(T\\) donne aux observations récentes :', ['plus de poids qu’aux anciennes', 'le même poids qu’aux anciennes', 'moins de poids qu’aux anciennes', 'un poids nul'], 0,
+         'C’est ce qui la distingue de la moyenne mobile arithmétique, qui pondère également les \\(T\\) dernières observations.'),
+        ('Une divergence baissière du RSI apparaît quand :', ['le cours fait un nouveau plus haut alors que le RSI n’en fait pas', 'le RSI passe sous 50', 'le cours et le RSI montent ensemble', 'le RSI dépasse 30'], 0,
+         'Elle doit apparaître, au moins en partie, en zone de sur-achat ; elle annonce un possible retournement à la baisse.'),
+        ('Un compte passe de 7000 à 9000 euros, retombe à 6000 euros, puis finit à 7500 euros. Le drawdown et le run-up valent :', ['3000 et 2000 euros', '1500 et 500 euros', '2000 et 3000 euros', '3000 et 1500 euros'], 0,
+         'Drawdown : \\(9000-6000=3000\\) euros ; run-up : \\(9000-7000=2000\\) euros.'),
+        ('Au-delà de quel drawdown un trader professionnel risque-t-il d’être mis à l’écart ?', ['5 %', '30 % (parfois 20 %)', '60 %', '90 %'], 1,
+         'Le cours indique que les traders professionnels sont écartés si leur drawdown dépasse 30 %, voire 20 %, du portefeuille confié.')],
+}
+for _k, _v in _QCM_PLUS.items():
+    P.setdefault(_k, dict(retenir=[], qcm=[])).setdefault('qcm', []).extend(_v)

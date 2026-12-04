@@ -29,6 +29,8 @@ def _typo_fr(s, debut_apres_element=False):
         s = re.sub(r'^([;!?]+)(?=[\s)»\u00a0]|$)', NBSP + r'\1', s)
         s = re.sub(r'^(:)(?=[\s\u00a0]|$)', NBSP + ':', s)
     s = s.replace("'", '’')
+    # orthographe retenue dans tout le cours : « clef », « clefs »
+    s = re.sub(r'\b([Cc])lé(s?)\b', r'\1lef\2', s)
     return s
 
 

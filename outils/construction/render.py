@@ -119,6 +119,153 @@ def render_math(h, allow_promote=True):
     return SPAN_P.sub(rep, h)
 
 
+_SUP = str.maketrans('0123456789-', '⁰¹²³⁴⁵⁶⁷⁸⁹⁻')
+
+
+def _nombre_simple(tex):
+    """« 3.280\times 10^{-5} », « (1.388\times 10^{-5}) », « ^{***} »… -> HTML en texte simple, ou None."""
+    t = tex.strip().replace(' ', '')
+    m = re.fullmatch(r'(\()?(-?)([\d.]+)?(?:\\times10\^\{(-?\d+)\})?(\))?(?:\^\{(\*+)\})?', t)
+    if not m or not (m.group(3) or m.group(6)):
+        return None
+    out = (m.group(1) or '') + ('−' if m.group(2) else '') + (m.group(3) or '')
+    if m.group(4):
+        out += ' × 10' + m.group(4).translate(_SUP)
+    out += (m.group(5) or '')
+    if m.group(6):
+        out += '<sup>%s</sup>' % m.group(6)
+    return out
+
+
+_BLOCS = ('p', 'li', 'dd', 'td', 'div', 'section', 'details', 'blockquote')
+
+
+def annonce_formules(soup):
+    """Une formule centrée sur sa propre ligne (KaTeX en mode display, ou formule compilée en image) est
+    annoncée par deux points : le texte qui la précède immédiatement reçoit « : » s'il n'en a pas."""
+    deux_points = ':' if LANG == 'en' else ' :'
+    for d in soup.select('.katex-display, img.math-svg'):
+        if d.find_parent(class_='katex-display') is not None:
+            continue
+        node = d
+        prev = None
+        while True:
+            node = node.previous_element
+            if node is None:
+                break
+            if isinstance(node, NavigableString):
+                if node.find_parent(class_='katex') is not None or not str(node).strip():
+                    continue
+                prev = node
+                break
+        if prev is None or prev.find_parent(['h1', 'h2', 'h3', 'h4', 'summary', 'th', 'caption', 'pre', 'code']) is not None \
+                or prev.find_parent(class_='etiquette') is not None:
+            continue
+        # même bloc que la formule, ou bloc qui la précède directement
+        bp = prev.find_parent(_BLOCS)
+        bd = d.find_parent(_BLOCS)
+        if bp is not bd:
+            frere = bd.find_previous_sibling() if bd is not None else None
+            if frere is None or (frere is not bp and bp not in frere.find_all(_BLOCS)):
+                continue
+        t = str(prev).rstrip()
+        if t.endswith(':'):
+            continue
+        if t.endswith(','):
+            prev.replace_with(NavigableString(t[:-1].rstrip() + deux_points))
+        elif re.search(r'[\w)»»’]$', t):
+            prev.replace_with(NavigableString(t + deux_points))
+
+
+def majuscules_items(soup, p):
+    """AFC et ACM : chaque élément de liste commence par une majuscule."""
+    if not p['num'].startswith(('B.5', 'B.6')):
+        return
+    for li in soup.find_all('li'):
+        for node in li.descendants:
+            if isinstance(node, NavigableString):
+                if not str(node).strip():
+                    continue
+                if node.find_parent(class_='katex') is not None:
+                    break
+                t = str(node)
+                m = re.match(r'(\s*)([a-zàâéèêîôûç])', t)
+                if m:
+                    node.replace_with(NavigableString(m.group(1) + m.group(2).upper() + t[m.end():]))
+                break
+
+
+def tables_larges(soup):
+    """Tables à nombreuses colonnes (tables statistiques) : police réduite, première colonne fixe
+    lors du défilement horizontal."""
+    for t in soup.find_all('table'):
+        r = t.find('tr')
+        if r is not None and len(r.find_all(['td', 'th'])) >= 11:
+            t['class'] = (t.get('class') or []) + ['large']
+
+
+def entetes_longues(soup):
+    """Tableaux de texte (pandoc prend la première ligne pour un en-tête) : une ligne d'en-tête faite de
+    longues cellules de texte redevient une ligne ordinaire, sans gras."""
+    for t in soup.find_all('table'):
+        th = t.find('thead')
+        if th is None:
+            continue
+        cells = th.find_all('th')
+        if not cells or min(len(c.get_text(' ', strip=True)) for c in cells) < 80:
+            continue
+        body = t.find('tbody')
+        if body is None:
+            body = soup.new_tag('tbody')
+            t.append(body)
+        for c in cells:
+            c.name = 'td'
+        for r in reversed(th.find_all('tr')):
+            r['class'] = [x for x in (r.get('class') or []) if x != 'header']
+            body.insert(0, r.extract())
+        th.decompose()
+
+
+def tables_regression(soup):
+    """Tables de régression (type stargazer) : nombres en texte (même police que le reste du tableau),
+    erreurs-types sous le coefficient en petit, filets horizontaux seulement (style « booktabs »)."""
+    for t in soup.find_all('table'):
+        txt = t.get_text(' ')
+        if 'Variable expliquée' not in txt and 'Dependent variable' not in txt:
+            continue
+        t['class'] = (t.get('class') or []) + ['reg']
+        for k in t.select('span.katex'):
+            ann = k.find('annotation')
+            h = _nombre_simple(ann.get_text()) if ann else None
+            if h is not None:
+                k.replace_with(BeautifulSoup('<span class="nb">%s</span>' % h, 'html.parser'))
+        lignes = [r for r in t.find_all('tr')]
+        for r in lignes:
+            if not r.get_text(strip=True):
+                r.decompose()
+        lignes = [r for r in t.find_all('tr')]
+
+        def premiere(r):
+            c = r.find(['td', 'th'])
+            return c.get_text(strip=True) if c else ''
+        k0 = next((i for i, r in enumerate(lignes) if premiere(r)), len(lignes))
+        for r in lignes[:k0]:
+            r['class'] = ['entete']
+        if k0:
+            lignes[k0 - 1]['class'] = ['entete', 'fin-entete']
+        stat_vu = False
+        for i in range(k0, len(lignes)):
+            r = lignes[i]
+            if premiere(r):
+                suiv = lignes[i + 1] if i + 1 < len(lignes) else None
+                if suiv is not None and not premiere(suiv) and suiv.get_text(strip=True).startswith('('):
+                    r['class'] = ['coef']
+                    suiv['class'] = ['et']
+                elif 'et' not in (r.get('class') or []):
+                    r['class'] = ['stat'] + ([] if stat_vu else ['debut-stat'])
+                    stat_vu = True
+
+
 def annonce_lignes(soup):
     """Une formule passée sur une ligne à part est annoncée par deux points."""
     for blk in soup.find_all('span', class_='math-bloc'):
@@ -314,7 +461,8 @@ for p in PAGES:
     if p.get('remplace'):
         g = C.GENERATEURS[p['remplace']]
         hote = BYNUM[g['page']]
-        p['url'] = hote['url'] + '#exercice-' + p['remplace']
+        graine = C.GRAINE_RENVOI.get(p['num'])
+        p['url'] = hote['url'] + ('?seed-%s=%s' % (p['remplace'], graine) if graine else '') + '#exercice-' + p['remplace']
         p['aff'] = hote['aff']
     elif p.get('hote'):
         hote = BYNUM[p['hote']]
@@ -397,7 +545,16 @@ def img_tag(src, style):
         k = int(src[len('ZZLATEXIMG'):])
         kind = LATEX_IMGS[k][0]
         cls = 'math-svg' if kind == 'math' else 'figure-latex'
-        return '<img class="%s" src="../assets/img/latex/latex-%d.svg" alt="" loading="lazy">' % (cls, k)
+        # taille : le LaTeX est compilé en 11 pt (1 pt = 1 px dans le SVG) ; agrandi pour que ses caractères
+        # aient la taille des formules du texte (KaTeX, environ 22 px en display), un peu moins pour les dessins
+        st = ''
+        try:
+            with open(os.path.join(OUT, 'assets', 'img', 'latex', 'latex-%d.svg' % k), encoding='utf-8') as fh:
+                w = float(re.search(r'<svg[^>]*\swidth="([\d.]+)', fh.read(600)).group(1))
+            st = ' style="width:%dpx"' % round(w * (1.9 if kind == 'math' else 1.45))
+        except (OSError, AttributeError, ValueError):
+            pass
+        return '<img class="%s" src="../assets/img/latex/latex-%d.svg" alt="" loading="lazy"%s>' % (cls, k, st)
     out = IMAGES.get(src)
     if not out:
         return '<span class="manque">[%s : %%s]</span>' % _('figure absente de l’archive') % H.escape(src.split('/')[-1])
@@ -525,7 +682,7 @@ def process_page(p):
     h = re.sub(r'<(/?)h4([ >])', r'<\1h3\2', h)
     soup = BeautifulSoup(h, 'html.parser')
     numeroter_titres(soup, p)
-    exercices_rappels(soup, p)
+    # (chapitre 1 : les exercices des rappels sont regroupés en fin de page, voir article_extras)
     # paragraphes ne contenant que des images : centrés
     for para in soup.find_all('p'):
         kids = [k for k in para.contents if not (isinstance(k, str) and not k.strip())]
@@ -753,7 +910,7 @@ def header_html(prefix, course=None, outil=None, chemin=''):
             '<nav class="cours-onglets" aria-label="%s">%s</nav>'
             '<div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="%s"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>%s</span><kbd>Ctrl K</kbd></button></div>'
             '<nav class="outils" aria-label="%s">%s%s</nav></div></header>') % (
-                _('Aller au contenu'), _('Menu'), prefix, LOGO, _('Économétrie'), _('Choix du cours'), ''.join(onglets),
+                _('Aller au contenu'), _('Menu'), prefix, LOGO, _('Analyse de données'), _('Choix du cours'), ''.join(onglets),
                 _('Rechercher dans le site'), _('Rechercher'), _('Outils'), ''.join(outils), bascule_langue(prefix, chemin))
 
 
@@ -829,7 +986,7 @@ FIG_TITRES = {'mco-carres': 'Somme des carrés des résidus selon la pente',
               'cah': 'Classification ascendante hiérarchique et dendrogramme',
               'bollinger': 'Bandes de Bollinger',
               'drawdown': 'Drawdown maximal d’une stratégie',
-              'logistique': 'La courbe logistique et son point d’inflexion',
+              'logistique': 'Paramètres et forme de la courbe logistique',
               'chow': 'Le test de Chow face à une rupture',
               'prevision': 'Intervalle de prévision et intervalle de confiance'}
 FIG_TITRES = {k: _(v) for k, v in FIG_TITRES.items()}
@@ -894,10 +1051,19 @@ def article_extras(p, text=''):
     if qc:
         parts.append(qc)
         toc.append(('comprehension', _('Questions de compréhension')))
-    fin = EXC.FIN.get(num, [])
+    # Tous les exercices de la page sont réunis en fin de page : ceux des rappels (chapitre 1), ceux de
+    # l'ancienne annexe A rattachés à la page, puis les exercices de fin de page.
+    fin = [('exo', en, co) for en, co in EXC.RAPPELS.get(num, [])] + [('dep',) + d for d in p.get('_deplaces', [])] + \
+          [('exo', en, co) for en, co in EXC.FIN.get(num, [])]
     if fin:
-        parts.append('<section class="exercices-fin" id="exercices"><h2>%s</h2><div class="prose">%s</div></section>' % (_('Exercices'), ''.join(
-            exo_html(_('Exercice') + (' %d' % (k + 1) if len(fin) > 1 else ''), en, co, 'exercice-%d' % (k + 1)) for k, (en, co) in enumerate(fin))))
+        blocs = []
+        for k, e in enumerate(fin):
+            lab = _('Exercice') + (' %d' % (k + 1) if len(fin) > 1 else '')
+            if e[0] == 'exo':
+                blocs.append(exo_html(lab, e[1], e[2], 'exercice-%d' % (k + 1)))
+            else:
+                blocs.append('<div class="bloc exo exo-annexe" id="%s"><p class="etiquette">%s : %s</p>%s</div>' % (e[1], lab, e[2], e[3]))
+        parts.append('<section class="exercices-fin" id="exercices"><h2>%s</h2><div class="prose">%s</div></section>' % (_('Exercices'), ''.join(blocs)))
         toc.append(('exercices', _('Exercices')))
     fl = C.FLASH.get(num, [])
     if fl:
@@ -918,7 +1084,10 @@ def sommaire_html(p, soup, extra_toc):
     for h in soup.find_all(['h2', 'h3']):
         if h.find_parent(class_='footnotes'):
             continue
-        txt = h.get_text(' ', strip=True)
+        hc = BeautifulSoup(str(h), 'html.parser')
+        for k in hc.select('.katex-mathml, annotation'):
+            k.decompose()   # formules : seul le rendu visible compte (pas le code LaTeX ni le MathML)
+        txt = re.sub(r'\s+', ' ', hc.get_text(' ', strip=True)).strip()
         if not h.get('id'):
             h['id'] = slugify(txt, 40) or 'titre'
         items.append((h['id'], txt))
@@ -1071,7 +1240,8 @@ def ep_html(num):
 
 
 def exercices_deplaces(p):
-    """Exercices de l'ancienne annexe A placés à la fin de cette page de cours."""
+    """Exercices de l'ancienne annexe A rattachés à cette page : liste de (ancre, titre, html), placés
+    dans la section « Exercices » de fin de page avec les autres exercices."""
     out = []
     for q in PAGES:
         if q.get('hote') != p['num']:
@@ -1085,17 +1255,46 @@ def exercices_deplaces(p):
         titre = render_math(q['title_html'], False)
         if len(titre) > 1 and titre[0].isupper() and titre[1].islower():
             titre = titre[0].lower() + titre[1:]   # « Exercice : estimation de… », comme les autres titres d'exercice
-        out.append('<section class="exercice-cours" id="%s"><h2>%s : %s</h2>%s</section>' % (q['ancre'], _('Exercice'), titre, s))
-    return ''.join(out)
+        s = re.sub(r'<(/?)h3([ >])', r'<\1h4\2', s)
+        if q['num'] in C.ECLATER:
+            # un exercice par intertitre : « Exercice : coefficient de détermination ajusté », etc.
+            sp = BeautifulSoup(s, 'html.parser')
+            parts, cur = [], None
+            for el in list(sp.contents):
+                if getattr(el, 'name', None) == 'h4':
+                    t = el.get_text(' ', strip=True)
+                    t = re.sub(r'^(?:[A-Z]\.)?\d+(?:\.\d+)*\s+', '', t)
+                    cur = [t, []]
+                    parts.append(cur)
+                elif cur is not None:
+                    cur[1].append(str(el))
+            for k, (t, corps) in enumerate(parts):
+                t = t[0].lower() + t[1:] if len(t) > 1 and t[1].islower() else t
+                out.append((q['ancre'] + ('' if k == 0 else '-%d' % (k + 1)), H.escape(t), ''.join(corps)))
+            continue
+        out.append((q['ancre'], titre, s))
+    return out
 
 
 def write_page(p):
     soup = p['soup']
-    body = ep_html(p['num']) + str(soup) + exercices_deplaces(p)
+    body = ep_html(p['num']) + str(soup)
+    p['_deplaces'] = exercices_deplaces(p)
     body = re.sub(r'ZZREF(\w+)ZZ', lambda m: ref_html(m.group(1), p['folder']), body)
-    body = re.sub(r'ZZLIENx([\w-]+)ZZ', lambda m: '<a href="../%s">%s</a>' % (BYNUM[m.group(1).replace('-', '.')]['target'], BYNUM[m.group(1).replace('-', '.')]['aff']), body)
+    def _lien(m):
+        q = BYNUM.get(m.group(1).replace('-', '.'))
+        if q is None:
+            print('LIEN INCONNU', p['num'], m.group(1), body[max(0, m.start() - 120):m.start()])
+            return '?'
+        return '<a href="../%s">%s</a>' % (q['target'], q['aff'])
+    body = re.sub(r'ZZLIENx([\w-]+)ZZ', _lien, body)
     soup = BeautifulSoup(body, 'html.parser')
     annonce_lignes(soup)
+    annonce_formules(soup)
+    majuscules_items(soup, p)
+    tables_regression(soup)
+    entetes_longues(soup)
+    tables_larges(soup)
     typo_soup(soup)
     colle_ponctuation(soup)
     _s2 = BeautifulSoup(str(soup), 'html.parser')

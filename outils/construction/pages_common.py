@@ -162,7 +162,7 @@ import render as R  # noqa: E402  (réutilise en-tête, pied et scripts)
 
 
 def common_page(fname, title, outil, body, scripts=(), noglossaire=True):
-    html = (R.head_html(title + ' | ' + _('Économétrie'), '') +
+    html = (R.head_html(title + ' | ' + _('Analyse de données'), '') +
             '<body data-root="" data-shared="%s" data-page="%s"%s>\n' % ('../' if LANG == 'en' else '', fname, ' data-noglossaire' if noglossaire else '') +
             R.header_html('', None, outil, chemin=fname) +
             '\n<main id="contenu" class="page-commune" style="max-width:1180px;margin:0 auto;padding:56px 32px 96px">\n' + body + '\n</main>\n'
@@ -229,7 +229,6 @@ common_page('index.html', _('Accueil'), None, '''
 </div>
 %s
 </section>
-<div class="ah-chiffres">%s</div>
 <h2 class="ah-titre">%s</h2>
 <div class="ah-cours">%s</div>
 <h2 class="ah-titre">%s</h2>
@@ -238,10 +237,10 @@ common_page('index.html', _('Accueil'), None, '''
 <a href="revisions.html"><strong>%s</strong><span>%s</span></a>
 <a href="glossaire.html"><strong>%s</strong><span>%s</span></a>
 </div>
-''' % (_('Cours en ligne'), _('Économétrie, data mining et économétrie appliquée'),
-       _('Le cours complet en pages courtes : énoncés et démonstrations, figures interactives, questions de compréhension, et des générateurs d’exercices pour s’entraîner sur des données toujours nouvelles.'),
+''' % (_('Cours Licence 3 · Master 1'), _('Économétrie, data mining et économétrie appliquée'),
+       _('De la théorie à la pratique : modéliser, tester et prévoir à partir des données.'),
        R.first_url('econometrie'), _('Commencer l’économétrie'), _('Préparer un examen'), figure_accueil(),
-       ''.join('<div><strong>%s</strong><span>%s</span></div>' % c for c in chiffres), _('Les cours'), ''.join(cartes), _('Pour s’entraîner'),
+       _('Les cours'), ''.join(cartes), _('Pour s’entraîner'),
        _('Exercices'), _('Générateurs, exercices corrigés et entraînements, filtrés par épreuve.'),
        _('Révisions'), _('Le programme de chaque épreuve et les démonstrations à savoir refaire.'),
        _('Glossaire'), _('Les définitions du cours, en français et en anglais.')))
@@ -252,7 +251,6 @@ for g in GLOSS:
     l = g['terme'][0].upper().replace('É', 'E').replace('Œ', 'O')
     lettres.setdefault(l, []).append(g)
 gl_html = ['<h1 class="titre" style="margin-bottom:12px">%s</h1>' % _('Glossaire'),
-           '<p class="chapeau">%s</p>' % (_('%d définitions, avec leur équivalent anglais et, pour les principales, un exemple d’usage. Dans le cours, les termes soulignés en pointillés affichent leur définition au survol ou au toucher.') % len(GLOSS)),
            '<label style="display:flex;align-items:center;gap:10px;border:1px solid #d6d9e0;border-radius:12px;padding:0 16px;min-height:52px;margin:28px 0 8px;max-width:520px;font-family:var(--sans)">'
            '<input type="search" id="filtre-glossaire" placeholder="' + _('Filtrer les termes…') + '" style="flex:1;border:0;outline:none;font:inherit;font-size:16px" aria-label="' + _('Filtrer le glossaire') + '"></label>',
            '<nav aria-label="' + _('Lettres') + '" style="display:flex;flex-wrap:wrap;gap:10px;font-family:var(--sans);font-size:14px;margin:16px 0 8px">' +
@@ -273,10 +271,9 @@ common_page('glossaire.html', _('Glossaire'), 'glossaire', '\n'.join(gl_html))
 
 # Exercices et Révisions : pages dynamiques
 common_page('exercices.html', _('Exercices'), 'exercices', '''
-<h1 class="titre" style="margin-bottom:10px">%s</h1>
-<p class="chapeau">%s</p>
+<h1 class="titre" style="margin-bottom:20px">%s</h1>
 <div id="exercices-app"></div>
-''' % (_('Exercices'), _('Les générateurs à seed, les exercices corrigés et les exercices d’entraînement du cours. Chaque variante a sa seed, et la seed est dans l’adresse : un lien suffit pour retrouver exactement le même énoncé.')),
+''' % (_('Exercices'),),
             scripts=('page-exercices.js',))
 common_page('revisions.html', _('Révisions'), 'revisions', '''
 <h1 class="titre" style="margin-bottom:20px">%s</h1>
@@ -289,7 +286,12 @@ common_page('revisions.html', _('Révisions'), 'revisions', '''
 gdir = f'{OUT}/generateurs'
 os.makedirs(gdir, exist_ok=True)
 src = GEN
-THEME = '<link rel="stylesheet" href="../assets/css/generateur-theme.css">\n'
+THEME = ('<link rel="stylesheet" href="../assets/css/generateur-theme.css">\n'
+         # bouton du corrigé : même libellé que les replis « Corrigé » du site, quel que soit l'état
+         '<script>document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("toggle-btn");'
+         'if(!b)return;var en=/[?&]lang=en\\b/.test(location.search),t=en?"Solution":"Corrigé";'
+         'function f(){if(b.textContent!==t)b.textContent=t;}f();'
+         'new MutationObserver(f).observe(b,{childList:true,characterData:true,subtree:true});});</script>\n')
 for k in (C.GENERATEURS if LANG == 'fr' else ()):   # générateurs partagés par les deux langues
     g = open(f'{src}/{k}.html', encoding='utf-8').read()
     i = g.rfind('</head>')

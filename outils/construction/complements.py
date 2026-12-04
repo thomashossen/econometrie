@@ -293,7 +293,7 @@ Q['5.3.2'] = [('Sans hypothèse de normalité des erreurs, le test de Student :'
 # =============================================================================
 Q['2.7'] = [('Pourquoi passe-t-on du modèle simple au modèle multiple ?', ['pour augmenter mécaniquement le \\(R^2\\)', 'pour éviter le biais d’omission et isoler l’effet propre de chaque variable', 'parce que le modèle simple est faux', 'pour supprimer les perturbations'], 1,
              'Tenir compte des autres déterminants de \\(Y\\) permet d’estimer des effets « toutes choses égales par ailleurs ».')]
-Q['3.9'] = [('Face à des erreurs autocorrélées, la méthode adaptée est :', ['la ridge', 'les MCG ou MCQG', 'supprimer la constante', 'ajouter des indicatrices'], 1,
+Q['3.10'] = [('Face à des erreurs autocorrélées, la méthode adaptée est :', ['la ridge', 'les MCG ou MCQG', 'supprimer la constante', 'ajouter des indicatrices'], 1,
              'Les MCG transforment le modèle pour retrouver des perturbations sphériques.')]
 Q['4.6'] = [('Une p-value de 0,03 conduit à rejeter (H₀) :', ['aux niveaux 5 % et 10 %, mais pas à 1 %', 'à tous les niveaux', 'à aucun niveau', 'au niveau 1 % seulement'], 0,
              'On rejette dès que le niveau du test dépasse la p-value.')]
@@ -483,10 +483,68 @@ Q['D.6.2'] = [('Entre deux modèles, on retient celui dont l’AIC est :', ['le 
               ('Avec \\(n=100\\), ajouter un coefficient augmente la pénalité du BIC de :', ['2', '\\(\\ln 100\\approx 4{,}6\\)', '100', '1'], 1,
                'La pénalité du BIC vaut \\(\\ln n\\) par coefficient, contre 2 pour l’AIC.')]
 
+# =============================================================================
+# Chapitre 1 : notions complémentaires (complements_cours.tex, identifiants 1.3.1a…)
+# =============================================================================
+R['1.3.1a'] = ['Suite arithmétique : \\(u_n=u_0+nr\\) ; suite géométrique : \\(u_n=u_0q^n\\), qui tend vers 0 si \\(|q|<1\\).',
+               'Suite arithmético-géométrique \\(u_{n+1}=au_n+b\\) : \\(u_n=a^n(u_0-\\ell)+\\ell\\) avec \\(\\ell=b/(1-a)\\) ; elle converge vers \\(\\ell\\) si \\(|a|<1\\).',
+               'La série géométrique converge si et seulement si \\(|q|<1\\), vers \\(1/(1-q)\\) ; la série de Riemann de terme général \\(1/n^\\alpha\\) converge si et seulement si \\(\\alpha>1\\).']
+Q['1.3.1a'] = [('Un stock vérifie \\(K_{n+1}=0{,}9K_n+20\\) pour tout entier \\(n\\). Vers quelle valeur converge-t-il ?', ['20', '180', '200', '222'], 2,
+                'Le point fixe vaut \\(20/(1-0{,}9)=200\\), et la suite y converge car \\(|0{,}9|<1\\).'),
+               ('Si le terme général d’une série tend vers 0, la série converge.', VF, 1,
+                'La série harmonique, de terme général \\(1/n\\), diverge alors que \\(1/n\\) tend vers 0.')]
+R['1.3.1b'] = ['Le nombre dérivé est la pente de la tangente et, en économie, une grandeur marginale ; \\((uv)^{\\prime}=u^{\\prime}v+uv^{\\prime}\\) et \\((g\\circ u)^{\\prime}=u^{\\prime}\\times(g^{\\prime}\\circ u)\\).',
+               'Si \\(f^{\\prime}\\geq 0\\) sur un intervalle, \\(f\\) y est croissante ; si \\(f^{\\prime\\prime}\\geq 0\\), \\(f\\) y est convexe.',
+               'Si \\(f\\) est convexe et \\(f^{\\prime}(a)=0\\), \\(f\\) admet un minimum global en \\(a\\) ; si \\(f\\) est concave, un maximum global.']
+Q['1.3.1b'] = [('La fonction \\(x\\mapsto x^3\\) vérifie \\(f^{\\prime}(0)=0\\). En 0, elle admet :', ['un minimum local', 'un maximum local', 'ni minimum ni maximum', 'un minimum global'], 2,
+                'Elle est strictement croissante : la condition \\(f^{\\prime}(a)=0\\) est nécessaire, pas suffisante.'),
+               ('Une fonction de production concave traduit des rendements marginaux :', ['croissants', 'constants', 'décroissants', 'négatifs'], 2,
+                'On a \\(f^{\\prime\\prime}\\leq 0\\) : la productivité marginale \\(f^{\\prime}\\) diminue.')]
+R['1.3.1c'] = ['Développement limité à l’ordre 1 : \\(f(a+h)=f(a)+f^{\\prime}(a)h+o(h)\\) ; en particulier \\(\\ln(1+x)\\approx x\\) pour \\(x\\) petit.',
+               'Les solutions de \\(y^{\\prime}=ay\\) sont les fonctions \\(t\\mapsto C\\mathrm{e}^{at}\\), où \\(C\\) est un réel.',
+               'Intégrale : \\(\\int_a^b f(x)\\,\\mathrm{d}x=F(b)-F(a)\\) pour toute primitive \\(F\\) de \\(f\\) ; \\(\\int_1^{+\\infty}\\mathrm{d}x/x^\\alpha\\) converge si et seulement si \\(\\alpha>1\\).']
+Q['1.3.1c'] = [('Un prix passe de 100 à 103. La variation de son logarithme vaut environ :', ['0,03', '0,3', '3', '1,03'], 0,
+                '\\(\\ln(1{,}03)\\approx 0{,}03\\) : une variation de logarithme se lit comme un taux de croissance.'),
+               ('Une primitive de \\(x\\mapsto 2x\\,\\mathrm{e}^{x^2}\\) est :', ['\\(x\\mapsto\\mathrm{e}^{x^2}\\)', '\\(x\\mapsto x^2\\mathrm{e}^{x^2}\\)', '\\(x\\mapsto 2\\mathrm{e}^{x^2}\\)', '\\(x\\mapsto\\mathrm{e}^{2x}\\)'], 0,
+                'La fonction est de la forme \\(u^{\\prime}\\mathrm{e}^{u}\\), avec \\(u(x)=x^2\\).')]
+R['1.3.2a'] = ['Différentielle totale : \\(\\mathrm{d}f=\\sum_i\\frac{\\partial f}{\\partial x_i}\\,\\mathrm{d}x_i\\) ; une dérivée partielle mesure un effet toutes choses égales par ailleurs.',
+               'Si \\(F(x,y)=0\\) définit \\(y\\) comme fonction de \\(x\\), alors \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x}=-\\frac{\\partial F/\\partial x}{\\partial F/\\partial y}\\).',
+               'Une fonction homogène de degré \\(k\\) vérifie \\(\\sum_i x_i\\,\\frac{\\partial f}{\\partial x_i}=kf\\) (théorème d’Euler) ; le degré 1 correspond à des rendements d’échelle constants.']
+Q['1.3.2a'] = [('La fonction de production \\(F(K,L)=K^{0{,}3}L^{0{,}6}\\) a des rendements d’échelle :', ['croissants', 'constants', 'décroissants', 'indéterminés'], 2,
+                'Elle est homogène de degré \\(0{,}9<1\\).'),
+               ('Le long de la courbe d’indifférence \\(xy=10\\), la pente \\(\\mathrm{d}y/\\mathrm{d}x\\) au point \\((2,5)\\) vaut :', ['\\(-2{,}5\\)', '\\(-0{,}4\\)', '\\(2{,}5\\)', '\\(-5\\)'], 0,
+                'Avec \\(U(x,y)=xy\\), la pente vaut \\(-\\frac{\\partial U/\\partial x}{\\partial U/\\partial y}=-\\frac{y}{x}=-\\frac{5}{2}\\).')]
+R['1.4.0a'] = ['Position : moyenne, médiane (robuste aux valeurs extrêmes), quantiles et mode.',
+               'Dispersion : variance \\(\\overline{x^2}-\\overline{x}^{\\,2}\\), écart-type, écart interquartile \\(Q_3-Q_1\\) et coefficient de variation.',
+               'Histogramme et boîte à moustaches pour une variable quantitative ; diagramme en barres pour une variable qualitative.']
+Q['1.4.0a'] = [('On multiplie par dix le revenu le plus élevé d’un échantillon. Quel indicateur ne change pas ?', ['la moyenne', 'la médiane', 'la variance', 'l’étendue'], 1,
+                'La médiane ne dépend que des observations centrales de l’échantillon ordonné.'),
+               ('Le niveau de diplôme est une variable :', ['quantitative continue', 'quantitative discrète', 'qualitative nominale', 'qualitative ordinale'], 3,
+                'Ses modalités sont des catégories ordonnées.')]
+R['1.4.2a'] = ['Bernoulli \\(\\mathcal B(p)\\) : espérance \\(p\\), variance \\(p(1-p)\\) ; binomiale \\(\\mathcal B(n,p)\\) : \\(np\\) et \\(np(1-p)\\) ; Poisson \\(\\mathcal P(\\lambda)\\) : \\(\\lambda\\) et \\(\\lambda\\).',
+               'Exponentielle \\(\\mathcal E(\\lambda)\\) : espérance \\(1/\\lambda\\) ; si \\(X\\) suit la loi \\(\\mathcal N(\\mu,\\sigma^2)\\), alors \\((X-\\mu)/\\sigma\\) suit la loi \\(\\mathcal N(0,1)\\).',
+               'Khi-deux : somme de \\(k\\) carrés de variables \\(\\mathcal N(0,1)\\) indépendantes ; Student : \\(Z/\\sqrt{V/k}\\) ; Fisher : rapport de deux khi-deux divisés par leurs degrés de liberté.']
+Q['1.4.2a'] = [('Si \\(X\\) suit la loi \\(\\mathcal N(2,9)\\), la variable \\((X-2)/3\\) suit la loi :', ['\\(\\mathcal N(0,1)\\)', '\\(\\mathcal N(0,3)\\)', '\\(\\mathcal N(2,1)\\)', '\\(\\mathcal T(9)\\)'], 0,
+                'On centre et on réduit, avec \\(\\sigma=\\sqrt{9}=3\\).'),
+               ('Le carré d’une variable de loi \\(\\mathcal T(k)\\) suit la loi :', ['\\(\\chi^2(k)\\)', '\\(\\mathcal F(1,k)\\)', '\\(\\mathcal F(k,1)\\)', '\\(\\mathcal N(0,1)\\)'], 1,
+                'C’est pourquoi un test de Student bilatéral équivaut à un test de Fisher à une contrainte.')]
+R['1.4.4'] = ['Un estimateur est sans biais si son espérance est égale au paramètre ; son erreur quadratique moyenne est la somme de sa variance et du carré de son biais.',
+              'Le maximum de vraisemblance retient la valeur du paramètre qui rend les données observées les plus vraisemblables.',
+              'On rejette \\((H_0)\\) au niveau \\(\\alpha\\) si et seulement si la p-valeur est inférieure à \\(\\alpha\\) ; ne pas rejeter \\((H_0)\\) ne prouve pas qu’elle est vraie.']
+Q['1.4.4'] = [('Un test a une p-valeur de 0,03. Au niveau de 5 % :', ['on rejette \\((H_0)\\)', 'on ne rejette pas \\((H_0)\\)', '\\((H_1)\\) est vraie avec certitude', 'on ne peut pas conclure'], 0,
+               'Comme \\(0{,}03<0{,}05\\), la statistique observée est trop extrême pour être compatible avec \\((H_0)\\) à ce niveau.'),
+              ('Pour diviser par deux la largeur d’un intervalle de confiance sur une moyenne, il faut multiplier la taille de l’échantillon par :', ['2', '4', '\\(\\sqrt{2}\\)', '8'], 1,
+               'La largeur de l’intervalle décroît comme \\(1/\\sqrt{n}\\).')]
+Q.setdefault('1.3.1', []).append(('Quelle est la limite de \\(x^{10}\\mathrm{e}^{-x}\\) lorsque \\(x\\) tend vers \\(+\\infty\\) ?', ['0', '1', '\\(+\\infty\\)', 'elle n’existe pas'], 0,
+                                  'Par croissances comparées, l’exponentielle l’emporte sur toute puissance.'))
+Q.setdefault('1.4.2', []).append(('Si \\(\\mathbb{E}[u|X]=0\\), alors :', ['\\(u\\) et \\(X\\) sont indépendantes', '\\(\\mathbb{E}[u]=0\\) et \\(\\mathbf{Cov}(X,u)=0\\)', '\\(\\mathbf{Var}(u)=0\\)', '\\(X\\) est constante'], 1,
+                                  'Cela découle de la loi des espérances itérées ; la réciproque est fausse.'))
+Q.setdefault('1.4.3', []).append(('D’après le théorème central limite, pour \\(n\\) grand, la moyenne empirique de \\(n\\) variables indépendantes de même loi, d’espérance \\(\\mu\\) et de variance \\(\\sigma^2\\), suit approximativement la loi :', ['\\(\\mathcal N(\\mu,\\sigma^2)\\)', '\\(\\mathcal N(\\mu,\\sigma^2/n)\\)', '\\(\\mathcal N(0,1)\\)', 'la loi commune des \\(X_i\\)'], 1,
+                                  'Sa variance vaut \\(\\sigma^2/n\\), quelle que soit la loi des \\(X_i\\).'))
 
 # Les compléments de cours sont insérés dans les chapitres (complements_cours.tex) :
 # on regroupe ici leurs points et questions sous les numéros définitifs.
-_PLACE = {'D.1.1': '3.8.4', 'D.1.2': '3.8.5', 'D.1.3': '3.8.6', 'D.1.4': '3.8.7', 'D.1.5': '3.8.8', 'D.2.1': '2.6.4', 'D.2.2': '2.6.5', 'D.3.1': '4.2.4', 'D.3.2': '4.2.4', 'D.3.3': '4.2.5', 'D.5.1': '4.2.6', 'D.5.2': '4.2.6', 'D.4.1': '4.4.4', 'D.4.2': '4.4.4', 'D.6.1': '3.7.4', 'D.6.2': '3.7.4'}
+_PLACE = {'D.1.1': '3.8.4', 'D.1.2': '3.9.1', 'D.1.3': '3.9.2', 'D.1.4': '3.9.3', 'D.1.5': '3.9.4', 'D.2.1': '2.6.4', 'D.2.2': '2.6.4', 'D.3.1': '4.2.4', 'D.3.2': '4.2.4', 'D.3.3': '4.2.4', 'D.5.1': '4.2.5', 'D.5.2': '4.2.5', 'D.4.1': '4.4.4', 'D.4.2': '4.4.4', 'D.6.1': '3.7.4', 'D.6.2': '3.7.4'}
 for _old, _new in _PLACE.items():
     for _D in (R, Q):
         if _old in _D:

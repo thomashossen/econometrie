@@ -16,13 +16,19 @@ HORS_PROGRAMME = {'5'}
 # - Les exercices qui existent aussi sur le site d'exercices sont remplacés par le générateur
 #   correspondant, intégré à la page de cours pertinente (renvois du LaTeX redirigés vers lui).
 # - Les autres sont placés à la fin de la page de cours dont ils relèvent.
-ANNEXE_REMPLACEE = {'A.1.4': 'econ5',
+ANNEXE_REMPLACEE = {'A.1.1': 'econ1', 'A.1.2': 'econ9', 'A.1.3': 'econ4', 'A.1.4': 'econ5',
                     'A.2.4': 'econ13', 'A.2.5': 'econ10', 'A.3.1': 'econ3', 'A.3.2': 'econ2', 'A.3.3': 'econ2',
                     'A.3.4': 'econ15', 'A.3.5': 'econ14', 'A.3.6': 'econ11', 'A.4.1': 'econ6', 'A.4.2': 'econ6',
                     'A.4.3': 'econ8', 'A.4.4': 'econ12', 'A.4.5': 'econ7', 'A.4.6': 'econ7'}
-# (les exercices A.1.1 à A.1.3 sont gardés : le chapitre 3 et le chapitre de R reprennent leurs données)
-ANNEXE_DEPLACEE = {'A.1.1': '2.5.2', 'A.1.2': '2.5.1', 'A.1.3': '2.6.5',
-                   'A.2.1': '3.1.2', 'A.2.2': '3.7.3', 'A.2.3': '3.7.2', 'B.8.8.1': 'B.1.2', 'B.8.8.2': 'B.2.4', 'B.8.8.3': 'B.7.3'}
+# (A.1.1 à A.1.3 sont des énoncés des générateurs du CC1 : engrais -> econ1, revenu et consommation ->
+#  econ9, magnétoscopes -> econ4 ; les renvois du chapitre 3 et du chapitre de R mènent au générateur.)
+# Le QCM de révision de data mining (B.8.8) est éclaté en questions de compréhension (comprehension.py).
+ANNEXE_DEPLACEE = {'A.2.1': '3.1.3', 'A.2.2': '3.7.3', 'A.2.3': '3.7.2'}
+# Renvoi vers un exercice remplacé par un générateur : seed qui reproduit l'énoncé d'origine
+# (A.1.1, ventes d'engrais : seed 1 du générateur econ1)
+GRAINE_RENVOI = {'A.1.1': 1}
+# Exercices déplacés présentés comme plusieurs exercices, un par intertitre
+ECLATER = {'A.2.2'}
 ACQUIS = {'1'}
 
 # ---------------------------------------------------------------------------
@@ -42,13 +48,13 @@ GENERATEURS = {
                    epreuves=['CC2'], notions='Écriture matricielle, moindres carrés généralisés, moindres carrés pondérés, estimateur BLUE'),
     'econ3': dict(titre='Tests d’hypothèses', cours='econometrie', chap='4', page='4.2.2',
                   epreuves=['CC2'], notions='Tests de Student unilatéraux et bilatéraux, test d’une combinaison linéaire de coefficients'),
-    'econ6': dict(titre='Commenter une table de régression', cours='econometrie', chap='4', page='4.2.3',
+    'econ6': dict(titre='Commenter une table de régression', cours='econometrie', chap='4', page='4.2.5',
                   epreuves=['CC2'], notions='Hypothèses de Gauss-Markov, R² ajusté, test de Fisher global, intervalle de confiance, interaction'),
     'econ8': dict(titre='Comparaison de modèles emboîtés', cours='econometrie', chap='4', page='4.2.3',
                   epreuves=['CC2'], notions='Qualité de l’estimation, intervalle de confiance, test de Fisher sur un sous-ensemble, élasticité aux moyennes'),
     'econ7': dict(titre='Problème d’économétrie', cours='econometrie', chap='4', page='4.6',
                   epreuves=['Examen final'], notions='Forme matricielle, absence de biais, Fisher, Durbin-Watson, Chow, White, moindres carrés pondérés'),
-    'econ10': dict(titre='Modèle logit et rapport de cotes', cours='econometrie', chap='3', page='3.8.5',
+    'econ10': dict(titre='Modèle logit et rapport de cotes', cours='econometrie', chap='3', page='3.9.1',
                    epreuves=[], notions='Modèle logit, rapport de cotes, effets marginaux'),
     'econ15': dict(titre='Test de Chow de changement structurel', cours='econometrie', chap='4', page='4.2.4',
                    epreuves=[], notions='Test de Fisher, modèle contraint et non contraint, rupture structurelle'),
@@ -56,7 +62,7 @@ GENERATEURS = {
                    epreuves=[], notions='Moindres carrés généralisés, systèmes d’équations'),
     'econ11': dict(titre='Endogénéité et variables instrumentales', cours='econometrie', chap='5', page='5.2.2',
                    epreuves=[], notions='Endogénéité, variables instrumentales, doubles moindres carrés'),
-    'econ5': dict(titre='Le modèle chain ladder', cours='econometrie', chap='2', page='2.6.1',
+    'econ5': dict(titre='Le modèle chain ladder', cours='econometrie', chap='3', page='3.7.1',
                   epreuves=[], notions='Triangle de liquidation, coefficients de développement, provisions'),
     'econ12': dict(titre='Problème d’économétrie appliquée avec R ou Python', cours='econometrie-appliquee', chap='A.5', page='A.5.3',
                    epreuves=[], notions='Lecture de sorties R ou Python, diagnostics, tests',
@@ -90,9 +96,9 @@ DANS_LES_SUJETS = {
     '2.5.2': ['econ1'],
     '2.6.2': ['A.2.3'],
     '2.6.3': ['econ1', 'econ4'],
-    '2.6.4': ['econ4'], '2.6.5': ['econ4'],
+    '2.6.4': ['econ4'],
     '3.7.4': ['econ8'],
-    '3.8.5': ['econ10'], '3.8.7': ['econ10'], '3.8.8': ['econ10'],
+    '3.9.1': ['econ10'], '3.9.3': ['econ10'], '3.9.4': ['econ10'],
     '3.2.1': ['econ2', 'econ7'],
     '3.2.2': ['econ2', 'econ7'],
     '3.3.1': ['econ7'],
@@ -107,7 +113,7 @@ DANS_LES_SUJETS = {
     '4.1.2': ['econ6', 'econ3'],
     '4.2.2': ['econ3', 'econ6', 'econ8', 'econ7'],
     '4.2.3': ['econ6', 'econ8', 'econ7', 'econ2'],
-    '4.2.4': ['econ15', 'econ7'], '4.2.5': ['econ15'],
+    '4.2.4': ['econ15', 'econ7'],
     '4.4.4': ['econ7'],
     '4.3.1': ['econ7'],
     '4.4.3': ['econ7'],
@@ -171,7 +177,7 @@ FIGURES = {
     'B.9.3': ['drawdown'],
     '2.6.4': ['logistique'],
     '4.2.4': ['chow'],
-    '4.2.6': ['prevision'],
+    '4.2.5': ['prevision'],
 }
 
 # Programme des épreuves (page Révisions)

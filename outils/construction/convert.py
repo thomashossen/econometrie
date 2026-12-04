@@ -14,7 +14,7 @@ import unicodedata
 import texparse as T
 import retouches_site as RS
 
-from config import WORK, LANG
+from config import WORK, LANG, SRC
 os.makedirs(WORK, exist_ok=True)
 
 FILES = [
@@ -270,6 +270,47 @@ RETOUCHES = [
 ]
 
 
+def _table_fisher(niveau):
+    """Tables de Fisher : les deux moitiés du PDF (colonnes 1 à 7, puis 8 à 30) réunies en une seule table."""
+    lignes = {}
+    entete = []
+    ordre = []
+    for moitie in ('1', '2'):
+        src = open(os.path.join(SRC, '02_r', 'fisher%s%s.tex' % (niveau, moitie)), encoding='utf-8').read()
+        corps = src[src.index('\\begin{tabular}'):src.index('\\end{tabular}')]
+        rangs = [r.strip() for r in re.split(r'\\\\', corps.split('\\hline', 1)[1])]
+        rangs = [re.sub(r'\\hline', '', r).strip() for r in rangs]
+        rangs = [r for r in rangs if r]
+        entete += [c.strip() for c in rangs[0].split('&')[1:]]
+        for r in rangs[1:]:
+            cel = [c.strip() for c in r.split('&')]
+            if cel[0] not in lignes:
+                lignes[cel[0]] = []
+                ordre.append(cel[0])
+            lignes[cel[0]] += cel[1:]
+    n = len(entete)
+    out = ['\\begin{tabular}{r' + 'r' * n + '}', '\\hline', ' & ' + ' & '.join(entete) + ' \\\\', '\\hline']
+    out += ['%s & %s \\\\' % (k, ' & '.join(lignes[k])) for k in ordre]
+    out += ['\\hline', '\\end{tabular}']
+    return '\n'.join(out)
+
+
+# Tables de Fisher : une seule table par niveau de risque ; intertitres sans lettre
+# (les \\input sont déjà inclus : on reconnaît les tables à leur contenu)
+RETOUCHES.append(('chap99_annexes.tex', r'\\newpage\s*\\paragraph\{[abc]\) Niveau de risque [^\n]*?\(suite\)\.\}.*?\\end\{table\}', ''))
+
+
+def _fusion_fisher(m):
+    if '& 1 & 2 & 3 & 4 & 5 & 6 & 7' not in m.group(3):
+        return m.group(0)
+    return m.group(1) + _table_fisher('%d' % (100 - int(m.group(2))))
+
+
+RETOUCHES.append(('chap99_annexes.tex', r'(\\paragraph\{[abc]\) Niveau de risque \$\{\\bm\{\\alpha\}\}\$ = (\d+)~\\%\.\}.*?)(\\begin\{table\}.*?\\end\{table\})', _fusion_fisher))
+RETOUCHES.append(('chap99_annexes.tex', r'\\paragraph\{[abc]\) Niveau de risque \$\{\\bm\{\\alpha\}\}\$ = (\d+)~\\%\.\}',
+                  lambda m: '\\paragraph{Niveau de risque $\\alpha=%s$~\\%%.}' % m.group(1)))
+
+
 def front_matter():
     """Pages « Présentation » de chaque cours (apropos.py)."""
     out = []
@@ -291,17 +332,35 @@ def inserer_complements(pages):
     blocs = re.split(r'\\apres\{([^}]*)\}', src)
     for k in range(1, len(blocs), 2):
         cible, texte = blocs[k].strip(), blocs[k + 1]
+        zero = cible.endswith('.0')
+        if zero:
+            # \\apres{3.9.0} : premières sous-sections de la section 3.9
+            cible = cible[:-2]
         idx = next(i for i, p in enumerate(pages) if p.get('num') == cible)
         ref = pages[idx]
-        base, n = cible.rsplit('.', 1)
-        n = int(n)
+        sec = cible if zero else ref.get('sec')
+        if zero:
+            ref['has_subs'] = True
+        suiv = pages[idx + 1] if idx + 1 < len(pages) else {}
+        # au milieu d'une section : identifiants 1.3.1a, 1.3.1b… (ou 1.4.0a… en tête de section) ;
+        # les numéros affichés sont recalculés par renumeroter
+        milieu = suiv.get('kind') == 'sub' and suiv.get('sec') == sec
+        if zero:
+            base, n = cible, 0
+        else:
+            base, n = cible.rsplit('.', 1)
+            n = int(n)
         morceaux = re.split(r'\\subsection\{', texte)[1:]
-        for m in morceaux:
+        for r, m in enumerate(morceaux):
             titre, j = T.read_group('{' + m, 0)
-            n += 1
+            if milieu:
+                num = (cible + '.0' if zero else cible) + 'abcdefgh'[r]
+            else:
+                n += 1
+                num = '%s.%d' % (base, n)
             idx += 1
-            pages.insert(idx, dict(kind='sub', chap=ref['chap'], num='%s.%d' % (base, n), title=titre, short=None,
-                                   body=m[j - 1:], course=ref['course'], sec=ref.get('sec'), file='complements_cours.tex',
+            pages.insert(idx, dict(kind='sub', chap=ref['chap'], num=num, title=titre, short=None,
+                                   body=m[j - 1:], course=ref['course'], sec=sec, file='complements_cours.tex',
                                    complement=True))
 
 
@@ -349,6 +408,89 @@ def eclater_qcm(pages):
         body = QCM_CONSIGNE + '\n\n' + enonce + '\n\n\\begin{meth}\n' + co.strip() + '\n\\end{meth}\n'
         pages.insert(i + n, dict(kind='sub', chap='B', num='B.8.8.%d' % n, title=QCM_TITRES[n - 1], short=None,
                                  body=body, course='data-mining', sec='B.8', file=q['file'], qcm=True))
+    return pages
+
+
+EXO_TRADING_TITRE = "Superposer la stratégie et le cours de l'Ethereum"
+EXO_TRADING_ENONCE = r"""Ce petit exercice de codage prolonge le code de la stratégie des trois soldats construit dans les parties précédentes (140~lignes). On souhaite superposer, sur un même graphique, la courbe de l'évolution de la stratégie et celle du cours de clôture de l'Ethereum. On donne ci-dessous l'architecture du code: seules quelques informations manquent (sept en \texttt{R}, cinq en \texttt{Python}), indiquées par des points de suspension.
+
+\begin{code}
+\begin{lstlisting}[firstnumber = 141]
+@@TROUS@@
+\end{lstlisting}
+\end{code}
+
+Le graphique attendu, enregistré sous le nom \og\texttt{plot.pdf}\fg, est le suivant:
+
+\begin{center}
+\includegraphics[width=10cm]{02_r/plot}
+\end{center}
+
+\begin{enumerate}[leftmargin=*]
+\item Compléter les informations manquantes pour que le code renvoie le graphique attendu.
+\item Que remarquez-vous dans le choix des échelles du graphique? Dans quelle mesure la \og double échelle\fg{} de l'axe des ordonnées permet-elle de bien retranscrire la performance de la stratégie relativement à celle du sous-jacent?
+\item Analyser la performance de la stratégie en une page environ, en prenant appui sur les critères d'évaluation d'un bon \emph{backtest} présentés dans cette page.
+\end{enumerate}
+
+\begin{meth}
+\textsc{Question 1.} À la ligne 148, l'argument \texttt{main} donne le titre du graphique, qui se lit sur le graphique attendu (la syntaxe \texttt{"ligne 1 \textbackslash n ligne 2"} force le retour à la ligne). La syntaxe type du graphe d'une courbe est \texttt{plot(x, y)}, où \texttt{y} est la variable représentée en ordonnée (le prix de clôture, puis la performance de la stratégie) et \texttt{x} la variable en abscisse, la date: c'est la colonne \texttt{week} de la base \texttt{db\_week}, d'où \texttt{db\_week\$week} aux lignes 148 et 154. À la ligne 151, les bornes de l'axe des abscisses sont la date la plus ancienne et la date la plus récente de cette même colonne. Enfin, le vecteur \texttt{lnames} de la ligne 157 (pour \emph{legend names}) contient les deux libellés de la légende, affichée en haut à gauche par la ligne 158. Le code complété est donc le suivant:
+
+\begin{code}
+\begin{lstlisting}[firstnumber = 141]
+@@COMPLET@@
+\end{lstlisting}
+\end{code}
+
+\textsc{Question 2.} Les deux courbes n'ont pas la même échelle: le cours de l'Ethereum se lit sur l'axe de gauche (en bleu, de 0 à environ 4500~USDT), la performance cumulée de la stratégie sur l'axe de droite (en rouge, de 0 à environ 900~\%). Chaque échelle est choisie pour que sa courbe occupe toute la hauteur du graphique: la double échelle permet donc de comparer le \emph{calendrier} des deux évolutions (à quels moments la stratégie gagne quand le cours monte, comment elle réagit quand il chute), mais pas leur \emph{ampleur}. La hauteur relative des deux courbes ne dépend que du choix des échelles et ne dit rien de la performance de l'une par rapport à l'autre. Pour comparer les performances, il faut les exprimer dans la même unité: le cours passe d'environ 300 à environ 3000~USDT, soit une hausse de l'ordre de 900~\%{} pour une simple détention de l'Ethereum (\emph{buy-and-hold}), quand la stratégie finit autour de 450~\%. Le graphique, s'il est lu trop vite, flatte donc la stratégie.
+
+\textsc{Question 3.} Éléments de réponse. La performance finale est inférieure à celle d'une détention simple de l'Ethereum. Les longs paliers horizontaux de la courbe rouge montrent que la stratégie est rarement en position: l'essentiel des gains se concentre sur quelques semaines (début 2018, fin 2021). En contrepartie, elle a préservé l'essentiel de ses gains pendant la chute du cours de 2018, ce que n'aurait pas fait une détention simple. Son \emph{drawdown} est en revanche très élevé (de plus de 400~points de pourcentage entre 2020 et le printemps 2021), bien au-delà du seuil de 20 à 30~\%{} toléré pour un \emph{trader} professionnel. La période de test (244~semaines) est enfin courte pour un \emph{timeframe} hebdomadaire: la stratégie sert d'exemple pour apprendre à construire et analyser un \emph{backtest}, pas de stratégie à mettre en œuvre.
+\end{meth}
+"""
+
+EXO_TRADING_R_COMPLET = r"""perf <- as.data.frame(db_week_ts$cumul)
+rownames(perf) <- seq(length = nrow(perf))
+db_week$perf   <- perf$cumul
+db_week$week   <- as.character(db_week$week)
+db_week$week   <- as.Date(db_week$week)
+
+pdf("plot.pdf")
+plot(main = "Étude de la stratégie des trois soldats : \n l'exemple d'Ethereum (ETH)", db_week$week, db_week$Close, type = "l", 
+     col = "blue", las = 1, xaxt = "n", xlab = "", yaxt = "n", ylab = "") 
+axis(side = 2, col = "blue", col.axis = "blue", las = 1) 
+axis.Date(side = 1, at = seq(min(db_week$week), max(db_week$week), by = "3 mon"), 
+          format = "%b. %Y", las = 2) 
+par(new = TRUE) 
+plot(main = "", db_week$week, db_week$perf, type = "l", 
+     col = "red",  axes = FALSE, xlab = "", ylab = "") 
+axis(side = 4, col = "red", col.axis = "red", las = 1)
+lnames <- c("Prix de clôture de l'Ethereum (en USDT)", "Performance cumulée de la stratégie (en %)")
+legend("topleft", legend = lnames, col = c("blue", "red"), 
+       lty = "solid",  cex = 0.85)
+dev.off() """
+
+
+def exercice_trading(pages):
+    """Page 2.3 d'économétrie appliquée : le petit exercice de codage (coup de pouce, code à trous et
+    graphique attendu) devient un exercice de fin de page, avec son corrigé ; la liste de questions
+    « Avez-vous bien retenu l'essentiel ? » est remplacée par des questions de compréhension."""
+    i = next(k for k, p in enumerate(pages) if p['num'] == 'B.9.3')
+    q = pages[i]
+    b = q['body']
+    a = b.index('\\begin{pouce}\nPour vous guider dans la réalisation du petit exercice de codage')
+    c0 = b.index('\\begin{code}\nCommençons tout d', a)
+    z = b.index('\\end{code}', c0) + len('\\end{code}')
+    bloc = b[c0:z]
+    l0 = bloc.index('\\begin{lstlisting}[firstnumber = 141]\n') + len('\\begin{lstlisting}[firstnumber = 141]\n')
+    code_trous = bloc[l0:bloc.index('\\end{lstlisting}', l0)].rstrip('\n')
+    b = b[:a] + b[z:]
+    r0 = b.index("\\textbf{Avez-vous bien retenu l'essentiel du cours d'introduction au \\emph{trading} algorithmique?}")
+    r1 = b.index('\\end{itemize}', r0) + len('\\end{itemize}')
+    b = b[:r0] + b[r1:]
+    q['body'] = b
+    corps = EXO_TRADING_ENONCE.replace('@@TROUS@@', code_trous).replace('@@COMPLET@@', EXO_TRADING_R_COMPLET)
+    pages.insert(i + 1, dict(kind='sub', chap='B', num='B.9.3.1', title=EXO_TRADING_TITRE, short=None, body=corps,
+                             course=q['course'], sec=q.get('sec', 'B.9'), file=q['file'], hote='B.9.3',
+                             niv=None, aff='', achap=''))
     return pages
 
 
@@ -417,6 +559,12 @@ def renumeroter(pages):
             p['aff'] = base + n[3:]
             p['achap'] = base
             p['niv'] = 'chapter' if p['kind'] == 'section' else 'section'
+    # économétrie : sous-sections numérotées dans l'ordre (compléments insérés au milieu d'une section)
+    compte = {}
+    for p in pages:
+        if p['course'] == 'econometrie' and p['niv'] == 'sub' and p.get('sec') and p['aff']:
+            compte[p['sec']] = compte.get(p['sec'], 0) + 1
+            p['aff'] = '%s.%d' % (p['sec'], compte[p['sec']])
     return pages
 
 
@@ -476,6 +624,7 @@ def main():
     inserer_complements(pages)
     pages = eclater_qcm(pages)
     pages = renumeroter(pages)
+    pages = exercice_trading(pages)
     if LANG == 'en':
         from i18n import traduire as TRAD
         TRAD.traduire_pages(pages)

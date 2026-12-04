@@ -1,0 +1,54 @@
+@@ b5ce33d7b3
+\subsubsection{The Chow statistic}
+@@ 87bcffa5ab
+\subsubsection{The Chow test with dummy variables}
+@@ df84e5b1c6
+\subsubsection{The White estimator}
+@@ c58dd1598a
+The formula of the previous proposition is called a \og sandwich\fg{} formula: the matrix ⟨1⟩, which contains all the information on the form of the disturbances, is squeezed between two matrices ⟨2⟩. When the disturbances are independent but heteroskedastic, ⟨3⟩ is diagonal, with diagonal terms ⟨4⟩. Denoting by ⟨5⟩ the ⟨6⟩-th row of ⟨7⟩, we have ⟨8⟩, and only the diagonal terms remain:
+@@ 921d1bdc69
+Each variance ⟨1⟩ cannot be estimated from a single observation. But this is not needed: it suffices to estimate the square matrix of order ⟨2⟩ defined by the average ⟨3⟩, whose size does not depend on ⟨4⟩. White (1980) showed that, to do so, it suffices to replace each ⟨5⟩ by the square of the corresponding residual, which leads to the following estimator:
+@@ 2320688bc9
+The square roots of its diagonal terms are the \emph{heteroskedasticity-robust standard errors}.
+@@ bb77304ff3
+⟨1⟩[Consistency of the White estimator]
+Assume that the pairs ⟨2⟩ are independent, with ⟨3⟩ and bounded fourth-order moments, and that ⟨4⟩ converges in probability to an invertible matrix ⟨5⟩. Then:
+@@ 00e4d04e34
+where ⟨1⟩. The Student statistics computed with White standard errors therefore asymptotically follow the ⟨2⟩ distribution, whether the disturbances are heteroskedastic or not.
+⟨3⟩
+@@ 06b158e922
+⟨1⟩
+The residual can be written ⟨2⟩. Expanding its square gives the following decomposition:
+@@ f1d8f347f3
+Under these assumptions, the estimator ⟨1⟩ is consistent, so that ⟨2⟩ tends to ⟨3⟩ in probability. The second and third terms are products of ⟨4⟩ with averages of terms whose moments are bounded, which remain bounded in probability: they therefore tend to ⟨5⟩. As for the first term, we have:
+@@ b915162983
+The terms of this average are independent, centred (since ⟨1⟩) and have bounded variances: by the weak law of large numbers, their average tends to ⟨2⟩ in probability. Finally, ⟨3⟩, and the central limit theorem applied to the independent and centred vectors ⟨4⟩ shows that ⟨5⟩ is asymptotically normal, with asymptotic variance-covariance matrix ⟨6⟩, where ⟨7⟩ is the limit of ⟨8⟩. Since ⟨9⟩ times the White estimator converges to this matrix, the robust Student statistics are asymptotically standard normal.
+⟨10⟩
+@@ 776f3d1777
+In the simple linear model ⟨1⟩, the formula takes an explicit form. We have ⟨2⟩, with ⟨3⟩, hence, by independence of the disturbances, ⟨4⟩. The White standard error of ⟨5⟩ is therefore the square root of the following quantity:
+@@ b4accf7b67
+Under homoskedasticity, ⟨1⟩ for every ⟨2⟩ and we recover ⟨3⟩. Comparing the two formulas is instructive: the classical standard error is too small when the variance of the disturbances is largest for the observations far from the mean of ⟨4⟩, a frequent situation in cross-sections (the spending of well-off households is more dispersed than that of modest households), and too large in the opposite case.
+@@ d5ffccd571
+In small samples, the squared residuals underestimate the variances ⟨1⟩ on average, especially for observations with high leverage ⟨2⟩, the diagonal term of the projection matrix ⟨3⟩ (subsection ⟨4⟩): under homoskedasticity, indeed, ⟨5⟩. Corrected variants are therefore used: HC1 multiplies the White estimator, denoted HC0, by ⟨6⟩, HC2 replaces ⟨7⟩ by ⟨8⟩, and HC3 by ⟨9⟩. In \texttt{R}, the function \texttt{coeftest} of the \texttt{lmtest} package, combined with \texttt{vcovHC} of the \texttt{sandwich} package, performs this computation (HC3 by default); in \texttt{Python}, one writes \texttt{smf.ols(formula, data=db).fit(cov\_type="HC1")} with \texttt{statsmodels}. In practice, when the White or Breusch-Pagan test rejects homoskedasticity, the ordinary least squares coefficients are reported with their robust standard errors.
+@@ 313fb17d13
+\subsubsection{The Newey-West estimator}
+@@ 4c1cfde84d
+When the disturbances of a time series are, in addition, autocorrelated (section ⟨1⟩), ⟨2⟩ is no longer diagonal and the cross terms no longer vanish. Assume the process ⟨3⟩ is stationary and denote, for every integer ⟨4⟩, by ⟨5⟩ its autocovariance of order ⟨6⟩. Grouping the pairs of dates ⟨7⟩ according to their gap ⟨8⟩, and noting that the gap ⟨9⟩ is reached by ⟨10⟩ pairs such that ⟨11⟩, we obtain:
+@@ ea22bc5ab6
+It is this matrix, and no longer ⟨1⟩ alone, that must appear at the centre of the sandwich. Each ⟨2⟩ could be estimated by its sample counterpart ⟨3⟩, but the sum of all these estimates does not converge: high-order autocovariances are estimated with very few observations, and their errors accumulate. Newey and West (1987) propose keeping only the first ⟨4⟩ lags and weighting them by decreasing weights ⟨5⟩, which gives the following central matrix:
+@@ c8b108bc68
+The Newey-West estimator of the variance-covariance matrix is then ⟨1⟩. When ⟨2⟩ tends to ⟨3⟩ more slowly than ⟨4⟩, it is consistent under regularity conditions similar to those of the White estimator; a common rule is to take for ⟨5⟩ the integer part of ⟨6⟩.
+@@ e81df5b9db
+⟨1⟩[Positivity of the Newey-West estimator]
+The matrix ⟨2⟩ is symmetric and positive semi-definite.
+⟨3⟩
+@@ 03d6cfa09d
+⟨1⟩
+Symmetry is immediate, since each term ⟨2⟩ is symmetric. Let ⟨3⟩ be a vector of ⟨4⟩. Set ⟨5⟩ for every integer ⟨6⟩ between 1 and ⟨7⟩, and ⟨8⟩ for the other integers ⟨9⟩. Since ⟨10⟩, we have:
+@@ 772e6d2e45
+Now consider the moving sums ⟨1⟩ of ⟨2⟩ consecutive terms. Expanding ⟨3⟩ and summing over all integers ⟨4⟩, each square ⟨5⟩ appears ⟨6⟩ times, and each product ⟨7⟩, for ⟨8⟩, appears ⟨9⟩ times, as many times as two positions ⟨10⟩ apart fit in a window of ⟨11⟩ terms. Hence:
+@@ 86594b0daf
+Consequently, ⟨1⟩ is a sum of squares divided by ⟨2⟩: it is nonnegative, for every vector ⟨3⟩.
+⟨4⟩
+@@ c6bfb91bdc
+This is precisely the role of the decreasing Bartlett weights: with weights all equal to 1, the resulting matrix might not be positive semi-definite, and negative estimated variances could be obtained. The corresponding standard errors are said to be robust to heteroskedasticity and autocorrelation (HAC, for \emph{heteroskedasticity and autocorrelation consistent}). In \texttt{R}, they are obtained with \texttt{coeftest(model, vcov = NeweyWest(model, lag = L))}; in \texttt{Python}, with \texttt{fit(cov\_type="HAC", cov\_kwds=\{"maxlags": L\})}. They do not replace a model of the dynamics: when the form of the autocorrelation is known, for example a first-order autoregressive process, feasible generalized least squares (subsection ⟨1⟩) give more precise estimators. But they make it possible to carry out valid tests when one is only interested in the coefficients of the model, without any assumption on the exact form of the dependence.
