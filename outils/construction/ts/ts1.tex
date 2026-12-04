@@ -73,16 +73,20 @@ Comme $\Var{X_t}=\Var{X_{t+h}}=\gamma(0)$, le réel $\rho(h)$ est le coefficient
 \begin{prop}[Propriétés de la fonction d'autocovariance]
 Soit $(X_t)_{t\in\Z}$ un processus stationnaire de fonction d'autocovariance $\gamma$. Alors :
 \begin{enumerate}
-\item $\gamma(0)\geq 0$ et, pour tout entier relatif $h$, $\gamma(-h)=\gamma(h)$ et $|\gamma(h)|\leq\gamma(0)$ ;
-\item la fonction $\gamma$ est \emph{de type positif} : pour tout entier naturel non nul $k$, tous entiers relatifs $t_1,\ldots,t_k$ et tous réels $a_1,\ldots,a_k$, on a :
+\item On a $\gamma(0)\geq 0$ et, pour tout entier relatif $h$, $\gamma(-h)=\gamma(h)$ et $|\gamma(h)|\leq\gamma(0)$.
+\item La fonction $\gamma$ est \emph{de type positif} : pour tout entier naturel non nul $k$, tous entiers relatifs $t_1,\ldots,t_k$ et tous réels $a_1,\ldots,a_k$, on a :
 $$\dsum{i=1}{k}\dsum{j=1}{k}a_ia_j\gamma(t_j-t_i)\geq 0$$
 \end{enumerate}
 \end{prop}
 
 \begin{proof}
-On a $\gamma(0)=\Var{X_t}\geq 0$. Par symétrie de la covariance et stationnarité, $\gamma(-h)=\Cov{X_{t+h},X_t}=\Cov{X_t,X_{t+h}}=\gamma(h)$. L'inégalité de Cauchy-Schwarz appliquée aux variables centrées donne $|\Cov{X_t,X_{t+h}}|\leq\sqrt{\Var{X_t}\Var{X_{t+h}}}=\gamma(0)$. Enfin, par bilinéarité de la covariance, la variance de la combinaison linéaire $a_1X_{t_1}+\cdots+a_kX_{t_k}$ s'écrit :
+\begin{itemize}
+\item \textsc{Positivité, parité et majoration.} On a $\gamma(0)=\Var{X_t}\geq 0$. Par symétrie de la covariance et stationnarité, $\gamma(-h)=\Cov{X_{t+h},X_t}=\Cov{X_t,X_{t+h}}=\gamma(h)$. L'inégalité de Cauchy-Schwarz appliquée aux variables centrées donne $|\Cov{X_t,X_{t+h}}|\leq\sqrt{\Var{X_t}\Var{X_{t+h}}}=\gamma(0)$.
+
+\item \textsc{Type positif.} Par bilinéarité de la covariance, la variance de la combinaison linéaire $a_1X_{t_1}+\cdots+a_kX_{t_k}$ s'écrit :
 $$\Var{\dsum{i=1}{k}a_iX_{t_i}}=\dsum{i=1}{k}\dsum{j=1}{k}a_ia_j\Cov{X_{t_i},X_{t_j}}=\dsum{i=1}{k}\dsum{j=1}{k}a_ia_j\gamma(t_j-t_i)$$
 Une variance étant positive, cette double somme l'est aussi.
+\end{itemize}
 \end{proof}
 
 La seconde propriété signifie que, pour tout entier $k$, la matrice $\boldsymbol{\Gamma}_k$ de terme général $\gamma(j-i)$, matrice de variance-covariance du vecteur $(X_{t+1},\ldots,X_{t+k})$, est symétrique et semi-définie positive. Toute fonction ne peut donc pas être une fonction d'autocorrélation : par exemple, il n'existe aucun processus stationnaire vérifiant $\rho(1)=\rho(2)=-0{,}9$, car la matrice $\boldsymbol{\Gamma}_3$ correspondante aurait un déterminant négatif.

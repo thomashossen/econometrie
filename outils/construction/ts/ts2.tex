@@ -60,13 +60,15 @@ $$\gamma(0)=\dfrac{\sigma^2}{1-\phi^2}\qquad\gamma(h)=\phi^h\gamma(0)\qquad\rho(
 \end{theo}
 
 \begin{proof}
-\textsc{Unicité.} Soit $(X_t)_{t\in\Z}$ une solution stationnaire, et $\mu$ sa moyenne. En prenant l'espérance de l'équation, $\mu=c+\phi\mu$, donc $\mu=c/(1-\phi)$, et le processus centré $Y_t:=X_t-\mu$ vérifie $Y_t=\phi Y_{t-1}+\varepsilon_t$. En itérant $k$ fois cette relation, on obtient :
+\begin{itemize}
+\item \textsc{Unicité.} Soit $(X_t)_{t\in\Z}$ une solution stationnaire, et $\mu$ sa moyenne. En prenant l'espérance de l'équation, $\mu=c+\phi\mu$, donc $\mu=c/(1-\phi)$, et le processus centré $Y_t:=X_t-\mu$ vérifie $Y_t=\phi Y_{t-1}+\varepsilon_t$. En itérant $k$ fois cette relation, on obtient :
 $$Y_t=\phi^{k}Y_{t-k}+\dsum{j=0}{k-1}\phi^j\varepsilon_{t-j}$$
 Le premier terme a un moment d'ordre deux égal à $\phi^{2k}\gamma(0)$, qui tend vers 0 lorsque $k$ tend vers $+\infty$ puisque $|\phi|<1$. La somme partielle converge donc en moyenne quadratique vers $Y_t$ : toute solution stationnaire est égale à la série annoncée.
 
-\textsc{Existence.} Comme $\dsum{j\geq 0}{}|\phi|^j=1/(1-|\phi|)$ est finie, la série $\dsum{j\geq 0}{}\phi^j\varepsilon_{t-j}$ définit, d'après la sous-section \lien{6.1.3}, un processus stationnaire, et l'on vérifie directement qu'il satisfait l'équation : $\phi\dsum{j\geq 0}{}\phi^j\varepsilon_{t-1-j}+\varepsilon_t=\dsum{j\geq 0}{}\phi^j\varepsilon_{t-j}$.
+\item \textsc{Existence.} Comme $\dsum{j\geq 0}{}|\phi|^j=1/(1-|\phi|)$ est finie, la série $\dsum{j\geq 0}{}\phi^j\varepsilon_{t-j}$ définit, d'après la sous-section \lien{6.1.3}, un processus stationnaire, et l'on vérifie directement qu'il satisfait l'équation : $\phi\dsum{j\geq 0}{}\phi^j\varepsilon_{t-1-j}+\varepsilon_t=\dsum{j\geq 0}{}\phi^j\varepsilon_{t-j}$.
 
-\textsc{Moments.} La formule des filtres appliquée avec $\psi_j=\phi^j$ donne $\gamma(h)=\sigma^2\dsum{j=0}{+\infty}\phi^j\phi^{j+h}=\sigma^2\phi^h\dsum{j=0}{+\infty}\phi^{2j}=\dfrac{\sigma^2\phi^h}{1-\phi^2}$, d'où les trois formules.
+\item \textsc{Moments.} La formule des filtres appliquée avec $\psi_j=\phi^j$ donne $\gamma(h)=\sigma^2\dsum{j=0}{+\infty}\phi^j\phi^{j+h}=\sigma^2\phi^h\dsum{j=0}{+\infty}\phi^{2j}=\dfrac{\sigma^2\phi^h}{1-\phi^2}$, d'où les trois formules.
+\end{itemize}
 \end{proof}
 
 L'autocorrélation d'un AR(1) décroît géométriquement : un choc ne disparaît jamais complètement, mais son influence s'amortit au rythme $\phi^h$. Avec $\phi=0{,}9$, il reste encore 35~\% du choc au bout de dix périodes ; avec $\phi=-0{,}5$, la série alterne de signe d'une période à l'autre. La \emph{demi-vie} d'un choc, nombre de périodes au bout duquel son effet est divisé par deux, vaut $\ln(1/2)/\ln|\phi|$. Lorsque $|\phi|=1$, on retrouve la marche aléatoire, qui n'a pas de solution stationnaire : c'est le cas de la racine unitaire, étudié à la section \lien{6.3}.

@@ -8,8 +8,8 @@ Most macroeconomic and financial quantities are not stationary: gross domestic p
 
 Consider two ways of describing a series that grows on average by $b$ per period, $(\varepsilon_t)_{t\geq 1}$ denoting a white noise with variance $\sigma^2$:
 \begin{itemize}
-\item the \emph{trend stationary} model (TS): $X_t=a+bt+u_t$, where $(u_t)_{t\in\Z}$ is a centred stationary process, for example an AR(1);
-\item the \emph{difference stationary} model (DS), or random walk with drift: $X_t=b+X_{t-1}+\varepsilon_t$, that is $\Delta X_t=b+\varepsilon_t$.
+\item The \emph{trend stationary} model (TS): $X_t=a+bt+u_t$, where $(u_t)_{t\in\Z}$ is a centred stationary process, for example an AR(1).
+\item The \emph{difference stationary} model (DS), or random walk with drift: $X_t=b+X_{t-1}+\varepsilon_t$, that is $\Delta X_t=b+\varepsilon_t$.
 \end{itemize}
 Iterating the second equation from an initial value $X_0$, we obtain $X_t=X_0+bt+\varepsilon_1+\cdots+\varepsilon_t$: the two models have the same average trend $bt$, but their behaviour is very different. In the TS model, a shock modifies the series only temporarily, and the series returns to its trend line; in the DS model, each shock is added for good to the level of the series, which never returns to a reference path, and the variance $t\sigma^2$ grows without bound. Knowing whether a recession has a permanent effect on the level of output, or whether the economy then catches up with its trend, amounts precisely to deciding between these two models.
 
@@ -55,7 +55,13 @@ $$\dsum{t=1}{n}X_{t-1}\varepsilon_t=\dfrac{1}{2}\left(X_n^2-\dsum{t=1}{n}\vareps
 \end{prop}
 
 \begin{proof}
-Under $(H_0)$, $X_{t-1}$ is a random walk, with variance $(t-1)\sigma^2$ (subsection \lien{6.1.1}), hence $\E{\dsum{t=1}{n}X_{t-1}^2}=\sigma^2\dsum{t=1}{n}(t-1)=\sigma^2n(n-1)/2$. Since $\varepsilon_t$ is independent of $X_{t-1}$, which depends only on earlier shocks, $\E{X_{t-1}\varepsilon_t}=\E{X_{t-1}}\E{\varepsilon_t}=0$. For $s<t$, the product $X_{s-1}\varepsilon_sX_{t-1}$ depends only on shocks prior to $t$, so $\E{X_{s-1}\varepsilon_sX_{t-1}\varepsilon_t}=\E{X_{s-1}\varepsilon_sX_{t-1}}\E{\varepsilon_t}=0$: the terms of the sum are uncorrelated, and its variance is the sum of the $\E{X_{t-1}^2}\E{\varepsilon_t^2}=(t-1)\sigma^4$, namely $\sigma^4n(n-1)/2$. Finally, squaring $X_t=X_{t-1}+\varepsilon_t$, we have $X_t^2-X_{t-1}^2=2X_{t-1}\varepsilon_t+\varepsilon_t^2$; summing for $t$ from 1 to $n$, the terms telescope and, since $X_0=0$, we get $X_n^2=2\dsum{t=1}{n}X_{t-1}\varepsilon_t+\dsum{t=1}{n}\varepsilon_t^2$.
+\begin{itemize}
+\item \textsc{Denominator.} Under $(H_0)$, $X_{t-1}$ is a random walk, with variance $(t-1)\sigma^2$ (subsection \lien{6.1.1}), hence $\E{\dsum{t=1}{n}X_{t-1}^2}=\sigma^2\dsum{t=1}{n}(t-1)=\sigma^2n(n-1)/2$.
+
+\item \textsc{Numerator.} Since $\varepsilon_t$ is independent of $X_{t-1}$, which depends only on earlier shocks, $\E{X_{t-1}\varepsilon_t}=\E{X_{t-1}}\E{\varepsilon_t}=0$. For $s<t$, the product $X_{s-1}\varepsilon_sX_{t-1}$ depends only on shocks prior to $t$, so $\E{X_{s-1}\varepsilon_sX_{t-1}\varepsilon_t}=\E{X_{s-1}\varepsilon_sX_{t-1}}\E{\varepsilon_t}=0$: the terms of the sum are uncorrelated, and its variance is the sum of the $\E{X_{t-1}^2}\E{\varepsilon_t^2}=(t-1)\sigma^4$, namely $\sigma^4n(n-1)/2$.
+
+\item \textsc{Identity.} Squaring $X_t=X_{t-1}+\varepsilon_t$, we have $X_t^2-X_{t-1}^2=2X_{t-1}\varepsilon_t+\varepsilon_t^2$; summing for $t$ from 1 to $n$, the terms telescope and, since $X_0=0$, we get $X_n^2=2\dsum{t=1}{n}X_{t-1}\varepsilon_t+\dsum{t=1}{n}\varepsilon_t^2$.
+\end{itemize}
 \end{proof}
 
 The numerator of $\widehat{\rho}-1$ is therefore of order $n$ (its standard deviation is of order $n\sigma^2/\sqrt{2}$), and the denominator of order $n^2$: it is $n(\widehat{\rho}-1)$, not $\sqrt{n}(\widehat{\rho}-1)$, that has a non-degenerate limit distribution. The estimator is said to be \emph{superconsistent}. The identity also shows why this limit distribution is asymmetric: divided by $n\sigma^2$, the numerator is written $\frac{1}{2}\left((X_n/\sqrt{n}\sigma)^2-\frac{1}{n\sigma^2}\dsum{t=1}{n}\varepsilon_t^2\right)$. By the central limit theorem, $X_n/(\sqrt{n}\sigma)$ converges in distribution to $\mathcal N(0,1)$, and the law of large numbers sends the second term to 1: the normalised numerator converges in distribution to $(Z^2-1)/2$, with $Z$ standard normal. This variable is bounded below by $-1/2$ and its distribution, that of a shifted $\chi^2$ with one degree of freedom, is strongly asymmetric: under the null hypothesis, $\widehat{\rho}$ is most often less than 1.
@@ -64,9 +70,9 @@ The numerator of $\widehat{\rho}-1$ is therefore of order $n$ (its standard devi
 
 \citet{DickeyFuller1979} tabulated the distribution of the t-statistic $t_{\widehat{\rho}}:=(\widehat{\rho}-1)/\widehat{\sigma}_{\widehat{\rho}}$ under $(H_0)$. In practice, the model is written in differences, setting $\gamma:=\rho-1$, and one chooses between three specifications according to the shape of the series:
 \begin{enumerate}
-\item without constant: $\Delta X_t=\gamma X_{t-1}+\varepsilon_t$;
-\item with constant: $\Delta X_t=\alpha+\gamma X_{t-1}+\varepsilon_t$;
-\item with constant and trend: $\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+\varepsilon_t$.
+\item Without constant: $\Delta X_t=\gamma X_{t-1}+\varepsilon_t$.
+\item With constant: $\Delta X_t=\alpha+\gamma X_{t-1}+\varepsilon_t$.
+\item With constant and trend: $\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+\varepsilon_t$.
 \end{enumerate}
 We test $(H_0):\gamma=0$ against $(H_1):\gamma<0$ with the t-statistic $t_{\widehat{\gamma}}=\widehat{\gamma}/\widehat{\sigma}_{\widehat{\gamma}}$ computed by the software. The test is left-tailed, and the unit root is rejected when $t_{\widehat{\gamma}}$ is below the Dickey-Fuller critical value, which depends on the specification and not on the Student distribution. The asymptotic critical values are as follows \citep{MacKinnon2010}:
 

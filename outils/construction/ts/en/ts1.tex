@@ -73,16 +73,20 @@ Since $\Var{X_t}=\Var{X_{t+h}}=\gamma(0)$, the number $\rho(h)$ is the linear co
 \begin{prop}[Properties of the autocovariance function]
 Let $(X_t)_{t\in\Z}$ be a stationary process with autocovariance function $\gamma$. Then:
 \begin{enumerate}
-\item $\gamma(0)\geq 0$ and, for every integer $h$, $\gamma(-h)=\gamma(h)$ and $|\gamma(h)|\leq\gamma(0)$;
-\item the function $\gamma$ is \emph{positive semi-definite}: for every non-zero natural number $k$, all integers $t_1,\ldots,t_k$ and all real numbers $a_1,\ldots,a_k$:
+\item We have $\gamma(0)\geq 0$ and, for every integer $h$, $\gamma(-h)=\gamma(h)$ and $|\gamma(h)|\leq\gamma(0)$.
+\item The function $\gamma$ is \emph{positive semi-definite}: for every non-zero natural number $k$, all integers $t_1,\ldots,t_k$ and all real numbers $a_1,\ldots,a_k$:
 $$\dsum{i=1}{k}\dsum{j=1}{k}a_ia_j\gamma(t_j-t_i)\geq 0$$
 \end{enumerate}
 \end{prop}
 
 \begin{proof}
-We have $\gamma(0)=\Var{X_t}\geq 0$. By symmetry of the covariance and stationarity, $\gamma(-h)=\Cov{X_{t+h},X_t}=\Cov{X_t,X_{t+h}}=\gamma(h)$. The Cauchy-Schwarz inequality applied to the centred variables gives $|\Cov{X_t,X_{t+h}}|\leq\sqrt{\Var{X_t}\Var{X_{t+h}}}=\gamma(0)$. Finally, by bilinearity of the covariance, the variance of the linear combination $a_1X_{t_1}+\cdots+a_kX_{t_k}$ is:
+\begin{itemize}
+\item \textsc{Positivity, symmetry and bound.} We have $\gamma(0)=\Var{X_t}\geq 0$. By symmetry of the covariance and stationarity, $\gamma(-h)=\Cov{X_{t+h},X_t}=\Cov{X_t,X_{t+h}}=\gamma(h)$. The Cauchy-Schwarz inequality applied to the centred variables gives $|\Cov{X_t,X_{t+h}}|\leq\sqrt{\Var{X_t}\Var{X_{t+h}}}=\gamma(0)$.
+
+\item \textsc{Positive semi-definiteness.} By bilinearity of the covariance, the variance of the linear combination $a_1X_{t_1}+\cdots+a_kX_{t_k}$ is:
 $$\Var{\dsum{i=1}{k}a_iX_{t_i}}=\dsum{i=1}{k}\dsum{j=1}{k}a_ia_j\Cov{X_{t_i},X_{t_j}}=\dsum{i=1}{k}\dsum{j=1}{k}a_ia_j\gamma(t_j-t_i)$$
 A variance being non-negative, so is this double sum.
+\end{itemize}
 \end{proof}
 
 The second property means that, for every integer $k$, the matrix $\boldsymbol{\Gamma}_k$ with general term $\gamma(j-i)$, the variance-covariance matrix of the vector $(X_{t+1},\ldots,X_{t+k})$, is symmetric and positive semi-definite. Not every function can therefore be an autocorrelation function: for example, there is no stationary process with $\rho(1)=\rho(2)=-0{,}9$, because the corresponding matrix $\boldsymbol{\Gamma}_3$ would have a negative determinant.

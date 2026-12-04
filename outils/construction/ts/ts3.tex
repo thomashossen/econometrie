@@ -8,8 +8,8 @@ La plupart des grandeurs macroéconomiques et financières ne sont pas stationna
 
 Considérons deux façons de décrire une série qui croît en moyenne de $b$ par période, $(\varepsilon_t)_{t\geq 1}$ désignant un bruit blanc de variance $\sigma^2$ :
 \begin{itemize}
-\item le modèle \emph{stationnaire autour d'une tendance} (TS, pour \emph{trend stationary}) : $X_t=a+bt+u_t$, où $(u_t)_{t\in\Z}$ est un processus stationnaire centré, par exemple un AR(1) ;
-\item le modèle \emph{stationnaire en différence} (DS, pour \emph{difference stationary}), ou marche aléatoire avec dérive : $X_t=b+X_{t-1}+\varepsilon_t$, c'est-à-dire $\Delta X_t=b+\varepsilon_t$.
+\item Le modèle \emph{stationnaire autour d'une tendance} (TS, pour \emph{trend stationary}) : $X_t=a+bt+u_t$, où $(u_t)_{t\in\Z}$ est un processus stationnaire centré, par exemple un AR(1).
+\item Le modèle \emph{stationnaire en différence} (DS, pour \emph{difference stationary}), ou marche aléatoire avec dérive : $X_t=b+X_{t-1}+\varepsilon_t$, c'est-à-dire $\Delta X_t=b+\varepsilon_t$.
 \end{itemize}
 En itérant la seconde équation à partir d'une valeur initiale $X_0$, on obtient $X_t=X_0+bt+\varepsilon_1+\cdots+\varepsilon_t$ : les deux modèles ont la même tendance moyenne $bt$, mais leur comportement est très différent. Dans le modèle TS, un choc ne modifie la série que temporairement, et celle-ci revient vers sa droite de tendance ; dans le modèle DS, chaque choc s'ajoute définitivement au niveau de la série, qui ne revient jamais vers une trajectoire de référence, et la variance $t\sigma^2$ croît sans limite. Savoir si une récession a un effet permanent sur le niveau de la production, ou si l'économie rattrape ensuite sa tendance, revient précisément à trancher entre ces deux modèles.
 
@@ -55,7 +55,13 @@ $$\dsum{t=1}{n}X_{t-1}\varepsilon_t=\dfrac{1}{2}\left(X_n^2-\dsum{t=1}{n}\vareps
 \end{prop}
 
 \begin{proof}
-Sous $(H_0)$, $X_{t-1}$ est une marche aléatoire, de variance $(t-1)\sigma^2$ (sous-section \lien{6.1.1}), d'où $\E{\dsum{t=1}{n}X_{t-1}^2}=\sigma^2\dsum{t=1}{n}(t-1)=\sigma^2n(n-1)/2$. Comme $\varepsilon_t$ est indépendant de $X_{t-1}$, qui ne dépend que des chocs antérieurs, $\E{X_{t-1}\varepsilon_t}=\E{X_{t-1}}\E{\varepsilon_t}=0$. Pour $s<t$, le produit $X_{s-1}\varepsilon_sX_{t-1}$ ne dépend que des chocs antérieurs à $t$, donc $\E{X_{s-1}\varepsilon_sX_{t-1}\varepsilon_t}=\E{X_{s-1}\varepsilon_sX_{t-1}}\E{\varepsilon_t}=0$ : les termes de la somme ne sont pas corrélés, et sa variance est la somme des $\E{X_{t-1}^2}\E{\varepsilon_t^2}=(t-1)\sigma^4$, soit $\sigma^4n(n-1)/2$. Enfin, en élevant au carré $X_t=X_{t-1}+\varepsilon_t$, on a $X_t^2-X_{t-1}^2=2X_{t-1}\varepsilon_t+\varepsilon_t^2$ ; en sommant pour $t$ de 1 à $n$, les termes se télescopent et, comme $X_0=0$, il vient $X_n^2=2\dsum{t=1}{n}X_{t-1}\varepsilon_t+\dsum{t=1}{n}\varepsilon_t^2$.
+\begin{itemize}
+\item \textsc{Dénominateur.} Sous $(H_0)$, $X_{t-1}$ est une marche aléatoire, de variance $(t-1)\sigma^2$ (sous-section \lien{6.1.1}), d'où $\E{\dsum{t=1}{n}X_{t-1}^2}=\sigma^2\dsum{t=1}{n}(t-1)=\sigma^2n(n-1)/2$.
+
+\item \textsc{Numérateur.} Comme $\varepsilon_t$ est indépendant de $X_{t-1}$, qui ne dépend que des chocs antérieurs, $\E{X_{t-1}\varepsilon_t}=\E{X_{t-1}}\E{\varepsilon_t}=0$. Pour $s<t$, le produit $X_{s-1}\varepsilon_sX_{t-1}$ ne dépend que des chocs antérieurs à $t$, donc $\E{X_{s-1}\varepsilon_sX_{t-1}\varepsilon_t}=\E{X_{s-1}\varepsilon_sX_{t-1}}\E{\varepsilon_t}=0$ : les termes de la somme ne sont pas corrélés, et sa variance est la somme des $\E{X_{t-1}^2}\E{\varepsilon_t^2}=(t-1)\sigma^4$, soit $\sigma^4n(n-1)/2$.
+
+\item \textsc{Identité.} En élevant au carré $X_t=X_{t-1}+\varepsilon_t$, on a $X_t^2-X_{t-1}^2=2X_{t-1}\varepsilon_t+\varepsilon_t^2$ ; en sommant pour $t$ de 1 à $n$, les termes se télescopent et, comme $X_0=0$, il vient $X_n^2=2\dsum{t=1}{n}X_{t-1}\varepsilon_t+\dsum{t=1}{n}\varepsilon_t^2$.
+\end{itemize}
 \end{proof}
 
 Le numérateur de $\widehat{\rho}-1$ est donc de l'ordre de $n$ (son écart-type est de l'ordre de $n\sigma^2/\sqrt{2}$), et le dénominateur de l'ordre de $n^2$ : c'est $n(\widehat{\rho}-1)$, et non $\sqrt{n}(\widehat{\rho}-1)$, qui a une loi limite non dégénérée. On dit que l'estimateur est \emph{superconvergent}. L'identité montre aussi pourquoi cette loi limite est asymétrique : divisé par $n\sigma^2$, le numérateur s'écrit $\frac{1}{2}\left((X_n/\sqrt{n}\sigma)^2-\frac{1}{n\sigma^2}\dsum{t=1}{n}\varepsilon_t^2\right)$. Par le théorème central limite, $X_n/(\sqrt{n}\sigma)$ converge en loi vers la loi $\mathcal N(0,1)$, et la loi des grands nombres envoie le second terme vers 1 : le numérateur normalisé converge en loi vers $(Z^2-1)/2$, avec $Z$ de loi normale centrée réduite. Cette variable est minorée par $-1/2$ et sa loi, celle d'un $\chi^2$ à un degré de liberté décalé, est fortement asymétrique : sous l'hypothèse nulle, $\widehat{\rho}$ est le plus souvent inférieur à 1.
@@ -64,9 +70,9 @@ Le numérateur de $\widehat{\rho}-1$ est donc de l'ordre de $n$ (son écart-type
 
 \citet{DickeyFuller1979} ont tabulé la loi de la statistique de Student $t_{\widehat{\rho}}:=(\widehat{\rho}-1)/\widehat{\sigma}_{\widehat{\rho}}$ sous $(H_0)$. En pratique, on écrit le modèle en différences, en posant $\gamma:=\rho-1$, et l'on choisit entre trois spécifications selon l'allure de la série :
 \begin{enumerate}
-\item sans constante : $\Delta X_t=\gamma X_{t-1}+\varepsilon_t$ ;
-\item avec constante : $\Delta X_t=\alpha+\gamma X_{t-1}+\varepsilon_t$ ;
-\item avec constante et tendance : $\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+\varepsilon_t$.
+\item Sans constante : $\Delta X_t=\gamma X_{t-1}+\varepsilon_t$.
+\item Avec constante : $\Delta X_t=\alpha+\gamma X_{t-1}+\varepsilon_t$.
+\item Avec constante et tendance : $\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+\varepsilon_t$.
 \end{enumerate}
 On teste $(H_0):\gamma=0$ contre $(H_1):\gamma<0$ à l'aide de la statistique de Student $t_{\widehat{\gamma}}=\widehat{\gamma}/\widehat{\sigma}_{\widehat{\gamma}}$ calculée par le logiciel. Le test est unilatéral à gauche, et l'on rejette la racine unitaire lorsque $t_{\widehat{\gamma}}$ est inférieure à la valeur critique de Dickey-Fuller, qui dépend de la spécification et non de la loi de Student. Les valeurs critiques asymptotiques sont les suivantes \citep{MacKinnon2010} :
 

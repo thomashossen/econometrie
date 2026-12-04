@@ -147,9 +147,9 @@ Conditionnellement au passé, $\varepsilon_t$ suit donc la loi $\mathcal N(0,\si
 \begin{prop}[Propriétés du processus ARCH(1)]
 Soit $(\varepsilon_t)_{t\in\Z}$ un processus ARCH(1) stationnaire. Alors :
 \begin{enumerate}
-\item $(\varepsilon_t)$ est un bruit blanc, de variance $\Var{\varepsilon_t}=\omega/(1-\alpha)$ ;
-\item le processus des carrés $(\varepsilon_t^2)$ vérifie la relation d'un AR(1) : $\varepsilon_t^2=\omega+\alpha\varepsilon_{t-1}^2+\nu_t$, où $\nu_t:=\varepsilon_t^2-\sigma_t^2$ est d'espérance nulle et non corrélé avec le passé ;
-\item si de plus $3\alpha^2<1$, le moment d'ordre quatre est fini et le coefficient d'aplatissement vaut :
+\item Le processus $(\varepsilon_t)$ est un bruit blanc, de variance $\Var{\varepsilon_t}=\omega/(1-\alpha)$.
+\item Le processus des carrés $(\varepsilon_t^2)$ vérifie la relation d'un AR(1) : $\varepsilon_t^2=\omega+\alpha\varepsilon_{t-1}^2+\nu_t$, où $\nu_t:=\varepsilon_t^2-\sigma_t^2$ est d'espérance nulle et non corrélé avec le passé.
+\item Si de plus $3\alpha^2<1$, le moment d'ordre quatre est fini et le coefficient d'aplatissement vaut :
 $$\dfrac{\E{\varepsilon_t^4}}{\E{\varepsilon_t^2}^2}=3\,\dfrac{1-\alpha^2}{1-3\alpha^2}$$
 qui est strictement supérieur à 3 dès que $\alpha>0$.
 \end{enumerate}
@@ -157,14 +157,15 @@ qui est strictement supérieur à 3 dès que $\alpha>0$.
 
 \begin{proof}
 On note $\mathcal F_{t-1}$ l'information contenue dans $\varepsilon_{t-1},\varepsilon_{t-2},\ldots$ ; la variable $\sigma_t$ est connue en $t-1$, et $\eta_t$ est indépendant de $\mathcal F_{t-1}$.
+\begin{itemize}
+\item \textsc{Bruit blanc.} On a $\E{\varepsilon_t|\mathcal F_{t-1}}=\sigma_t\E{\eta_t}=0$, donc $\E{\varepsilon_t}=0$ par le théorème de l'espérance totale. Pour $h\geq 1$, $\E{\varepsilon_t\varepsilon_{t-h}}=\E{\varepsilon_{t-h}\E{\varepsilon_t|\mathcal F_{t-1}}}=0$ : les $\varepsilon_t$ ne sont pas corrélés. Enfin, $\E{\varepsilon_t^2}=\E{\sigma_t^2\eta_t^2}=\E{\sigma_t^2}=\omega+\alpha\E{\varepsilon_{t-1}^2}$ ; par stationnarité, $\E{\varepsilon_t^2}=\E{\varepsilon_{t-1}^2}=:m_2$, d'où $m_2=\omega/(1-\alpha)$.
 
-1. On a $\E{\varepsilon_t|\mathcal F_{t-1}}=\sigma_t\E{\eta_t}=0$, donc $\E{\varepsilon_t}=0$ par le théorème de l'espérance totale. Pour $h\geq 1$, $\E{\varepsilon_t\varepsilon_{t-h}}=\E{\varepsilon_{t-h}\E{\varepsilon_t|\mathcal F_{t-1}}}=0$ : les $\varepsilon_t$ ne sont pas corrélés. Enfin, $\E{\varepsilon_t^2}=\E{\sigma_t^2\eta_t^2}=\E{\sigma_t^2}=\omega+\alpha\E{\varepsilon_{t-1}^2}$ ; par stationnarité, $\E{\varepsilon_t^2}=\E{\varepsilon_{t-1}^2}=:m_2$, d'où $m_2=\omega/(1-\alpha)$.
+\item \textsc{Relation des carrés.} Par définition de $\nu_t$, on a $\varepsilon_t^2=\sigma_t^2+\nu_t=\omega+\alpha\varepsilon_{t-1}^2+\nu_t$, et $\E{\nu_t|\mathcal F_{t-1}}=\sigma_t^2\E{\eta_t^2-1}=0$ : $\nu_t$ est d'espérance nulle et non corrélé avec toute fonction du passé.
 
-2. Par définition de $\nu_t$, on a $\varepsilon_t^2=\sigma_t^2+\nu_t=\omega+\alpha\varepsilon_{t-1}^2+\nu_t$, et $\E{\nu_t|\mathcal F_{t-1}}=\sigma_t^2\E{\eta_t^2-1}=0$ : $\nu_t$ est d'espérance nulle et non corrélé avec toute fonction du passé.
-
-3. Comme $\E{\eta_t^4}=3$ pour une loi normale centrée réduite, $\E{\varepsilon_t^4}=3\E{\sigma_t^4}=3\E{(\omega+\alpha\varepsilon_{t-1}^2)^2}=3\left(\omega^2+2\omega\alpha m_2+\alpha^2\E{\varepsilon_{t-1}^4}\right)$. Par stationnarité, en notant $m_4$ le moment d'ordre quatre, on a $m_4(1-3\alpha^2)=3\omega^2\left(1+\dfrac{2\alpha}{1-\alpha}\right)=3\omega^2\,\dfrac{1+\alpha}{1-\alpha}$. D'où :
+\item \textsc{Coefficient d'aplatissement.} Comme $\E{\eta_t^4}=3$ pour une loi normale centrée réduite, $\E{\varepsilon_t^4}=3\E{\sigma_t^4}=3\E{(\omega+\alpha\varepsilon_{t-1}^2)^2}=3\left(\omega^2+2\omega\alpha m_2+\alpha^2\E{\varepsilon_{t-1}^4}\right)$. Par stationnarité, en notant $m_4$ le moment d'ordre quatre, on a $m_4(1-3\alpha^2)=3\omega^2\left(1+\dfrac{2\alpha}{1-\alpha}\right)=3\omega^2\,\dfrac{1+\alpha}{1-\alpha}$. D'où :
 $$\dfrac{m_4}{m_2^2}=\dfrac{3\omega^2(1+\alpha)}{(1-\alpha)(1-3\alpha^2)}\times\dfrac{(1-\alpha)^2}{\omega^2}=3\,\dfrac{(1+\alpha)(1-\alpha)}{1-3\alpha^2}=3\,\dfrac{1-\alpha^2}{1-3\alpha^2}$$
 Comme $1-\alpha^2>1-3\alpha^2>0$ dès que $\alpha>0$, ce rapport est strictement supérieur à 3.
+\end{itemize}
 \end{proof}
 
 Le modèle reproduit donc les trois faits stylisés : pas d'autocorrélation des rendements, autocorrélation des carrés, queues épaisses, alors même que la loi conditionnelle est normale. Le processus est un bruit blanc faible, mais pas un bruit blanc fort : ses valeurs ne sont pas corrélées, mais elles ne sont pas indépendantes.
@@ -192,7 +193,13 @@ $$\E{\sigma_{T+h}^2|\mathcal F_T}=\overline{\sigma}^2+(\alpha+\beta)^{h-1}\left(
 \end{prop}
 
 \begin{proof}
-Comme pour l'ARCH(1), $\E{\varepsilon_t|\mathcal F_{t-1}}=0$, d'où l'absence d'autocorrélation, et $\E{\varepsilon_t^2}=\E{\sigma_t^2}=\omega+\alpha\E{\varepsilon_{t-1}^2}+\beta\E{\sigma_{t-1}^2}$. Par stationnarité, $\E{\varepsilon_t^2}=\E{\sigma_t^2}=\overline{\sigma}^2$ vérifie $\overline{\sigma}^2=\omega+(\alpha+\beta)\overline{\sigma}^2$, d'où $\overline{\sigma}^2=\omega/(1-\alpha-\beta)$. En remplaçant $\sigma_t^2$ par $\varepsilon_t^2-\nu_t$ et $\sigma_{t-1}^2$ par $\varepsilon_{t-1}^2-\nu_{t-1}$ dans l'équation de la variance, on obtient $\varepsilon_t^2-\nu_t=\omega+\alpha\varepsilon_{t-1}^2+\beta\varepsilon_{t-1}^2-\beta\nu_{t-1}$, qui est la relation annoncée. Enfin, pour $h\geq 2$, $\E{\sigma_{T+h}^2|\mathcal F_T}=\omega+(\alpha+\beta)\E{\sigma_{T+h-1}^2|\mathcal F_T}$, puisque $\E{\varepsilon_{T+h-1}^2|\mathcal F_T}=\E{\sigma_{T+h-1}^2|\mathcal F_T}$. L'écart $d_h:=\E{\sigma_{T+h}^2|\mathcal F_T}-\overline{\sigma}^2$ vérifie donc $d_h=(\alpha+\beta)d_{h-1}$, d'où $d_h=(\alpha+\beta)^{h-1}d_1$, avec $d_1=\sigma_{T+1}^2-\overline{\sigma}^2$, la variance $\sigma_{T+1}^2$ étant connue à la date $T$.
+\begin{itemize}
+\item \textsc{Bruit blanc et variance.} Comme pour l'ARCH(1), $\E{\varepsilon_t|\mathcal F_{t-1}}=0$, d'où l'absence d'autocorrélation, et $\E{\varepsilon_t^2}=\E{\sigma_t^2}=\omega+\alpha\E{\varepsilon_{t-1}^2}+\beta\E{\sigma_{t-1}^2}$. Par stationnarité, $\E{\varepsilon_t^2}=\E{\sigma_t^2}=\overline{\sigma}^2$ vérifie $\overline{\sigma}^2=\omega+(\alpha+\beta)\overline{\sigma}^2$, d'où $\overline{\sigma}^2=\omega/(1-\alpha-\beta)$.
+
+\item \textsc{Représentation ARMA(1,1).} En remplaçant $\sigma_t^2$ par $\varepsilon_t^2-\nu_t$ et $\sigma_{t-1}^2$ par $\varepsilon_{t-1}^2-\nu_{t-1}$ dans l'équation de la variance, on obtient $\varepsilon_t^2-\nu_t=\omega+\alpha\varepsilon_{t-1}^2+\beta\varepsilon_{t-1}^2-\beta\nu_{t-1}$, qui est la relation annoncée.
+
+\item \textsc{Prévision de la variance.} Pour $h\geq 2$, $\E{\sigma_{T+h}^2|\mathcal F_T}=\omega+(\alpha+\beta)\E{\sigma_{T+h-1}^2|\mathcal F_T}$, puisque $\E{\varepsilon_{T+h-1}^2|\mathcal F_T}=\E{\sigma_{T+h-1}^2|\mathcal F_T}$. L'écart $d_h:=\E{\sigma_{T+h}^2|\mathcal F_T}-\overline{\sigma}^2$ vérifie donc $d_h=(\alpha+\beta)d_{h-1}$, d'où $d_h=(\alpha+\beta)^{h-1}d_1$, avec $d_1=\sigma_{T+1}^2-\overline{\sigma}^2$, la variance $\sigma_{T+1}^2$ étant connue à la date $T$.
+\end{itemize}
 \end{proof}
 
 La somme $\alpha+\beta$ mesure la \emph{persistance} de la volatilité. Sur les rendements quotidiens d'actions, on estime typiquement $\alpha$ autour de $0{,}05$ à $0{,}10$ et $\beta$ autour de $0{,}85$ à $0{,}93$, avec une persistance proche de 1 : un choc de volatilité s'amortit lentement, avec une demi-vie de $\ln(1/2)/\ln(\alpha+\beta)$ jours, soit environ 69 jours pour $\alpha+\beta=0{,}99$. Lorsque $\alpha+\beta=1$ (modèle IGARCH), la variance non conditionnelle n'existe plus, et les chocs de volatilité sont permanents ; la méthode RiskMetrics, qui estime la volatilité par une moyenne mobile exponentielle des carrés des rendements, en est le cas particulier $\omega=0$, $\alpha=0{,}06$, $\beta=0{,}94$.

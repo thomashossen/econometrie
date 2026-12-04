@@ -147,9 +147,9 @@ Conditional on the past, $\varepsilon_t$ therefore follows the distribution $\ma
 \begin{prop}[Properties of the ARCH(1) process]
 Let $(\varepsilon_t)_{t\in\Z}$ be a stationary ARCH(1) process. Then:
 \begin{enumerate}
-\item $(\varepsilon_t)$ is a white noise, with variance $\Var{\varepsilon_t}=\omega/(1-\alpha)$;
-\item the process of squares $(\varepsilon_t^2)$ satisfies the relation of an AR(1): $\varepsilon_t^2=\omega+\alpha\varepsilon_{t-1}^2+\nu_t$, where $\nu_t:=\varepsilon_t^2-\sigma_t^2$ has zero expectation and is uncorrelated with the past;
-\item if moreover $3\alpha^2<1$, the fourth moment is finite and the kurtosis coefficient is:
+\item The process $(\varepsilon_t)$ is a white noise, with variance $\Var{\varepsilon_t}=\omega/(1-\alpha)$.
+\item The process of squares $(\varepsilon_t^2)$ satisfies the relation of an AR(1): $\varepsilon_t^2=\omega+\alpha\varepsilon_{t-1}^2+\nu_t$, where $\nu_t:=\varepsilon_t^2-\sigma_t^2$ has zero expectation and is uncorrelated with the past.
+\item If moreover $3\alpha^2<1$, the fourth moment is finite and the kurtosis coefficient is:
 $$\dfrac{\E{\varepsilon_t^4}}{\E{\varepsilon_t^2}^2}=3\,\dfrac{1-\alpha^2}{1-3\alpha^2}$$
 which is strictly greater than 3 as soon as $\alpha>0$.
 \end{enumerate}
@@ -157,14 +157,15 @@ which is strictly greater than 3 as soon as $\alpha>0$.
 
 \begin{proof}
 Let $\mathcal F_{t-1}$ denote the information contained in $\varepsilon_{t-1},\varepsilon_{t-2},\ldots$; the variable $\sigma_t$ is known at $t-1$, and $\eta_t$ is independent of $\mathcal F_{t-1}$.
+\begin{itemize}
+\item \textsc{White noise.} We have $\E{\varepsilon_t|\mathcal F_{t-1}}=\sigma_t\E{\eta_t}=0$, so $\E{\varepsilon_t}=0$ by the law of total expectation. For $h\geq 1$, $\E{\varepsilon_t\varepsilon_{t-h}}=\E{\varepsilon_{t-h}\E{\varepsilon_t|\mathcal F_{t-1}}}=0$: the $\varepsilon_t$ are uncorrelated. Finally, $\E{\varepsilon_t^2}=\E{\sigma_t^2\eta_t^2}=\E{\sigma_t^2}=\omega+\alpha\E{\varepsilon_{t-1}^2}$; by stationarity, $\E{\varepsilon_t^2}=\E{\varepsilon_{t-1}^2}=:m_2$, hence $m_2=\omega/(1-\alpha)$.
 
-1. We have $\E{\varepsilon_t|\mathcal F_{t-1}}=\sigma_t\E{\eta_t}=0$, so $\E{\varepsilon_t}=0$ by the law of total expectation. For $h\geq 1$, $\E{\varepsilon_t\varepsilon_{t-h}}=\E{\varepsilon_{t-h}\E{\varepsilon_t|\mathcal F_{t-1}}}=0$: the $\varepsilon_t$ are uncorrelated. Finally, $\E{\varepsilon_t^2}=\E{\sigma_t^2\eta_t^2}=\E{\sigma_t^2}=\omega+\alpha\E{\varepsilon_{t-1}^2}$; by stationarity, $\E{\varepsilon_t^2}=\E{\varepsilon_{t-1}^2}=:m_2$, hence $m_2=\omega/(1-\alpha)$.
+\item \textsc{Relation for the squares.} By definition of $\nu_t$, $\varepsilon_t^2=\sigma_t^2+\nu_t=\omega+\alpha\varepsilon_{t-1}^2+\nu_t$, and $\E{\nu_t|\mathcal F_{t-1}}=\sigma_t^2\E{\eta_t^2-1}=0$: $\nu_t$ has zero expectation and is uncorrelated with any function of the past.
 
-2. By definition of $\nu_t$, $\varepsilon_t^2=\sigma_t^2+\nu_t=\omega+\alpha\varepsilon_{t-1}^2+\nu_t$, and $\E{\nu_t|\mathcal F_{t-1}}=\sigma_t^2\E{\eta_t^2-1}=0$: $\nu_t$ has zero expectation and is uncorrelated with any function of the past.
-
-3. Since $\E{\eta_t^4}=3$ for a standard normal distribution, $\E{\varepsilon_t^4}=3\E{\sigma_t^4}=3\E{(\omega+\alpha\varepsilon_{t-1}^2)^2}=3\left(\omega^2+2\omega\alpha m_2+\alpha^2\E{\varepsilon_{t-1}^4}\right)$. By stationarity, writing $m_4$ for the fourth moment, $m_4(1-3\alpha^2)=3\omega^2\left(1+\dfrac{2\alpha}{1-\alpha}\right)=3\omega^2\,\dfrac{1+\alpha}{1-\alpha}$. Hence:
+\item \textsc{Kurtosis coefficient.} Since $\E{\eta_t^4}=3$ for a standard normal distribution, $\E{\varepsilon_t^4}=3\E{\sigma_t^4}=3\E{(\omega+\alpha\varepsilon_{t-1}^2)^2}=3\left(\omega^2+2\omega\alpha m_2+\alpha^2\E{\varepsilon_{t-1}^4}\right)$. By stationarity, writing $m_4$ for the fourth moment, $m_4(1-3\alpha^2)=3\omega^2\left(1+\dfrac{2\alpha}{1-\alpha}\right)=3\omega^2\,\dfrac{1+\alpha}{1-\alpha}$. Hence:
 $$\dfrac{m_4}{m_2^2}=\dfrac{3\omega^2(1+\alpha)}{(1-\alpha)(1-3\alpha^2)}\times\dfrac{(1-\alpha)^2}{\omega^2}=3\,\dfrac{(1+\alpha)(1-\alpha)}{1-3\alpha^2}=3\,\dfrac{1-\alpha^2}{1-3\alpha^2}$$
 Since $1-\alpha^2>1-3\alpha^2>0$ as soon as $\alpha>0$, this ratio is strictly greater than 3.
+\end{itemize}
 \end{proof}
 
 The model therefore reproduces the three stylised facts: no autocorrelation of returns, autocorrelation of squares, heavy tails, even though the conditional distribution is normal. The process is a weak white noise, but not a strong white noise: its values are uncorrelated, but they are not independent.
@@ -192,7 +193,13 @@ $$\E{\sigma_{T+h}^2|\mathcal F_T}=\overline{\sigma}^2+(\alpha+\beta)^{h-1}\left(
 \end{prop}
 
 \begin{proof}
-As for the ARCH(1), $\E{\varepsilon_t|\mathcal F_{t-1}}=0$, hence the absence of autocorrelation, and $\E{\varepsilon_t^2}=\E{\sigma_t^2}=\omega+\alpha\E{\varepsilon_{t-1}^2}+\beta\E{\sigma_{t-1}^2}$. By stationarity, $\E{\varepsilon_t^2}=\E{\sigma_t^2}=\overline{\sigma}^2$ satisfies $\overline{\sigma}^2=\omega+(\alpha+\beta)\overline{\sigma}^2$, hence $\overline{\sigma}^2=\omega/(1-\alpha-\beta)$. Replacing $\sigma_t^2$ by $\varepsilon_t^2-\nu_t$ and $\sigma_{t-1}^2$ by $\varepsilon_{t-1}^2-\nu_{t-1}$ in the variance equation, we obtain $\varepsilon_t^2-\nu_t=\omega+\alpha\varepsilon_{t-1}^2+\beta\varepsilon_{t-1}^2-\beta\nu_{t-1}$, which is the stated relation. Finally, for $h\geq 2$, $\E{\sigma_{T+h}^2|\mathcal F_T}=\omega+(\alpha+\beta)\E{\sigma_{T+h-1}^2|\mathcal F_T}$, since $\E{\varepsilon_{T+h-1}^2|\mathcal F_T}=\E{\sigma_{T+h-1}^2|\mathcal F_T}$. The gap $d_h:=\E{\sigma_{T+h}^2|\mathcal F_T}-\overline{\sigma}^2$ therefore satisfies $d_h=(\alpha+\beta)d_{h-1}$, hence $d_h=(\alpha+\beta)^{h-1}d_1$, with $d_1=\sigma_{T+1}^2-\overline{\sigma}^2$, the variance $\sigma_{T+1}^2$ being known at date $T$.
+\begin{itemize}
+\item \textsc{White noise and variance.} As for the ARCH(1), $\E{\varepsilon_t|\mathcal F_{t-1}}=0$, hence the absence of autocorrelation, and $\E{\varepsilon_t^2}=\E{\sigma_t^2}=\omega+\alpha\E{\varepsilon_{t-1}^2}+\beta\E{\sigma_{t-1}^2}$. By stationarity, $\E{\varepsilon_t^2}=\E{\sigma_t^2}=\overline{\sigma}^2$ satisfies $\overline{\sigma}^2=\omega+(\alpha+\beta)\overline{\sigma}^2$, hence $\overline{\sigma}^2=\omega/(1-\alpha-\beta)$.
+
+\item \textsc{ARMA(1,1) representation.} Replacing $\sigma_t^2$ by $\varepsilon_t^2-\nu_t$ and $\sigma_{t-1}^2$ by $\varepsilon_{t-1}^2-\nu_{t-1}$ in the variance equation, we obtain $\varepsilon_t^2-\nu_t=\omega+\alpha\varepsilon_{t-1}^2+\beta\varepsilon_{t-1}^2-\beta\nu_{t-1}$, which is the stated relation.
+
+\item \textsc{Variance forecast.} For $h\geq 2$, $\E{\sigma_{T+h}^2|\mathcal F_T}=\omega+(\alpha+\beta)\E{\sigma_{T+h-1}^2|\mathcal F_T}$, since $\E{\varepsilon_{T+h-1}^2|\mathcal F_T}=\E{\sigma_{T+h-1}^2|\mathcal F_T}$. The gap $d_h:=\E{\sigma_{T+h}^2|\mathcal F_T}-\overline{\sigma}^2$ therefore satisfies $d_h=(\alpha+\beta)d_{h-1}$, hence $d_h=(\alpha+\beta)^{h-1}d_1$, with $d_1=\sigma_{T+1}^2-\overline{\sigma}^2$, the variance $\sigma_{T+1}^2$ being known at date $T$.
+\end{itemize}
 \end{proof}
 
 The sum $\alpha+\beta$ measures the \emph{persistence} of volatility. On daily stock returns, $\alpha$ is typically estimated around $0{,}05$ to $0{,}10$ and $\beta$ around $0{,}85$ to $0{,}93$, with a persistence close to 1: a volatility shock fades slowly, with a half-life of $\ln(1/2)/\ln(\alpha+\beta)$ days, about 69 days for $\alpha+\beta=0{,}99$. When $\alpha+\beta=1$ (IGARCH model), the unconditional variance no longer exists, and volatility shocks are permanent; the RiskMetrics method, which estimates volatility with an exponential moving average of squared returns, is the special case $\omega=0$, $\alpha=0{,}06$, $\beta=0{,}94$.

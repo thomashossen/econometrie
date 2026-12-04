@@ -60,13 +60,15 @@ $$\gamma(0)=\dfrac{\sigma^2}{1-\phi^2}\qquad\gamma(h)=\phi^h\gamma(0)\qquad\rho(
 \end{theo}
 
 \begin{proof}
-\textsc{Uniqueness.} Let $(X_t)_{t\in\Z}$ be a stationary solution and $\mu$ its mean. Taking the expectation of the equation, $\mu=c+\phi\mu$, so $\mu=c/(1-\phi)$, and the centred process $Y_t:=X_t-\mu$ satisfies $Y_t=\phi Y_{t-1}+\varepsilon_t$. Iterating this relation $k$ times, we obtain:
+\begin{itemize}
+\item \textsc{Uniqueness.} Let $(X_t)_{t\in\Z}$ be a stationary solution and $\mu$ its mean. Taking the expectation of the equation, $\mu=c+\phi\mu$, so $\mu=c/(1-\phi)$, and the centred process $Y_t:=X_t-\mu$ satisfies $Y_t=\phi Y_{t-1}+\varepsilon_t$. Iterating this relation $k$ times, we obtain:
 $$Y_t=\phi^{k}Y_{t-k}+\dsum{j=0}{k-1}\phi^j\varepsilon_{t-j}$$
 The first term has a second moment equal to $\phi^{2k}\gamma(0)$, which tends to 0 as $k$ tends to $+\infty$ since $|\phi|<1$. The partial sum therefore converges in mean square to $Y_t$: every stationary solution equals the stated series.
 
-\textsc{Existence.} Since $\dsum{j\geq 0}{}|\phi|^j=1/(1-|\phi|)$ is finite, the series $\dsum{j\geq 0}{}\phi^j\varepsilon_{t-j}$ defines, by subsection \lien{6.1.3}, a stationary process, and one checks directly that it satisfies the equation: $\phi\dsum{j\geq 0}{}\phi^j\varepsilon_{t-1-j}+\varepsilon_t=\dsum{j\geq 0}{}\phi^j\varepsilon_{t-j}$.
+\item \textsc{Existence.} Since $\dsum{j\geq 0}{}|\phi|^j=1/(1-|\phi|)$ is finite, the series $\dsum{j\geq 0}{}\phi^j\varepsilon_{t-j}$ defines, by subsection \lien{6.1.3}, a stationary process, and one checks directly that it satisfies the equation: $\phi\dsum{j\geq 0}{}\phi^j\varepsilon_{t-1-j}+\varepsilon_t=\dsum{j\geq 0}{}\phi^j\varepsilon_{t-j}$.
 
-\textsc{Moments.} The filter formula applied with $\psi_j=\phi^j$ gives $\gamma(h)=\sigma^2\dsum{j=0}{+\infty}\phi^j\phi^{j+h}=\sigma^2\phi^h\dsum{j=0}{+\infty}\phi^{2j}=\dfrac{\sigma^2\phi^h}{1-\phi^2}$, hence the three formulas.
+\item \textsc{Moments.} The filter formula applied with $\psi_j=\phi^j$ gives $\gamma(h)=\sigma^2\dsum{j=0}{+\infty}\phi^j\phi^{j+h}=\sigma^2\phi^h\dsum{j=0}{+\infty}\phi^{2j}=\dfrac{\sigma^2\phi^h}{1-\phi^2}$, hence the three formulas.
+\end{itemize}
 \end{proof}
 
 The autocorrelation of an AR(1) decays geometrically: a shock never disappears completely, but its influence fades at rate $\phi^h$. With $\phi=0{,}9$, 35~\% of the shock still remains after ten periods; with $\phi=-0{,}5$, the series alternates in sign from one period to the next. The \emph{half-life} of a shock, the number of periods after which its effect is halved, is $\ln(1/2)/\ln|\phi|$. When $|\phi|=1$, we recover the random walk, which has no stationary solution: this is the unit-root case, studied in section \lien{6.3}.
