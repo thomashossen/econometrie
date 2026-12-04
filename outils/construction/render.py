@@ -1348,12 +1348,46 @@ def figures_dans_le_texte(soup, p):
             soup.append(bloc)
 
 
-def retenir_html(num):
-    d = CP.P.get(num)
-    if not d or not d.get('retenir'):
+_FIN_PHRASE = re.compile(r'(?<=[.!?])\s+(?=[A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ«“])')
+
+
+def synthese_vers_retenir(soup):
+    """Cours d'intelligence artificielle : les encadrés « Ce qu'il faut retenir » (synthese) quittent le
+    fil du texte et deviennent les points de la section « À retenir » en bas de page, comme dans les autres
+    cours : une phrase par point (une liste reste une liste). Renvoie les points, en HTML."""
+    points = []
+    for b in soup.select('div.bloc.synthese'):
+        for et in b.select('p.etiquette'):
+            et.decompose()
+        for el in [c for c in b.children if getattr(c, 'name', None)]:
+            if el.name in ('ul', 'ol'):
+                points += [li.decode_contents().strip() for li in el.find_all('li', recursive=False)]
+                continue
+            if el.name != 'p':
+                points.append(str(el))
+                continue
+            segs = [[]]
+            for ch in list(el.children):
+                if isinstance(ch, NavigableString):
+                    morceaux = _FIN_PHRASE.split(str(ch))
+                    for j, m in enumerate(morceaux):
+                        if j:
+                            segs.append([])
+                        segs[-1].append(H.escape(m, quote=False))
+                else:
+                    segs[-1].append(str(ch))
+            points += [x for x in (''.join(s).strip() for s in segs) if x]
+        b.decompose()
+    return points
+
+
+def retenir_html(num, en_plus=None):
+    d = CP.P.get(num) or {}
+    items = ['<li><p>%s</p></li>' % x for x in (en_plus or [])] + ['<li><p>%s</p></li>' % tx(x) for x in d.get('retenir', [])]
+    if not items:
         return ''
     return ('<section class="bloc retenir" id="a-retenir" aria-labelledby="t-retenir"><h2 id="t-retenir">' + _('À retenir') + '</h2>'
-            '<ul class="prose liste-retenir">' + ''.join('<li><p>%s</p></li>' % tx(x) for x in d['retenir']) + '</ul></section>')
+            '<ul class="prose liste-retenir">' + ''.join(items) + '</ul></section>')
 
 
 def qcm_html(num):
@@ -1403,7 +1437,7 @@ def article_extras(p, text=''):
     parts = []
     toc = []
     # les figures interactives sont dans le fil du texte (figures_dans_le_texte)
-    rt = retenir_html(num)
+    rt = retenir_html(num, p.get('_retenir_ia'))
     if rt:
         parts.append(rt)
         toc.append(('a-retenir', _('À retenir')))
@@ -1674,6 +1708,8 @@ def write_page(p):
     figures_dans_le_texte(soup, p)
     typo_soup(soup)
     colle_ponctuation(soup)
+    if p.get('course') == 'intelligence-artificielle':
+        p['_retenir_ia'] = synthese_vers_retenir(soup)
     _s2 = BeautifulSoup(str(soup), 'html.parser')
     for _k in _s2.select('.katex, .katex-display, pre, code'):
         _k.decompose()

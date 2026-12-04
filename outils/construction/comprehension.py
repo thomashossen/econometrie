@@ -995,3 +995,8 @@ P.update(_TS_P)
 # Intelligence artificielle, chapitre 5 (déployer un site via GitHub et Render) : ia5/ia5_qcm.py
 from ia5.ia5_qcm import FR as _IA5_P  # noqa: E402
 P.update(_IA5_P)
+
+# Intelligence artificielle : points « À retenir » des pages sans encadré « Ce qu'il faut retenir » (ia5/ia_retenir.py)
+from ia5.ia_retenir import FR as _IA_RET  # noqa: E402
+for _num, _pts in _IA_RET.items():
+    P.setdefault(_num, dict(retenir=[], qcm=[]))['retenir'] = list(_pts)

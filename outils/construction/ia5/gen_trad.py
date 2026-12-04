@@ -8,7 +8,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(ICI))
 from i18n.donnees import cle  # noqa: E402
 from ts.gen_trad import paires  # noqa: E402
-from ia5 import ia5_qcm, ia5_misc  # noqa: E402
+from ia5 import ia5_qcm, ia5_misc, ia_retenir  # noqa: E402
 
 
 def main():
@@ -17,6 +17,7 @@ def main():
     paires(ia5_misc.FIN, ia5_misc.FIN_EN, out)
     paires(ia5_misc.TITRES, ia5_misc.TITRES_EN, out)
     paires(ia5_misc.GL_FR, ia5_misc.GL_EN, out)
+    paires(ia_retenir.FR, ia_retenir.EN, out)
     vus, lignes = {}, ['### Intelligence artificielle, chapitre 5 : données traduites (généré par ia5/gen_trad.py)']
     for fr, en in out:
         k = cle(fr)
