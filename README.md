@@ -81,15 +81,17 @@ Ce que fait la construction :
 - `outils/construction/exercices_fin.py` : les exercices corrigés de fin de page, qui reprennent toutes les notions de la page (dictionnaire `FIN`, indexé par le numéro de la page dans le PDF). Les énoncés sont écrits en LaTeX léger : `\(…\)` pour une formule dans le texte, `\[…\]` pour une ligne mathématique, une ligne vide entre deux paragraphes.
 - `outils/construction/python_r.py` : l’équivalent Python (pandas, statsmodels, scipy, matplotlib) de chaque code R du chapitre « Apprendre à coder », dans l’ordre des encadrés ; un bouton R / Python dans l’encadré bascule de l’un à l’autre, et le choix est mémorisé d’une page à l’autre.
 - `outils/construction/curriculum.py`, `INTROS` : la courte introduction des pages de chapitre ; `ANNEXE_REMPLACEE` et `ANNEXE_DEPLACEE` : ce que sont devenus les exercices de l’ancienne annexe A (voir ci-dessous).
-- `outils/construction/convert.py`, liste `RETOUCHES` : passages du LaTeX retirés du site (aujourd’hui, une phrase de B.9.3 sur la notation du projet)
+- `outils/construction/convert.py`, liste `RETOUCHES` : passages du LaTeX retirés du site (aujourd’hui, une phrase de B.9.3 sur la notation du projet) ; `retouches_site.py` : remplacements littéraux appliqués au LaTeX pour le site seulement (titres de sous-sections, notes retirées, titre « Étude des Jeux olympiques de Tokyo de 2020 »)
 - `assets/js/flash.js` : les exercices d’entraînement ; pour en ajouter un, copiez un bloc `T['…'] = { titre, gen }` et ajoutez son identifiant dans `FLASH` de `curriculum.py`.
-- `assets/js/figures.js` : les figures interactives.
+- `assets/js/figures.js` : les figures interactives. Elles sont placées dans le fil du texte : `FIG_PLACE` (dans `render.py`) indique, pour chaque page et chaque figure, après quel paragraphe (`('p', 3)` : après le troisième paragraphe), quelle liste, quel énoncé (`'div.enonce'`) ou quelle démonstration (`'details'`) elle vient ; sans règle, la figure se place à la fin du texte du cours. Le repérage est structurel, donc le même en français et en anglais.
+- `assets/js/tables-stat.js` : lecture des tables statistiques de l’annexe au clic sur une cellule (une paire de cellules d_L, d_U pour Durbin-Watson) ; la phrase de lecture s’affiche sous la table et reste visible en bas de l’écran pendant qu’on parcourt la table.
+- `outils/construction/render.py`, `criteres_backtest` : la grille d’évaluation d’un backtest (Économétrie appliquée 2.3.3) est présentée en tables, une par catégorie, avec la cotation (+++ … −−−) en pastilles de couleur et une légende ; le LaTeX n’est pas modifié.
 
 Après une modification de ces fichiers Python, relancez simplement `python3 build.py` dans `outils/construction` (les étapes 1 à 4 ne sont nécessaires que si le LaTeX a changé).
 
 ## Corrections du LaTeX
 
-Le site est construit à partir d’une copie corrigée du LaTeX. Les 310 corrections (coquilles, accords, indices de sommation, hypothèses, formules, codes R et conclusions inexactes) sont listées dans `outils/construction/corrections.py`, chacune avec son motif ; le détail lisible est dans `CORRECTIONS.md`, livré avec le dossier `05_chapitres` corrigé.
+Le site est construit à partir d’une copie corrigée du LaTeX. Les 321 corrections (coquilles, accords, indices de sommation, hypothèses, formules, codes R et conclusions inexactes, ainsi que la table de Durbin-Watson au niveau de 10 %) sont listées dans `outils/construction/corrections.py`, chacune avec son motif ; le détail lisible est dans `CORRECTIONS.md`, livré avec le dossier `05_chapitres` corrigé.
 
 - Si vous remplacez votre dossier `05_chapitres` par la version corrigée, il n’y a plus rien à faire : la construction lit directement vos fichiers.
 - Si vous préférez garder vos fichiers d’origine, `python3 appliquer_corrections.py SOURCE DESTINATION` (dans `outils/construction`) en produit une copie corrigée, avec `CORRECTIONS.md` ; indiquez alors `DESTINATION` comme `SRC` dans `config.py`. `python3 appliquer_corrections.py --verifier` dit si chaque correction trouve encore son texte dans `SRC` (sur un LaTeX déjà corrigé, toutes sont « introuvables », ce qui est normal).

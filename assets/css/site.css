@@ -516,3 +516,52 @@ pre[hidden], .lab-r[hidden], .lab-py[hidden] { display: none; }
 .prose ol.sousq > li::before { content: '(' attr(data-l) ')'; }
 .prose ol.sousq > li > p { margin: 0; }
 .prose ol.sousq > li > p + p { margin-top: 12px; }
+
+/* Tables statistiques : lecture d'une cellule au clic */
+.prose table.stat.cliquable td { cursor: pointer; }
+.prose table.stat tr.entete-stat td, .prose table.stat tr.entete-stat th { font-weight: 600; border-bottom: 1px solid var(--ink); }
+.prose table.stat tr.entete-stat:first-child:not(:last-of-type) td { border-bottom: 0; }
+.prose table.stat td:hover { background: #eef2fd; }
+.prose table.stat .sel-c { background: #f3f6fe; }
+.prose table.stat .sel-h { background: #e3eafc !important; color: var(--accent); font-weight: 600; }
+.prose table.stat .sel { background: #c9d6f8 !important; box-shadow: inset 0 0 0 2px var(--accent); font-weight: 700; }
+.prose p.exemple-table { font-size: 16px; line-height: 28px; color: var(--ink-2); margin-top: 8px; }
+.prose p.lecture-table { font-family: var(--sans); font-size: 14px; line-height: 22px; color: var(--muted); background: var(--soft); border-radius: 10px; padding: 12px 16px; margin: 12px 0 8px; text-align: left; hyphens: manual; }
+.prose p.lecture-table.remplie { font-family: var(--serif); font-size: 16px; line-height: 28px; color: var(--ink); background: #eef2fd; }
+
+/* Figures interactives dans le fil du texte */
+.figure-bloc { margin: 40px 0; padding: 24px 0 8px; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+.prose p.fi-titre { font-family: var(--sans); font-size: 17px; line-height: 24px; font-weight: 600; text-align: left; hyphens: manual; color: var(--ink); margin: 0; }
+.fi-kicker { display: block; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.figure-bloc .figure-int { margin: 20px 0 16px; }
+.figure-bloc svg.fi-graphe { touch-action: pan-y; }
+
+/* Grille d'évaluation d'un backtest */
+.criteres { margin: 24px 0 32px; }
+.crit-legende { display: flex; flex-wrap: wrap; gap: 10px 22px; font-family: var(--sans); font-size: 13.5px; line-height: 22px; color: var(--ink-2); padding: 14px 16px; background: var(--soft); border-radius: 10px; }
+.crit-legende .crit-item { display: inline-flex; align-items: center; gap: 8px; }
+.prose p.crit-cat { font-family: var(--sans); font-size: 16px; line-height: 24px; font-weight: 600; text-align: left; hyphens: manual; margin: 32px 0 0; }
+.prose p.crit-cat .crit-n { color: var(--accent); margin-right: 8px; }
+.criteres .tableau { margin: 8px 0 0; }
+.tableau table.criteres { width: 100%; margin: 0; }
+.tableau table.criteres th, .tableau table.criteres td { text-align: left; vertical-align: top; }
+.tableau table.criteres th + th, .tableau table.criteres td.crit-note { text-align: center; width: 1%; white-space: nowrap; }
+.note { display: inline-block; min-width: 44px; padding: 1px 10px; border-radius: 999px; font-family: var(--sans); font-size: 13px; line-height: 20px; font-weight: 700; letter-spacing: .08em; text-align: center; }
+.note.n3p { background: #1f7a4d; color: #fff; }
+.note.n2p { background: #cde9d8; color: #135b37; }
+.note.n1p { background: #ecf6f0; color: #2f6e4c; }
+.note.n1m { background: #fbeceb; color: #9c2b23; }
+.note.n2m { background: #f1c3bf; color: #7a1913; }
+.note.n3m { background: #b3261e; color: #fff; }
+.figure-int .fi-cotes .fi-petit { line-height: 20px; }
+.figure-int .fi-cotes.fi-deux { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.figure-int .fi-cotes.fi-deux > div { grid-column: 1 / -1; }
+@media (max-width: 640px) { .figure-int .fi-cotes.fi-deux { grid-template-columns: 1fr; } }
+.prose p.lecture-table.remplie.active { position: sticky; bottom: 12px; z-index: 5; box-shadow: 0 8px 24px rgba(22,24,29,.12); }
+.prose table.stat .sel.sel-g { box-shadow: inset 2px 0 0 var(--accent), inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); }
+.prose table.stat .sel.sel-d { box-shadow: inset -2px 0 0 var(--accent), inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); }
+@media (max-width: 640px) {
+  .tableau table.criteres th + th { white-space: normal; min-width: 72px; }
+  .tableau table.criteres th, .tableau table.criteres td { padding: 6px 8px; }
+  .note { min-width: 36px; padding: 1px 6px; }
+}

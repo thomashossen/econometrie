@@ -210,6 +210,177 @@ def majuscules_items(soup, p):
                 break
 
 
+def tables_stat(soup, p):
+    """Tables statistiques (annexe) : l'exemple de lecture passe sous la table, et chaque table reçoit
+    une zone de lecture remplie au clic sur une cellule (assets/js/tables-stat.js)."""
+    loi = {'C.1': 'normale', 'C.2': 'student', 'C.3': 'fisher', 'C.4': 'khi2', 'C.5': 'dw'}.get(p['num'])
+    if not loi:
+        return False
+    tables = soup.select('div.tableau > table')
+    niveaux = ['0.01', '0.05', '0.10'] if loi in ('fisher', 'dw') else ['']
+    for k, t in enumerate(tables):
+        t['class'] = (t.get('class') or []) + ['stat']
+        t['data-loi'] = loi
+        if niveaux[0]:
+            t['data-alpha'] = niveaux[min(k, len(niveaux) - 1)]
+        wrap = t.parent
+        ident = 'lecture-%d' % (k + 1)
+        t['data-lecture'] = ident
+        # paragraphe d'introduction qui précède la table : son exemple passe sous la table
+        intro = wrap.find_previous_sibling('p')
+        ex = None
+        if intro is not None:
+            sc = next((x for x in intro.find_all('span', class_='smallcaps') if x.get_text(strip=True) in ('Exemple', 'Example')), None)
+            if sc is not None:
+                ex = soup.new_tag('p', attrs={'class': 'exemple-table'})
+                noeuds = [sc] + list(sc.next_siblings)
+                for n in noeuds:
+                    ex.append(n.extract())
+        apres = wrap
+        if ex is not None:
+            apres.insert_after(ex)
+            apres = ex
+        lec = soup.new_tag('p', attrs={'class': 'lecture-table', 'id': ident, 'aria-live': 'polite'})
+        lec.string = (_('Cliquez sur une cellule du tableau pour en obtenir la lecture.') if loi != 'dw'
+                      else _('Cliquez sur une valeur du tableau : la paire de bornes correspondante est sélectionnée et sa lecture s’affiche ici.'))
+        apres.insert_after(lec)
+    return bool(tables)
+
+
+NOTE_RX = re.compile(r'^\s*(?:\\mathcal\s*S_\{?([PA])\}?\s*:)?(?:\s|\\,|\\;|\\quad|\\phantom\{[^}]*\})*([+\-\u2212]{1,3})\s*$')
+NOTES = {'+++': ('n3p', 'indispensable'), '++': ('n2p', 'important'), '+': ('n1p', 'bonus'),
+         '-': ('n1m', 'point négatif'), '--': ('n2m', 'à éviter'), '---': ('n3m', 'ligne rouge')}
+
+
+def _note(soup, sym):
+    cl, lib = NOTES[sym]
+    sp = soup.new_tag('span', attrs={'class': 'note ' + cl, 'title': _(lib)})
+    sp.string = sym.replace('-', '\u2212')
+    return sp
+
+
+def criteres_backtest(soup):
+    """Grille d'évaluation d'un backtest (liste à deux niveaux dont chaque critère se termine par une
+    cotation « +++ » … « −−− », éventuellement double « S_P : … S_A : … ») : une table par catégorie,
+    la cotation dans une colonne sous forme de pastille, et une légende des pastilles."""
+    for ol in soup.find_all('ol', recursive=False):
+        cats = []
+        for it in ol.find_all('li', recursive=False):
+            titre, sous = it.find('p', recursive=False), it.find('ol', recursive=False)
+            if titre is None or sous is None:
+                cats = None
+                break
+            lignes = []
+            for li in sous.find_all('li', recursive=False):
+                notes, marques = {}, []
+                for k in li.select('.katex'):
+                    an = k.find('annotation')
+                    m = NOTE_RX.match(an.get_text()) if an is not None else None
+                    if m:
+                        notes[m.group(1) or '*'] = m.group(2).replace('\u2212', '-')
+                        marques.append(k)
+                if not notes:
+                    cats = None
+                    break
+                lignes.append((li, notes, marques))
+            if cats is None or not lignes:
+                cats = None
+                break
+            cats.append((titre, lignes))
+        if not cats:
+            continue
+        bloc = soup.new_tag('div', attrs={'class': 'criteres'})
+        leg = soup.new_tag('div', attrs={'class': 'crit-legende'})
+        for sym in ('+++', '++', '+', '-', '--', '---'):
+            e = soup.new_tag('span', attrs={'class': 'crit-item'})
+            e.append(_note(soup, sym))
+            e.append(' ' + _(NOTES[sym][1]))
+            leg.append(e)
+        bloc.append(leg)
+        for i, (titre, lignes) in enumerate(cats, 1):
+            double = any('P' in n or 'A' in n for _l, n, _m in lignes)
+            h = soup.new_tag('p', attrs={'class': 'crit-cat'})
+            num = soup.new_tag('span', attrs={'class': 'crit-n'})
+            num.string = '(%d)' % i
+            h.append(num)
+            sc = titre.find('span', class_='smallcaps') or titre
+            for n in list(sc.contents):
+                h.append(n.extract())
+            bloc.append(h)
+            wrap = soup.new_tag('div', attrs={'class': 'tableau'})
+            t = soup.new_tag('table', attrs={'class': 'criteres' + (' double' if double else '')})
+            th = soup.new_tag('thead')
+            tr = soup.new_tag('tr')
+            for lib in ([_('Critère'), _('Stratégie prudente'), _('Stratégie agressive')] if double else [_('Critère'), _('Importance')]):
+                c = soup.new_tag('th')
+                c.string = lib
+                tr.append(c)
+            th.append(tr)
+            t.append(th)
+            tb = soup.new_tag('tbody')
+            for li, notes, marques in lignes:
+                for k in marques:
+                    k.decompose()
+                tr = soup.new_tag('tr')
+                c = soup.new_tag('td')
+                par = li.find('p') or li
+                for n in list(par.contents):
+                    c.append(n.extract())
+                # espaces (\hfill, \hspace) laissés en fin de critère
+                while c.contents and isinstance(c.contents[-1], NavigableString) and not c.contents[-1].strip():
+                    c.contents[-1].extract()
+                if c.contents and isinstance(c.contents[-1], NavigableString):
+                    c.contents[-1].replace_with(NavigableString(str(c.contents[-1]).rstrip()))
+                for vide in c.find_all('span', class_=re.compile('hspace|mspace')):
+                    if not vide.get_text(strip=True):
+                        vide.decompose()
+                tr.append(c)
+                for cle in (['P', 'A'] if double else ['*']):
+                    n = soup.new_tag('td', attrs={'class': 'crit-note'})
+                    sym = notes.get(cle) or notes.get('*')
+                    if sym:
+                        n.append(_note(soup, sym))
+                    tr.append(n)
+                tb.append(tr)
+            t.append(tb)
+            wrap.append(t)
+            bloc.append(wrap)
+        ol.replace_with(bloc)
+
+
+def questions_corrige(soup):
+    """Corrigés rédigés « Question 1. … Question 2. … » : même présentation que les autres corrigés,
+    une liste (1), (2)… dont chaque élément garde les paragraphes et blocs (code, figures) qui suivent."""
+    rx = re.compile(r'^\s*Question\s+(\d+)\s*\.?\s*$')
+
+    def numero(k):
+        if k.name != 'p':
+            return None
+        sc = k.find(True)
+        if sc is None or sc.name != 'span' or 'smallcaps' not in (sc.get('class') or []):
+            return None
+        avant = ''.join(str(x) for x in k.contents[:k.contents.index(sc)])
+        m = rx.match(sc.get_text())
+        return m.group(1) if m and not avant.strip() else None
+    for c in soup.select('details.corrige > .contenu'):
+        kids = [k for k in c.children if getattr(k, 'name', None)]
+        debut = next((k for k in kids if numero(k)), None)
+        if debut is None:
+            continue
+        ol = soup.new_tag('ol', attrs={'class': 'sousq'})
+        debut.insert_before(ol)
+        li = None
+        for k in kids[kids.index(debut):]:
+            n = numero(k)
+            if n:
+                li = soup.new_tag('li', attrs={'data-l': n})
+                ol.append(li)
+                k.find('span', class_='smallcaps').extract()
+                if k.contents and isinstance(k.contents[0], NavigableString):
+                    k.contents[0].replace_with(NavigableString(str(k.contents[0]).lstrip()))
+            li.append(k.extract())
+
+
 def tables_larges(soup):
     """Tables à nombreuses colonnes (tables statistiques) : police réduite, première colonne fixe
     lors du défilement horizontal."""
@@ -1044,8 +1215,83 @@ FIG_TITRES = {'mco-carres': 'Somme des carrés des résidus selon la pente',
               'drawdown': 'Drawdown maximal d’une stratégie',
               'logistique': 'Paramètres et forme de la courbe logistique',
               'chow': 'Le test de Chow face à une rupture',
-              'prevision': 'Intervalle de prévision et intervalle de confiance'}
+              'prevision': 'Intervalle de prévision et intervalle de confiance',
+              'hetero-3d': 'Hétéroscédasticité : les lois conditionnelles en trois dimensions',
+              'mcp': 'Moindres carrés pondérés : moins de poids aux observations bruitées',
+              'autocorrelation': 'Autocorrélation des perturbations et corrélogramme',
+              'dw-zones': 'Les zones de décision du test de Durbin-Watson',
+              'multicolinearite': 'Quasi-multicolinéarité : des estimateurs instables',
+              'projection': 'Les moindres carrés comme projection orthogonale'}
 FIG_TITRES = {k: _(v) for k, v in FIG_TITRES.items()}
+
+# Emplacement des figures interactives dans le fil du texte : (page, figure) -> (balise, rang), la figure
+# venant après le rang-ième enfant direct du corps de la page portant cette balise (« div.enonce » :
+# balise et classe). Le repérage est structurel, donc identique en français et en anglais. Sans règle,
+# la figure se place à la fin du texte du cours.
+FIG_PLACE = {
+    ('1.4.3', 'tlc'): ('p', 3),
+    ('2.2.2', 'mco-carres'): ('details', 1),
+    ('2.2.3', 'point-influent'): ('p', 4),
+    ('2.3.1', 'projection'): ('p', 3),
+    ('2.3.3', 'r2-nuage'): ('figure', 1),
+    ('2.4.3', 'gauss-markov'): ('details', 1),
+    ('2.6.4', 'logistique'): ('p', 2),
+    ('3.1.1', 'biais-omission'): ('p', 3),
+    ('3.5.2', 'hetero-3d'): ('p', 1),
+    ('3.5.2', 'mcp'): ('p', 3),
+    ('3.5.3', 'autocorrelation'): ('p', 2),
+    ('3.6.1', 'multicolinearite'): ('p', 1),
+    ('3.6.3', 'ridge'): ('p', 2),
+    ('3.7.3', 'r2-ajuste'): ('div.enonce', 2),
+    ('3.8.2', 'diff-in-diff'): ('p', 2),
+    ('3.8.3', 'logit-mpl'): ('p', 2),
+    ('4.1.1', 'loi-normale'): ('p', 2),
+    ('4.1.2', 'ic-couverture'): ('p', 2),
+    ('4.2.2', 'test-student'): ('ul', 1),
+    ('4.2.3', 'test-fisher'): ('p', 3),
+    ('4.2.4', 'chow'): ('p', 3),
+    ('4.2.5', 'prevision'): ('p', 3),
+    ('4.3.1', 'ar1'): ('p', 1),
+    ('4.3.1', 'dw-zones'): ('p', 6),
+    ('4.4.2', 'heteroscedasticite'): ('p', 2),
+    ('B.3.1', 'anova'): ('div.tableau', 1),
+    ('B.4.2', 'acp-rotation'): ('figure', 1),
+    ('B.9.1', 'bollinger'): ('p', 8),
+    ('B.9.3', 'drawdown'): ('p', 4),
+}
+
+
+def figures_dans_le_texte(soup, p):
+    """Insère les figures interactives de la page entre les paragraphes du cours (voir FIG_PLACE)."""
+    figs = C.FIGURES.get(p['num'], [])
+    if not figs:
+        return
+    enfants = [k for k in soup.children if getattr(k, 'name', None)]
+    fin = next((k for k in enfants if k.name == 'aside' and 'footnotes' in (k.get('class') or [])), None)
+    places = {}
+    for fid in figs:
+        bloc = BeautifulSoup('<div class="figure-bloc" id="figure-%s"><p class="fi-titre"><span class="fi-kicker">%s</span>%s</p>'
+                             '<div class="figure-int" data-figure="%s"></div></div>' % (fid, _('Figure interactive'), H.escape(FIG_TITRES[fid]), fid),
+                             'html.parser').div
+        regle = FIG_PLACE.get((p['num'], fid))
+        cible = None
+        if regle:
+            balise, rang = regle
+            nom, _p, classe = balise.partition('.')
+            vus = [k for k in enfants if k.name == nom and (not classe or classe in (k.get('class') or []))]
+            if len(vus) >= rang:
+                cible = vus[rang - 1]
+            else:
+                print('FIGURE SANS ANCRE', p['num'], fid, regle)
+        if cible is not None:
+            # plusieurs figures au même endroit : dans l'ordre de C.FIGURES
+            dernier = places.get(id(cible), cible)
+            dernier.insert_after(bloc)
+            places[id(cible)] = bloc
+        elif fin is not None:
+            fin.insert_before(bloc)
+        else:
+            soup.append(bloc)
 
 
 def retenir_html(num):
@@ -1091,9 +1337,7 @@ def article_extras(p, text=''):
     num = p['num']
     parts = []
     toc = []
-    for fid in C.FIGURES.get(num, []):
-        parts.append('<h2 id="figure-%s">%s</h2><div class="figure-int" data-figure="%s"></div>' % (fid, FIG_TITRES[fid], fid))
-        toc.append(('figure-' + fid, FIG_TITRES[fid]))
+    # les figures interactives sont dans le fil du texte (figures_dans_le_texte)
     rt = retenir_html(num)
     if rt:
         parts.append(rt)
@@ -1151,6 +1395,9 @@ def sommaire_html(p, soup, extra_toc):
         if not h.get('id'):
             h['id'] = slugify(txt, 40) or 'titre'
         items.append((h['id'], txt))
+    for b in soup.select('.figure-bloc'):
+        t = b.select_one('.fi-titre')
+        items.append((b['id'], t.contents[-1].strip() if t else b['id']))
     for e in p['enonces']:
         if e['env'] == 'proof':
             continue
@@ -1253,7 +1500,7 @@ def colle_ponctuation(soup):
         nxt = k.next_sibling
         if not isinstance(nxt, NavigableString):
             continue
-        m = re.match(r'[\u00a0\u202f]?[,.;:!?)»\]]+', str(nxt))
+        m = re.match(r'[\u00a0\u202f]?[%,.;:!?)»\]]+', str(nxt))
         if not m:
             continue
         if len(k.select('.base')) <= 3:
@@ -1355,6 +1602,10 @@ def write_page(p):
     tables_regression(soup)
     entetes_longues(soup)
     tables_larges(soup)
+    p['_stat'] = tables_stat(soup, p)
+    criteres_backtest(soup)
+    questions_corrige(soup)
+    figures_dans_le_texte(soup, p)
     typo_soup(soup)
     colle_ponctuation(soup)
     _s2 = BeautifulSoup(str(soup), 'html.parser')
@@ -1363,6 +1614,7 @@ def write_page(p):
     page_text = _s2.get_text(' ')
     extras, extra_toc = article_extras(p, page_text)
     _e = BeautifulSoup(extras, 'html.parser')
+    questions_corrige(_e)
     colle_ponctuation(_e)
     extras = str(_e)
     has_proof = bool(soup.select('details.demo'))
@@ -1392,6 +1644,8 @@ def write_page(p):
         extra_js.append('flash.js')
     if C.FIGURES.get(p['num']):
         extra_js.append('figures.js')
+    if p.get('_stat'):
+        extra_js.append('tables-stat.js')
     katex_js = '<script src="../assets/vendor/katex/katex.min.js"></script>\n' if extra_js else ''
     html_out = (head_html(page_title, '../') +
                 '<body data-root="../" data-shared="%s" data-page="%s" data-course="%s">\n' % ('../../' if LANG == 'en' else '../', p['num'] or p['file'], p['course']) +

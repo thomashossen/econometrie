@@ -178,3 +178,7 @@ R += [
 # Data mining 1.2 : note biographique retirée du site
 R.append(('chap98_intro_ia.tex', "\\emph{Après une licence de psychologie au Mexique, Angela Sosa Huizar a étudié la psychologie de la cognition à l'Université Paris VIII. Aujourd'hui psychologue attitrée, elle s'est spécialisée dans l'étude de l'effet du cadre d'une part, et dans l'analyse des enjeux du \\emph{machine learning} d'autre part. Cette partie est inspirée de ses recherches sur l'informatique affective, réutilisées dans le présent cours avec son aimable autorisation.}\n\n", ''))
 
+
+# Devoir final : titre sans « Vers le devoir final »
+R.append(('chap97_exercices.tex', '\\subsection{Vers le devoir final: étude des Jeux olympiques de Tokyo de 2020}',
+          '\\subsection{Étude des Jeux olympiques de Tokyo de 2020}'))

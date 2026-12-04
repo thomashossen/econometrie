@@ -234,7 +234,7 @@
   function bouton(c, label) { var b = document.createElement('button'); b.type = 'button'; b.className = 'lien-bouton'; b.textContent = label; b.style.marginTop = '16px'; c.appendChild(b); return b; }
   function curseur(c, label, min, max, val, step) {
     var l = document.createElement('label');
-    l.innerHTML = label + ' : <strong></strong><input type="range" min="' + min + '" max="' + max + '" value="' + val + '" step="' + (step || 1) + '">';
+    l.innerHTML = label + (document.documentElement.lang === 'en' ? ': ' : ' : ') + '<strong></strong><input type="range" min="' + min + '" max="' + max + '" value="' + val + '" step="' + (step || 1) + '">';
     c.appendChild(l);
     var inp = l.querySelector('input');
     return { inp: inp, v: function () { return Number(inp.value); }, aff: function (s) { l.querySelector('strong').textContent = s; } };
@@ -858,6 +858,294 @@
     }
     lien([nn.inp, x0.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
     caption(fig, 'Les observations sont tirées entre x = 3 et x = 12. La bande foncée est l’intervalle de confiance de la valeur moyenne, la bande claire l’intervalle de prévision d’une nouvelle observation. Les deux s’élargissent quand on s’éloigne des données ; quand n augmente, le premier se resserre vers la droite, le second garde une largeur minimale due à l’aléa de la nouvelle observation.');
+  };
+
+
+  /* =====================================================================
+     Figures ajoutées : hétéroscédasticité en 3D, moindres carrés pondérés,
+     autocorrélation (nuage et corrélogramme), zones de Durbin-Watson,
+     multicolinéarité, géométrie des moindres carrés en 3D
+     ===================================================================== */
+
+  /* projection orthographique : rotation autour de l'axe vertical (theta), puis inclinaison (phi) */
+  function projection3d(theta, phi, echelle, cx, cy) {
+    var ct = Math.cos(theta), st = Math.sin(theta), cp = Math.cos(phi), sp = Math.sin(phi);
+    return function (p) {
+      var x1 = ct * p[0] + st * p[2], z1 = -st * p[0] + ct * p[2];
+      var y2 = cp * p[1] - sp * z1, z2 = sp * p[1] + cp * z1;
+      return [cx + echelle * x1, cy - echelle * y2, z2];
+    };
+  }
+  /* rotation à la souris ou au doigt */
+  function glisser(svg, etat, f) {
+    var x0 = null, y0 = null, t0, p0;
+    svg.style.touchAction = 'pan-y'; svg.style.cursor = 'grab';
+    svg.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; t0 = etat.theta; p0 = etat.phi; svg.setPointerCapture(e.pointerId); svg.style.cursor = 'grabbing'; });
+    svg.addEventListener('pointermove', function (e) {
+      if (x0 === null) return;
+      etat.theta = t0 + (e.clientX - x0) / 120;
+      etat.phi = Math.max(-0.2, Math.min(1.2, p0 + (e.clientY - y0) / 160));
+      f();
+    });
+    function fin() { x0 = null; svg.style.cursor = 'grab'; }
+    svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  }
+  function pts2d(liste) { return liste.map(function (q, i) { return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(''); }
+
+  /* ---- Hétéroscédasticité en 3D : lois conditionnelles de Y sachant X ---- */
+  F['hetero-3d'] = function (fig) {
+    var gr = grille(fig);
+    var svg = el('svg', { viewBox: '0 0 480 310', class: 'fi-graphe', role: 'img', 'aria-label': 'Densités conditionnelles de Y sachant X en trois dimensions' }, gr);
+    var c = cotes(gr, '<div class="fi-petit">Écart-type des perturbations</div><div class="fi-grand" data-sd style="font-size:26px"></div><div class="fi-petit" data-cas style="margin-top:6px"></div>');
+    var gam = curseur(c, 'Intensité de l’hétéroscédasticité', 0, 1, 0.6, 0.05);
+    var etat = { theta: -0.78, phi: 0.52 };
+    var R0 = S.rng(17), X = [], E = [];
+    for (var i = 0; i < 90; i++) { X.push(1 + 9 * R0.u()); E.push(R0.normal()); }
+    var g = el('g', {}, svg);
+    var xs = [1.5, 4, 6.5, 9];
+    function sd(x, gm) { return 1.5 * (1 + gm * (x - 1)); }
+    function dessine() {
+      while (g.firstChild) g.removeChild(g.firstChild);
+      var gm = gam.v();
+      var P = projection3d(etat.theta, etat.phi, 142, 262, 158);
+      /* Y horizontal, densité verticale, X en profondeur */
+      var W = function (x, y, f) { return P([(y - 20) / 32, f, -(x - 5.5) / 4.5]); };
+      var coins = [[1, -10], [10, -10], [10, 50], [1, 50]].map(function (q) { return W(q[0], q[1], 0); });
+      el('path', { d: pts2d(coins) + 'Z', fill: '#f6f7f9', stroke: '#e7e9ee' }, g);
+      var o = W(1, -10, 0), ax = W(10.6, -10, 0), ay = W(1, 53, 0), az = W(1, -10, 0.85);
+      el('line', { x1: o[0], y1: o[1], x2: ax[0], y2: ax[1], stroke: GRIS }, g); txt(g, ax[0], ax[1] - 6, 'X', 'middle', { fill: NOIR });
+      el('line', { x1: o[0], y1: o[1], x2: ay[0], y2: ay[1], stroke: GRIS }, g); txt(g, ay[0] + 6, ay[1] + 4, 'Y', 'start', { fill: NOIR });
+      el('line', { x1: o[0], y1: o[1], x2: az[0], y2: az[1], stroke: GRIS, 'stroke-dasharray': '3 3' }, g); txt(g, az[0], az[1] - 6, 'densité', 'middle');
+      X.forEach(function (x, i2) {
+        var y = 2 + 2.5 * x + sd(x, gm) * E[i2]; if (y < -10 || y > 50) return;
+        var q = W(x, y, 0); el('circle', { cx: q[0], cy: q[1], r: 2, fill: NOIR, 'fill-opacity': 0.45 }, g);
+      });
+      var d0 = W(1, 4.5, 0), d1 = W(10, 27, 0);
+      el('line', { x1: d0[0], y1: d0[1], x2: d1[0], y2: d1[1], stroke: BLEU, 'stroke-width': 2.5 }, g);
+      /* cloches : de la plus lointaine à la plus proche */
+      var courbes = xs.map(function (x) {
+        var m = 2 + 2.5 * x, s = sd(x, gm), pts = [], base = [];
+        for (var k = -60; k <= 60; k++) {
+          var y = m + s * 3 * k / 60; if (y < -10 || y > 50) continue;
+          var f = Math.exp(-0.5 * Math.pow((y - m) / s, 2)) / (s * Math.sqrt(2 * Math.PI)) * 3;
+          pts.push(W(x, y, f)); base.push(W(x, y, 0));
+        }
+        var pied = W(x, m, 0), sommet = W(x, m, 3 / (s * Math.sqrt(2 * Math.PI)));
+        return { pts: pts, base: base, z: pied[2], pied: pied, sommet: sommet };
+      }).sort(function (a, b) { return a.z - b.z; });
+      courbes.forEach(function (cb) {
+        if (!cb.pts.length) return;
+        el('path', { d: pts2d(cb.pts.concat(cb.base.slice().reverse())) + 'Z', fill: 'rgba(36,72,199,.14)', stroke: 'none' }, g);
+        el('line', { x1: cb.pied[0], y1: cb.pied[1], x2: cb.sommet[0], y2: cb.sommet[1], stroke: BLEU, 'stroke-width': 1, 'stroke-dasharray': '2 3' }, g);
+        el('path', { d: pts2d(cb.pts), fill: 'none', stroke: BLEU, 'stroke-width': 1.8 }, g);
+      });
+      c.querySelector('[data-sd]').textContent = fr(sd(1, gm), 1) + ' → ' + fr(sd(10, gm), 1);
+      c.querySelector('[data-cas]').textContent = gm < 0.025 ? 'Homoscédasticité : toutes les cloches sont identiques.' : 'Hétéroscédasticité : les cloches s’aplatissent quand X augmente.';
+      gam.aff(fr(gm, 2));
+    }
+    glisser(svg, etat, dessine);
+    lien([gam.inp], dessine); dessine();
+    caption(fig, 'Chaque cloche représente la loi de Y sachant X = x, centrée sur la droite de régression. Sous homoscédasticité, toutes les cloches ont la même largeur ; ici, leur dispersion croît avec X, si bien que les observations s’écartent de plus en plus de la droite. Faites glisser le graphique pour le faire tourner.');
+  };
+
+  /* ---- Moindres carrés pondérés ---- */
+  F['mcp'] = function (fig) {
+    var n = 60, seed = 23;
+    var gr = grille(fig);
+    var R = repere(gr, { x: [0, 11], y: [-10, 50], xt: [0, 2, 4, 6, 8, 10], yt: [-10, 0, 10, 20, 30, 40, 50], label: 'Droites des MCO et des moindres carrés pondérés' });
+    var pts = [], i;
+    for (i = 0; i < n; i++) pts.push(el('circle', { fill: NOIR, 'fill-opacity': 0.55 }, R.g));
+    var lv = el('line', { stroke: BLEU, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, R.g);
+    var lo = el('line', { stroke: GRIS, 'stroke-width': 2.5 }, R.g), lp = el('line', { stroke: ROUGE, 'stroke-width': 2.5 }, R.g);
+    var c = cotes(gr, '<div class="fi-petit"><span style="color:#8a8f9b">■</span> pente des MCO</div><div class="fi-grand" data-bo style="font-size:26px"></div><div class="fi-petit"><span style="color:#b3261e">■</span> pente des moindres carrés pondérés</div><div class="fi-grand" data-bp style="font-size:26px"></div><div class="fi-petit" data-sim style="margin-top:8px"></div>');
+    var gam = curseur(c, 'Intensité de l’hétéroscédasticité', 0, 1, 0.8, 0.05), nouveau = bouton(c, 'Nouvel échantillon →'), simul = bouton(c, 'Comparer sur 500 échantillons →');
+    function tirage(R2, gm) {
+      var X = [], Y = [], w = [];
+      for (var j = 0; j < n; j++) { var x = 1 + 9 * R2.u(), s = 1.2 * (1 + gm * 1.5 * (x - 1)); X.push(x); Y.push(2 + 2.5 * x + s * R2.normal()); w.push(1 / (s * s)); }
+      return { X: X, Y: Y, w: w };
+    }
+    function pondere(X, Y, w) {
+      var sw = 0, sx = 0, sy = 0; X.forEach(function (x, j) { sw += w[j]; sx += w[j] * x; sy += w[j] * Y[j]; });
+      var mx = sx / sw, my = sy / sw, sxy = 0, sxx = 0;
+      X.forEach(function (x, j) { sxy += w[j] * (x - mx) * (Y[j] - my); sxx += w[j] * (x - mx) * (x - mx); });
+      var b = sxy / sxx; return { a: my - b * mx, b: b };
+    }
+    function trace(l, d) { l.setAttribute('x1', R.X(0)); l.setAttribute('x2', R.X(11)); l.setAttribute('y1', R.Y(d.a)); l.setAttribute('y2', R.Y(d.a + 11 * d.b)); }
+    function update() {
+      var gm = gam.v(), t = tirage(S.rng(seed), gm), wmax = Math.max.apply(null, t.w);
+      t.X.forEach(function (x, j) { pts[j].setAttribute('cx', R.X(x)); pts[j].setAttribute('cy', R.Y(t.Y[j])); pts[j].setAttribute('r', 1.5 + 4.5 * Math.sqrt(t.w[j] / wmax)); });
+      var o = droiteMCO(t.X, t.Y), p = pondere(t.X, t.Y, t.w);
+      trace(lv, { a: 2, b: 2.5 }); trace(lo, o); trace(lp, p);
+      c.querySelector('[data-bo]').textContent = fr(o.b, 3); c.querySelector('[data-bp]').textContent = fr(p.b, 3);
+      c.querySelector('[data-sim]').textContent = '';
+      gam.aff(fr(gm, 2));
+    }
+    simul.addEventListener('click', function () {
+      var gm = gam.v(), R2 = S.rng(graine()), bo = [], bp = [];
+      for (var s = 0; s < 500; s++) { var t = tirage(R2, gm); bo.push(droiteMCO(t.X, t.Y).b); bp.push(pondere(t.X, t.Y, t.w).b); }
+      c.querySelector('[data-sim]').textContent = 'Écart-type de la pente sur 500 échantillons : ' + fr(Math.sqrt(varEmp(bo)), 3) + ' (MCO) contre ' + fr(Math.sqrt(varEmp(bp)), 3) + ' (pondérés).';
+    });
+    lien([gam.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
+    caption(fig, 'L’écart-type des perturbations croît avec X. Les moindres carrés pondérés donnent à chaque observation un poids inversement proportionnel à la variance de sa perturbation (taille des points) : les observations bruitées pèsent moins. Les deux estimateurs sont sans biais (la vraie droite est en pointillés), mais le second est plus précis, comme le montre la comparaison sur 500 échantillons.');
+  };
+
+  /* ---- Autocorrélation : nuage (u(t-1), u(t)) et corrélogramme ---- */
+  F['autocorrelation'] = function (fig) {
+    var n = 200, seed = 9, L = 10;
+    var gr = grille(fig);
+    var A = repere(gr, { w: 300, h: 300, x: [-5, 5], y: [-5, 5], xt: [-4, -2, 0, 2, 4], yt: [-4, -2, 0, 2, 4], xl: 'u(t − 1)', yl: 'u(t)', label: 'Nuage des perturbations successives' });
+    var B = repere(gr, { w: 300, h: 300, x: [0.3, L + 0.7], y: [-1, 1], xt: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], yt: [-1, -0.5, 0, 0.5, 1], xl: 'retard ℓ', label: 'Corrélogramme' });
+    [A.svg, B.svg].forEach(function (v) { v.style.flex = '1 1 220px'; v.style.maxWidth = '320px'; });
+    var nuage = []; for (var i = 1; i < n; i++) nuage.push(el('circle', { r: 2.2, fill: BLEU, 'fill-opacity': 0.45 }, A.g));
+    var barres = []; for (i = 1; i <= L; i++) barres.push(el('rect', { width: 14, fill: BLEU }, B.g));
+    var bh = el('rect', { fill: 'rgba(36,72,199,.08)' }, B.g);
+    el('line', { x1: B.X(0.3), x2: B.X(L + 0.7), y1: B.Y(0), y2: B.Y(0), stroke: '#c9ccd4' }, B.g);
+    var c = cotes(gr, '<div class="fi-petit">Autocorrélation empirique d’ordre 1</div><div class="fi-grand" data-r style="font-size:26px"></div><div class="fi-petit">Statistique de Durbin-Watson : <strong data-dw></strong></div>');
+    c.classList.add('fi-deux');
+    var rho = curseur(c, 'Coefficient ρ du processus AR(1)', -0.9, 0.9, 0.7, 0.05), nouveau = bouton(c, 'Nouvelle série →');
+    function update() {
+      var R2 = S.rng(seed), r = rho.v(), u = [], prev = 0, t;
+      for (t = 0; t < n + 50; t++) { prev = r * prev + R2.normal(); if (t >= 50) u.push(prev); }
+      var m = moyenne(u), v0 = u.reduce(function (s, x) { return s + (x - m) * (x - m); }, 0);
+      for (t = 1; t < n; t++) { nuage[t - 1].setAttribute('cx', A.X(Math.max(-5, Math.min(5, u[t - 1])))); nuage[t - 1].setAttribute('cy', A.Y(Math.max(-5, Math.min(5, u[t])))); }
+      var acf = [];
+      for (var l = 1; l <= L; l++) { var s2 = 0; for (t = l; t < n; t++) s2 += (u[t] - m) * (u[t - l] - m); acf.push(s2 / v0); }
+      acf.forEach(function (a, j) { var y0 = B.Y(Math.max(0, a)), y1 = B.Y(Math.min(0, a)); barres[j].setAttribute('x', B.X(j + 1) - 7); barres[j].setAttribute('y', y0); barres[j].setAttribute('height', Math.max(1, y1 - y0)); barres[j].setAttribute('fill', Math.abs(a) > 1.96 / Math.sqrt(n) ? BLEU : '#a9b6e6'); });
+      var lim = 1.96 / Math.sqrt(n); bh.setAttribute('x', B.X(0.3)); bh.setAttribute('width', B.X(L + 0.7) - B.X(0.3)); bh.setAttribute('y', B.Y(lim)); bh.setAttribute('height', B.Y(-lim) - B.Y(lim));
+      var num = 0; for (t = 1; t < n; t++) num += (u[t] - u[t - 1]) * (u[t] - u[t - 1]);
+      c.querySelector('[data-r]').textContent = fr(acf[0], 2); c.querySelector('[data-dw]').textContent = fr(num / u.reduce(function (s, x) { return s + x * x; }, 0), 2);
+      rho.aff(fr(r, 2));
+    }
+    lien([rho.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
+    caption(fig, 'À gauche, chaque point a pour abscisse la perturbation d’une date et pour ordonnée celle de la date suivante : un nuage allongé vers le haut traduit une autocorrélation positive, vers le bas une autocorrélation négative. À droite, le corrélogramme donne l’autocorrélation empirique à chaque retard ; la bande grisée correspond à ±1,96/√n, seuil approximatif au-delà duquel une autocorrélation est significative au niveau de 5 %. Pour un AR(1), les autocorrélations décroissent comme ρ, ρ², ρ³…');
+  };
+
+  /* ---- Zones de décision du test de Durbin-Watson ---- */
+  var DWT = {"1":[[15.0,0.811,1.069,0.7,1.252,0.591,1.465,0.487,1.705,0.39,1.967],[16.0,0.844,1.087,0.738,1.253,0.633,1.447,0.532,1.664,0.437,1.901],[17.0,0.873,1.102,0.773,1.255,0.672,1.432,0.574,1.631,0.481,1.847],[18.0,0.902,1.118,0.805,1.259,0.708,1.422,0.614,1.604,0.522,1.803],[19.0,0.928,1.133,0.835,1.264,0.742,1.416,0.65,1.583,0.561,1.767],[20.0,0.952,1.147,0.862,1.27,0.774,1.41,0.684,1.567,0.598,1.736],[21.0,0.975,1.161,0.889,1.276,0.803,1.408,0.718,1.554,0.634,1.712],[22.0,0.997,1.174,0.915,1.284,0.832,1.407,0.748,1.543,0.666,1.691],[23.0,1.017,1.186,0.938,1.29,0.858,1.407,0.777,1.535,0.699,1.674],[24.0,1.037,1.199,0.959,1.298,0.881,1.407,0.805,1.527,0.728,1.659],[25.0,1.055,1.21,0.981,1.305,0.906,1.408,0.832,1.521,0.756,1.645],[26.0,1.072,1.222,1.0,1.311,0.928,1.41,0.855,1.517,0.782,1.635],[27.0,1.088,1.232,1.019,1.318,0.948,1.413,0.878,1.514,0.808,1.625],[28.0,1.104,1.244,1.036,1.325,0.969,1.414,0.901,1.512,0.832,1.618],[29.0,1.119,1.254,1.053,1.332,0.988,1.418,0.921,1.511,0.855,1.611],[30.0,1.134,1.264,1.07,1.339,1.006,1.421,0.941,1.51,0.877,1.606],[31.0,1.147,1.274,1.085,1.345,1.022,1.425,0.96,1.509,0.897,1.601],[32.0,1.16,1.283,1.1,1.351,1.039,1.428,0.978,1.509,0.917,1.597],[33.0,1.171,1.291,1.114,1.358,1.055,1.432,0.995,1.51,0.935,1.594],[34.0,1.184,1.298,1.128,1.364,1.07,1.436,1.012,1.511,0.954,1.591],[35.0,1.195,1.307,1.141,1.37,1.085,1.439,1.028,1.512,0.971,1.589],[36.0,1.205,1.315,1.153,1.376,1.098,1.442,1.043,1.513,0.987,1.587],[37.0,1.217,1.322,1.164,1.383,1.112,1.446,1.058,1.514,1.004,1.585],[38.0,1.227,1.33,1.176,1.388,1.124,1.449,1.072,1.515,1.019,1.584],[39.0,1.237,1.337,1.187,1.392,1.137,1.452,1.085,1.517,1.033,1.583],[40.0,1.246,1.344,1.197,1.398,1.149,1.456,1.098,1.518,1.047,1.583],[45.0,1.288,1.376,1.245,1.424,1.201,1.474,1.156,1.528,1.111,1.583],[50.0,1.324,1.403,1.285,1.445,1.245,1.491,1.206,1.537,1.164,1.587],[55.0,1.356,1.428,1.32,1.466,1.284,1.505,1.246,1.548,1.209,1.592],[60.0,1.382,1.449,1.351,1.484,1.317,1.52,1.283,1.559,1.248,1.598],[70.0,1.429,1.485,1.4,1.514,1.372,1.546,1.343,1.577,1.313,1.611],[80.0,1.465,1.514,1.44,1.541,1.416,1.568,1.39,1.595,1.364,1.624],[90.0,1.496,1.541,1.474,1.563,1.452,1.587,1.429,1.611,1.406,1.636],[100.0,1.522,1.562,1.502,1.582,1.482,1.604,1.461,1.625,1.441,1.647]],"5":[[15.0,1.077,1.361,0.945,1.543,0.814,1.75,0.685,1.977,0.562,2.22],[16.0,1.106,1.371,0.982,1.539,0.857,1.728,0.734,1.935,0.615,2.157],[17.0,1.133,1.381,1.015,1.536,0.897,1.71,0.779,1.9,0.664,2.104],[18.0,1.158,1.392,1.046,1.535,0.933,1.696,0.82,1.872,0.71,2.06],[19.0,1.18,1.401,1.075,1.535,0.967,1.685,0.859,1.848,0.752,2.022],[20.0,1.201,1.411,1.1,1.537,0.998,1.676,0.894,1.828,0.792,1.991],[21.0,1.221,1.42,1.125,1.538,1.026,1.669,0.927,1.812,0.828,1.964],[22.0,1.24,1.429,1.147,1.541,1.053,1.664,0.958,1.797,0.863,1.94],[23.0,1.257,1.437,1.168,1.543,1.078,1.66,0.986,1.786,0.895,1.919],[24.0,1.273,1.446,1.188,1.546,1.101,1.657,1.013,1.775,0.925,1.902],[25.0,1.288,1.454,1.206,1.55,1.123,1.654,1.038,1.767,0.953,1.886],[26.0,1.302,1.461,1.224,1.553,1.143,1.652,1.062,1.759,0.979,1.873],[27.0,1.316,1.468,1.24,1.556,1.162,1.651,1.083,1.753,1.004,1.861],[28.0,1.328,1.476,1.255,1.56,1.181,1.65,1.104,1.747,1.028,1.85],[29.0,1.341,1.483,1.27,1.563,1.198,1.65,1.124,1.743,1.05,1.841],[30.0,1.352,1.489,1.284,1.567,1.214,1.65,1.143,1.739,1.07,1.833],[31.0,1.363,1.496,1.297,1.57,1.229,1.65,1.16,1.735,1.09,1.825],[32.0,1.373,1.502,1.309,1.573,1.244,1.65,1.177,1.732,1.109,1.819],[33.0,1.383,1.508,1.321,1.577,1.258,1.651,1.193,1.73,1.127,1.813],[34.0,1.393,1.514,1.332,1.58,1.271,1.652,1.208,1.728,1.144,1.807],[35.0,1.402,1.519,1.343,1.584,1.283,1.653,1.222,1.726,1.16,1.803],[36.0,1.411,1.524,1.354,1.587,1.295,1.654,1.236,1.725,1.175,1.799],[37.0,1.419,1.53,1.364,1.59,1.307,1.655,1.249,1.723,1.19,1.795],[38.0,1.427,1.535,1.373,1.594,1.317,1.656,1.261,1.723,1.204,1.792],[39.0,1.435,1.54,1.382,1.597,1.328,1.658,1.273,1.722,1.218,1.789],[40.0,1.442,1.544,1.391,1.6,1.338,1.659,1.285,1.721,1.231,1.786],[45.0,1.475,1.566,1.43,1.615,1.383,1.666,1.336,1.72,1.287,1.776],[50.0,1.503,1.585,1.462,1.628,1.421,1.674,1.378,1.721,1.334,1.771],[55.0,1.527,1.601,1.49,1.64,1.452,1.681,1.414,1.724,1.374,1.768],[60.0,1.549,1.616,1.514,1.652,1.48,1.689,1.444,1.727,1.408,1.767],[70.0,1.583,1.641,1.554,1.671,1.524,1.703,1.494,1.735,1.464,1.768],[80.0,1.611,1.662,1.586,1.688,1.56,1.715,1.534,1.743,1.507,1.772],[90.0,1.635,1.679,1.612,1.703,1.589,1.726,1.566,1.751,1.542,1.776],[100.0,1.654,1.694,1.634,1.715,1.613,1.736,1.592,1.758,1.571,1.78]],"10":[[15.0,1.234,1.528,1.092,1.71,0.949,1.913,0.807,2.132,0.669,2.364],[16.0,1.26,1.534,1.127,1.702,0.992,1.887,0.857,2.089,0.725,2.301],[17.0,1.284,1.541,1.159,1.696,1.031,1.867,0.903,2.052,0.776,2.248],[18.0,1.306,1.547,1.188,1.691,1.066,1.85,0.944,2.022,0.824,2.203],[19.0,1.326,1.554,1.214,1.688,1.099,1.836,0.983,1.996,0.867,2.165],[20.0,1.345,1.56,1.238,1.686,1.129,1.825,1.018,1.974,0.907,2.132],[21.0,1.362,1.566,1.26,1.685,1.156,1.815,1.05,1.955,0.944,2.103],[22.0,1.378,1.572,1.281,1.685,1.181,1.807,1.08,1.939,0.978,2.078],[23.0,1.393,1.578,1.3,1.685,1.205,1.8,1.108,1.924,1.01,2.056],[24.0,1.407,1.584,1.318,1.685,1.227,1.795,1.134,1.912,1.04,2.036],[25.0,1.42,1.59,1.335,1.686,1.247,1.79,1.158,1.901,1.067,2.019],[26.0,1.432,1.595,1.35,1.687,1.266,1.786,1.18,1.892,1.093,2.004],[27.0,1.444,1.6,1.365,1.688,1.284,1.783,1.201,1.883,1.117,1.99],[28.0,1.455,1.605,1.379,1.689,1.301,1.78,1.221,1.876,1.14,1.978],[29.0,1.465,1.61,1.392,1.691,1.316,1.778,1.239,1.87,1.161,1.967],[30.0,1.475,1.615,1.404,1.693,1.331,1.776,1.257,1.864,1.181,1.957],[31.0,1.484,1.619,1.416,1.694,1.345,1.774,1.273,1.859,1.2,1.948],[32.0,1.493,1.624,1.427,1.696,1.359,1.773,1.289,1.854,1.218,1.94],[33.0,1.501,1.628,1.437,1.698,1.371,1.772,1.304,1.85,1.235,1.932],[34.0,1.509,1.632,1.447,1.7,1.383,1.771,1.318,1.846,1.251,1.926],[35.0,1.517,1.636,1.457,1.701,1.395,1.77,1.331,1.843,1.266,1.92],[36.0,1.524,1.64,1.466,1.703,1.405,1.77,1.344,1.84,1.281,1.914],[37.0,1.531,1.644,1.474,1.705,1.416,1.77,1.356,1.838,1.295,1.909],[38.0,1.538,1.648,1.483,1.707,1.426,1.77,1.367,1.835,1.308,1.904],[39.0,1.544,1.651,1.49,1.709,1.435,1.769,1.378,1.833,1.321,1.9],[40.0,1.551,1.655,1.498,1.711,1.444,1.77,1.389,1.831,1.333,1.896],[45.0,1.578,1.67,1.532,1.719,1.484,1.771,1.435,1.825,1.386,1.881],[50.0,1.602,1.684,1.56,1.728,1.517,1.774,1.473,1.821,1.429,1.87],[55.0,1.622,1.696,1.584,1.736,1.545,1.777,1.505,1.819,1.465,1.863],[60.0,1.639,1.707,1.604,1.743,1.569,1.78,1.533,1.819,1.496,1.859],[70.0,1.668,1.726,1.638,1.756,1.608,1.788,1.577,1.82,1.546,1.853],[80.0,1.691,1.741,1.665,1.768,1.638,1.795,1.612,1.823,1.585,1.851],[90.0,1.709,1.755,1.686,1.778,1.663,1.802,1.64,1.826,1.616,1.851],[100.0,1.725,1.766,1.705,1.787,1.684,1.808,1.663,1.83,1.641,1.852]]};
+  var DWN = [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 45, 50, 55, 60, 70, 80, 90, 100];
+  F['dw-zones'] = function (fig) {
+    var gr = grille(fig);
+    var svg = el('svg', { viewBox: '0 44 480 152', class: 'fi-graphe', role: 'img', 'aria-label': 'Zones de décision du test de Durbin-Watson' }, gr);
+    svg.style.flex = '1 1 100%'; svg.style.maxWidth = '100%';
+    var X = function (d) { return 30 + d / 4 * 420; };
+    var zones = [0, 1, 2, 3, 4].map(function () { return el('rect', { y: 70, height: 46 }, svg); });
+    var noms = [0, 1, 2, 3, 4].map(function () { return txt(svg, 0, 62, '', 'middle', { 'font-size': 11 }); });
+    [0, 1, 2, 3, 4].forEach(function (v) { txt(svg, X(v), 136, String(v)); el('line', { x1: X(v), x2: X(v), y1: 116, y2: 122, stroke: GRIS }, svg); });
+    var bornes = [0, 1, 2, 3].map(function () { return txt(svg, 0, 154, '', 'middle', { 'font-size': 11, fill: NOIR }); });
+    var curseurDW = el('line', { y1: 60, y2: 126, stroke: NOIR, 'stroke-width': 2.5 }, svg);
+    var etiq = txt(svg, 0, 186, '', 'middle', { 'font-size': 13, fill: NOIR, 'font-weight': 600 });
+    var c = cotes(gr, '<div class="fi-petit">Conclusion</div><div data-concl style="font-size:17px;font-weight:600;line-height:24px;margin-top:4px"></div>');
+    c.classList.add('fi-deux');
+    var nn = curseur(c, 'Nombre d’observations n', 0, DWN.length - 1, 5, 1), kk = curseur(c, 'Nombre de variables explicatives k', 1, 5, 2, 1);
+    var aa = curseur(c, 'Risque α', 0, 2, 1, 1), dw = curseur(c, 'Statistique DW observée', 0, 4, 1.2, 0.01);
+    var ALPHAS = ['1', '5', '10'];
+    function update() {
+      var n = DWN[nn.v()], k = kk.v(), a = ALPHAS[aa.v()], row = DWT[a][nn.v()], dl = row[2 * k - 1], du = row[2 * k], d = dw.v();
+      var lim = [0, dl, du, 4 - du, 4 - dl, 4];
+      var coul = ['rgba(179,38,30,.20)', 'rgba(138,143,155,.18)', 'rgba(31,122,77,.20)', 'rgba(138,143,155,.18)', 'rgba(179,38,30,.20)'];
+      var lib = ['ρ > 0', '?', 'ρ = 0', '?', 'ρ < 0'];
+      zones.forEach(function (z, j) { z.setAttribute('x', X(lim[j])); z.setAttribute('width', X(lim[j + 1]) - X(lim[j])); z.setAttribute('fill', coul[j]); noms[j].setAttribute('x', (X(lim[j]) + X(lim[j + 1])) / 2); noms[j].textContent = lib[j]; });
+      [dl, du, 4 - du, 4 - dl].forEach(function (v, j) { bornes[j].setAttribute('x', X(v)); bornes[j].setAttribute('y', 154 + (j % 2) * 13); var t3 = v.toFixed(3); bornes[j].textContent = document.documentElement.lang === 'en' ? t3 : t3.replace('.', ','); });
+      curseurDW.setAttribute('x1', X(d)); curseurDW.setAttribute('x2', X(d));
+      etiq.setAttribute('x', X(d)); etiq.textContent = 'DW = ' + fr(d, 2);
+      var concl, col;
+      if (d < dl) { concl = 'Autocorrélation positive d’ordre 1 : on rejette ρ = 0.'; col = ROUGE; }
+      else if (d <= du) { concl = 'Zone d’incertitude : le test ne permet pas de conclure.'; col = GRIS; }
+      else if (d < 4 - du) { concl = 'On ne rejette pas l’absence d’autocorrélation d’ordre 1.'; col = VERT; }
+      else if (d <= 4 - dl) { concl = 'Zone d’incertitude : le test ne permet pas de conclure.'; col = GRIS; }
+      else { concl = 'Autocorrélation négative d’ordre 1 : on rejette ρ = 0.'; col = ROUGE; }
+      var cc = c.querySelector('[data-concl]'); cc.textContent = concl; cc.style.color = col;
+      nn.aff(n); kk.aff(k); aa.aff(a + ' %'); dw.aff(fr(d, 2));
+    }
+    lien([nn.inp, kk.inp, aa.inp, dw.inp], update); update();
+    caption(fig, 'Les bornes dL et dU sont lues dans les tables de Durbin-Watson, selon le nombre d’observations n, le nombre de variables explicatives k (hors constante) et le risque α. Faites varier la statistique observée pour voir dans quelle zone elle tombe ; plus n est grand, plus les zones d’incertitude se resserrent.');
+  };
+
+  /* ---- Quasi-multicolinéarité : dispersion des estimateurs ---- */
+  F['multicolinearite'] = function (fig) {
+    var n = 50, S2 = 400, seed = 31;
+    var gr = grille(fig);
+    var R = repere(gr, { w: 340, h: 340, x: [-1, 5], y: [-1, 5], xt: [-1, 0, 1, 2, 3, 4, 5], yt: [-1, 0, 1, 2, 3, 4, 5], xl: 'b̂₁', yl: 'b̂₂', label: 'Estimations de (b₁, b₂) sur des échantillons répétés' });
+    var nuage = []; for (var i = 0; i < S2; i++) nuage.push(el('circle', { r: 2, fill: BLEU, 'fill-opacity': 0.35 }, R.g));
+    el('circle', { cx: R.X(2), cy: R.Y(2), r: 5, fill: '#fff', stroke: ROUGE, 'stroke-width': 2.5 }, R.svg);
+    var c = cotes(gr, '<div class="fi-petit">Écart-type empirique de b̂₁</div><div class="fi-grand" data-sd style="font-size:26px"></div><div class="fi-petit">Facteur d’inflation de la variance 1/(1 − r²)</div><div class="fi-grand" data-vif style="font-size:26px"></div>');
+    var rr = curseur(c, 'Corrélation r entre X₁ et X₂', 0, 0.99, 0.5, 0.01), nouveau = bouton(c, 'Nouveaux échantillons →');
+    function update() {
+      var r = rr.v(), R2 = S.rng(seed), b1 = [];
+      for (var s = 0; s < S2; s++) {
+        var Xr = [], Y = [];
+        for (var j = 0; j < n; j++) { var z1 = R2.normal(), z2 = r * z1 + Math.sqrt(1 - r * r) * R2.normal(); Xr.push([1, z1, z2]); Y.push(1 + 2 * z1 + 2 * z2 + 2 * R2.normal()); }
+        var est = mco(Xr, Y).b; b1.push(est[1]);
+        nuage[s].setAttribute('cx', R.X(Math.max(-1, Math.min(5, est[1])))); nuage[s].setAttribute('cy', R.Y(Math.max(-1, Math.min(5, est[2]))));
+      }
+      c.querySelector('[data-sd]').textContent = fr(Math.sqrt(varEmp(b1)), 2);
+      c.querySelector('[data-vif]').textContent = fr(1 / (1 - r * r), 1);
+      rr.aff(fr(r, 2));
+    }
+    lien([rr.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
+    caption(fig, 'Chaque point est l’estimation (b̂₁, b̂₂) obtenue sur un échantillon de 50 observations ; le cercle rouge marque les vraies valeurs (2, 2). Quand la corrélation entre les régresseurs augmente, les estimations restent centrées sur les vraies valeurs mais s’étalent le long d’une droite de pente −1 : on estime bien b₁ + b₂, mal chacun des deux. La variance de b̂₁ est multipliée par 1/(1 − r²).');
+  };
+
+  /* ---- Géométrie des moindres carrés : projection de Y sur le plan engendré par 1 et X ---- */
+  F['projection'] = function (fig) {
+    var gr = grille(fig);
+    var svg = el('svg', { viewBox: '0 0 480 340', class: 'fi-graphe', role: 'img', 'aria-label': 'Projection orthogonale de Y sur le plan engendré par 1 et X' }, gr);
+    var c = cotes(gr, '<div class="fi-petit">Produits scalaires du vecteur des résidus</div><div style="font-size:16px;margin-top:4px">⟨û, 1⟩ = <strong data-p1></strong></div><div style="font-size:16px">⟨û, X⟩ = <strong data-p2></strong></div><div class="fi-petit" style="margin-top:10px">Coefficients estimés</div><div style="font-size:16px">â = <strong data-a></strong>, b̂ = <strong data-b></strong></div><div class="fi-petit" style="margin-top:10px">R² = ‖Ŷ − Ȳ1‖² / ‖Y − Ȳ1‖²</div><div style="font-size:16px"><strong data-r2></strong></div>');
+    var y2 = curseur(c, 'Deuxième observation Y₂', -3, 6, 0, 0.1);
+    var etat = { theta: -0.3, phi: 0.85 };
+    var X = [1, 2, 3], g = el('g', {}, svg);
+    var r3 = Math.sqrt(3), r2 = Math.sqrt(2), r6 = Math.sqrt(6);
+    /* base orthonormée : e1 = 1/√3, e2 = (X − 2·1)/√2 (dans le plan), e3 = normale au plan */
+    function coords(v) { return [(v[0] + v[1] + v[2]) / r3, (v[2] - v[0]) / r2, (v[0] - 2 * v[1] + v[2]) / r6]; }
+    function sc(v, s) { return v.map(function (x) { return x * s; }); }
+    function add(u, v) { return u.map(function (x, i) { return x + v[i]; }); }
+    function dot(u, v) { return u[0] * v[0] + u[1] * v[1] + u[2] * v[2]; }
+    function dessine() {
+      while (g.firstChild) g.removeChild(g.firstChild);
+      var Y = [1, y2.v(), 4], un = [1, 1, 1];
+      var r = mco([[1, X[0]], [1, X[1]], [1, X[2]]], Y), a = r.b[0], b = r.b[1];
+      var Yh = add(sc(un, a), sc(X, b)), u = Y.map(function (v, i) { return v - Yh[i]; });
+      var P0 = projection3d(etat.theta, etat.phi, 40, 236, 186);
+      var P = function (v) { var q = coords(v); return P0([q[0] - 3.2, q[2], -(q[1] - 1.2)]); };
+      var Pc = function (q) { return P0([q[0] - 3.2, q[2], -(q[1] - 1.2)]); };
+      function fleche(a0, b0, col, larg, tir) {
+        var p = P(a0), q = P(b0);
+        el('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: col, 'stroke-width': larg || 2.2, 'stroke-dasharray': tir || '' }, g);
+        var ang = Math.atan2(q[1] - p[1], q[0] - p[0]), l = 9;
+        if (Math.hypot(q[0] - p[0], q[1] - p[1]) > 12) el('path', { d: 'M' + q[0] + ' ' + q[1] + 'L' + (q[0] - l * Math.cos(ang - 0.4)) + ' ' + (q[1] - l * Math.sin(ang - 0.4)) + 'L' + (q[0] - l * Math.cos(ang + 0.4)) + ' ' + (q[1] - l * Math.sin(ang + 0.4)) + 'Z', fill: col }, g);
+        return q;
+      }
+      /* plan engendré par 1 et X */
+      var co = [[-0.6, -1.4], [7.4, -1.4], [7.4, 3.6], [-0.6, 3.6]].map(function (q) { return Pc([q[0], q[1], 0]); });
+      el('path', { d: pts2d(co) + 'Z', fill: 'rgba(36,72,199,.07)', stroke: 'rgba(36,72,199,.3)' }, g);
+      var lp = Pc([7.2, 3.4, 0]); txt(g, lp[0], lp[1], 'Vect(1, X)', 'end', { fill: BLEU });
+      var O = [0, 0, 0];
+      var t1 = fleche(O, un, GRIS, 1.8); txt(g, t1[0] + 4, t1[1] + 16, '1', 'start', { fill: NOIR, 'font-size': 14 });
+      var t2 = fleche(O, X, GRIS, 1.8); txt(g, t2[0] + 8, t2[1] + 4, 'X', 'start', { fill: NOIR, 'font-size': 14 });
+      /* ombre de Y : de Y à Ŷ, perpendiculaire au plan */
+      var t3 = fleche(O, Yh, BLEU, 2.6); txt(g, t3[0] - 4, t3[1] + 20, 'Ŷ', 'end', { fill: BLEU, 'font-size': 15 });
+      fleche(Yh, Y, ROUGE, 2, '5 4');
+      var t4 = fleche(O, Y, NOIR, 2.6); txt(g, t4[0] + 8, t4[1] - 6, 'Y', 'start', { fill: NOIR, 'font-size': 15 });
+      var mi = P(add(Yh, sc(u, 0.5))); txt(g, mi[0] + 8, mi[1], 'û', 'start', { fill: ROUGE, 'font-size': 15 });
+      /* angle droit entre û et le plan */
+      var nu = Math.sqrt(dot(u, u)), nh = Math.sqrt(dot(Yh, Yh));
+      if (nu > 0.15 && nh > 0.3) {
+        var e1 = sc(u, 0.35 / nu), e2 = sc(Yh, -0.35 / nh);
+        var q1 = P(add(Yh, e1)), q2 = P(add(add(Yh, e1), e2)), q3 = P(add(Yh, e2));
+        el('path', { d: 'M' + q1[0] + ' ' + q1[1] + 'L' + q2[0] + ' ' + q2[1] + 'L' + q3[0] + ' ' + q3[1], fill: 'none', stroke: ROUGE, 'stroke-width': 1.2 }, g);
+      }
+      var my = (Y[0] + Y[1] + Y[2]) / 3, sct = 0, sce = 0;
+      Y.forEach(function (v, i) { sct += (v - my) * (v - my); sce += (Yh[i] - my) * (Yh[i] - my); });
+      var p1 = dot(u, un), p2 = dot(u, X);
+      c.querySelector('[data-p1]').textContent = fr(Math.abs(p1) < 1e-9 ? 0 : p1, 3);
+      c.querySelector('[data-p2]').textContent = fr(Math.abs(p2) < 1e-9 ? 0 : p2, 3);
+      c.querySelector('[data-a]').textContent = fr(a, 2); c.querySelector('[data-b]').textContent = fr(b, 2);
+      c.querySelector('[data-r2]').textContent = fr(sct ? sce / sct : 1, 3);
+      y2.aff(fr(y2.v(), 1));
+    }
+    glisser(svg, etat, dessine);
+    lien([y2.inp], dessine); dessine();
+    caption(fig, 'Avec trois observations, les vecteurs 1 = (1, 1, 1), X = (1, 2, 3) et Y = (1, Y₂, 4) vivent dans un espace de dimension 3. Les MCO projettent orthogonalement Y sur le plan engendré par 1 et X : la projection est Ŷ = â1 + b̂X, et le vecteur des résidus û = Y − Ŷ est orthogonal au plan, donc à 1 et à X (ses produits scalaires avec eux sont nuls). Modifiez Y₂ et faites tourner la figure.');
   };
 
   document.querySelectorAll('.figure-int[data-figure]').forEach(function (div) {

@@ -76,7 +76,7 @@
       acceptNode: function (n) {
         var p = n.parentNode;
         if (!n.nodeValue || n.nodeValue.length < 4) return NodeFilter.FILTER_REJECT;
-        if (p.closest('.katex, a, code, pre, h1, h2, h3, h4, summary, .etiquette, button, figcaption, .bulle, .tableau, .liste-sections, .footnotes, .vocabulaire'))
+        if (p.closest('.katex, a, code, pre, h1, h2, h3, h4, summary, .etiquette, button, figcaption, .bulle, .tableau, .liste-sections, .footnotes, .vocabulaire, .figure-bloc, .criteres, .lecture-table'))
           return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
