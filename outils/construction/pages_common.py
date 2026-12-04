@@ -64,12 +64,12 @@ for gid, terme, en, formes, page, df in GL.G:
     if LANG == 'en':
         # en anglais : le terme anglais, et son équivalent français à côté
         terme, en = en[0].upper() + en[1:], GL.FR[gid]
-    GLOSS.append(dict(id=gid, terme=terme, en=en, formes=formes, page=page_url(page) or '',
+    GLOSS.append(dict(id=gid, terme=terme, en=en, formes=formes, page=page_url(page) or '', c=GL.cours(page),
                       def_=tex_html(df), texte=re.sub(r'\s+', ' ', plain_tex(df)),
                       ex=tex_html(GL.EXEMPLES[gid]) if gid in GL.EXEMPLES else '', voir=GL.VOIR.get(gid, [])))
 GT = {g['id']: g['terme'] for g in GLOSS}
 GLOSS.sort(key=lambda g: g['terme'].lower().replace('é', 'e').replace('œ', 'oe'))
-js = 'window.GLOSSAIRE=' + json.dumps([dict(id=g['id'], terme=g['terme'], en=g['en'], formes=g['formes'], def_=g['def_'], texte=g['texte'], page=g['page']) for g in GLOSS], ensure_ascii=False, separators=(',', ':')).replace('"def_"', '"def"') + ';\n'
+js = 'window.GLOSSAIRE=' + json.dumps([dict(id=g['id'], terme=g['terme'], en=g['en'], formes=g['formes'], def_=g['def_'], texte=g['texte'], page=g['page'], c=g['c']) for g in GLOSS], ensure_ascii=False, separators=(',', ':')).replace('"def_"', '"def"') + ';\n'
 open(f'{OUT}/assets/js/glossaire-donnees.js', 'w', encoding='utf-8').write(js)
 
 # ---------------------------------------------------------------------------
@@ -151,7 +151,12 @@ for num, d in CP.P.items():
     if d.get('qcm') and num in LITE and LITE[num]['e']:
         comp.append(dict(num=num, aff=LITE[num]['n'], titre=LITE[num]['t'], url=LITE[num]['u'] + '#comprehension', n=len(d['qcm']),
                          chap=num.split('.')[0], cours=LITE[num]['c']))
-DATA = dict(comprehension=comp, generateurs=gens, flash=flash, corriges=corriges, epreuves=epreuves,
+try:
+    _exos = json.load(open(f'{W}/exos.json'))
+except OSError:
+    _exos = []
+exercices = [dict(t=e['t'], n=e['n'], u=e['u'], id=e['id'], num=e['num'], th=e['th'], cours=e['cours']) for e in _exos]
+DATA = dict(comprehension=comp, generateurs=gens, flash=flash, corriges=corriges, exercices=exercices, epreuves=epreuves,
             cours={k: v['titre'] for k, v in C.COURSES.items()})
 open(f'{OUT}/assets/js/donnees.js', 'w', encoding='utf-8').write('window.ECO_DONNEES=' + json.dumps(DATA, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
@@ -237,7 +242,7 @@ common_page('index.html', _('Accueil'), None, '''
 <a href="revisions.html"><strong>%s</strong><span>%s</span></a>
 <a href="glossaire.html"><strong>%s</strong><span>%s</span></a>
 </div>
-''' % (_('Cours Licence 3 · Master 1'), _('Économétrie, data mining et économétrie appliquée'),
+''' % (_('Licence 3 · Master 1'), _('Économétrie, intelligence artificielle, data mining et économétrie appliquée'),
        _('De la théorie à la pratique : modéliser, tester et prévoir à partir des données.'),
        R.first_url('econometrie'), _('Commencer l’économétrie'), _('Préparer un examen'), figure_accueil(),
        _('Les cours'), ''.join(cartes), _('Pour s’entraîner'),

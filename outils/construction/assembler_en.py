@@ -53,3 +53,5 @@ for f in glob.glob(os.path.join(SRC, '*.html')) + glob.glob(os.path.join(SRC, '*
     open(cible, 'w', encoding='utf-8').write(html)
     n += 1
 print('version anglaise :', n, 'pages placées dans', DST)
+import subprocess, sys  # noqa: E401,E402
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'versionner_assets.py'), REPO], check=True)

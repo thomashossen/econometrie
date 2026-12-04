@@ -1,0 +1,126 @@
+### Cours d'intelligence artificielle : cours, présentations, mises en pratique
+@@ D690739e528
+Artificial intelligence
+@@ D9374f816cf
+What AI covers, then generative AI in practice: choosing a model, controlling its cost and governance, running it locally, writing prompts, building an application in Python and designing agents.
+@@ D80da4cd115
+Supervised learning, ANOVA, PCA, CA, MCA and agglomerative hierarchical clustering.
+@@ Dbfc87ece87
+sorting an association’s reports with a prompt chain
+@@ D1b2c8f920a
+a minimal backend that echoes the question
+@@ Dfa7661d79b
+an agent that computes a leave balance
+@@ D04114aacc8
+Every week, an association receives dozens of emails from volunteers reporting equipment problems. From the raw text of an email, we wish to:
+
+(a) Build a structured prompt that extracts the subject, the urgency and the location in a usable format.
+
+(b) Sketch a two-link chain that then writes a suitable and kind reply to the volunteer.
+
+(c) Prepare the .env.example file of the future tool, knowing that it will call a model and write to a database.
+@@ Da5eaddcd14
+(a) The prompt specifies the role, the task, a strict output format and an example:
+
+```
+[Role]    You are an assistant for processing reports.
+[Task]    Extract the subject, the urgency (low, medium or high) and the location.
+[Format]  Return exactly: subject | urgency | location, and nothing else.
+[Example] "The boiler in room B has broken down" -> Heating | high | Room B
+Email: <<< raw text >>>
+```
+
+(b) The first link produces the report record, the second writes the reply from this record:
+
+```
+fiche = appeler_modele("Prompt (a) above\n" + courriel)
+reponse = appeler_modele(
+    "From this record, write a brief, clear and "
+    "kind reply to the volunteer, free of stereotypes:\n" + fiche)
+```
+
+(c) The example file lists the expected secrets, without any real value; it is copied under the name .env to be filled in locally:
+
+```
+CLE_API_MODELE=
+BASE_URL=
+BASE_UTILISATEUR=
+BASE_MOT_DE_PASSE=
+MODELE_PAR_DEFAUT=modele-economique
+```
+
+This exercise brings together the three skills of the section: structuring a prompt towards a usable format, chaining prompts to break down the task, and preparing the management of secrets before even writing the first line of the application. The strict format of link (a), three fields separated by a vertical bar, anticipates the programmatic processing of section 4.2: a well-designed prompt already prepares its integration.
+@@ D629cdd2bc8
+We start again from the documentary assistant project of section 4.2.
+
+(a) Set up the virtual environment and the folder structure.
+
+(b) Write a minimal backend that serves a page and exposes an /echo endpoint returning the question received in capital letters, so as to check the flow between frontend and backend before any model call.
+
+(c) Version everything with a correct .gitignore file.
+@@ Df2bc541208
+(a) The environment is created and activated, the dependencies are installed and frozen, and the folders are created:
+
+```
+python -m venv .venv && source .venv/bin/activate
+pip install fastapi uvicorn && pip freeze > requirements.txt
+mkdir api frontend
+```
+
+(b) The api/serveur.py file serves the home page and returns the question received in capital letters:
+
+```
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Q(BaseModel):
+    texte: str
+
+@app.get("/")
+def accueil():
+    return FileResponse("frontend/index.html")
+
+@app.post("/echo")
+def echo(q: Q):
+    return {"reponse": q.texte.upper()}   # checks the frontend <-> backend round trip
+```
+
+The server is launched with uvicorn api.serveur:app --reload, then the address http://localhost:8000 is opened in the browser.
+
+(c) The .gitignore file excludes the virtual environment, the secrets and temporary files:
+
+```
+.venv/
+.env
+__pycache__/
+```
+
+By replacing the echo with the model call written in subsection 4.2.3, one obtains a working assistant: the backend receives the question, retrieves the documentary context, calls the model at low temperature and returns the answer. Checking the plumbing first with a trivial echo, then plugging in the model: this progression isolates the sources of error.
+@@ D5531a9b310
+We wish to give the documentary assistant the ability to act.
+
+(a) Describe in three lines the think-act-observe loop applied to the question "How many days of leave do I have left, according to the rules?", which requires both consulting a document and carrying out a calculation.
+
+(b) Define, in pseudo-code, the two tools needed and the registry that associates them with their name.
+
+(c) State the safeguard that prevents the loop from running indefinitely, and estimate the effect of a second tool on the cost of a request.
+
+(d) Justify in one sentence the choice between a fixed sequence and an agent for this task.
+@@ Def50fec4cb
+(a) Think: the rule for accruing leave is needed, which is in the rules, then a calculation. Act: call the rechercher_documents tool with the query "leave rules", which returns the passage of the rules. Observe: 25 days accrued and 11 days taken; call the calculer tool with "25 - 11", which returns 14, and answer "You have 14 days left".
+
+(b) The two tools are Python functions; the registry associates each tool name with the function to execute:
+
+```
+OUTILS = {
+    "rechercher_documents": rechercher_documents,   # queries the base (RAG)
+    "calculer": calculer,                           # evaluates a simple calculation
+}
+```
+
+(c) The safeguard is the tours_max bound (for example 5): beyond it, the loop is interrupted. A second tool mainly lengthens the prompt, since its description is sent to the model with each call, and may add a round trip: at worst, one more model call per request.
+
+(d) The path varies, since the calculation is only useful if the rules set a quota: an agent is justified, whereas a simple FAQ would make do with a fixed sequence.

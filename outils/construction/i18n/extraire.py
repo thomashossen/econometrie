@@ -50,6 +50,8 @@ def toutes_traductions(langue='en'):
 def lot(p):
     if p.get('apropos'):
         return '00-presentations'
+    if p['course'] == 'intelligence-artificielle':
+        return 'ia-%s' % (p['num'][2:].split('.')[0] if p['num'].startswith('IA') else '1')
     if p['course'] == 'data-mining':
         return 'dm-%s' % (p['num'].split('.')[1] if '.' in p['num'] else '0')
     if p['course'] == 'econometrie-appliquee':

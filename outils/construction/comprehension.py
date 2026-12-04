@@ -948,3 +948,30 @@ _QCM_PLUS = {
 }
 for _k, _v in _QCM_PLUS.items():
     P.setdefault(_k, dict(retenir=[], qcm=[])).setdefault('qcm', []).extend(_v)
+
+# ---------------------------------------------------------------------------
+# Intelligence artificielle : les QCM du LaTeX (une ou plusieurs bonnes réponses), en bas de la
+# dernière page de chaque section ; la bonne réponse est une liste d'indices.
+# ---------------------------------------------------------------------------
+import re as _re
+import ia_source as _IA
+
+
+def _plat(s):
+    s = _re.sub(r'\\og\s*(\{\})?\s*', '«\u00a0', s)
+    s = _re.sub(r'\s*\\fg\s*(\{\})?', '\u00a0»', s)
+    for _ in range(3):
+        s = _re.sub(r'\\(?:emph|textit|texttt|textbf|text)\{([^{}]*)\}', r'\1', s)
+    s = s.replace('\\_', '_').replace('\\oe ', 'œ').replace('\\oe{}', 'œ').replace('\\%', '%').replace('\\ldots', '…')
+    s = _re.sub(r'\$([^$]*)\$', r'\\(\1\\)', s)
+    s = s.replace('---', '—').replace('--', '–').replace('~', '\u00a0')
+    s = _re.sub(r'(?<!\\)[{}]', '', s)
+    s = _re.sub(r'\s*\\par\\smallskip\s*', ' ', s)
+    return _re.sub(r'\s+', ' ', s).strip()
+
+
+for _num, _blocs in _IA.qcm().items():
+    for _titre, _items in _blocs:
+        for _q, _opts, _justes, _e in _items:
+            P.setdefault(_num, dict(retenir=[], qcm=[])).setdefault('qcm', []).append(
+                (_plat(_q), [_plat(o) for o in _opts], list(_justes), _plat(_e)))

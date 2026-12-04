@@ -14,7 +14,7 @@ node katex_batch.js "$W/math_in.json" "$W/math_out.json"
 python3 lhcheck.py
 python3 images.py
 python3 latex_imgs.py
-rm -rf "$W/site/econometrie" "$W/site/data-mining" "$W/site/econometrie-appliquee"
+rm -rf "$W/site/econometrie" "$W/site/data-mining" "$W/site/econometrie-appliquee" "$W/site/intelligence-artificielle"
 python3 build.py
 python3 assembler_en.py
 echo "Version anglaise construite."

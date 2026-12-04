@@ -594,7 +594,7 @@ for gid, terme, en, formes, page, df in GL.G:
     if LANG == 'en':
         # en anglais : le terme anglais d'abord, son équivalent français à côté
         terme, en = en[0].upper() + en[1:], terme
-    GLOSS_PAGE.append(dict(id=gid, terme=terme, en=en, formes=formes,
+    GLOSS_PAGE.append(dict(id=gid, terme=terme, en=en, formes=formes, cours=GL.cours(page),
                            re=re.compile(r'(?<![A-Za-zÀ-ÿ])(' + '|'.join((re.escape(f) if sum(c.isupper() for c in f) >= 2 else '(?i:' + re.escape(f) + ')') for f in formes) + r')(?![A-Za-zÀ-ÿ])'),
                            html=tx(df), ex=tx(GL.EXEMPLES[gid]) if gid in GL.EXEMPLES else ''))
 
@@ -681,7 +681,7 @@ def build_envs(h, page):
         kind, env, eid, title = m.group(1), m.group(2), int(m.group(3)), (m.group(4) or '').strip()
         if kind == 'END':
             tail = m.group(0)[m.group(0).index('</p>') + 4:]
-            close = '</div></details>' if env in ('proof', 'meth', 'pouce') else '</div>'
+            close = '</div></details>' if env in ('proof', 'meth', 'pouce', 'focusplus') else '</div>'
             return close + (tail if tail.strip() else '')
         info = ENVS.get(eid, {})
         if env in THEO:
@@ -709,6 +709,15 @@ def build_envs(h, page):
             cls = 'corrige' if env == 'meth' else 'pouce'
             label = BOXES[env] + (((': ' if LANG == 'en' else ' : ') + title) if title else '')
             return '<details class="repli %s"><summary>%s%s</summary><div class="contenu">' % (cls, CHEVRON, label)
+        # encadrés du cours d'intelligence artificielle
+        if env == 'focusplus':
+            return '<details class="repli focusplus"><summary>%s%s %s <span class="pastille">%s</span></summary><div class="contenu">' % (
+                CHEVRON, BOXES[env], title, _('approfondissement'))
+        if env in ('focus', 'vigilance', 'debat', 'synthese', 'codeia'):
+            label = {'focus': '%s %s' % (BOXES[env], title), 'vigilance': title or BOXES[env],
+                     'debat': BOXES[env] + ((' : ' if LANG != 'en' else ': ') + title if title else ''),
+                     'synthese': BOXES[env], 'codeia': title or BOXES[env]}[env]
+            return '<div class="bloc %s"><p class="etiquette">%s</p>' % (env, label)
         label = BOXES[env] + (' (%s)' % title if title else '')
         if env == 'retenir':
             # tout est à retenir : pas de cadre, un simple intertitre
@@ -825,12 +834,25 @@ def paras(s):
     """Paragraphes d'un énoncé ou d'un corrigé. Les questions repérées par (a), (b)… ou 1., 2.… forment
     une liste, présentée comme les listes du cours ; les paragraphes qui suivent une question (calculs,
     suite du raisonnement) restent dans celle-ci."""
+    # blocs de code entre ``` : préservés tels quels (lignes, espaces), rendus en <pre>
+    codes = []
+
+    def garde(m):
+        codes.append(m.group(1).strip('\n'))
+        return '\n\nZZCODE%dZZ\n\n' % (len(codes) - 1)
+    s = re.sub(r'```\n?(.*?)```', garde, s, flags=re.S)
     s = re.sub(r'\n(?=\([a-h]\)\s)', '\n\n', s.strip())
     out, liste = [], None
 
+    def bloc(x):
+        m = re.fullmatch(r'ZZCODE(\d+)ZZ', x)
+        if m:
+            return '<pre><code>%s</code></pre>' % H.escape(codes[int(m.group(1))], quote=False)
+        return '<p>%s</p>' % tx(x)
+
     def fermer(liste):
         return '<ol class="sousq">%s</ol>' % ''.join(
-            '<li data-l="%s">%s</li>' % (lab, ''.join('<p>%s</p>' % tx(x) for x in corps)) for lab, corps in liste[1])
+            '<li data-l="%s">%s</li>' % (lab, ''.join(bloc(x) for x in corps)) for lab, corps in liste[1])
     for x in re.split(r'\n\s*\n', s):
         x = x.strip()
         if not x:
@@ -847,7 +869,7 @@ def paras(s):
         elif liste is not None:
             liste[1][-1][1].append(x)
         else:
-            out.append('<p>%s</p>' % tx(x))
+            out.append(bloc(x))
     if liste is not None:
         out.append(fermer(liste))
     return re.sub(r'<p>\s*</p>', '', ''.join(out))
@@ -1109,6 +1131,8 @@ def first_url(course):
     if course == 'econometrie':
         return [p for p in PAGES if p['num'] == '2.1.1'][0]['url']
     if course == 'data-mining':
+        return [p for p in PAGES if p['num'] == 'B.2'][0]['url']
+    if course == 'intelligence-artificielle':
         return [p for p in PAGES if p['num'] == 'B.1'][0]['url']
     return [c['page'] for c in NAV[course] if not c['page'].get('apropos')][0]['url']
 
@@ -1309,6 +1333,15 @@ def qcm_html(num):
     out = ['<section class="comprehension" id="comprehension"><h2>' + _('Questions de compréhension') + '</h2>'
            '<p class="qcm-score" aria-live="polite"></p>']
     for i, (q, opts, k, e) in enumerate(d['qcm']):
+        if isinstance(k, list):
+            # plusieurs bonnes réponses possibles : on coche, puis on valide
+            out.append('<div class="qcm multi" data-ok="%s"><p class="qq"><span class="qn">%d</span>%s</p>'
+                       '<p class="qconsigne">%s</p><div class="qopts">' % (','.join(map(str, k)), i + 1, tx(q), _('Une ou plusieurs bonnes réponses.')))
+            for j, o in enumerate(opts):
+                out.append('<button type="button" class="qopt" data-i="%d" aria-pressed="false"><span class="ql">(%s)</span> %s</button>' % (j, chr(97 + j), tx(o)))
+            out.append('</div><p class="qvalider"><button type="button" class="lien-bouton" data-action="qcm-valider">%s</button></p>'
+                       '<div class="qexp" hidden><p>%s</p></div></div>' % (_('Valider'), tx(e)))
+            continue
         out.append('<div class="qcm" data-ok="%d"><p class="qq"><span class="qn">%d</span>%s</p><div class="qopts">' % (k, i + 1, tx(q)))
         for j, o in enumerate(opts):
             out.append('<button type="button" class="qopt" data-i="%d">%s</button>' % (j, tx(o)))
@@ -1320,6 +1353,8 @@ def qcm_html(num):
 def vocab_html(p, text):
     found = []
     for g in GLOSS_PAGE:
+        if not GL.visible(g['cours'], p['course']):
+            continue
         m = g['re'].search(text)
         if m:
             found.append((m.start(), g))
@@ -1365,13 +1400,16 @@ def article_extras(p, text=''):
     if fin:
         blocs = []
         for k, e in enumerate(fin):
+            # chaque exercice porte un titre descriptif : il tient lieu d'étiquette (sans « Exercice n : »)
             lab = _('Exercice') + (' %d' % (k + 1) if len(fin) > 1 else '')
             if e[0] == 'exo':
                 if e[3]:
-                    lab = '%s : %s' % (lab, H.escape(e[3]))
+                    lab = H.escape(e[3][:1].upper() + e[3][1:])
                 blocs.append(exo_html(lab, e[1], e[2], 'exercice-%d' % (k + 1)))
             else:
-                blocs.append('<div class="bloc exo exo-annexe" id="%s"><p class="etiquette">%s : %s</p>%s</div>' % (e[1], lab, e[2], e[3]))
+                t = e[2]
+                lab = (t[:1].upper() + t[1:]) if t and not t.startswith('<') else (lab + ' : ' + t if t else lab)
+                blocs.append('<div class="bloc exo exo-annexe" id="%s"><p class="etiquette">%s</p>%s</div>' % (e[1], lab, e[3]))
         parts.append('<section class="exercices-fin" id="exercices"><h2>%s</h2><div class="prose">%s</div></section>' % (_('Exercices'), ''.join(blocs)))
         toc.append(('exercices', _('Exercices')))
     gens = [k for k, g in C.GENERATEURS.items() if g['page'] == num]
@@ -1616,6 +1654,22 @@ def write_page(p):
     _e = BeautifulSoup(extras, 'html.parser')
     questions_corrige(_e)
     colle_ponctuation(_e)
+    # exercices corrigés de la page : catalogue de la page Exercices et recherche
+    for b in _e.select('.bloc.exo[id]'):
+        et = b.select_one('.etiquette')
+        if et is None:
+            continue
+        et2 = BeautifulSoup(str(et), 'html.parser')
+        for k in et2.select('.katex-mathml, annotation'):
+            k.decompose()
+        lab = re.sub(r'\s+', ' ', et2.get_text(' ', strip=True))
+        titre = re.sub(r'^(?:Exercice|Exercise)\s+\d+\s*:?\s*', '', lab).strip() or lab
+        b2 = BeautifulSoup(str(b), 'html.parser')
+        for k in b2.select('.katex-mathml, annotation, details, .etiquette'):
+            k.decompose()
+        EXOS.append(dict(t=titre[:1].upper() + titre[1:], n=p['aff'], c=C.COURSES[p['course']]['titre'], cours=p['course'],
+                         u=p['url'] + '#' + b['id'], id=b['id'], num=p['num'], th=p['plain'],
+                         x=re.sub(r'\s+', ' ', b2.get_text(' ', strip=True))[:1200]))
     extras = str(_e)
     has_proof = bool(soup.select('details.demo'))
     som = sommaire_html(p, soup, extra_toc)
@@ -1670,6 +1724,7 @@ def write_page(p):
                        x=txt[:6000]))
 
 
+EXOS = []
 for p in EMITTED:
     write_page(p)
 
@@ -1681,4 +1736,6 @@ json.dump(dict(pages=PAGES_LITE), open(f'{W}/pages_lite.json', 'w'), ensure_asci
 os.makedirs(f'{OUT}/assets/js', exist_ok=True)
 with open(f'{OUT}/assets/js/recherche-index.js', 'w', encoding='utf-8') as fh:
     fh.write('window.RECHERCHE_PAGES=' + json.dumps(SEARCH, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    fh.write('window.RECHERCHE_EXOS=' + json.dumps([{k: e[k] for k in ('t', 'n', 'c', 'u', 'th', 'x')} for e in EXOS], ensure_ascii=False, separators=(',', ':')) + ';\n')
+json.dump(EXOS, open(f'{W}/exos.json', 'w'), ensure_ascii=False)
 print('pages écrites', len(EMITTED), 'labels', len(LABELS), 'figures', FIGNUM[0], 'tableaux', TABNUM[0])

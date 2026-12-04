@@ -444,3 +444,328 @@ title = "ACP" ⟶ title = "PCA"
     moyennes mobiles exponentielles rapide et lente, et sa propre moyenne mobile (signal).""" ⟶     fast and slow exponential moving averages, and its own moving average (signal)."""
 """Comme RSI du package TTR (maType = 'EMA', wilder = TRUE) : moyennes exponentielles de ⟶ """As RSI in the TTR package (maType = 'EMA', wilder = TRUE): exponential averages with
     raison 1/n des hausses et des baisses.""" ⟶     ratio 1/n of the rises and falls."""
+## Cours d'intelligence artificielle (chapitres 2 à 4 et mises en pratique)
+# Tarifs indicatifs ($ / million de tokens) ⟶ # Indicative prices ($ / million tokens)
+# 1. Modèle standard de gamme intermédiaire ⟶ # 1. Standard mid-range model
+# 2. Petit modèle économique (open-source optimisé, etc.) ⟶ # 2. Small economical model (optimised open-source, etc.)
+"""Règle empirique: ~3 caractères par token en français.""" ⟶ """Rule of thumb: ~3 characters per token in French."""
+# Estimation des tokens ⟶ # Token estimate
+# ~1.7 token par mot généré ⟶ # ~1.7 tokens per generated word
+# Calcul modèle standard ⟶ # Standard model calculation
+# Calcul modèle économique ⟶ # Economical model calculation
+# --- EXEMPLE D'UTILISATION --- ⟶ # --- EXAMPLE OF USE ---
+# Un document type de 5 pages (env. 42 500 caractères) ⟶ # A typical 5-page document (about 42,500 characters)
+"Exemple de contenu textuel. " ⟶ "Example of text content. "
+# On attend un résumé de 300 mots ⟶ # A 300-word summary is expected
+"Tokens estimés -> Entrée: {te:.0f} | Sortie: {ts:.0f}" ⟶ "Estimated tokens -> Input: {te:.0f} | Output: {ts:.0f}"
+"Coût unitaire (modèle standard): {cout_std:.4f} $" ⟶ "Unit cost (standard model): {cout_std:.4f} $"
+"Coût unitaire (modèle éco): {cout_eco:.4f} $" ⟶ "Unit cost (economical model): {cout_eco:.4f} $"
+# Calcul du pourcentage d'économie ⟶ # Percentage saved
+"Économie en passant au petit modèle: {economie_pct:.0f} %" ⟶ "Saving by switching to the small model: {economie_pct:.0f} %"
+# Projection budgétaire sur une campagne de traitement massive ⟶ # Budget projection for a large-scale processing campaign
+"\n--- PROJECTION POUR 10 000 DOCUMENTS ---" ⟶ "\n--- PROJECTION FOR 10,000 DOCUMENTS ---"
+"Budget standard: {cout_std * 10_000:.2f} $" ⟶ "Standard budget: {cout_std * 10_000:.2f} $"
+"Budget éco: {cout_eco * 10_000:.2f} $" ⟶ "Economical budget: {cout_eco * 10_000:.2f} $"
+# la clef est lue depuis la variable d'environnement ⟶ # the key is read from the environment variable
+"Tu es un assistant précis et concis." ⟶ "You are a precise and concise assistant."
+"Résume en trois points les enjeux du télétravail." ⟶ "Summarise in three points the issues of remote working."
+# basse: réponse stable et factuelle ⟶ # low: stable, factual answer
+# échantillonnage du noyau (à n'ajuster qu'avec mesure) ⟶ # nucleus sampling (adjust with moderation)
+# plafonne la longueur (et donc le coût) de la sortie ⟶ # caps the length (and hence the cost) of the output
+# graine: favorise la reproductibilité quand elle est supportée ⟶ # seed: favours reproducibility when supported
+# Ouvrir un terminal (PowerShell sur PC, Terminal sur macOS) ⟶ # Open a terminal (PowerShell on PC, Terminal on macOS)
+# Installation préalable:  ⟶ # Prior installation:  
+# Définition de la clef:   ⟶ # Setting the key:      
+"votre_clef_secrete" ⟶ "your_secret_key"
+# Exécuter le code Python suivant: ⟶ # Run the following Python code:
+# lit automatiquement OPENAI_API_KEY dans l'environnement ⟶ # automatically reads OPENAI_API_KEY from the environment
+# contrôle la créativité de la réponse (de 0.0 à 2.0 chez OpenAI) ⟶ # controls the creativity of the answer (0.0 to 2.0 at OpenAI)
+# contrôle la diversité via la probabilité cumulée (de 0.0 à 1.0) ⟶ # controls diversity through cumulative probability (0.0 to 1.0)
+"Tu réponds en français, de façon claire." ⟶ "You answer in English, clearly."
+"Explique en deux phrases ce qu'est une API." ⟶ "Explain in two sentences what an API is."
+# Suivi du coût: nombre de tokens consommés ⟶ # Cost monitoring: number of tokens consumed
+"Tokens entrée/sortie:" ⟶ "Input/output tokens:"
+# lit ANTHROPIC_API_KEY dans l'environnement ⟶ # reads ANTHROPIC_API_KEY from the environment
+# obligatoire chez Anthropic: plafond de la sortie ⟶ # compulsory at Anthropic: output cap
+# contrôle la créativité de la réponse (généralement de 0.0 à 1.0) ⟶ # controls the creativity of the answer (generally 0.0 to 1.0)
+# paramètre alternatif limitant le vocabulaire aux tokens les plus probables ⟶ # alternative parameter restricting the vocabulary to the most likely tokens
+# petit modèle: tâche simple en volume ⟶ # small model: simple task in volume
+"Classe l'avis: Positif, Négatif ou Neutre. Réponds par un seul mot." ⟶ "Classify the review: Positive, Negative or Neutral. Answer with a single word."
+# constance: même entrée, même classe ⟶ # consistency: same input, same class
+# Parcours du fichier d'entrée et écriture des résultats au fil de l'eau ⟶ # Go through the input file and write the results as we go
+# robustesse: on n'interrompt pas tout ⟶ # robustness: we do not stop everything
+"ERREUR: {erreur}" ⟶ "ERROR: {erreur}"
+# Avec Ollama (enveloppe de haut niveau): télécharge puis exécute le modèle ⟶ # With Ollama (high-level wrapper): downloads then runs the model
+"Présente-toi en une phrase." ⟶ "Introduce yourself in one sentence."
+# Avec llama.cpp directement: on précise le fichier GGUF et le déchargement GPU ⟶ # With llama.cpp directly: the GGUF file and GPU offloading are specified
+# -m: chemin du modèle; -ngl: nombre de couches déchargées sur le GPU; -p: invite ⟶ # -m: path of the model; -ngl: number of layers offloaded to the GPU; -p: prompt
+# Structure d'un nom de fichier GGUF: ⟶ # Structure of a GGUF file name:
+#   <modele>-<taille>-<variante>.<quantification>.gguf ⟶ #   <model>-<size>-<variant>.<quantization>.gguf
+# Exemples: ⟶ # Examples:
+# 7 milliards de paramètres, quantif. 4 bits (équilibre) ⟶ # 7 billion parameters, 4-bit quantization (balance)
+# même modèle, quantif. 8 bits (plus fidèle, plus lourd) ⟶ # same model, 8-bit quantization (more faithful, heavier)
+# Vérifier la taille du fichier téléchargé (Linux / macOS): ⟶ # Check the size of the downloaded file (Linux / macOS):
+# --- Linux (Ubuntu / Debian / Fedora): un script unique --- ⟶ # --- Linux (Ubuntu / Debian / Fedora): a single script ---
+# --- macOS: télécharger le .dmg sur ollama.com/download, puis glisser ⟶ # --- macOS: download the .dmg from ollama.com/download, then drag
+#     l'application dans le dossier Applications et la lancer. --- ⟶ #     the application into the Applications folder and launch it. ---
+# --- Windows: télécharger et exécuter l'installateur depuis ⟶ # --- Windows: download and run the installer from
+#     ollama.com/download (une icône de lama apparaît dans la barre des tâches). --- ⟶ #     ollama.com/download (a llama icon appears in the taskbar). ---
+# Vérifier que l'installation a réussi (tous systèmes): ⟶ # Check that the installation succeeded (all systems):
+# télécharge le modèle sans le lancer ⟶ # downloads the model without launching it
+# télécharge (si besoin) puis ouvre une session de dialogue ⟶ # downloads (if needed) then opens a chat session
+"Résume ce texte en trois points: ..." ⟶ "Summarise this text in three points: ..."
+# requête unique, sans session ⟶ # single request, no session
+# liste les modèles installés et leur taille ⟶ # lists the installed models and their size
+# relance pull = met à jour (télécharge seulement le delta) ⟶ # running pull again = update (downloads only the delta)
+# supprime le modèle pour libérer de l'espace disque ⟶ # deletes the model to free up disk space
+# Choisir explicitement une quantification différente via une étiquette: ⟶ # Explicitly choose a different quantization with a tag:
+# Fichier nommé "Modelfile" (sans extension) ⟶ # File named "Modelfile" (no extension)
+# Réglages d'inférence ⟶ # Inference settings
+# Consigne permanente appliquée à chaque conversation ⟶ # Standing instruction applied to every conversation
+Tu es un assistant de rédaction administrative francophone. ⟶ You are an administrative writing assistant.
+Tu réponds toujours en français, dans un registre formel et neutre. ⟶ You always answer in English, in a formal and neutral register.
+Tu structures tes réponses clairement et tu restes factuel. ⟶ You structure your answers clearly and remain factual.
+Si une information manque, tu le signales au lieu de l'inventer. ⟶ If a piece of information is missing, you say so instead of making it up.
+# Construire le modèle personnalisé à partir du Modelfile: ⟶ # Build the customised model from the Modelfile:
+# L'utiliser comme n'importe quel autre modèle: ⟶ # Use it like any other model:
+"Rédige un courriel de relance courtois." ⟶ "Write a courteous follow-up email."
+# Prérequis: Docker Desktop installé et démarré. ⟶ # Prerequisite: Docker Desktop installed and running.
+# Lance Open WebUI et le connecte au service Ollama de la machine hôte: ⟶ # Launches Open WebUI and connects it to the host machine's Ollama service:
+# Ouvrir ensuite le navigateur à l'adresse  http://localhost:3000 ⟶ # Then open the browser at the address  http://localhost:3000
+# (Le premier compte créé devient administrateur; ces identifiants restent locaux.) ⟶ # (The first account created becomes administrator; these credentials remain local.)
+# Génération simple via /api/generate (réponse non diffusée en flux): ⟶ # Simple generation through /api/generate (response not streamed):
+"Explique le principe des API REST en une phrase." ⟶ "Explain the principle of REST APIs in one sentence."
+# Conversation multi-tours via /api/chat: ⟶ # Multi-turn conversation through /api/chat:
+"Tu réponds en français, de façon concise." ⟶ "You answer in English, concisely."
+"Cite trois usages typiques pour une IA locale." ⟶ "Name three typical uses for a local AI."
+# --- 1. Bibliothèque HTTP générique (requests) --- ⟶ # --- 1. Generic HTTP library (requests) ---
+"Bonjour !" ⟶ "Hello!"
+# --- 2. Bibliothèque officielle ollama  (pip install ollama) --- ⟶ # --- 2. Official ollama library  (pip install ollama) ---
+# --- 3. Client OpenAI redirige vers Ollama  (pip install openai) --- ⟶ # --- 3. OpenAI client redirected to Ollama  (pip install openai) ---
+# clef factice ⟶ # dummy key
+# 1. Récupérer un fichier GGUF (par exemple depuis Hugging Face), puis vérifier sa présence: ⟶ # 1. Get a GGUF file (for example from Hugging Face), then check that it is there:
+# 2. Session de dialogue, avec déchargement GPU (35 couches): ⟶ # 2. Chat session, with GPU offloading (35 layers):
+"Bonjour, présente-toi." ⟶ "Hello, introduce yourself."
+# 3. Sur une machine SANS carte graphique: tout calculer sur le CPU (-ngl 0): ⟶ # 3. On a machine WITHOUT a graphics card: compute everything on the CPU (-ngl 0):
+# 4. Lancer un serveur local exposant une API et une page de dialogue: ⟶ # 4. Launch a local server exposing an API and a chat page:
+# 1. Base documentaire découpée en passages ⟶ # 1. Document base split into passages
+"Le RGPD encadre le traitement des données personnelles dans l'Union européenne." ⟶ "The GDPR governs the processing of personal data in the European Union."
+"Ollama expose une API locale sur le port 11434." ⟶ "Ollama exposes a local API on port 11434."
+"La quantification Q4_K_M offre un bon équilibre entre taille et qualité." ⟶ "Q4_K_M quantization offers a good balance between size and quality."
+# 2. Calculer un vecteur (embedding) local pour chaque passage ⟶ # 2. Compute a local vector (embedding) for each passage
+# 3. À la requête: vectoriser la question, trouver le passage le plus proche ⟶ # 3. At query time: vectorise the question, find the closest passage
+"Sur quel port tourne Ollama?" ⟶ "On which port does Ollama run?"
+# 4. Générer la réponse en injectant le passage retrouvé dans le prompt ⟶ # 4. Generate the answer by injecting the retrieved passage into the prompt
+"Réponds uniquement à partir du contexte fourni." ⟶ "Answer only from the context provided."
+"Liste trois risques de l'IA locale." ⟶ "List three risks of local AI."
+# faible aléa: réponses factuelles et stables ⟶ # low randomness: factual and stable answers
+# longueur de contexte (en tokens) ⟶ # context length (in tokens)
+# échantillonnage par noyau ⟶ # nucleus sampling
+# graine fixe: reproductibilité des réponses ⟶ # fixed seed: reproducible answers
+# 1. Fonction outil réelle ⟶ # 1. Real tool function
+# 2. Description de l'outil mis à disposition du modèle ⟶ # 2. Description of the tool made available to the model
+"Donne la météo actuelle d'une ville" ⟶ "Gives the current weather in a city"
+# 3. Initialisation de l'historique avec la question de l'utilisateur ⟶ # 3. Initialise the history with the user's question
+"Quel temps fait-il à Paris?" ⟶ "What is the weather like in Paris?"
+# Premier appel: Le modèle décide s'il a besoin d'un outil ⟶ # First call: the model decides whether it needs a tool
+# On ajoute la réponse du modèle (qui contient l'appel d'outil) à l'historique ⟶ # The model's response (which contains the tool call) is added to the history
+# 4. Vérification et exécution de l'outil (la boucle agentique) ⟶ # 4. Checking and executing the tool (the agentic loop)
+# Est-ce que l'IA a demandé à utiliser au moins un outil? ⟶ # Did the AI ask to use at least one tool?
+# Pour chaque outil que l'IA a mis sur la liste… ⟶ # For each tool the AI put on the list…
+# … est-ce que l'outil demandé s'appelle bien météo? ⟶ # … is the requested tool really the weather one?
+# Exécution réelle de la fonction Python ⟶ # Actual execution of the Python function
+"[Action Agent] Appel de l'outil météo pour {arguments['ville']}..." ⟶ "[Agent action] Calling the weather tool for {arguments['ville']}..."
+"[Observation] Résultat renvoyé par l'outil: {resultat_outil}\n" ⟶ "[Observation] Result returned by the tool: {resultat_outil}\n"
+# On ajoute le résultat de l'outil dans l'historique des messages. ⟶ # The tool's result is added to the message history.
+# C'est cette étape qui permet au modèle de "voir" le résultat. ⟶ # This step is what lets the model "see" the result.
+# Second appel: le modèle utilise le résultat pour formuler sa réponse finale ⟶ # Second call: the model uses the result to formulate its final answer
+"[Réponse finale du modèle]:" ⟶ "[Model's final answer]:"
+# Si le modèle n'a pas eu besoin d'outil, il répond directement ⟶ # If the model did not need a tool, it answers directly
+"[Réponse directe du modèle]:" ⟶ "[Model's direct answer]:"
+# INVITE VAGUE (résultat générique, peu exploitable) ⟶ # VAGUE PROMPT (generic result, hardly usable)
+Fais-moi un résumé de ce rapport. ⟶ Give me a summary of this report.
+# INVITE STRUCTURÉE (les cinq composants sont renseignés) ⟶ # STRUCTURED PROMPT (the five components are filled in)
+[Rôle]     Tu es analyste, habitué à synthétiser pour des dirigeants. ⟶ [Role]     You are an analyst, used to summarising for executives.
+[Tâche]    Résume le rapport ci-dessous. ⟶ [Task]     Summarise the report below.
+[Contexte] Public: comité de direction non technique, presse. ⟶ [Context]  Audience: non-technical management committee, in a hurry.
+Objectif: décider de poursuivre ou non le projet. ⟶ Objective: decide whether or not to continue the project.
+[Exemple]  Puce attendue: "Coût. Le budget consommé atteint 60 % pour 40 % ⟶ [Example]  Expected bullet: "Cost. The budget consumed reaches 60 % for 40 %
+d'avancement, ce qui laisse présager un dépassement." ⟶ progress, which suggests an overrun."
+[Contraintes] Sans jargon; n'utilise que les chiffres du rapport; signale les manques. ⟶ [Constraints] No jargon; only use the figures from the report; point out what is missing.
+# Appel d'un modèle (détaillé en section 4.2). Renvoie le texte produit. ⟶ # Call to a model (detailed in section 4.2). Returns the text produced.
+# Étape 1: extraire les thèmes à partir des avis bruts ⟶ # Step 1: extract the themes from the raw reviews
+"Extrais la liste des thèmes récurrents de ces avis clients:\n" ⟶ "Extract the list of recurring themes from these customer reviews:\n"
+# Étape 2: hiérarchiser les thèmes (la sortie de l'étape 1 devient l'entrée) ⟶ # Step 2: rank the themes (the output of step 1 becomes the input)
+"Classe ces thèmes du plus au moins critique, avec une justification:\n" ⟶ "Rank these themes from most to least critical, with a justification:\n"
+# Étape 3: rédiger le plan d'action à partir des priorités ⟶ # Step 3: write the action plan from the priorities
+"Rédige un plan d'action en 5 points pour un comité de direction, à partir de ces priorités:\n" ⟶ "Write a 5-point action plan for a management committee, based on these priorities:\n"
+# FAIT BRUT ⟶ # RAW FACT
+La migration du serveur est reportée de deux semaines. ⟶ The server migration is postponed by two weeks.
+# REGISTRE 1 -- direction (concis, orienté décision) ⟶ # REGISTER 1 -- management (concise, decision-oriented)
+Le report de la migration (2 semaines) décale la mise en service au 28. ⟶ The postponement of the migration (2 weeks) moves the go-live to the 28th.
+Impact budgétaire négligeable; aucune action requise de votre part. ⟶ Negligible budget impact; no action required on your part.
+# REGISTRE 2 -- équipe technique (précis, opérationnel) ⟶ # REGISTER 2 -- technical team (precise, operational)
+Migration repoussée de 2 semaines: la fenêtre de bascule passe au 28 à 22h. ⟶ Migration pushed back by 2 weeks: the switchover window moves to the 28th at 10 p.m.
+Merci de geler les déploiements sur l'environnement cible d'ici là. ⟶ Please freeze deployments on the target environment until then.
+# REGISTRE 3 -- utilisateurs finaux (rassurant, non technique) ⟶ # REGISTER 3 -- end users (reassuring, non-technical)
+Une mise à jour prévue est décalée de quelques jours. Aucun changement ⟶ A planned update is pushed back by a few days. No change
+pour vous dans l'immédiat; le service reste disponible normalement. ⟶ for you for now; the service remains available as usual.
+# Modèle à copier sous le nom .env, puis à renseigner localement. ⟶ # Template to be copied under the name .env, then filled in locally.
+# Le fichier .env réel ne doit JAMAIS être versionné (voir .gitignore). ⟶ # The real .env file must NEVER be versioned (see .gitignore).
+# Clef d'accès au fournisseur de modèle (à obtenir sur son espace personnel) ⟶ # Access key for the model provider (to be obtained from your account page)
+# Identifiants de la base de données documentaire ⟶ # Credentials for the document database
+# Paramètre de configuration (valeur fictive à titre d'exemple) ⟶ # Configuration parameter (dummy value as an example)
+# Lit le fichier .env et charge ses paires NOM=valeur en variables d'environnement ⟶ # Reads the .env file and loads its NAME=value pairs as environment variables
+# On accède au secret par son NOM; sa valeur n'apparaît jamais dans le code ⟶ # The secret is accessed by its NAME; its value never appears in the code
+"Clef API absente: copiez .env.example vers .env et renseignez-le." ⟶ "API key missing: copy .env.example to .env and fill it in."
+"Configuration chargée; clef API présente:" ⟶ "Configuration loaded; API key present:"
+"""Génère une clef secrète et l'enregistre. À conserver hors du dépôt.""" ⟶ """Generates a secret key and saves it. To be kept out of the repository."""
+"Clef générée dans {chemin_cle} (à protéger absolument)." ⟶ "Key generated in {chemin_cle} (must be protected)."
+"{fichier_clair} chiffré vers {fichier_chiffre}." ⟶ "{fichier_clair} encrypted to {fichier_chiffre}."
+# échoue si la clef est incorrecte ⟶ # fails if the key is incorrect
+"{fichier_chiffre} déchiffré vers {fichier_restaure}." ⟶ "{fichier_chiffre} decrypted to {fichier_restaure}."
+# Utilisation en ligne de commande: ⟶ # Command-line use:
+"Actions: generer | chiffrer <clair> <chiffré> | dechiffrer <chiffré> <restauré>" ⟶ "Actions: generer | chiffrer <plain> <encrypted> | dechiffrer <encrypted> <restored>"
+# Vérifier que Python est installé (un numéro de version doit s'afficher) ⟶ # Check that Python is installed (a version number should be displayed)
+# Afficher le dossier courant (pwd: "print working directory") ⟶ # Display the current folder (pwd: "print working directory")
+# Créer un dossier de projet, puis s'y déplacer (cd: "change directory") ⟶ # Create a project folder, then move into it (cd: "change directory")
+# Lister le contenu du dossier courant (ls, ou "dir" sous Windows) ⟶ # List the contents of the current folder (ls, or "dir" on Windows)
+# 1. Créer l'environnement virtuel (un dossier .venv apparaît) ⟶ # 1. Create the virtual environment (a .venv folder appears)
+# 2. L'activer ⟶ # 2. Activate it
+#    - sous Linux / macOS: ⟶ #    - on Linux / macOS:
+#    - sous Windows (PowerShell): ⟶ #    - on Windows (PowerShell):
+# 3. Installer les bibliothèques nécessaires au projet ⟶ # 3. Install the libraries the project needs
+# 4. Geler la liste exacte des dépendances (pour la partager) ⟶ # 4. Freeze the exact list of dependencies (to share it)
+# 5. (Sur une autre machine) recréer l'environnement à l'identique ⟶ # 5. (On another machine) recreate the identical environment
+# 6. Quitter l'environnement quand on a fini ⟶ # 6. Leave the environment when finished
+# environnement virtuel (NON versionné) ⟶ # virtual environment (NOT versioned)
+# secrets réels (NON versionné) ⟶ # real secrets (NOT versioned)
+# modèle des secrets (versionné) ⟶ # template of the secrets (versioned)
+# fichiers à exclure du versionnement ⟶ # files excluded from version control
+# documentation du projet ⟶ # project documentation
+# liste des dépendances ⟶ # list of dependencies
+# logique métier (coeur du programme) ⟶ # business logic (core of the program)
+# exemple ⟶ # example
+# fonctions utilitaires réutilisables ⟶ # reusable utility functions
+# points d'entrée exposés (serveur) ⟶ # exposed endpoints (server)
+# facade: pages web et interface ⟶ # frontend: web pages and interface
+# la page de garde web se nomme toujours index ⟶ # the web home page is always called index
+# 1. Vérifier l'outillage ⟶ # 1. Check the tooling
+# -> Python 3.12.x  (l'interpréteur répond) ⟶ # -> Python 3.12.x  (the interpreter answers)
+# 2. Créer le projet et s'y placer ⟶ # 2. Create the project and move into it
+#  (on est au bon endroit) ⟶ #  (we are in the right place)
+# 3. Isoler l'environnement et l'activer ⟶ # 3. Isolate the environment and activate it
+# le prompt est désormais préfixé par (.venv) ⟶ # the prompt is now prefixed with (.venv)
+# 4. Installer les dépendances et les figer ⟶ # 4. Install the dependencies and freeze them
+# 5. Esquisser la structure ⟶ # 5. Sketch the structure
+# Initialiser le suivi de versions (une seule fois par projet) ⟶ # Initialise version control (once per project)
+# Indiquer ce qui ne doit JAMAIS être versionné, dans un fichier .gitignore: ⟶ # State what must NEVER be versioned, in a .gitignore file:
+# Sélectionner les fichiers à enregistrer, puis figer un cliché ("commit") ⟶ # Select the files to record, then freeze a snapshot ("commit")
+"Structure initiale du projet et serveur minimal" ⟶ "Initial project structure and minimal server"
+# Consulter l'historique des clichés ⟶ # View the history of snapshots
+# Travailler à l'écart sur une branche dédiée, puis revenir ⟶ # Work separately on a dedicated branch, then come back
+# … modifications … ⟶ # … changes …
+# Point d'entrée alimentant la page web (la façade) ⟶ # Endpoint serving the web page (the frontend)
+# Point d'entrée recevant une question et renvoyant une réponse ⟶ # Endpoint receiving a question and returning an answer
+# Pour l'instant, réponse fictive ⟶ # For now, a dummy answer
+"Vous avez demandé: {q.texte}" ⟶ "You asked: {q.texte}"
+# Lancement:  ⟶ # Launch:  
+# Puis ouvrir dans le navigateur:  ⟶ # Then open in the browser:  
+<html lang="fr"> ⟶ <html lang="en">
+<title>Assistant documentaire</title> ⟶ <title>Documentary assistant</title>
+placeholder="Votre question" ⟶ placeholder="Your question"
+>Envoyer</button> ⟶ >Send</button>
+// La façade envoie la question au point d'entrée de la dorsale ⟶ // The frontend sends the question to the backend endpoint
+# 1. La FACADE (navigateur) envoie la question à la dorsale ⟶ # 1. The FRONTEND (browser) sends the question to the backend
+"Quelle est la procédure de remboursement?" ⟶ "What is the refund procedure?"
+# 2. La DORSALE traite (récupère le contexte, appelle le modèle) puis répond ⟶ # 2. The BACKEND processes (retrieves the context, calls the model) then answers
+"La procédure de remboursement comporte trois étapes: ..." ⟶ "The refund procedure has three steps: ..."
+# La clef API n'apparaît NULLE PART dans cet échange: elle reste confinée au back, jamais transmise au navigateur ⟶ # The API key appears NOWHERE in this exchange: it stays confined to the backend, never sent to the browser
+# client compatible avec de nombreux fournisseurs ⟶ # client compatible with many providers
+# La clef est lue depuis l'environnement, jamais écrite en dur ⟶ # The key is read from the environment, never hard-coded
+"Tu es assistant documentaire. Tu réponds à partir du contexte fourni; s'il ne permet pas de répondre, dis-le." ⟶ "You are a documentary assistant. You answer from the context provided; if it does not allow an answer, say so."
+"Contexte:\n{contexte}\n\nQuestion: {question}" ⟶ "Context:\n{contexte}\n\nQuestion: {question}"
+"Contexte: {contexte}\n\nQuestion: {question}" ⟶ "Context: {contexte}\n\nQuestion: {question}"
+# basse: réponses fidèles et reproductibles ⟶ # low: faithful and reproducible answers
+"""Découpe un texte en fragments de `taille` caractères, ⟶ """Splits a text into fragments of `taille` characters,
+avec un `chevauchement` entre fragments successifs.""" ⟶ with an overlap (`chevauchement`) between successive fragments."""
+# On avance d'une fenêtre, en revenant en arrière du chevauchement ⟶ # Move forward one window, stepping back by the overlap
+# Exemple d'usage ⟶ # Example of use
+"{len(morceaux)} fragments produits." ⟶ "{len(morceaux)} fragments produced."
+"""Appelle `fonction` en réessayant avec un recul exponentiel.""" ⟶ """Calls `fonction`, retrying with exponential backoff."""
+# dernier essai: on laisse remonter ⟶ # last attempt: let the error propagate
+"Echec ({erreur}), nouvel essai dans {attente} s..." ⟶ "Failure ({erreur}), new attempt in {attente} s..."
+# attente avant de réessayer ⟶ # wait before retrying
+# recul exponentiel: 2, 4, 8 s... ⟶ # exponential backoff: 2, 4, 8 s...
+# Traitement d'une liste de questions en respectant la limite de débit ⟶ # Processing a list of questions while respecting the rate limit
+# attente entre deux requêtes ⟶ # wait between two requests
+# Réponse JSON typique renvoyée par le fournisseur (simplifiée) ⟶ # Typical JSON response returned by the provider (simplified)
+"La procédure comporte trois étapes: ..." ⟶ "The procedure has three steps: ..."
+# Extraction du texte en Python (cf. fonction repondre de src/rag.py) ⟶ # Extracting the text in Python (see the repondre function of src/rag.py)
+# Le champ "usage" permet de suivre la consommation de jetons donc le coût. ⟶ # The "usage" field makes it possible to monitor token consumption, hence the cost.
+Enchaînement (workflow) "Agent documentaire" -- 4 nœuds en série: ⟶ Workflow "Documentary agent" -- 4 nodes in series:
+[1] Webhook (déclencheur) ⟶ [1] Webhook (trigger)
+reçoit une requête POST contenant ⟶ receives a POST request containing
+[2] Récupération (base vectorielle) ⟶ [2] Retrieval (vector database)
+[3] Appel au modèle (noeud IA) ⟶ [3] Model call (AI node)
+invite = consigne système + fragments + question ⟶ prompt = system prompt + fragments + question
+température basse (réponses fidèles aux sources) ⟶ low temperature (answers faithful to the sources)
+[4] Réponse au webhook ⟶ [4] Respond to webhook
+renvoie { "reponse": "..." } à l'appelant ⟶ returns { "reponse": "..." } to the caller
+# Eprouver l'agent depuis un terminal (en local): ⟶ # Test the agent from a terminal (locally):
+# Nœud [1] Webhook -- déclencheur ⟶ # Node [1] Webhook -- trigger
+# Nœud [2] Récupération -- interrogation de la base vectorielle ⟶ # Node [2] Retrieval -- querying the vector database
+# Nœud [3] Appel au modèle -- composition de l'invite et génération ⟶ # Node [3] Model call -- composing the prompt and generating
+# Nœud [4] Réponse -- renvoi au webhook ⟶ # Node [4] Response -- sent back to the webhook
+# Option 1: via Docker (environnement préconfiguré, recommandé) ⟶ # Option 1: via Docker (preconfigured environment, recommended)
+# Option 2: directement avec Node.js (npx télécharge et lance) ⟶ # Option 2: directly with Node.js (npx downloads and launches)
+# Dans les deux cas, l'interface devient accessible en local: http://localhost:5678 ⟶ # In both cases, the interface becomes accessible locally: http://localhost:5678
+# Pour exposer temporairement ce service local à internet (démonstration), ⟶ # To temporarily expose this local service to the internet (demonstration),
+# un tunnel établit une adresse publique éphémère vers le port 5678. ⟶ # a tunnel sets up an ephemeral public address to port 5678.
+# Hypothèses à renseigner selon le fournisseur et l'usage réel ⟶ # Assumptions to be filled in according to the provider and actual use
+# consigne + fragments + question, par requête ⟶ # system prompt + fragments + question, per request
+# réponse produite, par requête ⟶ # answer produced, per request
+# Tarifs indicatifs par millier de jetons ⟶ # Indicative prices per thousand tokens
+# coût pour 1000 jetons d'entrée ⟶ # cost for 1000 input tokens
+# coût pour 1000 jetons de sortie ⟶ # cost for 1000 output tokens
+"Coût par requête: {cout_unitaire:.5f}" ⟶ "Cost per request: {cout_unitaire:.5f}"
+"Coût mensuel estimé: {cout_mensuel:.2f}" ⟶ "Estimated monthly cost: {cout_mensuel:.2f}"
+# Levier principal: réduire jetons_entree (moins de fragments) et choisir un modèle adéquat; ⟶ # Main lever: reduce jetons_entree (fewer fragments) and choose a suitable model;
+# poser un plafond de dépense sur le compte d'API. ⟶ # set a spending cap on the API account.
+# Cas: agent documentaire sollicite 3000 fois par mois ⟶ # Case: documentary agent called 3000 times a month
+# consigne (200) + 4 fragments (environ 1400) + question (200) ⟶ # system prompt (200) + 4 fragments (about 1400) + question (200)
+# par millier de jetons (tarif indicatif) ⟶ # per thousand tokens (indicative price)
+# env. 0.001425 ⟶ # about 0.001425
+# env. 4.28 ⟶ # about 4.28
+# Variante: réduire les fragments de 4 a 2 (-700 jetons d'entrée) ⟶ # Variant: reduce the fragments from 4 to 2 (-700 input tokens)
+# env. 0.001075 ⟶ # about 0.001075
+# env. 3.23  (-25 %) ⟶ # about 3.23  (-25 %)
+# 1. La trousse d'outils: un nom -> une fonction Python réelle ⟶ # 1. The toolkit: a name -> a real Python function
+"""Renvoie les fragments pertinents de la base (cf. RAG)""" ⟶ """Returns the relevant fragments from the base (see RAG)"""
+# interrogation de la base vectorielle ⟶ # querying the vector database
+"""Évalue une expression arithmétique simple et sûre""" ⟶ """Evaluates a simple and safe arithmetic expression"""
+# 2. La boucle agentique: penser -> agir -> observer, jusqu'à la réponse finale ⟶ # 2. The agentic loop: think -> act -> observe, until the final answer
+"Tu réponds en t'aidant des outils fournis." ⟶ "You answer with the help of the tools provided."
+# garde-fou: jamais de boucle infinie ⟶ # safeguard: never an infinite loop
+# le modèle juge pouvoir conclure ⟶ # the model judges it can conclude
+# réponse finale ⟶ # final answer
+# le modèle a demandé un ou des outils ⟶ # the model asked for one or more tools
+# ACTION: on exécute réellement l'outil ⟶ # ACTION: the tool is actually executed
+# OBSERVATION: on rend le résultat ⟶ # OBSERVATION: the result is returned
+"Trop d'étapes: l'agent n'a pas convergé." ⟶ "Too many steps: the agent did not converge."
+# Besoin                         | Power Automate (WDL)              | N8N (JS) ⟶ # Need                           | Power Automate (WDL)              | N8N (JS)
+# Lire le champ "objet"          | ⟶ # Read the "objet" field       | 
+# Concaténer prénom + nom        | ⟶ # Concatenate first + last name| 
+# Date du jour au format ISO     | ⟶ # Today's date in ISO format   | 
+# Condition (montant > 1000)     | ⟶ # Condition (amount > 1000)    | 
+[Rôle]    Tu es assistant de traitement des signalements. ⟶ [Role]    You are an assistant for processing reports.
+[Tâche]   Extrais l'objet, l'urgence (faible, moyenne ou haute) et le lieu. ⟶ [Task]    Extract the subject, the urgency (low, medium or high) and the location.
+[Format]  Renvoie exactement : objet | urgence | lieu, et rien d'autre. ⟶ [Format]  Return exactly: subject | urgency | location, and nothing else.
+[Exemple] « La chaudière du local B est en panne » -> Chauffage | haute | Local B ⟶ [Example] "The boiler in room B has broken down" -> Heating | high | Room B
+Courriel : <<< texte brut >>> ⟶ Email: <<< raw text >>>
+"Invite (a) ci-dessus\n" ⟶ "Prompt (a) above\n"
+"À partir de cette fiche, rédige une réponse brève, claire et " ⟶ "From this record, write a brief, clear and "
+"bienveillante au bénévole, sans stéréotype :\n" ⟶ "kind reply to the volunteer, free of stereotypes:\n"
+# vérifie l'aller-retour façade <-> dorsale ⟶ # checks the frontend <-> backend round trip
+# interroge la base (RAG) ⟶ # queries the base (RAG)
+# évalue un calcul simple ⟶ # evaluates a simple calculation

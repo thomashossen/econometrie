@@ -445,8 +445,10 @@ pre[hidden], .lab-r[hidden], .lab-py[hidden] { display: none; }
 .ah-chiffres strong { display: block; font-size: 34px; line-height: 40px; font-weight: 650; letter-spacing: -.02em; color: var(--ink); }
 .ah-chiffres span { font-size: 14px; color: var(--muted); }
 .ah-titre { font-family: var(--sans); font-size: 13px !important; font-weight: 600; text-transform: none; color: var(--muted); margin: 56px 0 20px !important; letter-spacing: .02em; }
-.ah-cours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.ah-cours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .ah-carte { border: 1px solid var(--line); border-radius: 16px; padding: 28px 28px 24px; display: flex; flex-direction: column; transition: border-color .15s, box-shadow .15s; }
+/* cartes alignées d'une colonne à l'autre : description, nombre de pages, chapitres et lien sur les mêmes lignes */
+@supports (grid-template-rows: subgrid) { .ah-carte { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; align-content: start; } .ah-carte > .ah-go { align-self: end; } }
 .ah-carte:hover { border-color: #c9d3f4; box-shadow: 0 10px 30px rgba(36, 72, 199, .07); }
 .ah-idx { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--accent); }
 .ah-carte h3 { font-family: var(--sans); font-size: 24px; line-height: 30px; font-weight: 650; letter-spacing: -.015em; margin: 10px 0 0; }
@@ -565,3 +567,24 @@ pre[hidden], .lab-r[hidden], .lab-py[hidden] { display: none; }
   .tableau table.criteres th, .tableau table.criteres td { padding: 6px 8px; }
   .note { min-width: 36px; padding: 1px 6px; }
 }
+
+/* Encadrés du cours d'intelligence artificielle */
+.bloc.focus, .bloc.vigilance, .bloc.debat { padding-left: 20px; border-left: 2px solid var(--accent-rule); }
+.bloc.focus > .etiquette, .bloc.vigilance > .etiquette, .bloc.debat > .etiquette { line-height: 24px; }
+.bloc.vigilance { border-left-color: #e6b3ae; }
+.bloc.vigilance > .etiquette { color: var(--bad); }
+.bloc.debat { border-left-color: #ecd29a; }
+.bloc.debat > .etiquette { color: #8a5a00; }
+.bloc.synthese { background: var(--soft); border-radius: 14px; padding: 20px 24px; }
+.bloc.codeia > .etiquette { font-size: 14px; color: var(--ink-2); font-weight: 600; }
+.bloc.codeia pre { margin-top: 0; }
+.bloc .bloc { margin: 20px 0; }
+details.repli.focusplus > summary { color: var(--accent); }
+details.repli.focusplus > summary svg { stroke: var(--accent); }
+details.repli.focusplus > summary .pastille { color: var(--ink-2); background: var(--soft); }
+.qcm .qconsigne { margin: -6px 0 10px 36px; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.qcm.multi .qopt .ql { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--accent); margin-right: 4px; }
+.qcm.multi .qopt.choisi { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.qopt.oubli { border-style: dashed; }
+.qcm .qvalider { margin: 10px 0 0 36px; }
+@media (max-width: 640px) { .qcm .qconsigne, .qcm .qvalider { margin-left: 0; } }

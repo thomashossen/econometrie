@@ -1294,3 +1294,8 @@ Chaque ligne somme à \(s=2\), le tableau entier à \(ns=8\).
 
 # Exercice sur le rang de X, de XᵀX et de la matrice des corrélations (absence de multicolinéarité)
 FIN.setdefault('3.1.3', []).append(EXO_RANG)
+
+# Intelligence artificielle : mises en pratique des sections 4.1 à 4.3 (ia_exercices.py)
+from ia_exercices import FIN as _FIN_IA  # noqa: E402
+for _k, _v in _FIN_IA.items():
+    FIN.setdefault(_k, []).extend(_v)

@@ -71,7 +71,7 @@ print(w)
 print(w[1])                   # Deuxième terme : en Python, les indices commencent à 0''',
 # 6 — répertoire de travail
 '''import os
-repertoire = "~/OneDrive/Documents/Robot cryptomonnaies/data_1h/ETHUSDT_1h"
+repertoire = "~/Documents/donnees"
 os.chdir(os.path.expanduser(repertoire))  # Fixe le répertoire de travail''',
 # 7 — import et audit
 '''import pandas as pd
@@ -103,7 +103,7 @@ print(db_hausse.shape[0])          # Nombre d'heures où l'ETH a monté''',
 '''# pandas joue le rôle de dplyr : regroupement puis agrégation
 db.groupby("Hausse").agg(Total_vol=("Volume", "sum"))  # sum ignore les valeurs manquantes''',
 # 12 — jointure
-'''rep_BTC = "~/OneDrive/Documents/Robot cryptomonnaies/data_1h/BTCUSDT_1h"
+'''rep_BTC = "~/Documents/donnees"
 os.chdir(os.path.expanduser(rep_BTC))  # On change le répertoire de travail
 db2 = pd.read_csv("BTCUSDT_1h.csv", sep=",", decimal=".")
 db2 = db2.iloc[:, 1:7]                 # On supprime la 1re colonne
@@ -164,7 +164,7 @@ print(SCT - SCE - SCR)        # Vérification : nul aux erreurs d'arrondi près'
 '''import os
 import pandas as pd
 # (en Python, on relance le noyau pour repartir d'une mémoire vide)
-repertoire = "~/OneDrive/Documents/Econométrie/02_r"  # Chemin du fichier
+repertoire = "~/Documents/donnees"  # Chemin du fichier
 os.chdir(os.path.expanduser(repertoire))              # Fixe le répertoire de travail
 ozone = pd.read_csv("ozone.txt", sep=";", decimal=".") # Import
 ozone.columns = ozone.columns.str.strip()             # Noms de colonnes sans espaces
@@ -260,7 +260,7 @@ print(stat_BG, p_BG)  # 14.142 et 0.2917''',
 # 30 — import BTC
 '''import os
 import pandas as pd
-repertoire = "~/OneDrive/Documents/Econométrie/02_r"  # Chemin du fichier
+repertoire = "~/Documents/donnees"  # Chemin du fichier
 os.chdir(os.path.expanduser(repertoire))              # Fixe le répertoire de travail
 btc = pd.read_csv("BTCUSDT_1h.csv", sep=",", decimal=".")  # Import
 btc.info()                                            # Audit de la base de données''',

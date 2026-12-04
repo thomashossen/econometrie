@@ -3,8 +3,10 @@
 COURSES = {
     'econometrie': dict(titre='Économétrie', dossier='econometrie',
                         desc='Régression linéaire simple et multiple, moindres carrés, tests statistiques. Rappels mathématiques au chapitre 1, cœur du programme aux chapitres 2 à 4, théorie asymptotique de niveau M1 au chapitre 5.'),
+    'intelligence-artificielle': dict(titre='Intelligence artificielle', dossier='intelligence-artificielle',
+                                      desc='Ce que recouvre l’IA, puis l’IA générative en pratique : choisir un modèle, en maîtriser le coût et la gouvernance, l’exécuter en local, rédiger ses invites, bâtir une application en Python et concevoir des agents.'),
     'data-mining': dict(titre='Data mining', dossier='data-mining',
-                        desc='Intelligence artificielle, apprentissage supervisé, ANOVA, ACP, AFC, ACM et classification ascendante hiérarchique.'),
+                        desc='Apprentissage supervisé (arbres de décision, forêts aléatoires, machines à support vectoriel, réseaux de neurones), analyse de la variance, puis méthodes d’analyse des données : ACP, AFC, ACM et classification ascendante hiérarchique.'),
     'econometrie-appliquee': dict(titre='Économétrie appliquée', dossier='econometrie-appliquee',
                                   desc='Programmer en R et en Python pour l’économétrie (prise en main, régressions, étude complète), puis application de l’intelligence artificielle à la bourse : indicateurs techniques, construction d’un algorithme de trading, évaluation des backtests.'),
 }
@@ -205,7 +207,7 @@ EPREUVES = [
     dict(id='dm', titre='Data mining', cours='data-mining', sous_titre='', alternance=True,
          format='Les années impaires, l’examen porte sur l’AFC et la CAH ; les années paires, sur l’ANOVA à deux facteurs et l’ACP.',
          tirage=0, exos_impaires=['dm4', 'dm3'], exos_paires=['dm1', 'dm2'],
-         sections=['B.1', 'B.2', 'B.3', 'B.4', 'B.5', 'B.6', 'B.7'],
+         sections=['B.2', 'B.3', 'B.4', 'B.5', 'B.6', 'B.7'],
          refaire=[],
          flash=['chi2-independance', 'distance-ward', 'centrer-reduire', 'valeurs-propres-sym']),
     dict(id='appliquee', titre='Économétrie appliquée', cours='econometrie-appliquee', sous_titre='Programmer en R et en Python, puis le trading algorithmique',

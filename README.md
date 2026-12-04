@@ -1,4 +1,4 @@
-# Économétrie, data mining, économétrie appliquée — site de cours
+# Économétrie, intelligence artificielle, data mining, économétrie appliquée — site de cours
 
 Site statique : il fonctionne tel quel sur GitHub Pages, sans étape de compilation côté serveur. Il existe en français et en anglais : le bouton FR / EN en haut de chaque page passe à la même page dans l’autre langue.
 
@@ -18,13 +18,15 @@ Le dossier `outils/construction/work` et le dossier `outils/construction/node_mo
 index.html                      accueil (choix du cours)
 en/                             version anglaise : mêmes noms de pages qu’en français (en/index.html, en/econometrie/…)
 econometrie/                    une page par sous-section : chapitres 1 à 5, puis les tables statistiques en annexe
-data-mining/                    chapitres 1 à 8 (parties B.1 à B.8 du PDF)
+intelligence-artificielle/      chapitre 1 : ancienne partie B.1 du PDF ; chapitres 2 à 4 : LaTeX « Introduction à l’IA »
+data-mining/                    chapitres 1 à 6 (parties B.2 à B.7 du PDF)
 econometrie-appliquee/          chapitre 1 : coder en R ou en Python (partie A.5 du PDF) ; chapitre 2 : trading algorithmique (partie B.9)
 exercices.html                  catalogue filtrable de tous les exercices (générateurs, entraînements, corrigés)
 revisions.html                  programme du CC1, du CC2, de l’examen final, du data mining et de l’économétrie appliquée
 glossaire.html                  glossaire FR / EN
 generateurs/                    copie des générateurs econ1–econ15 et dm1–dm5 (avec le socle kit2 mis à jour)
 assets/css/site.css             feuille de style unique
+assets/donnees/                 bases de données des exemples (ozone.txt, BTCUSDT_1h.csv, jeux-olympiques-2020.csv)
 assets/css/generateur-theme.css habillage des générateurs aux couleurs du site (ajouté aux copies de generateurs/)
 assets/js/site.js               menu, démonstrations, glossaire en infobulle, générateurs intégrés, recherche (Ctrl K)
 assets/js/stats.js              graine pseudo-aléatoire, lois de Student et de Fisher, formatage à la française
@@ -76,16 +78,21 @@ Ce que fait la construction :
 - `outils/construction/en_pratique.py` : les encarts « En pratique » placés en tête de page (à quoi sert la notion, métiers concernés).
 - `outils/construction/glossaire_plus.py` : termes ajoutés au glossaire, exemples d’usage et renvois « Voir aussi ».
 - `outils/construction/complements_cours.tex` : compléments de cours rédigés pour le site en LaTeX (modèle logistique en 2.6.4–2.6.5, critères d’information en 3.7.4, modèles logit et probit en 3.8.4–3.8.8, test de Chow et prévision en 4.2.4–4.2.6, erreurs-types robustes en 4.4.4). Chaque bloc `\apres{2.6.3}` est inséré après la sous-section indiquée ; ses énoncés sont numérotés avec ceux du cours, si bien que la numérotation du site s’écarte de celle du PDF à partir de la définition 20 (sous-section 2.6.4). Règle de rédaction : une ligne mathématique est annoncée par deux points et ne contient jamais de ponctuation.
-- `outils/construction/apropos.py` : les pages « Présentation du cours », rédigées pour le site ; elles remplacent l’avant-propos du PDF. `\lien{2.5}` y crée un lien vers la page dont le numéro **dans le PDF** est 2.5 (le lien affiche le numéro du site).
+- `outils/construction/apropos.py` : les pages « Présentation du cours », rédigées pour le site ; elles remplacent l’avant-propos du PDF. Chacune se termine par la liste des références citées dans le cours. `\lien{2.5}` y crée un lien vers la page dont le numéro **dans le PDF** est 2.5 (le lien affiche le numéro du site).
 - `outils/construction/exercices_cours.py` : un court exercice corrigé après chaque rappel du chapitre 1 (liste `RAPPELS`, dans l’ordre des titres numérotés de chaque page).
 - `outils/construction/exercices_fin.py` : les exercices corrigés de fin de page, qui reprennent toutes les notions de la page (dictionnaire `FIN`, indexé par le numéro de la page dans le PDF). Les énoncés sont écrits en LaTeX léger : `\(…\)` pour une formule dans le texte, `\[…\]` pour une ligne mathématique, une ligne vide entre deux paragraphes.
 - `outils/construction/python_r.py` : l’équivalent Python (pandas, statsmodels, scipy, matplotlib) de chaque code R du chapitre « Apprendre à coder », dans l’ordre des encadrés ; un bouton R / Python dans l’encadré bascule de l’un à l’autre, et le choix est mémorisé d’une page à l’autre.
 - `outils/construction/curriculum.py`, `INTROS` : la courte introduction des pages de chapitre ; `ANNEXE_REMPLACEE` et `ANNEXE_DEPLACEE` : ce que sont devenus les exercices de l’ancienne annexe A (voir ci-dessous).
 - `outils/construction/convert.py`, liste `RETOUCHES` : passages du LaTeX retirés du site (aujourd’hui, une phrase de B.9.3 sur la notation du projet) ; `retouches_site.py` : remplacements littéraux appliqués au LaTeX pour le site seulement (titres de sous-sections, notes retirées, titre « Étude des Jeux olympiques de Tokyo de 2020 »)
+- `outils/construction/ia_source.py` : lecture du LaTeX du cours d’intelligence artificielle (`ia/Introduction_IA.tex`) ; `RETOUCHES` applique les remarques de relecture, les encadrés sont convertis vers ceux du site, les QCM, les mises en pratique (`ia_exercices.py`, devenues exercices corrigés) et le glossaire (`glossaire_ia.py`) en sont extraits.
+- Bibliographie : `BIBLIO` (`ia_source.py`), `biblio_ia1.py` (chapitre 1 de l’IA et étude des Jeux olympiques) et `biblio_cours.py` (économétrie, data mining) donnent, pour chaque référence, l’auteur cité, l’année, l’adresse de la source (DOI de préférence ; aucune pour un ouvrage sans source en ligne) et la référence complète. Dans le texte, `\citet{clé}` s’affiche « Auteur (année) » et `\citep{clé}` « (Auteur, année) », liés à la source ; `\citeforme{clé}{Durbin-Watson}` garde le nom d’un test (« Durbin-Watson (1950) ») et le lie à l’article d’origine. `biblio_cours.traiter` convertit les appels écrits en clair dans le LaTeX (« Durbin \& Watson (1950) », « test de White (1980) »), hors titres, codes et formules.
+- `outils/construction/glossaire_enrichi.py` : définitions développées du glossaire (économétrie, data mining, économétrie appliquée), d’une longueur comparable à celles du cours d’intelligence artificielle ; elles remplacent les définitions courtes de `glossaire.py`. Sur une page d’IA, le glossaire en infobulle ne propose que les termes de l’IA et du data mining ; ailleurs, les termes de l’IA sont exclus.
 - `assets/js/flash.js` : les exercices d’entraînement ; pour en ajouter un, copiez un bloc `T['…'] = { titre, gen }` et ajoutez son identifiant dans `FLASH` de `curriculum.py`.
 - `assets/js/figures.js` : les figures interactives. Elles sont placées dans le fil du texte : `FIG_PLACE` (dans `render.py`) indique, pour chaque page et chaque figure, après quel paragraphe (`('p', 3)` : après le troisième paragraphe), quelle liste, quel énoncé (`'div.enonce'`) ou quelle démonstration (`'details'`) elle vient ; sans règle, la figure se place à la fin du texte du cours. Le repérage est structurel, donc le même en français et en anglais.
 - `assets/js/tables-stat.js` : lecture des tables statistiques de l’annexe au clic sur une cellule (une paire de cellules d_L, d_U pour Durbin-Watson) ; la phrase de lecture s’affiche sous la table et reste visible en bas de l’écran pendant qu’on parcourt la table.
 - `outils/construction/render.py`, `criteres_backtest` : la grille d’évaluation d’un backtest (Économétrie appliquée 2.3.3) est présentée en tables, une par catégorie, avec la cotation (+++ … −−−) en pastilles de couleur et une légende ; le LaTeX n’est pas modifié.
+
+Après chaque construction, `versionner_assets.py` ajoute aux feuilles de style et aux scripts une empreinte de leur contenu (`site.css?v=…`) : après une mise à jour, le navigateur recharge les fichiers modifiés au lieu de garder l’ancienne version en cache.
 
 Après une modification de ces fichiers Python, relancez simplement `python3 build.py` dans `outils/construction` (les étapes 1 à 4 ne sont nécessaires que si le LaTeX a changé).
 
@@ -120,7 +127,8 @@ Les générateurs d’exercices sont communs aux deux langues : la version angla
 ## Numérotation
 
 - **Économétrie** : chapitres 1 à 5, sections et sous-sections comme dans le PDF ; les titres de paragraphe non numérotés du LaTeX sont numérotés à la suite (1.2.1.1, 1.2.1.2…). Les énoncés (définitions, théorèmes, propositions…) sont numérotés de 1 à 90 sur l’ensemble du cours. Les tables statistiques (annexe C du PDF) forment une annexe sans numéro.
-- **Data mining** : les parties B.1 à B.8 du PDF deviennent les chapitres 1 à 8 ; énoncés numérotés de 1 à 20.
+- **Intelligence artificielle** : la partie B.1 du PDF devient le chapitre 1 (avec l’avant-propos du LaTeX de l’IA en 1.3) ; les trois sections du LaTeX « Introduction à l’IA » deviennent les chapitres 2 à 4 (identifiants internes IA2, IA3, IA4).
+- **Data mining** : les parties B.2 à B.7 du PDF deviennent les chapitres 1 à 6 ; énoncés numérotés à la suite.
 - **Économétrie appliquée** : la partie A.5 du PDF (apprendre à coder) devient le chapitre 1, augmenté d’un exercice complet en R ou en Python (1.4) ; la partie B.9 (trading algorithmique) devient le chapitre 2.
 - Partout, les numéros de page du PDF restent les identifiants internes (`curriculum.py`, `comprehension.py`, `exercices_fin.py`…) ; seul l’affichage change.
 - Compléments de cours (`complements_cours.tex`) : un bloc `\apres{x.y.z}` insère ses sous-sections après la sous-section x.y.z. Placées en fin de section, elles prennent les numéros suivants (4.2.4…) ; placées au milieu d’une section, elles reçoivent un identifiant à lettre (1.3.1a, 1.3.1b…, ou 1.4.0a en tête de section) et toute la section est renumérotée à l’affichage. `\apres{3.9.0}` remplit une section créée par `retouches_site.py` (3.9 « Les modèles logit et probit » ; la conclusion du chapitre 3 devient 3.10).

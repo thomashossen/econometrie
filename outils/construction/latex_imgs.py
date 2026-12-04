@@ -21,6 +21,12 @@ pre=r"""\documentclass[11pt]{article}
 \definecolor{chapb}{HTML}{16181D}\definecolor{chaph}{HTML}{16181D}
 \definecolor{chapc}{HTML}{B3261E}\definecolor{chapi}{HTML}{B3261E}
 \definecolor{chapd}{HTML}{D98E04}\definecolor{chape}{HTML}{D98E04}\definecolor{chapf}{HTML}{D98E04}\definecolor{chapj}{HTML}{D98E04}
+\definecolor{boxfocus}{HTML}{EEF2FD}\definecolor{boxfocusL}{HTML}{2448C7}
+\definecolor{boxretenir}{HTML}{E9F5EE}\definecolor{boxretenirL}{HTML}{1F7A4D}
+\definecolor{boxdebat}{HTML}{FBF3E2}\definecolor{boxdebatL}{HTML}{D98E04}
+\definecolor{boxalerte}{HTML}{FBECEA}\definecolor{boxalerteL}{HTML}{B3261E}
+\definecolor{codeback}{HTML}{F6F7F9}\definecolor{codeframe}{HTML}{8A8F9B}\definecolor{codenum}{HTML}{8A8F9B}
+\usetikzlibrary{arrows.meta,fit,backgrounds}
 \usepackage[active,tightpage]{preview}\setlength\PreviewBorder{2pt}
 \PreviewEnvironment{tikzpicture}
 """+PREAMBLE.replace(r'\newcommand{\mathds}[1]{\mathbb{#1}}',r'\newcommand{\mathds}[1]{\mathbb{#1}}')+r"""

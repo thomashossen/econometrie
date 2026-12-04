@@ -11,7 +11,7 @@ Bollinger, MACD, RSI) et backtest comparés sur des données simulées.
 """
 
 INSTALL = '''import os
-repertoire = "~/OneDrive/Documents/Cours/Econometrics"
+repertoire = "~/Documents/donnees"
 os.chdir(os.path.expanduser(repertoire))  # Répertoire de travail (on part d'une session Python neuve)'''
 
 SPLIT_IRIS = '''iris = load_iris(as_frame=True)  # La base iris est fournie avec scikit-learn
@@ -384,7 +384,7 @@ plt.close()''',
 TRADING = [
     ('B.9.1', [
         '''import os
-repertoire = "~/OneDrive/Documents/Robot cryptomonnaies/data_1h/ETHUSDT_1h"
+repertoire = "~/Documents/donnees"
 os.chdir(os.path.expanduser(repertoire))  # Répertoire de travail (on part d'une session Python neuve)''',
         '''import pandas as pd
 db = pd.read_csv("ETHUSDT_1h.csv", sep=",", decimal=".")

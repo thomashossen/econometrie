@@ -123,3 +123,7 @@ TITRES = {
     'B.9.2': ['découpage chronologique, anticipation et surapprentissage'],
     'B.9.3': ['drawdown, effet de levier et buy-and-hold'],
 }
+
+from ia_exercices import TITRES as _T_IA  # noqa: E402
+for _k, _v in _T_IA.items():
+    TITRES.setdefault(_k, []).extend(_v)

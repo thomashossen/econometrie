@@ -53,15 +53,66 @@ Chaque page correspond à une sous-section du cours. Les démonstrations sont re
 
 L'économétrie se pratique sur ordinateur, et les sorties de régression du cours sont produites par le langage \texttt{R}, l'un des langages de référence de la science des données. Savoir lire une sortie de régression est indispensable ; savoir écrire le code qui la produit est un atout. Le cours d'économétrie appliquée apprend à coder en partant de zéro (chapitre \lien{A.5}) : prise en main du langage, régressions et séries temporelles, puis une étude complète, de la question de recherche jusqu'aux tests, sur les déterminants de la réussite des nations aux Jeux olympiques. Chaque programme y est donné en \texttt{R} et en \texttt{Python}, au choix du lecteur.
 """),
-    dict(course='data-mining', fichier='a-propos-du-cours.html',
-         titre='Présentation du cours de data mining',
+    dict(course='intelligence-artificielle', fichier='a-propos-du-cours.html',
+         titre='Présentation du cours d’intelligence artificielle',
          tex=r"""
-Ce cours poursuit deux objectifs. Le premier est de comprendre ce que recouvre aujourd'hui l'intelligence artificielle, en croisant l'histoire, l'informatique, la psychologie et la philosophie. Le second est de savoir mettre en pratique les principales méthodes d'analyse des données et d'apprentissage, qui servent dans tout métier où l'on travaille avec des données.
+Ce cours part d'une question simple -- que recouvre au juste l'intelligence artificielle? -- pour aboutir à des compétences très concrètes: choisir un modèle d'IA générative adapté à une tâche, en maîtriser le coût et les risques, l'exécuter sur sa propre machine, et bâtir autour de lui une application, voire un agent. Il ne suppose aucune connaissance technique préalable: les notions de programmation sont introduites pas à pas, et les blocs de code sont là pour être lus et compris, non appris par cœur.
 
 \subsection*{Ce que vous saurez faire}
 
 \begin{itemize}
-\item Expliquer la différence entre intelligence artificielle faible et forte, et les principes de l'apprentissage supervisé et non supervisé.
+\item Distinguer intelligence artificielle, apprentissage automatique, apprentissage profond, traitement du langage et IA générative, et expliquer pourquoi un modèle génératif produit le vraisemblable plutôt que le vrai.
+\item Choisir un modèle et un mode d'accès (abonnement, API, compte d'entreprise, exécution locale) selon la tâche, le budget, la confidentialité des données et le cadre réglementaire (RGPD, \emph{AI Act}).
+\item Estimer le coût d'un usage à partir du nombre de \emph{tokens}, et régler les paramètres de génération (température, \emph{top-p}, longueur maximale).
+\item Installer et faire tourner un modèle à poids ouverts sur sa machine avec Ollama, dimensionner le matériel et choisir un niveau de quantification.
+\item Rédiger des invites structurées, les enchaîner et les améliorer, en adaptant le contenu à son public.
+\item Mettre en place un projet Python (environnement virtuel, gestion des secrets, Git), appeler un modèle par API et construire un système de génération augmentée par récupération.
+\item Concevoir un agent qui utilise des outils, en évaluer le coût et en organiser la supervision.
+\end{itemize}
+
+\subsection*{Progression conseillée}
+
+\begin{enumerate}
+\item \textbf{Ce que recouvre l'intelligence artificielle.} Langage et interaction entre l'homme et la machine, IA faible et IA forte, puis les définitions qui structurent tout le cours: apprentissage automatique, apprentissage profond, traitement du langage et IA générative (chapitre \lien{B.1}).
+\item \textbf{Choisir et exploiter les grands modèles d'IA générative.} Panorama des modèles et de leurs usages, économie de l'usage et gouvernance, paramètres de génération et accès par API (chapitre \lien{IA2}).
+\item \textbf{L'IA générative locale.} Fondements et enjeux, mise en œuvre avec Ollama, génération augmentée par récupération, ajustement fin et gouvernance (chapitre \lien{IA3}).
+\item \textbf{De l'invite au déploiement.} Ingénierie de l'invite, création d'un projet Python qui appelle un modèle, IA agentique et évaluation des coûts (chapitre \lien{IA4}).
+\end{enumerate}
+
+\subsection*{Comment lire ce cours}
+
+Le cours se lit à deux niveaux. Le parcours essentiel -- le texte de chaque page, les encadrés \og Ce qu'il faut retenir\fg{} et les questions de compréhension en bas de page -- suffit à en maîtriser la substance. Le parcours approfondi y ajoute les encadrés \og Focus\fg, qui approfondissent une notion, et les approfondissements mathématiques, repliés par défaut, que l'on peut sauter sans rompre le fil. Les encadrés \og Point de vigilance\fg{} signalent une erreur fréquente, les encadrés \og Débat\fg{} une question ouverte, sans réponse unique. Les questions de compréhension du cours peuvent comporter une ou plusieurs bonnes réponses; chaque section se termine par une série de questions qui en reprend l'ensemble, et chaque section du chapitre~\lien{IA4} par une mise en pratique corrigée.
+
+Les noms de modèles, les tarifs et les tableaux comparatifs donnent des repères datés de mi-2026, appelés à évoluer: ce qui compte est la méthode de choix, plus durable que les produits. Les termes techniques soulignés en pointillés renvoient au \href{../glossaire.html}{glossaire}.
+
+\subsection*{Références}
+
+\begin{itemize}
+\item \href{https://proceedings.neurips.cc/paper_files/paper/2022/file/c3ba4962c05c49636d4c6206a97e9c8a-Paper-Conference.pdf}{Dettmers, T., Lewis, M., Belkada, Y. et Zettlemoyer, L. (2022). LLM.int8(): 8-bit matrix multiplication for transformers at scale. NeurIPS.}
+\item \href{https://arxiv.org/pdf/2305.14314}{Dettmers, T., Pagnoni, A., Holtzman, A. et Zettlemoyer, L. (2023). QLoRA: efficient finetuning of quantized LLMs. NeurIPS.}
+\item \href{https://github.com/ggml-org/llama.cpp}{Gerganov, G. (2023). llama.cpp: LLM inference in C/C++.}
+\item \href{https://openreview.net/pdf?id=rygGQyrFvH}{Holtzman, A., Buys, J., Du, L., Forbes, M. et Choi, Y. (2020). The curious case of neural text degeneration. ICLR.}
+\item \href{https://arxiv.org/pdf/2106.09685}{Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L. et Chen, W. (2021). LoRA: low-rank adaptation of large language models. arXiv:2106.09685.}
+\item \href{https://arxiv.org/pdf/2310.06825}{Jiang, A. Q., Sablayrolles, A., Mensch, A. et al. (2023). Mistral 7B. arXiv:2310.06825.}
+\item \href{https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf}{Lewis, P., Perez, E., Piktus, A. et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS.}
+\item \href{https://docs.ollama.com/}{Ollama (2024). Documentation officielle.}
+\item \href{https://aclanthology.org/D19-1410.pdf}{Reimers, N. et Gurevych, I. (2019). Sentence-BERT: sentence embeddings using siamese BERT-networks. EMNLP.}
+\item \href{https://eur-lex.europa.eu/eli/reg/2016/679/oj}{Règlement (UE) 2016/679 du 27 avril 2016 relatif à la protection des personnes physiques à l’égard du traitement des données à caractère personnel (RGPD).}
+\item \href{https://eur-lex.europa.eu/eli/reg/2024/1689/oj}{Règlement (UE) 2024/1689 du 13 juin 2024 établissant des règles harmonisées concernant l’intelligence artificielle (AI Act).}
+\item \href{https://arxiv.org/pdf/2302.13971}{Touvron, H., Lavril, T., Izacard, G. et al. (2023). LLaMA: open and efficient foundation language models. arXiv:2302.13971.}
+\item \href{https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf}{Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L. et Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems (NeurIPS).}
+\item \href{https://openreview.net/pdf?id=_VjQlMeSB_J}{Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E. H., Le, Q. V. et Zhou, D. (2022). Chain-of-thought prompting elicits reasoning in large language models. NeurIPS.}
+\end{itemize}
+"""),
+    dict(course='data-mining', fichier='a-propos-du-cours.html',
+         titre='Présentation du cours de data mining',
+         tex=r"""
+Ce cours a pour objectif de savoir mettre en pratique les principales méthodes d'apprentissage et d'analyse des données, qui servent dans tout métier où l'on travaille avec des données. Ce que recouvre l'intelligence artificielle, son histoire et ses enjeux sont présentés dans le cours d'\href{../intelligence-artificielle/a-propos-du-cours.html}{intelligence artificielle}.
+
+\subsection*{Ce que vous saurez faire}
+
+\begin{itemize}
+\item Expliquer les principes de l'apprentissage supervisé et non supervisé.
 \item Comprendre le fonctionnement des arbres de décision, des forêts aléatoires, des machines à vecteurs de support et des réseaux de neurones.
 \item Compléter et interpréter un tableau d'analyse de la variance à un ou deux facteurs, avec les tests de Levene, de Shapiro-Wilk et de Tukey.
 \item Réaliser une analyse en composantes principales à la main et en interpréter les sorties : éboulis des valeurs propres, cercle des corrélations, plans factoriels, contributions et qualités de représentation.
@@ -72,7 +123,6 @@ Ce cours poursuit deux objectifs. Le premier est de comprendre ce que recouvre a
 \subsection*{Progression conseillée}
 
 \begin{enumerate}
-\item \textbf{Comprendre l'intelligence artificielle.} \emph{Machine learning}, traitement automatique du langage, intelligence faible et intelligence forte ; rôle du langage et de l'expérience sensori-motrice dans le développement cognitif, et pourquoi il est si difficile d'encoder une « vraie » intelligence dans une machine ; informatique affective (chapitre \lien{B.1}).
 \item \textbf{L'apprentissage supervisé.} Arbres de décision, simples à lire mais peu robustes, puis forêts aléatoires, appliqués à la classification d'espèces de fleurs ; machines à vecteurs de support et notion de séparabilité linéaire ; réseaux de neurones (chapitre \lien{B.2}).
 \item \textbf{L'analyse de la variance.} Repérer rapidement les liens entre une variable quantitative et des variables qualitatives ; l'ANOVA lue comme un cas particulier de régression linéaire multiple ; théorie complète à un facteur et grandes lignes à deux facteurs (chapitre \lien{B.3}), puis exercices d'application.
 \item \textbf{L'analyse en composantes principales.} Réduire la dimension d'un jeu de données pour l'analyser simplement et visuellement ; application aux profils des participants d'un décathlon (chapitre \lien{B.4}), puis une ACP réalisée à la main.
@@ -116,3 +166,22 @@ Ce cours a une vocation pratique. Son premier chapitre apprend à programmer en 
 Les stratégies étudiées ont une visée pédagogique. Les performances passées ne préjugent pas des performances futures, et rien dans ce cours ne constitue un conseil en investissement.
 """),
 ]
+
+
+# Cours d'intelligence artificielle : la liste des références est celle de toutes les sources citées dans
+# le cours (ia_source.BIBLIO, chapitre 1 compris), liées à leur source
+import re as _re  # noqa: E402
+import ia_source as _IA  # noqa: E402
+import biblio_ia1 as _B1  # noqa: E402
+for _p in PAGES:
+    if _p['course'] == 'intelligence-artificielle':
+        _p['tex'] = _re.sub(r'(\\subsection\*\{Références\}\s*)\\begin\{itemize\}.*?\\end\{itemize\}',
+                            lambda m: m.group(1) + _B1.liste([k for k in _IA.BIBLIO if k not in _B1.AUTRES and k not in _IA._BC.ENTREES], _IA.BIBLIO), _p['tex'], flags=_re.S)
+
+# Cours d'économétrie, de data mining et d'économétrie appliquée : même traitement, la page de
+# présentation se termine par la liste des références citées dans le cours (biblio_cours.COURS)
+import biblio_cours as _BC  # noqa: E402
+for _p in PAGES:
+    if _p['course'] in _BC.COURS:
+        _p['tex'] = _p['tex'].rstrip('\n') + '\n\n\\subsection*{Références}\n\n' + \
+            _B1.liste(_BC.COURS[_p['course']], _IA.BIBLIO) + '\n'

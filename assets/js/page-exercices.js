@@ -49,24 +49,26 @@
       if (e.alternance) return;
       if ((e.sections || []).some(function (s) { return num === s.num || num.indexOf(s.num + '.') === 0; })) out.push(e.titre);
     });
-    if (/^B\.[1-8]/.test(num)) out.push(DM + ' ' + examYear());
+    if (/^B\.[2-8]/.test(num)) out.push(DM + ' ' + examYear());
     return out;
   }
   (D.comprehension || []).forEach(function (c) {
     items.push({ type: 'comp', titre: c.titre, notions: c.n + L(' questions à choix multiples, corrigées et expliquées.', ' multiple-choice questions, with answers and explanations.'), cours: c.cours, ep: epOfNum(c.num), meta: c.aff || c.num,
       href: function () { return c.url; }, action: L('Répondre', 'Answer') });
   });
-  D.corriges.forEach(function (c) {
-    items.push({ type: 'corr', titre: c.titre.replace(/\s*\(♠\)\s*$/, ''), notions: c.theme, cours: c.cours, ep: [], meta: L('Exercice de cours · ', 'Course exercise · ') + c.n,
-      href: function () { return c.url; }, action: L('Lire l’énoncé', 'Read the exercise') });
+  /* exercices corrigés des pages de cours (en bas de chaque page), y compris ceux de l'ancienne annexe A */
+  (D.exercices || []).forEach(function (c) {
+    items.push({ type: 'corr', titre: c.t, notions: c.th, cours: c.cours, ep: epOfNum(c.num), meta: L('Exercice de cours · ', 'Course exercise · ') + c.n, id: c.id,
+      href: function () { return c.u; }, action: L('Lire l’énoncé', 'Read the exercise') });
   });
   D.epreuves.forEach(function (e) {
     var codes = e.exos || (pair ? e.exos_paires : e.exos_impaires) || [];
     codes.forEach(function (code) {
       if (/^A\./.test(code)) {
-        var c = D.corriges.filter(function (x) { return x.num === code; })[0];
-        var it = items.filter(function (x) { return x.type === 'corr' && c && x.titre === c.titre; })[0];
-        if (it && it.ep.indexOf(e.titre) < 0) it.ep.push(e.titre);
+        var pref = 'exercice-' + code.toLowerCase().replace(/\./g, '-');
+        items.forEach(function (it) {
+          if (it.type === 'corr' && it.id && (it.id === pref || it.id.indexOf(pref + '-') === 0) && it.ep.indexOf(e.titre) < 0) it.ep.push(e.titre);
+        });
       }
     });
   });

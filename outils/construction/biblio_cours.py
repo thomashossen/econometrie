@@ -1,0 +1,152 @@
+"""Bibliographie des cours d'économétrie, de data mining et d'économétrie appliquée : même traitement
+que le cours d'intelligence artificielle (ia_source.BIBLIO, biblio_ia1).
+
+- chaque référence est vérifiée (auteurs, année, revue, volume, pages) et liée à sa source quand elle
+  existe en ligne (DOI de préférence) ; les ouvrages sans source en ligne restent sans lien ;
+- les appels dans le texte deviennent des \\citet (« Auteur (année) » lié) ; les noms de tests formés
+  sur ceux des auteurs (« test de Durbin-Watson (1950) ») deviennent des \\citeforme{clé}{Durbin-Watson},
+  rendus « Durbin-Watson (1950) » liés à l'article d'origine ;
+- la page de présentation de chaque cours se termine par la liste des références citées.
+
+Corrections apportées au passage : Box et Pierce (1970), et non 1950 ; Winer, Brown et Michels (1991),
+dans cet ordre ; l'indice de conditionnement est dû à Belsley, Kuh et Welsch (1980).
+"""
+import re
+
+# clé : (auteur(s) cité(s), année, adresse ou None, référence complète)
+ENTREES = {
+    # --- économétrie ---
+    'Belsley1980': ('Belsley, Kuh et Welsch', '1980', 'https://doi.org/10.1002/0471725153',
+                    'Belsley, D. A., Kuh, E. et Welsch, R. E. (1980). Regression diagnostics: identifying influential data and sources of collinearity. Wiley.'),
+    'BoxPierce1970': ('Box et Pierce', '1970', 'https://doi.org/10.1080/01621459.1970.10481180',
+                      'Box, G. E. P. et Pierce, D. A. (1970). Distribution of residual autocorrelations in autoregressive-integrated moving average time series models. Journal of the American Statistical Association, 65(332), 1509-1526.'),
+    'Breusch1978': ('Breusch', '1978', 'https://doi.org/10.1111/j.1467-8454.1978.tb00635.x',
+                    'Breusch, T. S. (1978). Testing for autocorrelation in dynamic linear models. Australian Economic Papers, 17(31), 334-355.'),
+    'BreuschPagan1979': ('Breusch et Pagan', '1979', 'https://doi.org/10.2307/1911963',
+                         'Breusch, T. S. et Pagan, A. R. (1979). A simple test for heteroscedasticity and random coefficient variation. Econometrica, 47(5), 1287-1294.'),
+    'Card1999': ('Card', '1999', 'https://davidcard.berkeley.edu/papers/causal_educ_earnings.pdf',
+                 'Card, D. (1999). The causal effect of education on earnings. Dans O. Ashenfelter et D. Card (dir.), Handbook of labor economics (vol. 3A, p. 1801-1863). Elsevier.'),
+    'Chow1960': ('Chow', '1960', 'https://doi.org/10.2307/1910133',
+                 'Chow, G. C. (1960). Tests of equality between sets of coefficients in two linear regressions. Econometrica, 28(3), 591-605.'),
+    'Cohen1992': ('Cohen', '1992', 'https://doi.org/10.1037/0033-2909.112.1.155',
+                  'Cohen, J. (1992). A power primer. Psychological Bulletin, 112(1), 155-159.'),
+    'Durbin1970': ('Durbin', '1970', 'https://doi.org/10.2307/1909547',
+                   'Durbin, J. (1970). Testing for serial correlation in least-squares regression when some of the regressors are lagged dependent variables. Econometrica, 38(3), 410-421.'),
+    'DurbinWatson1950': ('Durbin et Watson', '1950', 'https://doi.org/10.1093/biomet/37.3-4.409',
+                         'Durbin, J. et Watson, G. S. (1950). Testing for serial correlation in least squares regression. I. Biometrika, 37(3-4), 409-428.'),
+    'FarrarGlauber1967': ('Farrar et Glauber', '1967', 'https://doi.org/10.2307/1937887',
+                          'Farrar, D. E. et Glauber, R. R. (1967). Multicollinearity in regression analysis: the problem revisited. Review of Economics and Statistics, 49(1), 92-107.'),
+    'Godfrey1978': ('Godfrey', '1978', 'https://doi.org/10.2307/1913829',
+                    'Godfrey, L. G. (1978). Testing against general autoregressive and moving average error models when the regressors include lagged dependent variables. Econometrica, 46(6), 1293-1301.'),
+    'GoldfeldQuandt1965': ('Goldfeld et Quandt', '1965', 'https://doi.org/10.1080/01621459.1965.10480811',
+                           'Goldfeld, S. M. et Quandt, R. E. (1965). Some tests for homoscedasticity. Journal of the American Statistical Association, 60(310), 539-547.'),
+    'Hausman1978': ('Hausman', '1978', 'https://doi.org/10.2307/1913827',
+                    'Hausman, J. A. (1978). Specification tests in econometrics. Econometrica, 46(6), 1251-1271.'),
+    'LjungBox1978': ('Ljung et Box', '1978', 'https://doi.org/10.1093/biomet/65.2.297',
+                     'Ljung, G. M. et Box, G. E. P. (1978). On a measure of lack of fit in time series models. Biometrika, 65(2), 297-303.'),
+    'NeweyWest1987': ('Newey et West', '1987', 'https://doi.org/10.2307/1913610',
+                      'Newey, W. K. et West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. Econometrica, 55(3), 703-708.'),
+    'Rubin1986': ('Rubin', '1986', 'https://doi.org/10.2307/2289065',
+                  'Rubin, D. B. (1986). Comment: which ifs have causal answers. Journal of the American Statistical Association, 81(396), 961-962.'),
+    'White1980': ('White', '1980', 'https://doi.org/10.2307/1912934',
+                  'White, H. (1980). A heteroskedasticity-consistent covariance matrix estimator and a direct test for heteroskedasticity. Econometrica, 48(4), 817-838.'),
+    # --- data mining ---
+    'Johnson1967': ('Johnson', '1967', 'https://doi.org/10.1007/BF02289588',
+                    'Johnson, S. C. (1967). Hierarchical clustering schemes. Psychometrika, 32(3), 241-254.'),
+    'Levene1960': ('Levene', '1960', None,
+                   'Levene, H. (1960). Robust tests for equality of variances. Dans I. Olkin et al. (dir.), Contributions to probability and statistics: essays in honor of Harold Hotelling (p. 278-292). Stanford University Press.'),
+    'Vapnik1995': ('Vapnik', '1995', 'https://doi.org/10.1007/978-1-4757-2440-0',
+                   'Vapnik, V. N. (1995). The nature of statistical learning theory. Springer.'),
+    'Winer1991': ('Winer, Brown et Michels', '1991', None,
+                  'Winer, B. J., Brown, D. R. et Michels, K. M. (1991). Statistical principles in experimental design (3e éd.). McGraw-Hill.'),
+}
+
+# références listées sur la page de présentation de chaque cours
+COURS = {
+    'econometrie': ['Belsley1980', 'BoxPierce1970', 'Breusch1978', 'BreuschPagan1979', 'Card1999', 'Chow1960',
+                    'Cohen1992', 'Durbin1970', 'DurbinWatson1950', 'FarrarGlauber1967', 'Godfrey1978',
+                    'GoldfeldQuandt1965', 'Hausman1978', 'LjungBox1978', 'NeweyWest1987', 'Rubin1986', 'White1980'],
+    'data-mining': ['Johnson1967', 'Levene1960', 'Vapnik1995', 'Winer1991'],
+    'econometrie-appliquee': ['Bernard2004', 'Krishna2008', 'Wahl2004'],
+}
+
+_ET = r'(?:\s*\\&\{\}\s*|\s+et\s+|\s+and\s+)'
+# (motif, remplacement en français, remplacement en anglais)
+_APPELS = [
+    # noms de tests formés sur ceux des auteurs : le nom est conservé, le lien porte sur « Nom-Nom (année) »
+    (r'Durbin-Watson \(1950\)', r'\\citeforme{DurbinWatson1950}{Durbin-Watson}', None),
+    (r'Box-Pierce \((?:1950|1970)\)', r'\\citeforme{BoxPierce1970}{Box-Pierce}', None),
+    (r'Ljung-Box \(1978\)', r'\\citeforme{LjungBox1978}{Ljung-Box}', None),
+    (r'Breusch-Godfrey \(1978\)', r'\\citeforme{Breusch1978,Godfrey1978}{Breusch-Godfrey}', None),
+    (r'Breusch-Pagan \(1979\)', r'\\citeforme{BreuschPagan1979}{Breusch-Pagan}', None),
+    (r'Goldfeld-Quandt \(1965\)', r'\\citeforme{GoldfeldQuandt1965}{Goldfeld-Quandt}', None),
+    (r'Farrar-Glauber \(1967\)', r'\\citeforme{FarrarGlauber1967}{Farrar-Glauber}', None),
+    # appels « Auteur et Auteur (année) »
+    (r'Durbin' + _ET + r'Watson \(1950\)', r'\\citet{DurbinWatson1950}', None),
+    (r'Box' + _ET + r'Pierce \((?:1950|1970)\)', r'\\citet{BoxPierce1970}', None),
+    (r'Ljung' + _ET + r'Box \(1978\)', r'\\citet{LjungBox1978}', None),
+    (r'Breusch' + _ET + r'Godfrey \(1978\)', r'\\citet{Breusch1978} et \\citet{Godfrey1978}',
+     r'\\citet{Breusch1978} and \\citet{Godfrey1978}'),
+    (r'Breusch' + _ET + r'Pagan \(1979\)', r'\\citet{BreuschPagan1979}', None),
+    (r'Goldfeld' + _ET + r'Quandt \(1965\)', r'\\citet{GoldfeldQuandt1965}', None),
+    (r'Farrar' + _ET + r'Glauber \(1967\)', r'\\citet{FarrarGlauber1967}', None),
+    (r'(?:Belsley,?\s+)?Kuh,?' + _ET + r'Welsch \(1980\)', r'\\citet{Belsley1980}', None),
+    (r'Newey' + _ET + r'West \(1987\)', r'\\citet{NeweyWest1987}', None),
+    (r'Winer,\s+(?:Michels,?' + _ET + r'Brown|Brown,?' + _ET + r'Michels) \(1991\)', r'\\citet{Winer1991}', None),
+    # appels « Auteur (année) »
+    (r'(?<![-\w])White \(1980\)', r'\\citet{White1980}', None),
+    (r'(?<![-\w])Durbin \(1970\)', r'\\citet{Durbin1970}', None),
+    (r'(?<![-\w])Chow \(1960\)', r'\\citet{Chow1960}', None),
+    (r'(?<![-\w])Cohen \(1992\)', r'\\citet{Cohen1992}', None),
+    (r'(?<![-\w])Rubin \(1986\)', r'\\citet{Rubin1986}', None),
+    (r'(?<![-\w])Card \(1999\)', r'\\citet{Card1999}', None),
+    (r'(?<![-\w])Hausman \(1978\)', r'\\citet{Hausman1978}', None),
+    (r'(?<![-\w])Vapnik \(1995\)', r'\\citet{Vapnik1995}', None),
+    (r'(?<![-\w])Levene \(1960\)', r'\\citet{Levene1960}', None),
+    (r'(?<![-\w])Johnson \(1967\)', r'\\citet{Johnson1967}', None),
+]
+
+# passages laissés intacts : titres, codes, figures, liens, maths
+_PROTEGE = re.compile(
+    r'\\begin\{(lstlisting|verbatim|tikzpicture)\}.*?\\end\{\1\}'
+    r'|\\(?:sub)*section\*?\{(?:[^{}]|\{[^{}]*\})*\}'
+    r'|\\paragraph\*?\{(?:[^{}]|\{[^{}]*\})*\}'
+    r'|\\href\{[^}]*\}\{(?:[^{}]|\{[^{}]*\})*\}'
+    r'|\\(?:label|lien|texttt|url|ref|cite[a-z]*)\{[^}]*\}'
+    r'|\$[^$]*\$|\\\(.*?\\\)|\\\[.*?\\\]', re.S)
+
+
+# formes propres à la traduction anglaise (« the Durbin-Watson test (1950) »)
+_APPELS_EN = [
+    (r'(?<![-\w])Durbin-Watson test \(1950\)', r'\\citeforme{DurbinWatson1950}{Durbin-Watson test}'),
+    (r'(?<![-\w])Box-Pierce test \((?:1950|1970)\)', r'\\citeforme{BoxPierce1970}{Box-Pierce test}'),
+    (r'(?<![-\w])Ljung-Box test \(1978\)', r'\\citeforme{LjungBox1978}{Ljung-Box test}'),
+    (r'(?<![-\w])Breusch-Godfrey test \(1978\)', r'\\citeforme{Breusch1978,Godfrey1978}{Breusch-Godfrey test}'),
+    (r'(?<![-\w])Breusch-Pagan test \(1979\)', r'\\citeforme{BreuschPagan1979}{Breusch-Pagan test}'),
+    (r'(?<![-\w])Goldfeld-Quandt test \(1965\)', r'\\citeforme{GoldfeldQuandt1965}{Goldfeld-Quandt test}'),
+    (r'(?<![-\w])Farrar-Glauber test \(1967\)', r'\\citeforme{FarrarGlauber1967}{Farrar-Glauber test}'),
+    (r'(?<![-\w])Durbin test \(1970\)', r'\\citeforme{Durbin1970}{Durbin test}'),
+    (r'(?<![-\w])Chow test \(1960\)', r'\\citeforme{Chow1960}{Chow test}'),
+    (r'(?<![-\w])White test \(1980\)', r'\\citeforme{White1980}{White test}'),
+    (r'(?<![-\w])Hausman test \(1978\)', r'\\citeforme{Hausman1978}{Hausman test}'),
+]
+
+
+def _appels(seg, lang):
+    if lang == 'en':
+        for motif, en in _APPELS_EN:
+            seg = re.sub(motif, en, seg)
+    for motif, fr, en in _APPELS:
+        seg = re.sub(motif, en if (lang == 'en' and en) else fr, seg)
+    return seg
+
+
+def traiter(texte, lang='fr'):
+    """Appels bibliographiques du texte -> \\citet / \\citeforme (hors titres, codes, liens et maths)."""
+    out, i = [], 0
+    for m in _PROTEGE.finditer(texte):
+        out.append(_appels(texte[i:m.start()], lang))
+        out.append(m.group(0))
+        i = m.end()
+    out.append(_appels(texte[i:], lang))
+    return ''.join(out)

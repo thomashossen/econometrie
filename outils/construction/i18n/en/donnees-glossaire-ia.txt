@@ -1,0 +1,295 @@
+### Glossaire du cours d'intelligence artificielle : formes reconnues et définitions
+@@ Ddbe2a18952
+agentic AI
+@@ Dbea79e00b0
+Program that does not merely produce text, but chains reasoning and actions to accomplish a task: it alternates thinking, acting (calling a tool) and observing the result, in a loop, until a final answer. Unlike a fixed sequence, it decides the next action itself according to what it discovers. Its ability to act on the world is also its risk, and calls for safeguards – minimal permissions, a bound on the number of turns, human validation of actions with consequences; responsibility for its acts remains entire and human (see ReAct).
+@@ D425fb3def6
+AI Act
+@@ D3377b02769
+Regulation (EU) 2024/1689 governing the placing on the market and use of AI systems according to a graduated, risk-based approach. The obligations it imposes – documentation, transparency, human oversight, risk management – depend on the risk category of the use, regardless of the provider, of whether the model is proprietary or open, and of whether it runs in the cloud or locally. Compliance is the responsibility of whoever deploys the system.
+@@ D49eab09938
+fine-tuning
+@@ De82adb46c8
+fine-tuned
+@@ D53ad5b8f3a
+Adaptation of a model consisting in modifying its weights from examples specific to a task, to instil a style, a format or a behaviour. Heavier than the prompt and RAG, it requires a quality dataset, computing power and methodological expertise; it is only considered after the lighter levers have been exhausted. It teaches a behaviour far more than it memorises facts, which are the province of RAG (see LoRA and QLoRA).
+@@ Dd93d10ff0f
+API
+@@ D9670c16591
+application programming interface
+@@ Da9aa98e5ae
+Means by which a piece of software, rather than a human, queries a model or a service. A call sends a model identifier, messages with roles (system, user, assistant) and generation parameters, and receives in return a text and metadata, including the count of tokens. The API opens up automation, fine control and integration, at the cost of programming skills: it marks the threshold between the user and the integrator (see API key).
+@@ D0e64743e3d
+machine learning
+@@ D49ff900fac
+Paradigm of AI in which, instead of explicitly programming the rules, one writes a program that discovers them from a large number of examples, adjusting its parameters to reduce the gap between its predictions and the expected answers. Three families are distinguished: supervised (labelled examples), unsupervised (structures brought out of unlabelled data) and reinforcement learning (trial, error and rewards). It is a subset of AI, of which deep learning is itself a sub-family.
+@@ D56f4b20570
+deep learning
+@@ D871183362f
+deep neural networks
+@@ Dc998ba8a29
+Sub-family of machine learning based on neural networks with many layers, able to learn by themselves the relevant representations of raw data – pixels, sounds, characters – without an engineer defining them. It is deep learning that, from 2012 for vision and then from 2017 for language with the Transformer architecture, made contemporary generative systems possible.
+@@ D1585c9c771
+attention mechanism
+@@ D375f83278d
+self-attention
+@@ De7c11de2ea
+multi-head attention
+@@ Dd636e2f83b
+Core of the Transformer architecture: at each position of a sequence, the mechanism weights the influence of all the others by the similarity between learnt vectors (queries, keys, values), which makes it possible to capture long-range dependencies. It is this capability that made the Transformer the common foundation of large language models (see Transformer).
+@@ D397303dfa4
+self-critique
+@@ D2f5208568c
+Improvement technique consisting in explicitly asking the model to assess its own answer – to identify its weaknesses – before correcting it. Since models are often better at criticising than at producing something perfect the first time, separating generation from evaluation improves final quality; human judgement remains the arbiter of what is "good enough".
+@@ Df301f91ac1
+vector database
+@@ Dafb3d9409f
+vector databases
+@@ Dd7d4209b5e
+Database optimised for proximity search between vectors, at the heart of a RAG system. The embeddings of the documentary passages are stored in it; for each question, the vectors closest to that of the question are searched for in order to retrieve the relevant passages. Lightweight solutions (Chroma, FAISS) run locally; for a small corpus, a simple in-memory search is enough (see Embedding).
+@@ D5f079764b4
+chain of thought
+@@ Dc983b2330b
+chain-of-thought
+@@ D1a3bfbf394
+Approach, popularised by Wei et al. (2022), in which the model is led to break a problem down into intermediate steps before concluding, which significantly and measurably improves performance on complex tasks. So-called "reasoning" models devote more computation to it; slower and more expensive, they are only justified when the correctness of the deduction is paramount.
+@@ D85bdb9beb7
+prompt chaining
+@@ D05b0196a1a
+chained prompts
+@@ De0e2e213e0
+prompt chains
+@@ D1ccdc1ce8e
+Breaking down a task too complex for a single request into a succession of steps, each taking as input the output of the previous one. This technique improves quality, allows intermediate results to be inspected and corrected, and makes it possible to use a different model at each step, in the spirit of step-by-step reasoning (maieutics).
+@@ D1fcc0e5483
+API key
+@@ D04ab6528c5
+API keys
+@@ Df30a2209f5
+secret key
+@@ D65cc14d2c7
+Secret string that identifies and authenticates the caller of an API and to which pay-per-use billing is attached. Whoever holds it can issue billed requests: it is a critical secret, never to be written in plain text in the code or published, but to be kept in an environment variable or a secrets manager, and revoked immediately in case of exposure (see Environment file).
+@@ D95147a3035
+system prompt
+@@ Db87d78a664
+system message
+@@ Da0444703e3
+Text placed at the head of each exchange that durably defines the model's role, tone, rules and prohibitions for a whole conversation or application. It ensures consistency and saves effort – brand, compliance and inclusiveness requirements are written into it once and for all – without however constraining the model absolutely.
+@@ Da30c8a42a9
+context window
+@@ D72e0bb7656
+Maximum number of tokens a model can take into account simultaneously: the instruction, the conversation history and the documents supplied (attachments). It is the model's working memory, whose saturation depends not on the size of a document in megabytes but on the number of tokens resulting from splitting it (see Token and tokenization).
+@@ Dc29850d6d7
+pay-per-use billing
+@@ Db18e74d61b
+pay-per-use
+@@ Dcfe9607b75
+Through an API, billing is per token, distinguishing input tokens (the instruction, the context, the documents, the history) from output tokens (the answer), the latter typically five times more expensive. The price varies by a factor of ten or more between small and large models. Spending is controlled through prior estimation, the choice of the least powerful sufficient model, discounts (batches, cache) and spending caps (see Spending cap).
+@@ Df069bfd702
+backend
+@@ D754a08ddf8
+back end
+@@ D9ecc8459ea
+frontend
+@@ D1d8da3f621
+Architectural separation of an application: the frontend is what the user sees and handles in their browser; the backend runs on a server, receives the requests, does the work – calling a model, querying a database – and sends back a response. This separation specialises the work and, above all, confines secrets (the API key) to the backend, never exposed to the browser.
+@@ D2f81ba1b3d
+embedding
+@@ D8586c76a00
+embeddings
+@@ D3e9436de1f
+vector embedding
+@@ D984061ec95
+Representation of a text (or even an image) as a high-dimensional vector of real numbers, such that two texts with similar meanings have close vectors. It makes it possible to measure semantic similarity (by distance or cosine) and underlies search by meaning rather than by keywords, at the heart of RAG (Reimers and Gurevych, 2019).
+@@ Da04f9fe7da
+virtual environment
+@@ D52fb6aa3e4
+Isolated folder specific to a Python project, containing its own copy of the interpreter and its libraries, which eliminates possible version conflicts between different projects and makes the installation reproducible. It is created (python -m venv .venv), activated at each session, and its dependencies (the libraries it needs to work) are frozen in requirements.txt.
+@@ D755c583143
+few-shot
+@@ D5e82fcc47b
+zero-shot
+@@ D2760dfa684
+Ways of prompting a model: in zero-shot, a task is requested without showing an example of it; in few-shot, one or more solved cases are provided before the real case. Few-shot improves the regularity of the answers, which is particularly useful when the output format must be stable; the examples can also show bad cases to avoid (counter-examples not to follow).
+@@ D1790f229d6
+environment file
+@@ D2709e95489
+.env file
+@@ D0a55e0a29e
+File placed at the root of a project, never versioned (listed in .gitignore), which contains the secrets as NAME=value pairs; the program reads them by name without the value appearing in the code. A shared template, .env.example, documents its structure with empty values as a security measure (see API key).
+@@ De2870157c0
+GGUF
+@@ Deccf031280
+File format standardised by the llama.cpp ecosystem, bringing together in a single container a model's weights, its metadata and, most often, a compressed version of the weights. The file name encodes the size of the model and its quantization level (for example mistral-7b-instruct-v0.1.Q4_K_M.gguf).
+@@ Dbf7f3647ed
+version control
+@@ D6d715bc6e0
+Version control tool that records the history of changes to a project as time-stamped snapshots (commits), allowing past states to be consulted and changes to be undone. The .gitignore file excludes what must never be archived – virtual environment, .env file, keys –, preventing the accidental disclosure of secrets.
+@@ D2519c7581a
+hallucination
+@@ D6b7e0ddbb8
+hallucinations
+@@ Db2b4898f31
+Production by a model of a false statement asserted with the same confidence as a true one – an inaccurate figure, a spurious quotation, an invented event. It is not an accidental defect but the inherent counterpart of a system that generates the most plausible text, not the truest; RAG reduces it by grounding answers in sources, without ever eliminating it.
+@@ D202028d444
+generative AI
+@@ Db9e56aa098
+generative artificial intelligence
+@@ D79bb84cae7
+Family of models defined neither by the domain processed nor by the method, but by the nature of its output: having learnt the statistical distribution of its data, the model samples from it to produce new and plausible content. For text, this takes the form of autoregressive next-word prediction; the principle extends to images, audio and code, which distinguishes GenAI from natural language processing, confined to language.
+@@ D8eba35792d
+local AI
+@@ D4800dfb9aa
+local artificial intelligence
+@@ D58a65fdaa0
+Running the inference of an open-weight model directly on the user's hardware ("locally"), without sending any data to a third party. It provides confidentiality, a near-zero marginal cost, independence from providers and offline operation, at the price of a raw quality capped by the hardware (see Quantization, Ollama, VRAM).
+@@ D747aafb9af
+inference engine
+@@ Db31ac36dd4
+inference engines
+@@ De7c99e25fd
+Phase in which an already trained model is used to produce an answer, as opposed to training – determining the weights – which requires considerable computing resources and remains out of reach for an individual. Only inference can reasonably run locally.
+@@ Df4e9b02dbf
+artificial intelligence
+@@ Dd6fbbddce3
+Field of research, born in the mid-1950s, that aims to have a machine carry out tasks whose accomplishment, in humans, requires some form of intelligence. It has shifted from the symbolic paradigm (hand-written rules) to that of machine learning. Narrow (or weak) AI, specialised – the subject of this course –, is distinguished from general (or strong) AI, the speculative horizon of a machine with universal human-like understanding.
+@@ D9c7e05e586
+prompt
+@@ D3b5ad64a06
+prompts
+@@ D6c0433b3d8
+Message addressed to the model, whose quality weighs more on the answer than the power of the model called on. An effective prompt ideally combines five complementary components – role, task, context, format, examples – and is valued for its precision more than its length; stating what one does not want usefully frames it (see Few-shot and zero-shot, Prompt chaining).
+@@ Df07ba211e6
+latency
+@@ D72f5da80c9
+Time elapsed before an answer is obtained. Together with quality and cost, it forms the triangle of trade-offs that no model maximises simultaneously: large models are more accurate but slower, small ones faster but less refined. The concrete use – one-off analysis, mass processing, real-time application – determines which quantity to favour.
+@@ D5c58ce0020
+llama.cpp
+@@ D8f8d46dfca
+Optimised C/C++ inference engine, developed by Gerganov (2023), able to run models on the processor (CPU) as well as on the graphics card (GPU). The building block of many consumer tools (including Ollama), it offers, when used directly, full control: choice of quantization, GPU offloading, compatibility with old machines.
+@@ Dc7d6c722c7
+logits
+@@ D170fe5228f
+Raw, real, unnormalised score that a neural network assigns to each token of its vocabulary just before the next word is selected. Positive, negative or zero, logits are converted into probabilities by the softmax function, after division by the temperature (see Softmax, Temperature).
+@@ De0dc3e0fb0
+LoRA
+@@ Dfc10ebaa38
+QLoRA
+@@ D4a7874217a
+Economical fine-tuning techniques. LoRA (Hu et al., 2021) freezes the base model and trains only a small number of additional parameters organised in low-rank matrices, reducing the cost by several orders of magnitude. QLoRA (Dettmers et al., 2023) adds quantization of the frozen model, making fine-tuning possible on a consumer graphics card (see Fine-tuning).
+@@ D370515d5b1
+LLM
+@@ Debb7b50fe3
+large language model
+@@ D37b8dd660c
+large language models
+@@ D1a2258bf85
+Neural network with the Transformer architecture, trained on huge corpora to predict the next token of a sequence. Its knowledge is entirely encoded in its weights; once training is over, it is a frozen file that can be copied, distributed and run.
+@@ D21593b807a
+MCP
+@@ D70a9de7200
+Standard (model context protocol) defining a uniform way of exposing tools and data sources to a model. A service published as an "MCP server" becomes usable by any compatible agent without specific integration code, which makes tools interoperable and reusable from one agent to another.
+@@ D7cb775c73a
+multimodal
+@@ Dac1893c3d2
+multimodal models
+@@ Df9317e4826
+multimodal model
+@@ De549cc9029
+multimodality
+@@ D9bf11c0f22
+Modality designates the nature of the data a model accepts as input or produces as output – text, image, audio, video. A multimodal model handles several; it is important to distinguish input from output, because understanding an image (analysis, OCR) does not imply being able to generate one, a capability that often belongs to a distinct specialised model.
+@@ De4c67a14b9
+open weights
+@@ D6ab884e00e
+proprietary models
+@@ D70c0edb9ec
+proprietary model
+@@ Dd2592acb21
+A proprietary model (GPT, Claude, Gemini) has unpublished parameters, accessible only through its publisher's services; an open-weight model (Llama, Mistral) has a publicly distributed parameter file, which can be downloaded and run on one's own hardware. "Open weights" describes how the parameters are distributed, not the quality or the licence: it is not synonymous with free software, and any commercial use requires checking its licence.
+@@ Dcdf15d7346
+N8N
+@@ D7e2864c121
+Orchestration tool for building automated sequences (workflows) by visually linking nodes, with little or no code. Its purpose is to integrate heterogeneous services; it can be self-hosted free of charge, which makes it an ideal testing ground (see Webhook, Power Automate).
+@@ D4d75d43c4b
+Ollama
+@@ D60cd9fdd33
+Free software that wraps llama.cpp in a simple command-line interface and exposes a local API (port 11434). A few commands (pull, run, list, rm) are enough to manage the models; the modelfile makes it possible to customise them – system prompt, parameters – without retraining. It is the recommended entry point to local AI.
+@@ Df39c8e3758
+spending cap
+@@ Dac3f7c3dbb
+spending caps
+@@ Dfc9b551c7e
+Spending limit set on an API account, together with threshold alerts and consumption monitoring, which prevents any runaway from turning into an uncontrolled bill. These safeguards are vital for agentic uses, where an agent caught in a loop can generate a substantial expense within a few minutes.
+@@ D81fa076317
+Power Automate
+@@ D4eb8a0430b
+Automation tool integrated into Microsoft 365, the corporate equivalent of N8N: one visually assembles a flow that reacts to a trigger and executes actions, through prebuilt connectors. Cloud-native and governed (Microsoft Entra ID authorisations, data loss prevention policies), it is the standard for business users of a Microsoft organisation; its robotic process automation (RPA) even automates applications without an API by driving their graphical interface.
+@@ D8ae0071106
+quantization
+@@ D87a157ab6d
+Central technique of local AI that re-encodes a model's weights on a reduced number of bits (eight, five, four or even fewer) to reduce the memory space required. It makes it possible to run a model with several billion parameters on a desktop computer, at the price of a compromise: the more aggressive the compression, the more memory is saved, but the greater the risk of degrading quality (the Q4_K_M level often offers the best balance).
+@@ D1879da5549
+RAG
+@@ D30e4d109e7
+retrieval-augmented generation
+@@ D12c1c0b580
+Technique (Lewis et al., 2020) which, without modifying the model, finds in a document base the passages relevant to a question and inserts them into the prompt, so that the model answers from verifiable documents rather than from its memory alone. It relies on embeddings and a vector database; it compensates for frozen knowledge and reduces hallucinations without eliminating them, the quality of the retrieval determining that of the answer (see Embedding).
+@@ D4b0e2d8b3b
+ReAct
+@@ Df4c9ee37ad
+Pattern (reason and act) at the heart of an agent: the model alternates thinking (choosing the step), acting (calling a tool) and observing (reading the result), in a loop, until it formulates its final answer. This is what distinguishes an agent from a simple call: it drives a succession of actions that it chooses according to what it discovers (see Agent).
+@@ Dd8a44e694e
+GDPR
+@@ Da92c92c466
+General Data Protection Regulation (EU 2016/679), which applies to any processing of personal data in the Union, including by a generative model. It requires a legal basis, information of the data subjects, minimisation, a defined retention period and security measures, and strictly regulates transfers outside the Union – a difficulty that local execution largely removes, without exempting from the other obligations.
+@@ D2e5560100d
+softmax
+@@ D7d4cab3b95
+Function that turns the vector of logits into a probability distribution over the vocabulary, by taking the exponential of each score (first divided by the temperature) and then normalising by the sum over all tokens. It is what converts the network's raw scores into probabilities usable for drawing the next word (see Logit, Temperature).
+@@ Dd7cd02d636
+human oversight
+@@ Dd572531714
+Cross-cutting guiding principle: no technique – neither grounding, nor parameter tuning, nor the use of agents – removes the fallibility of models, so that any decision with serious consequences calls for human review. Final responsibility remains with the person, never with the tool.
+@@ D55f81f7dd7
+low temperature
+@@ Db837a1686c
+high temperature
+@@ Da20d1ab6af
+zero temperature
+@@ D636ba110a1
+Parameter setting the randomness of the draw of the next word: low (close to zero), it concentrates the choice on the most likely tokens and makes answers stable and reproducible (extraction, code, facts); high, it flattens the distribution and frees up diversity (creation, ideation). It governs style and stability, never accuracy – a model can hallucinate at zero temperature.
+@@ Dee977806d7
+token
+@@ D3391436a4e
+tokens
+@@ D6f7342a3ca
+tokenization
+@@ D24c904caf9
+The token is the elementary unit a model handles: a short word is one token, a long word is broken into several, and a text in French regularly consumes 20 to 50 % more tokens than its English equivalent. Tokenization, extended to images (squares of pixels projected into visual tokens), reduces any medium to a sequence of tokens – the basis of billing and of the context window.
+@@ D7d4c3d1e1f
+top-p
+@@ Dfbe19d8b68
+top-k
+@@ D329bbfad57
+Parameters restricting the set of tokens from which the model draws. Top-p (nucleus sampling) keeps the smallest set of tokens whose cumulative probability reaches a threshold \(p\), and therefore adapts to the distribution; top-k keeps a fixed number. Top-p comes into play after the softmax, on the probabilities already computed, and combines with temperature – generally only one diversity parameter is adjusted at a time.
+@@ D8e5c2b741e
+Transformer architecture
+@@ D24c6b648f4
+Neural network architecture introduced by Vaswani et al. (2017), which has become the common foundation of large language models. Its attention mechanism allows each position of a sequence to weight the influence of all the others, capturing long-range dependencies (see Attention, LLM).
+@@ D5ca61a6943
+VRAM
+@@ De5c8363800
+Memory of the graphics card, whose quantity – more than raw power – limits the size of the model that can be loaded entirely. The cardinal sizing rule of local AI is that the model must fit entirely in memory (RAM or VRAM); otherwise, inference slows down drastically (see Quantization).
+@@ D8fd5ad24df
+webhook
+@@ Dc1f7e99cce
+webhooks
+@@ D907e185713
+Web endpoint that waits for a request to trigger processing, typically the first node of an N8N sequence: it receives a question, passes it on to the following nodes and returns the answer. Exposed on the internet, it must be protected against unauthorised calls, otherwise anyone who knows its address could trigger the agent and consume its budget.
+@@ Dfd470836e0
+OCR
+@@ D62ea66c05b
+optical character recognition
+@@ D702aef191a
+Technique that extracts the text contained in an image – a scanned document, a photograph of a page, a hand-filled form – to make it usable by a program. It belongs to image understanding, not image generation; some multimodal models excel at it, especially for documents mixing text, columns and tables.

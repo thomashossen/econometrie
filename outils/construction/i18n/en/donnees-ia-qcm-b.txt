@@ -1,0 +1,329 @@
+### Cours d'intelligence artificielle : questions de compréhension (2/2)
+@@ Da9c80f4444
+The two approaches are often complementary rather than mutually exclusive.
+@@ D513dc7b77a
+The choice between cloud and local is a dogma to be settled once and for all.
+@@ D978c1e7453
+A cutting-edge proprietary model can be reserved for rare complex tasks, and local AI for sensitive data or large volumes.
+@@ D3f22fa0aa8
+The choice is renewed use by use: (b) is false.
+@@ D9d35c8d2b6
+Ollama:
+@@ D1f1cbc4937
+It installs and runs a local model in a few commands.
+@@ D754f0b7a6e
+It exposes a local API (port 11434).
+@@ Dc7e9e118af
+It necessarily requires a paid subscription.
+@@ Db81f26262f
+It can be queried from the command line and through the API.
+@@ Dd6665299b3
+Ollama is free: (c) is false.
+@@ D7cf0a3ca90
+The local API:
+@@ Dc8ce243bf8
+It is accessible at localhost:11434.
+@@ D3eb83d1878
+It exposes endpoints such as /api/generate and /api/chat.
+@@ D75b2939a8a
+Although it is local, its requests still pass through a provider's servers.
+@@ D136acaf30e
+It allows integration into applications in Python.
+@@ D0a560e51d7
+The local API sends no data through a provider: (c) contradicts the principle of local AI.
+@@ D24b61e6ecb
+"ChatGPT-style" web interfaces:
+@@ D4673741dea
+They offer a comfortable chat on top of Ollama.
+@@ Da600ce5f84
+They necessarily send the data to the cloud.
+@@ D39878e9f74
+They are aimed at users who prefer to avoid the command line.
+@@ Df9723a1251
+A local web interface sends nothing to the cloud: (b) is false.
+@@ Dfbf43a1aed
+Integration into applications:
+@@ Df1b2f3a888
+Python is the preferred route.
+@@ Dc790e69908
+The local model is called as one would call a remote API.
+@@ D063ca0d2e1
+Local execution removes all latency and every hardware constraint.
+@@ D8422268ffe
+Local execution removes neither latency nor the hardware constraint: (c) is false.
+@@ D4d7c41530f
+Benefit, for the developer, of Ollama's local API:
+@@ D53fa18df51
+It reproduces a calling pattern close to that of remote APIs, which makes code easier to port.
+@@ D08aea2ec27
+It guarantees a quality superior to proprietary models.
+@@ Df29616e840
+The data stay on the machine.
+@@ Db791548163
+It bills per use, per token.
+@@ Dc99ee11371
+The benefit lies in portability and confidentiality; there is neither a guarantee of superior quality (b) nor pay-per-use billing (d).
+@@ D888a73fad0
+Retrieval-augmented generation (RAG):
+@@ Dfcc54db0d4
+It retrieves relevant passages and supplies them to the model at query time.
+@@ De6b1a3da99
+It relies on an embedding model and a vector database.
+@@ D25cee59375
+It modifies the model's weights.
+@@ D7252443d67
+It compensates for frozen knowledge and reduces hallucinations by grounding the answer.
+@@ Da46cb65d85
+Retrieval-augmented generation (RAG) does not touch the weights (c false): it adds context at query time.
+@@ Def7e0f0291
+The three adaptation levers (prompt, RAG, fine-tuning):
+@@ D7af471d2cf
+The prompt guides behaviour without storing anything.
+@@ Dd6a3606615
+RAG adds external knowledge without retraining the model.
+@@ Dca11f79b64
+Fine-tuning adjusts the model's weights.
+@@ D47d3a4f52d
+The three levers are equivalent and interchangeable.
+@@ D26b8c8d84f
+The three levers – RAG, prompt and fine-tuning – are distinct and not interchangeable: (d) is the mistake to avoid.
+@@ D1768234209
+Economical fine-tuning (LoRA / QLoRA):
+@@ D6e6d529810
+LoRA trains only a small number of additional parameters, which makes it economical.
+@@ D786075fe5d
+QLoRA combines quantization and LoRA to reduce memory needs further.
+@@ D1ec5a9672c
+Fine-tuning is always preferable to RAG for injecting recent and verifiable facts.
+@@ D90218c6ab0
+Fine-tuning mainly teaches a style, a format or a behaviour, rather than one-off facts.
+@@ Df33ad1c549
+For recent and verifiable facts, RAG is preferable to fine-tuning, which mainly serves style/behaviour: (c) is the trap.
+@@ Da125f3e1a8
+Governance and compliance:
+@@ D9725d395b0
+The GDPR governs the processing of personal data in the European Union.
+@@ Dce1d28bfb2
+The AI Act modulates obligations according to the level of risk.
+@@ D990a103471
+Human oversight can be entirely delegated to the system.
+@@ D1a367eb650
+Local AI makes compliance easier by keeping the data on site.
+@@ D54cfd79b4d
+Human oversight cannot be entirely delegated; in particular, a system's compliance must always be auditable by humans: (c) is false.
+@@ Db93122a04a
+For an assistant to answer on the basis of the internal regulations (an internal, voluminous, regularly updated document), the most suitable lever is:
+@@ Dc2d3bebc43
+Fine-tuning the model on the regulations.
+@@ D0941ddf541
+RAG on the regulations.
+@@ Db8bb500830
+Increasing the temperature.
+@@ Da848b3859b
+Replacing the model with a reasoning model.
+@@ Def0e554f31
+For a voluminous and changing internal document, RAG is the way to go; fine-tuning (a) does not inject reliable, up-to-date facts, and (c)–(d) are off topic. Putting the whole set of regulations into the prompt would be a defensible lever, but costly and limited by the size of the context window.
+@@ D92fa322ea8
+The components of a prompt:
+@@ Db28fa5b7b4
+Role, task, context, format and examples are its five useful components.
+@@ Daaf7cac9b9
+A prompt is better because it is longer.
+@@ D0c91335a80
+Specificity matters more than length.
+@@ Dd5c24c58d7
+Stating what one does not want usefully frames the output.
+@@ Dff473f5b84
+Precision matters more than length: (b) is false.
+@@ D4db99f7c88
+Zero-shot and few-shot:
+@@ D7fe1c26341
+Few-shot consists in providing one or more solved cases before the real case.
+@@ Db662be3cc9
+Few-shot improves regularity, which is useful when the output format must be stable.
+@@ Dbbaad089c9
+Zero-shot consists in providing many examples.
+@@ D06199d6b59
+Examples can also present bad cases not to follow.
+@@ D68f143d657
+Zero-shot means providing no example: (c) confuses it with few-shot.
+@@ D9551c68dd2
+Advanced techniques:
+@@ D5a63b9364d
+Chaining breaks a complex task down into successive steps.
+@@ D80003999b7
+Self-critique has the model reread and criticise its own output.
+@@ Db0f260fa4e
+Separating production from evaluation improves final quality.
+@@ Da714a25765
+These techniques require programming knowledge.
+@@ D886b49b5db
+These techniques require no programming: (d) is false.
+@@ D0a51470b16
+Good practices of formulation:
+@@ Dec80255f47
+Specifying the target audience.
+@@ Dc85dd5b3bd
+Stating the expected output format.
+@@ Dbe1bb65778
+Being specific rather than vague.
+@@ De267b156ba
+Stating the constraints and what one wishes to avoid.
+@@ D18bc56ae49
+All four are good practices: none is false.
+@@ D039f126607
+Protecting sensitive data:
+@@ D876a9d4538
+Sensitive data should be anonymised or removed before being sent to an online service.
+@@ D0c32a0a83b
+Entering personal data into a consumer service has no legal consequences.
+@@ D225137c0c2
+Local AI is one answer to the confidentiality issue raised by prompts.
+@@ D26e95c8236
+The enterprise account offers better contractual guarantees on data than the individual account.
+@@ Dc836a892b6
+Entering personal data has legal consequences (GDPR): (b) is false.
+@@ D80b22a905d
+The fundamental skill of the prompt practitioner is:
+@@ D7d1b998cff
+Mastery of a programming language.
+@@ D9194c4febc
+The discipline of explicit formulation (clarity, anticipating misunderstandings).
+@@ D18ae7d692d
+Knowledge of the internal architecture of the Transformer.
+@@ D3ca0a9c4d1
+Using the highest possible temperature.
+@@ D5fcb1955fc
+Prompt engineering requires no prior technical knowledge, only clarity and anticipation.
+@@ Dd412b05251
+Development environment:
+@@ D71dddf0f2f
+Isolating the environment by project avoids dependency conflicts.
+@@ Dae3d573979
+An API key must be hard-coded into the shared source code.
+@@ D050f842a9b
+The key is stored outside the code (environment variable, unversioned secrets file).
+@@ D4e9a563a05
+Versioning the project makes it easier to track changes.
+@@ Df1a7fff192
+A key is never hard-coded into shared code: (b) is the classic mistake.
+@@ D229a7f3b29
+Separation between backend and frontend:
+@@ D5e4a6ad7f2
+The backend handles the logic and the calls to the model.
+@@ Dd02ed40963
+The frontend is the interface presented to the user.
+@@ D10b6c1fe26
+Putting the API key in the frontend (browser side) is good practice.
+@@ D3c16eb9fc2
+It is an application of the separation of responsibilities.
+@@ D100b1a7d4e
+The key must not be on the browser side, where it would be exposed: (c) is false.
+@@ De57665e294
+Calling a model from a program:
+@@ Dc317cf662b
+The call follows a similar pattern, whatever the provider.
+@@ D005b4ffb3d
+Instructions are sent and an answer is received.
+@@ D7cce0b7689
+Plugging in a RAG amounts to injecting the retrieved passages into the call to the model.
+@@ D5229eea017
+Changing provider requires rewriting everything from top to bottom.
+@@ Df49e8be713
+Since the calling pattern is stable, changing provider does not require rewriting everything: (d) is false.
+@@ D8a16dc60a8
+Secrets and version control:
+@@ Dd20522d48d
+The secrets file (for example .env) must be excluded from the versioned repository.
+@@ Dca21238fc8
+Publishing a key by mistake in a public repository is harmless if few people look at it.
+@@ D1bf405c822
+A compromised key can be revoked and then regenerated.
+@@ D6f8cb24041
+Secrets are passed to the program through the environment, not hard-coded.
+@@ Db313f9ee3e
+An exposed key is a real risk in all cases: (b) is false; it is revoked without delay.
+@@ De282bbca2f
+The separation between backend and frontend serves above all to:
+@@ D6b5d36b633
+Speed up the model.
+@@ D80f215bbd3
+Organise responsibilities and protect secrets on the server side.
+@@ Da741ef58ac
+Reduce the number of tokens consumed.
+@@ Db563efabfc
+Make version control unnecessary.
+@@ Da0012cfc03
+The separation organises responsibilities but neither speeds up the model nor exempts one from versioning.
+@@ D370aef1b19
+The agentic loop:
+@@ Dc5c03807df
+An agent alternates thinking, acting (calling a tool) and observing, in a loop.
+@@ D80adbff8fb
+This pattern is called ReAct.
+@@ Dd71a219108
+An agent follows a strictly fixed sequence, decided in advance.
+@@ D30b9515fde
+A bound (tours_max) prevents the loop from running indefinitely.
+@@ D3023f5f733
+An agent precisely does not follow a fixed sequence: (c) is false.
+@@ D33a54e711d
+Tools and the MCP protocol:
+@@ D719ee40e3c
+A tool is described by a name, a description and parameters.
+@@ D591bb495c8
+The MCP protocol standardises how tools are exposed.
+@@ D3b9ed1fbbf
+MCP makes tools interoperable and reusable between agents.
+@@ Db31b852f12
+An agent can use only one tool.
+@@ Da5f0482273
+An agent can have several tools: (d) is false.
+@@ D12e4861994
+Advanced patterns:
+@@ D9cce035c1d
+Planning has a plan drawn up before acting.
+@@ D7459d9b410
+Reflection has the output reread and criticised before it is delivered.
+@@ De864ff3ef2
+In a supervisor/workers system, one agent distributes the task among specialists.
+@@ Dc4b68135fa
+Multiplying agents reduces cost and latency.
+@@ D0ece2ff513
+Each additional agent increases cost and latency: (d) is false.
+@@ Dfcc6878efb
+Fixed sequence versus agent:
+@@ Da23f3a6437
+If the series of operations is known in advance, a fixed sequence is more predictable and economical.
+@@ D722d0a16fa
+An agent is justified when the path depends on the results obtained along the way.
+@@ D5f2f9af3ad
+The most sophisticated architecture should always be preferred.
+@@ D46c9ca92ec
+Each additional agent multiplies calls, cost, latency and points of failure.
+@@ D6a021ec3e9
+Sophistication is not an end: one sticks to the simplest set-up that suffices; (c) is the trap.
+@@ Df182eea4f6
+Supervision and responsibility:
+@@ Dbfff4d521d
+Responsibility for the acts performed by the agent remains human.
+@@ Da7ee3ce1ee
+Cost safeguards are necessary for agentic uses.
+@@ De17db2619d
+An agent can introduce subtle errors that are hard to spot.
+@@ D249f2e5500
+Human review and validation remain required.
+@@ D318263f19f
+All four are true: human supervision and responsibility remain entire.
+@@ D17b7835380
+For a documentary FAQ where the path is always the same (retrieve, then answer), the recommendation is:
+@@ D10da62cd11
+A supervisor/workers multi-agent system.
+@@ D7f50a82e15
+A fixed sequence, more predictable and less costly.
+@@ Dc069d76db5
+An agent deliberating at each request.
+@@ D6e5827d568
+Power Automate Desktop in RPA mode.
+@@ D7ea93deb47
+Since the path is fixed, a sequence is more predictable and economical than a deliberating agent; (a), (c) and (d) oversize or misuse the solution.

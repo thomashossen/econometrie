@@ -182,3 +182,42 @@ R.append(('chap98_intro_ia.tex', "\\emph{Après une licence de psychologie au Me
 # Devoir final : titre sans « Vers le devoir final »
 R.append(('chap97_exercices.tex', '\\subsection{Vers le devoir final: étude des Jeux olympiques de Tokyo de 2020}',
           '\\subsection{Étude des Jeux olympiques de Tokyo de 2020}'))
+
+# Intelligence artificielle, page 1.3 : l'avant-propos du cours d'IA (ia_source.py), à la fin de l'ancien chapitre 1 de data mining
+import ia_source as _IA
+_B2 = '\\section{Les principaux modèles de \\emph{machine learning} supervisé}'
+R.append(('chap98_intro_ia.tex', _B2, _IA.avant_propos() + _B2))
+
+# 4.5.1 : la note de bas de page « Exercice facultatif » (rang de X, de XᵀX et matrice des corrélations) est retirée :
+# l'exercice figure, corrigé, en bas de la page 3.1.3
+R.append(('chap04_tests_statistiques.tex', "\\footnote{\\textbf{Exercice facultatif}\\vspace{1pt} (jusqu'à trois points bonus sur la note de TD; à rédiger individuellement). Soit $k$ un entier naturel non nul et $n$ un entier naturel au moins égal à $k+1$. \\vspace{1pt}Soit $\\textbf{X}$ une matrice à $n$ lignes et $k$ colonnes. On note $\\textbf{X}_1,\\ldots,\\textbf{X}_k$ les vecteurs formant les colonnes de $\\textbf{X}$. \\vspace{-4pt}Pour tout entier $j$ compris entre 1 et $k$, on note $m_j$ la moyenne empirique du vecteur $\\textbf{X}_j$ et $s_j$ la racine carrée de la variance empirique du vecteur $\\textbf{X}_j$, puis on pose\\vspace{-2pt} $\\textbf{X}^*_j:=\\frac{\\textbf{X}_j-m_j}{s_j}$ (vecteur centré et réduit). Soit $\\textbf{X}^*$ la matrice à $n$ lignes et $K$ colonnes formée par les colonnes $\\textbf{X}^*_1,\\ldots,\\textbf{X}^*_k$.\\vspace{1pt} Soit $\\textbf{1}$ le vecteur colonne à $n$ lignes ne contenant que des 1. On suppose que la famille $(\\textbf{1},\\textbf{X}_1,\\ldots,\\textbf{X}_k)$ est indépendante. \n\\begin{enumerate}[leftmargin=*]\n\\item Montrer que $\\textbf{X}^*$ est\\vspace{-1pt} de rang $k$ si, et seulement si, $\\textbf{X}$ est de rang $k$. \n\\item Montrer, sans utiliser les formules sur la transposition matricielle, \\vspace{-1pt} que la matrice $\\textbf{X}^T\\textbf{X}$ est symétrique. \n\\item Montrer que, si $\\textbf{X}$ est de rang $K$, alors $\\textbf{X}^T\\textbf{X}$ est inversible. \\vspace{-2pt}\n\\item Montrer qu'on a \\vspace{-4pt}$\\text{rg}(\\textbf{X}^T\\textbf{X})\\leq\\min\\left(\\text{rg}(\\textbf{X}^T),\\text{rg}(\\textbf{X})\\right)$. \n\\item Montrer que, si $\\textbf{X}^T\\textbf{X}$ est inversible, alors \\vspace{-2pt} $\\textbf{X}$ est de rang $K$. \n\\item Montrer\\vspace{-1pt} que la matrice $\\textbf{R}$ des corrélations entre les vecteurs $\\textbf{X}_1,\\ldots,\\textbf{X}_k$ est proportionnelle à $\\left(\\textbf{X}^*\\right)^T\\textbf{X}^*$. \n\\item En déduire que $\\textbf{X}$ est de rang $k$ si, et seulement si, $\\textbf{R}$ est inversible. \n\\end{enumerate}}", ''))
+
+# Data mining, chapitre 1 : l'accroche renvoyait aux deux parties sur l'IA, devenues le cours d'intelligence
+# artificielle ; l'apprentissage non supervisé (ACP, analyses des correspondances, CAH) est traité dans ce cours
+R.append(('chap98_intro_ia.tex',
+          "Les deux parties précédentes traitaient des enjeux et nouvelles frontières de l'intelligence artificielle. À notre échelle, comprendre les programmes qui permettent de répondre à ces nouveaux besoins dépassent le cadre de ce cours. C'est pourquoi nous nous focaliserons à présent sur l'intelligence artificielle appliqué au traitement de données numériques ou catégoriques. Nous traiterons ainsi des principaux modèles d'apprentissage statistique (\\emph{machine learning}, ML).",
+          "Le cours d'intelligence artificielle en a présenté les notions fondamentales, puis les modèles génératifs, leurs usages et leur encadrement. Ce cours s'intéresse à un autre versant de l'intelligence artificielle: le traitement de données numériques ou catégorielles, où il s'agit de prédire, de classer ou de résumer des observations plutôt que de produire du texte. Ce premier chapitre présente les principaux modèles d'apprentissage statistique (\\emph{machine learning}, ML) supervisé."))
+R.append(('chap98_intro_ia.tex',
+          "Les algorithmes d'apprentissage non supervisé sont complexes et leur étude dépassent le cadre de ce cours. Aussi, nous nous concentrerons sur les algorithmes d'apprentissage supervisé:",
+          "Les méthodes non supervisées d'analyse des données -- analyse en composantes principales, analyses des correspondances, classification ascendante hiérarchique -- font l'objet des chapitres~\\lien{B.4} à~\\lien{B.7}; les algorithmes plus complexes, comme ceux des systèmes de recommandation, dépassent le cadre de ce cours. Ce chapitre se concentre sur les algorithmes d'apprentissage supervisé:"))
+
+# Données des exercices : hébergées sur le site (assets/donnees) plutôt que sur un espace de stockage personnel
+R.append(('chap97_exercices.tex', "En cliquant sur le lien \\url{LIEN-PERSONNEL}, on trouvera",
+          "En cliquant sur le lien \\href{../assets/donnees/ozone.txt}{ozone.txt}, on trouvera"))
+R.append(('chap97_exercices.tex', '\\begin{description}\n\\item Bernard, A.B., \\&{} Busse, M.R. (2004). Who wins the Olympics: Economic resources and medal totals. \\emph{Review of Economics and Statistics}, {86}, 413-417.\n\\newpage \n\\item Krishna, A., \\&{} Haglund, E. (2008). Why do some countries win more olympic medals? Lessons for social mobility and poverty reduction. \\emph{Economic and Political Weekly}, {43} (28), 143-151. \n\\item Wahl, A. (2004). Sport et politique, toute une histoire! \\emph{Outre-Terre}, {8}, 13-20.\n\\item {Lien vers la BDD:} \\url{LIEN-PERSONNEL}\n\\end{description}',
+          "\\begin{itemize}\n\\item \\href{https://doi.org/10.1162/003465304774201824}{Bernard, A. B. et Busse, M. R. (2004). Who wins the Olympic Games: economic resources and medal totals. Review of Economics and Statistics, 86(1), 413-417.}\n\\item \\href{https://scholars.duke.edu/publication/704201}{Krishna, A. et Haglund, E. (2008). Why do some countries win more Olympic medals? Lessons for social mobility and poverty reduction. Economic and Political Weekly, 43(28), 143-151.}\n\\item \\href{https://www.cairn.info/revue-outre-terre1-2004-3-page-13.htm}{Wahl, A. (2004). Sport et politique, toute une histoire ! Outre-Terre, 8, 13-20.}\n\\end{itemize}\n\nLa base de données de l'étude est téléchargeable ici: \\href{../assets/donnees/jeux-olympiques-2020.csv}{jeux-olympiques-2020.csv}."))
+R.append(('chap98_intro_ia.tex', "En cliquant sur le lien \\url{LIEN-PERSONNEL}, vous trouverez les cours boursières horaires de plus de 150~cryptomonnaies disponibles sur Binance",
+          "Les données utilisées sont les cours horaires de plus de 150~cryptomonnaies cotées sur Binance"))
+R.append(('chap98_intro_ia.tex', "Chaque colonne est séparée par une virgule, tandis que le séparateur décimal est le point (à l'américaine).",
+          "Chaque colonne est séparée par une virgule, tandis que le séparateur décimal est le point (à l'américaine). Le fichier du Bitcoin, \\href{../assets/donnees/BTCUSDT_1h.csv}{BTCUSDT\\_1h.csv}, est téléchargeable depuis ce site."))
+
+# Étude des JO : appels liés à leur source (même présentation que le cours d'intelligence artificielle)
+R.append(('chap97_exercices.tex', 'Bernard \\&{} Busse (2004)', '\\citet{Bernard2004}'))
+R.append(('chap97_exercices.tex', 'Krishna \\&{} Haglund (2008)', '\\citet{Krishna2008}'))
+R.append(('chap97_exercices.tex', 'Wahl (2004)', '\\citet{Wahl2004}'))
+
+# Bibliographie : même présentation qu'en intelligence artificielle ; faits corrigés
+R.append(('chap97_exercices.tex', '\\bigskip\n\\textbf{Références bibliographiques}\n', '\\subsubsection{Références}\n'))
+R.append(('chap98_intro_ia.tex', 'test HSD (honest standard deviation) de Tukey', 'test HSD (\\emph{honestly significant difference}) de Tukey'))
+R.append(('chap05_master.tex', "Card (1999), dans son ouvrage dédié à l'économie du travail,",
+          "Card (1999), dans sa contribution au \\emph{Handbook of labor economics},"))

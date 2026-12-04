@@ -310,6 +310,10 @@ G += [
      'Perte moyenne dans les cas où la VaR est dépassée ; elle est au moins égale à la VaR.'),
 ]
 
+# Cours d'intelligence artificielle (glossaire du LaTeX, glossaire_ia.py)
+from glossaire_ia import entrees as _ia
+G += _ia()
+
 # Compléments (glossaire_plus.py)
 from glossaire_plus import NOUVEAUX as _N, EXEMPLES, VOIR, PAGES as _P
 _ids = {g[0] for g in G}
@@ -318,6 +322,26 @@ for _g in _N:
         raise SystemExit('identifiant de glossaire en double : ' + _g[0])
     G.append(_g)
 G = [(g[0], g[1], g[2], g[3], _P.get(g[0], g[4]), g[5]) for g in G]
+# Définitions enrichies (glossaire_enrichi.py), d'une longueur comparable à celles du cours d'IA
+from glossaire_enrichi import D as _D  # noqa: E402
+G = [(g[0], g[1], g[2], g[3], g[4], _D.get(g[0], g[5])) for g in G]
 for _k in list(EXEMPLES) + list(VOIR) + [x for v in VOIR.values() for x in v]:
     if _k not in {g[0] for g in G}:
         raise SystemExit('terme inconnu dans glossaire_plus : ' + _k)
+
+
+def cours(page):
+    """Cours auquel appartient la page de référence d'une entrée (numérotation interne)."""
+    if page.startswith('IA') or page == 'B.1' or page.startswith('B.1.'):
+        return 'intelligence-artificielle'
+    if page.startswith('B'):
+        return 'data-mining'
+    return 'econometrie'
+
+
+def visible(cours_entree, cours_page):
+    """Une entrée du cours d'IA n'est relevée que dans ce cours ; le cours d'IA ne relève que ses
+    propres entrées et celles du data mining (apprentissage, réseaux de neurones)."""
+    if cours_page == 'intelligence-artificielle':
+        return cours_entree in ('intelligence-artificielle', 'data-mining')
+    return cours_entree != 'intelligence-artificielle'

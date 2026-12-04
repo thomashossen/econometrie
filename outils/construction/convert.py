@@ -13,6 +13,7 @@ import unicodedata
 
 import texparse as T
 import retouches_site as RS
+import ia_source as IA
 
 from config import WORK, LANG, SRC
 os.makedirs(WORK, exist_ok=True)
@@ -25,6 +26,9 @@ FILES = [
     ('chap05_master.tex', '5'),
     ('chap97_exercices.tex', 'A'),
     ('chap98_intro_ia.tex', 'B'),
+    ('ia:IA2', 'IA2'),
+    ('ia:IA3', 'IA3'),
+    ('ia:IA4', 'IA4'),
     ('chap99_annexes.tex', 'C'),
 ]
 
@@ -33,12 +37,17 @@ THEO = {'theo': 'Théorème', 'prop': 'Proposition', 'coro': 'Corollaire',
 BOXES = {'proof': 'Démonstration', 'meth': 'Corrigé', 'appli': 'Exemple d’application',
          'retenir': 'Ce qu’il faut retenir du chapitre', 'pouce': 'Coup de pouce',
          'code': 'Application informatique', 'code2': 'Comment obtenir cette sortie ?'}
+# encadrés du cours d'intelligence artificielle (ia_source.py)
+BOXES.update({'focus': 'Focus sur', 'focusplus': 'Focus sur', 'vigilance': 'Point de vigilance', 'debat': 'Débat',
+              'synthese': 'Ce qu’il faut retenir', 'codeia': 'Code'})
 if LANG == 'en':
     THEO = {'theo': 'Theorem', 'prop': 'Proposition', 'coro': 'Corollary',
             'lemme': 'Lemma', 'defi': 'Definition', 'axiome': 'Axiom'}
     BOXES = {'proof': 'Proof', 'meth': 'Solution', 'appli': 'Worked example',
              'retenir': 'Chapter summary', 'pouce': 'Hint',
              'code': 'Computer application', 'code2': 'How to obtain this output'}
+    BOXES.update({'focus': 'Focus on', 'focusplus': 'Focus on', 'vigilance': 'Watch out', 'debat': 'Debate',
+                  'synthese': 'Key takeaways', 'codeia': 'Code'})
 
 PREAMBLE = r"""
 \newcommand{\mathds}[1]{\mathbb{#1}}
@@ -199,6 +208,8 @@ class Pre:
         return ''.join(out)
 
     def text(self, s):
+        # citations du cours d'intelligence artificielle : \\cite{Cle} -> « Auteur (année) », \\citep -> « (Auteur, année) »
+        s = IA.citations(s, LANG)
         # liens vers une page du site : \\lien{2.5}
         s = re.sub(r'\\lien\{([^}]*)\}', lambda m: 'ZZLIENx%sZZ' % m.group(1).replace('.', '-'), s)
         # macros de texte
@@ -508,6 +519,9 @@ def renumeroter(pages):
     """
     import curriculum as CUR
     for p in pages:
+        # le chapitre 1 de data mining (B.1) devient le chapitre 1 du cours d'intelligence artificielle
+        if p['num'] == 'B.1' or p['num'].startswith('B.1.'):
+            p['course'] = 'intelligence-artificielle'
         if p['course'] == 'econometrie' and p['kind'] == 'section' and p['chap'] == 'A' and not p['num']:
             p['num'] = 'A.0'          # petit guide de révision, sans numéro dans le PDF
         if p['num'] == 'A.5' or p['num'].startswith('A.5.'):
@@ -544,6 +558,16 @@ def renumeroter(pages):
             elif p['chap'] == 'C':
                 # tables statistiques : une annexe sans numéro
                 p['achap'], p['aff'] = '', ''
+        elif c == 'intelligence-artificielle':
+            if n.startswith('B.'):
+                # ancien chapitre 1 de data mining : chapitre 1 (B.1), pages 1.1 à 1.3
+                p['aff'] = n[2:]
+                p['achap'] = '1'
+                p['niv'] = 'chapter' if p['kind'] == 'section' else 'section'
+            else:
+                # chapitres 2 à 4 (IA2.1.1 -> 2.1.1)
+                p['aff'] = n[2:]
+                p['achap'] = p['aff'].split('.')[0]
         elif c == 'data-mining':
             if n == 'B.8' or n.startswith('B.8.'):
                 # annales supprimées : générateurs dans les pages, QCM découpé en trois exercices
@@ -551,8 +575,11 @@ def renumeroter(pages):
             elif p['kind'] == 'chapter':
                 p['niv'], p['aff'], p['achap'] = None, '', ''
             else:
-                p['aff'] = n[2:]
-                p['achap'] = p['aff'].split('.')[0]
+                # chapitre 1 passé au cours d'intelligence artificielle : B.2 -> 1, B.3 -> 2…
+                t = n[2:].split('.')
+                t[0] = str(int(t[0]) - 1)
+                p['aff'] = '.'.join(t)
+                p['achap'] = t[0]
                 p['niv'] = 'chapter' if p['kind'] == 'section' else 'section'
         else:
             base = '1' if n.startswith('A.5') else '2'
@@ -580,7 +607,9 @@ def main():
 
     pages = front_matter()
     for fname, key in FILES:
-        src = T.load_chapter(fname)
+        src = IA.chapitre(fname[3:]) if fname.startswith('ia:') else T.load_chapter(fname)
+        # liens personnels (stockage en ligne) du LaTeX : neutralisés avant les retouches, qui les remplacent
+        src = re.sub(r'\\url\{https://1drv\.ms/[^}]*\}', r'\\url{LIEN-PERSONNEL}', src)
         for f_, pat, rep in RETOUCHES:
             if f_ == fname:
                 src, n_ = re.subn(pat, rep, src, flags=re.S)
@@ -591,18 +620,24 @@ def main():
                 if ancien not in src:
                     print('RETOUCHE SANS EFFET', fname, ancien[:60])
                 src = src.replace(ancien, nouveau)
+        if fname == 'chap98_intro_ia.tex':
+            src = IA._B1.traiter(src)
+        # chemins de travail personnels dans les codes : remplacés par un dossier neutre
+        src = re.sub(r'~/[^/\s"]+/Documents/[^"\n]*', '~/Documents/donnees', src)
         tree = T.split_structure(src)
         chap = dict(key=key, title=tree['title'], pages=[])
         appendix = key.isalpha()
 
         def course_of(sec_idx):
+            if key.startswith('IA'):
+                return 'intelligence-artificielle'
             if key == 'B':
                 return 'econometrie-appliquee' if 'trading' in tree['sections'][sec_idx]['title'] else 'data-mining'
             return 'econometrie'
 
         # page de chapitre
         pages.append(dict(kind='chapter', chap=key, num=key, title=tree['title'], body=tree['body'],
-                          course='data-mining' if key == 'B' else 'econometrie', file=fname))
+                          course='data-mining' if key == 'B' else 'intelligence-artificielle' if key.startswith('IA') else 'econometrie', file=fname))
         sec_n = 0
         for si, sec in enumerate(tree['sections']):
             if not sec['star']:
@@ -625,6 +660,10 @@ def main():
     pages = eclater_qcm(pages)
     pages = renumeroter(pages)
     pages = exercice_trading(pages)
+    # appels bibliographiques des autres cours : liens « Auteur (année) » (biblio_cours)
+    for p in pages:
+        if p.get('course') != 'intelligence-artificielle' and p.get('body'):
+            p['body'] = IA._BC.traiter(p['body'])
     if LANG == 'en':
         from i18n import traduire as TRAD
         TRAD.traduire_pages(pages)

@@ -67,7 +67,11 @@
     if (!G || !prose || document.body.getAttribute('data-noglossaire') !== null) return;
     var here = document.body.getAttribute('data-glossaire-page');
     var entries = [];
+    var cours = document.body.getAttribute('data-course');
+    var IA = 'intelligence-artificielle';
     G.forEach(function (g) {
+      /* une entrée du cours d'IA n'est relevée que dans ce cours ; ce cours ne relève que ses entrées et celles du data mining */
+      if (g.c && (cours === IA ? (g.c !== IA && g.c !== 'data-mining') : g.c === IA)) return;
       (g.formes || [g.terme]).forEach(function (f) { entries.push({ g: g, f: f }); });
     });
     entries.sort(function (a, b) { return b.f.length - a.f.length; });
@@ -235,6 +239,38 @@
         : ok + ' bonne' + (ok > 1 ? 's' : '') + ' réponse' + (ok > 1 ? 's' : '') + ' sur ' + rep.length + (reste ? ' (' + reste + ' restante' + (reste > 1 ? 's' : '') + ')' : '');
     }
     qs.forEach(function (q) {
+      if (q.classList.contains('multi')) {
+        /* plusieurs bonnes réponses : on coche les options, puis on valide */
+        var justes = q.getAttribute('data-ok').split(',').map(Number);
+        $$('.qopt', q).forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (q.classList.contains('repondu')) return;
+            var on = b.getAttribute('aria-pressed') !== 'true';
+            b.setAttribute('aria-pressed', String(on));
+            b.classList.toggle('choisi', on);
+          });
+        });
+        var v = $('[data-action="qcm-valider"]', q);
+        v.addEventListener('click', function () {
+          if (q.classList.contains('repondu')) return;
+          var choix = $$('.qopt', q).map(function (b, i) { return b.getAttribute('aria-pressed') === 'true' ? i : -1; }).filter(function (i) { return i >= 0; });
+          var juste = choix.length === justes.length && choix.every(function (i) { return justes.indexOf(i) >= 0; });
+          q.classList.add('repondu', juste ? 'juste' : 'faux');
+          $$('.qopt', q).forEach(function (b, i) {
+            var bon = justes.indexOf(i) >= 0, pris = choix.indexOf(i) >= 0;
+            if (bon) b.classList.add('bon');
+            if (pris && !bon) b.classList.add('mauvais');
+            if (bon && !pris) b.classList.add('oubli');
+            b.setAttribute('aria-disabled', 'true');
+          });
+          v.hidden = true;
+          var ex = $('.qexp', q);
+          ex.hidden = false;
+          ex.insertAdjacentHTML('afterbegin', '<p class="qverdict">' + (juste ? L('Juste.', 'Correct.') : L('Pas tout à fait : les bonnes réponses sont en vert.', 'Not quite: the correct answers are in green.')) + '</p>');
+          maj();
+        });
+        return;
+      }
       var ok = Number(q.getAttribute('data-ok'));
       $$('.qopt', q).forEach(function (b) {
         b.addEventListener('click', function () {
@@ -255,7 +291,8 @@
     if (rb) rb.addEventListener('click', function () {
       qs.forEach(function (q) {
         q.classList.remove('repondu', 'juste', 'faux');
-        $$('.qopt', q).forEach(function (x) { x.classList.remove('bon', 'mauvais'); x.removeAttribute('aria-disabled'); });
+        $$('.qopt', q).forEach(function (x) { x.classList.remove('bon', 'mauvais', 'oubli', 'choisi'); x.removeAttribute('aria-disabled'); if (q.classList.contains('multi')) x.setAttribute('aria-pressed', 'false'); });
+        var vb = $('[data-action="qcm-valider"]', q); if (vb) vb.hidden = false;
         var ex = $('.qexp', q); ex.hidden = true; var v = $('.qverdict', ex); if (v) v.remove();
       });
       maj();
@@ -296,6 +333,9 @@
     });
     (window.GLOSSAIRE || []).forEach(function (g) {
       c.push({ t: g.terme, c: L('Glossaire', 'Glossary'), u: ROOT + 'glossaire.html#' + g.id, x: g.texte || '', nt: norm(g.terme + ' ' + (g.en || '') + ' ' + (g.formes || []).join(' ')), nx: norm(g.texte || '') });
+    });
+    (window.RECHERCHE_EXOS || []).forEach(function (e) {
+      c.push({ t: e.t, c: L('Exercice corrigé', 'Worked exercise') + ' · ' + e.n, u: ROOT + e.u, x: e.x, nt: norm(e.t + ' ' + e.th), nx: norm(e.x) });
     });
     var D = window.ECO_DONNEES || {};
     Object.keys(D.generateurs || {}).forEach(function (k) {
