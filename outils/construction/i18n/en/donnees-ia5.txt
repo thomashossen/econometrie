@@ -1,0 +1,629 @@
+### Intelligence artificielle, chapitre 5 : données traduites (généré par ia5/gen_trad.py)
+@@ D2c267559ef
+Git and GitHub:
+@@ Dd3ebe28392
+Git records the history of a project as commits, on the user’s machine.
+@@ Dc357cf2a73
+GitHub is a site that hosts Git repositories and adds tools to them.
+@@ D82c568f602
+Git only works with an internet connection.
+@@ D4361e98da3
+A GitHub repository can be public or private.
+@@ Dba44423d4d
+Git works entirely locally; GitHub hosts repositories online, publicly or privately.
+@@ D7eb2959ea9
+To take over someone else’s project and deploy it under one’s own name, one:
+@@ Db697a11f35
+forks their repository into one’s own account
+@@ D2e8d3798df
+edits their repository directly
+@@ Dc0735080ae
+copies their password
+@@ D82ac1c1419
+clones their repository without creating a copy on GitHub, then deploys the local clone
+@@ D2a4ce9b2aa
+Forking creates an editable copy in one’s account, which the host can then watch.
+@@ D65f1e1b1a1
+A key was committed by mistake to a public repository. What should be done?
+@@ Dc2729d1f3a
+Deleting the file in a new commit is enough.
+@@ D92bcebd7b8
+Revoke the key with the service that issued it, then create a new one.
+@@ D2f495fa04b
+Make the repository private for a few minutes.
+@@ D3661160bfd
+From now on, list the .env file in the .gitignore.
+@@ D987284f65f
+The key remains in the history: only revoking it neutralises it. The .gitignore prevents the mistake from recurring.
+@@ D5aeb1777be
+A GitHub Actions workflow:
+@@ D9891a15101
+is described in a YAML file in the .github/workflows/ folder
+@@ D962778e709
+can be triggered on a schedule, on demand or on each code push
+@@ D2943425ca4
+runs on the developer’s machine
+@@ D0f4ccbfbee
+consists of jobs, themselves made of steps
+@@ D9657a2b068
+The workflow runs on a runner lent by GitHub, not on the developer’s machine.
+@@ D2c8815113f
+The runner:
+@@ Ded1f05a4a3
+is a temporary computer, blank at start-up
+@@ Dcf74841b89
+keeps its files from one run to the next
+@@ D162aa98ce3
+has an automatic token to act on its repository
+@@ Dc2ff783ea6
+is destroyed at the end of the run
+@@ D27d02d096f
+Everything the runner contains disappears, except what the workflow explicitly publishes.
+@@ De88d03180e
+In a public repository, scheduled workflows:
+@@ De2943f2e21
+are free with standard runners
+@@ D846aeeb125
+may start a few minutes late
+@@ D661f0fba35
+can run every minute
+@@ D03e66f53e0
+are disabled after sixty days without activity in the repository
+@@ Df4f4a661cb
+The shortest interval is five minutes.
+@@ Db7fb73002d
+A free web service on Render:
+@@ D272583a253
+is spun down after fifteen minutes without requests
+@@ D69e8b9476b
+durably keeps the files it writes to its disk
+@@ D10e7df2719
+is redeployed on each commit to the watched branch
+@@ Dba0e1f2f23
+takes about a minute to wake up
+@@ Dbc6388f7d5
+The filesystem is ephemeral: what is written to disk is lost on restart or spin-down.
+@@ D428ea5fbb0
+In the chapter’s architecture, the database:
+@@ Db5396d7663
+is produced by GitHub Actions
+@@ D10dc20df70
+is stored on Render’s disk
+@@ De492127af9
+is published in a release of the repository
+@@ D912cedccff
+is downloaded by the site at start-up, then regularly
+@@ Dc651203a23
+Render only downloads and reads the database: it does no heavy computation and writes nothing durable.
+@@ De4bf1951a5
+Why is the running example’s repository public?
+@@ D86e985ebb1
+Because Render only accepts public repositories
+@@ D5aac1c9dbb
+Because GitHub Actions is only free without a minute limit for public repositories
+@@ D1ceb560923
+Because the site must display its code
+@@ D95a6e50afb
+So that visitors can modify the site
+@@ D0c9b5475ad
+It is the free use of Actions that requires it; the repository must therefore contain neither secrets nor personal data.
+@@ D888fbc1f1c
+At the root of a repository ready to be deployed, one finds:
+@@ Dd285340754
+the requirements.txt, which lists the dependencies
+@@ Df83c3a2dad
+the render.yaml, which describes the deployment
+@@ D63781ae83c
+the .env file, which contains the secrets
+@@ D8de017e7a4
+the .gitignore, which protects what must not be published
+@@ D14c88b70b2
+The .env file stays on the developer’s machine: it is precisely excluded by the .gitignore.
+@@ Df1492116df
+A workflow placed outside the .github/workflows/ folder:
+@@ Da0eded9789
+runs normally
+@@ D7ccb33bbf2
+causes an error reported by GitHub
+@@ D72982a159a
+is simply ignored
+@@ D1b849d9134
+runs only once
+@@ D2af62169f5
+Locations are conventions: a misplaced file is not read, with no error message.
+@@ D1aa644946e
+The version bounds in requirements.txt:
+@@ D8a28fac5a3
+avoid a library that is too old
+@@ Dd1052b1ef8
+avoid a future version with different behaviour
+@@ Df9d7071908
+set the Python version
+@@ D7f97229ee9
+are read by the command pip install -r requirements.txt
+@@ D1480fc8885
+The Python version is set separately, for example in the PYTHON_VERSION variable on Render.
+@@ D2809808569
+On the host, the Uvicorn server must:
+@@ D56cffa1804
+listen on the address 0.0.0.0
+@@ Dfaf8161e89
+listen on the port provided by the PORT variable
+@@ D27f7d92dc2
+listen on port 8000 used in development
+@@ D2773b103b1
+listen on the address 127.0.0.1
+@@ Dd0192bf2c6
+127.0.0.1 only accepts local connections, and the port is chosen by the host.
+@@ D7d10a51d67
+A health page such as /healthz:
+@@ D4a11102ee3
+lets the host check that the site responds
+@@ Da1b8b58193
+must perform complete computations to be reliable
+@@ Dcd9007cc7d
+must remain lightweight
+@@ D4db370d629
+determines whether a new deployment is put into service
+@@ D4647a1a7aa
+A heavy health page, or one that depends on an external service, would make the check fail for no reason.
+@@ D2e1bd7e958
+A read-only site on the free plan:
+@@ D6c57ab39c1
+loses nothing when it is spun down
+@@ Dc5ae773720
+finds what it needs at start-up
+@@ D3b785db22c
+writes its database to its disk
+@@ D2f989af9f9
+can be restarted at any time without harm
+@@ D6ed3445dd7
+It downloads the database published by the robot and writes nothing durable on an ephemeral disk.
+@@ Db1d36d901e
+Environment variables are used to:
+@@ Dea9b468753
+provide from outside what changes from one environment to another
+@@ D52df22d0e7
+pass secrets without writing them in the code
+@@ Dfe9e534e1d
+replace the requirements.txt
+@@ D284cf1bdcf
+adapt the application to the local machine, the robot and the host
+@@ D0b76640109
+They separate configuration from code; they do not describe dependencies.
+@@ D405ebae8ae
+A properly configured fine-grained token for the site:
+@@ D116b60c18c
+is limited to the site’s repository only
+@@ Db0cdecec15
+carries all the account’s permissions, as a precaution
+@@ D1a3085cb4f
+has an expiry date
+@@ D73bca169ee
+is entered in Render’s environment variables
+@@ D3ac6136cbc
+Principle of least privilege: one repository, only the necessary permissions, a limited lifetime.
+@@ D0856dc5cb6
+Automated tests of a deployed site:
+@@ D64c69f3c98
+preferably use fictitious data
+@@ Dbeb646e6ca
+can be run by the robot on each code push
+@@ D290d8ddce9
+are useless since the host checks the health page
+@@ D197568882b
+avoid deploying an error within minutes
+@@ Dafb34a99ad
+The health page checks that the site responds, not that its pages and computations are correct.
+@@ D0c585160ca
+To use GitHub Actions for free without a minute limit, the repository must be:
+@@ D039db3240f
+private
+@@ D3b06811269
+forked
+@@ D6b1d698781
+archived
+@@ D59a119391e
+A private repository only has the account’s minute quota.
+@@ Dbdde42ebc4
+On the first push, the command git push -u origin main:
+@@ D2c4f811f99
+sends the main branch to the remote repository origin
+@@ Df3979edaf7
+remembers the link between the local branch and the remote branch
+@@ D6604e9a185
+creates the repository on GitHub
+@@ D04d97e088e
+then allows one to simply use git push
+@@ D2a162e3dd4
+The remote repository must have been created beforehand on GitHub.
+@@ Def8a3dfe72
+To authenticate during a git push to GitHub:
+@@ D2dd65c66bc
+one enters the account password
+@@ D290459af41
+one uses an access token instead of the password
+@@ De0541dccc0
+one can use an SSH key
+@@ D0d1b27e036
+modifying a workflow requires the Workflows permission
+@@ D5c6d815600
+GitHub no longer accepts the account password for command-line Git operations.
+@@ D5305426e7f
+In the collection workflow:
+@@ Db89f5282d9
+the on section gives the triggers
+@@ D1aef090453
+the permissions section grants the automatic token the right to write
+@@ D72b89ab35b
+the concurrency rule interrupts the run in progress
+@@ Db52e649dea
+each step can run terminal commands
+@@ D34d037c75e
+With cancel-in-progress: false, the next run waits for the previous one to finish instead of interrupting it.
+@@ Da765ffe424
+Why publish the database in a release rather than through a commit by the robot?
+@@ Db1039cbc89
+A commit on main would redeploy the site at each run.
+@@ Dba0f497314
+The history would grow by a copy of the database at each run.
+@@ Dc4083b6ed2
+A release cannot be downloaded by Render.
+@@ Dbf9456afd3
+A release file is replaced without leaving a trace in the history.
+@@ Dd2b8ec7600
+Render precisely downloads the database from the release.
+@@ D4dd4b66a44
+On a copy obtained by forking, before the first collection:
+@@ D40be18db56
+the workflows must be enabled in the Actions tab
+@@ Debc153baed
+write permissions may have to be granted to the workflows
+@@ Db2633b4c0c
+scheduled workflows run immediately
+@@ D8fb6eb7a5d
+the Run workflow button starts a run without waiting for the schedule
+@@ D30dce160cf
+Scheduled workflows are disabled by default on a fork.
+@@ D1f1801981a
+In the render.yaml Blueprint, the setting sync: false:
+@@ D9044bf1631
+asks for the variable’s value when the service is created
+@@ D11d0f5cdef
+allows the file to be public without containing a secret
+@@ D9ea9cfc68e
+disables the variable
+@@ D3d1b65439a
+prevents automatic redeployment
+@@ D577dcacb12
+The secret is entered in Render, never written in the file.
+@@ D485267beac
+When connecting Render to GitHub, one grants access:
+@@ Df7da9e1ad0
+to all the account’s repositories
+@@ D777a9879db
+to the site’s repository only
+@@ D9cf8e5cab9
+to no repository
+@@ Da40beac8f9
+to other users’ repositories
+@@ D2b55aeb764
+Principle of least privilege: Only select repositories.
+@@ D6d40f6e7fe
+The deployment has succeeded when:
+@@ D171e4c839d
+the logs announce that the server is running
+@@ D1ac48e103c
+the service status changes to Live
+@@ Db0ef0baae8
+the health page responds at the onrender.com address
+@@ Dae93e1de16
+the site displays a no-data message
+@@ Df16f0c9ccf
+A no-data message indicates that the site could not download the database.
+@@ D48d44f2650
+After a git push to main:
+@@ De3718d8df8
+Render redeploys the site
+@@ Ddfdda6c8a7
+the next collection uses the new code
+@@ D2eb391c6ae
+the database is erased
+@@ D9e6e946731
+there is nothing else to do
+@@ D580f993a51
+The data lives in the release, not in the code: it is not affected.
+@@ D026e012ff9
+To undo a published commit that breaks the site:
+@@ D0426f19975
+git revert creates a commit that cancels its effects
+@@ Dd0e7c84e56
+a previous deployment can be put back into service on Render
+@@ D8652b7c2b0
+rolling back on Render is enough, without fixing the repository
+@@ D68b7170b45
+the repository must be deleted
+@@ Ddf7cee0c22
+Without fixing the repository, the faulty commit would come back online at the next deployment.
+@@ D482ff43a82
+When several people work together, one prefers to:
+@@ D62e1c34080
+work directly on main
+@@ D3872d9c756
+create one branch per change
+@@ Dae91c2a5fd
+propose the merge through a pull request
+@@ Dfa97e0f85c
+have the tests run on the pull request
+@@ De28add0ca1
+Since each push to main is deployed, changes are reviewed and tested before merging.
+@@ Dbd68103af0
+Maintaining the site includes:
+@@ Dcd60242f4a
+monitoring the robot’s runs
+@@ D80bdc49462
+renewing Render’s token before it expires
+@@ D1d5583fe3e
+redeploying the site every day
+@@ D7657ba71f9
+preventing scheduled workflows from being suspended
+@@ D96e322a577
+The site redeploys itself on each commit to main; no daily redeployment is needed.
+@@ D8ba9b48f61
+The four-reflex method asks one to:
+@@ Dbf504112d4
+read the error message in full
+@@ Dc2777b46a6
+locate the failing link
+@@ D89963b3098
+change several settings at once to save time
+@@ Dd21ebefd83
+ask what has changed
+@@ D734d422e58
+Change only one thing at a time, to know which one solved the problem.
+@@ D8208f8193c
+Render’s logs say “No open ports detected”. Likely cause:
+@@ D11fdcc4a0a
+expired token
+@@ D053b2b9d98
+start command without 0.0.0.0 or the PORT variable
+@@ D4367848706
+private repository
+@@ Df84e7e297e
+spin-down
+@@ Dcfcf7ca540
+The server is not listening where the host expects it.
+@@ D5bf151ab50
+In a public repository, the following are visible to everyone:
+@@ Db3855adfc4
+the code and the complete commit history
+@@ Dcda4d49ea8
+the files published in the releases
+@@ D871f548bc5
+the secrets entered in Render’s settings
+@@ Db135a21851
+the email address recorded in the commits
+@@ D2ea0b7d965
+Secrets entered in Render’s and GitHub’s settings remain private.
+@@ Dd1c780a9f8
+Applying the principle of least privilege to a token means:
+@@ D05c980eb15
+limiting it to a single repository
+@@ D7fd01bf4e4
+granting it only the necessary permissions
+@@ D634461cb54
+giving it an expiry date
+@@ D19fc249615
+writing it in the README to remember it
+@@ Da8b78ca2ec
+A token is never written in any file of the repository.
+@@ D51d8c522b0
+A paid plan with a persistent disk makes it possible to:
+@@ D8bf26a75bb
+remove spin-down
+@@ D45d413abcb
+keep the database on the server
+@@ D2461235208
+do without GitHub Actions and the release
+@@ Db3258268e6
+keep the repository private
+@@ Da2a0ed1724
+A single server can then do everything, and the repository no longer needs to be public.
+@@ D301701c9ad
+An association wants to put online, for free, a dashboard that retrieves public air quality measurements every hour, aggregates them and displays them.
+
+(a) Divide the work between GitHub Actions and Render, justifying this choice by the constraints of the free plans.
+
+(b) Where should the aggregated data be kept between two runs of the robot, and why not on Render?
+
+(c) What consequences does the free use of GitHub Actions have for the repository and its content?
+@@ Dec7dfdbd83
+(a) GitHub Actions does the regular work: a workflow scheduled every hour retrieves the measurements, aggregates them and publishes the result. Render merely serves the dashboard in read-only mode. Render's free service is indeed spun down after fifteen minutes without visits: it could not ensure an hourly retrieval.
+
+(b) In a release of the repository, as an attached file replaced at each run; the site downloads it at start-up, then regularly. Render's disk is ephemeral: a file written to it would disappear at the first restart or the first spin-down.
+
+(c) The repository must be public: the code, the configuration, the history and the release files are visible to everyone. It must therefore contain neither secrets nor personal data, which is fine here since the measurements are public.
+@@ Df2876d769f
+Before a first deployment, one rereads the file app/config.py and the start command of a project:
+
+```
+# app/config.py
+GITHUB_TOKEN = "github_pat_11AB..."      # full token
+DATA_FOLDER = "/Users/camille/project/data"
+
+# Start command planned on Render
+uvicorn app.main:app --port 8000
+```
+
+(a) Identify the three problems this project raises for a deployment on Render.
+
+(b) Propose a corrected version of the file and of the command.
+
+(c) Write a test that checks that the health page /healthz responds.
+@@ D1302eba936
+(a) The token is written in the code: once published, it would be readable by everyone and would remain in the history. The data folder is a path specific to the developer's machine, which does not exist on the host. The start command listens on 127.0.0.1 and on port 8000, whereas Render expects 0.0.0.0 and the port provided by the PORT variable: the deployment would fail for lack of an open port.
+
+(b) The configuration is read from environment variables, with no default value for the secret, and the expected address and port are used. The token already written must also be revoked and replaced, since it is in the history.
+
+```
+# app/config.py
+import os
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")               # entered in Render
+DATA_FOLDER = os.environ.get("DATA_FOLDER", "var")
+
+# Start command
+python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+```
+
+(c) With FastAPI's test client:
+
+```
+from fastapi.testclient import TestClient
+from app.main import app
+
+def test_health():
+    assert TestClient(app).get("/healthz").status_code == 200
+```
+@@ D23e0bf7f9f
+We return to the air quality dashboard. The script python -m app.collecte writes the file var/mesures.json.
+
+(a) Write the workflow that runs this script every hour, at the seventh minute, and on demand, then publishes the file in the release named data.
+
+(b) Write the render.yaml of a free service that serves the site, given that the application reads the repository name from the DEPOT_GITHUB variable.
+
+(c) State the order in which to carry out the operations, from the first code push to checking the site.
+@@ D5372571866
+(a) The workflow declares its two triggers and the right to write to the repository:
+
+```
+name: Collection
+on:
+  schedule:
+    - cron: "7 * * * *"        # every hour, at the seventh minute (UTC)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements.txt
+      - run: python -m app.collecte
+      - run: |
+          gh release view data > /dev/null 2>&1 || gh release create data --title "Data" --notes "Measurements"
+          gh release upload data var/mesures.json --clobber
+```
+
+(b) The repository name is not secret, but it changes from one copy to another: it is requested at creation.
+
+```
+services:
+  - type: web
+    name: air-quality
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: DEPOT_GITHUB
+        sync: false
+```
+
+(c) Publish the code on GitHub; run the workflow by hand with Run workflow and check that the data release contains mesures.json; create the Render service through New, then Blueprint, entering DEPOT_GITHUB; follow the logs until the Live status; open the site's address and its health page.
+@@ Dcf96518e7a
+A site deployed according to the chapter's architecture has been running for a year. One morning, the home page displays “No data”, and Render's logs contain the line: sync: HTTP 401 Unauthorized.
+
+(a) Apply the four-reflex method to locate the failure and find its cause.
+
+(b) Fix the failure, and state how to prevent it from happening again.
+
+(c) The site must now serve as a reference for several departments of a local authority, which require permanent availability and a private repository. What should be recommended?
+@@ D0b8dc0c028
+(a) The message, read in full, reports an authentication refusal (401) when downloading the database. The failure is located between Render and GitHub: the robot may be green and the release up to date; it is the site that cannot authenticate. What has changed since everything worked: time, and the probable expiry of the token, created for one year.
+
+(b) Create a new fine-grained token, limited to the repository, with the same permissions and a new expiry date, then replace it in the Environment tab of the Render service, which restarts; then check that the home page displays the data again. To prevent a recurrence, record the new token's expiry date in a calendar, with a reminder a few weeks before.
+
+(c) A paid plan on a single server with a persistent disk: no more spin-down, a database kept on the server, regular collection carried out by the service itself, and a repository that can become private again since it no longer depends on free GitHub Actions. The cost, a few dollars a month, is modest given the reliability required.
+@@ D2e7e19200a
+dividing the work between GitHub Actions and Render
+@@ D999a70722c
+preparing a project’s configuration before deployment
+@@ D4273414b85
+writing a workflow and a Blueprint
+@@ Dd8c992ffed
+diagnosing a failure and choosing a plan
+@@ D5442e2b64f
+GitHub
+@@ Dedd29688ff
+IA5.1.1
+@@ Da8ee1c83e8
+Website that hosts Git repositories, public or private, and adds tools for collaboration, automation (GitHub Actions) and publication (releases). It is a service distinct from Git, the software that records the project’s history.
+@@ D700b30040c
+Repository
+@@ Dd1851a7e3d
+remote repository
+@@ D2d3dd72959
+remote repositories
+@@ D58d8d8ba67
+Folder of a project together with the complete history of its changes, recorded as commits. The local repository is on the working machine; the remote repository, on GitHub, receives commits through git push.
+@@ D39540900bb
+GitHub Actions
+@@ D15f4eb2554
+IA5.1.2
+@@ De0a606963c
+GitHub’s automation service, which runs workflows on temporary computers (runners), on a schedule, on demand or on each code push. It is free with standard runners for public repositories.
+@@ Db2e402b4da
+Render
+@@ Dd66f2e536f
+Render service
+@@ D4bcf886f3b
+Render services
+@@ D59883a11dd
+IA5.1.3
+@@ Dc1d5b5d924
+Host that runs web services from a GitHub repository and redeploys them on each commit. Its free plan spins the service down after fifteen minutes without visits and erases its files on each restart.
+@@ D94d65159b2
+Blueprint (render.yaml)
+@@ D06992d2c6a
+Blueprint
+@@ D8f1b5ce587
+IA5.3.3
+@@ Df4dbceb8f3
+Deployment plan written in a render.yaml file at the root of the repository: service type, plan, build and start commands, health page and environment variables, secrets being marked sync: false.
+@@ D9296d2339e
+Personal access token
+@@ Da2cd00b7b6
+personal access token
+@@ Da39d6618cf
+personal access token
+@@ D02b32f56a1
+personal access token
+@@ Dd4562a89b5
+personal access tokens
+@@ Dfdc8bbdbbe
+IA5.2.3
+@@ D9b89007961
+String of characters that replaces a GitHub account’s password for a program. A fine-grained token is limited to certain repositories, certain permissions and a lifetime; it is a secret, to be revoked immediately if it leaks.
+@@ Dedbdd10ba4
+Environment variable
+@@ D18ef949b55
+environment variable
+@@ D0fdaf9f875
+environment variable
+@@ D5335fea07f
+environment variable
+@@ D16b08f9aef
+environment variables
+@@ D72adfcfe69
+environment variables
+@@ D881d2ea306
+Setting passed to a program by the system that runs it, rather than written in its code. It holds what changes from one environment to another (local machine, robot, host) and the secrets.

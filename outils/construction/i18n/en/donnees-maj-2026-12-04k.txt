@@ -1,0 +1,66 @@
+@@ D1145c5d0dd
+moving centres method
+@@ D15251930ba
+moving centres
+@@ De692bfa851
+Clustering algorithm which, for a fixed number of clusters, alternates the assignment of each individual to the nearest centre and the replacement of each centre by the barycentre of its cluster.
+@@ Dde25c43275
+running the k-means algorithm
+@@ Dcb54459492
+The \(k\)-means algorithm, with \(k=2\), is applied to four individuals measured on a single variable, with values 0, 2, 4 and 7 (equal weights).
+
+(a) Run the algorithm from the starting centres 0 and 2, until convergence.
+
+(b) Do the same from the starting centres 4 and 7.
+
+(c) Compute the within-cluster inertia of the two partitions obtained. What do you notice?
+@@ Dc60a93a836
+(a) Assignment: 0 joins centre 0; 2, 4 and 7 join centre 2. Update: the centres become 0 and \(\frac{13}{3}\approx 4.33\). Assignment: 2, closer to 0 than to 4.33, changes cluster, and the clusters become \(\{0,2\}\) and \(\{4,7\}\), with centres 1 and 5.5. A new assignment changes nothing: the algorithm stops.
+
+(b) Assignment: 0, 2 and 4 join centre 4; 7 joins centre 7. Update: the centres become 2 and 7. Each individual is already in the cluster of the nearest centre (4 is at distance 2 from centre 2 and at distance 3 from centre 7): the algorithm stops at the partition \(\{0,2,4\}\), \(\{7\}\).
+
+(c) For \(\{0,2\}\), \(\{4,7\}\): \(I_W=\frac{1}{4}(1+1+2.25+2.25)=1.625\). For \(\{0,2,4\}\), \(\{7\}\): \(I_W=\frac{1}{4}(4+0+4+0)=2\). Both partitions are stopping points of the algorithm, but only the first minimises the within-cluster inertia: the second is a local minimum, reached because of a poor choice of starting centres. Hence the practice of multiplying initialisations.
+@@ D996064283d
+\(k\)-means is the most widespread segmentation method in marketing and customer relationship management tools: it divides hundreds of thousands of customers into a few typical profiles in a few seconds. It is also used to summarise a large file by a small number of representatives, or to divide a territory into zones from customers’ coordinates.
+@@ De666ea3cf2
+Marketing (segmentation), CRM, logistics
+@@ D8a27f7ae20
+The \(k\)-means algorithm alternates the assignment of each individual to the cluster of the nearest centre and the replacement of each centre by the barycentre of its cluster.
+@@ Da16ed08688
+The within-cluster inertia decreases at each iteration, but the algorithm converges to a local minimum, which depends on the starting centres: initialisations are multiplied.
+@@ D7dca2b923d
+Mixed clustering consolidates the partition of a hierarchical clustering by \(k\)-means.
+@@ D673cad45e4
+After each update, the centre of a cluster is its barycentre: it is the point that minimises the sum of squared distances to the individuals of the cluster.
+@@ D213f8cccdd
+In the \(k\)-means algorithm, the number of clusters:
+@@ D2601baa161
+is determined by the algorithm
+@@ D81d334b173
+must be set in advance
+@@ D0895182fde
+is always equal to 2
+@@ D2cb6da35d1
+depends on the order of the individuals
+@@ D6971cd097f
+Unlike hierarchical clustering, \(k\)-means works with a fixed number of clusters.
+@@ D9d67ab63b2
+The \(k\)-means algorithm always leads to the partition with minimal within-cluster inertia.
+@@ D4036d0eb28
+It converges to a local minimum, which depends on the starting centres; the algorithm is therefore rerun from several initialisations.
+@@ D3c0e00f9ea
+After the update step of \(k\)-means, the centre of a cluster is:
+@@ Dd7191331be
+the most central individual of the cluster
+@@ D364854725c
+the barycentre of the cluster
+@@ D2012d19d1e
+the first individual of the cluster
+@@ D461f47ff4e
+the starting centre
+@@ D7ca155513a
+The barycentre minimises the sum of squared distances to the individuals of the cluster.
+@@ D36e6fc8e67
+The HCPC command consolidates by default the partition of the hierarchical clustering by \(k\)-means.
+@@ D84a17259c3
+This is the consol = TRUE option: one starts from the barycentres of the clusters of the hierarchical clustering, and the within-cluster inertia can only decrease.

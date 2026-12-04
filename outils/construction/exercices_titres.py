@@ -116,6 +116,7 @@ TITRES = {
     'B.7.1': ["premières agrégations d'une CAH"],
     'B.7.2': ['inertie inter-classe et inertie intra-classe'],
     'B.7.3': ['où couper un dendrogramme'],
+    'B.7.4': ["dérouler l'algorithme des k-means"],
     'A.5.1': ['prévoir le résultat de commandes R et Python'],
     'A.5.2': ['estimer une élasticité en R et en Python'],
     'A.5.3': ['expliquer les médailles olympiques'],
@@ -131,3 +132,7 @@ for _k, _v in _T_IA.items():
 # Chapitre 6 (séries temporelles) : ts/ts_exos.py
 from ts.ts_exos import TFR as _TS_T  # noqa: E402
 TITRES.update(_TS_T)
+
+# Intelligence artificielle, chapitre 5 (déployer un site via GitHub et Render) : ia5/ia5_misc.py
+from ia5.ia5_misc import TITRES as _T_IA5  # noqa: E402
+TITRES.update(_T_IA5)

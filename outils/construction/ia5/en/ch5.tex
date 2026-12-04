@@ -1,0 +1,562 @@
+\chapter{Deploying a website with GitHub and Render}
+
+\noindent The previous chapter led to an application that runs on one's own machine, at the address \texttt{localhost}. It remains to make it accessible to everyone, permanently, and to ensure that it updates itself without intervention. This chapter shows how to achieve this for free, by combining three services: \textbf{GitHub}, which keeps the code and its history; \textbf{GitHub Actions}, a robot that runs the heavy processing at fixed times; and \textbf{Render}, a host that serves the pages to visitors. A real project serves as a running example: a monitoring site that collects public sources, groups them into events and writes a summary in French for each one, put online with this architecture. Four sections structure the journey. The first sets out the notions and the overall architecture; the second prepares the project: repository organisation, web application, configuration and tests; the third deploys step by step, from the first code push to checking the site online; the fourth, finally, teaches how to keep the site alive: updates, maintenance, diagnosing failures, security and the limits of free hosting.
+
+\section{Understanding the deployment chain}
+
+\noindent Deploying means moving an application from one's own machine to a computer accessible from the internet. This section presents the three links of the chain used in this chapter, then the way they share the work.
+
+\subsection{Git and GitHub: the project's memory}
+
+\subsubsection{From folder to repository}
+
+Version control with Git, presented in \lien{IA4.2.2}, turns a simple project folder into a \textbf{repository}: the folder itself, together with the complete history of its changes. Each recorded step is a \textbf{commit}, that is, a snapshot of the project accompanied by a short message describing the change, its author and its date. The history of a repository is nothing but the sequence of its commits: one can at any time consult a past state, compare two versions or go back. Git runs entirely on the user's machine, without an internet connection.
+
+\textbf{GitHub} is a service distinct from Git, although the two are closely linked: it is a website that hosts Git repositories and adds collaboration, automation and publication tools to them. Each repository there has an address of the form \texttt{github.com/username/repository-name} and can be \textbf{public}, visible to everyone, or \textbf{private}, visible only to invited people. The \texttt{README.md} file, displayed automatically on the repository's home page, is its showcase and user guide.
+
+\subsubsection{Local and remote}
+
+A versioned project thus exists in at least two copies: the \textbf{local} repository, on the working machine, and the \textbf{remote} repository, on GitHub. A few operations move commits from one to the other. \textbf{Cloning} (\texttt{git clone}) copies a remote repository to one's machine, with its whole history. \textbf{Pushing} (\texttt{git push}) sends the commits made locally to the remote repository; \textbf{pulling} (\texttt{git pull}) does the opposite. A \textbf{branch} is a line of development: the \texttt{main} branch is the main branch, the one that represents the reference version of the project, and it is the one the host will watch.
+
+GitHub adds an operation of its own: the \textbf{fork}, which copies someone else's repository into one's own account. The copy can be modified freely, without touching the original, and can later retrieve the original's improvements. It is the simplest way to take over an existing project and deploy it under one's own name: one forks the repository, then deploys one's copy.
+
+\begin{codeia}[The commands that link the local repository to the remote repository]
+\begin{lstlisting}
+git clone https://github.com/pseudo/mon-site.git   # copier le dépôt distant
+cd mon-site
+git status                       # ce qui a changé depuis le dernier commit
+git add -A                       # sélectionner toutes les modifications
+git commit -m "Ajout de la page Tendances"         # enregistrer un commit
+git push                         # envoyer les commits sur GitHub
+git pull                         # rapatrier les nouveautés de GitHub
+\end{lstlisting}
+\end{codeia}
+
+\subsubsection{What must never be versioned}
+
+Everything in a public repository is readable by anyone, \emph{history included}: a file deleted in a recent commit remains available in earlier commits. The \texttt{.gitignore} file, already met in \lien{IA4.2.2}, therefore lists what Git must ignore: the virtual environment \texttt{.venv}, bulky and easy to recreate; temporary files; the data produced by the application, which has no place in the code; and above all the \texttt{.env} file, which contains secrets in plain text (\lien{IA4.1.3}). A well-kept project only contains what is needed to rebuild the application: the code, the non-secret configuration, the list of dependencies and the documentation.
+
+\begin{vigilance}[A published secret is a lost secret]
+Deleting a file that contained a key is not enough to protect it: it remains in the history, and programs constantly scan public repositories for forgotten keys. The only effective defence is preventive: list the \texttt{.env} file in the \texttt{.gitignore} \emph{before} the first commit. If a key has nevertheless been published, it must be revoked immediately with the service that issued it, then a new one created (\lien{IA5.4.3}).
+\end{vigilance}
+
+\begin{synthese}
+Git records a project's history as {commits}; GitHub hosts this {repository} online, publicly or privately. One {clones} a remote repository, {pushes} one's commits to it (\texttt{push}) and {pulls} its updates (\texttt{pull}); the \texttt{main} branch carries the reference version, and {forking} makes it possible to take over someone else's project. The \texttt{.gitignore} excludes the virtual environment, the data and above all the secrets from the repository, because everything that has been published remains in the history.
+\end{synthese}
+
+\subsection{GitHub Actions: a programmable robot}
+
+\subsubsection{Workflows, triggers and runs}
+
+\textbf{GitHub Actions} is GitHub's automation service. It is given instructions written in a text file, a \textbf{workflow}, stored in the repository's \texttt{.github/workflows/} folder and written in YAML, a configuration format whose structure relies on indentation. A workflow specifies \emph{when} it must run and \emph{what} to do. The \og when\fg{} is given by its \textbf{triggers}: a recurring schedule (\texttt{schedule}), a manual click or a call from a program (\texttt{workflow\_dispatch}), or the arrival of a new commit (\texttt{push}). The \og what\fg{} is a list of \textbf{jobs}, themselves made of \textbf{steps}: retrieve the code, install Python, run a script, publish a result.
+
+Each complete pass of a workflow is a \textbf{run}. The repository's \emph{Actions} tab keeps the list of runs; each step appears with a green badge if it succeeded, red if it failed, and its detailed log can be consulted. In the monitoring project, the main workflow collects the sources, analyses them, writes the summaries and publishes the result every fifteen minutes; a second, very short workflow only serves to keep the repository active (\lien{IA5.4.2}).
+
+\subsubsection{The runner, an ephemeral computer}
+
+For each run, GitHub lends a temporary computer, the \textbf{runner}, usually running Linux. It is blank at start-up and destroyed at the end: everything it contains disappears, except what the workflow explicitly publishes. This property governs the whole architecture of the chapter. A process that must start from the results of the previous run, such as an incremental collection that adds to a database, must therefore retrieve these results at the start of each run and republish them at the end. The monitoring project stores them for this purpose in a \textbf{release} of the repository, that is, a published version to which files can be attached: the compressed database is replaced there at each run (\lien{IA5.3.2}).
+
+The runner also has an \textbf{automatic token}, created by GitHub for the duration of the run and available to the workflow under the name \texttt{GITHUB\_TOKEN}. It allows the robot to act on its own repository, for example to publish a release there, within the limits of the permissions the workflow declares. No token needs to be created for this use.
+
+\subsubsection{Free use and limits}
+
+GitHub Actions is free and without a time limit for \textbf{public} repositories that use GitHub's standard runners; private repositories only have a monthly quota of minutes, set by the account's plan. A few limits must be known before building a service on this robot. Schedules are expressed in universal time (UTC) and the shortest interval is five minutes. A scheduled run may start several minutes late when GitHub is under heavy load, especially on the hour. In a public repository, scheduled workflows are automatically disabled after sixty days without activity in the repository. Finally, in a copy obtained by forking, scheduled workflows are disabled by default: they must be enabled explicitly.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{ll}
+\hline
+\textbf{Schedule (cron, in UTC)} & \textbf{Meaning} \\
+\hline
+\texttt{*/15 * * * *} & Every fifteen minutes \\
+\texttt{0 * * * *} & At the start of every hour \\
+\texttt{17 6 * * *} & Every day at 6:17 \\
+\texttt{17 5 * * 1} & Every Monday at 5:17 \\
+\hline
+\end{tabular}
+\caption{A few schedules in cron format: minute, hour, day of the month, month, day of the week}
+\label{tab:cron}
+\end{table}
+
+\begin{focus}[cron syntax]
+A \texttt{schedule} is written in \textbf{cron} format, inherited from Unix systems: five space-separated fields give, in order, the minute, the hour, the day of the month, the month and the day of the week (0 for Sunday). An asterisk means \og any value\fg, and the notation \texttt{*/15} means \og every fifteen units\fg. Choosing a minute that is not round, such as 17 rather than 0, moves the run away from load peaks and reduces start-up delays.
+\end{focus}
+
+\begin{synthese}
+GitHub Actions runs {workflows}, YAML files in the \texttt{.github/workflows/} folder, on {triggers}: schedule (\texttt{schedule}), demand (\texttt{workflow\_dispatch}) or code push (\texttt{push}). Each run takes place on an ephemeral {runner}: what must survive from one run to the next must be published, for example in a {release}. The service is free for public repositories, but schedules are approximate, the minimum interval is five minutes and scheduled workflows stop after sixty days of inactivity.
+\end{synthese}
+
+\subsection{Render and the overall architecture}
+
+\subsubsection{A hosted web service}
+
+A website needs a computer that is permanently on, connected to the internet, and that responds to browsers' requests: a \textbf{server}. \textbf{Render} is a host that rents out such servers and offers a free plan. One creates a \textbf{web service} there: a program that runs continuously and responds to visitors. Render needs three pieces of information: the GitHub repository where the code is, the \textbf{build command}, which installs the dependencies, and the \textbf{start command}, which launches the server. The whole sequence \og retrieve the code, build, start\fg{} constitutes a \textbf{deployment}; Render repeats it automatically on each new commit to the watched branch.
+
+This information can be entered in a form, but it is preferable to write it in a \texttt{render.yaml} file placed at the root of the repository: a \textbf{Blueprint}, or deployment plan, which Render reads to create the service (\lien{IA5.3.3}). The configuration is then versioned with the code, reviewed and reproducible. The service constantly displays its \textbf{logs}, that is, the text the program writes as it runs: it is the first thing to read when something goes wrong.
+
+\subsubsection{The free plan and its constraints}
+
+Render's free plan is enough for an educational project, at the cost of three constraints that structure the whole setup. The first is \textbf{spin-down}: a free service that receives no request for fifteen minutes is stopped, then restarted at the next request, which makes the first visitor wait about a minute. The second is the \textbf{ephemeral filesystem}: files created by the service while it runs, for example an SQLite database, are lost at each redeployment, restart or spin-down. The third is a \textbf{usage cap}: each workspace has 750 free instance hours per month, beyond which its free services are suspended until the next month; a spun-down service consumes none.
+
+These constraints rule out entrusting Render with the two tasks that require continuity: keeping data and carrying out regular processing. A sleeping service collects nothing, and a database written to its disk would disappear on waking. The amounts and thresholds of free plans change; the current terms should be checked on the host's pricing page before any deployment.
+
+\subsubsection{Who does what: the kitchen and the dining room}
+
+The chosen architecture divides the work according to the strengths of each service, like a restaurant's kitchen and dining room. GitHub Actions is the \textbf{kitchen}: every fifteen minutes, the robot retrieves the code, collects and analyses the sources, then places the result, a compressed database, in the repository's release, which acts as the serving hatch. Render is the \textbf{dining room}: at start-up, then every five minutes, the site downloads the latest published database and simply reads it to display the pages, without ever performing heavy computation. The GitHub repository, finally, is the recipe book: each commit pushed to \texttt{main} is used by the next collection and redeploys the site.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{ll}
+\hline
+\textbf{Constraint of free use} & \textbf{Consequence for the architecture} \\
+\hline
+Files erased at each spin-down (Render) & The database is produced elsewhere and downloaded at start-up \\
+Spin-down after fifteen minutes (Render) & Regular collection is entrusted to GitHub Actions \\
+Free use reserved for public repositories (Actions) & The repository is public: no personal data or secrets \\
+\hline
+\end{tabular}
+\caption{The constraints of free plans and their consequences}
+\label{tab:contraintes}
+\end{table}
+
+This organisation has a price: the repository must be public, the site's update follows that of the database with a delay of a few minutes, and the first visitor after a quiet period waits for the wake-up. For a professional project, the paid variant, a single server with a persistent disk, removes these constraints (\lien{IA5.4.3}).
+
+\begin{synthese}
+Render hosts a {web service} described by a build command and a start command, preferably in a {Blueprint} \texttt{render.yaml}; it redeploys the site on each commit to \texttt{main}. Its free plan {spins down} the service after fifteen minutes without visits, erases its files and caps usage at 750 hours per month. Hence the division of labour: GitHub Actions computes and publishes the database in a release, Render downloads it and serves the pages in read-only mode.
+\end{synthese}
+
+\section{Preparing the project}
+
+\noindent Before any deployment, the project must be organised so that a foreign computer can rebuild and launch it without human intervention. This section describes the organisation of the repository, the requirements specific to a hosted web application, and the way to separate configuration from code.
+
+\subsection{Organising the repository}
+
+\subsubsection{The standard layout}
+
+A repository intended for deployment follows an organisation found from one project to the next, which lets a reader, like a host, find their way around immediately. The application's code is grouped in a folder, often named \texttt{app/}; the HTML page templates in \texttt{templates/}; the files sent as they are to the browser, style sheets, scripts and images, in \texttt{static/}; the tests in \texttt{tests/}. The root only contains the files that describe the project. This separation extends the one between backend and frontend seen in \lien{IA4.2.2}: the Python code runs on the server, the static files in the visitor's browser.
+
+\begin{codeia}[Layout of a repository ready to be deployed]
+\begin{lstlisting}
+mon-site/
+├── app/                    # le code Python de l'application
+│   ├── main.py             # point d'entrée : crée l'application web
+│   └── routes.py           # les pages et les points d'entrée de l'API
+├── templates/              # les modèles de pages HTML
+├── static/                 # styles, scripts et images
+├── tests/                  # les tests automatiques
+├── .github/workflows/      # les consignes du robot GitHub Actions
+├── .gitignore              # ce que Git ne doit jamais envoyer
+├── README.md               # la présentation du projet
+├── requirements.txt        # les bibliothèques nécessaires
+└── render.yaml             # le plan de déploiement pour Render
+\end{lstlisting}
+\end{codeia}
+
+\subsubsection{The files at the root}
+
+Each of the files at the root answers a question that the host or the reader asks. The \texttt{README.md} explains what the project does and how to install it. The \texttt{.gitignore} says what must not leave the machine. The \texttt{requirements.txt} says what to install. The \texttt{render.yaml} says how to build and launch the site, and the \texttt{.github/workflows/} folder what the robot must do and when. The name and location of these files are conventions: Render looks for \texttt{render.yaml} at the root of the repository, and GitHub only reads workflows in \texttt{.github/workflows/}. A misplaced file is not a reported error, it is simply ignored.
+
+Finally, it is useful to document in the \texttt{README.md} the expected environment variables and their role, without ever giving their secret values, as well as the commands that launch the site and the tests locally. A deployable project is a project that can be rebuilt by following its \texttt{README}.
+
+\subsubsection{Describing the dependencies}
+
+On their machine, the developer has installed over time the libraries they needed. The host's computer, on the other hand, starts from scratch: it must know exactly what to install. This is the role of the \texttt{requirements.txt} file, which lists one library per line, with the accepted versions, and which the build command passes to \texttt{pip install -r requirements.txt}. Version bounds protect against two opposite risks: a library that is too old, lacking a function in use, and a future version that would change behaviour. Setting an upper bound at the next major version is a common compromise.
+
+The Python version itself must be specified, because the host chooses one by default, which may differ from the one used in development. Render reads it for example in the \texttt{PYTHON\_VERSION} environment variable; in a workflow, it is given at the step that installs Python. An application tested under Python 3.11 must be deployed under Python 3.11.
+
+\begin{codeia}[A \texttt{requirements.txt} file with version bounds]
+\begin{lstlisting}
+# Application web
+fastapi>=0.110,<1.0        # le cadriciel web
+uvicorn[standard]>=0.29    # le serveur qui exécute l'application
+jinja2>=3.1                # les modèles de pages
+httpx>=0.27                # les requêtes vers d'autres sites
+# Tests
+pytest>=8.0
+\end{lstlisting}
+\end{codeia}
+
+\begin{synthese}
+A deployable repository separates the code (\texttt{app/}), the page templates (\texttt{templates/}), the static files (\texttt{static/}) and the tests (\texttt{tests/}). At the root, the \texttt{README.md} presents the project, the \texttt{.gitignore} protects the secrets, the \texttt{requirements.txt} describes the dependencies with their version bounds, the \texttt{render.yaml} describes the deployment and \texttt{.github/workflows/} the robot's tasks. The Python version must be fixed, in development as in production.
+\end{synthese}
+
+\subsection{A web application ready for hosting}
+
+\subsubsection{FastAPI and Uvicorn}
+
+The running example's application, like the one built in \lien{IA4.2.2}, relies on two pieces. \textbf{FastAPI} is a framework that associates with each address of the site, for example \texttt{/} or \texttt{/actualites}, a Python function that produces the response: an HTML page filled in from a template, or data in JSON format for programs. \textbf{Uvicorn} is the server that runs this application: it waits for browsers' requests, passes them to FastAPI's functions and returns their responses. Locally, the whole is launched with a single command, and the site becomes accessible at the address \texttt{http://127.0.0.1:8000}.
+
+\begin{codeia}[A minimal FastAPI application (\texttt{app/main.py})]
+\begin{lstlisting}
+from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
+
+app = FastAPI(title="Mon site")
+
+@app.get("/", response_class=HTMLResponse)
+def accueil():
+    return "<h1>Bienvenue</h1><p>Le site est en ligne.</p>"
+
+@app.get("/healthz")
+def sante():
+    return {"ok": True}       # page de santé, interrogée par l'hébergeur
+
+# En local : uvicorn app.main:app --reload
+\end{lstlisting}
+\end{codeia}
+
+\subsubsection{Listening on the right address and the right port}
+
+An application that works perfectly locally may refuse to start on the host for a very simple reason: it is not listening where the host expects it. Locally, Uvicorn listens by default on the address \texttt{127.0.0.1}, which only accepts connections from the machine itself; on a server, it must listen on the address \texttt{0.0.0.0}, which accepts connections from outside. Likewise, the host chooses the \textbf{port} on which it will forward requests and passes it to the application through the \texttt{PORT} environment variable. The start command must therefore use this value, instead of imposing port 8000 from development. If the application opens no port at the expected address, Render concludes, after a few minutes, that the deployment has failed.
+
+\begin{codeia}[The start command of a hosted site]
+\begin{lstlisting}
+# En local (accessible depuis la machine seulement, rechargement automatique)
+uvicorn app.main:app --reload
+
+# Chez l'hébergeur (adresse publique, port fourni par la variable PORT)
+python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+\end{lstlisting}
+\end{codeia}
+
+\subsubsection{A health page and a read-only site}
+
+The host needs to know whether the site is working. A \textbf{health page} is provided for this purpose, for example \texttt{/healthz}, which returns a very short response when the application is operational. Render queries it regularly if it knows its address: a new deployment is only put into service once it responds, and the old version stays online in the meantime. This page must remain lightweight, without computation or access to an external service, so as not to make the check fail for no reason.
+
+In the chapter's architecture, the application deployed on Render is moreover a \textbf{read-only} site: it downloads the database published by the robot, reads it and displays the pages, but never writes anything durable to it, since its files may disappear at any time. This discipline considerably simplifies the service: a restart, a spin-down or a redeployment loses nothing, since the site finds everything it needs at the next start-up.
+
+\begin{synthese}
+FastAPI associates each address of the site with a Python function; Uvicorn runs the application. On the host, the server must listen on the address \texttt{0.0.0.0} and on the port provided by the \texttt{PORT} variable, otherwise the deployment fails. A lightweight {health page}, such as \texttt{/healthz}, lets the host check that the site responds. A {read-only} site, which keeps nothing durable on its disk, goes through restarts and spin-downs unharmed.
+\end{synthese}
+
+\subsection{Configuration, secrets and tests}
+
+\subsubsection{Environment variables}
+
+The same application runs in several environments: the developer's machine, the GitHub Actions runner and the Render server. What changes from one environment to another, such as the location of the data, the name of the repository to query or a delay, must not be written in the code but provided from outside, through \textbf{environment variables}. The code reads them at start-up, with a reasonable default value when possible. These variables are set in the \texttt{.env} file locally (\lien{IA4.1.3}), in the workflow for the robot, and in the \texttt{render.yaml} or Render's interface for the site.
+
+\begin{codeia}[Reading the configuration from environment variables]
+\begin{lstlisting}
+import os
+
+# Valeurs non secrètes : une valeur par défaut est acceptable
+DELAI = int(os.environ.get("DELAI_ACTUALISATION", "900"))   # en secondes
+DEPOT = os.environ.get("DEPOT_GITHUB", "")    # de la forme pseudo/nom
+
+# Valeur secrète : jamais de valeur par défaut dans le code
+JETON = os.environ.get("JETON_GITHUB")
+if not JETON:
+    print("Aucun jeton : le bouton Actualiser est désactivé.")
+\end{lstlisting}
+\end{codeia}
+
+\subsubsection{Tokens with limited rights}
+
+The deployed site sometimes has to act on GitHub: download the database published in the release, or ask the robot to start a collection. To do so, it must identify itself. It is certainly not given the account password, which opens every door, but a \textbf{personal access token}: a long string of characters that replaces the password for a program. GitHub offers \textbf{fine-grained} tokens, for which one chooses the repositories concerned, the permissions and the expiry date. The principle of least privilege applies: a single repository, only the necessary permissions (for example \emph{Actions} in read and write to start the robot, \emph{Contents} in read-only to download the database), and an expiry date noted in one's calendar.
+
+This token is a secret: it is only entered in the setting provided for this purpose in the tool that needs it, here the environment variables of the Render service. The robot, for its part, does not need a personal token to act on its own repository, since it has the automatic \texttt{GITHUB\_TOKEN}. If a workflow must use another secret, an API key for example, it is stored in the repository's settings (\emph{Settings}, \emph{Secrets and variables}, \emph{Actions}) and the workflow refers to it by its name, without its value ever appearing in the code or in the logs.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{lll}
+\hline
+\textbf{Secret} & \textbf{Where to enter it} & \textbf{Where it must never appear} \\
+\hline
+API key of a model (local) & \texttt{.env} file, ignored by Git & In the code or a commit \\
+API key of a model (robot) & GitHub repository secrets & In the workflow file \\
+Token for Render & Render's environment variables & In \texttt{render.yaml} \\
+\hline
+\end{tabular}
+\caption{Where to store each secret}
+\label{tab:secrets}
+\end{table}
+
+\subsubsection{Testing before publishing}
+
+Since each commit pushed to \texttt{main} redeploys the site, an error introduced in the code reaches visitors within minutes. \textbf{Automated tests} reduce this risk: they are small functions that run parts of the application and check that the result is the expected one. The \textbf{pytest} library discovers and runs them in a single command. A good habit is to test the main pages (they display without error), the essential computations (on fictitious test data, whose result is known), and the health page.
+
+The tests can themselves be entrusted to the robot: a workflow triggered on each \texttt{push} installs the project and runs \texttt{pytest}. If a test fails, the run appears in red and the developer is notified. The tests use fictitious data, stored in the repository, rather than real data: they remain reproducible, depend on no external service and publish no sensitive information.
+
+\begin{codeia}[A test of the home page and the health page (\texttt{tests/test\_site.py})]
+\begin{lstlisting}
+from fastapi.testclient import TestClient
+from app.main import app
+
+client = TestClient(app)
+
+def test_accueil():
+    reponse = client.get("/")
+    assert reponse.status_code == 200
+
+def test_sante():
+    assert client.get("/healthz").json() == {"ok": True}
+
+# Lancer tous les tests : python -m pytest -q
+\end{lstlisting}
+\end{codeia}
+
+\begin{synthese}
+What changes from one environment to another is passed through {environment variables}, never hard-coded. To act on GitHub, the site receives a {fine-grained token}, limited to one repository, a few permissions and a lifetime; the robot has its automatic token, and the workflow's other secrets are stored in the repository secrets. {Automated tests}, run locally and by the robot on each push, on fictitious data, avoid deploying an error.
+\end{synthese}
+
+\section{Deploying step by step}
+
+\noindent Once the project is prepared, deployment takes place in three stages: publishing the code on GitHub, programming the robot that produces the data, then creating the Render service that displays it. Each step is checked before moving on to the next.
+
+\subsection{Publishing the code on GitHub}
+
+\subsubsection{Creating the remote repository}
+
+The first step is to create, on GitHub, the repository that will host the code. One chooses its name, which will appear in its address, and its visibility: \textbf{public}, to use GitHub Actions for free without a minute limit, provided that it contains no secret and no personal data; or \textbf{private}, if the code must not be distributed, accepting the account's minute quota. If the project starts from an existing repository, forking replaces this step: a click on the \emph{Fork} button of the original repository creates the copy in one's own account.
+
+It is recommended, before the first commit, to configure Git to use the masked email address that GitHub provides for each account (of the form \texttt{...@users.noreply.github.com}): in a public repository, the address recorded in each commit is readable by everyone.
+
+\subsubsection{The first push}
+
+If the project already exists on the machine, it remains to link it to the remote repository and send its history there. The commands below initialise tracking, record a first commit, name the main branch \texttt{main}, declare the remote repository under the conventional name \texttt{origin}, then push the commits. The \texttt{-u} option of the first push remembers the link between the local branch and the remote branch: subsequent pushes will be reduced to \texttt{git push}. Before this first commit, one checks with \texttt{git status} that no sensitive file is about to be recorded.
+
+\begin{codeia}[Linking a local project to a new GitHub repository]
+\begin{lstlisting}
+cd mon-site
+git init                                   # une fois pour le projet
+git status                                 # vérifier qu'aucun secret n'apparaît
+git add -A
+git commit -m "Première version du site"
+git branch -M main                         # nommer la branche principale
+git remote add origin https://github.com/pseudo/mon-site.git
+git push -u origin main                    # premier envoi
+\end{lstlisting}
+\end{codeia}
+
+\subsubsection{Authenticating}
+
+On the first push, Git asks for identification. Since 2021, GitHub no longer accepts the account password for command-line Git operations: a personal access token is required, entered in place of the password, or an SSH key. On Windows, the credential manager supplied with Git opens a sign-in window in the browser and takes care of the rest. On macOS and Linux, one creates a fine-grained token limited to the repository, with the \emph{Contents} permission in read and write, and a short expiry; it is pasted at the password prompt, with nothing displayed while typing.
+
+One detail avoids a frequent error: to push a change to a file in the \texttt{.github/workflows/} folder, the token must also carry the \emph{Workflows} permission. Without it, GitHub refuses the push with an explicit message, which mentions that creating or updating a workflow is not allowed.
+
+\begin{vigilance}[The token replaces the password, it does not sit alongside it]
+The message \og Invalid username or token. Password authentication is not supported\fg{} indicates that the account password was entered instead of a token, or that an old credential is stored by the system. The stored credential must then be erased, and the push run again by pasting the token. Like any secret, this token is never copied into any file of the project.
+\end{vigilance}
+
+\begin{synthese}
+One creates on GitHub a {public} repository, to use Actions for free, or a {private} one, with a minute quota; a {fork} replaces this step when taking over an existing project. The first push links the local repository to the remote repository \texttt{origin} and publishes the \texttt{main} branch. GitHub requires a {token} or an SSH key instead of the password; modifying a workflow also requires the \emph{Workflows} permission.
+\end{synthese}
+
+\subsection{Programming the robot: a GitHub Actions workflow}
+
+\subsubsection{Anatomy of a workflow}
+
+The running example's workflow, simplified below, reads from top to bottom. The \texttt{on} section gives the triggers: every fifteen minutes and on demand. The \texttt{permissions} section grants the automatic token the right to write to the repository, needed to publish the release. The \texttt{concurrency} section ensures that only one run takes place at a time: if a run is still in progress, the next one waits instead of interrupting it. The \texttt{jobs} section, finally, describes a single job run on a Linux runner, with a maximum duration as a safeguard, and its steps: retrieve the code, install Python, retrieve the previous database, collect and analyse, publish.
+
+\begin{codeia}[A scheduled collection workflow (\texttt{.github/workflows/collecte.yml})]
+\begin{lstlisting}
+name: Collecte
+on:
+  schedule:
+    - cron: "*/15 * * * *"          # toutes les 15 minutes (heure UTC)
+  workflow_dispatch:                # ou à la demande
+permissions:
+  contents: write                   # droit de publier la release
+concurrency:
+  group: collecte                   # une seule exécution à la fois
+  cancel-in-progress: false
+jobs:
+  collecte:
+    runs-on: ubuntu-latest          # un runner Linux temporaire
+    timeout-minutes: 90             # arrêt de sécurité
+    env:
+      GH_TOKEN: ${{ github.token }} # jeton automatique pour l'outil gh
+    steps:
+      - uses: actions/checkout@v4   # récupérer le code
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - name: Préparation
+        run: |
+          pip install -r requirements.txt
+          mkdir -p var
+          gh release download data --pattern base.sqlite.gz --dir var || echo "Première collecte"
+          if [ -f var/base.sqlite.gz ]; then gunzip -f var/base.sqlite.gz; fi
+      - name: Collecte et analyse
+        run: python -m app.pipeline run
+      - name: Publication
+        run: |
+          gzip -kf var/base.sqlite
+          gh release view data > /dev/null 2>&1 || gh release create data --title "Données" --notes "Base publiée par le robot"
+          gh release upload data var/base.sqlite.gz --clobber
+\end{lstlisting}
+\end{codeia}
+
+\subsubsection{Keeping the results between two runs}
+
+Since the runner is destroyed at the end of each run, the workflow is organised around a round trip with the repository's release. At the start, the preparation step downloads the database published at the previous run, if it exists; the first time, it does not exist yet, and processing starts from scratch. At the end, the publication step compresses the updated database and places it in the release, replacing the old one (\texttt{--clobber} option). These operations use \texttt{gh}, GitHub's command-line tool, preinstalled on runners and authenticated by the automatic token passed in the \texttt{GH\_TOKEN} variable.
+
+A secondary step, whose failure must not prevent publication, can be marked \texttt{continue-on-error: true}: this is the case, in the monitoring project, of writing the summaries in French, which will resume at the next run if it fails. The published result thus always remains as recent as possible.
+
+\begin{focus}[why a release rather than a commit]
+One might be tempted to have the database saved through a commit by the robot. It would be a bad idea: each commit on \texttt{main} would redeploy the site every fifteen minutes, and the repository's history would grow by a copy of the database at each run, with no way to slim it down. A file attached to a release, on the contrary, is replaced without leaving a trace in the history and without triggering a deployment.
+\end{focus}
+
+\subsubsection{Triggering, monitoring and enabling}
+
+Once the file is pushed to the \texttt{main} branch, the workflow appears in the repository's \emph{Actions} tab. The \texttt{workflow\_dispatch} trigger adds a \emph{Run workflow} button there, which starts a run without waiting for the schedule: this is how the first collection is carried out, after which one checks, on the repository's \emph{Releases} page, that the database has indeed been published. The same trigger can be called by a program, through GitHub's API and a token carrying the \emph{Actions} permission: this is the mechanism behind the monitoring site's \og Refresh\fg{} button, which asks the robot for an immediate collection.
+
+Two settings must be checked on a copy obtained by forking: workflows there are disabled until one agrees to enable them in the \emph{Actions} tab, and the automatic token may only have read rights. In the latter case, the publication step fails with a permission message; write rights are granted in \emph{Settings}, \emph{Actions}, \emph{General}, \emph{Workflow permissions}.
+
+\begin{synthese}
+A workflow declares its {triggers} (\texttt{on}), its {permissions}, a {concurrency} rule and its {jobs}, made of steps. Since the runner is ephemeral, it downloads at the start the database published at the previous run and republishes it at the end in a {release}, with the \texttt{gh} tool and the automatic token; a release, unlike a commit, does not redeploy the site or bloat the history. The \emph{Run workflow} button starts the first run; on a fork, workflows must be enabled and write rights granted.
+\end{synthese}
+
+\subsection{Creating and checking the Render service}
+
+\subsubsection{The \texttt{render.yaml} Blueprint}
+
+The \texttt{render.yaml} file describes the service to be created. It contains everything that has been prepared: the service type (\texttt{web}), the runtime (\texttt{python}), the plan (\texttt{free}), the server's region, the watched branch and redeployment on each commit, the build and start commands, the health page, and the environment variables. Non-secret variables appear with their value. Secret variables appear with the setting \texttt{sync: false}, which means \og put no value here, ask for it at creation time\fg: this is what allows the file to be public without ever containing a secret.
+
+\begin{codeia}[A Blueprint for the free plan (\texttt{render.yaml})]
+\begin{lstlisting}
+services:
+  - type: web                       # un service web
+    name: mon-site                  # son nom, qui donne son adresse
+    runtime: python
+    plan: free                      # l'offre gratuite
+    region: frankfurt               # un serveur en Europe
+    branch: main                    # la branche surveillée
+    autoDeployTrigger: commit       # redéployer à chaque commit
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz       # la page de santé
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: DEPOT_GITHUB           # demandé à la création
+        sync: false
+      - key: JETON_GITHUB           # secret : demandé à la création
+        sync: false
+\end{lstlisting}
+\end{codeia}
+
+\subsubsection{Creating the service}
+
+Creation is done from Render's dashboard: one chooses \emph{New}, then \emph{Blueprint}, and connects one's GitHub account. Render then asks which repositories it may access; one grants access to the site's repository only (\emph{Only select repositories}), in line with the principle of least privilege. One selects the repository: Render reads the \texttt{render.yaml}, displays the service it is about to create and asks for the value of the variables marked \texttt{sync: false}. One pastes the repository name, of the form \texttt{username/name}, and the token created for the occasion, then confirms.
+
+Render immediately starts a first deployment, whose progress is followed in the \emph{Logs} tab: retrieval of the code, installation of the dependencies, then start of the server. The \emph{Events} tab traces the history of deployments, and the \emph{Environment} tab makes it possible to modify a variable later; any change to a variable restarts the service.
+
+\subsubsection{Checking the site is online}
+
+The deployment has succeeded when the logs announce that the server is running (a line such as \texttt{Uvicorn running on http://0.0.0.0:...}) and the service status changes to \emph{Live}. An address of the form \texttt{https://mon-site-xxxx.onrender.com} then appears at the top of the service page: it is the site's public address. Since \texttt{onrender.com} addresses are unique, Render adds a few characters to the name when it is already taken.
+
+It remains to check, as a visitor would, that the site works end to end. The list below gives the checkpoints. If one of the checks fails, Render's logs almost always indicate the cause, and section \lien{IA5.4.2} lists the most frequent failures.
+
+\begin{itemize}
+\item The health page (\texttt{/healthz}) responds.
+\item The home page displays with real data, not a no-data message.
+\item The date of the last collection, displayed by the site, moves forward from one robot run to the next.
+\item After fifteen minutes without visits, the site wakes up in about a minute, then responds normally.
+\end{itemize}
+
+\begin{synthese}
+The {Blueprint} \texttt{render.yaml} describes the service: plan, region, branch, commands, health page and environment variables; secrets are marked \texttt{sync: false} and entered at creation. The service is created through \emph{New}, \emph{Blueprint}, granting access only to the site's repository. The deployment has succeeded when the service is \emph{Live} and the site responds at its \texttt{onrender.com} address; one then checks the health page, the data displayed and the progress of the collections.
+\end{synthese}
+
+\section{Keeping the site alive}
+
+\noindent A site online is not a finished product: it is modified, maintained and repaired. This last section describes the update cycle, maintenance tasks and the diagnostic method, then security issues and the limits of free hosting.
+
+\subsection{The update cycle}
+
+\subsubsection{Modify, test, publish}
+
+Daily work on a deployed site follows a short loop. One \textbf{modifies} a file on one's machine; one \textbf{tests}, by running the automated tests and looking at the local site; one \textbf{checks} what has changed (\texttt{git status}, \texttt{git diff}); one \textbf{records} a commit with a message that describes the change in one sentence; one finally \textbf{publishes} with \texttt{git push}. The rest is automatic: Render redeploys the site within minutes, and the robot's next collection uses the new version of the code. The data, for its part, is not affected, since it lives in the release and not in the code.
+
+A good commit message says what has changed, as if one had to find it again six months later: \og Add a specialised press source\fg{} rather than \og changes\fg. Small, frequent commits, each devoted to a single change, make both review and rollback easier.
+
+\subsubsection{Going back}
+
+If a published change breaks the site, two routes make it possible to return quickly to a version that worked. The first goes through Git: the command \texttt{git revert} creates a new commit that cancels the effects of a previous commit, without rewriting the history; once pushed, it triggers a redeployment of the corrected version. The second goes through Render, which makes it possible, from the service's deployment history, to put a previous deployment back into service without rebuilding the application; only the most recent deployments are kept for this purpose, two for a free service at the time of writing. This second route is the fastest in an emergency, but it does not fix the repository: the faulty commit will still have to be cancelled, otherwise it would come back online at the next deployment.
+
+\begin{codeia}[Cancelling a published commit]
+\begin{lstlisting}
+git log --oneline            # retrouver l'identifiant du commit fautif
+git revert a1b2c3d           # créer un commit qui l'annule
+git push                     # Render redéploie la version corrigée
+\end{lstlisting}
+\end{codeia}
+
+\subsubsection{Working together: branches and pull requests}
+
+Working directly on \texttt{main} suits a project carried out alone. With several people, since each change pushed to \texttt{main} is immediately deployed, one prefers to create a \textbf{branch} per change (\texttt{git switch -c nouvelle-page}), publish it, then propose merging it into \texttt{main} through a \textbf{pull request} on GitHub. The request makes it possible to review and discuss the change before it reaches visitors, and a workflow can run the tests on it automatically. Once the merge is accepted, deployment follows as usual.
+
+For a copy obtained by forking, the same logic makes it possible to retrieve the improvements of the original project: GitHub offers to synchronise the copy from its page (\emph{Sync fork}), and one can also, locally, declare the original repository under the name \texttt{upstream} and merge its updates. If both versions have modified the same lines, Git reports a \textbf{conflict}, which must be resolved by hand before recording the merge.
+
+\begin{synthese}
+The working loop is: modify, test, check, record a commit, publish; Render redeploys and the robot uses the new code, without touching the data. To go back, \texttt{git revert} cancels a commit without rewriting the history, and Render makes it possible to put a previous deployment back into service. With several people, one works on {branches} merged through {pull requests}, reviewed and tested before reaching \texttt{main}.
+\end{synthese}
+
+\subsection{Maintaining and diagnosing}
+
+\subsubsection{Maintenance tasks}
+
+A site deployed with this architecture needs little maintenance, but a few regular tasks. First, one must \textbf{monitor the robot's runs}: GitHub sends an email when a workflow fails, and the \emph{Actions} tab gives their history. Next, one must \textbf{renew Render's token} before it expires: after that date, the site can no longer query GitHub. One then creates a new token and replaces the old one in the service's \emph{Environment} tab. Finally, one must make sure that GitHub does not \textbf{suspend scheduled workflows} after sixty days without activity in the repository.
+
+The monitoring project handles this last point with a second workflow, which records a small commit every week on a branch distinct from \texttt{main}: the repository remains active, and the site is not redeployed for nothing. If the collections have nevertheless stopped, one re-enables the workflow in the \emph{Actions} tab (\emph{Enable workflow}), then starts a run by hand.
+
+\subsubsection{The four-reflex method}
+
+When the site does not work as expected, a simple method avoids groping in the dark. The first reflex is to \textbf{read the error message in full}, especially its last lines: it almost always names the file, the line or the setting at fault. The second is to \textbf{locate the failure} along the chain: is the robot green in the \emph{Actions} tab? Does the release contain a recent database? Is the Render service \emph{Live}, and what do its logs say? The third is to ask \textbf{what has changed} since the last time everything worked: a modified file, an expired token, a renamed variable. The fourth, finally, is to \textbf{change only one thing at a time} before testing again: if three things are changed, one will not know which one solved the problem.
+
+\subsubsection{The most frequent failures}
+
+Most failures encountered during a first deployment belong to a short list, which the table below sets out with their likely cause and remedy. Note that two of them are not failures: the slowness of the first display after a quiet period and the slight delay of scheduled runs are features of the free plan.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{lll}
+\hline
+\textbf{Symptom} & \textbf{Likely cause} & \textbf{Remedy} \\
+\hline
+\emph{Build failed} on Render & Dependency not found, wrong Python version & Read the log, check \texttt{requirements.txt} and \texttt{PYTHON\_VERSION} \\
+\emph{No open ports detected} & Start command without \texttt{0.0.0.0} or \texttt{\$PORT} & Restore the start command \\
+Error 401 or 403 in the logs & Token expired, miscopied or without the right permission & Create a new token and replace it \\
+Error 404 in the logs & Wrong repository name, missing release & Fix the variable, start a collection \\
+Publication refused by the robot & Automatic token in read-only mode & Grant write rights to workflows \\
+Collections stopped & Sixty days without activity, fork not enabled & Re-enable the workflow, rerun by hand \\
+Slow first display & Wake-up after spin-down & None: a feature of the free plan \\
+\hline
+\end{tabular}
+\caption{The most frequent failures and their remedies}
+\label{tab:pannes}
+\end{table}
+
+\begin{synthese}
+Maintenance comes down to monitoring the robot's runs, renewing the token before it expires and keeping the repository active to avoid the suspension of scheduled workflows. In case of failure, read the error message in full, locate the failing link, look for what has changed and modify only one thing at a time. Common failures relate to dependencies, the start command, the token or the robot's permissions.
+\end{synthese}
+
+\subsection{Security, costs and the limits of free hosting}
+
+\subsubsection{What is public}
+
+Choosing a public repository to use GitHub Actions for free has a consequence that must be accepted knowingly: the code, the configuration, the complete commit history and the files published in releases are visible to everyone. The site itself is accessible to anyone who knows its address. What remains private: the secrets entered in Render's and GitHub's settings, the account passwords and the services' logs. A project deployed with this architecture must therefore only handle public information: no personal data, no confidential information of an organisation, no key.
+
+Putting a site online also entails obligations that go beyond technique: a site that collects and republishes content must respect the sources' terms of use, limit the frequency of its requests and cite its sources; a site that automatically produces texts must say so to its readers, because these texts may contain errors. These questions are matters of law and ethics, and deserve to be examined before any wide distribution.
+
+\subsubsection{What to do if a secret has leaked}
+
+If a token or a key has been published by mistake, in a commit, a screenshot or a message, the only reliable response is to \textbf{revoke it immediately} with the service that issued it, then create a new one and enter it again in the setting provided. Deleting the faulty file is not enough, since the secret remains in the history. GitHub scans public repositories for the most common key formats and may block a push that contains one, or warn the service concerned; these safety nets reduce the risk, they do not remove the need for caution.
+
+The principle of least privilege limits, upstream, the damage of a leak: a token restricted to a single repository, to reading the content and starting workflows, and that expires after a few months, allows neither deleting the repository nor acting on the account's other projects. As for API keys (\lien{IA4.3.2}), one finally sets, when the service allows it, a spending cap: a host that has been given a means of payment may automatically bill an overrun.
+
+\subsubsection{When to switch to a paid plan}
+
+The free architecture of this chapter suits an educational project, a prototype or a personal monitoring tool. It reaches its limits as soon as the service must be reliable: spin-down makes visitors wait, scheduled runs may be delayed, and the repository must remain public. A modest paid plan, in the order of a few dollars a month on Render at the time of writing, removes spin-down and makes it possible to attach a \textbf{persistent disk} to the service. A single server can then do everything: keep the database, collect at regular intervals and serve the pages, without resorting to GitHub Actions or a release, with a repository that can become private again.
+
+\begin{debat}[Should free hosting be sought at all costs?]
+Free hosting has real educational virtues: it lets anyone put a project online without spending anything, and the need to work around it teaches how to separate computation from display, make a site stateless and automate. But it has a hidden cost: an architecture that is more complex to understand and troubleshoot, a dependence on terms that providers can change at any time, and a necessarily public repository. For a service that others depend on, a few dollars a month for a single server and a persistent disk are often the most rational choice. The right trade-off depends, as always in this course, on the intended use.
+\end{debat}
+
+\begin{synthese}
+A public repository makes the code, the history and the release files visible: the project must only handle public information, and respect the sources it uses. A published secret is {revoked} immediately, because it remains in the history; {least privilege} and token expiry limit the damage of a leak. The free architecture suits learning and prototyping; a reliable service justifies a modest paid plan, with a {persistent disk} on a single server.
+\end{synthese}

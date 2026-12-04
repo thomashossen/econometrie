@@ -379,6 +379,20 @@ plt.title("CAH appliquée après ACP")
 plt.savefig("cah.pdf")  # Export du dendrogramme de la CAH appliquée après l'ACP
 plt.close()''',
     ]),
+    ('B.7.4', [
+        '''from sklearn.cluster import KMeans
+from scipy.cluster.hierarchy import fcluster
+coord = coord_ind[:, :5]  # Coordonnées des athlètes sur les cinq premiers axes de l'ACP
+km = KMeans(n_clusters=3, n_init=25, random_state=1).fit(coord)  # k-means : trois classes, 25 initialisations
+print(pd.Series(km.labels_ + 1, index=db_active.index))  # Classe de chaque athlète
+IT = ((coord - coord.mean(axis=0)) ** 2).sum()  # Inertie totale, multipliée par n comme dans R
+print(km.inertia_ / IT)  # Part de l'inertie intra-classe dans l'inertie totale
+print(pd.crosstab(km.labels_ + 1, fcluster(cah, 3, criterion="maxclust")))  # Comparaison avec la CAH de Ward, avant consolidation''',
+        '''iw = [KMeans(n_clusters=3, init="random", n_init=1, random_state=s).fit(coord).inertia_ for s in range(1, 21)]
+print(np.round(np.sort(np.array(iw) / IT), 3))  # Parts d'inertie intra-classe des vingt partitions obtenues''',
+        '''part = [KMeans(n_clusters=k, n_init=25, random_state=1).fit(coord).inertia_ / IT for k in range(1, 7)]
+print(np.round(part, 3))  # Part de l'inertie intra-classe pour k = 1, ..., 6''',
+    ]),
 ]
 
 TRADING = [

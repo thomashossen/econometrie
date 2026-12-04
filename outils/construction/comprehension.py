@@ -795,6 +795,14 @@ P['B.7.3'] = dict(
              'Le nombre de classes retenu doit aussi être interprétable.'],
     qcm=[('Où coupe-t-on le dendrogramme ?', ['Au hasard', 'Juste avant un saut important de la hauteur des fusions', 'Toujours en deux classes', 'Au niveau le plus bas'], 1,
           'Un grand saut signifie qu’on fusionnerait des classes très différentes.')])
+P['B.7.4'] = dict(
+    retenir=['L’algorithme des \\(k\\)-means alterne l’affectation de chaque individu à la classe du centre le plus proche et le remplacement de chaque centre par le barycentre de sa classe.',
+             'L’inertie intra-classe diminue à chaque itération, mais l’algorithme converge vers un minimum local, qui dépend des centres de départ : on multiplie les initialisations.',
+             'La classification mixte consolide la partition d’une CAH par des \\(k\\)-means.'],
+    qcm=[('Dans l’algorithme des \\(k\\)-means, le nombre de classes :', ['est déterminé par l’algorithme', 'doit être fixé à l’avance', 'est toujours égal à 2', 'dépend de l’ordre des individus'], 1,
+          'Contrairement à la CAH, les \\(k\\)-means travaillent à nombre de classes fixé.'),
+         ('L’algorithme des \\(k\\)-means aboutit toujours à la partition d’inertie intra-classe minimale.', VF, 1,
+          'Il converge vers un minimum local, qui dépend des centres de départ ; on relance donc l’algorithme à partir de plusieurs initialisations.')])
 
 # =============================================================================
 # Annexe B — Trading algorithmique
@@ -983,3 +991,7 @@ for _num, _blocs in _IA.qcm().items():
 # Chapitre 6 (séries temporelles) : ts/ts_qcm.py
 from ts.ts_qcm import FR as _TS_P  # noqa: E402
 P.update(_TS_P)
+
+# Intelligence artificielle, chapitre 5 (déployer un site via GitHub et Render) : ia5/ia5_qcm.py
+from ia5.ia5_qcm import FR as _IA5_P  # noqa: E402
+P.update(_IA5_P)

@@ -113,6 +113,8 @@ EP['B.7.1'] = (['La classification ascendante hiérarchique regroupe automatique
                'Marketing (segmentation, personas), RH, CRM')
 EP['B.7.3'] = (['Le dendrogramme aide à choisir le nombre de segments, une décision qui est autant métier que statistique : trois segments sont faciles à activer par une équipe commerciale, douze ne le sont pas. En RH, la même méthode construit des profils de salariés pour adapter les parcours de formation ou de mobilité.'],
                'Marketing, CRM, RH')
+EP['B.7.4'] = (['Les \\(k\\)-means sont la méthode de segmentation la plus répandue dans les outils de marketing et de gestion de la relation client : elles répartissent des centaines de milliers de clients en quelques profils types en quelques secondes. On les emploie aussi pour résumer un grand fichier par un petit nombre de représentants, ou pour découper un territoire en zones à partir des coordonnées des clients.'],
+               'Marketing (segmentation), CRM, logistique')
 
 # --- Économétrie appliquée --------------------------------------------------
 EP['B.9.1'] = (['Les indicateurs techniques sont utilisés quotidiennement par les salles de marché, les plateformes de courtage et les investisseurs particuliers. Les calculer soi-même permet de comprendre ce qu’ils mesurent vraiment, et donc de ne pas leur prêter plus qu’ils ne peuvent dire.'],

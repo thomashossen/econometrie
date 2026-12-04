@@ -1,0 +1,72 @@
+\subsection{Quelques mots sur les $k$-\emph{means}}
+
+La CAH construit une hiérarchie complète de partitions, parmi lesquelles on choisit ensuite en coupant le dendrogramme. Elle présente deux inconvénients pratiques. D'une part, elle exige de calculer et de conserver les distances entre tous les couples d'individus, soit $n(n-1)/2$ distances, ce qui devient prohibitif au-delà de quelques dizaines de milliers d'individus. D'autre part, une fusion décidée à une étape n'est jamais remise en cause aux étapes suivantes. La méthode des $k$-\emph{means}, ou méthode des centres mobiles, procède autrement : elle fixe d'emblée le nombre $k$ de classes et améliore pas à pas une partition en $k$ classes, en réaffectant les individus d'une classe à l'autre.
+
+\subsubsection{L'algorithme des centres mobiles}
+
+On reprend les notations de la sous-section précédente : $n$ points-individus $\textbf{X}_1,\ldots,\textbf{X}_n$ de même poids, et un entier $k$ compris entre 2 et $n$. Plutôt que de chercher directement la partition optimale du programme $(\spadesuit)$, hors d'atteinte, on associe à chaque classe $C_j$ un \emph{centre} $\textbf{m}_j$, et l'on considère le critère suivant, défini pour toute partition $\mathcal C=(C_1,\ldots,C_k)$ et toute famille de centres $\textbf{m}=(\textbf{m}_1,\ldots,\textbf{m}_k)$ :
+$$J(\mathcal C,\textbf{m}):=\dfrac{1}{n}\dsum{j=1}{k}\dsum{i\in C_j}{}||\textbf{X}_i-\textbf{m}_j||^2$$
+Lorsque chaque centre est le barycentre de sa classe, $J(\mathcal C,\textbf{m})$ n'est autre que l'inertie intra-classe $I_W(\mathcal C)$ de la partition. L'algorithme, dû pour l'essentiel à \citet{Lloyd1982}, dont le rapport de 1957 n'a été publié qu'en 1982, et à \citet{MacQueen1967}, qui lui a donné son nom, fait décroître ce critère en le minimisant alternativement par rapport aux classes et par rapport aux centres :
+\begin{enumerate}[leftmargin=*]
+\item Initialisation : on choisit $k$ centres de départ, par exemple $k$ individus tirés au hasard.
+\item Affectation : chaque individu rejoint la classe du centre le plus proche ; en cas d'égalité, il reste dans sa classe.
+\item Mise à jour : chaque centre est remplacé par le barycentre de sa classe, $\textbf{m}_j:=\overline{\textbf{X}}_{C_j}$.
+\item On répète les deux étapes précédentes jusqu'à ce que plus aucun individu ne change de classe.
+\end{enumerate}
+Chaque itération ne demande que les distances des $n$ individus aux $k$ centres, soit $nk$ distances au lieu des $n(n-1)/2$ de la CAH : la méthode s'applique sans difficulté à des centaines de milliers d'individus. La figure interactive de cette page permet de suivre l'algorithme pas à pas.
+
+\subsubsection{Une convergence garantie, vers un minimum local}
+
+\begin{prop}[Convergence de l'algorithme des centres mobiles]
+On suppose qu'aucune classe ne se vide au cours de l'algorithme. Alors l'inertie intra-classe diminue strictement à chaque itération qui modifie la partition, et l'algorithme s'arrête après un nombre fini d'itérations.
+\end{prop}
+
+\begin{proof}
+On note $\mathcal C^{(t)}$ la partition obtenue à l'issue de la $t$-ième affectation et $\textbf{m}^{(t)}$ les barycentres de ses classes, calculés à la mise à jour qui suit, de sorte que $J(\mathcal C^{(t)},\textbf{m}^{(t)})=I_W(\mathcal C^{(t)})$.
+\begin{itemize}[leftmargin=*]
+\item \textsc{Le barycentre minimise la somme des carrés des écarts.} Soit $C$ une classe non vide, d'effectif $n_C$ et de barycentre $\overline{\textbf{X}}_C$, et soit $\textbf{m}$ un point quelconque. En développant comme dans la démonstration du théorème de Huygens, le double produit s'annule et il vient :
+$$\dsum{i\in C}{}||\textbf{X}_i-\textbf{m}||^2=\dsum{i\in C}{}||\textbf{X}_i-\overline{\textbf{X}}_C||^2+n_C||\overline{\textbf{X}}_C-\textbf{m}||^2$$
+La somme est donc minimale pour $\textbf{m}=\overline{\textbf{X}}_C$, et pour ce seul point.
+\item \textsc{Chaque étape fait décroître le critère.} À centres $\textbf{m}^{(t)}$ fixés, l'affectation place chaque individu dans la classe du centre le plus proche : chaque terme du critère diminue ou reste égal, donc $J(\mathcal C^{(t+1)},\textbf{m}^{(t)})\leq J(\mathcal C^{(t)},\textbf{m}^{(t)})$, et l'inégalité est stricte dès que la partition change, puisqu'un individu ne change de classe que s'il est strictement plus proche d'un autre centre. À partition $\mathcal C^{(t+1)}$ fixée, la mise à jour remplace chaque centre par le barycentre de sa classe, ce qui, d'après le point précédent, ne peut que diminuer le critère : $J(\mathcal C^{(t+1)},\textbf{m}^{(t+1)})\leq J(\mathcal C^{(t+1)},\textbf{m}^{(t)})$. Par suite, $I_W(\mathcal C^{(t+1)})<I_W(\mathcal C^{(t)})$ dès que $\mathcal C^{(t+1)}\neq\mathcal C^{(t)}$.
+\item \textsc{L'algorithme s'arrête.} Tant que l'algorithme ne s'arrête pas, la partition change à chaque itération et l'inertie intra-classe décroît strictement : une même partition ne peut donc pas apparaître deux fois. Comme il n'existe qu'un nombre fini de partitions des $n$ individus en $k$ classes, au plus $k^n$, l'algorithme s'arrête après un nombre fini d'itérations.
+\end{itemize}
+\end{proof}
+
+La partition obtenue n'est pas pour autant la partition optimale du programme $(\spadesuit)$. L'algorithme s'arrête dès que chaque individu est plus proche du barycentre de sa classe que de tout autre barycentre : c'est une propriété locale, que peuvent vérifier plusieurs partitions très différentes, et l'on parle de \emph{minimum local} de l'inertie intra-classe. Le résultat dépend donc des centres de départ. On y remédie de deux façons, que l'on combine en pratique. La première consiste à relancer l'algorithme à partir de nombreuses initialisations et à conserver la partition d'inertie intra-classe minimale : c'est l'option \texttt{nstart} de la commande \texttt{kmeans} de \texttt{R}, et l'option \texttt{n\_init} en Python. La seconde consiste à choisir les centres de départ avec soin. L'initialisation $k$-\emph{means}++ de \citet{ArthurVassilvitskii2007}, retenue par défaut par la bibliothèque \texttt{scikit-learn}, tire le premier centre au hasard, puis chaque centre suivant parmi les individus, avec une probabilité proportionnelle au carré de leur distance au centre déjà choisi le plus proche : les centres de départ sont ainsi écartés les uns des autres. Notons enfin que la commande \texttt{kmeans} de \texttt{R} applique par défaut une variante due à \citet{HartiganWong1979}, qui examine les individus un à un et ne déplace un individu que si ce déplacement diminue l'inertie intra-classe ; le principe reste le même.
+
+\subsubsection{CAH et $k$-\emph{means} : deux méthodes complémentaires}
+
+Les deux méthodes poursuivent le même objectif, une inertie intra-classe faible, mais leurs atouts sont opposés. La CAH ne demande pas de fixer le nombre de classes à l'avance, et son dendrogramme aide à le choisir ; mais elle est coûteuse et ne revient jamais sur une fusion. Les $k$-\emph{means} sont rapides et corrigent la partition jusqu'à la convergence ; mais le nombre de classes doit être fixé à l'avance et le résultat dépend de l'initialisation. Comme la distance de Ward et les $k$-\emph{means} minimisent tous deux l'inertie intra-classe, ils favorisent des classes compactes, de forme à peu près sphérique et de dispersions comparables : une classe allongée ou de forme irrégulière risque d'être découpée en plusieurs morceaux.
+
+D'où l'usage de les combiner, sous le nom de \emph{classification mixte}. On réalise d'abord une CAH, dont le dendrogramme fixe le nombre $k$ de classes, puis l'on lance les $k$-\emph{means} en prenant pour centres de départ les barycentres des $k$ classes de la CAH : d'après la proposition précédente, l'algorithme ne peut alors que diminuer l'inertie intra-classe de la partition issue de la CAH, en réaffectant les individus mal placés. C'est exactement ce que fait la commande \texttt{HCPC} utilisée à la sous-section précédente : son option \texttt{consol = TRUE}, active par défaut, consolide la partition de la CAH par des $k$-\emph{means}. Sur de très grands fichiers, on procède dans l'ordre inverse : des $k$-\emph{means} regroupent d'abord les individus en quelques centaines de classes, puis une CAH est menée sur les barycentres de ces classes, pondérés par leurs effectifs (option \texttt{kk} de \texttt{HCPC}).
+
+Lorsque les $k$-\emph{means} sont employés seuls, il reste à choisir $k$. On trace pour cela la part de l'inertie intra-classe $I_W/I_T$ de la meilleure partition obtenue en fonction de $k$. Elle décroît avec $k$, jusqu'à s'annuler pour $k=n$ : on retient la valeur de $k$ au-delà de laquelle elle ne diminue plus que lentement, à la façon du coude d'un \emph{scree plot}.
+
+\begin{code}
+Reprenons l'exemple du décathlon. On applique les $k$-\emph{means} aux coordonnées des onze athlètes sur les cinq premiers axes de l'ACP, celles-là mêmes sur lesquelles \texttt{HCPC} a réalisé la CAH, en demandant trois classes et vingt-cinq initialisations :
+
+\begin{lstlisting}[firstnumber = 25]
+coord <- pca$ind$coord # Coordonnées des athlètes sur les cinq premiers axes de l'ACP
+set.seed(1) # Pour que les centres de départ soient reproductibles
+km <- kmeans(coord, centers = 3, nstart = 25) # k-means : trois classes, 25 initialisations
+km$cluster # Classe de chaque athlète
+km$tot.withinss / km$totss # Part de l'inertie intra-classe dans l'inertie totale
+table(km$cluster, cah$data.clust$clust) # Comparaison avec la partition de la CAH
+\end{lstlisting}
+
+Les $k$-\emph{means} retrouvent exactement les trois classes de la CAH : Sebrle, Clay et Bernard ; Yurkov, Martineau, Hernu et Bourguignon ; Zsivoczky, McMullen, Barras et Nool. L'inertie intra-classe représente 54,4~\% de l'inertie totale : la partition explique donc 45,6~\% de l'inertie du nuage. La concordance n'a rien de surprenant, puisque \texttt{HCPC} a déjà consolidé sa partition par des $k$-\emph{means}. Relançons maintenant l'algorithme vingt fois, avec une seule initialisation à chaque fois :
+
+\begin{lstlisting}[firstnumber = 31]
+iw <- sapply(1:20, function(s) {set.seed(s); kmeans(coord, centers = 3)$tot.withinss})
+round(sort(iw / km$totss), 3) # Parts d'inertie intra-classe des vingt partitions obtenues
+\end{lstlisting}
+
+Quatorze des vingt initialisations aboutissent à la partition précédente, mais trois s'arrêtent sur une partition dont l'inertie intra-classe représente 57,5~\% de l'inertie totale, et trois autres sur une partition à 61,7~\% : ce sont des minima locaux, d'où l'intérêt de multiplier les initialisations. Avec l'algorithme de Lloyd et des centres tirés au hasard, qu'emploie le code Python, les écarts sont plus marqués encore. Reste à examiner le nombre de classes :
+
+\begin{lstlisting}[firstnumber = 33]
+part <- sapply(1:6, function(k) {set.seed(1); kmeans(coord, centers = k, nstart = 25)$tot.withinss / km$totss})
+round(part, 3) # Part de l'inertie intra-classe pour k = 1, ..., 6
+\end{lstlisting}
+
+Pour $k$ allant de 1 à 6, l'inertie intra-classe représente successivement 100~\%, 75,4~\%, 54,4~\%, 42,3~\%, 32,1~\% et 23,7~\% de l'inertie totale. Elle décroît régulièrement : avec onze athlètes seulement, aucun coude net n'apparaît, et le choix de trois classes repose sur le dendrogramme et sur l'interprétation des classes plutôt que sur ce seul critère.
+\end{code}

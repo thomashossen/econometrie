@@ -212,6 +212,8 @@ G = [
      'Perte d’inertie inter-classes due à la fusion de deux classes : \\(\\frac{p_ip_j}{p_i+p_j}\\lVert g_i-g_j\\rVert^2\\).'),
     ('dendrogramme', 'Dendrogramme', 'dendrogram', ['dendrogramme'], 'B.7.3',
      'Arbre qui représente les fusions successives d’une CAH ; on le coupe là où la hauteur des fusions augmente nettement.'),
+    ('k-means', 'Méthode des k-means (centres mobiles)', 'k-means', ['méthode des centres mobiles', 'centres mobiles'], 'B.7.4',
+     'Algorithme de classification qui, à nombre de classes fixé, alterne l’affectation de chaque individu au centre le plus proche et le remplacement de chaque centre par le barycentre de sa classe.'),
     # --- Trading -----------------------------------------------------------------------
     ('analyse-technique', 'Analyse technique', 'technical analysis', ['analyse technique'], 'B.9.1',
      'Étude des cours et des volumes passés pour anticiper les mouvements de prix, à l’aide d’indicateurs.'),

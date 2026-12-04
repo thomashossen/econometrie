@@ -1,0 +1,72 @@
+\subsection{A few words on $k$-means}
+
+Agglomerative hierarchical clustering builds a complete hierarchy of partitions, among which one then chooses by cutting the dendrogram. It has two practical drawbacks. On the one hand, it requires computing and storing the distances between all pairs of individuals, that is $n(n-1)/2$ distances, which becomes prohibitive beyond a few tens of thousands of individuals. On the other hand, a merger decided at one step is never reconsidered at the following steps. The $k$-means method, or moving centres method, proceeds differently: it sets the number $k$ of clusters from the outset and improves a partition into $k$ clusters step by step, by reassigning individuals from one cluster to another.
+
+\subsubsection{The moving centres algorithm}
+
+We use the notation of the previous subsection: $n$ individual points $\textbf{X}_1,\ldots,\textbf{X}_n$ with the same weight, and an integer $k$ between 2 and $n$. Rather than seeking directly the optimal partition of programme $(\spadesuit)$, which is out of reach, we associate with each cluster $C_j$ a \emph{centre} $\textbf{m}_j$, and consider the following criterion, defined for any partition $\mathcal C=(C_1,\ldots,C_k)$ and any family of centres $\textbf{m}=(\textbf{m}_1,\ldots,\textbf{m}_k)$:
+$$J(\mathcal C,\textbf{m}):=\dfrac{1}{n}\dsum{j=1}{k}\dsum{i\in C_j}{}||\textbf{X}_i-\textbf{m}_j||^2$$
+When each centre is the barycentre of its cluster, $J(\mathcal C,\textbf{m})$ is none other than the within-cluster inertia $I_W(\mathcal C)$ of the partition. The algorithm, due essentially to \citet{Lloyd1982}, whose 1957 report was only published in 1982, and to \citet{MacQueen1967}, who gave it its name, makes this criterion decrease by minimising it alternately with respect to the clusters and with respect to the centres:
+\begin{enumerate}[leftmargin=*]
+\item Initialisation: choose $k$ starting centres, for example $k$ individuals drawn at random.
+\item Assignment: each individual joins the cluster of the nearest centre; in case of a tie, it stays in its cluster.
+\item Update: each centre is replaced by the barycentre of its cluster, $\textbf{m}_j:=\overline{\textbf{X}}_{C_j}$.
+\item The two previous steps are repeated until no individual changes cluster any more.
+\end{enumerate}
+Each iteration only requires the distances from the $n$ individuals to the $k$ centres, that is $nk$ distances instead of the $n(n-1)/2$ of hierarchical clustering: the method applies without difficulty to hundreds of thousands of individuals. The interactive figure on this page lets you follow the algorithm step by step.
+
+\subsubsection{Guaranteed convergence, towards a local minimum}
+
+\begin{prop}[Convergence of the moving centres algorithm]
+Assume that no cluster becomes empty during the algorithm. Then the within-cluster inertia decreases strictly at each iteration that modifies the partition, and the algorithm stops after a finite number of iterations.
+\end{prop}
+
+\begin{proof}
+Let $\mathcal C^{(t)}$ denote the partition obtained after the $t$-th assignment and $\textbf{m}^{(t)}$ the barycentres of its clusters, computed at the following update, so that $J(\mathcal C^{(t)},\textbf{m}^{(t)})=I_W(\mathcal C^{(t)})$.
+\begin{itemize}[leftmargin=*]
+\item \textsc{The barycentre minimises the sum of squared deviations.} Let $C$ be a non-empty cluster, with size $n_C$ and barycentre $\overline{\textbf{X}}_C$, and let $\textbf{m}$ be any point. Expanding as in the proof of Huygens' theorem, the cross product vanishes and we get:
+$$\dsum{i\in C}{}||\textbf{X}_i-\textbf{m}||^2=\dsum{i\in C}{}||\textbf{X}_i-\overline{\textbf{X}}_C||^2+n_C||\overline{\textbf{X}}_C-\textbf{m}||^2$$
+The sum is therefore minimal for $\textbf{m}=\overline{\textbf{X}}_C$, and for this point only.
+\item \textsc{Each step makes the criterion decrease.} With the centres $\textbf{m}^{(t)}$ fixed, the assignment puts each individual in the cluster of the nearest centre: each term of the criterion decreases or stays the same, so $J(\mathcal C^{(t+1)},\textbf{m}^{(t)})\leq J(\mathcal C^{(t)},\textbf{m}^{(t)})$, and the inequality is strict as soon as the partition changes, since an individual only changes cluster if it is strictly closer to another centre. With the partition $\mathcal C^{(t+1)}$ fixed, the update replaces each centre by the barycentre of its cluster, which, by the previous point, can only decrease the criterion: $J(\mathcal C^{(t+1)},\textbf{m}^{(t+1)})\leq J(\mathcal C^{(t+1)},\textbf{m}^{(t)})$. Consequently, $I_W(\mathcal C^{(t+1)})<I_W(\mathcal C^{(t)})$ as soon as $\mathcal C^{(t+1)}\neq\mathcal C^{(t)}$.
+\item \textsc{The algorithm stops.} As long as the algorithm does not stop, the partition changes at each iteration and the within-cluster inertia decreases strictly: the same partition therefore cannot appear twice. Since there is only a finite number of partitions of the $n$ individuals into $k$ clusters, at most $k^n$, the algorithm stops after a finite number of iterations.
+\end{itemize}
+\end{proof}
+
+The partition obtained is not, however, the optimal partition of programme $(\spadesuit)$. The algorithm stops as soon as each individual is closer to the barycentre of its cluster than to any other barycentre: this is a local property, which several very different partitions can satisfy, and we speak of a \emph{local minimum} of the within-cluster inertia. The result therefore depends on the starting centres. There are two remedies, which are combined in practice. The first is to rerun the algorithm from many initialisations and keep the partition with minimal within-cluster inertia: this is the \texttt{nstart} option of the \texttt{kmeans} command in \texttt{R}, and the \texttt{n\_init} option in Python. The second is to choose the starting centres carefully. The $k$-means++ initialisation of \citet{ArthurVassilvitskii2007}, used by default by the \texttt{scikit-learn} library, draws the first centre at random, then each following centre among the individuals, with a probability proportional to the square of their distance to the nearest centre already chosen: the starting centres are thus spread apart. Finally, note that the \texttt{kmeans} command in \texttt{R} applies by default a variant due to \citet{HartiganWong1979}, which examines the individuals one by one and only moves an individual if the move decreases the within-cluster inertia; the principle remains the same.
+
+\subsubsection{Hierarchical clustering and $k$-means: two complementary methods}
+
+The two methods pursue the same objective, a low within-cluster inertia, but their strengths are opposite. Hierarchical clustering does not require the number of clusters to be set in advance, and its dendrogram helps to choose it; but it is costly and never reconsiders a merger. $k$-means is fast and corrects the partition until convergence; but the number of clusters must be set in advance and the result depends on the initialisation. Since Ward's distance and $k$-means both minimise the within-cluster inertia, they favour compact clusters, roughly spherical in shape and with comparable dispersions: an elongated or irregularly shaped cluster may be cut into several pieces.
+
+Hence the practice of combining them, known as \emph{mixed clustering}. One first performs a hierarchical clustering, whose dendrogram sets the number $k$ of clusters, then runs $k$-means taking as starting centres the barycentres of the $k$ clusters of the hierarchical clustering: by the previous proposition, the algorithm can then only decrease the within-cluster inertia of the partition produced by the hierarchical clustering, by reassigning misplaced individuals. This is exactly what the \texttt{HCPC} command used in the previous subsection does: its \texttt{consol = TRUE} option, active by default, consolidates the partition of the hierarchical clustering by $k$-means. On very large files, one proceeds in the reverse order: $k$-means first groups the individuals into a few hundred clusters, then a hierarchical clustering is carried out on the barycentres of these clusters, weighted by their sizes (\texttt{kk} option of \texttt{HCPC}).
+
+When $k$-means is used alone, $k$ remains to be chosen. To do so, one plots the share of the within-cluster inertia $I_W/I_T$ of the best partition obtained as a function of $k$. It decreases with $k$, down to zero for $k=n$: one retains the value of $k$ beyond which it only decreases slowly, like the elbow of a \emph{scree plot}.
+
+\begin{code}
+Let us return to the decathlon example. We apply $k$-means to the coordinates of the eleven athletes on the first five axes of the PCA, the very ones on which \texttt{HCPC} carried out the hierarchical clustering, asking for three clusters and twenty-five initialisations:
+
+\begin{lstlisting}[firstnumber = 25]
+coord <- pca$ind$coord # Coordonnées des athlètes sur les cinq premiers axes de l'ACP
+set.seed(1) # Pour que les centres de départ soient reproductibles
+km <- kmeans(coord, centers = 3, nstart = 25) # k-means : trois classes, 25 initialisations
+km$cluster # Classe de chaque athlète
+km$tot.withinss / km$totss # Part de l'inertie intra-classe dans l'inertie totale
+table(km$cluster, cah$data.clust$clust) # Comparaison avec la partition de la CAH
+\end{lstlisting}
+
+$k$-means finds exactly the three clusters of the hierarchical clustering: Sebrle, Clay and Bernard; Yurkov, Martineau, Hernu and Bourguignon; Zsivoczky, McMullen, Barras and Nool. The within-cluster inertia accounts for 54.4\% of the total inertia: the partition therefore explains 45.6\% of the inertia of the cloud. The agreement is not surprising, since \texttt{HCPC} has already consolidated its partition by $k$-means. Let us now rerun the algorithm twenty times, with a single initialisation each time:
+
+\begin{lstlisting}[firstnumber = 31]
+iw <- sapply(1:20, function(s) {set.seed(s); kmeans(coord, centers = 3)$tot.withinss})
+round(sort(iw / km$totss), 3) # Parts d'inertie intra-classe des vingt partitions obtenues
+\end{lstlisting}
+
+Fourteen of the twenty initialisations lead to the previous partition, but three stop at a partition whose within-cluster inertia accounts for 57.5\% of the total inertia, and three others at a partition at 61.7\%: these are local minima, hence the value of multiplying initialisations. With Lloyd's algorithm and randomly drawn centres, used by the Python code, the differences are even more marked. It remains to examine the number of clusters:
+
+\begin{lstlisting}[firstnumber = 33]
+part <- sapply(1:6, function(k) {set.seed(1); kmeans(coord, centers = k, nstart = 25)$tot.withinss / km$totss})
+round(part, 3) # Part de l'inertie intra-classe pour k = 1, ..., 6
+\end{lstlisting}
+
+For $k$ ranging from 1 to 6, the within-cluster inertia successively accounts for 100\%, 75.4\%, 54.4\%, 42.3\%, 32.1\% and 23.7\% of the total inertia. It decreases steadily: with only eleven athletes, no clear elbow appears, and the choice of three clusters rests on the dendrogram and on the interpretation of the clusters rather than on this criterion alone.
+\end{code}

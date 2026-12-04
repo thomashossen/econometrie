@@ -1428,6 +1428,435 @@
     caption(fig, 'Returns εₜ = σₜηₜ with σₜ² = ω + αεₜ₋₁² + βσₜ₋₁², the constant ω = 1 − α − β setting the unconditional variance to 1. The orange band is ±2σₜ. With α = 0, volatility is constant and we recover a Gaussian white noise, with kurtosis close to 3. With α > 0, large moves cluster, the squares of the returns become autocorrelated while the returns are not, and the kurtosis exceeds 3. The closer α + β is to 1, the longer turbulent episodes last.');
   };
 
+  /* ---- Chapitre 6 : figures complémentaires ---- */
+  function phiN(x) { var t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989422804014327 * Math.exp(-x * x / 2);
+    var q = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return x >= 0 ? 1 - q : q; }
+  function chi2Sup(x, k) { /* P(χ²(k) > x), approximation de Wilson et Hilferty */
+    var z = (Math.pow(x / k, 1 / 3) - (1 - 2 / (9 * k))) / Math.sqrt(2 / (9 * k)); return 1 - phiN(z); }
+  function zone(gr) { var z = document.createElement('div'); z.style.flex = '1 1 340px'; z.style.maxWidth = '480px'; gr.appendChild(z); return z; }
+  function barres(g, P, vals, couleur, decal, larg) {
+    vals.forEach(function (v, k) {
+      var x = P.X(k + 1), w = (P.X(2) - P.X(1)) * (larg || 0.6);
+      el('rect', { x: x - w / 2 + (decal || 0), y: P.Y(Math.max(0, v)), width: w, height: Math.abs(P.Y(v) - P.Y(0)), fill: couleur }, g);
+    });
+  }
+
+  /* ---- Stationnarité : vue d'ensemble de nombreuses trajectoires ---- */
+  F['stationnarite'] = function (fig) {
+    var seed = 41, M = 400, MV = 40, n = 200;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Standard deviation across 400 paths</div><div class="fi-petit" style="margin-top:4px">at date 20</div><div class="fi-grand" data-a style="font-size:26px"></div><div class="fi-petit">at date 200</div><div class="fi-grand" data-b style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var proc = choixListe(c, 'Process', ['white noise', 'AR(1)', 'deterministic trend', 'random walk', 'random walk with drift']);
+    proc.value = '1';
+    var phi = curseur(c, 'Coefficient φ of the AR(1)', 0, 0.95, 0.8, 0.05), nouveau = bouton(c, 'New paths →');
+    function update() {
+      var k = Number(proc.value), p = phi.v(), E = normales(seed, M * (n + 1)), traj = [];
+      for (var m = 0; m < M; m++) {
+        var x = [], v = 0, u = E[m * (n + 1)] / Math.sqrt(1 - 0.25);
+        if (k === 1) v = E[m * (n + 1)] / Math.sqrt(1 - p * p);
+        for (var t = 1; t <= n; t++) {
+          var e = E[m * (n + 1) + t];
+          if (k === 0) v = e;
+          else if (k === 1) v = p * v + e;
+          else if (k === 2) { u = 0.5 * u + e; v = 0.04 * t + u; }
+          else if (k === 3) v = v + e;
+          else v = 0.15 + v + e;
+          x.push(v);
+        }
+        traj.push(x);
+      }
+      var moy = [], et = [];
+      for (t = 0; t < n; t++) {
+        var col = traj.map(function (x) { return x[t]; }), mm = moyenne(col);
+        moy.push(mm); et.push(Math.sqrt(varEmp(col)));
+      }
+      var lo = Math.min.apply(null, moy.map(function (mm, t) { return mm - 2.6 * et[t]; })), hi = Math.max.apply(null, moy.map(function (mm, t) { return mm + 2.6 * et[t]; }));
+      vider(z);
+      var R = repere(z, { x: [0, n], y: [lo, hi], xt: [0, 50, 100, 150, 200], yt: graduations(lo, hi), xf: function (v) { return v; }, xl: 'date t', label: 'Forty paths of the same process' });
+      R.svg.style.width = '100%';
+      traj.slice(0, MV).forEach(function (x) { el('path', { d: chemin(x.map(function (v, t) { return [t + 1, v]; }), R.X, R.Y), fill: 'none', stroke: BLEU, 'stroke-opacity': 0.18, 'stroke-width': 1 }, R.g); });
+      el('path', { d: chemin(moy.map(function (v, t) { return [t + 1, v]; }), R.X, R.Y), fill: 'none', stroke: NOIR, 'stroke-width': 2 }, R.g);
+      [-2, 2].forEach(function (s) { el('path', { d: chemin(moy.map(function (v, t) { return [t + 1, v + s * et[t]]; }), R.X, R.Y), fill: 'none', stroke: ORANGE, 'stroke-width': 2, 'stroke-dasharray': '6 4' }, R.g); });
+      c.querySelector('[data-a]').textContent = fr(et[19], 2);
+      c.querySelector('[data-b]').textContent = fr(et[199], 2);
+      c.querySelector('[data-st]').textContent = k <= 1 ? 'Stationary: the mean and the dispersion do not depend on the date.' : (k === 2 ? 'Not stationary: the mean depends on the date, the dispersion stays stable.' : 'Not stationary: the dispersion grows like the square root of t.');
+      phi.aff(fr(p, 2));
+    }
+    lien([proc, phi.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
+    caption(fig, 'Forty independent paths of the same process, its mean (in black) and the band of plus or minus two standard deviations (in orange), computed over 400 paths. For a stationary process, the band keeps the same position and the same width at all dates; for a deterministic trend, it rises with the date; for a random walk, it keeps widening.');
+  };
+
+  /* ---- Représentation de Wold : réponse à un choc ---- */
+  F['reponse-choc'] = function (fig) {
+    var H = 30;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Effect of the shock after 5 periods, ψ₅</div><div class="fi-grand" data-p5></div><div class="fi-petit">Sum of the ψⱼ² (variance of the process for σ² = 1): <span data-s></span></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var f1 = curseur(c, 'Coefficient φ₁', -1.5, 1.8, 0.9, 0.05), f2 = curseur(c, 'Coefficient φ₂', -0.95, 0.5, -0.3, 0.05);
+    function update() {
+      var a = f1.v(), b = f2.v(), psi = [1, a];
+      for (var j = 2; j <= H; j++) psi.push(a * psi[j - 1] + b * psi[j - 2]);
+      var stat = a + b < 1 && b - a < 1 && Math.abs(b) < 1;
+      var lim = Math.max(1.2, Math.min(4, Math.max.apply(null, psi.map(Math.abs)) * 1.1));
+      vider(z);
+      var R = repere(z, { x: [-0.8, H + 0.8], y: [-lim, lim], xt: [0, 5, 10, 15, 20, 25, 30], yt: graduations(-lim, lim), xf: function (v) { return v; }, xl: 'periods j after the shock', label: 'Coefficients ψⱼ of the infinite moving average representation' });
+      R.svg.style.width = '100%';
+      el('line', { x1: R.X(-0.8), x2: R.X(H + 0.8), y1: R.Y(0), y2: R.Y(0), stroke: '#c9ccd4' }, R.g);
+      psi.forEach(function (v, j) {
+        var w = (R.X(1) - R.X(0)) * 0.6, vv = Math.max(-lim, Math.min(lim, v));
+        el('rect', { x: R.X(j) - w / 2, y: R.Y(Math.max(0, vv)), width: w, height: Math.abs(R.Y(vv) - R.Y(0)), fill: stat ? BLEU : ROUGE }, R.g);
+      });
+      var s = psi.reduce(function (x, v) { return x + v * v; }, 0);
+      c.querySelector('[data-p5]').textContent = fr(psi[5], 3);
+      c.querySelector('[data-s]').textContent = stat ? fr(s, 3) : 'unbounded';
+      c.querySelector('[data-st]').textContent = stat ? (a * a + 4 * b < 0 ? 'Stationary, complex roots: the response oscillates while dying out.' : 'Stationary: the response dies out.') : 'Not stationary: the effect of the shock does not die out.';
+      f1.aff(fr(a, 2)); f2.aff(fr(b, 2));
+    }
+    lien([f1.inp, f2.inp], update); update();
+    caption(fig, 'Process Xₜ = φ₁Xₜ₋₁ + φ₂Xₜ₋₂ + εₜ. The coefficient ψⱼ of its representation Xₜ = Σ ψⱼ εₜ₋ⱼ measures the effect, after j periods, of a unit shock. It satisfies the same recurrence as the process: ψⱼ = φ₁ψⱼ₋₁ + φ₂ψⱼ₋₂, with ψ₀ = 1 and ψ₁ = φ₁. When the process is stationary, the ψⱼ decay and the sum of their squares is finite: this is the condition of the Wold representation.');
+  };
+
+  /* ---- Bandes de Bartlett et test de Ljung-Box ---- */
+  F['bandes-bartlett'] = function (fig) {
+    var seed = 14, H = 20;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Autocorrelations outside the band</div><div class="fi-grand" data-k></div><div class="fi-petit">Ljung-Box statistic Q(20): <span data-q></span></div><div class="fi-petit">p-value: <span data-p></span></div>');
+    var nn = curseur(c, 'Number of observations n', 50, 500, 150, 10);
+    var serie = choixListe(c, 'Series', ['white noise', 'AR(1) with coefficient 0.3']);
+    var nouveau = bouton(c, 'New draw →');
+    function update() {
+      var n = nn.v(), E = normales(seed, n + 50), x = [], v = 0, a = serie.value === '1' ? 0.3 : 0;
+      for (var t = 0; t < n + 50; t++) { v = a * v + E[t]; if (t >= 50) x.push(v); }
+      var r = acfEmp(x, H).slice(1), b = 1.96 / Math.sqrt(n);
+      var Q = n * (n + 2) * r.reduce(function (s, v, h) { return s + v * v / (n - h - 1); }, 0), p = chi2Sup(Q, H);
+      vider(z);
+      var R = repere(z, { x: [0.3, H + 0.7], y: [-0.4, 0.5], xt: [1, 5, 10, 15, 20], yt: [-0.4, -0.2, 0, 0.2, 0.4], xf: function (v) { return v; }, xl: 'lag h', label: 'Sample autocorrelations and 95% band' });
+      R.svg.style.width = '100%';
+      el('rect', { x: R.X(0.3), y: R.Y(b), width: R.X(H + 0.7) - R.X(0.3), height: R.Y(-b) - R.Y(b), fill: 'rgba(36,72,199,.08)' }, R.g);
+      el('line', { x1: R.X(0.3), x2: R.X(H + 0.7), y1: R.Y(0), y2: R.Y(0), stroke: '#c9ccd4' }, R.g);
+      var hors = 0;
+      r.forEach(function (v, h) {
+        var out = Math.abs(v) > b; if (out) hors++;
+        var w = (R.X(2) - R.X(1)) * 0.55;
+        el('rect', { x: R.X(h + 1) - w / 2, y: R.Y(Math.max(0, v)), width: w, height: Math.abs(R.Y(v) - R.Y(0)), fill: out ? ROUGE : BLEU }, R.g);
+      });
+      c.querySelector('[data-k]').textContent = hors + ' / ' + H;
+      c.querySelector('[data-q]').textContent = fr(Q, 2);
+      c.querySelector('[data-p]').textContent = fr(p, 3);
+      nn.aff(n);
+    }
+    lien([nn.inp, serie], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
+    caption(fig, 'Sample autocorrelations of the first 20 lags and band ±1.96/√n. For a white noise, each bar falls outside the band with a probability of about 5%: over twenty lags, a red bar is expected from time to time without the series having any memory. The Ljung-Box test avoids this trap by testing the twenty autocorrelations jointly. With an AR(1) with coefficient 0.3, the first-order autocorrelation falls clearly outside the band and the test rejects as soon as n is large enough.');
+  };
+
+  /* ---- MA(1) : autocorrélation d'ordre 1 et inversibilité ---- */
+  F['ma1-inversibilite'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">First-order autocorrelation, ρ(1)</div><div class="fi-grand" data-r></div><div class="fi-petit">Same autocorrelation for θ′ = 1/θ = <span data-i></span></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var th = curseur(c, 'Coefficient θ', -3, 3, 0.5, 0.05);
+    var R = repere(z, { x: [-3, 3], y: [-0.6, 0.6], xt: [-3, -2, -1, 0, 1, 2, 3], yt: [-0.5, -0.25, 0, 0.25, 0.5], xf: function (v) { return fr(v, 0); }, xl: 'θ', label: 'First-order autocorrelation of an MA(1) as a function of θ' });
+    R.svg.style.width = '100%';
+    el('rect', { x: R.X(-1), y: R.Y(0.6), width: R.X(1) - R.X(-1), height: R.Y(-0.6) - R.Y(0.6), fill: 'rgba(31,122,77,.08)' }, R.g);
+    var pts = []; for (var v = -3; v <= 3.0001; v += 0.02) pts.push([v, v / (1 + v * v)]);
+    el('path', { d: chemin(pts, R.X, R.Y), fill: 'none', stroke: BLEU, 'stroke-width': 2.2 }, R.g);
+    [-0.5, 0.5].forEach(function (y) { el('line', { x1: R.X(-3), x2: R.X(3), y1: R.Y(y), y2: R.Y(y), stroke: GRIS, 'stroke-dasharray': '4 4' }, R.g); });
+    var ligne = el('line', { stroke: ORANGE, 'stroke-dasharray': '4 4', 'stroke-width': 1.5 }, R.g), p1 = el('circle', { r: 6, fill: BLEU }, R.svg), p2 = el('circle', { r: 6, fill: '#fff', stroke: ORANGE, 'stroke-width': 2.5 }, R.svg);
+    txt(R.svg, R.X(0), R.Y(0.6) + 14, 'invertible region |θ| < 1', 'middle', { fill: VERT });
+    function update() {
+      var t = th.v(), r = t / (1 + t * t);
+      p1.setAttribute('cx', R.X(t)); p1.setAttribute('cy', R.Y(r));
+      var ok = Math.abs(t) > 1e-9;
+      p2.style.display = ok && Math.abs(1 / t) <= 3 ? '' : 'none';
+      if (ok) { p2.setAttribute('cx', R.X(1 / t)); p2.setAttribute('cy', R.Y(r)); ligne.setAttribute('x1', R.X(t)); ligne.setAttribute('x2', R.X(Math.max(-3, Math.min(3, 1 / t)))); ligne.setAttribute('y1', R.Y(r)); ligne.setAttribute('y2', R.Y(r)); }
+      c.querySelector('[data-r]').textContent = fr(r, 3);
+      c.querySelector('[data-i]').textContent = ok ? fr(1 / t, 3) : '—';
+      c.querySelector('[data-st]').textContent = Math.abs(t) < 1 ? 'Invertible representation: the shock εₜ can be reconstructed from the past of the series.' : (Math.abs(t) === 1 ? 'Unit root of the polynomial Θ: non-invertible representation.' : 'Non-invertible representation: the one with parameter 1/θ is preferred.');
+      th.aff(fr(t, 2));
+    }
+    lien([th.inp], update); update();
+    caption(fig, 'For an MA(1), Xₜ = εₜ + θεₜ₋₁, the first-order autocorrelation equals θ/(1 + θ²) and never exceeds 1/2 in absolute value (grey dashed lines). The parameters θ and 1/θ (orange point) give the same autocorrelation: the data cannot distinguish them, and by convention the invertible representation, |θ| < 1 (green region), is retained.');
+  };
+
+  /* ---- AR(2) : triangle de stationnarité et autocorrélations ---- */
+  F['triangle-ar2'] = function (fig) {
+    var H = 20;
+    var gr = grille(fig);
+    var svg = el('svg', { viewBox: '0 0 480 450', class: 'fi-graphe', role: 'img', 'aria-label': 'Stationarity triangle and autocorrelations of an AR(2)' }, gr);
+    var c = cotes(gr, '<div class="fi-petit">Regime</div><div class="fi-grand" data-reg style="font-size:22px;line-height:30px"></div><div class="fi-petit" data-det style="margin-top:6px"></div>');
+    var f1 = curseur(c, 'Coefficient φ₁', -2, 2, 1, 0.05), f2 = curseur(c, 'Coefficient φ₂', -1, 1, -0.5, 0.05);
+    var X = function (a) { return 50 + (a + 2.2) / 4.4 * 410; }, Y = function (b) { return 230 - (b + 1.2) / 2.4 * 210; };
+    el('path', { d: 'M' + X(-2) + ' ' + Y(-1) + 'L' + X(2) + ' ' + Y(-1) + 'L' + X(0) + ' ' + Y(1) + 'Z', fill: 'rgba(36,72,199,.07)', stroke: BLEU, 'stroke-width': 1.5 }, svg);
+    var para = []; for (var a = -2; a <= 2.0001; a += 0.05) para.push([a, -a * a / 4]);
+    el('path', { d: chemin(para, X, Y), fill: 'none', stroke: ORANGE, 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+    el('line', { x1: X(-2.2), x2: X(2.2), y1: Y(0), y2: Y(0), stroke: '#e3e5ea' }, svg); el('line', { x1: X(0), x2: X(0), y1: Y(-1.2), y2: Y(1.2), stroke: '#e3e5ea' }, svg);
+    txt(svg, X(2.2), Y(0) - 6, 'φ₁', 'end'); txt(svg, X(0) + 6, Y(1.2) + 12, 'φ₂', 'start');
+    txt(svg, X(0), Y(-0.62), 'complex roots', 'middle', { fill: ORANGE }); txt(svg, X(0), Y(0.3), 'real roots', 'middle', { fill: BLEU });
+    var pt = el('circle', { r: 7, fill: ROUGE, stroke: '#fff', 'stroke-width': 2 }, svg);
+    var g = el('g', {}, svg);
+    var P = { X: function (h) { return 50 + (h - 0.5) / H * 410; }, Y: function (v) { return 345 - v * 85; } };
+    svg.addEventListener('click', function (e) {
+      var r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) * 480 / r.width, sy = (e.clientY - r.top) * 450 / r.height;
+      if (sy > 240) return;
+      f1.inp.value = Math.round(((sx - 50) / 410 * 4.4 - 2.2) * 20) / 20; f2.inp.value = Math.round(((230 - sy) / 210 * 2.4 - 1.2) * 20) / 20; update();
+    });
+    svg.style.cursor = 'crosshair';
+    function update() {
+      var a = f1.v(), b = f2.v(), stat = a + b < 1 && b - a < 1 && Math.abs(b) < 1, cplx = a * a + 4 * b < 0;
+      pt.setAttribute('cx', X(a)); pt.setAttribute('cy', Y(b));
+      vider(g);
+      el('line', { x1: 50, x2: 460, y1: P.Y(0), y2: P.Y(0), stroke: '#c9ccd4' }, g);
+      txt(g, 50, 262, 'autocorrelation ρ(h)', 'start');
+      [1, 5, 10, 15, 20].forEach(function (h) { txt(g, P.X(h), 446, h); });
+      var reg, det;
+      if (stat) {
+        var r = acfArma(a, b, 0, H).slice(1);
+        r.forEach(function (v, k) { var w = 410 / H * 0.55; el('rect', { x: P.X(k + 1) - w / 2, y: P.Y(Math.max(0, v)), width: w, height: Math.abs(P.Y(v) - P.Y(0)), fill: BLEU }, g); });
+        if (cplx) {
+          var per = 2 * Math.PI / Math.acos(a / (2 * Math.sqrt(-b)));
+          reg = 'Stationary, damped cycles'; det = 'Pseudo-period: ' + fr(per, 1) + ' periods; damping √(−φ₂) = ' + fr(Math.sqrt(-b), 2) + ' per period.';
+        } else { reg = 'Stationary, exponential decay'; det = 'ρ(1) = φ₁/(1 − φ₂) = ' + fr(a / (1 - b), 3) + '.'; }
+      } else { reg = 'Not stationary'; det = 'The point is outside the triangle φ₁ + φ₂ < 1, φ₂ − φ₁ < 1, |φ₂| < 1.'; txt(g, 255, 350, 'no autocorrelation defined', 'middle', { fill: ROUGE }); }
+      c.querySelector('[data-reg]').textContent = reg; c.querySelector('[data-det]').textContent = det;
+      f1.aff(fr(a, 2)); f2.aff(fr(b, 2));
+    }
+    lien([f1.inp, f2.inp], update); update();
+    caption(fig, 'At the top, the plane of the coefficients (φ₁, φ₂): the AR(2) process is stationary inside the triangle, and its roots are complex below the parabola φ₁² + 4φ₂ = 0. Click in the plane or use the sliders. At the bottom, the corresponding autocorrelations: exponential decay above the parabola, damped sine wave below.');
+  };
+
+  /* ---- VAR(1) : fonctions de réponse orthogonalisées ---- */
+  F['irf-var'] = function (fig) {
+    var H = 15;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Response of x₁ after 1 period</div><div class="fi-grand" data-r1></div><div class="fi-petit">Largest modulus of the eigenvalues: <span data-vp></span></div>');
+    var a12 = curseur(c, 'Effect of x₂ on x₁ (a₁₂)', -0.6, 0.6, 0.3, 0.05), a21 = curseur(c, 'Effect of x₁ on x₂ (a₂₁)', -0.6, 0.6, 0, 0.05), rho = curseur(c, 'Correlation of the shocks', -0.8, 0.8, 0.4, 0.05);
+    var choc = choixListe(c, 'Shock on', ['x₁', 'x₂']), ordre = choixListe(c, 'Cholesky ordering', ['x₁ then x₂', 'x₂ then x₁']);
+    function update() {
+      var A = [[0.5, a12.v()], [a21.v(), 0.6]], r = rho.v(), k = Number(choc.value);
+      var Pm = ordre.value === '0' ? [[1, 0], [r, Math.sqrt(1 - r * r)]] : [[Math.sqrt(1 - r * r), r], [0, 1]];
+      var v = [Pm[0][k], Pm[1][k]], rep = [];
+      for (var h = 0; h <= H; h++) { rep.push(v.slice()); v = [A[0][0] * v[0] + A[0][1] * v[1], A[1][0] * v[0] + A[1][1] * v[1]]; }
+      var tr = A[0][0] + A[1][1], det = A[0][0] * A[1][1] - A[0][1] * A[1][0], disc = tr * tr - 4 * det;
+      var mod = disc >= 0 ? Math.max(Math.abs((tr + Math.sqrt(disc)) / 2), Math.abs((tr - Math.sqrt(disc)) / 2)) : Math.sqrt(det);
+      vider(z);
+      var R = repere(z, { x: [0, H], y: [-0.6, 1.2], xt: [0, 5, 10, 15], yt: [-0.5, 0, 0.5, 1], xf: function (v) { return v; }, xl: 'horizon h', label: 'Responses of x₁ and x₂ to an orthogonalised shock' });
+      R.svg.style.width = '100%';
+      el('line', { x1: R.X(0), x2: R.X(H), y1: R.Y(0), y2: R.Y(0), stroke: '#c9ccd4' }, R.g);
+      el('path', { d: chemin(rep.map(function (v, h) { return [h, v[0]]; }), R.X, R.Y), fill: 'none', stroke: BLEU, 'stroke-width': 2.5 }, R.g);
+      el('path', { d: chemin(rep.map(function (v, h) { return [h, v[1]]; }), R.X, R.Y), fill: 'none', stroke: ORANGE, 'stroke-width': 2.5 }, R.g);
+      txt(R.svg, R.X(H) - 4, R.Y(1.2) + 14, 'x₁', 'end', { fill: BLEU, 'font-size': 14 }); txt(R.svg, R.X(H) - 4, R.Y(1.2) + 30, 'x₂', 'end', { fill: ORANGE, 'font-size': 14 });
+      c.querySelector('[data-r1]').textContent = fr(rep[1][0], 3);
+      c.querySelector('[data-vp]').textContent = fr(mod, 3) + (mod < 1 ? ' (stationary)' : ' (not stationary)');
+      a12.aff(fr(a12.v(), 2)); a21.aff(fr(a21.v(), 2)); rho.aff(fr(r, 2));
+    }
+    lien([a12.inp, a21.inp, rho.inp, choc, ordre], update); update();
+    caption(fig, 'Two-variable VAR(1), with a₁₁ = 0.5 and a₂₂ = 0.6. The curves give the response of x₁ (blue) and x₂ (orange) to an orthogonalised one-standard-deviation shock. When the shocks are correlated, the response at date 0 depends on the Cholesky ordering: the variable placed first can affect the other instantaneously, not the other way round. With a₂₁ = 0, x₁ does not Granger-cause x₂: a shock on x₁ reaches x₂ only through the instantaneous correlation of the shocks.');
+  };
+
+  /* ---- Cointégration et force de rappel ---- */
+  F['cointegration'] = function (fig) {
+    var seed = 6, n = 200, beta = 1;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Engle-Granger test on the deviation</div><div class="fi-grand" data-t></div><div class="fi-petit">5% critical value: −3.34</div><div class="fi-petit" data-v style="margin-top:6px"></div><div class="fi-petit">Half-life of a deviation: <span data-hl></span></div>');
+    var lam = curseur(c, 'Restoring force λ', -0.6, 0, -0.2, 0.01), nouveau = bouton(c, 'New series →');
+    function update() {
+      var l = lam.v(), E = normales(seed, 2 * n), x = [0], zz = [0], y = [0];
+      for (var t = 1; t < n; t++) { x.push(x[t - 1] + E[t]); zz.push((1 + l) * zz[t - 1] + 0.7 * E[n + t]); y.push(2 + beta * x[t] + zz[t]); }
+      /* régression statique de y sur x, puis test de Dickey-Fuller augmenté (sans constante, un retard) sur les résidus */
+      var m = mco(x.map(function (v) { return [1, v]; }), y), u = y.map(function (v, t) { return v - m.b[0] - m.b[1] * x[t]; });
+      var s11 = 0, s12 = 0, s22 = 0, r1 = 0, r2 = 0, k, du = [];
+      for (t = 2; t < n; t++) { var a = u[t - 1], b = u[t - 1] - u[t - 2], d = u[t] - u[t - 1]; s11 += a * a; s12 += a * b; s22 += b * b; r1 += a * d; r2 += b * d; du.push([a, b, d]); }
+      var det = s11 * s22 - s12 * s12, g = (s22 * r1 - s12 * r2) / det, dl = (s11 * r2 - s12 * r1) / det, scr = 0;
+      du.forEach(function (q) { var e = q[2] - g * q[0] - dl * q[1]; scr += e * e; });
+      var tg = g / Math.sqrt(scr / (du.length - 2) * s22 / det);
+      vider(z);
+      var bo = bornes(x.concat(y));
+      var R = repere(z, { x: [0, n], y: bo, xt: [0, 50, 100, 150, 200], yt: graduations(bo[0], bo[1]), xf: function (v) { return v; }, label: 'Two integrated series and their deviation', h: 260 });
+      R.svg.style.width = '100%';
+      el('path', { d: chemin(x.map(function (v, t) { return [t, v]; }), R.X, R.Y), fill: 'none', stroke: BLEU, 'stroke-width': 1.6 }, R.g);
+      el('path', { d: chemin(y.map(function (v, t) { return [t, v]; }), R.X, R.Y), fill: 'none', stroke: ORANGE, 'stroke-width': 1.6 }, R.g);
+      txt(R.svg, R.ml + 4, 24, 'xₜ', 'start', { fill: BLEU, 'font-size': 14 }); txt(R.svg, R.ml + 26, 24, 'yₜ', 'start', { fill: ORANGE, 'font-size': 14 });
+      var bz = bornes(u);
+      var R2 = repere(z, { x: [0, n], y: bz, xt: [0, 50, 100, 150, 200], yt: graduations(bz[0], bz[1], 3), xf: function (v) { return v; }, xl: 'date t', label: 'Deviation from the long-run relationship', h: 170 });
+      R2.svg.style.width = '100%';
+      el('line', { x1: R2.X(0), x2: R2.X(n), y1: R2.Y(0), y2: R2.Y(0), stroke: '#c9ccd4' }, R2.g);
+      el('path', { d: chemin(u.map(function (v, t) { return [t, v]; }), R2.X, R2.Y), fill: 'none', stroke: VERT, 'stroke-width': 1.4 }, R2.g);
+      txt(R2.svg, R2.ml + 4, 24, 'deviation ẑₜ', 'start', { fill: VERT, 'font-size': 13 });
+      c.querySelector('[data-t]').textContent = fr(tg, 2);
+      c.querySelector('[data-t]').style.color = tg < -3.34 ? VERT : ROUGE;
+      c.querySelector('[data-v]').textContent = tg < -3.34 ? 'The absence of cointegration is rejected at the 5% level.' : 'The absence of cointegration is not rejected at the 5% level.';
+      c.querySelector('[data-hl]').textContent = l < 0 ? fr(Math.log(0.5) / Math.log(1 + l), 1) + ' periods' : 'infinite';
+      lam.aff(fr(l, 2));
+    }
+    lien([lam.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
+    caption(fig, 'The series x is a random walk; y follows 2 + x, up to a deviation that shrinks at rate λ each period. At the top, the two series, both integrated of order 1; at the bottom, the estimated deviation from their long-run relationship. With λ < 0, the deviation is stationary: the series are cointegrated, and the Engle-Granger test detects it all the better as the restoring force is strong. With λ = 0, the deviation becomes a random walk: the series drift apart.');
+  };
+
+  /* ---- ARCH(1) : queues épaisses ---- */
+  F['arch-queues'] = function (fig) {
+    var seed = 33, n = 5000;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Kurtosis</div><div class="fi-petit" style="margin-top:4px">theoretical</div><div class="fi-grand" data-kt style="font-size:26px"></div><div class="fi-petit">empirical (5,000 draws): <span data-ke></span></div><div class="fi-petit">Returns beyond 3 standard deviations: <span data-q></span> (normal distribution: 0.27%)</div>');
+    var al = curseur(c, 'Coefficient α', 0, 0.8, 0.4, 0.02), nouveau = bouton(c, 'New draw →');
+    function update() {
+      var a = al.v(), w = 1 - a, E = normales(seed, n + 100), e = 0, x = [];
+      for (var t = 0; t < n + 100; t++) { e = Math.sqrt(w + a * e * e) * E[t]; if (t >= 100) x.push(e); }
+      var m2 = moyenne(x.map(function (v) { return v * v; })), m4 = moyenne(x.map(function (v) { return v * v * v * v; })), sd = Math.sqrt(m2);
+      var zst = x.map(function (v) { return v / sd; }), q = zst.filter(function (v) { return Math.abs(v) > 3; }).length / n;
+      vider(z);
+      var R = repere(z, { x: [-5, 5], y: [0, 0.75], xt: [-4, -2, 0, 2, 4], yt: [0, 0.25, 0.5, 0.75], xf: function (v) { return fr(v, 0); }, xl: 'standardised return', label: 'Histogram of returns and density of the normal distribution' });
+      R.svg.style.width = '100%';
+      histogramme(R.g, R.X, R.Y, zst, -5, 5, 0.25, BLEU);
+      el('path', { d: densiteNormale(R.X, R.Y, -5, 5), fill: 'none', stroke: ROUGE, 'stroke-width': 2 }, R.g);
+      c.querySelector('[data-kt]').textContent = 3 * a * a < 1 ? fr(3 * (1 - a * a) / (1 - 3 * a * a), 2) : 'infinite';
+      c.querySelector('[data-ke]').textContent = fr(m4 / (m2 * m2), 2);
+      c.querySelector('[data-q]').textContent = fr(100 * q, 2) + '%';
+      al.aff(fr(a, 2));
+    }
+    lien([al.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
+    caption(fig, 'Returns εₜ = σₜηₜ of an ARCH(1), with σₜ² = (1 − α) + αεₜ₋₁² and Gaussian ηₜ, scaled to a variance of 1 and compared with the normal distribution (in red). As α increases, the distribution becomes more peaked at the centre and its tails thicken: large moves are much more frequent than the normal distribution predicts. Beyond α = 1/√3 ≈ 0.58, the fourth moment no longer exists and the sample kurtosis varies strongly from one draw to the next.');
+  };
+
+  /* ---- Stationnarité en moyenne et en variance : quatre formes de séries ---- */
+  F['formes-series'] = function (fig) {
+    var n = 200, seed = 21, L = 10;
+    var gr = grille(fig);
+    gr.style.alignItems = 'flex-start';
+    gr.style.gap = '12px 32px';
+    var cas = ['Stationary in mean and in variance', 'Not stationary in mean', 'Not stationary in variance', 'Not stationary in mean or in variance'];
+    var zones = cas.map(function (t) {
+      var z = zone(gr);
+      z.style.flex = '1 1 300px';
+      var h = document.createElement('div');
+      h.className = 'fi-petit';
+      h.style.fontWeight = '600';
+      h.textContent = t;
+      z.appendChild(h);
+      var d = document.createElement('div');
+      z.appendChild(d);
+      return d;
+    });
+    var bas = document.createElement('div');
+    fig.appendChild(bas);
+    var nouveau = bouton(bas, 'New draw →');
+    function locales(x) {
+      var m = [], s = [];
+      for (var t = 0; t < x.length; t++) {
+        var a = Math.max(0, t - L), b = Math.min(x.length - 1, t + L), w = x.slice(a, b + 1);
+        var mm = moyenne(w);
+        m.push(mm);
+        s.push(Math.sqrt(w.reduce(function (acc, v) { return acc + (v - mm) * (v - mm); }, 0) / w.length));
+      }
+      return { m: m, s: s };
+    }
+    function update() {
+      var E = normales(seed, 4 * n), S4 = [[], [], [], []], u = [0, 0, 0, 0];
+      for (var t = 0; t < n; t++) {
+        for (var k = 0; k < 4; k++) u[k] = 0.5 * u[k] + E[k * n + t];
+        S4[0].push(10 + u[0]);
+        S4[1].push(4 + 0.06 * t + u[1]);
+        S4[2].push(10 + (0.15 + 0.022 * t) * u[2]);
+        S4[3].push(5 * Math.exp(0.011 * t) * (1 + 0.1 * u[3]));
+      }
+      S4.forEach(function (x, k) {
+        var d = zones[k], loc = locales(x);
+        while (d.firstChild) d.removeChild(d.firstChild);
+        var bas_ = loc.m.map(function (v, t) { return v - 2 * loc.s[t]; }), haut = loc.m.map(function (v, t) { return v + 2 * loc.s[t]; });
+        var lo = Math.min(Math.min.apply(null, x), Math.min.apply(null, bas_)), hi = Math.max(Math.max.apply(null, x), Math.max.apply(null, haut));
+        var marge = (hi - lo) * 0.06;
+        lo -= marge; hi += marge;
+        var R = repere(d, { x: [0, n - 1], y: [lo, hi], xt: [0, 50, 100, 150], yt: graduations(lo, hi, 3), xf: function (v) { return v; }, yf: function (v) { return fr(v, 0); }, xl: 'date t', label: cas[k], w: 480, h: 220 });
+        R.svg.style.width = '100%';
+        el('path', { d: chemin(x.map(function (v, t) { return [t, v]; }), R.X, R.Y), fill: 'none', stroke: BLEU, 'stroke-width': 1.2 }, R.g);
+        el('path', { d: chemin(loc.m.map(function (v, t) { return [t, v]; }), R.X, R.Y), fill: 'none', stroke: NOIR, 'stroke-width': 2 }, R.g);
+        [bas_, haut].forEach(function (y) { el('path', { d: chemin(y.map(function (v, t) { return [t, v]; }), R.X, R.Y), fill: 'none', stroke: ORANGE, 'stroke-width': 2, 'stroke-dasharray': '6 4' }, R.g); });
+      });
+    }
+    nouveau.addEventListener('click', function () { seed = graine(); update(); });
+    update();
+    caption(fig, 'Four simulated series, with their local mean (in black, computed over the 21 dates surrounding each date) and an envelope of plus or minus two local standard deviations (in orange). A stationary series oscillates around a fixed mean, within a band of constant width, like the regular trace of an electrocardiogram. A trend makes the series non-stationary in mean: the band rises without widening, and the first difference makes it stationary. A growing dispersion gives the series the shape of a funnel: the mean is stable, but the series is not stationary in variance. Exponential growth combines both defects: the log difference, which turns the series into a growth rate, makes it stationary in variance and in mean.');
+  };
+
+  /* ---- Algorithme des k-means pas à pas ---- */
+  F['kmeans'] = function (fig) {
+    var COUL = ['#2448c7', '#b3261e', '#1f7a4d', '#d98e04', '#7b3fb5', '#0e8a8a'];
+    var G = [[2, 2.6], [2.6, 7.6], [7.2, 2.2], [7.6, 7.2]], P = [], E = normales(5, 240);
+    for (var i = 0; i < 120; i++) { var g0 = G[i % 4]; P.push([g0[0] + 0.85 * E[2 * i], g0[1] + 0.85 * E[2 * i + 1]]); }
+    var n = P.length, gx = moyenne(P.map(function (p) { return p[0]; })), gy = moyenne(P.map(function (p) { return p[1]; })), IT = 0;
+    P.forEach(function (p) { IT += (p[0] - gx) * (p[0] - gx) + (p[1] - gy) * (p[1] - gy); });
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Assignments carried out</div><div class="fi-grand" data-it></div><div class="fi-petit">Share of within-cluster inertia: <span data-iw></span></div><div class="fi-petit" data-st style="margin-top:6px"></div><div class="fi-petit" data-h style="margin-top:6px"></div>');
+    var kk = curseur(c, 'Number of clusters k', 2, 6, 4);
+    var bPas = bouton(c, 'Next step →'), bFin = bouton(c, 'Run to convergence →'), bInit = bouton(c, 'New initialisation →');
+    [bPas, bFin, bInit].forEach(function (b) { b.style.display = 'block'; b.style.marginTop = '10px'; });
+    var m, lab, phase, it, conv, traces, hist = [], etat;
+    function initialiser() {
+      var k = kk.v(), pris = [];
+      while (pris.length < k) { var j = Math.floor(Math.random() * n); if (pris.indexOf(j) < 0) pris.push(j); }
+      m = pris.map(function (j) { return P[j].slice(); });
+      traces = m.map(function (p) { return [p.slice()]; });
+      lab = null; phase = 'A'; it = 0; conv = false;
+      etat = 'Initialisation: ' + k + ' individuals drawn at random serve as starting centres.';
+    }
+    function partInertie() {
+      if (!lab) return null;
+      var k = m.length, sx = new Array(k).fill(0), sy = new Array(k).fill(0), nb = new Array(k).fill(0), w = 0;
+      P.forEach(function (p, i) { sx[lab[i]] += p[0]; sy[lab[i]] += p[1]; nb[lab[i]]++; });
+      P.forEach(function (p, i) { var j = lab[i], bx = sx[j] / nb[j], by = sy[j] / nb[j]; w += (p[0] - bx) * (p[0] - bx) + (p[1] - by) * (p[1] - by); });
+      return w / IT;
+    }
+    function etape() {
+      if (conv) return;
+      if (phase === 'A') {
+        var nouv = P.map(function (p, i) {
+          var best = lab ? lab[i] : 0, db = Infinity;
+          if (lab) { var a = m[lab[i]]; db = (p[0] - a[0]) * (p[0] - a[0]) + (p[1] - a[1]) * (p[1] - a[1]); }
+          m.forEach(function (a, j) { var d = (p[0] - a[0]) * (p[0] - a[0]) + (p[1] - a[1]) * (p[1] - a[1]); if (d < db) { db = d; best = j; } });
+          return best;
+        });
+        var change = !lab || nouv.some(function (v, i) { return v !== lab[i]; });
+        if (!change) {
+          conv = true;
+          etat = 'Convergence: no individual changes cluster any more. The partition obtained depends on the starting centres.';
+          hist.push(partInertie());
+          return;
+        }
+        lab = nouv; it++; phase = 'M';
+        etat = 'Assignment: each individual joins the cluster of the nearest centre.';
+      } else {
+        m = m.map(function (a, j) {
+          var sx = 0, sy = 0, nb = 0;
+          P.forEach(function (p, i) { if (lab[i] === j) { sx += p[0]; sy += p[1]; nb++; } });
+          return nb ? [sx / nb, sy / nb] : a;
+        });
+        m.forEach(function (a, j) { traces[j].push(a.slice()); });
+        phase = 'A';
+        etat = 'Update: each centre is replaced by the barycentre of its cluster.';
+      }
+    }
+    function dessiner() {
+      vider(z);
+      var R = repere(z, { x: [-1, 11], y: [-1, 11], xt: [0, 2, 4, 6, 8, 10], yt: [0, 2, 4, 6, 8, 10], xf: function (v) { return v; }, yf: function (v) { return v; }, label: 'Cloud of individuals, clusters and centres', h: 420 });
+      R.svg.style.width = '100%';
+      P.forEach(function (p, i) { el('circle', { cx: R.X(p[0]), cy: R.Y(p[1]), r: 4.5, fill: lab ? COUL[lab[i]] : GRIS, 'fill-opacity': 0.75 }, R.g); });
+      traces.forEach(function (tr, j) { if (tr.length > 1) el('path', { d: chemin(tr, R.X, R.Y), fill: 'none', stroke: COUL[j], 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, R.g); });
+      m.forEach(function (a, j) {
+        var x = R.X(a[0]), y = R.Y(a[1]), s = 9;
+        el('path', { d: 'M' + x + ' ' + (y - s) + 'L' + (x + s) + ' ' + y + 'L' + x + ' ' + (y + s) + 'L' + (x - s) + ' ' + y + 'Z', fill: COUL[j], stroke: NOIR, 'stroke-width': 2 }, R.g);
+      });
+      c.querySelector('[data-it]').textContent = it;
+      var q = partInertie();
+      c.querySelector('[data-iw]').textContent = q === null ? '—' : fr(100 * q, 1) + '%';
+      c.querySelector('[data-st]').textContent = etat;
+      c.querySelector('[data-h]').textContent = hist.length ? 'Shares obtained at convergence over successive initialisations: ' + hist.slice(-6).map(function (v) { return fr(100 * v, 1) + '%'; }).join(' ; ') : '';
+      kk.aff(m.length);
+    }
+    bPas.addEventListener('click', function () { etape(); dessiner(); });
+    bFin.addEventListener('click', function () { var g = 0; while (!conv && g++ < 200) etape(); dessiner(); });
+    bInit.addEventListener('click', function () { initialiser(); dessiner(); });
+    lien([kk.inp], function () { if (kk.v() !== m.length) { hist = []; initialiser(); dessiner(); } });
+    initialiser(); dessiner();
+    caption(fig, 'One hundred and twenty individuals spread over four groups. Each step alternates the assignment of each individual to the nearest centre and the move of each centre to the barycentre of its cluster; the dotted lines trace the path of the centres. The within-cluster inertia decreases at each step, and the algorithm stops when no individual changes cluster any more. By rerunning several initialisations, one sees that the final partition depends on them: some stop at a local minimum, where two groups are merged into a single cluster while another is cut in two.');
+  };
+
   document.querySelectorAll('.figure-int[data-figure]').forEach(function (div) {
     var fig = document.createElement('figure');
     fig.style.margin = '0'; fig.style.textAlign = 'left';

@@ -375,6 +375,11 @@ Q['B.7.3'] = [('Sur un dendrogramme, la hauteur d’une fusion représente :', [
                'Un grand saut de hauteur indique qu’on fusionnerait des classes dissemblables.'),
               ('Le nombre de classes retenu doit aussi être interprétable et utile pour l’usage prévu.', VF, 0,
                'Le critère statistique se combine au jugement métier.')]
+R['B.7.4'] = ['Après chaque mise à jour, le centre d’une classe est son barycentre : c’est le point qui minimise la somme des carrés des distances aux individus de la classe.']
+Q['B.7.4'] = [('Après l’étape de mise à jour des \\(k\\)-means, le centre d’une classe est :', ['l’individu le plus central de la classe', 'le barycentre de la classe', 'le premier individu de la classe', 'le centre de départ'], 1,
+               'Le barycentre minimise la somme des carrés des distances aux individus de la classe.'),
+              ('La commande HCPC consolide par défaut la partition de la CAH par des \\(k\\)-means.', VF, 0,
+               'C’est l’option consol = TRUE : on part des barycentres des classes de la CAH, et l’inertie intra-classe ne peut que diminuer.')]
 
 # =============================================================================
 # Économétrie appliquée

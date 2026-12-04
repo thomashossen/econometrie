@@ -1235,6 +1235,8 @@ FIG_TITRES = {'mco-carres': 'Somme des carrés des résidus selon la pente',
               'anova': 'Analyse de la variance à un facteur',
               'acp-rotation': 'Trouver l’axe qui résume le mieux le nuage',
               'cah': 'Classification ascendante hiérarchique et dendrogramme',
+              'kmeans': 'L’algorithme des k-means pas à pas',
+              'formes-series': 'Stationnarité en moyenne et en variance : quatre formes de séries',
               'bollinger': 'Bandes de Bollinger',
               'drawdown': 'Drawdown maximal d’une stratégie',
               'logistique': 'Paramètres et forme de la courbe logistique',
@@ -1250,7 +1252,15 @@ FIG_TITRES = {'mco-carres': 'Somme des carrés des résidus selon la pente',
               'prevision-ar': 'Prévoir un AR(1) : retour à la moyenne ou marche aléatoire',
               'regression-fallacieuse': 'Régression fallacieuse entre deux marches aléatoires indépendantes',
               'dickey-fuller': 'La distribution de Dickey-Fuller',
-              'garch': 'Grappes de volatilité dans un modèle GARCH(1,1)'}
+              'garch': 'Grappes de volatilité dans un modèle GARCH(1,1)',
+              'stationnarite': 'Stationnarité : le comportement de nombreuses trajectoires',
+              'reponse-choc': 'Représentation de Wold : la réponse à un choc',
+              'bandes-bartlett': 'Autocorrélations d’un bruit blanc et test de Ljung-Box',
+              'ma1-inversibilite': 'MA(1) : autocorrélation d’ordre 1 et inversibilité',
+              'triangle-ar2': 'AR(2) : triangle de stationnarité et autocorrélations',
+              'irf-var': 'Fonctions de réponse d’un VAR(1)',
+              'cointegration': 'Cointégration et force de rappel',
+              'arch-queues': 'ARCH(1) : des queues plus épaisses que la loi normale'}
 FIG_TITRES = {k: _(v) for k, v in FIG_TITRES.items()}
 
 # Emplacement des figures interactives dans le fil du texte : (page, figure) -> (balise, rang), la figure
@@ -1269,6 +1279,8 @@ FIG_PLACE = {
     ('3.5.2', 'hetero-3d'): ('p', 1),
     ('3.5.2', 'mcp'): ('p', 3),
     ('3.5.3', 'autocorrelation'): ('p', 2),
+    ('3.5.3', 'formes-series'): ('ul', 2),
+    ('B.7.4', 'kmeans'): ('p', 3),
     ('3.6.1', 'multicolinearite'): ('p', 1),
     ('3.6.3', 'ridge'): ('p', 2),
     ('3.7.3', 'r2-ajuste'): ('div.enonce', 2),
@@ -1292,6 +1304,14 @@ FIG_PLACE = {
     ('6.3.1', 'regression-fallacieuse'): ('p', 5),
     ('6.3.2', 'dickey-fuller'): ('p', 5),
     ('6.5.2', 'garch'): ('p', 2),
+    ('6.1.1', 'stationnarite'): ('p', 5),
+    ('6.1.3', 'reponse-choc'): ('p', 4),
+    ('6.1.4', 'bandes-bartlett'): ('p', 4),
+    ('6.2.1', 'ma1-inversibilite'): ('p', 2),
+    ('6.2.2', 'triangle-ar2'): ('p', 2),
+    ('6.4.1', 'irf-var'): ('p', 5),
+    ('6.4.2', 'cointegration'): ('p', 5),
+    ('6.5.1', 'arch-queues'): ('p', 3),
 }
 
 

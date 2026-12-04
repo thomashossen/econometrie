@@ -80,6 +80,14 @@ ENTREES = {
     'Wold1938': ('Wold', '1938', None,
                  'Wold, H. (1938). A study in the analysis of stationary time series. Almqvist et Wiksell.'),
     # --- data mining ---
+    'ArthurVassilvitskii2007': ('Arthur et Vassilvitskii', '2007', 'https://dl.acm.org/doi/10.5555/1283383.1283494',
+                                'Arthur, D. et Vassilvitskii, S. (2007). k-means++: the advantages of careful seeding. Dans Proceedings of the Eighteenth Annual ACM-SIAM Symposium on Discrete Algorithms (p. 1027-1035). SIAM.'),
+    'HartiganWong1979': ('Hartigan et Wong', '1979', 'https://doi.org/10.2307/2346830',
+                         'Hartigan, J. A. et Wong, M. A. (1979). Algorithm AS 136: a k-means clustering algorithm. Journal of the Royal Statistical Society, Series C (Applied Statistics), 28(1), 100-108.'),
+    'Lloyd1982': ('Lloyd', '1982', 'https://doi.org/10.1109/TIT.1982.1056489',
+                  'Lloyd, S. P. (1982). Least squares quantization in PCM. IEEE Transactions on Information Theory, 28(2), 129-137.'),
+    'MacQueen1967': ('MacQueen', '1967', 'https://projecteuclid.org/euclid.bsmsp/1200512992',
+                     'MacQueen, J. (1967). Some methods for classification and analysis of multivariate observations. Dans L. M. Le Cam et J. Neyman (dir.), Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability (vol. 1, p. 281-297). University of California Press.'),
     'Johnson1967': ('Johnson', '1967', 'https://doi.org/10.1007/BF02289588',
                     'Johnson, S. C. (1967). Hierarchical clustering schemes. Psychometrika, 32(3), 241-254.'),
     'Levene1960': ('Levene', '1960', None,
@@ -98,7 +106,8 @@ COURS = {
                     'Bollerslev1986', 'BoxJenkins1970', 'DickeyFuller1979', 'Engle1982', 'EngleGranger1987', 'Granger1969',
                     'GrangerNewbold1974', 'Johansen1988', 'KPSS1992', 'MacKinnon2010', 'Phillips1986', 'SaidDickey1984',
                     'Sims1980', 'Wold1938'],
-    'data-mining': ['Johnson1967', 'Levene1960', 'Vapnik1995', 'Winer1991'],
+    'data-mining': ['ArthurVassilvitskii2007', 'HartiganWong1979', 'Johnson1967', 'Levene1960', 'Lloyd1982', 'MacQueen1967',
+                    'Vapnik1995', 'Winer1991'],
     'econometrie-appliquee': ['Bernard2004', 'Krishna2008', 'Wahl2004'],
 }
 

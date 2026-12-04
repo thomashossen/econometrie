@@ -1215,6 +1215,20 @@ Chaque ligne somme à \(s=2\), le tableau entier à \(ns=8\).
 
 (b) Les premières composantes concentrent l'information utile et éliminent une partie du bruit ; elles sont non corrélées, ce qui évite qu'un groupe de variables redondantes ne pèse trop dans les distances."""),
     ],
+    'B.7.4': [
+        (r"""On applique l'algorithme des \(k\)-means, avec \(k=2\), à quatre individus repérés sur une seule variable, aux valeurs 0, 2, 4 et 7 (poids égaux).
+
+(a) Dérouler l'algorithme à partir des centres de départ 0 et 2, jusqu'à la convergence.
+
+(b) Faire de même à partir des centres de départ 4 et 7.
+
+(c) Calculer l'inertie intra-classe des deux partitions obtenues. Que constate-t-on ?""",
+         r"""(a) Affectation : 0 rejoint le centre 0 ; 2, 4 et 7 rejoignent le centre 2. Mise à jour : les centres deviennent 0 et \(\frac{13}{3}\approx 4{,}33\). Affectation : 2, plus proche de 0 que de 4,33, change de classe, et les classes deviennent \(\{0,2\}\) et \(\{4,7\}\), de centres 1 et 5,5. Une nouvelle affectation ne change plus rien : l'algorithme s'arrête.
+
+(b) Affectation : 0, 2 et 4 rejoignent le centre 4 ; 7 rejoint le centre 7. Mise à jour : les centres deviennent 2 et 7. Chaque individu est déjà dans la classe du centre le plus proche (4 est à distance 2 du centre 2 et à distance 3 du centre 7) : l'algorithme s'arrête sur la partition \(\{0,2,4\}\), \(\{7\}\).
+
+(c) Pour \(\{0,2\}\), \(\{4,7\}\) : \(I_W=\frac{1}{4}(1+1+2{,}25+2{,}25)=1{,}625\). Pour \(\{0,2,4\}\), \(\{7\}\) : \(I_W=\frac{1}{4}(4+0+4+0)=2\). Les deux partitions sont des points d'arrêt de l'algorithme, mais seule la première minimise l'inertie intra-classe : la seconde est un minimum local, atteint à cause d'un mauvais choix des centres de départ. D'où l'usage de multiplier les initialisations."""),
+    ],
     # ================================================================== économétrie appliquée
     'A.5.1': [
         (r"""Prévoir le résultat des commandes suivantes, en R puis en Python (avec numpy importé sous le nom np).
@@ -1303,3 +1317,7 @@ for _k, _v in _FIN_IA.items():
 # Chapitre 6 (séries temporelles) : ts/ts_exos.py
 from ts.ts_exos import FR as _TS_FIN  # noqa: E402
 FIN.update(_TS_FIN)
+
+# Intelligence artificielle, chapitre 5 (déployer un site via GitHub et Render) : ia5/ia5_misc.py
+from ia5.ia5_misc import FIN as _FIN_IA5  # noqa: E402
+FIN.update(_FIN_IA5)

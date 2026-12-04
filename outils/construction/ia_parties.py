@@ -108,7 +108,7 @@ TITRES = {
                 ("Décrire un outil pour le modèle suppose", 'Décrire les outils', 'Describing tools'),
                 ("Au-delà de la boucle élémentaire, quelques motifs", 'Planification et systèmes multi-agents', 'Planning and multi-agent systems'),
                 ("focus[Power Automate", 'Power Automate', 'Power Automate')],
-    'IA4.4': [("Le parcours accompli a délibérément suivi", 'Le parcours accompli', 'The path travelled'),
+    'IA5.5': [("Le parcours accompli a délibérément suivi", 'Le parcours accompli', 'The path travelled'),
               ("De ce parcours se dégage un petit nombre de principes", 'Des principes transversaux', 'Cross-cutting principles'),
               ("Au-delà de ces principes, le cours visait", 'Trois compétences', 'Three skills'),
               ("Reste une lucidité à cultiver", 'Une lucidité à cultiver', 'A lucidity to cultivate')],

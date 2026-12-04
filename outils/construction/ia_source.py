@@ -187,6 +187,8 @@ RETOUCHES = [
     ("La première section a appris à \\textbf{choisir}", "Nous avons d'abord appris à \\textbf{choisir}"),
     ("La deuxième a appris à", "Nous avons ensuite appris à"),
     ("La troisième, enfin, a appris à", "Nous avons enfin appris à"),
+    ("bâtir un projet Python autour d'un modèle, et orchestrer un agent capable d'agir, du \\emph{prompt} jusqu'au déploiement.",
+     "bâtir un projet Python autour d'un modèle, orchestrer un agent capable d'agir, puis mettre en ligne un site qui se met à jour de lui-même, du \\emph{prompt} jusqu'au déploiement."),
     ("mais ne décharge jamais de la responsabilité finale", "mais ne décharge en aucun cas de la responsabilité finale"),
     ("à charge, désormais, de les mettre en \\oe uvre.", "à charge, désormais, pour chacun de les mettre en \\oe uvre."),
 ]
@@ -476,7 +478,8 @@ def _chapitres():
     ic = c.index('\\section*{Conclusion}')
     av = c[:i2]
     conclusion = c[ic:].replace('\\section*{Conclusion}', '\\section{Conclusion}', 1)
-    morceaux = {'IA2': c[i2:i3], 'IA3': c[i3:i4], 'IA4': c[i4:ic] + '\n' + conclusion.replace('\\section{', '\\subsection{', 1)}
+    morceaux = {'IA2': c[i2:i3], 'IA3': c[i3:i4],
+                'IA4': re.sub(r'\\newpage\s*\\addcontentsline\{toc\}\{section\}\{Conclusion\}\s*$', '\n', c[i4:ic])}
     chapitres, qcm = {}, {}
     for cle, t in morceaux.items():
         t = _decaler(t)
@@ -500,8 +503,11 @@ def _chapitres():
                 sub += 1
         out.append(t[pos:])
         chapitres[cle] = ''.join(out)
-    # la conclusion : une section sans sous-section
-    chapitres['IA4'] = chapitres['IA4'].replace('\\section{Conclusion}', '\\section{Conclusion du cours}')
+    # chapitre 5 (déployer un site via GitHub et Render), rédigé pour le site aux niveaux de titre du site
+    # (ia5/ch5.tex), suivi de la conclusion du cours : une section sans sous-section
+    ch5 = T.strip_comments(open(os.path.join(ICI, 'ia5', 'ch5.tex'), encoding='utf-8').read())
+    concl = _decaler(conclusion.replace('\\section{', '\\subsection{', 1))
+    chapitres['IA5'] = ch5.rstrip() + '\n\n' + concl.replace('\\section{Conclusion}', '\\section{Conclusion du cours}', 1)
     _CACHE['chapitres'], _CACHE['qcm'], _CACHE['avant'] = chapitres, qcm, av
     return chapitres, qcm
 

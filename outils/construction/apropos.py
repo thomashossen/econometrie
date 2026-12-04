@@ -58,7 +58,7 @@ L'économétrie se pratique sur ordinateur, et les sorties de régression du cou
     dict(course='intelligence-artificielle', fichier='a-propos-du-cours.html',
          titre='Présentation du cours d’intelligence artificielle',
          tex=r"""
-Ce cours part d'une question simple -- que recouvre au juste l'intelligence artificielle? -- pour aboutir à des compétences très concrètes: choisir un modèle d'IA générative adapté à une tâche, en maîtriser le coût et les risques, l'exécuter sur sa propre machine, et bâtir autour de lui une application, voire un agent. Il ne suppose aucune connaissance technique préalable: les notions de programmation sont introduites pas à pas, et les blocs de code sont là pour être lus et compris, non appris par cœur.
+Ce cours part d'une question simple -- que recouvre au juste l'intelligence artificielle? -- pour aboutir à des compétences très concrètes: choisir un modèle d'IA générative adapté à une tâche, en maîtriser le coût et les risques, l'exécuter sur sa propre machine, bâtir autour de lui une application, voire un agent, et mettre cette application en ligne. Il ne suppose aucune connaissance technique préalable: les notions de programmation sont introduites pas à pas, et les blocs de code sont là pour être lus et compris, non appris par cœur.
 
 \subsection*{Ce que vous saurez faire}
 
@@ -70,6 +70,7 @@ Ce cours part d'une question simple -- que recouvre au juste l'intelligence arti
 \item Rédiger des invites structurées, les enchaîner et les améliorer, en adaptant le contenu à son public.
 \item Mettre en place un projet Python (environnement virtuel, gestion des secrets, Git), appeler un modèle par API et construire un système de génération augmentée par récupération.
 \item Concevoir un agent qui utilise des outils, en évaluer le coût et en organiser la supervision.
+\item Mettre un site en ligne gratuitement avec GitHub, GitHub Actions et Render, en protéger les secrets et l'entretenir.
 \end{itemize}
 
 \subsection*{Progression conseillée}
@@ -79,11 +80,12 @@ Ce cours part d'une question simple -- que recouvre au juste l'intelligence arti
 \item \textbf{Choisir et exploiter les grands modèles d'IA générative.} Panorama des modèles et de leurs usages, économie de l'usage et gouvernance, paramètres de génération et accès par API (chapitre \lien{IA2}).
 \item \textbf{L'IA générative locale.} Fondements et enjeux, mise en œuvre avec Ollama, génération augmentée par récupération, ajustement fin et gouvernance (chapitre \lien{IA3}).
 \item \textbf{De l'invite au déploiement.} Ingénierie de l'invite, création d'un projet Python qui appelle un modèle, IA agentique et évaluation des coûts (chapitre \lien{IA4}).
+\item \textbf{Déployer un site via GitHub et Render.} Git et GitHub, automatisation par GitHub Actions, hébergement gratuit sur Render, configuration et secrets, déploiement pas à pas, entretien et diagnostic d'un site en ligne (chapitre \lien{IA5}).
 \end{enumerate}
 
 \subsection*{Comment lire ce cours}
 
-Le cours se lit à deux niveaux. Le parcours essentiel -- le texte de chaque page, les encadrés \og Ce qu'il faut retenir\fg{} et les questions de compréhension en bas de page -- suffit à en maîtriser la substance. Le parcours approfondi y ajoute les encadrés \og Focus\fg, qui approfondissent une notion, et les approfondissements mathématiques, repliés par défaut, que l'on peut sauter sans rompre le fil. Les encadrés \og Point de vigilance\fg{} signalent une erreur fréquente, les encadrés \og Débat\fg{} une question ouverte, sans réponse unique. Les questions de compréhension du cours peuvent comporter une ou plusieurs bonnes réponses; chaque section se termine par une série de questions qui en reprend l'ensemble, et chaque section du chapitre~\lien{IA4} par une mise en pratique corrigée.
+Le cours se lit à deux niveaux. Le parcours essentiel -- le texte de chaque page, les encadrés \og Ce qu'il faut retenir\fg{} et les questions de compréhension en bas de page -- suffit à en maîtriser la substance. Le parcours approfondi y ajoute les encadrés \og Focus\fg, qui approfondissent une notion, et les approfondissements mathématiques, repliés par défaut, que l'on peut sauter sans rompre le fil. Les encadrés \og Point de vigilance\fg{} signalent une erreur fréquente, les encadrés \og Débat\fg{} une question ouverte, sans réponse unique. Les questions de compréhension du cours peuvent comporter une ou plusieurs bonnes réponses; chaque section se termine par une série de questions qui en reprend l'ensemble, et chaque section des chapitres~\lien{IA4} et~\lien{IA5} par une mise en pratique corrigée.
 
 Les noms de modèles, les tarifs et les tableaux comparatifs donnent des repères datés de mi-2026, appelés à évoluer: ce qui compte est la méthode de choix, plus durable que les produits. Les termes techniques soulignés en pointillés renvoient au \href{../glossaire.html}{glossaire}.
 

@@ -30,6 +30,7 @@ FILES = [
     ('ia:IA2', 'IA2'),
     ('ia:IA3', 'IA3'),
     ('ia:IA4', 'IA4'),
+    ('ia:IA5', 'IA5'),
     ('chap99_annexes.tex', 'C'),
 ]
 
@@ -639,6 +640,12 @@ def main():
             secs = [s_ for s_ in tree['sections'] if s_['title'].startswith('Conclusion')]
             assert len(secs) == 1 and not secs[0]['subs'], 'conclusion du chapitre %s introuvable' % key
             secs[0]['body'] = '\n\n' + T.strip_comments(open(fiche, encoding='utf-8').read()) + '\n'
+        # data mining : page « Quelques mots sur les k-means » rédigée pour le site (dm/kmeans.tex), après la CAH
+        if key == 'B':
+            secs = [s_ for s_ in tree['sections'] if s_['title'].startswith('Introduction à la classification non-supervisée')]
+            assert len(secs) == 1, 'chapitre de la CAH introuvable'
+            km = T.strip_comments(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dm', 'kmeans.tex'), encoding='utf-8').read())
+            secs[0]['subs'].append(T.split_structure('\\chapter{X}\n\\section{X}\n' + km)['sections'][0]['subs'][0])
         chap = dict(key=key, title=tree['title'], pages=[])
         appendix = key.isalpha()
 
@@ -683,6 +690,11 @@ def main():
     for p in pages:
         if p.get('course') == 'intelligence-artificielle' and p.get('body') and p.get('num'):
             p['body'] = IAP.restructurer(p['num'], p['body'])
+    # cours de data mining : parties numérotées dans chaque page (dm_parties.py)
+    import dm_parties as DMP
+    for p in pages:
+        if p.get('course') == 'data-mining' and p.get('body') and p.get('num') in set(DMP.TITRES) | set(DMP.RENOMMER):
+            p['body'] = DMP.restructurer(p['num'], p['body'])
     if LANG == 'en':
         from i18n import traduire as TRAD
         TRAD.traduire_pages(pages)

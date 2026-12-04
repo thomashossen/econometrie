@@ -221,3 +221,7 @@ R.append(('chap97_exercices.tex', '\\bigskip\n\\textbf{Références bibliographi
 R.append(('chap98_intro_ia.tex', 'test HSD (honest standard deviation) de Tukey', 'test HSD (\\emph{honestly significant difference}) de Tukey'))
 R.append(('chap05_master.tex', "Card (1999), dans son ouvrage dédié à l'économie du travail,",
           "Card (1999), dans sa contribution au \\emph{Handbook of labor economics},"))
+# data mining : l'AFC et l'ACM sont étudiées dans ce cours même ; les k-means ont désormais leur page (6.4)
+R.append(('chap98_intro_ia.tex', " (ACM) qui seront étudiées en cours d'analyse des données en master.", ' (ACM).'))
+R.append(('chap98_intro_ia.tex', 'méthode des centres mobiles (dont la théorie dépasse le cadre de notre cours)',
+          'méthode des centres mobiles (présentée à la sous-section suivante)'))

@@ -229,3 +229,7 @@ VOIR = {
 from ts.ts_misc import GL_FR as _TS_GL, PAGES as _TS_PAGES  # noqa: E402
 NOUVEAUX.extend(_TS_GL)
 PAGES.update(_TS_PAGES)
+
+# Intelligence artificielle, chapitre 5 (déployer un site via GitHub et Render) : ia5/ia5_misc.py
+from ia5.ia5_misc import GL_FR as _IA5_GL  # noqa: E402
+NOUVEAUX.extend(_IA5_GL)
