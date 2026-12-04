@@ -10,7 +10,7 @@ import re
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 MODULES = ['comprehension', 'complements', 'glossaire', 'glossaire_plus', 'en_pratique', 'exercices_fin',
-           'exercices_cours', 'curriculum', 'python_r']
+           'exercices_cours', 'exercices_titres', 'curriculum', 'python_r']
 IDENT = re.compile(r'^[\w.\-/#?=&:+*]*$')
 
 
@@ -90,6 +90,8 @@ def localiser():
     import exercices_cours as EC
     EC.RAPPELS = traduire(EC.RAPPELS, TR, manquants)
     EC.FIN = EF.FIN
+    import exercices_titres as ET
+    ET.TITRES = traduire(ET.TITRES, TR, manquants)
     import glossaire as GL
     GL.FR = {g[0]: g[1] for g in GL.G}
 

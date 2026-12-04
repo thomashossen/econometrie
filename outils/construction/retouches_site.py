@@ -165,3 +165,16 @@ R = [
 # Chapitre 1 : notions complémentaires (limites, convolution, conditionnement, théorème central limite)
 from retouches_ch1 import R_CH1  # noqa: E402
 R += R_CH1
+
+# 3.7.2 Interprétation des effets marginaux : trois sous-sous-parties
+C3 = 'chap03_modele_lineaire_multiple.tex'
+R += [
+    (C3, "\\subsection{Interprétation des effets marginaux}\n\n",
+         "\\subsection{Interprétation des effets marginaux}\n\n\\subsubsection{Interprétation usuelle des effets marginaux}\n\n"),
+    (C3, "\nL'autre point qui interroge résulte du malaise", "\n\\subsubsection{Lien avec la dérivation}\n\nL'autre point qui interroge résulte du malaise"),
+    (C3, "\nLes plus attentifs auront remarqué une subtilité:", "\n\\subsubsection{Effet d'une variable quadratique}\n\nLes plus attentifs auront remarqué une subtilité:"),
+]
+
+# Data mining 1.2 : note biographique retirée du site
+R.append(('chap98_intro_ia.tex', "\\emph{Après une licence de psychologie au Mexique, Angela Sosa Huizar a étudié la psychologie de la cognition à l'Université Paris VIII. Aujourd'hui psychologue attitrée, elle s'est spécialisée dans l'étude de l'effet du cadre d'une part, et dans l'analyse des enjeux du \\emph{machine learning} d'autre part. Cette partie est inspirée de ses recherches sur l'informatique affective, réutilisées dans le présent cours avec son aimable autorisation.}\n\n", ''))
+

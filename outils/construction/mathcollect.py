@@ -58,6 +58,12 @@ def coupable(tex):
 def clean(tex,disp):
     tex=re.sub(r'ZZLABEL\w+ZZ','',tex)
     tex=tex.replace('@{}','')
+    # espaces négatives héritées de la mise en page du PDF (\!\!\!…, \hspace{-…}) : sur le site, elles
+    # décalent la formule vers la gauche et en masquent le début
+    tex=re.sub(r'(?:\\!\s*){2,}','',tex)
+    if disp:
+        tex=re.sub(r'^\s*\\!','',tex)
+        tex=re.sub(r'\\hspace\*?\{\s*-[^}]*\}|\\kern\s*-[\d.]+\s*(?:em|ex|pt|mu)|\\mkern\s*-[\d.]+\s*mu|\\mspace\{-[^}]*\}','',tex)
     tex=re.sub(r'\\color\{([a-z]+)![^}]*\}',lambda m:'\\color{'+{'green':'#3d7a4a','red':'#b3261e','blue':'#2448c7','orange':'#c46a00','black':'#555555'}.get(m.group(1),'#555555')+'}',tex)
     if disp and re.search(r'\\dfrac|\\displaystyle\s*\\sum|\\displaystyle\s*\\prod|\\displaystyle\s*\\int', tex) and re.search(r'\\begin\{(cases|aligned|array|pmatrix)\}', tex):
         tex = re.sub(r'\\\\(?!\s*\[)', r'\\\\[5pt]', tex)

@@ -61,6 +61,21 @@ SUP = str.maketrans('0123456789+-', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻')
 
 def plain(htmlstr):
     s = re.sub(r'<sup>([0-9+-]+)</sup>', lambda m: m.group(1).translate(SUP), htmlstr)
+    if 'katex' in s:
+        # formules : texte tiré du MathML, exposants numériques en caractères en exposant (χ², R²)
+        sp = BeautifulSoup(s, 'html.parser')
+        for k in sp.select('span.katex'):
+            mm = k.find('math')
+            if mm is None:
+                continue
+            for a in mm.find_all('annotation'):
+                a.decompose()
+            for sup in mm.find_all('msup'):
+                enf = [c for c in sup.children if getattr(c, 'name', None)]
+                if len(enf) == 2 and re.fullmatch(r'[0-9+\-−]+', enf[1].get_text().strip()):
+                    sup.replace_with(enf[0].get_text() + enf[1].get_text().strip().replace('−', '-').translate(SUP))
+            k.replace_with(mm.get_text(''))
+        s = str(sp)
     s = re.sub(r'<span class="katex-mathml">.*?</span>', '', s, flags=re.S)
     s = re.sub(r'<[^>]+>', '', s)
     return H.unescape(s).strip()
@@ -291,6 +306,7 @@ import en_pratique as EPR
 import glossaire as GL
 import python_r as PYR
 import exercices_cours as EXC
+import exercices_titres as ET
 
 def _strings():
     out = []
@@ -635,8 +651,35 @@ def bascule_python(soup, p):
 
 
 def paras(s):
-    h = ''.join('<p>%s</p>' % tx(x.strip()) for x in re.split(r'\n\s*\n', s.strip()))
-    return re.sub(r'<p>\s*</p>', '', h)
+    """Paragraphes d'un énoncé ou d'un corrigé. Les questions repérées par (a), (b)… ou 1., 2.… forment
+    une liste, présentée comme les listes du cours ; les paragraphes qui suivent une question (calculs,
+    suite du raisonnement) restent dans celle-ci."""
+    s = re.sub(r'\n(?=\([a-h]\)\s)', '\n\n', s.strip())
+    out, liste = [], None
+
+    def fermer(liste):
+        return '<ol class="sousq">%s</ol>' % ''.join(
+            '<li data-l="%s">%s</li>' % (lab, ''.join('<p>%s</p>' % tx(x) for x in corps)) for lab, corps in liste[1])
+    for x in re.split(r'\n\s*\n', s):
+        x = x.strip()
+        if not x:
+            continue
+        m = re.match(r'\(([a-h])\)\s+|(\d{1,2})\.\s+(?=[A-ZÉÈÀÂÊÎÔÛÇ])', x)
+        if m:
+            genre = 'a' if m.group(1) else '1'
+            if liste is not None and liste[0] != genre:
+                out.append(fermer(liste))
+                liste = None
+            if liste is None:
+                liste = [genre, []]
+            liste[1].append([m.group(1) or m.group(2), [x[m.end():]]])
+        elif liste is not None:
+            liste[1][-1][1].append(x)
+        else:
+            out.append('<p>%s</p>' % tx(x))
+    if liste is not None:
+        out.append(fermer(liste))
+    return re.sub(r'<p>\s*</p>', '', ''.join(out))
 
 
 def exo_html(etiquette, en, co, ident=''):
@@ -736,6 +779,19 @@ def process_page(p):
             enon = t.find_parent('div', class_='enonce')
             fig = t.find_parent('figure')
             tab = t.find_parent('table')
+            if enon is None and fig is None and tab is None:
+                # \\label placé juste après la légende : pandoc le sort du tableau ou de la figure
+                blk = t.find_parent(['p', 'div'])
+                prev = blk.find_previous_sibling() if blk is not None else None
+                if prev is not None and prev.name == 'div' and 'tableau' in (prev.get('class') or []):
+                    tab = prev.find('table')
+                elif prev is not None and prev.name == 'figure':
+                    fig = prev
+            ancre = None
+            for el in (fig, tab):
+                if el is not None and el.get('data-num'):
+                    el['id'] = el.get('id') or lid
+                    ancre = el['id']
             if enon is not None:
                 text = enon.get('id', '').split('-')[-1]
                 kind = enon.get('id', '').split('-')[0]
@@ -746,7 +802,7 @@ def process_page(p):
                 label_txt = tab.get('data-num', p['aff'])
             else:
                 label_txt = titre_renvoi(p)
-            LABELS[lid] = (p['url'] if p['emit'] else p['target'], lid, label_txt)
+            LABELS[lid] = ((p['url'] if p['emit'] else p['target']) + ('#' + ancre if ancre else ''), lid, label_txt)
         new = re.sub(r'ZZLABEL(\w+)ZZ', '', s)
         t.replace_with(NavigableString(new))
         par = None
@@ -1053,23 +1109,27 @@ def article_extras(p, text=''):
         toc.append(('comprehension', _('Questions de compréhension')))
     # Tous les exercices de la page sont réunis en fin de page : ceux des rappels (chapitre 1), ceux de
     # l'ancienne annexe A rattachés à la page, puis les exercices de fin de page.
-    fin = [('exo', en, co) for en, co in EXC.RAPPELS.get(num, [])] + [('dep',) + d for d in p.get('_deplaces', [])] + \
-          [('exo', en, co) for en, co in EXC.FIN.get(num, [])]
-    if fin:
-        blocs = []
-        for k, e in enumerate(fin):
-            lab = _('Exercice') + (' %d' % (k + 1) if len(fin) > 1 else '')
-            if e[0] == 'exo':
-                blocs.append(exo_html(lab, e[1], e[2], 'exercice-%d' % (k + 1)))
-            else:
-                blocs.append('<div class="bloc exo exo-annexe" id="%s"><p class="etiquette">%s : %s</p>%s</div>' % (e[1], lab, e[2], e[3]))
-        parts.append('<section class="exercices-fin" id="exercices"><h2>%s</h2><div class="prose">%s</div></section>' % (_('Exercices'), ''.join(blocs)))
-        toc.append(('exercices', _('Exercices')))
+    # Entraînement (exercices flash), puis Exercices, puis exercices d'examen (générateurs)
     fl = C.FLASH.get(num, [])
     if fl:
         parts.append('<section class="entrainement" id="entrainement"><h2>' + _('Entraînement') + '</h2>%s</section>' %
                      ''.join('<div class="flash" data-flash="%s" id="flash-%s"></div>' % (f, f) for f in fl))
         toc.append(('entrainement', _('Entraînement')))
+    titres = iter(ET.TITRES.get(num, []))
+    fin = [('exo', en, co, next(titres, '')) for en, co in EXC.RAPPELS.get(num, [])] + [('dep',) + d for d in p.get('_deplaces', [])] + \
+          [('exo', en, co, next(titres, '')) for en, co in EXC.FIN.get(num, [])]
+    if fin:
+        blocs = []
+        for k, e in enumerate(fin):
+            lab = _('Exercice') + (' %d' % (k + 1) if len(fin) > 1 else '')
+            if e[0] == 'exo':
+                if e[3]:
+                    lab = '%s : %s' % (lab, H.escape(e[3]))
+                blocs.append(exo_html(lab, e[1], e[2], 'exercice-%d' % (k + 1)))
+            else:
+                blocs.append('<div class="bloc exo exo-annexe" id="%s"><p class="etiquette">%s : %s</p>%s</div>' % (e[1], lab, e[2], e[3]))
+        parts.append('<section class="exercices-fin" id="exercices"><h2>%s</h2><div class="prose">%s</div></section>' % (_('Exercices'), ''.join(blocs)))
+        toc.append(('exercices', _('Exercices')))
     gens = [k for k, g in C.GENERATEURS.items() if g['page'] == num]
     for g in gens:
         intro = ''.join('<p>%s</p>' % tx(x) for x in C.GENERATEURS[g].get('intro', []))

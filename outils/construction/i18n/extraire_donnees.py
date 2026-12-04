@@ -14,6 +14,7 @@ import comprehension as CP  # noqa: E402
 import en_pratique as EPR  # noqa: E402
 import exercices_fin as EF  # noqa: E402
 import exercices_cours as EC  # noqa: E402
+import exercices_titres as ET  # noqa: E402
 import glossaire as GL  # noqa: E402
 
 lots = {
@@ -22,6 +23,7 @@ lots = {
     'en-pratique': DN.chaines(EPR.EP, []),
     'exercices-fin': DN.chaines(EF.FIN, []),
     'exercices-cours': DN.chaines(EC.RAPPELS, []),
+    'exercices-titres': DN.chaines(ET.TITRES, []),
     'glossaire': [x for g in GL.G for x in list(g[3]) + [g[5]]] + list(GL.EXEMPLES.values()),
 }
 vus = set()

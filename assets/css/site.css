@@ -504,3 +504,15 @@ pre[hidden], .lab-r[hidden], .lab-py[hidden] { display: none; }
 .prose table.large { font-size: 13.5px; }
 .prose table.large th, .prose table.large td { padding: 6px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .prose table.large tr > :first-child { position: sticky; left: 0; background: #fff; box-shadow: 1px 0 0 var(--line); z-index: 1; }
+
+/* Formule centrée plus large que la colonne : elle commence au bord gauche et défile vers la droite
+   (centrée par text-align, elle débordait des deux côtés et son début était inaccessible) */
+.katex-display > .katex { width: max-content; max-width: none; margin-left: auto; margin-right: auto; }
+
+/* Questions d'un exercice et de son corrigé : (a), (b)… ou (1), (2)…, comme les listes du cours */
+.prose ol.sousq { padding-left: 32px; margin: 16px 0 0; }
+.prose ol.sousq > li { counter-increment: none; }
+.prose ol.sousq > li + li { margin-top: 12px; }
+.prose ol.sousq > li::before { content: '(' attr(data-l) ')'; }
+.prose ol.sousq > li > p { margin: 0; }
+.prose ol.sousq > li > p + p { margin-top: 12px; }
