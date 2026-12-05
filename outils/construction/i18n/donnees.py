@@ -27,7 +27,7 @@ def a_traduire(s):
         return False
     if re.fullmatch(r'[a-z0-9_]+(?:-[a-z0-9_]+)*', s):
         return False      # identifiant : 'econometrie', 'coupe-transversale', 'mco-moments'...
-    if re.fullmatch(r'(econ|dm)\d+|[A-D]?\.?[\d.]+|[A-Z]\.\d[\d.]*', s):
+    if re.fullmatch(r'(econ|dm)\d+|[A-D]?\.?[\d.]+|[A-Z]\.\d[\d.]*|EA\.\d[\d.]*', s):
         return False
     return bool(re.search(r'[A-Za-zÀ-ÿœ]', s))
 

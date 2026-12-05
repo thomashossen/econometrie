@@ -324,3 +324,9 @@ from python_ts import BLOCS as _BLOCS_TS  # noqa: E402
 for _page, _blocs in _BLOCS_TS:
     PAGES[_page] = (len(PY), len(PY) + len(_blocs))
     PY.extend(_blocs)
+
+# Économétrie appliquée, chapitre 3 (données de panel et évaluation des politiques) : voir ea/ea_donnees.py
+from ea.ea_donnees import PY as _PY_EA  # noqa: E402
+for _page, _blocs in sorted(_PY_EA.items()):
+    PAGES[_page] = (len(PY), len(PY) + len(_blocs))
+    PY.extend(_blocs)

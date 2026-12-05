@@ -1321,3 +1321,16 @@ FIN.update(_TS_FIN)
 # Intelligence artificielle, chapitre 5 (déployer un site via GitHub et Render) : ia5/ia5_misc.py
 from ia5.ia5_misc import FIN as _FIN_IA5  # noqa: E402
 FIN.update(_FIN_IA5)
+
+# Intelligence artificielle, chapitres 1 à 3 : exercices corrigés ajoutés pour le site (ia5/ia_exos_plus.py)
+from ia5.ia_exos_plus import FIN as _FIN_IAP  # noqa: E402
+for _k, _v in _FIN_IAP.items():
+    FIN.setdefault(_k, []).extend(_v)
+
+# Data mining : pages rédigées pour le site (dm/dm_donnees.py)
+from dm.dm_donnees import FIN as _FIN_DM  # noqa: E402
+FIN.update(_FIN_DM)
+
+# Économétrie appliquée, chapitre 3 (données de panel et évaluation des politiques) : ea/ea_donnees.py
+from ea.ea_donnees import FIN as _FIN_EA  # noqa: E402
+FIN.update(_FIN_EA)

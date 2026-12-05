@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conclusion on principal component analysis | Data mining</title>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../../assets/css/site.css?v=027fd732">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../../" data-page="B.4.5" data-course="data-mining">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Data analysis</span></a><nav class="cours-onglets" aria-label="Choice of course"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Econometrics</a><a href="../intelligence-artificielle/chapitre-1.html">Artificial intelligence</a><a href="../data-mining/chapitre-1.html" aria-current="page">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html">Applied econometrics</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Search the site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Search</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Tools"><a href="../exercices.html">Exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a class="langue" href="../../data-mining/3-5-conclusion-sur-lanalyse-en-composantes-principales.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Course outline"><div class="titre-cours">Data mining</div>
+<div class="chap"><a href="../data-mining/a-propos-du-cours.html"><span class="n"></span><span>Course overview</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-1.html"><span class="n">1</span><span>The main supervised machine learning models</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/1-1-principes-de-base-du-ml-applique-a-lapprentissage.html">Basic principles of ML applied to supervised learning</a>
+</div>
+<div class="sec"><a href="../data-mining/1-2-evaluer-un-modele-compromis-biais-variance-validat.html">Evaluating a model: bias-variance trade-off, cross-validation and ROC curve</a>
+</div>
+<div class="sec"><a href="../data-mining/1-3-des-arbres-de-decision-aux-forets-aleatoires.html">From decision trees to random forests</a>
+</div>
+<div class="sec"><a href="../data-mining/1-4-premiere-approche-des-machines-a-support-vectoriel.html">A first look at support vector machines</a>
+</div>
+<div class="sec"><a href="../data-mining/1-5-introduction-aux-reseaux-de-neurones.html">Introduction to neural networks</a>
+</div>
+<div class="sec"><a href="../data-mining/1-6-conclusion-sur-les-modeles-dapprentissage-supervis.html">Conclusion on supervised learning models</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-2.html"><span class="n">2</span><span>From data warehouses to data mining: detecting interactions with ANOVA</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/2-1-analyse-de-variance-a-un-facteur.html">One-way analysis of variance</a>
+</div>
+<div class="sec"><a href="../data-mining/2-2-quelques-mots-sur-lanalyse-de-variance-a-deux-fact.html">A few words on two-way analysis of variance</a>
+</div>
+<div class="sec"><a href="../data-mining/2-3-conclusion-sur-les-apports-et-les-limites-de-lanov.html">Conclusion on the contributions and limits of ANOVA</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../data-mining/chapitre-3.html"><span class="n">3</span><span>Introduction to principal component analysis (PCA)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/3-1-la-question-du-centrage-et-de-la-reduction-des-don.html">The question of centring and scaling the data</a>
+</div>
+<div class="sec"><a href="../data-mining/3-2-reduction-des-dimensions-du-nuage-des-individus.html">Reducing the dimensions of the cloud of individuals</a>
+</div>
+<div class="sec"><a href="../data-mining/3-3-reduction-des-dimensions-du-nuage-des-variables.html">Reducing the dimensions of the cloud of variables</a>
+</div>
+<div class="sec"><a href="../data-mining/3-4-mise-en-pratique-de-lacp.html">PCA in practice</a>
+</div>
+<div class="sec ouvert"><a href="../data-mining/3-5-conclusion-sur-lanalyse-en-composantes-principales.html" aria-current="page">Conclusion on principal component analysis</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-4.html"><span class="n">4</span><span>Correspondence analysis (CA)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/4-1-du-tableau-de-contingence-a-lecart-a-lindependance.html">From the contingency table to the departure from independence</a>
+</div>
+<div class="sec"><a href="../data-mining/4-2-transformation-du-tableau-de-contingence.html">Transforming the contingency table</a>
+</div>
+<div class="sec"><a href="../data-mining/4-3-realisation-de-lafc.html">Carrying out the CA</a>
+</div>
+<div class="sec"><a href="../data-mining/4-4-interpretation-et-mise-en-uvre-dune-afc.html">Interpreting and carrying out a CA</a>
+</div>
+<div class="sec"><a href="../data-mining/4-5-conclusion-sur-lanalyse-factorielle-des-correspond.html">Conclusion on correspondence analysis</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-5.html"><span class="n">5</span><span>A few words on multiple correspondence analysis (MCA)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/5-1-du-tableau-disjonctif-complet-au-tableau-de-burt.html">From the complete disjunctive table to the Burt table</a>
+</div>
+<div class="sec"><a href="../data-mining/5-2-lacm-comme-afc-du-tableau-disjonctif-complet.html">MCA as the CA of the complete disjunctive table</a>
+</div>
+<div class="sec"><a href="../data-mining/5-3-le-probleme-des-valeurs-propres-et-les-corrections.html">The eigenvalue problem and Benzécri’s corrections</a>
+</div>
+<div class="sec"><a href="../data-mining/5-4-interpretation-et-mise-en-pratique-de-lacm.html">Interpreting and applying MCA</a>
+</div>
+<div class="sec"><a href="../data-mining/5-5-conclusion-sur-lanalyse-des-correspondances-multip.html">Conclusion on multiple correspondence analysis</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-6.html"><span class="n">6</span><span>Introduction to unsupervised classification: hierarchical agglomerative clustering (HAC)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/6-1-la-cah-un-algorithme-de-partitionnement.html">HAC, a partitioning algorithm</a>
+</div>
+<div class="sec"><a href="../data-mining/6-2-inertie-inter-classe-inertie-intra-classe-et-dista.html">Between-class inertia, within-class inertia and the Ward distance</a>
+</div>
+<div class="sec"><a href="../data-mining/6-3-infinite-dendrogram-mise-en-pratique-de-la-cah.html">Infinite Dendrogram: HAC in practice</a>
+</div>
+<div class="sec"><a href="../data-mining/6-4-quelques-mots-sur-les-k-means.html">A few words on k-means</a>
+</div>
+<div class="sec"><a href="../data-mining/6-5-conclusion-sur-la-classification-non-supervisee.html">Conclusion on unsupervised clustering</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">All exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../data-mining/chapitre-3.html">Chapter 3 · Introduction to principal component analysis (PCA)</a> · 3.5</div><h1 class="titre">Conclusion on principal component analysis</h1>
+<div class="prose">
+<p>This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.</p>
+<div class="retenir-chap"><h2 id="retenir-chapitre">Chapter summary</h2>
+<p>PCA summarises a table of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> individuals described by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> quantitative variables in a small number of new variables, the principal components, uncorrelated linear combinations of the original variables that carry as much inertia as possible. The axes are the eigenvectors of the variance-covariance matrix, or of the correlation matrix in standardised PCA, ranked by decreasing eigenvalues; each eigenvalue is the inertia carried by its axis. Individuals are read on the factorial planes and variables on the correlation circle, commenting only on the points that are well represented.</p>
+</div>
+<h2 id="the-data-and-the-inertia"><span class="hn">3.5.1</span> The data and the inertia</h2>
+<p>The data table is a matrix <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="bold">X</mtext></mrow><annotation encoding="application/x-tex">\textbf{X}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6861em;"></span><span class="mord text"><span class="mord textbf">X</span></span></span></span></span> with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> rows, the individuals, and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> columns, the variables (section <a href="../data-mining/3-1-la-question-du-centrage-et-de-la-reduction-des-don.html">3.1</a>). Each variable is centred by subtracting its mean, which gives the matrix <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="bold">Y</mtext></mrow><annotation encoding="application/x-tex">\textbf{Y}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6861em;"></span><span class="mord text"><span class="mord textbf">Y</span></span></span></span></span>,</span> then possibly scaled by dividing by its standard deviation, which gives the matrix <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="bold">Z</mtext></mrow><annotation encoding="application/x-tex">\textbf{Z}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6861em;"></span><span class="mord text"><span class="mord textbf">Z</span></span></span></span></span>.</span> The variables are scaled when they are expressed in different units: this is standardised PCA, which works on the correlation matrix. The total inertia of the cloud of individuals is the sum of the variances of the variables (section <a href="../data-mining/3-2-reduction-des-dimensions-du-nuage-des-individus.html">3.2</a>): <span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>T</mi></msub><mo stretchy="false">(</mo><mtext mathvariant="bold">X</mtext><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mstyle displaystyle="true" scriptlevel="0"><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mstyle displaystyle="true" scriptlevel="0"><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msup><mrow><mo fence="true">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo>−</mo><msub><mover accent="true"><mtext mathvariant="bold">X</mtext><mo stretchy="true">‾</mo></mover><mi>j</mi></msub><mo fence="true">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mtext>Tr</mtext><mo stretchy="false">(</mo><mi mathvariant="bold">Ω</mi><mo stretchy="false">)</mo></mstyle></mstyle></mrow><annotation encoding="application/x-tex">I_T(\textbf{X})=\dfrac{1}{n}\displaystyle\sum\limits_{i=1}^{n}\displaystyle\sum\limits_{j=1}^{k}\left(X_{i,j}-\overline{\textbf{X}}_j\right)^2=\text{Tr}({\bm\Omega})</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord text"><span class="mord textbf">X</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.2499em;vertical-align:-1.4138em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8361em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8861em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord textbf">X</span></span></span></span><span style="top:-3.8061em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.0901em;"><span style="top:-3.339em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">Tr</span></span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord"><span class="mord mathbf">Ω</span></span></span></span><span class="mclose">)</span></span></span></span></span> In standardised PCA, each variable has a variance equal to 1, and the total inertia is therefore <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span>.</span></p>
+<h2 id="axes-individuals-and-variables"><span class="hn">3.5.2</span> Axes, individuals and variables</h2>
+<p>The first axis is the line that maximises the inertia of the projected cloud; its direction vector is the eigenvector associated with the largest eigenvalue <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\lambda_1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>.</span> The following axes maximise the remaining inertia while staying orthogonal to the previous ones (section <a href="../data-mining/3-2-reduction-des-dimensions-du-nuage-des-individus.html">3.2</a>). The share of inertia explained by axis <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℓ</mi></mrow><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">ℓ</span></span></span></span> is: <span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi mathvariant="normal">ℓ</mi></msub><mo>=</mo><mfrac><msub><mi>λ</mi><mi mathvariant="normal">ℓ</mi></msub><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>λ</mi><mi>k</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tau_\ell=\dfrac{\lambda_\ell}{\lambda_1+\cdots+\lambda_k}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">ℓ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2074em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">ℓ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span> The cloud of variables leads to the same non-zero eigenvalues, which links the two representations (section <a href="../data-mining/3-3-reduction-des-dimensions-du-nuage-des-variables.html">3.3</a>). In standardised PCA, the coordinate of a variable on an axis is its correlation coefficient with the corresponding principal component: the variables lie in the correlation circle, of radius 1. A variable close to the circle is well represented; two well-represented variables that are close are positively correlated, opposite they are negatively correlated, orthogonal they are weakly correlated.</p>
+<div class="centre">
+<div class="tableau"><table>
+<thead>
+<tr class="header">
+<th style="text-align:left">Indicator</th>
+<th style="text-align:left">Question</th>
+<th style="text-align:left">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align:left">Eigenvalue and share of inertia</td>
+<td style="text-align:left">how much information the axis carries</td>
+<td style="text-align:left">choosing the number of axes</td>
+</tr>
+<tr class="even">
+<td style="text-align:left">Contribution</td>
+<td style="text-align:left">what weight the element has in building the axis</td>
+<td style="text-align:left">interpreting the axis</td>
+</tr>
+<tr class="odd">
+<td style="text-align:left">Squared cosine</td>
+<td style="text-align:left">whether the element is well represented on the axis</td>
+<td style="text-align:left">knowing whether it can be commented on</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="standard-method-and-choice-of-method"><span class="hn">3.5.3</span> Standard method and choice of method</h2>
+<ol>
+<li><p>Choose between standardised and non-standardised PCA according to the units of the variables, and spot any atypical individuals.</p></li>
+<li><p>Compute the eigenvalues and keep the axes before the elbow of the scree plot; in standardised PCA, Kaiser’s rule keeps the axes with an eigenvalue greater than 1.</p></li>
+<li><p>Interpret each axis using the variables that contribute most to it and their position in the correlation circle.</p></li>
+<li><p>Place the individuals on the first factorial planes and comment only on those with a high squared cosine.</p></li>
+<li><p>If needed, project supplementary individuals or variables, which help the interpretation without changing the axes (section <a href="../data-mining/3-4-mise-en-pratique-de-lacp.html">3.4</a>).</p></li>
+</ol>
+<p>The choice of method depends on the nature of the variables (section <a href="../data-mining/3-4-mise-en-pratique-de-lacp.html">3.4</a>).</p>
+<div class="centre">
+<div class="tableau"><table>
+<thead>
+<tr class="header">
+<th style="text-align:left">Question</th>
+<th style="text-align:left">Method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align:left">Explaining a quantitative variable by quantitative variables</td>
+<td style="text-align:left">multiple linear regression</td>
+</tr>
+<tr class="even">
+<td style="text-align:left">Explaining a quantitative variable by qualitative variables</td>
+<td style="text-align:left">ANOVA</td>
+</tr>
+<tr class="odd">
+<td style="text-align:left">Describing the links between several quantitative variables</td>
+<td style="text-align:left">PCA</td>
+</tr>
+<tr class="even">
+<td style="text-align:left">Describing the link between two qualitative variables</td>
+<td style="text-align:left">CA</td>
+</tr>
+<tr class="odd">
+<td style="text-align:left">Describing the links between several qualitative variables</td>
+<td style="text-align:left">MCA</td>
+</tr>
+<tr class="even">
+<td style="text-align:left">Grouping similar individuals</td>
+<td style="text-align:left">HAC, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span>-means</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="bloc vigilance"><p class="etiquette">Common mistakes</p>
+<ul>
+<li><p>Running a non-standardised PCA on variables expressed in different units: the variables with the largest variance dominate the first axes.</p></li>
+<li><p>Commenting on the proximity of two individuals or two variables that are poorly represented on the factorial plane.</p></li>
+<li><p>Interpreting the distance between an individual point and a variable point, which do not lie in the same space.</p></li>
+<li><p>Confusing a correlation between variables with a cause-and-effect relationship.</p></li>
+</ul>
+</div>
+
+</div>
+<section class="comprehension" id="comprehension"><h2>Comprehension questions</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="1"><p class="qq"><span class="qn">1</span>In a standardised PCA on 8 variables, the total inertia equals:</p><div class="qopts"><button class="qopt" data-i="0" type="button">1</button><button class="qopt" data-i="1" type="button">8</button><button class="qopt" data-i="2" type="button">the sum of the variances of the raw variables</button><button class="qopt" data-i="3" type="button">0</button></div><div class="qexp" hidden=""><p>Each standardised variable has a variance equal to 1.</p></div></div><div class="qcm" data-ok="2"><p class="qq"><span class="qn">2</span>On the correlation circle, two well-represented variables that form a right angle are:</p><div class="qopts"><button class="qopt" data-i="0" type="button">strongly positively correlated</button><button class="qopt" data-i="1" type="button">strongly negatively correlated</button><button class="qopt" data-i="2" type="button">weakly correlated</button><button class="qopt" data-i="3" type="button">identiques</button></div><div class="qexp" hidden=""><p>The cosine of the angle approximates their correlation coefficient.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">3</span>Before commenting on the position of an individual on a factorial plane, one checks:</p><div class="qopts"><button class="qopt" data-i="0" type="button">its contribution</button><button class="qopt" data-i="1" type="button">its squared cosine on that plane</button><button class="qopt" data-i="2" type="button">its distance to the origin</button><button class="qopt" data-i="3" type="button">the eigenvalue of the third axis</button></div><div class="qexp" hidden=""><p>A poorly represented individual may look close to another one without being so.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Start the questions again</button></p></section><nav class="voisins" aria-label="Neighbouring pages"><a class="prec" href="../data-mining/3-4-mise-en-pratique-de-lacp.html">← PCA in practice</a><a class="suiv" href="../data-mining/chapitre-4.html">Correspondence analysis (CA) →</a></nav></article>
+<aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#retenir-chapitre">Chapter summary</a></li><li><a href="#the-data-and-the-inertia">3.5.1 The data and the inertia</a></li><li><a href="#axes-individuals-and-variables">3.5.2 Axes, individuals and variables</a></li><li><a href="#standard-method-and-choice-of-method">3.5.3 Standard method and choice of method</a></li><li><a href="#comprehension">Comprehension questions</a></li></ol></aside></main>
+</div>
+<footer class="pied">© Thomas Hossen · All rights reserved</footer>
+<script src="../assets/js/donnees.js?v=4b06152b"></script>
+<script src="../assets/js/glossaire-donnees.js?v=53dd11b8"></script>
+<script src="../../assets/js/site.js?v=24f80ec1"></script>
+</body>
+</html>

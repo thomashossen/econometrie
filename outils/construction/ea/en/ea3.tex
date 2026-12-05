@@ -1,0 +1,243 @@
+\section{Panel data and policy evaluation}
+
+The previous chapters dealt with cross-section data, which observe many individuals at one date, and with time series, which follow a single unit over time. Panel data combine the two: they follow the same individuals, households, firms, municipalities or countries, over several periods. This double dimension makes it possible to neutralise the characteristics specific to each individual that do not vary over time, even when they are not observed, and this is what makes it the favoured tool for evaluating public policies. This chapter presents fixed effects and random effects models, then the difference-in-differences method, which compares the change of a group affected by a measure with that of a group that is not. The applications use the data of \citet{Ruhm1996} on road mortality in the United States, taken up by Stock and Watson in their textbook, and simulated data.
+
+\subsection{Panel data and unobserved heterogeneity}
+
+\subsubsection{Structure and notation}
+
+$N$ individuals, indexed by $i$, are observed at $T$ dates, indexed by $t$. The dependent variable $Y_{it}$ and the vector of the $k$ regressors $\textbf{x}_{it}$ therefore carry two indices. When each individual is observed at every date, the panel is said to be \emph{balanced} and has $NT$ observations; otherwise, it is said to be \emph{unbalanced}. Software most often expects the \emph{long} format, one row per pair $(i,t)$, with one column for the individual and one column for the date.
+
+Usual panels have many individuals and few dates: the asymptotic results of this chapter let $N$ tend to infinity, $T$ being fixed. Writing $\overline{Y}_i:=\frac{1}{T}\dsum{t=1}{T}Y_{it}$ for the mean of individual $i$ and $\overline{Y}$ for the overall mean, total variability splits into \emph{between-individual} variability, between the means of the individuals, and \emph{within-individual} variability, around the mean of each individual:
+$$\dsum{i=1}{N}\dsum{t=1}{T}\left(Y_{it}-\overline{Y}\right)^2=T\dsum{i=1}{N}\left(\overline{Y}_i-\overline{Y}\right)^2+\dsum{i=1}{N}\dsum{t=1}{T}\left(Y_{it}-\overline{Y}_i\right)^2$$
+This decomposition is that of one-way analysis of variance, the factor being the individual. It shows where the information comes from: a variable that is almost constant over time for each individual has little within-individual variability, and the methods that rely on it alone will estimate its effect poorly.
+
+\subsubsection{Unobserved heterogeneity bias}
+
+The basic model adds to the linear model an \emph{individual effect} $\alpha_i$, constant over time, which summarises all the characteristics of individual $i$ that are not observed:
+$$Y_{it}=\alpha_i+\textbf{x}_{it}^T\textbf{b}+\varepsilon_{it}$$
+where the idiosyncratic disturbance $\varepsilon_{it}$ satisfies $\E{\varepsilon_{it}|\textbf{x}_{i1},\ldots,\textbf{x}_{iT},\alpha_i}=0$. Ordinary least squares applied to the $NT$ pooled observations, without taking $\alpha_i$ into account, put the individual effect into the composite disturbance $\alpha_i+\varepsilon_{it}$. If $\alpha_i$ is correlated with the regressors, so is this disturbance: this is omitted variable bias, which the sample size does not correct.
+
+\begin{prop}[First differences remove the individual effect]
+For every individual $i$ and every date $t\geq 2$, we have:
+$$Y_{it}-Y_{i,t-1}=\left(\textbf{x}_{it}-\textbf{x}_{i,t-1}\right)^T\textbf{b}+\varepsilon_{it}-\varepsilon_{i,t-1}$$
+Ordinary least squares applied to this equation estimate $\textbf{b}$ without bias, under the assumption above and provided that the regressors vary over time.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Removing the individual effect.} It suffices to subtract the equation for date $t-1$ from that for date $t$: the term $\alpha_i$, identical at both dates, disappears.
+\item \textsc{Unbiasedness.} The disturbance of the equation in differences, $\varepsilon_{it}-\varepsilon_{i,t-1}$, has zero expectation conditional on all the regressors of the individual, hence on their differences. The assumptions of the linear model are satisfied, and the least squares estimator of the equation in differences is unbiased.
+\end{itemize}
+\end{proof}
+
+The price to pay is twofold. On the one hand, the effect of a time-invariant variable, such as sex or region, disappears with $\alpha_i$ and can no longer be estimated. On the other hand, only the within-individual variability of the regressors is used: if it is small, the estimate is imprecise.
+
+\subsubsection{An example: beer tax and road mortality}
+
+\begin{code}
+The \texttt{Fatalities} data set of the \texttt{AER} package follows the 48 contiguous states of the United States from 1982 to 1988. The road mortality rate per 10,000 inhabitants is computed and regressed on the beer tax, in 1988 dollars per case, first in cross-section for each of the years 1982 and 1988:
+
+\begin{lstlisting}
+library(AER)                    # données Fatalities
+data("Fatalities")
+Fatalities$frate <- with(Fatalities, fatal / pop * 10000)    # décès pour 10 000 habitants
+table(Fatalities$year)                                       # 48 États chaque année : panel cylindré
+summary(Fatalities[, c("frate", "beertax")])
+coef(lm(frate ~ beertax, data = subset(Fatalities, year == "1982")))   # coupe de 1982
+coef(lm(frate ~ beertax, data = subset(Fatalities, year == "1988")))   # coupe de 1988
+\end{lstlisting}
+
+The panel has 336 observations. The average mortality rate is 2.04 deaths per 10,000 inhabitants, and the average tax 0.51 dollars per case. The two cross-section regressions give a positive slope, of 0.15 in 1982 and 0.44 in 1988: the states that tax beer more would have more fatal accidents. This counter-intuitive result is explained by unobserved heterogeneity: traffic density, the state of the roads or driving habits differ from one state to another and may be correlated with taxation. The between-individual variability of the mortality rate is indeed nine times larger than its within-individual variability. The relation between the changes from 1982 to 1988 is therefore estimated:
+
+\begin{lstlisting}
+f82 <- subset(Fatalities, year == "1982")
+f88 <- subset(Fatalities, year == "1988")                    # mêmes États, dans le même ordre
+diff <- data.frame(dfrate = f88$frate - f82$frate, dbeertax = f88$beertax - f82$beertax)
+summary(lm(dfrate ~ dbeertax, data = diff))                  # régression en différences
+\end{lstlisting}
+
+The slope becomes negative: $-1{,}04$, with a standard error of $0{,}42$. A rise in the tax of one dollar per case would go together with a fall of 1.04 deaths per 10,000 inhabitants, a considerable effect since the average rate is 2.04. This estimate, however, uses only two years out of seven.
+\end{code}
+
+\subsection{Fixed effects and random effects}
+
+\subsubsection{The fixed effects estimator}
+
+Rather than differencing between two dates, one can subtract from each observation the mean of its individual. This \emph{within transformation} also removes the individual effect, but uses all the dates.
+
+\begin{defi}[Fixed effects estimator]
+The fixed effects estimator, or \emph{within} estimator, is the ordinary least squares estimator of the equation centred on the individual means:
+$$Y_{it}-\overline{Y}_i=\left(\textbf{x}_{it}-\overline{\textbf{x}}_i\right)^T\textbf{b}+\varepsilon_{it}-\overline{\varepsilon}_i$$
+\end{defi}
+
+\begin{prop}[Fixed effects and indicator variables]
+The fixed effects estimator coincides with the ordinary least squares estimator of the model that adds one indicator variable per individual to the regressors.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{The coefficients of the indicators.} For a given $\textbf{b}$, the residual sum of squares splits into $N$ independent sums, one per individual. Each is minimal when $\alpha_i=\overline{Y}_i-\overline{\textbf{x}}_i^T\textbf{b}$, the mean of $Y_{it}-\textbf{x}_{it}^T\textbf{b}$ over the dates.
+\item \textsc{The coefficient of the regressors.} Substituting this value, the residual of observation $(i,t)$ becomes $Y_{it}-\overline{Y}_i-\left(\textbf{x}_{it}-\overline{\textbf{x}}_i\right)^T\textbf{b}$. It remains to minimise the sum of their squares: this is exactly the programme of the fixed effects estimator.
+\end{itemize}
+\end{proof}
+
+This result, a special case of the Frisch-Waugh theorem, gives the right number of degrees of freedom: estimation uses up $N$ individual effect parameters in addition to the $k$ coefficients, and the unbiased estimator of the variance of $\varepsilon_{it}$ divides the residual sum of squares by $NT-N-k$. One can likewise add \emph{time effects} $\lambda_t$, common to all individuals, which capture the shocks of each date, such as the business cycle or a national reform: this is the two-way fixed effects model, $Y_{it}=\alpha_i+\lambda_t+\textbf{x}_{it}^T\textbf{b}+\varepsilon_{it}$.
+
+\subsubsection{The random effects model}
+
+The random effects model writes $Y_{it}=b_0+\textbf{x}_{it}^T\textbf{b}+u_{it}$, with a composite disturbance $u_{it}:=\alpha_i+\varepsilon_{it}$, and assumes the individual effects $\alpha_i$ centred, with variance $\sigma^2_\alpha$ and independent of the regressors, the $\varepsilon_{it}$ having variance $\sigma^2_\varepsilon$. Pooled least squares are then consistent, but they are not efficient, because the composite disturbance is correlated across the dates of the same individual. For two distinct dates $t$ and $s$, we indeed have:
+$$\Cov{u_{it},u_{is}}=\sigma^2_\alpha\qquad\Var{u_{it}}=\sigma^2_\alpha+\sigma^2_\varepsilon$$
+Generalised least squares take this structure into account. They amount to applying ordinary least squares to \emph{quasi-demeaned} data, from which only a fraction $\theta$ of the individual mean is removed:
+$$Y_{it}-\theta\,\overline{Y}_i=(1-\theta)\,b_0+\left(\textbf{x}_{it}-\theta\,\overline{\textbf{x}}_i\right)^T\textbf{b}+u_{it}-\theta\,\overline{u}_i\qquad\theta=1-\sqrt{\dfrac{\sigma^2_\varepsilon}{\sigma^2_\varepsilon+T\sigma^2_\alpha}}$$
+The random effects estimator therefore lies between pooled least squares, obtained for $\theta=0$, and fixed effects, towards which it tends as $\theta$ tends to 1, that is, when $T$ is large or individual heterogeneity dominates. It makes it possible to estimate the effect of time-invariant variables. But if the individual effect is correlated with the regressors, it is biased, like pooled least squares.
+
+\subsubsection{Inference and model choice}
+
+The disturbances of the same individual often remain correlated across dates, even after the within transformation. The usual standard errors are then too small. Standard errors \emph{clustered} by individual are used, which are robust to any form of autocorrelation and heteroscedasticity within an individual, provided that the number of individuals is large. Three tests then guide the choice of model.
+\begin{itemize}[leftmargin=*]
+\item \textsc{Fisher test of individual effects.} The joint nullity of the $N-1$ gaps between individual effects is tested in the fixed effects model: a rejection rules out pooled least squares.
+\item \textsc{Breusch-Pagan test.} In the random effects model, $(H_0):\sigma^2_\alpha=0$ is tested from the pooled least squares residuals: a rejection also indicates the presence of individual effects.
+\item \textsc{Hausman test.} Under the null hypothesis of no correlation between individual effects and regressors, both estimators are consistent and the random effects estimator is the more precise; under the alternative, only the fixed effects estimator is consistent. The statistic of \citet{Hausman1978} compares the two estimates and asymptotically follows a $\chi^2$ distribution with $k$ degrees of freedom under the null hypothesis:
+$$H=\left(\widehat{\textbf{b}}_{\text{EF}}-\widehat{\textbf{b}}_{\text{EA}}\right)^T\left(\widehat{\textbf{Var}}\left(\widehat{\textbf{b}}_{\text{EF}}\right)-\widehat{\textbf{Var}}\left(\widehat{\textbf{b}}_{\text{EA}}\right)\right)^{-1}\left(\widehat{\textbf{b}}_{\text{EF}}-\widehat{\textbf{b}}_{\text{EA}}\right)$$
+\end{itemize}
+
+\begin{vigilance}[The Hausman test does not validate random effects]
+Not rejecting the null hypothesis only means that the data cannot distinguish the two estimates. In economics, correlation between unobserved heterogeneity and the regressors is the rule rather than the exception: the fixed effects estimator remains the default choice, and the two approaches can be reconciled by adding the individual means of the regressors to the random effects model, as proposed by \citet{Mundlak1978}.
+\end{vigilance}
+
+\begin{code}
+The \texttt{plm} package estimates the different models on the road mortality data; the standard errors are clustered by state:
+
+\begin{lstlisting}
+library(plm); library(lmtest); library(sandwich)
+panel <- pdata.frame(Fatalities, index = c("state", "year"))      # individu, puis date
+mco <- plm(frate ~ beertax, data = panel, model = "pooling")       # moindres carrés empilés
+ef  <- plm(frate ~ beertax, data = panel, model = "within")        # effets fixes États
+ef2 <- plm(frate ~ beertax, data = panel, model = "within", effect = "twoways")   # États et années
+ea  <- plm(frate ~ beertax, data = panel, model = "random")        # effets aléatoires
+coeftest(ef, vcov = vcovHC(ef, cluster = "group", type = "HC1"))   # erreurs-types groupées
+coeftest(ef2, vcov = vcovHC(ef2, cluster = "group", type = "HC1"))
+\end{lstlisting}
+
+Pooled least squares give a slope of 0.36. With state fixed effects, it becomes $-0{,}66$, with a clustered standard error of 0.29; adding year fixed effects, $-0{,}64$, with a standard error of 0.35. Random effects give $-0{,}05$: the share of the variance of the disturbances due to the individual effects reaches 88~\%, hence $\theta\approx 0{,}86$, but the estimate remains far from that of fixed effects. The tests decide:
+
+\begin{lstlisting}
+pFtest(ef, mco)              # Fisher : effets individuels nuls ?
+plmtest(mco, type = "bp")    # Breusch-Pagan : variance des effets individuels nulle ?
+phtest(ef, ea)               # Hausman : effets fixes ou effets aléatoires ?
+\end{lstlisting}
+
+The Fisher statistic is 52.2, with 47 and 287 degrees of freedom, and the Breusch-Pagan statistic 754.6: the individual effects are massively significant. The Hausman statistic is 18.4, with a $p$-value of $2\times 10^{-5}$: the individual effects are correlated with the tax, and only the fixed effects estimator is consistent.
+\end{code}
+
+\subsection{Evaluating a policy: the difference-in-differences method}
+
+\subsubsection{Potential outcomes and treatment effect}
+
+Evaluating a policy means comparing what happened with what would have happened without it. In the \emph{potential outcomes} framework formalised by \citet{Rubin1974}, each individual $i$ has two possible outcomes: $Y_i(1)$ if treated, that is, affected by the policy, and $Y_i(0)$ if not. Only one of the two is observed: $Y_i=D_iY_i(1)+(1-D_i)Y_i(0)$, where $D_i$ equals 1 if the individual is treated. The parameter most often sought is the \emph{average treatment effect on the treated}:
+$$\text{ATT}:=\E{Y_i(1)-Y_i(0)|D_i=1}$$
+The naive comparison of the means of the treated and the untreated estimates it poorly, because it adds a selection bias to the effect:
+$$\E{Y_i|D_i=1}-\E{Y_i|D_i=0}=\text{ATT}+\underbrace{\E{Y_i(0)|D_i=1}-\E{Y_i(0)|D_i=0}}_{\text{biais de sélection}}$$
+The selection bias is zero when the treatment is assigned at random, as in a controlled experiment. When the treated individuals differ from the others, for instance because a measure targets regions in difficulty, an identification assumption is needed to replace random assignment.
+
+\subsubsection{The difference-in-differences estimator}
+
+Subsection \lien{3.8.2} of the econometrics course presented its principle; it is formalised here. A treated group and a control group are available, observed before and after the policy comes into force. The before-after difference of the treated group mixes the effect of the policy and the change it would have experienced anyway; the difference between groups after the reform mixes the effect and the permanent gap between groups. The \emph{difference-in-differences} estimator subtracts the change of the control group from that of the treated group:
+$$\widehat{\delta}=\left(\overline{Y}_{T,\text{après}}-\overline{Y}_{T,\text{avant}}\right)-\left(\overline{Y}_{C,\text{après}}-\overline{Y}_{C,\text{avant}}\right)$$
+
+\begin{prop}[Identification by parallel trends]
+Assume that, in the absence of the policy, the mean outcome of the treated group would have changed like that of the control group:
+$$\E{Y_{i,\text{après}}(0)-Y_{i,\text{avant}}(0)|D_i=1}=\E{Y_{i,\text{après}}(0)-Y_{i,\text{avant}}(0)|D_i=0}$$
+Then the expectation of the difference-in-differences estimator is the average treatment effect on the treated after the reform.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{The treated group.} Before the reform, nobody is treated: the observed outcome is $Y_{i,\text{avant}}(0)$. Afterwards, the treated have the outcome $Y_{i,\text{après}}(1)$. The mean change of the treated group is therefore $\text{ATT}+\E{Y_{i,\text{après}}(0)-Y_{i,\text{avant}}(0)|D_i=1}$, adding and subtracting $Y_{i,\text{après}}(0)$.
+\item \textsc{The control group.} It is treated at no date: its mean change is $\E{Y_{i,\text{après}}(0)-Y_{i,\text{avant}}(0)|D_i=0}$.
+\item \textsc{The difference.} Under the parallel trends assumption, the two counterfactual changes are equal and cancel out: only the average treatment effect on the treated remains.
+\end{itemize}
+\end{proof}
+
+The parallel trends assumption allows the two groups to differ in level, by a constant amount, but not in change. It cannot be tested directly, since the counterfactual change of the treated group is not observed; it is made plausible by checking that the two groups were moving in parallel before the reform. The classic study by \citet{CardKrueger1994} thus compares employment in fast-food restaurants in New Jersey, which raised its minimum wage in 1992, and in neighbouring eastern Pennsylvania, which did not.
+
+In practice, difference-in-differences are estimated by a regression, which directly provides the standard error:
+$$Y_{it}=b_0+b_1D_i+b_2P_t+\delta\,D_iP_t+\varepsilon_{it}$$
+where $P_t$ equals 1 after the reform. The coefficient $b_1$ measures the initial gap between groups, $b_2$ the change of the control group, and $\delta$, the coefficient of the interaction term, is the difference-in-differences estimator. Control variables can be added and $D_i$ replaced by individual fixed effects.
+
+\subsubsection{An evaluation on simulated data}
+
+\begin{code}
+A training subsidy granted in 2021 to half of 200 firms followed from 2018 to 2023 is simulated. The subsidised firms have a productivity level 3 points higher, the productivity of all firms rises by one point a year, and the subsidy increases it by 2 points: this is the effect to be recovered.
+
+\begin{lstlisting}
+set.seed(2025)
+n <- 200; annees <- 2018:2023
+entreprises <- data.frame(id = 1:n, traite = rep(0:1, each = n / 2), a = rnorm(n, 0, 2))
+d <- merge(entreprises, data.frame(annee = annees))         # une ligne par entreprise et par année
+d$apres <- as.integer(d$annee >= 2021)
+d$y <- 50 + 3 * d$traite + d$a + (d$annee - 2018) + 2 * d$traite * d$apres + rnorm(nrow(d))
+m <- aggregate(y ~ traite + apres, data = d, FUN = mean)     # moyennes des quatre cases
+m
+\end{lstlisting}
+
+Average productivity goes from 51.01 to 53.99 in the control group and from 54.00 to 58.98 in the treated group. The comparison of the groups after the reform gives 4.98, which mixes the effect of the subsidy and the initial gap; the before-after comparison of the treated group also gives 4.98, which mixes the effect and the common trend. Difference-in-differences give $(58{,}98-54{,}00)-(53{,}99-51{,}01)=1{,}99$, close to the effect of 2 points. The regression confirms it, with standard errors clustered by firm:
+
+\begin{lstlisting}
+library(lmtest); library(sandwich)
+reg <- lm(y ~ traite * apres, data = d)
+coeftest(reg, vcov = vcovCL(reg, cluster = ~id))             # erreurs-types groupées
+\end{lstlisting}
+
+The coefficient of the interaction term is 1.99, with a standard error of 0.12. The coefficient of the variable \texttt{traite}, 2.99, recovers the initial gap between groups, and that of the variable \texttt{apres}, 2.99, the three-year progression of the common trend.
+\end{code}
+
+\subsection{Generalised difference-in-differences and event study}
+
+\subsubsection{The two-way fixed effects model}
+
+With several periods and several groups, difference-in-differences are generalised by the two-way fixed effects model, which includes one effect per individual, one effect per date and a variable $D_{it}$ equal to 1 when individual $i$ is treated at date $t$:
+$$Y_{it}=\alpha_i+\lambda_t+\delta\,D_{it}+\textbf{x}_{it}^T\textbf{b}+\varepsilon_{it}$$
+The individual effects absorb the permanent gaps between individuals, the time effects the shocks common to a date. With two groups and a single reform date, the coefficient $\delta$ is exactly the difference-in-differences estimator. The standard errors must be clustered by individual: \citet{BertrandDufloMullainathan2004} show that, with autocorrelated disturbances, the usual standard errors lead to detecting non-existent effects far more often than the stated level.
+
+\subsubsection{The event study}
+
+The \emph{event study} replaces the single coefficient $\delta$ by one coefficient per date relative to the reform. Writing $E_i$ for the reform date of the treated individual $i$, one estimates:
+$$Y_{it}=\alpha_i+\lambda_t+\dsum{\ell\neq -1}{}\delta_\ell\,\mathds{1}\left(t-E_i=\ell\right)D_i+\varepsilon_{it}$$
+The period preceding the reform, $\ell=-1$, serves as the reference. The coefficients $\delta_\ell$ of later dates describe the dynamics of the effect; those of earlier dates, which should be zero, make it possible to check that the groups were moving in parallel before the reform. Significant earlier coefficients signal anticipation of the measure or a difference in trends, which invalidates identification.
+
+\begin{code}
+The simulated data of the previous section are taken up again and the event study is estimated, the year 2020 serving as the reference:
+
+\begin{lstlisting}
+library(plm); library(lmtest); library(sandwich)
+d$rel <- d$annee - 2021                                      # date relative à la réforme
+for (k in c(-3, -2, 0, 1, 2))
+  d[[paste0("r", ifelse(k < 0, paste0("m", -k), k))]] <- as.integer(d$traite == 1 & d$rel == k)
+pd <- pdata.frame(d, index = c("id", "annee"))
+etude <- plm(y ~ rm3 + rm2 + r0 + r1 + r2, data = pd, model = "within", effect = "twoways")
+coeftest(etude, vcov = vcovHC(etude, cluster = "group", type = "HC1"))
+\end{lstlisting}
+
+The coefficients for 2018 and 2019, 0.02 and 0.12, are close to zero and not significant: nothing indicates a difference in trends before the subsidy. Those for 2021 to 2023 are 1.98, 2.10 and 2.04, around the effect of 2 points, with standard errors of about 0.2.
+\end{code}
+
+\subsubsection{The limits of the two-way fixed effects model}
+
+When individuals are treated at different dates and the effect of the policy varies with the adoption date or grows over time, the coefficient $\delta$ of the two-way fixed effects model is no longer an interpretable average effect. \citet{GoodmanBacon2021} shows that it is a weighted average of all the two-group, two-period difference-in-differences that can be formed in the data, including those that use already treated individuals as controls; some weights may even be negative \citep{deChaisemartinDHaultfoeuille2020}. Recent estimators, such as those of \citet{CallawaySantAnna2021} or \citet{SunAbraham2021}, compare each cohort of treated individuals only with never-treated or not-yet-treated individuals, then aggregate these effects. In all cases, the analysis is complemented by placebo tests, which apply the method to a false reform date or to an unaffected group, and one checks that the composition of the groups does not change with the reform.
+
+\begin{code}
+The road mortality data indicate whether each state imposes a mandatory jail sentence on drivers convicted of drink-driving. Nine states impose it throughout the period, thirty-two never do, and six change their legislation. The naive estimate and the two-way fixed effects model are compared, controlling for the beer tax:
+
+\begin{lstlisting}
+Fatalities$prison <- as.integer(Fatalities$jail == "yes")   # peine de prison obligatoire
+naif <- lm(frate ~ prison, data = Fatalities)
+coeftest(naif, vcov = vcovCL(naif, cluster = ~state))        # comparaison naïve
+panel <- pdata.frame(Fatalities, index = c("state", "year"))
+dfe <- plm(frate ~ prison + beertax, data = panel, model = "within", effect = "twoways")
+coeftest(dfe, vcov = vcovHC(dfe, cluster = "group", type = "HC1"))
+\end{lstlisting}
+
+The naive comparison associates the jail sentence with 0.35 more deaths per 10,000 inhabitants, a gap significant at the 5~\% level: it is mainly the most affected states that adopted the measure. The two-way fixed effects model brings the coefficient down to 0.09, with a standard error of 0.10: no effect of the measure is detected. This estimate relies on the six states alone that changed their legislation, which explains its lack of precision and calls for caution; the coefficient of the beer tax, $-0{,}67$, is on the other hand stable.
+\end{code}

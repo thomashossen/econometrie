@@ -581,4 +581,8 @@ _complet = (_trous.replace('ax1.plot(db_week["..."]', 'ax1.plot(db_week["week"]'
 assert '"..."' not in _complet
 TRADING.append(('B.9.3.1', [_trous, _complet]))
 
+# pages rédigées pour le site (dm/dm_donnees.py)
+from dm.dm_donnees import PY as _PY_SITE  # noqa: E402
+DM += sorted(_PY_SITE.items())
+
 BLOCS = DM + TRADING

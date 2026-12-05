@@ -996,7 +996,20 @@ P.update(_TS_P)
 from ia5.ia5_qcm import FR as _IA5_P  # noqa: E402
 P.update(_IA5_P)
 
+# Intelligence artificielle, chapitres 1 à 4 : questions ajoutées pour le site (ia5/ia_qcm_plus.py)
+from ia5.ia_qcm_plus import FR as _IA_QP  # noqa: E402
+for _num, _qs in _IA_QP.items():
+    P.setdefault(_num, dict(retenir=[], qcm=[])).setdefault('qcm', []).extend(_qs)
+
 # Intelligence artificielle : points « À retenir » des pages sans encadré « Ce qu'il faut retenir » (ia5/ia_retenir.py)
 from ia5.ia_retenir import FR as _IA_RET  # noqa: E402
 for _num, _pts in _IA_RET.items():
     P.setdefault(_num, dict(retenir=[], qcm=[]))['retenir'] = list(_pts)
+
+# Data mining : pages rédigées pour le site (dm/dm_donnees.py)
+from dm.dm_donnees import P as _DM_P  # noqa: E402
+P.update(_DM_P)
+
+# Économétrie appliquée, chapitre 3 (données de panel et évaluation des politiques) : ea/ea_donnees.py
+from ea.ea_donnees import P as _EA_P  # noqa: E402
+P.update(_EA_P)

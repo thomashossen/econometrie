@@ -1,0 +1,42 @@
+\subsection{Conclusion on correspondence analysis}
+
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
+
+\begin{retenir}
+CA describes the link between two qualitative variables crossed in a contingency table. The $\chi^2$ test says whether the link exists, Cramér's $V$ measures its strength, and CA describes its shape: it compares the row profiles and the column profiles with the average profile, using the $\chi^2$ distance. The total inertia of the cloud of profiles equals $\phi^2$, the departure from independence, which the factorial axes share among themselves. The transition formulas place each row category at the barycentre of the column categories, weighted by its profile, up to a coefficient: this is what justifies the simultaneous representation of the two clouds.
+\end{retenir}
+
+\subsubsection{The contingency table and the departure from independence}
+
+A variable with $p$ categories and a variable with $q$ categories observed on $n$ individuals are crossed. We write $n_{i,j}$ for the count of cell $(i,j)$, $f_{i,j}:=n_{i,j}/n$ for the corresponding frequency, and $f_{i,\bullet}$ and $f_{\bullet,j}$ for the marginal frequencies (section \lien{B.5.1}). Under the independence hypothesis, the expected count of cell $(i,j)$ and the $\chi^2$ statistic read:
+$$\widehat{n}_{i,j}=\dfrac{n_{i,\bullet}\,n_{\bullet,j}}{n}\qquad D^2=\dsum{i=1}{p}\dsum{j=1}{q}\dfrac{\left(n_{i,j}-\widehat{n}_{i,j}\right)^2}{\widehat{n}_{i,j}}$$
+Under the null hypothesis, $D^2$ asymptotically follows the $\chi^2$ distribution with $(p-1)(q-1)$ degrees of freedom. The approximation is acceptable when no expected count is below 5 (Cochran's rule). The $p$-value mostly reflects the sample size; the strength of the link is measured by $\phi^2:=D^2/n$, bounded above by $\min(p,q)-1$, and by Cramér's $V$, between 0 and 1:
+$$V=\sqrt{\dfrac{\phi^2}{\min(p,q)-1}}$$
+
+\subsubsection{Profiles, chi-squared distance and factorial axes}
+
+The row profile $\textbf{L}_i$ is row $i$ divided by its total, with weight $f_{i,\bullet}$; the barycentre of the cloud of row profiles is the average profile $\textbf{c}$, made up of the marginal frequencies of the columns (section \lien{B.5.2}). The $\chi^2$ distance between two row profiles weights each gap by the inverse of the weight of the column:
+$$d^2_{\chi^2}\left(\textbf{L}_i,\textbf{L}_{i'}\right)=\dsum{j=1}{q}\dfrac{1}{f_{\bullet,j}}\left(\dfrac{f_{i,j}}{f_{i,\bullet}}-\dfrac{f_{i',j}}{f_{i',\bullet}}\right)^2$$
+It satisfies the principle of distributional equivalence: merging two rows with the same profile changes neither the distances between the columns nor the results. The total inertia of the cloud of row profiles, equal to that of the cloud of column profiles, is $\phi^2$. The diagonalisation gives a trivial eigenvalue equal to 1, which is set aside, then at most $\min(p,q)-1$ eigenvalues between 0 and 1, summing to $\phi^2$ (section \lien{B.5.3}). Writing $\psi_{i,k}$ for the coordinate of row category $i$ and $\varphi_{j,k}$ for that of column category $j$ on axis $k$, the transition formulas read:
+$$\psi_{i,k}=\dfrac{1}{\sqrt{\lambda_k}}\dsum{j=1}{q}\dfrac{f_{i,j}}{f_{i,\bullet}}\,\varphi_{j,k}$$
+
+\subsubsection{Interpreting a CA}
+
+The inertia breaks down in two ways, by axis and by category, which defines the contribution of a category to an axis and its quality of representation on that axis (section \lien{B.5.4}):
+$$\text{CTR}_k(i)=\dfrac{f_{i,\bullet}\,\psi_{i,k}^2}{\lambda_k}\qquad\cos^2_k(i)=\dfrac{\psi_{i,k}^2}{d^2_{\chi^2}\left(\textbf{L}_i,\textbf{c}\right)}$$
+\begin{enumerate}[leftmargin=*]
+\item Test independence, check Cochran's rule and measure the strength of the link with Cramér's $V$.
+\item Choose the number of axes with the scree plot of the shares of inertia $\lambda_k/\phi^2$, or by keeping the axes whose eigenvalue exceeds the average inertia $\phi^2/(\min(p,q)-1)$.
+\item Interpret each axis by the categories that contribute most to it, on the row side and on the column side.
+\item Comment only on the categories with a high squared cosine, and project the supplementary categories without them taking part in the axes.
+\item Read the proximity between a row category and a column category through the transition formulas, as an attraction, and not as a distance.
+\end{enumerate}
+
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Concluding that the link is strong from a very small $p$-value, which mostly reflects a large sample.
+\item Measuring a distance between a row category and a column category on the simultaneous representation.
+\item Letting a very rare category build an axis on its own: its contribution is huge, but the axis only describes that category.
+\item Taking for a second dimension the arch drawn by the Guttman effect, which often reflects a one-dimensional structure.
+\end{itemize}
+\end{vigilance}

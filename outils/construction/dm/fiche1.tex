@@ -1,0 +1,56 @@
+\subsection{Conclusion sur les modèles d'apprentissage supervisé}
+
+Cette fiche rassemble les résultats du chapitre sous une forme directement utilisable pour réviser. Chaque rubrique renvoie à la page du cours où la notion est présentée et illustrée.
+
+\begin{retenir}
+L'apprentissage supervisé cherche, à partir d'exemples étiquetés, le prédicteur qui minimise le risque, c'est-à-dire l'espérance d'une fonction de perte. Un modèle se juge sur des données qui n'ont pas servi à l'entraîner : l'erreur d'entraînement décroît toujours quand la complexité augmente, alors que l'erreur de test finit par remonter, ce qui signale le surapprentissage. La validation croisée sert à choisir les hyperparamètres, la matrice de confusion et la courbe ROC à mesurer la qualité d'une classification. Les arbres de décision sont lisibles mais instables, les forêts aléatoires les stabilisent en agrégeant de nombreux arbres, les SVM cherchent la frontière de marge maximale, éventuellement après un plongement par un noyau, et les réseaux de neurones enchaînent des combinaisons linéaires et des fonctions d'activation.
+\end{retenir}
+
+\subsubsection{Le cadre et l'évaluation d'un modèle}
+
+On dispose d'un jeu de données $\mathcal D_n$ de $n$ observations $(X_i,Y_i)$, que l'on partage en un jeu d'entraînement $\mathcal S$ et un jeu de test $\mathcal T$, souvent dans la proportion 80~\%~/~20~\%. Le prédicteur $f^*$ est choisi sur $\mathcal S$ pour minimiser le risque, puis évalué sur $\mathcal T$ (section \lien{B.2.1}). Pour une variable à expliquer binaire, la matrice de confusion du jeu de test donne les effectifs $t_1$ et $t_0$ des 1 et des 0 correctement prédits, $f_1$ et $f_0$ des 1 et des 0 prédits à tort, d'où les mesures suivantes :
+$$\begin{aligned}\text{Accuracy}&=\dfrac{t_1+t_0}{t_1+t_0+f_1+f_0}&\qquad\text{Precision}&=\dfrac{t_1}{t_1+f_1}\\\text{Recall}&=\dfrac{t_1}{t_1+f_0}&\qquad\text{Specificity}&=\dfrac{t_0}{t_0+f_1}\end{aligned}$$
+Le recall est le taux de vrais positifs, et le complément à 1 de la specificity le taux de faux positifs. La courbe ROC trace le premier en fonction du second quand le seuil de décision varie ; l'aire sous cette courbe, l'AUC, est la probabilité qu'un individu de la classe 1 reçoive un score plus élevé qu'un individu de la classe 0. Elle vaut $0{,}5$ pour un classement au hasard et 1 pour un classement parfait (section \lien{B.2.1a}).
+
+\subsubsection{Biais, variance et choix de la complexité}
+
+L'erreur de prédiction en un point se décompose en une erreur irréductible, le carré du biais et la variance de l'estimateur (section \lien{B.2.1a}) :
+$$\E{\left(Y-\widehat g(x)\right)^2}=\sigma^2+\left(g(x)-\E{\widehat g(x)}\right)^2+\Var{\widehat g(x)}$$
+Un modèle trop simple est biaisé (sous-apprentissage), un modèle trop souple est très variable (surapprentissage). On règle donc sa complexité, c'est-à-dire ses hyperparamètres, en minimisant l'erreur de validation croisée à $K$ blocs, calculée sur le seul jeu d'entraînement, chaque bloc servant tour à tour d'échantillon de validation :
+$$\text{CV}_K=\dfrac{1}{K}\dsum{k=1}{K}\widehat R_k$$
+Le tableau suivant résume les quatre familles de modèles du chapitre.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Modèle & Principe & Forces et limites\\
+\hline
+Arbre de décision (\lien{B.2.2}) & découpages successifs qui réduisent l'impureté & lisible, mais très instable\\
+Forêt aléatoire (\lien{B.2.2}) & vote d'arbres entraînés sur des échantillons tirés au hasard & robuste, erreur OOB, moins lisible\\
+SVM (\lien{B.2.3}) & hyperplan séparateur de marge maximale & frontières non linéaires grâce aux noyaux\\
+Réseau de neurones (\lien{B.2.4}) & couches de combinaisons linéaires et de fonctions d'activation & très flexible, boîte noire\\
+\hline
+\end{tabular}
+\end{center}
+
+Un arbre choisit à chaque nœud la variable $X_j$ et le seuil $s_j$ qui rendent minimal l'indice de Gini des nœuds fils, $G=1-p_1^2-\cdots-p_d^2$, où $p_k$ est la proportion d'observations de la catégorie $C_k$. Une forêt agrège $T$ arbres entraînés chacun sur environ deux tiers des observations (\emph{bagging}) ; l'erreur commise par chaque arbre sur les observations qu'il n'a pas vues donne l'erreur OOB. Un SVM cherche l'hyperplan $\lambda_0+\lambda_1x_1+\cdots+\lambda_px_p=0$ qui maximise la distance au point le plus proche, en tolérant des erreurs facturées par une fonction de perte. Un neurone calcule $\phi(b_0+b_1X_1+\cdots+b_mX_m)$, où $\phi$ est une fonction d'activation (sigmoïde, ReLU) ; les poids sont ajustés par descente de gradient.
+
+\subsubsection{Méthode type}
+
+\begin{enumerate}[leftmargin=*]
+\item Définir la variable à prédire et les variables explicatives, puis partager les données en jeu d'entraînement et jeu de test après avoir fixé la graine de l'aléa.
+\item Choisir les hyperparamètres (profondeur d'un arbre, nombre d'arbres, noyau et coût d'un SVM, nombre de neurones) par validation croisée sur le seul jeu d'entraînement.
+\item Réestimer le modèle retenu sur tout le jeu d'entraînement.
+\item Évaluer une seule fois ce modèle sur le jeu de test : matrice de confusion, accuracy, recall, specificity et AUC.
+\item Comparer le résultat à celui d'un modèle de référence simple, comme la prédiction de la classe majoritaire ou une régression logistique.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Évaluer un modèle sur ses données d'entraînement, ce qui surestime sa performance.
+\item Choisir les hyperparamètres ou les variables à l'aide du jeu de test, qui ne mesure plus alors l'erreur de généralisation.
+\item Centrer, réduire ou sélectionner les variables sur toutes les données avant le partage, ce qui crée une fuite d'information.
+\item Juger une classification déséquilibrée sur la seule accuracy : avec 95~\% de 0, prédire toujours 0 donne une accuracy de 95~\%.
+\item Lire l'importance des variables d'une forêt aléatoire comme un effet causal.
+\end{itemize}
+\end{vigilance}

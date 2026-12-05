@@ -1,0 +1,119 @@
+### Data mining : données des pages rédigées pour le site (généré par dm/gen_trad.py)
+@@ D1c665a849d
+The prediction error breaks down into irreducible error, squared bias and variance: a model that is too simple is biased, a model that is too flexible is variable.
+@@ Da96d0cdbba
+As complexity increases, the training error always falls, while the test error decreases then rises again: one chooses the complexity that minimises it.
+@@ Db3c0ad294d
+\(K\)-fold cross-validation estimates the generalisation error on the training set alone; the test set is used only once, at the end.
+@@ D093e57ff0c
+The ROC curve plots the true positive rate against the false positive rate as the threshold varies; the AUC is the probability that an individual of class 1 has a higher score than an individual of class 0.
+@@ D8e1e054f55
+A very deep decision tree achieves zero error on the training set and a high error on the test set. It suffers from:
+@@ D30ac76e57e
+high bias
+@@ Df789ab77d4
+high variance
+@@ D8a64a6ece7
+high irreducible error
+@@ D6e71b3fe51
+a test set that is too large
+@@ D08fb105314
+It fits the noise of the training set: this is overfitting, which shows up as high variance.
+@@ D2dcaf142c7
+In 10-fold cross-validation, each observation is used for evaluation:
+@@ D9fe40f46ba
+exactly once
+@@ D7cd569cde8
+ten times
+@@ D48318d1f66
+nine times
+@@ D9394e899d0
+Each observation belongs to one fold, which is used once for evaluation and nine times for training.
+@@ D4815f49b65
+A classifier whose scores are drawn at random has an AUC of:
+@@ D6d7cc6280f
+it depends on the threshold
+@@ De4347ffa77
+Its ROC curve is the diagonal: an individual of class 1 has one chance in two of having a higher score than an individual of class 0.
+@@ Dd26a12227c
+One can centre and standardise the variables on the whole dataset before running a cross-validation, with no consequence for the error estimate.
+@@ D36990b0ee9
+True
+@@ D81e43ac5f8
+False
+@@ D4fc7ded3c1
+This is information leakage: the means and standard deviations must be computed on the training data of each fold only.
+@@ De26ab0707f
+The AUC does not depend on any threshold: it measures how well the score ranks the individuals; the choice of the threshold, which fixes the confusion matrix, is made afterwards according to the relative cost of the two errors.
+@@ D8fcfdc0c82
+Lowering a classifier’s decision threshold:
+@@ Dab33f25577
+decreases the true positive rate
+@@ Df0203287c6
+increases both the true positive rate and the false positive rate
+@@ D099d194957
+does not change the ROC curve
+@@ Df0bad7951c
+increases the AUC
+@@ D5c573359f2
+One predicts 1 more often: more true 1s are detected, at the cost of more false alarms; one moves along the same ROC curve.
+@@ D7adfd41fa9
+Before putting a scoring model into production, a bank or an insurer validates it on data it has never seen: the AUC, or the Gini index derived from it (\(2\,\text{AUC}-1\)), is the reference indicator for credit approval and fraud detection models. The threshold, for its part, is set by the business, according to the cost of an accepted bad payer and that of a rejected good customer.
+@@ Dea5cf3338d
+Banking (credit risk), insurance, fraud detection
+@@ Da3bef0b390
+A classifier assigns the following scores to eight individuals, whose actual class is given in brackets: 0.9 (1); 0.8 (1); 0.7 (0); 0.6 (1); 0.5 (0); 0.4 (1); 0.3 (0); 0.2 (0).
+
+(a) For the threshold \(c=0.55\), give the confusion matrix, then the true positive rate and the false positive rate.
+
+(b) Compute the AUC by counting the pairs (individual of class 1, individual of class 0) correctly ranked by the score.
+
+(c) An analyst proposes to choose the threshold that maximises accuracy on the test set, then to report this accuracy as the model's performance. What do you think?
+@@ D2e2520b0e1
+(a) One predicts 1 for the scores 0.9, 0.8, 0.7 and 0.6. Among them, three are actually of class 1 (\(t_1=3\)) and one of class 0 (\(f_1=1\)); among the other four, one is of class 1 (\(f_0=1\)) and three of class 0 (\(t_0=3\)). Hence \(\text{TPR}=3/4=0.75\) and \(\text{FPR}=1/4=0.25\).
+
+(b) There are \(4\times 4=16\) pairs. The scores of class 1 are 0.9, 0.8, 0.6 and 0.4; those of class 0 are 0.7, 0.5, 0.3 and 0.2. The score 0.9 exceeds the four scores of class 0, as does 0.8; 0.6 exceeds three of them (0.5, 0.3, 0.2); 0.4 exceeds two (0.3, 0.2). That is \(4+4+3+2=13\) correctly ranked pairs: \(\text{AUC}=13/16\approx 0.81\).
+
+(c) The threshold would be chosen on the test set itself: it is no longer unseen, and the reported accuracy is optimistic. The threshold must be chosen on the training set, by cross-validation, then the performance measured only once on the test set.
+@@ De9e6c2ec18
+confusion matrix, ROC curve and AUC by hand
+@@ Da513946785
+Bias-variance trade-off
+@@ Df5663b875e
+bias-variance trade-off
+@@ D0402dea687
+bias-variance trade-off
+@@ D04d98ecee2
+Decomposition of the prediction error into irreducible error, squared bias and variance. A model that is too simple has high bias (underfitting), a model that is too flexible high variance (overfitting); the best complexity minimises the test error.
+@@ D01142a1f87
+Cross-validation
+@@ Df0b506f461
+cross-validation
+@@ Dcf9bcae3a0
+Method for estimating the generalisation error: the training set is split into \(K\) folds, the model is trained on \(K-1\) of them and evaluated on the last one, in turn, then the \(K\) errors are averaged. It is used to choose a model or its hyperparameters without touching the test set.
+@@ D1b0ef4e767
+ROC curve
+@@ D9a2a7a8f22
+ROC curve
+@@ Db455b78a39
+ROC curve
+@@ D81ae5ebaa8
+ROC curves
+@@ D6a8a48a288
+Curve that plots a classifier’s true positive rate against its false positive rate as the decision threshold varies. It runs from \((0,0)\) to \((1,1)\); the diagonal corresponds to a random score.
+@@ Dddec874ed5
+AUC (area under the ROC curve)
+@@ D63d3c1bf46
+AUC (area under the ROC curve)
+@@ D8d18f8c77e
+AUC
+@@ D4b282765a6
+Area under the ROC curve, between 0 and 1: 1 for a perfect classifier, 1/2 for a random score. It is the probability that an individual of class 1 obtains a higher score than an individual of class 0.
+@@ D5508ea7ca1
+Hyperparameter
+@@ D58cee70ef3
+hyperparameter
+@@ Dcc50fa2090
+hyperparameters
+@@ D155647e774
+Setting of a model that is not learnt from the data but fixed before training, such as the depth of a tree or the number of variables drawn at each node of a random forest. It is chosen by cross-validation.

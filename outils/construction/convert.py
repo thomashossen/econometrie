@@ -377,6 +377,35 @@ def inserer_complements(pages):
                                    complement=True))
 
 
+def inserer_pages_site(pages):
+    """Insère les pages rédigées pour le site (pages_site.AJOUTS) à leur place dans les cours."""
+    import pages_site as PS
+    ici = os.path.dirname(os.path.abspath(__file__))
+    for apres, num, fichier, niveau in PS.AJOUTS:
+        idx = next(i for i, p in enumerate(pages) if p.get('num') == apres)
+        ref = pages[idx]
+        src = T.strip_comments(open(os.path.join(ici, fichier), encoding='utf-8').read())
+        m = re.match(r'\s*\\(sub)?section\{', src)
+        assert m, 'titre introuvable dans %s' % fichier
+        titre, j = T.read_group(src, m.end() - 1)
+        pages.insert(idx + 1, dict(kind=niveau, chap=ref['chap'], num=num, title=titre, short=None, body=src[j:],
+                                   course=ref['course'], sec=ref.get('sec') if niveau == 'sub' else num, file=fichier))
+    for prefixe, num, fichier in PS.CHAPITRES:
+        idx = max(i for i, p in enumerate(pages) if p.get('num') == prefixe or (p.get('num') or '').startswith(prefixe + '.'))
+        ref = pages[idx]
+        src = T.strip_comments(open(os.path.join(ici, fichier), encoding='utf-8').read())
+        sec = T.split_structure('\\chapter{X}\n' + src)['sections'][0]
+        nouvelles = [dict(kind='section', chap=num.split('.')[0], num=num, title=sec['title'], short=sec['short'],
+                          body=sec['body'], course=ref['course'], has_subs=bool(sec['subs']), has_intro=True, file=fichier)]
+        for k, sub in enumerate(sec['subs'], 1):
+            nouvelles.append(dict(kind='sub', chap=num.split('.')[0], num='%s.%d' % (num, k), title=sub['title'],
+                                  short=sub['short'], body=sub['body'], course=ref['course'], sec=num, file=fichier))
+        pages[idx + 1:idx + 1] = nouvelles
+    for num, fichier in PS.FINS:
+        q = next(p for p in pages if p.get('num') == num)
+        q['body'] = q['body'].rstrip() + '\n\n' + T.strip_comments(open(os.path.join(ici, fichier), encoding='utf-8').read())
+
+
 def _items(s):
     """Contenu des \\item de premier niveau du premier environnement de liste de s."""
     i = s.index('\\begin{enumerate}')
@@ -517,7 +546,7 @@ def renumeroter(pages):
       curriculum.ANNEXE_REMPLACEE et ANNEXE_DEPLACEE) ; tables statistiques en annexe non numérotée.
     - Data mining : chaque section de l'ancienne annexe B devient un chapitre (B.3.1 -> 3.1).
     - Économétrie appliquée : chapitre 1 « Apprendre à coder en R » (ancien A.5),
-      chapitre 2 « trading algorithmique » (ancien B.9).
+      chapitre 2 « trading algorithmique » (ancien B.9), chapitre 3 « données de panel » (EA.3, rédigé pour le site).
     """
     import curriculum as CUR
     for p in pages:
@@ -584,8 +613,13 @@ def renumeroter(pages):
                 p['achap'] = t[0]
                 p['niv'] = 'chapter' if p['kind'] == 'section' else 'section'
         else:
-            base = '1' if n.startswith('A.5') else '2'
-            p['aff'] = base + n[3:]
+            if n.startswith('EA.'):
+                # chapitres rédigés pour le site (pages_site.CHAPITRES) : EA.3 -> 3, EA.3.1 -> 3.1
+                base = n.split('.')[1]
+                p['aff'] = base + n[3 + len(base):]
+            else:
+                base = '1' if n.startswith('A.5') else '2'
+                p['aff'] = base + n[3:]
             p['achap'] = base
             p['niv'] = 'chapter' if p['kind'] == 'section' else 'section'
     # économétrie : sous-sections numérotées dans l'ordre (compléments insérés au milieu d'une section)
@@ -594,6 +628,12 @@ def renumeroter(pages):
         if p['course'] == 'econometrie' and p['niv'] == 'sub' and p.get('sec') and p['aff']:
             compte[p['sec']] = compte.get(p['sec'], 0) + 1
             p['aff'] = '%s.%d' % (p['sec'], compte[p['sec']])
+    # data mining : pages numérotées dans l'ordre (pages rédigées pour le site insérées au milieu d'un chapitre)
+    compte = {}
+    for p in pages:
+        if p['course'] == 'data-mining' and p['niv'] == 'section' and p.get('sec') and p['aff']:
+            compte[p['sec']] = compte.get(p['sec'], 0) + 1
+            p['aff'] = '%s.%d' % (p['achap'], compte[p['sec']])
     return pages
 
 
@@ -678,6 +718,7 @@ def main():
                                   course=course, sec=snum, file=fname))
 
     inserer_complements(pages)
+    inserer_pages_site(pages)
     pages = eclater_qcm(pages)
     pages = renumeroter(pages)
     pages = exercice_trading(pages)

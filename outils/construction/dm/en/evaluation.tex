@@ -1,0 +1,98 @@
+\subsection{Evaluating a model: bias-variance trade-off, cross-validation and ROC curve}
+
+The previous subsection set out the principle: a model is trained on a training set $\mathcal S$ and its performance is measured on a test set $\mathcal T$ that it has never seen. Three questions remain open. Why can a model that performs very well on $\mathcal S$ fail on $\mathcal T$? How can several models, or several settings of the same model, be compared without depending on the luck of a single split? And how can a classifier be judged independently of the threshold chosen to turn its scores into decisions? The bias-variance trade-off, cross-validation and the ROC curve answer them.
+
+\subsubsection{The bias-variance trade-off}
+
+Assume that the variable to be predicted can be written $Y=g(X)+\varepsilon$, where $g$ is an unknown function and $\varepsilon$ a noise independent of $X$, with zero expectation and variance $\sigma^2$. From a training set $\mathcal S$, itself random, a predictor $\widehat g$ is built: it depends on the training set, and would change if another sample were available. Its quality at a point $x$ is measured by the squared prediction error of a new observation $Y$ taken at that point, independent of $\mathcal S$, the expectation bearing on both $\mathcal S$ and $Y$.
+
+\begin{prop}[Bias-variance decomposition]
+At every point $x$, the squared prediction error breaks down into three non-negative terms:
+$$\E{\left(Y-\widehat g(x)\right)^2}=\sigma^2+\left(g(x)-\E{\widehat g(x)}\right)^2+\Var{\widehat g(x)}$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Separating the noise.} Write $Y-\widehat g(x)=\varepsilon+\left(g(x)-\widehat g(x)\right)$. The noise $\varepsilon$ of the new observation is independent of $\mathcal S$, hence of $\widehat g(x)$, and has zero expectation: the cross product has zero expectation, and $\E{\left(Y-\widehat g(x)\right)^2}=\sigma^2+\E{\left(g(x)-\widehat g(x)\right)^2}$.
+\item \textsc{Separating bias and variance.} Set $m:=\E{\widehat g(x)}$ and write $g(x)-\widehat g(x)=\left(g(x)-m\right)+\left(m-\widehat g(x)\right)$. The first term is deterministic and the second has zero expectation: the cross product again has zero expectation, and $\E{\left(g(x)-\widehat g(x)\right)^2}=\left(g(x)-m\right)^2+\Var{\widehat g(x)}$.
+\end{itemize}
+\end{proof}
+
+The first term, $\sigma^2$, is the \textbf{irreducible error}: no model can predict the noise. The second is the square of the \textbf{bias}: the gap between the truth and what the model predicts on average over all possible training sets. The third is the \textbf{variance}: the sensitivity of the predictor to the particular training set at hand. A model that is too simple, such as a straight line fitted to a curved relationship, has high bias and low variance: it is \textbf{underfitting}, and errs on $\mathcal S$ as much as on $\mathcal T$. A model that is too flexible, such as a very deep decision tree or a high-degree polynomial, has low bias but high variance: it fits the noise of the training set, which is the \textbf{overfitting} mentioned in the previous subsection.
+
+As the complexity of the model increases, the training error therefore always decreases, while the test error decreases then rises again: it traces a U-shaped curve, whose minimum achieves the best compromise between bias and variance. Each method has its own complexity settings, called \textbf{hyperparameters}: the depth of a tree, the number of variables drawn at each node of a random forest, the cost parameter of an SVM, the number of neurons in a network. The random forests of the next subsection illustrate another way of playing on this trade-off: by averaging many deep trees, which have little bias but are highly variable, they reduce the variance.
+
+\subsubsection{Cross-validation}
+
+Choosing a hyperparameter, or deciding between two models, by looking at their performance on the test set raises two problems. On the one hand, the test set then ceases to be unseen: by repeatedly choosing what works best on $\mathcal T$, one ends up overfitting $\mathcal T$ itself, and the reported performance becomes optimistic. On the other hand, a performance measured on a single split depends on the luck of that split, especially when data are scarce. \textbf{Cross-validation} addresses both difficulties by using only the training set, and by splitting it several times.
+
+In cross-validation with $K$ folds, or \emph{$K$-fold cross-validation}, the training set is divided into $K$ folds of similar sizes. For $k$ ranging from 1 to $K$, the model is trained on the $K-1$ folds other than the $k$-th, then its error $\widehat R_k$ is measured on the $k$-th fold, which it has not seen. Each observation is thus used once, and only once, for evaluation. The estimate of the generalisation error is the average of the $K$ errors:
+$$\text{CV}_K:=\dfrac{1}{K}\dsum{k=1}{K}\widehat R_k$$
+The standard deviation of the $\widehat R_k$ also gives an idea of the precision of this estimate. In practice, $K=5$ or $K=10$ is chosen, a compromise between the computational cost, proportional to $K$, and the quality of the estimate. The extreme case $K=n$, where each fold contains a single observation, is \emph{leave-one-out} cross-validation. For a qualitative target variable, \textbf{stratified} folds are formed, which respect the proportions of each class.
+
+The complete procedure is then organised in three stages. First, a test set is set aside and left untouched. Next, the model and its hyperparameters are chosen by cross-validation on the training set alone. Finally, the chosen model is retrained on the whole training set, and its performance is measured only once on the test set: this is the one that is reported.
+
+\begin{vigilance}[Information leakage]
+Any operation that learns something from the data, such as computing the means and standard deviations used to centre and standardise the variables, selecting the variables most correlated with the target or imputing missing values, must be redone within each fold, on the training data of that fold alone. Carried out once and for all on the whole dataset before splitting, it lets information about the evaluation folds leak through, and cross-validation overestimates performance.
+\end{vigilance}
+
+\subsubsection{The ROC curve and the AUC}
+
+Most classifiers do not directly produce a class, but a \textbf{score} $s(x)$, for example an estimated probability of belonging to class 1. A decision is derived from it by setting a \textbf{threshold} $c$: one predicts 1 if $s(x)\geq c$, and 0 otherwise. With the notation of the previous subsection, each threshold gives a confusion matrix, and in particular two rates:
+$$\text{TPR}(c):=\dfrac{t_1}{t_1+f_0}\qquad\text{FPR}(c):=\dfrac{f_1}{f_1+t_0}$$
+The true positive rate $\text{TPR}$ is none other than the \emph{recall}, also called sensitivity; the false positive rate $\text{FPR}$ equals one minus the \emph{specificity}. Lowering the threshold increases both rates at once: more true 1s are detected, at the cost of more false alarms. The \textbf{ROC curve} (\emph{receiver operating characteristic}) plots $\text{TPR}(c)$ against $\text{FPR}(c)$ as $c$ ranges over all possible values. It runs from the point $(0,0)$, a threshold so high that 1 is never predicted, to the point $(1,1)$, a threshold so low that 1 is always predicted. A score drawn at random gives the diagonal; the closer the curve gets to the top left corner, the better the classifier.
+
+The \textbf{AUC} (\emph{area under the curve}) is the area under the ROC curve. It equals 1 for a perfect classifier, $1/2$ for a random score, and summarises the quality of the ranking independently of any threshold. It has a simple interpretation, which makes it a very readable indicator.
+
+\begin{prop}[Probabilistic interpretation of the AUC]
+Let $S_1$ be the score of an individual of class 1 and $S_0$ that of an individual of class 0, drawn independently, with continuous distributions. Then the AUC is the probability that the score of the individual of class 1 exceeds that of the individual of class 0:
+$$\text{AUC}=\mathbb P\left(S_1>S_0\right)$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Parametrising the curve by the threshold.} Denote by $F_0$ and $F_1$ the distribution functions of the scores of the two classes, and by $f_0$ the density of $S_0$. For a threshold $c$, $\text{TPR}(c)=1-F_1(c)$ and $\text{FPR}(c)=1-F_0(c)$; as $c$ decreases from $+\infty$ to $-\infty$, $\text{FPR}(c)$ increases from 0 to 1, and $\text{d}\,\text{FPR}(c)=-f_0(c)\,\text{d}c$.
+\item \textsc{Computing the area.} The area under the curve can therefore be written:
+$$\text{AUC}=\dint{-\infty}{+\infty}\left(1-F_1(c)\right)f_0(c)\,\text{d}c=\dint{-\infty}{+\infty}\mathbb P\left(S_1>c\right)f_0(c)\,\text{d}c$$
+By independence of $S_0$ and $S_1$, this is the law of total probability applied to the event $\{S_1>S_0\}$, conditioning on the value of $S_0$.
+\end{itemize}
+\end{proof}
+
+On a sample, the AUC is therefore the proportion of pairs made up of one individual from each class that the score ranks in the right order: up to a normalisation, it is the Mann-Whitney test statistic. An AUC of 0.8 means that an individual of class 1 taken at random has four chances in five of obtaining a higher score than an individual of class 0 taken at random. The threshold still has to be chosen afterwards, according to the relative cost of the two errors: in fraud detection or medical screening, a false alarm costs much less than a missed case, and a low threshold is chosen. When class 1 is very rare, the ROC curve may look flattering while most alerts are false: it is complemented by the precision-recall curve, which plots the \emph{precision} against the \emph{recall}.
+
+\subsubsection{Application to the iris data}
+
+\begin{code}
+We try to distinguish two iris species, \emph{versicolor} and \emph{virginica}, using only the dimensions of the sepals, which makes the task difficult enough for the methods to be told apart. First, thirty flowers are set aside for testing, a logistic regression is estimated on the other seventy, and the ROC curve is plotted on the test set:
+
+\begin{lstlisting}
+library(pROC)    # courbes ROC et AUC
+library(caret)   # validation croisée
+donnees <- droplevels(subset(iris, Species != "setosa"))   # versicolor et virginica
+donnees$y <- as.integer(donnees$Species == "virginica")     # 1 pour virginica
+set.seed(1)
+test <- sample(nrow(donnees), 30)                            # 30 fleurs mises de côté
+logit <- glm(y ~ Sepal.Length + Sepal.Width, data = donnees[-test, ], family = binomial)
+score <- predict(logit, donnees[test, ], type = "response") # probabilités prédites
+roc_test <- roc(donnees$y[test], score)                      # courbe ROC sur le jeu de test
+auc(roc_test)
+plot(roc_test)
+\end{lstlisting}
+
+The AUC on the test set is 0.689. This figure rests on only thirty flowers: another draw of the test set would give a noticeably different value. To compare logistic regression with a random forest, ten-fold cross-validation is therefore used, with the AUC as the criterion:
+
+\begin{lstlisting}
+controle <- trainControl(method = "cv", number = 10, classProbs = TRUE,
+                         summaryFunction = twoClassSummary)          # 10 blocs, AUC
+set.seed(1)
+cv_logit <- train(Species ~ Sepal.Length + Sepal.Width, data = donnees, method = "glm",
+                  family = binomial, trControl = controle, metric = "ROC")
+set.seed(1)
+cv_foret <- train(Species ~ Sepal.Length + Sepal.Width, data = donnees, method = "rf",
+                  trControl = controle, metric = "ROC", ntree = 500)
+cv_logit$results     # AUC moyenne et écart-type sur les 10 blocs
+cv_foret$results
+\end{lstlisting}
+
+Logistic regression obtains a mean AUC of 0.778, with a standard deviation of 0.153 from one fold to another; the random forest only 0.650. On these scarce and poorly separated data, the simpler model wins: the forest, much more flexible, fits the noise of the training points, which illustrates the bias-variance trade-off. Note also the strong dispersion of the AUCs from one fold to another, a reminder of the caution needed before drawing conclusions from small samples.
+\end{code}

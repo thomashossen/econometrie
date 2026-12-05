@@ -668,3 +668,76 @@ Nuage des individus, classes et centres ⟶ Cloud of individuals, clusters and c
 Parts obtenues à la convergence lors des initialisations successives :  ⟶ Shares obtained at convergence over successive initialisations: 
 Cent vingt individus répartis en quatre groupes. Chaque étape alterne l’affectation de chaque individu au centre le plus proche et le déplacement de chaque centre au barycentre de sa classe ; les pointillés retracent le chemin des centres. L’inertie intra-classes diminue à chaque étape, et l’algorithme s’arrête quand plus aucun individu ne change de classe. En relançant plusieurs initialisations, on constate que la partition finale en dépend : certaines s’arrêtent sur un minimum local, où deux groupes sont réunis dans une même classe tandis qu’un autre est coupé en deux. ⟶ One hundred and twenty individuals spread over four groups. Each step alternates the assignment of each individual to the nearest centre and the move of each centre to the barycentre of its cluster; the dotted lines trace the path of the centres. The within-cluster inertia decreases at each step, and the algorithm stops when no individual changes cluster any more. By rerunning several initialisations, one sees that the final partition depends on them: some stop at a local minimum, where two groups are merged into a single cluster while another is cut in two.
 Initialisation :  ⟶ Initialisation: 
+<div class="fi-petit">Erreur quadratique moyenne</div><div class="fi-petit" style="margin-top:4px">sur le jeu d’entraînement</div><div class="fi-grand" data-a style="font-size:26px"></div><div class="fi-petit">sur le jeu de test</div><div class="fi-grand" data-t style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div> ⟶ <div class="fi-petit">Mean squared error</div><div class="fi-petit" style="margin-top:4px">on the training set</div><div class="fi-grand" data-a style="font-size:26px"></div><div class="fi-petit">on the test set</div><div class="fi-grand" data-t style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>
+Degré du polynôme (complexité) ⟶ Degree of the polynomial (complexity)
+Nouvel échantillon → ⟶ New sample →
+Données d’entraînement, vraie fonction et polynôme ajusté ⟶ Training data, true function and fitted polynomial
+degré du polynôme ⟶ degree of the polynomial
+Erreur d’entraînement et erreur de test selon la complexité ⟶ Training error and test error by complexity
+entraînement ⟶ training
+Sous-apprentissage : le modèle est trop simple, il est biaisé. ⟶ Underfitting: the model is too simple, it is biased.
+Surapprentissage : le modèle épouse le bruit, sa variance est forte. ⟶ Overfitting: the model follows the noise, its variance is high.
+Bon compromis entre biais et variance (meilleur degré sur cet échantillon :  ⟶ Good trade-off between bias and variance (best degree on this sample: 
+Trente points d’entraînement (en bleu) sont tirés autour d’une sinusoïde (en pointillés gris), avec un bruit d’écart-type 0,3. Le polynôme ajusté par les moindres carrés (en orange) est d’autant plus souple que son degré est élevé. En bas, l’erreur quadratique moyenne sur les points d’entraînement (en bleu) décroît toujours avec le degré, tandis que l’erreur sur 300 points de test (en rouge) décroît puis remonte : un degré trop faible donne un modèle biaisé, un degré trop élevé un modèle qui épouse le bruit. Le trait gris horizontal marque l’erreur irréductible, la variance du bruit. ⟶ Thirty training points (in blue) are drawn around a sine curve (grey dotted line), with a noise of standard deviation 0.3. The polynomial fitted by least squares (in orange) is all the more flexible as its degree is high. Below, the mean squared error on the training points (in blue) always decreases with the degree, while the error on 300 test points (in red) decreases then rises again: too low a degree gives a biased model, too high a degree a model that follows the noise. The horizontal grey line marks the irreducible error, the variance of the noise.
+<div class="fi-petit">AUC</div><div class="fi-grand" data-auc></div><div class="fi-petit">Pour 100 individus de chaque classe, au seuil choisi :</div><div class="fi-petit" data-mc style="margin-top:4px"></div><div class="fi-petit" data-tx style="margin-top:6px"></div> ⟶ <div class="fi-petit">AUC</div><div class="fi-grand" data-auc></div><div class="fi-petit">For 100 individuals of each class, at the chosen threshold:</div><div class="fi-petit" data-mc style="margin-top:4px"></div><div class="fi-petit" data-tx style="margin-top:6px"></div>
+Écart entre les scores moyens des deux classes ⟶ Gap between the mean scores of the two classes
+Seuil de décision c ⟶ Decision threshold c
+Distribution des scores des deux classes ⟶ Distribution of the scores of the two classes
+classe 0 ⟶ class 0
+classe 1 ⟶ class 1
+taux de faux positifs (FPR) ⟶ false positive rate (FPR)
+Courbe ROC ⟶ ROC curve
+vrais positifs <b> ⟶ true positives <b>
+</b>, faux négatifs <b> ⟶ </b>, false negatives <b>
+</b><br>faux positifs <b> ⟶ </b><br>false positives <b>
+</b>, vrais négatifs <b> ⟶ </b>, true negatives <b>
+ ; FPR =  ⟶ ; FPR = 
+Les scores de la classe 0 (en bleu) et de la classe 1 (en rouge) suivent deux lois normales de même écart-type. Les individus dont le score dépasse le seuil (trait pointillé) sont classés 1 : l’aire colorée sous la courbe rouge à droite du seuil est le taux de vrais positifs, celle sous la courbe bleue le taux de faux positifs. Déplacer le seuil fait parcourir la courbe ROC (point noir) ; éloigner les deux distributions l’écarte de la diagonale et fait croître l’AUC, qui vaut ici la probabilité qu’un individu de la classe 1 ait un score supérieur à celui d’un individu de la classe 0. ⟶ The scores of class 0 (in blue) and class 1 (in red) follow two normal distributions with the same standard deviation. Individuals whose score exceeds the threshold (dotted line) are classified as 1: the shaded area under the red curve to the right of the threshold is the true positive rate, the one under the blue curve the false positive rate. Moving the threshold travels along the ROC curve (black dot); moving the two distributions apart pulls the curve away from the diagonal and increases the AUC, which here equals the probability that an individual of class 1 has a higher score than an individual of class 0.
+canapé|lit|tapis|toit|rebord|clavier|journal|nuage ⟶ sofa|bed|rug|roof|ledge|keyboard|newspaper|cloud
+<div class="fi-petit" data-ctx></div><div class="fi-petit" style="margin-top:6px">Probabilité du token le plus probable</div><div class="fi-grand" data-p1 style="font-size:26px"></div><div class="fi-petit">Tokens retenus par le top-p</div><div class="fi-grand" data-m style="font-size:26px"></div><div class="fi-petit" data-tir style="margin-top:6px"></div> ⟶ <div class="fi-petit" data-ctx></div><div class="fi-petit" style="margin-top:6px">Probability of the most likely token</div><div class="fi-grand" data-p1 style="font-size:26px"></div><div class="fi-petit">Tokens kept by top-p</div><div class="fi-grand" data-m style="font-size:26px"></div><div class="fi-petit" data-tir style="margin-top:6px"></div>
+Contexte : « Le chat dort sur le … » ⟶ Context: “The cat is sleeping on the …”
+Température T ⟶ Temperature T
+Seuil du top-p ⟶ Top-p threshold
+Tirer 20 tokens → ⟶ Draw 20 tokens →
+Probabilité de chaque token candidat ⟶ Probability of each candidate token
+Tirage :  ⟶ Draw: 
+Le modèle attribue un score brut (logit) à chaque token candidat ; la fonction softmax, appliquée aux logits divisés par la température, les transforme en probabilités (barres). Les tirets noirs rappellent les probabilités à la température 1. Une température basse concentre la probabilité sur le token dominant, une température élevée aplanit la distribution. Le top-p ne garde ensuite que les tokens les plus probables dont les probabilités cumulées atteignent le seuil (en bleu) : le tirage se fait parmi eux, après renormalisation. Les logits sont fictifs. ⟶ The model assigns a raw score (logit) to each candidate token; the softmax function, applied to the logits divided by the temperature, turns them into probabilities (bars). The black dashes recall the probabilities at temperature 1. A low temperature concentrates the probability on the dominant token, a high temperature flattens the distribution. Top-p then keeps only the most likely tokens whose cumulative probabilities reach the threshold (in blue): the draw is made among them, after renormalisation. The logits are fictitious.
+modèle standard (3 $ et 15 $) ⟶ standard model ($3 and $15)
+modèle économique (0,5 $ et 1,5 $) ⟶ economy model ($0.5 and $1.5)
+<div class="fi-petit">Coût d’une requête</div><div class="fi-petit" data-cr style="margin-top:4px"></div><div class="fi-petit" style="margin-top:8px">Coût mensuel au volume choisi</div><div class="fi-grand" data-cm style="font-size:24px"></div><div class="fi-petit" data-st style="margin-top:6px"></div> ⟶ <div class="fi-petit">Cost of one request</div><div class="fi-petit" data-cr style="margin-top:4px"></div><div class="fi-petit" style="margin-top:8px">Monthly cost at the chosen volume</div><div class="fi-grand" data-cm style="font-size:24px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>
+Tokens d’entrée par requête ⟶ Input tokens per request
+Tokens de sortie par requête ⟶ Output tokens per request
+Requêtes par mois ⟶ Requests per month
+requêtes par mois ⟶ requests per month
+coût mensuel ($) ⟶ monthly cost ($)
+Coût mensuel de l’API selon le nombre de requêtes ⟶ Monthly API cost by number of requests
+abonnement à 20 $ ⟶ $20 subscription
+économique ⟶ economy
+ : <b> ⟶ : <b>
+ $</b><br> ⟶  USD</b><br>
+ $</b> ⟶  USD</b>
+ $ /  ⟶  USD / 
+ $ ⟶  USD
+Le modèle standard coûte plus de 20 $ par mois au-delà de  ⟶ The standard model costs more than $20 a month beyond 
+ requêtes. ⟶  requests.
+Le coût d’une requête par l’API est la somme du nombre de tokens d’entrée multiplié par le tarif d’entrée et du nombre de tokens de sortie multiplié par le tarif de sortie, les tarifs étant exprimés en dollars par million de tokens (valeurs indicatives du cours). Le coût mensuel croît proportionnellement au nombre de requêtes (en orange pour un modèle standard, en vert pour un modèle économique). La droite bleue rappelle le prix d’un abonnement intermédiaire, qui couvre un usage humain dans l’application et non les appels automatisés : elle sert seulement d’ordre de grandeur. ⟶ The cost of a request through the API is the number of input tokens multiplied by the input rate plus the number of output tokens multiplied by the output rate, the rates being expressed in dollars per million tokens (indicative values from the course). The monthly cost grows in proportion to the number of requests (in orange for a standard model, in green for an economy model). The blue line recalls the price of a mid-tier subscription, which covers human use in the application and not automated calls: it only serves as an order of magnitude.
+<div class="fi-petit">Mémoire nécessaire en 16 bits</div><div class="fi-grand" data-a style="font-size:26px"></div><div class="fi-petit">en 4 bits</div><div class="fi-grand" data-b style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div> ⟶ <div class="fi-petit">Memory required at 16 bits</div><div class="fi-grand" data-a style="font-size:26px"></div><div class="fi-petit">at 4 bits</div><div class="fi-grand" data-b style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>
+Taille du modèle (milliards de paramètres) ⟶ Model size (billions of parameters)
+Go ⟶ GB
+Mémoire nécessaire selon la précision des poids ⟶ Memory required by precision of the weights
+ Go de mémoire vidéo ⟶  GB of video memory
+ Go ⟶  GB
+En 4 bits, le modèle tient dans une carte de  ⟶ At 4 bits, the model fits in a card with 
+ Go. ⟶  GB.
+En 4 bits, le modèle dépasse 80 Go : il faut plusieurs cartes, ou répartir le modèle sur la mémoire vive, au prix d’un fort ralentissement. ⟶ At 4 bits, the model exceeds 80 GB: several cards are needed, or the model must be spread over the system memory, at the cost of a major slowdown.
+Les poids d’un modèle de N milliards de paramètres codés sur b bits occupent N × b / 8 gigaoctets (partie foncée des barres) ; on ajoute ici environ 20 % pour le contexte et le moteur d’exécution (partie claire), ce qui donne des ordres de grandeur, non des valeurs exactes. Un modèle de 8 milliards de paramètres demande ainsi près de 20 Go en 16 bits mais moins de 5 Go en 4 bits : la quantification le fait tenir dans une carte graphique grand public. Les tirets indiquent quelques capacités de mémoire vidéo. ⟶ The weights of a model with N billion parameters coded on b bits take up N × b / 8 gigabytes (dark part of the bars); about 20 % is added here for the context and the runtime engine (light part), which gives orders of magnitude, not exact values. An 8-billion-parameter model thus requires nearly 20 GB at 16 bits but less than 5 GB at 4 bits: quantisation makes it fit in a consumer graphics card. The dashes indicate a few video memory capacities.
+congés payés|jours de RTT|télétravail|notes de frais|déplacements|mutuelle|formation|sécurité ⟶ paid leave|time off in lieu|remote work|expense claims|business travel|health insurance|training|IT security
+Combien de congés me reste-t-il ? ⟶ How much leave do I have left?
+Rembourser un trajet en train ? ⟶ Refund a train journey?
+Travailler chez moi le vendredi ? ⟶ Work from home on Fridays?
+Que faire d’un courriel suspect ? ⟶ What to do with a suspicious email?
+<div class="fi-petit">Passages retenus, par similarité cosinus décroissante</div><div class="fi-petit" data-l style="margin-top:6px"></div> ⟶ <div class="fi-petit">Passages kept, by decreasing cosine similarity</div><div class="fi-petit" data-l style="margin-top:6px"></div>
+Ajuster la direction de la question (degrés) ⟶ Adjust the direction of the question (degrees)
+Nombre k de passages transmis au modèle ⟶ Number k of passages passed to the model
+Passages et question dans un espace de plongement à deux dimensions ⟶ Passages and question in a two-dimensional embedding space
+Chaque passage du document (en gris) et la question (en rouge) sont représentés par un vecteur, leur plongement. La similarité cosinus entre la question et un passage est le cosinus de l’angle qui les sépare : elle vaut 1 pour deux directions identiques, 0 pour deux directions orthogonales, et ne dépend pas de la longueur des vecteurs. Le système transmet au modèle les k passages les plus similaires (en bleu). Les vrais plongements comptent des centaines de dimensions ; le plan sert seulement à visualiser le principe. ⟶ Each passage of the document (in grey) and the question (in red) are represented by a vector, their embedding. The cosine similarity between the question and a passage is the cosine of the angle between them: it equals 1 for two identical directions, 0 for two orthogonal directions, and does not depend on the length of the vectors. The system passes the k most similar passages (in blue) to the model. Real embeddings have hundreds of dimensions; the plane only serves to visualise the principle.

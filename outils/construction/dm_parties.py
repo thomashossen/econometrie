@@ -33,6 +33,7 @@ TITRES = {
     'B.2.4': [('Les réseaux de neurones (neural network, NN)', "L'architecture d'un réseau de neurones", 'The architecture of a neural network'),
               ('Il faut voir chaque neurone caché (et chaque', "Le fonctionnement d'un neurone", 'How a neuron works'),
               ("code Pour cette première implémentation d'un", 'Un réseau de neurones sur les iris', 'A neural network on the iris data')],
+    'B.3.3': [("Dans le fond, l'ANOVA ne permet donc pas de", "Apports et limites de l'ANOVA", 'Strengths and limits of ANOVA')],
     'B.4.1': [('Soit $k$ un entier naturel non nul. On suppose', 'Le tableau des données', 'The data table'),
               ('Pour ce faire, on commence parfois par centrer', 'Données centrées et matrice de variance-covariance', 'Centred data and variance-covariance matrix'),
               ('On note -1ptalors, pour tout entier $j$ compris', 'Données centrées réduites et matrice des corrélations', 'Standardised data and correlation matrix')],

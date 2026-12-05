@@ -1,0 +1,102 @@
+\section{Conclusion sur l'endogénéité et l'inférence asymptotique}
+
+Cette fiche rassemble les résultats du chapitre sous une forme directement utilisable pour réviser. Chaque rubrique renvoie à la page du cours où la notion est démontrée et illustrée.
+
+\begin{retenir}
+Les moindres carrés ordinaires ne sont convergents que si les régresseurs sont exogènes, c'est-à-dire non corrélés aux perturbations. Les erreurs de mesure, l'omission d'une variable pertinente et la simultanéité rendent un régresseur endogène, et l'estimateur des MCO reste alors biaisé même avec un très grand échantillon. La méthode des variables instrumentales et les doubles moindres carrés rétablissent la convergence à condition de disposer d'instruments exogènes et suffisamment corrélés aux régresseurs endogènes. Sans hypothèse de normalité, les théorèmes limites fournissent des lois asymptotiques qui justifient les tests de Student, de Fisher et de Wald, ainsi que le test de Durbin-Wu-Hausman qui compare les MCO et les doubles moindres carrés.
+\end{retenir}
+
+\subsubsection{Les outils probabilistes}
+
+L'espérance conditionnée $\E{Y|X}$ est une variable aléatoire, fonction de $X$, qui donne la meilleure prévision de $Y$ connaissant $X$. Ses propriétés reviennent dans toutes les démonstrations du chapitre (sous-section \lien{5.1.3}) :
+\begin{itemize}[leftmargin=*]
+\item \textsc{Loi d'Adam.} L'espérance de l'espérance conditionnée est l'espérance : $\E{\E{Y|X}}=\E{Y}$.
+\item \textsc{Loi d'Ève.} La variance se décompose en variance de l'espérance conditionnée et espérance de la variance conditionnée : $\Var{Y}=\Var{\E{Y|X}}+\E{\Var{Y|X}}$.
+\item \textsc{Ce qui est connu sort de l'espérance.} Pour toute fonction $h$, on a $\E{h(X)Y|X}=h(X)\E{Y|X}$.
+\item \textsc{Indépendance.} Si $X$ et $Y$ sont indépendantes, $\E{Y|X}=\E{Y}$ : connaître $X$ n'apprend rien sur $Y$.
+\end{itemize}
+Les vecteurs aléatoires se manipulent avec leur espérance et leur matrice de variances-covariances, qui est symétrique et positive (sous-section \lien{5.1.2}).
+
+\subsubsection{L'exogénéité et ses violations}
+
+Le régresseur $X_j$ est exogène lorsque la perturbation est d'espérance nulle conditionnellement aux régresseurs. D'après la loi d'Adam, cette hypothèse entraîne la nullité des covariances entre les régresseurs et la perturbation (sous-section \lien{5.1.4}) :
+$$\E{u_i|\textbf{X}}=0\quad\Longrightarrow\quad\Cov{X_{j,i},u_i}=0$$
+Un régresseur corrélé à la perturbation est dit endogène. Trois situations typiques produisent une endogénéité.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Source & Mécanisme & Conséquence pour les MCO\\
+\hline
+Erreur de mesure sur $X$ (\lien{5.1.1}) & l'erreur de mesure entre dans la perturbation & biais d'endogénéité\\
+Variable omise & la variable omise, corrélée à $X$, est dans la perturbation & biais d'omission\\
+Simultanéité (\lien{5.2.3}) & $Y$ influence aussi $X$ & biais de simultanéité\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{Les propriétés asymptotiques des MCO}
+
+On étudie les estimateurs quand la taille $n$ de l'échantillon tend vers l'infini, sans supposer la normalité des perturbations. Sous l'hypothèse d'exogénéité, la loi des grands nombres et le théorème de Slutsky montrent que $\widehat{\textbf{b}}$ converge en probabilité vers $\textbf{b}$ : l'estimateur est convergent (sous-section \lien{5.2.1}). Sous l'hypothèse d'homoscédasticité, le théorème central limite de Lindeberg-Lévy donne de plus sa loi asymptotique (sous-section \lien{5.3.1}) :
+$$\sqrt{n}\left(\widehat{\textbf{b}}-\textbf{b}\right)\xrightarrow[n\to+\infty]{\mathcal L}\mathcal N\left(\textbf{0},\textbf{Var}_{\infty}\left(\widehat{\textbf{b}}\right)\right)\qquad\widehat{\textbf{Var}}_{\infty}\left(\widehat{\textbf{b}}\right)=\widehat{\sigma^2}\left(\dfrac{1}{n}\textbf{X}^T\textbf{X}\right)^{-1}$$
+Lorsque les perturbations sont gaussiennes, l'estimateur du maximum de vraisemblance des coefficients coïncide avec celui des MCO ; celui de $\sigma^2$ divise la SCR par $n$ au lieu de $n-K$, ce qui le rend biaisé mais convergent (sous-section \lien{5.3.1}).
+
+\subsubsection{Variables instrumentales et doubles moindres carrés}
+
+Un instrument d'un régresseur endogène est une variable qui vérifie deux conditions (sous-section \lien{5.2.2}) :
+\begin{itemize}[leftmargin=*]
+\item \textsc{Exogénéité.} Il n'est pas corrélé à la perturbation : $\E{Z_{\ell,i}u_i}=0$.
+\item \textsc{Pertinence.} Il est corrélé au régresseur endogène, une fois pris en compte les régresseurs exogènes.
+\end{itemize}
+En notant $\textbf{Z}$ la matrice qui contient la constante, les régresseurs exogènes et les instruments, la condition d'identifiabilité s'écrit $\text{rg}\left(\E{\textbf{Z}^T\textbf{X}}\right)\geq k+1$ : il faut au moins autant d'instruments que de régresseurs endogènes. Dans le cas juste identifié, on utilise l'estimateur des variables instrumentales ; dans le cas suridentifié, on utilise les doubles moindres carrés, qui régressent d'abord chaque régresseur endogène sur $\textbf{Z}$, puis $\textbf{Y}$ sur les valeurs ajustées $\widehat{\textbf{X}}$ :
+$$\widehat{\textbf{b}}_{\text{IV}}=\left(\textbf{Z}^T\textbf{X}\right)^{-1}\textbf{Z}^T\textbf{Y}\qquad\widehat{\textbf{b}}_{\text{2SLS}}=\left(\widehat{\textbf{X}}^T\widehat{\textbf{X}}\right)^{-1}\widehat{\textbf{X}}^T\textbf{Y}\qquad\widehat{\textbf{X}}=\textbf{Z}\left(\textbf{Z}^T\textbf{Z}\right)^{-1}\textbf{Z}^T\textbf{X}$$
+Ces deux estimateurs sont convergents mais biaisés à distance finie. Avec des instruments faiblement corrélés aux régresseurs endogènes, leur variance devient très grande et leur loi s'éloigne de la loi normale.
+
+Dans le modèle keynésien $C_t=c_0+c_1Y_t+u_t$ et $Y_t=C_t+I_t+G_t$, le revenu dépend de la consommation, donc de $u_t$ : les MCO surestiment la propension marginale à consommer. La dépense autonome $I_t+G_t$, exogène, sert d'instrument au revenu (sous-section \lien{5.2.3}).
+
+\subsubsection{Les tests asymptotiques}
+
+Sans normalité des perturbations, les statistiques de test ne suivent plus exactement les lois de Student et de Fisher, mais elles en suivent les lois limites (sous-section \lien{5.3.2}).
+\begin{itemize}[leftmargin=*]
+\item \textsc{Théorème de Cochran.} Si $\textbf{X}$ est un vecteur gaussien à $p$ lignes d'espérance ${\bm\mu}$ et de matrice de variances-covariances ${\bm\Sigma}$ inversible, la forme quadratique $(\textbf{X}-{\bm\mu})^T{\bm\Sigma}^{-1}(\textbf{X}-{\bm\mu})$ suit la loi du $\chi^2$ à $p$ degrés de liberté.
+\item \textsc{Tests de Student et de Fisher asymptotiques.} La statistique de Student d'un coefficient suit asymptotiquement la loi $\mathcal N(0,1)$, et $p$ fois la statistique de Fisher d'un ensemble de $p$ contraintes linéaires suit asymptotiquement la loi du $\chi^2$ à $p$ degrés de liberté.
+\item \textsc{Méthode delta et test de Wald.} Pour tester $p$ contraintes non linéaires $G(\textbf{b})=\textbf{0}$, on approche $G$ par sa matrice jacobienne $\textbf{J}_G$, ce qui donne une statistique asymptotiquement du $\chi^2$ à $p$ degrés de liberté sous l'hypothèse nulle.
+\item \textsc{Test de Durbin-Wu-Hausman.} Sous l'hypothèse nulle d'exogénéité, les MCO et les 2SLS sont convergents et les MCO sont plus précis ; sous l'alternative, seuls les 2SLS sont convergents. Un écart important entre les deux estimations conduit à rejeter l'exogénéité, la statistique $\widehat{Q}_H$ suivant asymptotiquement une loi du $\chi^2$ dont le nombre de degrés de liberté est celui des régresseurs suspectés d'endogénéité.
+\end{itemize}
+La statistique de Wald s'écrit :
+$$\widehat{W}=n\,G\left(\widehat{\textbf{b}}\right)^T\left(\textbf{J}_G\left(\widehat{\textbf{b}}\right)\widehat{\textbf{Var}}_{\infty}\left(\widehat{\textbf{b}}\right)\textbf{J}_G\left(\widehat{\textbf{b}}\right)^T\right)^{-1}G\left(\widehat{\textbf{b}}\right)$$
+
+\subsubsection{Quel estimateur choisir}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Situation & Estimateur & Propriétés\\
+\hline
+Régresseurs exogènes, perturbations gaussiennes & MCO & sans biais, lois exactes de Student et de Fisher\\
+Régresseurs exogènes, perturbations quelconques & MCO & convergent, lois asymptotiques\\
+Un régresseur endogène, autant d'instruments & variables instrumentales & convergent, biaisé à distance finie\\
+Un régresseur endogène, plus d'instruments & doubles moindres carrés & convergent, biaisé à distance finie\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{Méthode type face à un régresseur suspect}
+
+\begin{enumerate}[leftmargin=*]
+\item Identifier la source possible d'endogénéité : erreur de mesure, variable omise ou simultanéité.
+\item Chercher des instruments et justifier leur exogénéité par le raisonnement économique, puisqu'elle ne se teste pas dans le cas juste identifié.
+\item Vérifier leur pertinence dans la régression de première étape, par un test de Fisher de nullité des coefficients des instruments.
+\item Estimer le modèle par les doubles moindres carrés, puis le comparer aux MCO par le test de Durbin-Wu-Hausman.
+\item Conclure : si l'exogénéité n'est pas rejetée, garder les MCO, plus précis ; sinon, interpréter les estimations des doubles moindres carrés.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Croire qu'un échantillon plus grand corrige le biais d'endogénéité : les MCO restent non convergents.
+\item Confondre la non-corrélation entre régresseurs et perturbations avec l'hypothèse plus forte $\E{u_i|\textbf{X}}=0$.
+\item Choisir un instrument seulement parce qu'il est très corrélé au régresseur endogène, sans vérifier qu'il n'agit pas directement sur $Y$.
+\item Calculer à la main la deuxième étape des doubles moindres carrés et garder ses erreurs-types, qui sont fausses : il faut utiliser une fonction dédiée.
+\item Utiliser les tables de Student à petits effectifs alors que les perturbations ne sont manifestement pas gaussiennes.
+\end{itemize}
+\end{vigilance}

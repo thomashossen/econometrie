@@ -237,6 +237,78 @@ ugarchforecast(fit, n.ahead = 10)                # Prévision de la volatilité
 
 \section{Conclusion : démarche d'analyse d'une série temporelle}
 
+Cette fiche rassemble les résultats du chapitre sous une forme directement utilisable pour réviser. Chaque rubrique renvoie à la page du cours où la notion est démontrée et illustrée.
+
+\begin{retenir}
+Un processus est faiblement stationnaire lorsque sa moyenne est constante et que la covariance entre deux dates ne dépend que de leur écart ; c'est l'hypothèse qui permet d'estimer ses moments par des moyennes au cours du temps. Ses fonctions d'autocorrélation et d'autocorrélation partielle résument sa mémoire.
+
+Un processus MA$(q)$ est toujours stationnaire, et son autocorrélation est nulle au-delà de $q$ retards. Un processus AR$(p)$ est stationnaire lorsque les racines de son polynôme autorégressif sont de module strictement supérieur à 1 ; son autocorrélation vérifie les équations de Yule-Walker et son autocorrélation partielle est nulle au-delà de $p$ retards. La démarche de Box et Jenkins enchaîne stationnarisation, identification, estimation et validation ; la meilleure prévision est l'espérance conditionnelle, qui revient vers la moyenne pour un processus stationnaire.
+
+Une marche aléatoire a une variance qui croît avec le temps et des chocs permanents ; la régression entre séries intégrées indépendantes est fallacieuse. Les tests de Dickey-Fuller testent la racine unitaire avec des valeurs critiques spécifiques, plus négatives que celles de la loi normale. Deux séries I(1) dont une combinaison linéaire est stationnaire sont cointégrées, et se représentent par un modèle à correction d'erreur.
+
+Les modèles VAR décrivent la dynamique jointe de plusieurs séries stationnaires ; la causalité au sens de Granger porte sur la capacité à prévoir. Les modèles ARCH et GARCH décrivent une variance conditionnelle qui dépend des chocs passés, et reproduisent les grappes de volatilité et les queues épaisses des rendements financiers.
+\end{retenir}
+
+\subsubsection{Stationnarité et mémoire d'un processus}
+
+Un processus $(X_t)_{t\in\Z}$ est faiblement stationnaire lorsque son espérance est constante et que la covariance entre deux dates ne dépend que de leur écart (sous-section \lien{6.1.1}). Sa mémoire se lit sur les fonctions d'autocovariance et d'autocorrélation (sous-section \lien{6.1.2}) :
+$$\gamma(h)=\Cov{X_t,X_{t+h}}\qquad\rho(h)=\dfrac{\gamma(h)}{\gamma(0)}$$
+L'autocorrélation partielle $r(h)$ mesure le lien entre $X_t$ et $X_{t-h}$ une fois retiré l'effet des dates intermédiaires. Un bruit blanc a une autocorrélation nulle à tout retard non nul ; une marche aléatoire n'est pas stationnaire, car sa variance croît avec le temps. Pour tester globalement la nullité des $H$ premières autocorrélations, on utilise la statistique de Ljung-Box, de loi asymptotique $\chi^2(H)$ sous l'hypothèse de bruit blanc (sous-section \lien{6.1.4}) :
+$$Q_{\text{LB}}=n(n+2)\dsum{h=1}{H}\dfrac{\widehat{\rho}(h)^2}{n-h}$$
+Sur un corrélogramme empirique, les bandes $\pm1{,}96/\sqrt{n}$ délimitent les autocorrélations individuellement non significatives au niveau de 5~\%.
+
+\subsubsection{Les processus ARMA}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Processus & Condition & Résultat clef\\
+\hline
+MA(1) : $X_t=\mu+\varepsilon_t+\theta\varepsilon_{t-1}$ & toujours stationnaire, inversible si $|\theta|<1$ & $\rho(1)=\theta/(1+\theta^2)$, $\rho(h)=0$ pour $h\geq 2$ (\lien{6.2.1})\\
+AR(1) : $X_t=c+\phi X_{t-1}+\varepsilon_t$ & stationnaire si $|\phi|<1$ & $\mu=c/(1-\phi)$ et $\rho(h)=\phi^h$ (\lien{6.2.2})\\
+AR$(p)$ & racines de $\Phi$ de module $>1$ & équations de Yule-Walker (\lien{6.2.2})\\
+ARMA$(p,q)$ & racines de $\Phi$ de module $>1$ & autocorrélations amorties (\lien{6.2.3})\\
+\hline
+\end{tabular}
+\end{center}
+
+Les deux autocorrélogrammes guident le choix des ordres : l'autocorrélation d'un MA$(q)$ est nulle au-delà de $q$ retards, l'autocorrélation partielle d'un AR$(p)$ est nulle au-delà de $p$ retards, et celles d'un ARMA décroissent toutes deux de façon amortie (sous-section \lien{6.2.3}). Les modèles candidats se comparent par les critères d'information, à minimiser (sous-section \lien{6.2.4}) :
+$$\text{AIC}=n\ln\widehat{\sigma}^2+2(p+q+1)\qquad\text{BIC}=n\ln\widehat{\sigma}^2+(p+q+1)\ln(n)$$
+La meilleure prévision est l'espérance conditionnelle. Pour un AR(1), elle revient vers la moyenne à la vitesse $\phi^h$, et la variance de l'erreur de prévision tend vers la variance du processus (sous-section \lien{6.2.5}) :
+$$\widehat{X}_T(h)=\mu+\phi^h\left(X_T-\mu\right)\qquad\Var{X_{T+h}-\widehat{X}_T(h)}=\sigma^2\,\dfrac{1-\phi^{2h}}{1-\phi^2}$$
+
+\subsubsection{Racine unitaire et cointégration}
+
+Une série à tendance peut être stationnaire autour d'une tendance déterministe (modèle TS) ou intégrée d'ordre 1 (modèle DS). La distinction décide du traitement (sous-section \lien{6.3.1}).
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Modèle & Effet d'un choc & Traitement\\
+\hline
+TS : $X_t=a+bt+u_t$, avec $u_t$ stationnaire & temporaire, retour vers la tendance & régression sur le temps\\
+DS : $\Delta X_t=b+\varepsilon_t$ & permanent, variance $t\sigma^2$ croissante & différenciation\\
+\hline
+\end{tabular}
+\end{center}
+
+Le test de Dickey-Fuller augmenté estime la régression suivante et teste $(H_0):\gamma=0$, la racine unitaire, contre $(H_1):\gamma<0$ (sous-section \lien{6.3.2}) :
+$$\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+\delta_1\Delta X_{t-1}+\cdots+\delta_k\Delta X_{t-k}+\varepsilon_t$$
+La statistique de Student $t_{\widehat{\gamma}}$ se compare aux valeurs critiques de Dickey-Fuller, et non à celles de la loi de Student : au niveau de 5~\%, elles valent asymptotiquement $-1{,}94$ sans constante, $-2{,}86$ avec constante et $-3{,}41$ avec constante et tendance. Le test KPSS inverse les hypothèses : son hypothèse nulle est la stationnarité.
+
+Régresser l'une sur l'autre deux séries I(1) indépendantes donne une régression fallacieuse, avec un $R^2$ élevé et des $t$ de Student trompeurs. Deux séries I(1) sont cointégrées si une combinaison linéaire $z_t=Y_t-\beta X_t$ est stationnaire. La méthode d'Engle et Granger estime $\beta$ par les MCO, puis teste la racine unitaire des résidus avec des valeurs critiques plus négatives ($-3{,}34$ à 5~\% pour deux variables et une constante) ; la dynamique s'écrit alors sous forme de modèle à correction d'erreur, avec $\lambda<0$ (sous-section \lien{6.4.2}) :
+$$\Delta Y_t=\delta+\lambda\,\widehat{z}_{t-1}+\gamma_0\Delta X_t+\gamma_1\Delta X_{t-1}+\cdots+\eta_t$$
+
+\subsubsection{Plusieurs séries et volatilité}
+
+Un VAR$(p)$ décrit la dynamique jointe de $k$ séries stationnaires, chaque variable dépendant des retards de toutes les autres ; on l'estime équation par équation par les MCO (sous-section \lien{6.4.1}). $(X_{2,t})$ ne cause pas $(X_{1,t})$ au sens de Granger lorsque tous les coefficients des retards de $X_2$ sont nuls dans l'équation de $X_1$, ce qui se teste par un test de Fisher ; cette causalité porte sur la capacité à prévoir. Les fonctions de réponse impulsionnelle décrivent l'effet d'un choc sur chaque variable au fil des périodes.
+
+Les rendements financiers sont peu autocorrélés, mais leurs carrés le sont : la volatilité forme des grappes. Le modèle GARCH(1,1) fait dépendre la variance conditionnelle du dernier choc et de la variance passée (sous-sections \lien{6.5.1} et \lien{6.5.2}) :
+$$\varepsilon_t=\sigma_t\eta_t\qquad\sigma_t^2=\omega+\alpha\varepsilon_{t-1}^2+\beta\sigma_{t-1}^2\qquad\overline{\sigma}^2=\dfrac{\omega}{1-\alpha-\beta}$$
+Si $\alpha+\beta<1$, le processus est un bruit blanc de variance $\overline{\sigma}^2$ ; la somme $\alpha+\beta$ mesure la persistance de la volatilité, et la prévision de la variance revient vers $\overline{\sigma}^2$ à la vitesse $(\alpha+\beta)^{h-1}$. Un effet ARCH se détecte par un test de Ljung-Box sur les carrés des résidus ou par le test du multiplicateur de Lagrange d'Engle.
+
+\subsubsection{La démarche d'analyse}
+
 Les outils de ce chapitre s'enchaînent dans une démarche que l'on applique à toute série observée. Le schéma ci-dessous la résume.
 
 \begin{center}
@@ -254,12 +326,13 @@ Les outils de ce chapitre s'enchaînent dans une démarche que l'on applique à 
 
 Plusieurs séries se traitent de même : on teste l'ordre d'intégration de chacune ; si elles sont stationnaires, on estime un VAR ; si elles sont I(1) et cointégrées, un modèle à correction d'erreur ; si elles sont I(1) sans être cointégrées, un VAR sur leurs différences. Enfin, lorsque la variance des résidus varie dans le temps, on modélise conjointement la moyenne et la variance conditionnelles par un modèle ARMA-GARCH.
 
-\begin{retenir}
-Un processus est faiblement stationnaire lorsque sa moyenne est constante et que la covariance entre deux dates ne dépend que de leur écart ; c'est l'hypothèse qui permet d'estimer ses moments par des moyennes au cours du temps. Ses fonctions d'autocorrélation et d'autocorrélation partielle résument sa mémoire.
-
-Un processus MA$(q)$ est toujours stationnaire, et son autocorrélation est nulle au-delà de $q$ retards. Un processus AR$(p)$ est stationnaire lorsque les racines de son polynôme autorégressif sont de module strictement supérieur à 1 ; son autocorrélation vérifie les équations de Yule-Walker et son autocorrélation partielle est nulle au-delà de $p$ retards. La démarche de Box et Jenkins enchaîne stationnarisation, identification, estimation et validation ; la meilleure prévision est l'espérance conditionnelle, qui revient vers la moyenne pour un processus stationnaire.
-
-Une marche aléatoire a une variance qui croît avec le temps et des chocs permanents ; la régression entre séries intégrées indépendantes est fallacieuse. Les tests de Dickey-Fuller testent la racine unitaire avec des valeurs critiques spécifiques, plus négatives que celles de la loi normale. Deux séries I(1) dont une combinaison linéaire est stationnaire sont cointégrées, et se représentent par un modèle à correction d'erreur.
-
-Les modèles VAR décrivent la dynamique jointe de plusieurs séries stationnaires ; la causalité au sens de Granger porte sur la capacité à prévoir. Les modèles ARCH et GARCH décrivent une variance conditionnelle qui dépend des chocs passés, et reproduisent les grappes de volatilité et les queues épaisses des rendements financiers.
-\end{retenir}
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Comparer la statistique de Dickey-Fuller aux quantiles de la loi normale ou de la loi de Student, ce qui conduit à rejeter trop souvent la racine unitaire.
+\item Différencier une série stationnaire autour d'une tendance, ou retirer une tendance linéaire à une marche aléatoire.
+\item Régresser en niveau des séries I(1) qui ne sont pas cointégrées.
+\item Conclure à un bruit blanc parce qu'aucune barre isolée ne sort des bandes, sans test portmanteau global.
+\item Mener le test de Ljung-Box sur les résidus d'un ARMA$(p,q)$ avec $H$ degrés de liberté au lieu de $H-p-q$.
+\item Lire la causalité au sens de Granger comme une causalité économique.
+\end{itemize}
+\end{vigilance}

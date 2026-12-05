@@ -136,3 +136,16 @@ TITRES.update(_TS_T)
 # Intelligence artificielle, chapitre 5 (déployer un site via GitHub et Render) : ia5/ia5_misc.py
 from ia5.ia5_misc import TITRES as _T_IA5  # noqa: E402
 TITRES.update(_T_IA5)
+
+# Intelligence artificielle, chapitres 1 à 3 : exercices corrigés ajoutés pour le site (ia5/ia_exos_plus.py)
+from ia5.ia_exos_plus import TITRES as _T_IAP  # noqa: E402
+for _k, _v in _T_IAP.items():
+    TITRES.setdefault(_k, []).extend(_v)
+
+# Data mining : pages rédigées pour le site (dm/dm_donnees.py)
+from dm.dm_donnees import TITRES as _T_DM  # noqa: E402
+TITRES.update(_T_DM)
+
+# Économétrie appliquée, chapitre 3 (données de panel et évaluation des politiques) : ea/ea_donnees.py
+from ea.ea_donnees import TITRES as _T_EA  # noqa: E402
+TITRES.update(_T_EA)

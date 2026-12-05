@@ -554,3 +554,13 @@ for _old, _new in _PLACE.items():
     for _D in (R, Q):
         if _old in _D:
             _D.setdefault(_new, []).extend(_D.pop(_old))
+
+# Data mining : pages rédigées pour le site (dm/dm_donnees.py)
+from dm.dm_donnees import R as _DM_R, Q as _DM_Q  # noqa: E402
+R.update(_DM_R)
+Q.update(_DM_Q)
+
+# Fiches de révision rédigées pour le site (fiches/fiches_qcm.py) : questions ajoutées à celles de la page
+from fiches.fiches_qcm import Q as _FI_Q  # noqa: E402
+for _k, _v in _FI_Q.items():
+    Q.setdefault(_k, []).extend(_v)

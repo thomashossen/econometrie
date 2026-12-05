@@ -1,0 +1,57 @@
+\subsubsection{L'ANOVA à un facteur}
+
+On observe une variable quantitative $Y$ sur $n$ individus répartis en $k$ groupes $C_1,\ldots,C_k$ d'effectifs $n_1,\ldots,n_k$, définis par les modalités d'un facteur. Le modèle s'écrit $Y_{i_j,j}=\mu_j+u_{i_j,j}$, et l'on teste l'égalité des moyennes $(H_0):\mu_1=\cdots=\mu_k$ (section \lien{B.3.1}). Les perturbations sont supposées indépendantes, gaussiennes et de même variance dans tous les groupes : la normalité se vérifie par un test de Shapiro-Wilk, l'homogénéité des variances par le test de Levene. En notant $\overline{\textbf{Y}}_j$ la moyenne du groupe $j$ et $\overline{\textbf{Y}}$ la moyenne générale, la variabilité totale se décompose en une part factorielle, entre les groupes, et une part résiduelle, à l'intérieur des groupes :
+$$\text{SCT}=\underbrace{\dsum{j=1}{k}n_j\left(\overline{\textbf{Y}}_j-\overline{\textbf{Y}}\right)^2}_{\text{SCE}}+\underbrace{\dsum{j=1}{k}\dsum{i_j=1}{n_j}\left(Y_{i_j,j}-\overline{\textbf{Y}}_j\right)^2}_{\text{SCR}}$$
+Les résultats se présentent dans le tableau ANOVA. Sous l'hypothèse nulle, la statistique $\widehat{F}$ suit la loi de Fisher à $k-1$ et $n-k$ degrés de liberté, et l'on rejette l'égalité des moyennes lorsqu'elle dépasse le quantile d'ordre $1-\alpha$ de cette loi.
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+Source & Somme des carrés & Degrés de liberté & Carré moyen & Statistique\\
+\hline
+Factorielle & SCE & $k-1$ & $\text{CM}_F=\text{SCE}/(k-1)$ & $\widehat{F}=\text{CM}_F/\text{CM}_R$\\
+Résiduelle & SCR & $n-k$ & $\text{CM}_R=\text{SCR}/(n-k)$ & \\
+Totale & SCT & $n-1$ & & \\
+\hline
+\end{tabular}
+\end{center}
+
+Rejeter l'hypothèse nulle indique seulement qu'au moins deux moyennes diffèrent. Les tests \emph{post hoc}, comme le test HSD de Tukey, précisent ensuite quels groupes se distinguent, en contrôlant le risque global de l'ensemble des comparaisons deux à deux.
+
+\subsubsection{L'ANOVA à deux facteurs}
+
+Avec deux facteurs à $k_1$ et $k_2$ modalités et $m$ observations par case, le modèle ajoute aux effets principaux de chaque facteur un effet d'interaction, qui traduit le fait que l'effet d'un facteur dépend de la modalité de l'autre (section \lien{B.3.2}). La somme des carrés totale se décompose en quatre parts, qui donnent trois tests de Fisher.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Source & Degrés de liberté & Statistique\\
+\hline
+Facteur 1 & $k_1-1$ & $\widehat{F}_1=\text{CM}_1/\text{CM}_R$\\
+Facteur 2 & $k_2-1$ & $\widehat{F}_2=\text{CM}_2/\text{CM}_R$\\
+Interaction & $(k_1-1)(k_2-1)$ & $\widehat{F}_I=\text{CM}_I/\text{CM}_R$\\
+Résiduelle & $n-k_1k_2$ & \\
+\hline
+\end{tabular}
+\end{center}
+
+On teste d'abord l'interaction : si elle est significative, l'effet d'un facteur n'a de sens que modalité par modalité de l'autre, et l'on lit les moyennes de chaque case sur un graphique d'interaction. Toute ANOVA est une régression linéaire sur des variables indicatrices, dont elle partage les hypothèses : ses tests sont des tests de Fisher de nullité d'un groupe de coefficients.
+
+\subsubsection{Méthode type}
+
+\begin{enumerate}[leftmargin=*]
+\item Représenter la variable quantitative par groupe (boîtes à moustaches) et calculer les moyennes et les écarts-types de chaque groupe.
+\item Vérifier les hypothèses : normalité des résidus (Shapiro-Wilk) et homogénéité des variances (Levene).
+\item Construire le tableau ANOVA et lire la $p$-value de chaque test de Fisher, en commençant par l'interaction lorsqu'il y a deux facteurs.
+\item En cas de rejet, mener les comparaisons \emph{post hoc} de Tukey pour identifier les groupes qui diffèrent.
+\item Interpréter les écarts de moyennes dans l'unité de la variable étudiée, et pas seulement leur significativité.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Multiplier les tests de Student deux à deux au lieu d'une ANOVA suivie de tests \emph{post hoc}, ce qui gonfle le risque de première espèce.
+\item Conclure que toutes les moyennes diffèrent alors que le test de Fisher indique seulement qu'au moins deux d'entre elles diffèrent.
+\item Interpréter un effet principal isolément alors que l'interaction est significative.
+\item Oublier de vérifier l'homogénéité des variances, à laquelle le test de Fisher est sensible lorsque les groupes ont des effectifs très différents.
+\end{itemize}
+\end{vigilance}

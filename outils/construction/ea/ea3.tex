@@ -1,0 +1,243 @@
+\section{Données de panel et évaluation des politiques}
+
+Les chapitres précédents traitaient des données en coupe, qui observent de nombreux individus à une date, et des séries temporelles, qui suivent une seule unité au cours du temps. Les données de panel combinent les deux : elles suivent les mêmes individus, ménages, entreprises, communes ou pays, pendant plusieurs périodes. Cette double dimension permet de neutraliser les caractéristiques propres à chaque individu qui ne varient pas dans le temps, même lorsqu'elles ne sont pas observées, et c'est ce qui en fait l'outil privilégié de l'évaluation des politiques publiques. Ce chapitre présente les modèles à effets fixes et à effets aléatoires, puis la méthode des doubles différences, qui compare l'évolution d'un groupe concerné par une mesure à celle d'un groupe qui ne l'est pas. Les applications utilisent les données de \citet{Ruhm1996} sur la mortalité routière aux États-Unis, reprises par Stock et Watson dans leur manuel, et des données simulées.
+
+\subsection{Les données de panel et l'hétérogénéité inobservée}
+
+\subsubsection{Structure et notations}
+
+On observe $N$ individus, indicés par $i$, à $T$ dates, indicées par $t$. La variable expliquée $Y_{it}$ et le vecteur des $k$ régresseurs $\textbf{x}_{it}$ portent donc deux indices. Lorsque chaque individu est observé à toutes les dates, le panel est dit \emph{cylindré} et compte $NT$ observations ; sinon, il est dit \emph{non cylindré}. Les logiciels attendent le plus souvent le format \emph{long}, une ligne par couple $(i,t)$, avec une colonne pour l'individu et une colonne pour la date.
+
+Les panels usuels comptent beaucoup d'individus et peu de dates : les résultats asymptotiques de ce chapitre font tendre $N$ vers l'infini, $T$ restant fixé. En notant $\overline{Y}_i:=\frac{1}{T}\dsum{t=1}{T}Y_{it}$ la moyenne de l'individu $i$ et $\overline{Y}$ la moyenne générale, la variabilité totale se décompose en une variabilité \emph{inter-individuelle} (\emph{between}), entre les moyennes des individus, et une variabilité \emph{intra-individuelle} (\emph{within}), autour de la moyenne de chaque individu :
+$$\dsum{i=1}{N}\dsum{t=1}{T}\left(Y_{it}-\overline{Y}\right)^2=T\dsum{i=1}{N}\left(\overline{Y}_i-\overline{Y}\right)^2+\dsum{i=1}{N}\dsum{t=1}{T}\left(Y_{it}-\overline{Y}_i\right)^2$$
+Cette décomposition est celle de l'analyse de la variance à un facteur, le facteur étant l'individu. Elle indique d'où vient l'information : une variable presque constante dans le temps pour chaque individu n'a qu'une faible variabilité intra-individuelle, et les méthodes qui ne s'appuient que sur celle-ci l'estimeront mal.
+
+\subsubsection{Le biais d'hétérogénéité inobservée}
+
+Le modèle de base ajoute au modèle linéaire un \emph{effet individuel} $\alpha_i$, constant dans le temps, qui résume toutes les caractéristiques de l'individu $i$ que l'on n'observe pas :
+$$Y_{it}=\alpha_i+\textbf{x}_{it}^T\textbf{b}+\varepsilon_{it}$$
+où la perturbation idiosyncratique $\varepsilon_{it}$ vérifie $\E{\varepsilon_{it}|\textbf{x}_{i1},\ldots,\textbf{x}_{iT},\alpha_i}=0$. Les moindres carrés ordinaires appliqués aux $NT$ observations empilées, sans tenir compte de $\alpha_i$, placent l'effet individuel dans la perturbation composée $\alpha_i+\varepsilon_{it}$. Si $\alpha_i$ est corrélé aux régresseurs, cette perturbation l'est aussi : c'est le biais de variable omise, que la taille de l'échantillon ne corrige pas.
+
+\begin{prop}[Les différences premières éliminent l'effet individuel]
+Pour tout individu $i$ et toute date $t\geq 2$, on a :
+$$Y_{it}-Y_{i,t-1}=\left(\textbf{x}_{it}-\textbf{x}_{i,t-1}\right)^T\textbf{b}+\varepsilon_{it}-\varepsilon_{i,t-1}$$
+Les moindres carrés ordinaires appliqués à cette équation estiment $\textbf{b}$ sans biais, sous l'hypothèse ci-dessus et à condition que les régresseurs varient dans le temps.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Élimination de l'effet individuel.} Il suffit de soustraire l'équation de la date $t-1$ à celle de la date $t$ : le terme $\alpha_i$, identique aux deux dates, disparaît.
+\item \textsc{Absence de biais.} La perturbation de l'équation en différences, $\varepsilon_{it}-\varepsilon_{i,t-1}$, est d'espérance nulle conditionnellement à tous les régresseurs de l'individu, donc à leurs différences. Les hypothèses du modèle linéaire sont satisfaites, et l'estimateur des moindres carrés de l'équation en différences est sans biais.
+\end{itemize}
+\end{proof}
+
+Le prix à payer est double. D'une part, l'effet d'une variable constante dans le temps, comme le sexe ou la région, disparaît avec $\alpha_i$ et ne peut plus être estimé. D'autre part, seule la variabilité intra-individuelle des régresseurs est exploitée : si elle est faible, l'estimation est peu précise.
+
+\subsubsection{Un exemple : taxe sur la bière et mortalité routière}
+
+\begin{code}
+Le jeu de données \texttt{Fatalities} du package \texttt{AER} suit les 48 États contigus des États-Unis de 1982 à 1988. On calcule le taux de mortalité routière pour 10 000 habitants et l'on régresse ce taux sur la taxe sur la bière, en dollars de 1988 par caisse, d'abord en coupe pour chacune des années 1982 et 1988 :
+
+\begin{lstlisting}
+library(AER)                    # données Fatalities
+data("Fatalities")
+Fatalities$frate <- with(Fatalities, fatal / pop * 10000)    # décès pour 10 000 habitants
+table(Fatalities$year)                                       # 48 États chaque année : panel cylindré
+summary(Fatalities[, c("frate", "beertax")])
+coef(lm(frate ~ beertax, data = subset(Fatalities, year == "1982")))   # coupe de 1982
+coef(lm(frate ~ beertax, data = subset(Fatalities, year == "1988")))   # coupe de 1988
+\end{lstlisting}
+
+Le panel compte 336 observations. Le taux de mortalité moyen vaut 2,04 décès pour 10 000 habitants, et la taxe moyenne 0,51 dollar par caisse. Les deux régressions en coupe donnent une pente positive, de 0,15 en 1982 et de 0,44 en 1988 : les États qui taxent davantage la bière auraient plus d'accidents mortels. Ce résultat contre-intuitif s'explique par l'hétérogénéité inobservée : la densité de la circulation, l'état des routes ou les comportements de conduite diffèrent d'un État à l'autre et peuvent être corrélés à la fiscalité. La variabilité inter-individuelle du taux de mortalité est d'ailleurs neuf fois plus forte que sa variabilité intra-individuelle. On estime donc la relation entre les variations de 1982 à 1988 :
+
+\begin{lstlisting}
+f82 <- subset(Fatalities, year == "1982")
+f88 <- subset(Fatalities, year == "1988")                    # mêmes États, dans le même ordre
+diff <- data.frame(dfrate = f88$frate - f82$frate, dbeertax = f88$beertax - f82$beertax)
+summary(lm(dfrate ~ dbeertax, data = diff))                  # régression en différences
+\end{lstlisting}
+
+La pente devient négative : $-1{,}04$, avec un écart-type de $0{,}42$. Une hausse de la taxe d'un dollar par caisse irait de pair avec une baisse de 1,04 décès pour 10 000 habitants, un effet considérable puisque le taux moyen vaut 2,04. Cette estimation n'utilise toutefois que deux années sur sept.
+\end{code}
+
+\subsection{Effets fixes et effets aléatoires}
+
+\subsubsection{L'estimateur à effets fixes}
+
+Plutôt que de différencier entre deux dates, on peut retirer à chaque observation la moyenne de son individu. Cette \emph{transformation intra-individuelle} élimine aussi l'effet individuel, mais exploite toutes les dates.
+
+\begin{defi}[Estimateur à effets fixes]
+L'estimateur à effets fixes, ou estimateur \emph{within}, est l'estimateur des moindres carrés ordinaires de l'équation centrée sur les moyennes individuelles :
+$$Y_{it}-\overline{Y}_i=\left(\textbf{x}_{it}-\overline{\textbf{x}}_i\right)^T\textbf{b}+\varepsilon_{it}-\overline{\varepsilon}_i$$
+\end{defi}
+
+\begin{prop}[Effets fixes et variables indicatrices]
+L'estimateur à effets fixes coïncide avec l'estimateur des moindres carrés ordinaires du modèle qui ajoute aux régresseurs une variable indicatrice par individu.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Les coefficients des indicatrices.} À $\textbf{b}$ fixé, la somme des carrés des résidus se décompose en $N$ sommes indépendantes, une par individu. Chacune est minimale lorsque $\alpha_i=\overline{Y}_i-\overline{\textbf{x}}_i^T\textbf{b}$, la moyenne de $Y_{it}-\textbf{x}_{it}^T\textbf{b}$ sur les dates.
+\item \textsc{Le coefficient des régresseurs.} En reportant cette valeur, le résidu de l'observation $(i,t)$ devient $Y_{it}-\overline{Y}_i-\left(\textbf{x}_{it}-\overline{\textbf{x}}_i\right)^T\textbf{b}$. Il reste à minimiser la somme de leurs carrés : c'est exactement le programme de l'estimateur à effets fixes.
+\end{itemize}
+\end{proof}
+
+Ce résultat, cas particulier du théorème de Frisch-Waugh, donne le bon nombre de degrés de liberté : l'estimation consomme $N$ paramètres d'effets individuels en plus des $k$ coefficients, et l'estimateur sans biais de la variance de $\varepsilon_{it}$ divise la somme des carrés des résidus par $NT-N-k$. On peut ajouter de même des \emph{effets temporels} $\lambda_t$, communs à tous les individus, qui captent les chocs de chaque date, comme la conjoncture ou une réforme nationale : c'est le modèle à double effet fixe, $Y_{it}=\alpha_i+\lambda_t+\textbf{x}_{it}^T\textbf{b}+\varepsilon_{it}$.
+
+\subsubsection{Le modèle à effets aléatoires}
+
+Le modèle à effets aléatoires écrit $Y_{it}=b_0+\textbf{x}_{it}^T\textbf{b}+u_{it}$, avec une perturbation composée $u_{it}:=\alpha_i+\varepsilon_{it}$, et suppose les effets individuels $\alpha_i$ centrés, de variance $\sigma^2_\alpha$ et indépendants des régresseurs, les $\varepsilon_{it}$ étant de variance $\sigma^2_\varepsilon$. Les moindres carrés empilés sont alors convergents, mais ils ne sont pas efficaces, car la perturbation composée est corrélée entre les dates d'un même individu. Pour deux dates distinctes $t$ et $s$, on a en effet :
+$$\Cov{u_{it},u_{is}}=\sigma^2_\alpha\qquad\Var{u_{it}}=\sigma^2_\alpha+\sigma^2_\varepsilon$$
+Les moindres carrés généralisés tiennent compte de cette structure. Ils reviennent à appliquer les moindres carrés ordinaires à des données \emph{quasi centrées}, dont on ne retire qu'une fraction $\theta$ de la moyenne individuelle :
+$$Y_{it}-\theta\,\overline{Y}_i=(1-\theta)\,b_0+\left(\textbf{x}_{it}-\theta\,\overline{\textbf{x}}_i\right)^T\textbf{b}+u_{it}-\theta\,\overline{u}_i\qquad\theta=1-\sqrt{\dfrac{\sigma^2_\varepsilon}{\sigma^2_\varepsilon+T\sigma^2_\alpha}}$$
+L'estimateur à effets aléatoires se situe donc entre les moindres carrés empilés, obtenus pour $\theta=0$, et les effets fixes, vers lesquels il tend quand $\theta$ tend vers 1, c'est-à-dire quand $T$ est grand ou que l'hétérogénéité individuelle domine. Il permet d'estimer l'effet des variables constantes dans le temps. Mais si l'effet individuel est corrélé aux régresseurs, il est biaisé, comme les moindres carrés empilés.
+
+\subsubsection{Inférence et choix du modèle}
+
+Les perturbations d'un même individu restent souvent corrélées entre les dates, même après la transformation intra-individuelle. Les erreurs-types usuelles sont alors trop faibles. On utilise des erreurs-types \emph{groupées} par individu (\emph{clustered standard errors}), robustes à toute forme d'autocorrélation et d'hétéroscédasticité à l'intérieur d'un individu, à condition que le nombre d'individus soit grand. Trois tests guident ensuite le choix du modèle.
+\begin{itemize}[leftmargin=*]
+\item \textsc{Test de Fisher des effets individuels.} On teste la nullité jointe des $N-1$ écarts entre effets individuels dans le modèle à effets fixes : un rejet écarte les moindres carrés empilés.
+\item \textsc{Test de Breusch-Pagan.} Dans le modèle à effets aléatoires, on teste $(H_0):\sigma^2_\alpha=0$ à partir des résidus des moindres carrés empilés : un rejet indique lui aussi la présence d'effets individuels.
+\item \textsc{Test de Hausman.} Sous l'hypothèse nulle d'absence de corrélation entre effets individuels et régresseurs, les deux estimateurs sont convergents et l'estimateur à effets aléatoires est le plus précis ; sous l'alternative, seul l'estimateur à effets fixes est convergent. La statistique de \citet{Hausman1978} compare les deux estimations et suit asymptotiquement une loi du $\chi^2$ à $k$ degrés de liberté sous l'hypothèse nulle :
+$$H=\left(\widehat{\textbf{b}}_{\text{EF}}-\widehat{\textbf{b}}_{\text{EA}}\right)^T\left(\widehat{\textbf{Var}}\left(\widehat{\textbf{b}}_{\text{EF}}\right)-\widehat{\textbf{Var}}\left(\widehat{\textbf{b}}_{\text{EA}}\right)\right)^{-1}\left(\widehat{\textbf{b}}_{\text{EF}}-\widehat{\textbf{b}}_{\text{EA}}\right)$$
+\end{itemize}
+
+\begin{vigilance}[Le test de Hausman ne valide pas les effets aléatoires]
+Ne pas rejeter l'hypothèse nulle signifie seulement que les données ne permettent pas de distinguer les deux estimations. En économie, la corrélation entre l'hétérogénéité inobservée et les régresseurs est la règle plutôt que l'exception : l'estimateur à effets fixes reste le choix par défaut, et l'on peut rapprocher les deux approches en ajoutant au modèle à effets aléatoires les moyennes individuelles des régresseurs, comme le propose \citet{Mundlak1978}.
+\end{vigilance}
+
+\begin{code}
+Le package \texttt{plm} estime les différents modèles sur les données de mortalité routière ; les erreurs-types sont groupées par État :
+
+\begin{lstlisting}
+library(plm); library(lmtest); library(sandwich)
+panel <- pdata.frame(Fatalities, index = c("state", "year"))      # individu, puis date
+mco <- plm(frate ~ beertax, data = panel, model = "pooling")       # moindres carrés empilés
+ef  <- plm(frate ~ beertax, data = panel, model = "within")        # effets fixes États
+ef2 <- plm(frate ~ beertax, data = panel, model = "within", effect = "twoways")   # États et années
+ea  <- plm(frate ~ beertax, data = panel, model = "random")        # effets aléatoires
+coeftest(ef, vcov = vcovHC(ef, cluster = "group", type = "HC1"))   # erreurs-types groupées
+coeftest(ef2, vcov = vcovHC(ef2, cluster = "group", type = "HC1"))
+\end{lstlisting}
+
+Les moindres carrés empilés donnent une pente de 0,36. Avec des effets fixes États, elle devient $-0{,}66$, avec une erreur-type groupée de 0,29 ; en ajoutant des effets fixes années, $-0{,}64$, avec une erreur-type de 0,35. Les effets aléatoires donnent $-0{,}05$ : la part de la variance des perturbations due aux effets individuels atteint 88~\%, d'où $\theta\approx 0{,}86$, mais l'estimation reste loin de celle des effets fixes. Les tests tranchent :
+
+\begin{lstlisting}
+pFtest(ef, mco)              # Fisher : effets individuels nuls ?
+plmtest(mco, type = "bp")    # Breusch-Pagan : variance des effets individuels nulle ?
+phtest(ef, ea)               # Hausman : effets fixes ou effets aléatoires ?
+\end{lstlisting}
+
+La statistique de Fisher vaut 52,2, pour 47 et 287 degrés de liberté, et celle de Breusch-Pagan 754,6 : les effets individuels sont massivement significatifs. La statistique de Hausman vaut 18,4, pour une $p$-value de $2\times 10^{-5}$ : les effets individuels sont corrélés à la taxe, et seul l'estimateur à effets fixes est convergent.
+\end{code}
+
+\subsection{Évaluer une politique : la méthode des doubles différences}
+
+\subsubsection{Résultats potentiels et effet du traitement}
+
+Évaluer une politique, c'est comparer ce qui s'est produit avec ce qui se serait produit sans elle. Dans le cadre des \emph{résultats potentiels} formalisé par \citet{Rubin1974}, chaque individu $i$ a deux résultats possibles : $Y_i(1)$ s'il est traité, c'est-à-dire concerné par la politique, et $Y_i(0)$ s'il ne l'est pas. On n'observe que l'un des deux : $Y_i=D_iY_i(1)+(1-D_i)Y_i(0)$, où $D_i$ vaut 1 si l'individu est traité. Le paramètre le plus souvent recherché est l'\emph{effet moyen du traitement sur les traités} :
+$$\text{ATT}:=\E{Y_i(1)-Y_i(0)|D_i=1}$$
+La comparaison naïve des moyennes des traités et des non-traités l'estime mal, car elle ajoute à l'effet un biais de sélection :
+$$\E{Y_i|D_i=1}-\E{Y_i|D_i=0}=\text{ATT}+\underbrace{\E{Y_i(0)|D_i=1}-\E{Y_i(0)|D_i=0}}_{\text{biais de sélection}}$$
+Le biais de sélection est nul lorsque le traitement est attribué au hasard, comme dans une expérience contrôlée. Lorsque les individus traités diffèrent des autres, par exemple parce qu'une mesure vise les régions en difficulté, il faut une hypothèse d'identification qui remplace le tirage au sort.
+
+\subsubsection{L'estimateur des doubles différences}
+
+La sous-section \lien{3.8.2} du cours d'économétrie en a présenté le principe ; on le formalise ici. On dispose d'un groupe traité et d'un groupe de contrôle, observés avant et après l'entrée en vigueur de la politique. La différence avant-après du groupe traité mêle l'effet de la politique et l'évolution qu'il aurait connue de toute façon ; la différence entre groupes après la réforme mêle l'effet et l'écart permanent entre groupes. L'estimateur des \emph{doubles différences} retranche à l'évolution du groupe traité celle du groupe de contrôle :
+$$\widehat{\delta}=\left(\overline{Y}_{T,\text{après}}-\overline{Y}_{T,\text{avant}}\right)-\left(\overline{Y}_{C,\text{après}}-\overline{Y}_{C,\text{avant}}\right)$$
+
+\begin{prop}[Identification par les tendances parallèles]
+On suppose qu'en l'absence de la politique, le résultat moyen du groupe traité aurait évolué comme celui du groupe de contrôle :
+$$\E{Y_{i,\text{après}}(0)-Y_{i,\text{avant}}(0)|D_i=1}=\E{Y_{i,\text{après}}(0)-Y_{i,\text{avant}}(0)|D_i=0}$$
+Alors l'espérance de l'estimateur des doubles différences est l'effet moyen du traitement sur les traités après la réforme.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Le groupe traité.} Avant la réforme, personne n'est traité : le résultat observé est $Y_{i,\text{avant}}(0)$. Après, les traités ont pour résultat $Y_{i,\text{après}}(1)$. L'évolution moyenne du groupe traité vaut donc $\text{ATT}+\E{Y_{i,\text{après}}(0)-Y_{i,\text{avant}}(0)|D_i=1}$, en ajoutant et en retranchant $Y_{i,\text{après}}(0)$.
+\item \textsc{Le groupe de contrôle.} Il n'est traité à aucune date : son évolution moyenne est $\E{Y_{i,\text{après}}(0)-Y_{i,\text{avant}}(0)|D_i=0}$.
+\item \textsc{La différence.} Sous l'hypothèse des tendances parallèles, les deux évolutions contrefactuelles sont égales et se compensent : il ne reste que l'effet moyen du traitement sur les traités.
+\end{itemize}
+\end{proof}
+
+L'hypothèse des tendances parallèles autorise les deux groupes à différer en niveau, d'un montant constant, mais pas en évolution. Elle ne se teste pas directement, puisque l'évolution contrefactuelle du groupe traité n'est pas observée ; on la rend plausible en vérifiant que les deux groupes évoluaient parallèlement avant la réforme. L'étude classique de \citet{CardKrueger1994} compare ainsi l'emploi dans les fast-foods du New Jersey, qui relève son salaire minimum en 1992, et de l'est de la Pennsylvanie voisine, qui ne le relève pas.
+
+En pratique, on estime les doubles différences par une régression, qui fournit directement l'erreur-type :
+$$Y_{it}=b_0+b_1D_i+b_2P_t+\delta\,D_iP_t+\varepsilon_{it}$$
+où $P_t$ vaut 1 après la réforme. Le coefficient $b_1$ mesure l'écart initial entre groupes, $b_2$ l'évolution du groupe de contrôle, et $\delta$, coefficient du terme d'interaction, est l'estimateur des doubles différences. On peut ajouter des variables de contrôle et remplacer $D_i$ par des effets fixes individuels.
+
+\subsubsection{Une évaluation sur données simulées}
+
+\begin{code}
+On simule une aide à la formation accordée en 2021 à la moitié de 200 entreprises suivies de 2018 à 2023. Les entreprises aidées ont un niveau de productivité supérieur de 3 points, la productivité de toutes les entreprises progresse d'un point par an, et l'aide l'augmente de 2 points : c'est l'effet à retrouver.
+
+\begin{lstlisting}
+set.seed(2025)
+n <- 200; annees <- 2018:2023
+entreprises <- data.frame(id = 1:n, traite = rep(0:1, each = n / 2), a = rnorm(n, 0, 2))
+d <- merge(entreprises, data.frame(annee = annees))         # une ligne par entreprise et par année
+d$apres <- as.integer(d$annee >= 2021)
+d$y <- 50 + 3 * d$traite + d$a + (d$annee - 2018) + 2 * d$traite * d$apres + rnorm(nrow(d))
+m <- aggregate(y ~ traite + apres, data = d, FUN = mean)     # moyennes des quatre cases
+m
+\end{lstlisting}
+
+La productivité moyenne passe de 51,01 à 53,99 dans le groupe de contrôle et de 54,00 à 58,98 dans le groupe traité. La comparaison des groupes après la réforme donne 4,98, qui mêle l'effet de l'aide et l'écart initial ; la comparaison avant-après du groupe traité donne aussi 4,98, qui mêle l'effet et la tendance commune. Les doubles différences donnent $(58{,}98-54{,}00)-(53{,}99-51{,}01)=1{,}99$, proche de l'effet de 2 points. La régression le confirme, avec des erreurs-types groupées par entreprise :
+
+\begin{lstlisting}
+library(lmtest); library(sandwich)
+reg <- lm(y ~ traite * apres, data = d)
+coeftest(reg, vcov = vcovCL(reg, cluster = ~id))             # erreurs-types groupées
+\end{lstlisting}
+
+Le coefficient du terme d'interaction vaut 1,99, avec une erreur-type de 0,12. Le coefficient de la variable \texttt{traite}, 2,99, retrouve l'écart initial entre groupes, et celui de la variable \texttt{apres}, 2,99, la progression de trois ans de la tendance commune.
+\end{code}
+
+\subsection{Doubles différences généralisées et étude d'événement}
+
+\subsubsection{Le modèle à double effet fixe}
+
+Avec plusieurs périodes et plusieurs groupes, on généralise les doubles différences par le modèle à double effet fixe, qui comprend un effet par individu, un effet par date et une variable $D_{it}$ égale à 1 lorsque l'individu $i$ est traité à la date $t$ :
+$$Y_{it}=\alpha_i+\lambda_t+\delta\,D_{it}+\textbf{x}_{it}^T\textbf{b}+\varepsilon_{it}$$
+Les effets individuels absorbent les écarts permanents entre individus, les effets temporels les chocs communs à une date. Avec deux groupes et une seule date de réforme, le coefficient $\delta$ est exactement l'estimateur des doubles différences. Les erreurs-types doivent être groupées par individu : \citet{BertrandDufloMullainathan2004} montrent qu'avec des perturbations autocorrélées, les erreurs-types usuelles conduisent à détecter des effets inexistants bien plus souvent que le niveau annoncé.
+
+\subsubsection{L'étude d'événement}
+
+L'\emph{étude d'événement} remplace le coefficient unique $\delta$ par un coefficient par date relative à la réforme. En notant $E_i$ la date de la réforme pour l'individu traité $i$, on estime :
+$$Y_{it}=\alpha_i+\lambda_t+\dsum{\ell\neq -1}{}\delta_\ell\,\mathds{1}\left(t-E_i=\ell\right)D_i+\varepsilon_{it}$$
+La période qui précède la réforme, $\ell=-1$, sert de référence. Les coefficients $\delta_\ell$ des dates postérieures décrivent la dynamique de l'effet ; ceux des dates antérieures, qui devraient être nuls, permettent de vérifier que les groupes évoluaient parallèlement avant la réforme. Des coefficients antérieurs significatifs signalent une anticipation de la mesure ou une différence de tendances, qui invalide l'identification.
+
+\begin{code}
+On reprend les données simulées de la section précédente et l'on estime l'étude d'événement, l'année 2020 servant de référence :
+
+\begin{lstlisting}
+library(plm); library(lmtest); library(sandwich)
+d$rel <- d$annee - 2021                                      # date relative à la réforme
+for (k in c(-3, -2, 0, 1, 2))
+  d[[paste0("r", ifelse(k < 0, paste0("m", -k), k))]] <- as.integer(d$traite == 1 & d$rel == k)
+pd <- pdata.frame(d, index = c("id", "annee"))
+etude <- plm(y ~ rm3 + rm2 + r0 + r1 + r2, data = pd, model = "within", effect = "twoways")
+coeftest(etude, vcov = vcovHC(etude, cluster = "group", type = "HC1"))
+\end{lstlisting}
+
+Les coefficients des années 2018 et 2019, 0,02 et 0,12, sont proches de zéro et non significatifs : rien n'indique une différence de tendances avant l'aide. Ceux des années 2021 à 2023 valent 1,98, 2,10 et 2,04, autour de l'effet de 2 points, avec des erreurs-types d'environ 0,2.
+\end{code}
+
+\subsubsection{Les limites du modèle à double effet fixe}
+
+Lorsque les individus sont traités à des dates différentes et que l'effet de la politique varie selon la date d'adoption ou s'accroît avec le temps, le coefficient $\delta$ du modèle à double effet fixe n'est plus un effet moyen interprétable. \citet{GoodmanBacon2021} montre qu'il est une moyenne pondérée de toutes les doubles différences à deux groupes et deux périodes que l'on peut former dans les données, y compris celles qui prennent pour contrôles des individus déjà traités ; certaines pondérations peuvent même être négatives \citep{deChaisemartinDHaultfoeuille2020}. Des estimateurs récents, comme ceux de \citet{CallawaySantAnna2021} ou de \citet{SunAbraham2021}, ne comparent chaque cohorte de traités qu'à des individus jamais traités ou pas encore traités, puis agrègent ces effets. Dans tous les cas, on complète l'analyse par des tests placebo, qui appliquent la méthode à une fausse date de réforme ou à un groupe non concerné, et l'on vérifie que la composition des groupes ne change pas avec la réforme.
+
+\begin{code}
+Les données de mortalité routière indiquent si chaque État impose une peine de prison obligatoire aux conducteurs condamnés pour conduite en état d'ivresse. Neuf États l'imposent pendant toute la période, trente-deux jamais, et six changent de législation. On compare l'estimation naïve et le modèle à double effet fixe, en contrôlant la taxe sur la bière :
+
+\begin{lstlisting}
+Fatalities$prison <- as.integer(Fatalities$jail == "yes")   # peine de prison obligatoire
+naif <- lm(frate ~ prison, data = Fatalities)
+coeftest(naif, vcov = vcovCL(naif, cluster = ~state))        # comparaison naïve
+panel <- pdata.frame(Fatalities, index = c("state", "year"))
+dfe <- plm(frate ~ prison + beertax, data = panel, model = "within", effect = "twoways")
+coeftest(dfe, vcov = vcovHC(dfe, cluster = "group", type = "HC1"))
+\end{lstlisting}
+
+La comparaison naïve associe la peine de prison à 0,35 décès de plus pour 10 000 habitants, un écart significatif au niveau de 5~\% : ce sont surtout les États les plus touchés qui ont adopté la mesure. Le modèle à double effet fixe ramène le coefficient à 0,09, avec une erreur-type de 0,10 : on ne décèle aucun effet de la mesure. Cette estimation repose sur les six seuls États qui ont changé de législation, ce qui explique son manque de précision et invite à la prudence ; le coefficient de la taxe sur la bière, $-0{,}67$, est en revanche stable.
+\end{code}

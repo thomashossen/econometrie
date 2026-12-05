@@ -233,3 +233,11 @@ PAGES.update(_TS_PAGES)
 # Intelligence artificielle, chapitre 5 (déployer un site via GitHub et Render) : ia5/ia5_misc.py
 from ia5.ia5_misc import GL_FR as _IA5_GL  # noqa: E402
 NOUVEAUX.extend(_IA5_GL)
+
+# Data mining : pages rédigées pour le site (dm/dm_donnees.py)
+from dm.dm_donnees import GL as _DM_GL  # noqa: E402
+NOUVEAUX.extend(_DM_GL)
+
+# Économétrie appliquée, chapitre 3 (données de panel et évaluation des politiques) : ea/ea_donnees.py
+from ea.ea_donnees import GL as _EA_GL  # noqa: E402
+NOUVEAUX.extend(_EA_GL)

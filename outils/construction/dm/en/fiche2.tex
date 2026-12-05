@@ -1,0 +1,57 @@
+\subsubsection{One-way ANOVA}
+
+A quantitative variable $Y$ is observed on $n$ individuals divided into $k$ groups $C_1,\ldots,C_k$ of sizes $n_1,\ldots,n_k$, defined by the levels of a factor. The model reads $Y_{i_j,j}=\mu_j+u_{i_j,j}$, and the equality of the means $(H_0):\mu_1=\cdots=\mu_k$ is tested (section \lien{B.3.1}). The disturbances are assumed to be independent, Gaussian and with the same variance in all groups: normality is checked with a Shapiro-Wilk test, homogeneity of variances with Levene's test. Writing $\overline{\textbf{Y}}_j$ for the mean of group $j$ and $\overline{\textbf{Y}}$ for the overall mean, the total variability splits into a factor part, between the groups, and a residual part, within the groups:
+$$\text{SCT}=\underbrace{\dsum{j=1}{k}n_j\left(\overline{\textbf{Y}}_j-\overline{\textbf{Y}}\right)^2}_{\text{SCE}}+\underbrace{\dsum{j=1}{k}\dsum{i_j=1}{n_j}\left(Y_{i_j,j}-\overline{\textbf{Y}}_j\right)^2}_{\text{SCR}}$$
+The results are presented in the ANOVA table. Under the null hypothesis, the statistic $\widehat{F}$ follows the Fisher distribution with $k-1$ and $n-k$ degrees of freedom, and the equality of the means is rejected when it exceeds the quantile of order $1-\alpha$ of this distribution.
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+Source & Sum of squares & Degrees of freedom & Mean square & Statistic\\
+\hline
+Factor & ESS & $k-1$ & $\text{CM}_F=\text{SCE}/(k-1)$ & $\widehat{F}=\text{CM}_F/\text{CM}_R$\\
+Residual & RSS & $n-k$ & $\text{CM}_R=\text{SCR}/(n-k)$ & \\
+Total & TSS & $n-1$ & & \\
+\hline
+\end{tabular}
+\end{center}
+
+Rejecting the null hypothesis only indicates that at least two means differ. \emph{Post hoc} tests, such as Tukey's HSD test, then specify which groups stand out, while controlling the overall risk of the set of pairwise comparisons.
+
+\subsubsection{Two-way ANOVA}
+
+With two factors with $k_1$ and $k_2$ levels and $m$ observations per cell, the model adds to the main effects of each factor an interaction effect, which reflects the fact that the effect of one factor depends on the level of the other (section \lien{B.3.2}). The total sum of squares splits into four parts, which give three Fisher tests.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Source & Degrees of freedom & Statistic\\
+\hline
+Factor 1 & $k_1-1$ & $\widehat{F}_1=\text{CM}_1/\text{CM}_R$\\
+Factor 2 & $k_2-1$ & $\widehat{F}_2=\text{CM}_2/\text{CM}_R$\\
+Interaction & $(k_1-1)(k_2-1)$ & $\widehat{F}_I=\text{CM}_I/\text{CM}_R$\\
+Residual & $n-k_1k_2$ & \\
+\hline
+\end{tabular}
+\end{center}
+
+The interaction is tested first: if it is significant, the effect of one factor only makes sense level by level of the other, and the means of each cell are read on an interaction plot. Every ANOVA is a linear regression on indicator variables, whose assumptions it shares: its tests are Fisher tests that a group of coefficients is zero.
+
+\subsubsection{Standard method}
+
+\begin{enumerate}[leftmargin=*]
+\item Plot the quantitative variable by group (box plots) and compute the means and standard deviations of each group.
+\item Check the assumptions: normality of the residuals (Shapiro-Wilk) and homogeneity of variances (Levene).
+\item Build the ANOVA table and read the $p$-value of each Fisher test, starting with the interaction when there are two factors.
+\item In case of rejection, carry out Tukey's \emph{post hoc} comparisons to identify the groups that differ.
+\item Interpret the differences in means in the unit of the variable studied, and not only their significance.
+\end{enumerate}
+
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Multiplying pairwise Student tests instead of an ANOVA followed by \emph{post hoc} tests, which inflates the type I error.
+\item Concluding that all the means differ when the Fisher test only indicates that at least two of them differ.
+\item Interpreting a main effect on its own when the interaction is significant.
+\item Forgetting to check the homogeneity of variances, to which the Fisher test is sensitive when the groups have very different sizes.
+\end{itemize}
+\end{vigilance}

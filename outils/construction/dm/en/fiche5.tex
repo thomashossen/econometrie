@@ -1,0 +1,39 @@
+\subsection{Conclusion on multiple correspondence analysis}
+
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
+
+\begin{retenir}
+MCA extends CA to any number of qualitative variables, typically the answers to a questionnaire. It amounts to the CA of the complete disjunctive table, which codes each category by a column of indicators, or equivalently to the CA of the Burt table, which crosses all the variables two by two. Rare categories bring a lot of inertia, and the raw eigenvalues underestimate the share of inertia actually explained, hence Benzécri's corrections. An eigenvalue is the average correlation ratio between the axis and the variables, and the axes are interpreted through the categories that contribute most to them.
+\end{retenir}
+
+\subsubsection{Coding the data}
+
+$n$ individuals are described by $s$ qualitative variables $V_1,\ldots,V_s$, variable $V_v$ having $J_v$ categories, that is $J$ categories in all; $n_k$ is the count of category $k$ and $f_k:=n_k/n$ its frequency (section \lien{B.6.1}). The complete disjunctive table $\textbf{X}$, of size $n\times J$, contains a 1 in the column of each category held and 0s elsewhere: each row contains the digit 1 exactly $s$ times, and all individuals have the same mass $1/n$. The Burt table $\textbf{B}:=\textbf{X}^T\textbf{X}$ juxtaposes the contingency tables of the variables taken two by two; its diagonal blocks contain the counts of the categories. MCA is the CA of the complete disjunctive table; for $s=2$, it recovers the axes of the CA of the contingency table (section \lien{B.6.2}).
+
+\subsubsection{Inertia and eigenvalues}
+
+The distance from a category to the barycentre and the inertias depend only on the frequencies and on the number of variables (section \lien{B.6.2}):
+$$d^2_{\chi^2}\left(\textbf{C}_k,\textbf{r}\right)=\dfrac{1-f_k}{f_k}\qquad I(k)=\dfrac{1-f_k}{s}\qquad I(V_v)=\dfrac{J_v-1}{s}\qquad I_T=\dfrac{J}{s}-1$$
+A rare category is therefore far from the centre and brings a lot of inertia, and a variable weighs more the more categories it has. The total inertia measures no link: it depends only on the coding. The eigenvalues $\mu_k$ have mean $1/s$; those of the CA of the Burt table are their squares $\mu_k^2$ (section \lien{B.6.3}). To better measure the share of inertia of each axis, Benzécri keeps only the eigenvalues greater than $1/s$ and replaces them by:
+$$\mu_k^{\text{Benz}}=\left(\dfrac{s}{s-1}\right)^2\left(\mu_k-\dfrac{1}{s}\right)^2$$
+Finally, each eigenvalue is the mean, over the variables, of the correlation ratios $\eta^2_{v,k}$ between variable $V_v$ and axis $k$ (section \lien{B.6.4}):
+$$\mu_k=\dfrac{1}{s}\dsum{v=1}{s}\eta^2_{v,k}$$
+
+\subsubsection{Standard method}
+
+\begin{enumerate}[leftmargin=*]
+\item Choose the active variables, which build the axes, and the supplementary variables, which only help to interpret them; merge categories that are too rare with neighbouring categories.
+\item Compute the eigenvalues, then Benzécri's corrected shares of inertia to choose the number of axes.
+\item Interpret each axis by the categories that contribute most to it and by the variables with the highest correlation ratio.
+\item Represent the categories on the first factorial planes and comment only on those that are well represented.
+\item Check whether the first plane draws an arch (Guttman effect), a sign of a one-dimensional structure.
+\end{enumerate}
+
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Reading the raw shares of inertia of MCA as those of a PCA: they are artificially low.
+\item Keeping very rare categories, which on their own build axes of no interest.
+\item Including variables with very different numbers of categories without seeing that they do not have the same weight in the inertia.
+\item Interpreting the second axis as a new dimension when it is only the curvature of the first.
+\end{itemize}
+\end{vigilance}

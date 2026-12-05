@@ -1857,6 +1857,293 @@
     caption(fig, 'Cent vingt individus répartis en quatre groupes. Chaque étape alterne l’affectation de chaque individu au centre le plus proche et le déplacement de chaque centre au barycentre de sa classe ; les pointillés retracent le chemin des centres. L’inertie intra-classes diminue à chaque étape, et l’algorithme s’arrête quand plus aucun individu ne change de classe. En relançant plusieurs initialisations, on constate que la partition finale en dépend : certaines s’arrêtent sur un minimum local, où deux groupes sont réunis dans une même classe tandis qu’un autre est coupé en deux.');
   };
 
+  /* ---- Compromis biais-variance : ajustement polynomial et erreurs d'entraînement et de test ---- */
+  F['biais-variance'] = function (fig) {
+    var nA = 30, nT = 300, sig = 0.3, dmax = 12, seed = 11;
+    function g(x) { return Math.sin(2 * Math.PI * x); }
+    function legendre(x, d) { var P = [1, x]; for (var k = 1; k < d; k++) P.push(((2 * k + 1) * x * P[k] - k * P[k - 1]) / (k + 1)); return P.slice(0, d + 1); }
+    function resoudre(A, b) {
+      var n = b.length, M = A.map(function (r, i) { return r.concat([b[i]]); });
+      for (var c = 0; c < n; c++) {
+        var p = c; for (var r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+        var t = M[c]; M[c] = M[p]; M[p] = t;
+        for (r = c + 1; r < n; r++) { var f = M[r][c] / M[c][c]; for (var k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+      }
+      var x = new Array(n).fill(0);
+      for (var i = n - 1; i >= 0; i--) { var s = M[i][n]; for (var j = i + 1; j < n; j++) s -= M[i][j] * x[j]; x[i] = s / M[i][i]; }
+      return x;
+    }
+    function ajuster(xs, ys, d) {
+      var B = xs.map(function (x) { return legendre(2 * x - 1, d); }), A = [], b = [];
+      for (var i = 0; i <= d; i++) { A.push([]); b.push(0); for (var j = 0; j <= d; j++) A[i].push(0); }
+      B.forEach(function (r, k) { for (var i = 0; i <= d; i++) { b[i] += r[i] * ys[k]; for (var j = 0; j <= d; j++) A[i][j] += r[i] * r[j]; } });
+      for (i = 0; i <= d; i++) A[i][i] += 1e-10;
+      var c = resoudre(A, b);
+      return function (x) { var r = legendre(2 * x - 1, d), s = 0; for (var i = 0; i <= d; i++) s += c[i] * r[i]; return s; };
+    }
+    var gr = grille(fig), z = zone(gr), c = cotes(gr, '<div class="fi-petit">Erreur quadratique moyenne</div><div class="fi-petit" style="margin-top:4px">sur le jeu d’entraînement</div><div class="fi-grand" data-a style="font-size:26px"></div><div class="fi-petit">sur le jeu de test</div><div class="fi-grand" data-t style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var dg = curseur(c, 'Degré du polynôme (complexité)', 1, dmax, 3, 1);
+    var nouveau = bouton(c, 'Nouvel échantillon →');
+    var z2 = document.createElement('div'); z2.style.flex = '1 1 100%'; gr.appendChild(z2);
+    var xa, ya, xt, yt, errA, errT;
+    function tirer() {
+      var E = normales(seed, nA + nT), U = S.rng(seed + 1);
+      xa = []; ya = []; xt = []; yt = [];
+      for (var i = 0; i < nA; i++) { var x = U.u(); xa.push(x); ya.push(g(x) + sig * E[i]); }
+      for (i = 0; i < nT; i++) { x = U.u(); xt.push(x); yt.push(g(x) + sig * E[nA + i]); }
+      errA = []; errT = [];
+      for (var d = 1; d <= dmax; d++) {
+        var f = ajuster(xa, ya, d), sa = 0, st = 0;
+        xa.forEach(function (x, k) { sa += Math.pow(ya[k] - f(x), 2); });
+        xt.forEach(function (x, k) { st += Math.pow(yt[k] - f(x), 2); });
+        errA.push(sa / nA); errT.push(st / nT);
+      }
+    }
+    function update() {
+      var d = dg.v(); dg.aff(d);
+      vider(z); vider(z2);
+      var R = repere(z, { x: [0, 1], y: [-2, 2], xt: [0, 0.25, 0.5, 0.75, 1], yt: [-2, -1, 0, 1, 2], xf: function (v) { return fr(v, 2); }, yf: function (v) { return fr(v, 0); }, xl: 'x', label: 'Données d’entraînement, vraie fonction et polynôme ajusté' });
+      R.svg.style.width = '100%';
+      var pts = []; for (var k = 0; k <= 200; k++) pts.push([k / 200, g(k / 200)]);
+      el('path', { d: chemin(pts, R.X, R.Y), fill: 'none', stroke: GRIS, 'stroke-width': 2, 'stroke-dasharray': '6 4' }, R.g);
+      var f = ajuster(xa, ya, d), q = [];
+      for (k = 0; k <= 400; k++) { var y = f(k / 400); q.push([k / 400, Math.max(-2.2, Math.min(2.2, y))]); }
+      el('path', { d: chemin(q, R.X, R.Y), fill: 'none', stroke: ORANGE, 'stroke-width': 2.5 }, R.g);
+      xa.forEach(function (x, i) { el('circle', { cx: R.X(x), cy: R.Y(ya[i]), r: 4, fill: BLEU }, R.g); });
+      var hi = Math.min(1.2, Math.max.apply(null, errT) * 1.1);
+      var R2 = repere(z2, { x: [0.5, dmax + 0.5], y: [0, hi], xt: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], yt: graduations(0, hi, 4), xf: function (v) { return v; }, yf: function (v) { return fr(v, 2); }, xl: 'degré du polynôme', label: 'Erreur d’entraînement et erreur de test selon la complexité', h: 260, w: 900 });
+      R2.svg.style.width = '100%';
+      el('line', { x1: R2.X(d), x2: R2.X(d), y1: R2.Y(0), y2: R2.Y(hi), stroke: GRIS, 'stroke-dasharray': '4 4' }, R2.g);
+      el('line', { x1: R2.X(0.5), x2: R2.X(dmax + 0.5), y1: R2.Y(sig * sig), y2: R2.Y(sig * sig), stroke: GRIS, 'stroke-width': 1 }, R2.g);
+      [[errA, BLEU], [errT, ROUGE]].forEach(function (s) {
+        var pts2 = s[0].map(function (v, k) { return [k + 1, Math.min(v, hi)]; });
+        el('path', { d: chemin(pts2, R2.X, R2.Y), fill: 'none', stroke: s[1], 'stroke-width': 2.5 }, R2.g);
+        pts2.forEach(function (p) { el('circle', { cx: R2.X(p[0]), cy: R2.Y(p[1]), r: 3.5, fill: s[1] }, R2.g); });
+      });
+      txt(R2.g, R2.X(dmax + 0.3), R2.Y(Math.min(errA[dmax - 1], hi)) - 8, 'entraînement', 'end', { fill: BLEU, 'font-size': 13 });
+      txt(R2.g, R2.X(dmax + 0.3), R2.Y(Math.min(errT[dmax - 1], hi)) - 8, 'test', 'end', { fill: ROUGE, 'font-size': 13 });
+      c.querySelector('[data-a]').textContent = fr(errA[d - 1], 3);
+      c.querySelector('[data-t]').textContent = fr(errT[d - 1], 3);
+      var best = errT.indexOf(Math.min.apply(null, errT)) + 1;
+      c.querySelector('[data-st]').textContent = d < best - 1 ? 'Sous-apprentissage : le modèle est trop simple, il est biaisé.' : d > best + 2 ? 'Surapprentissage : le modèle épouse le bruit, sa variance est forte.' : 'Bon compromis entre biais et variance (meilleur degré sur cet échantillon : ' + best + ').';
+    }
+    lien([dg.inp], update);
+    nouveau.addEventListener('click', function () { seed = graine(); tirer(); update(); });
+    tirer(); update();
+    caption(fig, 'Trente points d’entraînement (en bleu) sont tirés autour d’une sinusoïde (en pointillés gris), avec un bruit d’écart-type 0,3. Le polynôme ajusté par les moindres carrés (en orange) est d’autant plus souple que son degré est élevé. En bas, l’erreur quadratique moyenne sur les points d’entraînement (en bleu) décroît toujours avec le degré, tandis que l’erreur sur 300 points de test (en rouge) décroît puis remonte : un degré trop faible donne un modèle biaisé, un degré trop élevé un modèle qui épouse le bruit. Le trait gris horizontal marque l’erreur irréductible, la variance du bruit.');
+  };
+
+  /* ---- Courbe ROC : scores de deux classes, seuil, AUC ---- */
+  F['roc'] = function (fig) {
+    var gr = grille(fig), z = zone(gr), c = cotes(gr, '<div class="fi-petit">AUC</div><div class="fi-grand" data-auc></div><div class="fi-petit">Pour 100 individus de chaque classe, au seuil choisi :</div><div class="fi-petit" data-mc style="margin-top:4px"></div><div class="fi-petit" data-tx style="margin-top:6px"></div>');
+    var sep = curseur(c, 'Écart entre les scores moyens des deux classes', 0, 3, 1.5, 0.1);
+    var seuil = curseur(c, 'Seuil de décision c', -3, 4.5, 0.75, 0.05);
+    var z2 = zone(gr);
+    function update() {
+      var d = sep.v(), s = seuil.v(); sep.aff(fr(d, 1)); seuil.aff(fr(s, 2));
+      vider(z); vider(z2);
+      var R = repere(z, { x: [-4, 6], y: [0, 0.45], xt: [-4, -2, 0, 2, 4, 6], yt: [0, 0.2, 0.4], xf: function (v) { return v; }, yf: function (v) { return fr(v, 1); }, xl: 'score', label: 'Distribution des scores des deux classes' });
+      R.svg.style.width = '100%';
+      function dens(m, coul, rempl) {
+        var pts = [], aire = [];
+        for (var v = -4; v <= 6.001; v += 0.05) { var y = Math.exp(-(v - m) * (v - m) / 2) / Math.sqrt(2 * Math.PI); pts.push([v, y]); if (v >= s) aire.push([v, y]); }
+        if (aire.length) { aire = [[aire[0][0], 0]].concat(aire, [[aire[aire.length - 1][0], 0]]); el('path', { d: chemin(aire, R.X, R.Y) + 'Z', fill: coul, 'fill-opacity': rempl, stroke: 'none' }, R.g); }
+        el('path', { d: chemin(pts, R.X, R.Y), fill: 'none', stroke: coul, 'stroke-width': 2.5 }, R.g);
+      }
+      dens(0, BLEU, 0.18); dens(d, ROUGE, 0.18);
+      el('line', { x1: R.X(s), x2: R.X(s), y1: R.Y(0), y2: R.Y(0.45), stroke: NOIR, 'stroke-width': 2, 'stroke-dasharray': '6 4' }, R.g);
+      txt(R.g, R.X(0), R.Y(0.42), 'classe 0', 'middle', { fill: BLEU, 'font-size': 13 });
+      txt(R.g, R.X(d), R.Y(0.42) + 16, 'classe 1', 'middle', { fill: ROUGE, 'font-size': 13 });
+      var R2 = repere(z2, { x: [0, 1], y: [0, 1], xt: [0, 0.25, 0.5, 0.75, 1], yt: [0, 0.25, 0.5, 0.75, 1], xf: function (v) { return fr(v, 2); }, yf: function (v) { return fr(v, 2); }, xl: 'taux de faux positifs (FPR)', label: 'Courbe ROC' });
+      R2.svg.style.width = '100%';
+      el('line', { x1: R2.X(0), y1: R2.Y(0), x2: R2.X(1), y2: R2.Y(1), stroke: GRIS, 'stroke-dasharray': '5 4' }, R2.g);
+      var pts = [[0, 0]];
+      for (var t = 8; t >= -6; t -= 0.05) pts.push([1 - phiN(t), 1 - phiN(t - d)]);
+      pts.push([1, 1]);
+      el('path', { d: chemin(pts.concat([[1, 0]]), R2.X, R2.Y) + 'Z', fill: ROUGE, 'fill-opacity': 0.08, stroke: 'none' }, R2.g);
+      el('path', { d: chemin(pts, R2.X, R2.Y), fill: 'none', stroke: ROUGE, 'stroke-width': 2.5 }, R2.g);
+      var fpr = 1 - phiN(s), tpr = 1 - phiN(s - d);
+      el('circle', { cx: R2.X(fpr), cy: R2.Y(tpr), r: 6, fill: NOIR }, R2.g);
+      txt(R2.g, R2.X(0.02), R2.Y(0.95), 'TPR', 'start', { fill: NOIR, 'font-size': 12 });
+      var auc = phiN(d / Math.SQRT2);
+      c.querySelector('[data-auc]').textContent = fr(auc, 3);
+      var t1 = Math.round(100 * tpr), f1 = Math.round(100 * fpr);
+      c.querySelector('[data-mc]').innerHTML = 'vrais positifs <b>' + t1 + '</b>, faux négatifs <b>' + (100 - t1) + '</b><br>faux positifs <b>' + f1 + '</b>, vrais négatifs <b>' + (100 - f1) + '</b>';
+      c.querySelector('[data-tx]').textContent = 'TPR = ' + fr(tpr, 2) + ' ; FPR = ' + fr(fpr, 2) + '.';
+    }
+    lien([sep.inp, seuil.inp], update);
+    update();
+    caption(fig, 'Les scores de la classe 0 (en bleu) et de la classe 1 (en rouge) suivent deux lois normales de même écart-type. Les individus dont le score dépasse le seuil (trait pointillé) sont classés 1 : l’aire colorée sous la courbe rouge à droite du seuil est le taux de vrais positifs, celle sous la courbe bleue le taux de faux positifs. Déplacer le seuil fait parcourir la courbe ROC (point noir) ; éloigner les deux distributions l’écarte de la diagonale et fait croître l’AUC, qui vaut ici la probabilité qu’un individu de la classe 1 ait un score supérieur à celui d’un individu de la classe 0.');
+  };
+
+  /* ---- IA : température et top-p sur la distribution du prochain token ---- */
+  F['softmax-temperature'] = function (fig) {
+    var mots = 'canapé|lit|tapis|toit|rebord|clavier|journal|nuage'.split('|');
+    var logits = [3.1, 2.8, 2.0, 1.3, 1.0, 0.4, 0.0, -1.0];
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit" data-ctx></div><div class="fi-petit" style="margin-top:6px">Probabilité du token le plus probable</div><div class="fi-grand" data-p1 style="font-size:26px"></div><div class="fi-petit">Tokens retenus par le top-p</div><div class="fi-grand" data-m style="font-size:26px"></div><div class="fi-petit" data-tir style="margin-top:6px"></div>');
+    c.querySelector('[data-ctx]').textContent = 'Contexte : « Le chat dort sur le … »';
+    var tp = curseur(c, 'Température T', 0.1, 2, 1, 0.05);
+    var pp = curseur(c, 'Seuil du top-p', 0.1, 1, 0.9, 0.05);
+    var tirer = bouton(c, 'Tirer 20 tokens →');
+    var dernier = '';
+    function probas(T) {
+      var m = Math.max.apply(null, logits), e = logits.map(function (z0) { return Math.exp((z0 - m) / T); });
+      var s = e.reduce(function (a, b) { return a + b; }, 0);
+      return e.map(function (v) { return v / s; });
+    }
+    function noyau(P, p) {
+      var cum = 0, M = 0;
+      while (M < P.length && cum < p - 1e-9) { cum += P[M]; M++; }
+      return { M: Math.max(1, M), masse: cum };
+    }
+    function update() {
+      var T = tp.v(), p = pp.v(); tp.aff(fr(T, 2)); pp.aff(fr(p, 2));
+      vider(z);
+      var P = probas(T), P1 = probas(1), N = noyau(P, p);
+      var hi = Math.min(1, Math.max(0.5, Math.ceil(Math.max(P[0], P1[0]) * 10 + 0.5) / 10));
+      var R = repere(z, { x: [0.4, 8.6], y: [0, hi], xt: [], yt: graduations(0, hi, 4), yf: function (v) { return fr(v, 1); }, label: 'Probabilité de chaque token candidat', mb: 74 });
+      R.svg.style.width = '100%';
+      P.forEach(function (v, k) {
+        var x = R.X(k + 1), w = (R.X(2) - R.X(1)) * 0.62, dans = k < N.M;
+        el('rect', { x: x - w / 2, y: R.Y(v), width: w, height: R.Y(0) - R.Y(v), fill: dans ? BLEU : GRIS, 'fill-opacity': dans ? 0.85 : 0.35 }, R.g);
+        el('line', { x1: x - w / 2 - 3, x2: x + w / 2 + 3, y1: R.Y(P1[k]), y2: R.Y(P1[k]), stroke: NOIR, 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }, R.g);
+        txt(R.svg, x + 4, R.h - R.mb + 14, mots[k], 'end', { transform: 'rotate(-35 ' + (x + 4) + ' ' + (R.h - R.mb + 14) + ')', 'font-size': 12, fill: dans ? NOIR : GRIS });
+      });
+      c.querySelector('[data-p1]').textContent = fr(P[0], 3);
+      c.querySelector('[data-m]').textContent = N.M + ' / 8';
+      c.querySelector('[data-tir]').textContent = dernier;
+    }
+    tirer.addEventListener('click', function () {
+      var P = probas(tp.v()), N = noyau(P, pp.v()), Q = P.slice(0, N.M), s = Q.reduce(function (a, b) { return a + b; }, 0), n = [];
+      for (var i = 0; i < Q.length; i++) n.push(0);
+      for (var t = 0; t < 20; t++) {
+        var u = Math.random() * s, k = 0;
+        while (k < Q.length - 1 && u > Q[k]) { u -= Q[k]; k++; }
+        n[k]++;
+      }
+      dernier = 'Tirage : ' + n.map(function (v, k2) { return v ? mots[k2] + ' × ' + v : ''; }).filter(Boolean).join(', ') + '.';
+      update();
+    });
+    lien([tp.inp, pp.inp], function () { dernier = ''; update(); });
+    update();
+    caption(fig, 'Le modèle attribue un score brut (logit) à chaque token candidat ; la fonction softmax, appliquée aux logits divisés par la température, les transforme en probabilités (barres). Les tirets noirs rappellent les probabilités à la température 1. Une température basse concentre la probabilité sur le token dominant, une température élevée aplanit la distribution. Le top-p ne garde ensuite que les tokens les plus probables dont les probabilités cumulées atteignent le seuil (en bleu) : le tirage se fait parmi eux, après renormalisation. Les logits sont fictifs.');
+  };
+
+  /* ---- IA : coût mensuel d'un usage par API selon le volume de requêtes ---- */
+  F['cout-api'] = function (fig) {
+    var TARIFS = [[3, 15, ORANGE, 'modèle standard (3 $ et 15 $)'], [0.5, 1.5, VERT, 'modèle économique (0,5 $ et 1,5 $)']];
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Coût d’une requête</div><div class="fi-petit" data-cr style="margin-top:4px"></div><div class="fi-petit" style="margin-top:8px">Coût mensuel au volume choisi</div><div class="fi-grand" data-cm style="font-size:24px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var te = curseur(c, 'Tokens d’entrée par requête', 100, 6000, 1500, 100);
+    var ts = curseur(c, 'Tokens de sortie par requête', 50, 3000, 400, 50);
+    var nr = curseur(c, 'Requêtes par mois', 100, 20000, 2000, 100);
+    function cout(t, e, s) { return (e * t[0] + s * t[1]) / 1e6; }
+    function update() {
+      var e = te.v(), s = ts.v(), n = nr.v(); te.aff(e); ts.aff(s); nr.aff(n);
+      vider(z);
+      var c0 = cout(TARIFS[0], e, s), c1 = cout(TARIFS[1], e, s), xmax = 20000;
+      var hi = Math.max(30, c0 * xmax * 1.08);
+      var R = repere(z, { x: [0, xmax], y: [0, hi], xt: [0, 5000, 10000, 15000, 20000], yt: graduations(0, hi, 4), xf: function (v) { return v ? fr(v / 1000, 0) + ' k' : '0'; }, yf: function (v) { return fr(v, 0); }, xl: 'requêtes par mois', yl: 'coût mensuel ($)', label: 'Coût mensuel de l’API selon le nombre de requêtes', ml: 50 });
+      R.svg.style.width = '100%';
+      el('line', { x1: R.X(0), x2: R.X(xmax), y1: R.Y(20), y2: R.Y(20), stroke: BLEU, 'stroke-width': 2, 'stroke-dasharray': '7 4' }, R.g);
+      txt(R.g, R.X(xmax * 0.55), R.Y(20) - 6, 'abonnement à 20 $', 'middle', { fill: BLEU, 'font-size': 12 });
+      [c0, c1].forEach(function (cr, k) {
+        el('path', { d: chemin([[0, 0], [xmax, cr * xmax]], R.X, R.Y), fill: 'none', stroke: TARIFS[k][2], 'stroke-width': 2.5 }, R.g);
+        el('circle', { cx: R.X(n), cy: R.Y(cr * n), r: 5, fill: TARIFS[k][2] }, R.g);
+      });
+      var yS = Math.min(c0 * xmax, hi * 0.97), xS = yS < c0 * xmax ? yS / c0 : xmax;
+      txt(R.g, R.X(xS) - 6, R.Y(yS) + 14, 'standard', 'end', { fill: ORANGE, 'font-size': 12 });
+      txt(R.g, R.X(xmax) - 4, R.Y(c1 * xmax) - 8, 'économique', 'end', { fill: VERT, 'font-size': 12 });
+      el('line', { x1: R.X(n), x2: R.X(n), y1: R.Y(0), y2: R.Y(hi), stroke: GRIS, 'stroke-dasharray': '4 4' }, R.g);
+      c.querySelector('[data-cr]').innerHTML = TARIFS[0][3] + ' : <b>' + fr(c0, 4) + ' $</b><br>' + TARIFS[1][3] + ' : <b>' + fr(c1, 4) + ' $</b>';
+      c.querySelector('[data-cm]').textContent = fr(c0 * n, 2) + ' $ / ' + fr(c1 * n, 2) + ' $';
+      var seuil = Math.ceil(20 / c0), sep = document.documentElement.lang === 'en' ? ',' : '\u00a0';
+      var seuilTxt = String(seuil).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+      c.querySelector('[data-st]').textContent = 'Le modèle standard coûte plus de 20 $ par mois au-delà de ' + seuilTxt + ' requêtes.';
+    }
+    lien([te.inp, ts.inp, nr.inp], update);
+    update();
+    caption(fig, 'Le coût d’une requête par l’API est la somme du nombre de tokens d’entrée multiplié par le tarif d’entrée et du nombre de tokens de sortie multiplié par le tarif de sortie, les tarifs étant exprimés en dollars par million de tokens (valeurs indicatives du cours). Le coût mensuel croît proportionnellement au nombre de requêtes (en orange pour un modèle standard, en vert pour un modèle économique). La droite bleue rappelle le prix d’un abonnement intermédiaire, qui couvre un usage humain dans l’application et non les appels automatisés : elle sert seulement d’ordre de grandeur.');
+  };
+
+  /* ---- IA : mémoire nécessaire selon la taille du modèle et la quantification ---- */
+  F['memoire-quantification'] = function (fig) {
+    var BITS = [16, 8, 5, 4], CARTES = [8, 12, 16, 24, 48, 80];
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Mémoire nécessaire en 16 bits</div><div class="fi-grand" data-a style="font-size:26px"></div><div class="fi-petit">en 4 bits</div><div class="fi-grand" data-b style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var nb = curseur(c, 'Taille du modèle (milliards de paramètres)', 1, 72, 8, 1);
+    function memoire(N, b) { return N * b / 8; }
+    function update() {
+      var N = nb.v(); nb.aff(N);
+      vider(z);
+      var m16 = memoire(N, 16) * 1.2, hi = Math.max(10, m16 * 1.1);
+      var R = repere(z, { x: [0.4, 4.6], y: [0, hi], xt: [], yt: graduations(0, hi, 4), yf: function (v) { return fr(v, 0); }, yl: 'Go', label: 'Mémoire nécessaire selon la précision des poids', mb: 40 });
+      R.svg.style.width = '100%';
+      CARTES.forEach(function (v) {
+        if (v > hi) return;
+        el('line', { x1: R.X(0.4), x2: R.X(4.6), y1: R.Y(v), y2: R.Y(v), stroke: GRIS, 'stroke-dasharray': '5 4' }, R.g);
+        txt(R.g, R.X(4.6) - 4, R.Y(v) - 4, v + ' Go de mémoire vidéo', 'end', { 'font-size': 11 });
+      });
+      BITS.forEach(function (b, k) {
+        var x = R.X(k + 1), w = (R.X(2) - R.X(1)) * 0.5, p = memoire(N, b), t = p * 1.2;
+        el('rect', { x: x - w / 2, y: R.Y(p), width: w, height: R.Y(0) - R.Y(p), fill: BLEU, 'fill-opacity': 0.85 }, R.g);
+        el('rect', { x: x - w / 2, y: R.Y(t), width: w, height: R.Y(p) - R.Y(t), fill: BLEU, 'fill-opacity': 0.3 }, R.g);
+        txt(R.svg, x, R.h - R.mb + 18, b + ' bits', 'middle', { fill: NOIR });
+        txt(R.g, x, R.Y(t) - 6, fr(t, 1), 'middle', { fill: NOIR, 'font-size': 12 });
+      });
+      var m4 = memoire(N, 4) * 1.2;
+      c.querySelector('[data-a]').textContent = fr(m16, 1) + ' Go';
+      c.querySelector('[data-b]').textContent = fr(m4, 1) + ' Go';
+      var carte = CARTES.filter(function (v) { return v >= m4; })[0];
+      c.querySelector('[data-st]').textContent = carte ? 'En 4 bits, le modèle tient dans une carte de ' + carte + ' Go.' : 'En 4 bits, le modèle dépasse 80 Go : il faut plusieurs cartes, ou répartir le modèle sur la mémoire vive, au prix d’un fort ralentissement.';
+    }
+    lien([nb.inp], update);
+    update();
+    caption(fig, 'Les poids d’un modèle de N milliards de paramètres codés sur b bits occupent N × b / 8 gigaoctets (partie foncée des barres) ; on ajoute ici environ 20 % pour le contexte et le moteur d’exécution (partie claire), ce qui donne des ordres de grandeur, non des valeurs exactes. Un modèle de 8 milliards de paramètres demande ainsi près de 20 Go en 16 bits mais moins de 5 Go en 4 bits : la quantification le fait tenir dans une carte graphique grand public. Les tirets indiquent quelques capacités de mémoire vidéo.');
+  };
+
+  /* ---- IA : recherche des passages par similarité cosinus (RAG) ---- */
+  F['rag-cosinus'] = function (fig) {
+    var PASSAGES = 'congés payés|jours de RTT|télétravail|notes de frais|déplacements|mutuelle|formation|sécurité'.split('|');
+    var ANG = [20, 45, 80, 150, 175, 230, 280, 330], NORME = [0.95, 0.8, 0.9, 0.85, 0.95, 0.8, 0.9, 0.85];
+    var QUESTIONS = ['Combien de congés me reste-t-il ?', 'Rembourser un trajet en train ?', 'Travailler chez moi le vendredi ?', 'Que faire d’un courriel suspect ?'];
+    var QANG = [30, 165, 70, 325];
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Passages retenus, par similarité cosinus décroissante</div><div class="fi-petit" data-l style="margin-top:6px"></div>');
+    var q = choixListe(c, 'Question', QUESTIONS);
+    var dq = curseur(c, 'Ajuster la direction de la question (degrés)', -40, 40, 0, 1);
+    var kk = curseur(c, 'Nombre k de passages transmis au modèle', 1, 4, 2, 1);
+    function update() {
+      var a = QANG[+q.value] + dq.v(), k = kk.v(); dq.aff(dq.v()); kk.aff(k);
+      vider(z);
+      var W = 460, H = 360, cx = W / 2, cy = H / 2, ray = 118;
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'fi-graphe', role: 'img', 'aria-label': 'Passages et question dans un espace de plongement à deux dimensions' }, z);
+      svg.style.width = '100%';
+      var R = { X: function (x) { return cx + ray * x; }, Y: function (y) { return cy - ray * y; }, g: svg };
+      el('circle', { cx: cx, cy: cy, r: ray, fill: 'none', stroke: '#e3e5ea' }, svg);
+      var rad = Math.PI / 180, qa = a * rad;
+      var sims = ANG.map(function (t, i) { return { i: i, s: Math.cos(t * rad - qa) }; }).sort(function (u, v) { return v.s - u.s; });
+      var garde = {}; sims.slice(0, k).forEach(function (o) { garde[o.i] = true; });
+      ANG.forEach(function (t, i) {
+        var x = NORME[i] * Math.cos(t * rad), y = NORME[i] * Math.sin(t * rad), col = garde[i] ? BLEU : GRIS;
+        el('line', { x1: R.X(0), y1: R.Y(0), x2: R.X(x), y2: R.Y(y), stroke: col, 'stroke-width': garde[i] ? 2.5 : 1.5 }, R.g);
+        el('circle', { cx: R.X(x), cy: R.Y(y), r: 5, fill: col }, R.g);
+        var ex = 1.1 * Math.cos(t * rad), ey = 1.1 * Math.sin(t * rad);
+        txt(R.g, R.X(ex), R.Y(ey) + 4, PASSAGES[i], ex > 0.2 ? 'start' : ex < -0.2 ? 'end' : 'middle', { fill: col, 'font-size': 12 });
+      });
+      var qx = Math.cos(qa), qy = Math.sin(qa);
+      el('line', { x1: R.X(0), y1: R.Y(0), x2: R.X(qx), y2: R.Y(qy), stroke: ROUGE, 'stroke-width': 3 }, R.g);
+      el('circle', { cx: R.X(qx), cy: R.Y(qy), r: 6, fill: ROUGE }, R.g);
+      c.querySelector('[data-l]').innerHTML = sims.map(function (o, r) {
+        return (r < k ? '<b>' : '') + (r + 1) + '. ' + PASSAGES[o.i] + ' : ' + fr(o.s, 2) + (r < k ? '</b>' : '');
+      }).join('<br>');
+    }
+    lien([q, dq.inp, kk.inp], update);
+    update();
+    caption(fig, 'Chaque passage du document (en gris) et la question (en rouge) sont représentés par un vecteur, leur plongement. La similarité cosinus entre la question et un passage est le cosinus de l’angle qui les sépare : elle vaut 1 pour deux directions identiques, 0 pour deux directions orthogonales, et ne dépend pas de la longueur des vecteurs. Le système transmet au modèle les k passages les plus similaires (en bleu). Les vrais plongements comptent des centaines de dimensions ; le plan sert seulement à visualiser le principe.');
+  };
+
   document.querySelectorAll('.figure-int[data-figure]').forEach(function (div) {
     var fig = document.createElement('figure');
     fig.style.margin = '0'; fig.style.textAlign = 'left';

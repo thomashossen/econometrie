@@ -429,6 +429,590 @@ do without GitHub Actions and the release
 keep the repository private
 @@ Da2a0ed1724
 A single server can then do everything, and the repository no longer needs to be public.
+@@ D5dd2e9ba50
+Machine learning:
+@@ Dd30bb6c292
+is a subset of artificial intelligence
+@@ D2b75d590ad
+consists in explicitly programming decision rules
+@@ D8b3cc1f108
+learns to solve a task from examples
+@@ D45d1aacf04
+is a field of application defined by language
+@@ D9bf6cd7fe4
+The symbolic approach programs the rules; machine learning infers them from data. The field defined by language is natural language processing.
+@@ D8ae57f6a37
+Natural language processing (NLP):
+@@ D1bb3a34a40
+is a learning method
+@@ Df0c0938ea4
+is a field of application defined by its object, language
+@@ D3f9365730e
+is always generative
+@@ D30f8803902
+may rely on symbolic methods as well as on machine learning
+@@ D2bb543d6ce
+NLP is defined by its object, not by its method; there is non-generative NLP, such as an email classifier.
+@@ D5ff18851ef
+A language model produces a text:
+@@ Df1ca54bc5b
+by copying sentences from its training data
+@@ D788691b565
+by estimating a probability distribution over the next token
+@@ D66af154cf3
+by applying grammatical rules written by experts
+@@ Dc419d214a5
+token by token, each token drawn being added to the text before the next one
+@@ D9f8197d563
+This is next-token prediction: the model draws a token, adds it to the text, then starts again.
+@@ Dde380d0168
+Compared with a conversational assistant, a coding agent such as Claude Code or Codex:
+@@ D395c87dfe8
+explores the project and edits several files
+@@ D8fc2e8d94e
+checks its changes with the tests and iterates
+@@ D9ffdb39091
+makes it unnecessary to review the code produced
+@@ Db82a973a7a
+can only suggest text
+@@ D8c3b1d61fa
+The agent acts on the project, but human supervision remains the rule: the developer remains responsible for the code delivered.
+@@ D187ab89e74
+For the assistant built into a company’s office tools, the often decisive criterion is:
+@@ D8c778ec35b
+the raw performance of the model
+@@ De454f8f492
+integration with everyday tools and data
+@@ Dfcfde6ffc6
+the number of languages supported
+@@ D5360cfa9c0
+being free of charge
+@@ Ddb5c0fd4a8
+A slightly less powerful but well-integrated assistant often brings more value; its access to data requires contractual guarantees.
+@@ D575cd00cf6
+Business plans (Team, Business, Enterprise) generally provide:
+@@ D3ff80530a3
+centralised administration of access
+@@ D169e28b9bb
+a contractual commitment not to train the models on the data
+@@ D12b8214fbf
+a guarantee that the model never makes mistakes
+@@ Db96bd4fed3
+logging of usage
+@@ D668cf5b0c3
+These functions determine how AI can be managed in an organisation; no plan guarantees that the answers are correct.
+@@ Dfa59716cd0
+With a model run locally, the data submitted:
+@@ D1299ba8c8d
+pass through the infrastructure of the model provider
+@@ D0a64e976ec
+are transmitted to no third party
+@@ D6c94a50cfb
+escape the GDPR
+@@ D107adf9568
+remain subject to the GDPR when they are personal data
+@@ Dc66137b6b9
+Local inference removes transmission to a third party, but not the obligations attached to personal data.
+@@ Dee7f44c392
+Every choice of model is a trade-off between:
+@@ Dc52ef35ddf
+quality, cost and latency
+@@ De1197ca759
+vocabulary size and temperature
+@@ D526578acc6
+the operating system and the browser
+@@ Dda024fb729
+the language and the font
+@@ D6d3b3da917
+No model maximises these three quantities at once: their weight depends on the use.
+@@ Df422cd6265
+To classify millions of short messages, one favours:
+@@ Ddc1b6ac14d
+a large reasoning model for each message
+@@ D723f7868a4
+a small, fast and cheap model, called through the API
+@@ D3965f1f3e7
+the online interface, message by message
+@@ Dfebe9cf56e
+the most recent model, whatever its price
+@@ D2b6726a29d
+For bulk processing, the unit cost becomes decisive; a large model is kept for the critical steps.
+@@ Def9aa70b9f
+A request to the API of a language model contains:
+@@ D14a059d083
+the identifier of the model
+@@ D8e66cce273
+the messages, each with a role (system, user, assistant)
+@@ D174f50125c
+the password of the online account
+@@ De8e26a2d2b
+where relevant, generation parameters such as temperature
+@@ Db8ef26cf9f
+The caller is authenticated by the API key, not by the password of their account.
+@@ D163e26be85
+An API key must be:
+@@ Db98189bc36
+written in plain text in the code so that it is easy to find
+@@ Dc952504e3f
+read from an environment variable
+@@ D20a0da8f97
+shared in the repository for collaborators
+@@ D5cc77571e5
+revoked if it has been exposed
+@@ Df32b35476b
+An exposed key allows a third party to incur expenses: it never appears in the code.
+@@ Db4ed91f743
+For bulk processing through the API, one:
+@@ Ded7a878eb8
+estimates the volume of tokens, hence the cost, beforehand
+@@ D7b23a18be2
+sets a spending cap
+@@ D5637080051
+handles errors and retries the items that failed
+@@ Dcbadfdd18f
+sends all the items in a single giant prompt
+@@ D860fdd4f34
+The script processes the items one by one or in batches, while keeping cost and robustness under control.
+@@ Dca7b681853
+An agent differs from a simple call to the model because it:
+@@ Dbed67e19f2
+chains reasoning and actions, calling tools
+@@ Dcc934e85b3
+consumes no tokens
+@@ Dab563349a8
+may multiply calls, hence costs
+@@ D0bede46d77
+never needs to be supervised
+@@ Ddd40e80006
+Its autonomy requires reviewing and validating what it produces, and monitoring its consumption.
+@@ D4b005c440c
+The API is preferable to the online interface:
+@@ D8a8079ba24
+for every use, as soon as one can program
+@@ Ddc2185ad1f
+to automate, process in bulk or integrate the model into an application
+@@ Dfcdf9a7fa4
+for a one-off conversation
+@@ D4f67c93766
+when the parameters must be controlled and the results reproduced
+@@ D66a539abd4
+For a one-off exchange, the online interface remains simpler and more complete.
+@@ D9a52084f71
+An open-weight model:
+@@ De2913fe42b
+publishes its parameters, which makes it possible to run it on one’s own machine
+@@ Deda6233ed5
+is necessarily free software in the strict sense
+@@ D46191d36da
+always publishes its training data
+@@ D7a5995efb3
+is distributed under a licence that must be read before any commercial use
+@@ De134ecfe27
+Open weights do not mean free software: the code and training data often remain closed, and the licence may restrict use.
+@@ D4253ff6c73
+The GGUF format and the llama.cpp engine:
+@@ Db210773d68
+GGUF is a file format that brings together the weights and metadata of a model
+@@ D7c972c9e2a
+llama.cpp is an inference engine that loads the weights and computes the predictions
+@@ Dee4a3473ec
+GGUF is a language model
+@@ D7b062c772d
+llama.cpp only works with a graphics card
+@@ Dfe952411f5
+The inference engine can also run on the processor, more slowly.
+@@ D19ea7c3813
+The weights of a 13-billion-parameter model quantised to 4 bits take up about:
+@@ D19eb09c258
+6.5 GB
+@@ Dc2a35ed11a
+13 GB
+@@ D9669cc06b4
+26 GB
+@@ Dbec5bc2e34
+52 GB
+@@ D2c299b6a87
+We have 13 × 4 / 8 = 6.5 GB; the context and the runtime engine require a little more.
+@@ D1ec81222df
+Quantising a model to fewer bits:
+@@ D111aebd45e
+reduces the memory required
+@@ D23db9a3ed4
+may degrade the quality of the answers
+@@ Decd332b069
+increases the number of parameters
+@@ D5cfd572917
+is impossible for an open-weight model
+@@ Dda59d583e0
+It is a trade-off: the more the precision of the weights is reduced, the lighter the model, but the more quality it loses.
+@@ D127232057b
+With Ollama, the command ollama run followed by the name of a model:
+@@ D33ac3a0989
+downloads the model if it is missing, then opens a chat session
+@@ Df761e3b31d
+deletes the model
+@@ Dc4d9022fbd
+lists the installed models
+@@ D7468c09a29
+updates Ollama
+@@ De34b3d0e10
+ollama rm deletes a model; ollama pull downloads or updates it.
+@@ De45de7f94e
+A modelfile makes it possible to:
+@@ D39ac6512c8
+derive a customised model from a base model
+@@ D6431404b93
+set a system prompt and parameters such as temperature
+@@ Ddb98105a2d
+retrain the weights of the model
+@@ D735348327e
+change the language of the terminal
+@@ De8f8ca6d5f
+The modelfile does not change the weights: it sets the framework and the generation parameters.
+@@ Db6cd21be37
+Open WebUI:
+@@ D3660e68bae
+is a web interface that connects to a model server such as Ollama
+@@ D48e08be188
+is conveniently installed with Docker
+@@ D3feda03c3e
+is a language model
+@@ D36b9ae2549
+requires sending conversations to an online provider
+@@ D2f589ac0a2
+Open WebUI offers an interface close to consumer assistants, on top of locally run models.
+@@ Dc81637cf53
+LM Studio and Ollama run the same model, with the same quantisation. The quality of the answers:
+@@ D2c4efcd9f6
+depends mainly on the tool
+@@ Dc30ae846bc
+depends mainly on the model and its quantisation
+@@ D2ed48f79c4
+is always better with a graphical interface
+@@ D7302b94f28
+is always better from the command line
+@@ D9e1d28a8f6
+The runtime tool is only a vehicle: quality comes from the model chosen.
+@@ D4ddcbe59c0
+For an assistant to answer from a company’s internal documents, which are often updated, one favours:
+@@ D716f52cd5a
+fine-tuning the model on these documents
+@@ D9df017a92d
+a RAG system that retrieves the relevant passages
+@@ Da721164f52
+a high temperature
+@@ D4025e2b834
+a larger model
+@@ Df9b143da21
+Fine-tuning teaches a behaviour rather than facts; RAG anchors the answer in up-to-date documents.
+@@ Dcbb09bc836
+The LoRA method:
+@@ D4a0a51b920
+freezes the original weights and trains two small low-rank matrices
+@@ D20335230f1
+greatly reduces the number of parameters to train
+@@ Da00ce4b248
+changes all the weights of the model
+@@ D51e857bdfb
+replaces the system prompt
+@@ Dfa24bd4ca4
+The weight update is approximated by the product of two low-rank matrices, which makes fine-tuning possible on a single graphics card.
+@@ D45d3fc861a
+The statement “with local AI, the data never leave the machine”:
+@@ Df60576b2f2
+is only true if the workstation is secured and correctly configured
+@@ Dd5d5d52cd4
+makes it unnecessary to comply with the GDPR
+@@ D902d53297b
+assumes, for instance, an encrypted disk
+@@ D5a0f6aaaf8
+guarantees the absence of hallucinations
+@@ Ddddf3f755e
+The confidentiality of local AI is conditional, and says nothing about the reliability of the answers.
+@@ Dd896da0bd0
+The hallucinations of a local model:
+@@ Dc8d49b444d
+do not exist, since the model runs on the machine
+@@ D2775c957c8
+may be more frequent than with a large online model
+@@ Dc0b6a01b3b
+are always easy to spot
+@@ D9542ee362a
+require evaluating the model on the intended task before adopting it
+@@ D92bb53f6df
+Local models, which are smaller, often have a lower raw reliability: confidentiality does not guarantee accuracy.
+@@ D078c0441fb
+To adapt a content to its audience, one specifies in the prompt:
+@@ D51f9fa758e
+the intended audience and the register
+@@ D5657159940
+the level of difficulty and the format
+@@ D0b0448dd88
+the frequency of the processor
+@@ D667767a969
+nothing: the model guesses the audience
+@@ Df47a99657d
+Making the audience, register, level and format explicit allows the model to adjust vocabulary, length and tone.
+@@ D2bd72212e9
+Asking a model to be “inclusive”:
+@@ De99ef5becf
+removes all biases
+@@ D044bd3df9a
+reduces the most visible biases without removing them
+@@ Dfafefa1bfc
+may introduce new biases through overcorrection
+@@ Db8840adc83
+makes it unnecessary to review the content
+@@ D3389e9b79d
+Biases do not disappear on command: human review remains necessary.
+@@ D2936aaff21
+The system prompt:
+@@ Db0d2dff261
+defines once and for all the framework of the answers
+@@ D5e81f71dbe
+ensures consistency and saves effort
+@@ Df9f6317335
+constrains the model absolutely, which cannot depart from it
+@@ Dc459181680
+is placed at the start of the conversation
+@@ D41568dca74
+It strongly guides the behaviour of the model, without constraining it absolutely.
+@@ Db3cde23029
+The .env file:
+@@ Dd384ebf666
+contains the secrets of the project
+@@ Dcae2a0cd9d
+is listed in .gitignore so that it is not versioned
+@@ Df4ef8579d2
+is shared with collaborators in the repository
+@@ D11504879b3
+comes with a .env.example file without real values
+@@ D64acf4ca61
+The example file documents the secrets required without exposing them.
+@@ D7ad41804e3
+In symmetric encryption of a file:
+@@ D317d769d00
+the same key encrypts and decrypts
+@@ Df3888bc711
+the key can safely be kept in the same folder as the encrypted file
+@@ Defd262c44c
+losing the key makes the file unreadable
+@@ D0a5ea7769a
+the key is the weak link
+@@ D44d3ad071b
+Everything rests on a single secret, which must be stored and transmitted separately.
+@@ D5c411aa616
+A Python virtual environment:
+@@ D1b7e7ddc0f
+isolates the libraries of a project from those of the system
+@@ Df222b5d156
+is created with the command python -m venv .venv
+@@ D354aed76c2
+must be activated before installing the dependencies
+@@ D0b56025c87
+is automatically shared between all projects
+@@ D6e4b933407
+Each project has its own environment, which avoids version conflicts.
+@@ D3e354dbb64
+The requirements.txt file:
+@@ D21fb99f4f0
+lists the libraries and their versions
+@@ D90d36c76cb
+is obtained with the command pip freeze
+@@ D63c1f5ca40
+contains the API keys
+@@ D6cb6793bab
+makes it possible to recreate the same environment on another machine
+@@ D7440834cb3
+It ensures the reproducibility of the project; secrets stay in the .env file.
+@@ D6618974700
+When splitting a document before RAG, an overlap between successive chunks:
+@@ Db41d6c3f91
+avoids cutting an idea between two chunks
+@@ D29b26864b1
+slightly increases the number of tokens to process
+@@ Db2c6ac1c50
+makes computing the embeddings unnecessary
+@@ Db835cce2bb
+is forbidden by providers
+@@ De757a42431
+The size and overlap of the chunks trade off precision, context and cost.
+@@ D65374db5d6
+Faced with the rate limits of an API, one:
+@@ D062e457704
+spaces out the requests
+@@ Dd7dad32f9d
+retries after an increasing delay in case of failure
+@@ D5ca25e24b0
+sends the requests faster
+@@ Dd47aacb4bf
+changes key at each request
+@@ D6a847d4888
+Providers cap the number of requests and tokens per minute: the program must adapt to them.
+@@ Df7f5e7ad76
+The difference between an assistant and an agent is that:
+@@ D664f1a2f48
+the assistant answers, the agent carries out a task
+@@ Dbc1b31fe07
+the agent chains steps and triggers actions
+@@ Dd0f076f866
+the agent does not use a language model
+@@ Ddfd7b3a665
+the assistant acts without being asked
+@@ D41b67b68c4
+The agent consults sources, writes, sends: it acts, often from a trigger.
+@@ D2bb44903cb
+In N8N, a workflow:
+@@ D1aa0159713
+is a graph of connected nodes
+@@ Daa14b22465
+starts with a trigger node, for instance a webhook
+@@ D1a745b852f
+cannot call a language model
+@@ D369c7821b2
+can be self-hosted for free
+@@ D00cedc250b
+N8N rearranges in graphical form the concepts studied in code.
+@@ Db2e049b6ff
+The document assistant built in N8N:
+@@ Ddb6b08f1f5
+computes the embedding of the question
+@@ D63c5602232
+retrieves the most relevant chunks from a vector database
+@@ Dfc25863046
+passes the question and the chunks to the model
+@@ D8913239aa8
+answers without consulting any document
+@@ Db687d50e40
+This is the logic of RAG, expressed through nodes.
+@@ Da9f14fa004
+An agent handles 3,000 requests per month, each costing $0.002. Its monthly API cost is:
+@@ D9624695e51
+We have 3,000 × 0.002 = $6: a tiny unit cost becomes tangible at scale.
+@@ D3c3cdc7c78
+To prevent a faulty agent from producing an excessive bill, one:
+@@ Db9c2233a7e
+sets a spending cap with alerts
+@@ D580ebe3ae4
+removes logging
+@@ D0f44b67da9
+increases the temperature
+@@ D8577b5f938
+monitors token consumption
+@@ Dc8575fdcd4
+Otherwise, a looping workflow or a surge of requests can make the cost explode.
+@@ D74d02b14d0
+For each of the following systems, state whether it falls under the symbolic approach or machine learning, whether it belongs to natural language processing and whether it is generative.
+
+(a) A filter that classifies emails as "spam" or "legitimate", trained on thousands of labelled emails.
+
+(b) An expert system that diagnoses the failures of a machine from rules written by technicians.
+
+(c) A conversational assistant based on a large language model, which answers questions in English.
+
+(d) A system that recommends films from the viewing history of subscribers.
+@@ D7ac4dd8ed4
+(a) Machine learning, since the filter learns from labelled examples; natural language processing, since it deals with texts; not generative: it classifies, it does not produce new content.
+
+(b) Symbolic approach: the rules are written by experts and applied mechanically. Neither language processing nor generation.
+
+(c) Machine learning, more precisely deep learning; natural language processing; generative, since it produces a new text by predicting the next token.
+
+(d) Machine learning, since the recommendations are learned from viewing histories; neither language processing nor generation: the system ranks existing films.
+
+These four cases show that the three notions intersect without being nested: machine learning refers to a method, language processing to an object, generative AI to an action.
+@@ Dbcba912656
+A company wants to summarise 20,000 customer reviews each month. Each request sends about 600 tokens (instruction and review) and receives a summary of about 150 tokens. Two models are considered: a standard model charged $3 per million input tokens and $15 per million output tokens, and an economy model charged $0.5 and $1.5.
+
+(a) Compute the cost of one request and the monthly cost with each of the two models.
+
+(b) What share of the cost of the standard model comes from the output tokens? What does the monthly cost become if the summaries are limited to 80 tokens?
+
+(c) Why does a subscription at $20 a month not make it possible to carry out this processing?
+@@ D53105438c4
+(a) With the standard model, a request costs \(600\times 3/10^6+150\times 15/10^6=0.0018+0.00225=0.00405\) dollars, that is \(20\,000\times 0.00405=81\) dollars a month. With the economy model, it costs \(600\times 0.5/10^6+150\times 1.5/10^6=0.0003+0.000225=0.000525\) dollars, that is \(10.5\) dollars a month.
+
+(b) The output tokens cost \(0.00225\) dollars out of \(0.00405\), that is about 56 % of the cost, whereas they make up only 20 % of the tokens. With summaries of 80 tokens, the output costs \(80\times 15/10^6=0.0012\) dollars, the request \(0.003\) dollars and the month $60: a fall of about 26 %. Asking for short outputs is the first lever for savings.
+
+(c) The subscription gives access to the application, for human and interactive use, with message quotas. Automatically processing 20,000 reviews requires a script that calls the model: this is the use of the API, charged per token.
+@@ Df818285726
+After the context "The sky is", a model assigns the logits \(2\), \(1\), \(0\) and \(-1\) to the tokens "blue", "grey", "clear" and "green".
+
+(a) Compute the probability of each token at temperature \(T=1\).
+
+(b) Do the same with \(T=0.5\) then \(T=2\). How does the probability of the most likely token change?
+
+(c) With a top-p of \(0.9\), which tokens remain candidates at \(T=1\)? at \(T=0.5\)? Give the renormalised probabilities.
+
+(d) Show that the ratio of the probabilities of two tokens equals \(\exp\left((z_i-z_j)/T\right)\). What can be deduced about the order of the tokens and about the case where \(T\) tends to 0?
+@@ Df728ce33ba
+(a) We compute \(e^2\approx 7.389\), \(e^1\approx 2.718\), \(e^0=1\) and \(e^{-1}\approx 0.368\), which sum to \(11.475\). The probabilities are \(0.644\) for "blue", \(0.237\) for "grey", \(0.087\) for "clear" and \(0.032\) for "green".
+
+(b) At \(T=0.5\), the logits divided by \(T\) are \(4\), \(2\), \(0\) and \(-2\): the probabilities become \(0.865\), \(0.117\), \(0.016\) and \(0.002\). At \(T=2\), they are \(1\), \(0.5\), \(0\) and \(-0.5\): the probabilities become \(0.455\), \(0.276\), \(0.167\) and \(0.102\). The probability of the most likely token rises from \(0.644\) to \(0.865\) when the temperature falls, and drops to \(0.455\) when it rises: the distribution concentrates or flattens.
+
+(c) At \(T=1\), the cumulative probabilities are \(0.644\), \(0.881\) then \(0.968\): three tokens are needed to reach \(0.9\). The nucleus consists of "blue", "grey" and "clear", with renormalised probabilities \(0.644/0.968\approx 0.665\), \(0.245\) and \(0.090\). At \(T=0.5\), the cumulative values are \(0.865\) then \(0.982\): only "blue" and "grey" remain, with \(0.881\) and \(0.119\).
+
+(d) The two probabilities have the same denominator, which cancels out: \(P(x_i)/P(x_j)=\exp(z_i/T)/\exp(z_j/T)=\exp\left((z_i-z_j)/T\right)\). The temperature therefore does not change the order of the tokens, only the gap between their probabilities. When \(T\) tends to 0, this ratio tends to \(+\infty\) as soon as \(z_i>z_j\): all the probability concentrates on the token with the largest logit, and the draw becomes deterministic.
+@@ D686fad28ab
+A laptop has a graphics card with 8 GB of video memory. Three open-weight models of 8, 14 and 32 billion parameters are being considered. About 20 % of memory must be added to the weights for the context and the runtime engine.
+
+(a) Compute the memory taken up by the weights of each model at 16 bits and at 4 bits.
+
+(b) Which models fit entirely in the card at 4 bits? What happens to the others?
+
+(c) Does the 8-billion-parameter model fit at 8 bits? at 5 bits? Which setting should be recommended?
+
+(d) Why does the memory required increase when long documents are submitted to the model?
+@@ D0cd0538d42
+(a) Weights coded on \(b\) bits take up \(N\times b/8\) gigabytes for \(N\) billion parameters. At 16 bits: 16, 28 and 64 GB. At 4 bits: 4, 7 and 16 GB.
+
+(b) With the 20 % overhead, about \(4.8\) GB, \(8.4\) GB and \(19.2\) GB are needed at 4 bits. Only the 8-billion-parameter model fits entirely in the card. For the other two, the engine can spread part of the model over the system memory, but at the cost of a major slowdown.
+
+(c) At 8 bits, the weights take up 8 GB, that is \(9.6\) GB with the overhead: the model does not fit. At 5 bits, they take up 5 GB, that is 6 GB with the overhead: it fits, with a margin for the context. The 8-billion-parameter model quantised to 4 or 5 bits is therefore recommended, the latter losing a little less quality.
+
+(d) The context of the conversation is kept in memory during generation: its footprint, modest for short exchanges, grows with the length of the texts processed and can push out of the card a model that used to fit.
+@@ D2186b89bbc
+In a simplified three-dimensional embedding space, a question has vector \(q=(1,2,2)\) and four passages have vectors \(A=(2,1,2)\), \(B=(0,3,4)\), \(C=(2,-2,1)\) and \(D=(2,4,4)\).
+
+(a) Compute the cosine similarity between the question and each passage. Which two passages are passed to the model if \(k=2\)?
+
+(b) Rank the passages by their Euclidean distance to the question. Why does the ranking differ?
+
+(c) Show that, if all the vectors have norm 1, the two rankings coincide.
+@@ D93e5bc0919
+(a) We have \(\|q\|=3\), \(\|A\|=3\), \(\|B\|=5\), \(\|C\|=3\) and \(\|D\|=6\). The dot products are \(q\cdot A=8\), \(q\cdot B=14\), \(q\cdot C=0\) and \(q\cdot D=18\). The cosine similarities are therefore \(8/9\approx 0.889\) for \(A\), \(14/15\approx 0.933\) for \(B\), \(0\) for \(C\) and \(18/18=1\) for \(D\). With \(k=2\), \(D\) and \(B\) are passed on.
+
+(b) The distances are \(\|q-A\|=\sqrt{2}\approx 1.41\), \(\|q-B\|=\sqrt{6}\approx 2.45\), \(\|q-D\|=3\) and \(\|q-C\|=\sqrt{18}\approx 4.24\). Passage \(D\), with the same direction as the question but twice as long, is the most similar in the cosine sense but only third by distance: the cosine depends only on the direction of the vectors, the distance also depends on their length.
+
+(c) If \(\|u\|=\|v\|=1\), then \(\|u-v\|^2=\|u\|^2+\|v\|^2-2\,u\cdot v=2-2\cos(u,v)\). The distance is then a decreasing function of the cosine similarity, and the two rankings coincide: this is why many embedding models return normalised vectors.
+@@ D84ee36d47d
+A town hall wants to install on its own servers an assistant based on a local model. It must:
+
+(a) answer residents' questions about municipal regulations, which are regularly amended;
+
+(b) always write its answers in a plain administrative style, with a fixed closing formula;
+
+(c) give the day's opening hours of the swimming pool, stored in a database.
+
+For each need, state the most suitable lever among prompt engineering and parameter settings, retrieval-augmented generation, fine-tuning and tool calling, with a justification.
+@@ Dd2720f3750
+(a) Retrieval-augmented generation: the regulations are split into passages, embedded and stored; for each question, the relevant passages are passed to the model. An amendment to the regulations is handled by re-indexing the documents, without touching the model. Fine-tuning would be ill-suited: it teaches a behaviour rather than facts, and would have to be redone at each change.
+
+(b) First a system prompt that sets the register and the closing formula, with a low temperature for stable answers. If this is not enough, a light LoRA fine-tuning, on a few hundred example answers, instils this style durably.
+
+(c) Tool calling: the model does not know the day's opening hours, it must call a function that queries the database and returns the result, which it then rephrases. If the database is hosted by the town hall, the data remain local.
+@@ D0a525f082e
+placing systems within the families of AI
+@@ D5c71fc3e00
+estimating the cost of processing through the API
+@@ D42bc310a57
+computing a softmax distribution and the top-p nucleus
+@@ D64d616e663
+sizing a model for an 8 GB card
+@@ Df17663727a
+ranking passages by cosine similarity
+@@ D576df64d5b
+choosing between prompt, RAG, fine-tuning and tool calling
 @@ D301701c9ad
 An association wants to put online, for free, a dashboard that retrieves public air quality measurements every hour, aggregates them and displays them.
 

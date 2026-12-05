@@ -1,0 +1,39 @@
+\subsection{Conclusion sur l'analyse des correspondances multiples}
+
+Cette fiche rassemble les résultats du chapitre sous une forme directement utilisable pour réviser. Chaque rubrique renvoie à la page du cours où la notion est démontrée et illustrée.
+
+\begin{retenir}
+L'ACM étend l'AFC à un nombre quelconque de variables qualitatives, typiquement les réponses à un questionnaire. Elle revient à faire l'AFC du tableau disjonctif complet, qui code chaque modalité par une colonne d'indicatrices, ou de façon équivalente l'AFC du tableau de Burt, qui croise toutes les variables deux à deux. Les modalités rares apportent beaucoup d'inertie, et les valeurs propres brutes sous-estiment la part d'inertie réellement expliquée, d'où les corrections de Benzécri. Une valeur propre est le rapport de corrélation moyen entre l'axe et les variables, et l'on interprète les axes par les modalités qui y contribuent le plus.
+\end{retenir}
+
+\subsubsection{Le codage des données}
+
+On décrit $n$ individus par $s$ variables qualitatives $V_1,\ldots,V_s$, la variable $V_v$ ayant $J_v$ modalités, soit $J$ modalités en tout ; $n_k$ est l'effectif de la modalité $k$ et $f_k:=n_k/n$ sa fréquence (section \lien{B.6.1}). Le tableau disjonctif complet $\textbf{X}$, de taille $n\times J$, contient un 1 dans la colonne de chaque modalité possédée et des 0 ailleurs : chaque ligne contient exactement $s$ fois le chiffre 1, et tous les individus ont la même masse $1/n$. Le tableau de Burt $\textbf{B}:=\textbf{X}^T\textbf{X}$ juxtapose les tableaux de contingence des variables prises deux à deux ; ses blocs diagonaux contiennent les effectifs des modalités. L'ACM est l'AFC du tableau disjonctif complet ; pour $s=2$, elle retrouve les axes de l'AFC du tableau de contingence (section \lien{B.6.2}).
+
+\subsubsection{Inertie et valeurs propres}
+
+La distance d'une modalité au barycentre et les inerties dépendent seulement des fréquences et du nombre de variables (section \lien{B.6.2}) :
+$$d^2_{\chi^2}\left(\textbf{C}_k,\textbf{r}\right)=\dfrac{1-f_k}{f_k}\qquad I(k)=\dfrac{1-f_k}{s}\qquad I(V_v)=\dfrac{J_v-1}{s}\qquad I_T=\dfrac{J}{s}-1$$
+Une modalité rare est donc éloignée du centre et apporte beaucoup d'inertie, et une variable pèse d'autant plus qu'elle a de modalités. L'inertie totale ne mesure aucune liaison : elle ne dépend que du codage. Les valeurs propres $\mu_k$ ont pour moyenne $1/s$ ; celles de l'AFC du tableau de Burt sont leurs carrés $\mu_k^2$ (section \lien{B.6.3}). Pour mieux mesurer la part d'inertie de chaque axe, Benzécri ne retient que les valeurs propres supérieures à $1/s$ et les remplace par :
+$$\mu_k^{\text{Benz}}=\left(\dfrac{s}{s-1}\right)^2\left(\mu_k-\dfrac{1}{s}\right)^2$$
+Enfin, chaque valeur propre est la moyenne, sur les variables, des rapports de corrélation $\eta^2_{v,k}$ entre la variable $V_v$ et l'axe $k$ (section \lien{B.6.4}) :
+$$\mu_k=\dfrac{1}{s}\dsum{v=1}{s}\eta^2_{v,k}$$
+
+\subsubsection{Méthode type}
+
+\begin{enumerate}[leftmargin=*]
+\item Choisir les variables actives, qui construisent les axes, et les variables supplémentaires, qui aident seulement à les interpréter ; regrouper les modalités trop rares avec des modalités voisines.
+\item Calculer les valeurs propres, puis les parts d'inertie corrigées de Benzécri pour choisir le nombre d'axes.
+\item Interpréter chaque axe par les modalités qui y contribuent le plus et par les variables dont le rapport de corrélation est le plus élevé.
+\item Représenter les modalités sur les premiers plans factoriels et ne commenter que celles qui sont bien représentées.
+\item Vérifier si le premier plan dessine un arc (effet Guttman), signe d'une structure à une seule dimension.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Lire les parts d'inertie brutes de l'ACM comme celles d'une ACP : elles sont artificiellement faibles.
+\item Garder des modalités très rares, qui construisent à elles seules des axes sans intérêt.
+\item Introduire des variables qui ont des nombres de modalités très différents sans voir qu'elles n'ont pas le même poids dans l'inertie.
+\item Interpréter le deuxième axe comme une dimension nouvelle alors qu'il n'est que la courbure du premier.
+\end{itemize}
+\end{vigilance}

@@ -1,0 +1,926 @@
+### Data mining : pages rédigées pour le site, généré par dm/aligner.py à partir de dm/en/
+### kmeans.tex : Quelques mots sur les $k$-\emph{means}
+@@ Tf02bb701a0
+A few words on $k$-means
+@@ ab5317cc38
+Agglomerative hierarchical clustering builds a complete hierarchy of partitions, among which one then chooses by cutting the dendrogram. It has two practical drawbacks. On the one hand, it requires computing and storing the distances between all pairs of individuals, that is ⟨1⟩ distances, which becomes prohibitive beyond a few tens of thousands of individuals. On the other hand, a merger decided at one step is never reconsidered at the following steps. The ⟨2⟩-means method, or moving centres method, proceeds differently: it sets the number ⟨3⟩ of clusters from the outset and improves a partition into ⟨4⟩ clusters step by step, by reassigning individuals from one cluster to another.
+@@ 9bf00c0df6
+Agglomerative hierarchical clustering builds a complete hierarchy of partitions, among which one then chooses by cutting the dendrogram. It has two practical drawbacks. On the one hand, it requires computing and storing the distances between all pairs of individuals, that is ⟨1⟩ distances, which becomes prohibitive beyond a few tens of thousands of individuals. On the other hand, a merger decided at one step is never reconsidered at the following steps. The ⟨2⟩-means method, or moving centres method, proceeds differently: it sets the number ⟨3⟩ of clusters from the outset and improves a partition into ⟨4⟩ clusters step by step, by reassigning individuals from one cluster to another.
+@@ 3443728851
+\subsubsection{The moving centres algorithm}
+@@ 7daaf7b95c
+\subsubsection{The moving centres algorithm}
+@@ f055b2d63f
+We use the notation of the previous subsection: ⟨1⟩ individual points ⟨2⟩ with the same weight, and an integer ⟨3⟩ between 2 and ⟨4⟩. Rather than seeking directly the optimal partition of programme ⟨5⟩, which is out of reach, we associate with each cluster ⟨6⟩ a \emph{centre} ⟨7⟩, and consider the following criterion, defined for any partition ⟨8⟩ and any family of centres ⟨9⟩:
+@@ 3eef53c348
+We use the notation of the previous subsection: ⟨1⟩ individual points ⟨2⟩ with the same weight, and an integer ⟨3⟩ between 2 and ⟨4⟩. Rather than seeking directly the optimal partition of programme ⟨5⟩, which is out of reach, we associate with each cluster ⟨6⟩ a \emph{centre} ⟨7⟩, and consider the following criterion, defined for any partition ⟨8⟩ and any family of centres ⟨9⟩:
+@@ 7d4ecebe4b
+When each centre is the barycentre of its cluster, ⟨1⟩ is none other than the within-cluster inertia ⟨2⟩ of the partition. The algorithm, due essentially to \citet{Lloyd1982}, whose 1957 report was only published in 1982, and to \citet{MacQueen1967}, who gave it its name, makes this criterion decrease by minimising it alternately with respect to the clusters and with respect to the centres:
+⟨3⟩
+\item Initialisation: choose ⟨4⟩ starting centres, for example ⟨5⟩ individuals drawn at random.
+\item Assignment: each individual joins the cluster of the nearest centre; in case of a tie, it stays in its cluster.
+\item Update: each centre is replaced by the barycentre of its cluster, ⟨6⟩.
+\item The two previous steps are repeated until no individual changes cluster any more.
+⟨7⟩
+Each iteration only requires the distances from the ⟨8⟩ individuals to the ⟨9⟩ centres, that is ⟨10⟩ distances instead of the ⟨11⟩ of hierarchical clustering: the method applies without difficulty to hundreds of thousands of individuals. The interactive figure on this page lets you follow the algorithm step by step.
+@@ b82ac36caa
+When each centre is the barycentre of its cluster, ⟨1⟩ is none other than the within-cluster inertia ⟨2⟩ of the partition. The algorithm, due essentially to \citet{Lloyd1982}, whose 1957 report was only published in 1982, and to \citet{MacQueen1967}, who gave it its name, makes this criterion decrease by minimising it alternately with respect to the clusters and with respect to the centres:
+⟨3⟩
+\item Initialisation: choose ⟨4⟩ starting centres, for example ⟨5⟩ individuals drawn at random.
+\item Assignment: each individual joins the cluster of the nearest centre; in case of a tie, it stays in its cluster.
+\item Update: each centre is replaced by the barycentre of its cluster, ⟨6⟩.
+\item The two previous steps are repeated until no individual changes cluster any more.
+⟨7⟩
+Each iteration only requires the distances from the ⟨8⟩ individuals to the ⟨9⟩ centres, that is ⟨10⟩ distances instead of the ⟨11⟩ of hierarchical clustering: the method applies without difficulty to hundreds of thousands of individuals. The interactive figure on this page lets you follow the algorithm step by step.
+@@ 4a6b8c6f64
+When each centre is the barycentre of its cluster, ⟨1⟩ is none other than the within-cluster inertia ⟨2⟩ of the partition. The algorithm, due essentially to \citet{Lloyd1982}, whose 1957 report was only published in 1982, and to \citet{MacQueen1967}, who gave it its name, makes this criterion decrease by minimising it alternately with respect to the clusters and with respect to the centres:
+⟨3⟩
+\item Initialisation: choose ⟨4⟩ starting centres, for example ⟨5⟩ individuals drawn at random.
+\item Assignment: each individual joins the cluster of the nearest centre; in case of a tie, it stays in its cluster.
+\item Update: each centre is replaced by the barycentre of its cluster, ⟨6⟩.
+\item The two previous steps are repeated until no individual changes cluster any more.
+⟨7⟩
+Each iteration only requires the distances from the ⟨8⟩ individuals to the ⟨9⟩ centres, that is ⟨10⟩ distances instead of the ⟨11⟩ of hierarchical clustering: the method applies without difficulty to hundreds of thousands of individuals. The interactive figure on this page lets you follow the algorithm step by step.
+@@ d58643419c
+\subsubsection{Guaranteed convergence, towards a local minimum}
+@@ 193a819671
+\subsubsection{Guaranteed convergence, towards a local minimum}
+@@ 6e271addb7
+⟨1⟩[Convergence of the moving centres algorithm]
+Assume that no cluster becomes empty during the algorithm. Then the within-cluster inertia decreases strictly at each iteration that modifies the partition, and the algorithm stops after a finite number of iterations.
+⟨2⟩
+@@ 8b87bd3ccd
+⟨1⟩[Convergence of the moving centres algorithm]
+Assume that no cluster becomes empty during the algorithm. Then the within-cluster inertia decreases strictly at each iteration that modifies the partition, and the algorithm stops after a finite number of iterations.
+⟨2⟩
+@@ c2c23ba98b
+⟨1⟩
+Let ⟨2⟩ denote the partition obtained after the ⟨3⟩-th assignment and ⟨4⟩ the barycentres of its clusters, computed at the following update, so that ⟨5⟩.
+⟨6⟩
+\item \textsc{The barycentre minimises the sum of squared deviations.} Let ⟨7⟩ be a non-empty cluster, with size ⟨8⟩ and barycentre ⟨9⟩, and let ⟨10⟩ be any point. Expanding as in the proof of Huygens' theorem, the cross product vanishes and we get:
+@@ 696bbf51ac
+⟨1⟩
+Let ⟨2⟩ denote the partition obtained after the ⟨3⟩-th assignment and ⟨4⟩ the barycentres of its clusters, computed at the following update, so that ⟨5⟩.
+⟨6⟩
+\item \textsc{The barycentre minimises the sum of squared deviations.} Let ⟨7⟩ be a non-empty cluster, with size ⟨8⟩ and barycentre ⟨9⟩, and let ⟨10⟩ be any point. Expanding as in the proof of Huygens' theorem, the cross product vanishes and we get:
+@@ a97fa1de00
+The sum is therefore minimal for ⟨1⟩, and for this point only.
+\item \textsc{Each step makes the criterion decrease.} With the centres ⟨2⟩ fixed, the assignment puts each individual in the cluster of the nearest centre: each term of the criterion decreases or stays the same, so ⟨3⟩, and the inequality is strict as soon as the partition changes, since an individual only changes cluster if it is strictly closer to another centre. With the partition ⟨4⟩ fixed, the update replaces each centre by the barycentre of its cluster, which, by the previous point, can only decrease the criterion: ⟨5⟩. Consequently, ⟨6⟩ as soon as ⟨7⟩.
+\item \textsc{The algorithm stops.} As long as the algorithm does not stop, the partition changes at each iteration and the within-cluster inertia decreases strictly: the same partition therefore cannot appear twice. Since there is only a finite number of partitions of the ⟨8⟩ individuals into ⟨9⟩ clusters, at most ⟨10⟩, the algorithm stops after a finite number of iterations.
+⟨11⟩
+⟨12⟩
+@@ 793cbfe6bf
+The sum is therefore minimal for ⟨1⟩, and for this point only.
+\item \textsc{Each step makes the criterion decrease.} With the centres ⟨2⟩ fixed, the assignment puts each individual in the cluster of the nearest centre: each term of the criterion decreases or stays the same, so ⟨3⟩, and the inequality is strict as soon as the partition changes, since an individual only changes cluster if it is strictly closer to another centre. With the partition ⟨4⟩ fixed, the update replaces each centre by the barycentre of its cluster, which, by the previous point, can only decrease the criterion: ⟨5⟩. Consequently, ⟨6⟩ as soon as ⟨7⟩.
+\item \textsc{The algorithm stops.} As long as the algorithm does not stop, the partition changes at each iteration and the within-cluster inertia decreases strictly: the same partition therefore cannot appear twice. Since there is only a finite number of partitions of the ⟨8⟩ individuals into ⟨9⟩ clusters, at most ⟨10⟩, the algorithm stops after a finite number of iterations.
+⟨11⟩
+⟨12⟩
+@@ df92073a7f
+The sum is therefore minimal for ⟨1⟩, and for this point only.
+\item \textsc{Each step makes the criterion decrease.} With the centres ⟨2⟩ fixed, the assignment puts each individual in the cluster of the nearest centre: each term of the criterion decreases or stays the same, so ⟨3⟩, and the inequality is strict as soon as the partition changes, since an individual only changes cluster if it is strictly closer to another centre. With the partition ⟨4⟩ fixed, the update replaces each centre by the barycentre of its cluster, which, by the previous point, can only decrease the criterion: ⟨5⟩. Consequently, ⟨6⟩ as soon as ⟨7⟩.
+\item \textsc{The algorithm stops.} As long as the algorithm does not stop, the partition changes at each iteration and the within-cluster inertia decreases strictly: the same partition therefore cannot appear twice. Since there is only a finite number of partitions of the ⟨8⟩ individuals into ⟨9⟩ clusters, at most ⟨10⟩, the algorithm stops after a finite number of iterations.
+⟨11⟩
+⟨12⟩
+@@ 8fcbd123a0
+The partition obtained is not, however, the optimal partition of programme ⟨1⟩. The algorithm stops as soon as each individual is closer to the barycentre of its cluster than to any other barycentre: this is a local property, which several very different partitions can satisfy, and we speak of a \emph{local minimum} of the within-cluster inertia. The result therefore depends on the starting centres. There are two remedies, which are combined in practice. The first is to rerun the algorithm from many initialisations and keep the partition with minimal within-cluster inertia: this is the \texttt{nstart} option of the \texttt{kmeans} command in \texttt{R}, and the \texttt{n\_init} option in Python. The second is to choose the starting centres carefully. The ⟨2⟩-means++ initialisation of \citet{ArthurVassilvitskii2007}, used by default by the \texttt{scikit-learn} library, draws the first centre at random, then each following centre among the individuals, with a probability proportional to the square of their distance to the nearest centre already chosen: the starting centres are thus spread apart. Finally, note that the \texttt{kmeans} command in \texttt{R} applies by default a variant due to \citet{HartiganWong1979}, which examines the individuals one by one and only moves an individual if the move decreases the within-cluster inertia; the principle remains the same.
+@@ 0419ad1812
+The partition obtained is not, however, the optimal partition of programme ⟨1⟩. The algorithm stops as soon as each individual is closer to the barycentre of its cluster than to any other barycentre: this is a local property, which several very different partitions can satisfy, and we speak of a \emph{local minimum} of the within-cluster inertia. The result therefore depends on the starting centres. There are two remedies, which are combined in practice. The first is to rerun the algorithm from many initialisations and keep the partition with minimal within-cluster inertia: this is the \texttt{nstart} option of the \texttt{kmeans} command in \texttt{R}, and the \texttt{n\_init} option in Python. The second is to choose the starting centres carefully. The ⟨2⟩-means++ initialisation of \citet{ArthurVassilvitskii2007}, used by default by the \texttt{scikit-learn} library, draws the first centre at random, then each following centre among the individuals, with a probability proportional to the square of their distance to the nearest centre already chosen: the starting centres are thus spread apart. Finally, note that the \texttt{kmeans} command in \texttt{R} applies by default a variant due to \citet{HartiganWong1979}, which examines the individuals one by one and only moves an individual if the move decreases the within-cluster inertia; the principle remains the same.
+@@ 6e0419055e
+\subsubsection{Hierarchical clustering and ⟨1⟩-means: two complementary methods}
+@@ 73ef1ec611
+\subsubsection{Hierarchical clustering and ⟨1⟩-means: two complementary methods}
+@@ c552d5b635
+The two methods pursue the same objective, a low within-cluster inertia, but their strengths are opposite. Hierarchical clustering does not require the number of clusters to be set in advance, and its dendrogram helps to choose it; but it is costly and never reconsiders a merger. ⟨1⟩-means is fast and corrects the partition until convergence; but the number of clusters must be set in advance and the result depends on the initialisation. Since Ward's distance and ⟨2⟩-means both minimise the within-cluster inertia, they favour compact clusters, roughly spherical in shape and with comparable dispersions: an elongated or irregularly shaped cluster may be cut into several pieces.
+@@ be40bb5155
+The two methods pursue the same objective, a low within-cluster inertia, but their strengths are opposite. Hierarchical clustering does not require the number of clusters to be set in advance, and its dendrogram helps to choose it; but it is costly and never reconsiders a merger. ⟨1⟩-means is fast and corrects the partition until convergence; but the number of clusters must be set in advance and the result depends on the initialisation. Since Ward's distance and ⟨2⟩-means both minimise the within-cluster inertia, they favour compact clusters, roughly spherical in shape and with comparable dispersions: an elongated or irregularly shaped cluster may be cut into several pieces.
+@@ dd86df70a4
+Hence the practice of combining them, known as \emph{mixed clustering}. One first performs a hierarchical clustering, whose dendrogram sets the number ⟨1⟩ of clusters, then runs ⟨2⟩-means taking as starting centres the barycentres of the ⟨3⟩ clusters of the hierarchical clustering: by the previous proposition, the algorithm can then only decrease the within-cluster inertia of the partition produced by the hierarchical clustering, by reassigning misplaced individuals. This is exactly what the \texttt{HCPC} command used in the previous subsection does: its \texttt{consol = TRUE} option, active by default, consolidates the partition of the hierarchical clustering by ⟨4⟩-means. On very large files, one proceeds in the reverse order: ⟨5⟩-means first groups the individuals into a few hundred clusters, then a hierarchical clustering is carried out on the barycentres of these clusters, weighted by their sizes (\texttt{kk} option of \texttt{HCPC}).
+@@ 996d67b8cd
+Hence the practice of combining them, known as \emph{mixed clustering}. One first performs a hierarchical clustering, whose dendrogram sets the number ⟨1⟩ of clusters, then runs ⟨2⟩-means taking as starting centres the barycentres of the ⟨3⟩ clusters of the hierarchical clustering: by the previous proposition, the algorithm can then only decrease the within-cluster inertia of the partition produced by the hierarchical clustering, by reassigning misplaced individuals. This is exactly what the \texttt{HCPC} command used in the previous subsection does: its \texttt{consol = TRUE} option, active by default, consolidates the partition of the hierarchical clustering by ⟨4⟩-means. On very large files, one proceeds in the reverse order: ⟨5⟩-means first groups the individuals into a few hundred clusters, then a hierarchical clustering is carried out on the barycentres of these clusters, weighted by their sizes (\texttt{kk} option of \texttt{HCPC}).
+@@ cd72b7b6a7
+When ⟨1⟩-means is used alone, ⟨2⟩ remains to be chosen. To do so, one plots the share of the within-cluster inertia ⟨3⟩ of the best partition obtained as a function of ⟨4⟩. It decreases with ⟨5⟩, down to zero for ⟨6⟩: one retains the value of ⟨7⟩ beyond which it only decreases slowly, like the elbow of a \emph{scree plot}.
+@@ ee497f5f0f
+When ⟨1⟩-means is used alone, ⟨2⟩ remains to be chosen. To do so, one plots the share of the within-cluster inertia ⟨3⟩ of the best partition obtained as a function of ⟨4⟩. It decreases with ⟨5⟩, down to zero for ⟨6⟩: one retains the value of ⟨7⟩ beyond which it only decreases slowly, like the elbow of a \emph{scree plot}.
+@@ ecc0a0c067
+⟨1⟩
+Let us return to the decathlon example. We apply ⟨2⟩-means to the coordinates of the eleven athletes on the first five axes of the PCA, the very ones on which \texttt{HCPC} carried out the hierarchical clustering, asking for three clusters and twenty-five initialisations:
+@@ 4fd6c80df1
+⟨1⟩
+Let us return to the decathlon example. We apply ⟨2⟩-means to the coordinates of the eleven athletes on the first five axes of the PCA, the very ones on which \texttt{HCPC} carried out the hierarchical clustering, asking for three clusters and twenty-five initialisations:
+@@ 67252a66cf
+⟨1⟩-means finds exactly the three clusters of the hierarchical clustering: Sebrle, Clay and Bernard; Yurkov, Martineau, Hernu and Bourguignon; Zsivoczky, McMullen, Barras and Nool. The within-cluster inertia accounts for 54.4\% of the total inertia: the partition therefore explains 45.6\% of the inertia of the cloud. The agreement is not surprising, since \texttt{HCPC} has already consolidated its partition by ⟨2⟩-means. Let us now rerun the algorithm twenty times, with a single initialisation each time:
+@@ 614297713f
+⟨1⟩-means finds exactly the three clusters of the hierarchical clustering: Sebrle, Clay and Bernard; Yurkov, Martineau, Hernu and Bourguignon; Zsivoczky, McMullen, Barras and Nool. The within-cluster inertia accounts for 54.4\% of the total inertia: the partition therefore explains 45.6\% of the inertia of the cloud. The agreement is not surprising, since \texttt{HCPC} has already consolidated its partition by ⟨2⟩-means. Let us now rerun the algorithm twenty times, with a single initialisation each time:
+@@ b004b766ad
+Fourteen of the twenty initialisations lead to the previous partition, but three stop at a partition whose within-cluster inertia accounts for 57.5\% of the total inertia, and three others at a partition at 61.7\%: these are local minima, hence the value of multiplying initialisations. With Lloyd's algorithm and randomly drawn centres, used by the Python code, the differences are even more marked. It remains to examine the number of clusters:
+@@ 0341027904
+Fourteen of the twenty initialisations lead to the previous partition, but three stop at a partition whose within-cluster inertia accounts for 57.5\% of the total inertia, and three others at a partition at 61.7\%: these are local minima, hence the value of multiplying initialisations. With Lloyd's algorithm and randomly drawn centres, used by the Python code, the differences are even more marked. It remains to examine the number of clusters:
+@@ 85e622977a
+For ⟨1⟩ ranging from 1 to 6, the within-cluster inertia successively accounts for 100\%, 75.4\%, 54.4\%, 42.3\%, 32.1\% and 23.7\% of the total inertia. It decreases steadily: with only eleven athletes, no clear elbow appears, and the choice of three clusters rests on the dendrogram and on the interpretation of the clusters rather than on this criterion alone.
+⟨2⟩
+@@ ffd3d73a60
+For ⟨1⟩ ranging from 1 to 6, the within-cluster inertia successively accounts for 100\%, 75.4\%, 54.4\%, 42.3\%, 32.1\% and 23.7\% of the total inertia. It decreases steadily: with only eleven athletes, no clear elbow appears, and the choice of three clusters rests on the dendrogram and on the interpretation of the clusters rather than on this criterion alone.
+⟨2⟩
+### evaluation.tex : Évaluer un modèle : compromis biais-variance, validation cro
+@@ Ta931823499
+Evaluating a model: bias-variance trade-off, cross-validation and ROC curve
+@@ dd8bd0eb00
+The previous subsection set out the principle: a model is trained on a training set ⟨1⟩ and its performance is measured on a test set ⟨2⟩ that it has never seen. Three questions remain open. Why can a model that performs very well on ⟨3⟩ fail on ⟨4⟩? How can several models, or several settings of the same model, be compared without depending on the luck of a single split? And how can a classifier be judged independently of the threshold chosen to turn its scores into decisions? The bias-variance trade-off, cross-validation and the ROC curve answer them.
+@@ 3447782715
+The previous subsection set out the principle: a model is trained on a training set ⟨1⟩ and its performance is measured on a test set ⟨2⟩ that it has never seen. Three questions remain open. Why can a model that performs very well on ⟨3⟩ fail on ⟨4⟩? How can several models, or several settings of the same model, be compared without depending on the luck of a single split? And how can a classifier be judged independently of the threshold chosen to turn its scores into decisions? The bias-variance trade-off, cross-validation and the ROC curve answer them.
+@@ 207bad75c2
+\subsubsection{The bias-variance trade-off}
+@@ 22a3eb2a36
+\subsubsection{The bias-variance trade-off}
+@@ 1177d366f7
+Assume that the variable to be predicted can be written ⟨1⟩, where ⟨2⟩ is an unknown function and ⟨3⟩ a noise independent of ⟨4⟩, with zero expectation and variance ⟨5⟩. From a training set ⟨6⟩, itself random, a predictor ⟨7⟩ is built: it depends on the training set, and would change if another sample were available. Its quality at a point ⟨8⟩ is measured by the squared prediction error of a new observation ⟨9⟩ taken at that point, independent of ⟨10⟩, the expectation bearing on both ⟨11⟩ and ⟨12⟩.
+@@ 2adf681fe6
+Assume that the variable to be predicted can be written ⟨1⟩, where ⟨2⟩ is an unknown function and ⟨3⟩ a noise independent of ⟨4⟩, with zero expectation and variance ⟨5⟩. From a training set ⟨6⟩, itself random, a predictor ⟨7⟩ is built: it depends on the training set, and would change if another sample were available. Its quality at a point ⟨8⟩ is measured by the squared prediction error of a new observation ⟨9⟩ taken at that point, independent of ⟨10⟩, the expectation bearing on both ⟨11⟩ and ⟨12⟩.
+@@ c99f55442f
+⟨1⟩[Bias-variance decomposition]
+At every point ⟨2⟩, the squared prediction error breaks down into three non-negative terms:
+@@ 716930b5fa
+⟨1⟩[Bias-variance decomposition]
+At every point ⟨2⟩, the squared prediction error breaks down into three non-negative terms:
+@@ 809678b634
+⟨1⟩
+⟨2⟩
+\item \textsc{Separating the noise.} Write ⟨3⟩. The noise ⟨4⟩ of the new observation is independent of ⟨5⟩, hence of ⟨6⟩, and has zero expectation: the cross product has zero expectation, and ⟨7⟩.
+\item \textsc{Separating bias and variance.} Set ⟨8⟩ and write ⟨9⟩. The first term is deterministic and the second has zero expectation: the cross product again has zero expectation, and ⟨10⟩.
+⟨11⟩
+⟨12⟩
+@@ 57efb7ef7e
+⟨1⟩
+⟨2⟩
+\item \textsc{Separating the noise.} Write ⟨3⟩. The noise ⟨4⟩ of the new observation is independent of ⟨5⟩, hence of ⟨6⟩, and has zero expectation: the cross product has zero expectation, and ⟨7⟩.
+\item \textsc{Separating bias and variance.} Set ⟨8⟩ and write ⟨9⟩. The first term is deterministic and the second has zero expectation: the cross product again has zero expectation, and ⟨10⟩.
+⟨11⟩
+⟨12⟩
+@@ 3e059475b6
+The first term, ⟨1⟩, is the \textbf{irreducible error}: no model can predict the noise. The second is the square of the \textbf{bias}: the gap between the truth and what the model predicts on average over all possible training sets. The third is the \textbf{variance}: the sensitivity of the predictor to the particular training set at hand. A model that is too simple, such as a straight line fitted to a curved relationship, has high bias and low variance: it is \textbf{underfitting}, and errs on ⟨2⟩ as much as on ⟨3⟩. A model that is too flexible, such as a very deep decision tree or a high-degree polynomial, has low bias but high variance: it fits the noise of the training set, which is the \textbf{overfitting} mentioned in the previous subsection.
+@@ 79a0372345
+The first term, ⟨1⟩, is the \textbf{irreducible error}: no model can predict the noise. The second is the square of the \textbf{bias}: the gap between the truth and what the model predicts on average over all possible training sets. The third is the \textbf{variance}: the sensitivity of the predictor to the particular training set at hand. A model that is too simple, such as a straight line fitted to a curved relationship, has high bias and low variance: it is \textbf{underfitting}, and errs on ⟨2⟩ as much as on ⟨3⟩. A model that is too flexible, such as a very deep decision tree or a high-degree polynomial, has low bias but high variance: it fits the noise of the training set, which is the \textbf{overfitting} mentioned in the previous subsection.
+@@ f6fcd3becf
+As the complexity of the model increases, the training error therefore always decreases, while the test error decreases then rises again: it traces a U-shaped curve, whose minimum achieves the best compromise between bias and variance. Each method has its own complexity settings, called \textbf{hyperparameters}: the depth of a tree, the number of variables drawn at each node of a random forest, the cost parameter of an SVM, the number of neurons in a network. The random forests of the next subsection illustrate another way of playing on this trade-off: by averaging many deep trees, which have little bias but are highly variable, they reduce the variance.
+@@ ce79586449
+As the complexity of the model increases, the training error therefore always decreases, while the test error decreases then rises again: it traces a U-shaped curve, whose minimum achieves the best compromise between bias and variance. Each method has its own complexity settings, called \textbf{hyperparameters}: the depth of a tree, the number of variables drawn at each node of a random forest, the cost parameter of an SVM, the number of neurons in a network. The random forests of the next subsection illustrate another way of playing on this trade-off: by averaging many deep trees, which have little bias but are highly variable, they reduce the variance.
+@@ 16bb6e0908
+\subsubsection{Cross-validation}
+@@ ba40281160
+\subsubsection{Cross-validation}
+@@ 0a62ca6659
+Choosing a hyperparameter, or deciding between two models, by looking at their performance on the test set raises two problems. On the one hand, the test set then ceases to be unseen: by repeatedly choosing what works best on ⟨1⟩, one ends up overfitting ⟨2⟩ itself, and the reported performance becomes optimistic. On the other hand, a performance measured on a single split depends on the luck of that split, especially when data are scarce. \textbf{Cross-validation} addresses both difficulties by using only the training set, and by splitting it several times.
+@@ d88097426b
+Choosing a hyperparameter, or deciding between two models, by looking at their performance on the test set raises two problems. On the one hand, the test set then ceases to be unseen: by repeatedly choosing what works best on ⟨1⟩, one ends up overfitting ⟨2⟩ itself, and the reported performance becomes optimistic. On the other hand, a performance measured on a single split depends on the luck of that split, especially when data are scarce. \textbf{Cross-validation} addresses both difficulties by using only the training set, and by splitting it several times.
+@@ 506a2b450b
+In cross-validation with ⟨1⟩ folds, or \emph{⟨2⟩-fold cross-validation}, the training set is divided into ⟨3⟩ folds of similar sizes. For ⟨4⟩ ranging from 1 to ⟨5⟩, the model is trained on the ⟨6⟩ folds other than the ⟨7⟩-th, then its error ⟨8⟩ is measured on the ⟨9⟩-th fold, which it has not seen. Each observation is thus used once, and only once, for evaluation. The estimate of the generalisation error is the average of the ⟨10⟩ errors:
+@@ ff69541596
+In cross-validation with ⟨1⟩ folds, or \emph{⟨2⟩-fold cross-validation}, the training set is divided into ⟨3⟩ folds of similar sizes. For ⟨4⟩ ranging from 1 to ⟨5⟩, the model is trained on the ⟨6⟩ folds other than the ⟨7⟩-th, then its error ⟨8⟩ is measured on the ⟨9⟩-th fold, which it has not seen. Each observation is thus used once, and only once, for evaluation. The estimate of the generalisation error is the average of the ⟨10⟩ errors:
+@@ 46cde05dfd
+The standard deviation of the ⟨1⟩ also gives an idea of the precision of this estimate. In practice, ⟨2⟩ or ⟨3⟩ is chosen, a compromise between the computational cost, proportional to ⟨4⟩, and the quality of the estimate. The extreme case ⟨5⟩, where each fold contains a single observation, is \emph{leave-one-out} cross-validation. For a qualitative target variable, \textbf{stratified} folds are formed, which respect the proportions of each class.
+@@ 8c829bae1a
+The standard deviation of the ⟨1⟩ also gives an idea of the precision of this estimate. In practice, ⟨2⟩ or ⟨3⟩ is chosen, a compromise between the computational cost, proportional to ⟨4⟩, and the quality of the estimate. The extreme case ⟨5⟩, where each fold contains a single observation, is \emph{leave-one-out} cross-validation. For a qualitative target variable, \textbf{stratified} folds are formed, which respect the proportions of each class.
+@@ 407f5f90be
+The standard deviation of the ⟨1⟩ also gives an idea of the precision of this estimate. In practice, ⟨2⟩ or ⟨3⟩ is chosen, a compromise between the computational cost, proportional to ⟨4⟩, and the quality of the estimate. The extreme case ⟨5⟩, where each fold contains a single observation, is \emph{leave-one-out} cross-validation. For a qualitative target variable, \textbf{stratified} folds are formed, which respect the proportions of each class.
+@@ dceffca013
+The complete procedure is then organised in three stages. First, a test set is set aside and left untouched. Next, the model and its hyperparameters are chosen by cross-validation on the training set alone. Finally, the chosen model is retrained on the whole training set, and its performance is measured only once on the test set: this is the one that is reported.
+@@ d5fd207f0c
+The complete procedure is then organised in three stages. First, a test set is set aside and left untouched. Next, the model and its hyperparameters are chosen by cross-validation on the training set alone. Finally, the chosen model is retrained on the whole training set, and its performance is measured only once on the test set: this is the one that is reported.
+@@ 48286155cb
+⟨1⟩[Information leakage]
+Any operation that learns something from the data, such as computing the means and standard deviations used to centre and standardise the variables, selecting the variables most correlated with the target or imputing missing values, must be redone within each fold, on the training data of that fold alone. Carried out once and for all on the whole dataset before splitting, it lets information about the evaluation folds leak through, and cross-validation overestimates performance.
+⟨2⟩
+@@ c449d1be87
+⟨1⟩[Information leakage]
+Any operation that learns something from the data, such as computing the means and standard deviations used to centre and standardise the variables, selecting the variables most correlated with the target or imputing missing values, must be redone within each fold, on the training data of that fold alone. Carried out once and for all on the whole dataset before splitting, it lets information about the evaluation folds leak through, and cross-validation overestimates performance.
+⟨2⟩
+@@ 21404b0dfa
+\subsubsection{The ROC curve and the AUC}
+@@ a179527496
+\subsubsection{The ROC curve and the AUC}
+@@ dff98241e1
+Most classifiers do not directly produce a class, but a \textbf{score} ⟨1⟩, for example an estimated probability of belonging to class 1. A decision is derived from it by setting a \textbf{threshold} ⟨2⟩: one predicts 1 if ⟨3⟩, and 0 otherwise. With the notation of the previous subsection, each threshold gives a confusion matrix, and in particular two rates:
+@@ bcaac35f27
+Most classifiers do not directly produce a class, but a \textbf{score} ⟨1⟩, for example an estimated probability of belonging to class 1. A decision is derived from it by setting a \textbf{threshold} ⟨2⟩: one predicts 1 if ⟨3⟩, and 0 otherwise. With the notation of the previous subsection, each threshold gives a confusion matrix, and in particular two rates:
+@@ 640edc19f2
+The true positive rate ⟨1⟩ is none other than the \emph{recall}, also called sensitivity; the false positive rate ⟨2⟩ equals one minus the \emph{specificity}. Lowering the threshold increases both rates at once: more true 1s are detected, at the cost of more false alarms. The \textbf{ROC curve} (\emph{receiver operating characteristic}) plots ⟨3⟩ against ⟨4⟩ as ⟨5⟩ ranges over all possible values. It runs from the point ⟨6⟩, a threshold so high that 1 is never predicted, to the point ⟨7⟩, a threshold so low that 1 is always predicted. A score drawn at random gives the diagonal; the closer the curve gets to the top left corner, the better the classifier.
+@@ 65ea77b0bc
+The true positive rate ⟨1⟩ is none other than the \emph{recall}, also called sensitivity; the false positive rate ⟨2⟩ equals one minus the \emph{specificity}. Lowering the threshold increases both rates at once: more true 1s are detected, at the cost of more false alarms. The \textbf{ROC curve} (\emph{receiver operating characteristic}) plots ⟨3⟩ against ⟨4⟩ as ⟨5⟩ ranges over all possible values. It runs from the point ⟨6⟩, a threshold so high that 1 is never predicted, to the point ⟨7⟩, a threshold so low that 1 is always predicted. A score drawn at random gives the diagonal; the closer the curve gets to the top left corner, the better the classifier.
+@@ a60a0fefb9
+The true positive rate ⟨1⟩ is none other than the \emph{recall}, also called sensitivity; the false positive rate ⟨2⟩ equals one minus the \emph{specificity}. Lowering the threshold increases both rates at once: more true 1s are detected, at the cost of more false alarms. The \textbf{ROC curve} (\emph{receiver operating characteristic}) plots ⟨3⟩ against ⟨4⟩ as ⟨5⟩ ranges over all possible values. It runs from the point ⟨6⟩, a threshold so high that 1 is never predicted, to the point ⟨7⟩, a threshold so low that 1 is always predicted. A score drawn at random gives the diagonal; the closer the curve gets to the top left corner, the better the classifier.
+@@ c153d1c1b9
+The \textbf{AUC} (\emph{area under the curve}) is the area under the ROC curve. It equals 1 for a perfect classifier, ⟨1⟩ for a random score, and summarises the quality of the ranking independently of any threshold. It has a simple interpretation, which makes it a very readable indicator.
+@@ c9f34f837d
+The \textbf{AUC} (\emph{area under the curve}) is the area under the ROC curve. It equals 1 for a perfect classifier, ⟨1⟩ for a random score, and summarises the quality of the ranking independently of any threshold. It has a simple interpretation, which makes it a very readable indicator.
+@@ 10ec1d71d1
+⟨1⟩[Probabilistic interpretation of the AUC]
+Let ⟨2⟩ be the score of an individual of class 1 and ⟨3⟩ that of an individual of class 0, drawn independently, with continuous distributions. Then the AUC is the probability that the score of the individual of class 1 exceeds that of the individual of class 0:
+@@ 8cd01d32e7
+⟨1⟩[Probabilistic interpretation of the AUC]
+Let ⟨2⟩ be the score of an individual of class 1 and ⟨3⟩ that of an individual of class 0, drawn independently, with continuous distributions. Then the AUC is the probability that the score of the individual of class 1 exceeds that of the individual of class 0:
+@@ 33741a163b
+⟨1⟩
+⟨2⟩
+\item \textsc{Parametrising the curve by the threshold.} Denote by ⟨3⟩ and ⟨4⟩ the distribution functions of the scores of the two classes, and by ⟨5⟩ the density of ⟨6⟩. For a threshold ⟨7⟩, ⟨8⟩ and ⟨9⟩; as ⟨10⟩ decreases from ⟨11⟩ to ⟨12⟩, ⟨13⟩ increases from 0 to 1, and ⟨14⟩.
+\item \textsc{Computing the area.} The area under the curve can therefore be written:
+@@ 8a81e8a6b6
+⟨1⟩
+⟨2⟩
+\item \textsc{Parametrising the curve by the threshold.} Denote by ⟨3⟩ and ⟨4⟩ the distribution functions of the scores of the two classes, and by ⟨5⟩ the density of ⟨6⟩. For a threshold ⟨7⟩, ⟨8⟩ and ⟨9⟩; as ⟨10⟩ decreases from ⟨11⟩ to ⟨12⟩, ⟨13⟩ increases from 0 to 1, and ⟨14⟩.
+\item \textsc{Computing the area.} The area under the curve can therefore be written:
+@@ 43e14406e2
+By independence of ⟨1⟩ and ⟨2⟩, this is the law of total probability applied to the event ⟨3⟩, conditioning on the value of ⟨4⟩.
+⟨5⟩
+⟨6⟩
+@@ 9af37a9163
+By independence of ⟨1⟩ and ⟨2⟩, this is the law of total probability applied to the event ⟨3⟩, conditioning on the value of ⟨4⟩.
+⟨5⟩
+⟨6⟩
+@@ f3112dbc7f
+By independence of ⟨1⟩ and ⟨2⟩, this is the law of total probability applied to the event ⟨3⟩, conditioning on the value of ⟨4⟩.
+⟨5⟩
+⟨6⟩
+@@ 5a26b9ff4e
+On a sample, the AUC is therefore the proportion of pairs made up of one individual from each class that the score ranks in the right order: up to a normalisation, it is the Mann-Whitney test statistic. An AUC of 0.8 means that an individual of class 1 taken at random has four chances in five of obtaining a higher score than an individual of class 0 taken at random. The threshold still has to be chosen afterwards, according to the relative cost of the two errors: in fraud detection or medical screening, a false alarm costs much less than a missed case, and a low threshold is chosen. When class 1 is very rare, the ROC curve may look flattering while most alerts are false: it is complemented by the precision-recall curve, which plots the \emph{precision} against the \emph{recall}.
+@@ 0118021b63
+On a sample, the AUC is therefore the proportion of pairs made up of one individual from each class that the score ranks in the right order: up to a normalisation, it is the Mann-Whitney test statistic. An AUC of 0.8 means that an individual of class 1 taken at random has four chances in five of obtaining a higher score than an individual of class 0 taken at random. The threshold still has to be chosen afterwards, according to the relative cost of the two errors: in fraud detection or medical screening, a false alarm costs much less than a missed case, and a low threshold is chosen. When class 1 is very rare, the ROC curve may look flattering while most alerts are false: it is complemented by the precision-recall curve, which plots the \emph{precision} against the \emph{recall}.
+@@ b196266195
+\subsubsection{Application to the iris data}
+@@ b3ef8413ae
+\subsubsection{Application to the iris data}
+@@ fab3008eaa
+⟨1⟩
+We try to distinguish two iris species, \emph{versicolor} and \emph{virginica}, using only the dimensions of the sepals, which makes the task difficult enough for the methods to be told apart. First, thirty flowers are set aside for testing, a logistic regression is estimated on the other seventy, and the ROC curve is plotted on the test set:
+@@ a4cc14f238
+⟨1⟩
+We try to distinguish two iris species, \emph{versicolor} and \emph{virginica}, using only the dimensions of the sepals, which makes the task difficult enough for the methods to be told apart. First, thirty flowers are set aside for testing, a logistic regression is estimated on the other seventy, and the ROC curve is plotted on the test set:
+@@ 86973f2906
+The AUC on the test set is 0.689. This figure rests on only thirty flowers: another draw of the test set would give a noticeably different value. To compare logistic regression with a random forest, ten-fold cross-validation is therefore used, with the AUC as the criterion:
+@@ 5fcfb00146
+The AUC on the test set is 0.689. This figure rests on only thirty flowers: another draw of the test set would give a noticeably different value. To compare logistic regression with a random forest, ten-fold cross-validation is therefore used, with the AUC as the criterion:
+@@ b48a831a41
+Logistic regression obtains a mean AUC of 0.778, with a standard deviation of 0.153 from one fold to another; the random forest only 0.650. On these scarce and poorly separated data, the simpler model wins: the forest, much more flexible, fits the noise of the training points, which illustrates the bias-variance trade-off. Note also the strong dispersion of the AUCs from one fold to another, a reminder of the caution needed before drawing conclusions from small samples.
+⟨1⟩
+@@ 4da1978972
+Logistic regression obtains a mean AUC of 0.778, with a standard deviation of 0.153 from one fold to another; the random forest only 0.650. On these scarce and poorly separated data, the simpler model wins: the forest, much more flexible, fits the noise of the training points, which illustrates the bias-variance trade-off. Note also the strong dispersion of the AUCs from one fold to another, a reminder of the caution needed before drawing conclusions from small samples.
+⟨1⟩
+### fiche1.tex : Conclusion sur les modèles d'apprentissage supervisé
+@@ T3000a53652
+Conclusion on supervised learning models
+@@ 454a0cdbc7
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is presented and illustrated.
+@@ 59cd686684
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is presented and illustrated.
+@@ bfbf743dac
+⟨1⟩
+Supervised learning looks, from labelled examples, for the predictor that minimises the risk, that is, the expectation of a loss function. A model is judged on data that were not used to train it: the training error always decreases as complexity increases, whereas the test error eventually rises again, which signals overfitting. Cross-validation is used to choose the hyperparameters, the confusion matrix and the ROC curve to measure the quality of a classification. Decision trees are readable but unstable, random forests stabilise them by aggregating many trees, SVMs look for the maximum-margin boundary, possibly after an embedding through a kernel, and neural networks chain linear combinations and activation functions.
+⟨2⟩
+@@ 8c02ed25e3
+⟨1⟩
+Supervised learning looks, from labelled examples, for the predictor that minimises the risk, that is, the expectation of a loss function. A model is judged on data that were not used to train it: the training error always decreases as complexity increases, whereas the test error eventually rises again, which signals overfitting. Cross-validation is used to choose the hyperparameters, the confusion matrix and the ROC curve to measure the quality of a classification. Decision trees are readable but unstable, random forests stabilise them by aggregating many trees, SVMs look for the maximum-margin boundary, possibly after an embedding through a kernel, and neural networks chain linear combinations and activation functions.
+⟨2⟩
+@@ a287bc868c
+\subsubsection{The framework and the evaluation of a model}
+@@ f8b86c9468
+\subsubsection{The framework and the evaluation of a model}
+@@ 635d730570
+A data set ⟨1⟩ of ⟨2⟩ observations ⟨3⟩ is available, and is split into a training set ⟨4⟩ and a test set ⟨5⟩, often in the proportion 80~\%~/~20~\%. The predictor ⟨6⟩ is chosen on ⟨7⟩ to minimise the risk, then evaluated on ⟨8⟩ (section ⟨9⟩). For a binary target variable, the confusion matrix of the test set gives the numbers ⟨10⟩ and ⟨11⟩ of 1s and 0s correctly predicted, ⟨12⟩ and ⟨13⟩ of 1s and 0s wrongly predicted, hence the following measures:
+@@ 8b81862753
+A data set ⟨1⟩ of ⟨2⟩ observations ⟨3⟩ is available, and is split into a training set ⟨4⟩ and a test set ⟨5⟩, often in the proportion 80~\%~/~20~\%. The predictor ⟨6⟩ is chosen on ⟨7⟩ to minimise the risk, then evaluated on ⟨8⟩ (section ⟨9⟩). For a binary target variable, the confusion matrix of the test set gives the numbers ⟨10⟩ and ⟨11⟩ of 1s and 0s correctly predicted, ⟨12⟩ and ⟨13⟩ of 1s and 0s wrongly predicted, hence the following measures:
+@@ f0def6a4f0
+The recall is the true positive rate, and one minus the specificity is the false positive rate. The ROC curve plots the former against the latter as the decision threshold varies; the area under this curve, the AUC, is the probability that an individual of class 1 receives a higher score than an individual of class 0. It equals ⟨1⟩ for a random ranking and 1 for a perfect ranking (section ⟨2⟩).
+@@ f782acd81b
+The recall is the true positive rate, and one minus the specificity is the false positive rate. The ROC curve plots the former against the latter as the decision threshold varies; the area under this curve, the AUC, is the probability that an individual of class 1 receives a higher score than an individual of class 0. It equals ⟨1⟩ for a random ranking and 1 for a perfect ranking (section ⟨2⟩).
+@@ 12ebe54319
+The recall is the true positive rate, and one minus the specificity is the false positive rate. The ROC curve plots the former against the latter as the decision threshold varies; the area under this curve, the AUC, is the probability that an individual of class 1 receives a higher score than an individual of class 0. It equals ⟨1⟩ for a random ranking and 1 for a perfect ranking (section ⟨2⟩).
+@@ 85a1a2c472
+\subsubsection{Bias, variance and choice of complexity}
+@@ 665af38b3f
+\subsubsection{Bias, variance and choice of complexity}
+@@ a167d54ccd
+The prediction error at a point breaks down into an irreducible error, the squared bias and the variance of the estimator (section ⟨1⟩):
+@@ 23fc017907
+The prediction error at a point breaks down into an irreducible error, the squared bias and the variance of the estimator (section ⟨1⟩):
+@@ f0738c4cc4
+A model that is too simple is biased (underfitting), a model that is too flexible is highly variable (overfitting). Its complexity, that is, its hyperparameters, is therefore set by minimising the ⟨1⟩-fold cross-validation error, computed on the training set only, each fold serving in turn as the validation sample:
+@@ 0a40b39f82
+A model that is too simple is biased (underfitting), a model that is too flexible is highly variable (overfitting). Its complexity, that is, its hyperparameters, is therefore set by minimising the ⟨1⟩-fold cross-validation error, computed on the training set only, each fold serving in turn as the validation sample:
+@@ f14a09fc3b
+A model that is too simple is biased (underfitting), a model that is too flexible is highly variable (overfitting). Its complexity, that is, its hyperparameters, is therefore set by minimising the ⟨1⟩-fold cross-validation error, computed on the training set only, each fold serving in turn as the validation sample:
+@@ c9a2891d68
+The following table summarises the four families of models of the chapter.
+@@ e8a8d3d730
+The following table summarises the four families of models of the chapter.
+@@ 3f2a0a5b86
+The following table summarises the four families of models of the chapter.
+@@ 504945200f
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Model & Principle & Strengths and limits\\
+⟨4⟩
+Decision tree (⟨5⟩) & successive splits that reduce impurity & readable, but very unstable\\
+Random forest (⟨6⟩) & vote of trees trained on randomly drawn samples & robust, OOB error, less readable\\
+SVM (⟨7⟩) & maximum-margin separating hyperplane & non-linear boundaries thanks to kernels\\
+Neural network (⟨8⟩) & layers of linear combinations and activation functions & very flexible, black box\\
+⟨9⟩
+⟨10⟩
+⟨11⟩
+@@ 60be984d0c
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Model & Principle & Strengths and limits\\
+⟨4⟩
+Decision tree (⟨5⟩) & successive splits that reduce impurity & readable, but very unstable\\
+Random forest (⟨6⟩) & vote of trees trained on randomly drawn samples & robust, OOB error, less readable\\
+SVM (⟨7⟩) & maximum-margin separating hyperplane & non-linear boundaries thanks to kernels\\
+Neural network (⟨8⟩) & layers of linear combinations and activation functions & very flexible, black box\\
+⟨9⟩
+⟨10⟩
+⟨11⟩
+@@ f84af98920
+At each node, a tree chooses the variable ⟨1⟩ and the threshold ⟨2⟩ that minimise the Gini index of the child nodes, ⟨3⟩, where ⟨4⟩ is the proportion of observations in category ⟨5⟩. A forest aggregates ⟨6⟩ trees, each trained on about two thirds of the observations (\emph{bagging}); the error made by each tree on the observations it has not seen gives the OOB error. An SVM looks for the hyperplane ⟨7⟩ that maximises the distance to the nearest point, while tolerating errors charged by a loss function. A neuron computes ⟨8⟩, where ⟨9⟩ is an activation function (sigmoid, ReLU); the weights are adjusted by gradient descent.
+@@ 1857849ba7
+At each node, a tree chooses the variable ⟨1⟩ and the threshold ⟨2⟩ that minimise the Gini index of the child nodes, ⟨3⟩, where ⟨4⟩ is the proportion of observations in category ⟨5⟩. A forest aggregates ⟨6⟩ trees, each trained on about two thirds of the observations (\emph{bagging}); the error made by each tree on the observations it has not seen gives the OOB error. An SVM looks for the hyperplane ⟨7⟩ that maximises the distance to the nearest point, while tolerating errors charged by a loss function. A neuron computes ⟨8⟩, where ⟨9⟩ is an activation function (sigmoid, ReLU); the weights are adjusted by gradient descent.
+@@ 518bd292ec
+\subsubsection{Standard method}
+@@ 5cdaeefa3f
+\subsubsection{Standard method}
+@@ f87b893f1f
+⟨1⟩
+\item Define the variable to be predicted and the explanatory variables, then split the data into a training set and a test set after fixing the random seed.
+\item Choose the hyperparameters (depth of a tree, number of trees, kernel and cost of an SVM, number of neurons) by cross-validation on the training set only.
+\item Re-estimate the selected model on the whole training set.
+\item Evaluate this model only once on the test set: confusion matrix, accuracy, recall, specificity and AUC.
+\item Compare the result with that of a simple reference model, such as predicting the majority class or a logistic regression.
+⟨2⟩
+@@ 797e51813b
+⟨1⟩
+\item Define the variable to be predicted and the explanatory variables, then split the data into a training set and a test set after fixing the random seed.
+\item Choose the hyperparameters (depth of a tree, number of trees, kernel and cost of an SVM, number of neurons) by cross-validation on the training set only.
+\item Re-estimate the selected model on the whole training set.
+\item Evaluate this model only once on the test set: confusion matrix, accuracy, recall, specificity and AUC.
+\item Compare the result with that of a simple reference model, such as predicting the majority class or a logistic regression.
+⟨2⟩
+@@ d67824f42a
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Evaluating a model on its training data, which overestimates its performance.
+\item Choosing the hyperparameters or the variables using the test set, which then no longer measures the generalisation error.
+\item Centring, scaling or selecting the variables on all the data before the split, which creates information leakage.
+\item Judging an imbalanced classification on accuracy alone: with 95~\% of 0s, always predicting 0 gives an accuracy of 95~\%.
+\item Reading the variable importance of a random forest as a causal effect.
+⟨3⟩
+⟨4⟩
+@@ e2c0de22ff
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Evaluating a model on its training data, which overestimates its performance.
+\item Choosing the hyperparameters or the variables using the test set, which then no longer measures the generalisation error.
+\item Centring, scaling or selecting the variables on all the data before the split, which creates information leakage.
+\item Judging an imbalanced classification on accuracy alone: with 95~\% of 0s, always predicting 0 gives an accuracy of 95~\%.
+\item Reading the variable importance of a random forest as a causal effect.
+⟨3⟩
+⟨4⟩
+### fiche2.tex : 
+@@ e3d3197f5c
+\subsubsection{One-way ANOVA}
+@@ 534e6db1f4
+\subsubsection{One-way ANOVA}
+@@ 9ee2e1d297
+A quantitative variable ⟨1⟩ is observed on ⟨2⟩ individuals divided into ⟨3⟩ groups ⟨4⟩ of sizes ⟨5⟩, defined by the levels of a factor. The model reads ⟨6⟩, and the equality of the means ⟨7⟩ is tested (section ⟨8⟩). The disturbances are assumed to be independent, Gaussian and with the same variance in all groups: normality is checked with a Shapiro-Wilk test, homogeneity of variances with Levene's test. Writing ⟨9⟩ for the mean of group ⟨10⟩ and ⟨11⟩ for the overall mean, the total variability splits into a factor part, between the groups, and a residual part, within the groups:
+@@ ca71ce5846
+A quantitative variable ⟨1⟩ is observed on ⟨2⟩ individuals divided into ⟨3⟩ groups ⟨4⟩ of sizes ⟨5⟩, defined by the levels of a factor. The model reads ⟨6⟩, and the equality of the means ⟨7⟩ is tested (section ⟨8⟩). The disturbances are assumed to be independent, Gaussian and with the same variance in all groups: normality is checked with a Shapiro-Wilk test, homogeneity of variances with Levene's test. Writing ⟨9⟩ for the mean of group ⟨10⟩ and ⟨11⟩ for the overall mean, the total variability splits into a factor part, between the groups, and a residual part, within the groups:
+@@ 53427e10f8
+The results are presented in the ANOVA table. Under the null hypothesis, the statistic ⟨1⟩ follows the Fisher distribution with ⟨2⟩ and ⟨3⟩ degrees of freedom, and the equality of the means is rejected when it exceeds the quantile of order ⟨4⟩ of this distribution.
+@@ d59fbc6ac6
+The results are presented in the ANOVA table. Under the null hypothesis, the statistic ⟨1⟩ follows the Fisher distribution with ⟨2⟩ and ⟨3⟩ degrees of freedom, and the equality of the means is rejected when it exceeds the quantile of order ⟨4⟩ of this distribution.
+@@ d39c52ea89
+The results are presented in the ANOVA table. Under the null hypothesis, the statistic ⟨1⟩ follows the Fisher distribution with ⟨2⟩ and ⟨3⟩ degrees of freedom, and the equality of the means is rejected when it exceeds the quantile of order ⟨4⟩ of this distribution.
+@@ e9661e8ae4
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Source & Sum of squares & Degrees of freedom & Mean square & Statistic\\
+⟨4⟩
+Factor & ESS & ⟨5⟩ & ⟨6⟩ & ⟨7⟩\\
+Residual & RSS & ⟨8⟩ & ⟨9⟩ & \\
+Total & TSS & ⟨10⟩ & & \\
+⟨11⟩
+⟨12⟩
+⟨13⟩
+@@ 8f241056a3
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Source & Sum of squares & Degrees of freedom & Mean square & Statistic\\
+⟨4⟩
+Factor & ESS & ⟨5⟩ & ⟨6⟩ & ⟨7⟩\\
+Residual & RSS & ⟨8⟩ & ⟨9⟩ & \\
+Total & TSS & ⟨10⟩ & & \\
+⟨11⟩
+⟨12⟩
+⟨13⟩
+@@ ded65cec98
+Rejecting the null hypothesis only indicates that at least two means differ. \emph{Post hoc} tests, such as Tukey's HSD test, then specify which groups stand out, while controlling the overall risk of the set of pairwise comparisons.
+@@ 8b1186dd31
+Rejecting the null hypothesis only indicates that at least two means differ. \emph{Post hoc} tests, such as Tukey's HSD test, then specify which groups stand out, while controlling the overall risk of the set of pairwise comparisons.
+@@ 318eb42500
+\subsubsection{Two-way ANOVA}
+@@ b3ced5011e
+\subsubsection{Two-way ANOVA}
+@@ e5d69a030e
+With two factors with ⟨1⟩ and ⟨2⟩ levels and ⟨3⟩ observations per cell, the model adds to the main effects of each factor an interaction effect, which reflects the fact that the effect of one factor depends on the level of the other (section ⟨4⟩). The total sum of squares splits into four parts, which give three Fisher tests.
+@@ 641902e6f1
+With two factors with ⟨1⟩ and ⟨2⟩ levels and ⟨3⟩ observations per cell, the model adds to the main effects of each factor an interaction effect, which reflects the fact that the effect of one factor depends on the level of the other (section ⟨4⟩). The total sum of squares splits into four parts, which give three Fisher tests.
+@@ 032d6ddb8f
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Source & Degrees of freedom & Statistic\\
+⟨4⟩
+Factor 1 & ⟨5⟩ & ⟨6⟩\\
+Factor 2 & ⟨7⟩ & ⟨8⟩\\
+Interaction & ⟨9⟩ & ⟨10⟩\\
+Residual & ⟨11⟩ & \\
+⟨12⟩
+⟨13⟩
+⟨14⟩
+@@ fbecfabfb7
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Source & Degrees of freedom & Statistic\\
+⟨4⟩
+Factor 1 & ⟨5⟩ & ⟨6⟩\\
+Factor 2 & ⟨7⟩ & ⟨8⟩\\
+Interaction & ⟨9⟩ & ⟨10⟩\\
+Residual & ⟨11⟩ & \\
+⟨12⟩
+⟨13⟩
+⟨14⟩
+@@ 36b1931b4b
+The interaction is tested first: if it is significant, the effect of one factor only makes sense level by level of the other, and the means of each cell are read on an interaction plot. Every ANOVA is a linear regression on indicator variables, whose assumptions it shares: its tests are Fisher tests that a group of coefficients is zero.
+@@ b0817cc7ba
+The interaction is tested first: if it is significant, the effect of one factor only makes sense level by level of the other, and the means of each cell are read on an interaction plot. Every ANOVA is a linear regression on indicator variables, whose assumptions it shares: its tests are Fisher tests that a group of coefficients is zero.
+@@ 518bd292ec
+\subsubsection{Standard method}
+@@ 5cdaeefa3f
+\subsubsection{Standard method}
+@@ bd20c107b3
+⟨1⟩
+\item Plot the quantitative variable by group (box plots) and compute the means and standard deviations of each group.
+\item Check the assumptions: normality of the residuals (Shapiro-Wilk) and homogeneity of variances (Levene).
+\item Build the ANOVA table and read the ⟨2⟩-value of each Fisher test, starting with the interaction when there are two factors.
+\item In case of rejection, carry out Tukey's \emph{post hoc} comparisons to identify the groups that differ.
+\item Interpret the differences in means in the unit of the variable studied, and not only their significance.
+⟨3⟩
+@@ a518547ebf
+⟨1⟩
+\item Plot the quantitative variable by group (box plots) and compute the means and standard deviations of each group.
+\item Check the assumptions: normality of the residuals (Shapiro-Wilk) and homogeneity of variances (Levene).
+\item Build the ANOVA table and read the ⟨2⟩-value of each Fisher test, starting with the interaction when there are two factors.
+\item In case of rejection, carry out Tukey's \emph{post hoc} comparisons to identify the groups that differ.
+\item Interpret the differences in means in the unit of the variable studied, and not only their significance.
+⟨3⟩
+@@ d99ede30f3
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Multiplying pairwise Student tests instead of an ANOVA followed by \emph{post hoc} tests, which inflates the type I error.
+\item Concluding that all the means differ when the Fisher test only indicates that at least two of them differ.
+\item Interpreting a main effect on its own when the interaction is significant.
+\item Forgetting to check the homogeneity of variances, to which the Fisher test is sensitive when the groups have very different sizes.
+⟨3⟩
+⟨4⟩
+@@ e17efdcce8
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Multiplying pairwise Student tests instead of an ANOVA followed by \emph{post hoc} tests, which inflates the type I error.
+\item Concluding that all the means differ when the Fisher test only indicates that at least two of them differ.
+\item Interpreting a main effect on its own when the interaction is significant.
+\item Forgetting to check the homogeneity of variances, to which the Fisher test is sensitive when the groups have very different sizes.
+⟨3⟩
+⟨4⟩
+### fiche3.tex : Conclusion sur l'analyse en composantes principales
+@@ T3f44f269d4
+Conclusion on principal component analysis
+@@ d953e3a761
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
+@@ 911d753296
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
+@@ f00b844e5b
+⟨1⟩
+PCA summarises a table of ⟨2⟩ individuals described by ⟨3⟩ quantitative variables in a small number of new variables, the principal components, uncorrelated linear combinations of the original variables that carry as much inertia as possible. The axes are the eigenvectors of the variance-covariance matrix, or of the correlation matrix in standardised PCA, ranked by decreasing eigenvalues; each eigenvalue is the inertia carried by its axis. Individuals are read on the factorial planes and variables on the correlation circle, commenting only on the points that are well represented.
+⟨4⟩
+@@ 05939835b1
+⟨1⟩
+PCA summarises a table of ⟨2⟩ individuals described by ⟨3⟩ quantitative variables in a small number of new variables, the principal components, uncorrelated linear combinations of the original variables that carry as much inertia as possible. The axes are the eigenvectors of the variance-covariance matrix, or of the correlation matrix in standardised PCA, ranked by decreasing eigenvalues; each eigenvalue is the inertia carried by its axis. Individuals are read on the factorial planes and variables on the correlation circle, commenting only on the points that are well represented.
+⟨4⟩
+@@ 51ccf718ba
+\subsubsection{The data and the inertia}
+@@ 20154e3365
+\subsubsection{The data and the inertia}
+@@ 156066d321
+The data table is a matrix ⟨1⟩ with ⟨2⟩ rows, the individuals, and ⟨3⟩ columns, the variables (section ⟨4⟩). Each variable is centred by subtracting its mean, which gives the matrix ⟨5⟩, then possibly scaled by dividing by its standard deviation, which gives the matrix ⟨6⟩. The variables are scaled when they are expressed in different units: this is standardised PCA, which works on the correlation matrix. The total inertia of the cloud of individuals is the sum of the variances of the variables (section ⟨7⟩):
+@@ cde4025702
+The data table is a matrix ⟨1⟩ with ⟨2⟩ rows, the individuals, and ⟨3⟩ columns, the variables (section ⟨4⟩). Each variable is centred by subtracting its mean, which gives the matrix ⟨5⟩, then possibly scaled by dividing by its standard deviation, which gives the matrix ⟨6⟩. The variables are scaled when they are expressed in different units: this is standardised PCA, which works on the correlation matrix. The total inertia of the cloud of individuals is the sum of the variances of the variables (section ⟨7⟩):
+@@ 0855577bc4
+In standardised PCA, each variable has a variance equal to 1, and the total inertia is therefore ⟨1⟩.
+@@ b730cf8f13
+In standardised PCA, each variable has a variance equal to 1, and the total inertia is therefore ⟨1⟩.
+@@ f576fc9b20
+In standardised PCA, each variable has a variance equal to 1, and the total inertia is therefore ⟨1⟩.
+@@ 1fd4f150b8
+\subsubsection{Axes, individuals and variables}
+@@ 9710ef296d
+\subsubsection{Axes, individuals and variables}
+@@ 87c35d04bb
+The first axis is the line that maximises the inertia of the projected cloud; its direction vector is the eigenvector associated with the largest eigenvalue ⟨1⟩. The following axes maximise the remaining inertia while staying orthogonal to the previous ones (section ⟨2⟩). The share of inertia explained by axis ⟨3⟩ is:
+@@ ac325e73f7
+The first axis is the line that maximises the inertia of the projected cloud; its direction vector is the eigenvector associated with the largest eigenvalue ⟨1⟩. The following axes maximise the remaining inertia while staying orthogonal to the previous ones (section ⟨2⟩). The share of inertia explained by axis ⟨3⟩ is:
+@@ f7a81c3a9c
+The cloud of variables leads to the same non-zero eigenvalues, which links the two representations (section ⟨1⟩). In standardised PCA, the coordinate of a variable on an axis is its correlation coefficient with the corresponding principal component: the variables lie in the correlation circle, of radius 1. A variable close to the circle is well represented; two well-represented variables that are close are positively correlated, opposite they are negatively correlated, orthogonal they are weakly correlated.
+@@ 68eb0873b4
+The cloud of variables leads to the same non-zero eigenvalues, which links the two representations (section ⟨1⟩). In standardised PCA, the coordinate of a variable on an axis is its correlation coefficient with the corresponding principal component: the variables lie in the correlation circle, of radius 1. A variable close to the circle is well represented; two well-represented variables that are close are positively correlated, opposite they are negatively correlated, orthogonal they are weakly correlated.
+@@ 129bfa432b
+The cloud of variables leads to the same non-zero eigenvalues, which links the two representations (section ⟨1⟩). In standardised PCA, the coordinate of a variable on an axis is its correlation coefficient with the corresponding principal component: the variables lie in the correlation circle, of radius 1. A variable close to the circle is well represented; two well-represented variables that are close are positively correlated, opposite they are negatively correlated, orthogonal they are weakly correlated.
+@@ 33989ffd3a
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Indicator & Question & Use\\
+⟨4⟩
+Eigenvalue and share of inertia & how much information the axis carries & choosing the number of axes\\
+Contribution & what weight the element has in building the axis & interpreting the axis\\
+Squared cosine & whether the element is well represented on the axis & knowing whether it can be commented on\\
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ 390b7bb7c6
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Indicator & Question & Use\\
+⟨4⟩
+Eigenvalue and share of inertia & how much information the axis carries & choosing the number of axes\\
+Contribution & what weight the element has in building the axis & interpreting the axis\\
+Squared cosine & whether the element is well represented on the axis & knowing whether it can be commented on\\
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ 87006f7649
+\subsubsection{Standard method and choice of method}
+@@ 0fccfcce73
+\subsubsection{Standard method and choice of method}
+@@ b1cfc98548
+⟨1⟩
+\item Choose between standardised and non-standardised PCA according to the units of the variables, and spot any atypical individuals.
+\item Compute the eigenvalues and keep the axes before the elbow of the scree plot; in standardised PCA, Kaiser's rule keeps the axes with an eigenvalue greater than 1.
+\item Interpret each axis using the variables that contribute most to it and their position in the correlation circle.
+\item Place the individuals on the first factorial planes and comment only on those with a high squared cosine.
+\item If needed, project supplementary individuals or variables, which help the interpretation without changing the axes (section ⟨2⟩).
+⟨3⟩
+@@ 7973b8022c
+⟨1⟩
+\item Choose between standardised and non-standardised PCA according to the units of the variables, and spot any atypical individuals.
+\item Compute the eigenvalues and keep the axes before the elbow of the scree plot; in standardised PCA, Kaiser's rule keeps the axes with an eigenvalue greater than 1.
+\item Interpret each axis using the variables that contribute most to it and their position in the correlation circle.
+\item Place the individuals on the first factorial planes and comment only on those with a high squared cosine.
+\item If needed, project supplementary individuals or variables, which help the interpretation without changing the axes (section ⟨2⟩).
+⟨3⟩
+@@ 99c5a86bcd
+The choice of method depends on the nature of the variables (section ⟨1⟩).
+@@ a2e84c9e5d
+The choice of method depends on the nature of the variables (section ⟨1⟩).
+@@ f4a4731fbb
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Question & Method\\
+⟨4⟩
+Explaining a quantitative variable by quantitative variables & multiple linear regression\\
+Explaining a quantitative variable by qualitative variables & ANOVA\\
+Describing the links between several quantitative variables & PCA\\
+Describing the link between two qualitative variables & CA\\
+Describing the links between several qualitative variables & MCA\\
+Grouping similar individuals & HAC, ⟨5⟩-means\\
+⟨6⟩
+⟨7⟩
+⟨8⟩
+@@ eb2f09b493
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Question & Method\\
+⟨4⟩
+Explaining a quantitative variable by quantitative variables & multiple linear regression\\
+Explaining a quantitative variable by qualitative variables & ANOVA\\
+Describing the links between several quantitative variables & PCA\\
+Describing the link between two qualitative variables & CA\\
+Describing the links between several qualitative variables & MCA\\
+Grouping similar individuals & HAC, ⟨5⟩-means\\
+⟨6⟩
+⟨7⟩
+⟨8⟩
+@@ 9da460703f
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Running a non-standardised PCA on variables expressed in different units: the variables with the largest variance dominate the first axes.
+\item Commenting on the proximity of two individuals or two variables that are poorly represented on the factorial plane.
+\item Interpreting the distance between an individual point and a variable point, which do not lie in the same space.
+\item Confusing a correlation between variables with a cause-and-effect relationship.
+⟨3⟩
+⟨4⟩
+@@ b4438c5ba7
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Running a non-standardised PCA on variables expressed in different units: the variables with the largest variance dominate the first axes.
+\item Commenting on the proximity of two individuals or two variables that are poorly represented on the factorial plane.
+\item Interpreting the distance between an individual point and a variable point, which do not lie in the same space.
+\item Confusing a correlation between variables with a cause-and-effect relationship.
+⟨3⟩
+⟨4⟩
+### fiche4.tex : Conclusion sur l'analyse factorielle des correspondances
+@@ Tf27f474dfa
+Conclusion on correspondence analysis
+@@ d953e3a761
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
+@@ 911d753296
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
+@@ 90c5e9f71b
+⟨1⟩
+CA describes the link between two qualitative variables crossed in a contingency table. The ⟨2⟩ test says whether the link exists, Cramér's ⟨3⟩ measures its strength, and CA describes its shape: it compares the row profiles and the column profiles with the average profile, using the ⟨4⟩ distance. The total inertia of the cloud of profiles equals ⟨5⟩, the departure from independence, which the factorial axes share among themselves. The transition formulas place each row category at the barycentre of the column categories, weighted by its profile, up to a coefficient: this is what justifies the simultaneous representation of the two clouds.
+⟨6⟩
+@@ b15572ad5f
+⟨1⟩
+CA describes the link between two qualitative variables crossed in a contingency table. The ⟨2⟩ test says whether the link exists, Cramér's ⟨3⟩ measures its strength, and CA describes its shape: it compares the row profiles and the column profiles with the average profile, using the ⟨4⟩ distance. The total inertia of the cloud of profiles equals ⟨5⟩, the departure from independence, which the factorial axes share among themselves. The transition formulas place each row category at the barycentre of the column categories, weighted by its profile, up to a coefficient: this is what justifies the simultaneous representation of the two clouds.
+⟨6⟩
+@@ 97e374bca6
+\subsubsection{The contingency table and the departure from independence}
+@@ 6c24aa2c9c
+\subsubsection{The contingency table and the departure from independence}
+@@ 8766e39247
+A variable with ⟨1⟩ categories and a variable with ⟨2⟩ categories observed on ⟨3⟩ individuals are crossed. We write ⟨4⟩ for the count of cell ⟨5⟩, ⟨6⟩ for the corresponding frequency, and ⟨7⟩ and ⟨8⟩ for the marginal frequencies (section ⟨9⟩). Under the independence hypothesis, the expected count of cell ⟨10⟩ and the ⟨11⟩ statistic read:
+@@ 67df9a7bd3
+A variable with ⟨1⟩ categories and a variable with ⟨2⟩ categories observed on ⟨3⟩ individuals are crossed. We write ⟨4⟩ for the count of cell ⟨5⟩, ⟨6⟩ for the corresponding frequency, and ⟨7⟩ and ⟨8⟩ for the marginal frequencies (section ⟨9⟩). Under the independence hypothesis, the expected count of cell ⟨10⟩ and the ⟨11⟩ statistic read:
+@@ c2d6f3c7fb
+Under the null hypothesis, ⟨1⟩ asymptotically follows the ⟨2⟩ distribution with ⟨3⟩ degrees of freedom. The approximation is acceptable when no expected count is below 5 (Cochran's rule). The ⟨4⟩-value mostly reflects the sample size; the strength of the link is measured by ⟨5⟩, bounded above by ⟨6⟩, and by Cramér's ⟨7⟩, between 0 and 1:
+@@ 520af3b3d3
+Under the null hypothesis, ⟨1⟩ asymptotically follows the ⟨2⟩ distribution with ⟨3⟩ degrees of freedom. The approximation is acceptable when no expected count is below 5 (Cochran's rule). The ⟨4⟩-value mostly reflects the sample size; the strength of the link is measured by ⟨5⟩, bounded above by ⟨6⟩, and by Cramér's ⟨7⟩, between 0 and 1:
+@@ 02b5a6d166
+Under the null hypothesis, ⟨1⟩ asymptotically follows the ⟨2⟩ distribution with ⟨3⟩ degrees of freedom. The approximation is acceptable when no expected count is below 5 (Cochran's rule). The ⟨4⟩-value mostly reflects the sample size; the strength of the link is measured by ⟨5⟩, bounded above by ⟨6⟩, and by Cramér's ⟨7⟩, between 0 and 1:
+@@ 607c79d458
+\subsubsection{Profiles, chi-squared distance and factorial axes}
+@@ 7b05bf992d
+\subsubsection{Profiles, chi-squared distance and factorial axes}
+@@ c94da3dca2
+The row profile ⟨1⟩ is row ⟨2⟩ divided by its total, with weight ⟨3⟩; the barycentre of the cloud of row profiles is the average profile ⟨4⟩, made up of the marginal frequencies of the columns (section ⟨5⟩). The ⟨6⟩ distance between two row profiles weights each gap by the inverse of the weight of the column:
+@@ 1bd6dc4408
+The row profile ⟨1⟩ is row ⟨2⟩ divided by its total, with weight ⟨3⟩; the barycentre of the cloud of row profiles is the average profile ⟨4⟩, made up of the marginal frequencies of the columns (section ⟨5⟩). The ⟨6⟩ distance between two row profiles weights each gap by the inverse of the weight of the column:
+@@ 58cd21f712
+It satisfies the principle of distributional equivalence: merging two rows with the same profile changes neither the distances between the columns nor the results. The total inertia of the cloud of row profiles, equal to that of the cloud of column profiles, is ⟨1⟩. The diagonalisation gives a trivial eigenvalue equal to 1, which is set aside, then at most ⟨2⟩ eigenvalues between 0 and 1, summing to ⟨3⟩ (section ⟨4⟩). Writing ⟨5⟩ for the coordinate of row category ⟨6⟩ and ⟨7⟩ for that of column category ⟨8⟩ on axis ⟨9⟩, the transition formulas read:
+@@ 2be765ac56
+It satisfies the principle of distributional equivalence: merging two rows with the same profile changes neither the distances between the columns nor the results. The total inertia of the cloud of row profiles, equal to that of the cloud of column profiles, is ⟨1⟩. The diagonalisation gives a trivial eigenvalue equal to 1, which is set aside, then at most ⟨2⟩ eigenvalues between 0 and 1, summing to ⟨3⟩ (section ⟨4⟩). Writing ⟨5⟩ for the coordinate of row category ⟨6⟩ and ⟨7⟩ for that of column category ⟨8⟩ on axis ⟨9⟩, the transition formulas read:
+@@ 9fe0634aca
+It satisfies the principle of distributional equivalence: merging two rows with the same profile changes neither the distances between the columns nor the results. The total inertia of the cloud of row profiles, equal to that of the cloud of column profiles, is ⟨1⟩. The diagonalisation gives a trivial eigenvalue equal to 1, which is set aside, then at most ⟨2⟩ eigenvalues between 0 and 1, summing to ⟨3⟩ (section ⟨4⟩). Writing ⟨5⟩ for the coordinate of row category ⟨6⟩ and ⟨7⟩ for that of column category ⟨8⟩ on axis ⟨9⟩, the transition formulas read:
+@@ 3b29311600
+\subsubsection{Interpreting a CA}
+@@ 8b721708bc
+\subsubsection{Interpreting a CA}
+@@ 406da15d70
+The inertia breaks down in two ways, by axis and by category, which defines the contribution of a category to an axis and its quality of representation on that axis (section ⟨1⟩):
+@@ 2f67168bdd
+The inertia breaks down in two ways, by axis and by category, which defines the contribution of a category to an axis and its quality of representation on that axis (section ⟨1⟩):
+@@ 60d720005d
+⟨1⟩
+\item Test independence, check Cochran's rule and measure the strength of the link with Cramér's ⟨2⟩.
+\item Choose the number of axes with the scree plot of the shares of inertia ⟨3⟩, or by keeping the axes whose eigenvalue exceeds the average inertia ⟨4⟩.
+\item Interpret each axis by the categories that contribute most to it, on the row side and on the column side.
+\item Comment only on the categories with a high squared cosine, and project the supplementary categories without them taking part in the axes.
+\item Read the proximity between a row category and a column category through the transition formulas, as an attraction, and not as a distance.
+⟨5⟩
+@@ ae116aabea
+⟨1⟩
+\item Test independence, check Cochran's rule and measure the strength of the link with Cramér's ⟨2⟩.
+\item Choose the number of axes with the scree plot of the shares of inertia ⟨3⟩, or by keeping the axes whose eigenvalue exceeds the average inertia ⟨4⟩.
+\item Interpret each axis by the categories that contribute most to it, on the row side and on the column side.
+\item Comment only on the categories with a high squared cosine, and project the supplementary categories without them taking part in the axes.
+\item Read the proximity between a row category and a column category through the transition formulas, as an attraction, and not as a distance.
+⟨5⟩
+@@ f002afbbfb
+⟨1⟩
+\item Test independence, check Cochran's rule and measure the strength of the link with Cramér's ⟨2⟩.
+\item Choose the number of axes with the scree plot of the shares of inertia ⟨3⟩, or by keeping the axes whose eigenvalue exceeds the average inertia ⟨4⟩.
+\item Interpret each axis by the categories that contribute most to it, on the row side and on the column side.
+\item Comment only on the categories with a high squared cosine, and project the supplementary categories without them taking part in the axes.
+\item Read the proximity between a row category and a column category through the transition formulas, as an attraction, and not as a distance.
+⟨5⟩
+@@ 22276ca855
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Concluding that the link is strong from a very small ⟨3⟩-value, which mostly reflects a large sample.
+\item Measuring a distance between a row category and a column category on the simultaneous representation.
+\item Letting a very rare category build an axis on its own: its contribution is huge, but the axis only describes that category.
+\item Taking for a second dimension the arch drawn by the Guttman effect, which often reflects a one-dimensional structure.
+⟨4⟩
+⟨5⟩
+@@ eb08fc1fb2
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Concluding that the link is strong from a very small ⟨3⟩-value, which mostly reflects a large sample.
+\item Measuring a distance between a row category and a column category on the simultaneous representation.
+\item Letting a very rare category build an axis on its own: its contribution is huge, but the axis only describes that category.
+\item Taking for a second dimension the arch drawn by the Guttman effect, which often reflects a one-dimensional structure.
+⟨4⟩
+⟨5⟩
+### fiche5.tex : Conclusion sur l'analyse des correspondances multiples
+@@ Tba472c34b0
+Conclusion on multiple correspondence analysis
+@@ d953e3a761
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
+@@ 911d753296
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
+@@ 5ef883a703
+⟨1⟩
+MCA extends CA to any number of qualitative variables, typically the answers to a questionnaire. It amounts to the CA of the complete disjunctive table, which codes each category by a column of indicators, or equivalently to the CA of the Burt table, which crosses all the variables two by two. Rare categories bring a lot of inertia, and the raw eigenvalues underestimate the share of inertia actually explained, hence Benzécri's corrections. An eigenvalue is the average correlation ratio between the axis and the variables, and the axes are interpreted through the categories that contribute most to them.
+⟨2⟩
+@@ 7ca1537689
+⟨1⟩
+MCA extends CA to any number of qualitative variables, typically the answers to a questionnaire. It amounts to the CA of the complete disjunctive table, which codes each category by a column of indicators, or equivalently to the CA of the Burt table, which crosses all the variables two by two. Rare categories bring a lot of inertia, and the raw eigenvalues underestimate the share of inertia actually explained, hence Benzécri's corrections. An eigenvalue is the average correlation ratio between the axis and the variables, and the axes are interpreted through the categories that contribute most to them.
+⟨2⟩
+@@ 482620943a
+\subsubsection{Coding the data}
+@@ 92c27a0988
+\subsubsection{Coding the data}
+@@ af1651ed7d
+⟨1⟩ individuals are described by ⟨2⟩ qualitative variables ⟨3⟩, variable ⟨4⟩ having ⟨5⟩ categories, that is ⟨6⟩ categories in all; ⟨7⟩ is the count of category ⟨8⟩ and ⟨9⟩ its frequency (section ⟨10⟩). The complete disjunctive table ⟨11⟩, of size ⟨12⟩, contains a 1 in the column of each category held and 0s elsewhere: each row contains the digit 1 exactly ⟨13⟩ times, and all individuals have the same mass ⟨14⟩. The Burt table ⟨15⟩ juxtaposes the contingency tables of the variables taken two by two; its diagonal blocks contain the counts of the categories. MCA is the CA of the complete disjunctive table; for ⟨16⟩, it recovers the axes of the CA of the contingency table (section ⟨17⟩).
+@@ 436a5c4e93
+⟨1⟩ individuals are described by ⟨2⟩ qualitative variables ⟨3⟩, variable ⟨4⟩ having ⟨5⟩ categories, that is ⟨6⟩ categories in all; ⟨7⟩ is the count of category ⟨8⟩ and ⟨9⟩ its frequency (section ⟨10⟩). The complete disjunctive table ⟨11⟩, of size ⟨12⟩, contains a 1 in the column of each category held and 0s elsewhere: each row contains the digit 1 exactly ⟨13⟩ times, and all individuals have the same mass ⟨14⟩. The Burt table ⟨15⟩ juxtaposes the contingency tables of the variables taken two by two; its diagonal blocks contain the counts of the categories. MCA is the CA of the complete disjunctive table; for ⟨16⟩, it recovers the axes of the CA of the contingency table (section ⟨17⟩).
+@@ 5a36e83de1
+\subsubsection{Inertia and eigenvalues}
+@@ 3a179b6187
+\subsubsection{Inertia and eigenvalues}
+@@ fe369d464e
+The distance from a category to the barycentre and the inertias depend only on the frequencies and on the number of variables (section ⟨1⟩):
+@@ c1e25d9460
+The distance from a category to the barycentre and the inertias depend only on the frequencies and on the number of variables (section ⟨1⟩):
+@@ 767da7c4da
+A rare category is therefore far from the centre and brings a lot of inertia, and a variable weighs more the more categories it has. The total inertia measures no link: it depends only on the coding. The eigenvalues ⟨1⟩ have mean ⟨2⟩; those of the CA of the Burt table are their squares ⟨3⟩ (section ⟨4⟩). To better measure the share of inertia of each axis, Benzécri keeps only the eigenvalues greater than ⟨5⟩ and replaces them by:
+@@ f8755ddc42
+A rare category is therefore far from the centre and brings a lot of inertia, and a variable weighs more the more categories it has. The total inertia measures no link: it depends only on the coding. The eigenvalues ⟨1⟩ have mean ⟨2⟩; those of the CA of the Burt table are their squares ⟨3⟩ (section ⟨4⟩). To better measure the share of inertia of each axis, Benzécri keeps only the eigenvalues greater than ⟨5⟩ and replaces them by:
+@@ 092d4a419d
+A rare category is therefore far from the centre and brings a lot of inertia, and a variable weighs more the more categories it has. The total inertia measures no link: it depends only on the coding. The eigenvalues ⟨1⟩ have mean ⟨2⟩; those of the CA of the Burt table are their squares ⟨3⟩ (section ⟨4⟩). To better measure the share of inertia of each axis, Benzécri keeps only the eigenvalues greater than ⟨5⟩ and replaces them by:
+@@ 459e6615fd
+Finally, each eigenvalue is the mean, over the variables, of the correlation ratios ⟨1⟩ between variable ⟨2⟩ and axis ⟨3⟩ (section ⟨4⟩):
+@@ 38495aa9b4
+Finally, each eigenvalue is the mean, over the variables, of the correlation ratios ⟨1⟩ between variable ⟨2⟩ and axis ⟨3⟩ (section ⟨4⟩):
+@@ 1058780686
+Finally, each eigenvalue is the mean, over the variables, of the correlation ratios ⟨1⟩ between variable ⟨2⟩ and axis ⟨3⟩ (section ⟨4⟩):
+@@ 518bd292ec
+\subsubsection{Standard method}
+@@ 5cdaeefa3f
+\subsubsection{Standard method}
+@@ eb3c8ae123
+⟨1⟩
+\item Choose the active variables, which build the axes, and the supplementary variables, which only help to interpret them; merge categories that are too rare with neighbouring categories.
+\item Compute the eigenvalues, then Benzécri's corrected shares of inertia to choose the number of axes.
+\item Interpret each axis by the categories that contribute most to it and by the variables with the highest correlation ratio.
+\item Represent the categories on the first factorial planes and comment only on those that are well represented.
+\item Check whether the first plane draws an arch (Guttman effect), a sign of a one-dimensional structure.
+⟨2⟩
+@@ 3188ade2c1
+⟨1⟩
+\item Choose the active variables, which build the axes, and the supplementary variables, which only help to interpret them; merge categories that are too rare with neighbouring categories.
+\item Compute the eigenvalues, then Benzécri's corrected shares of inertia to choose the number of axes.
+\item Interpret each axis by the categories that contribute most to it and by the variables with the highest correlation ratio.
+\item Represent the categories on the first factorial planes and comment only on those that are well represented.
+\item Check whether the first plane draws an arch (Guttman effect), a sign of a one-dimensional structure.
+⟨2⟩
+@@ cc058d049d
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Reading the raw shares of inertia of MCA as those of a PCA: they are artificially low.
+\item Keeping very rare categories, which on their own build axes of no interest.
+\item Including variables with very different numbers of categories without seeing that they do not have the same weight in the inertia.
+\item Interpreting the second axis as a new dimension when it is only the curvature of the first.
+⟨3⟩
+⟨4⟩
+@@ 9f71df5d93
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Reading the raw shares of inertia of MCA as those of a PCA: they are artificially low.
+\item Keeping very rare categories, which on their own build axes of no interest.
+\item Including variables with very different numbers of categories without seeing that they do not have the same weight in the inertia.
+\item Interpreting the second axis as a new dimension when it is only the curvature of the first.
+⟨3⟩
+⟨4⟩
+### fiche6.tex : Conclusion sur la classification non supervisée
+@@ Tf33128ab83
+Conclusion on unsupervised clustering
+@@ d953e3a761
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
+@@ 911d753296
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
+@@ a87062fed4
+⟨1⟩
+Unsupervised clustering groups similar individuals without any variable to predict. A good partition has homogeneous clusters, hence a low within-cluster inertia, and well-separated clusters, hence a high between-cluster inertia; Huygens' theorem shows that these two objectives are one and the same. HAC merges step by step the two closest clusters and produces a dendrogram, which is cut where the height of the merges jumps. ⟨2⟩-means fix the number of clusters and alternate assignment and computation of the barycentres; they converge to a local minimum, hence the interest of initialising them with a HAC, which gives mixed clustering.
+⟨3⟩
+@@ 4864658fff
+⟨1⟩
+Unsupervised clustering groups similar individuals without any variable to predict. A good partition has homogeneous clusters, hence a low within-cluster inertia, and well-separated clusters, hence a high between-cluster inertia; Huygens' theorem shows that these two objectives are one and the same. HAC merges step by step the two closest clusters and produces a dendrogram, which is cut where the height of the merges jumps. ⟨2⟩-means fix the number of clusters and alternate assignment and computation of the barycentres; they converge to a local minimum, hence the interest of initialising them with a HAC, which gives mixed clustering.
+⟨3⟩
+@@ c37e35955c
+\subsubsection{Inertia and Ward's criterion}
+@@ 7d2c005afb
+\subsubsection{Inertia and Ward's criterion}
+@@ bd31b84103
+For a partition of the ⟨1⟩ individuals into ⟨2⟩ clusters ⟨3⟩, with barycentres ⟨4⟩, the total inertia of the cloud splits into the within-cluster inertia ⟨5⟩, which measures the dispersion inside the clusters, and the between-cluster inertia ⟨6⟩, which measures the gap between the barycentres of the clusters and the overall barycentre ⟨7⟩ (section ⟨8⟩):
+@@ 2c0101443e
+For a partition of the ⟨1⟩ individuals into ⟨2⟩ clusters ⟨3⟩, with barycentres ⟨4⟩, the total inertia of the cloud splits into the within-cluster inertia ⟨5⟩, which measures the dispersion inside the clusters, and the between-cluster inertia ⟨6⟩, which measures the gap between the barycentres of the clusters and the overall barycentre ⟨7⟩ (section ⟨8⟩):
+@@ b83329d7a0
+Minimising the within-cluster inertia therefore amounts to maximising the between-cluster inertia, and the ratio ⟨1⟩ measures the share of inertia explained by the partition. Merging two clusters always loses between-cluster inertia. Ward's method merges at each step the two clusters whose merger loses the least between-cluster inertia, a loss that equals:
+@@ c036f7431e
+Minimising the within-cluster inertia therefore amounts to maximising the between-cluster inertia, and the ratio ⟨1⟩ measures the share of inertia explained by the partition. Merging two clusters always loses between-cluster inertia. Ward's method merges at each step the two clusters whose merger loses the least between-cluster inertia, a loss that equals:
+@@ ffe93efe7b
+Minimising the within-cluster inertia therefore amounts to maximising the between-cluster inertia, and the ratio ⟨1⟩ measures the share of inertia explained by the partition. Merging two clusters always loses between-cluster inertia. Ward's method merges at each step the two clusters whose merger loses the least between-cluster inertia, a loss that equals:
+@@ 6869bef4ce
+It tends to merge clusters that are close and have small sizes. The minimum distance and the maximum distance are other linkage criteria (section ⟨1⟩).
+@@ 2f0a8f8d8b
+It tends to merge clusters that are close and have small sizes. The minimum distance and the maximum distance are other linkage criteria (section ⟨1⟩).
+@@ 13b446a0ab
+It tends to merge clusters that are close and have small sizes. The minimum distance and the maximum distance are other linkage criteria (section ⟨1⟩).
+@@ 694f9c390d
+\subsubsection{HAC and the k-means method}
+@@ f69915fb47
+\subsubsection{HAC and the k-means method}
+@@ b1ecc756a9
+⟨1⟩
+⟨2⟩
+⟨3⟩
+ & HAC (⟨4⟩) & ⟨5⟩-means (⟨6⟩)\\
+⟨7⟩
+Number of clusters & chosen afterwards on the dendrogram & fixed in advance\\
+Principle & successive merges of the closest clusters & assignment to the nearest centre, then barycentres\\
+Result & complete hierarchy of partitions & one partition\\
+Cost & ⟨8⟩ distances to compute & low, suited to large samples\\
+Limit & a merge is never called into question & local minimum, depends on the starting centres\\
+⟨9⟩
+⟨10⟩
+⟨11⟩
+@@ fd263329a9
+⟨1⟩
+⟨2⟩
+⟨3⟩
+ & HAC (⟨4⟩) & ⟨5⟩-means (⟨6⟩)\\
+⟨7⟩
+Number of clusters & chosen afterwards on the dendrogram & fixed in advance\\
+Principle & successive merges of the closest clusters & assignment to the nearest centre, then barycentres\\
+Result & complete hierarchy of partitions & one partition\\
+Cost & ⟨8⟩ distances to compute & low, suited to large samples\\
+Limit & a merge is never called into question & local minimum, depends on the starting centres\\
+⟨9⟩
+⟨10⟩
+⟨11⟩
+@@ 050b9b2189
+The dendrogram represents each merge by a branch whose height is the distance between the merged clusters; it is cut just before a large jump in height, because beyond it very different clusters would be grouped together (section ⟨1⟩). ⟨2⟩-means decrease the within-cluster inertia at each iteration that changes the partition and stop after a finite number of steps, but the partition obtained depends on the starting centres: several initialisations are run and the best one is kept. To choose ⟨3⟩, ⟨4⟩ is plotted as a function of ⟨5⟩, and the value beyond which this share hardly decreases any more is kept (section ⟨6⟩).
+@@ 140fa92c6a
+The dendrogram represents each merge by a branch whose height is the distance between the merged clusters; it is cut just before a large jump in height, because beyond it very different clusters would be grouped together (section ⟨1⟩). ⟨2⟩-means decrease the within-cluster inertia at each iteration that changes the partition and stop after a finite number of steps, but the partition obtained depends on the starting centres: several initialisations are run and the best one is kept. To choose ⟨3⟩, ⟨4⟩ is plotted as a function of ⟨5⟩, and the value beyond which this share hardly decreases any more is kept (section ⟨6⟩).
+@@ 518bd292ec
+\subsubsection{Standard method}
+@@ 5cdaeefa3f
+\subsubsection{Standard method}
+@@ 3c07009e6d
+⟨1⟩
+\item Prepare the data: scale the variables expressed in different units, or work on the first factorial coordinates of a PCA, a CA or an MCA, which removes part of the noise.
+\item Run a HAC with Ward's criterion and plot the dendrogram.
+\item Choose the number of clusters at the sharpest jump in height, checking that the clusters obtained can be interpreted.
+\item Consolidate the partition with ⟨2⟩-means initialised at the barycentres of the clusters of the HAC.
+\item Describe each cluster by the means of its variables compared with those of the whole sample, and by its individuals closest to the barycentre.
+⟨3⟩
+@@ 5a0dffc3d6
+⟨1⟩
+\item Prepare the data: scale the variables expressed in different units, or work on the first factorial coordinates of a PCA, a CA or an MCA, which removes part of the noise.
+\item Run a HAC with Ward's criterion and plot the dendrogram.
+\item Choose the number of clusters at the sharpest jump in height, checking that the clusters obtained can be interpreted.
+\item Consolidate the partition with ⟨2⟩-means initialised at the barycentres of the clusters of the HAC.
+\item Describe each cluster by the means of its variables compared with those of the whole sample, and by its individuals closest to the barycentre.
+⟨3⟩
+@@ a803801496
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Clustering individuals on unscaled variables expressed in different units: the variable with the largest variance imposes its partition.
+\item Drawing conclusions from a single run of ⟨3⟩-means, whose result depends on the starting centres.
+\item Choosing the number of clusters that maximises ⟨4⟩, which leads to putting each individual in its own cluster.
+\item Giving the clusters a meaning that does not appear in their statistical description.
+⟨5⟩
+⟨6⟩
+@@ a268e79662
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Clustering individuals on unscaled variables expressed in different units: the variable with the largest variance imposes its partition.
+\item Drawing conclusions from a single run of ⟨3⟩-means, whose result depends on the starting centres.
+\item Choosing the number of clusters that maximises ⟨4⟩, which leads to putting each individual in its own cluster.
+\item Giving the clusters a meaning that does not appear in their statistical description.
+⟨5⟩
+⟨6⟩

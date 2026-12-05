@@ -225,3 +225,6 @@ R.append(('chap05_master.tex', "Card (1999), dans son ouvrage dédié à l'écon
 R.append(('chap98_intro_ia.tex', " (ACM) qui seront étudiées en cours d'analyse des données en master.", ' (ACM).'))
 R.append(('chap98_intro_ia.tex', 'méthode des centres mobiles (dont la théorie dépasse le cadre de notre cours)',
           'méthode des centres mobiles (présentée à la sous-section suivante)'))
+# ANOVA à un facteur : la somme des carrés factorielle pondère chaque écart de moyenne par l'effectif du groupe
+R.append(('chap98_intro_ia.tex', "&=\\left(\\overline{\\textbf{Y}}_1-\\overline{\\textbf{Y}}\\right)^2+\\cdots+\\left(\\overline{\\textbf{Y}}_k-\\overline{\\textbf{Y}}\\right)^2=\\dsum{j=1}{k}\\left(\\overline{\\textbf{Y}}_j-\\overline{\\textbf{Y}}\\right)^2",
+          "&=\\dsum{j=1}{k}\\dsum{i_j=1}{n_j}\\left(\\overline{\\textbf{Y}}_j-\\overline{\\textbf{Y}}\\right)^2=\\dsum{j=1}{k}n_j\\left(\\overline{\\textbf{Y}}_j-\\overline{\\textbf{Y}}\\right)^2"))

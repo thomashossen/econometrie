@@ -237,6 +237,78 @@ ugarchforecast(fit, n.ahead = 10)                # Prévision de la volatilité
 
 \section{Conclusion: how to analyse a time series}
 
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
+
+\begin{retenir}
+A process is weakly stationary when its mean is constant and the covariance between two dates depends only on their gap; this is the assumption that allows its moments to be estimated by averages over time. Its autocorrelation and partial autocorrelation functions summarise its memory.
+
+An MA$(q)$ process is always stationary, and its autocorrelation is zero beyond $q$ lags. An AR$(p)$ process is stationary when the roots of its autoregressive polynomial have modulus strictly greater than 1; its autocorrelation satisfies the Yule-Walker equations and its partial autocorrelation is zero beyond $p$ lags. The Box-Jenkins approach chains stationarisation, identification, estimation and validation; the best forecast is the conditional expectation, which reverts to the mean for a stationary process.
+
+A random walk has a variance that grows with time and permanent shocks; regression between independent integrated series is spurious. Dickey-Fuller tests test the unit root with specific critical values, more negative than those of the normal distribution. Two I(1) series of which a linear combination is stationary are cointegrated, and are represented by an error correction model.
+
+VAR models describe the joint dynamics of several stationary series; Granger causality concerns predictive ability. ARCH and GARCH models describe a conditional variance that depends on past shocks, and reproduce the volatility clusters and heavy tails of financial returns.
+\end{retenir}
+
+\subsubsection{Stationarity and memory of a process}
+
+A process $(X_t)_{t\in\Z}$ is weakly stationary when its expectation is constant and the covariance between two dates depends only on their gap (subsection \lien{6.1.1}). Its memory is read from the autocovariance and autocorrelation functions (subsection \lien{6.1.2}):
+$$\gamma(h)=\Cov{X_t,X_{t+h}}\qquad\rho(h)=\dfrac{\gamma(h)}{\gamma(0)}$$
+The partial autocorrelation $r(h)$ measures the link between $X_t$ and $X_{t-h}$ once the effect of the intermediate dates has been removed. A white noise has zero autocorrelation at every non-zero lag; a random walk is not stationary, because its variance grows with time. To test jointly that the first $H$ autocorrelations are zero, the Ljung-Box statistic is used, asymptotically distributed as $\chi^2(H)$ under the white noise hypothesis (subsection \lien{6.1.4}):
+$$Q_{\text{LB}}=n(n+2)\dsum{h=1}{H}\dfrac{\widehat{\rho}(h)^2}{n-h}$$
+On an empirical correlogram, the bands $\pm1{,}96/\sqrt{n}$ delimit the autocorrelations that are individually not significant at the 5~\% level.
+
+\subsubsection{ARMA processes}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Process & Condition & Key result\\
+\hline
+MA(1): $X_t=\mu+\varepsilon_t+\theta\varepsilon_{t-1}$ & always stationary, invertible if $|\theta|<1$ & $\rho(1)=\theta/(1+\theta^2)$, $\rho(h)=0$ for $h\geq 2$ (\lien{6.2.1})\\
+AR(1): $X_t=c+\phi X_{t-1}+\varepsilon_t$ & stationary if $|\phi|<1$ & $\mu=c/(1-\phi)$ and $\rho(h)=\phi^h$ (\lien{6.2.2})\\
+AR$(p)$ & roots of $\Phi$ with modulus $>1$ & Yule-Walker equations (\lien{6.2.2})\\
+ARMA$(p,q)$ & roots of $\Phi$ with modulus $>1$ & damped autocorrelations (\lien{6.2.3})\\
+\hline
+\end{tabular}
+\end{center}
+
+The two correlograms guide the choice of orders: the autocorrelation of an MA$(q)$ is zero beyond $q$ lags, the partial autocorrelation of an AR$(p)$ is zero beyond $p$ lags, and those of an ARMA both decay in a damped way (subsection \lien{6.2.3}). Candidate models are compared with information criteria, to be minimised (subsection \lien{6.2.4}):
+$$\text{AIC}=n\ln\widehat{\sigma}^2+2(p+q+1)\qquad\text{BIC}=n\ln\widehat{\sigma}^2+(p+q+1)\ln(n)$$
+The best forecast is the conditional expectation. For an AR(1), it reverts to the mean at speed $\phi^h$, and the variance of the forecast error tends to the variance of the process (subsection \lien{6.2.5}):
+$$\widehat{X}_T(h)=\mu+\phi^h\left(X_T-\mu\right)\qquad\Var{X_{T+h}-\widehat{X}_T(h)}=\sigma^2\,\dfrac{1-\phi^{2h}}{1-\phi^2}$$
+
+\subsubsection{Unit root and cointegration}
+
+A trending series may be stationary around a deterministic trend (TS model) or integrated of order 1 (DS model). The distinction determines the treatment (subsection \lien{6.3.1}).
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Model & Effect of a shock & Treatment\\
+\hline
+TS: $X_t=a+bt+u_t$, with $u_t$ stationary & temporary, return to the trend & regression on time\\
+DS: $\Delta X_t=b+\varepsilon_t$ & permanent, increasing variance $t\sigma^2$ & differencing\\
+\hline
+\end{tabular}
+\end{center}
+
+The augmented Dickey-Fuller test estimates the following regression and tests $(H_0):\gamma=0$, the unit root, against $(H_1):\gamma<0$ (subsection \lien{6.3.2}):
+$$\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+\delta_1\Delta X_{t-1}+\cdots+\delta_k\Delta X_{t-k}+\varepsilon_t$$
+The Student statistic $t_{\widehat{\gamma}}$ is compared with the Dickey-Fuller critical values, not with those of the Student distribution: at the 5~\% level, they are asymptotically $-1{,}94$ without a constant, $-2{,}86$ with a constant and $-3{,}41$ with a constant and a trend. The KPSS test reverses the hypotheses: its null hypothesis is stationarity.
+
+Regressing two independent I(1) series on each other gives a spurious regression, with a high $R^2$ and misleading Student $t$ statistics. Two I(1) series are cointegrated if a linear combination $z_t=Y_t-\beta X_t$ is stationary. The Engle-Granger method estimates $\beta$ by OLS, then tests the unit root of the residuals with more negative critical values ($-3{,}34$ at 5~\% for two variables and a constant); the dynamics is then written as an error correction model, with $\lambda<0$ (subsection \lien{6.4.2}):
+$$\Delta Y_t=\delta+\lambda\,\widehat{z}_{t-1}+\gamma_0\Delta X_t+\gamma_1\Delta X_{t-1}+\cdots+\eta_t$$
+
+\subsubsection{Several series and volatility}
+
+A VAR$(p)$ describes the joint dynamics of $k$ stationary series, each variable depending on the lags of all the others; it is estimated equation by equation by OLS (subsection \lien{6.4.1}). $(X_{2,t})$ does not Granger-cause $(X_{1,t})$ when all the coefficients of the lags of $X_2$ are zero in the equation of $X_1$, which is tested with a Fisher test; this causality concerns predictive ability. Impulse response functions describe the effect of a shock on each variable over the periods.
+
+Financial returns are weakly autocorrelated, but their squares are autocorrelated: volatility comes in clusters. The GARCH(1,1) model makes the conditional variance depend on the last shock and on the past variance (subsections \lien{6.5.1} and \lien{6.5.2}):
+$$\varepsilon_t=\sigma_t\eta_t\qquad\sigma_t^2=\omega+\alpha\varepsilon_{t-1}^2+\beta\sigma_{t-1}^2\qquad\overline{\sigma}^2=\dfrac{\omega}{1-\alpha-\beta}$$
+If $\alpha+\beta<1$, the process is a white noise with variance $\overline{\sigma}^2$; the sum $\alpha+\beta$ measures the persistence of volatility, and the forecast of the variance reverts to $\overline{\sigma}^2$ at speed $(\alpha+\beta)^{h-1}$. An ARCH effect is detected by a Ljung-Box test on the squared residuals or by Engle's Lagrange multiplier test.
+
+\subsubsection{The analysis procedure}
+
 The tools of this chapter fit together in an approach that applies to any observed series. The diagram below summarises it.
 
 \begin{center}
@@ -254,12 +326,13 @@ The tools of this chapter fit together in an approach that applies to any observ
 
 Several series are handled in the same way: the order of integration of each is tested; if they are stationary, a VAR is estimated; if they are I(1) and cointegrated, an error correction model; if they are I(1) without being cointegrated, a VAR on their differences. Finally, when the variance of the residuals varies over time, the conditional mean and variance are modelled jointly by an ARMA-GARCH model.
 
-\begin{retenir}
-A process is weakly stationary when its mean is constant and the covariance between two dates depends only on their gap; this is the assumption that allows its moments to be estimated by averages over time. Its autocorrelation and partial autocorrelation functions summarise its memory.
-
-An MA$(q)$ process is always stationary, and its autocorrelation is zero beyond $q$ lags. An AR$(p)$ process is stationary when the roots of its autoregressive polynomial have modulus strictly greater than 1; its autocorrelation satisfies the Yule-Walker equations and its partial autocorrelation is zero beyond $p$ lags. The Box-Jenkins approach chains stationarisation, identification, estimation and validation; the best forecast is the conditional expectation, which reverts to the mean for a stationary process.
-
-A random walk has a variance that grows with time and permanent shocks; regression between independent integrated series is spurious. Dickey-Fuller tests test the unit root with specific critical values, more negative than those of the normal distribution. Two I(1) series of which a linear combination is stationary are cointegrated, and are represented by an error correction model.
-
-VAR models describe the joint dynamics of several stationary series; Granger causality concerns predictive ability. ARCH and GARCH models describe a conditional variance that depends on past shocks, and reproduce the volatility clusters and heavy tails of financial returns.
-\end{retenir}
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Comparing the Dickey-Fuller statistic with the quantiles of the normal or Student distribution, which leads to rejecting the unit root too often.
+\item Differencing a series that is stationary around a trend, or removing a linear trend from a random walk.
+\item Regressing in levels I(1) series that are not cointegrated.
+\item Concluding that the series is a white noise because no single bar goes outside the bands, without a joint portmanteau test.
+\item Running the Ljung-Box test on the residuals of an ARMA$(p,q)$ with $H$ degrees of freedom instead of $H-p-q$.
+\item Reading Granger causality as economic causality.
+\end{itemize}
+\end{vigilance}

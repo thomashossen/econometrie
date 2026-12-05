@@ -94,6 +94,25 @@ ENTREES = {
                    'Levene, H. (1960). Robust tests for equality of variances. Dans I. Olkin et al. (dir.), Contributions to probability and statistics: essays in honor of Harold Hotelling (p. 278-292). Stanford University Press.'),
     'Vapnik1995': ('Vapnik', '1995', 'https://doi.org/10.1007/978-1-4757-2440-0',
                    'Vapnik, V. N. (1995). The nature of statistical learning theory. Springer.'),
+    # --- économétrie appliquée : données de panel et évaluation des politiques ---
+    'BertrandDufloMullainathan2004': ('Bertrand, Duflo et Mullainathan', '2004', 'https://doi.org/10.1162/003355304772839588',
+                                      'Bertrand, M., Duflo, E. et Mullainathan, S. (2004). How much should we trust differences-in-differences estimates? Quarterly Journal of Economics, 119(1), 249-275.'),
+    'CallawaySantAnna2021': ('Callaway et Sant’Anna', '2021', 'https://doi.org/10.1016/j.jeconom.2020.12.001',
+                             'Callaway, B. et Sant’Anna, P. H. C. (2021). Difference-in-differences with multiple time periods. Journal of Econometrics, 225(2), 200-230.'),
+    'CardKrueger1994': ('Card et Krueger', '1994', 'https://www.jstor.org/stable/2118030',
+                        'Card, D. et Krueger, A. B. (1994). Minimum wages and employment: a case study of the fast-food industry in New Jersey and Pennsylvania. American Economic Review, 84(4), 772-793.'),
+    'deChaisemartinDHaultfoeuille2020': ('de Chaisemartin et D’Haultfœuille', '2020', 'https://doi.org/10.1257/aer.20181169',
+                                         'de Chaisemartin, C. et D’Haultfœuille, X. (2020). Two-way fixed effects estimators with heterogeneous treatment effects. American Economic Review, 110(9), 2964-2996.'),
+    'GoodmanBacon2021': ('Goodman-Bacon', '2021', 'https://doi.org/10.1016/j.jeconom.2021.03.014',
+                         'Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. Journal of Econometrics, 225(2), 254-277.'),
+    'Mundlak1978': ('Mundlak', '1978', 'https://doi.org/10.2307/1913646',
+                    'Mundlak, Y. (1978). On the pooling of time series and cross section data. Econometrica, 46(1), 69-85.'),
+    'Rubin1974': ('Rubin', '1974', 'https://doi.org/10.1037/h0037350',
+                  'Rubin, D. B. (1974). Estimating causal effects of treatments in randomized and nonrandomized studies. Journal of Educational Psychology, 66(5), 688-701.'),
+    'Ruhm1996': ('Ruhm', '1996', 'https://doi.org/10.1016/S0167-6296(96)00490-0',
+                 'Ruhm, C. J. (1996). Alcohol policies and highway vehicle fatalities. Journal of Health Economics, 15(4), 435-454.'),
+    'SunAbraham2021': ('Sun et Abraham', '2021', 'https://doi.org/10.1016/j.jeconom.2020.09.006',
+                       'Sun, L. et Abraham, S. (2021). Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. Journal of Econometrics, 225(2), 175-199.'),
     'Winer1991': ('Winer, Brown et Michels', '1991', None,
                   'Winer, B. J., Brown, D. R. et Michels, K. M. (1991). Statistical principles in experimental design (3e éd.). McGraw-Hill.'),
 }
@@ -108,7 +127,9 @@ COURS = {
                     'Sims1980', 'Wold1938'],
     'data-mining': ['ArthurVassilvitskii2007', 'HartiganWong1979', 'Johnson1967', 'Levene1960', 'Lloyd1982', 'MacQueen1967',
                     'Vapnik1995', 'Winer1991'],
-    'econometrie-appliquee': ['Bernard2004', 'Krishna2008', 'Wahl2004'],
+    'econometrie-appliquee': ['Bernard2004', 'BertrandDufloMullainathan2004', 'CallawaySantAnna2021', 'CardKrueger1994',
+                              'deChaisemartinDHaultfoeuille2020', 'GoodmanBacon2021', 'Hausman1978', 'Krishna2008',
+                              'Mundlak1978', 'Rubin1974', 'Ruhm1996', 'SunAbraham2021', 'Wahl2004'],
 }
 
 _ET = r'(?:\s*\\&\{\}\s*|\s+et\s+|\s+and\s+)'

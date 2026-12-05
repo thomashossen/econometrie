@@ -1,0 +1,52 @@
+\subsection{Conclusion sur la classification non supervisée}
+
+Cette fiche rassemble les résultats du chapitre sous une forme directement utilisable pour réviser. Chaque rubrique renvoie à la page du cours où la notion est démontrée et illustrée.
+
+\begin{retenir}
+La classification non supervisée regroupe des individus semblables sans variable à prédire. Une bonne partition a des classes homogènes, donc une inertie intra-classe faible, et bien séparées, donc une inertie inter-classes élevée ; le théorème de Huygens montre que ces deux objectifs n'en font qu'un. La CAH fusionne pas à pas les deux classes les plus proches et produit un dendrogramme, que l'on coupe là où la hauteur des fusions fait un saut. Les $k$-means fixent le nombre de classes et alternent affectation et calcul des barycentres ; ils convergent vers un minimum local, d'où l'intérêt de les initialiser par une CAH, ce qui donne la classification mixte.
+\end{retenir}
+
+\subsubsection{Inertie et critère de Ward}
+
+Pour une partition des $n$ individus en $k$ classes $C_1,\ldots,C_k$, de barycentres $\overline{\textbf{X}}_{C_j}$, l'inertie totale du nuage se décompose en inertie intra-classe $I_W$, qui mesure la dispersion à l'intérieur des classes, et inertie inter-classes $I_B$, qui mesure l'écart entre les barycentres des classes et le barycentre global $\overline{\textbf{X}}_G$ (section \lien{B.7.2}) :
+$$I_T=I_B+I_W$$
+Minimiser l'inertie intra-classe revient donc à maximiser l'inertie inter-classes, et le rapport $I_B/I_T$ mesure la part de l'inertie expliquée par la partition. Fusionner deux classes fait toujours perdre de l'inertie inter-classes. La méthode de Ward fusionne à chaque étape les deux classes dont la fusion fait perdre le moins d'inertie inter-classes, perte qui vaut :
+$$P_B=\dfrac{n_{j_1}n_{j_2}}{n_{j_1}+n_{j_2}}\left|\left|\overline{\textbf{X}}_{C_{j_1}}-\overline{\textbf{X}}_{C_{j_2}}\right|\right|^2$$
+Elle tend à fusionner des classes proches et de petits effectifs. La distance du minimum et la distance du maximum sont d'autres critères d'agrégation (section \lien{B.7.1}).
+
+\subsubsection{CAH et méthode des k-means}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+ & CAH (\lien{B.7.1}) & $k$-means (\lien{B.7.4})\\
+\hline
+Nombre de classes & choisi après coup sur le dendrogramme & fixé à l'avance\\
+Principe & fusions successives des classes les plus proches & affectation au centre le plus proche, puis barycentres\\
+Résultat & hiérarchie complète de partitions & une partition\\
+Coût & $n(n-1)/2$ distances à calculer & faible, adapté aux grands effectifs\\
+Limite & une fusion n'est jamais remise en cause & minimum local, dépend des centres de départ\\
+\hline
+\end{tabular}
+\end{center}
+
+Le dendrogramme représente chaque fusion par une branche dont la hauteur est la distance entre les classes fusionnées ; on le coupe juste avant un saut important de hauteur, car au-delà on regrouperait des classes très différentes (section \lien{B.7.3}). Les $k$-means diminuent l'inertie intra-classe à chaque itération qui modifie la partition et s'arrêtent en un nombre fini d'étapes, mais la partition obtenue dépend des centres de départ : on multiplie les initialisations et l'on garde la meilleure. Pour choisir $k$, on trace $I_W/I_T$ en fonction de $k$ et l'on retient la valeur au-delà de laquelle cette part ne diminue plus guère (section \lien{B.7.4}).
+
+\subsubsection{Méthode type}
+
+\begin{enumerate}[leftmargin=*]
+\item Préparer les données : réduire les variables exprimées dans des unités différentes, ou travailler sur les premières coordonnées factorielles d'une ACP, d'une AFC ou d'une ACM, ce qui retire une partie du bruit.
+\item Réaliser une CAH avec le critère de Ward et tracer le dendrogramme.
+\item Choisir le nombre de classes au saut de hauteur le plus net, en vérifiant que les classes obtenues sont interprétables.
+\item Consolider la partition par des $k$-means initialisés aux barycentres des classes de la CAH.
+\item Décrire chaque classe par les moyennes de ses variables comparées à celles de l'ensemble, et par ses individus les plus proches du barycentre.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Classer des individus sur des variables non réduites exprimées dans des unités différentes : la variable de plus grande variance impose sa partition.
+\item Conclure à partir d'un seul lancement des $k$-means, dont le résultat dépend des centres de départ.
+\item Choisir le nombre de classes qui maximise $I_B/I_T$, ce qui conduit à mettre chaque individu dans sa propre classe.
+\item Donner aux classes un sens qui n'apparaît pas dans leur description statistique.
+\end{itemize}
+\end{vigilance}

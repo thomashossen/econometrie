@@ -141,3 +141,7 @@ EP['3.7.4'] = (['Les critères d’information servent à choisir entre plusieur
 # Chapitre 6 (séries temporelles) : ts/ts_misc.py
 from ts.ts_misc import EP_FR as _TS_EP  # noqa: E402
 EP.update(_TS_EP)
+
+# Data mining : pages rédigées pour le site (dm/dm_donnees.py)
+from dm.dm_donnees import EP as _DM_EP  # noqa: E402
+EP.update(_DM_EP)

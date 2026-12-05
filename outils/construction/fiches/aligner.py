@@ -1,5 +1,6 @@
-"""Aligne les fiches de révision des chapitres 2 à 4 (fiches/ficheK.tex) et leur version anglaise
+"""Aligne les fiches de révision des chapitres 2 à 5 (fiches/ficheK.tex) et leur version anglaise
 (fiches/en/ficheK.tex), de même structure, et écrit les traductions dans i18n/en/fiches.txt.
+La fiche du chapitre 5 est une page à part entière (pages_site.AJOUTS), qui commence par son titre.
 Usage : python3 fiches/aligner.py (depuis outils/construction)."""
 import os
 import sys
@@ -15,12 +16,18 @@ from aligner import unites, renumeroter  # noqa: E402
 
 def main():
     lignes, pb = [], 0
-    for k in (2, 3, 4):
+    for k in (2, 3, 4, 5):
         # même corps de page que convert.py
         fr = '\n\n' + T.strip_comments(open(os.path.join(ICI, 'fiche%d.tex' % k), encoding='utf-8').read()) + '\n'
         en = '\n\n' + T.strip_comments(open(os.path.join(ICI, 'en', 'fiche%d.tex' % k), encoding='utf-8').read()) + '\n'
-        uf, ue = unites(fr), unites(en)
         lignes.append('### fiche du chapitre %d' % k)
+        if k == 5:
+            # page insérée par convert.inserer_pages_site : titre, puis corps lu après le titre
+            tf, i = T.read_group(fr, fr.index('\\section{') + len('\\section'))
+            te, j = T.read_group(en, en.index('\\section{') + len('\\section'))
+            lignes.append('@@ T%s\n%s' % (D.cle(tf), te))
+            fr, en = fr[i:], en[j:]
+        uf, ue = unites(fr), unites(en)
         if len(uf) != len(ue):
             print('FICHE %d : %d unités en français, %d en anglais' % (k, len(uf), len(ue)))
             for a, b in zip(uf, ue):
@@ -53,5 +60,5 @@ def main():
 if __name__ == '__main__':
     lignes, pb = main()
     sortie = os.path.join(os.path.dirname(ICI), 'i18n', 'en', 'fiches.txt')
-    open(sortie, 'w', encoding='utf-8').write('### Fiches de révision des chapitres 2 à 4, généré par fiches/aligner.py à partir de fiches/en/\n' + '\n'.join(lignes) + '\n')
+    open(sortie, 'w', encoding='utf-8').write('### Fiches de révision des chapitres 2 à 5, généré par fiches/aligner.py à partir de fiches/en/\n' + '\n'.join(lignes) + '\n')
     print('unités', sum(1 for l in lignes if l.startswith('@@')), 'problèmes', pb)

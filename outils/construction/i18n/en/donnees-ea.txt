@@ -1,0 +1,303 @@
+### Économétrie appliquée, chapitre 3 : données (généré par ea/gen_trad.py)
+@@ D8f98b7fbc0
+A panel follows the same individuals over several dates; total variability splits into between-individual and within-individual variability.
+@@ D62690eb60f
+An unobserved individual effect correlated with the regressors biases pooled least squares, whatever the sample size.
+@@ Da6d1d11e1a
+Differencing between two dates removes the individual effect, at the cost of the effect of time-invariant variables.
+@@ D10a15ee938
+In a balanced panel of 48 states observed over 7 years, the number of observations is:
+@@ D34ebe954d6
+Each state is observed at each date: \(NT=48\times 7=336\).
+@@ D07bd620d85
+Cross-section regressions of road mortality on the beer tax give a positive slope because:
+@@ D40e50bf237
+the tax increases mortality
+@@ D87592a4d50
+unobserved characteristics of the states are correlated with the tax
+@@ D25ddb0b695
+the sample is too small
+@@ Dab8f792ea1
+the tax is measured with error
+@@ Dbc835589c4
+This is unobserved heterogeneity: the regression in differences, which removes it, gives a negative slope.
+@@ D7bd85b86d0
+With the first-difference regression, the effect of a time-invariant variable can be estimated.
+@@ D36990b0ee9
+True
+@@ D81e43ac5f8
+False
+@@ Dafc5cf7a48
+Its difference is zero for every individual: its effect disappears with the individual effect.
+@@ Da7f7165858
+The fixed effects estimator applies least squares to the deviations from each individual’s mean; it coincides with the regression on individual indicators.
+@@ Dd9877f30bf
+Random effects assume the individual effect independent of the regressors; they are then more precise, but biased otherwise.
+@@ D10efc59309
+The Hausman test compares the two estimates: a rejection leads to keeping fixed effects.
+@@ Df457d62e31
+In a panel, standard errors are clustered by individual, to account for autocorrelation within each individual.
+@@ Dd370d315dd
+In a model with individual fixed effects, one cannot estimate the effect:
+@@ Dc9732481b9
+of a time-varying variable
+@@ D5128ea1e24
+of a variable that is constant over time for each individual
+@@ D5543b6a507
+of time effects
+@@ Dd671a7ed72
+of the beer tax
+@@ De220c096b7
+The within transformation cancels it out, like the individual effect.
+@@ D176a5eea76
+The parameter \(\theta\) of the quasi-demeaning in random effects tends to 1 when:
+@@ Dab5b3787b4
+the variance of the individual effects is zero
+@@ Ddcd6fcad0d
+\(T\) becomes large
+@@ D5dc1951b28
+the regressors are constant
+@@ Dc6815af52e
+the number of individuals decreases
+@@ D7b0f878fc5
+Since \(\theta=1-\sqrt{\sigma^2_\varepsilon/(\sigma^2_\varepsilon+T\sigma^2_\alpha)}\), the estimator then gets closer to fixed effects.
+@@ Df91dee3f98
+The Hausman test gives a \(p\)-value of \(2\times 10^{-5}\). One keeps:
+@@ Da6c1863d01
+random effects
+@@ D5761c0b67b
+fixed effects
+@@ D6941863a88
+pooled least squares
+@@ Dde75e71ce3
+no model
+@@ D6226a4b62c
+The null hypothesis of no correlation between individual effects and regressors is rejected: only the fixed effects estimator is consistent.
+@@ Dea91953235
+In a panel, the usual least squares standard errors are often:
+@@ D3f8ec8850e
+too large
+@@ Dc678215118
+too small, because the disturbances of the same individual are correlated
+@@ Dc526315dda
+They are replaced by standard errors clustered by individual.
+@@ Dbd7a4f25c8
+The average treatment effect on the treated compares the outcome of the treated with the outcome they would have had without treatment, which is not observed.
+@@ Dafc00b6696
+The naive comparison of treated and untreated adds a selection bias to this effect.
+@@ D42657a6b91
+Difference-in-differences subtracts the change of the control group from that of the treated group; it identifies the effect under the parallel trends assumption.
+@@ D8f840be9eb
+In a regression, the difference-in-differences estimator is the coefficient of the product of the treatment indicator and the period indicator.
+@@ Dd4e6a5fa09
+The parallel trends assumption requires the two groups to:
+@@ Db96077d1c4
+have the same mean level before the reform
+@@ D54d6b0c633
+have changed in the same way in the absence of the reform
+@@ D1dc53593e2
+have the same number of individuals
+@@ D9949a9ae17
+be drawn at random
+@@ Dd767d276d8
+The levels may differ by a constant amount; only the counterfactual change must be common.
+@@ D87948d7db7
+In the regression \(Y_{it}=b_0+b_1D_i+b_2P_t+\delta D_iP_t+\varepsilon_{it}\), the coefficient \(b_1\) measures:
+@@ D36dca68097
+the effect of the policy
+@@ Db6646af0b8
+the gap between groups before the reform
+@@ Dc4564007f9
+the change of the control group
+@@ D6b65ba6559
+the selection bias after the reform
+@@ D62c796b79a
+\(b_2\) measures the change of the control group and \(\delta\) the effect of the policy.
+@@ D127eda0d63
+In the course simulation, the before-after comparison of the treated group overestimates the effect of the subsidy because:
+@@ D8bf685419c
+the subsidy is poorly measured
+@@ Da0b803c632
+it includes the trend common to all firms
+@@ D2aeaf92ce4
+the control group is too small
+@@ Dbdce981e79
+the treated firms are more productive at the start
+@@ Dea09389e2f
+Productivity rises by one point a year for all firms: this trend adds to the effect of the subsidy.
+@@ D1bcd800bc0
+The two-way fixed effects model generalises difference-in-differences to several groups and several dates; its standard errors are clustered by individual.
+@@ D86cd1e5703
+The event study estimates one effect per date relative to the reform; the earlier coefficients, which should be zero, test parallel trends.
+@@ Dbf3e07d802
+With staggered adoption and heterogeneous effects, the coefficient of the two-way fixed effects model mixes comparisons that are sometimes inappropriate; recent estimators avoid them.
+@@ Dc8c79a57b8
+In an event study, significant coefficients for the dates before the reform signal:
+@@ D2874a39db0
+a large effect of the reform
+@@ Dbdc48121ec
+anticipation or a difference in trends
+@@ De2f317ade6
+standard errors that are too large
+@@ Ddcd3b34202
+an unbalanced panel
+@@ D59de3a69e9
+They call the parallel trends assumption into question.
+@@ Dd5b4c6a29c
+With two groups and a single reform date, the coefficient of the two-way fixed effects model is:
+@@ D154667219f
+the difference-in-differences estimator
+@@ D5dc70b9533
+the naive comparison
+@@ De6257eeb4f
+the before-after comparison
+@@ D049d60a686
+the random effects estimator
+@@ Dba6b49cf67
+The individual and time effects then play the role of the group and period indicators.
+@@ Df28b873646
+In the application on mandatory jail sentences, the coefficient falls from 0.35 in the naive comparison to 0.09 with two-way fixed effects because:
+@@ Dbf83f572e9
+the measure lost its effectiveness
+@@ Dda6af36aa1
+the states that adopt it are those with the most accidents
+@@ Df1daaf32a2
+the standard errors are clustered
+@@ Dce8672bc5a
+the beer tax is omitted
+@@ D314bf7bc74
+The naive comparison mixes the effect of the measure with a selection bias, which state fixed effects remove.
+@@ D29dfee861b
+The estimators of Callaway and Sant’Anna or of Sun and Abraham avoid using already treated individuals as controls.
+@@ Df315c8ed9e
+They compare each cohort with never-treated or not-yet-treated individuals, then aggregate these effects.
+@@ Dce2eafc971
+Consider the model \(Y_{it}=\alpha_i+bX_{it}+\varepsilon_{it}\), observed for \(N\) individuals at two dates only, \(t=1\) and \(t=2\).
+
+(a) Write the within transformation of \(Y_{i1}\) and \(Y_{i2}\) as a function of \(\Delta Y_i:=Y_{i2}-Y_{i1}\).
+
+(b) Deduce that the fixed effects estimator of \(b\) coincides with the least squares estimator of the regression of \(\Delta Y_i\) on \(\Delta X_i\), without a constant.
+
+(c) In the road mortality data, the regression in differences between 1982 and 1988 gives \(-1.04\), and the fixed effects estimator over the seven years \(-0.66\). Why can these two estimates differ?
+@@ D96f4d8c3c6
+(a) The individual mean is \(\overline{Y}_i=(Y_{i1}+Y_{i2})/2\), hence \(Y_{i1}-\overline{Y}_i=-\Delta Y_i/2\) and \(Y_{i2}-\overline{Y}_i=\Delta Y_i/2\). Likewise for \(X\).
+
+(b) The fixed effects estimator is:
+\[\widehat{b}_{\text{FE}}=\dfrac{\dsum{i=1}{N}\dsum{t=1}{2}\left(X_{it}-\overline{X}_i\right)\left(Y_{it}-\overline{Y}_i\right)}{\dsum{i=1}{N}\dsum{t=1}{2}\left(X_{it}-\overline{X}_i\right)^2}=\dfrac{\dsum{i=1}{N}2\times\dfrac{\Delta X_i\Delta Y_i}{4}}{\dsum{i=1}{N}2\times\dfrac{\Delta X_i^2}{4}}=\dfrac{\dsum{i=1}{N}\Delta X_i\Delta Y_i}{\dsum{i=1}{N}\Delta X_i^2}\]
+This is the least squares estimator of the regression of \(\Delta Y_i\) on \(\Delta X_i\) without a constant.
+
+(c) With more than two dates, the two estimators differ: here the first differences use only two years, the fixed effects estimator the deviations of each year from the state's mean over the seven years. They estimate the same coefficient if the model is correctly specified, but weight the observations differently; a large gap may also signal an effect that varies over time or measurement errors, to which differences between distant dates are less sensitive.
+@@ D2da4a54dc3
+On the road mortality data, with the usual standard errors, the fixed effects estimator of the beer tax coefficient is \(-0.656\), with standard error \(0.188\), and the random effects estimator \(-0.052\), with standard error \(0.124\). The estimated variances of the individual effects and of the idiosyncratic disturbances are \(0.266\) and \(0.036\), with \(T=7\).
+
+(a) Compute the Hausman statistic and conclude at the 5% level, given that the 0.95 quantile of the \(\chi^2\) distribution with one degree of freedom is 3.84.
+
+(b) Compute the quasi-demeaning parameter \(\theta\). How can one explain that the random effects estimator nevertheless remains so far from the fixed effects estimator?
+
+(c) Why does the Hausman test use the usual standard errors here rather than clustered standard errors?
+@@ D0a7990f248
+(a) We have:
+\[H=\dfrac{\left(-0.656+0.052\right)^2}{0.188^2-0.124^2}=\dfrac{0.365}{0.0353-0.0154}\approx 18.3\]
+Since \(18.3>3.84\), the null hypothesis is rejected: the individual effects are correlated with the tax, and fixed effects are kept.
+
+(b) We have \(\theta=1-\sqrt{0.036/(0.036+7\times 0.266)}=1-\sqrt{0.0190}\approx 0.862\). The data are therefore only 86% demeaned: 14% of the individual mean remains, and hence of the between-individual variability, which carries the correlation between the tax and the heterogeneity of the states. Since the between variability of the tax is much larger than its within variability, this residual share is enough to pull the estimate towards the pooled least squares result.
+
+(c) The simple form of the statistic relies on the efficiency of the random effects estimator under the null hypothesis, which assumes homoscedastic and non-autocorrelated idiosyncratic disturbances: the difference of the variances is then the variance of the difference. With clustered standard errors, this property no longer holds; a robust version of the test is then used, for instance Mundlak's auxiliary regression, with clustered standard errors.
+@@ D196d27b2a2
+Card and Krueger (1994) study the rise in New Jersey's minimum wage in April 1992. They measure average employment, in full-time equivalents, in fast-food restaurants in New Jersey and in eastern Pennsylvania, where the minimum wage does not change, in February-March 1992 and then in November-December 1992. Average employment goes from 20.44 to 21.03 in New Jersey and from 23.33 to 21.17 in Pennsylvania.
+
+(a) Compute the difference between the two states after the rise, the change in New Jersey and the difference-in-differences estimator.
+
+(b) Interpret the result. What conclusion does it suggest about the perfect competition model, which predicts a fall in employment?
+
+(c) Under what assumption does this estimate measure the effect of the minimum wage rise? How can it be made more plausible?
+@@ D1152ea799e
+(a) After the rise, the gap between the two states is \(21.03-21.17=-0.14\). The change in New Jersey is \(21.03-20.44=0.59\), and in Pennsylvania \(21.17-23.33=-2.16\). The difference-in-differences estimator is therefore \(0.59-(-2.16)=2.75\) jobs per restaurant.
+
+(b) In New Jersey restaurants, employment rose by about 2.75 full-time equivalents compared with what it would have been had it followed the change in Pennsylvania, that is about 13% of initial employment. Far from the fall predicted by the perfect competition model, no negative effect is detected, a result consistent with a labour market where employers have monopsony power.
+
+(c) One must assume that, without the rise, employment in New Jersey fast-food restaurants would have changed like that in eastern Pennsylvania, which the geographical and economic proximity of the two areas makes plausible. This is supported by checking that the two areas were moving in parallel before 1992, using several earlier periods, and by comparing the New Jersey restaurants that already paid more than the new minimum, which were not affected by the measure.
+@@ D6d7cc405f2
+An event study evaluates a hiring bonus introduced in 2019 in some regions. The reference is the year 2018, and the estimated coefficients, with their standard errors clustered by region in brackets, are as follows: \(-0.9\) (0.3) for 2016, \(-0.5\) (0.3) for 2017, then 0.4 (0.3) for 2019, 0.8 (0.3) for 2020 and 1.2 (0.3) for 2021.
+
+(a) What do the 2016 and 2017 coefficients say? Can those of 2019 to 2021 be interpreted as the effect of the bonus?
+
+(b) A colleague estimates the two-way fixed effects model with a single treatment indicator and obtains a significant coefficient of 0.8. What should one think of it?
+
+(c) Suppose now that the earlier coefficients are zero, but that some regions adopt the bonus in 2019 and others in 2021, with an effect that grows over time. Why does the two-way fixed effects model then raise a problem?
+@@ Da636e19de2
+(a) The 2016 and 2017 coefficients are negative and, for 2016, significant: the gap between treated and untreated regions was already increasing before the bonus. The trends are not parallel. The 2019 to 2021 coefficients extend the same progression, of about 0.4 a year: they cannot be attributed to the bonus without correcting for this pre-existing trend.
+
+(b) The single coefficient compares after with before on average; it captures the pre-existing trend as much as any effect of the bonus. The result is not credible as long as the difference in trends has not been dealt with, for instance by choosing a more comparable control group or by modelling group-specific trends, with caution.
+
+(c) The two-way fixed effects model then also compares the regions that adopt the bonus in 2021 with those that adopted it in 2019, which are already treated. Since the effect in the latter is still growing, the change of the control group contains part of the treatment effect, and the estimate is biased, possibly with the opposite sign to the effect. Estimators that compare each cohort only with never-treated or not-yet-treated regions are preferred.
+@@ D09b182e9cc
+first differences and fixed effects with two dates
+@@ D3af61c70e9
+computing and interpreting the Hausman test
+@@ D8713051d97
+Card and Krueger’s difference-in-differences
+@@ D4150301669
+reading an event study
+@@ D071519b3e8
+Unobserved heterogeneity
+@@ D366b76909f
+unobserved heterogeneity
+@@ D83eb665533
+unobserved heterogeneity
+@@ D4b0b15eb17
+Set of characteristics specific to each individual in a panel that influence the dependent variable without being observed. Summarised by an individual effect, it biases least squares when it is correlated with the regressors.
+@@ D7a8c5a04e1
+Fixed effects (estimator)
+@@ D5603a45f59
+fixed effects estimator
+@@ D8a390b8255
+fixed effects
+@@ Dba7cd3780c
+fixed effect
+@@ D5690fb502f
+Panel data estimator that applies least squares to the deviations of each observation from its individual’s mean. It removes the individual effect, even when correlated with the regressors, but does not allow the effect of time-invariant variables to be estimated.
+@@ D4e39ce35f7
+Random effects (estimator)
+@@ D1f619e67c0
+random effects estimator
+@@ D758f00e27c
+random effects
+@@ Dae3d335395
+Generalised least squares estimator for panel data, which assumes the individual effects independent of the regressors. It is more precise than the fixed effects estimator under this assumption, but biased if it is false.
+@@ Dbb0aa9b015
+Hausman test
+@@ D833568a430
+Hausman test
+@@ D4f7c14b136
+Hausman test
+@@ Db2b2239096
+Test that compares an estimator that is consistent under both the null and the alternative with an estimator that is efficient under the null only. In panel data, it compares fixed and random effects: a rejection leads to keeping fixed effects.
+@@ D9ab77ce211
+Clustered standard errors
+@@ Db670202550
+clustered standard errors
+@@ D7e182c76c4
+clustered standard errors
+@@ D3527fee325
+clustered standard error
+@@ D2873e80a20
+Standard errors that are robust to heteroscedasticity and to any correlation between the disturbances of the same group, for instance of the same individual at different dates. They require a large number of groups.
+@@ D6ccf0f4553
+Potential outcomes
+@@ Dbc5e21d2c7
+potential outcomes
+@@ D63bfcd61b0
+potential outcomes
+@@ D6cc11eed57
+Framework for analysing causality in which each individual has one outcome if treated and one if not, only one of which is observed. The treatment effect is the difference between the two.
+@@ D02d41e879d
+Event study
+@@ Df012bb0485
+event study
+@@ D162f419aa1
+event study
+@@ Db16800b6b5
+event studies
+@@ D042fa8e3f4
+Version of difference-in-differences that estimates one effect for each date relative to the reform. The coefficients of later dates describe the dynamics of the effect; those of earlier dates, which should be zero, test parallel trends.

@@ -1,0 +1,102 @@
+\section{Conclusion on endogeneity and asymptotic inference}
+
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
+
+\begin{retenir}
+Ordinary least squares are consistent only if the regressors are exogenous, that is, uncorrelated with the disturbances. Measurement errors, the omission of a relevant variable and simultaneity make a regressor endogenous, and the OLS estimator then remains biased even with a very large sample. The instrumental variables method and two-stage least squares restore consistency provided that instruments are available that are exogenous and sufficiently correlated with the endogenous regressors. Without the normality assumption, limit theorems provide asymptotic distributions that justify the Student, Fisher and Wald tests, as well as the Durbin-Wu-Hausman test, which compares OLS and two-stage least squares.
+\end{retenir}
+
+\subsubsection{Probabilistic tools}
+
+The conditional expectation $\E{Y|X}$ is a random variable, a function of $X$, which gives the best prediction of $Y$ given $X$. Its properties come back in every proof of the chapter (subsection \lien{5.1.3}):
+\begin{itemize}[leftmargin=*]
+\item \textsc{Adam's law.} The expectation of the conditional expectation is the expectation: $\E{\E{Y|X}}=\E{Y}$.
+\item \textsc{Eve's law.} The variance splits into the variance of the conditional expectation and the expectation of the conditional variance: $\Var{Y}=\Var{\E{Y|X}}+\E{\Var{Y|X}}$.
+\item \textsc{What is known comes out of the expectation.} For any function $h$, $\E{h(X)Y|X}=h(X)\E{Y|X}$.
+\item \textsc{Independence.} If $X$ and $Y$ are independent, $\E{Y|X}=\E{Y}$: knowing $X$ tells nothing about $Y$.
+\end{itemize}
+Random vectors are handled through their expectation and their variance-covariance matrix, which is symmetric and positive (subsection \lien{5.1.2}).
+
+\subsubsection{Exogeneity and its violations}
+
+The regressor $X_j$ is exogenous when the disturbance has zero expectation conditional on the regressors. By Adam's law, this assumption implies that the covariances between the regressors and the disturbance are zero (subsection \lien{5.1.4}):
+$$\E{u_i|\textbf{X}}=0\quad\Longrightarrow\quad\Cov{X_{j,i},u_i}=0$$
+A regressor correlated with the disturbance is said to be endogenous. Three typical situations produce endogeneity.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Source & Mechanism & Consequence for OLS\\
+\hline
+Measurement error on $X$ (\lien{5.1.1}) & the measurement error enters the disturbance & endogeneity bias\\
+Omitted variable & the omitted variable, correlated with $X$, is in the disturbance & omitted variable bias\\
+Simultaneity (\lien{5.2.3}) & $Y$ also influences $X$ & simultaneity bias\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{Asymptotic properties of OLS}
+
+The estimators are studied as the sample size $n$ tends to infinity, without assuming that the disturbances are normal. Under the exogeneity assumption, the law of large numbers and Slutsky's theorem show that $\widehat{\textbf{b}}$ converges in probability to $\textbf{b}$: the estimator is consistent (subsection \lien{5.2.1}). Under the homoscedasticity assumption, the Lindeberg-Lévy central limit theorem also gives its asymptotic distribution (subsection \lien{5.3.1}):
+$$\sqrt{n}\left(\widehat{\textbf{b}}-\textbf{b}\right)\xrightarrow[n\to+\infty]{\mathcal L}\mathcal N\left(\textbf{0},\textbf{Var}_{\infty}\left(\widehat{\textbf{b}}\right)\right)\qquad\widehat{\textbf{Var}}_{\infty}\left(\widehat{\textbf{b}}\right)=\widehat{\sigma^2}\left(\dfrac{1}{n}\textbf{X}^T\textbf{X}\right)^{-1}$$
+When the disturbances are Gaussian, the maximum likelihood estimator of the coefficients coincides with the OLS estimator; that of $\sigma^2$ divides the RSS by $n$ instead of $n-K$, which makes it biased but consistent (subsection \lien{5.3.1}).
+
+\subsubsection{Instrumental variables and two-stage least squares}
+
+An instrument for an endogenous regressor is a variable that satisfies two conditions (subsection \lien{5.2.2}):
+\begin{itemize}[leftmargin=*]
+\item \textsc{Exogeneity.} It is uncorrelated with the disturbance: $\E{Z_{\ell,i}u_i}=0$.
+\item \textsc{Relevance.} It is correlated with the endogenous regressor, once the exogenous regressors are taken into account.
+\end{itemize}
+Writing $\textbf{Z}$ for the matrix that contains the constant, the exogenous regressors and the instruments, the identification condition reads $\text{rg}\left(\E{\textbf{Z}^T\textbf{X}}\right)\geq k+1$: there must be at least as many instruments as endogenous regressors. In the just-identified case, the instrumental variables estimator is used; in the over-identified case, two-stage least squares are used, which first regress each endogenous regressor on $\textbf{Z}$, then $\textbf{Y}$ on the fitted values $\widehat{\textbf{X}}$:
+$$\widehat{\textbf{b}}_{\text{IV}}=\left(\textbf{Z}^T\textbf{X}\right)^{-1}\textbf{Z}^T\textbf{Y}\qquad\widehat{\textbf{b}}_{\text{2SLS}}=\left(\widehat{\textbf{X}}^T\widehat{\textbf{X}}\right)^{-1}\widehat{\textbf{X}}^T\textbf{Y}\qquad\widehat{\textbf{X}}=\textbf{Z}\left(\textbf{Z}^T\textbf{Z}\right)^{-1}\textbf{Z}^T\textbf{X}$$
+These two estimators are consistent but biased in finite samples. With instruments weakly correlated with the endogenous regressors, their variance becomes very large and their distribution moves away from the normal distribution.
+
+In the Keynesian model $C_t=c_0+c_1Y_t+u_t$ and $Y_t=C_t+I_t+G_t$, income depends on consumption, hence on $u_t$: OLS overestimate the marginal propensity to consume. Autonomous spending $I_t+G_t$, which is exogenous, serves as an instrument for income (subsection \lien{5.2.3}).
+
+\subsubsection{Asymptotic tests}
+
+Without normal disturbances, the test statistics no longer follow the Student and Fisher distributions exactly, but they follow their limiting distributions (subsection \lien{5.3.2}).
+\begin{itemize}[leftmargin=*]
+\item \textsc{Cochran's theorem.} If $\textbf{X}$ is a Gaussian vector with $p$ rows, expectation ${\bm\mu}$ and invertible variance-covariance matrix ${\bm\Sigma}$, the quadratic form $(\textbf{X}-{\bm\mu})^T{\bm\Sigma}^{-1}(\textbf{X}-{\bm\mu})$ follows the $\chi^2$ distribution with $p$ degrees of freedom.
+\item \textsc{Asymptotic Student and Fisher tests.} The Student statistic of a coefficient asymptotically follows the $\mathcal N(0,1)$ distribution, and $p$ times the Fisher statistic of a set of $p$ linear restrictions asymptotically follows the $\chi^2$ distribution with $p$ degrees of freedom.
+\item \textsc{Delta method and Wald test.} To test $p$ non-linear restrictions $G(\textbf{b})=\textbf{0}$, $G$ is approximated by its Jacobian matrix $\textbf{J}_G$, which gives a statistic that is asymptotically $\chi^2$ with $p$ degrees of freedom under the null hypothesis.
+\item \textsc{Durbin-Wu-Hausman test.} Under the null hypothesis of exogeneity, OLS and 2SLS are both consistent and OLS are more precise; under the alternative, only 2SLS are consistent. A large gap between the two estimates leads to rejecting exogeneity, the statistic $\widehat{Q}_H$ asymptotically following a $\chi^2$ distribution whose number of degrees of freedom is that of the regressors suspected of endogeneity.
+\end{itemize}
+The Wald statistic reads:
+$$\widehat{W}=n\,G\left(\widehat{\textbf{b}}\right)^T\left(\textbf{J}_G\left(\widehat{\textbf{b}}\right)\widehat{\textbf{Var}}_{\infty}\left(\widehat{\textbf{b}}\right)\textbf{J}_G\left(\widehat{\textbf{b}}\right)^T\right)^{-1}G\left(\widehat{\textbf{b}}\right)$$
+
+\subsubsection{Which estimator to choose}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Situation & Estimator & Properties\\
+\hline
+Exogenous regressors, Gaussian disturbances & OLS & unbiased, exact Student and Fisher distributions\\
+Exogenous regressors, arbitrary disturbances & OLS & consistent, asymptotic distributions\\
+One endogenous regressor, as many instruments & instrumental variables & consistent, biased in finite samples\\
+One endogenous regressor, more instruments & two-stage least squares & consistent, biased in finite samples\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{Standard method for a suspect regressor}
+
+\begin{enumerate}[leftmargin=*]
+\item Identify the possible source of endogeneity: measurement error, omitted variable or simultaneity.
+\item Look for instruments and justify their exogeneity by economic reasoning, since it cannot be tested in the just-identified case.
+\item Check their relevance in the first-stage regression, with a Fisher test that the coefficients of the instruments are zero.
+\item Estimate the model by two-stage least squares, then compare it with OLS using the Durbin-Wu-Hausman test.
+\item Conclude: if exogeneity is not rejected, keep OLS, which are more precise; otherwise, interpret the two-stage least squares estimates.
+\end{enumerate}
+
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Believing that a larger sample corrects the endogeneity bias: OLS remain inconsistent.
+\item Confusing the absence of correlation between regressors and disturbances with the stronger assumption $\E{u_i|\textbf{X}}=0$.
+\item Choosing an instrument only because it is highly correlated with the endogenous regressor, without checking that it does not act directly on $Y$.
+\item Computing the second stage of two-stage least squares by hand and keeping its standard errors, which are wrong: a dedicated function must be used.
+\item Using Student tables with small samples when the disturbances are clearly not Gaussian.
+\end{itemize}
+\end{vigilance}

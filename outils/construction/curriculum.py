@@ -8,7 +8,7 @@ COURSES = {
     'data-mining': dict(titre='Data mining', dossier='data-mining',
                         desc='Apprentissage supervisé (arbres de décision, forêts aléatoires, machines à support vectoriel, réseaux de neurones), analyse de la variance, puis méthodes d’analyse des données : ACP, AFC, ACM et classification ascendante hiérarchique.'),
     'econometrie-appliquee': dict(titre='Économétrie appliquée', dossier='econometrie-appliquee',
-                                  desc='Programmer en R et en Python pour l’économétrie (prise en main, régressions, étude complète), puis application de l’intelligence artificielle à la bourse : indicateurs techniques, construction d’un algorithme de trading, évaluation des backtests.'),
+                                  desc='Programmer en R et en Python pour l’économétrie (prise en main, régressions, étude complète), application de l’intelligence artificielle à la bourse (indicateurs techniques, algorithme de trading, évaluation des backtests), puis données de panel et évaluation des politiques : effets fixes, effets aléatoires, doubles différences.'),
 }
 
 # Chapitres hors programme de L3 (affichés en gris dans le plan, avec la mention « M1 »)
@@ -194,6 +194,11 @@ FIGURES = {
     'B.4.2': ['acp-rotation'],
     'B.7.3': ['cah'],
     'B.7.4': ['kmeans'],
+    'B.2.1a': ['biais-variance', 'roc'],
+    'IA2.2.1': ['cout-api'],
+    'IA2.3.1': ['softmax-temperature'],
+    'IA3.1.3': ['memoire-quantification'],
+    'IA3.3.1': ['rag-cosinus'],
     'B.9.1': ['bollinger'],
     'B.9.3': ['drawdown'],
     '2.6.4': ['logistique'],
@@ -240,9 +245,9 @@ EPREUVES = [
          sections=['B.2', 'B.3', 'B.4', 'B.5', 'B.6', 'B.7'],
          refaire=[],
          flash=['chi2-independance', 'distance-ward', 'centrer-reduire', 'valeurs-propres-sym']),
-    dict(id='appliquee', titre='Économétrie appliquée', cours='econometrie-appliquee', sous_titre='Programmer en R et en Python, puis le trading algorithmique',
-         format='Le chapitre 1 (apprendre à coder en R et en Python, étude complète) et le chapitre 2 (application de l’intelligence artificielle à la bourse).',
-         tirage=0, exos=['econ12'], sections=['A.5', 'B.9'], refaire=[], flash=[]),
+    dict(id='appliquee', titre='Économétrie appliquée', cours='econometrie-appliquee', sous_titre='Programmer en R et en Python, le trading algorithmique, les données de panel',
+         format='Le chapitre 1 (apprendre à coder en R et en Python, étude complète), le chapitre 2 (application de l’intelligence artificielle à la bourse) et le chapitre 3 (données de panel et évaluation des politiques).',
+         tirage=0, exos=['econ12'], sections=['A.5', 'B.9', 'EA.3'], refaire=[], flash=[]),
 ]
 
 

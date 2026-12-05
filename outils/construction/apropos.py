@@ -141,7 +141,7 @@ Les exercices d'examen portent sur les méthodes d'analyse des données : analys
     dict(course='econometrie-appliquee', fichier='a-propos-du-cours.html',
          titre='Présentation du cours d’économétrie appliquée',
          tex=r"""
-Ce cours a une vocation pratique. Son premier chapitre apprend à programmer en partant de zéro, en \texttt{R} ou en \texttt{Python} au choix, jusqu'à une étude économétrique complète. Le second applique les outils de l'économétrie et de l'intelligence artificielle aux marchés financiers à travers le \emph{trading} algorithmique : chaque notion y est mise en œuvre en \texttt{R} ou en \texttt{Python} sur des données de cours réelles.
+Ce cours a une vocation pratique. Son premier chapitre apprend à programmer en partant de zéro, en \texttt{R} ou en \texttt{Python} au choix, jusqu'à une étude économétrique complète. Le second applique les outils de l'économétrie et de l'intelligence artificielle aux marchés financiers à travers le \emph{trading} algorithmique : chaque notion y est mise en œuvre en \texttt{R} ou en \texttt{Python} sur des données de cours réelles. Le troisième présente les données de panel et les méthodes d'évaluation des politiques publiques, des effets fixes aux doubles différences, appliquées à des données réelles sur la mortalité routière aux États-Unis.
 
 \subsection*{Ce que vous saurez faire}
 
@@ -153,6 +153,8 @@ Ce cours a une vocation pratique. Son premier chapitre apprend à programmer en 
 \item Passer de données horaires à des données journalières, hebdomadaires ou mensuelles, et représenter les indicateurs sur le graphique d'un actif.
 \item Construire une stratégie, en tenant compte des frais et du type d'ordre (au marché ou à cours limité), puis l'évaluer par un \emph{backtest}.
 \item Juger un \emph{backtest} à l'aide des indicateurs de \emph{money management} : \emph{value at risk}, \emph{expected shortfall}, \emph{drawdown} et \emph{run-up}, selon le profil de risque de l'investisseur.
+\item Estimer un modèle à effets fixes ou à effets aléatoires sur des données de panel, avec des erreurs-types groupées, et choisir entre les deux par le test de Hausman.
+\item Évaluer une politique par la méthode des doubles différences et vérifier l'hypothèse des tendances parallèles par une étude d'événement.
 \end{itemize}
 
 \subsection*{Progression conseillée}
@@ -163,6 +165,8 @@ Ce cours a une vocation pratique. Son premier chapitre apprend à programmer en 
 \item \textbf{Les indicateurs techniques en pratique.} Agréger des cours horaires à l'échelle de la journée, de la semaine ou du mois ; calculer et représenter les bandes de Bollinger, le MACD (indicateur de tendance) et le RSI (indicateur de force du marché).
 \item \textbf{Construire un algorithme de trading.} Choix des paramètres, frais de transaction, ordres au marché et ordres à cours limité ; code d'un \emph{backtest} sur un exemple simple, la stratégie des trois soldats (section \lien{B.9.2}).
 \item \textbf{Évaluer une stratégie.} Critères d'un bon \emph{backtest} et indicateurs de \emph{money management} (section \lien{B.9.3}).
+\item \textbf{Les données de panel.} Hétérogénéité inobservée, différences premières, effets fixes et effets aléatoires, test de Hausman (sections \lien{EA.3.1} et \lien{EA.3.2}).
+\item \textbf{Évaluer une politique.} Résultats potentiels, doubles différences, modèle à double effet fixe et étude d'événement (sections \lien{EA.3.3} et \lien{EA.3.4}).
 \end{enumerate}
 
 \subsection*{Avertissement}

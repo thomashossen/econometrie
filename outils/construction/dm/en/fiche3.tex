@@ -1,0 +1,67 @@
+\subsection{Conclusion on principal component analysis}
+
+This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
+
+\begin{retenir}
+PCA summarises a table of $n$ individuals described by $k$ quantitative variables in a small number of new variables, the principal components, uncorrelated linear combinations of the original variables that carry as much inertia as possible. The axes are the eigenvectors of the variance-covariance matrix, or of the correlation matrix in standardised PCA, ranked by decreasing eigenvalues; each eigenvalue is the inertia carried by its axis. Individuals are read on the factorial planes and variables on the correlation circle, commenting only on the points that are well represented.
+\end{retenir}
+
+\subsubsection{The data and the inertia}
+
+The data table is a matrix $\textbf{X}$ with $n$ rows, the individuals, and $k$ columns, the variables (section \lien{B.4.1}). Each variable is centred by subtracting its mean, which gives the matrix $\textbf{Y}$, then possibly scaled by dividing by its standard deviation, which gives the matrix $\textbf{Z}$. The variables are scaled when they are expressed in different units: this is standardised PCA, which works on the correlation matrix. The total inertia of the cloud of individuals is the sum of the variances of the variables (section \lien{B.4.2}):
+$$I_T(\textbf{X})=\dfrac{1}{n}\dsum{i=1}{n}\dsum{j=1}{k}\left(X_{i,j}-\overline{\textbf{X}}_j\right)^2=\text{Tr}({\bm\Omega})$$
+In standardised PCA, each variable has a variance equal to 1, and the total inertia is therefore $k$.
+
+\subsubsection{Axes, individuals and variables}
+
+The first axis is the line that maximises the inertia of the projected cloud; its direction vector is the eigenvector associated with the largest eigenvalue $\lambda_1$. The following axes maximise the remaining inertia while staying orthogonal to the previous ones (section \lien{B.4.2}). The share of inertia explained by axis $\ell$ is:
+$$\tau_\ell=\dfrac{\lambda_\ell}{\lambda_1+\cdots+\lambda_k}$$
+The cloud of variables leads to the same non-zero eigenvalues, which links the two representations (section \lien{B.4.3}). In standardised PCA, the coordinate of a variable on an axis is its correlation coefficient with the corresponding principal component: the variables lie in the correlation circle, of radius 1. A variable close to the circle is well represented; two well-represented variables that are close are positively correlated, opposite they are negatively correlated, orthogonal they are weakly correlated.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Indicator & Question & Use\\
+\hline
+Eigenvalue and share of inertia & how much information the axis carries & choosing the number of axes\\
+Contribution & what weight the element has in building the axis & interpreting the axis\\
+Squared cosine & whether the element is well represented on the axis & knowing whether it can be commented on\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{Standard method and choice of method}
+
+\begin{enumerate}[leftmargin=*]
+\item Choose between standardised and non-standardised PCA according to the units of the variables, and spot any atypical individuals.
+\item Compute the eigenvalues and keep the axes before the elbow of the scree plot; in standardised PCA, Kaiser's rule keeps the axes with an eigenvalue greater than 1.
+\item Interpret each axis using the variables that contribute most to it and their position in the correlation circle.
+\item Place the individuals on the first factorial planes and comment only on those with a high squared cosine.
+\item If needed, project supplementary individuals or variables, which help the interpretation without changing the axes (section \lien{B.4.4}).
+\end{enumerate}
+
+The choice of method depends on the nature of the variables (section \lien{B.4.4}).
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+Question & Method\\
+\hline
+Explaining a quantitative variable by quantitative variables & multiple linear regression\\
+Explaining a quantitative variable by qualitative variables & ANOVA\\
+Describing the links between several quantitative variables & PCA\\
+Describing the link between two qualitative variables & CA\\
+Describing the links between several qualitative variables & MCA\\
+Grouping similar individuals & HAC, $k$-means\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Running a non-standardised PCA on variables expressed in different units: the variables with the largest variance dominate the first axes.
+\item Commenting on the proximity of two individuals or two variables that are poorly represented on the factorial plane.
+\item Interpreting the distance between an individual point and a variable point, which do not lie in the same space.
+\item Confusing a correlation between variables with a cause-and-effect relationship.
+\end{itemize}
+\end{vigilance}

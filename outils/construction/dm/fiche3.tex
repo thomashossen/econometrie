@@ -1,0 +1,67 @@
+\subsection{Conclusion sur l'analyse en composantes principales}
+
+Cette fiche rassemble les résultats du chapitre sous une forme directement utilisable pour réviser. Chaque rubrique renvoie à la page du cours où la notion est démontrée et illustrée.
+
+\begin{retenir}
+L'ACP résume un tableau de $n$ individus décrits par $k$ variables quantitatives en un petit nombre de nouvelles variables, les composantes principales, combinaisons linéaires non corrélées des variables de départ qui portent le plus d'inertie possible. Les axes sont les vecteurs propres de la matrice de variance-covariance, ou de la matrice des corrélations dans l'ACP normée, rangés par valeurs propres décroissantes ; chaque valeur propre est l'inertie portée par son axe. On lit les individus sur les plans factoriels et les variables sur le cercle des corrélations, en ne commentant que les points bien représentés.
+\end{retenir}
+
+\subsubsection{Les données et l'inertie}
+
+Le tableau des données est une matrice $\textbf{X}$ à $n$ lignes, les individus, et $k$ colonnes, les variables (section \lien{B.4.1}). On centre chaque variable en lui retirant sa moyenne, ce qui donne la matrice $\textbf{Y}$, puis on la réduit éventuellement en divisant par son écart-type, ce qui donne la matrice $\textbf{Z}$. On réduit lorsque les variables sont exprimées dans des unités différentes : c'est l'ACP normée, qui travaille sur la matrice des corrélations. L'inertie totale du nuage des individus est la somme des variances des variables (section \lien{B.4.2}) :
+$$I_T(\textbf{X})=\dfrac{1}{n}\dsum{i=1}{n}\dsum{j=1}{k}\left(X_{i,j}-\overline{\textbf{X}}_j\right)^2=\text{Tr}({\bm\Omega})$$
+Dans l'ACP normée, chaque variable a une variance égale à 1, et l'inertie totale vaut donc $k$.
+
+\subsubsection{Les axes, les individus et les variables}
+
+Le premier axe est la droite qui rend maximale l'inertie du nuage projeté ; son vecteur directeur est le vecteur propre associé à la plus grande valeur propre $\lambda_1$. Les axes suivants maximisent l'inertie restante en restant orthogonaux aux précédents (section \lien{B.4.2}). La part d'inertie expliquée par l'axe $\ell$ vaut :
+$$\tau_\ell=\dfrac{\lambda_\ell}{\lambda_1+\cdots+\lambda_k}$$
+Le nuage des variables conduit aux mêmes valeurs propres non nulles, ce qui relie les deux représentations (section \lien{B.4.3}). Dans l'ACP normée, la coordonnée d'une variable sur un axe est son coefficient de corrélation avec la composante principale correspondante : les variables se placent dans le cercle des corrélations, de rayon 1. Une variable proche du cercle est bien représentée ; deux variables bien représentées et proches sont corrélées positivement, opposées elles sont corrélées négativement, orthogonales elles sont peu corrélées.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Indicateur & Question & Usage\\
+\hline
+Valeur propre et part d'inertie & combien d'information porte l'axe & choisir le nombre d'axes\\
+Contribution & quel poids a l'élément dans la construction de l'axe & interpréter l'axe\\
+Cosinus carré & l'élément est-il bien représenté sur l'axe & savoir si on peut le commenter\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{Méthode type et choix de la méthode}
+
+\begin{enumerate}[leftmargin=*]
+\item Choisir entre ACP normée et ACP non normée selon les unités des variables, et repérer d'éventuels individus atypiques.
+\item Calculer les valeurs propres et retenir les axes avant le coude de l'éboulis ; dans l'ACP normée, la règle de Kaiser retient les axes de valeur propre supérieure à 1.
+\item Interpréter chaque axe à l'aide des variables qui y contribuent le plus et de leur position dans le cercle des corrélations.
+\item Placer les individus sur les premiers plans factoriels et ne commenter que ceux qui ont un cosinus carré élevé.
+\item Projeter si besoin des individus ou des variables supplémentaires, qui aident à l'interprétation sans modifier les axes (section \lien{B.4.4}).
+\end{enumerate}
+
+Le choix de la méthode dépend de la nature des variables (section \lien{B.4.4}).
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+Question & Méthode\\
+\hline
+Expliquer une variable quantitative par des variables quantitatives & régression linéaire multiple\\
+Expliquer une variable quantitative par des variables qualitatives & ANOVA\\
+Décrire les liaisons entre plusieurs variables quantitatives & ACP\\
+Décrire la liaison entre deux variables qualitatives & AFC\\
+Décrire les liaisons entre plusieurs variables qualitatives & ACM\\
+Regrouper des individus semblables & CAH, $k$-means\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Mener une ACP non normée sur des variables exprimées dans des unités différentes : les variables de plus grande variance dominent les premiers axes.
+\item Commenter la proximité de deux individus ou de deux variables mal représentés sur le plan factoriel.
+\item Interpréter la distance entre un point-individu et un point-variable, qui ne sont pas dans le même espace.
+\item Confondre une corrélation entre variables avec une relation de cause à effet.
+\end{itemize}
+\end{vigilance}

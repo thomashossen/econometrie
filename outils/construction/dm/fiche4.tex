@@ -1,0 +1,42 @@
+\subsection{Conclusion sur l'analyse factorielle des correspondances}
+
+Cette fiche rassemble les résultats du chapitre sous une forme directement utilisable pour réviser. Chaque rubrique renvoie à la page du cours où la notion est démontrée et illustrée.
+
+\begin{retenir}
+L'AFC décrit la liaison entre deux variables qualitatives croisées dans un tableau de contingence. Le test du $\chi^2$ dit si la liaison existe, le $V$ de Cramér mesure son intensité, et l'AFC en décrit la forme : elle compare les profils-lignes et les profils-colonnes au profil moyen, à l'aide de la distance du $\chi^2$. L'inertie totale du nuage des profils est égale à $\phi^2$, l'écart à l'indépendance, que les axes factoriels se partagent. Les relations de transition placent chaque modalité-ligne au barycentre des modalités-colonnes, pondérées par son profil, à un coefficient près : c'est ce qui justifie la représentation simultanée des deux nuages.
+\end{retenir}
+
+\subsubsection{Le tableau de contingence et l'écart à l'indépendance}
+
+On croise une variable à $p$ modalités et une variable à $q$ modalités observées sur $n$ individus. On note $n_{i,j}$ l'effectif de la case $(i,j)$, $f_{i,j}:=n_{i,j}/n$ la fréquence correspondante, et $f_{i,\bullet}$ et $f_{\bullet,j}$ les fréquences marginales (section \lien{B.5.1}). Sous l'hypothèse d'indépendance, l'effectif théorique de la case $(i,j)$ et la statistique du $\chi^2$ s'écrivent :
+$$\widehat{n}_{i,j}=\dfrac{n_{i,\bullet}\,n_{\bullet,j}}{n}\qquad D^2=\dsum{i=1}{p}\dsum{j=1}{q}\dfrac{\left(n_{i,j}-\widehat{n}_{i,j}\right)^2}{\widehat{n}_{i,j}}$$
+Sous l'hypothèse nulle, $D^2$ suit asymptotiquement la loi du $\chi^2$ à $(p-1)(q-1)$ degrés de liberté. L'approximation est acceptable lorsqu'aucun effectif théorique n'est inférieur à 5 (règle de Cochran). La $p$-value reflète surtout la taille de l'échantillon ; l'intensité de la liaison se mesure par $\phi^2:=D^2/n$, majoré par $\min(p,q)-1$, et par le $V$ de Cramér, compris entre 0 et 1 :
+$$V=\sqrt{\dfrac{\phi^2}{\min(p,q)-1}}$$
+
+\subsubsection{Profils, distance du khi-deux et axes factoriels}
+
+Le profil-ligne $\textbf{L}_i$ est la ligne $i$ divisée par son total, de poids $f_{i,\bullet}$ ; le barycentre du nuage des profils-lignes est le profil moyen $\textbf{c}$, formé des fréquences marginales des colonnes (section \lien{B.5.2}). La distance du $\chi^2$ entre deux profils-lignes pondère chaque écart par l'inverse du poids de la colonne :
+$$d^2_{\chi^2}\left(\textbf{L}_i,\textbf{L}_{i'}\right)=\dsum{j=1}{q}\dfrac{1}{f_{\bullet,j}}\left(\dfrac{f_{i,j}}{f_{i,\bullet}}-\dfrac{f_{i',j}}{f_{i',\bullet}}\right)^2$$
+Elle vérifie le principe d'équivalence distributionnelle : fusionner deux lignes de même profil ne modifie ni les distances entre les colonnes ni les résultats. L'inertie totale du nuage des profils-lignes, égale à celle du nuage des profils-colonnes, vaut $\phi^2$. La diagonalisation donne une valeur propre triviale égale à 1, que l'on écarte, puis au plus $\min(p,q)-1$ valeurs propres comprises entre 0 et 1, de somme $\phi^2$ (section \lien{B.5.3}). En notant $\psi_{i,k}$ la coordonnée de la modalité-ligne $i$ et $\varphi_{j,k}$ celle de la modalité-colonne $j$ sur l'axe $k$, les relations de transition s'écrivent :
+$$\psi_{i,k}=\dfrac{1}{\sqrt{\lambda_k}}\dsum{j=1}{q}\dfrac{f_{i,j}}{f_{i,\bullet}}\,\varphi_{j,k}$$
+
+\subsubsection{Interpréter une AFC}
+
+L'inertie se décompose de deux façons, par axe et par modalité, ce qui définit la contribution d'une modalité à un axe et sa qualité de représentation sur cet axe (section \lien{B.5.4}) :
+$$\text{CTR}_k(i)=\dfrac{f_{i,\bullet}\,\psi_{i,k}^2}{\lambda_k}\qquad\cos^2_k(i)=\dfrac{\psi_{i,k}^2}{d^2_{\chi^2}\left(\textbf{L}_i,\textbf{c}\right)}$$
+\begin{enumerate}[leftmargin=*]
+\item Tester l'indépendance, vérifier la règle de Cochran et mesurer l'intensité de la liaison par le $V$ de Cramér.
+\item Choisir le nombre d'axes par l'éboulis des parts d'inertie $\lambda_k/\phi^2$, ou en retenant les axes dont la valeur propre dépasse l'inertie moyenne $\phi^2/(\min(p,q)-1)$.
+\item Interpréter chaque axe par les modalités qui y contribuent le plus, du côté des lignes et du côté des colonnes.
+\item Ne commenter que les modalités dont le cosinus carré est élevé, et projeter les modalités supplémentaires sans qu'elles participent aux axes.
+\item Lire la proximité entre une modalité-ligne et une modalité-colonne par les relations de transition, comme une attirance, et non comme une distance.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Conclure à une liaison forte à partir d'une $p$-value très faible, alors qu'elle traduit surtout un grand effectif.
+\item Mesurer une distance entre une modalité-ligne et une modalité-colonne sur la représentation simultanée.
+\item Laisser une modalité très rare construire un axe à elle seule : elle a une contribution énorme, mais l'axe ne décrit qu'elle.
+\item Prendre pour une deuxième dimension l'arc dessiné par l'effet Guttman, qui traduit souvent une structure à une seule dimension.
+\end{itemize}
+\end{vigilance}
