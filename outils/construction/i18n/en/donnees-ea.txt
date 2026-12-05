@@ -1,14 +1,48 @@
 ### Économétrie appliquée, chapitre 3 : données (généré par ea/gen_trad.py)
 @@ D8f98b7fbc0
 A panel follows the same individuals over several dates; total variability splits into between-individual and within-individual variability.
-@@ D62690eb60f
-An unobserved individual effect correlated with the regressors biases pooled least squares, whatever the sample size.
-@@ Da6d1d11e1a
-Differencing between two dates removes the individual effect, at the cost of the effect of time-invariant variables.
+@@ D6687c66903
+The long format devotes one row to each pair formed by an individual and a date; attrition, the departure of individuals along the way, can make the sample unrepresentative.
 @@ D10a15ee938
 In a balanced panel of 48 states observed over 7 years, the number of observations is:
 @@ D34ebe954d6
 Each state is observed at each date: \(NT=48\times 7=336\).
+@@ Dc363d20068
+The between share of the variability of the beer tax is 98.7%. For the fixed effects estimator, this means that:
+@@ D5f1466bb0a
+it is very precise
+@@ D4b12769884
+it relies on only 1.3% of the variability of the tax
+@@ D49c94288a0
+it is biased
+@@ D43fd90885a
+it cannot be computed
+@@ D393044df67
+The fixed effects estimator only uses within variability, very small here: it will be imprecise.
+@@ D62690eb60f
+An unobserved individual effect correlated with the regressors biases pooled least squares, whatever the sample size.
+@@ Da6d1d11e1a
+Differencing between two dates removes the individual effect, at the cost of the effect of time-invariant variables.
+@@ Def1fe89bcc
+Under strict exogeneity, the disturbance at one date is related to the regressors at no date: the assumption rules out feedback effects.
+@@ D7bd85b86d0
+With the first-difference regression, the effect of a time-invariant variable can be estimated.
+@@ D36990b0ee9
+True
+@@ D81e43ac5f8
+False
+@@ Dafc5cf7a48
+Its difference is zero for every individual: its effect disappears with the individual effect.
+@@ Da8f8cd226a
+Pooled least squares converges to \(b+\text{\textbf{Cov}}(x_{it},\alpha_i)/\text{\textbf{Var}}(x_{it})\). With \(b=-1\), a variance of the regressor of 2 and a covariance with the individual effect of 3, the limit is:
+@@ Db70a8b96d8
+We have \(-1+3/2=0.5\): the estimate changes sign.
+@@ D2201604283
+With independent disturbances \(u_{it}\) of equal variance, the correlation between two successive first differences is:
+@@ Dde21d4913b
+The two differences share \(u_{i,t-1}\) with opposite signs: covariance \(-\sigma^2_u\), variance \(2\sigma^2_u\).
+@@ Dacc664098e
+On the road mortality data, the slope of the tax goes from positive in cross-section to negative in differences: the tax is correlated with lasting characteristics of the states.
 @@ D07bd620d85
 Cross-section regressions of road mortality on the beer tax give a positive slope because:
 @@ D40e50bf237
@@ -21,22 +55,22 @@ the sample is too small
 the tax is measured with error
 @@ Dbc835589c4
 This is unobserved heterogeneity: the regression in differences, which removes it, gives a negative slope.
-@@ D7bd85b86d0
-With the first-difference regression, the effect of a time-invariant variable can be estimated.
-@@ D36990b0ee9
-True
-@@ D81e43ac5f8
-False
-@@ Dafc5cf7a48
-Its difference is zero for every individual: its effect disappears with the individual effect.
+@@ D9b5a4a5a0a
+Between 1982 and 1988, the regression in differences gives a slope of \(-1.04\), but the annual differences a slope of 0.01. A possible explanation is that:
+@@ Db3f579e1e7
+annual differences remove the individual effect better
+@@ Dcb22e6ec3b
+the effect of the tax takes time to appear
+@@ D3d05c0315a
+the panel is unbalanced
+@@ Dda94faac0c
+the tax is constant over time
+@@ D3f7c355e7c
+A delayed effect is poorly captured by year-to-year changes; measurement errors, which weigh more on these small changes, are another explanation.
 @@ Da7f7165858
 The fixed effects estimator applies least squares to the deviations from each individual’s mean; it coincides with the regression on individual indicators.
-@@ Dd9877f30bf
-Random effects assume the individual effect independent of the regressors; they are then more precise, but biased otherwise.
-@@ D10efc59309
-The Hausman test compares the two estimates: a rejection leads to keeping fixed effects.
-@@ Df457d62e31
-In a panel, standard errors are clustered by individual, to account for autocorrelation within each individual.
+@@ D0e1130d293
+The coefficient of determination of a model with dummies is due to the dummies; the within coefficient measures the explanatory power of the regressors.
 @@ Dd370d315dd
 In a model with individual fixed effects, one cannot estimate the effect:
 @@ Dc9732481b9
@@ -49,6 +83,14 @@ of time effects
 of the beer tax
 @@ De220c096b7
 The within transformation cancels it out, like the individual effect.
+@@ Db2a3abfc1d
+A balanced panel has 100 individuals, 5 dates and 3 regressors. In the fixed effects model, the unbiased estimator of the variance of the disturbances divides the sum of squared residuals by:
+@@ D701e1f7f44
+The 100 individual effects and the 3 coefficients are removed: \(500-100-3=397\).
+@@ Dd9877f30bf
+Random effects assume the individual effect independent of the regressors; they are then more precise, but biased otherwise.
+@@ Dbd02b71cfb
+Random effects apply least squares to quasi-demeaned data, from which the fraction \(\theta=1-\sqrt{\sigma^2_u/(\sigma^2_u+T\sigma^2_\alpha)}\) of the individual mean is removed.
 @@ D176a5eea76
 The parameter \(\theta\) of the quasi-demeaning in random effects tends to 1 when:
 @@ Dab5b3787b4
@@ -61,6 +103,16 @@ the regressors are constant
 the number of individuals decreases
 @@ D42b4fabbc4
 Since \(\theta=1-\sqrt{\sigma^2_u/(\sigma^2_u+T\sigma^2_\alpha)}\), the estimator then gets closer to fixed effects.
+@@ De058ea74dc
+With \(\sigma^2_u=1\), \(\sigma^2_\alpha=1\) and \(T=3\), the parameter \(\theta\) is:
+@@ D83fb50d762
+We have \(\theta=1-\sqrt{1/(1+3)}=1-0.5=0.5\).
+@@ D10efc59309
+The Hausman test compares the two estimates: a rejection leads to keeping fixed effects.
+@@ Df457d62e31
+In a panel, standard errors are clustered by individual, to account for autocorrelation within each individual.
+@@ Da88e3b14e3
+The Mundlak approach adds the individual means of the regressors to the model: the coefficient of the regressors becomes the fixed effects one, and the nullity of the coefficient of the means is tested with clustered standard errors.
 @@ Df91dee3f98
 The Hausman test gives a \(p\)-value of \(2\times 10^{-5}\). One keeps:
 @@ Da6c1863d01
@@ -81,14 +133,44 @@ too large
 too small, because the disturbances of the same individual are correlated
 @@ Dc526315dda
 They are replaced by standard errors clustered by individual.
+@@ Df40f6664d7
+The Moulton factor is \(1+(T-1)\rho_x\rho_u\). With \(T=5\), \(\rho_x=0.5\) and \(\rho_u=0.5\), the usual standard errors are too small by a factor of:
+@@ D880c2d0b4f
+\(\sqrt{2}\)
+@@ D09b353c4b8
+The Moulton factor, \(1+4\times 0.25=2\), applies to variances: the standard errors are too small by a factor \(\sqrt{2}\).
 @@ Dbd7a4f25c8
 The average treatment effect on the treated compares the outcome of the treated with the outcome they would have had without treatment, which is not observed.
 @@ Dafc00b6696
 The naive comparison of treated and untreated adds a selection bias to this effect.
+@@ D00dd726619
+If treatment is randomly assigned, the difference between the means of the treated and the untreated estimates the average treatment effect without bias.
+@@ Dbe7d6bb4cd
+The fundamental problem of causal inference is that:
+@@ Dfca54d4687
+samples are too small
+@@ D69f35b5e40
+the two potential outcomes of the same individual are never both observed
+@@ Dbadb8b6fa7
+effects are always heterogeneous
+@@ Da9db1b9b19
+treatment is always endogenous
+@@ Dde96ee17f7
+Each individual is either treated or not: one of their two potential outcomes remains counterfactual.
+@@ Da886520029
+A training programme mainly attracts the most motivated unemployed, who would have found a job faster anyway. The selection bias of the naive comparison is:
+@@ D2e2d55f11c
+negative
+@@ D94d65907a8
+of undetermined sign
+@@ D0ee860597b
+Without training, the participants would have had a better outcome than the others: the naive comparison overestimates the effect.
 @@ D42657a6b91
 Difference-in-differences subtracts the change of the control group from that of the treated group; it identifies the effect under the parallel trends assumption.
 @@ D8f840be9eb
 In a regression, the difference-in-differences estimator is the coefficient of the product of the treatment indicator and the period indicator.
+@@ Df2c6b2cd50
+Parallel trends fail with trends that already differ, Ashenfelter’s dip, shocks specific to the treated group or anticipation; they depend on the chosen scale.
 @@ Dd4e6a5fa09
 The parallel trends assumption requires the two groups to:
 @@ Db96077d1c4
@@ -113,6 +195,20 @@ the change of the control group
 the selection bias after the reform
 @@ D1c7b15944a
 Note that \(b_2\) measures the change of the control group and \(\delta\) the effect of the policy.
+@@ D45887ce3ed
+Two groups have employment of 100 and 50 before a reform, and the employment of each would have risen by 10% without it. In levels, the parallel trends assumption:
+@@ D32a419e5f0
+holds
+@@ D43b29e5768
+fails
+@@ De4bb1ec4c1
+does not depend on the scale
+@@ Dd0757b87b2
+is equivalent to the one in logarithms
+@@ Dae9e9cb5b5
+The counterfactual rises are 10 and 5 jobs: they are parallel in logarithms, not in levels.
+@@ Da96f4191a5
+A small standard error does not protect against an identification failure: if trends are not parallel, difference-in-differences is precise but biased.
 @@ D127eda0d63
 In the course simulation, the before-after comparison of the treated group overestimates the effect of the subsidy because:
 @@ D8bf685419c
@@ -125,24 +221,20 @@ the control group is too small
 the treated firms are more productive at the start
 @@ Dea09389e2f
 Productivity rises by one point a year for all firms: this trend adds to the effect of the subsidy.
+@@ D1dc795f1e6
+In the simulation where the subsidised firms grow by half a point a year more than the others, difference-in-differences gives 3.49 instead of 2 because:
+@@ D749d8d452f
+the trend gap adds to the effect, over three years on average
+@@ Db6e58f6990
+the standard errors are not clustered
+@@ D3223655e98
+the effect of the subsidy grows over time
+@@ D9955929280
+The after period is on average three years later than the before period: \(2+3\times 0.5=3.5\).
 @@ D1bcd800bc0
 The two-way fixed effects model generalises difference-in-differences to several groups and several dates; its standard errors are clustered by individual.
-@@ D86cd1e5703
-The event study estimates one effect per date relative to the reform; the earlier coefficients, which should be zero, test parallel trends.
-@@ Dbf3e07d802
-With staggered adoption and heterogeneous effects, the coefficient of the two-way fixed effects model mixes comparisons that are sometimes inappropriate; recent estimators avoid them.
-@@ Dc8c79a57b8
-In an event study, significant coefficients for the dates before the reform signal:
-@@ D2874a39db0
-a large effect of the reform
-@@ Dbdc48121ec
-anticipation or a difference in trends
-@@ De2f317ade6
-standard errors that are too large
-@@ Ddcd3b34202
-an unbalanced panel
-@@ D59de3a69e9
-They call the parallel trends assumption into question.
+@@ Dbb218b7607
+With persistent treatment and disturbances, the usual standard errors lead to detecting non-existent effects: one clusters by individual, aggregates before and after, or uses a cluster bootstrap.
 @@ Dd5b4c6a29c
 With two groups and a single reform date, the coefficient of the two-way fixed effects model is:
 @@ D154667219f
@@ -155,6 +247,46 @@ the before-after comparison
 the random effects estimator
 @@ Dba6b49cf67
 The individual and time effects then play the role of the group and period indicators.
+@@ D28bd4d6adb
+Bertrand, Duflo and Mullainathan randomly assign fictitious laws to US states. With the usual standard errors, the effect of these laws is significant at the 5% level:
+@@ D9d82c0793e
+in about 5% of cases
+@@ D8237f93af5
+in nearly half of cases
+@@ D064667c2ac
+The autocorrelation of treatment and disturbances makes the usual standard errors far too small.
+@@ D86cd1e5703
+The event study estimates one effect per date relative to the reform; the earlier coefficients, which should be zero, test parallel trends.
+@@ Dfa71da99ad
+The coefficient of the date preceding the reform is set to zero: each coefficient is a difference-in-differences between its date and this reference date.
+@@ Dc8c79a57b8
+In an event study, significant coefficients for the dates before the reform signal:
+@@ D2874a39db0
+a large effect of the reform
+@@ Dbdc48121ec
+anticipation or a difference in trends
+@@ De2f317ade6
+standard errors that are too large
+@@ Ddcd3b34202
+an unbalanced panel
+@@ D59de3a69e9
+They call the parallel trends assumption into question.
+@@ D0055dd0b7c
+In an event study, the coefficients before the reform are zero, except for a gap that suddenly appears two dates before, when the measure is announced. This suggests:
+@@ D1a2a182706
+a difference in trends
+@@ D1b4d2f9a4b
+anticipation of the reform
+@@ D02cddcd539
+an effect of the reform that fades
+@@ D6b7c6cd477
+wrongly computed standard errors
+@@ D7010f16ceb
+Individuals react to the announcement: a date before the announcement should be taken as reference.
+@@ Dbf3e07d802
+With staggered adoption and heterogeneous effects, the coefficient of the two-way fixed effects model mixes comparisons that are sometimes inappropriate; recent estimators avoid them.
+@@ Dcae2c96b2f
+The Callaway and Sant’Anna estimator estimates one effect per cohort and date by comparing only with never-treated or not-yet-treated individuals, then aggregates these effects with positive weights.
 @@ Df28b873646
 In the application on mandatory jail sentences, the coefficient falls from 0.35 in the naive comparison to 0.09 with two-way fixed effects because:
 @@ Dbf83f572e9
@@ -173,10 +305,10 @@ The estimators of Callaway and Sant’Anna or of Sun and Abraham avoid using alr
 They compare each cohort with never-treated or not-yet-treated individuals, then aggregate these effects.
 @@ Da6e910872c
 With one instrument, the instrumental variables estimator divides the effect of the instrument on the outcome (reduced form) by its effect on the endogenous variable (first stage).
-@@ Dc8db508d24
-A first-stage F statistic below 10 signals weak instruments; Sargan’s test checks the consistency of several instruments, not the exogeneity of a single instrument.
-@@ D2df5b97129
-If the effect varies between individuals, the estimator measures, under monotonicity, the average effect on compliers, those whose treatment is changed by the instrument (LATE).
+@@ D51db1024af
+An instrument must be relevant, correlated with the endogenous variable, and exogenous, as good as randomly assigned and with no direct effect on the outcome; relevance can be tested, exogeneity must be argued.
+@@ Dafd26f1e17
+An independent measurement error in a regressor biases its slope towards zero: this is attenuation bias.
 @@ D0afddf85d7
 A lottery increases the probability of taking a training course by 0.4 and increases the mean wage by 200 euros. The Wald estimator of the effect of training is:
 @@ D3596731326
@@ -189,6 +321,14 @@ A lottery increases the probability of taking a training course by 0.4 and incre
 0.4 euro
 @@ D7b937f6ca4
 It divides the reduced form by the first stage: \(200/0.4=500\) euros.
+@@ D081b07f200
+Half the variance of an observed regressor is due to an independent measurement error. If the true slope is 2, least squares converge to:
+@@ D968834338e
+The slope is multiplied by the share of the signal in the variance, here 0.5.
+@@ Dc8db508d24
+A first-stage F statistic below 10 signals weak instruments; Sargan’s test checks the consistency of several instruments, not the exogeneity of a single instrument.
+@@ Dd5a661f681
+Two-stage least squares projects the regressors on the instruments, then applies least squares; doing the second stage by hand gives the right coefficient but wrong standard errors.
 @@ Dffff0ba9e1
 In the first stage, the F statistic for the nullity of the coefficients of the instruments is 4. One concludes that:
 @@ Dc1c4c0517a
@@ -201,6 +341,18 @@ the variable is not endogenous
 the model is overidentified
 @@ D565d20c944
 A value below 10 signals weak instruments: the estimator is imprecise and biased towards least squares.
+@@ D773f689fd1
+A non-significant Sargan test proves that the instruments are exogenous.
+@@ Dc3cb034485
+It only checks that the instruments give estimates consistent with each other: if they are all biased in the same direction, it does not detect it.
+@@ D2c79c20d44
+With a first-stage F statistic of 9, the bias of two-stage least squares is approximately, as a proportion of that of least squares:
+@@ De4dfa61efd
+The ratio of the biases is approximately \(1/(F+1)=1/10\).
+@@ D2df5b97129
+If the effect varies between individuals, the estimator measures, under monotonicity, the average effect on compliers, those whose treatment is changed by the instrument (LATE).
+@@ Db2ca2c5715
+In the absence of defiers, the share of always-takers is the proportion treated when the instrument equals 0, and the share of compliers the first-stage coefficient.
 @@ D9314f4beaf
 Under Imbens and Angrist’s assumptions, the instrumental variables estimator measures:
 @@ D23d5d818f7
@@ -213,16 +365,16 @@ the average effect on compliers
 the effect on the untreated
 @@ D7333167ed6
 Only the individuals whose treatment is changed by the instrument contribute to the numerator and to the denominator.
-@@ D773f689fd1
-A non-significant Sargan test proves that the instruments are exogenous.
-@@ Dc3cb034485
-It only checks that the instruments give estimates consistent with each other: if they are all biased in the same direction, it does not detect it.
+@@ D0483a23205
+Among individuals whose instrument equals 0, 15% are treated; among those whose instrument equals 1, 55%. Under monotonicity, the share of compliers is:
+@@ D5297791210
+It is the difference in the proportions treated: \(55-15=40\) points.
 @@ D80acd35dcf
 In a sharp regression discontinuity design, treatment is assigned above a threshold of the score; the jump of the expectation of the outcome at the threshold identifies the effect at the threshold.
 @@ D6fedb9a26d
 The key assumption is the continuity of potential outcomes at the threshold; it fails if individuals manipulate their score, which is tested by the density of the score at the threshold.
-@@ Dd035b2a00e
-The effect is estimated by local linear regressions on each side of the threshold, for several bandwidths; high-order global polynomials are to be avoided.
+@@ D4df3399403
+In a fuzzy design, the effect at the threshold is the ratio of the jump in the outcome to the jump in the probability of treatment: it is a local Wald estimator.
 @@ D4f72469617
 A grant is given to municipalities with fewer than 3,500 inhabitants. The effect estimated by discontinuity concerns:
 @@ D0a8b0bdcf3
@@ -247,6 +399,14 @@ a fuzzy design
 a bandwidth that is too wide
 @@ Deafa7b3ba0
 If municipalities adjust their declared population to obtain the grant, those just below the threshold are no longer comparable to the others.
+@@ Da7cf99d6eb
+In a fuzzy design, the jump of the outcome at the threshold is divided by the jump of the probability of being treated.
+@@ Df8add7c35f
+This is the Wald estimator, with the indicator of crossing the threshold as the instrument.
+@@ Dd035b2a00e
+The effect is estimated by local linear regressions on each side of the threshold, for several bandwidths; high-order global polynomials are to be avoided.
+@@ De5331e5b3e
+The method is checked with placebo thresholds, where no jump should appear, and with the continuity of the density of the score and of the characteristics at the threshold.
 @@ Dc7f894a369
 Widening the bandwidth of a local regression:
 @@ D603083525a
@@ -259,16 +419,24 @@ increases the variance
 changes nothing
 @@ D3fe3bca393
 More observations reduce the variance, but the relationship is assumed linear over a wider interval.
-@@ Da7cf99d6eb
-In a fuzzy design, the jump of the outcome at the threshold is divided by the jump of the probability of being treated.
-@@ Df8add7c35f
-This is the Wald estimator, with the indicator of crossing the threshold as the instrument.
+@@ D123ce6c14b
+Local lines are preferred to simple means computed on each side of the threshold because:
+@@ D4bb37a7d31
+lines use more observations
+@@ D042a4d7033
+means are biased when the outcome varies with the score
+@@ De87cb9b2e1
+means provide no standard error
+@@ D4ae01e26eb
+lines remove manipulation
+@@ Dd407fdc4d5
+If the outcome increases with the score, the difference between the means on each side of the threshold overestimates the jump.
 @@ D5f340ff2eb
 Matching assumes the conditional independence of the outcome without treatment and of treatment, given the observed characteristics, and a common support.
 @@ Dc20c79fabc
 According to Rosenbaum and Rubin, it is then enough to match on the propensity score \(p(\textbf{x})=\P(D=1\,|\,\textbf{x})\), generally estimated by a logistic regression.
-@@ D3c3986cde9
-The balance of the characteristics after matching is checked; matching never corrects unobserved differences.
+@@ Dd64dd2ea98
+One can also weight the untreated by \(p(\textbf{x})/(1-p(\textbf{x}))\): the untreated who resemble the treated count more.
 @@ De438865a46
 The propensity score of an individual is:
 @@ D1ed34b3cec
@@ -293,6 +461,14 @@ Monotonicity
 Parallel trends
 @@ Dc8a62d567c
 No comparable non-beneficiary exists: the beneficiary is excluded from the analysis or the estimated effect is restricted to the common support.
+@@ D1a7f17da74
+An untreated individual has a propensity score of 0.75. To estimate the effect on the treated by weighting, their weight is:
+@@ Dd54fa25ef0
+The weight is \(0.75/0.25=3\).
+@@ D3c3986cde9
+The balance of the characteristics after matching is checked; matching never corrects unobserved differences.
+@@ D8079bd95d4
+The standardised difference divides the gap between means by the standard deviation among the treated; it judges the size of the imbalance, independently of the sample size.
 @@ Da8e27a639a
 After matching, the standardised difference of a characteristic is 0.05. One concludes that:
 @@ D2f0f251f26
@@ -313,8 +489,6 @@ An unobserved factor, such as motivation, may still differ between the groups.
 The synthetic control estimates the effect of a policy on a single unit by comparing it with a weighted average of control units, with positive weights summing to 1, which reproduces its trajectory before the policy.
 @@ Dee0230c1b3
 In a factor model, it is unbiased if the weights reproduce the exposure of the treated unit to the factor, whereas difference-in-differences is biased as soon as the effect of the factor varies over time.
-@@ D6c906e0579
-Inference relies on placebos: the p-value is the rank of the treated unit divided by the number of units.
 @@ Ded25ea0078
 The weights of a synthetic control are:
 @@ D6c23f1856d
@@ -337,14 +511,22 @@ with a single control
 with negative weights
 @@ D3738ff84c0
 Each control then receives the weight \(1/J\).
-@@ D49cfdce71b
-With 30 units, the treated unit has the largest ratio of gaps after and before the policy. The p-value of the placebo test is:
-@@ D704a21599c
-It is the rank divided by the number of units, \(1/30\approx 0.033\).
 @@ D2aea41c211
 A treated unit whose outcome exceeds that of all control units before the policy is well reproduced by a synthetic control.
 @@ D09d4c03c1d
 An average of units with lower outcomes cannot reach its level: it lies outside the hull of the controls.
+@@ D6c906e0579
+Inference relies on placebos: the p-value is the rank of the treated unit divided by the number of units.
+@@ D873ec8c2d0
+With \(J\) control units, the smallest possible p-value is \(1/(J+1)\); placebos in space are complemented by placebos in time and by excluding the units of the control one at a time.
+@@ D49cfdce71b
+With 30 units, the treated unit has the largest ratio of gaps after and before the policy. The p-value of the placebo test is:
+@@ D704a21599c
+It is the rank divided by the number of units, \(1/30\approx 0.033\).
+@@ D8c3ad2ae90
+With 9 control units, the smallest p-value of a placebo test is:
+@@ Dff45a3d471
+It is \(1/(9+1)=0.1\): no conclusion is possible at the 5% level.
 @@ Dad32b4f459
 Consider the model \(Y_{it}=\alpha_i+bX_{it}+u_{it}\), observed for \(N\) individuals at two dates only, \(t=1\) and \(t=2\).
 
@@ -473,6 +655,160 @@ A region adopts a policy in 2020. Before 2020, its employment rate was 60, 62 an
 (b) The synthetic region is \(0.6\times 60+0.4\times 80=68\)% in 2021; the estimated effect is \(64-68=-4\) points.
 
 (c) The treated region goes from 62% on average to 64%, that is \(+2\) points; the mean of the controls goes from \((57+69.5)/2=63.25\) to \((60+80)/2=70\), that is \(+6.75\) points. Difference-in-differences gives \(2-6.75=-4.75\) points. It assumes that, without the policy, the treated region would have followed the mean trend of the controls, \(+2.25\) points per year, whereas it was progressing by 2 points per year, like the combination \(0.6A+0.4B\): difference-in-differences overstates the effect of the policy here.
+@@ D1def2de19b
+Three firms are observed over two years. Their training expenditure is 2 and 4 for the first, 5 and 5 for the second, 8 and 6 for the third.
+
+(a) Compute the individual means and the overall mean.
+
+(b) Compute the total sum of squared deviations from the overall mean, then its between and within parts, and check the decomposition.
+
+(c) Which firm does not contribute to within variability? What does this imply for a fixed effects estimator of the effect of this expenditure?
+@@ D55f4f9c72f
+(a) The individual means are 3, 5 and 7, and the overall mean is 5.
+
+(b) The total sum is \(9+1+0+0+9+1=20\). The between part is \(2\times\left((3-5)^2+(5-5)^2+(7-5)^2\right)=16\), the within part \(1+1+0+0+1+1=4\), and indeed \(16+4=20\): 80% of the variability sets the firms apart.
+
+(c) The second firm has constant expenditure: its deviations from its mean are zero. It therefore brings no information to the fixed effects estimator of the effect of this expenditure, which relies only on the firms whose expenditure varies over time, and only on 20% of the total variability.
+@@ Db1b2211347
+Consider the model \(Y_{it}=\alpha_i+bx_{it}+u_{it}\), with \(b=2\). The regressor is \(x_{it}=\alpha_i+e_{it}\), where \(\alpha_i\) and \(e_{it}\) are independent, with zero mean and variances 1 and 3 respectively, the \(e_{it}\) being independent across dates; the disturbance \(u_{it}\) is independent of everything else.
+
+(a) Compute \(\text{\textbf{Cov}}(x_{it},\alpha_i)\) and \(\text{\textbf{Var}}(x_{it})\), then the limit of pooled least squares.
+
+(b) Write the first-difference equation and explain why its least squares estimator is consistent.
+
+(c) Which component of the regressor does the first-difference estimator exploit? Comment.
+@@ D0ab67e234f
+(a) We have \(\text{\textbf{Cov}}(x_{it},\alpha_i)=\text{\textbf{Var}}(\alpha_i)=1\) and \(\text{\textbf{Var}}(x_{it})=1+3=4\). Pooled least squares converges to \(2+1/4=2.25\): the effect is overestimated, because individuals with a high individual effect also have high regressors.
+
+(b) We have \(Y_{it}-Y_{i,t-1}=b\left(e_{it}-e_{i,t-1}\right)+u_{it}-u_{i,t-1}\): the individual effect disappears. The differenced regressor only depends on the \(e_{it}\), independent of the disturbances: least squares on this equation converges to \(b=2\).
+
+(c) The component \(\alpha_i\), which accounts for a quarter of the variance of the regressor, disappears; only the component \(e_{it}\), which varies over time, is used. Here it accounts for three quarters of the variance, so the loss of precision remains moderate; if it were small, the first-difference estimator would be very imprecise.
+@@ D1917da6200
+A random effects model is estimated on a panel of \(T=4\) dates. One obtains \(\widehat{\sigma}^2_u=0.5\) and \(\widehat{\sigma}^2_\alpha=1.5\).
+
+(a) Compute the correlation between the composite disturbances of two dates of the same individual.
+
+(b) Compute \(\theta\) and describe the transformation applied to the data.
+
+(c) What would \(\theta\) become if the panel had 16 dates? Which estimator does the random effects estimator then approach?
+@@ Dd1c03495df
+(a) The within-individual correlation is \(1.5/(1.5+0.5)=0.75\).
+
+(b) We have \(\theta=1-\sqrt{0.5/(0.5+4\times 1.5)}=1-\sqrt{0.077}\approx 0.72\). From each observation, 72% of the mean of its individual is removed, for the dependent variable as for the regressors, and ordinary least squares are then applied.
+
+(c) With 16 dates, \(\theta=1-\sqrt{0.5/(0.5+16\times 1.5)}=1-\sqrt{0.020}\approx 0.86\). The more dates there are, the closer \(\theta\) gets to 1, and the closer the random effects estimator gets to the fixed effects estimator: the individual mean is then measured precisely enough to be almost entirely removed.
+@@ Df301dda7a1
+The following table gives, for six individuals, the two potential outcomes and the treatment received; the first three are treated. The potential outcomes with treatment are 14, 12, 13, 9, 10 and 8, and without treatment 10, 9, 11, 8, 9 and 7.
+
+(a) Compute the individual effects, the average treatment effect (ATE), the average effect on the treated (ATT) and the average effect on the untreated (ATU).
+
+(b) Compute the naive comparison of the observed means of the treated and the untreated, and decompose it into effect on the treated and selection bias.
+
+(c) Why are these computations impossible on real data?
+@@ Df92d2b5a9a
+(a) The individual effects are 4, 3, 2, 1, 1 and 1. We have \(\text{ATT}=(4+3+2)/3=3\), \(\text{ATU}=1\) and \(\text{ATE}=(4+3+2+1+1+1)/6=2\), which is indeed the mean of the ATT and the ATU weighted by the shares of the two groups, equal here.
+
+(b) We observe \(Y_i(1)\) for the treated, with mean \((14+12+13)/3=13\), and \(Y_i(0)\) for the untreated, with mean \((8+9+7)/3=8\). The naive comparison is 5. Without treatment, the treated would have had on average \((10+9+11)/3=10\), against 8 for the untreated: the selection bias is 2, and indeed \(5=3+2\).
+
+(c) For each individual, only one of the two potential outcomes is observed: 14, 12 and 13 for the treated, 8, 9 and 7 for the others. The individual effects, the ATT and the selection bias involve the counterfactual outcomes, which are never observed.
+@@ Dd4064097c0
+A treated group and a control group are observed every year from 2016 to 2023; a reform comes into force in 2020. Without the reform, the outcome of the control group would rise by one unit a year and that of the treated group by 1.4 units a year. The reform raises the outcome of the treated group by 3 units from 2020.
+
+(a) Compute the average gap in dates between the period after the reform (2020 to 2023) and the period before (2016 to 2019).
+
+(b) Deduce the expectation of the difference-in-differences estimator that compares the means of the two periods.
+
+(c) In an event study with 2019 as reference, what would the coefficients of 2016, 2017 and 2018 be in expectation? How would the graph signal the problem?
+@@ D09d086682c
+(a) The average date of the after period is 2021.5, that of the before period 2017.5: the average gap is 4 years.
+
+(b) The trend gap, of 0.4 unit a year, adds to the effect over these 4 years: the difference-in-differences estimator has expectation \(3+4\times 0.4=4.6\), instead of 3.
+
+(c) The coefficient of year \(t\) measures the gap between groups, compared with that of 2019: it equals \(0.4\,(t-2019)\) before the reform, that is \(-1.2\), \(-0.8\) and \(-0.4\) in 2016, 2017 and 2018. The coefficients before the reform form an increasing line that continues after the reform: the graph shows that the groups were not evolving in parallel.
+@@ De50cfcb1b7
+Three groups, with no trend and a zero outcome without treatment, are observed at dates 1, 2 and 3. The early group is treated from date 2, with an effect of 2 at date 2 and of 4 at date 3. The late group is treated at date 3, with an effect of 2. The third group is never treated.
+
+(a) Compute the differences-in-differences that compare the early group with the never-treated group between dates 1 and 2, the late group with the never-treated group between dates 2 and 3, and the early group with the late group between dates 1 and 2.
+
+(b) Compute the difference-in-differences that compares the late group with the early group between dates 2 and 3. Comment.
+
+(c) Which comparison would a robust estimator, such as that of Callaway and Sant'Anna, use to estimate the effect on the late group at date 3?
+@@ D29cb31093d
+(a) The outcomes are 0, 2 and 4 for the early group, 0, 0 and 2 for the late group, 0, 0 and 0 for the never-treated group. The early group compared with the never-treated group between dates 1 and 2 gives \(2-0=2\); the late group compared with the never-treated group between dates 2 and 3 gives \(2-0=2\); the early group compared with the late group, not yet treated, between dates 1 and 2 gives \(2-0=2\). These three comparisons recover the first-year effect, 2.
+
+(b) The late group rises by 2 between dates 2 and 3, the early group by \(4-2=2\): the difference-in-differences is \(2-2=0\), whereas the effect on the late group is 2. The control group, already treated, rises because of its own treatment, which grows over time, and this rise is wrongly subtracted.
+
+(c) The effect on the late group at date 3 would be estimated by comparing its change between date 2, the last date before its treatment, and date 3 with that of the never-treated group: \(2-0=2\). The early group, already treated, is never used as a control.
+@@ D9d0f992e80
+In a sample, the following empirical moments between an instrument \(Z\), an endogenous variable \(X\) and an outcome \(Y\) are available: \(\widehat{\text{\textbf{Cov}}}(Z,X)=0.4\), \(\widehat{\text{\textbf{Cov}}}(Z,Y)=1.2\), \(\widehat{\text{\textbf{Var}}}(Z)=2\), \(\widehat{\text{\textbf{Var}}}(X)=1\) and \(\widehat{\text{\textbf{Cov}}}(X,Y)=2.5\).
+
+(a) Compute the least squares slope of \(Y\) on \(X\), then the instrumental variables estimator.
+
+(b) Compute the slopes of the first stage and of the reduced form, and recover the estimator of (a).
+
+(c) The first-stage F statistic is 4. What can be said about the estimate of (a)?
+@@ D296b496cea
+(a) The least squares slope is \(2.5/1=2.5\), the instrumental variables estimator \(1.2/0.4=3\).
+
+(b) The first-stage slope is \(0.4/2=0.2\) and the reduced-form slope \(1.2/2=0.6\). Their ratio, \(0.6/0.2=3\), is indeed the Wald estimator.
+
+(c) An F statistic of 4, below 10, signals a weak instrument. The bias of instrumental variables is then approximately a fifth of that of least squares, and the estimate is very imprecise: one should rely on confidence intervals robust to weak instruments, such as Anderson and Rubin's, or look for a stronger instrument.
+@@ D75d3430dff
+Places in a support scheme are offered to jobseekers by lottery. Among those drawn, 70% enter the scheme; among the others, 20% enter anyway, through another route. The average monthly income one year later is 1,150 euros among those drawn and 900 euros among the others. Among those not drawn who entered the scheme, it is 1,400 euros.
+
+(a) Under the monotonicity assumption, compute the shares of always-takers, never-takers and compliers.
+
+(b) Compute the Wald estimator and interpret it.
+
+(c) Whose income is the 1,400 euros? Can the effect of the scheme on this type be deduced from it?
+@@ Db8beaaf054
+(a) The share of always-takers is the proportion treated among those not drawn, 20%; that of never-takers the proportion untreated among those drawn, 30%; that of compliers the difference in the proportions treated, \(70-20=50\)%.
+
+(b) The Wald estimator is \((1\,150-900)/(0.7-0.2)=500\) euros. It is the average effect of the scheme on compliers, the people who enter it because they were drawn and would not have entered otherwise.
+
+(c) Among those not drawn, only always-takers enter the scheme: 1,400 euros is the average income of always-takers with treatment. These people are never observed without treatment, since they enter the scheme whatever the draw: their outcome without treatment, hence the effect of the scheme on them, is not identified.
+@@ Da1834b7109
+The average outcome depends on the score \(X\), uniformly distributed, through the relation \(\mathbb{E}(Y\,|\,X)=2+0.5X+D\), where treatment \(D\) equals 1 when \(X\geq 0\). The effect of treatment is therefore 1.
+
+(a) The means of the outcome on the intervals \([-h,0[\) and \([0,h]\) are compared. Compute their difference as a function of \(h\).
+
+(b) What is the estimate obtained with one line on each side of the threshold, over the same intervals?
+
+(c) How does the bias of the comparison of means change with the bandwidth \(h\)? Why can one not simply take the smallest possible bandwidth?
+@@ Db159323962
+(a) On \([-h,0[\), the average score is \(-h/2\) and the average outcome \(2-0.25h\); on \([0,h]\), the average score is \(h/2\) and the average outcome \(3+0.25h\). The difference is \(1+0.5h\).
+
+(b) The relation is exactly linear on each side: the two lines take the values 2 and 3 at the threshold, and the estimate is 1, whatever the bandwidth.
+
+(c) The bias of the comparison of means, \(0.5h\), is proportional to the bandwidth: it disappears as \(h\) tends to 0. But a very small bandwidth contains few observations, and the estimate becomes very imprecise; local lines allow a wider bandwidth for a given bias.
+@@ Dde31bf921b
+A population has 100 young people, 80 of whom take part in a programme, and 100 older people, 20 of whom take part. The average income is 1,600 euros among young participants and 1,000 euros among young non-participants, 2,300 euros among older participants and 2,000 euros among older non-participants. Conditional independence given age is assumed.
+
+(a) Compute the propensity score of each age group.
+
+(b) Compute the naive comparison of the average incomes of participants and non-participants.
+
+(c) Estimate the average effect on the treated by weighting the non-participants by \(p/(1-p)\), then check the result by comparing participants and non-participants within each age group.
+@@ Dd85aadcdca
+(a) The score is 0.8 among the young and 0.2 among the older.
+
+(b) The average income of participants is \((80\times 1\,600+20\times 2\,300)/100=1\,740\) euros, that of non-participants \((20\times 1\,000+80\times 2\,000)/100=1\,800\) euros: the naive comparison gives \(-60\) euros, because participants are mostly young people, who earn less.
+
+(c) Young non-participants receive the weight \(0.8/0.2=4\), older ones \(0.2/0.8=0.25\). The weighted mean of non-participants is \((20\times 4\times 1\,000+80\times 0.25\times 2\,000)/(20\times 4+80\times 0.25)=120\,000/100=1\,200\) euros, and the effect on the treated \(1\,740-1\,200=540\) euros. By age group, the effect is 600 euros among the young and 300 euros among the older; weighted by the composition of participants, it is indeed \(0.8\times 600+0.2\times 300=540\) euros.
+@@ Daf2762457d
+A policy is evaluated by synthetic control with one treated unit and 9 control units. For each unit, the ratio \(R_j\) of the root mean squared gap after the policy to the root mean squared gap before is computed. It is 3.1 for the treated unit and 1.2, 0.8, 2.5, 1.9, 3.4, 1.1, 0.9, 1.6 and 1.3 for the control units treated fictitiously.
+
+(a) Compute the rank of the treated unit and the p-value of the placebo test.
+
+(b) Why are units ranked by this ratio rather than by the root mean squared gap after the policy?
+
+(c) What minimum number of control units would be needed for a treated unit ranked first to allow a conclusion at the 5% level?
+@@ Dfda4dd43bb
+(a) Only one unit, with a ratio of 3.4, exceeds the treated unit, which is therefore ranked second among 10 units: the p-value is \(2/10=0.2\), and no effect can be concluded.
+
+(b) A unit poorly reproduced before the policy has large gaps after the policy, even without an effect. Dividing by the gap before the policy takes the quality of the fit into account: only the gaps that clearly exceed those already observed before count.
+
+(c) The minimum p-value is \(1/(J+1)\), which only falls to 0.05 if \(J+1\geq 20\): at least 19 control units are needed.
 @@ D09b182e9cc
 first differences and fixed effects with two dates
 @@ D3af61c70e9
@@ -489,12 +825,36 @@ fuzzy discontinuity and study grant
 matching on the propensity score by hand
 @@ Dc3c5069901
 building a synthetic control with two regions
+@@ D7dc4860dda
+decomposing the variability of a panel
+@@ D4a500de4ee
+pooled least squares bias and first differences
+@@ Dfc61bae9a7
+variance components and quasi-demeaning
+@@ D533d88f5d1
+potential outcomes and selection bias
+@@ D4857b9ffb5
+difference-in-differences and trend gap
+@@ De78e5cd126
+a forbidden comparison
+@@ D50228956bd
+instrumental variables with a weak instrument
+@@ D21aef7ad42
+types of individuals and local effect
+@@ D31e5b38827
+local means and local lines
+@@ D518cbe30cd
+weighting by the propensity score
+@@ D23a197247c
+placebos and p-value
 @@ D071519b3e8
 Unobserved heterogeneity
 @@ D366b76909f
 unobserved heterogeneity
 @@ D83eb665533
 unobserved heterogeneity
+@@ D32c8e11953
+EA.3.1p2
 @@ D4b0b15eb17
 Set of characteristics specific to each individual in a panel that influence the dependent variable without being observed. Summarised by an individual effect, it biases least squares when it is correlated with the regressors.
 @@ D7a8c5a04e1
@@ -505,6 +865,8 @@ fixed effects estimator
 fixed effects
 @@ Dba7cd3780c
 fixed effect
+@@ D3881393452
+EA.3.2p1
 @@ D5690fb502f
 Panel data estimator that applies least squares to the deviations of each observation from its individual’s mean. It removes the individual effect, even when correlated with the regressors, but does not allow the effect of time-invariant variables to be estimated.
 @@ D4e39ce35f7
@@ -513,6 +875,8 @@ Random effects (estimator)
 random effects estimator
 @@ D758f00e27c
 random effects
+@@ Dcffd255b4a
+EA.3.2p2
 @@ Dae3d335395
 Generalised least squares estimator for panel data, which assumes the individual effects independent of the regressors. It is more precise than the fixed effects estimator under this assumption, but biased if it is false.
 @@ Dbb0aa9b015
@@ -521,6 +885,8 @@ Hausman test
 Hausman test
 @@ D4f7c14b136
 Hausman test
+@@ D28732091d3
+EA.3.2p3
 @@ Db2b2239096
 Test that compares an estimator that is consistent under both the null and the alternative with an estimator that is efficient under the null only. In panel data, it compares fixed and random effects: a rejection leads to keeping fixed effects.
 @@ D9ab77ce211
@@ -539,6 +905,8 @@ Potential outcomes
 potential outcomes
 @@ D63bfcd61b0
 potential outcomes
+@@ Dc0579d3a79
+EA.3.3p1
 @@ D6cc11eed57
 Framework for analysing causality in which each individual has one outcome if treated and one if not, only one of which is observed. The treatment effect is the difference between the two.
 @@ D02d41e879d
@@ -549,6 +917,8 @@ event study
 event study
 @@ Db16800b6b5
 event studies
+@@ D599fe747d1
+EA.3.4p2
 @@ D042fa8e3f4
 Version of difference-in-differences that estimates one effect for each date relative to the reform. The coefficients of later dates describe the dynamics of the effect; those of earlier dates, which should be zero, test parallel trends.
 @@ De79236a3f8
@@ -557,6 +927,8 @@ Local average treatment effect
 local average treatment effect
 @@ D81bee3db6c
 local average treatment effect
+@@ D17ce6f95ed
+EA.4.1p3
 @@ D5e6b6dbfe4
 Average effect of treatment on compliers, the individuals whose treatment is changed by the instrument. This is what the instrumental variables estimator measures when the effect varies between individuals, under a monotonicity assumption.
 @@ D09c07ad9b1
@@ -567,6 +939,8 @@ weak instrument
 weak instruments
 @@ D311bb97887
 weak instrument
+@@ D36e75137b6
+EA.4.1p2
 @@ Dbc79bad260
 Instrument weakly correlated with the endogenous variable. The instrumental variables estimator is then imprecise and biased towards least squares; a first-stage F statistic below 10 is the sign of it.
 @@ De60648c910
@@ -575,6 +949,8 @@ Regression discontinuity design
 regression discontinuity design
 @@ D73d799a102
 regression discontinuity
+@@ Dba3e93322c
+EA.4.2p1
 @@ Db17cd2c533
 Evaluation method that compares the individuals just above and just below a threshold for assigning a treatment, defined on a score variable.
 @@ Dfa69ca4361
@@ -583,6 +959,8 @@ Propensity score
 propensity score
 @@ D6e2679b4b2
 propensity score
+@@ D57ad267df2
+EA.4.3p1
 @@ D2c43c71aea
 Probability of being treated given the observed characteristics. Under conditional independence, matching on this single number is enough to compare similar individuals.
 @@ D1206cfbf78
@@ -591,5 +969,69 @@ Synthetic control
 synthetic control
 @@ D9b5df7e023
 synthetic control
+@@ Da7218a6ae8
+EA.4.4p1
 @@ D2ca7608c9a
 Method that estimates the effect of a policy on a single unit by comparing it with a weighted average of control units, with positive weights summing to 1, which reproduces its trajectory before the policy.
+@@ D195a2e7b51
+Strict exogeneity
+@@ Da9e187d114
+strict exogeneity
+@@ D4ba0be676c
+strict exogeneity
+@@ D499667edbd
+Assumption of a panel model under which the disturbance at each date has zero mean conditional on the regressors at all dates, past and future. It rules out feedback effects and justifies fixed effects and first-difference estimators.
+@@ D3b9059894a
+Attrition
+@@ Debf9d1642c
+EA.3.1p1
+@@ D96f8894bad
+Departure of individuals from a panel along the way. When the individuals who leave differ from those who stay, the sample ceases to be representative and estimates may be biased.
+@@ D2fd8fe7997
+Within-individual correlation
+@@ Dfb8a8ae643
+within-individual correlation
+@@ D0cf18ae38a
+within-individual correlation
+@@ Df1d9d6cb35
+In the random effects model, correlation between the disturbances of two dates of the same individual, equal to the share of the variance of the disturbance due to the individual effect.
+@@ D921839f50a
+Average treatment effect on the treated
+@@ D4e8347266a
+average treatment effect on the treated
+@@ Da021194278
+average treatment effect on the treated
+@@ Dac8d984659
+average effect on the treated
+@@ Dde7e7b5c65
+Average, over the treated individuals, of the gap between their outcome with treatment and the one they would have had without treatment, which is not observed. It is the parameter most often targeted by the evaluation of an existing policy.
+@@ D7bd4ea15e9
+Randomised experiment
+@@ D13f2e92a16
+randomised experiment
+@@ Dfb3d57fabf
+randomised experiment
+@@ D2c0fcbe2bc
+randomised experiments
+@@ D7f7aec3290
+Evaluation in which treatment is assigned by lottery. Treatment is then independent of the potential outcomes, and the difference between the means of the treated and the untreated estimates the average treatment effect without bias.
+@@ Dc1d0359f36
+Placebo test
+@@ Db3cc322dc4
+placebo test
+@@ De697063476
+placebo tests
+@@ D26a488e5fc
+placebo test
+@@ D8af67529dd
+EA.3.4p3
+@@ D9989567678
+Check that applies an evaluation method to a situation where no effect should appear: a false reform date, a group not concerned or a fictitious threshold. A significant effect signals a flaw in the method.
+@@ D0e50cfe9cd
+Common support
+@@ Df941278f96
+common support
+@@ De0899d1a49
+common support
+@@ D92df91d824
+Assumption that, for all the characteristics of the treated individuals, there exist untreated individuals: the propensity score of the treated remains strictly below 1.

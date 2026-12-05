@@ -594,3 +594,655 @@ PY['EA.4.1'] = ['import numpy as np\nimport statsmodels.api as sm\nimport statsm
 PY['EA.4.2'] = ['import numpy as np\nimport pandas as pd\nimport statsmodels.formula.api as smf\nrng = np.random.default_rng(2)  # Tirages différents de ceux de R : estimations proches, pas identiques\nn = 1000\nnote = rng.uniform(4, 16, n)  # Note à l\'examen (variable de score), seuil à 10\nbourse = (note >= 10).astype(int)  # Bourse attribuée au-dessus du seuil : discontinuité nette\ny = 6 + 0.3 * (note - 10) + 0.02 * (note - 10) ** 3 + 1 * bourse + rng.normal(0, 1.5, n)  # Effet simulé : 1 point\nd = pd.DataFrame({"y": y, "x": note - 10, "bourse": bourse})\nprint(d.y[d.bourse == 1].mean() - d.y[d.bourse == 0].mean())  # Comparaison naïve\nfor h in [1, 2, 3, 4, 6]:  # Estimation locale pour plusieurs fenêtres\n    w = np.maximum(0, 1 - np.abs(d.x) / h)  # Noyau triangulaire de fenêtre h\n    m = smf.wls("y ~ bourse * x", data=d[w > 0], weights=w[w > 0]).fit(cov_type="HC1")\n    print(h, round(m.params["bourse"], 3), round(m.bse["bourse"], 3), int((w > 0).sum()))\nprint(smf.ols("y ~ bourse + x", data=d).fit().params["bourse"])  # Droite commune sur tout l\'échantillon']
 PY['EA.4.3'] = ['import numpy as np\nimport statsmodels.api as sm\nimport statsmodels.formula.api as smf\nlalonde = sm.datasets.get_rdataset("lalonde", "MatchIt").data\nprint(lalonde.groupby("treat")[["age", "educ", "married", "nodegree", "re74", "re75"]].mean())  # Moyennes avant appariement\nprint(lalonde.re78[lalonde.treat == 1].mean() - lalonde.re78[lalonde.treat == 0].mean())  # Différence naïve\nx = "age + educ + C(race) + married + nodegree + re74 + re75"\nprint(smf.ols("re78 ~ treat + " + x, data=lalonde).fit().params["treat"])  # Régression\nlalonde["ps"] = smf.logit("treat ~ " + x, data=lalonde).fit(disp=0).predict()  # Score de propension\ntraites, temoins = lalonde[lalonde.treat == 1], lalonde[lalonde.treat == 0]\nproche = np.abs(traites.ps.to_numpy()[:, None] - temoins.ps.to_numpy()[None, :]).argmin(axis=1)  # Plus proche voisin, avec remise\napparies = temoins.iloc[proche]\nprint((traites.re78.to_numpy() - apparies.re78.to_numpy()).mean())  # Effet moyen sur les traités\nfor v in ["age", "educ", "married", "nodegree", "re74", "re75"]:  # Différences standardisées après appariement\n    print(v, round((traites[v].mean() - apparies[v].mean()) / traites[v].std(), 3))']
 PY['EA.4.4'] = ['import numpy as np\nfrom scipy.optimize import minimize\nrng = np.random.default_rng(3)  # Tirages différents de ceux de R : estimations proches, pas identiques\nJ, T0, T = 20, 15, 20  # 1 région traitée, 20 régions témoins, 15 années avant la politique, 5 après\nmu = rng.uniform(0, 2, J + 1)\nmu[0] = 1.9  # La région traitée est très exposée au facteur\nlam = np.linspace(0.5, 3, T)  # Effet du facteur, croissant dans le temps\ndelta = 10 + 0.2 * np.arange(1, T + 1)  # Tendance commune\nY = delta[:, None] + np.outer(lam, mu) + rng.normal(0, 0.2, (T, J + 1))\nY[T0:, 0] -= 1.5  # Effet simulé de la politique : -1,5 à partir de l\'année 16\ndef poids(y1, Y0):  # Poids positifs, de somme 1, qui reproduisent y1 avant la politique\n    k = Y0.shape[1]\n    res = minimize(lambda w: np.sum((y1 - Y0 @ w) ** 2), np.full(k, 1 / k), method="SLSQP",\n                   bounds=[(0, 1)] * k, constraints={"type": "eq", "fun": lambda w: w.sum() - 1})\n    return res.x\nw = poids(Y[:T0, 0], Y[:T0, 1:])\nprint({j + 2: round(p, 3) for j, p in enumerate(w) if p > 0.01})  # Régions qui composent la région synthétique\necart = Y[:, 0] - Y[:, 1:] @ w\nprint(np.sqrt(np.mean(ecart[:T0] ** 2)), ecart[T0:].mean())  # Ajustement avant et effet estimé\nprint((Y[T0:, 0].mean() - Y[:T0, 0].mean()) - (Y[T0:, 1:].mean() - Y[:T0, 1:].mean()))  # Doubles différences\nrapport = []\nfor j in range(J + 1):  # Placebos : chaque région traitée à tour de rôle\n    autres = [k for k in range(J + 1) if k != j]\n    e = Y[:, j] - Y[:, autres] @ poids(Y[:T0, j], Y[:T0, autres])\n    rapport.append(np.sqrt(np.mean(e[T0:] ** 2)) / np.sqrt(np.mean(e[:T0] ** 2)))\nprint(1 + sum(r > rapport[0] for r in rapport))  # Rang de la région traitée parmi les 21 régions']
+
+# ============================================================================ décembre 2026
+# Chapitres 3 et 4 développés et découpés en pages (eclatements.ENFANTS) : les données de chaque section sont
+# réparties entre ses pages, et complétées pour que chaque page ait ses points à retenir et ses questions.
+# PLAN : section -> rubrique -> page d'arrivée de chaque élément, dans l'ordre (le même en anglais).
+PLAN = {
+    'EA.3.1': dict(retenir=['EA.3.1p1', 'EA.3.1p2', 'EA.3.1p2'], qcm=['EA.3.1p1', 'EA.3.1p3', 'EA.3.1p2'], fin=['EA.3.2p1']),
+    'EA.3.2': dict(retenir=['EA.3.2p1', 'EA.3.2p2', 'EA.3.2p3', 'EA.3.2p3'], qcm=['EA.3.2p1', 'EA.3.2p2', 'EA.3.2p3', 'EA.3.2p3'],
+                   fin=['EA.3.2p3']),
+    'EA.3.3': dict(retenir=['EA.3.3p1', 'EA.3.3p1', 'EA.3.3p2', 'EA.3.3p2'], qcm=['EA.3.3p2', 'EA.3.3p2', 'EA.3.3p3'], fin=['EA.3.3p2']),
+    'EA.3.4': dict(retenir=['EA.3.4p1', 'EA.3.4p2', 'EA.3.4p3'], qcm=['EA.3.4p2', 'EA.3.4p1', 'EA.3.4p3', 'EA.3.4p3'], fin=['EA.3.4p2']),
+    'EA.4.1': dict(retenir=['EA.4.1p1', 'EA.4.1p2', 'EA.4.1p3'], qcm=['EA.4.1p1', 'EA.4.1p2', 'EA.4.1p3', 'EA.4.1p2'], fin=['EA.4.1p1']),
+    'EA.4.2': dict(retenir=['EA.4.2p1', 'EA.4.2p1', 'EA.4.2p2'], qcm=['EA.4.2p1', 'EA.4.2p1', 'EA.4.2p2', 'EA.4.2p1'], fin=['EA.4.2p1']),
+    'EA.4.3': dict(retenir=['EA.4.3p1', 'EA.4.3p1', 'EA.4.3p2'], qcm=['EA.4.3p1', 'EA.4.3p1', 'EA.4.3p2', 'EA.4.3p2'], fin=['EA.4.3p2']),
+    'EA.4.4': dict(retenir=['EA.4.4p1', 'EA.4.4p1', 'EA.4.4p2'], qcm=['EA.4.4p1', 'EA.4.4p1', 'EA.4.4p2', 'EA.4.4p1'], fin=['EA.4.4p1']),
+}
+
+
+def _repartir(P_, FIN_, TITRES_):
+    for sec, plan in PLAN.items():
+        d = P_.pop(sec)
+        for cle in ('retenir', 'qcm'):
+            assert len(plan[cle]) == len(d[cle]), (sec, cle)
+            for x, page in zip(d[cle], plan[cle]):
+                P_.setdefault(page, dict(retenir=[], qcm=[]))[cle].append(x)
+        f, t = FIN_.pop(sec), TITRES_.pop(sec)
+        for x, y, page in zip(f, t, plan['fin']):
+            FIN_.setdefault(page, []).append(x)
+            TITRES_.setdefault(page, []).append(y)
+
+
+_repartir(P, FIN, TITRES)
+_repartir(P_EN, FIN_EN, TITRES_EN)
+
+
+def _en(x):
+    """Version anglaise : virgule décimale des formules remplacée par le point."""
+    import re
+    if isinstance(x, str):
+        return re.sub(r'(\d)\{,\}(\d)', r'\1.\2', x)
+    if isinstance(x, (list, tuple)):
+        return type(x)(_en(y) for y in x)
+    return x
+
+
+def _ajouter(page, retenir=(), qcm=(), retenir_en=(), qcm_en=(), fin=None, fin_en=None, titre=None, titre_en=None):
+    assert len(retenir) == len(retenir_en) and len(qcm) == len(qcm_en)
+    retenir_en, qcm_en, fin_en = _en(list(retenir_en)), _en(list(qcm_en)), _en(fin_en)
+    for P_, r, q in ((P, retenir, qcm), (P_EN, retenir_en, qcm_en)):
+        d = P_.setdefault(page, dict(retenir=[], qcm=[]))
+        d['retenir'].extend(r)
+        d['qcm'].extend(q)
+    if fin:
+        FIN.setdefault(page, []).append(fin)
+        FIN_EN.setdefault(page, []).append(fin_en)
+        TITRES.setdefault(page, []).append(titre)
+        TITRES_EN.setdefault(page, []).append(titre_en)
+
+
+# ---------------------------------------------------------------------------- 3.1.1
+_ajouter('EA.3.1p1',
+         retenir=['Le format long consacre une ligne à chaque couple formé d’un individu et d’une date ; l’attrition, départ d’individus en cours de route, peut rendre l’échantillon non représentatif.'],
+         retenir_en=['The long format devotes one row to each pair formed by an individual and a date; attrition, the departure of individuals along the way, can make the sample unrepresentative.'],
+         qcm=[('La part inter-individuelle de la variabilité de la taxe sur la bière vaut 98,7 %. Pour l’estimateur à effets fixes, cela signifie que :',
+               ['il est très précis', 'il ne s’appuie que sur 1,3 % de la variabilité de la taxe', 'il est biaisé', 'il ne peut pas être calculé'], 1,
+               'L’estimateur à effets fixes n’utilise que la variabilité intra-individuelle, ici très faible : il sera peu précis.')],
+         qcm_en=[('The between share of the variability of the beer tax is 98.7%. For the fixed effects estimator, this means that:',
+                  ['it is very precise', 'it relies on only 1.3% of the variability of the tax', 'it is biased', 'it cannot be computed'], 1,
+                  'The fixed effects estimator only uses within variability, very small here: it will be imprecise.')],
+         fin=(r"""On observe trois entreprises pendant deux années. Leurs dépenses de formation valent 2 et 4 pour la première, 5 et 5 pour la deuxième, 8 et 6 pour la troisième.
+
+(a) Calculer les moyennes individuelles et la moyenne générale.
+
+(b) Calculer la somme totale des carrés des écarts à la moyenne générale, puis ses parts inter-individuelle et intra-individuelle, et vérifier la décomposition.
+
+(c) Quelle entreprise ne contribue pas à la variabilité intra-individuelle ? Qu'en déduire pour un estimateur à effets fixes de l'effet de ces dépenses ?""",
+              r"""(a) Les moyennes individuelles valent 3, 5 et 7, et la moyenne générale 5.
+
+(b) La somme totale vaut \(9+1+0+0+9+1=20\). La part inter-individuelle vaut \(2\times\left((3-5)^2+(5-5)^2+(7-5)^2\right)=16\), la part intra-individuelle \(1+1+0+0+1+1=4\), et l'on a bien \(16+4=20\) : 80 % de la variabilité oppose les entreprises.
+
+(c) La deuxième entreprise a des dépenses constantes : ses écarts à sa moyenne sont nuls. Elle n'apporte donc aucune information à l'estimateur à effets fixes de l'effet de ces dépenses, qui ne repose que sur les entreprises dont les dépenses varient dans le temps, et seulement sur 20 % de la variabilité totale."""),
+         fin_en=(r"""Three firms are observed over two years. Their training expenditure is 2 and 4 for the first, 5 and 5 for the second, 8 and 6 for the third.
+
+(a) Compute the individual means and the overall mean.
+
+(b) Compute the total sum of squared deviations from the overall mean, then its between and within parts, and check the decomposition.
+
+(c) Which firm does not contribute to within variability? What does this imply for a fixed effects estimator of the effect of this expenditure?""",
+                 r"""(a) The individual means are 3, 5 and 7, and the overall mean is 5.
+
+(b) The total sum is \(9+1+0+0+9+1=20\). The between part is \(2\times\left((3-5)^2+(5-5)^2+(7-5)^2\right)=16\), the within part \(1+1+0+0+1+1=4\), and indeed \(16+4=20\): 80% of the variability sets the firms apart.
+
+(c) The second firm has constant expenditure: its deviations from its mean are zero. It therefore brings no information to the fixed effects estimator of the effect of this expenditure, which relies only on the firms whose expenditure varies over time, and only on 20% of the total variability."""),
+         titre='décomposer la variabilité d’un panel', titre_en='decomposing the variability of a panel')
+
+# ---------------------------------------------------------------------------- 3.1.2
+_ajouter('EA.3.1p2',
+         retenir=['Sous exogénéité stricte, la perturbation d’une date n’est liée aux régresseurs d’aucune date : l’hypothèse exclut les effets de rétroaction.'],
+         retenir_en=['Under strict exogeneity, the disturbance at one date is related to the regressors at no date: the assumption rules out feedback effects.'],
+         qcm=[('Les moindres carrés empilés convergent vers \\(b+\\text{\\textbf{Cov}}(x_{it},\\alpha_i)/\\text{\\textbf{Var}}(x_{it})\\). Avec \\(b=-1\\), une variance du régresseur de 2 et une covariance avec l’effet individuel de 3, la limite vaut :',
+               ['\\(-1\\)', '\\(0{,}5\\)', '\\(-2{,}5\\)', '\\(2\\)'], 1,
+               'On a \\(-1+3/2=0{,}5\\) : l’estimation change de signe.'),
+              ('Avec des perturbations \\(u_{it}\\) indépendantes et de même variance, la corrélation entre deux différences premières successives vaut :',
+               ['0', '0,5', '\\(-0{,}5\\)', '1'], 2,
+               'Les deux différences partagent \\(u_{i,t-1}\\) avec des signes opposés : covariance \\(-\\sigma^2_u\\), variance \\(2\\sigma^2_u\\).')],
+         qcm_en=[('Pooled least squares converges to \\(b+\\text{\\textbf{Cov}}(x_{it},\\alpha_i)/\\text{\\textbf{Var}}(x_{it})\\). With \\(b=-1\\), a variance of the regressor of 2 and a covariance with the individual effect of 3, the limit is:',
+                  ['\\(-1\\)', '\\(0{,}5\\)', '\\(-2{,}5\\)', '\\(2\\)'], 1,
+                  'We have \\(-1+3/2=0{,}5\\): the estimate changes sign.'),
+                 ('With independent disturbances \\(u_{it}\\) of equal variance, the correlation between two successive first differences is:',
+                  ['0', '0.5', '\\(-0{,}5\\)', '1'], 2,
+                  'The two differences share \\(u_{i,t-1}\\) with opposite signs: covariance \\(-\\sigma^2_u\\), variance \\(2\\sigma^2_u\\).')],
+         fin=(r"""On considère le modèle \(Y_{it}=\alpha_i+bx_{it}+u_{it}\), avec \(b=2\). Le régresseur s'écrit \(x_{it}=\alpha_i+e_{it}\), où \(\alpha_i\) et \(e_{it}\) sont indépendants, d'espérance nulle et de variances respectives 1 et 3, les \(e_{it}\) étant indépendants entre les dates ; la perturbation \(u_{it}\) est indépendante de tout le reste.
+
+(a) Calculer \(\text{\textbf{Cov}}(x_{it},\alpha_i)\) et \(\text{\textbf{Var}}(x_{it})\), puis la limite des moindres carrés empilés.
+
+(b) Écrire l'équation en différences premières et justifier que ses moindres carrés sont convergents.
+
+(c) Quelle composante du régresseur l'estimateur en différences premières exploite-t-il ? Commenter.""",
+              r"""(a) On a \(\text{\textbf{Cov}}(x_{it},\alpha_i)=\text{\textbf{Var}}(\alpha_i)=1\) et \(\text{\textbf{Var}}(x_{it})=1+3=4\). Les moindres carrés empilés convergent vers \(2+1/4=2{,}25\) : l'effet est surestimé, car les individus dont l'effet individuel est élevé ont aussi des régresseurs élevés.
+
+(b) On a \(Y_{it}-Y_{i,t-1}=b\left(e_{it}-e_{i,t-1}\right)+u_{it}-u_{i,t-1}\) : l'effet individuel disparaît. Le régresseur en différences ne dépend que des \(e_{it}\), indépendants des perturbations : les moindres carrés de cette équation convergent vers \(b=2\).
+
+(c) La composante \(\alpha_i\), qui représente le quart de la variance du régresseur, disparaît ; seule la composante \(e_{it}\), qui varie dans le temps, est utilisée. Elle représente ici les trois quarts de la variance, si bien que la perte de précision reste modérée ; si elle était faible, l'estimateur en différences serait très imprécis."""),
+         fin_en=(r"""Consider the model \(Y_{it}=\alpha_i+bx_{it}+u_{it}\), with \(b=2\). The regressor is \(x_{it}=\alpha_i+e_{it}\), where \(\alpha_i\) and \(e_{it}\) are independent, with zero mean and variances 1 and 3 respectively, the \(e_{it}\) being independent across dates; the disturbance \(u_{it}\) is independent of everything else.
+
+(a) Compute \(\text{\textbf{Cov}}(x_{it},\alpha_i)\) and \(\text{\textbf{Var}}(x_{it})\), then the limit of pooled least squares.
+
+(b) Write the first-difference equation and explain why its least squares estimator is consistent.
+
+(c) Which component of the regressor does the first-difference estimator exploit? Comment.""",
+                 r"""(a) We have \(\text{\textbf{Cov}}(x_{it},\alpha_i)=\text{\textbf{Var}}(\alpha_i)=1\) and \(\text{\textbf{Var}}(x_{it})=1+3=4\). Pooled least squares converges to \(2+1/4=2{,}25\): the effect is overestimated, because individuals with a high individual effect also have high regressors.
+
+(b) We have \(Y_{it}-Y_{i,t-1}=b\left(e_{it}-e_{i,t-1}\right)+u_{it}-u_{i,t-1}\): the individual effect disappears. The differenced regressor only depends on the \(e_{it}\), independent of the disturbances: least squares on this equation converges to \(b=2\).
+
+(c) The component \(\alpha_i\), which accounts for a quarter of the variance of the regressor, disappears; only the component \(e_{it}\), which varies over time, is used. Here it accounts for three quarters of the variance, so the loss of precision remains moderate; if it were small, the first-difference estimator would be very imprecise."""),
+         titre='biais des moindres carrés empilés et différences premières', titre_en='pooled least squares bias and first differences')
+
+# ---------------------------------------------------------------------------- 3.1.3
+_ajouter('EA.3.1p3',
+         retenir=['Sur les données de mortalité routière, la pente de la taxe passe de positive en coupe à négative en différences : la taxe est corrélée à des caractéristiques durables des États.'],
+         retenir_en=['On the road mortality data, the slope of the tax goes from positive in cross-section to negative in differences: the tax is correlated with lasting characteristics of the states.'],
+         qcm=[('Entre 1982 et 1988, la régression en différences donne une pente de \\(-1{,}04\\), mais les différences annuelles une pente de 0,01. Une explication possible est que :',
+               ['les différences annuelles éliminent mieux l’effet individuel', 'l’effet de la taxe met du temps à se manifester', 'le panel n’est pas cylindré', 'la taxe est constante dans le temps'], 1,
+               'Un effet différé est mal saisi par les variations d’une année sur l’autre ; les erreurs de mesure, qui pèsent plus sur ces petites variations, sont une autre explication.')],
+         qcm_en=[('Between 1982 and 1988, the regression in differences gives a slope of \\(-1{,}04\\), but the annual differences a slope of 0.01. A possible explanation is that:',
+                  ['annual differences remove the individual effect better', 'the effect of the tax takes time to appear', 'the panel is unbalanced', 'the tax is constant over time'], 1,
+                  'A delayed effect is poorly captured by year-to-year changes; measurement errors, which weigh more on these small changes, are another explanation.')])
+
+# ---------------------------------------------------------------------------- 3.2.1
+_ajouter('EA.3.2p1',
+         retenir=['Le coefficient de détermination d’un modèle à indicatrices est dû aux indicatrices ; le coefficient intra-individuel mesure le pouvoir explicatif des régresseurs.'],
+         retenir_en=['The coefficient of determination of a model with dummies is due to the dummies; the within coefficient measures the explanatory power of the regressors.'],
+         qcm=[('Un panel cylindré compte 100 individus, 5 dates et 3 régresseurs. Dans le modèle à effets fixes, l’estimateur sans biais de la variance des perturbations divise la somme des carrés des résidus par :',
+               ['497', '397', '400', '500'], 1,
+               'On retire les 100 effets individuels et les 3 coefficients : \\(500-100-3=397\\).')],
+         qcm_en=[('A balanced panel has 100 individuals, 5 dates and 3 regressors. In the fixed effects model, the unbiased estimator of the variance of the disturbances divides the sum of squared residuals by:',
+                  ['497', '397', '400', '500'], 1,
+                  'The 100 individual effects and the 3 coefficients are removed: \\(500-100-3=397\\).')])
+
+# ---------------------------------------------------------------------------- 3.2.2
+_ajouter('EA.3.2p2',
+         retenir=['Les effets aléatoires appliquent les moindres carrés aux données quasi centrées, dont on retire la fraction \\(\\theta=1-\\sqrt{\\sigma^2_u/(\\sigma^2_u+T\\sigma^2_\\alpha)}\\) de la moyenne individuelle.'],
+         retenir_en=['Random effects apply least squares to quasi-demeaned data, from which the fraction \\(\\theta=1-\\sqrt{\\sigma^2_u/(\\sigma^2_u+T\\sigma^2_\\alpha)}\\) of the individual mean is removed.'],
+         qcm=[('Avec \\(\\sigma^2_u=1\\), \\(\\sigma^2_\\alpha=1\\) et \\(T=3\\), le paramètre \\(\\theta\\) vaut :',
+               ['0,25', '0,5', '0,75', '1'], 1,
+               'On a \\(\\theta=1-\\sqrt{1/(1+3)}=1-0{,}5=0{,}5\\).')],
+         qcm_en=[('With \\(\\sigma^2_u=1\\), \\(\\sigma^2_\\alpha=1\\) and \\(T=3\\), the parameter \\(\\theta\\) is:',
+                  ['0.25', '0.5', '0.75', '1'], 1,
+                  'We have \\(\\theta=1-\\sqrt{1/(1+3)}=1-0{,}5=0{,}5\\).')],
+         fin=(r"""Un modèle à effets aléatoires est estimé sur un panel de \(T=4\) dates. On obtient \(\widehat{\sigma}^2_u=0{,}5\) et \(\widehat{\sigma}^2_\alpha=1{,}5\).
+
+(a) Calculer la corrélation entre les perturbations composées de deux dates d'un même individu.
+
+(b) Calculer \(\theta\) et décrire la transformation appliquée aux données.
+
+(c) Que deviendrait \(\theta\) si le panel comptait 16 dates ? Vers quel estimateur tend alors l'estimateur à effets aléatoires ?""",
+              r"""(a) La corrélation intra-individuelle vaut \(1{,}5/(1{,}5+0{,}5)=0{,}75\).
+
+(b) On a \(\theta=1-\sqrt{0{,}5/(0{,}5+4\times 1{,}5)}=1-\sqrt{0{,}077}\approx 0{,}72\). On retire à chaque observation 72 % de la moyenne de son individu, pour la variable expliquée comme pour les régresseurs, puis l'on applique les moindres carrés ordinaires.
+
+(c) Avec 16 dates, \(\theta=1-\sqrt{0{,}5/(0{,}5+16\times 1{,}5)}=1-\sqrt{0{,}020}\approx 0{,}86\). Plus le nombre de dates augmente, plus \(\theta\) se rapproche de 1, et plus l'estimateur à effets aléatoires se rapproche de l'estimateur à effets fixes : la moyenne individuelle est alors mesurée assez précisément pour être presque entièrement retirée."""),
+         fin_en=(r"""A random effects model is estimated on a panel of \(T=4\) dates. One obtains \(\widehat{\sigma}^2_u=0{,}5\) and \(\widehat{\sigma}^2_\alpha=1{,}5\).
+
+(a) Compute the correlation between the composite disturbances of two dates of the same individual.
+
+(b) Compute \(\theta\) and describe the transformation applied to the data.
+
+(c) What would \(\theta\) become if the panel had 16 dates? Which estimator does the random effects estimator then approach?""",
+                 r"""(a) The within-individual correlation is \(1{,}5/(1{,}5+0{,}5)=0{,}75\).
+
+(b) We have \(\theta=1-\sqrt{0{,}5/(0{,}5+4\times 1{,}5)}=1-\sqrt{0{,}077}\approx 0{,}72\). From each observation, 72% of the mean of its individual is removed, for the dependent variable as for the regressors, and ordinary least squares are then applied.
+
+(c) With 16 dates, \(\theta=1-\sqrt{0{,}5/(0{,}5+16\times 1{,}5)}=1-\sqrt{0{,}020}\approx 0{,}86\). The more dates there are, the closer \(\theta\) gets to 1, and the closer the random effects estimator gets to the fixed effects estimator: the individual mean is then measured precisely enough to be almost entirely removed."""),
+         titre='composantes de la variance et quasi-centrage', titre_en='variance components and quasi-demeaning')
+
+# ---------------------------------------------------------------------------- 3.2.3
+_ajouter('EA.3.2p3',
+         retenir=['L’approche de Mundlak ajoute au modèle les moyennes individuelles des régresseurs : leur coefficient de régresseur devient celui des effets fixes, et la nullité du coefficient des moyennes se teste avec des erreurs-types groupées.'],
+         retenir_en=['The Mundlak approach adds the individual means of the regressors to the model: the coefficient of the regressors becomes the fixed effects one, and the nullity of the coefficient of the means is tested with clustered standard errors.'],
+         qcm=[('Le facteur de Moulton vaut \\(1+(T-1)\\rho_x\\rho_u\\). Avec \\(T=5\\), \\(\\rho_x=0{,}5\\) et \\(\\rho_u=0{,}5\\), les écarts-types usuels sont trop faibles d’un facteur :',
+               ['2', '\\(\\sqrt{2}\\)', '4', '1,5'], 1,
+               'Le facteur de Moulton, \\(1+4\\times 0{,}25=2\\), porte sur les variances : les écarts-types sont trop faibles d’un facteur \\(\\sqrt{2}\\).')],
+         qcm_en=[('The Moulton factor is \\(1+(T-1)\\rho_x\\rho_u\\). With \\(T=5\\), \\(\\rho_x=0{,}5\\) and \\(\\rho_u=0{,}5\\), the usual standard errors are too small by a factor of:',
+                  ['2', '\\(\\sqrt{2}\\)', '4', '1.5'], 1,
+                  'The Moulton factor, \\(1+4\\times 0{,}25=2\\), applies to variances: the standard errors are too small by a factor \\(\\sqrt{2}\\).')])
+
+# ---------------------------------------------------------------------------- 3.3.1
+_ajouter('EA.3.3p1',
+         retenir=['Si le traitement est tiré au sort, la différence des moyennes des traités et des non-traités estime sans biais l’effet moyen du traitement.'],
+         retenir_en=['If treatment is randomly assigned, the difference between the means of the treated and the untreated estimates the average treatment effect without bias.'],
+         qcm=[('Le problème fondamental de l’inférence causale tient à ce que :',
+               ['les échantillons sont trop petits', 'on n’observe jamais les deux résultats potentiels d’un même individu', 'les effets sont toujours hétérogènes', 'le traitement est toujours endogène'], 1,
+               'Chaque individu est traité ou ne l’est pas : l’un de ses deux résultats potentiels reste contrefactuel.'),
+              ('Une formation attire surtout les chômeurs les plus motivés, qui auraient de toute façon retrouvé plus vite un emploi. Le biais de sélection de la comparaison naïve est :',
+               ['nul', 'positif', 'négatif', 'de signe indéterminé'], 1,
+               'Sans formation, les participants auraient eu un meilleur résultat que les autres : la comparaison naïve surestime l’effet.')],
+         qcm_en=[('The fundamental problem of causal inference is that:',
+                  ['samples are too small', 'the two potential outcomes of the same individual are never both observed', 'effects are always heterogeneous', 'treatment is always endogenous'], 1,
+                  'Each individual is either treated or not: one of their two potential outcomes remains counterfactual.'),
+                 ('A training programme mainly attracts the most motivated unemployed, who would have found a job faster anyway. The selection bias of the naive comparison is:',
+                  ['zero', 'positive', 'negative', 'of undetermined sign'], 1,
+                  'Without training, the participants would have had a better outcome than the others: the naive comparison overestimates the effect.')],
+         fin=(r"""Le tableau suivant donne, pour six individus, les deux résultats potentiels et le traitement reçu ; les trois premiers sont traités. Les résultats potentiels avec traitement valent 14, 12, 13, 9, 10 et 8, et sans traitement 10, 9, 11, 8, 9 et 7.
+
+(a) Calculer les effets individuels, l'effet moyen du traitement (ATE), l'effet moyen sur les traités (ATT) et l'effet moyen sur les non-traités (ATU).
+
+(b) Calculer la comparaison naïve des moyennes observées des traités et des non-traités, et la décomposer en effet sur les traités et biais de sélection.
+
+(c) Pourquoi ces calculs sont-ils impossibles sur des données réelles ?""",
+              r"""(a) Les effets individuels valent 4, 3, 2, 1, 1 et 1. On a \(\text{ATT}=(4+3+2)/3=3\), \(\text{ATU}=1\) et \(\text{ATE}=(4+3+2+1+1+1)/6=2\), qui est bien la moyenne de l'ATT et de l'ATU pondérée par les parts des deux groupes, ici égales.
+
+(b) On observe \(Y_i(1)\) chez les traités, de moyenne \((14+12+13)/3=13\), et \(Y_i(0)\) chez les non-traités, de moyenne \((8+9+7)/3=8\). La comparaison naïve vaut 5. Sans traitement, les traités auraient eu en moyenne \((10+9+11)/3=10\), contre 8 pour les non-traités : le biais de sélection vaut 2, et l'on vérifie que \(5=3+2\).
+
+(c) Pour chaque individu, on n'observe qu'un des deux résultats potentiels : 14, 12 et 13 pour les traités, 8, 9 et 7 pour les autres. Les effets individuels, l'ATT et le biais de sélection font intervenir les résultats contrefactuels, qui ne sont jamais observés."""),
+         fin_en=(r"""The following table gives, for six individuals, the two potential outcomes and the treatment received; the first three are treated. The potential outcomes with treatment are 14, 12, 13, 9, 10 and 8, and without treatment 10, 9, 11, 8, 9 and 7.
+
+(a) Compute the individual effects, the average treatment effect (ATE), the average effect on the treated (ATT) and the average effect on the untreated (ATU).
+
+(b) Compute the naive comparison of the observed means of the treated and the untreated, and decompose it into effect on the treated and selection bias.
+
+(c) Why are these computations impossible on real data?""",
+                 r"""(a) The individual effects are 4, 3, 2, 1, 1 and 1. We have \(\text{ATT}=(4+3+2)/3=3\), \(\text{ATU}=1\) and \(\text{ATE}=(4+3+2+1+1+1)/6=2\), which is indeed the mean of the ATT and the ATU weighted by the shares of the two groups, equal here.
+
+(b) We observe \(Y_i(1)\) for the treated, with mean \((14+12+13)/3=13\), and \(Y_i(0)\) for the untreated, with mean \((8+9+7)/3=8\). The naive comparison is 5. Without treatment, the treated would have had on average \((10+9+11)/3=10\), against 8 for the untreated: the selection bias is 2, and indeed \(5=3+2\).
+
+(c) For each individual, only one of the two potential outcomes is observed: 14, 12 and 13 for the treated, 8, 9 and 7 for the others. The individual effects, the ATT and the selection bias involve the counterfactual outcomes, which are never observed."""),
+         titre='résultats potentiels et biais de sélection', titre_en='potential outcomes and selection bias')
+
+# ---------------------------------------------------------------------------- 3.3.2
+_ajouter('EA.3.3p2',
+         retenir=['Les tendances parallèles sont mises en défaut par des tendances déjà différentes, le creux d’Ashenfelter, des chocs propres au groupe traité ou l’anticipation ; elles dépendent de l’échelle retenue.'],
+         retenir_en=['Parallel trends fail with trends that already differ, Ashenfelter’s dip, shocks specific to the treated group or anticipation; they depend on the chosen scale.'],
+         qcm=[('Deux groupes ont un emploi de 100 et de 50 avant une réforme, et l’emploi de chacun aurait augmenté de 10 % sans elle. En niveau, l’hypothèse des tendances parallèles :',
+               ['est vérifiée', 'est violée', 'ne dépend pas de l’échelle', 'équivaut à celle en logarithme'], 1,
+               'Les hausses contrefactuelles valent 10 et 5 emplois : elles sont parallèles en logarithme, pas en niveau.')],
+         qcm_en=[('Two groups have employment of 100 and 50 before a reform, and the employment of each would have risen by 10% without it. In levels, the parallel trends assumption:',
+                  ['holds', 'fails', 'does not depend on the scale', 'is equivalent to the one in logarithms'], 1,
+                  'The counterfactual rises are 10 and 5 jobs: they are parallel in logarithms, not in levels.')])
+
+# ---------------------------------------------------------------------------- 3.3.3
+_ajouter('EA.3.3p3',
+         retenir=['Une erreur-type faible ne protège pas d’un défaut d’identification : si les tendances ne sont pas parallèles, les doubles différences sont précises mais biaisées.'],
+         retenir_en=['A small standard error does not protect against an identification failure: if trends are not parallel, difference-in-differences is precise but biased.'],
+         qcm=[('Dans la simulation où les entreprises aidées progressent d’un demi-point par an de plus que les autres, les doubles différences donnent 3,49 au lieu de 2 parce que :',
+               ['l’échantillon est trop petit', 'l’écart de tendance s’ajoute à l’effet, sur trois ans en moyenne', 'les erreurs-types ne sont pas groupées', 'l’effet de l’aide croît avec le temps'], 1,
+               'La période après est en moyenne trois ans plus tardive que la période avant : \\(2+3\\times 0{,}5=3{,}5\\).')],
+         qcm_en=[('In the simulation where the subsidised firms grow by half a point a year more than the others, difference-in-differences gives 3.49 instead of 2 because:',
+                  ['the sample is too small', 'the trend gap adds to the effect, over three years on average', 'the standard errors are not clustered', 'the effect of the subsidy grows over time'], 1,
+                  'The after period is on average three years later than the before period: \\(2+3\\times 0{,}5=3{,}5\\).')],
+         fin=(r"""Un groupe traité et un groupe de contrôle sont observés chaque année de 2016 à 2023 ; une réforme entre en vigueur en 2020. Sans la réforme, le résultat du groupe de contrôle progresserait d'une unité par an et celui du groupe traité de 1,4 unité par an. La réforme augmente le résultat du groupe traité de 3 unités à partir de 2020.
+
+(a) Calculer l'écart moyen de date entre la période après la réforme (2020 à 2023) et la période avant (2016 à 2019).
+
+(b) En déduire l'espérance de l'estimateur des doubles différences qui compare les moyennes des deux périodes.
+
+(c) Dans une étude d'événement dont l'année 2019 est la référence, que vaudraient en espérance les coefficients de 2016, 2017 et 2018 ? Comment le graphique signalerait-il le problème ?""",
+              r"""(a) La date moyenne de la période après vaut 2021,5, celle de la période avant 2017,5 : l'écart moyen est de 4 ans.
+
+(b) L'écart de tendance, de 0,4 unité par an, s'ajoute à l'effet sur ces 4 ans : l'estimateur des doubles différences a pour espérance \(3+4\times 0{,}4=4{,}6\), au lieu de 3.
+
+(c) Le coefficient de l'année \(t\) mesure l'écart entre groupes, comparé à celui de 2019 : il vaut \(0{,}4\,(t-2019)\) avant la réforme, soit \(-1{,}2\), \(-0{,}8\) et \(-0{,}4\) en 2016, 2017 et 2018. Les coefficients antérieurs à la réforme forment une droite croissante qui se prolonge après la réforme : le graphique montre que les groupes n'évoluaient pas parallèlement."""),
+         fin_en=(r"""A treated group and a control group are observed every year from 2016 to 2023; a reform comes into force in 2020. Without the reform, the outcome of the control group would rise by one unit a year and that of the treated group by 1.4 units a year. The reform raises the outcome of the treated group by 3 units from 2020.
+
+(a) Compute the average gap in dates between the period after the reform (2020 to 2023) and the period before (2016 to 2019).
+
+(b) Deduce the expectation of the difference-in-differences estimator that compares the means of the two periods.
+
+(c) In an event study with 2019 as reference, what would the coefficients of 2016, 2017 and 2018 be in expectation? How would the graph signal the problem?""",
+                 r"""(a) The average date of the after period is 2021.5, that of the before period 2017.5: the average gap is 4 years.
+
+(b) The trend gap, of 0.4 unit a year, adds to the effect over these 4 years: the difference-in-differences estimator has expectation \(3+4\times 0{,}4=4{,}6\), instead of 3.
+
+(c) The coefficient of year \(t\) measures the gap between groups, compared with that of 2019: it equals \(0{,}4\,(t-2019)\) before the reform, that is \(-1{,}2\), \(-0{,}8\) and \(-0{,}4\) in 2016, 2017 and 2018. The coefficients before the reform form an increasing line that continues after the reform: the graph shows that the groups were not evolving in parallel."""),
+         titre='doubles différences et écart de tendance', titre_en='difference-in-differences and trend gap')
+
+# ---------------------------------------------------------------------------- 3.4.1
+_ajouter('EA.3.4p1',
+         retenir=['Avec un traitement et des perturbations persistants, les erreurs-types usuelles font détecter des effets inexistants : on groupe par individu, on agrège avant et après, ou l’on recourt au bootstrap par groupe.'],
+         retenir_en=['With persistent treatment and disturbances, the usual standard errors lead to detecting non-existent effects: one clusters by individual, aggregates before and after, or uses a cluster bootstrap.'],
+         qcm=[('Bertrand, Duflo et Mullainathan attribuent au hasard des lois fictives à des États américains. Avec les erreurs-types usuelles, l’effet de ces lois est significatif au niveau de 5 % :',
+               ['dans environ 5 % des cas', 'dans près de la moitié des cas', 'jamais', 'toujours'], 1,
+               'L’autocorrélation du traitement et des perturbations rend les erreurs-types usuelles beaucoup trop faibles.')],
+         qcm_en=[('Bertrand, Duflo and Mullainathan randomly assign fictitious laws to US states. With the usual standard errors, the effect of these laws is significant at the 5% level:',
+                  ['in about 5% of cases', 'in nearly half of cases', 'never', 'always'], 1,
+                  'The autocorrelation of treatment and disturbances makes the usual standard errors far too small.')])
+
+# ---------------------------------------------------------------------------- 3.4.2
+_ajouter('EA.3.4p2',
+         retenir=['Le coefficient de la date qui précède la réforme est fixé à zéro : chaque coefficient est une double différence entre sa date et cette date de référence.'],
+         retenir_en=['The coefficient of the date preceding the reform is set to zero: each coefficient is a difference-in-differences between its date and this reference date.'],
+         qcm=[('Dans une étude d’événement, les coefficients antérieurs à la réforme sont nuls, sauf un écart qui apparaît brusquement deux dates avant, au moment de l’annonce de la mesure. Cela suggère :',
+               ['une différence de tendances', 'une anticipation de la réforme', 'un effet de la réforme qui s’estompe', 'des erreurs-types mal calculées'], 1,
+               'Les individus réagissent à l’annonce : il faut prendre pour référence une date antérieure à l’annonce.')],
+         qcm_en=[('In an event study, the coefficients before the reform are zero, except for a gap that suddenly appears two dates before, when the measure is announced. This suggests:',
+                  ['a difference in trends', 'anticipation of the reform', 'an effect of the reform that fades', 'wrongly computed standard errors'], 1,
+                  'Individuals react to the announcement: a date before the announcement should be taken as reference.')])
+
+# ---------------------------------------------------------------------------- 3.4.3
+_ajouter('EA.3.4p3',
+         retenir=['L’estimateur de Callaway et Sant’Anna estime un effet par cohorte et par date en ne comparant qu’à des individus jamais ou pas encore traités, puis agrège ces effets avec des poids positifs.'],
+         retenir_en=['The Callaway and Sant’Anna estimator estimates one effect per cohort and date by comparing only with never-treated or not-yet-treated individuals, then aggregates these effects with positive weights.'],
+         fin=(r"""Trois groupes, sans tendance et de résultat nul sans traitement, sont observés aux dates 1, 2 et 3. Le groupe précoce est traité à partir de la date 2, avec un effet de 2 à la date 2 et de 4 à la date 3. Le groupe tardif est traité à la date 3, avec un effet de 2. Le troisième groupe n'est jamais traité.
+
+(a) Calculer les doubles différences qui comparent le groupe précoce au groupe jamais traité entre les dates 1 et 2, le groupe tardif au groupe jamais traité entre les dates 2 et 3, et le groupe précoce au groupe tardif entre les dates 1 et 2.
+
+(b) Calculer la double différence qui compare le groupe tardif au groupe précoce entre les dates 2 et 3. Commenter.
+
+(c) Quelle comparaison un estimateur robuste, comme celui de Callaway et Sant'Anna, retiendrait-il pour estimer l'effet sur le groupe tardif à la date 3 ?""",
+              r"""(a) Les résultats valent 0, 2 et 4 pour le groupe précoce, 0, 0 et 2 pour le groupe tardif, 0, 0 et 0 pour le groupe jamais traité. Le groupe précoce comparé au groupe jamais traité entre les dates 1 et 2 donne \(2-0=2\) ; le groupe tardif comparé au groupe jamais traité entre les dates 2 et 3 donne \(2-0=2\) ; le groupe précoce comparé au groupe tardif, pas encore traité, entre les dates 1 et 2 donne \(2-0=2\). Ces trois comparaisons retrouvent l'effet de première année, 2.
+
+(b) Le groupe tardif progresse de 2 entre les dates 2 et 3, le groupe précoce de \(4-2=2\) : la double différence vaut \(2-2=0\), alors que l'effet sur le groupe tardif vaut 2. Le groupe de contrôle, déjà traité, progresse sous l'effet de son propre traitement, qui croît avec le temps, et cette progression est retranchée à tort.
+
+(c) L'effet sur le groupe tardif à la date 3 serait estimé en comparant son évolution entre la date 2, dernière date avant son traitement, et la date 3 à celle du groupe jamais traité : \(2-0=2\). Le groupe précoce, déjà traité, n'est jamais utilisé comme contrôle."""),
+         fin_en=(r"""Three groups, with no trend and a zero outcome without treatment, are observed at dates 1, 2 and 3. The early group is treated from date 2, with an effect of 2 at date 2 and of 4 at date 3. The late group is treated at date 3, with an effect of 2. The third group is never treated.
+
+(a) Compute the differences-in-differences that compare the early group with the never-treated group between dates 1 and 2, the late group with the never-treated group between dates 2 and 3, and the early group with the late group between dates 1 and 2.
+
+(b) Compute the difference-in-differences that compares the late group with the early group between dates 2 and 3. Comment.
+
+(c) Which comparison would a robust estimator, such as that of Callaway and Sant'Anna, use to estimate the effect on the late group at date 3?""",
+                 r"""(a) The outcomes are 0, 2 and 4 for the early group, 0, 0 and 2 for the late group, 0, 0 and 0 for the never-treated group. The early group compared with the never-treated group between dates 1 and 2 gives \(2-0=2\); the late group compared with the never-treated group between dates 2 and 3 gives \(2-0=2\); the early group compared with the late group, not yet treated, between dates 1 and 2 gives \(2-0=2\). These three comparisons recover the first-year effect, 2.
+
+(b) The late group rises by 2 between dates 2 and 3, the early group by \(4-2=2\): the difference-in-differences is \(2-2=0\), whereas the effect on the late group is 2. The control group, already treated, rises because of its own treatment, which grows over time, and this rise is wrongly subtracted.
+
+(c) The effect on the late group at date 3 would be estimated by comparing its change between date 2, the last date before its treatment, and date 3 with that of the never-treated group: \(2-0=2\). The early group, already treated, is never used as a control."""),
+         titre='une comparaison interdite', titre_en='a forbidden comparison')
+
+# ---------------------------------------------------------------------------- 4.1.1
+_ajouter('EA.4.1p1',
+         retenir=['Un instrument doit être pertinent, corrélé avec la variable endogène, et exogène, comme tiré au sort et sans effet direct sur le résultat ; la pertinence se teste, l’exogénéité se défend par le raisonnement.',
+                  'Une erreur de mesure indépendante d’un régresseur biaise sa pente vers zéro : c’est le biais d’atténuation.'],
+         retenir_en=['An instrument must be relevant, correlated with the endogenous variable, and exogenous, as good as randomly assigned and with no direct effect on the outcome; relevance can be tested, exogeneity must be argued.',
+                     'An independent measurement error in a regressor biases its slope towards zero: this is attenuation bias.'],
+         qcm=[('La moitié de la variance d’un régresseur observé est due à une erreur de mesure indépendante. Si la vraie pente vaut 2, les moindres carrés convergent vers :',
+               ['2', '1', '4', '0'], 1,
+               'La pente est multipliée par la part du signal dans la variance, ici 0,5.')],
+         qcm_en=[('Half the variance of an observed regressor is due to an independent measurement error. If the true slope is 2, least squares converge to:',
+                  ['2', '1', '4', '0'], 1,
+                  'The slope is multiplied by the share of the signal in the variance, here 0.5.')])
+
+# ---------------------------------------------------------------------------- 4.1.2
+_ajouter('EA.4.1p2',
+         retenir=['Les doubles moindres carrés projettent les régresseurs sur les instruments, puis appliquent les moindres carrés ; faire la seconde étape à la main donne le bon coefficient mais de faux écarts-types.'],
+         retenir_en=['Two-stage least squares projects the regressors on the instruments, then applies least squares; doing the second stage by hand gives the right coefficient but wrong standard errors.'],
+         qcm=[('Avec une statistique de Fisher de première étape de 9, le biais des doubles moindres carrés vaut approximativement, en proportion de celui des moindres carrés :',
+               ['90 %', '10 %', '1 %', '50 %'], 1,
+               'Le rapport des biais vaut approximativement \\(1/(F+1)=1/10\\).')],
+         qcm_en=[('With a first-stage F statistic of 9, the bias of two-stage least squares is approximately, as a proportion of that of least squares:',
+                  ['90%', '10%', '1%', '50%'], 1,
+                  'The ratio of the biases is approximately \\(1/(F+1)=1/10\\).')],
+         fin=(r"""Dans un échantillon, on dispose des moments empiriques suivants entre un instrument \(Z\), une variable endogène \(X\) et un résultat \(Y\) : \(\widehat{\text{\textbf{Cov}}}(Z,X)=0{,}4\), \(\widehat{\text{\textbf{Cov}}}(Z,Y)=1{,}2\), \(\widehat{\text{\textbf{Var}}}(Z)=2\), \(\widehat{\text{\textbf{Var}}}(X)=1\) et \(\widehat{\text{\textbf{Cov}}}(X,Y)=2{,}5\).
+
+(a) Calculer la pente des moindres carrés de \(Y\) sur \(X\), puis l'estimateur des variables instrumentales.
+
+(b) Calculer les pentes de la première étape et de la forme réduite, et retrouver l'estimateur de (a).
+
+(c) La statistique de Fisher de la première étape vaut 4. Que peut-on dire de l'estimation de (a) ?""",
+              r"""(a) La pente des moindres carrés vaut \(2{,}5/1=2{,}5\), l'estimateur des variables instrumentales \(1{,}2/0{,}4=3\).
+
+(b) La pente de la première étape vaut \(0{,}4/2=0{,}2\) et celle de la forme réduite \(1{,}2/2=0{,}6\). Leur rapport, \(0{,}6/0{,}2=3\), est bien l'estimateur de Wald.
+
+(c) Une statistique de Fisher de 4, inférieure à 10, signale un instrument faible. Le biais des variables instrumentales vaut alors approximativement le cinquième de celui des moindres carrés, et l'estimation est très imprécise : il faut s'appuyer sur des intervalles de confiance robustes aux instruments faibles, comme ceux d'Anderson et Rubin, ou chercher un instrument plus fort."""),
+         fin_en=(r"""In a sample, the following empirical moments between an instrument \(Z\), an endogenous variable \(X\) and an outcome \(Y\) are available: \(\widehat{\text{\textbf{Cov}}}(Z,X)=0{,}4\), \(\widehat{\text{\textbf{Cov}}}(Z,Y)=1{,}2\), \(\widehat{\text{\textbf{Var}}}(Z)=2\), \(\widehat{\text{\textbf{Var}}}(X)=1\) and \(\widehat{\text{\textbf{Cov}}}(X,Y)=2{,}5\).
+
+(a) Compute the least squares slope of \(Y\) on \(X\), then the instrumental variables estimator.
+
+(b) Compute the slopes of the first stage and of the reduced form, and recover the estimator of (a).
+
+(c) The first-stage F statistic is 4. What can be said about the estimate of (a)?""",
+                 r"""(a) The least squares slope is \(2{,}5/1=2{,}5\), the instrumental variables estimator \(1{,}2/0{,}4=3\).
+
+(b) The first-stage slope is \(0{,}4/2=0{,}2\) and the reduced-form slope \(1{,}2/2=0{,}6\). Their ratio, \(0{,}6/0{,}2=3\), is indeed the Wald estimator.
+
+(c) An F statistic of 4, below 10, signals a weak instrument. The bias of instrumental variables is then approximately a fifth of that of least squares, and the estimate is very imprecise: one should rely on confidence intervals robust to weak instruments, such as Anderson and Rubin's, or look for a stronger instrument."""),
+         titre='variables instrumentales avec un instrument faible', titre_en='instrumental variables with a weak instrument')
+
+# ---------------------------------------------------------------------------- 4.1.3
+_ajouter('EA.4.1p3',
+         retenir=['En l’absence de défieurs, la part des toujours-traités est la proportion de traités quand l’instrument vaut 0, et celle des complieurs le coefficient de la première étape.'],
+         retenir_en=['In the absence of defiers, the share of always-takers is the proportion treated when the instrument equals 0, and the share of compliers the first-stage coefficient.'],
+         qcm=[('Parmi les individus dont l’instrument vaut 0, 15 % sont traités ; parmi ceux dont il vaut 1, 55 %. Sous monotonie, la part des complieurs vaut :',
+               ['15 %', '40 %', '45 %', '55 %'], 1,
+               'C’est la différence des proportions de traités : \\(55-15=40\\) points.')],
+         qcm_en=[('Among individuals whose instrument equals 0, 15% are treated; among those whose instrument equals 1, 55%. Under monotonicity, the share of compliers is:',
+                  ['15%', '40%', '45%', '55%'], 1,
+                  'It is the difference in the proportions treated: \\(55-15=40\\) points.')],
+         fin=(r"""Des places dans un dispositif d'accompagnement sont proposées par tirage au sort à des demandeurs d'emploi. Parmi les personnes tirées au sort, 70 % entrent dans le dispositif ; parmi les autres, 20 % y entrent quand même, par une autre voie. Le revenu mensuel moyen un an plus tard vaut 1 150 euros chez les personnes tirées au sort et 900 euros chez les autres. Chez les personnes non tirées au sort qui sont entrées dans le dispositif, il vaut 1 400 euros.
+
+(a) Sous l'hypothèse de monotonie, calculer les parts des toujours-traités, des jamais-traités et des complieurs.
+
+(b) Calculer l'estimateur de Wald et l'interpréter.
+
+(c) Le revenu de 1 400 euros est celui de quel type d'individus ? Peut-on en déduire l'effet du dispositif sur ce type ?""",
+              r"""(a) La part des toujours-traités est la proportion de traités parmi les non tirés au sort, 20 % ; celle des jamais-traités la proportion de non-traités parmi les tirés au sort, 30 % ; celle des complieurs la différence des proportions de traités, \(70-20=50\) %.
+
+(b) L'estimateur de Wald vaut \((1\,150-900)/(0{,}7-0{,}2)=500\) euros. C'est l'effet moyen du dispositif sur les complieurs, les personnes qui y entrent parce qu'elles ont été tirées au sort et n'y seraient pas entrées sinon.
+
+(c) Parmi les personnes non tirées au sort, seuls les toujours-traités entrent dans le dispositif : 1 400 euros est le revenu moyen des toujours-traités avec traitement. On n'observe jamais ces personnes sans traitement, puisqu'elles entrent dans le dispositif quel que soit le tirage : leur résultat sans traitement, donc l'effet du dispositif sur elles, n'est pas identifié."""),
+         fin_en=(r"""Places in a support scheme are offered to jobseekers by lottery. Among those drawn, 70% enter the scheme; among the others, 20% enter anyway, through another route. The average monthly income one year later is 1,150 euros among those drawn and 900 euros among the others. Among those not drawn who entered the scheme, it is 1,400 euros.
+
+(a) Under the monotonicity assumption, compute the shares of always-takers, never-takers and compliers.
+
+(b) Compute the Wald estimator and interpret it.
+
+(c) Whose income is the 1,400 euros? Can the effect of the scheme on this type be deduced from it?""",
+                 r"""(a) The share of always-takers is the proportion treated among those not drawn, 20%; that of never-takers the proportion untreated among those drawn, 30%; that of compliers the difference in the proportions treated, \(70-20=50\)%.
+
+(b) The Wald estimator is \((1\,150-900)/(0{,}7-0{,}2)=500\) euros. It is the average effect of the scheme on compliers, the people who enter it because they were drawn and would not have entered otherwise.
+
+(c) Among those not drawn, only always-takers enter the scheme: 1,400 euros is the average income of always-takers with treatment. These people are never observed without treatment, since they enter the scheme whatever the draw: their outcome without treatment, hence the effect of the scheme on them, is not identified."""),
+         titre='types d’individus et effet local', titre_en='types of individuals and local effect')
+
+# ---------------------------------------------------------------------------- 4.2.1
+_ajouter('EA.4.2p1',
+         retenir=['Dans un plan flou, l’effet au seuil est le rapport du saut du résultat au saut de la probabilité de traitement : c’est un estimateur de Wald local.'],
+         retenir_en=['In a fuzzy design, the effect at the threshold is the ratio of the jump in the outcome to the jump in the probability of treatment: it is a local Wald estimator.'])
+
+# ---------------------------------------------------------------------------- 4.2.2
+_ajouter('EA.4.2p2',
+         retenir=['On vérifie la méthode par des seuils fictifs, où aucun saut ne doit apparaître, et par la continuité de la densité du score et des caractéristiques au seuil.'],
+         retenir_en=['The method is checked with placebo thresholds, where no jump should appear, and with the continuity of the density of the score and of the characteristics at the threshold.'],
+         qcm=[('On préfère des droites locales à de simples moyennes calculées de part et d’autre du seuil parce que :',
+               ['les droites utilisent plus d’observations', 'les moyennes sont biaisées lorsque le résultat varie avec le score', 'les moyennes ne fournissent pas d’écart-type', 'les droites éliminent la manipulation'], 1,
+               'Si le résultat croît avec le score, la différence des moyennes de part et d’autre du seuil surestime le saut.')],
+         qcm_en=[('Local lines are preferred to simple means computed on each side of the threshold because:',
+                  ['lines use more observations', 'means are biased when the outcome varies with the score', 'means provide no standard error', 'lines remove manipulation'], 1,
+                  'If the outcome increases with the score, the difference between the means on each side of the threshold overestimates the jump.')],
+         fin=(r"""Le résultat moyen dépend du score \(X\), réparti uniformément, selon la relation \(\mathbb{E}(Y\,|\,X)=2+0{,}5X+D\), où le traitement \(D\) vaut 1 lorsque \(X\geq 0\). L'effet du traitement vaut donc 1.
+
+(a) On compare les moyennes du résultat sur les intervalles \([-h,0[\) et \([0,h]\). Calculer leur différence en fonction de \(h\).
+
+(b) Quelle est l'estimation obtenue par une droite de chaque côté du seuil, sur les mêmes intervalles ?
+
+(c) Comment le biais de la comparaison des moyennes évolue-t-il avec la fenêtre \(h\) ? Pourquoi ne peut-on pas pour autant prendre une fenêtre aussi petite que possible ?""",
+              r"""(a) Sur \([-h,0[\), le score moyen vaut \(-h/2\) et le résultat moyen \(2-0{,}25h\) ; sur \([0,h]\), le score moyen vaut \(h/2\) et le résultat moyen \(3+0{,}25h\). La différence vaut \(1+0{,}5h\).
+
+(b) La relation est exactement linéaire de chaque côté : les deux droites ont pour valeurs au seuil 2 et 3, et l'estimation vaut 1, quelle que soit la fenêtre.
+
+(c) Le biais de la comparaison des moyennes, \(0{,}5h\), est proportionnel à la fenêtre : il disparaît quand \(h\) tend vers 0. Mais une fenêtre très petite ne contient que peu d'observations, et l'estimation devient très imprécise ; les droites locales permettent d'utiliser une fenêtre plus large pour un biais donné."""),
+         fin_en=(r"""The average outcome depends on the score \(X\), uniformly distributed, through the relation \(\mathbb{E}(Y\,|\,X)=2+0{,}5X+D\), where treatment \(D\) equals 1 when \(X\geq 0\). The effect of treatment is therefore 1.
+
+(a) The means of the outcome on the intervals \([-h,0[\) and \([0,h]\) are compared. Compute their difference as a function of \(h\).
+
+(b) What is the estimate obtained with one line on each side of the threshold, over the same intervals?
+
+(c) How does the bias of the comparison of means change with the bandwidth \(h\)? Why can one not simply take the smallest possible bandwidth?""",
+                 r"""(a) On \([-h,0[\), the average score is \(-h/2\) and the average outcome \(2-0{,}25h\); on \([0,h]\), the average score is \(h/2\) and the average outcome \(3+0{,}25h\). The difference is \(1+0{,}5h\).
+
+(b) The relation is exactly linear on each side: the two lines take the values 2 and 3 at the threshold, and the estimate is 1, whatever the bandwidth.
+
+(c) The bias of the comparison of means, \(0{,}5h\), is proportional to the bandwidth: it disappears as \(h\) tends to 0. But a very small bandwidth contains few observations, and the estimate becomes very imprecise; local lines allow a wider bandwidth for a given bias."""),
+         titre='moyennes locales et droites locales', titre_en='local means and local lines')
+
+# ---------------------------------------------------------------------------- 4.3.1
+_ajouter('EA.4.3p1',
+         retenir=['On peut aussi pondérer les non-traités par \\(p(\\textbf{x})/(1-p(\\textbf{x}))\\) : les non-traités qui ressemblent aux traités comptent davantage.'],
+         retenir_en=['One can also weight the untreated by \\(p(\\textbf{x})/(1-p(\\textbf{x}))\\): the untreated who resemble the treated count more.'],
+         qcm=[('Un non-traité a un score de propension de 0,75. Pour estimer l’effet sur les traités par pondération, son poids vaut :',
+               ['0,75', '3', '1/3', '4'], 1,
+               'Le poids vaut \\(0{,}75/0{,}25=3\\).')],
+         qcm_en=[('An untreated individual has a propensity score of 0.75. To estimate the effect on the treated by weighting, their weight is:',
+                  ['0.75', '3', '1/3', '4'], 1,
+                  'The weight is \\(0{,}75/0{,}25=3\\).')],
+         fin=(r"""Une population compte 100 jeunes, dont 80 bénéficient d'un programme, et 100 personnes plus âgées, dont 20 en bénéficient. Le revenu moyen vaut 1 600 euros chez les jeunes bénéficiaires et 1 000 euros chez les jeunes non-bénéficiaires, 2 300 euros chez les bénéficiaires plus âgés et 2 000 euros chez les non-bénéficiaires plus âgés. On suppose l'indépendance conditionnelle à l'âge.
+
+(a) Calculer le score de propension de chaque classe d'âge.
+
+(b) Calculer la comparaison naïve des revenus moyens des bénéficiaires et des non-bénéficiaires.
+
+(c) Estimer l'effet moyen sur les traités en pondérant les non-bénéficiaires par \(p/(1-p)\), puis vérifier le résultat en comparant les bénéficiaires et les non-bénéficiaires de chaque classe d'âge.""",
+              r"""(a) Le score vaut 0,8 chez les jeunes et 0,2 chez les plus âgés.
+
+(b) Le revenu moyen des bénéficiaires vaut \((80\times 1\,600+20\times 2\,300)/100=1\,740\) euros, celui des non-bénéficiaires \((20\times 1\,000+80\times 2\,000)/100=1\,800\) euros : la comparaison naïve donne \(-60\) euros, car les bénéficiaires sont surtout des jeunes, qui gagnent moins.
+
+(c) Les jeunes non-bénéficiaires reçoivent le poids \(0{,}8/0{,}2=4\), les plus âgés \(0{,}2/0{,}8=0{,}25\). La moyenne pondérée des non-bénéficiaires vaut \((20\times 4\times 1\,000+80\times 0{,}25\times 2\,000)/(20\times 4+80\times 0{,}25)=120\,000/100=1\,200\) euros, et l'effet sur les traités \(1\,740-1\,200=540\) euros. Par classe d'âge, l'effet vaut 600 euros chez les jeunes et 300 euros chez les plus âgés ; pondéré par la composition des bénéficiaires, il vaut bien \(0{,}8\times 600+0{,}2\times 300=540\) euros."""),
+         fin_en=(r"""A population has 100 young people, 80 of whom take part in a programme, and 100 older people, 20 of whom take part. The average income is 1,600 euros among young participants and 1,000 euros among young non-participants, 2,300 euros among older participants and 2,000 euros among older non-participants. Conditional independence given age is assumed.
+
+(a) Compute the propensity score of each age group.
+
+(b) Compute the naive comparison of the average incomes of participants and non-participants.
+
+(c) Estimate the average effect on the treated by weighting the non-participants by \(p/(1-p)\), then check the result by comparing participants and non-participants within each age group.""",
+                 r"""(a) The score is 0.8 among the young and 0.2 among the older.
+
+(b) The average income of participants is \((80\times 1\,600+20\times 2\,300)/100=1\,740\) euros, that of non-participants \((20\times 1\,000+80\times 2\,000)/100=1\,800\) euros: the naive comparison gives \(-60\) euros, because participants are mostly young people, who earn less.
+
+(c) Young non-participants receive the weight \(0{,}8/0{,}2=4\), older ones \(0{,}2/0{,}8=0{,}25\). The weighted mean of non-participants is \((20\times 4\times 1\,000+80\times 0{,}25\times 2\,000)/(20\times 4+80\times 0{,}25)=120\,000/100=1\,200\) euros, and the effect on the treated \(1\,740-1\,200=540\) euros. By age group, the effect is 600 euros among the young and 300 euros among the older; weighted by the composition of participants, it is indeed \(0{,}8\times 600+0{,}2\times 300=540\) euros."""),
+         titre='pondérer par le score de propension', titre_en='weighting by the propensity score')
+
+# ---------------------------------------------------------------------------- 4.3.2
+_ajouter('EA.4.3p2',
+         retenir=['La différence standardisée rapporte l’écart des moyennes à l’écart-type chez les traités ; elle juge l’ampleur du déséquilibre, indépendamment de la taille de l’échantillon.'],
+         retenir_en=['The standardised difference divides the gap between means by the standard deviation among the treated; it judges the size of the imbalance, independently of the sample size.'])
+
+# ---------------------------------------------------------------------------- 4.4.2
+_ajouter('EA.4.4p2',
+         retenir=['Avec \\(J\\) unités témoins, la plus petite probabilité critique possible vaut \\(1/(J+1)\\) ; on complète les placebos dans l’espace par des placebos dans le temps et par l’exclusion tour à tour des unités du témoin.'],
+         retenir_en=['With \\(J\\) control units, the smallest possible p-value is \\(1/(J+1)\\); placebos in space are complemented by placebos in time and by excluding the units of the control one at a time.'],
+         qcm=[('Avec 9 unités témoins, la plus petite probabilité critique d’un test par placebo vaut :',
+               ['0,01', '0,05', '0,1', '0,9'], 2,
+               'Elle vaut \\(1/(9+1)=0{,}1\\) : on ne peut pas conclure au niveau de 5 %.')],
+         qcm_en=[('With 9 control units, the smallest p-value of a placebo test is:',
+                  ['0.01', '0.05', '0.1', '0.9'], 2,
+                  'It is \\(1/(9+1)=0{,}1\\): no conclusion is possible at the 5% level.')],
+         fin=(r"""Une politique est évaluée par contrôle synthétique sur une unité traitée et 9 unités témoins. Pour chaque unité, on calcule le rapport \(R_j\) de l'écart quadratique moyen après la politique à l'écart quadratique moyen avant. Il vaut 3,1 pour l'unité traitée et 1,2, 0,8, 2,5, 1,9, 3,4, 1,1, 0,9, 1,6 et 1,3 pour les unités témoins traitées fictivement.
+
+(a) Calculer le rang de l'unité traitée et la probabilité critique du test par placebo.
+
+(b) Pourquoi classe-t-on les unités par ce rapport plutôt que par l'écart quadratique moyen après la politique ?
+
+(c) Combien d'unités témoins faudrait-il au minimum pour qu'une unité traitée classée au premier rang permette de conclure au niveau de 5 % ?""",
+              r"""(a) Une seule unité, de rapport 3,4, dépasse l'unité traitée, qui se classe donc au deuxième rang parmi 10 unités : la probabilité critique vaut \(2/10=0{,}2\), et l'on ne peut pas conclure à un effet.
+
+(b) Une unité mal reproduite avant la politique a de grands écarts après la politique, même sans effet. Diviser par l'écart avant la politique tient compte de la qualité de l'ajustement : seuls comptent les écarts qui dépassent nettement ceux que l'on observait déjà avant.
+
+(c) La probabilité critique minimale vaut \(1/(J+1)\), qui ne descend à 0,05 que si \(J+1\geq 20\) : il faut au moins 19 unités témoins."""),
+         fin_en=(r"""A policy is evaluated by synthetic control with one treated unit and 9 control units. For each unit, the ratio \(R_j\) of the root mean squared gap after the policy to the root mean squared gap before is computed. It is 3.1 for the treated unit and 1.2, 0.8, 2.5, 1.9, 3.4, 1.1, 0.9, 1.6 and 1.3 for the control units treated fictitiously.
+
+(a) Compute the rank of the treated unit and the p-value of the placebo test.
+
+(b) Why are units ranked by this ratio rather than by the root mean squared gap after the policy?
+
+(c) What minimum number of control units would be needed for a treated unit ranked first to allow a conclusion at the 5% level?""",
+                 r"""(a) Only one unit, with a ratio of 3.4, exceeds the treated unit, which is therefore ranked second among 10 units: the p-value is \(2/10=0{,}2\), and no effect can be concluded.
+
+(b) A unit poorly reproduced before the policy has large gaps after the policy, even without an effect. Dividing by the gap before the policy takes the quality of the fit into account: only the gaps that clearly exceed those already observed before count.
+
+(c) The minimum p-value is \(1/(J+1)\), which only falls to 0.05 if \(J+1\geq 20\): at least 19 control units are needed."""),
+         titre='placebos et probabilité critique', titre_en='placebos and p-value')
+
+# ---------------------------------------------------------------------------- glossaire
+_PAGES_GL = {'heterogeneite-inobservee': 'EA.3.1p2', 'effets-fixes': 'EA.3.2p1', 'effets-aleatoires': 'EA.3.2p2',
+             'test-hausman': 'EA.3.2p3', 'erreurs-types-groupees': 'EA.3.2p3', 'resultats-potentiels': 'EA.3.3p1',
+             'etude-evenement': 'EA.3.4p2', 'effet-local-traitement': 'EA.4.1p3', 'instrument-faible': 'EA.4.1p2',
+             'regression-discontinuite': 'EA.4.2p1', 'score-propension': 'EA.4.3p1', 'controle-synthetique': 'EA.4.4p1'}
+GL = [g[:4] + (_PAGES_GL.get(g[0], g[4]),) + g[5:] for g in GL]
+GL_EN = [g[:4] + (_PAGES_GL.get(g[0], g[4]),) + g[5:] for g in GL_EN]
+GL += [
+    ('exogeneite-stricte', 'Exogénéité stricte', 'strict exogeneity', ['exogénéité stricte'], 'EA.3.1p2',
+     'Hypothèse d’un modèle de panel selon laquelle la perturbation de chaque date est d’espérance nulle conditionnellement aux régresseurs de toutes les dates, passées et futures. Elle exclut les effets de rétroaction et justifie les estimateurs à effets fixes et en différences premières.'),
+    ('attrition', 'Attrition', 'attrition', ['attrition'], 'EA.3.1p1',
+     'Départ d’individus d’un panel en cours de route. Lorsque les individus qui sortent diffèrent de ceux qui restent, l’échantillon cesse d’être représentatif et les estimations peuvent être biaisées.'),
+    ('correlation-intra-individuelle', 'Corrélation intra-individuelle', 'within-individual correlation', ['corrélation intra-individuelle'], 'EA.3.2p2',
+     'Dans le modèle à effets aléatoires, corrélation entre les perturbations de deux dates d’un même individu, égale à la part de la variance de la perturbation due à l’effet individuel.'),
+    ('effet-moyen-traites', 'Effet moyen du traitement sur les traités', 'average treatment effect on the treated', ['effet moyen du traitement sur les traités', 'effet moyen sur les traités'], 'EA.3.3p1',
+     'Moyenne, sur les individus traités, de l’écart entre leur résultat avec traitement et celui qu’ils auraient eu sans traitement, qui n’est pas observé. C’est le paramètre que vise le plus souvent l’évaluation d’une politique existante.'),
+    ('experience-aleatoire', 'Expérience aléatoire', 'randomised experiment', ['expérience aléatoire', 'expériences aléatoires'], 'EA.3.3p1',
+     'Évaluation dans laquelle le traitement est attribué par tirage au sort. Le traitement est alors indépendant des résultats potentiels, et la différence des moyennes des traités et des non-traités estime sans biais l’effet moyen du traitement.'),
+    ('test-placebo', 'Test placebo', 'placebo test', ['tests placebo', 'test placebo'], 'EA.3.4p3',
+     'Vérification qui applique une méthode d’évaluation à une situation où aucun effet ne doit apparaître : une fausse date de réforme, un groupe non concerné ou un seuil fictif. Un effet significatif signale un défaut de la méthode.'),
+    ('support-commun', 'Support commun', 'common support', ['support commun'], 'EA.4.3p1',
+     'Hypothèse selon laquelle, pour toutes les caractéristiques des individus traités, il existe des individus non traités : le score de propension des traités reste strictement inférieur à 1.'),
+]
+GL_EN += [
+    ('exogeneite-stricte', 'Strict exogeneity', 'strict exogeneity', ['strict exogeneity'], 'EA.3.1p2',
+     'Assumption of a panel model under which the disturbance at each date has zero mean conditional on the regressors at all dates, past and future. It rules out feedback effects and justifies fixed effects and first-difference estimators.'),
+    ('attrition', 'Attrition', 'attrition', ['attrition'], 'EA.3.1p1',
+     'Departure of individuals from a panel along the way. When the individuals who leave differ from those who stay, the sample ceases to be representative and estimates may be biased.'),
+    ('correlation-intra-individuelle', 'Within-individual correlation', 'within-individual correlation', ['within-individual correlation'], 'EA.3.2p2',
+     'In the random effects model, correlation between the disturbances of two dates of the same individual, equal to the share of the variance of the disturbance due to the individual effect.'),
+    ('effet-moyen-traites', 'Average treatment effect on the treated', 'average treatment effect on the treated', ['average treatment effect on the treated', 'average effect on the treated'], 'EA.3.3p1',
+     'Average, over the treated individuals, of the gap between their outcome with treatment and the one they would have had without treatment, which is not observed. It is the parameter most often targeted by the evaluation of an existing policy.'),
+    ('experience-aleatoire', 'Randomised experiment', 'randomised experiment', ['randomised experiment', 'randomised experiments'], 'EA.3.3p1',
+     'Evaluation in which treatment is assigned by lottery. Treatment is then independent of the potential outcomes, and the difference between the means of the treated and the untreated estimates the average treatment effect without bias.'),
+    ('test-placebo', 'Placebo test', 'placebo test', ['placebo tests', 'placebo test'], 'EA.3.4p3',
+     'Check that applies an evaluation method to a situation where no effect should appear: a false reform date, a group not concerned or a fictitious threshold. A significant effect signals a flaw in the method.'),
+    ('support-commun', 'Common support', 'common support', ['common support'], 'EA.4.3p1',
+     'Assumption that, for all the characteristics of the treated individuals, there exist untreated individuals: the propensity score of the treated remains strictly below 1.'),
+]
+
+# ---------------------------------------------------------------------------- codes Python : listings ajoutés en décembre 2026
+PY['EA.3.1'][0] = CHARGER + '''
+import statsmodels.formula.api as smf
+print(fat["year"].value_counts().sort_index())               # 48 États chaque année : panel cylindré
+print(fat[["frate", "beertax"]].describe())
+def part_inter(v, g):                                         # part inter-individuelle de la variabilité
+    m = v.groupby(g).transform("mean")
+    return ((m - v.mean()) ** 2).sum() / ((v - v.mean()) ** 2).sum()
+print(part_inter(fat["frate"], fat["state"]), part_inter(fat["beertax"], fat["state"]))
+print(smf.ols("frate ~ beertax", data=fat[fat["year"] == 1982]).fit().params)   # coupe de 1982
+print(smf.ols("frate ~ beertax", data=fat[fat["year"] == 1988]).fit().params)   # coupe de 1988'''
+PY['EA.3.1'][1] += '''
+fat = fat.sort_values(["state", "year"])
+fd = fat.groupby("state")[["frate", "beertax"]].diff()        # différences d'une année sur l'autre
+fd["state"] = fat["state"]
+fd = fd.dropna()
+res = smf.ols("frate ~ beertax", data=fd).fit(cov_type="cluster", cov_kwds={"groups": fd["state"]})
+print(res.params["beertax"], res.bse["beertax"])'''
+PY['EA.3.2'] = [CHARGER + '''
+import statsmodels.formula.api as smf
+lsdv = smf.ols("frate ~ beertax + C(state)", data=fat).fit()  # une indicatrice par État
+print(lsdv.params["beertax"], lsdv.rsquared)                  # même pente que les effets fixes ; R2 du modèle à indicatrices
+fat["y_c"] = fat["frate"] - fat.groupby("state")["frate"].transform("mean")    # centrage sur les moyennes des États
+fat["x_c"] = fat["beertax"] - fat.groupby("state")["beertax"].transform("mean")
+intra = smf.ols("y_c ~ 0 + x_c", data=fat).fit()              # effets fixes : régression des données centrées
+print(intra.params["x_c"], intra.rsquared)                    # R2 intra-individuel''',
+                 '''fat["mbeertax"] = fat.groupby("state")["beertax"].transform("mean")   # moyenne de la taxe de chaque État
+mundlak = smf.ols("frate ~ beertax + mbeertax", data=fat).fit(cov_type="cluster", cov_kwds={"groups": fat["state"]})
+print(mundlak.summary().tables[1])                            # test de la nullité de gamma'''] + PY['EA.3.2']
+PY['EA.3.3'].append('''d["y2"] = d["y"] + 0.5 * d["traite"] * (d["annee"] - 2018)   # progression plus rapide des entreprises aidées
+print(d.groupby(["traite", "apres"])["y2"].mean())
+groupes = {"groups": d["id"]}
+reg2 = smf.ols("y2 ~ traite * apres", data=d).fit(cov_type="cluster", cov_kwds=groupes)
+print(reg2.params["traite:apres"], reg2.bse["traite:apres"])  # doubles différences biaisées
+d["tendance"] = (d["annee"] - 2018) * d["traite"]            # tendance propre au groupe traité
+reg3 = smf.ols("y2 ~ traite + C(annee) + traite:apres + tendance", data=d).fit(cov_type="cluster", cov_kwds=groupes)
+print(reg3.params[["tendance", "traite:apres"]], reg3.bse[["tendance", "traite:apres"]])''')
+PY['EA.3.4'][0] += '''
+etude2 = PanelOLS.from_formula("y2 ~ rm3 + rm2 + r0 + r1 + r2 + EntityEffects + TimeEffects",
+                               data=d.set_index(["id", "annee"])).fit(cov_type="clustered", cluster_entity=True)
+print(etude2.summary.tables[1])                               # tendances non parallèles'''
+PY['EA.4.1'].append('''c95["prix_predit"] = etape1.fittedvalues  # Valeurs prédites de la première étape
+etape2 = smf.ols("lpacks ~ prix_predit + lincome", data=c95).fit()  # Seconde étape faite à la main
+print(etape2.params["prix_predit"], etape2.bse["prix_predit"])  # Même coefficient, mais écart-type faux
+dmc_u = IV2SLS.from_formula("lpacks ~ 1 + lincome + [lprice ~ salestax + cigtax]", data=c95).fit(cov_type="unadjusted")
+print(dmc_u.std_errors["lprice"])  # Écart-type correct des doubles moindres carrés
+fr = smf.ols("lpacks ~ cigtax", data=c95).fit()  # Forme réduite avec la seule taxe spécifique
+pe = smf.ols("lprice ~ cigtax", data=c95).fit()  # Première étape avec la seule taxe spécifique
+print(fr.params["cigtax"] / pe.params["cigtax"])  # Estimateur de Wald''')
+PY['EA.4.2'].append('''for c0 in [7, 8, 12, 13]:  # Seuils fictifs : aucun saut attendu
+    x = note - c0
+    w = np.maximum(0, 1 - np.abs(x) / 2)
+    garde = (w > 0) & ((note >= 10) == (c0 >= 10))  # Du côté du seuil où le traitement ne change pas
+    e = pd.DataFrame({"y": y, "x": x, "fictif": (x >= 0).astype(int)})[garde]
+    m = smf.wls("y ~ fictif * x", data=e, weights=w[garde]).fit(cov_type="HC1")
+    print(c0, round(m.params["fictif"], 3), round(m.bse["fictif"], 3))
+print(((note >= 9) & (note < 10)).sum(), ((note >= 10) & (note < 11)).sum())  # Effectifs de part et d'autre du seuil''')
+PY['EA.4.3'].append('''p = smf.logit("treat ~ " + x, data=lalonde).fit(disp=0).predict()  # Score de propension estimé par un logit
+print(np.quantile(p[lalonde.treat == 1], [0.1, 0.5, 0.9]), np.quantile(p[lalonde.treat == 0], [0.1, 0.5, 0.9]))  # Support commun
+t0 = lalonde.treat == 0
+w = p[t0] / (1 - p[t0])  # Poids des non-bénéficiaires
+print(lalonde.re78[~t0].mean() - np.average(lalonde.re78[t0], weights=w))  # Effet moyen sur les traités''')

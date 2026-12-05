@@ -1,12 +1,27 @@
 \section{Méthodes quasi expérimentales d'évaluation des politiques}
 
-Le chapitre précédent a présenté la méthode des doubles différences, qui compare l'évolution d'un groupe traité à celle d'un groupe témoin. Elle repose sur l'hypothèse de tendances parallèles, que les données ne permettent pas toujours de défendre. Ce chapitre présente quatre autres méthodes qui reconstituent, chacune à sa manière, ce qui se serait passé sans la politique. Les variables instrumentales exploitent une source de variation du traitement qui n'affecte pas directement le résultat. La régression sur discontinuité compare les individus situés juste au-dessus et juste au-dessous d'un seuil d'éligibilité. L'appariement compare chaque bénéficiaire à des non-bénéficiaires qui lui ressemblent sur les caractéristiques observées. Le contrôle synthétique, enfin, construit un témoin sur mesure pour une seule unité traitée, comme une région ou un pays. On reprend les notations des résultats potentiels de la section \lien{EA.3.3} : $Y_i(1)$ et $Y_i(0)$ sont les résultats de l'individu $i$ avec et sans traitement, et $D_i$ indique s'il est traité.
+Le chapitre précédent a présenté la méthode des doubles différences, qui compare l'évolution d'un groupe traité à celle d'un groupe témoin. Elle repose sur l'hypothèse de tendances parallèles, que les données ne permettent pas toujours de défendre. Ce chapitre présente quatre autres méthodes qui reconstituent, chacune à sa manière, ce qui se serait passé sans la politique. Les variables instrumentales exploitent une source de variation du traitement qui n'affecte pas directement le résultat. La régression sur discontinuité compare les individus situés juste au-dessus et juste au-dessous d'un seuil d'éligibilité. L'appariement compare chaque bénéficiaire à des non-bénéficiaires qui lui ressemblent sur les caractéristiques observées. Le contrôle synthétique, enfin, construit un témoin sur mesure pour une seule unité traitée, comme une région ou un pays. On reprend les notations des résultats potentiels de la section \lien{EA.3.3p1} : $Y_i(1)$ et $Y_i(0)$ sont les résultats de l'individu $i$ avec et sans traitement, et $D_i$ indique s'il est traité.
 
 \subsection{Les variables instrumentales en pratique}
 
-\subsubsection{Rappels et doubles moindres carrés}
+La méthode des variables instrumentales a été présentée dans le cours d'économétrie comme un remède à l'endogénéité. Cette section la reprend sous l'angle de l'évaluation des politiques : d'où vient l'endogénéité, ce qu'est un bon instrument, comment se calculent et se testent les doubles moindres carrés, et surtout ce que mesure l'estimateur lorsque l'effet du traitement varie d'un individu à l'autre.
 
-Lorsqu'une variable explicative est corrélée avec la perturbation, par exemple parce que le prix d'un bien est déterminé en même temps que la quantité demandée, les moindres carrés sont biaisés et non convergents. La méthode des variables instrumentales (section \lien{5.2.2}) utilise une variable $Z_i$, l'\emph{instrument}, qui vérifie deux conditions : elle est corrélée avec la variable endogène (\emph{pertinence}) et elle n'est pas corrélée avec la perturbation (\emph{exogénéité}), ce qui signifie qu'elle n'affecte le résultat qu'à travers la variable endogène. Avec plusieurs instruments, on utilise les doubles moindres carrés : on régresse d'abord la variable endogène sur les instruments et les variables exogènes (\emph{première étape}), puis le résultat sur la valeur prédite et les variables exogènes (\emph{seconde étape}).
+\subsubsection{Les sources d'endogénéité}
+
+Lorsqu'une variable explicative est corrélée avec la perturbation, les moindres carrés sont biaisés et non convergents (section \lien{5.2.2}). Trois situations conduisent à cette corrélation.
+\begin{itemize}[leftmargin=*]
+\item \textsc{Une variable omise.} Dans une équation de salaire, les aptitudes d'un individu augmentent à la fois son nombre d'années d'études et son salaire. Si elles ne sont pas observées, elles se trouvent dans la perturbation, qui est alors corrélée avec la durée des études : les moindres carrés attribuent aux études une partie de l'effet des aptitudes.
+\item \textsc{La simultanéité.} Le prix et la quantité d'un bien sont déterminés ensemble par l'offre et la demande. Un choc qui accroît la demande augmente à la fois la quantité et le prix : dans l'équation de demande, le prix est corrélé avec la perturbation.
+\item \textsc{Les erreurs de mesure.} Si l'on observe $X_i=X_i^*+e_i$ au lieu de la vraie valeur $X_i^*$, avec une erreur $e_i$ indépendante de variance $\sigma^2_e$, la pente des moindres carrés converge vers une valeur réduite :
+$$\underset{n\to+\infty}{\text{plim}}\,\widehat{b}_{\text{MCO}}=b\,\dfrac{\Var{X_i^*}}{\Var{X_i^*}+\sigma^2_e}$$
+C'est le \emph{biais d'atténuation} : si la moitié de la variance de la variable observée est du bruit, la pente estimée est deux fois trop faible.
+\end{itemize}
+
+En évaluation des politiques, la source la plus fréquente est la première, sous la forme de l'autosélection. Lorsque les individus choisissent d'être traités, ceux qui le choisissent diffèrent des autres par des caractéristiques qui influencent aussi le résultat, comme la motivation ou les perspectives d'emploi. Le traitement $D_i$ est alors corrélé avec la perturbation, et la comparaison des traités et des non-traités, ou une régression sur $D_i$, mêle l'effet du traitement et l'effet de ces caractéristiques.
+
+\subsubsection{Les deux conditions d'un instrument}
+
+La méthode des variables instrumentales utilise une variable $Z_i$, l'\emph{instrument}, qui vérifie deux conditions : elle est corrélée avec la variable endogène (\emph{pertinence}) et elle n'est pas corrélée avec la perturbation (\emph{exogénéité}). La seconde condition contient en fait deux exigences : l'instrument doit être comme tiré au sort par rapport aux facteurs inobservés, et il ne doit affecter le résultat qu'à travers la variable endogène, ce que l'on appelle la \emph{restriction d'exclusion}.
 
 Le graphe suivant résume ces deux conditions. L'instrument $Z$ agit sur le traitement $D$ ; un facteur inobservé $U$, comme la motivation, agit à la fois sur le traitement et sur le résultat $Y$, ce qui rend le traitement endogène ; l'instrument n'a pas d'autre chemin vers le résultat que celui qui passe par le traitement, et il n'est pas lié au facteur inobservé.
 \begin{center}
@@ -24,6 +39,14 @@ Le graphe suivant résume ces deux conditions. L'instrument $Z$ agit sur le trai
 \end{tikzpicture}
 \end{center}
 
+Les instruments convaincants viennent le plus souvent de règles institutionnelles ou d'accidents de l'histoire qui modifient le traitement de certains individus sans rapport avec leurs caractéristiques. \citet{AngristKrueger1991} utilisent le trimestre de naissance pour estimer l'effet des études sur le salaire : les lois sur l'obligation scolaire, qui autorisent à quitter l'école à un âge donné, font que les élèves nés en début d'année atteignent cet âge avec un peu moins d'années d'études que ceux nés en fin d'année. La distance entre le domicile pendant l'enfance et l'université la plus proche, qui réduit le coût des études, a été utilisée dans le même but. Dans une expérience où le traitement est proposé par tirage au sort mais n'est pas toujours accepté, le tirage au sort lui-même est un instrument idéal du traitement effectivement reçu.
+
+La pertinence se vérifie sur les données, en régressant la variable endogène sur l'instrument. L'exogénéité, en revanche, ne se teste pas : elle porte sur la relation entre l'instrument et une perturbation inobservée. Elle se défend par un raisonnement sur la façon dont l'instrument a été déterminé, et chaque instrument fait l'objet de critiques : le trimestre de naissance peut par exemple être lié au milieu social des parents, et la proximité d'une université au revenu de la région.
+
+\subsubsection{L'estimateur de Wald}
+
+Avec un seul régresseur et un seul instrument, l'estimateur des variables instrumentales prend une forme très simple, qui en livre l'intuition.
+
 \begin{prop}[Estimateur de Wald]
 Dans le modèle $Y_i=a+bX_i+u_i$, avec un seul instrument $Z_i$, l'estimateur des variables instrumentales est le rapport entre le coefficient de la régression de $Y_i$ sur $Z_i$ (\emph{forme réduite}) et celui de la régression de $X_i$ sur $Z_i$ (\emph{première étape}) :
 $$\widehat{b}_{\text{VI}}=\dfrac{\widehat{\text{\textbf{Cov}}}(Z,Y)}{\widehat{\text{\textbf{Cov}}}(Z,X)}=\dfrac{\widehat{\text{\textbf{Cov}}}(Z,Y)/\widehat{\text{\textbf{Var}}}(Z)}{\widehat{\text{\textbf{Cov}}}(Z,X)/\widehat{\text{\textbf{Var}}}(Z)}$$
@@ -33,17 +56,47 @@ $$\widehat{b}_{\text{VI}}=\dfrac{\widehat{\text{\textbf{Cov}}}(Z,Y)}{\widehat{\t
 L'estimateur des variables instrumentales annule la covariance empirique entre l'instrument et les résidus : $\widehat{\text{\textbf{Cov}}}(Z,Y-\widehat{a}-\widehat{b}X)=0$, soit $\widehat{\text{\textbf{Cov}}}(Z,Y)=\widehat{b}\,\widehat{\text{\textbf{Cov}}}(Z,X)$. On divise les deux covariances par $\widehat{\text{\textbf{Var}}}(Z)$ pour faire apparaître les deux pentes.
 \end{proof}
 
-L'effet de $X$ sur $Y$ est donc l'effet de l'instrument sur $Y$, rapporté à l'effet de l'instrument sur $X$. Lorsque l'instrument n'a presque pas d'effet sur $X$, le dénominateur est proche de 0 : c'est le problème des instruments faibles.
+L'effet de $X$ sur $Y$ est donc l'effet de l'instrument sur $Y$, rapporté à l'effet de l'instrument sur $X$. Le raisonnement est celui d'une règle de trois : si l'instrument augmente $X$ de 2 unités et $Y$ de 6 unités, et s'il n'agit sur $Y$ qu'à travers $X$, chaque unité de $X$ augmente $Y$ de 3 unités. Lorsque l'instrument est binaire, les deux pentes sont des différences de moyennes entre les individus pour lesquels il vaut 1 et ceux pour lesquels il vaut 0 :
+$$\widehat{b}_{\text{VI}}=\dfrac{\overline{\textbf{Y}}_{Z=1}-\overline{\textbf{Y}}_{Z=0}}{\overline{\textbf{X}}_{Z=1}-\overline{\textbf{X}}_{Z=0}}$$
+Lorsque l'instrument n'a presque pas d'effet sur $X$, le dénominateur est proche de 0 : c'est le problème des instruments faibles, présenté à la page suivante.
 
 \begin{appli}
-Dans l'exemple des cigarettes traité plus bas, supposons qu'une hausse de la taxe spécifique augmente le prix réel du paquet de 8~\% et réduise la consommation de 10~\%. L'élasticité-prix estimée par les variables instrumentales vaut alors $-10/8=-1{,}25$. La taxe ne sert qu'à isoler une variation du prix qui n'a pas pour origine la demande, et l'effet de la taxe sur la consommation est rapporté à son effet sur le prix.
+Dans l'exemple des cigarettes traité plus loin, supposons qu'une hausse de la taxe spécifique augmente le prix réel du paquet de 8~\% et réduise la consommation de 10~\%. L'élasticité-prix estimée par les variables instrumentales vaut alors $-10/8=-1{,}25$. La taxe ne sert qu'à isoler une variation du prix qui n'a pas pour origine la demande, et l'effet de la taxe sur la consommation est rapporté à son effet sur le prix.
 \end{appli}
 
-\subsubsection{Instruments faibles et tests}
+\subsubsection{Première et seconde étape}
 
-Un instrument faible rend l'estimateur très imprécis, et biaisé vers les moindres carrés même dans de grands échantillons. \citet{StaigerStock1997} proposent de juger la force des instruments par la statistique de Fisher du test de nullité de leurs coefficients en première étape : une valeur inférieure à 10 signale des instruments faibles. Lorsque les instruments sont plus nombreux que les variables endogènes, on peut tester leur cohérence par le test de suridentification de \citet{Sargan1958} : si tous sont exogènes, ils doivent conduire à des estimations proches. Ce test ne valide jamais l'exogénéité d'un instrument isolé ; elle se justifie par le raisonnement économique. Enfin, le test de Wu-Hausman compare les moindres carrés et les variables instrumentales : s'ils ne diffèrent pas significativement, la variable n'est pas jugée endogène.
+Avec plusieurs instruments, on combine leurs informations par les doubles moindres carrés. On régresse d'abord la variable endogène sur les instruments et les variables exogènes (\emph{première étape}), puis le résultat sur la valeur prédite et les variables exogènes (\emph{seconde étape}). La valeur prédite de la première étape ne conserve de la variable endogène que la part expliquée par les instruments et les variables exogènes : cette part n'est pas corrélée avec la perturbation, et la seconde étape peut l'utiliser sans biais dans les grands échantillons.
 
-L'estimateur de Wald permet de comprendre ces deux défauts. Lorsque l'effet de l'instrument sur la variable endogène est proche de zéro, de petites erreurs d'estimation du dénominateur produisent de très grandes variations du rapport, et une corrélation, même faible, entre l'instrument et la perturbation est amplifiée par la division. Dans un échantillon fini, la première étape ajuste en outre une partie de l'aléa de la variable endogène, si bien que la valeur prédite reste un peu corrélée avec la perturbation : moins l'instrument est informatif, plus cette part d'aléa domine, et plus l'estimateur se rapproche des moindres carrés.
+En notation matricielle, on note $\textbf{X}$ la matrice des $k$ régresseurs, endogènes et exogènes, et $\textbf{Z}$ la matrice des $m$ variables exogènes, qui comprend les instruments et les régresseurs exogènes. La première étape remplace $\textbf{X}$ par sa projection $\widehat{\textbf{X}}:=\textbf{P}_{\textbf{Z}}\textbf{X}$, où $\textbf{P}_{\textbf{Z}}:=\textbf{Z}\left(\textbf{Z}^T\textbf{Z}\right)^{-1}\textbf{Z}^T$, et la seconde étape donne :
+$$\widehat{\textbf{b}}_{\text{DMC}}=\left(\widehat{\textbf{X}}^T\widehat{\textbf{X}}\right)^{-1}\widehat{\textbf{X}}^T\textbf{y}=\left(\textbf{X}^T\textbf{P}_{\textbf{Z}}\textbf{X}\right)^{-1}\textbf{X}^T\textbf{P}_{\textbf{Z}}\textbf{y}$$
+La seconde égalité vient de ce que la matrice $\textbf{P}_{\textbf{Z}}$ est symétrique et idempotente. L'estimation n'est possible que si les instruments sont au moins aussi nombreux que les régresseurs endogènes, $m\geq k$ : c'est la \emph{condition d'ordre}. Lorsque $m=k$, le modèle est dit \emph{juste identifié}, et l'estimateur se simplifie en $\left(\textbf{Z}^T\textbf{X}\right)^{-1}\textbf{Z}^T\textbf{y}$, dont l'estimateur de Wald est le cas particulier à un régresseur ; lorsque $m>k$, il est \emph{suridentifié}.
+
+\begin{vigilance}[Ne pas faire la seconde étape à la main]
+Appliquer soi-même les moindres carrés à la seconde étape donne le bon coefficient, mais de faux écarts-types. Le logiciel calcule en effet les résidus avec la valeur prédite $\widehat{\textbf{X}}$, alors que les résidus du modèle sont $\textbf{y}-\textbf{X}\widehat{\textbf{b}}_{\text{DMC}}$, calculés avec la variable observée. Les fonctions dédiées, comme \texttt{ivreg} sous R ou \texttt{IV2SLS} en Python, font le calcul correct.
+\end{vigilance}
+
+\subsubsection{Instruments faibles}
+
+Un instrument faible rend l'estimateur très imprécis, et biaisé vers les moindres carrés même dans de grands échantillons. L'estimateur de Wald permet de comprendre ces deux défauts. Lorsque l'effet de l'instrument sur la variable endogène est proche de zéro, de petites erreurs d'estimation du dénominateur produisent de très grandes variations du rapport, et une corrélation, même faible, entre l'instrument et la perturbation est amplifiée par la division. Dans un échantillon fini, la première étape ajuste en outre une partie de l'aléa de la variable endogène, si bien que la valeur prédite reste un peu corrélée avec la perturbation : moins l'instrument est informatif, plus cette part d'aléa domine, et plus l'estimateur se rapproche des moindres carrés.
+
+\citet{StaigerStock1997} proposent de juger la force des instruments par la statistique de Fisher du test de nullité de leurs coefficients en première étape. Le biais des doubles moindres carrés vaut approximativement celui des moindres carrés, divisé par cette statistique augmentée de 1 :
+$$\dfrac{\text{biais}\left(\widehat{b}_{\text{DMC}}\right)}{\text{biais}\left(\widehat{b}_{\text{MCO}}\right)}\approx\dfrac{1}{F+1}$$
+Une statistique inférieure à 10 signale des instruments faibles, dont le biais dépasse le dixième de celui des moindres carrés : les doubles moindres carrés n'apportent alors pas grand-chose. La règle s'applique à la statistique robuste à l'hétéroscédasticité lorsque les perturbations sont hétéroscédastiques.
+
+\begin{appli}
+\citet{BoundJaegerBaker1995} reprennent l'étude du trimestre de naissance de \citet{AngristKrueger1991}, qui utilise des dizaines d'instruments formés en croisant le trimestre et l'année de naissance. Pris ensemble, ces instruments sont faibles. En les remplaçant par des variables tirées au hasard, sans aucun lien avec les études, ils obtiennent des estimations proches de celles des moindres carrés, avec des écarts-types d'apparence raisonnable. Des instruments nombreux et faibles peuvent donc reproduire le biais des moindres carrés tout en donnant une impression de précision.
+\end{appli}
+
+Face à des instruments faibles, il vaut mieux réduire leur nombre en ne gardant que les plus forts, et recourir à des intervalles de confiance qui restent valables quelle que soit leur force, comme ceux du test d'Anderson et Rubin, plutôt qu'aux écarts-types usuels.
+
+\subsubsection{Suridentification et test d'endogénéité}
+
+Lorsque les instruments sont plus nombreux que les variables endogènes, chacun d'eux fournit sa propre estimation : avec deux instruments, on peut calculer deux estimateurs de Wald. Si tous sont exogènes, ces estimations visent la même valeur et doivent être proches. Le test de suridentification de \citet{Sargan1958} formalise cette idée : on régresse les résidus des doubles moindres carrés sur toutes les variables exogènes, et la statistique $n R^2$ de cette régression suit, sous l'hypothèse nulle d'exogénéité de tous les instruments, une loi du $\chi^2$ dont le nombre de degrés de liberté est le nombre d'instruments en excès. Ce test ne valide jamais l'exogénéité d'un instrument isolé : si tous les instruments sont biaisés dans le même sens, leurs estimations concordent et le test ne détecte rien. L'exogénéité se justifie d'abord par le raisonnement économique.
+
+Le test de Wu-Hausman compare enfin les moindres carrés et les variables instrumentales : si les deux estimations ne diffèrent pas significativement, la variable n'est pas jugée endogène, et les moindres carrés, plus précis, peuvent être retenus. Il se calcule simplement sous la forme d'une \emph{fonction de contrôle}. On ajoute à l'équation du résultat le résidu de la première étape, qui contient la part de la variable endogène non expliquée par les instruments, donc sa part potentiellement corrélée avec la perturbation. Le coefficient de la variable endogène dans cette régression est l'estimateur des doubles moindres carrés, et un test de Student de nullité du coefficient du résidu est un test d'endogénéité.
+
+\subsubsection{Application : la demande de cigarettes}
 
 \begin{code}
 La base \texttt{CigarettesSW} du package \texttt{AER} donne, pour les 48 États contigus des États-Unis en 1985 et 1995, la consommation de cigarettes par habitant, le prix et les taxes. Le prix est endogène, car il résulte de l'équilibre entre l'offre et la demande. Les taxes, fixées par les États, modifient le prix sans être déterminées par la demande de chaque année : elles servent d'instruments pour estimer l'élasticité-prix de la demande en 1995 :
@@ -65,11 +118,45 @@ summary(dmc, vcov = sandwich, diagnostics = TRUE) # Doubles moindres carrés et 
 \end{lstlisting}
 
 Les moindres carrés estiment l'élasticité-prix à $-1{,}41$, les doubles moindres carrés à $-1{,}28$, avec un écart-type robuste de 0,24 : une hausse de 10~\% du prix réel réduit la consommation d'environ 13~\%. La statistique de Fisher de la première étape vaut 229 : les instruments sont très forts. Le test de Sargan (statistique de 0,33) ne rejette pas la cohérence des deux instruments, et le test de Wu-Hausman (3,82) ne rejette l'exogénéité du prix qu'au niveau de 10~\%. L'élasticité-revenu, de 0,28, n'est pas significative.
+
+On compare ensuite la seconde étape faite à la main et les doubles moindres carrés, puis l'on calcule l'estimateur de Wald avec la seule taxe spécifique comme instrument :
+
+\begin{lstlisting}
+etape2 <- lm(log(packs) ~ fitted(etape1) + log(rincome), data = c95) # Seconde étape faite à la main
+round(summary(etape2)$coefficients[2, 1:2], 3) # Même coefficient, mais écart-type faux
+round(summary(dmc)$coefficients[2, 1:2], 3) # Écart-type correct des doubles moindres carrés
+fr <- lm(log(packs) ~ cigtax, data = c95) # Forme réduite avec la seule taxe spécifique
+pe <- lm(log(rprice) ~ cigtax, data = c95) # Première étape avec la seule taxe spécifique
+round(coef(fr)["cigtax"] / coef(pe)["cigtax"], 2) # Estimateur de Wald
+\end{lstlisting}
+
+La seconde étape faite à la main donne bien le coefficient de $-1{,}28$, mais un écart-type usuel de 0,284, contre 0,263 pour le calcul correct. Avec la seule taxe spécifique, la forme réduite indique qu'un dollar de taxe par paquet réduit la consommation de 1,35~\%, et la première étape qu'il augmente le prix réel de 1,17~\% : l'estimateur de Wald vaut $-1{,}35/1{,}17\approx -1{,}15$, proche de l'estimation à deux instruments.
 \end{code}
 
-\subsubsection{L'effet local du traitement}
+\subsubsection{Quatre types d'individus}
 
-Lorsque l'effet du traitement varie d'un individu à l'autre, l'estimateur des variables instrumentales ne mesure pas l'effet moyen dans la population. \citet{ImbensAngrist1994} montrent qu'il mesure l'effet sur les individus dont l'instrument modifie le comportement. On suppose le traitement $D_i$ et l'instrument $Z_i$ binaires, et l'on note $D_i(1)$ et $D_i(0)$ les traitements que recevrait l'individu selon la valeur de l'instrument. Les \emph{complieurs} sont les individus tels que $D_i(1)=1$ et $D_i(0)=0$.
+Lorsque l'effet du traitement varie d'un individu à l'autre, l'estimateur des variables instrumentales ne mesure pas l'effet moyen dans la population. \citet{ImbensAngrist1994} montrent qu'il mesure l'effet sur les individus dont l'instrument modifie le comportement. On suppose le traitement $D_i$ et l'instrument $Z_i$ binaires, et l'on note $D_i(1)$ et $D_i(0)$ les traitements que recevrait l'individu selon la valeur de l'instrument. On distingue alors quatre types d'individus selon leur réaction à l'instrument :
+\begin{itemize}[leftmargin=*]
+\item Les \emph{toujours-traités} reçoivent le traitement quelle que soit la valeur de l'instrument : $D_i(0)=D_i(1)=1$.
+\item Les \emph{jamais-traités} ne le reçoivent jamais : $D_i(0)=D_i(1)=0$.
+\item Les \emph{complieurs} le reçoivent si, et seulement si, l'instrument vaut 1 : $D_i(1)=1$ et $D_i(0)=0$.
+\item Les \emph{défieurs} le reçoivent si, et seulement si, l'instrument vaut 0 ; l'hypothèse de monotonie, présentée plus bas, exclut leur existence.
+\end{itemize}
+
+Le type d'un individu n'est jamais observé, car on ne connaît son traitement que pour la valeur de l'instrument qu'il a reçue. Les données permettent seulement de former quatre cases, qui mélangent les types. En l'absence de défieurs, le tableau suivant indique leur composition :
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+ & $Z_i=0$ & $Z_i=1$\\
+\hline
+$D_i=1$ & toujours-traités & toujours-traités et complieurs\\
+$D_i=0$ & jamais-traités et complieurs & jamais-traités\\
+\hline
+\end{tabular}
+\end{center}
+Si l'instrument est tiré au sort, les types ont la même répartition dans les deux colonnes. La part des toujours-traités est donc la proportion de traités quand l'instrument vaut 0, la part des jamais-traités la proportion de non-traités quand il vaut 1, et la part des complieurs la différence entre les proportions de traités dans les deux colonnes, c'est-à-dire le coefficient de la première étape.
+
+\subsubsection{Le théorème de l'effet local moyen}
 
 \begin{prop}[Effet local moyen du traitement]
 On suppose que l'instrument est indépendant de $\left(Y_i(0),Y_i(1),D_i(0),D_i(1)\right)$, qu'il modifie le traitement de certains individus, $\P\left(D_i(1)\neq D_i(0)\right)>0$, et qu'il ne le modifie jamais en sens contraire, $D_i(1)\geq D_i(0)$ pour tout $i$ (\emph{monotonie}). Alors :
@@ -84,16 +171,13 @@ $$\dfrac{\E{Y_i\,|\,Z_i=1}-\E{Y_i\,|\,Z_i=0}}{\E{D_i\,|\,Z_i=1}-\E{D_i\,|\,Z_i=0
 \end{itemize}
 \end{proof}
 
-L'estimateur mesure donc l'effet local moyen du traitement (LATE, pour \emph{local average treatment effect}) : l'effet sur les complieurs, qui ne sont pas identifiables individuellement. Deux instruments valides peuvent ainsi donner des estimations différentes, parce qu'ils ne déplacent pas les mêmes individus. Dans l'exemple des cigarettes, l'élasticité estimée est celle de la demande face aux variations de prix induites par les taxes.
+L'estimateur mesure donc l'effet local moyen du traitement (LATE, pour \emph{local average treatment effect}) : l'effet sur les complieurs, qui ne sont pas identifiables individuellement. La preuve montre le rôle de chaque hypothèse. L'instrument ne modifie le traitement ni des toujours-traités ni des jamais-traités : leurs résultats sont, en moyenne, les mêmes dans les deux groupes définis par l'instrument, et ils disparaissent de la différence des moyennes. La monotonie exclut les défieurs, dont la contribution au numérateur, de signe opposé à celle des complieurs, pourrait compenser celle-ci et rendre le rapport ininterprétable.
 
-On distingue en effet quatre types d'individus selon leur réaction à l'instrument :
-\begin{itemize}[leftmargin=*]
-\item Les \emph{toujours-traités} reçoivent le traitement quelle que soit la valeur de l'instrument : $D_i(0)=D_i(1)=1$.
-\item Les \emph{jamais-traités} ne le reçoivent jamais : $D_i(0)=D_i(1)=0$.
-\item Les \emph{complieurs} le reçoivent si, et seulement si, l'instrument vaut 1.
-\item Les \emph{défieurs} le reçoivent si, et seulement si, l'instrument vaut 0 ; l'hypothèse de monotonie exclut leur existence.
-\end{itemize}
-L'instrument ne modifie le traitement ni des toujours-traités ni des jamais-traités : leurs résultats sont, en moyenne, les mêmes dans les deux groupes définis par l'instrument, et ils disparaissent de la différence des moyennes. Seuls les complieurs contribuent au numérateur comme au dénominateur.
+La monotonie est souvent plausible. Recevoir un bon de formation ne devrait dissuader personne de se former ; habiter près d'une université ne devrait détourner personne des études. Elle est plus discutable lorsque l'instrument peut pousser certains individus dans un sens et d'autres dans l'autre, par exemple une réforme qui rend une filière plus attractive pour les uns et moins pour les autres.
+
+\subsubsection{Interpréter l'effet local}
+
+Deux instruments valides peuvent donner des estimations différentes, parce qu'ils ne déplacent pas les mêmes individus. Dans l'exemple des cigarettes, l'élasticité estimée est celle de la demande face aux variations de prix induites par les taxes ; pour l'effet des études, la proximité d'une université déplace surtout des jeunes de milieux modestes, pour qui le coût des études est décisif, alors que l'obligation scolaire déplace des élèves qui auraient sinon quitté l'école au plus tôt. L'effet local n'est donc pas une imperfection de la méthode : c'est l'effet sur une population précise, qu'il faut décrire pour que l'estimation soit utile.
 
 \begin{appli}
 Des bons de formation sont attribués par tirage au sort. Parmi les personnes qui reçoivent un bon, 60~\% suivent la formation ; parmi les autres, 10~\% la suivent quand même, à leurs frais. Il y a donc 10~\% de toujours-traités, 50~\% de complieurs et 40~\% de jamais-traités. Si le revenu moyen des personnes qui ont reçu un bon dépasse de 1~000 euros celui des autres, l'estimateur de Wald vaut $1\,000/(0{,}6-0{,}1)=2\,000$ euros : c'est l'effet moyen de la formation sur les complieurs, les personnes que le bon a convaincues de se former.
@@ -101,15 +185,27 @@ Des bons de formation sont attribués par tirage au sort. Parmi les personnes qu
 
 La figure suivante représente ces groupes et montre que l'estimateur de Wald retrouve l'effet sur les complieurs, quels que soient les effets sur les autres types.
 
+L'effet sur les complieurs peut différer fortement de l'effet moyen dans la population. Dans l'exemple des bons, les toujours-traités, prêts à payer eux-mêmes leur formation, en attendaient sans doute beaucoup ; les jamais-traités, qui la refusent même gratuite, sans doute peu. Si l'on envisage de rendre la formation obligatoire, c'est l'effet sur les jamais-traités qui importe, et l'expérience ne le mesure pas. On peut en revanche décrire les complieurs : la moyenne d'une caractéristique observée chez les complieurs s'obtient elle aussi par un estimateur de Wald, en remplaçant le résultat par cette caractéristique multipliée par le traitement.
+
 \subsection{La régression sur discontinuité}
 
-\subsubsection{Identification au voisinage d'un seuil}
+De nombreuses politiques sont attribuées selon une règle explicite, qui fait dépendre le traitement d'une variable observée et d'un seuil. Cette section montre comment une telle règle permet d'identifier l'effet de la politique pour les individus proches du seuil, comment l'estimer par des régressions locales, et comment vérifier que la méthode est applicable.
 
-De nombreuses politiques sont attribuées selon un seuil : une bourse aux élèves dont la note dépasse 10, une aide aux communes de moins de 3 500 habitants, une allocation aux ménages dont le revenu est inférieur à un plafond. Les individus situés juste de part et d'autre du seuil se ressemblent, mais seuls les uns sont traités : leur comparaison mesure l'effet de la politique. Cette idée remonte à \citet{ThistlethwaiteCampbell1960} ; \citet{ImbensLemieux2008} en présentent la mise en œuvre moderne.
+\subsubsection{Le principe de la méthode}
+
+Les exemples de règles à seuil sont nombreux : une bourse aux élèves dont la note dépasse 10, une aide aux communes de moins de 3 500 habitants, une allocation aux ménages dont le revenu est inférieur à un plafond. Les individus situés juste de part et d'autre du seuil se ressemblent, mais seuls les uns sont traités : leur comparaison mesure l'effet de la politique. Cette idée remonte à \citet{ThistlethwaiteCampbell1960} ; \citet{ImbensLemieux2008} en présentent la mise en œuvre moderne.
+
+Pourquoi comparer seulement au voisinage du seuil ? Loin du seuil, les élèves boursiers et non boursiers diffèrent par leur note, qui influence directement leurs résultats futurs ; près du seuil, ils ont presque la même note, et ne diffèrent guère que par la bourse. Être juste au-dessus ou juste au-dessous du seuil tient alors pour une large part au hasard de l'examen : la régression sur discontinuité exploite une forme de tirage au sort local.
+
+Deux applications célèbres illustrent la méthode. \citet{AngristLavy1999} exploitent la règle de Maïmonide, qui plafonne à 40 élèves la taille des classes dans les écoles publiques israéliennes : une école de 40 élèves en a une seule classe, une école de 41 élèves en a deux de 20 ou 21. La taille des classes chute brutalement au seuil, alors que les écoles de 40 et de 41 élèves sont semblables, ce qui permet d'estimer l'effet de la taille des classes sur les résultats scolaires. \citet{Lee2008} compare les circonscriptions où un parti a remporté de justesse une élection à celles où il l'a perdue de justesse : la marge de victoire sert de variable de score, avec un seuil à zéro, et la méthode mesure l'avantage que donne le fait d'être sortant lors de l'élection suivante.
+
+\subsubsection{Discontinuité nette}
 
 \begin{defi}[Discontinuité nette]
 Soit $X_i$ une variable continue, appelée \emph{variable de score}, et $c$ un seuil. Le plan de régression sur discontinuité est dit \emph{net} lorsque le traitement est entièrement déterminé par le score : $D_i=\Ind_{\{X_i\geq c\}}$. Il est dit \emph{flou} lorsque seule la probabilité d'être traité fait un saut au seuil.
 \end{defi}
+
+Dans un plan net, il n'existe aucun individu traité au-dessous du seuil ni aucun individu non traité au-dessus : on ne peut pas comparer des individus de même score, et l'indépendance conditionnelle de la section suivante ne sert à rien. L'identification repose sur une hypothèse d'une autre nature, la continuité.
 
 \begin{prop}[Identification de l'effet au seuil]
 Dans un plan net, on suppose que $x\mapsto\E{Y_i(0)\,|\,X_i=x}$ et $x\mapsto\E{Y_i(1)\,|\,X_i=x}$ sont continues en $c$. Alors :
@@ -123,17 +219,42 @@ $$\underset{x\to c^+}{\lim}\E{Y_i\,|\,X_i=x}-\underset{x\to c^-}{\lim}\E{Y_i\,|\
 \end{itemize}
 \end{proof}
 
-L'hypothèse de continuité dit que rien d'autre ne change brutalement au seuil. Elle est mise en défaut si les individus peuvent manipuler leur score pour franchir le seuil : on vérifie alors que la densité du score ne fait pas de saut au seuil, par le test de \citet{McCrary2008}, et que les caractéristiques observées des individus sont continues au seuil. L'effet estimé est celui des individus proches du seuil, et ne se généralise pas sans hypothèse supplémentaire aux individus qui en sont éloignés. Dans un plan flou, le saut du résultat divisé par le saut de la probabilité de traitement estime un effet local : c'est l'estimateur de Wald, avec l'instrument $\Ind_{\{X_i\geq c\}}$.
+L'hypothèse de continuité dit que rien d'autre ne change brutalement au seuil : sans la politique, le résultat moyen varierait continûment avec le score. Le saut observé du résultat moyen au seuil ne peut alors venir que du traitement. L'effet estimé est celui des individus dont le score vaut exactement $c$ : il ne se généralise pas sans hypothèse supplémentaire aux individus qui en sont éloignés, pour lesquels l'effet peut être différent.
 
-Pourquoi comparer seulement au voisinage du seuil ? Loin du seuil, les élèves boursiers et non boursiers diffèrent par leur note, qui influence directement leurs résultats futurs ; près du seuil, ils ont presque la même note, et ne diffèrent guère que par la bourse. Être juste au-dessus ou juste au-dessous du seuil tient alors pour une large part au hasard de l'examen : la régression sur discontinuité exploite une forme de tirage au sort local.
+\subsubsection{Discontinuité floue}
+
+Dans de nombreux cas, franchir le seuil rend le traitement possible ou plus probable sans l'imposer : certains élèves éligibles ne demandent pas la bourse, certaines bourses sont attribuées sur dossier sous le seuil. Le saut du résultat au seuil mesure alors l'effet du franchissement du seuil, dilué par tous ceux dont le traitement ne change pas. On le rapporte au saut de la probabilité de traitement :
+$$\tau=\dfrac{\underset{x\to c^+}{\lim}\E{Y_i\,|\,X_i=x}-\underset{x\to c^-}{\lim}\E{Y_i\,|\,X_i=x}}{\underset{x\to c^+}{\lim}\E{D_i\,|\,X_i=x}-\underset{x\to c^-}{\lim}\E{D_i\,|\,X_i=x}}$$
+C'est l'estimateur de Wald de la section \lien{EA.4.1p1}, avec l'instrument $\Ind_{\{X_i\geq c\}}$, appliqué au voisinage du seuil. Sous une hypothèse de monotonie, il mesure l'effet sur les complieurs situés au seuil, ceux dont le franchissement du seuil change le traitement.
 
 \begin{appli}
 Dans un plan flou, la bourse est attribuée sur dossier, et la note ne fait que modifier la probabilité de l'obtenir. Si cette probabilité passe de 20~\% juste au-dessous du seuil à 80~\% juste au-dessus, et que la note de l'année suivante fait au seuil un saut de 0,6 point, l'effet de la bourse vaut $0{,}6/(0{,}8-0{,}2)=1$ point pour les élèves dont le franchissement du seuil change le traitement.
 \end{appli}
 
-\subsubsection{Estimation par régression locale}
+\subsubsection{Les menaces sur l'identification}
 
-On estime les deux limites par des régressions linéaires locales, menées séparément de chaque côté du seuil sur les observations dont le score est à moins de $h$ du seuil, en donnant plus de poids aux plus proches. Le choix de la \emph{fenêtre} $h$ est un arbitrage entre biais et variance : une fenêtre large utilise plus d'observations mais suppose la relation linéaire sur un plus grand intervalle. On présente donc les estimations pour plusieurs fenêtres. Les polynômes de degré élevé ajustés sur tout l'échantillon sont à éviter : comme le montrent \citet{GelmanImbens2019}, leurs estimations au bord sont très sensibles au degré retenu.
+L'hypothèse de continuité est mise en défaut dans trois situations, qu'il faut examiner avant toute estimation.
+\begin{itemize}[leftmargin=*]
+\item \textsc{La manipulation du score.} Si les individus peuvent agir sur leur score pour franchir le seuil, par exemple en demandant une nouvelle correction de leur copie, ceux qui sont juste au-dessus ne sont plus comparables à ceux qui sont juste au-dessous : ce sont les plus déterminés ou les mieux informés. On vérifie alors que la densité du score ne fait pas de saut au seuil, par le test de \citet{McCrary2008} : un excès d'individus juste au-dessus du seuil et un creux juste au-dessous trahissent une manipulation.
+\item \textsc{Des caractéristiques qui sautent.} Les caractéristiques des individus déterminées avant le traitement, comme l'âge ou le milieu social, doivent être continues au seuil. On le vérifie en appliquant la méthode à chacune d'elles comme si elle était le résultat : aucun saut ne doit apparaître.
+\item \textsc{D'autres politiques au même seuil.} Un même seuil sert souvent à plusieurs dispositifs. Les seuils d'effectifs des entreprises déclenchent par exemple plusieurs obligations à la fois : le saut observé mêle alors leurs effets.
+\end{itemize}
+
+\subsubsection{La régression linéaire locale}
+
+On estime les deux limites par des régressions linéaires locales, menées séparément de chaque côté du seuil sur les observations dont le score est à moins de $h$ du seuil, en donnant plus de poids aux plus proches. Les deux droites s'obtiennent par une seule régression pondérée, qui minimise :
+$$\dsum{i=1}{n}K\left(\dfrac{X_i-c}{h}\right)\left(Y_i-a-\tau D_i-b_1\left(X_i-c\right)-b_2D_i\left(X_i-c\right)\right)^2$$
+où $K$ est un \emph{noyau}, le plus souvent le noyau triangulaire $K(v)=\max(0,1-|v|)$, qui donne un poids maximal aux observations situées au seuil et un poids nul à celles qui en sont à plus de $h$. Le coefficient $\tau$ est le saut entre les deux droites au seuil : c'est l'estimation de l'effet. Les coefficients $b_1$ et $b_2$ laissent la pente libre de chaque côté.
+
+On préfère des droites à de simples moyennes calculées de part et d'autre du seuil. Si le résultat croît avec le score, la moyenne des observations situées juste au-dessous du seuil est inférieure à la valeur au seuil, et celle des observations situées juste au-dessus lui est supérieure : la différence des moyennes surestime le saut. Une droite estimée de chaque côté corrige cette pente, et son biais au bord de l'intervalle est beaucoup plus faible.
+
+\subsubsection{Le choix de la fenêtre}
+
+Le choix de la \emph{fenêtre} $h$ est un arbitrage entre biais et variance : une fenêtre large utilise plus d'observations mais suppose la relation linéaire sur un plus grand intervalle. On présente donc les estimations pour plusieurs fenêtres. Des méthodes de choix automatique, comme celle d'\citet{ImbensKalyanaraman2012}, calculent la fenêtre qui minimise l'erreur quadratique moyenne de l'estimation ; \citet{CalonicoCattaneoTitiunik2014} montrent qu'il faut alors corriger les intervalles de confiance du biais qui subsiste avec cette fenêtre, ce que fait le package \texttt{rdrobust}.
+
+Les polynômes de degré élevé ajustés sur tout l'échantillon sont à éviter : comme le montrent \citet{GelmanImbens2019}, leurs estimations au bord sont très sensibles au degré retenu, et ils donnent un poids important à des observations éloignées du seuil. Une représentation graphique complète l'estimation : on trace les moyennes du résultat par petits intervalles de score, avec les droites locales de part et d'autre du seuil, ce qui montre d'un coup d'œil l'ampleur du saut et la forme de la relation.
+
+\subsubsection{Application sur données simulées}
 
 \begin{code}
 On simule l'attribution d'une bourse aux 1 000 élèves dont la note à un examen, comprise entre 4 et 16, atteint 10, et l'on mesure leur note l'année suivante. La relation entre les deux notes n'est pas linéaire, et la bourse l'augmente d'un point : c'est l'effet à retrouver.
@@ -158,21 +279,64 @@ round(coef(lm(y ~ bourse + x, data = d))["bourse"], 3) # Droite commune sur tout
 La comparaison naïve attribue à la bourse un effet de 5,2 points, qui mêle l'effet de la bourse et l'avance des bons élèves. Les régressions locales donnent 1,16 avec une fenêtre de 1 point (162 élèves), 1,01 avec 2 points, puis 0,86 et 0,74 avec 3 et 4 points : plus la fenêtre s'élargit, plus l'écart-type diminue, de 0,50 à 0,25, mais plus la non-linéarité biaise l'estimation. Sur tout l'échantillon, l'estimation tombe à 0,10, et une droite commune aux deux côtés donne même $-0{,}74$. Les fenêtres de 1 à 2 points, compatibles avec la vraie valeur, sont ici les plus fiables.
 \end{code}
 
+\subsubsection{Tests de validité}
+
+\begin{code}
+On applique la méthode à des seuils fictifs, de part et d'autre du vrai seuil, où aucun saut ne doit apparaître, en ne gardant que les élèves situés du même côté du vrai seuil que le seuil fictif. On compare ensuite les effectifs d'élèves juste au-dessous et juste au-dessus du seuil :
+
+\begin{lstlisting}
+placebo <- function(c0, h = 2) { # Seuil fictif c0, du côté du seuil où le traitement ne change pas
+  x <- note - c0
+  w <- pmax(0, 1 - abs(x) / h)
+  garde <- w > 0 & (note >= 10) == (c0 >= 10)
+  m <- lm(y ~ I(x >= 0) * x, weights = w, subset = garde)
+  round(c(seuil = c0, effet = unname(coef(m)[2]), et = unname(sqrt(diag(sandwich::vcovHC(m, type = "HC1")))[2])), 3)
+}
+t(sapply(c(7, 8, 12, 13), placebo)) # Seuils fictifs : aucun saut attendu
+c(sum(note >= 9 & note < 10), sum(note >= 10 & note < 11)) # Effectifs de part et d'autre du seuil
+\end{lstlisting}
+
+Aux seuils fictifs de 7, 8, 12 et 13 points, les sauts estimés valent $-0{,}07$, 0,21, 0,64 et $-0{,}17$, avec des écarts-types de 0,32 à 0,37 : aucun n'est significatif au niveau de 5~\%, même si le saut de 0,64 rappelle qu'une relation fortement non linéaire peut créer de faux sauts. On compte 78 élèves entre 9 et 10 points et 84 entre 10 et 11 points : rien n'indique une accumulation d'élèves juste au-dessus du seuil, ce qui est attendu puisque les notes sont simulées sans manipulation.
+\end{code}
+
+Avec des données réelles, ces vérifications sont décisives. Un saut significatif à un seuil fictif suggère que la relation est mal modélisée, ou qu'un autre phénomène crée des discontinuités ; une accumulation d'individus juste au-dessus du seuil trahit une manipulation, qui invalide la comparaison. On peut aussi exclure les observations les plus proches du seuil, celles que la manipulation affecterait le plus, et vérifier que l'estimation ne change guère.
+
 \subsection{L'appariement sur le score de propension}
 
-\subsubsection{Indépendance conditionnelle et score de propension}
+Lorsque le traitement n'est ni tiré au sort, ni attribué selon un seuil, ni influencé par un instrument, il reste à supposer que les différences entre traités et non-traités tiennent à des caractéristiques observées. Cette section présente cette hypothèse, montre pourquoi il suffit de comparer des individus de même probabilité d'être traités, et décrit la mise en œuvre de l'appariement et ses limites.
 
-Lorsque le traitement n'est ni tiré au sort ni attribué selon un seuil, on peut supposer que les différences entre traités et non-traités tiennent à des caractéristiques observées. On cherche ici l'\emph{effet moyen sur les traités}, $\E{Y_i(1)-Y_i(0)\,|\,D_i=1}$ : il faut estimer ce que les bénéficiaires auraient obtenu sans traitement.
+\subsubsection{Sélection sur les observables}
+
+On cherche ici l'\emph{effet moyen sur les traités}, $\E{Y_i(1)-Y_i(0)\,|\,D_i=1}$ : il faut estimer ce que les bénéficiaires auraient obtenu sans traitement, à partir des non-bénéficiaires. L'idée est de ne comparer que des individus semblables.
 
 \begin{defi}[Indépendance conditionnelle et support commun]
 L'hypothèse d'\emph{indépendance conditionnelle} suppose que, conditionnellement aux caractéristiques observées $\textbf{x}_i$, le résultat sans traitement est indépendant du traitement : $Y_i(0)\perp D_i\,|\,\textbf{x}_i$. L'hypothèse de \emph{support commun} suppose que le \emph{score de propension} $p(\textbf{x}_i):=\P\left(D_i=1\,|\,\textbf{x}_i\right)$ est strictement inférieur à 1.
 \end{defi}
 
-Sous ces hypothèses, on peut comparer chaque traité à des non-traités qui ont les mêmes caractéristiques. Avec de nombreuses variables, trouver des individus identiques sur toutes est impossible. \citet{RosenbaumRubin1983} montrent qu'il suffit de les apparier sur un seul nombre, le score de propension.
+L'indépendance conditionnelle dit qu'entre deux individus de mêmes caractéristiques, l'un traité et l'autre non, le choix du traitement est comme tiré au sort : il ne dépend d'aucun facteur qui influence aussi le résultat. Le support commun dit que, pour toutes les caractéristiques des traités, il existe des non-traités : un individu dont la probabilité d'être traité vaut 1 n'a pas d'équivalent non traité, et l'on ne peut rien dire de son résultat sans traitement.
+
+\begin{prop}[Identification sous indépendance conditionnelle]
+Sous ces deux hypothèses, l'effet moyen sur les traités s'écrit à partir de quantités observables :
+$$\text{ATT}=\E{Y_i\,|\,D_i=1}-\E{\E{Y_i\,|\,D_i=0,\textbf{x}_i}\,\big|\,D_i=1}$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Le terme manquant.} On a $\text{ATT}=\E{Y_i(1)\,|\,D_i=1}-\E{Y_i(0)\,|\,D_i=1}$, et le premier terme est le résultat moyen observé des traités. Seul le second, le résultat moyen qu'auraient eu les traités sans traitement, n'est pas observé.
+\item \textsc{L'espérance totale.} On a $\E{Y_i(0)\,|\,D_i=1}=\E{\E{Y_i(0)\,|\,D_i=1,\textbf{x}_i}\,\big|\,D_i=1}$.
+\item \textsc{L'indépendance conditionnelle.} Elle donne $\E{Y_i(0)\,|\,D_i=1,\textbf{x}_i}=\E{Y_i(0)\,|\,D_i=0,\textbf{x}_i}=\E{Y_i\,|\,D_i=0,\textbf{x}_i}$, qui est observable pour toutes les valeurs de $\textbf{x}_i$ rencontrées chez les traités grâce au support commun.
+\end{itemize}
+\end{proof}
+
+Le résultat sans traitement d'un traité est donc estimé par le résultat moyen des non-traités qui ont les mêmes caractéristiques, et l'on fait la moyenne de ces estimations sur la distribution des caractéristiques des traités.
 
 \begin{appli}
 Un programme de formation attire surtout des jeunes : 80~\% des bénéficiaires ont moins de 30 ans, contre 30~\% des non-bénéficiaires. Or les jeunes gagnent moins que les autres, avec ou sans formation. Comparer les revenus moyens des deux groupes revient donc à comparer surtout des jeunes à surtout des personnes plus âgées. L'appariement compare au contraire chaque jeune bénéficiaire à un jeune non-bénéficiaire et chaque bénéficiaire plus âgé à un non-bénéficiaire plus âgé, puis fait la moyenne des écarts en pondérant chaque classe d'âge par sa part parmi les bénéficiaires, 80~\% et 20~\%. Si la formation augmente le revenu de 1~500 euros chez les jeunes et de 500 euros chez les plus âgés, l'effet moyen sur les traités vaut $0{,}8\times 1\,500+0{,}2\times 500=1\,300$ euros.
 \end{appli}
+
+\subsubsection{La propriété du score de propension}
+
+Avec une seule caractéristique à deux modalités, comme dans l'exemple précédent, apparier est simple. Avec de nombreuses variables, dont certaines continues, trouver pour chaque traité un non-traité identique sur toutes est impossible : c'est la \emph{malédiction de la dimension}. \citet{RosenbaumRubin1983} montrent qu'il suffit de les apparier sur un seul nombre, le score de propension.
 
 \begin{prop}[Propriété du score de propension]
 Si $Y_i(0)\perp D_i\,|\,\textbf{x}_i$, alors $Y_i(0)\perp D_i\,|\,p(\textbf{x}_i)$.
@@ -186,11 +350,58 @@ Si $Y_i(0)\perp D_i\,|\,\textbf{x}_i$, alors $Y_i(0)\perp D_i\,|\,p(\textbf{x}_i
 \end{itemize}
 \end{proof}
 
-\subsubsection{Mise en œuvre et limites}
+Ce résultat repose sur une propriété plus générale, dite d'\emph{équilibrage} : conditionnellement au score de propension, la distribution des caractéristiques est la même chez les traités et chez les non-traités. Deux individus de même score peuvent avoir des caractéristiques différentes, mais, parmi tous les individus de même score, celles des traités et celles des non-traités se répartissent de la même façon. Comparer des traités et des non-traités de même score revient donc à comparer des groupes dont les caractéristiques observées sont en moyenne identiques, comme dans une expérience aléatoire. Cette propriété fournit aussi un moyen de contrôle : si, après appariement, les caractéristiques des deux groupes diffèrent encore, le score est mal estimé.
 
-On estime le score de propension par une régression logistique du traitement sur les caractéristiques, puis on associe à chaque traité le non-traité dont le score est le plus proche, éventuellement avec remise. L'effet moyen sur les traités est la différence moyenne des résultats entre les traités et leurs témoins. On vérifie ensuite l'\emph{équilibre} : après appariement, les caractéristiques des deux groupes doivent être proches, ce que l'on mesure par la différence des moyennes rapportée à l'écart-type ; une valeur absolue inférieure à 0,1, ou au plus 0,25, est jugée satisfaisante. L'appariement ne corrige que les différences observées : si un facteur inobservé, comme la motivation, influence à la fois la participation et le résultat, l'estimation reste biaisée. \citet{LaLonde1986} a montré que des méthodes non expérimentales pouvaient s'écarter fortement du résultat d'une expérience aléatoire sur les mêmes bénéficiaires ; \citet{DehejiaWahba1999} ont montré qu'un appariement soigné sur le score de propension s'en rapprochait.
+\subsubsection{Pondérer plutôt qu'apparier}
+
+Au lieu d'associer à chaque traité un ou plusieurs non-traités, on peut repondérer l'ensemble des non-traités pour que leurs caractéristiques ressemblent à celles des traités. Un non-traité dont le score de propension est élevé ressemble aux traités, et doit compter davantage ; un non-traité dont le score est faible leur ressemble peu, et doit compter moins.
+
+\begin{prop}[Pondération par le score de propension]
+Sous indépendance conditionnelle et support commun, le résultat moyen qu'auraient eu les traités sans traitement est la moyenne des résultats des non-traités, pondérés par $p(\textbf{x}_i)/\left(1-p(\textbf{x}_i)\right)$ :
+$$\E{Y_i(0)\,|\,D_i=1}=\dfrac{\E{(1-D_i)\,\dfrac{p(\textbf{x}_i)}{1-p(\textbf{x}_i)}\,Y_i}}{\E{(1-D_i)\,\dfrac{p(\textbf{x}_i)}{1-p(\textbf{x}_i)}}}$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Le numérateur.} Conditionnellement à $\textbf{x}_i$, on a $\E{(1-D_i)Y_i\,|\,\textbf{x}_i}=\E{(1-D_i)Y_i(0)\,|\,\textbf{x}_i}=\left(1-p(\textbf{x}_i)\right)\E{Y_i(0)\,|\,\textbf{x}_i}$ par indépendance conditionnelle. Multiplié par le poids, il devient $p(\textbf{x}_i)\E{Y_i(0)\,|\,\textbf{x}_i}$, d'espérance $\E{D_i\,\E{Y_i(0)\,|\,\textbf{x}_i}}$.
+\item \textsc{Le dénominateur.} Le même calcul, avec $Y_i$ remplacé par 1, donne $\E{p(\textbf{x}_i)}=\P(D_i=1)$.
+\item \textsc{Le rapport.} Par indépendance conditionnelle, $\E{Y_i(0)\,|\,\textbf{x}_i}=\E{Y_i(0)\,|\,D_i=1,\textbf{x}_i}$, si bien que le numérateur vaut $\E{D_iY_i(0)}=\P(D_i=1)\E{Y_i(0)\,|\,D_i=1}$. Le rapport est le résultat annoncé.
+\end{itemize}
+\end{proof}
+
+\begin{appli}
+Un non-traité dont le score de propension vaut 0,8 reçoit le poids $0{,}8/0{,}2=4$ ; un non-traité dont le score vaut 0,2 reçoit le poids $0{,}2/0{,}8=0{,}25$. Le premier compte seize fois plus que le second, parce que des individus comme lui sont quatre fois plus souvent traités que non traités, alors que des individus comme le second le sont quatre fois moins souvent. Les traités, eux, gardent tous un poids de 1.
+\end{appli}
+
+La pondération utilise tous les non-traités et ne demande pas de choisir une règle d'appariement, mais elle est sensible aux scores proches de 1 : un non-traité dont le score vaut 0,99 reçoit un poids de 99 et peut dominer à lui seul l'estimation. C'est une autre manifestation d'un défaut de support commun.
+
+\subsubsection{Estimer le score et apparier}
+
+En pratique, on estime le score de propension par une régression logistique du traitement sur les caractéristiques, puis l'on associe à chaque traité des non-traités dont le score est proche. Plusieurs règles sont possibles.
+\begin{itemize}[leftmargin=*]
+\item \textsc{Le plus proche voisin.} Chaque traité est associé au non-traité dont le score est le plus proche. Avec remise, un même non-traité peut servir plusieurs fois, ce qui améliore la qualité des appariements mais augmente la variance lorsqu'il sert souvent.
+\item \textsc{Plusieurs voisins.} On associe à chaque traité ses $k$ plus proches voisins, ce qui réduit la variance au prix d'appariements de moins bonne qualité.
+\item \textsc{Le rayon.} On n'apparie un traité que si un non-traité a un score à moins d'une distance fixée, le \emph{caliper} ; les traités sans voisin assez proche sont écartés, et l'effet estimé ne porte plus que sur les traités appariés.
+\end{itemize}
+L'effet moyen sur les traités est la différence moyenne des résultats entre les traités et leurs témoins. Toutes ces règles arbitrent entre biais et variance, comme le choix de la fenêtre dans une régression sur discontinuité.
+
+Une précaution s'impose dans le choix des caractéristiques : on n'y met que des variables déterminées avant le traitement, et qui influencent à la fois l'accès au traitement et le résultat. Une variable affectée par le traitement, comme le revenu mesuré pendant la formation, fausserait la comparaison.
+
+\subsubsection{Vérifier le support commun et l'équilibre}
+
+On vérifie d'abord le support commun en comparant les distributions des scores des traités et des non-traités. On vérifie ensuite l'\emph{équilibre} : après appariement, les caractéristiques des deux groupes doivent être proches, ce que l'on mesure, pour chaque variable, par la \emph{différence standardisée}, différence des moyennes des traités et des témoins rapportée à l'écart-type de la variable chez les traités :
+$$\text{DS}=\dfrac{\overline{\textbf{x}}_{T}-\overline{\textbf{x}}_{C}}{s_T}$$
+Une valeur absolue inférieure à 0,1, ou au plus 0,25, est jugée satisfaisante. Contrairement à un test de Student, cette mesure ne dépend pas de la taille de l'échantillon : elle juge l'ampleur du déséquilibre, non sa significativité.
 
 La figure suivante montre les deux contrôles à mener. On compare d'abord les distributions du score de propension chez les traités et chez les non-traités : là où les traités ont des scores que presque aucun non-traité n'atteint, le support commun fait défaut, et l'appariement repose sur quelques témoins réutilisés de nombreuses fois. On vérifie ensuite qu'après appariement, les distributions des deux groupes se superposent.
+
+\subsubsection{Ce que l'appariement ne corrige pas}
+
+L'appariement ne corrige que les différences observées : si un facteur inobservé, comme la motivation, influence à la fois la participation et le résultat, l'estimation reste biaisée. L'équilibre des caractéristiques observées ne dit rien de celui des caractéristiques inobservées, et aucun test ne permet de vérifier l'indépendance conditionnelle. \citet{LaLonde1986} a montré que des méthodes non expérimentales pouvaient s'écarter fortement du résultat d'une expérience aléatoire sur les mêmes bénéficiaires ; \citet{DehejiaWahba1999} ont montré qu'un appariement soigné sur le score de propension s'en rapprochait, à condition de disposer des revenus des années précédant le programme, qui résument une grande partie de ce qui distingue les participants.
+
+L'appariement n'est donc pas une méthode d'un autre ordre que la régression : les deux reposent sur la même hypothèse d'indépendance conditionnelle. L'appariement a deux avantages. Il ne suppose pas de forme linéaire de la relation entre caractéristiques et résultat, et il rend visibles les défauts de support commun, que la régression masque en extrapolant. On peut aussi combiner les deux, en appliquant une régression aux données appariées ou pondérées : les estimateurs \emph{doublement robustes} ainsi obtenus restent convergents si l'un des deux modèles, celui du score ou celui du résultat, est bien spécifié.
+
+\subsubsection{Application : le programme NSW}
 
 \begin{code}
 La base \texttt{lalonde} du package \texttt{MatchIt} compare 185 bénéficiaires d'un programme américain d'aide à l'emploi des années 1970, dont l'effet a été mesuré par une expérience aléatoire, à 429 non-bénéficiaires tirés d'une enquête générale. La variable \texttt{re78} est le revenu de 1978, en dollars ; les autres décrivent l'âge, l'éducation, l'origine, la situation familiale et les revenus de 1974 et 1975 :
@@ -211,24 +422,51 @@ round(c(coef(m_app)["treat"], sqrt(sandwich::vcovHC(m_app, type = "HC1")["treat"
 \end{lstlisting}
 
 Les bénéficiaires sont plus jeunes, plus rarement mariés et avaient des revenus bien plus faibles en 1974 que les non-bénéficiaires. La différence naïve des revenus de 1978 est donc négative, $-635$ dollars, alors que l'expérience aléatoire mesure un effet d'environ 1 800 dollars. La régression linéaire donne 1 548 dollars. Avant appariement, les différences standardisées dépassent 1,7 en valeur absolue pour l'origine et atteignent $-0{,}83$ pour le mariage ; après, toutes sont inférieures à 0,25 en valeur absolue. L'appariement estime l'effet sur les traités à 1 992 dollars, avec un écart-type d'environ 930 : il retrouve l'ordre de grandeur du résultat expérimental, mais avec une grande imprécision.
+
+On examine ensuite le support commun, puis l'on estime l'effet par pondération des non-bénéficiaires :
+
+\begin{lstlisting}
+ps <- glm(f, family = binomial, data = lalonde) # Score de propension estimé par un logit
+p <- fitted(ps)
+round(rbind(traites = quantile(p[lalonde$treat == 1], c(0.1, 0.5, 0.9)), temoins = quantile(p[lalonde$treat == 0], c(0.1, 0.5, 0.9))), 3) # Support commun
+t0 <- lalonde$treat == 0
+w <- p / (1 - p) # Poids des non-bénéficiaires
+round(mean(lalonde$re78[!t0]) - weighted.mean(lalonde$re78[t0], w[t0]), 1) # Effet moyen sur les traités
+\end{lstlisting}
+
+Le score médian vaut 0,65 chez les bénéficiaires et 0,08 chez les non-bénéficiaires : la moitié des non-bénéficiaires ont moins d'une chance sur dix d'être traités, et ne ressemblent guère aux bénéficiaires. Le dixième des non-bénéficiaires qui ont les scores les plus élevés dépasse toutefois 0,65 : le support commun existe, mais il repose sur peu de témoins. La pondération estime l'effet sur les traités à 1 214 dollars, moins que l'appariement : les deux méthodes s'appuient sur les mêmes quelques dizaines de témoins proches des bénéficiaires, et l'écart entre elles rappelle l'imprécision de l'estimation.
 \end{code}
 
 \subsection{La méthode du contrôle synthétique}
 
-\subsubsection{Une unité témoin construite sur mesure}
+Certaines politiques ne concernent qu'une seule unité, et aucune des méthodes précédentes ne s'applique bien. Cette section présente la méthode du contrôle synthétique, qui construit un témoin sur mesure en pondérant des unités non traitées, explique pourquoi elle fonctionne, et montre comment l'évaluer par des placebos.
 
-Certaines politiques ne concernent qu'une seule unité : une loi adoptée par une région, une réforme menée par un pays. Aucune unité non traitée ne lui ressemble parfaitement, et la moyenne des autres unités peut suivre une évolution différente. \citet{AbadieGardeazabal2003} et \citet{Abadie2010} proposent de construire un témoin \emph{synthétique}, moyenne pondérée des unités non traitées qui reproduit l'évolution de l'unité traitée avant la politique.
+\subsubsection{Le problème d'une unité traitée unique}
+
+Une loi adoptée par une seule région, une réforme menée par un seul pays : dans ces situations, aucune unité non traitée ne ressemble parfaitement à l'unité traitée, et la moyenne des autres unités peut suivre une évolution différente. \citet{AbadieGardeazabal2003} et \citet{Abadie2010} proposent de construire un témoin \emph{synthétique}, moyenne pondérée des unités non traitées qui reproduit l'évolution de l'unité traitée avant la politique.
+
+Les deux études fondatrices illustrent le type de questions auxquelles la méthode répond. \citet{AbadieGardeazabal2003} estiment le coût économique du terrorisme au Pays basque espagnol, en comparant son produit par habitant à celui d'une combinaison d'autres régions espagnoles qui reproduit son évolution avant le début des violences. \citet{Abadie2010} évaluent un programme de lutte contre le tabagisme adopté par la Californie en 1988, en comparant sa consommation de cigarettes à celle d'une Californie synthétique formée d'autres États américains.
+
+Dans ces deux cas, les doubles différences avec la moyenne des autres régions seraient fragiles : le Pays basque était l'une des régions les plus riches d'Espagne, la Californie consommait déjà moins de tabac que la plupart des États, et rien ne garantit que la moyenne des autres unités aurait évolué comme elles.
+
+\subsubsection{Les poids du contrôle synthétique}
 
 \begin{defi}[Contrôle synthétique]
 L'unité 1 est traitée à partir de la date $T_0+1$ ; les unités $2,\ldots,J+1$ ne le sont jamais. On choisit des poids $w_2,\ldots,w_{J+1}$, positifs et de somme 1, qui rendent minimale la distance entre $Y_{1t}$ et $\sum_{j=2}^{J+1}w_jY_{jt}$ sur les dates $t\leq T_0$. L'effet de la politique à la date $t>T_0$ est estimé par :
 $$\widehat{\tau}_t=Y_{1t}-\dsum{j=2}{J+1}w_jY_{jt}$$
 \end{defi}
 
-Les contraintes interdisent l'extrapolation : l'unité synthétique est une moyenne d'unités existantes, et beaucoup de poids sont nuls, ce qui permet de lire quelles unités composent le témoin. La méthode suppose que l'unité traitée se trouve « à l'intérieur » des unités témoins : une unité extrême ne peut pas être reproduite.
+Les contraintes interdisent l'extrapolation : l'unité synthétique est une moyenne d'unités existantes, et beaucoup de poids sont nuls, ce qui permet de lire quelles unités composent le témoin. La méthode suppose que l'unité traitée se trouve « à l'intérieur » des unités témoins : une unité extrême, dont le résultat dépasse celui de toutes les autres, ne peut pas être reproduite.
 
 \begin{appli}
 Une région traitée a eu, au cours des trois années qui précèdent la politique, un résultat de 10, 12 et 14. Deux régions témoins ont eu 8, 9 et 10 pour l'une, 14, 18 et 22 pour l'autre : leur moyenne simple, 11, 13,5 et 16, progresse plus vite que la région traitée. Avec les poids 2/3 et 1/3, la région synthétique a pour résultats $\frac{2}{3}\times 8+\frac{1}{3}\times 14=10$, puis 12 et 14 : elle reproduit exactement la trajectoire passée. L'année suivante, les deux témoins atteignent 11 et 26, et la région synthétique $\frac{2}{3}\times 11+\frac{1}{3}\times 26=16$ ; si la région traitée atteint 15, l'effet estimé vaut $-1$. Les doubles différences avec la moyenne des témoins donneraient $(15-12)-(18{,}5-13{,}5)=-2$, car cette moyenne progresse plus vite que la région traitée.
 \end{appli}
+
+Dans les applications, on ne cherche pas seulement à reproduire la trajectoire passée du résultat, mais aussi d'autres caractéristiques de l'unité traitée qui déterminent son évolution, comme la structure de son économie ou sa démographie. Ces \emph{prédicteurs} reçoivent des importances relatives, choisies de façon que l'unité synthétique reproduise au mieux le résultat avant la politique. On réserve souvent les dernières années avant la politique à la vérification : si l'unité synthétique, construite sur les premières années, suit bien l'unité traitée sur ces dernières, la méthode est crédible.
+
+\subsubsection{Pourquoi la méthode fonctionne}
+
+Le contrôle synthétique se justifie dans un modèle plus général que celui des tendances parallèles, où des facteurs inobservés ont un effet qui varie dans le temps.
 
 \begin{prop}[Modèle à facteur et absence de biais]
 On suppose que, sans la politique, $Y_{jt}(0)=\delta_t+\lambda_t\mu_j+\varepsilon_{jt}$, où $\delta_t$ est une tendance commune, $\mu_j$ une caractéristique inobservée de l'unité $j$, dont l'effet $\lambda_t$ varie dans le temps, et où les $\varepsilon_{jt}$ sont d'espérance nulle. Si les poids vérifient $\sum_{j=2}^{J+1}w_j\mu_j=\mu_1$, alors, pour tout $t$ :
@@ -241,11 +479,28 @@ Comme les poids sont de somme 1, $\sum_jw_jY_{jt}=\delta_t+\lambda_t\sum_jw_j\mu
 
 Les doubles différences avec la moyenne des unités témoins correspondent à des poids égaux : leur biais, $\lambda_t\left(\mu_1-\overline{\mu}\right)$, varie dans le temps dès que l'effet du facteur inobservé évolue, ce qui viole les tendances parallèles. Le contrôle synthétique, qui reproduit la trajectoire passée de l'unité traitée, reproduit aussi, approximativement, son exposition au facteur.
 
-\subsubsection{Estimation et inférence par placebo}
+Pourquoi reproduire la trajectoire passée permettrait-il de reproduire une caractéristique inobservée ? Avant la politique, l'écart entre l'unité traitée et l'unité synthétique vaut $\lambda_t\left(\mu_1-\sum_jw_j\mu_j\right)$, au bruit près. Si cet écart reste proche de zéro sur une longue période où $\lambda_t$ varie, la seule explication plausible est que $\sum_jw_j\mu_j$ est proche de $\mu_1$. C'est pourquoi la méthode demande un nombre suffisant de dates avant la politique : avec peu de dates, un ajustement parfait peut n'être qu'une coïncidence, obtenue en ajustant le bruit.
 
-Avec une seule unité traitée, les écarts-types usuels n'ont pas de sens. On procède par \emph{placebos} : on applique la méthode à chaque unité témoin comme si elle avait été traitée, et l'on compare l'écart de l'unité réellement traitée à la distribution des écarts placebos. On classe les unités par le rapport entre l'écart quadratique moyen après la politique et l'écart quadratique moyen avant ; si l'unité traitée se classe au rang $r$ parmi les $J+1$ unités, la probabilité critique vaut $r/(J+1)$.
+\subsubsection{Les placebos dans l'espace}
+
+Avec une seule unité traitée, les écarts-types usuels n'ont pas de sens : on ne dispose que d'une seule réalisation de l'effet. On procède par \emph{placebos} : on applique la méthode à chaque unité témoin comme si elle avait été traitée, et l'on compare l'écart de l'unité réellement traitée à la distribution des écarts placebos. Si l'écart de l'unité traitée est exceptionnel parmi tous ces écarts, il est peu probable qu'il soit dû au hasard.
+
+Pour tenir compte de la qualité de l'ajustement, on classe les unités par le rapport entre l'écart quadratique moyen après la politique et l'écart quadratique moyen avant. En notant $\widehat{e}_{jt}$ l'écart entre l'unité $j$ et son unité synthétique, ce rapport s'écrit :
+$$R_j=\sqrt{\dfrac{\frac{1}{T-T_0}\dsum{t=T_0+1}{T}\widehat{e}_{jt}^{\,2}}{\frac{1}{T_0}\dsum{t=1}{T_0}\widehat{e}_{jt}^{\,2}}}$$
+Une unité mal reproduite avant la politique a un dénominateur élevé, et ses écarts après la politique comptent moins. Si l'unité traitée se classe au rang $r$ parmi les $J+1$ unités, la probabilité critique vaut $r/(J+1)$. Elle ne peut pas descendre au-dessous de $1/(J+1)$ : avec 19 unités témoins, la plus petite probabilité critique possible vaut 0,05.
 
 La figure suivante simule la méthode. Avant la politique, la région synthétique suit de près la région traitée, alors que la moyenne des régions témoins s'en écarte ; après, l'écart entre la région traitée et la région synthétique estime l'effet. Les trajectoires placebos, obtenues en traitant fictivement chaque région témoin, montrent l'ampleur des écarts que l'on observe sans aucune politique.
+
+\subsubsection{Placebos dans le temps et robustesse}
+
+D'autres vérifications complètent les placebos dans l'espace.
+\begin{itemize}[leftmargin=*]
+\item \textsc{Le placebo dans le temps.} On fait comme si la politique avait commencé quelques années plus tôt, en construisant l'unité synthétique sur les seules années antérieures à cette fausse date. Entre la fausse date et la vraie, aucun écart ne doit apparaître.
+\item \textsc{L'exclusion d'une unité.} On reconstruit l'unité synthétique en retirant tour à tour chacune des unités qui la composent. Si l'estimation change beaucoup lorsqu'on retire une unité, elle dépend de cette seule unité, dont l'évolution peut avoir ses propres causes.
+\item \textsc{Le choix des unités témoins.} On écarte des unités témoins celles qui ont connu une politique semblable, ou un choc important qui leur est propre, pendant la période étudiée, et celles que la politique de l'unité traitée a pu affecter, comme des régions voisines.
+\end{itemize}
+
+\subsubsection{Application sur données simulées}
 
 \begin{code}
 On simule 21 régions observées pendant 20 ans, selon un modèle à facteur dont l'effet croît dans le temps. La région 1, très exposée au facteur, adopte une politique à partir de l'année 16, qui réduit son résultat de 1,5 : c'est l'effet à retrouver.
@@ -266,12 +521,12 @@ poids <- function(y1, Y0) { # Poids positifs, de somme 1, qui reproduisent y1 av
 }
 w <- poids(Y[1:T0, 1], Y[1:T0, -1])
 round(w[w > 0.01], 3); which(w > 0.01) + 1 # Régions qui composent la région synthétique
-ecart <- Y[, 1] - Y[, -1] 0
+ecart <- Y[, 1] - Y[, -1] %*% w
 round(c(avant = sqrt(mean(ecart[1:T0]^2)), effet = mean(ecart[(T0 + 1):T])), 3)
 dd <- (mean(Y[(T0 + 1):T, 1]) - mean(Y[1:T0, 1])) - (mean(Y[(T0 + 1):T, -1]) - mean(Y[1:T0, -1]))
 round(dd, 3) # Doubles différences avec la moyenne des 20 régions témoins
 rapport <- sapply(1:(J + 1), function(j) { # Placebos : chaque région traitée à tour de rôle
-  e <- Y[, j] - Y[, -j] 1
+  e <- Y[, j] - Y[, -j] %*% poids(Y[1:T0, j], Y[1:T0, -j])
   sqrt(mean(e[(T0 + 1):T]^2)) / sqrt(mean(e[1:T0]^2))
 })
 rank(-rapport)[1] # Rang de la région traitée parmi les 21 régions
@@ -279,6 +534,8 @@ rank(-rapport)[1] # Rang de la région traitée parmi les 21 régions
 
 La région synthétique combine deux régions, 15 et 19, avec des poids de 0,46 et 0,54. Elle reproduit la région traitée avant la politique avec un écart quadratique moyen de 0,26, et estime l'effet à $-1{,}24$ en moyenne sur les cinq dernières années, pour un effet simulé de $-1{,}5$. Les doubles différences avec la moyenne des régions témoins ne trouvent que $-0{,}45$ : la région traitée, plus exposée au facteur, aurait progressé plus vite que les autres sans la politique. Le rapport des écarts de la région traitée est le deuxième plus élevé des 21 régions, soit une probabilité critique de $2/21\approx 0{,}10$ : avec si peu d'unités, l'inférence par placebo reste peu puissante.
 \end{code}
+
+L'estimation, $-1{,}24$ pour un effet de $-1{,}5$, illustre les forces et les limites de la méthode. Le contrôle synthétique corrige l'essentiel du biais des doubles différences, parce qu'il reproduit l'exposition de la région traitée au facteur. Mais la région traitée est très exposée, avec un facteur de 1,9 sur une échelle qui va de 0 à 2 : peu de régions témoins atteignent son niveau, et l'unité synthétique ne la reproduit qu'imparfaitement, ce qui laisse un biais résiduel. Avec seulement 20 régions témoins, l'unité traitée ne peut obtenir une probabilité critique inférieure à $1/21$, et la classer au deuxième rang ne suffit pas à conclure au niveau de 5~\%.
 
 \subsection{Conclusion : choisir une méthode d'évaluation}
 
@@ -309,18 +566,18 @@ Toutes les méthodes d'évaluation cherchent à reconstituer le résultat que le
 \hline
 Méthode & Hypothèse clef & Effet estimé\\
 \hline
-Doubles différences (\lien{EA.3.3}) & tendances parallèles & effet moyen sur les traités\\
-Variables instrumentales (\lien{EA.4.1}) & exogénéité et pertinence de l'instrument, monotonie & effet sur les complieurs\\
-Régression sur discontinuité (\lien{EA.4.2}) & continuité des résultats potentiels au seuil & effet au voisinage du seuil\\
-Appariement (\lien{EA.4.3}) & indépendance conditionnelle aux observables & effet moyen sur les traités\\
-Contrôle synthétique (\lien{EA.4.4}) & la trajectoire passée reproduit l'exposition aux facteurs & effet sur l'unité traitée\\
+Doubles différences (\lien{EA.3.3p2}) & tendances parallèles & effet moyen sur les traités\\
+Variables instrumentales (\lien{EA.4.1p3}) & exogénéité et pertinence de l'instrument, monotonie & effet sur les complieurs\\
+Régression sur discontinuité (\lien{EA.4.2p1}) & continuité des résultats potentiels au seuil & effet au voisinage du seuil\\
+Appariement (\lien{EA.4.3p1}) & indépendance conditionnelle aux observables & effet moyen sur les traités\\
+Contrôle synthétique (\lien{EA.4.4p1}) & la trajectoire passée reproduit l'exposition aux facteurs & effet sur l'unité traitée\\
 \hline
 \end{tabular}
 \end{center}
 
-Avec un instrument binaire, l'estimateur de Wald rapporte l'effet de l'instrument sur le résultat à son effet sur le traitement ; sous monotonie, il estime l'effet moyen sur les complieurs (section \lien{EA.4.1}) :
+Avec un instrument binaire, l'estimateur de Wald rapporte l'effet de l'instrument sur le résultat à son effet sur le traitement ; sous monotonie, il estime l'effet moyen sur les complieurs (section \lien{EA.4.1p3}) :
 $$\dfrac{\E{Y_i\,|\,Z_i=1}-\E{Y_i\,|\,Z_i=0}}{\E{D_i\,|\,Z_i=1}-\E{D_i\,|\,Z_i=0}}=\E{Y_i(1)-Y_i(0)\,|\,D_i(1)>D_i(0)}$$
-Une statistique de Fisher de première étape inférieure à 10 signale des instruments faibles. Dans une régression sur discontinuité, l'effet est le saut de l'espérance du résultat au seuil, estimé par des régressions linéaires locales pour plusieurs fenêtres (section \lien{EA.4.2}). L'appariement compare chaque traité à des non-traités de même score de propension $p(\textbf{x}_i)=\P(D_i=1\,|\,\textbf{x}_i)$, ce qui suffit sous indépendance conditionnelle ; on vérifie l'équilibre des caractéristiques après appariement (section \lien{EA.4.3}). Le contrôle synthétique pondère les unités témoins pour reproduire la trajectoire de l'unité traitée avant la politique, et s'évalue par des placebos (section \lien{EA.4.4}).
+Une statistique de Fisher de première étape inférieure à 10 signale des instruments faibles (section \lien{EA.4.1p2}). Dans une régression sur discontinuité, l'effet est le saut de l'espérance du résultat au seuil, estimé par des régressions linéaires locales pour plusieurs fenêtres (section \lien{EA.4.2p2}). L'appariement compare chaque traité à des non-traités de même score de propension $p(\textbf{x}_i)=\P(D_i=1\,|\,\textbf{x}_i)$, ce qui suffit sous indépendance conditionnelle ; on vérifie l'équilibre des caractéristiques après appariement (section \lien{EA.4.3p2}). Le contrôle synthétique pondère les unités témoins pour reproduire la trajectoire de l'unité traitée avant la politique, et s'évalue par des placebos (section \lien{EA.4.4p2}).
 
 \subsubsection{Méthode type}
 

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pourquoi interpréter et l’importance des variables | Data mining</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../assets/css/site.css?v=e4f50fe4">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../" data-page="B.2.4ip1" data-course="data-mining">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Analyse de données</span></a><nav class="cours-onglets" aria-label="Choix du cours"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Économétrie</a><a href="../intelligence-artificielle/chapitre-1.html">Intelligence artificielle</a><a href="../data-mining/chapitre-1.html" aria-current="page">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html">Économétrie appliquée</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Rechercher dans le site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Outils"><a href="../exercices.html">Exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a><a class="langue" href="../en/data-mining/2-6-1-pourquoi-interpreter-et-limportance-des-variables.html" hreflang="en" lang="en" title="English version">EN</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Plan du cours"><div class="titre-cours">Data mining</div>
+<div class="chap"><a href="../data-mining/a-propos-du-cours.html"><span class="n"></span><span>Présentation du cours</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-1.html"><span class="n">1</span><span>Fondements du machine learning supervisé</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/1-1-1-les-valeurs-manquantes.html">Préparation des données</a>
+<div class="subs">
+<a href="../data-mining/1-1-1-les-valeurs-manquantes.html">Les valeurs manquantes</a>
+<a href="../data-mining/1-1-2-les-valeurs-aberrantes.html">Les valeurs aberrantes</a>
+<a href="../data-mining/1-1-3-lencodage-des-variables-qualitatives.html">L’encodage des variables qualitatives</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-2-1-predicteur-risque-et-choix-des-variables.html">Principes de base du ML appliqué à l’apprentissage supervisé</a>
+<div class="subs">
+<a href="../data-mining/1-2-1-predicteur-risque-et-choix-des-variables.html">Prédicteur, risque et choix des variables</a>
+<a href="../data-mining/1-2-2-donnees-de-test-et-mesure-de-la-performance.html">Données de test et mesure de la performance</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-3-evaluer-un-modele-compromis-biais-variance-validat.html">Évaluer un modèle : compromis biais-variance, validation croisée et courbe ROC</a>
+<div class="subs">
+<a href="../data-mining/1-3-1-biais-variance-et-validation-croisee.html">Biais, variance et validation croisée</a>
+<a href="../data-mining/1-3-2-la-courbe-roc-et-sa-mise-en-pratique.html">La courbe ROC et sa mise en pratique</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-4-la-regularisation-ridge-lasso-et-elastic-net.html">La régularisation : ridge, lasso et elastic net</a>
+</div>
+<div class="sec"><a href="../data-mining/1-5-1-le-principe-du-boosting-et-lalgorithme-adaboost.html">Le boosting</a>
+<div class="subs">
+<a href="../data-mining/1-5-1-le-principe-du-boosting-et-lalgorithme-adaboost.html">Le principe du boosting et l’algorithme AdaBoost</a>
+<a href="../data-mining/1-5-2-le-gradient-boosting-et-sa-mise-en-pratique.html">Le gradient boosting et sa mise en pratique</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-6-conclusion-sur-les-fondements-de-lapprentissage-su.html">Conclusion sur les fondements de l’apprentissage supervisé</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../data-mining/chapitre-2.html"><span class="n">2</span><span>Les principaux modèles de machine learning supervisés</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/2-1-les-k-plus-proches-voisins.html">Les k plus proches voisins</a>
+</div>
+<div class="sec"><a href="../data-mining/2-2-analyse-discriminante-et-classifieur-bayesien-naif.html">Analyse discriminante et classifieur bayésien naïf</a>
+<div class="subs">
+<a href="../data-mining/2-2-1-la-regle-de-bayes-et-lanalyse-discriminante-lineai.html">La règle de Bayes et l’analyse discriminante linéaire</a>
+<a href="../data-mining/2-2-2-le-classifieur-bayesien-naif.html">Le classifieur bayésien naïf</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-3-1-le-principe-et-la-construction-dun-arbre.html">Des arbres de décision aux forêts aléatoires</a>
+<div class="subs">
+<a href="../data-mining/2-3-1-le-principe-et-la-construction-dun-arbre.html">Le principe et la construction d’un arbre</a>
+<a href="../data-mining/2-3-2-les-forets-aleatoires-et-leur-mise-en-pratique.html">Les forêts aléatoires et leur mise en pratique</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-4-1-hyperplan-separateur-et-marge.html">Première approche des machines à support vectoriel</a>
+<div class="subs">
+<a href="../data-mining/2-4-1-hyperplan-separateur-et-marge.html">Hyperplan séparateur et marge</a>
+<a href="../data-mining/2-4-2-lastuce-du-noyau-et-une-application.html">L’astuce du noyau et une application</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-5-introduction-aux-reseaux-de-neurones.html">Introduction aux réseaux de neurones</a>
+</div>
+<div class="sec ouvert"><a href="../data-mining/2-6-interpreter-un-modele-dapprentissage.html">Interpréter un modèle d’apprentissage</a>
+<div class="subs">
+<a href="../data-mining/2-6-1-pourquoi-interpreter-et-limportance-des-variables.html" aria-current="page">Pourquoi interpréter et l’importance des variables</a>
+<a href="../data-mining/2-6-2-dependance-partielle-et-courbes-individuelles.html">Dépendance partielle et courbes individuelles</a>
+<a href="../data-mining/2-6-3-expliquer-une-prediction-les-valeurs-de-shapley.html">Expliquer une prédiction : les valeurs de Shapley</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-7-conclusion-sur-les-principaux-modeles-dapprentissa.html">Conclusion sur les principaux modèles d’apprentissage supervisé</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-3.html"><span class="n">3</span><span>Des data warehouses au data mining : repérer des interactions grâce à l’ANOVA</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/3-1-analyse-de-variance-a-un-facteur.html">Analyse de variance à un facteur</a>
+<div class="subs">
+<a href="../data-mining/3-1-1-cadre-axiomatique-de-lanova-et-test-de-levene-dhom.html">Cadre axiomatique de l’ANOVA et test de Levene d’homogénéité des variances</a>
+<a href="../data-mining/3-1-2-test-degalite-des-moyennes-et-tableau-anova.html">Test d’égalité des moyennes et tableau ANOVA</a>
+<a href="../data-mining/3-1-3-exemple-dutilisation-dune-anova-a-un-facteur-la-co.html">Exemple d’utilisation d’une ANOVA à un facteur : la congestion routière</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/3-2-quelques-mots-sur-lanalyse-de-variance-a-deux-fact.html">Quelques mots sur l’analyse de variance à deux facteurs</a>
+<div class="subs">
+<a href="../data-mining/3-2-1-cadre-axiomatique-de-lanova-a-deux-facteurs.html">Cadre axiomatique de l’ANOVA à deux facteurs</a>
+<a href="../data-mining/3-2-2-test-degalite-des-moyennes-et-tableau-anova.html">Test d’égalité des moyennes et tableau ANOVA</a>
+<a href="../data-mining/3-2-3-application-de-lanova-a-la-psychologie-cognitive.html">Application de l’ANOVA à la psychologie cognitive</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/3-3-conclusion-sur-les-apports-et-les-limites-de-lanov.html">Conclusion sur les apports et les limites de l’ANOVA</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-4.html"><span class="n">4</span><span>Introduction à l’analyse en composantes principales (ACP)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/4-1-la-question-du-centrage-et-de-la-reduction-des-don.html">La question du centrage et de la réduction des données</a>
+</div>
+<div class="sec"><a href="../data-mining/4-2-1-le-premier-axe-principal.html">Réduction des dimensions du nuage des individus</a>
+<div class="subs">
+<a href="../data-mining/4-2-1-le-premier-axe-principal.html">Le premier axe principal</a>
+<a href="../data-mining/4-2-2-le-deuxieme-axe-principal.html">Le deuxième axe principal</a>
+<a href="../data-mining/4-2-3-les-axes-suivants-et-linertie-expliquee.html">Les axes suivants et l’inertie expliquée</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/4-3-reduction-des-dimensions-du-nuage-des-variables.html">Réduction des dimensions du nuage des variables</a>
+<div class="subs">
+<a href="../data-mining/4-3-1-le-premier-axe-du-nuage-des-variables.html">Le premier axe du nuage des variables</a>
+<a href="../data-mining/4-3-2-les-axes-suivants.html">Les axes suivants</a>
+<a href="../data-mining/4-3-3-les-relations-entre-les-deux-nuages.html">Les relations entre les deux nuages</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/4-4-mise-en-pratique-de-lacp.html">Mise en pratique de l’ACP</a>
+</div>
+<div class="sec"><a href="../data-mining/4-5-conclusion-sur-lanalyse-en-composantes-principales.html">Conclusion sur l’analyse en composantes principales</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-5.html"><span class="n">5</span><span>Analyse factorielle des correspondances (AFC)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/5-1-1-le-tableau-de-contingence-et-ses-marges.html">Du tableau de contingence à l’écart à l’indépendance</a>
+<div class="subs">
+<a href="../data-mining/5-1-1-le-tableau-de-contingence-et-ses-marges.html">Le tableau de contingence et ses marges</a>
+<a href="../data-mining/5-1-2-le-test-dindependance-du-khi2.html">Le test d’indépendance du χ²</a>
+<a href="../data-mining/5-1-3-portee-du-test-et-intensite-de-la-liaison.html">Portée du test et intensité de la liaison</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-2-1-profils-lignes-et-profils-colonnes.html">Transformation du tableau de contingence</a>
+<div class="subs">
+<a href="../data-mining/5-2-1-profils-lignes-et-profils-colonnes.html">Profils-lignes et profils-colonnes</a>
+<a href="../data-mining/5-2-2-la-distance-du-khi2.html">La distance du χ²</a>
+<a href="../data-mining/5-2-3-le-principe-dequivalence-distributionnelle.html">Le principe d’équivalence distributionnelle</a>
+<a href="../data-mining/5-2-4-inertie-du-nuage-des-profils-et-lien-avec-le-khi-d.html">Inertie du nuage des profils et lien avec le khi-deux</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-3-1-reduction-des-dimensions-du-nuage-des-profils-lign.html">Réalisation de l’AFC</a>
+<div class="subs">
+<a href="../data-mining/5-3-1-reduction-des-dimensions-du-nuage-des-profils-lign.html">Réduction des dimensions du nuage des profils-lignes</a>
+<a href="../data-mining/5-3-2-dualite-entre-le-nuage-des-lignes-et-le-nuage-des.html">Dualité entre le nuage des lignes et le nuage des colonnes</a>
+<a href="../data-mining/5-3-3-la-valeur-propre-triviale-et-les-bornes-de-linerti.html">La valeur propre triviale et les bornes de l’inertie</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-4-1-contributions-qualites-de-representation-et-nombre.html">Interprétation et mise en œuvre d’une AFC</a>
+<div class="subs">
+<a href="../data-mining/5-4-1-contributions-qualites-de-representation-et-nombre.html">Contributions, qualités de représentation et nombre d’axes</a>
+<a href="../data-mining/5-4-2-les-pieges-de-linterpretation-et-les-modalites-sup.html">Les pièges de l’interprétation et les modalités supplémentaires</a>
+<a href="../data-mining/5-4-3-un-exemple-et-lapport-de-lafc.html">Un exemple et l’apport de l’AFC</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-5-conclusion-sur-lanalyse-factorielle-des-correspond.html">Conclusion sur l’analyse factorielle des correspondances</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-6.html"><span class="n">6</span><span>Quelques mots sur l’analyse des correspondances multiples (ACM)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html">Du tableau disjonctif complet au tableau de Burt</a>
+<div class="subs">
+<a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html">Le tableau disjonctif complet</a>
+<a href="../data-mining/6-1-2-le-tableau-de-burt-et-le-cas-de-deux-variables.html">Le tableau de Burt et le cas de deux variables</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/6-2-lacm-comme-afc-du-tableau-disjonctif-complet.html">L’ACM comme AFC du tableau disjonctif complet</a>
+</div>
+<div class="sec"><a href="../data-mining/6-3-le-probleme-des-valeurs-propres-et-les-corrections.html">Le problème des valeurs propres et les corrections de Benzécri</a>
+</div>
+<div class="sec"><a href="../data-mining/6-4-interpretation-et-mise-en-pratique-de-lacm.html">Interprétation et mise en pratique de l’ACM</a>
+</div>
+<div class="sec"><a href="../data-mining/6-5-conclusion-sur-lanalyse-des-correspondances-multip.html">Conclusion sur l’analyse des correspondances multiples</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-7.html"><span class="n">7</span><span>Introduction à la classification non supervisée</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/7-1-classification-ascendante-hierarchique.html">Classification ascendante hiérarchique</a>
+</div>
+<div class="sec"><a href="../data-mining/7-2-infinite-dendrogram-mise-en-pratique-de-la-cah.html">Infinite Dendrogram : mise en pratique de la CAH</a>
+</div>
+<div class="sec"><a href="../data-mining/7-3-quelques-mots-sur-les-k-means.html">Quelques mots sur les k-means</a>
+</div>
+<div class="sec"><a href="../data-mining/7-4-indice-de-silhouette-et-regles-dassociation.html">Indice de silhouette et règles d’association</a>
+</div>
+<div class="sec"><a href="../data-mining/7-5-classification-par-densite-dbscan.html">Classification par densité : DBSCAN</a>
+</div>
+<div class="sec"><a href="../data-mining/7-6-conclusion-sur-la-classification-non-supervisee.html">Conclusion sur la classification non supervisée</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../data-mining/chapitre-2.html">Chapitre 2 · Les principaux modèles de machine learning supervisés</a> · 2.6.1</div><h1 class="titre">Pourquoi interpréter et l’importance des variables</h1>
+<div class="prose">
+<h2 id="pourquoi-et-comment-interpréter-un-modèle"><span class="hn">2.6.1.1</span> Pourquoi et comment interpréter un modèle</h2>
+<p>Il faut souvent justifier une prédiction : devant un client dont le crédit est refusé, un médecin qui décide d’un examen, un régulateur. Le règlement général sur la protection des données encadre les décisions entièrement automatisées, et le règlement européen sur l’intelligence artificielle impose transparence et supervision humaine aux systèmes à haut risque. Interpréter sert aussi à contrôler le modèle lui-même : on découvre ainsi qu’il s’appuie sur une variable qui ne devrait pas compter, sur une <em>fuite d’information</em>, c’est-à-dire une variable connue seulement après l’événement à prédire, ou qu’il traite différemment deux groupes de la population.</p>
+<p>On distingue deux formes d’interprétabilité. Un modèle est <em>interprétable par construction</em> lorsque sa règle se lit directement : les coefficients d’une régression linéaire ou logistique, les branches d’un arbre peu profond. Les méthodes <em>a posteriori</em>, au contraire, s’appliquent à un modèle déjà estimé, quel qu’il soit, en observant comment ses prédictions réagissent lorsqu’on modifie les variables : on les dit agnostiques. On distingue aussi l’interprétation <em>globale</em>, qui décrit le comportement moyen du modèle, de l’interprétation <em>locale</em>, qui explique une prédiction donnée.</p>
+<div class="centre">
+<div class="tableau"><table>
+<thead>
+<tr class="header">
+<th style="text-align:left">Méthode</th>
+<th style="text-align:left">Portée</th>
+<th style="text-align:left">Question traitée</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align:left">Importance par permutation</td>
+<td style="text-align:left">globale</td>
+<td style="text-align:left">quelles variables le modèle utilise-t-il ?</td>
+</tr>
+<tr class="even">
+<td style="text-align:left">Dépendance partielle</td>
+<td style="text-align:left">globale</td>
+<td style="text-align:left">comment la prédiction varie-t-elle avec une variable ?</td>
+</tr>
+<tr class="odd">
+<td style="text-align:left">Courbes individuelles</td>
+<td style="text-align:left">individuelle</td>
+<td style="text-align:left">cette variation est-elle la même pour tous ?</td>
+</tr>
+<tr class="even">
+<td style="text-align:left">Valeurs de Shapley</td>
+<td style="text-align:left">locale</td>
+<td style="text-align:left">pourquoi cette prédiction-ci ?</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="limportance-des-variables-par-permutation"><span class="hn">2.6.1.2</span> L’importance des variables par permutation</h2>
+<div class="enonce defi" id="definition-17"><p class="etiquette"><b>Définition 17</b> <span>(Importance par permutation)</span></p>
+<p>Soit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>f</mi><mo stretchy="true">^</mo></mover></mrow><annotation encoding="application/x-tex">\widehat{f}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1.1289em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9344em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span><span class="svg-align" style="width:calc(100% - 0.3333em);margin-left:0.3333em;top:-3.6944em;"><span class="pstrut" style="height:3em;"></span><span style="height:0.24em;"><svg height="0.24em" preserveaspectratio="none" viewbox="0 0 1062 239" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M529 0h5l519 115c5 1 9 5 9 10 0 1-1 2-1 3l-4 22
+c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span> un modèle estimé et <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">e_0</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> son erreur sur un jeu de test, mesurée par une fonction de perte. On permute aléatoirement les valeurs de la <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span></span></span></span>-ème variable entre les individus du jeu de test, les autres variables restant inchangées, et l’on note <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">e_j</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> l’erreur du modèle sur ces données permutées. L’<em>importance par permutation</em> de la variable <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span></span></span></span> est <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>j</mi></msub><mo>:</mo><mo>=</mo><msub><mi>e</mi><mi>j</mi></msub><mo>−</mo><msub><mi>e</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">I_j:=e_j-e_0</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>,</span> moyennée sur plusieurs permutations.</p>
+</div>
+<p>La permutation conserve la distribution de la variable, mais rompt son lien avec la variable à prédire et avec les autres variables. Si le modèle n’utilise pas la variable, ses prédictions ne changent pas, et l’importance est nulle aux fluctuations près ; s’il s’appuie fortement sur elle, ses prédictions se dégradent. La méthode ne demande aucun nouvel entraînement : elle ne fait qu’interroger le modèle.</p>
+<div class="bloc appli"><p class="etiquette">Exemple d’application</p>
+<p>Cinq individus ont pour variables <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> égale à 1, 2, 3, 4 et 5, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> égale à 3, 1, 4, 1 et 5, et pour réponses 2, 4, 6, 8 et 10. Le modèle <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>f</mi><mo stretchy="true">^</mo></mover><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\widehat{f}(x_1,x_2)=2x_1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1.1844em;vertical-align:-0.25em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9344em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span><span class="svg-align" style="width:calc(100% - 0.3333em);margin-left:0.3333em;top:-3.6944em;"><span class="pstrut" style="height:3em;"></span><span style="height:0.24em;"><svg height="0.24em" preserveaspectratio="none" viewbox="0 0 1062 239" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M529 0h5l519 115c5 1 9 5 9 10 0 1-1 2-1 3l-4 22
+c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7944em;vertical-align:-0.15em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> prédit parfaitement : son erreur quadratique moyenne vaut <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e_0=0</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>.</span> Si l’on permute <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>,</span> par exemple en 3, 1, 5, 2 et 4, les prédictions deviennent 6, 2, 10, 4 et 8, et l’erreur quadratique moyenne vaut <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>16</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>4</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>11</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">(16+4+16+16+4)/5=11{,}2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4</span><span class="mclose">)</span><span class="mord">/5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span></span></span><span class="colle"><span class="katex"><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">11</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">2</span></span></span></span> :</span> l’importance de <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> vaut 11,2. Permuter <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> ne change aucune prédiction, puisque le modèle ne l’utilise pas : son importance est nulle.</p>
+</div>
+<p>Trois précautions s’imposent. L’importance se calcule sur un jeu de test : sur le jeu d’entraînement, elle récompenserait les variables dont le modèle s’est servi pour apprendre le bruit. Lorsque deux variables sont fortement corrélées, permuter l’une crée des individus irréalistes, par exemple une femme de 22 ans qui a eu dix grossesses, et l’importance peut être surestimée ; à l’inverse, si les deux variables portent la même information, le modèle peut se reporter sur l’autre, et chacune paraît peu importante. Enfin, l’importance décrit le modèle et non le phénomène : une variable inutile au modèle peut être liée à la variable à prédire, et une variable importante n’a pas pour autant d’effet causal. L’importance fondée sur l’impureté, fournie par les forêts aléatoires de <a href="https://doi.org/10.1023/A:1010933404324">Breiman (2001)</a>, mesure quant à elle la part de la réduction de l’impureté due à chaque variable dans les arbres : calculée sur le jeu d’entraînement, elle favorise les variables continues, qui offrent beaucoup de seuils de découpage.</p>
+
+</div>
+<section aria-labelledby="t-retenir" class="bloc retenir" id="a-retenir"><h2 id="t-retenir">À retenir</h2><ul class="prose liste-retenir"><li><p>L’importance par permutation d’une variable est la dégradation de l’erreur sur le jeu de test lorsque l’on permute ses valeurs entre les individus : elle mesure l’usage que le modèle fait de la variable, non son effet causal.</p></li></ul></section><section class="comprehension" id="comprehension"><h2>Questions de compréhension</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="1"><p class="qq"><span class="qn">1</span>L’importance par permutation d’une variable se calcule de préférence :</p><div class="qopts"><button class="qopt" data-i="0" type="button">sur le jeu d’entraînement</button><button class="qopt" data-i="1" type="button">sur le jeu de test</button><button class="qopt" data-i="2" type="button">sur les coefficients du modèle</button><button class="qopt" data-i="3" type="button">sans le modèle</button></div><div class="qexp" hidden=""><p>Sur le jeu d’entraînement, elle récompenserait les variables dont le modèle s’est servi pour apprendre le bruit.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Recommencer les questions</button></p></section><nav class="voisins" aria-label="Pages voisines"><a class="prec" href="../data-mining/2-6-interpreter-un-modele-dapprentissage.html">← Interpréter un modèle d’apprentissage</a><a class="suiv" href="../data-mining/2-6-2-dependance-partielle-et-courbes-individuelles.html">Dépendance partielle et courbes individuelles →</a></nav></article>
+<aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#pourquoi-et-comment-interpréter-un-modèle">2.6.1.1 Pourquoi et comment interpréter un modèle</a></li><li><a href="#limportance-des-variables-par-permutation">2.6.1.2 L’importance des variables par permutation</a></li><li><a href="#definition-17">Définition 17 : Importance par permutation</a></li><li><a href="#a-retenir">À retenir</a></li><li><a href="#comprehension">Questions de compréhension</a></li></ol></aside></main>
+</div>
+<footer class="pied">© Thomas Hossen · Tous droits réservés</footer>
+<script src="../assets/js/donnees.js?v=9fd6cbfd"></script>
+<script src="../assets/js/glossaire-donnees.js?v=ebc1ec52"></script>
+<script src="../assets/js/site.js?v=226d5d47"></script>
+</body>
+</html>

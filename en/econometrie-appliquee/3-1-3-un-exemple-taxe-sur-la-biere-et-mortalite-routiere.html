@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An example: beer tax and road fatalities | Applied econometrics</title>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../../assets/css/site.css?v=e4f50fe4">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../../" data-page="EA.3.1p3" data-course="econometrie-appliquee">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Data analysis</span></a><nav class="cours-onglets" aria-label="Choice of course"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Econometrics</a><a href="../intelligence-artificielle/chapitre-1.html">Artificial intelligence</a><a href="../data-mining/chapitre-1.html">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html" aria-current="page">Applied econometrics</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Search the site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Search</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Tools"><a href="../exercices.html">Exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a href="../formulaire.html">Formula sheet</a><a class="langue" href="../../econometrie-appliquee/3-1-3-un-exemple-taxe-sur-la-biere-et-mortalite-routiere.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Course outline"><div class="titre-cours">Applied econometrics</div>
+<div class="chap"><a href="../econometrie-appliquee/a-propos-du-cours.html"><span class="n"></span><span>Course overview</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-1.html"><span class="n">1</span><span>Learning to code in R and Python</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/1-1-1-les-differents-types-de-variables.html">Getting started with R and Python</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-1-1-les-differents-types-de-variables.html">The different types of variables</a>
+<a href="../econometrie-appliquee/1-1-2-introduction-a-la-gestion-des-bases-de-donnees.html">Introduction to handling databases</a>
+<a href="../econometrie-appliquee/1-1-3-statistiques-elementaires-avec-r-et-python.html">Elementary statistics with R and Python</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Linear regressions and time series</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Two first regressions</a>
+<a href="../econometrie-appliquee/1-2-2-modele-multiple-et-tests-statistiques-usuels.html">Multiple model and usual statistical tests</a>
+<a href="../econometrie-appliquee/1-2-3-quelques-mots-sur-les-series-temporelles.html">A few words on time series</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-3-etude-des-jeux-olympiques-de-tokyo-de-2020.html">A study of the 2020 Tokyo Olympic Games</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-3-1-quid-des-determinants-de-la-reussite-des-nations-a.html">What determines the success of nations at the Olympic Games?</a>
+<a href="../econometrie-appliquee/1-3-2-conception-dun-modele-econometrique.html">Designing an econometric model</a>
+<a href="../econometrie-appliquee/1-3-3-discussion-et-amendement-du-modele.html">Discussion and amendment of the model</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-4-conclusion-sur-la-programmation-pour-leconometrie.html">Conclusion on programming for econometrics</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-2.html"><span class="n">2</span><span>Applying AI to the stock market: algorithmic trading</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/2-1-les-principaux-indicateurs-techniques.html">The main technical indicators</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-1-1-les-indicateurs-daide-au-money-management-lexemple.html">Money management indicators: the example of Bollinger bands</a>
+<a href="../econometrie-appliquee/2-1-2-les-indicateurs-de-tendance-lexemple-du-macd.html">Trend indicators: the example of the MACD</a>
+<a href="../econometrie-appliquee/2-1-3-les-indicateurs-dintensite-du-marche-lexemple-du-r.html">Market strength indicators: the example of the RSI</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-2-1-le-choix-des-features.html">Good practice in building a trading algorithm</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-2-1-le-choix-des-features.html">Choosing the features</a>
+<a href="../econometrie-appliquee/2-2-2-la-prise-en-compte-des-differents-frais.html">Taking the various fees into account</a>
+<a href="../econometrie-appliquee/2-2-3-encoder-et-backtester-la-strategie.html">Coding and backtesting the strategy</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-3-indicateurs-de-money-management-et-criteres-devalu.html">Money management indicators and criteria for assessing backtests</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-3-1-mesurer-le-risque-var-expected-shortfall-et-drawdo.html">Measuring risk: VaR, expected shortfall and drawdown</a>
+<a href="../econometrie-appliquee/2-3-2-les-criteres-devaluation-dun-bon-backtest.html">The criteria for evaluating a good backtest</a>
+<a href="../econometrie-appliquee/2-3-3-exemple-danalyse-dun-backtest.html">Example of a backtest analysis</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-4-conclusion-sur-le-trading-algorithmique.html">Conclusion on algorithmic trading</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../econometrie-appliquee/chapitre-3.html"><span class="n">3</span><span>Panel data and policy evaluation</span></a>
+<div class="secs">
+<div class="sec ouvert"><a href="../econometrie-appliquee/3-1-les-donnees-de-panel-et-lheterogeneite-inobservee.html">Panel data and unobserved heterogeneity</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-1-1-la-structure-des-donnees-de-panel.html">The structure of panel data</a>
+<a href="../econometrie-appliquee/3-1-2-le-biais-dheterogeneite-inobservee.html">Unobserved heterogeneity bias</a>
+<a href="../econometrie-appliquee/3-1-3-un-exemple-taxe-sur-la-biere-et-mortalite-routiere.html" aria-current="page">An example: beer tax and road fatalities</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-2-effets-fixes-et-effets-aleatoires.html">Fixed effects and random effects</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-2-1-lestimateur-a-effets-fixes.html">The fixed effects estimator</a>
+<a href="../econometrie-appliquee/3-2-2-le-modele-a-effets-aleatoires.html">The random effects model</a>
+<a href="../econometrie-appliquee/3-2-3-inference-et-choix-du-modele.html">Inference and model choice</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-3-evaluer-une-politique-la-methode-des-doubles-diffe.html">Evaluating a policy: the difference-in-differences method</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-3-1-resultats-potentiels-et-effet-du-traitement.html">Potential outcomes and treatment effect</a>
+<a href="../econometrie-appliquee/3-3-2-lestimateur-des-doubles-differences.html">The difference-in-differences estimator</a>
+<a href="../econometrie-appliquee/3-3-3-une-evaluation-sur-donnees-simulees.html">An evaluation on simulated data</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-4-doubles-differences-generalisees-et-etude-deveneme.html">Generalised difference-in-differences and event study</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-4-1-le-modele-a-double-effet-fixe.html">The two-way fixed effects model</a>
+<a href="../econometrie-appliquee/3-4-2-letude-devenement.html">The event study</a>
+<a href="../econometrie-appliquee/3-4-3-les-limites-du-modele-a-double-effet-fixe.html">The limits of the two-way fixed effects model</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-5-conclusion-sur-les-donnees-de-panel-et-levaluation.html">Conclusion on panel data and policy evaluation</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-4.html"><span class="n">4</span><span>Quasi-experimental methods for policy evaluation</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/4-1-les-variables-instrumentales-en-pratique.html">Instrumental variables in practice</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-1-1-endogeneite-et-instruments.html">Endogeneity and instruments</a>
+<a href="../econometrie-appliquee/4-1-2-les-doubles-moindres-carres.html">Two-stage least squares</a>
+<a href="../econometrie-appliquee/4-1-3-leffet-local-du-traitement.html">The local treatment effect</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-2-la-regression-sur-discontinuite.html">Regression discontinuity</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-2-1-identification-au-voisinage-dun-seuil.html">Identification near a threshold</a>
+<a href="../econometrie-appliquee/4-2-2-estimation-et-validation.html">Estimation and validation</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-3-lappariement-sur-le-score-de-propension.html">Propensity score matching</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-3-1-independance-conditionnelle-et-score-de-propension.html">Conditional independence and propensity score</a>
+<a href="../econometrie-appliquee/4-3-2-mise-en-uvre-et-limites.html">Implementation and limits</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-4-la-methode-du-controle-synthetique.html">The synthetic control method</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-4-1-une-unite-temoin-construite-sur-mesure.html">A tailor-made control unit</a>
+<a href="../econometrie-appliquee/4-4-2-estimation-et-inference-par-placebo.html">Estimation and placebo inference</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-5-conclusion-choisir-une-methode-devaluation.html">Conclusion: choosing an evaluation method</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">All exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a href="../formulaire.html">Formula sheet</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../econometrie-appliquee/chapitre-3.html">Chapter 3 · Panel data and policy evaluation</a> · 3.1.3</div><h1 class="titre">An example: beer tax and road fatalities</h1>
+<div class="prose">
+<h2 id="the-data-and-the-cross-section-regressions"><span class="hn">3.1.3.1</span> The data and the cross-section regressions</h2>
+<div class="bloc code"><p class="etiquette"><span class="lab-r">Computer application</span><span class="lab-py" hidden="">Computer application</span><span aria-label="Programming language" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
+<p>The <code>Fatalities</code> dataset of the <code>AER</code> package follows the 48 contiguous states of the United States from 1982 to 1988. We compute the road fatality rate per 10,000 inhabitants, the between share of the variability of this rate and of the beer tax, in 1988 dollars per case, then regress the fatality rate on the tax in cross-section, for each of the years 1982 and 1988:</p>
+<pre class="lang-r"><code>library(AER)                    # Fatalities data
+data("Fatalities")
+Fatalities$frate &lt;- with(Fatalities, fatal / pop * 10000)    # deaths per 10,000 inhabitants
+table(Fatalities$year)                                       # 48 states each year: balanced panel
+summary(Fatalities[, c("frate", "beertax")])
+part_inter &lt;- function(v, g) {                               # between share of the variability
+  m &lt;- ave(v, g)
+  sum((m - mean(v))^2) / sum((v - mean(v))^2)
+}
+c(part_inter(Fatalities$frate, Fatalities$state), part_inter(Fatalities$beertax, Fatalities$state))
+coef(lm(frate ~ beertax, data = subset(Fatalities, year == "1982")))   # 1982 cross-section
+coef(lm(frate ~ beertax, data = subset(Fatalities, year == "1988")))   # 1988 cross-section</code></pre><pre class="lang-py" hidden=""><code class="language-python">import pandas as pd
+import statsmodels.api as sm
+fat = sm.datasets.get_rdataset("Fatalities", "AER").data      # Fatalities data (R package AER)
+fat["frate"] = fat["fatal"] / fat["pop"] * 10000              # deaths per 10,000 inhabitants
+import statsmodels.formula.api as smf
+print(fat["year"].value_counts().sort_index())               # 48 states each year: balanced panel
+print(fat[["frate", "beertax"]].describe())
+def part_inter(v, g):                                         # between share of the variability
+    m = v.groupby(g).transform("mean")
+    return ((m - v.mean()) ** 2).sum() / ((v - v.mean()) ** 2).sum()
+print(part_inter(fat["frate"], fat["state"]), part_inter(fat["beertax"], fat["state"]))
+print(smf.ols("frate ~ beertax", data=fat[fat["year"] == 1982]).fit().params)   # 1982 cross-section
+print(smf.ols("frate ~ beertax", data=fat[fat["year"] == 1988]).fit().params)   # 1988 cross-section</code></pre>
+<p>The panel has 336 observations. The average fatality rate is 2.04 deaths per 10,000 inhabitants, and the average tax 0.51 dollars per case. The between share reaches 90% for the fatality rate, whose variability across states is thus nine times larger than its variability over time, and 98.7% for the tax: only 1.3% of the variability of the tax comes from its changes over time, mostly due to inflation, which erodes a tax set in current dollars, and to a few increases voted by the states. The two cross-section regressions give a positive slope, of 0.15 in 1982 and 0.44 in 1988: the states that tax beer more would have more fatal accidents.</p>
+</div>
+<p>This counter-intuitive result is explained by unobserved heterogeneity. Traffic density, the state of the roads, the share of journeys in rural areas or driving habits differ from one state to another and may be correlated with taxation. A cross-section regression compares different states, and attributes to the tax everything that distinguishes the states that tax heavily from those that tax little.</p>
+<h2 id="the-regression-in-differences"><span class="hn">3.1.3.2</span> The regression in differences</h2>
+<div class="bloc code"><p class="etiquette"><span class="lab-r">Computer application</span><span class="lab-py" hidden="">Computer application</span><span aria-label="Programming language" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
+<p>We therefore estimate the relation between the changes from 1982 to 1988, which removes the characteristics of the states that are constant over the period, then the relation between year-to-year changes, computed over the seven years, with standard errors clustered by state:</p>
+<pre class="lang-r"><code>f82 &lt;- subset(Fatalities, year == "1982")
+f88 &lt;- subset(Fatalities, year == "1988")                    # same states, in the same order
+diff &lt;- data.frame(dfrate = f88$frate - f82$frate, dbeertax = f88$beertax - f82$beertax)
+summary(lm(dfrate ~ dbeertax, data = diff))                  # regression in differences
+library(plm); library(lmtest); library(sandwich)
+pd &lt;- pdata.frame(Fatalities, index = c("state", "year"))
+fd &lt;- plm(frate ~ beertax, data = pd, model = "fd")          # year-to-year differences
+coeftest(fd, vcov = vcovHC(fd, cluster = "group", type = "HC1"))</code></pre><pre class="lang-py" hidden=""><code class="language-python">f82 = fat[fat["year"] == 1982].set_index("state")
+f88 = fat[fat["year"] == 1988].set_index("state")             # same states, aligned by name
+diff = pd.DataFrame({"dfrate": f88["frate"] - f82["frate"], "dbeertax": f88["beertax"] - f82["beertax"]})
+print(smf.ols("dfrate ~ dbeertax", data=diff).fit().summary())   # regression in differences
+fat = fat.sort_values(["state", "year"])
+fd = fat.groupby("state")[["frate", "beertax"]].diff()        # year-to-year differences
+fd["state"] = fat["state"]
+fd = fd.dropna()
+res = smf.ols("frate ~ beertax", data=fd).fit(cov_type="cluster", cov_kwds={"groups": fd["state"]})
+print(res.params["beertax"], res.bse["beertax"])</code></pre>
+<p>Between 1982 and 1988, the slope becomes negative: <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1.04</mn></mrow><annotation encoding="application/x-tex">-1.04</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1.04</span></span></span></span>,</span> with a standard error of <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.42</mn></mrow><annotation encoding="application/x-tex">0.42</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.42</span></span></span></span>.</span> A rise in the tax of one dollar per case would go together with a fall of 1.04 deaths per 10,000 inhabitants, a considerable effect since the average rate is 2.04. Year-to-year differences, on the other hand, give an almost zero slope, of 0.01, with a clustered standard error of 0.26.</p>
+</div>
+<h2 id="what-to-learn-from-this-example"><span class="hn">3.1.3.3</span> What to learn from this example?</h2>
+<p>Moving from cross-sections to differences reverses the sign of the relation: this is the mark of unobserved heterogeneity correlated with the tax. The gap between long differences, from 1982 to 1988, and annual differences nevertheless calls for caution. Three explanations are possible, and they are not mutually exclusive. The effect of a tax rise may take several years to appear, so that annual differences capture it poorly. Annual changes in the tax are small, and measurement errors or changes with no real effect, such as erosion by inflation, weigh more in them. Finally, factors that vary over time and from one state to another, such as local economic conditions, which change the number of kilometres driven, are removed by neither method.</p>
+<p>The following sections partly address these difficulties. The fixed effects estimator uses all dates at once; time effects absorb the shocks common to all states; control variables can capture the factors that vary over time. None of these methods, however, dispenses with thinking about what, in the data, makes the regressor vary.</p>
+
+</div>
+<section aria-labelledby="t-retenir" class="bloc retenir" id="a-retenir"><h2 id="t-retenir">Key points</h2><ul class="prose liste-retenir"><li><p>On the road mortality data, the slope of the tax goes from positive in cross-section to negative in differences: the tax is correlated with lasting characteristics of the states.</p></li></ul></section><section class="comprehension" id="comprehension"><h2>Comprehension questions</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="1"><p class="qq"><span class="qn">1</span>Cross-section regressions of road mortality on the beer tax give a positive slope because:</p><div class="qopts"><button class="qopt" data-i="0" type="button">the tax increases mortality</button><button class="qopt" data-i="1" type="button">unobserved characteristics of the states are correlated with the tax</button><button class="qopt" data-i="2" type="button">the sample is too small</button><button class="qopt" data-i="3" type="button">the tax is measured with error</button></div><div class="qexp" hidden=""><p>This is unobserved heterogeneity: the regression in differences, which removes it, gives a negative slope.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">2</span>Between 1982 and 1988, the regression in differences gives a slope of <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1.04</mn></mrow><annotation encoding="application/x-tex">-1.04</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1.04</span></span></span></span>,</span> but the annual differences a slope of 0.01. A possible explanation is that:</p><div class="qopts"><button class="qopt" data-i="0" type="button">annual differences remove the individual effect better</button><button class="qopt" data-i="1" type="button">the effect of the tax takes time to appear</button><button class="qopt" data-i="2" type="button">the panel is unbalanced</button><button class="qopt" data-i="3" type="button">the tax is constant over time</button></div><div class="qexp" hidden=""><p>A delayed effect is poorly captured by year-to-year changes; measurement errors, which weigh more on these small changes, are another explanation.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Start the questions again</button></p></section><nav class="voisins" aria-label="Neighbouring pages"><a class="prec" href="../econometrie-appliquee/3-1-2-le-biais-dheterogeneite-inobservee.html">← Unobserved heterogeneity bias</a><a class="suiv" href="../econometrie-appliquee/3-2-effets-fixes-et-effets-aleatoires.html">Fixed effects and random effects →</a></nav></article>
+<aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#the-data-and-the-cross-section-regressions">3.1.3.1 The data and the cross-section regressions</a></li><li><a href="#the-regression-in-differences">3.1.3.2 The regression in differences</a></li><li><a href="#what-to-learn-from-this-example">3.1.3.3 What to learn from this example?</a></li><li><a href="#a-retenir">Key points</a></li><li><a href="#comprehension">Comprehension questions</a></li></ol></aside></main>
+</div>
+<footer class="pied">© Thomas Hossen · All rights reserved</footer>
+<script src="../assets/js/donnees.js?v=866bd318"></script>
+<script src="../assets/js/glossaire-donnees.js?v=b1fda5c4"></script>
+<script src="../../assets/js/site.js?v=226d5d47"></script>
+</body>
+</html>

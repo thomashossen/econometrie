@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un exemple : taxe sur la bière et mortalité routière | Économétrie appliquée</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../assets/css/site.css?v=e4f50fe4">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../" data-page="EA.3.1p3" data-course="econometrie-appliquee">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Analyse de données</span></a><nav class="cours-onglets" aria-label="Choix du cours"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Économétrie</a><a href="../intelligence-artificielle/chapitre-1.html">Intelligence artificielle</a><a href="../data-mining/chapitre-1.html">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html" aria-current="page">Économétrie appliquée</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Rechercher dans le site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Outils"><a href="../exercices.html">Exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a><a class="langue" href="../en/econometrie-appliquee/3-1-3-un-exemple-taxe-sur-la-biere-et-mortalite-routiere.html" hreflang="en" lang="en" title="English version">EN</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Plan du cours"><div class="titre-cours">Économétrie appliquée</div>
+<div class="chap"><a href="../econometrie-appliquee/a-propos-du-cours.html"><span class="n"></span><span>Présentation du cours</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-1.html"><span class="n">1</span><span>Apprendre à coder en R et en Python</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/1-1-1-les-differents-types-de-variables.html">Prise en main de R et de Python</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-1-1-les-differents-types-de-variables.html">Les différents types de variables</a>
+<a href="../econometrie-appliquee/1-1-2-introduction-a-la-gestion-des-bases-de-donnees.html">Introduction à la gestion des bases de données</a>
+<a href="../econometrie-appliquee/1-1-3-statistiques-elementaires-avec-r-et-python.html">Statistiques élémentaires avec R et Python</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Régressions linéaires et séries temporelles</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Deux premières régressions</a>
+<a href="../econometrie-appliquee/1-2-2-modele-multiple-et-tests-statistiques-usuels.html">Modèle multiple et tests statistiques usuels</a>
+<a href="../econometrie-appliquee/1-2-3-quelques-mots-sur-les-series-temporelles.html">Quelques mots sur les séries temporelles</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-3-etude-des-jeux-olympiques-de-tokyo-de-2020.html">Étude des Jeux olympiques de Tokyo de 2020</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-3-1-quid-des-determinants-de-la-reussite-des-nations-a.html">Quid des déterminants de la réussite des nations aux Jeux olympiques ?</a>
+<a href="../econometrie-appliquee/1-3-2-conception-dun-modele-econometrique.html">Conception d’un modèle économétrique</a>
+<a href="../econometrie-appliquee/1-3-3-discussion-et-amendement-du-modele.html">Discussion et amendement du modèle</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-4-conclusion-sur-la-programmation-pour-leconometrie.html">Conclusion sur la programmation pour l’économétrie</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-2.html"><span class="n">2</span><span>Application de l’IA à la bourse : le trading algorithmique</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/2-1-les-principaux-indicateurs-techniques.html">Les principaux indicateurs techniques</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-1-1-les-indicateurs-daide-au-money-management-lexemple.html">Les indicateurs d’aide au money management : l’exemple des bandes de Bollinger</a>
+<a href="../econometrie-appliquee/2-1-2-les-indicateurs-de-tendance-lexemple-du-macd.html">Les indicateurs de tendance : l’exemple du MACD</a>
+<a href="../econometrie-appliquee/2-1-3-les-indicateurs-dintensite-du-marche-lexemple-du-r.html">Les indicateurs d’intensité du marché : l’exemple du RSI</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-2-1-le-choix-des-features.html">Bonnes pratiques de construction d’un algorithme de trading</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-2-1-le-choix-des-features.html">Le choix des features</a>
+<a href="../econometrie-appliquee/2-2-2-la-prise-en-compte-des-differents-frais.html">La prise en compte des différents frais</a>
+<a href="../econometrie-appliquee/2-2-3-encoder-et-backtester-la-strategie.html">Encoder et backtester la stratégie</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-3-indicateurs-de-money-management-et-criteres-devalu.html">Indicateurs de money management et critères d’évaluation des backtests</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-3-1-mesurer-le-risque-var-expected-shortfall-et-drawdo.html">Mesurer le risque : VaR, expected shortfall et drawdown</a>
+<a href="../econometrie-appliquee/2-3-2-les-criteres-devaluation-dun-bon-backtest.html">Les critères d’évaluation d’un bon backtest</a>
+<a href="../econometrie-appliquee/2-3-3-exemple-danalyse-dun-backtest.html">Exemple d’analyse d’un backtest</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-4-conclusion-sur-le-trading-algorithmique.html">Conclusion sur le trading algorithmique</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../econometrie-appliquee/chapitre-3.html"><span class="n">3</span><span>Données de panel et évaluation des politiques</span></a>
+<div class="secs">
+<div class="sec ouvert"><a href="../econometrie-appliquee/3-1-les-donnees-de-panel-et-lheterogeneite-inobservee.html">Les données de panel et l’hétérogénéité inobservée</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-1-1-la-structure-des-donnees-de-panel.html">La structure des données de panel</a>
+<a href="../econometrie-appliquee/3-1-2-le-biais-dheterogeneite-inobservee.html">Le biais d’hétérogénéité inobservée</a>
+<a href="../econometrie-appliquee/3-1-3-un-exemple-taxe-sur-la-biere-et-mortalite-routiere.html" aria-current="page">Un exemple : taxe sur la bière et mortalité routière</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-2-effets-fixes-et-effets-aleatoires.html">Effets fixes et effets aléatoires</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-2-1-lestimateur-a-effets-fixes.html">L’estimateur à effets fixes</a>
+<a href="../econometrie-appliquee/3-2-2-le-modele-a-effets-aleatoires.html">Le modèle à effets aléatoires</a>
+<a href="../econometrie-appliquee/3-2-3-inference-et-choix-du-modele.html">Inférence et choix du modèle</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-3-evaluer-une-politique-la-methode-des-doubles-diffe.html">Évaluer une politique : la méthode des doubles différences</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-3-1-resultats-potentiels-et-effet-du-traitement.html">Résultats potentiels et effet du traitement</a>
+<a href="../econometrie-appliquee/3-3-2-lestimateur-des-doubles-differences.html">L’estimateur des doubles différences</a>
+<a href="../econometrie-appliquee/3-3-3-une-evaluation-sur-donnees-simulees.html">Une évaluation sur données simulées</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-4-doubles-differences-generalisees-et-etude-deveneme.html">Doubles différences généralisées et étude d’événement</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-4-1-le-modele-a-double-effet-fixe.html">Le modèle à double effet fixe</a>
+<a href="../econometrie-appliquee/3-4-2-letude-devenement.html">L’étude d’événement</a>
+<a href="../econometrie-appliquee/3-4-3-les-limites-du-modele-a-double-effet-fixe.html">Les limites du modèle à double effet fixe</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-5-conclusion-sur-les-donnees-de-panel-et-levaluation.html">Conclusion sur les données de panel et l’évaluation des politiques</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-4.html"><span class="n">4</span><span>Méthodes quasi expérimentales d’évaluation des politiques</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/4-1-les-variables-instrumentales-en-pratique.html">Les variables instrumentales en pratique</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-1-1-endogeneite-et-instruments.html">Endogénéité et instruments</a>
+<a href="../econometrie-appliquee/4-1-2-les-doubles-moindres-carres.html">Les doubles moindres carrés</a>
+<a href="../econometrie-appliquee/4-1-3-leffet-local-du-traitement.html">L’effet local du traitement</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-2-la-regression-sur-discontinuite.html">La régression sur discontinuité</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-2-1-identification-au-voisinage-dun-seuil.html">Identification au voisinage d’un seuil</a>
+<a href="../econometrie-appliquee/4-2-2-estimation-et-validation.html">Estimation et validation</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-3-lappariement-sur-le-score-de-propension.html">L’appariement sur le score de propension</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-3-1-independance-conditionnelle-et-score-de-propension.html">Indépendance conditionnelle et score de propension</a>
+<a href="../econometrie-appliquee/4-3-2-mise-en-uvre-et-limites.html">Mise en œuvre et limites</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-4-la-methode-du-controle-synthetique.html">La méthode du contrôle synthétique</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-4-1-une-unite-temoin-construite-sur-mesure.html">Une unité témoin construite sur mesure</a>
+<a href="../econometrie-appliquee/4-4-2-estimation-et-inference-par-placebo.html">Estimation et inférence par placebo</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-5-conclusion-choisir-une-methode-devaluation.html">Conclusion : choisir une méthode d’évaluation</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../econometrie-appliquee/chapitre-3.html">Chapitre 3 · Données de panel et évaluation des politiques</a> · 3.1.3</div><h1 class="titre">Un exemple : taxe sur la bière et mortalité routière</h1>
+<div class="prose">
+<h2 id="les-données-et-les-régressions-en-coupe"><span class="hn">3.1.3.1</span> Les données et les régressions en coupe</h2>
+<div class="bloc code"><p class="etiquette"><span class="lab-r">Application informatique</span><span class="lab-py" hidden="">Application informatique</span><span aria-label="Langage du code" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
+<p>Le jeu de données <code>Fatalities</code> du package <code>AER</code> suit les 48 États contigus des États-Unis de 1982 à 1988. On calcule le taux de mortalité routière pour 10 000 habitants, la part inter-individuelle de la variabilité de ce taux et de la taxe sur la bière, en dollars de 1988 par caisse, puis l’on régresse le taux de mortalité sur la taxe en coupe, pour chacune des années 1982 et 1988 :</p>
+<pre class="lang-r"><code>library(AER)                    # données Fatalities
+data("Fatalities")
+Fatalities$frate &lt;- with(Fatalities, fatal / pop * 10000)    # décès pour 10 000 habitants
+table(Fatalities$year)                                       # 48 États chaque année : panel cylindré
+summary(Fatalities[, c("frate", "beertax")])
+part_inter &lt;- function(v, g) {                               # part inter-individuelle de la variabilité
+  m &lt;- ave(v, g)
+  sum((m - mean(v))^2) / sum((v - mean(v))^2)
+}
+c(part_inter(Fatalities$frate, Fatalities$state), part_inter(Fatalities$beertax, Fatalities$state))
+coef(lm(frate ~ beertax, data = subset(Fatalities, year == "1982")))   # coupe de 1982
+coef(lm(frate ~ beertax, data = subset(Fatalities, year == "1988")))   # coupe de 1988</code></pre><pre class="lang-py" hidden=""><code class="language-python">import pandas as pd
+import statsmodels.api as sm
+fat = sm.datasets.get_rdataset("Fatalities", "AER").data      # données Fatalities (package AER de R)
+fat["frate"] = fat["fatal"] / fat["pop"] * 10000              # décès pour 10 000 habitants
+import statsmodels.formula.api as smf
+print(fat["year"].value_counts().sort_index())               # 48 États chaque année : panel cylindré
+print(fat[["frate", "beertax"]].describe())
+def part_inter(v, g):                                         # part inter-individuelle de la variabilité
+    m = v.groupby(g).transform("mean")
+    return ((m - v.mean()) ** 2).sum() / ((v - v.mean()) ** 2).sum()
+print(part_inter(fat["frate"], fat["state"]), part_inter(fat["beertax"], fat["state"]))
+print(smf.ols("frate ~ beertax", data=fat[fat["year"] == 1982]).fit().params)   # coupe de 1982
+print(smf.ols("frate ~ beertax", data=fat[fat["year"] == 1988]).fit().params)   # coupe de 1988</code></pre>
+<p>Le panel compte 336 observations. Le taux de mortalité moyen vaut 2,04 décès pour 10 000 habitants, et la taxe moyenne 0,51 dollar par caisse. La part inter-individuelle atteint 90 % pour le taux de mortalité, dont la variabilité entre États est ainsi neuf fois plus forte que sa variabilité dans le temps, et 98,7 % pour la taxe : seulement 1,3 % de la variabilité de la taxe tient à ses variations dans le temps, dues pour l’essentiel à l’inflation, qui érode une taxe fixée en dollars courants, et à quelques hausses votées par les États. Les deux régressions en coupe donnent une pente positive, de 0,15 en 1982 et de 0,44 en 1988 : les États qui taxent davantage la bière auraient plus d’accidents mortels.</p>
+</div>
+<p>Ce résultat contre-intuitif s’explique par l’hétérogénéité inobservée. La densité de la circulation, l’état des routes, la part des trajets en zone rurale ou les comportements de conduite diffèrent d’un État à l’autre et peuvent être corrélés à la fiscalité. Une régression en coupe compare des États différents, et attribue à la taxe tout ce qui distingue les États qui taxent beaucoup de ceux qui taxent peu.</p>
+<h2 id="la-régression-en-différences"><span class="hn">3.1.3.2</span> La régression en différences</h2>
+<div class="bloc code"><p class="etiquette"><span class="lab-r">Application informatique</span><span class="lab-py" hidden="">Application informatique</span><span aria-label="Langage du code" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
+<p>On estime donc la relation entre les variations de 1982 à 1988, ce qui élimine les caractéristiques des États constantes sur la période, puis la relation entre les variations d’une année sur l’autre, calculées sur les sept années, avec des erreurs-types groupées par État :</p>
+<pre class="lang-r"><code>f82 &lt;- subset(Fatalities, year == "1982")
+f88 &lt;- subset(Fatalities, year == "1988")                    # mêmes États, dans le même ordre
+diff &lt;- data.frame(dfrate = f88$frate - f82$frate, dbeertax = f88$beertax - f82$beertax)
+summary(lm(dfrate ~ dbeertax, data = diff))                  # régression en différences
+library(plm); library(lmtest); library(sandwich)
+pd &lt;- pdata.frame(Fatalities, index = c("state", "year"))
+fd &lt;- plm(frate ~ beertax, data = pd, model = "fd")          # différences d'une année sur l'autre
+coeftest(fd, vcov = vcovHC(fd, cluster = "group", type = "HC1"))</code></pre><pre class="lang-py" hidden=""><code class="language-python">f82 = fat[fat["year"] == 1982].set_index("state")
+f88 = fat[fat["year"] == 1988].set_index("state")             # mêmes États, alignés par leur nom
+diff = pd.DataFrame({"dfrate": f88["frate"] - f82["frate"], "dbeertax": f88["beertax"] - f82["beertax"]})
+print(smf.ols("dfrate ~ dbeertax", data=diff).fit().summary())   # régression en différences
+fat = fat.sort_values(["state", "year"])
+fd = fat.groupby("state")[["frate", "beertax"]].diff()        # différences d'une année sur l'autre
+fd["state"] = fat["state"]
+fd = fd.dropna()
+res = smf.ols("frate ~ beertax", data=fd).fit(cov_type="cluster", cov_kwds={"groups": fd["state"]})
+print(res.params["beertax"], res.bse["beertax"])</code></pre>
+<p>Entre 1982 et 1988, la pente devient négative : <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>04</mn></mrow><annotation encoding="application/x-tex">-1{,}04</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mord">1</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">04</span></span></span></span>,</span> avec un écart-type de <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">0{,}42</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">42</span></span></span></span>.</span> Une hausse de la taxe d’un dollar par caisse irait de pair avec une baisse de 1,04 décès pour 10 000 habitants, un effet considérable puisque le taux moyen vaut 2,04. Les différences d’une année sur l’autre donnent au contraire une pente quasi nulle, de 0,01, avec une erreur-type groupée de 0,26.</p>
+</div>
+<h2 id="que-retenir-de-cet-exemple"><span class="hn">3.1.3.3</span> Que retenir de cet exemple ?</h2>
+<p>Le passage des coupes aux différences inverse le signe de la relation : c’est la marque d’une hétérogénéité inobservée corrélée à la taxe. L’écart entre les différences longues, de 1982 à 1988, et les différences annuelles invite pourtant à la prudence. Trois explications sont possibles, qui ne s’excluent pas. L’effet d’une hausse de la taxe peut mettre plusieurs années à se manifester, si bien que les différences annuelles le saisissent mal. Les variations annuelles de la taxe sont faibles, et les erreurs de mesure ou les variations sans effet réel, comme l’érosion par l’inflation, y pèsent davantage. Enfin, des facteurs qui varient dans le temps et d’un État à l’autre, comme la conjoncture locale, qui modifie le nombre de kilomètres parcourus, ne sont éliminés par aucune des deux méthodes.</p>
+<p>Les sections suivantes répondent en partie à ces difficultés. L’estimateur à effets fixes utilise toutes les dates à la fois ; les effets temporels absorbent les chocs communs à tous les États ; des variables de contrôle peuvent capter les facteurs qui varient dans le temps. Aucune de ces méthodes ne dispense toutefois de réfléchir à ce qui, dans les données, fait varier le régresseur.</p>
+
+</div>
+<section aria-labelledby="t-retenir" class="bloc retenir" id="a-retenir"><h2 id="t-retenir">À retenir</h2><ul class="prose liste-retenir"><li><p>Sur les données de mortalité routière, la pente de la taxe passe de positive en coupe à négative en différences : la taxe est corrélée à des caractéristiques durables des États.</p></li></ul></section><section class="comprehension" id="comprehension"><h2>Questions de compréhension</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="1"><p class="qq"><span class="qn">1</span>Les régressions en coupe de la mortalité routière sur la taxe sur la bière donnent une pente positive parce que :</p><div class="qopts"><button class="qopt" data-i="0" type="button">la taxe augmente la mortalité</button><button class="qopt" data-i="1" type="button">des caractéristiques inobservées des États sont corrélées à la taxe</button><button class="qopt" data-i="2" type="button">l’échantillon est trop petit</button><button class="qopt" data-i="3" type="button">la taxe est mesurée avec erreur</button></div><div class="qexp" hidden=""><p>C’est l’hétérogénéité inobservée : la régression en différences, qui l’élimine, donne une pente négative.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">2</span>Entre 1982 et 1988, la régression en différences donne une pente de <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>04</mn></mrow><annotation encoding="application/x-tex">-1{,}04</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mord">1</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">04</span></span></span></span>,</span> mais les différences annuelles une pente de 0,01. Une explication possible est que :</p><div class="qopts"><button class="qopt" data-i="0" type="button">les différences annuelles éliminent mieux l’effet individuel</button><button class="qopt" data-i="1" type="button">l’effet de la taxe met du temps à se manifester</button><button class="qopt" data-i="2" type="button">le panel n’est pas cylindré</button><button class="qopt" data-i="3" type="button">la taxe est constante dans le temps</button></div><div class="qexp" hidden=""><p>Un effet différé est mal saisi par les variations d’une année sur l’autre ; les erreurs de mesure, qui pèsent plus sur ces petites variations, sont une autre explication.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Recommencer les questions</button></p></section><nav class="voisins" aria-label="Pages voisines"><a class="prec" href="../econometrie-appliquee/3-1-2-le-biais-dheterogeneite-inobservee.html">← Le biais d’hétérogénéité inobservée</a><a class="suiv" href="../econometrie-appliquee/3-2-effets-fixes-et-effets-aleatoires.html">Effets fixes et effets aléatoires →</a></nav></article>
+<aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#les-données-et-les-régressions-en-coupe">3.1.3.1 Les données et les régressions en coupe</a></li><li><a href="#la-régression-en-différences">3.1.3.2 La régression en différences</a></li><li><a href="#que-retenir-de-cet-exemple">3.1.3.3 Que retenir de cet exemple ?</a></li><li><a href="#a-retenir">À retenir</a></li><li><a href="#comprehension">Questions de compréhension</a></li></ol></aside></main>
+</div>
+<footer class="pied">© Thomas Hossen · Tous droits réservés</footer>
+<script src="../assets/js/donnees.js?v=9fd6cbfd"></script>
+<script src="../assets/js/glossaire-donnees.js?v=ebc1ec52"></script>
+<script src="../assets/js/site.js?v=226d5d47"></script>
+</body>
+</html>

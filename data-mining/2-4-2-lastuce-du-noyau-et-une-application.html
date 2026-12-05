@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’astuce du noyau et une application | Data mining</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../assets/css/site.css?v=e4f50fe4">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../" data-page="B.2.3p2" data-course="data-mining">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Analyse de données</span></a><nav class="cours-onglets" aria-label="Choix du cours"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Économétrie</a><a href="../intelligence-artificielle/chapitre-1.html">Intelligence artificielle</a><a href="../data-mining/chapitre-1.html" aria-current="page">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html">Économétrie appliquée</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Rechercher dans le site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Outils"><a href="../exercices.html">Exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a><a class="langue" href="../en/data-mining/2-4-2-lastuce-du-noyau-et-une-application.html" hreflang="en" lang="en" title="English version">EN</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Plan du cours"><div class="titre-cours">Data mining</div>
+<div class="chap"><a href="../data-mining/a-propos-du-cours.html"><span class="n"></span><span>Présentation du cours</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-1.html"><span class="n">1</span><span>Fondements du machine learning supervisé</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/1-1-1-les-valeurs-manquantes.html">Préparation des données</a>
+<div class="subs">
+<a href="../data-mining/1-1-1-les-valeurs-manquantes.html">Les valeurs manquantes</a>
+<a href="../data-mining/1-1-2-les-valeurs-aberrantes.html">Les valeurs aberrantes</a>
+<a href="../data-mining/1-1-3-lencodage-des-variables-qualitatives.html">L’encodage des variables qualitatives</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-2-1-predicteur-risque-et-choix-des-variables.html">Principes de base du ML appliqué à l’apprentissage supervisé</a>
+<div class="subs">
+<a href="../data-mining/1-2-1-predicteur-risque-et-choix-des-variables.html">Prédicteur, risque et choix des variables</a>
+<a href="../data-mining/1-2-2-donnees-de-test-et-mesure-de-la-performance.html">Données de test et mesure de la performance</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-3-evaluer-un-modele-compromis-biais-variance-validat.html">Évaluer un modèle : compromis biais-variance, validation croisée et courbe ROC</a>
+<div class="subs">
+<a href="../data-mining/1-3-1-biais-variance-et-validation-croisee.html">Biais, variance et validation croisée</a>
+<a href="../data-mining/1-3-2-la-courbe-roc-et-sa-mise-en-pratique.html">La courbe ROC et sa mise en pratique</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-4-la-regularisation-ridge-lasso-et-elastic-net.html">La régularisation : ridge, lasso et elastic net</a>
+</div>
+<div class="sec"><a href="../data-mining/1-5-1-le-principe-du-boosting-et-lalgorithme-adaboost.html">Le boosting</a>
+<div class="subs">
+<a href="../data-mining/1-5-1-le-principe-du-boosting-et-lalgorithme-adaboost.html">Le principe du boosting et l’algorithme AdaBoost</a>
+<a href="../data-mining/1-5-2-le-gradient-boosting-et-sa-mise-en-pratique.html">Le gradient boosting et sa mise en pratique</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-6-conclusion-sur-les-fondements-de-lapprentissage-su.html">Conclusion sur les fondements de l’apprentissage supervisé</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../data-mining/chapitre-2.html"><span class="n">2</span><span>Les principaux modèles de machine learning supervisés</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/2-1-les-k-plus-proches-voisins.html">Les k plus proches voisins</a>
+</div>
+<div class="sec"><a href="../data-mining/2-2-analyse-discriminante-et-classifieur-bayesien-naif.html">Analyse discriminante et classifieur bayésien naïf</a>
+<div class="subs">
+<a href="../data-mining/2-2-1-la-regle-de-bayes-et-lanalyse-discriminante-lineai.html">La règle de Bayes et l’analyse discriminante linéaire</a>
+<a href="../data-mining/2-2-2-le-classifieur-bayesien-naif.html">Le classifieur bayésien naïf</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-3-1-le-principe-et-la-construction-dun-arbre.html">Des arbres de décision aux forêts aléatoires</a>
+<div class="subs">
+<a href="../data-mining/2-3-1-le-principe-et-la-construction-dun-arbre.html">Le principe et la construction d’un arbre</a>
+<a href="../data-mining/2-3-2-les-forets-aleatoires-et-leur-mise-en-pratique.html">Les forêts aléatoires et leur mise en pratique</a>
+</div>
+</div>
+<div class="sec ouvert"><a href="../data-mining/2-4-1-hyperplan-separateur-et-marge.html">Première approche des machines à support vectoriel</a>
+<div class="subs">
+<a href="../data-mining/2-4-1-hyperplan-separateur-et-marge.html">Hyperplan séparateur et marge</a>
+<a href="../data-mining/2-4-2-lastuce-du-noyau-et-une-application.html" aria-current="page">L’astuce du noyau et une application</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-5-introduction-aux-reseaux-de-neurones.html">Introduction aux réseaux de neurones</a>
+</div>
+<div class="sec"><a href="../data-mining/2-6-interpreter-un-modele-dapprentissage.html">Interpréter un modèle d’apprentissage</a>
+<div class="subs">
+<a href="../data-mining/2-6-1-pourquoi-interpreter-et-limportance-des-variables.html">Pourquoi interpréter et l’importance des variables</a>
+<a href="../data-mining/2-6-2-dependance-partielle-et-courbes-individuelles.html">Dépendance partielle et courbes individuelles</a>
+<a href="../data-mining/2-6-3-expliquer-une-prediction-les-valeurs-de-shapley.html">Expliquer une prédiction : les valeurs de Shapley</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-7-conclusion-sur-les-principaux-modeles-dapprentissa.html">Conclusion sur les principaux modèles d’apprentissage supervisé</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-3.html"><span class="n">3</span><span>Des data warehouses au data mining : repérer des interactions grâce à l’ANOVA</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/3-1-analyse-de-variance-a-un-facteur.html">Analyse de variance à un facteur</a>
+<div class="subs">
+<a href="../data-mining/3-1-1-cadre-axiomatique-de-lanova-et-test-de-levene-dhom.html">Cadre axiomatique de l’ANOVA et test de Levene d’homogénéité des variances</a>
+<a href="../data-mining/3-1-2-test-degalite-des-moyennes-et-tableau-anova.html">Test d’égalité des moyennes et tableau ANOVA</a>
+<a href="../data-mining/3-1-3-exemple-dutilisation-dune-anova-a-un-facteur-la-co.html">Exemple d’utilisation d’une ANOVA à un facteur : la congestion routière</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/3-2-quelques-mots-sur-lanalyse-de-variance-a-deux-fact.html">Quelques mots sur l’analyse de variance à deux facteurs</a>
+<div class="subs">
+<a href="../data-mining/3-2-1-cadre-axiomatique-de-lanova-a-deux-facteurs.html">Cadre axiomatique de l’ANOVA à deux facteurs</a>
+<a href="../data-mining/3-2-2-test-degalite-des-moyennes-et-tableau-anova.html">Test d’égalité des moyennes et tableau ANOVA</a>
+<a href="../data-mining/3-2-3-application-de-lanova-a-la-psychologie-cognitive.html">Application de l’ANOVA à la psychologie cognitive</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/3-3-conclusion-sur-les-apports-et-les-limites-de-lanov.html">Conclusion sur les apports et les limites de l’ANOVA</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-4.html"><span class="n">4</span><span>Introduction à l’analyse en composantes principales (ACP)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/4-1-la-question-du-centrage-et-de-la-reduction-des-don.html">La question du centrage et de la réduction des données</a>
+</div>
+<div class="sec"><a href="../data-mining/4-2-1-le-premier-axe-principal.html">Réduction des dimensions du nuage des individus</a>
+<div class="subs">
+<a href="../data-mining/4-2-1-le-premier-axe-principal.html">Le premier axe principal</a>
+<a href="../data-mining/4-2-2-le-deuxieme-axe-principal.html">Le deuxième axe principal</a>
+<a href="../data-mining/4-2-3-les-axes-suivants-et-linertie-expliquee.html">Les axes suivants et l’inertie expliquée</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/4-3-reduction-des-dimensions-du-nuage-des-variables.html">Réduction des dimensions du nuage des variables</a>
+<div class="subs">
+<a href="../data-mining/4-3-1-le-premier-axe-du-nuage-des-variables.html">Le premier axe du nuage des variables</a>
+<a href="../data-mining/4-3-2-les-axes-suivants.html">Les axes suivants</a>
+<a href="../data-mining/4-3-3-les-relations-entre-les-deux-nuages.html">Les relations entre les deux nuages</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/4-4-mise-en-pratique-de-lacp.html">Mise en pratique de l’ACP</a>
+</div>
+<div class="sec"><a href="../data-mining/4-5-conclusion-sur-lanalyse-en-composantes-principales.html">Conclusion sur l’analyse en composantes principales</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-5.html"><span class="n">5</span><span>Analyse factorielle des correspondances (AFC)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/5-1-1-le-tableau-de-contingence-et-ses-marges.html">Du tableau de contingence à l’écart à l’indépendance</a>
+<div class="subs">
+<a href="../data-mining/5-1-1-le-tableau-de-contingence-et-ses-marges.html">Le tableau de contingence et ses marges</a>
+<a href="../data-mining/5-1-2-le-test-dindependance-du-khi2.html">Le test d’indépendance du χ²</a>
+<a href="../data-mining/5-1-3-portee-du-test-et-intensite-de-la-liaison.html">Portée du test et intensité de la liaison</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-2-1-profils-lignes-et-profils-colonnes.html">Transformation du tableau de contingence</a>
+<div class="subs">
+<a href="../data-mining/5-2-1-profils-lignes-et-profils-colonnes.html">Profils-lignes et profils-colonnes</a>
+<a href="../data-mining/5-2-2-la-distance-du-khi2.html">La distance du χ²</a>
+<a href="../data-mining/5-2-3-le-principe-dequivalence-distributionnelle.html">Le principe d’équivalence distributionnelle</a>
+<a href="../data-mining/5-2-4-inertie-du-nuage-des-profils-et-lien-avec-le-khi-d.html">Inertie du nuage des profils et lien avec le khi-deux</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-3-1-reduction-des-dimensions-du-nuage-des-profils-lign.html">Réalisation de l’AFC</a>
+<div class="subs">
+<a href="../data-mining/5-3-1-reduction-des-dimensions-du-nuage-des-profils-lign.html">Réduction des dimensions du nuage des profils-lignes</a>
+<a href="../data-mining/5-3-2-dualite-entre-le-nuage-des-lignes-et-le-nuage-des.html">Dualité entre le nuage des lignes et le nuage des colonnes</a>
+<a href="../data-mining/5-3-3-la-valeur-propre-triviale-et-les-bornes-de-linerti.html">La valeur propre triviale et les bornes de l’inertie</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-4-1-contributions-qualites-de-representation-et-nombre.html">Interprétation et mise en œuvre d’une AFC</a>
+<div class="subs">
+<a href="../data-mining/5-4-1-contributions-qualites-de-representation-et-nombre.html">Contributions, qualités de représentation et nombre d’axes</a>
+<a href="../data-mining/5-4-2-les-pieges-de-linterpretation-et-les-modalites-sup.html">Les pièges de l’interprétation et les modalités supplémentaires</a>
+<a href="../data-mining/5-4-3-un-exemple-et-lapport-de-lafc.html">Un exemple et l’apport de l’AFC</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-5-conclusion-sur-lanalyse-factorielle-des-correspond.html">Conclusion sur l’analyse factorielle des correspondances</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-6.html"><span class="n">6</span><span>Quelques mots sur l’analyse des correspondances multiples (ACM)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html">Du tableau disjonctif complet au tableau de Burt</a>
+<div class="subs">
+<a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html">Le tableau disjonctif complet</a>
+<a href="../data-mining/6-1-2-le-tableau-de-burt-et-le-cas-de-deux-variables.html">Le tableau de Burt et le cas de deux variables</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/6-2-lacm-comme-afc-du-tableau-disjonctif-complet.html">L’ACM comme AFC du tableau disjonctif complet</a>
+</div>
+<div class="sec"><a href="../data-mining/6-3-le-probleme-des-valeurs-propres-et-les-corrections.html">Le problème des valeurs propres et les corrections de Benzécri</a>
+</div>
+<div class="sec"><a href="../data-mining/6-4-interpretation-et-mise-en-pratique-de-lacm.html">Interprétation et mise en pratique de l’ACM</a>
+</div>
+<div class="sec"><a href="../data-mining/6-5-conclusion-sur-lanalyse-des-correspondances-multip.html">Conclusion sur l’analyse des correspondances multiples</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-7.html"><span class="n">7</span><span>Introduction à la classification non supervisée</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/7-1-classification-ascendante-hierarchique.html">Classification ascendante hiérarchique</a>
+</div>
+<div class="sec"><a href="../data-mining/7-2-infinite-dendrogram-mise-en-pratique-de-la-cah.html">Infinite Dendrogram : mise en pratique de la CAH</a>
+</div>
+<div class="sec"><a href="../data-mining/7-3-quelques-mots-sur-les-k-means.html">Quelques mots sur les k-means</a>
+</div>
+<div class="sec"><a href="../data-mining/7-4-indice-de-silhouette-et-regles-dassociation.html">Indice de silhouette et règles d’association</a>
+</div>
+<div class="sec"><a href="../data-mining/7-5-classification-par-densite-dbscan.html">Classification par densité : DBSCAN</a>
+</div>
+<div class="sec"><a href="../data-mining/7-6-conclusion-sur-la-classification-non-supervisee.html">Conclusion sur la classification non supervisée</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../data-mining/chapitre-2.html">Chapitre 2 · Les principaux modèles de machine learning supervisés</a> · 2.4.2</div><h1 class="titre">L’astuce du noyau et une application</h1>
+<div class="prose">
+<h2 id="lastuce-du-noyau"><span class="hn">2.4.2.1</span> L’astuce du noyau</h2>
+<p>La grande limite du SVM, c’est le fait que l’hyperplan séparateur (par définition d’un espace affine) est de forme linéaire. Or, la plupart du temps, on aimerait tracer des frontières non linéaires. Par <span class="insec">exemple<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a></span>, imaginons que l’on s’intéresse toujours à la relation entre étape de la vie et âge : entre 10 et 12 ans, on mesure entre 120 et 140 cm ; entre 12 et 16 ans, entre 140 et 165 cm ; entre 16 et 18 ans on mesure plus de 165 cm. Peut-on trouver un hyperplan qui sépare les jeunes de 12-16 ans (carrés bleus de la figure ci-dessous) des autres (points rouges) ? Lorsqu’on visualise un tel exemple, on se rend compte que trouver une frontière linéaire (un point en l’occurrence, puisqu’on est en dimension 1) est impossible :</p>
+<figure data-num="1">
+<img alt="" loading="lazy" src="../assets/img/cours/02-r-svm1.png" style="width:550px"/>
+<figcaption><b>Figure 1. </b>Exemple de données <em>a priori</em> non séparables en dimension 1. Source : <em>Zeste de savoir</em>.</figcaption>
+</figure>
+<p>L’idée pour contourner le problème est alors de « plonger » les données dans un espace de dimension plus important, dans lequel les données seront linéairement séparable : au lieu de représenter la taille <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> d’un individu dans <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">R</mi></mrow><annotation encoding="application/x-tex">\mathbb R</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span>,</span> on va représenter <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>:</mo><mo>=</mo><mo stretchy="false">(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>150</mn></mrow><mn>10</mn></mfrac><mo separator="true">,</mo><mspace></mspace><mo stretchy="false">(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>150</mn></mrow><mn>10</mn></mfrac><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\phi(x):=(\frac{x-150}{10},\allowbreak (\frac{x-150}{10})^2)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">ϕ</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mopen">(</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mbin mtight">−</span><span class="mord mtight">150</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.1667em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mopen">(</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mbin mtight">−</span><span class="mord mtight">150</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> (par exemple) dans <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="double-struck">R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathbb R^2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>.</span> Et là, miracle : on constate qu’on peut clairement séparer les deux zones par une droite ; les données sont bien linéairement séparables. Cette transformation des données porte le nom « d’astuce du noyau » (<em>kernel trick</em>). On peut alors tracer des frontières polynomiales (dans notre exemple, un noyau polynomial de degré 2), des frontières exponentielles, etc. dans l’espace de départ après avoir plongé les données dans un espace linéairement séparable de dimension supérieure. Et même si, malgré cette astuce, toutes les données ne sont pas linéairement séparables (plus on monte de dimension, plus la puissance de calcul nécessaire pour plonger les données sature les machines), l’utilisation du SVM couplé à l’utilisation de noyaux permet de répondre à de nombreux problèmes de classification dichotomique.</p>
+<figure data-num="2">
+<img alt="" loading="lazy" src="../assets/img/cours/02-r-svm2.png" style="width:358px"/>
+<figcaption><b>Figure 2. </b>Après transformation (plongée des données en dimension 2), les données précédentes deviennent linéairement séparables. Source : <em>Zeste de savoir</em>.</figcaption>
+</figure>
+<h2 id="un-svm-sur-des-données-météorologiques"><span class="hn">2.4.2.2</span> Un SVM sur des données météorologiques</h2>
+<div class="bloc code"><p class="etiquette"><span class="lab-r">Application informatique</span><span class="lab-py" hidden="">Application informatique</span><span aria-label="Langage du code" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
+<p>Le <em>package</em> <code>partykit</code> de <code>R</code> contient une base de données préembarquée de 14 lignes nommée « <code>WeatherPlay</code> » (en <code>Python</code>, on la saisit directement), qui indique pour chacune d’entre elles si l’on a joué à un jeu donné (variable dichotomique « <em>yes</em> / <em>no</em> » nommée <code>play</code>) selon les conditions météorologiques, à savoir le temps (variable catégorielle <code>outlook</code> qui prend les valeurs « <em>sunny</em> », « <em>overcast</em> » ou « <em>rainy</em> »), la température en degrés Fahrenheit (variable quantitative discrète <em>temperature</em>), le taux d’humidité en pourcentage (variable quantitative discrète <em>humidity</em>) et le fait qu’il vente ou non (variable dichotomique « <em>true</em> / <em>false</em> » nommée <code>windy</code>). L’objectif de cet exercice sera de créer un SVM pour prédire si oui ou non on jouera effectivement en fonction des conditions météorologiques. Avant toute chose, une bonne pratique à respecter : on nettoie la mémoire (en <code>Python</code>, on repart d’une session neuve) et on fixe son répertoire de travail, où seront notamment sauvegardés les fichiers que nous allons constituer :</p>
+<pre class="lang-r"><code>rm(list = ls(all = TRUE)); gc()
+repertoire = "~/Documents/donnees"
+setwd(repertoire)</code></pre><pre class="lang-py" hidden=""><code class="language-python">import os
+repertoire = "~/Documents/donnees"
+os.chdir(os.path.expanduser(repertoire))  # Répertoire de travail (on part d'une session Python neuve)</code></pre>
+<p>Dans cet exercice, nous aurons besoin de deux <em>packages</em> : d’une part le <em>package</em> <code>partykit</code>, qui contient la base de données <code>WeatherPlay</code>, et d’autre part le <em>package</em> <code>e1071</code>, référence dans le champ du ML, qui contient notamment la fonction <code>svm</code> qui permet d’implémenter une machine à support vectoriel :</p>
+<pre class="lang-r" data-startfrom="4"><code>library(partykit)
+library(e1071)</code></pre><pre class="lang-py" hidden=""><code class="language-python">import pandas as pd
+from sklearn.svm import SVC
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline</code></pre>
+<p>On commence par charger la base <code>WeatherPlay</code>. Le problème est le format des données. D’une part, la variable à prédire doit être une variable dichotomique <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span> <em>versus</em> 1 pour un SVM (et non 0 <em>versus</em> 1 comme on a pu le voir en économétrie) : heureusement, le SVM de <code>R</code> a déjà une option qui automatise le traitement des variables à expliquer catégorielles (<em>factor variables</em> en anglais). D’autre part, toutes les <em>features</em> doivent être des variables numériques. Ainsi, il va falloir transformer la variable <code>windy</code> comme suit : 1 si <em>true</em>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span> si <em>false</em>. Pour la variable <code>outlook</code>, on peut faire la segmentation suivante : <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> si <em>sunny</em>, 0 si <em>overcast</em> et <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span> si <em>rainy</em>.</p>
+<pre class="lang-r" data-startfrom="6"><code>data(WeatherPlay)
+WeatherPlay$play &lt;- as.factor(WeatherPlay$play)
+WeatherPlay$wind &lt;- ifelse(WeatherPlay$windy   == "true", 1, -1)
+WeatherPlay$outl &lt;- ifelse(WeatherPlay$outlook == "sunny", 1, ifelse(WeatherPlay$outlook == "overcast", 0, -1))</code></pre><pre class="lang-py" hidden=""><code class="language-python"># La base WeatherPlay du package partykit de R, saisie directement
+WeatherPlay = pd.DataFrame({
+    "outlook": ["sunny", "sunny", "overcast", "rainy", "rainy", "rainy", "overcast",
+                "sunny", "sunny", "rainy", "sunny", "overcast", "overcast", "rainy"],
+    "temperature": [85, 80, 83, 70, 68, 65, 64, 72, 69, 75, 75, 72, 81, 71],
+    "humidity": [85, 90, 86, 96, 80, 70, 65, 95, 70, 80, 70, 90, 75, 91],
+    "windy": [False, True, False, False, False, True, True, False, False, False, True, True, False, True],
+    "play": ["no", "no", "yes", "yes", "yes", "no", "yes", "no", "yes", "yes", "yes", "yes", "yes", "no"]})
+WeatherPlay["wind"] = WeatherPlay["windy"].map({True: 1, False: -1})
+WeatherPlay["outl"] = WeatherPlay["outlook"].map({"sunny": 1, "overcast": 0, "rainy": -1})</code></pre>
+<p>Le nombre de lignes est bien insuffisant pour faire du ML en réalité (il s’agit là seulement d’un exercice pédagogique pour savoir comment implémenter un SVM en <code>R</code> ou en <code>Python</code>) ; c’est pourquoi nous allons faire la partition à la main. Si le nombre de lignes était suffisant (en dessous de 100 lignes, inutile de prétendre faire du ML ; votre projet serait mort dans l’œuf), on aurait évidemment <em>splitté</em> notre base de données à l’aide des <em>packages</em> <code>caret</code> et <code>caTools</code> (qu’il aurait donc fallu importer) selon la même méthodologie que celle déployée lors de l’exercice d’implémentation d’un arbre décisionnel. Ici, nous choisissons par exemple comme lignes de test les lignes 2 à 4 incluses, et comme lignes d’entraînement la ligne 1 ainsi que les lignes 5 à 14 de la base de données :</p>
+<pre class="lang-r" data-startfrom="10"><code>WeatherPlay$rowNb &lt;- 1:nrow(WeatherPlay)
+train_temp &lt;- subset(WeatherPlay, rowNb == 1 | rowNb &gt; 4)
+test_temp  &lt;- subset(WeatherPlay, rowNb &gt; 1  &amp; rowNb &lt; 5)</code></pre><pre class="lang-py" hidden=""><code class="language-python">WeatherPlay["rowNb"] = range(1, len(WeatherPlay) + 1)
+train_temp = WeatherPlay[(WeatherPlay["rowNb"] == 1) | (WeatherPlay["rowNb"] &gt; 4)]
+test_temp = WeatherPlay[(WeatherPlay["rowNb"] &gt; 1) &amp; (WeatherPlay["rowNb"] &lt; 5)]</code></pre>
+<p>Dans notre base de données, seules certaines colonnes nous intéressent désormais : <code>temperature</code>, <code>humidity</code>, <code>wind</code> et <code>outl</code> pour les <em>features</em>, <code>play</code> pour la variable à expliquer. Cette sélection de colonnes via leur nom peut se réaliser à l’aide du <em>package</em> <code>dplyr</code> :</p>
+<pre class="lang-r" data-startfrom="13"><code>library(dplyr)
+train &lt;- train_temp %&gt;% select(temperature, humidity, wind, outl, play)
+test  &lt;- test_temp  %&gt;% select(temperature, humidity, wind, outl, play)</code></pre><pre class="lang-py" hidden=""><code class="language-python">colonnes = ["temperature", "humidity", "wind", "outl", "play"]
+train = train_temp[colonnes]
+test = test_temp[colonnes]</code></pre>
+<p>On peut alors lancer le SVM. L’option <code>kernel = "linear"</code> permet l’implémentation standard d’un SVM sans <em>kernel trick</em>, mais comme il est très rare que les données soient linéairement séparables, une telle option donne rarement des résultats fameux… L’idée d’utiliser une frontière polynomiale est donc souvent recommandée, et s’encode via l’option <code>kernel = "polynomial", degree = 2</code> (si l’on veut une frontière polynomiale de degré 2 par exemple). Deux autres options très utilisées en pratique sont le noyau gaussien (<code>kernel = "radial"</code>) et le noyau sigmoïde (<code>kernel = "sigmoid"</code>), sur lesquels nous n’allons pas nous éterniser davantage. La multiplication des essais / erreurs permet de déterminer quel noyau convient le mieux à l’ajustement des données, là encore résumé par la matrice de confusion. Pour le modèle à noyau polynomial de degré 2, on dénombre 7 <em>yes</em> correctement prédits sur 8 et 3 <em>no</em> prédits sur les 3. Reste à voir comment se comporte le modèle sur notre échantillon de test :</p>
+<pre class="lang-r" data-startfrom="16"><code>svm &lt;- svm(play ~ ., data = train, kernel = "polynomial", degree = 2)
+table(svm$fitted, train$play)
+svm.pred &lt;- predict(svm, test[,1:4]); table(svm.pred, test[,5])</code></pre><pre class="lang-py" hidden=""><code class="language-python"># Comme svm() en R : variables centrées-réduites, noyau (gamma &lt;x, x'&gt;)^degré avec gamma = 1/4
+svm = make_pipeline(StandardScaler(), SVC(kernel="poly", degree=2, gamma=1 / 4, coef0=0))
+svm.fit(train.iloc[:, :4], train["play"])
+print(pd.crosstab(svm.predict(train.iloc[:, :4]), train["play"]))
+svm_pred = svm.predict(test.iloc[:, :4])
+print(pd.crosstab(svm_pred, test["play"]))</code></pre>
+<p>Résultat : le SVM prédit à chaque fois <em>yes</em>, y compris pour le seul <em>no</em> de cette base de données test à trois entrées. Évidemment, le nombre d’entrées est ridiculement bas, et il est impossible de tirer des conclusions sur la performance réelle de ce SVM au vu de la faiblesse du nombre de données disponibles.</p>
+</div>
+<aside class="footnotes" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>Source : Un peu de Machine Learning avec les SVM (2020, 21 août). <em>Zeste de savoir</em>. <a class="uri" href="https://zestedesavoir.com/tutoriels/1760/un-peu-de-machine-learning-avec-les-svm/">https://zestedesavoir.com/tutoriels/1760/un-peu-de-machine-learning-avec-les-svm/</a> (consulté le 11 août 2022).<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</div>
+<section aria-labelledby="t-retenir" class="bloc retenir" id="a-retenir"><h2 id="t-retenir">À retenir</h2><ul class="prose liste-retenir"><li><p>Les noyaux permettent de séparer des données non linéairement séparables.</p></li></ul></section><section class="comprehension" id="comprehension"><h2>Questions de compréhension</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="0"><p class="qq"><span class="qn">1</span>Grâce aux noyaux, un SVM peut séparer des classes non linéairement séparables.</p><div class="qopts"><button class="qopt" data-i="0" type="button">Vrai</button><button class="qopt" data-i="1" type="button">Faux</button></div><div class="qexp" hidden=""><p>Le noyau plonge implicitement les données dans un espace où elles deviennent séparables.</p></div></div><div class="qcm" data-ok="0"><p class="qq"><span class="qn">2</span>Quand les données ne sont pas linéairement séparables, une SVM peut utiliser :</p><div class="qopts"><button class="qopt" data-i="0" type="button">un noyau qui plonge les données dans un espace de plus grande dimension</button><button class="qopt" data-i="1" type="button">un test de Fisher</button><button class="qopt" data-i="2" type="button">une ACP obligatoire</button><button class="qopt" data-i="3" type="button">aucune solution</button></div><div class="qexp" hidden=""><p>C’est l’astuce du noyau.</p></div></div><div class="qcm" data-ok="0"><p class="qq"><span class="qn">3</span>Pour une classification en deux classes par SVM, on code au préalable la variable à classer par les valeurs −1 et 1.</p><div class="qopts"><button class="qopt" data-i="0" type="button">Vrai</button><button class="qopt" data-i="1" type="button">Faux</button></div><div class="qexp" hidden=""><p>La prédiction vaut 1 ou −1 selon le côté de l’hyperplan où se trouve le point : la variable doit donc être codée dans <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{-1,1\}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">−</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">}</span></span></span></span> et non dans <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{0,1\}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">}</span></span></span></span>.</span></p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">4</span>Grâce au kernel trick, on peut toujours rendre des données linéairement séparables.</p><div class="qopts"><button class="qopt" data-i="0" type="button">Vrai</button><button class="qopt" data-i="1" type="button">Faux</button></div><div class="qexp" hidden=""><p>Plonger les données dans un espace de dimension supérieure aide souvent, mais ne garantit pas la séparabilité linéaire.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Recommencer les questions</button></p></section><section class="exercices-fin" id="exercices"><h2>Exercices</h2><div class="prose"><div class="bloc exo" id="exercice-1"><p class="etiquette">Distance à un hyperplan séparateur</p><p>Dans le plan, un hyperplan séparateur a pour équation <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mn>4</mn><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><mn>12</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">3x_1+4x_2-12=0</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7944em;vertical-align:-0.15em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7944em;vertical-align:-0.15em;"></span><span class="mord">4</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">12</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span></span></span><span class="colle"><span class="katex"><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>.</span></p><ol class="sousq"><li data-l="a"><p>Calculer la distance du point <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span> à cet hyperplan, et celle du point <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>4</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(4,3)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span></span>.</span></p></li><li data-l="b"><p>Qu’est-ce que la marge, et pourquoi la maximiser ? Que faire si les données ne sont pas linéairement séparables ?</p></li></ol><details class="repli corrige"><summary><svg aria-hidden="true" fill="none" height="14" stroke="#2448c7" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M9 6l6 6-6 6"></path></svg>Corrigé</summary><div class="contenu"><ol class="sousq"><li data-l="a"><p>La distance de <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="bold">x</mtext></mrow><annotation encoding="application/x-tex">\textbf{x}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4444em;"></span><span class="mord text"><span class="mord textbf">x</span></span></span></span></span> à l’hyperplan vaut <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∣</mi><mn>3</mn><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mn>4</mn><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><mn>12</mn><mi mathvariant="normal">∣</mi></mrow><msqrt><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>+</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\frac{|3x_1+4x_2-12|}{\sqrt{3^2+4^2}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1.548em;vertical-align:-0.538em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.5445em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord sqrt mtight"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9221em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mtight" style="padding-left:0.833em;"><span class="mord mtight"><span class="mord mtight">3</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7463em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mbin mtight">+</span><span class="mord mtight"><span class="mord mtight">4</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7463em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.8821em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail mtight" style="min-width:0.853em;height:1.08em;"><svg height="1.08em" preserveaspectratio="xMinYMin slice" viewbox="0 0 400000 1080" width="400em" xmlns="http://www.w3.org/2000/svg"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1179em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∣3</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mbin mtight">+</span><span class="mord mtight">4</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mbin mtight">−</span><span class="mord mtight">12∣</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.538em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> :</span> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>12</mn><mn>5</mn></mfrac><mo>=</mo><mn>2</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\frac{12}{5}=2{,}4</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">12</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">4</span></span></span></span> pour <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span>,</span> et <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∣</mi><mn>12</mn><mo>+</mo><mn>12</mn><mo>−</mo><mn>12</mn><mi mathvariant="normal">∣</mi></mrow><mn>5</mn></mfrac><mo>=</mo><mn>2</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\frac{|12+12-12|}{5}=2{,}4</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1.355em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∣12</span><span class="mbin mtight">+</span><span class="mord mtight">12</span><span class="mbin mtight">−</span><span class="mord mtight">12∣</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">4</span></span></span></span> pour <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>4</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(4,3)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span></span>.</span> Les deux points sont de part et d’autre, à égale distance.</p></li><li data-l="b"><p>La marge est la plus petite distance entre l’hyperplan et les observations. La maximiser donne une frontière aussi éloignée que possible des deux classes, donc plus tolérante aux petites variations des données. Si les données ne sont pas linéairement séparables, l’astuce du noyau les plonge dans un espace de dimension supérieure où elles le deviennent.</p></li></ol></div></details></div></div></section><nav class="voisins" aria-label="Pages voisines"><a class="prec" href="../data-mining/2-4-1-hyperplan-separateur-et-marge.html">← Hyperplan séparateur et marge</a><a class="suiv" href="../data-mining/2-5-introduction-aux-reseaux-de-neurones.html">Introduction aux réseaux de neurones →</a></nav></article>
+<aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#lastuce-du-noyau">2.4.2.1 L’astuce du noyau</a></li><li><a href="#un-svm-sur-des-données-météorologiques">2.4.2.2 Un SVM sur des données météorologiques</a></li><li><a href="#a-retenir">À retenir</a></li><li><a href="#comprehension">Questions de compréhension</a></li><li><a href="#exercices">Exercices</a></li></ol></aside></main>
+</div>
+<footer class="pied">© Thomas Hossen · Tous droits réservés</footer>
+<script src="../assets/js/donnees.js?v=9fd6cbfd"></script>
+<script src="../assets/js/glossaire-donnees.js?v=ebc1ec52"></script>
+<script src="../assets/js/site.js?v=226d5d47"></script>
+</body>
+</html>

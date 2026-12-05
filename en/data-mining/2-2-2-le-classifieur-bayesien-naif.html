@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The naive Bayes classifier | Data mining</title>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../../assets/css/site.css?v=e4f50fe4">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../../" data-page="B.2.1lp2" data-course="data-mining">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Data analysis</span></a><nav class="cours-onglets" aria-label="Choice of course"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Econometrics</a><a href="../intelligence-artificielle/chapitre-1.html">Artificial intelligence</a><a href="../data-mining/chapitre-1.html" aria-current="page">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html">Applied econometrics</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Search the site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Search</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Tools"><a href="../exercices.html">Exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a href="../formulaire.html">Formula sheet</a><a class="langue" href="../../data-mining/2-2-2-le-classifieur-bayesien-naif.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Course outline"><div class="titre-cours">Data mining</div>
+<div class="chap"><a href="../data-mining/a-propos-du-cours.html"><span class="n"></span><span>Course overview</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-1.html"><span class="n">1</span><span>Foundations of supervised machine learning</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/1-1-1-les-valeurs-manquantes.html">Data preparation</a>
+<div class="subs">
+<a href="../data-mining/1-1-1-les-valeurs-manquantes.html">Missing values</a>
+<a href="../data-mining/1-1-2-les-valeurs-aberrantes.html">Outliers</a>
+<a href="../data-mining/1-1-3-lencodage-des-variables-qualitatives.html">Encoding qualitative variables</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-2-1-predicteur-risque-et-choix-des-variables.html">Basic principles of ML applied to supervised learning</a>
+<div class="subs">
+<a href="../data-mining/1-2-1-predicteur-risque-et-choix-des-variables.html">Predictor, risk and choice of variables</a>
+<a href="../data-mining/1-2-2-donnees-de-test-et-mesure-de-la-performance.html">Test data and performance measurement</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-3-evaluer-un-modele-compromis-biais-variance-validat.html">Evaluating a model: bias-variance trade-off, cross-validation and ROC curve</a>
+<div class="subs">
+<a href="../data-mining/1-3-1-biais-variance-et-validation-croisee.html">Bias, variance and cross-validation</a>
+<a href="../data-mining/1-3-2-la-courbe-roc-et-sa-mise-en-pratique.html">The ROC curve in practice</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-4-la-regularisation-ridge-lasso-et-elastic-net.html">Regularisation: ridge, lasso and elastic net</a>
+</div>
+<div class="sec"><a href="../data-mining/1-5-1-le-principe-du-boosting-et-lalgorithme-adaboost.html">Boosting</a>
+<div class="subs">
+<a href="../data-mining/1-5-1-le-principe-du-boosting-et-lalgorithme-adaboost.html">The principle of boosting and the AdaBoost algorithm</a>
+<a href="../data-mining/1-5-2-le-gradient-boosting-et-sa-mise-en-pratique.html">Gradient boosting in practice</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-6-conclusion-sur-les-fondements-de-lapprentissage-su.html">Conclusion on the foundations of supervised learning</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../data-mining/chapitre-2.html"><span class="n">2</span><span>The main supervised machine learning models</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/2-1-les-k-plus-proches-voisins.html">The k nearest neighbours</a>
+</div>
+<div class="sec ouvert"><a href="../data-mining/2-2-analyse-discriminante-et-classifieur-bayesien-naif.html">Discriminant analysis and the naive Bayes classifier</a>
+<div class="subs">
+<a href="../data-mining/2-2-1-la-regle-de-bayes-et-lanalyse-discriminante-lineai.html">Bayes’ rule and linear discriminant analysis</a>
+<a href="../data-mining/2-2-2-le-classifieur-bayesien-naif.html" aria-current="page">The naive Bayes classifier</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-3-1-le-principe-et-la-construction-dun-arbre.html">From decision trees to random forests</a>
+<div class="subs">
+<a href="../data-mining/2-3-1-le-principe-et-la-construction-dun-arbre.html">The principle and construction of a tree</a>
+<a href="../data-mining/2-3-2-les-forets-aleatoires-et-leur-mise-en-pratique.html">Random forests in practice</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-4-1-hyperplan-separateur-et-marge.html">A first look at support vector machines</a>
+<div class="subs">
+<a href="../data-mining/2-4-1-hyperplan-separateur-et-marge.html">Separating hyperplane and margin</a>
+<a href="../data-mining/2-4-2-lastuce-du-noyau-et-une-application.html">The kernel trick and an application</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-5-introduction-aux-reseaux-de-neurones.html">Introduction to neural networks</a>
+</div>
+<div class="sec"><a href="../data-mining/2-6-interpreter-un-modele-dapprentissage.html">Interpreting a machine learning model</a>
+<div class="subs">
+<a href="../data-mining/2-6-1-pourquoi-interpreter-et-limportance-des-variables.html">Why interpret, and variable importance</a>
+<a href="../data-mining/2-6-2-dependance-partielle-et-courbes-individuelles.html">Partial dependence and individual curves</a>
+<a href="../data-mining/2-6-3-expliquer-une-prediction-les-valeurs-de-shapley.html">Explaining a prediction: Shapley values</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-7-conclusion-sur-les-principaux-modeles-dapprentissa.html">Conclusion on the main supervised learning models</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-3.html"><span class="n">3</span><span>From data warehouses to data mining: detecting interactions with ANOVA</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/3-1-analyse-de-variance-a-un-facteur.html">One-way analysis of variance</a>
+<div class="subs">
+<a href="../data-mining/3-1-1-cadre-axiomatique-de-lanova-et-test-de-levene-dhom.html">Axiomatic framework of ANOVA and Levene’s test of homogeneity of variances</a>
+<a href="../data-mining/3-1-2-test-degalite-des-moyennes-et-tableau-anova.html">Test of equality of means and the ANOVA table</a>
+<a href="../data-mining/3-1-3-exemple-dutilisation-dune-anova-a-un-facteur-la-co.html">An example of one-way ANOVA: road congestion</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/3-2-quelques-mots-sur-lanalyse-de-variance-a-deux-fact.html">A few words on two-way analysis of variance</a>
+<div class="subs">
+<a href="../data-mining/3-2-1-cadre-axiomatique-de-lanova-a-deux-facteurs.html">Axiomatic framework of two-way ANOVA</a>
+<a href="../data-mining/3-2-2-test-degalite-des-moyennes-et-tableau-anova.html">Test of equality of means and the ANOVA table</a>
+<a href="../data-mining/3-2-3-application-de-lanova-a-la-psychologie-cognitive.html">Applying ANOVA to cognitive psychology</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/3-3-conclusion-sur-les-apports-et-les-limites-de-lanov.html">Conclusion on the contributions and limits of ANOVA</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-4.html"><span class="n">4</span><span>Introduction to principal component analysis (PCA)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/4-1-la-question-du-centrage-et-de-la-reduction-des-don.html">The question of centring and scaling the data</a>
+</div>
+<div class="sec"><a href="../data-mining/4-2-1-le-premier-axe-principal.html">Reducing the dimensions of the cloud of individuals</a>
+<div class="subs">
+<a href="../data-mining/4-2-1-le-premier-axe-principal.html">The first principal axis</a>
+<a href="../data-mining/4-2-2-le-deuxieme-axe-principal.html">The second principal axis</a>
+<a href="../data-mining/4-2-3-les-axes-suivants-et-linertie-expliquee.html">The following axes and the explained inertia</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/4-3-reduction-des-dimensions-du-nuage-des-variables.html">Reducing the dimensions of the cloud of variables</a>
+<div class="subs">
+<a href="../data-mining/4-3-1-le-premier-axe-du-nuage-des-variables.html">The first axis of the cloud of variables</a>
+<a href="../data-mining/4-3-2-les-axes-suivants.html">The following axes</a>
+<a href="../data-mining/4-3-3-les-relations-entre-les-deux-nuages.html">The relationships between the two clouds</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/4-4-mise-en-pratique-de-lacp.html">PCA in practice</a>
+</div>
+<div class="sec"><a href="../data-mining/4-5-conclusion-sur-lanalyse-en-composantes-principales.html">Conclusion on principal component analysis</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-5.html"><span class="n">5</span><span>Correspondence analysis (CA)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/5-1-1-le-tableau-de-contingence-et-ses-marges.html">From the contingency table to the departure from independence</a>
+<div class="subs">
+<a href="../data-mining/5-1-1-le-tableau-de-contingence-et-ses-marges.html">The contingency table and its margins</a>
+<a href="../data-mining/5-1-2-le-test-dindependance-du-khi2.html">The χ² test of independence</a>
+<a href="../data-mining/5-1-3-portee-du-test-et-intensite-de-la-liaison.html">Scope of the test and strength of the association</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-2-1-profils-lignes-et-profils-colonnes.html">Transforming the contingency table</a>
+<div class="subs">
+<a href="../data-mining/5-2-1-profils-lignes-et-profils-colonnes.html">Row profiles and column profiles</a>
+<a href="../data-mining/5-2-2-la-distance-du-khi2.html">The χ² distance</a>
+<a href="../data-mining/5-2-3-le-principe-dequivalence-distributionnelle.html">The principle of distributional equivalence</a>
+<a href="../data-mining/5-2-4-inertie-du-nuage-des-profils-et-lien-avec-le-khi-d.html">Inertia of the cloud of profiles and link with the chi-squared</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-3-1-reduction-des-dimensions-du-nuage-des-profils-lign.html">Carrying out the CA</a>
+<div class="subs">
+<a href="../data-mining/5-3-1-reduction-des-dimensions-du-nuage-des-profils-lign.html">Reducing the dimensions of the cloud of row profiles</a>
+<a href="../data-mining/5-3-2-dualite-entre-le-nuage-des-lignes-et-le-nuage-des.html">Duality between the cloud of rows and the cloud of columns</a>
+<a href="../data-mining/5-3-3-la-valeur-propre-triviale-et-les-bornes-de-linerti.html">The trivial eigenvalue and the bounds on inertia</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-4-1-contributions-qualites-de-representation-et-nombre.html">Interpreting and carrying out a CA</a>
+<div class="subs">
+<a href="../data-mining/5-4-1-contributions-qualites-de-representation-et-nombre.html">Contributions, quality of representation and number of axes</a>
+<a href="../data-mining/5-4-2-les-pieges-de-linterpretation-et-les-modalites-sup.html">The pitfalls of interpretation and supplementary categories</a>
+<a href="../data-mining/5-4-3-un-exemple-et-lapport-de-lafc.html">An example and what CA brings</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-5-conclusion-sur-lanalyse-factorielle-des-correspond.html">Conclusion on correspondence analysis</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-6.html"><span class="n">6</span><span>A few words on multiple correspondence analysis (MCA)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html">From the complete disjunctive table to the Burt table</a>
+<div class="subs">
+<a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html">The complete disjunctive table</a>
+<a href="../data-mining/6-1-2-le-tableau-de-burt-et-le-cas-de-deux-variables.html">The Burt table and the case of two variables</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/6-2-lacm-comme-afc-du-tableau-disjonctif-complet.html">MCA as the CA of the complete disjunctive table</a>
+</div>
+<div class="sec"><a href="../data-mining/6-3-le-probleme-des-valeurs-propres-et-les-corrections.html">The eigenvalue problem and Benzécri’s corrections</a>
+</div>
+<div class="sec"><a href="../data-mining/6-4-interpretation-et-mise-en-pratique-de-lacm.html">Interpreting and applying MCA</a>
+</div>
+<div class="sec"><a href="../data-mining/6-5-conclusion-sur-lanalyse-des-correspondances-multip.html">Conclusion on multiple correspondence analysis</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-7.html"><span class="n">7</span><span>Introduction to unsupervised clustering</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/7-1-classification-ascendante-hierarchique.html">Hierarchical agglomerative clustering</a>
+</div>
+<div class="sec"><a href="../data-mining/7-2-infinite-dendrogram-mise-en-pratique-de-la-cah.html">Infinite Dendrogram: HAC in practice</a>
+</div>
+<div class="sec"><a href="../data-mining/7-3-quelques-mots-sur-les-k-means.html">A few words on k-means</a>
+</div>
+<div class="sec"><a href="../data-mining/7-4-indice-de-silhouette-et-regles-dassociation.html">Silhouette index and association rules</a>
+</div>
+<div class="sec"><a href="../data-mining/7-5-classification-par-densite-dbscan.html">Density-based clustering: DBSCAN</a>
+</div>
+<div class="sec"><a href="../data-mining/7-6-conclusion-sur-la-classification-non-supervisee.html">Conclusion on unsupervised clustering</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">All exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a href="../formulaire.html">Formula sheet</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../data-mining/chapitre-2.html">Chapter 2 · The main supervised machine learning models</a> · 2.2.2</div><h1 class="titre">The naive Bayes classifier</h1>
+<div class="prose">
+<p>The naive Bayes classifier assumes that, in each class, the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> variables are independent: the density <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mtext mathvariant="bold">x</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f_k(\textbf{x})</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord text"><span class="mord textbf">x</span></span><span class="mclose">)</span></span></span></span> is then the product of the densities of each variable, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mtext mathvariant="bold">x</mtext><mo stretchy="false">)</mo><mo>=</mo><msub><mi>f</mi><mrow><mi>k</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>×</mo><mo>⋯</mo><mo>×</mo><msub><mi>f</mi><mrow><mi>k</mi><mo separator="true">,</mo><mi>p</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>p</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f_k(\textbf{x})=f_{k,1}(x_1)\times\cdots\times f_{k,p}(x_p)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord text"><span class="mord textbf">x</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="mpunct mtight">,</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span></span></span><span class="colle"><span class="katex"><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">p</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>.</span> Each of these one-dimensional distributions is estimated separately: by a normal distribution for a quantitative variable, by the frequencies of its categories for a qualitative variable. The independence assumption is almost always false, hence the qualifier “naive”; but it considerably reduces the number of parameters, and the classification often remains good, because it is enough for the right class to get the largest product, even if the probabilities are poorly estimated. The naive Bayes classifier is thus widely used when the variables are very numerous, for example to filter unwanted e-mails from the words they contain.</p>
+<p>Consider a filter that estimates the share of unwanted e-mails at 40%. The word “free” appears in 30% of them and in 2% of the other e-mails; the word “meeting” in 1% of them and in 10% of the others. For an e-mail that contains “free” but not “meeting”, the product equals <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.4</mn><mo>×</mo><mn>0.30</mn><mo>×</mo><mn>0.99</mn><mo>≈</mo><mn>0.119</mn></mrow><annotation encoding="application/x-tex">0.4\times 0.30\times 0.99\approx 0.119</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.30</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.99</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.119</span></span></span></span> for the class of unwanted e-mails and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.6</mn><mo>×</mo><mn>0.02</mn><mo>×</mo><mn>0.90</mn><mo>=</mo><mn>0.0108</mn></mrow><annotation encoding="application/x-tex">0.6\times 0.02\times 0.90=0.0108</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.02</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.90</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.0108</span></span></span></span> for the other class. The <em>posterior</em> probability that the e-mail is unwanted is therefore <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.119</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>0.119</mn><mo>+</mo><mn>0.0108</mn><mo stretchy="false">)</mo><mo>≈</mo><mn>0.92</mn></mrow><annotation encoding="application/x-tex">0.119/(0.119+0.0108)\approx 0.92</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.119/</span><span class="mopen">(</span><span class="mord">0.119</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.0108</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.92</span></span></span></span>.</span> If a word never appears in a class of the training sample, its estimated frequency is zero, and the product vanishes whatever the value of the other variables: a small quantity is then added to all counts (Laplace smoothing).</p>
+<div class="bloc code"><p class="etiquette"><span class="lab-r">Computer application</span><span class="lab-py" hidden="">Computer application</span><span aria-label="Programming language" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
+<p>We use again the split of the iris data into a training set of 120 flowers and a test set of 30 flowers used for the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> nearest neighbours (page <a href="../data-mining/2-1-les-k-plus-proches-voisins.html">2.1</a>). The <code>MASS</code> package estimates linear discriminant analysis, and the <code>e1071</code> package the naive Bayes classifier, with a normal distribution for each variable.</p>
+<pre class="lang-r"><code>library(MASS) # Analyse discriminante linéaire (lda)
+library(e1071) # Classifieur bayésien naïf (naiveBayes)
+library(caTools)
+data(iris)
+set.seed(1)
+sample &lt;- sample.split(iris, SplitRatio = 0.80) # Même partage que pour les k plus proches voisins
+train &lt;- subset(iris, sample == TRUE)
+test &lt;- subset(iris, sample == FALSE)
+adl &lt;- lda(Species ~ ., data = train)
+round(adl$means, 2) # Moyennes des variables dans chaque classe
+pred_adl &lt;- predict(adl, test)
+table(pred_adl$class, test$Species) # Confusion matrix
+mean(pred_adl$class == test$Species)
+round(adl$svd^2 / sum(adl$svd^2), 3) # Part de la séparation portée par chaque axe discriminant
+nb &lt;- naiveBayes(Species ~ ., data = train)
+pred_nb &lt;- predict(nb, test)
+table(pred_nb, test$Species)
+mean(pred_nb == test$Species)
+cv &lt;- lda(Species ~ ., data = iris, CV = TRUE) # Validation croisée « un contre tous » sur les 150 fleurs
+mean(cv$class == iris$Species)</code></pre><pre class="lang-py" hidden=""><code class="language-python">import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split, cross_val_score, LeaveOneOut
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics import confusion_matrix
+iris = load_iris(as_frame=True)
+X_app, X_test, y_app, y_test = train_test_split(iris.data, iris.target, test_size=30, random_state=1,
+                                                stratify=iris.target)  # Split different from R's
+adl = LinearDiscriminantAnalysis().fit(X_app, y_app)
+print(adl.means_.round(2))  # Moyennes des variables dans chaque classe
+print(confusion_matrix(y_test, adl.predict(X_test)), adl.score(X_test, y_test))
+print(adl.explained_variance_ratio_.round(3))  # Part de la séparation portée par chaque axe discriminant
+nb = GaussianNB().fit(X_app, y_app)
+print(confusion_matrix(y_test, nb.predict(X_test)), nb.score(X_test, y_test))
+print(cross_val_score(LinearDiscriminantAnalysis(), iris.data, iris.target, cv=LeaveOneOut()).mean())  # Validation croisée « un contre tous »</code></pre>
+<p>Since the classes have the same size in the training set, the prior probabilities equal 1/3. Discriminant analysis correctly classifies 28 of the 30 flowers of the test set, that is 93%; the naive Bayes classifier classifies 29, that is 97%, against 27 for the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> nearest neighbours. On 30 flowers, these differences of one flower are not significant: in cross-validation on the 150 flowers, discriminant analysis reaches 98% of correct classifications. As for the other methods, the only errors confuse versicolor and virginica. The first discriminant axis alone carries 99.3% of the separation between the species.</p>
+</div>
+
+</div>
+<section aria-labelledby="t-retenir" class="bloc retenir" id="a-retenir"><h2 id="t-retenir">Key points</h2><ul class="prose liste-retenir"><li><p>The naive Bayes classifier assumes the variables independent within each class; despite this unrealistic assumption, it often classifies well, especially with very many variables.</p></li></ul></section><section class="comprehension" id="comprehension"><h2>Comprehension questions</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="1"><p class="qq"><span class="qn">1</span>In a naive Bayes classifier, a word never observed in a class makes the probability of this class zero, unless one applies:</p><div class="qopts"><button class="qopt" data-i="0" type="button">a scaling of the variables</button><button class="qopt" data-i="1" type="button">Laplace smoothing</button><button class="qopt" data-i="2" type="button">cross-validation</button><button class="qopt" data-i="3" type="button">a discriminant analysis</button></div><div class="qexp" hidden=""><p>Smoothing adds a small quantity to all counts, which avoids zero estimated frequencies.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Start the questions again</button></p></section><section class="entrainement" id="entrainement"><h2>Practice</h2><div class="flash" data-flash="bayes-naif" id="flash-bayes-naif"></div></section><nav class="voisins" aria-label="Neighbouring pages"><a class="prec" href="../data-mining/2-2-1-la-regle-de-bayes-et-lanalyse-discriminante-lineai.html">← Bayes’ rule and linear discriminant analysis</a><a class="suiv" href="../data-mining/2-3-1-le-principe-et-la-construction-dun-arbre.html">The principle and construction of a tree →</a></nav></article>
+<aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#a-retenir">Key points</a></li><li><a href="#comprehension">Comprehension questions</a></li><li><a href="#entrainement">Practice</a></li></ol></aside></main>
+</div>
+<footer class="pied">© Thomas Hossen · All rights reserved</footer>
+<script src="../../assets/vendor/katex/katex.min.js?v=4881bfc9"></script>
+<script src="../assets/js/donnees.js?v=866bd318"></script>
+<script src="../assets/js/glossaire-donnees.js?v=b1fda5c4"></script>
+<script src="../../assets/js/site.js?v=226d5d47"></script>
+<script src="../../assets/js/stats.js?v=252143a1"></script>
+<script src="../assets/js/flash.js?v=94490527"></script>
+</body>
+</html>

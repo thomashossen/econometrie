@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementation and limits | Applied econometrics</title>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../../assets/css/site.css?v=e4f50fe4">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../../" data-page="EA.4.3p2" data-course="econometrie-appliquee">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Data analysis</span></a><nav class="cours-onglets" aria-label="Choice of course"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Econometrics</a><a href="../intelligence-artificielle/chapitre-1.html">Artificial intelligence</a><a href="../data-mining/chapitre-1.html">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html" aria-current="page">Applied econometrics</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Search the site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Search</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Tools"><a href="../exercices.html">Exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a href="../formulaire.html">Formula sheet</a><a class="langue" href="../../econometrie-appliquee/4-3-2-mise-en-uvre-et-limites.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Course outline"><div class="titre-cours">Applied econometrics</div>
+<div class="chap"><a href="../econometrie-appliquee/a-propos-du-cours.html"><span class="n"></span><span>Course overview</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-1.html"><span class="n">1</span><span>Learning to code in R and Python</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/1-1-1-les-differents-types-de-variables.html">Getting started with R and Python</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-1-1-les-differents-types-de-variables.html">The different types of variables</a>
+<a href="../econometrie-appliquee/1-1-2-introduction-a-la-gestion-des-bases-de-donnees.html">Introduction to handling databases</a>
+<a href="../econometrie-appliquee/1-1-3-statistiques-elementaires-avec-r-et-python.html">Elementary statistics with R and Python</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Linear regressions and time series</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Two first regressions</a>
+<a href="../econometrie-appliquee/1-2-2-modele-multiple-et-tests-statistiques-usuels.html">Multiple model and usual statistical tests</a>
+<a href="../econometrie-appliquee/1-2-3-quelques-mots-sur-les-series-temporelles.html">A few words on time series</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-3-etude-des-jeux-olympiques-de-tokyo-de-2020.html">A study of the 2020 Tokyo Olympic Games</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-3-1-quid-des-determinants-de-la-reussite-des-nations-a.html">What determines the success of nations at the Olympic Games?</a>
+<a href="../econometrie-appliquee/1-3-2-conception-dun-modele-econometrique.html">Designing an econometric model</a>
+<a href="../econometrie-appliquee/1-3-3-discussion-et-amendement-du-modele.html">Discussion and amendment of the model</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-4-conclusion-sur-la-programmation-pour-leconometrie.html">Conclusion on programming for econometrics</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-2.html"><span class="n">2</span><span>Applying AI to the stock market: algorithmic trading</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/2-1-les-principaux-indicateurs-techniques.html">The main technical indicators</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-1-1-les-indicateurs-daide-au-money-management-lexemple.html">Money management indicators: the example of Bollinger bands</a>
+<a href="../econometrie-appliquee/2-1-2-les-indicateurs-de-tendance-lexemple-du-macd.html">Trend indicators: the example of the MACD</a>
+<a href="../econometrie-appliquee/2-1-3-les-indicateurs-dintensite-du-marche-lexemple-du-r.html">Market strength indicators: the example of the RSI</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-2-1-le-choix-des-features.html">Good practice in building a trading algorithm</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-2-1-le-choix-des-features.html">Choosing the features</a>
+<a href="../econometrie-appliquee/2-2-2-la-prise-en-compte-des-differents-frais.html">Taking the various fees into account</a>
+<a href="../econometrie-appliquee/2-2-3-encoder-et-backtester-la-strategie.html">Coding and backtesting the strategy</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-3-indicateurs-de-money-management-et-criteres-devalu.html">Money management indicators and criteria for assessing backtests</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-3-1-mesurer-le-risque-var-expected-shortfall-et-drawdo.html">Measuring risk: VaR, expected shortfall and drawdown</a>
+<a href="../econometrie-appliquee/2-3-2-les-criteres-devaluation-dun-bon-backtest.html">The criteria for evaluating a good backtest</a>
+<a href="../econometrie-appliquee/2-3-3-exemple-danalyse-dun-backtest.html">Example of a backtest analysis</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-4-conclusion-sur-le-trading-algorithmique.html">Conclusion on algorithmic trading</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-3.html"><span class="n">3</span><span>Panel data and policy evaluation</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/3-1-les-donnees-de-panel-et-lheterogeneite-inobservee.html">Panel data and unobserved heterogeneity</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-1-1-la-structure-des-donnees-de-panel.html">The structure of panel data</a>
+<a href="../econometrie-appliquee/3-1-2-le-biais-dheterogeneite-inobservee.html">Unobserved heterogeneity bias</a>
+<a href="../econometrie-appliquee/3-1-3-un-exemple-taxe-sur-la-biere-et-mortalite-routiere.html">An example: beer tax and road fatalities</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-2-effets-fixes-et-effets-aleatoires.html">Fixed effects and random effects</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-2-1-lestimateur-a-effets-fixes.html">The fixed effects estimator</a>
+<a href="../econometrie-appliquee/3-2-2-le-modele-a-effets-aleatoires.html">The random effects model</a>
+<a href="../econometrie-appliquee/3-2-3-inference-et-choix-du-modele.html">Inference and model choice</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-3-evaluer-une-politique-la-methode-des-doubles-diffe.html">Evaluating a policy: the difference-in-differences method</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-3-1-resultats-potentiels-et-effet-du-traitement.html">Potential outcomes and treatment effect</a>
+<a href="../econometrie-appliquee/3-3-2-lestimateur-des-doubles-differences.html">The difference-in-differences estimator</a>
+<a href="../econometrie-appliquee/3-3-3-une-evaluation-sur-donnees-simulees.html">An evaluation on simulated data</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-4-doubles-differences-generalisees-et-etude-deveneme.html">Generalised difference-in-differences and event study</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-4-1-le-modele-a-double-effet-fixe.html">The two-way fixed effects model</a>
+<a href="../econometrie-appliquee/3-4-2-letude-devenement.html">The event study</a>
+<a href="../econometrie-appliquee/3-4-3-les-limites-du-modele-a-double-effet-fixe.html">The limits of the two-way fixed effects model</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-5-conclusion-sur-les-donnees-de-panel-et-levaluation.html">Conclusion on panel data and policy evaluation</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../econometrie-appliquee/chapitre-4.html"><span class="n">4</span><span>Quasi-experimental methods for policy evaluation</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/4-1-les-variables-instrumentales-en-pratique.html">Instrumental variables in practice</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-1-1-endogeneite-et-instruments.html">Endogeneity and instruments</a>
+<a href="../econometrie-appliquee/4-1-2-les-doubles-moindres-carres.html">Two-stage least squares</a>
+<a href="../econometrie-appliquee/4-1-3-leffet-local-du-traitement.html">The local treatment effect</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-2-la-regression-sur-discontinuite.html">Regression discontinuity</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-2-1-identification-au-voisinage-dun-seuil.html">Identification near a threshold</a>
+<a href="../econometrie-appliquee/4-2-2-estimation-et-validation.html">Estimation and validation</a>
+</div>
+</div>
+<div class="sec ouvert"><a href="../econometrie-appliquee/4-3-lappariement-sur-le-score-de-propension.html">Propensity score matching</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-3-1-independance-conditionnelle-et-score-de-propension.html">Conditional independence and propensity score</a>
+<a href="../econometrie-appliquee/4-3-2-mise-en-uvre-et-limites.html" aria-current="page">Implementation and limits</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-4-la-methode-du-controle-synthetique.html">The synthetic control method</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-4-1-une-unite-temoin-construite-sur-mesure.html">A tailor-made control unit</a>
+<a href="../econometrie-appliquee/4-4-2-estimation-et-inference-par-placebo.html">Estimation and placebo inference</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-5-conclusion-choisir-une-methode-devaluation.html">Conclusion: choosing an evaluation method</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">All exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a href="../formulaire.html">Formula sheet</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../econometrie-appliquee/chapitre-4.html">Chapter 4 · Quasi-experimental methods for policy evaluation</a> · 4.3.2</div><h1 class="titre">Implementation and limits</h1>
+<div class="prose">
+<h2 id="estimating-the-score-and-matching"><span class="hn">4.3.2.1</span> Estimating the score and matching</h2>
+<p>In practice, the propensity score is estimated by a logistic regression of treatment on the characteristics, then each treated individual is associated with untreated individuals whose score is close. Several rules are possible.</p>
+<ul>
+<li><p><span class="smallcaps">Nearest neighbour.</span> Each treated individual is associated with the untreated individual whose score is the closest. With replacement, the same untreated individual can be used several times, which improves the quality of the matches but increases the variance when it is used often.</p></li>
+<li><p><span class="smallcaps">Several neighbours.</span> Each treated individual is associated with their <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> nearest neighbours, which reduces the variance at the cost of lower-quality matches.</p></li>
+<li><p><span class="smallcaps">Radius.</span> A treated individual is only matched if an untreated individual has a score less than a fixed distance away, the <em>caliper</em>; treated individuals without a close enough neighbour are discarded, and the estimated effect then only concerns the matched treated.</p></li>
+</ul>
+<p>The average effect on the treated is the average difference in outcomes between the treated and their controls. All these rules trade off bias and variance, like the choice of bandwidth in a regression discontinuity.</p>
+<p>A precaution is needed in the choice of characteristics: only variables determined before treatment, and that influence both access to treatment and the outcome, are included. A variable affected by treatment, such as income measured during the training, would distort the comparison.</p>
+<h2 id="checking-common-support-and-balance"><span class="hn">4.3.2.2</span> Checking common support and balance</h2>
+<p>Common support is first checked by comparing the distributions of the scores of the treated and the untreated. <em>Balance</em> is then checked: after matching, the characteristics of the two groups must be close, which is measured, for each variable, by the <em>standardised difference</em>, the difference between the means of the treated and the controls divided by the standard deviation of the variable among the treated: <span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>DS</mtext><mo>=</mo><mfrac><mrow><msub><mover accent="true"><mtext mathvariant="bold">x</mtext><mo stretchy="true">‾</mo></mover><mi>T</mi></msub><mo>−</mo><msub><mover accent="true"><mtext mathvariant="bold">x</mtext><mo stretchy="true">‾</mo></mover><mi>C</mi></msub></mrow><msub><mi>s</mi><mi>T</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\text{DS}=\dfrac{\overline{\textbf{x}}_{T}-\overline{\textbf{x}}_{C}}{s_T}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">DS</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1574em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6444em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord textbf">x</span></span></span></span><span style="top:-3.5644em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6444em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord textbf">x</span></span></span></span><span style="top:-3.5644em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.07153em;">C</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span> An absolute value below 0.1, or at most 0.25, is considered satisfactory. Unlike a Student test, this measure does not depend on the sample size: it judges the size of the imbalance, not its significance.</p>
+<p>The following figure shows the two checks to carry out. One first compares the distributions of the propensity score among the treated and the untreated: where the treated have scores that almost no untreated individual reaches, common support is lacking, and matching relies on a few controls reused many times. One then checks that after matching, the distributions of the two groups overlap.</p><div class="figure-bloc" id="figure-score-propension"><p class="fi-titre"><span class="fi-kicker">Interactive figure</span>Common support and propensity score matching</p><div class="figure-int" data-figure="score-propension"></div></div>
+<h2 id="what-matching-does-not-correct"><span class="hn">4.3.2.3</span> What matching does not correct</h2>
+<p>Matching only corrects observed differences: if an unobserved factor, such as motivation, influences both participation and the outcome, the estimate remains biased. The balance of the observed characteristics says nothing about that of the unobserved ones, and no test can check conditional independence. <a href="https://www.jstor.org/stable/1806062">LaLonde (1986)</a> showed that non-experimental methods could deviate strongly from the result of a randomised experiment on the same beneficiaries; <a href="https://doi.org/10.1080/01621459.1999.10473858">Dehejia and Wahba (1999)</a> showed that careful propensity score matching came closer to it, provided that the earnings of the years preceding the programme were available, which summarise much of what distinguishes participants.</p>
+<p>Matching is therefore not a method of a different order from regression: both rest on the same conditional independence assumption. Matching has two advantages. It does not assume a linear form for the relation between characteristics and outcome, and it makes lacks of common support visible, which regression hides by extrapolating. The two can also be combined, by applying a regression to the matched or weighted data: the <em>doubly robust</em> estimators thus obtained remain consistent if one of the two models, that of the score or that of the outcome, is correctly specified.</p>
+<h2 id="application-the-nsw-programme"><span class="hn">4.3.2.4</span> Application: the NSW programme</h2>
+<div class="bloc code"><p class="etiquette"><span class="lab-r">Computer application</span><span class="lab-py" hidden="">Computer application</span><span aria-label="Programming language" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
+<p>The <code>lalonde</code> dataset of the <code>MatchIt</code> package compares 185 beneficiaries of a US employment programme of the 1970s, whose effect was measured by a randomised experiment, with 429 non-beneficiaries drawn from a general survey. The variable <code>re78</code> is income in 1978, in dollars; the others describe age, education, origin, family situation and incomes in 1974 and 1975:</p>
+<pre class="lang-r"><code>library(MatchIt) # lalonde data and matching
+data("lalonde")
+aggregate(cbind(age, educ, married, nodegree, re74, re75) ~ treat, data = lalonde, FUN = mean) # Means before matching
+mean(lalonde$re78[lalonde$treat == 1]) - mean(lalonde$re78[lalonde$treat == 0]) # Naive difference
+f &lt;- treat ~ age + educ + race + married + nodegree + re74 + re75
+round(coef(lm(re78 ~ treat + age + educ + race + married + nodegree + re74 + re75, data = lalonde))["treat"], 1) # Regression
+app &lt;- matchit(f, data = lalonde, method = "nearest", distance = "glm", replace = TRUE) # Nearest neighbour on the propensity score
+round(summary(app)$sum.all[, 3], 3) # Standardised differences before matching
+round(summary(app)$sum.matched[, 3], 3) # Standardised differences after matching
+donnees_app &lt;- match.data(app)
+m_app &lt;- lm(re78 ~ treat, data = donnees_app, weights = weights) # Average effect on the treated
+round(c(coef(m_app)["treat"], sqrt(sandwich::vcovHC(m_app, type = "HC1")["treat", "treat"])), 1)</code></pre><pre class="lang-py" hidden=""><code class="language-python">import numpy as np
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+lalonde = sm.datasets.get_rdataset("lalonde", "MatchIt").data
+print(lalonde.groupby("treat")[["age", "educ", "married", "nodegree", "re74", "re75"]].mean())  # Means before matching
+print(lalonde.re78[lalonde.treat == 1].mean() - lalonde.re78[lalonde.treat == 0].mean())  # Naive difference
+x = "age + educ + C(race) + married + nodegree + re74 + re75"
+print(smf.ols("re78 ~ treat + " + x, data=lalonde).fit().params["treat"])  # Regression
+lalonde["ps"] = smf.logit("treat ~ " + x, data=lalonde).fit(disp=0).predict()  # Propensity score
+traites, temoins = lalonde[lalonde.treat == 1], lalonde[lalonde.treat == 0]
+proche = np.abs(traites.ps.to_numpy()[:, None] - temoins.ps.to_numpy()[None, :]).argmin(axis=1)  # Nearest neighbour, with replacement
+apparies = temoins.iloc[proche]
+print((traites.re78.to_numpy() - apparies.re78.to_numpy()).mean())  # Average effect on the treated
+for v in ["age", "educ", "married", "nodegree", "re74", "re75"]:  # Standardised differences after matching
+    print(v, round((traites[v].mean() - apparies[v].mean()) / traites[v].std(), 3))</code></pre>
+<p>Beneficiaries are younger, less often married and had much lower incomes in 1974 than non-beneficiaries. The naive difference in 1978 incomes is therefore negative, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>635</mn></mrow><annotation encoding="application/x-tex">-635</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">635</span></span></span></span> dollars, whereas the randomised experiment measures an effect of about 1,800 dollars. Linear regression gives 1,548 dollars. Before matching, the standardised differences exceed 1.7 in absolute value for origin and reach <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.83</mn></mrow><annotation encoding="application/x-tex">-0.83</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.83</span></span></span></span> for marriage; afterwards, all are below 0.25 in absolute value. Matching estimates the effect on the treated at 1,992 dollars, with a standard error of about 930: it recovers the order of magnitude of the experimental result, but with great imprecision.</p>
+<p>We then examine common support, and estimate the effect by weighting the non-beneficiaries:</p>
+<pre class="lang-r"><code>ps &lt;- glm(f, family = binomial, data = lalonde) # Propensity score estimated by a logit
+p &lt;- fitted(ps)
+round(rbind(traites = quantile(p[lalonde$treat == 1], c(0.1, 0.5, 0.9)), temoins = quantile(p[lalonde$treat == 0], c(0.1, 0.5, 0.9))), 3) # Common support
+t0 &lt;- lalonde$treat == 0
+w &lt;- p / (1 - p) # Weights of the non-beneficiaries
+round(mean(lalonde$re78[!t0]) - weighted.mean(lalonde$re78[t0], w[t0]), 1) # Average effect on the treated</code></pre><pre class="lang-py" hidden=""><code class="language-python">p = smf.logit("treat ~ " + x, data=lalonde).fit(disp=0).predict()  # Propensity score estimated by a logit
+print(np.quantile(p[lalonde.treat == 1], [0.1, 0.5, 0.9]), np.quantile(p[lalonde.treat == 0], [0.1, 0.5, 0.9]))  # Common support
+t0 = lalonde.treat == 0
+w = p[t0] / (1 - p[t0])  # Weights of the non-beneficiaries
+print(lalonde.re78[~t0].mean() - np.average(lalonde.re78[t0], weights=w))  # Average effect on the treated</code></pre>
+<p>The median score is 0.65 among beneficiaries and 0.08 among non-beneficiaries: half of the non-beneficiaries have less than a one-in-ten chance of being treated, and hardly resemble the beneficiaries. The tenth of non-beneficiaries with the highest scores nevertheless exceeds 0.65: common support exists, but it rests on few controls. Weighting estimates the effect on the treated at 1,214 dollars, less than matching: the two methods rely on the same few dozen controls close to the beneficiaries, and the gap between them is a reminder of the imprecision of the estimate.</p>
+</div>
+
+</div>
+<section aria-labelledby="t-retenir" class="bloc retenir" id="a-retenir"><h2 id="t-retenir">Key points</h2><ul class="prose liste-retenir"><li><p>The balance of the characteristics after matching is checked; matching never corrects unobserved differences.</p></li><li><p>The standardised difference divides the gap between means by the standard deviation among the treated; it judges the size of the imbalance, independently of the sample size.</p></li></ul></section><section class="comprehension" id="comprehension"><h2>Comprehension questions</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="1"><p class="qq"><span class="qn">1</span>After matching, the standardised difference of a characteristic is 0.05. One concludes that:</p><div class="qopts"><button class="qopt" data-i="0" type="button">matching has failed</button><button class="qopt" data-i="1" type="button">the two groups are balanced on this characteristic</button><button class="qopt" data-i="2" type="button">the effect is zero</button><button class="qopt" data-i="3" type="button">the score is poorly estimated</button></div><div class="qexp" hidden=""><p>A standardised difference below 0.1 in absolute value is considered satisfactory.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">2</span>A matching perfectly balanced on the observed characteristics guarantees the absence of bias.</p><div class="qopts"><button class="qopt" data-i="0" type="button">True</button><button class="qopt" data-i="1" type="button">False</button></div><div class="qexp" hidden=""><p>An unobserved factor, such as motivation, may still differ between the groups.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Start the questions again</button></p></section><section class="exercices-fin" id="exercices"><h2>Exercises</h2><div class="prose"><div class="bloc exo" id="exercice-1"><p class="etiquette">Matching on the propensity score by hand</p><p>A training programme is evaluated. Three beneficiaries have propensity scores of 0.60, 0.45 and 0.30 and post-programme incomes of 1,500, 1,300 and 1,200 euros. Five non-beneficiaries have scores of 0.58, 0.40, 0.32, 0.15 and 0.05, and incomes of 1,350, 1,250, 1,100, 1,000 and 900 euros.</p><ol class="sousq"><li data-l="a"><p>Compute the naive difference between the mean income of beneficiaries and that of non-beneficiaries.</p></li><li data-l="b"><p>Match each beneficiary with the non-beneficiary with the closest score, and estimate the average effect on the treated.</p></li><li data-l="c"><p>Why is the naive difference higher? Which assumption justifies the estimate of question (b)?</p></li><li data-l="d"><p>Two non-beneficiaries served as a control for nobody. Is this a problem?</p></li></ol><details class="repli corrige"><summary><svg aria-hidden="true" fill="none" height="14" stroke="#2448c7" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M9 6l6 6-6 6"></path></svg>Solution</summary><div class="contenu"><ol class="sousq"><li data-l="a"><p>The mean income of beneficiaries is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mspace></mspace><mn>500</mn><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mspace></mspace><mn>300</mn><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mspace></mspace><mn>200</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>3</mn><mo>≈</mo><mn>1</mn><mo separator="true">,</mo><mspace></mspace><mn>333</mn></mrow><annotation encoding="application/x-tex">(1,\allowbreak 500+1,\allowbreak 300+1,\allowbreak 200)/3\approx 1,\allowbreak 333</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.1667em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.1667em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">300</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.1667em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">200</span><span class="mclose">)</span><span class="mord">/3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.1667em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">333</span></span></span></span> euros, that of non-beneficiaries <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mspace></mspace><mn>350</mn><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mspace></mspace><mn>250</mn><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mspace></mspace><mn>100</mn><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mspace></mspace><mn>000</mn><mo>+</mo><mn>900</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mspace></mspace><mn>120</mn></mrow><annotation encoding="application/x-tex">(1,\allowbreak 350+1,\allowbreak 250+1,\allowbreak 100+1,\allowbreak 000+900)/5=1,\allowbreak 120</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.1667em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">350</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.1667em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">250</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.1667em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.1667em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">900</span><span class="mclose">)</span><span class="mord">/5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.1667em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">120</span></span></span></span> euros: the naive difference is about 213 euros.</p></li><li data-l="b"><p>The controls are the non-beneficiaries with scores 0.58, 0.40 and 0.32, with incomes of 1,350, 1,250 and 1,100 euros. The gaps are 150, 50 and 100 euros, hence an average effect on the treated of 100 euros.</p></li><li data-l="c"><p>The non-beneficiaries with low scores and low incomes bear little resemblance to the beneficiaries: the naive comparison attributes to the programme part of the gap due to characteristics. Estimate (b) assumes that, at equal score, income without the programme does not depend on participation (conditional independence).</p></li><li data-l="d"><p>No: these individuals, with scores 0.15 and 0.05, resemble no beneficiary. Discarding them is precisely what corrects the comparison; only a little precision is lost.</p></li></ol></div></details></div></div></section><nav class="voisins" aria-label="Neighbouring pages"><a class="prec" href="../econometrie-appliquee/4-3-1-independance-conditionnelle-et-score-de-propension.html">← Conditional independence and propensity score</a><a class="suiv" href="../econometrie-appliquee/4-4-la-methode-du-controle-synthetique.html">The synthetic control method →</a></nav></article>
+<aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#estimating-the-score-and-matching">4.3.2.1 Estimating the score and matching</a></li><li><a href="#checking-common-support-and-balance">4.3.2.2 Checking common support and balance</a></li><li><a href="#figure-score-propension">Common support and propensity score matching</a></li><li><a href="#what-matching-does-not-correct">4.3.2.3 What matching does not correct</a></li><li><a href="#application-the-nsw-programme">4.3.2.4 Application: the NSW programme</a></li><li><a href="#a-retenir">Key points</a></li><li><a href="#comprehension">Comprehension questions</a></li><li><a href="#exercices">Exercises</a></li></ol></aside></main>
+</div>
+<footer class="pied">© Thomas Hossen · All rights reserved</footer>
+<script src="../../assets/vendor/katex/katex.min.js?v=4881bfc9"></script>
+<script src="../assets/js/donnees.js?v=866bd318"></script>
+<script src="../assets/js/glossaire-donnees.js?v=b1fda5c4"></script>
+<script src="../../assets/js/site.js?v=226d5d47"></script>
+<script src="../../assets/js/stats.js?v=252143a1"></script>
+<script src="../assets/js/figures.js?v=eba4915d"></script>
+</body>
+</html>

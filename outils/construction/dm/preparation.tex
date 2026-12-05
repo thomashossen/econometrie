@@ -62,7 +62,7 @@ data("airquality") # Qualité de l'air à New York, de mai à septembre 1973 (15
 colSums(is.na(airquality)) # Nombre de valeurs manquantes par variable
 mean(complete.cases(airquality)) # Part des jours sans valeur manquante
 set.seed(1)
-train <- sample(nrow(airquality), 115) # Jeu d'entraînement : 75 0
+train <- sample(nrow(airquality), 115) # Jeu d'entraînement : 75 % des jours
 oz <- airquality$Ozone
 med <- median(oz[train], na.rm = TRUE) # Médiane calculée sur le seul jeu d'entraînement
 oz_imp <- ifelse(is.na(oz), med, oz) # Imputation par la médiane

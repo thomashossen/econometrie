@@ -371,9 +371,15 @@ THEME = ('<link rel="stylesheet" href="../assets/css/generateur-theme.css">\n'
          'var u=null;new MutationObserver(function(){clearTimeout(u);u=setTimeout(plis,80);})'
          '.observe(document.documentElement,{childList:true,subtree:true});})();</script>\n')
 for k in (C.GENERATEURS if LANG == 'fr' else ()):   # générateurs partagés par les deux langues
-    g = open(f'{src}/{k}.html', encoding='utf-8').read()
+    gk = C.GENERATEURS[k]
+    g = open(f'{src}/{gk.get("source", k)}.html', encoding='utf-8').read()
     i = g.rfind('</head>')
-    open(f'{gdir}/{k}.html', 'w', encoding='utf-8').write(g[:i] + THEME + g[i:])
+    choix = ''
+    if gk.get('type'):
+        # générateur à plusieurs types d'énoncés (ANOVA à un ou deux facteurs) : le type est fixé et le sélecteur masqué
+        choix = ('<script>document.addEventListener("DOMContentLoaded",function(){try{selectType(%d);'
+                 'var b=document.querySelector(".btn-group");if(b)b.style.display="none";}catch(e){}});</script>\n' % gk['type'])
+    open(f'{gdir}/{k}.html', 'w', encoding='utf-8').write(g[:i] + THEME + choix + g[i:])
 open(f'{OUT}/assets/img/favicon.svg', 'w').write(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#fff"/>'
     '<circle cx="5" cy="17" r="2" fill="#2448c7"/><circle cx="10" cy="12" r="2" fill="#2448c7"/><circle cx="15" cy="13" r="2" fill="#2448c7"/>'

@@ -402,14 +402,14 @@ y &lt;- log(c95$packs)
 X &lt;- cbind(1, log(c95$rprice), log(c95$rincome)) # Constante, prix (endogène), revenu
 Z &lt;- cbind(1, log(c95$rincome), c95$salestax, c95$cigtax) # L = 4 conditions pour K = 3 paramètres
 n &lt;- length(y)
-gmm &lt;- function(W) solve(t(X) 0
+gmm &lt;- function(W) solve(t(X) %*% Z %*% W %*% t(Z) %*% X, t(X) %*% Z %*% W %*% t(Z) %*% y)
 b1 &lt;- gmm(solve(crossprod(Z) / n)) # Première étape : doubles moindres carrés
-u1 &lt;- as.vector(y - X 1
+u1 &lt;- as.vector(y - X %*% b1)
 S &lt;- crossprod(Z * u1) / n # Variance estimée des conditions de moments
 b2 &lt;- gmm(solve(S)) # Seconde étape : matrice de pondération optimale
-gbar &lt;- t(Z) 2
-J &lt;- as.numeric(n * t(gbar) 3
-V &lt;- n * solve(t(X) 4
+gbar &lt;- t(Z) %*% (y - X %*% b2) / n
+J &lt;- as.numeric(n * t(gbar) %*% solve(S) %*% gbar) # Statistique J de Hansen
+V &lt;- n * solve(t(X) %*% Z %*% solve(S) %*% t(Z) %*% X) # Variance estimée de l'estimateur
 round(cbind(dmc = b1, gmm = b2, et = sqrt(diag(V))), 3)
 c(J = round(J, 3), p = round(1 - pchisq(J, 1), 3))</code></pre><pre class="lang-py" hidden=""><code class="language-python">import numpy as np
 import statsmodels.api as sm
@@ -446,8 +446,8 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"></path><
 <aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#conditions-de-moments-et-estimateur">5.2.6.1 Conditions de moments et estimateur</a></li><li><a href="#definition-95">Définition 95 : Estimateur des moments généralisés</a></li><li><a href="#proposition-96">Proposition 96 : Expression de l’estimateur</a></li><li><a href="#la-matrice-de-pondération-optimale">5.2.6.2 La matrice de pondération optimale</a></li><li><a href="#proposition-97">Proposition 97 : Pondération optimale</a></li><li><a href="#le-test-de-suridentification-de-hansen">5.2.6.3 Le test de suridentification de Hansen</a></li><li><a href="#proposition-98">Proposition 98 : Test J de Hansen</a></li><li><a href="#a-retenir">À retenir</a></li><li><a href="#comprehension">Questions de compréhension</a></li><li><a href="#exercices">Exercices</a></li></ol></aside></main>
 </div>
 <footer class="pied">© Thomas Hossen · Tous droits réservés</footer>
-<script src="../assets/js/donnees.js?v=e781b14a"></script>
-<script src="../assets/js/glossaire-donnees.js?v=3255e856"></script>
+<script src="../assets/js/donnees.js?v=9fd6cbfd"></script>
+<script src="../assets/js/glossaire-donnees.js?v=ebc1ec52"></script>
 <script src="../assets/js/site.js?v=226d5d47"></script>
 </body>
 </html>

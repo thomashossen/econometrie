@@ -127,7 +127,7 @@ x <- cumsum(rnorm(n))                         # Série I(1)
 y <- 2 + 0.8 * x + arima.sim(list(ar = 0.5), n)   # Cointégrée avec x
 etape1 <- lm(y ~ x)
 z <- residuals(etape1)
-summary(ur.df(z, type = "none", lags = 1))    # Comparer tau1 à -3,34 (5 0
+summary(ur.df(z, type = "none", lags = 1))    # Comparer tau1 à -3,34 (5 %), et non à -1,95
 dy <- diff(y); dx <- diff(x); z1 <- z[-n]
 mce <- lm(dy ~ z1 + dx)
 summary(mce)                                  # Le coefficient de z1 doit être négatif
