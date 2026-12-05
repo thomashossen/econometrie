@@ -1111,10 +1111,10 @@ const I18N = {
     capDesc: n => `Statistiques descriptives des ${n} rendements journaliers (en pourcentage).`,
     param: "Paramètre", est: "Estimation", se: "Erreur-type", capGarch: "Estimation d'un GARCH(1,1) par quasi-maximum de vraisemblance.",
     ctx: {
-      indice: { title: "Volatilité d'un indice boursier", desc: "les rendements journaliers \\(\\varepsilon_t\\), en pourcentage, d'un grand indice boursier", pos: "un portefeuille répliquant l'indice" },
-      change: { title: "Volatilité d'un taux de change", desc: "les variations journalières \\(\\varepsilon_t\\), en pourcentage, du taux de change entre l'euro et le dollar", pos: "une position en dollars détenue par une entreprise européenne" },
-      petrole: { title: "Volatilité du prix du pétrole", desc: "les rendements journaliers \\(\\varepsilon_t\\), en pourcentage, du prix du baril de pétrole", pos: "une position sur le pétrole" },
-      action: { title: "Volatilité d'une action", desc: "les rendements journaliers \\(\\varepsilon_t\\), en pourcentage, de l'action d'une grande entreprise cotée", pos: "une position sur cette action" }
+      indice: { title: "Volatilité d'un indice boursier", desc: "les rendements journaliers \\(v_t\\), en pourcentage, d'un grand indice boursier", pos: "un portefeuille répliquant l'indice" },
+      change: { title: "Volatilité d'un taux de change", desc: "les variations journalières \\(v_t\\), en pourcentage, du taux de change entre l'euro et le dollar", pos: "une position en dollars détenue par une entreprise européenne" },
+      petrole: { title: "Volatilité du prix du pétrole", desc: "les rendements journaliers \\(v_t\\), en pourcentage, du prix du baril de pétrole", pos: "une position sur le pétrole" },
+      action: { title: "Volatilité d'une action", desc: "les rendements journaliers \\(v_t\\), en pourcentage, de l'action d'une grande entreprise cotée", pos: "une position sur cette action" }
     },
 
     ex: function (D) {
@@ -1126,22 +1126,22 @@ const I18N = {
       <div class="questions"><ol>
         <li><div class="q-text">Le modèle ARCH(1).
         <ol>
-          <li>On suppose \\(\\varepsilon_t=\\sigma_t\\eta_t\\) avec \\(\\sigma_t^2=\\omega+\\alpha\\varepsilon_{t-1}^2\\), où \\(\\omega>0\\) et \\(0\\leq\\alpha<1\\), le processus étant stationnaire. Calculer \\(\\mathbb{E}(\\varepsilon_t|\\mathcal F_{t-1})\\) et \\(\\textbf{Var}(\\varepsilon_t|\\mathcal F_{t-1})\\). Montrer que \\((\\varepsilon_t)\\) est un bruit blanc de variance \\(\\omega/(1-\\alpha)\\). Est-ce un bruit blanc fort ?</li>
-          <li>On suppose de plus \\(3\\alpha^2<1\\). Montrer que le kurtosis \\(\\mathbb{E}(\\varepsilon_t^4)/\\mathbb{E}(\\varepsilon_t^2)^2\\) vaut \\(3(1-\\alpha^2)/(1-3\\alpha^2)\\), et commenter.</li>
+          <li>On suppose \\(v_t=\\sigma_t\\eta_t\\) avec \\(\\sigma_t^2=\\omega+\\alpha v_{t-1}^2\\), où \\(\\omega>0\\) et \\(0\\leq\\alpha<1\\), le processus étant stationnaire. Calculer \\(\\mathbb{E}(v_t|\\mathcal F_{t-1})\\) et \\(\\textbf{Var}(v_t|\\mathcal F_{t-1})\\). Montrer que \\((v_t)\\) est un bruit blanc de variance \\(\\omega/(1-\\alpha)\\). Est-ce un bruit blanc fort ?</li>
+          <li>On suppose de plus \\(3\\alpha^2<1\\). Montrer que le kurtosis \\(\\mathbb{E}(v_t^4)/\\mathbb{E}(v_t^2)^2\\) vaut \\(3(1-\\alpha^2)/(1-3\\alpha^2)\\), et commenter.</li>
         </ol></div></li>
         <li><div class="q-text">Les données et le modèle GARCH(1,1).
         <ol>
           <li>On dispose des statistiques suivantes :
         ${descTable(D, this)}
         Quels faits stylisés ces statistiques mettent-elles en évidence ? Préciser l'hypothèse nulle, la loi sous cette hypothèse et la conclusion de chacun des trois tests.</li>
-          <li>On estime un modèle GARCH(1,1), \\(\\sigma_t^2=\\omega+\\alpha\\varepsilon_{t-1}^2+\\beta\\sigma_{t-1}^2\\) :
+          <li>On estime un modèle GARCH(1,1), \\(\\sigma_t^2=\\omega+\\alpha v_{t-1}^2+\\beta\\sigma_{t-1}^2\\) :
         ${garchTable(D, this)}
         Les coefficients sont-ils significatifs ? Calculer la persistance, la variance non conditionnelle, la volatilité annualisée (sur 252 jours) et la demi-vie d'un choc de volatilité.</li>
-          <li>En posant \\(\\nu_t:=\\varepsilon_t^2-\\sigma_t^2\\), montrer que \\(\\varepsilon_t^2=\\omega+(\\alpha+\\beta)\\varepsilon_{t-1}^2+\\nu_t-\\beta\\nu_{t-1}\\), et que \\(\\mathbb{E}(\\nu_t|\\mathcal F_{t-1})=0\\). Quel processus reconnaît-on ? En déduire que, pour \\(h\\geq 1\\), \\(\\mathbb{E}(\\sigma_{T+h}^2|\\mathcal F_T)=\\overline{\\sigma}^2+(\\alpha+\\beta)^{h-1}(\\sigma_{T+1}^2-\\overline{\\sigma}^2)\\), où \\(\\overline{\\sigma}^2\\) est la variance non conditionnelle.</li>
+          <li>En posant \\(w_t:=v_t^2-\\sigma_t^2\\), montrer que \\(v_t^2=\\omega+(\\alpha+\\beta)v_{t-1}^2+w_t-\\beta w_{t-1}\\), et que \\(\\mathbb{E}(w_t|\\mathcal F_{t-1})=0\\). Quel processus reconnaît-on ? En déduire que, pour \\(h\\geq 1\\), \\(\\mathbb{E}(\\sigma_{T+h}^2|\\mathcal F_T)=\\overline{\\sigma}^2+(\\alpha+\\beta)^{h-1}(\\sigma_{T+1}^2-\\overline{\\sigma}^2)\\), où \\(\\overline{\\sigma}^2\\) est la variance non conditionnelle.</li>
         </ol></div></li>
         <li><div class="q-text">Mesure du risque.
         <ol>
-          <li>On utilise les estimations comme si elles étaient les vraies valeurs. Le dernier jour, on a observé \\(\\varepsilon_T=${f(D.eT, 2)}\\), la variance conditionnelle estimée de ce jour étant \\(\\sigma_T^2=${f(D.s2T, 3)}\\). Calculer \\(\\sigma_{T+1}^2\\), puis la prévision de la variance conditionnelle aux horizons 5 et 10, et la variance du rendement cumulé sur les dix prochains jours.</li>
+          <li>On utilise les estimations comme si elles étaient les vraies valeurs. Le dernier jour, on a observé \\(v_T=${f(D.eT, 2)}\\), la variance conditionnelle estimée de ce jour étant \\(\\sigma_T^2=${f(D.s2T, 3)}\\). Calculer \\(\\sigma_{T+1}^2\\), puis la prévision de la variance conditionnelle aux horizons 5 et 10, et la variance du rendement cumulé sur les dix prochains jours.</li>
           <li>On détient ${T.pos}, d'un montant de ${eur(D.V)} euros. Calculer la valeur en risque à 99 % à un jour, d'abord avec la volatilité GARCH de demain, puis avec la volatilité non conditionnelle. Calculer la valeur en risque à dix jours, et la comparer à la règle de la racine carrée du temps. Commenter.</li>
           <li>Sur les 250 derniers jours, la perte a dépassé la valeur en risque à 99 % à un jour calculée la veille ${D.k} fois. Si le modèle est correct, quelle est la loi du nombre de dépassements ? Calculer la probabilité d'en observer au moins ${D.k}, et conclure, en s'aidant du découpage réglementaire en zones verte (0 à 4 dépassements), orange (5 à 9) et rouge (10 ou plus).</li>
         </ol></div></li>
@@ -1156,10 +1156,10 @@ const I18N = {
 
       <li><div class="q-content">
         <ol>
-        <li><p>La variable \\(\\sigma_t\\) est connue à la date \\(t-1\\) et \\(\\eta_t\\) est indépendante de \\(\\mathcal F_{t-1}\\), centrée réduite : \\(\\mathbb{E}(\\varepsilon_t|\\mathcal F_{t-1})=\\sigma_t\\mathbb{E}(\\eta_t)=0\\) et \\(\\textbf{Var}(\\varepsilon_t|\\mathcal F_{t-1})=\\sigma_t^2=\\omega+\\alpha\\varepsilon_{t-1}^2\\). Par le théorème de l'espérance totale, \\(\\mathbb{E}(\\varepsilon_t)=0\\), et pour \\(h\\geq 1\\), \\(\\mathbb{E}(\\varepsilon_t\\varepsilon_{t-h})=\\mathbb{E}\\big(\\varepsilon_{t-h}\\mathbb{E}(\\varepsilon_t|\\mathcal F_{t-1})\\big)=0\\). Enfin \\(\\mathbb{E}(\\varepsilon_t^2)=\\omega+\\alpha\\mathbb{E}(\\varepsilon_{t-1}^2)\\), et par stationnarité :
-        \\[\\mathbb{E}(\\varepsilon_t^2)=\\frac{\\omega}{1-\\alpha}\\]
-        Le processus est donc un bruit blanc faible. Ce n'est pas un bruit blanc fort : les \\(\\varepsilon_t\\) ne sont pas corrélés, mais ils ne sont pas indépendants, puisque la variance de \\(\\varepsilon_t\\) dépend de \\(\\varepsilon_{t-1}^2\\).</p></li>
-        <li><p>Comme \\(\\mathbb{E}(\\eta_t^4)=3\\), \\(\\mathbb{E}(\\varepsilon_t^4)=3\\mathbb{E}(\\sigma_t^4)=3\\big(\\omega^2+2\\omega\\alpha m_2+\\alpha^2\\mathbb{E}(\\varepsilon_{t-1}^4)\\big)\\), avec \\(m_2=\\omega/(1-\\alpha)\\). Par stationnarité, en notant \\(m_4\\) le moment d'ordre 4, \\(m_4(1-3\\alpha^2)=3\\omega^2(1+\\alpha)/(1-\\alpha)\\), d'où :
+        <li><p>La variable \\(\\sigma_t\\) est connue à la date \\(t-1\\) et \\(\\eta_t\\) est indépendante de \\(\\mathcal F_{t-1}\\), centrée réduite : \\(\\mathbb{E}(v_t|\\mathcal F_{t-1})=\\sigma_t\\mathbb{E}(\\eta_t)=0\\) et \\(\\textbf{Var}(v_t|\\mathcal F_{t-1})=\\sigma_t^2=\\omega+\\alpha v_{t-1}^2\\). Par le théorème de l'espérance totale, \\(\\mathbb{E}(v_t)=0\\), et pour \\(h\\geq 1\\), \\(\\mathbb{E}(v_tv_{t-h})=\\mathbb{E}\\big(v_{t-h}\\mathbb{E}(v_t|\\mathcal F_{t-1})\\big)=0\\). Enfin \\(\\mathbb{E}(v_t^2)=\\omega+\\alpha\\mathbb{E}(v_{t-1}^2)\\), et par stationnarité :
+        \\[\\mathbb{E}(v_t^2)=\\frac{\\omega}{1-\\alpha}\\]
+        Le processus est donc un bruit blanc faible. Ce n'est pas un bruit blanc fort : les \\(v_t\\) ne sont pas corrélés, mais ils ne sont pas indépendants, puisque la variance de \\(v_t\\) dépend de \\(v_{t-1}^2\\).</p></li>
+        <li><p>Comme \\(\\mathbb{E}(\\eta_t^4)=3\\), \\(\\mathbb{E}(v_t^4)=3\\mathbb{E}(\\sigma_t^4)=3\\big(\\omega^2+2\\omega\\alpha m_2+\\alpha^2\\mathbb{E}(v_{t-1}^4)\\big)\\), avec \\(m_2=\\omega/(1-\\alpha)\\). Par stationnarité, en notant \\(m_4\\) le moment d'ordre 4, \\(m_4(1-3\\alpha^2)=3\\omega^2(1+\\alpha)/(1-\\alpha)\\), d'où :
         \\[\\frac{m_4}{m_2^2}=\\frac{3\\omega^2(1+\\alpha)}{(1-\\alpha)(1-3\\alpha^2)}\\times\\frac{(1-\\alpha)^2}{\\omega^2}=3\\,\\frac{1-\\alpha^2}{1-3\\alpha^2}\\]
         Ce rapport dépasse 3 dès que \\(\\alpha>0\\) : la loi non conditionnelle des rendements a des queues plus épaisses que la loi normale, alors que leur loi conditionnelle est normale. Le mélange de périodes calmes et agitées suffit à produire des valeurs extrêmes fréquentes.</p></li>
         </ol>
@@ -1171,13 +1171,13 @@ const I18N = {
         <ul>
           <li>Sur les rendements, \\(Q(10)=${f(D.Qr, 2)}<${f(D.q10, 2)}\\) : on ne rejette pas l'absence d'autocorrélation ; les rendements passés n'aident pas à prévoir les rendements futurs.</li>
           <li>Sur les carrés, \\(Q(10)=${f(D.Q2, 2)}>${f(D.q10, 2)}\\) : les carrés sont fortement autocorrélés ; les fortes variations se suivent, ce sont les grappes de volatilité.</li>
-          <li>Le test ARCH régresse \\(\\varepsilon_t^2\\) sur une constante et ses cinq valeurs passées ; sous l'hypothèse d'absence d'effet ARCH, \\(nR^2\\) suit asymptotiquement une loi du \\(\\chi^2\\) à 5 degrés de liberté. Comme \\(${f(D.LM, 2)}>${f(D.q5, 2)}\\), on rejette cette hypothèse.</li>
+          <li>Le test ARCH régresse \\(v_t^2\\) sur une constante et ses cinq valeurs passées ; sous l'hypothèse d'absence d'effet ARCH, \\(nR^2\\) suit asymptotiquement une loi du \\(\\chi^2\\) à 5 degrés de liberté. Comme \\(${f(D.LM, 2)}>${f(D.q5, 2)}\\), on rejette cette hypothèse.</li>
         </ul>
         <p>On retrouve les trois faits stylisés des rendements financiers : absence d'autocorrélation des rendements, autocorrélation de leurs carrés, queues épaisses. Un bruit blanc gaussien ne les reproduit pas ; un modèle de variance conditionnelle le peut.</p>${testFig({ law: 'chi2', df1: 5, stat: D.LM, side: 'R', levels: [95], lab: 'nR²', asym: true })}</li>
         <li><p>Les statistiques \\(t\\) valent \\(${f(ts[0], 2)}\\), \\(${f(ts[1], 2)}\\) et \\(${f(ts[2], 2)}\\) : les trois coefficients sont significatifs au niveau de 5 % (la loi des estimateurs étant asymptotiquement normale). Les contraintes \\(\\omega>0\\), \\(\\alpha\\geq 0\\) et \\(\\beta\\geq 0\\) sont respectées, et la persistance vaut \\(\\widehat{\\alpha}+\\widehat{\\beta}=${f(D.ph, 4)}<1\\) : le processus est stationnaire. On en déduit :
         \\[\\overline{\\sigma}^2=\\frac{\\widehat{\\omega}}{1-\\widehat{\\alpha}-\\widehat{\\beta}}\\approx ${f(D.vb, 4)}\\qquad\\sqrt{252\\,\\overline{\\sigma}^2}\\approx ${f(Math.sqrt(252 * D.vb), 1)}\\ \\%\\qquad\\frac{\\ln(1/2)}{\\ln(\\widehat{\\alpha}+\\widehat{\\beta})}\\approx ${f(D.hl, 1)}\\ \\text{jours}\\]
         La volatilité journalière de long terme est d'environ \\(${f(Math.sqrt(D.vb), 2)}\\) %. Une persistance proche de 1 signifie qu'un choc de volatilité s'estompe lentement : son effet sur la variance prévue est divisé par deux en ${f(D.hl, 0)} jours environ.</p></li>
-        <li><p>En remplaçant \\(\\sigma_t^2\\) par \\(\\varepsilon_t^2-\\nu_t\\) et \\(\\sigma_{t-1}^2\\) par \\(\\varepsilon_{t-1}^2-\\nu_{t-1}\\) dans l'équation de la variance, on obtient \\(\\varepsilon_t^2-\\nu_t=\\omega+\\alpha\\varepsilon_{t-1}^2+\\beta\\varepsilon_{t-1}^2-\\beta\\nu_{t-1}\\), c'est-à-dire la relation annoncée. De plus, \\(\\mathbb{E}(\\nu_t|\\mathcal F_{t-1})=\\sigma_t^2\\mathbb{E}(\\eta_t^2-1)=0\\) : \\(\\nu_t\\) est d'espérance nulle et non corrélé au passé. Les carrés suivent donc un ARMA(1,1), de coefficient autorégressif \\(\\alpha+\\beta\\) et de coefficient moyenne mobile \\(-\\beta\\). Pour \\(h\\geq 2\\), comme \\(\\mathbb{E}(\\varepsilon_{T+h-1}^2|\\mathcal F_T)=\\mathbb{E}(\\sigma_{T+h-1}^2|\\mathcal F_T)\\), on a :
+        <li><p>En remplaçant \\(\\sigma_t^2\\) par \\(v_t^2-w_t\\) et \\(\\sigma_{t-1}^2\\) par \\(v_{t-1}^2-w_{t-1}\\) dans l'équation de la variance, on obtient \\(v_t^2-w_t=\\omega+\\alpha v_{t-1}^2+\\beta v_{t-1}^2-\\beta w_{t-1}\\), c'est-à-dire la relation annoncée. De plus, \\(\\mathbb{E}(w_t|\\mathcal F_{t-1})=\\sigma_t^2\\mathbb{E}(\\eta_t^2-1)=0\\) : \\(w_t\\) est d'espérance nulle et non corrélé au passé. Les carrés suivent donc un ARMA(1,1), de coefficient autorégressif \\(\\alpha+\\beta\\) et de coefficient moyenne mobile \\(-\\beta\\). Pour \\(h\\geq 2\\), comme \\(\\mathbb{E}(v_{T+h-1}^2|\\mathcal F_T)=\\mathbb{E}(\\sigma_{T+h-1}^2|\\mathcal F_T)\\), on a :
         \\[\\mathbb{E}(\\sigma_{T+h}^2|\\mathcal F_T)=\\omega+(\\alpha+\\beta)\\mathbb{E}(\\sigma_{T+h-1}^2|\\mathcal F_T)\\]
         L'écart \\(d_h:=\\mathbb{E}(\\sigma_{T+h}^2|\\mathcal F_T)-\\overline{\\sigma}^2\\) vérifie donc \\(d_h=(\\alpha+\\beta)d_{h-1}\\), d'où \\(d_h=(\\alpha+\\beta)^{h-1}d_1\\), avec \\(d_1=\\sigma_{T+1}^2-\\overline{\\sigma}^2\\), connu à la date \\(T\\).</p></li>
         </ol>
@@ -1209,7 +1209,7 @@ const I18N = {
       <div class="persp-box">
         <div class="sol-sub">Pour aller plus loin</div>
         <p><strong>RiskMetrics.</strong> La méthode RiskMetrics prend \\(\\omega=0\\), \\(\\alpha=0{,}06\\) et \\(\\beta=0{,}94\\) : elle donnerait ici \\(\\sigma_{T+1}^2\\approx ${f(D.RM, 4)}\\). C'est un IGARCH (\\(\\alpha+\\beta=1\\)) : la variance non conditionnelle n'existe pas, et la prévision de variance reste constante à tous les horizons.</p>
-        <p><strong>Lois à queues épaisses et asymétrie.</strong> Les résidus standardisés \\(\\varepsilon_t/\\widehat{\\sigma}_t\\) ont souvent encore un kurtosis supérieur à 3 : on remplace alors la loi normale par une loi de Student. Les modèles EGARCH et GJR-GARCH permettent en outre qu'une baisse des cours accroisse davantage la volatilité qu'une hausse de même ampleur (effet de levier).</p>
+        <p><strong>Lois à queues épaisses et asymétrie.</strong> Les résidus standardisés \\(v_t/\\widehat{\\sigma}_t\\) ont souvent encore un kurtosis supérieur à 3 : on remplace alors la loi normale par une loi de Student. Les modèles EGARCH et GJR-GARCH permettent en outre qu'une baisse des cours accroisse davantage la volatilité qu'une hausse de même ampleur (effet de levier).</p>
       </div>`;
     }
   },
@@ -1240,10 +1240,10 @@ const I18N = {
     capDesc: n => `Descriptive statistics of the ${n} daily returns (in percent).`,
     param: "Parameter", est: "Estimate", se: "Standard error", capGarch: "Estimation of a GARCH(1,1) by quasi-maximum likelihood.",
     ctx: {
-      indice: { title: "Volatility of a stock index", desc: "the daily returns \\(\\varepsilon_t\\), in percent, of a major stock index", pos: "a portfolio tracking the index" },
-      change: { title: "Volatility of an exchange rate", desc: "the daily changes \\(\\varepsilon_t\\), in percent, of the euro-dollar exchange rate", pos: "a dollar position held by a European company" },
-      petrole: { title: "Volatility of the oil price", desc: "the daily returns \\(\\varepsilon_t\\), in percent, of the price of a barrel of oil", pos: "a position in oil" },
-      action: { title: "Volatility of a share", desc: "the daily returns \\(\\varepsilon_t\\), in percent, of the share of a large listed company", pos: "a position in this share" }
+      indice: { title: "Volatility of a stock index", desc: "the daily returns \\(v_t\\), in percent, of a major stock index", pos: "a portfolio tracking the index" },
+      change: { title: "Volatility of an exchange rate", desc: "the daily changes \\(v_t\\), in percent, of the euro-dollar exchange rate", pos: "a dollar position held by a European company" },
+      petrole: { title: "Volatility of the oil price", desc: "the daily returns \\(v_t\\), in percent, of the price of a barrel of oil", pos: "a position in oil" },
+      action: { title: "Volatility of a share", desc: "the daily returns \\(v_t\\), in percent, of the share of a large listed company", pos: "a position in this share" }
     },
 
     ex: function (D) {
@@ -1255,22 +1255,22 @@ const I18N = {
       <div class="questions"><ol>
         <li><div class="q-text">The ARCH(1) model.
         <ol>
-          <li>Assume \\(\\varepsilon_t=\\sigma_t\\eta_t\\) with \\(\\sigma_t^2=\\omega+\\alpha\\varepsilon_{t-1}^2\\), where \\(\\omega>0\\) and \\(0\\leq\\alpha<1\\), the process being stationary. Compute \\(\\mathbb{E}(\\varepsilon_t|\\mathcal F_{t-1})\\) and \\(\\textbf{Var}(\\varepsilon_t|\\mathcal F_{t-1})\\). Show that \\((\\varepsilon_t)\\) is a white noise with variance \\(\\omega/(1-\\alpha)\\). Is it a strong white noise?</li>
-          <li>Assume in addition \\(3\\alpha^2<1\\). Show that the kurtosis \\(\\mathbb{E}(\\varepsilon_t^4)/\\mathbb{E}(\\varepsilon_t^2)^2\\) equals \\(3(1-\\alpha^2)/(1-3\\alpha^2)\\), and comment.</li>
+          <li>Assume \\(v_t=\\sigma_t\\eta_t\\) with \\(\\sigma_t^2=\\omega+\\alpha v_{t-1}^2\\), where \\(\\omega>0\\) and \\(0\\leq\\alpha<1\\), the process being stationary. Compute \\(\\mathbb{E}(v_t|\\mathcal F_{t-1})\\) and \\(\\textbf{Var}(v_t|\\mathcal F_{t-1})\\). Show that \\((v_t)\\) is a white noise with variance \\(\\omega/(1-\\alpha)\\). Is it a strong white noise?</li>
+          <li>Assume in addition \\(3\\alpha^2<1\\). Show that the kurtosis \\(\\mathbb{E}(v_t^4)/\\mathbb{E}(v_t^2)^2\\) equals \\(3(1-\\alpha^2)/(1-3\\alpha^2)\\), and comment.</li>
         </ol></div></li>
         <li><div class="q-text">The data and the GARCH(1, 1) model.
         <ol>
           <li>The following statistics are available:
         ${descTable(D, this)}
         Which stylised facts do these statistics reveal? Give the null hypothesis, the distribution under this hypothesis and the conclusion of each of the three tests.</li>
-          <li>A GARCH(1,1) model, \\(\\sigma_t^2=\\omega+\\alpha\\varepsilon_{t-1}^2+\\beta\\sigma_{t-1}^2\\), is estimated:
+          <li>A GARCH(1,1) model, \\(\\sigma_t^2=\\omega+\\alpha v_{t-1}^2+\\beta\\sigma_{t-1}^2\\), is estimated:
         ${garchTable(D, this)}
         Are the coefficients significant? Compute the persistence, the unconditional variance, the annualised volatility (over 252 days) and the half-life of a volatility shock.</li>
-          <li>Setting \\(\\nu_t:=\\varepsilon_t^2-\\sigma_t^2\\), show that \\(\\varepsilon_t^2=\\omega+(\\alpha+\\beta)\\varepsilon_{t-1}^2+\\nu_t-\\beta\\nu_{t-1}\\), and that \\(\\mathbb{E}(\\nu_t|\\mathcal F_{t-1})=0\\). Which process do we recognise? Deduce that, for \\(h\\geq 1\\), \\(\\mathbb{E}(\\sigma_{T+h}^2|\\mathcal F_T)=\\overline{\\sigma}^2+(\\alpha+\\beta)^{h-1}(\\sigma_{T+1}^2-\\overline{\\sigma}^2)\\), where \\(\\overline{\\sigma}^2\\) is the unconditional variance.</li>
+          <li>Setting \\(w_t:=v_t^2-\\sigma_t^2\\), show that \\(v_t^2=\\omega+(\\alpha+\\beta)v_{t-1}^2+w_t-\\beta w_{t-1}\\), and that \\(\\mathbb{E}(w_t|\\mathcal F_{t-1})=0\\). Which process do we recognise? Deduce that, for \\(h\\geq 1\\), \\(\\mathbb{E}(\\sigma_{T+h}^2|\\mathcal F_T)=\\overline{\\sigma}^2+(\\alpha+\\beta)^{h-1}(\\sigma_{T+1}^2-\\overline{\\sigma}^2)\\), where \\(\\overline{\\sigma}^2\\) is the unconditional variance.</li>
         </ol></div></li>
         <li><div class="q-text">Risk measurement.
         <ol>
-          <li>The estimates are used as if they were the true values. On the last day, \\(\\varepsilon_T=${f(D.eT, 2)}\\) was observed, the estimated conditional variance of that day being \\(\\sigma_T^2=${f(D.s2T, 3)}\\). Compute \\(\\sigma_{T+1}^2\\), then the forecast of the conditional variance at horizons 5 and 10, and the variance of the cumulative return over the next ten days.</li>
+          <li>The estimates are used as if they were the true values. On the last day, \\(v_T=${f(D.eT, 2)}\\) was observed, the estimated conditional variance of that day being \\(\\sigma_T^2=${f(D.s2T, 3)}\\). Compute \\(\\sigma_{T+1}^2\\), then the forecast of the conditional variance at horizons 5 and 10, and the variance of the cumulative return over the next ten days.</li>
           <li>We hold ${T.pos}, worth ${eur(D.V)} euros. Compute the one-day 99% value at risk, first with tomorrow's GARCH volatility, then with the unconditional volatility. Compute the ten-day value at risk, and compare it with the square-root-of-time rule. Comment.</li>
           <li>Over the last 250 days, the loss exceeded the one-day 99% value at risk computed the day before ${D.k} times. If the model is correct, what is the distribution of the number of exceedances? Compute the probability of observing at least ${D.k} of them, and conclude, with the help of the regulatory division into green (0 to 4 exceedances), yellow (5 to 9) and red (10 or more) zones.</li>
         </ol></div></li>
@@ -1285,10 +1285,10 @@ const I18N = {
 
       <li><div class="q-content">
         <ol>
-        <li><p>The variable \\(\\sigma_t\\) is known at date \\(t-1\\) and \\(\\eta_t\\) is independent of \\(\\mathcal F_{t-1}\\), with zero mean and unit variance: \\(\\mathbb{E}(\\varepsilon_t|\\mathcal F_{t-1})=\\sigma_t\\mathbb{E}(\\eta_t)=0\\) and \\(\\textbf{Var}(\\varepsilon_t|\\mathcal F_{t-1})=\\sigma_t^2=\\omega+\\alpha\\varepsilon_{t-1}^2\\). By the law of total expectation, \\(\\mathbb{E}(\\varepsilon_t)=0\\), and for \\(h\\geq 1\\), \\(\\mathbb{E}(\\varepsilon_t\\varepsilon_{t-h})=\\mathbb{E}\\big(\\varepsilon_{t-h}\\mathbb{E}(\\varepsilon_t|\\mathcal F_{t-1})\\big)=0\\). Finally \\(\\mathbb{E}(\\varepsilon_t^2)=\\omega+\\alpha\\mathbb{E}(\\varepsilon_{t-1}^2)\\), and by stationarity:
-        \\[\\mathbb{E}(\\varepsilon_t^2)=\\frac{\\omega}{1-\\alpha}\\]
-        The process is therefore a weak white noise. It is not a strong white noise: the \\(\\varepsilon_t\\) are uncorrelated, but they are not independent, since the variance of \\(\\varepsilon_t\\) depends on \\(\\varepsilon_{t-1}^2\\).</p></li>
-        <li><p>Since \\(\\mathbb{E}(\\eta_t^4)=3\\), \\(\\mathbb{E}(\\varepsilon_t^4)=3\\mathbb{E}(\\sigma_t^4)=3\\big(\\omega^2+2\\omega\\alpha m_2+\\alpha^2\\mathbb{E}(\\varepsilon_{t-1}^4)\\big)\\), with \\(m_2=\\omega/(1-\\alpha)\\). By stationarity, writing \\(m_4\\) for the fourth moment, \\(m_4(1-3\\alpha^2)=3\\omega^2(1+\\alpha)/(1-\\alpha)\\), hence:
+        <li><p>The variable \\(\\sigma_t\\) is known at date \\(t-1\\) and \\(\\eta_t\\) is independent of \\(\\mathcal F_{t-1}\\), with zero mean and unit variance: \\(\\mathbb{E}(v_t|\\mathcal F_{t-1})=\\sigma_t\\mathbb{E}(\\eta_t)=0\\) and \\(\\textbf{Var}(v_t|\\mathcal F_{t-1})=\\sigma_t^2=\\omega+\\alpha v_{t-1}^2\\). By the law of total expectation, \\(\\mathbb{E}(v_t)=0\\), and for \\(h\\geq 1\\), \\(\\mathbb{E}(v_tv_{t-h})=\\mathbb{E}\\big(v_{t-h}\\mathbb{E}(v_t|\\mathcal F_{t-1})\\big)=0\\). Finally \\(\\mathbb{E}(v_t^2)=\\omega+\\alpha\\mathbb{E}(v_{t-1}^2)\\), and by stationarity:
+        \\[\\mathbb{E}(v_t^2)=\\frac{\\omega}{1-\\alpha}\\]
+        The process is therefore a weak white noise. It is not a strong white noise: the \\(v_t\\) are uncorrelated, but they are not independent, since the variance of \\(v_t\\) depends on \\(v_{t-1}^2\\).</p></li>
+        <li><p>Since \\(\\mathbb{E}(\\eta_t^4)=3\\), \\(\\mathbb{E}(v_t^4)=3\\mathbb{E}(\\sigma_t^4)=3\\big(\\omega^2+2\\omega\\alpha m_2+\\alpha^2\\mathbb{E}(v_{t-1}^4)\\big)\\), with \\(m_2=\\omega/(1-\\alpha)\\). By stationarity, writing \\(m_4\\) for the fourth moment, \\(m_4(1-3\\alpha^2)=3\\omega^2(1+\\alpha)/(1-\\alpha)\\), hence:
         \\[\\frac{m_4}{m_2^2}=\\frac{3\\omega^2(1+\\alpha)}{(1-\\alpha)(1-3\\alpha^2)}\\times\\frac{(1-\\alpha)^2}{\\omega^2}=3\\,\\frac{1-\\alpha^2}{1-3\\alpha^2}\\]
         This ratio exceeds 3 as soon as \\(\\alpha>0\\): the unconditional distribution of returns has heavier tails than the normal distribution, although their conditional distribution is normal. The mixture of calm and turbulent periods is enough to produce frequent extreme values.</p></li>
         </ol>
@@ -1300,13 +1300,13 @@ const I18N = {
         <ul>
           <li>On returns, \\(Q(10)=${f(D.Qr, 2)}<${f(D.q10, 2)}\\): the absence of autocorrelation is not rejected; past returns do not help to forecast future returns.</li>
           <li>On squares, \\(Q(10)=${f(D.Q2, 2)}>${f(D.q10, 2)}\\): the squares are strongly autocorrelated; large moves follow one another, which is volatility clustering.</li>
-          <li>The ARCH test regresses \\(\\varepsilon_t^2\\) on a constant and its five past values; under the hypothesis of no ARCH effect, \\(nR^2\\) asymptotically follows a \\(\\chi^2\\) distribution with 5 degrees of freedom. Since \\(${f(D.LM, 2)}>${f(D.q5, 2)}\\), this hypothesis is rejected.</li>
+          <li>The ARCH test regresses \\(v_t^2\\) on a constant and its five past values; under the hypothesis of no ARCH effect, \\(nR^2\\) asymptotically follows a \\(\\chi^2\\) distribution with 5 degrees of freedom. Since \\(${f(D.LM, 2)}>${f(D.q5, 2)}\\), this hypothesis is rejected.</li>
         </ul>
         <p>We recognise the three stylised facts of financial returns: no autocorrelation of returns, autocorrelation of their squares, heavy tails. A Gaussian white noise does not reproduce them; a conditional variance model can.</p>${testFig({ law: 'chi2', df1: 5, stat: D.LM, side: 'R', levels: [95], lab: 'nR²', asym: true })}</li>
         <li><p>The \\(t\\) statistics are \\(${f(ts[0], 2)}\\), \\(${f(ts[1], 2)}\\) and \\(${f(ts[2], 2)}\\): the three coefficients are significant at the 5% level (the estimators being asymptotically normal). The constraints \\(\\omega>0\\), \\(\\alpha\\geq 0\\) and \\(\\beta\\geq 0\\) are satisfied, and the persistence is \\(\\widehat{\\alpha}+\\widehat{\\beta}=${f(D.ph, 4)}<1\\): the process is stationary. We deduce:
         \\[\\overline{\\sigma}^2=\\frac{\\widehat{\\omega}}{1-\\widehat{\\alpha}-\\widehat{\\beta}}\\approx ${f(D.vb, 4)}\\qquad\\sqrt{252\\,\\overline{\\sigma}^2}\\approx ${f(Math.sqrt(252 * D.vb), 1)}\\ \\%\\qquad\\frac{\\ln(1/2)}{\\ln(\\widehat{\\alpha}+\\widehat{\\beta})}\\approx ${f(D.hl, 1)}\\ \\text{days}\\]
         The long-run daily volatility is about \\(${f(Math.sqrt(D.vb), 2)}\\)%. A persistence close to 1 means that a volatility shock fades slowly: its effect on the forecast variance is halved in about ${f(D.hl, 0)} days.</p></li>
-        <li><p>Replacing \\(\\sigma_t^2\\) by \\(\\varepsilon_t^2-\\nu_t\\) and \\(\\sigma_{t-1}^2\\) by \\(\\varepsilon_{t-1}^2-\\nu_{t-1}\\) in the variance equation gives \\(\\varepsilon_t^2-\\nu_t=\\omega+\\alpha\\varepsilon_{t-1}^2+\\beta\\varepsilon_{t-1}^2-\\beta\\nu_{t-1}\\), which is the stated relation. Moreover, \\(\\mathbb{E}(\\nu_t|\\mathcal F_{t-1})=\\sigma_t^2\\mathbb{E}(\\eta_t^2-1)=0\\): \\(\\nu_t\\) has zero mean and is uncorrelated with the past. The squares therefore follow an ARMA(1, 1), with autoregressive coefficient \\(\\alpha+\\beta\\) and moving average coefficient \\(-\\beta\\). For \\(h\\geq 2\\), since \\(\\mathbb{E}(\\varepsilon_{T+h-1}^2|\\mathcal F_T)=\\mathbb{E}(\\sigma_{T+h-1}^2|\\mathcal F_T)\\), we have:
+        <li><p>Replacing \\(\\sigma_t^2\\) by \\(v_t^2-w_t\\) and \\(\\sigma_{t-1}^2\\) by \\(v_{t-1}^2-w_{t-1}\\) in the variance equation gives \\(v_t^2-w_t=\\omega+\\alpha v_{t-1}^2+\\beta v_{t-1}^2-\\beta w_{t-1}\\), which is the stated relation. Moreover, \\(\\mathbb{E}(w_t|\\mathcal F_{t-1})=\\sigma_t^2\\mathbb{E}(\\eta_t^2-1)=0\\): \\(w_t\\) has zero mean and is uncorrelated with the past. The squares therefore follow an ARMA(1, 1), with autoregressive coefficient \\(\\alpha+\\beta\\) and moving average coefficient \\(-\\beta\\). For \\(h\\geq 2\\), since \\(\\mathbb{E}(v_{T+h-1}^2|\\mathcal F_T)=\\mathbb{E}(\\sigma_{T+h-1}^2|\\mathcal F_T)\\), we have:
         \\[\\mathbb{E}(\\sigma_{T+h}^2|\\mathcal F_T)=\\omega+(\\alpha+\\beta)\\mathbb{E}(\\sigma_{T+h-1}^2|\\mathcal F_T)\\]
         The gap \\(d_h:=\\mathbb{E}(\\sigma_{T+h}^2|\\mathcal F_T)-\\overline{\\sigma}^2\\) therefore satisfies \\(d_h=(\\alpha+\\beta)d_{h-1}\\), hence \\(d_h=(\\alpha+\\beta)^{h-1}d_1\\), with \\(d_1=\\sigma_{T+1}^2-\\overline{\\sigma}^2\\), known at date \\(T\\).</p></li>
         </ol>
@@ -1338,7 +1338,7 @@ const I18N = {
       <div class="persp-box">
         <div class="sol-sub">Going further</div>
         <p><strong>RiskMetrics.</strong> The RiskMetrics method takes \\(\\omega=0\\), \\(\\alpha=0.06\\) and \\(\\beta=0.94\\): here it would give \\(\\sigma_{T+1}^2\\approx ${f(D.RM, 4)}\\). It is an IGARCH (\\(\\alpha+\\beta=1\\)): the unconditional variance does not exist, and the variance forecast stays constant at all horizons.</p>
-        <p><strong>Heavy-tailed distributions and asymmetry.</strong> The standardised residuals \\(\\varepsilon_t/\\widehat{\\sigma}_t\\) often still have a kurtosis above 3: the normal distribution is then replaced by a Student distribution. EGARCH and GJR-GARCH models also allow a fall in prices to raise volatility more than a rise of the same size (leverage effect).</p>
+        <p><strong>Heavy-tailed distributions and asymmetry.</strong> The standardised residuals \\(v_t/\\widehat{\\sigma}_t\\) often still have a kurtosis above 3: the normal distribution is then replaced by a Student distribution. EGARCH and GJR-GARCH models also allow a fall in prices to raise volatility more than a rise of the same size (leverage effect).</p>
       </div>`;
     }
   }
