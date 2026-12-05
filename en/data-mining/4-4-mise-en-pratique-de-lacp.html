@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCA in practice | Data mining</title>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../../assets/css/site.css?v=27edb2b3">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../../" data-page="B.4.4" data-course="data-mining">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Data analysis</span></a><nav class="cours-onglets" aria-label="Choice of course"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Econometrics</a><a href="../intelligence-artificielle/chapitre-1.html">Artificial intelligence</a><a href="../data-mining/chapitre-1.html" aria-current="page">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html">Applied econometrics</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Search the site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Search</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Tools"><a href="../exercices.html">Exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a class="langue" href="../../data-mining/4-4-mise-en-pratique-de-lacp.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Course outline"><div class="titre-cours">Data mining</div>
+<div class="chap"><a href="../data-mining/a-propos-du-cours.html"><span class="n"></span><span>Course overview</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-1.html"><span class="n">1</span><span>Foundations of supervised machine learning</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/1-1-preparation-des-donnees.html">Data preparation</a>
+</div>
+<div class="sec"><a href="../data-mining/1-2-principes-de-base-du-ml-applique-a-lapprentissage.html">Basic principles of ML applied to supervised learning</a>
+</div>
+<div class="sec"><a href="../data-mining/1-3-evaluer-un-modele-compromis-biais-variance-validat.html">Evaluating a model: bias-variance trade-off, cross-validation and ROC curve</a>
+</div>
+<div class="sec"><a href="../data-mining/1-4-le-boosting.html">Boosting</a>
+</div>
+<div class="sec"><a href="../data-mining/1-5-conclusion-sur-les-fondements-de-lapprentissage-su.html">Conclusion on the foundations of supervised learning</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-2.html"><span class="n">2</span><span>The main supervised machine learning models</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/2-1-les-k-plus-proches-voisins.html">The k nearest neighbours</a>
+</div>
+<div class="sec"><a href="../data-mining/2-2-des-arbres-de-decision-aux-forets-aleatoires.html">From decision trees to random forests</a>
+</div>
+<div class="sec"><a href="../data-mining/2-3-premiere-approche-des-machines-a-support-vectoriel.html">A first look at support vector machines</a>
+</div>
+<div class="sec"><a href="../data-mining/2-4-introduction-aux-reseaux-de-neurones.html">Introduction to neural networks</a>
+</div>
+<div class="sec"><a href="../data-mining/2-5-conclusion-sur-les-principaux-modeles-dapprentissa.html">Conclusion on the main supervised learning models</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-3.html"><span class="n">3</span><span>From data warehouses to data mining: detecting interactions with ANOVA</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/3-1-analyse-de-variance-a-un-facteur.html">One-way analysis of variance</a>
+</div>
+<div class="sec"><a href="../data-mining/3-2-quelques-mots-sur-lanalyse-de-variance-a-deux-fact.html">A few words on two-way analysis of variance</a>
+</div>
+<div class="sec"><a href="../data-mining/3-3-conclusion-sur-les-apports-et-les-limites-de-lanov.html">Conclusion on the contributions and limits of ANOVA</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../data-mining/chapitre-4.html"><span class="n">4</span><span>Introduction to principal component analysis (PCA)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/4-1-la-question-du-centrage-et-de-la-reduction-des-don.html">The question of centring and scaling the data</a>
+</div>
+<div class="sec"><a href="../data-mining/4-2-reduction-des-dimensions-du-nuage-des-individus.html">Reducing the dimensions of the cloud of individuals</a>
+</div>
+<div class="sec"><a href="../data-mining/4-3-reduction-des-dimensions-du-nuage-des-variables.html">Reducing the dimensions of the cloud of variables</a>
+</div>
+<div class="sec ouvert"><a href="../data-mining/4-4-mise-en-pratique-de-lacp.html" aria-current="page">PCA in practice</a>
+</div>
+<div class="sec"><a href="../data-mining/4-5-conclusion-sur-lanalyse-en-composantes-principales.html">Conclusion on principal component analysis</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-5.html"><span class="n">5</span><span>Correspondence analysis (CA)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/5-1-du-tableau-de-contingence-a-lecart-a-lindependance.html">From the contingency table to the departure from independence</a>
+</div>
+<div class="sec"><a href="../data-mining/5-2-transformation-du-tableau-de-contingence.html">Transforming the contingency table</a>
+</div>
+<div class="sec"><a href="../data-mining/5-3-realisation-de-lafc.html">Carrying out the CA</a>
+</div>
+<div class="sec"><a href="../data-mining/5-4-interpretation-et-mise-en-uvre-dune-afc.html">Interpreting and carrying out a CA</a>
+</div>
+<div class="sec"><a href="../data-mining/5-5-conclusion-sur-lanalyse-factorielle-des-correspond.html">Conclusion on correspondence analysis</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-6.html"><span class="n">6</span><span>A few words on multiple correspondence analysis (MCA)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/6-1-du-tableau-disjonctif-complet-au-tableau-de-burt.html">From the complete disjunctive table to the Burt table</a>
+</div>
+<div class="sec"><a href="../data-mining/6-2-lacm-comme-afc-du-tableau-disjonctif-complet.html">MCA as the CA of the complete disjunctive table</a>
+</div>
+<div class="sec"><a href="../data-mining/6-3-le-probleme-des-valeurs-propres-et-les-corrections.html">The eigenvalue problem and Benzécri’s corrections</a>
+</div>
+<div class="sec"><a href="../data-mining/6-4-interpretation-et-mise-en-pratique-de-lacm.html">Interpreting and applying MCA</a>
+</div>
+<div class="sec"><a href="../data-mining/6-5-conclusion-sur-lanalyse-des-correspondances-multip.html">Conclusion on multiple correspondence analysis</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-7.html"><span class="n">7</span><span>Introduction to unsupervised clustering</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/7-1-classification-ascendante-hierarchique.html">Hierarchical agglomerative clustering</a>
+</div>
+<div class="sec"><a href="../data-mining/7-2-infinite-dendrogram-mise-en-pratique-de-la-cah.html">Infinite Dendrogram: HAC in practice</a>
+</div>
+<div class="sec"><a href="../data-mining/7-3-quelques-mots-sur-les-k-means.html">A few words on k-means</a>
+</div>
+<div class="sec"><a href="../data-mining/7-4-indice-de-silhouette-et-regles-dassociation.html">Silhouette index and association rules</a>
+</div>
+<div class="sec"><a href="../data-mining/7-5-conclusion-sur-la-classification-non-supervisee.html">Conclusion on unsupervised clustering</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">All exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../data-mining/chapitre-4.html">Chapter 4 · Introduction to principal component analysis (PCA)</a> · 4.4</div><h1 class="titre">PCA in practice</h1>
+<div class="prose">
+<aside aria-label="In practice" class="en-pratique"><div class="ep-titre">In practice</div><p>The outputs of a PCA are read like a map: variables that are close on the correlation circle go together, individuals that are close on the factor plane are alike. An HR team can thus summarize an employee survey in a few dimensions (workload, recognition, relations with management) and position each department.</p><div class="ep-metiers">Related jobs: Research, HR, consulting</div></aside><h2 id="the-decathlon-example"><span class="hn">4.4.1</span> The decathlon example</h2>
+<p>At the Olympic Games, the decathlon consists of ten athletics events. Which events are the most decisive for success in the decathlon? Once this question is answered, we must not forget that the competing athletes naturally have their strengths and weaknesses. How can the “profile” of each of them be represented without having to comment on each of the ten events? Principal component analysis (PCA) answers precisely this question by reducing dimensions to extract and visualize the relevant information as well as possible.</p>
+<div class="bloc code"><p class="etiquette"><span class="lab-r">Computer application</span><span class="lab-py" hidden="">Computer application</span><span aria-label="Programming language" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
+<p>To carry out a PCA, <code>R</code> has two <em>packages</em>: <code>FactoMineR</code> (mind the capital letters) and <code>factoextra</code>; in <code>Python</code>, a few lines of <code>numpy</code> are enough to diagonalize the correlation matrix. The latter <em>package</em> provides data on the decathlon performances of 27 athletes at the Olympic Games or at the Décastar <em>meeting</em>:</p>
+<pre class="lang-r" data-startfrom="1"><code>library(FactoMineR) # Main package for PCA
+library(factoextra) # Complementary package for PCA 
+data(decathlon2)    # Import the decathlon database
+str(decathlon2)     # Audit of the database
+names(decathlon2) &lt;- toupper(names(decathlon2))</code></pre><pre class="lang-py" hidden=""><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+# The first eleven athletes of the decathlon2 database (R's factoextra package), ten events
+decathlon2 = pd.DataFrame(
+    [[11.04, 7.58, 14.83, 2.07, 49.81, 14.69, 43.75, 5.02, 63.19, 291.7],
+     [10.76, 7.40, 14.26, 1.86, 49.37, 14.05, 50.72, 4.92, 60.15, 301.5],
+     [11.02, 7.23, 14.25, 1.92, 48.93, 14.99, 40.87, 5.32, 62.77, 280.1],
+     [11.34, 7.09, 15.19, 2.10, 50.42, 15.31, 46.26, 4.72, 63.44, 276.4],
+     [11.13, 7.30, 13.48, 2.01, 48.62, 14.17, 45.67, 4.42, 55.37, 268.0],
+     [10.83, 7.31, 13.76, 2.13, 49.91, 14.38, 44.41, 4.42, 56.37, 285.1],
+     [11.64, 6.81, 14.57, 1.95, 50.14, 14.93, 47.60, 4.92, 52.33, 262.1],
+     [11.37, 7.56, 14.41, 1.86, 51.10, 15.06, 44.99, 4.82, 57.19, 285.1],
+     [11.33, 6.97, 14.09, 1.95, 49.48, 14.48, 42.10, 4.72, 55.40, 282.0],
+     [11.33, 7.27, 12.68, 1.98, 49.20, 15.29, 37.92, 4.62, 57.44, 266.6],
+     [11.36, 6.80, 13.46, 1.86, 51.16, 15.67, 40.49, 5.02, 54.68, 291.7]],
+    index=["SEBRLE", "CLAY", "BERNARD", "YURKOV", "ZSIVOCZKY", "McMULLEN",
+           "MARTINEAU", "HERNU", "BARRAS", "NOOL", "BOURGUIGNON"],
+    columns=["X100M", "LONG.JUMP", "SHOT.PUT", "HIGH.JUMP", "X400M",
+             "X110M.HURDLE", "DISCUS", "POLE.VAULT", "JAVELINE", "X1500M"])
+decathlon2.info()  # Audit of the database</code></pre>
+<p>In this data set, the variables do not have the same units: 100 hundredths of a metre in the javelin throw would not have at all the same value as 100 hundredths of a second in the hundred-metre race. To avoid such scale effects, we must therefore consider centred and scaled variables, which the <code>FactoMineR</code> <em>package</em> does automatically, for that matter. The task now is to diagonalize the correlation matrix. For readability, we will consider only the first eleven athletes of the data set (representing 27 individual-points would be rather unreadable).</p>
+<pre class="lang-r" data-startfrom="6"><code>db.active &lt;- decathlon2[1:11, 1:10] # Define our database of interest
+pca &lt;- PCA(db.active, graph = FALSE) # Run the PCA on the database
+vp  &lt;- get_eigenvalue(pca) # Eigenvalues of the axes
+pdf("scree.pdf") # Export the scree plot
+fviz_eig(pca, addlabels = TRUE, ylab = "Share of inertia explained by the axis",
+         xlab = "Principal axis", main = "Scree plot")
+dev.off() # End of export</code></pre><pre class="lang-py" hidden=""><code class="language-python">db_active = decathlon2  # Our database of interest
+Z = (db_active - db_active.mean()) / db_active.std(ddof=0)  # Centring and standardization (as FactoMineR)
+vp, vecp = np.linalg.eigh(np.corrcoef(Z, rowvar=False))  # Diagonalization of the correlation matrix
+ordre = np.argsort(vp)[::-1]
+vp, vecp = vp[ordre], vecp[:, ordre]  # Eigenvalues in decreasing order
+inertie = 100 * vp / vp.sum()
+print(pd.DataFrame({"eigenvalue": vp, "% inertia": inertie, "% cumulative": inertie.cumsum()}))
+plt.bar(range(1, 11), inertie)  # Scree plot
+for k in range(10):
+    plt.text(k + 1, inertie[k], "%.1f%%" % inertie[k], ha="center", va="bottom")
+plt.title("Scree plot")
+plt.xlabel("Principal axis")
+plt.ylabel("Share of inertia explained by the axis")
+plt.savefig("scree.pdf")
+plt.close()</code></pre>
+<p>When we plot, on a “<em>scree plot</em>”, the contributions of each principal component to the total inertia of the cloud (of individuals as well as of variables, since the inertia explained by an axis is the eigenvalue of each principal component and the two clouds share the same eigenvalues), we see that the first two eigenvalues alone explain more than 50% of the inertia of the clouds. Out of ten initial variables, summarizing so much information with only two is quite respectable:</p>
+<div class="centre">
+<p class="illustration"><img alt="" loading="lazy" src="../../assets/img/cours/02-r-scree.svg" style="width:385px"/></p>
+</div>
+<p>The problem is that we would like to see what these two abstract variables stand for. To do so, let us project the cloud of variables onto the two principal axes. Since our axes have norm 1 and our data are standardized, the projection of the variables onto the plane formed by the two principal axes of the cloud of variables lies within a disc of radius 1 called the <em>correlation circle</em>: the closer the projected variable-points are to the edge (points on the edge are at distance 1 from the origin), the larger the share of inertia explained for each variable-point by the two principal components, and hence the “better rendered” the variable is by the principal components. Moreover, the correlation circle brings out proximities between the variables: positively correlated variables are rendered in roughly the same way by the principal components, and are therefore relatively close on the correlation circle, while negatively correlated variables are located almost opposite each other on the circle; variables that are only very weakly correlated with each other, for their part, are orthogonal on the correlation circle:</p>
+<div class="centre">
+<p class="illustration"><img alt="" loading="lazy" src="../../assets/img/cours/02-r-corrvar.svg" style="width:385px"/></p>
+</div>
+<p>This correlation circle is obtained with the code below. It shows essentially three groups of variables. On one side, the 100 metres, the 110 metres hurdles, the 400 metres and the pole vault lie in the upper-left quadrant: these are anaerobic sports requiring sustained effort over a short period; the aim is to optimize the position of one’s body to carry it as fast or as high as possible. On another side, the shot put, the javelin throw, the discus throw, the 1500 metres and the long jump belong to the upper-right quadrant: these are aerobic sports in which breathing must be well managed to produce the best performance. It therefore seems that the two principal components distinguish these two blocks of variables. More precisely, in the “anaerobic block”, the pole vault and the 100 metres are very uncorrelated (no surprise: in the latter, one pushes one’s body forwards; in the former, one projects it upwards), whereas the 100 metres and the 110 metres hurdles are, in the end, rather similar events (which is logical). As for the “aerobic block”, the long jump and the shot put are the least correlated with each other (which is easy to understand); it is surprising, on the other hand, that the 1500 metres is so close to the javelin throw, for example. It is surely because both sports require perfect control of breathing so as not to falter. Moreover, the third quadrant (lower right) contains only the high jump: with a projection far from the edges of the correlation circle, it is in any case poorly modelled by the two principal components; we will therefore not dwell on this dimension.</p>
+<pre class="lang-r" data-startfrom="13"><code>pdf("corrvar.pdf") # Export the correlation circle of the variables
+fviz_pca_var(pca, title = "Correlation circle of the variables")
+dev.off()          # End of export</code></pre><pre class="lang-py" hidden=""><code class="language-python">coord_var = vecp[:, :2] * np.sqrt(vp[:2])  # Correlations of the variables with the first two components
+fig, ax = plt.subplots(figsize=(6, 6))
+ax.add_patch(plt.Circle((0, 0), 1, fill=False))
+for j, nom in enumerate(db_active.columns):
+    ax.arrow(0, 0, *coord_var[j], head_width=0.03, length_includes_head=True)
+    ax.text(*(1.1 * coord_var[j]), nom, ha="center", va="center")
+ax.axhline(0, lw=0.5)
+ax.axvline(0, lw=0.5)
+ax.set_xlim(-1.2, 1.2)
+ax.set_ylim(-1.2, 1.2)
+ax.set_title("Correlation circle of the variables")
+plt.savefig("corrvar.pdf")  # Export the correlation circle of the variables
+plt.close()</code></pre>
+<p>We have thus been able to identify two main dimensions of the variables: aerobic <em>versus</em> anaerobic. Note that this analysis must be produced by the modeller himself: good perspective on the problem is therefore needed to interpret the similarities and differences between the variables in a relevant way. If, on the other hand, the groupings do not seem intuitive to us, we can consider <span>clustering</span> methods (such as hierarchical agglomerative clustering), which we will study in the next part. We would now like to do the same with the cloud of individuals. We would then likewise obtain a correlation circle for the individuals, resulting from the projection of the individuals onto the two principal axes of the cloud of individuals. But let us try to go further: since the axes of the two clouds are linked, we can also project the individuals onto the previous cloud to identify the links between individuals and variables:</p>
+<pre class="lang-r" data-startfrom="16"><code>pdf("corrind.pdf") # Export the correlation circle with the individuals
+fviz_pca_biplot(pca, repel = TRUE, title = "PCA")
+dev.off()          # End of export</code></pre><pre class="lang-py" hidden=""><code class="language-python">coord_ind = Z.values @ vecp  # Coordinates of the individuals on the principal axes
+fig, ax = plt.subplots(figsize=(7, 7))
+ax.scatter(coord_ind[:, 0], coord_ind[:, 1])
+for i, nom in enumerate(db_active.index):
+    ax.annotate(nom, coord_ind[i, :2])
+for j, nom in enumerate(db_active.columns):  # The variables, on the same graph
+    ax.arrow(0, 0, *(3 * coord_var[j]), color="tab:blue", head_width=0.06)
+    ax.text(*(3.2 * coord_var[j]), nom, color="tab:blue")
+ax.axhline(0, lw=0.5)
+ax.axvline(0, lw=0.5)
+ax.set_title("ACP")
+plt.savefig("corrind.pdf")  # Export the biplot
+plt.close()</code></pre>
+<p>We then spot each athlete’s areas of expertise: Hernu and Yu in the pole vault, Bernard in the shot put, Sebrle in the javelin, Martineau in the 100 metres, Bourguignon in the 110 metres hurdles. The other athletes, in particular Barras, Nool and Zsivoczky, are further from the variables: this means that they have no real speciality, that they are more “all-round”. The proximities between individuals are also interesting. For example, Hernu and Yurkov are close: they therefore have the same profile. We can then compare the progress of both to identify which of the two has more potential. Information that may be useful for a sponsor who has to choose between two individuals to finance: are the two really so close? If so, if one can become a star, the other will be in the background and there is no point in financing him. Conversely, two individuals very far apart who have potential can both be financed, since they are unlikely to overshadow each other.</p>
+<div class="centre">
+<p class="illustration"><img alt="" loading="lazy" src="../../assets/img/cours/02-r-corrind.svg" style="width:385px"/></p>
+</div>
+</div>
+<h2 id="which-method-for-which-data"><span class="hn">4.4.2</span> Which method for which data?</h2>
+<p>Let us sum up our ability to analyse data so far: if we seek to explain a quantitative variable by several quantitative variables, multiple linear regression does the job wonderfully. These quantitative variables can be selected <em>a priori</em> with PCA if the number of potential explanatory variables is too large, but one can also work <em>a posteriori</em> with PCA to explain the relationships between the explanatory variables and complete our analysis. If we now seek to explain a quantitative variable by one or more qualitative variables, we can use ANOVA: it detects main effects and interaction effects, and thus explains how the target quantitative variable is formed. <em>Post hoc</em> tests then make it possible to specify these interactions by examining which precise levels of the qualitative explanatory variables influence the formation of the target quantitative variable. One case remains to be studied: how can the relationships between qualitative variables be explained? This will be the role of correspondence analysis (CA) and multiple correspondence analysis (MCA).</p>
+
+</div>
+<section aria-labelledby="t-retenir" class="bloc retenir" id="a-retenir"><h2 id="t-retenir">Key points</h2><ul class="prose liste-retenir"><li><p>In R, FactoMineR and factoextra carry out and plot the PCA; in Python, scikit-learn and prince do the same.</p></li><li><p>The scree plot of the eigenvalues helps to choose the number of axes: stop at the elbow.</p></li><li><p>An axis is interpreted using the variables and individuals that contribute most to it.</p></li></ul></section><section class="comprehension" id="comprehension"><h2>Comprehension questions</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="0"><p class="qq"><span class="qn">1</span>The scree plot is used to:</p><div class="qopts"><button class="qopt" data-i="0" type="button">choose the number of axes to keep</button><button class="qopt" data-i="1" type="button">test normality</button><button class="qopt" data-i="2" type="button">compute the distances</button><button class="qopt" data-i="3" type="button">centre the data</button></div><div class="qexp" hidden=""><p>The axes before the break (the elbow) of the scree plot are kept.</p></div></div><div class="qcm" data-ok="0"><p class="qq"><span class="qn">2</span>In standardized PCA, the Kaiser rule keeps the axes whose eigenvalue is:</p><div class="qopts"><button class="qopt" data-i="0" type="button">greater than 1</button><button class="qopt" data-i="1" type="button">less than 1</button><button class="qopt" data-i="2" type="button">nulle</button><button class="qopt" data-i="3" type="button">negative</button></div><div class="qexp" hidden=""><p>A retained axis must summarize more information than an original variable.</p></div></div><div class="qcm" data-ok="0"><p class="qq"><span class="qn">3</span>The contribution of an individual to an axis measures:</p><div class="qopts"><button class="qopt" data-i="0" type="button">its share of the inertia of the axis</button><button class="qopt" data-i="1" type="button">its distance to the origin</button><button class="qopt" data-i="2" type="button">its correlation with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span></span></span></span></button><button class="qopt" data-i="3" type="button">its mass</button></div><div class="qexp" hidden=""><p>The individuals with a high contribution are the ones that “make” the axis.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Start the questions again</button></p></section><section class="exercices-fin" id="exercices"><h2>Exercises</h2><div class="prose"><div class="bloc exo" id="exercice-1"><p class="etiquette">Reading the decathlon PCA</p><p>In the decathlon PCA, the 100 m time and the long jump distance are opposed on the first axis.</p><ol class="sousq"><li data-l="a"><p>Why are these two variables negatively correlated, when both measure speed?</p></li><li data-l="b"><p>An athlete has a strongly positive coordinate on axis 1, on the long jump side. What can be said about him? Under what condition is this reading reliable?</p></li></ol><details class="repli corrige"><summary><svg aria-hidden="true" fill="none" height="14" stroke="#2448c7" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M9 6l6 6-6 6"></path></svg>Solution</summary><div class="contenu"><ol class="sousq"><li data-l="a"><p>A good sprinter has a low time, whereas a good jumper has a long distance: the two performances go in the same direction, but their measurements vary in opposite directions.</p></li><li data-l="b"><p>He is rather fast: he jumps far and runs fast (low 100 m time). The reading is reliable only if the athlete is well represented on the axis (high squared cosine); one also looks at his contribution to the construction of the axis.</p></li></ol></div></details></div></div></section><h2 class="titre-probleme" id="exercice-dm2"><span class="fi-kicker">Exam problem</span>Principal component analysis (PCA)</h2><section aria-label="Principal component analysis (PCA)" class="generateur" data-gen="dm2" data-q="" id="generateur-dm2"><div class="gbarre"><strong>Principal component analysis (PCA)</strong><button class="lien-bouton" data-action="lien" style="min-height:0" type="button">Copy the link to this exercise</button><a data-action="plein-ecran" href="../../generateurs/dm2.html?lang=en" rel="noopener" target="_blank">Full screen ↗</a></div><div class="gvide">Loading the generator…</div></section><nav class="voisins" aria-label="Neighbouring pages"><a class="prec" href="../data-mining/4-3-reduction-des-dimensions-du-nuage-des-variables.html">← Reducing the dimensions of the cloud of variables</a><a class="suiv" href="../data-mining/4-5-conclusion-sur-lanalyse-en-composantes-principales.html">Conclusion on principal component analysis →</a></nav></article>
+<aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#the-decathlon-example">4.4.1 The decathlon example</a></li><li><a href="#which-method-for-which-data">4.4.2 Which method for which data?</a></li><li><a href="#a-retenir">Key points</a></li><li><a href="#comprehension">Comprehension questions</a></li><li><a href="#exercices">Exercises</a></li><li><a href="#exercice-dm2">Principal component analysis (PCA)</a></li></ol><h2>In the exam exercises</h2><ol class="examen"><li><a href="../../generateurs/dm2.html?lang=en" target="_blank" rel="noopener">Principal component analysis (PCA)</a> <span>· Data mining (even years)</span></li></ol></aside></main>
+</div>
+<footer class="pied">© Thomas Hossen · All rights reserved</footer>
+<script src="../assets/js/donnees.js?v=488699f1"></script>
+<script src="../assets/js/glossaire-donnees.js?v=bb6ce4f5"></script>
+<script src="../../assets/js/site.js?v=24f80ec1"></script>
+</body>
+</html>

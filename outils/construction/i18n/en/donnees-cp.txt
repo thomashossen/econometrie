@@ -1,0 +1,359 @@
+### Économétrie, chapitre 7 : données (généré par cp/gen_trad.py)
+@@ D0e6be7be64
+In the Poisson model, the conditional expectation is \(\exp(\textbf{x}_i^T\textbf{b})\) and equals the variance; \(\exp(b_j)\) is the incidence rate ratio.
+@@ D8df9d74199
+The Poisson estimator remains consistent if only the conditional expectation is correctly specified, but robust standard errors are then needed.
+@@ D242cda3a6a
+In the presence of overdispersion, the negative binomial distribution, a mixture of Poisson distributions, allows a variance \(\lambda_i+\lambda_i^2/\theta\) greater than the expectation.
+@@ D309798e3cc
+In a Poisson model, the coefficient of a variable is 0.10. A one-unit increase in this variable multiplies the mean number of events by:
+@@ D4359cc51b1
+\(\exp(0.10)\approx 1.105\)
+@@ D255244ee6f
+\(\ln(0.10)\)
+@@ Da6ffb34ae8
+The logarithm of the expectation increases by 0.10: the expectation is multiplied by \(\exp(0.10)\), an increase of about 10.5%.
+@@ D6bb35b7d76
+In the Poisson model, the conditional variance of \(Y_i\) is:
+@@ D0804d0aee9
+equal to 1
+@@ D0710f13d36
+equal to the conditional expectation
+@@ D34a9a7c6f0
+equal to the square of the conditional expectation
+@@ Df3dd352790
+This is equidispersion, a property of the Poisson distribution: \(\text{\textbf{Var}}(Y)=\mathbb{E}[Y]=\lambda\).
+@@ D4cef6833fa
+If the data are overdispersed but the conditional expectation is correctly specified, the Poisson estimator is:
+@@ Dde9de36a81
+biased and inconsistent
+@@ Db64035b5b7
+consistent, with underestimated usual standard errors
+@@ Db1c59862a3
+consistent, with exact usual standard errors
+@@ D90524a0341
+impossible to compute
+@@ Dddb6c3d8a9
+The likelihood equations depend only on the expectation: it is a pseudo-maximum likelihood estimator. The usual standard errors assume equidispersion.
+@@ Dcb615c39bc
+In a Poisson model with an intercept, the mean of the fitted values equals the mean of the \(Y_i\).
+@@ D36990b0ee9
+True
+@@ D81e43ac5f8
+False
+@@ Db4a36975df
+This is the first likelihood equation, associated with the intercept.
+@@ Dd48f7a66f8
+The Tobit model represents a variable that is zero for part of the population as the positive part of a Gaussian latent variable: \(Y_i=\max(0,\textbf{x}_i^T\textbf{b}+u_i)\).
+@@ D521f59349f
+Least squares are biased, on the whole sample as on the positive observations only, because the conditional expectation is not linear.
+@@ D757eb035ed
+The coefficients refer to the latent variable; the marginal effect on the expectation of the observed variable is \(\Phi(z_i)\,b_j\).
+@@ D22541d0b5f
+In a Tobit model, the probability that an observation is zero is:
+@@ D10d3d1e549
+\(\Phi(z_i)\)
+@@ D13a00d43d8
+\(1-\Phi(z_i)\)
+@@ Dbac7a9f521
+\(\varphi(z_i)\)
+@@ D4f34a8aeab
+We have \(Y_i=0\) if \(u_i/\sigma\leq -z_i\), an event of probability \(\Phi(-z_i)=1-\Phi(z_i)\).
+@@ Dd3daa508af
+A Tobit coefficient is 2, and the mean probability of being uncensored is 0.4. The average marginal effect on the expectation of the observed variable is:
+@@ D3b5213379e
+The marginal effect is \(\Phi(z_i)\,b_j\); on average, \(0.4\times 2=0.8\).
+@@ D076cd39a36
+Restricting the sample to strictly positive observations and applying least squares gives unbiased estimators of \(\textbf{b}\).
+@@ Dcf9fdf88a6
+On these observations, the expectation contains the term \(\sigma\varphi(z_i)/\Phi(z_i)\), correlated with the explanatory variables: it is an omitted variable.
+@@ D627f6e3f55
+If the disturbances of the Tobit model are heteroscedastic, the maximum likelihood estimator:
+@@ Dc2f407e084
+remains consistent
+@@ D587cafeb16
+is no longer consistent
+@@ D0b03472a06
+becomes the least squares estimator
+@@ D8b82b0b7f0
+no longer exists
+@@ Db5a9229ab0
+The likelihood relies on normality and homoscedasticity; if they are false, the estimator no longer converges to \(\textbf{b}\).
+@@ D6f4a6ceb70
+When \(Y_i\) is observed only for a self-selected subsample, the expectation on this subsample contains the term \(\rho\sigma\lambda(\textbf{z}_i^T\textbf{g})\), where \(\lambda=\varphi/\Phi\) is the inverse Mills ratio.
+@@ D1bc3fd7fca
+Heckman’s correction estimates a selection probit, then adds \(\widehat{\lambda}_i\) to the regression of \(Y_i\) on the selected sample; the test of nullity of its coefficient tests the absence of selection bias.
+@@ De4622b05ab
+Solid identification requires an exclusion restriction: a variable that influences selection without directly influencing \(Y_i\).
+@@ D824faba15d
+Least squares on the selected sample are biased when:
+@@ Df6dac5608f
+\(\rho=0\)
+@@ Db1cecc8337
+\(\rho\neq 0\) and the inverse Mills ratio is correlated with the explanatory variables
+@@ Dbcc401945c
+the sample is large
+@@ D48d52d78ad
+the selection equation is a probit
+@@ D9ea4e7ecee
+The omitted term is \(\rho\sigma\lambda(\textbf{z}_i^T\textbf{g})\): it is zero if \(\rho=0\), and biases the coefficients only if it is correlated with \(\textbf{x}_i\).
+@@ D357cd1c70f
+In the second step of Heckman’s method, the coefficient of \(\widehat{\lambda}_i\) estimates:
+@@ Dd8a0eef48c
+\(\rho\)
+@@ D553195e20f
+\(\sigma\)
+@@ D8b57b78ce9
+\(\rho\sigma\)
+@@ D6246b583d4
+\(\textbf{g}\)
+@@ D6c3a4be0d6
+From the expectation on the selected sample, \(\lambda\) is multiplied by \(\rho\sigma\).
+@@ D8e8d28db41
+Why is the variance of the disturbance of the selection equation set to 1?
+@@ Dd0025bed69
+For computational convenience only
+@@ D6931d0ed78
+Because only the sign of the latent selection variable is observed
+@@ D1d2a48a46d
+Because selection is random
+@@ Dc1de112419
+Because \(\rho=1\)
+@@ D5a5a89b2cb
+Multiplying \(\textbf{g}\) and \(v_i\) by the same positive constant does not change \(D_i\): the scale is not identified.
+@@ D979a2a2590
+Without an exclusion restriction, the Heckman model is identified only by the non-linearity of \(\lambda\), and the estimates are often very imprecise.
+@@ D2568653a94
+\(\widehat{\lambda}_i\) is then an almost linear function of \(\textbf{x}_i\) over the range of the data, hence highly correlated with them.
+@@ Dcb502d8300
+The quantile of order \(\tau\) minimises the expectation of the asymmetric loss \(\rho_\tau(u)=u(\tau-\mathbb{1}_{\{u<0\}})\); the median minimises the expectation of the absolute value.
+@@ Dabb3fab922
+Quantile regression minimises \(\sum_i\rho_\tau(Y_i-\textbf{x}_i^T\textbf{b})\) by linear programming; median regression is robust to extreme values of \(Y_i\).
+@@ D6d451da893
+With homoscedastic disturbances, only the intercept depends on \(\tau\); slopes that vary with \(\tau\) signal a dispersion that depends on the explanatory variables.
+@@ Db020deb8f2
+The function \(q\mapsto\mathbb{E}[\rho_\tau(Y-q)]\) has derivative:
+@@ D5f241a06ab
+\(\tau-F(q)\)
+@@ D0f85b95c72
+\(F(q)-\tau\)
+@@ Dd7f629031a
+\(F(q)\)
+@@ D8fd784f487
+\(1-\tau\)
+@@ D4b681510b4
+The derivative is \(-\tau(1-F(q))+(1-\tau)F(q)=F(q)-\tau\), zero at the quantile of order \(\tau\).
+@@ Dbbc9461485
+In a quantile regression, the slope is 0.4 for \(\tau=0.1\) and 0.7 for \(\tau=0.9\). One concludes that:
+@@ D368a2c8cce
+the explanatory variable has no effect
+@@ D5b04140180
+the dispersion of \(Y\) increases with the explanatory variable
+@@ Db16e2fa911
+the disturbances are homoscedastic
+@@ Dfe941e2a5d
+least squares are unbiased
+@@ Df79464d88c
+The gap between the extreme quantiles increases with the variable: the conditional distribution spreads out.
+@@ D154f18f920
+The coefficient of a quantile regression of order 0.9 measures the effect of the variable on the individuals who are in the top decile.
+@@ D6cb919218b
+It measures the effect on the top decile of the conditional distribution, which does not necessarily contain the same individuals before and after the change.
+@@ De05111f3d0
+The conditional quantile of \(\ln Y\) is the logarithm of the conditional quantile of \(Y\).
+@@ Db0b4528907
+Quantiles are preserved by strictly increasing transformations, unlike the expectation.
+@@ Dd7d643a40f
+The bootstrap replaces the unknown distribution of the observations by the empirical distribution: \(B\) samples of size \(n\) are drawn with replacement and the estimator is recomputed on each.
+@@ D546d1accbb
+The standard deviation of the bootstrap estimates estimates the standard error of the estimator; their quantiles of orders \(\alpha/2\) and \(1-\alpha/2\) form the percentile interval.
+@@ D23d43fb339
+The pairs bootstrap is robust to heteroscedasticity; the residual bootstrap assumes identically distributed disturbances.
+@@ D44710185de
+A bootstrap sample is obtained by drawing:
+@@ D54233d6254
+\(n\) observations without replacement
+@@ Dcaf0e4f5aa
+\(n\) observations with replacement
+@@ D5a1ea1728a
+half of the observations without replacement
+@@ D1fddb79c70
+new data from the population
+@@ Da2df2ccf82
+One draws \(n\) times from the empirical distribution, which gives probability \(1/n\) to each observation.
+@@ Dccc298d446
+When \(n\) is large, the mean proportion of distinct observations in a bootstrap sample is close to:
+@@ D82a020b4c3
+An observation is absent with probability \((1-1/n)^n\approx \mathrm{e}^{-1}\approx 0.368\): about 63% remain.
+@@ Ddcbfc84687
+On heteroscedastic data, the standard error of the residual bootstrap is close to:
+@@ Df2d81dd32f
+White’s standard error
+@@ Dcaea76dae9
+the usual least squares standard error
+@@ Defc58ff149
+zero
+@@ D98db1fc5c9
+the standard error of the pairs bootstrap
+@@ Dd24343d1f7
+By drawing the residuals independently of the \(\textbf{x}_i\), it assumes homoscedasticity, like the usual formula.
+@@ D61f31b9e84
+The bootstrap gives a good approximation of the distribution of the sample maximum.
+@@ Dc393044fa6
+This is a known failure: the bootstrap maximum cannot exceed the observed maximum, and takes this value with a probability close to 63%.
+@@ Dab57dfcd1d
+An insurer models the annual number of claims \(Y_i\) of a policyholder with a Poisson model, with an intercept, the driver's age in decades \(A_i\) and an indicator \(U_i\) of urban driving. The estimation gives \(\widehat{b}_0=-1.2\), \(\widehat{b}_A=-0.15\) and \(\widehat{b}_U=0.4\).
+
+(a) Compute the predicted mean number of claims for a 30-year-old driver who drives in town.
+
+(b) Interpret \(\exp(\widehat{b}_U)\) and \(\exp(\widehat{b}_A)\).
+
+(c) Compute, for this driver, the probability of having no claim in the year.
+
+(d) In the sample, the mean of \(Y_i\) is 0.25 and its variance 0.40. What can be concluded, and what should be done?
+@@ D8034628d72
+(a) We have \(A_i=3\) and \(U_i=1\), so \(\widehat{\lambda}=\exp(-1.2-0.15\times 3+0.4)=\exp(-1.25)\approx 0.287\) claims per year.
+
+(b) \(\exp(0.4)\approx 1.49\): at equal age, driving in town multiplies the mean number of claims by 1.49, an increase of 49%. \(\exp(-0.15)\approx 0.86\): ten more years reduce the mean number of claims by 14%.
+
+(c) \(\P(Y=0)=\mathrm{e}^{-\widehat{\lambda}}=\mathrm{e}^{-0.287}\approx 0.75\).
+
+(d) The variance clearly exceeds the mean, whereas the Poisson model assumes they are equal (once the explanatory variables are taken into account): the data seem overdispersed. This is checked with the Cameron and Trivedi test; if overdispersion is confirmed, the coefficients are kept but robust standard errors are used, or a negative binomial model is estimated.
+@@ D52aa0a7134
+A Tobit model of weekly volunteering hours \(Y_i\), zero for 70% of individuals, is estimated. For a given individual, the estimated index is \(\textbf{x}_i^T\widehat{\textbf{b}}=-1\), with \(\widehat{\sigma}=4\). The coefficient of age, in years, is \(\widehat{b}_{\text{age}}=0.2\). We give \(\Phi(-0.25)\approx 0.401\) and \(\varphi(0.25)\approx 0.387\).
+
+(a) Compute the probability that this individual volunteers.
+
+(b) Compute the expectation of his volunteering hours, then this expectation given that he volunteers.
+
+(c) Compute the marginal effect of one more year of age on the expectation of his volunteering hours, and compare it with the coefficient.
+@@ D6d5507882c
+(a) We have \(z_i=-1/4=-0.25\) and \(\P(Y_i>0)=\Phi(z_i)\approx 0.401\).
+
+(b) \(\mathbb{E}[Y_i]=\Phi(z_i)\,\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{\sigma}\varphi(z_i)\approx 0.401\times(-1)+4\times 0.387\approx 1.147\) hours. Given that he volunteers, \(\mathbb{E}[Y_i\,|\,Y_i>0]=\mathbb{E}[Y_i]/\P(Y_i>0)\approx 1.147/0.401\approx 2.86\) hours, which is also obtained by the formula \(-1+4\times 0.387/0.401\).
+
+(c) The marginal effect is \(\Phi(z_i)\,\widehat{b}_{\text{age}}\approx 0.401\times 0.2\approx 0.080\) hours per year of age, about 40% of the coefficient: the coefficient measures the effect on the latent variable, only the positive part of which is observed.
+@@ Db7290f5fb1
+A researcher estimates the effect of training on the hourly wage, in logarithm, from employed people only. Participation in employment is modelled by a probit which contains, besides the variables of the wage equation, the number of children under six. The second step of Heckman's method gives a coefficient of 0.12 for training, against 0.18 by least squares without correction, and a coefficient of 0.30 for the inverse Mills ratio, with a t statistic of 2.5.
+
+(a) Explain why the sample of employed people may lead to a selection bias.
+
+(b) What role does the number of children under six play? Is it plausible?
+
+(c) What can be said about the sign and significance of the coefficient of the inverse Mills ratio? What is the sign of \(\rho\)?
+
+(d) Interpret the gap between 0.18 and 0.12. What precaution must be taken for the standard errors of the second step?
+@@ D33e82bae9f
+(a) The decision to work depends on the wage one can obtain, and therefore on unobserved characteristics, such as motivation, which also determine the wage. Employed people are not drawn at random: if these unobservables are correlated with training, the regression on them is biased.
+
+(b) It is the exclusion restriction: the presence of young children influences the decision to work, but it is assumed not to influence the hourly wage directly. The assumption is debatable, if parents of young children choose lower-paid but more flexible jobs; it is nevertheless common.
+
+(c) The coefficient estimates \(\rho\sigma\); since \(\sigma>0\), \(\rho\) is positive: the unobservables that push people to work also raise the wage. The statistic of 2.5 exceeds 1.96: the absence of selection bias is rejected at the 5% level.
+
+(d) Without correction, the effect of training is overestimated: part of the wage gap of the trained comes from their more favourable selection into employment. The usual standard errors of the second step do not take into account that \(\widehat{\lambda}_i\) is estimated: they must be corrected, by Heckman's formulas or by the bootstrap.
+@@ Da5ec3d462b
+We observe the five values \(2\), \(3\), \(5\), \(8\) and \(20\).
+
+(a) Compute the mean and the median of the sample. Which is more sensitive to the last value?
+
+(b) Let \(S(q)=\sum_{i=1}^5|y_i-q|\). Show that \(S\) is piecewise affine, and determine its slope on each of the intervals \(]-\infty,2[\), \(]2,3[\), \(]3,5[\), \(]5,8[\), \(]8,20[\) and \(]20,+\infty[\). Deduce the point where \(S\) is minimal.
+
+(c) For \(\tau=0.8\), let \(S_\tau(q)=\sum_{i=1}^5\rho_\tau(y_i-q)\). Show that the slope of \(S_\tau\) on an interval where \(m\) observations are below \(q\) is \(m-5\tau\). Where is \(S_\tau\) minimal?
+@@ D3a470f7fc5
+(a) The mean is \(38/5=7.6\) and the median 5. If the last value went from 20 to 200, the mean would become 43.6 while the median would remain equal to 5: the mean is much more sensitive to extreme values.
+
+(b) On each interval that contains no observation, each term \(|y_i-q|\) is affine in \(q\), with slope \(+1\) if \(y_i<q\) and \(-1\) if \(y_i>q\). The slope of \(S\) is therefore the number of observations below \(q\) minus the number of observations above: \(-5\), \(-3\), \(-1\), \(+1\), \(+3\) and \(+5\) on the six intervals. \(S\) decreases up to 5 then increases: it is minimal at \(q=5\), the median.
+
+(c) A term \(\rho_\tau(y_i-q)\) equals \(\tau(y_i-q)\), with slope \(-\tau\), if \(y_i>q\), and \((1-\tau)(q-y_i)\), with slope \(1-\tau\), if \(y_i<q\). With \(m\) observations below \(q\), the slope is \(m(1-\tau)-(5-m)\tau=m-5\tau=m-4\). It is negative as long as \(m\leq 3\), positive when \(m=5\), and zero for \(m=4\), that is on \(]8,20[\): every point of \([8,20]\) minimises \(S_\tau\). The empirical quantile of order 0.8 is not unique here; the usual convention keeps the smallest value, 8.
+@@ Df07274881a
+We have the sample \((1, 4, 7)\).
+
+(a) How many bootstrap samples are there, taking the order of the draws into account? What is the probability of each?
+
+(b) Compute the expectation and the variance of the bootstrap mean \(\overline{X}^\star\), then compare this variance with the usual estimator \(s^2/n\) of the variance of the mean.
+
+(c) Compute the probability that the bootstrap median equals 4.
+
+(d) Compute the probability that the bootstrap sample does not contain the observation 7, and compare it with the limit \(\mathrm{e}^{-1}\).
+@@ D4244470c78
+(a) Each of the three draws has three equally likely outcomes: there are \(3^3=27\) ordered samples, each with probability \(1/27\).
+
+(b) Each draw has expectation \(\overline{x}=4\) and variance \(\widehat{\sigma}^2=\frac{1}{3}(9+0+9)=6\). Hence \(\mathbb{E}^\star[\overline{X}^\star]=4\) and \(\text{\textbf{Var}}^\star(\overline{X}^\star)=6/3=2\). The usual estimator is \(s^2/n=9/3=3\), with \(s^2=18/2=9\): the ratio is \((n-1)/n=2/3\).
+
+(c) The median of three draws equals 4 if at least two draws equal 4, or if the three values are distinct. At least twice 4: \(3\times 2+1=7\) samples; three distinct values: \(3!=6\) samples. The probability is \(13/27\approx 0.48\).
+
+(d) \((2/3)^3=8/27\approx 0.30\), already close to \(\mathrm{e}^{-1}\approx 0.37\); the gap narrows as \(n\) increases.
+@@ D09ebf26605
+number of claims and Poisson model
+@@ D901e2ba0e3
+probability, expectation and marginal effect in a Tobit model
+@@ D227199c161
+interpreting a Heckman correction
+@@ D87db685f92
+median, quantile and asymmetric loss
+@@ D97a0c83e1d
+bootstrap of a sample of three values
+@@ Dbbf76ef4b0
+Poisson regression
+@@ D0ad80c8fde
+Poisson regression
+@@ D70ddffaf6a
+Poisson regression
+@@ Da1798e345b
+Poisson model
+@@ D94211c1d8e
+Model of a count variable in which, conditionally on the explanatory variables, \(Y_i\) follows a Poisson distribution with parameter \(\exp(\textbf{x}_i^T\textbf{b})\). \(\exp(b_j)\) is the incidence rate ratio.
+@@ D06472c0815
+Overdispersion
+@@ Dacefae15f1
+overdispersed
+@@ D2126fd676b
+overdispersed
+@@ D1fc092e5ee
+Situation in which the conditional variance of a count exceeds its conditional expectation, contrary to the assumption of the Poisson model. Robust standard errors or the negative binomial distribution are then used.
+@@ D2b326f75ae
+Tobit model
+@@ D71dbb113fc
+Tobit model
+@@ D440c535266
+Tobit model
+@@ D836cf3ff5a
+Model of a variable that is zero for part of the population, seen as the positive part of a Gaussian latent variable: \(Y_i=\max(0,\textbf{x}_i^T\textbf{b}+u_i)\).
+@@ D3755b91f89
+Inverse Mills ratio
+@@ Db543038db5
+inverse Mills ratio
+@@ D8af3330fac
+inverse Mills ratio
+@@ Ddb366fcde5
+Function \(\lambda(c)=\varphi(c)/\Phi(c)\), where \(\varphi\) and \(\Phi\) are the density and the distribution function of the standard normal distribution. It appears in the truncated expectations of the Tobit model and of the Heckman model.
+@@ Dff88e6ec97
+Selection bias
+@@ Dd19cca723c
+selection bias
+@@ D7d7fb88ceb
+selection bias
+@@ D03489b560b
+Bias that arises when the dependent variable is observed only for a self-selected subsample, on the basis of unobservables correlated with those of the equation of interest.
+@@ D95b645b1ca
+Exclusion restriction
+@@ D9f10b84ff8
+exclusion restriction
+@@ D1486596df4
+exclusion restriction
+@@ Da5ea19762a
+Assumption that a variable influences selection, or treatment, without directly influencing the variable of interest. It ensures solid identification of the Heckman model and of instrumental variables.
+@@ Dabe6afa304
+Quantile regression
+@@ D0b88de18d6
+quantile regression
+@@ Dcf8fe1f43e
+quantile regression
+@@ Dfdcdd405cc
+quantile regressions
+@@ D9bcdc1e330
+Regression that estimates the quantile of order \(\tau\) of the dependent variable conditionally on the explanatory variables, by minimising \(\sum_i\rho_\tau(Y_i-\textbf{x}_i^T\textbf{b})\).
+@@ D89ec4ec2bf
+Bootstrap
+@@ D96693439fa
+Resampling method that estimates the distribution of an estimator by recomputing it on samples drawn with replacement from the observations.

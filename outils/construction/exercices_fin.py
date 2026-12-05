@@ -1314,6 +1314,10 @@ from ia_exercices import FIN as _FIN_IA  # noqa: E402
 for _k, _v in _FIN_IA.items():
     FIN.setdefault(_k, []).extend(_v)
 
+# Intelligence artificielle, chapitres 2 à 5 : un exercice corrigé sur chaque page qui n'en avait pas (ia5/ia_exos_plus2.py)
+from ia5.ia_exos_plus2 import FIN as _FIN_IAP2  # noqa: E402
+FIN.update(_FIN_IAP2)
+
 # Chapitre 6 (séries temporelles) : ts/ts_exos.py
 from ts.ts_exos import FR as _TS_FIN  # noqa: E402
 FIN.update(_TS_FIN)
@@ -1334,3 +1338,16 @@ FIN.update(_FIN_DM)
 # Économétrie appliquée, chapitre 3 (données de panel et évaluation des politiques) : ea/ea_donnees.py
 from ea.ea_donnees import FIN as _FIN_EA  # noqa: E402
 FIN.update(_FIN_EA)
+
+# Économétrie, chapitre 7 (compléments) : cp/cp_donnees.py
+from cp.cp_donnees import FIN as _FIN_CP  # noqa: E402
+FIN.update(_FIN_CP)
+
+# Ajouts rédigés pour le site dans des pages existantes (plus/plus_donnees.py)
+from plus.plus_donnees import FIN as _FIN_PL  # noqa: E402
+for _k, _v in _FIN_PL.items():
+    FIN.setdefault(_k, []).extend(_v)
+
+# Pages fusionnées (pages_site.FUSIONS) : les données de la page absorbée rejoignent la page conservée
+from pages_site import fusionner as _fusionner  # noqa: E402
+_fusionner(FIN)

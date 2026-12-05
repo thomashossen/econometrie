@@ -1,0 +1,27 @@
+\subsubsection{Diagnostic : la distance de Cook}
+
+Le levier ne mesure qu'une influence potentielle : il dépend seulement des valeurs des régresseurs. Un point à fort levier situé dans l'alignement des autres ne modifie presque pas l'estimation, alors qu'un point à fort levier mal modélisé peut la déplacer fortement. Pour mesurer l'influence effective d'une observation, on compare les estimations obtenues avec et sans elle. On note $\widehat{\textbf{b}}_{(i)}$ l'estimateur des moindres carrés ordinaires calculé sans la $i$-ème observation, $\textbf{x}_i$ le vecteur colonne formé par la $i$-ème ligne de $\textbf{X}$ et $\widehat{\sigma}^2$ l'estimateur sans biais de la variance des perturbations.
+
+\begin{defi}[Distance de Cook]
+La distance de Cook de la $i$-ème observation mesure le déplacement des coefficients estimés lorsque l'on retire cette observation, pondéré par la matrice $\textbf{X}^T\textbf{X}$ et rapporté au nombre de coefficients :
+$$D_i:=\dfrac{\left(\widehat{\textbf{b}}-\widehat{\textbf{b}}_{(i)}\right)^T\textbf{X}^T\textbf{X}\left(\widehat{\textbf{b}}-\widehat{\textbf{b}}_{(i)}\right)}{(k+1)\,\widehat{\sigma}^2}$$
+\end{defi}
+
+Comme $\textbf{X}\widehat{\textbf{b}}-\textbf{X}\widehat{\textbf{b}}_{(i)}$ est le vecteur des écarts entre les valeurs ajustées avec et sans la $i$-ème observation, le numérateur est aussi la somme des carrés de ces écarts : la distance de Cook mesure de combien l'ensemble des prévisions bouge quand on retire un seul point. Il n'est pas nécessaire de refaire $n$ régressions pour la calculer.
+
+\begin{prop}[Distance de Cook, levier et résidu]
+Pour toute observation $i$ telle que $h_{i,i}<1$, on a :
+$$D_i=\dfrac{\widehat{u}_i^2}{(k+1)\,\widehat{\sigma}^2}\times\dfrac{h_{i,i}}{\left(1-h_{i,i}\right)^2}$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Retirer une observation.} On note $\textbf{A}:=\textbf{X}^T\textbf{X}$. Sans la $i$-ème observation, la matrice des produits croisés devient $\textbf{A}-\textbf{x}_i\textbf{x}_i^T$ et le vecteur $\textbf{X}^T\textbf{Y}$ devient $\textbf{X}^T\textbf{Y}-\textbf{x}_iY_i$. La formule de Sherman-Morrison, que l'on vérifie en multipliant les deux membres par $\textbf{A}-\textbf{x}_i\textbf{x}_i^T$, donne, puisque $h_{i,i}=\textbf{x}_i^T\textbf{A}^{-1}\textbf{x}_i$ :
+$$\left(\textbf{A}-\textbf{x}_i\textbf{x}_i^T\right)^{-1}=\textbf{A}^{-1}+\dfrac{\textbf{A}^{-1}\textbf{x}_i\textbf{x}_i^T\textbf{A}^{-1}}{1-h_{i,i}}$$
+\item \textsc{L'écart entre les deux estimateurs.} En développant le produit de cette matrice par $\textbf{X}^T\textbf{Y}-\textbf{x}_iY_i$, et en utilisant $\textbf{A}^{-1}\textbf{X}^T\textbf{Y}=\widehat{\textbf{b}}$ et $\textbf{x}_i^T\widehat{\textbf{b}}=\widehat{Y}_i$, il vient :
+$$\widehat{\textbf{b}}_{(i)}=\widehat{\textbf{b}}+\dfrac{\textbf{A}^{-1}\textbf{x}_i}{1-h_{i,i}}\left(-\left(1-h_{i,i}\right)Y_i+\widehat{Y}_i-h_{i,i}Y_i\right)=\widehat{\textbf{b}}-\dfrac{\widehat{u}_i}{1-h_{i,i}}\textbf{A}^{-1}\textbf{x}_i$$
+\item \textsc{La forme quadratique.} On en déduit que le numérateur de $D_i$ vaut $\widehat{u}_i^2\,\textbf{x}_i^T\textbf{A}^{-1}\textbf{A}\textbf{A}^{-1}\textbf{x}_i/\left(1-h_{i,i}\right)^2=\widehat{u}_i^2\,h_{i,i}/\left(1-h_{i,i}\right)^2$, ce qui donne la formule annoncée.
+\end{itemize}
+\end{proof}
+
+La distance de Cook est donc le produit de deux facteurs : le carré du résidu, qui mesure à quel point l'observation est aberrante, et une fonction croissante du levier, qui mesure à quel point elle est influente. Seuls les points à la fois influents et aberrants ont une distance élevée ; c'est la typologie précédente, résumée en un seul nombre. En pratique, on examine les observations dont la distance dépasse 1, seuil proposé par \citet{Cook1977}, ou, de façon plus prudente, $4/n$. Comme pour le levier, ces seuils sont des repères : on vérifie d'abord que l'observation n'est pas une erreur de saisie, puis on compare les estimations obtenues avec et sans elle, et l'on ne la retire que si elle relève d'un mécanisme différent de celui que décrit le modèle, en le signalant.

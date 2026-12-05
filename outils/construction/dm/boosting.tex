@@ -1,0 +1,87 @@
+\subsection{Le boosting}
+
+\subsubsection{Le principe du boosting et l'algorithme AdaBoost}
+
+Une forêt aléatoire fait voter de nombreux arbres profonds, entraînés indépendamment les uns des autres : l'agrégation réduit leur variance. Le \emph{boosting} procède à l'inverse : il combine des modèles très simples, appelés \emph{apprenants faibles}, à peine meilleurs que le hasard, comme des arbres à un ou deux découpages, en les construisant l'un après l'autre. Chaque nouveau modèle se concentre sur les observations que les précédents prédisent mal : l'agrégation réduit alors surtout le biais. Le premier algorithme de ce type, AdaBoost, est dû à \citet{FreundSchapire1997}.
+
+\begin{defi}[AdaBoost]
+On observe $n$ couples $(\textbf{x}_i,y_i)$, avec $y_i\in\{-1,1\}$. On part des poids $w_i=1/n$, puis, pour $t=1,\ldots,T$ :
+\begin{enumerate}[leftmargin=*]
+\item On entraîne un apprenant faible $h_t$, à valeurs dans $\{-1,1\}$, sur les observations pondérées par les $w_i$, et l'on calcule son erreur pondérée $\varepsilon_t:=\sum_{i\,:\,h_t(\textbf{x}_i)\neq y_i}w_i\big/\sum_{i=1}^nw_i$.
+\item On lui attribue le poids $\alpha_t:=\frac{1}{2}\ln\left(\left(1-\varepsilon_t\right)/\varepsilon_t\right)$.
+\item On met à jour les poids : $w_i\leftarrow w_i\exp\left(-\alpha_ty_ih_t(\textbf{x}_i)\right)$.
+\end{enumerate}
+Le classifieur final est le signe de $F_T(\textbf{x}):=\sum_{t=1}^T\alpha_th_t(\textbf{x})$.
+\end{defi}
+
+Un apprenant faible a une erreur pondérée inférieure à 1/2 : son poids $\alpha_t$ est alors positif, et d'autant plus grand qu'il se trompe peu. La mise à jour multiplie le poids des observations mal classées par $\ee^{\alpha_t}>1$ et celui des observations bien classées par $\ee^{-\alpha_t}<1$. Ces choix ne sont pas arbitraires : ils minimisent la \emph{perte exponentielle} $\sum_{i=1}^n\exp\left(-y_iF(\textbf{x}_i)\right)$, qui pénalise d'autant plus une observation que sa marge $y_iF(\textbf{x}_i)$ est négative.
+
+\begin{prop}[Poids d'un apprenant dans AdaBoost]
+On suppose les poids normalisés, de somme 1, et $0<\varepsilon_t<1/2$. Le réel $\alpha$ qui minimise la perte exponentielle pondérée $\sum_{i=1}^nw_i\exp\left(-\alpha y_ih_t(\textbf{x}_i)\right)$ est $\alpha_t$. Après la mise à jour, l'erreur pondérée de $h_t$ vaut exactement 1/2.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{La perte.} On a $y_ih_t(\textbf{x}_i)=1$ pour les observations bien classées, de poids total $1-\varepsilon_t$, et $-1$ pour les autres, de poids total $\varepsilon_t$. La perte vaut donc $L(\alpha)=(1-\varepsilon_t)\ee^{-\alpha}+\varepsilon_t\ee^{\alpha}$.
+\item \textsc{Le minimum.} La fonction $L$ est strictement convexe, et sa dérivée $-(1-\varepsilon_t)\ee^{-\alpha}+\varepsilon_t\ee^{\alpha}$ s'annule lorsque $\ee^{2\alpha}=(1-\varepsilon_t)/\varepsilon_t$, c'est-à-dire en $\alpha=\alpha_t$.
+\item \textsc{L'erreur après mise à jour.} Les observations mal classées ont désormais un poids total $\varepsilon_t\ee^{\alpha_t}=\sqrt{\varepsilon_t(1-\varepsilon_t)}$, et les observations bien classées $(1-\varepsilon_t)\ee^{-\alpha_t}=\sqrt{\varepsilon_t(1-\varepsilon_t)}$ : les deux poids sont égaux.
+\end{itemize}
+\end{proof}
+
+Le dernier point explique le fonctionnement de l'algorithme : après chaque étape, l'apprenant qui vient d'être ajouté ne fait pas mieux que le hasard sur les nouveaux poids. L'apprenant suivant est donc obligé de trouver une information nouvelle, en se concentrant sur les observations difficiles.
+
+\subsubsection{Le gradient boosting}
+
+\citet{Friedman2001} généralise cette idée à toute fonction de perte dérivable, en régression comme en classification. Le modèle est construit par étapes : $F_m=F_{m-1}+\nu h_m$, où $h_m$ est un petit arbre et $\nu\in\left]0,1\right]$ un \emph{taux d'apprentissage}. À chaque étape, l'arbre $h_m$ est ajusté aux \emph{pseudo-résidus}, opposés de la dérivée de la perte $L$ par rapport à la prédiction :
+$$r_{i,m}:=-\dfrac{\partial L\left(y_i,F\right)}{\partial F}\bigg|_{F=F_{m-1}(\textbf{x}_i)}$$
+On fait ainsi une descente de gradient, non sur des paramètres, mais sur les valeurs prédites : chaque arbre fait un petit pas dans la direction qui diminue le plus la perte.
+
+\begin{prop}[Pseudo-résidus]
+Pour la perte quadratique $L(y,F)=\frac{1}{2}(y-F)^2$, les pseudo-résidus sont les résidus $y_i-F_{m-1}(\textbf{x}_i)$. Pour une variable $y_i\in\{0,1\}$ et la perte logistique $L(y,F)=\ln\left(1+\ee^{F}\right)-yF$, où $F$ est le logarithme de la cote, ils valent $y_i-p_i$, où $p_i:=1/\left(1+\ee^{-F_{m-1}(\textbf{x}_i)}\right)$ est la probabilité prédite.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Perte quadratique.} La dérivée de $\frac{1}{2}(y-F)^2$ par rapport à $F$ vaut $-(y-F)$, dont l'opposé est le résidu.
+\item \textsc{Perte logistique.} La dérivée de $\ln\left(1+\ee^{F}\right)-yF$ vaut $\ee^{F}/\left(1+\ee^{F}\right)-y=1/\left(1+\ee^{-F}\right)-y$, dont l'opposé est $y-p$.
+\end{itemize}
+\end{proof}
+
+En régression avec la perte quadratique, chaque arbre est donc ajusté aux erreurs que commet le modèle courant ; en classification, aux écarts entre les classes observées et les probabilités prédites. Trois hyperparamètres règlent l'algorithme :
+\begin{itemize}[leftmargin=*]
+\item Le nombre d'arbres $M$. Contrairement aux forêts aléatoires, le boosting surapprend lorsque $M$ devient trop grand : on le choisit par validation croisée, ou en arrêtant l'algorithme quand l'erreur sur un échantillon de validation cesse de baisser.
+\item Le taux d'apprentissage $\nu$. Un taux faible, comme 0,01 ou 0,1, ralentit l'apprentissage mais améliore en général la prédiction ; il demande plus d'arbres.
+\item La profondeur des arbres, qui fixe l'ordre des interactions entre variables que le modèle peut représenter : des arbres à un découpage donnent un modèle additif, des arbres de profondeur 2 des interactions entre deux variables.
+\end{itemize}
+Tirer à chaque étape une partie des observations, comme dans les forêts, réduit encore la variance. Les implémentations modernes du gradient boosting, comme XGBoost, proposé par \citet{ChenGuestrin2016}, ou LightGBM, ajoutent une pénalisation de la complexité des arbres et des calculs très rapides ; sur des données tabulaires, elles comptent parmi les méthodes les plus performantes.
+
+\subsubsection{Mise en pratique sur des données médicales}
+
+\begin{code}
+Les bases \texttt{Pima.tr} et \texttt{Pima.te} du package \texttt{MASS} décrivent 532 femmes d'origine pima, âgées d'au moins 21 ans et vivant près de Phoenix, en Arizona, dont on sait si elles sont diabétiques : nombre de grossesses, glycémie, pression artérielle, épaisseur du pli cutané, indice de masse corporelle, antécédents familiaux et âge. La première, de 200 femmes, sert à l'entraînement ; la seconde, de 332 femmes, au test. On compare le gradient boosting, une forêt aléatoire et une régression logistique :
+
+\begin{lstlisting}
+library(MASS) # Données Pima.tr et Pima.te
+library(gbm) # Gradient boosting
+library(randomForest)
+library(pROC)
+train <- Pima.tr; test <- Pima.te
+train$y <- as.integer(train$type == "Yes"); test$y <- as.integer(test$type == "Yes")
+set.seed(1)
+gb <- gbm(y ~ npreg + glu + bp + skin + bmi + ped + age, data = train, distribution = "bernoulli",
+          n.trees = 2000, interaction.depth = 2, shrinkage = 0.01, cv.folds = 5) # 2 000 arbres de profondeur 2
+nb <- gbm.perf(gb, method = "cv", plot.it = FALSE) # Nombre d'arbres qui minimise l'erreur de validation croisée
+nb
+p_gb <- predict(gb, test, n.trees = nb, type = "response")
+set.seed(1)
+rf <- randomForest(factor(y) ~ npreg + glu + bp + skin + bmi + ped + age, data = train, ntree = 500)
+p_rf <- predict(rf, test, type = "prob")[, 2]
+lg <- glm(y ~ npreg + glu + bp + skin + bmi + ped + age, data = train, family = binomial)
+p_lg <- predict(lg, test, type = "response")
+round(c(boosting = auc(test$y, p_gb, quiet = TRUE), foret = auc(test$y, p_rf, quiet = TRUE),
+        logit = auc(test$y, p_lg, quiet = TRUE)), 3) # AUC sur le jeu de test
+summary(gb, n.trees = nb, plotit = FALSE) # Influence relative des variables
+\end{lstlisting}
+
+La validation croisée retient 285 arbres sur les 2 000 construits : au-delà, l'erreur de validation remonte. Sur le jeu de test, l'AUC du boosting vaut 0,846, contre 0,820 pour la forêt aléatoire ; mais la régression logistique fait mieux que les deux, avec 0,866. Avec 200 observations et des relations proches de la linéarité, un modèle simple est difficile à battre : les gains du boosting apparaissent surtout sur de grands échantillons, avec des interactions et des non-linéarités marquées. La glycémie explique à elle seule 37~\% de la réduction de la perte, devant l'âge (21~\%), les antécédents familiaux et l'indice de masse corporelle (14~\% chacun).
+\end{code}

@@ -1,0 +1,427 @@
+\chapter{Further topics}
+
+The previous chapters rely on the linear model, estimated by least squares, and on standard errors obtained from formulas. This chapter presents five tools that extend this framework. The first three deal with dependent variables whose nature rules out the linear model: numbers of events, censored variables and variables observed for only part of the sample. The last two change the object or the method of inference: quantile regression describes the whole conditional distribution and not only its mean, and the bootstrap estimates the precision of an estimator when no formula is available or reliable. All the examples rely on classic datasets, distributed with R's \texttt{AER} and \texttt{quantreg} packages.
+
+\section{Limited dependent variables and selection}
+
+The linear model implicitly assumes that the dependent variable can take any real value. This is not the case for a number of medical visits, which is a non-negative integer, for a number of hours worked, which is zero for part of the population, or for a wage, which is observed only for people who work. In these three situations, ordinary least squares give biased estimates or inconsistent predictions. This section presents the model suited to each: Poisson regression, the Tobit model and Heckman's selection model. All three are estimated by maximum likelihood or by methods inspired by it.
+
+\subsection{Count data: Poisson regression}
+
+\subsubsection{The Poisson model}
+
+A count variable counts events: visits to the doctor, patents filed by a firm, claims reported to an insurer, goals scored in a match. It takes non-negative integer values, often small, with many zeros. A linear model can predict negative values and assumes a constant variance, whereas the dispersion of a count generally increases with its level. The Poisson model, studied in econometrics by \citet{CameronTrivedi1986}, respects both constraints.
+
+\begin{defi}[Poisson model]
+We observe $n$ pairs $(Y_i,\textbf{x}_i)$, where $Y_i$ takes values in $\N$ and $\textbf{x}_i$ is a column vector of $k+1$ explanatory variables, the first of which equals 1. The Poisson model assumes that the observations are independent and that, conditionally on $\textbf{x}_i$, $Y_i$ follows a Poisson distribution with parameter $\lambda_i:=\exp\left(\textbf{x}_i^T\textbf{b}\right)$:
+$$\P\left(Y_i=y\,|\,\textbf{x}_i\right)=\dfrac{\ee^{-\lambda_i}\lambda_i^y}{y!}\qquad y\in\N$$
+\end{defi}
+
+The exponential function ensures that the parameter is strictly positive, whatever the value of $\textbf{b}$.
+
+\begin{prop}[Moments and interpretation of the coefficients]
+In the Poisson model, $\E{Y_i\,|\,\textbf{x}_i}=\Var{Y_i\,|\,\textbf{x}_i}=\lambda_i$. If the $j$-th explanatory variable is continuous, $b_j$ is the derivative of $\ln\E{Y_i\,|\,\textbf{x}_i}$ with respect to $x_{i,j}$; a one-unit increase in $x_{i,j}$, the other variables being held fixed, multiplies the conditional expectation of $Y_i$ by $\exp(b_j)$.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Expectation.} For a variable $Y$ with a Poisson distribution of parameter $\lambda$, the term $y=0$ is zero, and setting $z=y-1$ we obtain:
+$$\E{Y}=\dsum{y=1}{+\infty}y\,\dfrac{\ee^{-\lambda}\lambda^y}{y!}=\lambda\dsum{z=0}{+\infty}\dfrac{\ee^{-\lambda}\lambda^z}{z!}=\lambda$$
+\item \textsc{Variance.} The same computation, carried out by setting $z=y-2$, gives $\E{Y(Y-1)}=\lambda^2$. We deduce $\E{Y^2}=\lambda^2+\lambda$, then $\Var{Y}=\E{Y^2}-\E{Y}^2=\lambda$.
+\item \textsc{Interpretation.} We have $\ln\E{Y_i\,|\,\textbf{x}_i}=\textbf{x}_i^T\textbf{b}$, whose derivative with respect to $x_{i,j}$ is $b_j$. Finally, replacing $x_{i,j}$ by $x_{i,j}+1$ adds $b_j$ to $\textbf{x}_i^T\textbf{b}$, hence multiplies $\exp\left(\textbf{x}_i^T\textbf{b}\right)$ by $\exp(b_j)$.
+\end{itemize}
+\end{proof}
+
+The coefficient $b_j$ is therefore interpreted as a semi-elasticity: $100\,b_j$ is approximately the percentage change in the mean number of events when $x_{i,j}$ increases by one unit, and $\exp(b_j)$ is called the \emph{incidence rate ratio}. The effect on the mean number itself, $b_j\lambda_i$, depends on the individual; it is generally summarised by its mean over the sample.
+
+\subsubsection{Maximum likelihood estimation}
+
+The logarithm of the likelihood of the sample is:
+$$\ell(\textbf{b})=\dsum{i=1}{n}\left(Y_i\,\textbf{x}_i^T\textbf{b}-\exp\left(\textbf{x}_i^T\textbf{b}\right)-\ln\left(Y_i!\right)\right)$$
+
+\begin{prop}[Likelihood equations]
+Assume that the matrix $\textbf{X}$, whose rows are the $\textbf{x}_i^T$, has rank $k+1$. The function $\ell$ is then strictly concave, and the maximum likelihood estimator $\widehat{\textbf{b}}$, if it exists, is the unique solution of the system:
+$$\dsum{i=1}{n}\left(Y_i-\exp\left(\textbf{x}_i^T\widehat{\textbf{b}}\right)\right)\textbf{x}_i=\textbf{0}$$
+In particular, the mean of the fitted values $\widehat{\lambda}_i:=\exp\left(\textbf{x}_i^T\widehat{\textbf{b}}\right)$ equals the mean of the $Y_i$.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Gradient.} The derivative of $Y_i\,\textbf{x}_i^T\textbf{b}-\exp\left(\textbf{x}_i^T\textbf{b}\right)$ with respect to $\textbf{b}$ is $\left(Y_i-\exp\left(\textbf{x}_i^T\textbf{b}\right)\right)\textbf{x}_i$: the stated system expresses that the gradient of $\ell$ vanishes.
+\item \textsc{Concavity.} Differentiating a second time, we obtain the Hessian matrix $-\sum_{i=1}^n\lambda_i\textbf{x}_i\textbf{x}_i^T$. For any non-zero vector $\textbf{v}$, $\textbf{v}^T\left(\sum_{i=1}^n\lambda_i\textbf{x}_i\textbf{x}_i^T\right)\textbf{v}=\sum_{i=1}^n\lambda_i\left(\textbf{x}_i^T\textbf{v}\right)^2$, a sum of non-negative terms, which is zero only if $\textbf{X}\textbf{v}=\textbf{0}$, which the rank assumption rules out. The Hessian is therefore negative definite, and $\ell$ is strictly concave: a point where the gradient vanishes is the unique maximum.
+\item \textsc{Mean of the fitted values.} The first component of $\textbf{x}_i$ equals 1: the first equation of the system reads $\sum_{i=1}^n\left(Y_i-\widehat{\lambda}_i\right)=0$.
+\end{itemize}
+\end{proof}
+
+The system has no explicit solution: it is solved numerically, by the Newton-Raphson algorithm. The likelihood equations involve only the conditional expectation of $Y_i$, and not the rest of the Poisson distribution. This remark, developed by \citet{Gourieroux1984}, has an important consequence.
+
+\begin{prop}[Moment condition]
+Assume only that $\E{Y_i\,|\,\textbf{x}_i}=\exp\left(\textbf{x}_i^T\textbf{b}_0\right)$, without any assumption on the distribution of $Y_i$. Then:
+$$\E{\left(Y_i-\exp\left(\textbf{x}_i^T\textbf{b}_0\right)\right)\textbf{x}_i}=\textbf{0}$$
+\end{prop}
+
+\begin{proof}
+By the law of total expectation, the expectation in question is that of $\left(\E{Y_i\,|\,\textbf{x}_i}-\exp\left(\textbf{x}_i^T\textbf{b}_0\right)\right)\textbf{x}_i$, which is zero by assumption.
+\end{proof}
+
+The Poisson estimator solves the empirical counterpart of this condition: it remains consistent as soon as the conditional expectation is correctly specified, even if the data do not follow a Poisson distribution. It is then called a \emph{pseudo-maximum likelihood} estimator. On the other hand, the usual standard errors, which rely on the equality of the expectation and the variance, are no longer valid: they must be replaced by robust standard errors, built on the same principle as White's.
+
+\subsubsection{Overdispersion and the negative binomial distribution}
+
+In practice, the variance of a count often exceeds its expectation: this is \emph{overdispersion}. It arises in particular when unobserved factors make the intensity of events vary from one individual to another. \citet{CameronTrivedi1990} propose to test it by assuming $\Var{Y_i\,|\,\textbf{x}_i}=(1+\alpha)\lambda_i$, or $\lambda_i+\alpha\lambda_i^2$, and testing $(H_0):\alpha=0$ against $(H_1):\alpha>0$ with an auxiliary regression. The negative binomial distribution models this heterogeneity directly.
+
+\begin{prop}[Mixture of Poisson distributions]
+Let $\nu$ be a strictly positive random variable, with expectation 1 and variance $1/\theta$, where $\theta>0$, and $Y$ a variable which, conditionally on $\nu$, follows a Poisson distribution with parameter $\lambda\nu$. Then $\E{Y}=\lambda$ and:
+$$\Var{Y}=\lambda+\dfrac{\lambda^2}{\theta}$$
+\end{prop}
+
+\begin{proof}
+By the proposition on the moments of the Poisson distribution, $\E{Y\,|\,\nu}=\Var{Y\,|\,\nu}=\lambda\nu$. The law of total expectation gives $\E{Y}=\E{\lambda\nu}=\lambda$, and the variance decomposition formula gives $\Var{Y}=\E{\Var{Y\,|\,\nu}}+\Var{\E{Y\,|\,\nu}}=\lambda+\lambda^2\Var{\nu}$, hence the result.
+\end{proof}
+
+When $\nu$ follows a gamma distribution, $Y$ follows a negative binomial distribution. The parameter $\theta$ measures heterogeneity: the Poisson distribution is the limiting case where $\theta$ tends to infinity. The coefficients are interpreted as in the Poisson model.
+
+\begin{code}
+The \texttt{DoctorVisits} dataset, studied by \citet{CameronTrivedi1986}, comes from the 1977-1978 Australian Health Survey: for 5~190 adults, it gives the number of doctor visits during the previous two weeks, sex, age (in hundreds of years), annual income (in tens of thousands of dollars), the number of illnesses and of days of reduced activity during the two weeks, and a health score, which is higher the worse the health:
+
+\begin{lstlisting}
+library(AER) # Données DoctorVisits, test de surdispersion, écarts-types robustes
+library(MASS) # Régression binomiale négative
+data("DoctorVisits")
+c(mean(DoctorVisits$visits), var(DoctorVisits$visits)) # Moyenne et variance des consultations
+m <- glm(visits ~ gender + age + income + illness + reduced + health, family = poisson, data = DoctorVisits)
+summary(m)
+round(exp(coef(m)), 3) # Rapports de taux d'incidence
+dispersiontest(m) # Test de surdispersion
+coeftest(m, vcov = sandwich) # Écarts-types robustes à la surdispersion
+nb <- glm.nb(visits ~ gender + age + income + illness + reduced + health, data = DoctorVisits)
+summary(nb)
+AIC(m, nb)
+\end{lstlisting}
+
+The mean number of visits is 0.30, for a variance of 0.64: the data are overdispersed. In the Poisson model, each additional illness multiplies the mean number of visits by $\exp(0{,}198)\approx 1{,}22$, an increase of 22\%, and each day of reduced activity multiplies it by 1.14; with equal characteristics, women visit 21\% more often than men. Income has no significant effect. The overdispersion test estimates the ratio of the variance to the expectation at 1.41, with a statistic of 6.59: the equidispersion hypothesis is rejected. The robust standard errors are thus about 1.4 times larger than the usual standard errors, but all the significant effects remain so. The negative binomial regression, with $\widehat{\theta}=0{,}93$, gives similar coefficients and a much lower Akaike criterion (6~428 against 6~743): it describes the distribution of visits better, in particular the proportion of zeros, observed at 79.8\%, which the Poisson model underestimates at 77.3\%.
+\end{code}
+
+\subsection{Censored data: the Tobit model}
+
+\subsubsection{Latent variable and censoring}
+
+Many variables are zero for a large part of the population and strictly positive for the rest: hours worked, spending on durable goods, the amount given to charities. \citet{Tobin1958} proposes to represent them as the positive part of a latent variable, which follows a classical linear model.
+
+\begin{defi}[Tobit model]
+Assume that $Y_i^\star=\textbf{x}_i^T\textbf{b}+u_i$, where the $u_i$ are independent of the $\textbf{x}_i$, independent of each other and distributed as $\mathcal N(0,\sigma^2)$. We do not observe $Y_i^\star$, but only:
+$$Y_i=\max\left(0,Y_i^\star\right)$$
+\end{defi}
+
+We write $\Phi$ and $\varphi$ for the distribution function and the density of the standard normal distribution, and $z_i:=\textbf{x}_i^T\textbf{b}/\sigma$.
+
+\begin{prop}[Expectations in the Tobit model]
+In the Tobit model, $\P\left(Y_i=0\,|\,\textbf{x}_i\right)=1-\Phi(z_i)$ as well as:
+$$\E{Y_i\,|\,\textbf{x}_i,Y_i>0}=\textbf{x}_i^T\textbf{b}+\sigma\,\dfrac{\varphi(z_i)}{\Phi(z_i)}\qquad\E{Y_i\,|\,\textbf{x}_i}=\Phi(z_i)\,\textbf{x}_i^T\textbf{b}+\sigma\varphi(z_i)$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{A Gaussian lemma.} Let $U$ be distributed as $\mathcal N(0,1)$ and $c$ a real number. Since $\varphi'(u)=-u\varphi(u)$, we have $\int_c^{+\infty}u\varphi(u)\,\dd u=\varphi(c)$, hence $\E{U\,|\,U>c}=\varphi(c)/\left(1-\Phi(c)\right)$.
+\item \textsc{Probability of censoring.} Setting $U_i:=u_i/\sigma$, distributed as $\mathcal N(0,1)$, we have $Y_i=0$ if, and only if, $U_i\leq-z_i$, an event of probability $\Phi(-z_i)=1-\Phi(z_i)$.
+\item \textsc{Truncated expectation.} We have $Y_i>0$ if, and only if, $U_i>-z_i$. The lemma, the evenness of $\varphi$ and the equality $1-\Phi(-z_i)=\Phi(z_i)$ give $\E{Y_i\,|\,\textbf{x}_i,Y_i>0}=\textbf{x}_i^T\textbf{b}+\sigma\E{U_i\,|\,U_i>-z_i}=\textbf{x}_i^T\textbf{b}+\sigma\varphi(z_i)/\Phi(z_i)$.
+\item \textsc{Expectation.} Since $Y_i$ is zero on the complementary event, $\E{Y_i\,|\,\textbf{x}_i}=\P\left(Y_i>0\,|\,\textbf{x}_i\right)\E{Y_i\,|\,\textbf{x}_i,Y_i>0}$, which gives the second formula.
+\end{itemize}
+\end{proof}
+
+Neither expectation is linear in $\textbf{x}_i$: regressing $Y_i$ on $\textbf{x}_i$ by least squares, on the whole sample or on the positive observations only, gives biased estimators of $\textbf{b}$. On the positive observations, the term $\sigma\varphi(z_i)/\Phi(z_i)$ plays the role of an omitted variable, correlated with $\textbf{x}_i$. The ratio $\varphi/\Phi$ is called the \emph{inverse Mills ratio}.
+
+\subsubsection{Likelihood and marginal effects}
+
+A zero observation contributes to the likelihood through its probability, a positive observation through its density. The logarithm of the likelihood is therefore:
+$$\ell(\textbf{b},\sigma)=\dsum{i\,:\,Y_i=0}{}\ln\left(1-\Phi\left(\dfrac{\textbf{x}_i^T\textbf{b}}{\sigma}\right)\right)+\dsum{i\,:\,Y_i>0}{}\left(\ln\varphi\left(\dfrac{Y_i-\textbf{x}_i^T\textbf{b}}{\sigma}\right)-\ln\sigma\right)$$
+It is maximised numerically. The coefficients $\textbf{b}$ measure the effects of the explanatory variables on the latent variable, not on the observed variable.
+
+\begin{prop}[Marginal effect]
+If the $j$-th explanatory variable is continuous, the marginal effect of $x_{i,j}$ on the expectation of the observed variable is:
+$$\dfrac{\partial\E{Y_i\,|\,\textbf{x}_i}}{\partial x_{i,j}}=\Phi(z_i)\,b_j$$
+\end{prop}
+
+\begin{proof}
+We differentiate the expression of $\E{Y_i\,|\,\textbf{x}_i}$, using $\partial z_i/\partial x_{i,j}=b_j/\sigma$, $\Phi'=\varphi$, $\varphi'(z)=-z\varphi(z)$ and $\textbf{x}_i^T\textbf{b}=\sigma z_i$:
+$$\dfrac{\partial\E{Y_i\,|\,\textbf{x}_i}}{\partial x_{i,j}}=\varphi(z_i)\,\dfrac{b_j}{\sigma}\,\sigma z_i+\Phi(z_i)\,b_j-\sigma z_i\varphi(z_i)\,\dfrac{b_j}{\sigma}=\Phi(z_i)\,b_j$$
+\end{proof}
+
+The marginal effect is therefore the coefficient multiplied by the probability of being uncensored, which lies between 0 and 1: it is summarised by the average marginal effect, $b_j$ multiplied by the mean of the $\Phi(\widehat{z}_i)$. The Tobit model relies on strong assumptions: if the disturbances are not normal or are heteroscedastic, the maximum likelihood estimator is no longer consistent. It also imposes that the same variables, with the same coefficients, determine whether the variable is positive and the level reached, a restriction that the Heckman model makes it possible to relax.
+
+\begin{code}
+The \texttt{Affairs} dataset, compiled by \citet{Fair1978} from a 1969 survey, gives for 601 married people the number of extramarital affairs during the past year, zero for 75\% of them, as well as age, the length of the marriage, religiousness and the rating of the marriage (from 1 to 5), and occupational category:
+
+\begin{lstlisting}
+library(AER) # Données Affairs et fonction tobit
+data("Affairs")
+mean(Affairs$affairs == 0) # Part des observations censurées en 0
+f <- affairs ~ age + yearsmarried + religiousness + occupation + rating
+round(coef(lm(f, data = Affairs)), 3) # MCO sur l'échantillon complet
+tob <- tobit(f, left = 0, data = Affairs)
+summary(tob)
+z <- predict(tob, type = "lp") / tob$scale # Indice x'b/sigma de chaque individu
+mean(pnorm(z)) # Facteur d'échelle moyen
+round(mean(pnorm(z)) * coef(tob), 3) # Effets marginaux moyens sur E(Y|x)
+\end{lstlisting}
+
+The Tobit model estimates $\widehat{\sigma}=8{,}25$ and, for the rating of the marriage, a coefficient of $-2{,}28$ on the latent variable. The mean probability of being uncensored is 0.256: one more point in the rating of the marriage reduces the expected number of affairs on average by $0{,}256\times 2{,}28\approx 0{,}58$. Religiousness ($-0{,}43$ as an average marginal effect) and the length of the marriage ($+0{,}14$ per year) also have significant effects. Least squares on the whole sample give effects of the same sign but of different magnitude ($-0{,}71$ for the rating of the marriage), because they fit a straight line to an expectation that is not linear.
+\end{code}
+
+\subsection{Selection bias: the Heckman model}
+
+\subsubsection{The selection problem}
+
+We want to estimate the wage equation of married women. The wage is observed only for those who work, and the decision to work is not random: it depends in particular on the wage they could obtain. Working women are therefore not representative, and the regression of the wage on the sample of working women may be biased. \citet{Heckman1979} shows that this selection bias can be analysed as an omitted variable problem.
+
+\begin{defi}[Selection model]
+The model comprises a selection equation and an equation of interest:
+$$D_i=\Ind_{\left\{\textbf{z}_i^T\textbf{g}+v_i>0\right\}}\qquad Y_i=\textbf{x}_i^T\textbf{b}+u_i$$
+where $Y_i$ is observed only if $D_i=1$, and where the pairs $(u_i,v_i)$ are independent of the explanatory variables, independent of each other, and follow a centred bivariate normal distribution, with $\Var{v_i}=1$, $\Var{u_i}=\sigma^2$ and $\Cov{u_i,v_i}=\rho\sigma$.
+\end{defi}
+
+The variance of $v_i$ is set to 1 because only the sign of $\textbf{z}_i^T\textbf{g}+v_i$ is observed: the selection equation is a probit model. The coefficient $\rho$ measures the correlation between the unobservables of the two equations.
+
+\begin{prop}[Expectation on the selected sample]
+In the selection model, writing $\lambda(c):=\varphi(c)/\Phi(c)$ for the inverse Mills ratio:
+$$\E{Y_i\,|\,\textbf{x}_i,\textbf{z}_i,D_i=1}=\textbf{x}_i^T\textbf{b}+\rho\sigma\,\lambda\left(\textbf{z}_i^T\textbf{g}\right)$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Decomposition of the disturbance.} Let $e_i:=u_i-\rho\sigma v_i$. The pair $(e_i,v_i)$ is Gaussian, and $\Cov{e_i,v_i}=\rho\sigma-\rho\sigma=0$: $e_i$ is independent of $v_i$, and centred.
+\item \textsc{Conditioning.} The event $D_i=1$ reads $v_i>-\textbf{z}_i^T\textbf{g}$. Since $e_i$ is independent of $v_i$ and of the explanatory variables, $\E{u_i\,|\,\textbf{x}_i,\textbf{z}_i,D_i=1}=\rho\sigma\E{v_i\,|\,v_i>-\textbf{z}_i^T\textbf{g}}$.
+\item \textsc{Conclusion.} The Gaussian lemma used for the Tobit model gives $\E{v_i\,|\,v_i>-c}=\varphi(-c)/\left(1-\Phi(-c)\right)=\lambda(c)$ for every real $c$, hence the result.
+\end{itemize}
+\end{proof}
+
+Regressing $Y_i$ on $\textbf{x}_i$ in the selected sample therefore amounts to omitting the variable $\lambda\left(\textbf{z}_i^T\textbf{g}\right)$. The estimators are biased only if $\rho\neq 0$, that is, if the unobservables that push towards participation are correlated with those that determine $Y_i$, and if this omitted variable is correlated with $\textbf{x}_i$.
+
+\subsubsection{Heckman's two-step correction}
+
+The previous proposition suggests a two-step estimation method:
+\begin{enumerate}[leftmargin=*]
+\item Estimate the probit model of $D_i$ on $\textbf{z}_i$ on the whole sample, and compute for each selected individual $\widehat{\lambda}_i:=\lambda\left(\textbf{z}_i^T\widehat{\textbf{g}}\right)$.
+\item Regress by least squares $Y_i$ on $\textbf{x}_i$ and $\widehat{\lambda}_i$ on the selected sample. The coefficients of $\textbf{x}_i$ estimate $\textbf{b}$, and that of $\widehat{\lambda}_i$ estimates $\rho\sigma$.
+\end{enumerate}
+The Student test of nullity of the coefficient of $\widehat{\lambda}_i$ is a test of the absence of selection bias. When this coefficient is not zero, the standard errors of the second step must be corrected, because $\widehat{\lambda}_i$ is estimated: one uses the formulas of \citet{Heckman1979} or the bootstrap. The two equations can also be estimated simultaneously by maximum likelihood.
+
+Identification requires a precaution. If $\textbf{z}_i=\textbf{x}_i$, the variable $\widehat{\lambda}_i$ is merely a non-linear function of the variables of the equation of interest, often almost linear over the range of the data: it is then highly correlated with $\textbf{x}_i$, and the estimates are imprecise. An \emph{exclusion restriction} is therefore imposed: at least one variable of the selection equation influences participation without directly influencing $Y_i$.
+
+\begin{code}
+The \texttt{PSID1976} dataset, studied by \citet{Mroz1987}, describes 753 married women in 1975, 428 of whom work. The selection equation involves age, household income, the presence of children and education; the wage equation, experience, education and living in a city. Age, household income and the presence of children are excluded from the wage equation:
+
+\begin{lstlisting}
+library(AER) # Données PSID1976
+data("PSID1976")
+d <- PSID1976
+d$activite <- as.integer(d$participation == "yes") # Participation au marché du travail
+d$enfants <- as.integer(d$youngkids + d$oldkids > 0) # Présence d'enfants dans le ménage
+d$revenu <- d$fincome / 1000 # Revenu du ménage, en milliers de dollars
+mean(d$activite)
+probit <- glm(activite ~ age + I(age^2) + revenu + enfants + education, family = binomial(link = "probit"), data = d)
+summary(probit) # Première étape : équation de sélection
+zg <- predict(probit, type = "link")
+d$mills <- dnorm(zg) / pnorm(zg) # Inverse du ratio de Mills
+actives <- subset(d, activite == 1)
+naif <- lm(log(wage) ~ experience + I(experience^2) + education + city, data = actives)
+heck <- lm(log(wage) ~ experience + I(experience^2) + education + city + mills, data = actives)
+round(cbind(naif = c(coef(naif), mills = NA), heckman = coef(heck)), 4) # Seconde étape
+summary(heck)$coefficients["mills", ]
+\end{lstlisting}
+
+The presence of children reduces the probability of working, education increases it. On the sample of working women, least squares estimate the return to one year of education at 10.6\%; Heckman's correction brings it down to 8.4\%. The coefficient of the inverse Mills ratio is $-0{,}37$, with a t statistic of $-1{,}40$: the absence of selection bias is not rejected at the 5\% level. This test is valid under the null hypothesis, but the other standard errors of the second step should be corrected: R's \texttt{sampleSelection} package does so, and also gives the maximum likelihood estimate.
+\end{code}
+
+\section{Quantile regression and the bootstrap}
+
+Linear regression describes the expectation of the dependent variable conditionally on the explanatory variables. Two groups can nevertheless have the same mean and very different distributions, and a policy may mainly affect the bottom or the top of a distribution. Quantile regression, introduced by \citet{KoenkerBassett1978}, estimates the effect of the explanatory variables on each quantile of the conditional distribution. Its standard errors, like those of many estimators, have no simple expression: the bootstrap of \citet{Efron1979} makes it possible to obtain them by simulation, from the sample itself.
+
+\subsection{Quantile regression}
+
+\subsubsection{Quantiles as solutions of a minimisation problem}
+
+The mean of a random variable minimises the expectation of the squared deviation, and the median the expectation of its absolute value. The other quantiles minimise an asymmetric loss.
+
+\begin{defi}[Quantile loss function]
+For $\tau\in\left]0,1\right[$, the function $\rho_\tau$ is defined on $\R$ by:
+$$\rho_\tau(u):=u\left(\tau-\Ind_{\{u<0\}}\right)$$
+\end{defi}
+
+The function $\rho_\tau$ is piecewise affine and convex: it equals $\tau u$ for $u\geq 0$ and $(\tau-1)u$ for $u<0$. Positive deviations are penalised with weight $\tau$, negative deviations with weight $1-\tau$; for $\tau=1/2$, $\rho_\tau(u)=|u|/2$.
+
+\begin{prop}[Characterisation of quantiles]
+Let $Y$ be a random variable with an expectation, whose distribution function $F$ is continuous and strictly increasing. For every $\tau\in\left]0,1\right[$, the function $q\mapsto\E{\rho_\tau(Y-q)}$ reaches its minimum at a unique point: the quantile of order $\tau$ of $Y$, $q_\tau:=F^{-1}(\tau)$.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Writing the loss.} Separating positive and negative deviations, we obtain:
+$$\E{\rho_\tau(Y-q)}=\tau\E{(Y-q)\Ind_{\{Y>q\}}}+(1-\tau)\E{(q-Y)\Ind_{\{Y<q\}}}$$
+\item \textsc{Derivative.} For $h>0$, the first term decreases by at least $\tau h\,\P(Y>q+h)$ and at most $\tau h\,\P(Y>q)$ when $q$ becomes $q+h$. Since $F$ is continuous, its derivative at $q$ is therefore $-\tau\left(1-F(q)\right)$, and likewise that of the second term is $(1-\tau)F(q)$. The derivative of the loss is thus $F(q)-\tau$.
+\item \textsc{Minimum.} This derivative is strictly increasing in $q$, negative for $q<q_\tau$ and positive for $q>q_\tau$: the loss is strictly decreasing then strictly increasing, and its minimum is reached at $q_\tau$ only.
+\end{itemize}
+\end{proof}
+
+\subsubsection{Estimation and interpretation}
+
+\begin{defi}[Quantile regression]
+The quantile regression model of order $\tau$ assumes that the quantile of order $\tau$ of $Y_i$ conditionally on $\textbf{x}_i$ is $\textbf{x}_i^T\textbf{b}(\tau)$. The quantile regression estimator is:
+$$\widehat{\textbf{b}}(\tau)\in\underset{\textbf{b}\in\R^{k+1}}{\text{argmin}}\dsum{i=1}{n}\rho_\tau\left(Y_i-\textbf{x}_i^T\textbf{b}\right)$$
+\end{defi}
+
+The criterion is not differentiable everywhere: it is minimised by linear programming, and the solution has no explicit expression. Median regression, for $\tau=1/2$, minimises the sum of the absolute values of the residuals; it is much less sensitive than least squares to extreme values of $Y_i$. The coefficient $b_j(\tau)$ measures the effect of a variable on the quantile of order $\tau$ of the conditional distribution: it does not say how the variable of a given individual changes, but how the distribution is distorted. Since quantiles are preserved by increasing transformations, the conditional quantile of $\ln Y_i$ is the logarithm of that of $Y_i$, which is not true of the expectation. The following proposition explains when the coefficients vary with $\tau$.
+
+\begin{prop}[Location-scale model]
+Assume that $Y_i=\textbf{x}_i^T\textbf{b}+\left(\textbf{x}_i^T\textbf{g}\right)\varepsilon_i$, where $\textbf{x}_i^T\textbf{g}>0$ and where $\varepsilon_i$ is independent of $\textbf{x}_i$, with a continuous and strictly increasing distribution function $F_\varepsilon$. Then the conditional quantile of order $\tau$ of $Y_i$ is:
+$$q_\tau\left(Y_i\,|\,\textbf{x}_i\right)=\textbf{x}_i^T\left(\textbf{b}+F_\varepsilon^{-1}(\tau)\,\textbf{g}\right)$$
+\end{prop}
+
+\begin{proof}
+Since $\textbf{x}_i^T\textbf{g}>0$ and $\varepsilon_i$ is independent of $\textbf{x}_i$, we have, for every real $q$, $\P\left(Y_i\leq\textbf{x}_i^T\textbf{b}+\left(\textbf{x}_i^T\textbf{g}\right)q\,|\,\textbf{x}_i\right)=\P\left(\varepsilon_i\leq q\right)=F_\varepsilon(q)$. This probability equals $\tau$ for $q=F_\varepsilon^{-1}(\tau)$, hence the result.
+\end{proof}
+
+If the disturbances are homoscedastic, $\textbf{x}_i^T\textbf{g}$ is a constant: only the intercept of the model depends on $\tau$, and all the quantile regression lines are parallel. Slopes that vary with $\tau$ therefore signal that the dispersion of $Y_i$ depends on the explanatory variables; \citet{KoenkerBassett1982} derive a heteroscedasticity test from this.
+
+\begin{code}
+The \texttt{engel} dataset contains Ernst Engel's data on the annual income and food expenditure of 235 Belgian working-class households in the nineteenth century, in Belgian francs:
+
+\begin{lstlisting}
+library(quantreg) # Régression quantile et données engel
+data("engel")
+mco <- lm(foodexp ~ income, data = engel)
+coef(mco)
+rq_tau <- rq(foodexp ~ income, tau = c(0.1, 0.25, 0.5, 0.75, 0.9), data = engel)
+round(coef(rq_tau), 3) # Une colonne par quantile
+summary(rq(foodexp ~ income, tau = 0.5, data = engel), se = "nid") # Régression médiane
+anova(rq(foodexp ~ income, tau = 0.25, data = engel), rq(foodexp ~ income, tau = 0.75, data = engel)) # Égalité des pentes
+plot(engel$income, engel$foodexp, xlab = "Revenu", ylab = "Dépense alimentaire")
+for (j in 1:5) abline(coef(rq_tau)[, j], col = "grey40")
+abline(mco, col = "red", lty = 2)
+\end{lstlisting}
+
+The least squares slope is 0.485: one more franc of income increases mean food expenditure by 0.49 franc. The quantile regression slopes increase with $\tau$: 0.40 for the first decile, 0.47 for the first quartile, 0.56 for the median, 0.64 for the third quartile and 0.69 for the last decile. The lines move apart as income increases: the dispersion of food expenditure grows with income, and the test of equality of the slopes of the two quartiles clearly rejects it ($F=30{,}9$). The median slope exceeds the least squares slope, which a few very high-income households with relatively low food expenditure pull down.
+\end{code}
+
+\subsection{The bootstrap}
+
+\subsubsection{The principle of the bootstrap}
+
+To judge the precision of an estimator $\widehat{\theta}=T(X_1,\ldots,X_n)$, one would need to know its distribution, which depends on the unknown distribution $F$ of the observations. When this distribution has no simple expression, as for a median, a ratio or Heckman's two-step estimator, \citet{Efron1979} proposes to replace $F$ by the empirical distribution of the sample.
+
+\begin{defi}[Non-parametric bootstrap]
+The empirical distribution $F_n$ of the sample $(x_1,\ldots,x_n)$ assigns probability $1/n$ to each observation. A bootstrap sample $(X_1^\star,\ldots,X_n^\star)$ consists of $n$ independent draws from $F_n$, that is, of $n$ draws with replacement among the observations. The draw is repeated $B$ times, the estimator $\widehat{\theta}^\star_b:=T(X_{1}^\star,\ldots,X_{n}^\star)$ is computed each time, and the standard error of $\widehat{\theta}$ is estimated by the empirical standard deviation of the $\widehat{\theta}^\star_b$.
+\end{defi}
+
+The percentile confidence interval, at level $1-\alpha$, has as bounds the quantiles of orders $\alpha/2$ and $1-\alpha/2$ of the $\widehat{\theta}^\star_b$. $B$ is generally taken between 1~000 and 2~000: the simulation error then becomes negligible compared with the sampling uncertainty.
+
+\begin{prop}[Composition of a bootstrap sample]
+The probability that a given observation does not appear in a bootstrap sample is $\left(1-1/n\right)^n$, which tends to $\ee^{-1}\approx 0{,}368$ as $n$ tends to infinity.
+\end{prop}
+
+\begin{proof}
+Each of the $n$ independent draws misses the observation with probability $1-1/n$, hence the probability $\left(1-1/n\right)^n=\exp\left(n\ln(1-1/n)\right)$. Since $\ln(1-x)\sim -x$ as $x$ tends to 0, the exponent tends to $-1$.
+\end{proof}
+
+A bootstrap sample therefore contains on average about 63\% of the distinct observations, some of them several times. The case of the mean shows that the method recovers the known formulas.
+
+\begin{prop}[Bootstrap of the mean]
+Conditionally on the observed sample, the bootstrap mean $\overline{X}^\star$ has expectation $\overline{x}$ and variance $\widehat{\sigma}^2/n$, where $\widehat{\sigma}^2:=\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2$.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{One draw.} Each $X_j^\star$ takes the value $x_i$ with probability $1/n$: its expectation is $\overline{x}$, and its variance $\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2=\widehat{\sigma}^2$.
+\item \textsc{The mean.} By linearity, $\overline{X}^\star$ has expectation $\overline{x}$, and since the draws are independent, its variance is $n\widehat{\sigma}^2/n^2=\widehat{\sigma}^2/n$.
+\end{itemize}
+\end{proof}
+
+The bootstrap variance of the mean is therefore the usual estimator $s^2/n$ of the variance of $\overline{X}$, up to the factor $(n-1)/n$: the bootstrap reproduces the known formula, and applies in the same way where no formula exists. It nevertheless has limits: it fails for extreme statistics such as the maximum, requires precautions for dependent data, which are then resampled in blocks, and remains an asymptotic approximation.
+
+\subsubsection{Bootstrapping a regression}
+
+In a regression, one can resample in two ways:
+\begin{itemize}[leftmargin=*]
+\item The \emph{pairs bootstrap} draws with replacement $n$ pairs $(Y_i,\textbf{x}_i)$ and re-estimates the model on each sample. It does not assume that the disturbances have the same variance: it is robust to heteroscedasticity.
+\item The \emph{residual bootstrap} keeps the $\textbf{x}_i$, draws with replacement $n$ residuals $\widehat{u}_i^\star$ and builds $Y_i^\star:=\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{u}_i^\star$. It assumes independent and identically distributed disturbances, hence homoscedastic ones.
+\end{itemize}
+
+\begin{code}
+We return to Engel's data. We first estimate the standard error of the median income, for which there is no simple formula, then the standard errors of the least squares slope by the two bootstrap methods, which we compare with the usual standard errors and with White's:
+
+\begin{lstlisting}
+library(boot) # Fonctions boot et boot.ci
+library(sandwich) # Écarts-types de White
+library(quantreg) # Données engel
+data("engel")
+mediane <- function(x, i) median(x[i]) # Statistique calculée sur l'échantillon tiré
+set.seed(1)
+b1 <- boot(engel$income, mediane, R = 2000)
+b1 # Médiane, biais et écart-type bootstrap
+boot.ci(b1, type = "perc") # Intervalle des percentiles
+mco <- lm(foodexp ~ income, data = engel)
+pente <- function(d, i) coef(lm(foodexp ~ income, data = d[i, ]))[2]
+set.seed(1)
+b2 <- boot(engel, pente, R = 2000) # Bootstrap des couples
+residus <- residuals(mco)
+ajustes <- fitted(mco)
+pente_res <- function(r, i) coef(lm(ajustes + r[i] ~ engel$income))[2]
+set.seed(1)
+b3 <- boot(residus, pente_res, R = 2000) # Bootstrap des résidus
+round(c(mco = summary(mco)$coef[2, 2], white = sqrt(vcovHC(mco, type = "HC1")[2, 2]),
+        couples = sd(b2$t), residus = sd(b3$t)), 4) # Quatre écarts-types de la pente
+boot.ci(b2, type = "perc")
+\end{lstlisting}
+
+The median income is 884 francs, with a bootstrap standard error of 25 and a 95\% percentile interval of $[830\,;\,927]$. For the slope, the usual standard error is 0.014, and so is that of the residual bootstrap: both assume homoscedasticity. White's standard error is 0.052, and that of the pairs bootstrap 0.051: they are more than three times larger. As quantile regression showed, the dispersion of expenditure grows with income; the usual standard errors therefore greatly underestimate the uncertainty, and the percentile interval of the pairs bootstrap, $[0{,}41\,;\,0{,}59]$, has the right order of magnitude.
+\end{code}
+
+\section{Conclusion: choosing a model according to the dependent variable}
+
+The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model. All three are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable.
+
+Quantile regression describes the effect of the explanatory variables on the whole conditional distribution. The bootstrap estimates the precision of an estimator by resampling the data, without a formula.
+
+\subsubsection{Three models for limited dependent variables}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Model & Conditional expectation & Reading the coefficients\\
+\hline
+Poisson (\lien{7.1.1}) & $\exp\left(\textbf{x}_i^T\textbf{b}\right)$ & $\exp(b_j)$: incidence rate ratio\\
+Tobit (\lien{7.1.2}) & $\Phi(z_i)\,\textbf{x}_i^T\textbf{b}+\sigma\varphi(z_i)$ & marginal effect $\Phi(z_i)\,b_j$\\
+Heckman (\lien{7.1.3}) & $\textbf{x}_i^T\textbf{b}+\rho\sigma\,\lambda\left(\textbf{z}_i^T\textbf{g}\right)$ if $D_i=1$ & $b_j$, once selection is corrected\\
+\hline
+\end{tabular}
+\end{center}
+
+In the Poisson model, the conditional expectation and variance are equal; the estimator remains consistent if only the expectation is correctly specified, provided robust standard errors are used. The negative binomial distribution, a mixture of Poisson distributions, allows a variance greater than the expectation (subsection \lien{7.1.1}):
+$$\Var{Y_i\,|\,\textbf{x}_i}=\lambda_i+\dfrac{\lambda_i^2}{\theta}$$
+In the Tobit model, $Y_i=\max\left(0,\textbf{x}_i^T\textbf{b}+u_i\right)$ with $u_i$ distributed as $\mathcal N(0,\sigma^2)$, and $z_i=\textbf{x}_i^T\textbf{b}/\sigma$. Least squares are biased, on the whole sample as on the positive observations (subsection \lien{7.1.2}). Heckman's correction first estimates a selection probit, then adds the inverse Mills ratio $\lambda=\varphi/\Phi$ to the equation of interest; a variable that influences selection without influencing $Y_i$ is needed for solid identification (subsection \lien{7.1.3}).
+
+\subsubsection{Quantile regression and the bootstrap}
+
+The quantile of order $\tau$ minimises the expectation of the loss $\rho_\tau(u)=u\left(\tau-\Ind_{\{u<0\}}\right)$, and quantile regression minimises its empirical counterpart (subsection \lien{7.2.1}):
+$$\widehat{\textbf{b}}(\tau)\in\underset{\textbf{b}}{\text{argmin}}\dsum{i=1}{n}\rho_\tau\left(Y_i-\textbf{x}_i^T\textbf{b}\right)$$
+If the disturbances are homoscedastic, only the intercepts depend on $\tau$; slopes that vary with $\tau$ signal a dispersion that depends on the explanatory variables. The bootstrap draws $B$ samples with replacement, re-estimates the model on each, and takes the standard deviation of the estimates; the pairs bootstrap is robust to heteroscedasticity, the residual bootstrap is not (subsection \lien{7.2.2}).
+
+\subsubsection{Standard method}
+
+\begin{enumerate}[leftmargin=*]
+\item Examine the distribution of the dependent variable: integer values, share of zeros, missing observations for part of the sample.
+\item For a count, estimate a Poisson model, test for overdispersion, and switch to the negative binomial distribution or to robust standard errors if it is significant.
+\item For a censored variable, estimate a Tobit model and present the average marginal effects, not the coefficients of the latent variable.
+\item For a variable observed on a selected subsample, justify an exclusion restriction, then estimate the Heckman model and test the nullity of the coefficient of the inverse Mills ratio.
+\item When the dispersion or the tails of the distribution matter, supplement the regression with quantile regressions, and estimate the precision of estimators without a simple formula by the bootstrap.
+\end{enumerate}
+
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Reading the coefficients of a Tobit model as effects on the observed variable: they refer to the latent variable.
+\item Using the usual standard errors of the Poisson model on overdispersed data.
+\item Estimating a Heckman model without an exclusion variable, relying solely on the non-linearity of the inverse Mills ratio.
+\item Interpreting the coefficient of a quantile regression as the effect on the individuals located at that quantile.
+\item Resampling the residuals of a heteroscedastic model, or dependent observations without taking their dependence into account.
+\end{itemize}
+\end{vigilance}

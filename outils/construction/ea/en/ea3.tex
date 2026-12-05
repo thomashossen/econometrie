@@ -36,7 +36,7 @@ The price to pay is twofold. On the one hand, the effect of a time-invariant var
 \subsubsection{An example: beer tax and road mortality}
 
 \begin{code}
-The \texttt{Fatalities} data set of the \texttt{AER} package follows the 48 contiguous states of the United States from 1982 to 1988. The road mortality rate per 10,000 inhabitants is computed and regressed on the beer tax, in 1988 dollars per case, first in cross-section for each of the years 1982 and 1988:
+The \texttt{Fatalities} data set of the \texttt{AER} package follows the 48 contiguous states of the United States from 1982 to 1988. The road mortality rate per 10~000 inhabitants is computed and regressed on the beer tax, in 1988 dollars per case, first in cross-section for each of the years 1982 and 1988:
 
 \begin{lstlisting}
 library(AER)                    # données Fatalities
@@ -48,7 +48,7 @@ coef(lm(frate ~ beertax, data = subset(Fatalities, year == "1982")))   # coupe d
 coef(lm(frate ~ beertax, data = subset(Fatalities, year == "1988")))   # coupe de 1988
 \end{lstlisting}
 
-The panel has 336 observations. The average mortality rate is 2.04 deaths per 10,000 inhabitants, and the average tax 0.51 dollars per case. The two cross-section regressions give a positive slope, of 0.15 in 1982 and 0.44 in 1988: the states that tax beer more would have more fatal accidents. This counter-intuitive result is explained by unobserved heterogeneity: traffic density, the state of the roads or driving habits differ from one state to another and may be correlated with taxation. The between-individual variability of the mortality rate is indeed nine times larger than its within-individual variability. The relation between the changes from 1982 to 1988 is therefore estimated:
+The panel has 336 observations. The average mortality rate is 2.04 deaths per 10~000 inhabitants, and the average tax 0.51 dollars per case. The two cross-section regressions give a positive slope, of 0.15 in 1982 and 0.44 in 1988: the states that tax beer more would have more fatal accidents. This counter-intuitive result is explained by unobserved heterogeneity: traffic density, the state of the roads or driving habits differ from one state to another and may be correlated with taxation. The between-individual variability of the mortality rate is indeed nine times larger than its within-individual variability. The relation between the changes from 1982 to 1988 is therefore estimated:
 
 \begin{lstlisting}
 f82 <- subset(Fatalities, year == "1982")
@@ -57,7 +57,7 @@ diff <- data.frame(dfrate = f88$frate - f82$frate, dbeertax = f88$beertax - f82$
 summary(lm(dfrate ~ dbeertax, data = diff))                  # régression en différences
 \end{lstlisting}
 
-The slope becomes negative: $-1{,}04$, with a standard error of $0{,}42$. A rise in the tax of one dollar per case would go together with a fall of 1.04 deaths per 10,000 inhabitants, a considerable effect since the average rate is 2.04. This estimate, however, uses only two years out of seven.
+The slope becomes negative: $-1{,}04$, with a standard error of $0{,}42$. A rise in the tax of one dollar per case would go together with a fall of 1.04 deaths per 10~000 inhabitants, a considerable effect since the average rate is 2.04. This estimate, however, uses only two years out of seven.
 \end{code}
 
 \subsection{Fixed effects and random effects}
@@ -239,5 +239,5 @@ dfe <- plm(frate ~ prison + beertax, data = panel, model = "within", effect = "t
 coeftest(dfe, vcov = vcovHC(dfe, cluster = "group", type = "HC1"))
 \end{lstlisting}
 
-The naive comparison associates the jail sentence with 0.35 more deaths per 10,000 inhabitants, a gap significant at the 5~\% level: it is mainly the most affected states that adopted the measure. The two-way fixed effects model brings the coefficient down to 0.09, with a standard error of 0.10: no effect of the measure is detected. This estimate relies on the six states alone that changed their legislation, which explains its lack of precision and calls for caution; the coefficient of the beer tax, $-0{,}67$, is on the other hand stable.
+The naive comparison associates the jail sentence with 0.35 more deaths per 10~000 inhabitants, a gap significant at the 5~\% level: it is mainly the most affected states that adopted the measure. The two-way fixed effects model brings the coefficient down to 0.09, with a standard error of 0.10: no effect of the measure is detected. This estimate relies on the six states alone that changed their legislation, which explains its lack of precision and calls for caution; the coefficient of the beer tax, $-0{,}67$, is on the other hand stable.
 \end{code}

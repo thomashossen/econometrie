@@ -571,6 +571,239 @@
 
   ECO.FLASH = T;
 
+  /* ---------------- Data mining : apprentissage supervisé et règles d'association ---------------- */
+  T['imputation-tukey'] = { titre: 'Imputation par la moyenne et règle de Tukey', gen: function (R) {
+    var n = R.pick([50, 80, 100, 120, 200]), n1 = n - R.int(2, 8) * 5, s1 = R.int(20, 90), q1 = R.int(10, 30), q3 = q1 + R.int(4, 16);
+    var s2 = n1 / n * s1, ei = q3 - q1;
+    return {
+      enonce: p('Une variable est observée sur ' + n1 + ' des ' + n + ' individus d’un jeu d’entraînement ; la variance empirique des valeurs observées vaut ' + s1 + '. On remplace les valeurs manquantes par la moyenne des valeurs observées. Calculer la variance empirique de la série complétée.') +
+        p('Les quartiles des valeurs observées valent \\(Q_1=' + q1 + '\\) et \\(Q_3=' + q3 + '\\). Calculer les bornes de la règle de Tukey.'),
+      champs: [num(s2, 's^2', 0.01), num(q1 - 1.5 * ei, '\\text{borne inférieure}'), num(q3 + 1.5 * ei, '\\text{borne supérieure}')],
+      corrige: '\\[s^2=\\frac{n_1}{n}\\,s_1^2=\\frac{' + n1 + '}{' + n + '}\\times' + s1 + '=' + tx(s2, 3) + '\\]' +
+        p('L’écart interquartile vaut \\(' + q3 + '-' + q1 + '=' + ei + '\\), d’où les bornes \\(' + q1 + '-1{,}5\\times' + ei + '=' + tx(q1 - 1.5 * ei) + '\\) et \\(' + q3 + '+1{,}5\\times' + ei + '=' + tx(q3 + 1.5 * ei) + '\\).')
+    };
+  } };
+
+  T['matrice-confusion'] = { titre: 'Mesures tirées d’une matrice de confusion', gen: function (R) {
+    var t1 = R.int(20, 80), f0 = R.int(3, 25), f1 = R.int(3, 25), t0 = R.int(40, 150), n = t1 + t0 + f1 + f0;
+    return {
+      enonce: p('Sur un jeu de test, un classifieur prédit correctement ' + t1 + ' individus de la classe 1 et ' + t0 + ' de la classe 0 ; il prédit 1 à tort pour ' + f1 + ' individus et 0 à tort pour ' + f0 + '. Calculer l’accuracy, la précision, le rappel (recall) et la spécificité.'),
+      champs: [num((t1 + t0) / n, '\\text{accuracy}', 0.002), num(t1 / (t1 + f1), '\\text{précision}', 0.002), num(t1 / (t1 + f0), '\\text{rappel}', 0.002), num(t0 / (t0 + f1), '\\text{spécificité}', 0.002)],
+      corrige: '\\[\\text{accuracy}=\\frac{' + t1 + '+' + t0 + '}{' + n + '}=' + tx((t1 + t0) / n, 4) + '\\qquad\\text{précision}=\\frac{' + t1 + '}{' + t1 + '+' + f1 + '}=' + tx(t1 / (t1 + f1), 4) + '\\]' +
+        '\\[\\text{rappel}=\\frac{' + t1 + '}{' + t1 + '+' + f0 + '}=' + tx(t1 / (t1 + f0), 4) + '\\qquad\\text{spécificité}=\\frac{' + t0 + '}{' + t0 + '+' + f1 + '}=' + tx(t0 / (t0 + f1), 4) + '\\]'
+    };
+  } };
+
+  T['adaboost-poids'] = { titre: 'Poids d’un apprenant dans AdaBoost', gen: function (R) {
+    var e = R.int(5, 40) / 100, a = 0.5 * Math.log((1 - e) / e);
+    return {
+      enonce: p('Un apprenant faible a une erreur pondérée \\(\\varepsilon=' + tx(e) + '\\). Calculer son poids \\(\\alpha\\) dans AdaBoost, puis le facteur par lequel est multiplié le poids d’une observation mal classée.'),
+      champs: [num(a, '\\alpha', 0.002), num(Math.exp(a), '\\mathrm{e}^{\\alpha}', 0.002)],
+      corrige: '\\[\\alpha=\\frac{1}{2}\\ln\\frac{1-\\varepsilon}{\\varepsilon}=\\frac{1}{2}\\ln\\frac{' + tx(1 - e) + '}{' + tx(e) + '}=' + tx(a, 4) + '\\]' +
+        p('Le poids d’une observation mal classée est multiplié par \\(\\mathrm{e}^{\\alpha}=\\sqrt{(1-\\varepsilon)/\\varepsilon}=' + tx(Math.exp(a), 4) + '\\), celui d’une observation bien classée par \\(\\mathrm{e}^{-\\alpha}=' + tx(Math.exp(-a), 4) + '\\).')
+    };
+  } };
+
+  T['gini-decoupage'] = { titre: 'Indice de Gini d’un découpage', gen: function (R) {
+    var a1 = R.int(5, 30), a0 = R.int(1, 15), b1 = R.int(1, 15), b0 = R.int(5, 30);
+    function g(x, y) { var n = x + y, p1 = x / n; return 1 - p1 * p1 - (1 - p1) * (1 - p1); }
+    var n = a1 + a0 + b1 + b0, gp = g(a1 + b1, a0 + b0), gf = ((a1 + a0) * g(a1, a0) + (b1 + b0) * g(b1, b0)) / n;
+    return {
+      enonce: p('Un nœud contient ' + (a1 + b1) + ' individus de la classe 1 et ' + (a0 + b0) + ' de la classe 0. Un découpage envoie à gauche ' + a1 + ' individus de la classe 1 et ' + a0 + ' de la classe 0, et à droite les autres. Calculer l’indice de Gini du nœud, puis l’indice moyen des deux fils, pondéré par leurs effectifs.'),
+      champs: [num(gp, 'G_{\\text{parent}}', 0.002), num(gf, 'G_{\\text{fils}}', 0.002)],
+      corrige: p('L’indice de Gini d’un nœud où la proportion de la classe 1 vaut \\(p\\) est \\(G=1-p^2-(1-p)^2=2p(1-p)\\).') +
+        '\\[G_{\\text{parent}}=2\\times\\frac{' + (a1 + b1) + '}{' + n + '}\\times\\frac{' + (a0 + b0) + '}{' + n + '}=' + tx(gp, 4) + '\\]' +
+        p('Le fils gauche a un indice de ' + tx(g(a1, a0), 4) + ', le fils droit de ' + tx(g(b1, b0), 4) + ', d’où :') +
+        '\\[G_{\\text{fils}}=\\frac{' + (a1 + a0) + '\\times' + tx(g(a1, a0), 4) + '+' + (b1 + b0) + '\\times' + tx(g(b1, b0), 4) + '}{' + n + '}=' + tx(gf, 4) + '\\]' +
+        p('Le découpage réduit l’impureté de ' + tx(gp - gf, 4) + '.')
+    };
+  } };
+
+  T['knn-vote'] = { titre: 'Classer un point par les plus proches voisins', gen: function (R) {
+    var d = [], c = [];
+    while (d.length < 7) { var v = R.int(5, 60) / 10; if (d.indexOf(v) < 0) { d.push(v); c.push(R.int(0, 1)); } }
+    var o = d.map(function (v, i) { return i; }).sort(function (a, b) { return d[a] - d[b]; });
+    function vote(k) { var s = 0; for (var j = 0; j < k; j++) s += c[o[j]]; return s * 2 > k ? 1 : 0; }
+    var lig = d.map(function (v, i) { return '\\(d_' + (i + 1) + '=' + tx(v) + '\\) (classe ' + c[i] + ')'; }).join(', ');
+    return {
+      enonce: p('Les distances d’un nouveau point aux sept individus d’un jeu d’entraînement, et leurs classes, sont : ' + lig + '. Classer le point par la règle des \\(k\\) plus proches voisins pour \\(k=1\\), \\(k=3\\) et \\(k=5\\).'),
+      champs: [choix(vote(1), 'k=1', ['classe 0', 'classe 1']), choix(vote(3), 'k=3', ['classe 0', 'classe 1']), choix(vote(5), 'k=5', ['classe 0', 'classe 1'])],
+      corrige: p('Par distance croissante, les individus sont ' + o.map(function (i) { return (i + 1) + ' (classe ' + c[i] + ')'; }).join(', ') + '.') +
+        p('Le plus proche voisin est de classe ' + vote(1) + ' ; parmi les trois plus proches, la classe majoritaire est ' + vote(3) + ' ; parmi les cinq plus proches, ' + vote(5) + '.')
+    };
+  } };
+
+  T['support-lift'] = { titre: 'Support, confiance et lift d’une règle d’association', gen: function (R) {
+    var n = R.pick([100, 200, 400, 500, 1000]), a = R.int(15, 40) * n / 100, b = R.int(10, 50) * n / 100, ab = Math.round(R.int(20, 80) / 100 * Math.min(a, b));
+    var s = ab / n, c = ab / a, l = c / (b / n);
+    return {
+      enonce: p('Sur ' + n + ' tickets de caisse, ' + a + ' contiennent le produit A, ' + b + ' le produit B, et ' + ab + ' les deux. Calculer le support, la confiance et le lift de la règle \\(A\\Rightarrow B\\).'),
+      champs: [num(s, '\\text{support}', 0.002), num(c, '\\text{confiance}', 0.002), num(l, '\\text{lift}', 0.005)],
+      corrige: '\\[s(A\\cup B)=\\frac{' + ab + '}{' + n + '}=' + tx(s, 4) + '\\qquad c(A\\Rightarrow B)=\\frac{' + ab + '}{' + a + '}=' + tx(c, 4) + '\\qquad\\text{lift}=\\frac{' + tx(c, 4) + '}{' + tx(b / n, 4) + '}=' + tx(l, 4) + '\\]' +
+        p(l > 1 ? 'Le lift est supérieur à 1 : A et B sont achetés ensemble plus souvent que s’ils étaient indépendants.' : 'Le lift est inférieur ou égal à 1 : la règle ne révèle pas d’association positive.')
+    };
+  } };
+
+  T['silhouette'] = { titre: 'Indice de silhouette d’un individu', gen: function (R) {
+    var a = R.int(5, 40) / 10, b = R.int(5, 40) / 10;
+    if (a === b) b += 0.5;
+    var s = (b - a) / Math.max(a, b);
+    return {
+      enonce: p('Un individu est en moyenne à la distance \\(a=' + tx(a) + '\\) des autres individus de sa classe, et à la distance \\(b=' + tx(b) + '\\) des individus de la classe voisine. Calculer son indice de silhouette.'),
+      champs: [num(s, 's', 0.002)],
+      corrige: '\\[s=\\frac{b-a}{\\max(a,b)}=\\frac{' + tx(b) + '-' + tx(a) + '}{' + tx(Math.max(a, b)) + '}=' + tx(s, 4) + '\\]' +
+        p(s < 0 ? 'L’indice est négatif : l’individu est plus proche de la classe voisine que de la sienne, il est probablement mal classé.' : 'L’indice est positif : l’individu est plus proche de sa classe que de la classe voisine.')
+    };
+  } };
+
+  T['acp-inertie'] = { titre: 'Part d’inertie expliquée par les premiers axes', gen: function (R) {
+    var p0 = R.int(4, 6), v = [];
+    for (var i = 0; i < p0; i++) v.push(R.int(5, 30) / 10);
+    v.sort(function (a, b) { return b - a; });
+    var tot = v.reduce(function (s, x) { return s + x; }, 0), k = (v[0] + v[1]) / tot;
+    return {
+      enonce: p('Les valeurs propres d’une ACP sont \\(' + v.map(function (x) { return tx(x); }).join(',\\ ') + '\\). Calculer l’inertie totale et la part d’inertie expliquée par le premier plan factoriel.'),
+      champs: [num(tot, 'I_T', 0.01), num(k, '\\text{part}', 0.002)],
+      corrige: p('L’inertie totale est la somme des valeurs propres, \\(' + tx(tot) + '\\) ; le premier plan en explique la part :') +
+        '\\[\\frac{\\lambda_1+\\lambda_2}{I_T}=\\frac{' + tx(v[0]) + '+' + tx(v[1]) + '}{' + tx(tot) + '}=' + tx(k, 4) + '\\]'
+    };
+  } };
+
+  /* ---------------- Économétrie, chapitre 7 ---------------- */
+  T['poisson-taux'] = { titre: 'Rapport des taux d’incidence d’un modèle de Poisson', gen: function (R) {
+    var b0 = -R.int(5, 20) / 10, b = R.pick([-1, 1]) * R.int(5, 40) / 100, x = R.int(1, 5);
+    var l = Math.exp(b0 + b * x);
+    return {
+      enonce: p('Dans un modèle de Poisson, \\(\\ln\\mathbb E[Y\\,|\\,x]=' + tx(b0) + sgn(b) + 'x\\). Calculer le nombre moyen d’événements prévu pour \\(x=' + x + '\\), le rapport des taux d’incidence de \\(x\\), et la probabilité de n’observer aucun événement pour \\(x=' + x + '\\).'),
+      champs: [num(l, '\\lambda', 0.002), num(Math.exp(b), '\\mathrm{e}^{b}', 0.002), num(Math.exp(-l), 'P(Y=0)', 0.002)],
+      corrige: '\\[\\lambda=\\exp(' + tx(b0) + sgn(b) + '\\times' + x + ')=' + tx(l, 4) + '\\qquad\\mathrm{e}^{b}=' + tx(Math.exp(b), 4) + '\\qquad P(Y=0)=\\mathrm{e}^{-\\lambda}=' + tx(Math.exp(-l), 4) + '\\]' +
+        p('Une hausse d’une unité de \\(x\\) multiplie le nombre moyen d’événements par ' + tx(Math.exp(b), 4) + ', soit une variation de ' + tx(100 * (Math.exp(b) - 1), 1) + ' %.')
+    };
+  } };
+
+  T['tobit-effet'] = { titre: 'Effet marginal dans un modèle Tobit', gen: function (R) {
+    var xb = R.int(-15, 15) / 10, sig = R.int(10, 30) / 10, b = R.int(2, 20) / 10, z = xb / sig;
+    function Ph(t) { var u = Math.abs(t), k = 1 / (1 + 0.2316419 * u), d = Math.exp(-u * u / 2) / Math.sqrt(2 * Math.PI), q = 1 - d * k * (0.31938153 + k * (-0.356563782 + k * (1.781477937 + k * (-1.821255978 + k * 1.330274429)))); return t >= 0 ? q : 1 - q; }
+    var P = Ph(z);
+    return {
+      enonce: p('Dans un modèle Tobit censuré en 0, l’indice d’un individu vaut \\(\\textbf{x}_i^T\\textbf{b}=' + tx(xb) + '\\), avec \\(\\sigma=' + tx(sig) + '\\). Le coefficient d’une variable vaut ' + tx(b) + '. Calculer la probabilité que l’individu soit non censuré, puis l’effet marginal de la variable sur \\(\\mathbb E[Y_i\\,|\\,\\textbf{x}_i]\\).'),
+      champs: [num(P, '\\Phi(z_i)', 0.005), num(P * b, '\\text{effet marginal}', 0.005)],
+      corrige: p('On a \\(z_i=' + tx(xb) + '/' + tx(sig) + '=' + tx(z, 4) + '\\), d’où \\(P(Y_i>0)=\\Phi(z_i)\\approx ' + tx(P, 4) + '\\).') +
+        '\\[\\frac{\\partial\\mathbb E[Y_i\\,|\\,\\textbf{x}_i]}{\\partial x_{i,j}}=\\Phi(z_i)\\,b_j\\approx ' + tx(P, 4) + '\\times' + tx(b) + '=' + tx(P * b, 4) + '\\]'
+    };
+  } };
+
+  /* ---------------- Économétrie appliquée ---------------- */
+  T['doubles-differences'] = { titre: 'Estimateur des doubles différences', gen: function (R) {
+    var c0 = R.int(40, 70), c1 = c0 + R.int(-5, 8), t0 = c0 + R.int(-10, 10), t1 = t0 + (c1 - c0) + R.int(-6, 9);
+    var dd = (t1 - t0) - (c1 - c0);
+    return {
+      enonce: p('Le résultat moyen d’un groupe traité passe de ' + t0 + ' avant la réforme à ' + t1 + ' après ; celui d’un groupe témoin passe de ' + c0 + ' à ' + c1 + '. Calculer l’estimateur des doubles différences.'),
+      champs: [num(dd, '\\widehat{\\delta}', 0.001)],
+      corrige: '\\[\\widehat{\\delta}=(' + t1 + '-' + t0 + ')-(' + c1 + '-' + c0 + ')=' + (t1 - t0) + (c1 - c0 < 0 ? '+' + (c0 - c1) : '-' + (c1 - c0)) + '=' + dd + '\\]' +
+        p('Il attribue à la réforme l’écart d’évolution entre les deux groupes, en supposant que le groupe traité aurait évolué comme le groupe témoin sans elle.')
+    };
+  } };
+
+  T['wald-late'] = { titre: 'Estimateur de Wald et effet local du traitement', gen: function (R) {
+    var p0 = R.int(5, 30) / 100, p1 = p0 + R.int(10, 50) / 100, y0 = R.int(100, 200) * 10, eff = R.int(2, 40) * 10, y1 = y0 + eff * (p1 - p0);
+    y1 = Math.round(y1);
+    var w = (y1 - y0) / (p1 - p0);
+    return {
+      enonce: p('Un instrument binaire \\(Z\\) fait passer la part des individus traités de ' + tx(p0) + ' (pour \\(Z=0\\)) à ' + tx(p1) + ' (pour \\(Z=1\\)). Le résultat moyen vaut ' + y0 + ' pour \\(Z=0\\) et ' + y1 + ' pour \\(Z=1\\). Calculer l’estimateur de Wald.'),
+      champs: [num(w, '\\widehat{b}_{\\text{Wald}}', Math.max(0.5, Math.abs(w) * 0.005))],
+      corrige: '\\[\\widehat{b}_{\\text{Wald}}=\\frac{' + y1 + '-' + y0 + '}{' + tx(p1) + '-' + tx(p0) + '}=\\frac{' + (y1 - y0) + '}{' + tx(p1 - p0) + '}=' + tx(w, 2) + '\\]' +
+        p('Sous l’hypothèse de monotonie, c’est l’effet moyen du traitement sur les complieurs, les ' + tx(100 * (p1 - p0), 0) + ' % d’individus dont l’instrument modifie le traitement.')
+    };
+  } };
+
+  T['synthetique-poids'] = { titre: 'Poids d’un contrôle synthétique à deux témoins', gen: function (R) {
+    var a = R.int(40, 55), b = a + R.int(8, 20), w = R.int(2, 8) / 10, y = Math.round((w * a + (1 - w) * b) * 10) / 10;
+    var a2 = a + R.int(1, 4), b2 = b + R.int(1, 6), eff = R.int(-5, 5), yt = Math.round((w * a2 + (1 - w) * b2 + eff) * 10) / 10;
+    return {
+      enonce: p('Avant la politique, l’unité traitée vaut ' + tx(y) + ', et deux unités témoins valent ' + a + ' et ' + b + '. Trouver le poids \\(w\\) de la première témoin, de façon que \\(w\\times' + a + '+(1-w)\\times' + b + '=' + tx(y) + '\\). Après la politique, l’unité traitée vaut ' + tx(yt) + ' et les témoins ' + a2 + ' et ' + b2 + ' : estimer l’effet de la politique.'),
+      champs: [num(w, 'w', 0.005), num(yt - (w * a2 + (1 - w) * b2), '\\widehat{\\tau}', 0.05)],
+      corrige: '\\[w=\\frac{' + b + '-' + tx(y) + '}{' + b + '-' + a + '}=' + tx(w, 3) + '\\]' +
+        p('L’unité synthétique vaut après la politique \\(' + tx(w) + '\\times' + a2 + '+' + tx(1 - w) + '\\times' + b2 + '=' + tx(w * a2 + (1 - w) * b2, 2) + '\\), d’où l’effet estimé \\(' + tx(yt) + '-' + tx(w * a2 + (1 - w) * b2, 2) + '=' + tx(yt - (w * a2 + (1 - w) * b2), 2) + '\\).')
+    };
+  } };
+
+  T['hausman-simple'] = { titre: 'Test de Hausman sur un coefficient', gen: function (R) {
+    var bfe = R.int(-30, 30) / 100, bre = bfe + R.pick([-1, 1]) * R.int(1, 15) / 100, vfe = R.int(20, 60) / 10000, vre = vfe - R.int(5, 15) / 10000;
+    var H = Math.pow(bfe - bre, 2) / (vfe - vre);
+    return {
+      enonce: p('L’estimateur à effets fixes d’un coefficient vaut ' + tx(bfe) + ', de variance ' + tx(vfe, 4) + ' ; l’estimateur à effets aléatoires vaut ' + tx(bre) + ', de variance ' + tx(vre, 4) + '. Calculer la statistique de Hausman et conclure au niveau de 5 % (le quantile de la loi du \\(\\chi^2(1)\\) vaut 3,84).'),
+      champs: [num(H, 'H', Math.max(0.01, H * 0.005)), choix(H > 3.841 ? 0 : 1, '\\text{décision}', ['effets fixes', 'effets aléatoires'])],
+      corrige: '\\[H=\\frac{(\\widehat{b}_{\\text{FE}}-\\widehat{b}_{\\text{RE}})^2}{\\text{Var}(\\widehat{b}_{\\text{FE}})-\\text{Var}(\\widehat{b}_{\\text{RE}})}=\\frac{(' + tx(bfe - bre, 2) + ')^2}{' + tx(vfe - vre, 4) + '}=' + tx(H, 3) + '\\]' +
+        p(H > 3.841 ? 'On rejette l’hypothèse nulle : les effets individuels sont corrélés aux régresseurs, et l’on retient les effets fixes.' : 'On ne rejette pas l’hypothèse nulle : on peut retenir les effets aléatoires, plus précis.')
+    };
+  } };
+
+  /* ---------------- Intelligence artificielle ---------------- */
+  T['cout-requete'] = { titre: 'Coût d’un traitement par API', gen: function (R) {
+    var n = R.pick([500, 1000, 2000, 5000, 10000]), ti = R.int(2, 30) * 100, to = R.int(1, 10) * 50, pi = R.pick([0.15, 0.5, 1, 2.5, 3]), po = pi * R.pick([2, 4, 5]);
+    var c = n * (ti * pi + to * po) / 1e6;
+    return {
+      enonce: p('Un script envoie ' + n + ' requêtes de ' + ti + ' tokens chacune, et reçoit ' + to + ' tokens par réponse. Le modèle coûte ' + tx(pi) + ' euro par million de tokens lus et ' + tx(po) + ' euros par million de tokens produits. Calculer le nombre total de tokens lus, puis le coût total en euros.'),
+      champs: [num(n * ti, '\\text{tokens lus}', 1), num(c, '\\text{coût}', Math.max(0.01, c * 0.005))],
+      corrige: '\\[' + n + '\\times' + ti + '=' + (n * ti) + '\\ \\text{tokens lus}\\qquad ' + n + '\\times' + to + '=' + (n * to) + '\\ \\text{tokens produits}\\]' +
+        '\\[\\text{coût}=\\frac{' + (n * ti) + '\\times' + tx(pi) + '+' + (n * to) + '\\times' + tx(po) + '}{10^6}=' + tx(c, 3) + '\\ \\text{euros}\\]'
+    };
+  } };
+
+  T['memoire-poids'] = { titre: 'Mémoire occupée par les poids d’un modèle', gen: function (R) {
+    var P = R.pick([1, 3, 7, 8, 13, 14, 32, 70]), b = R.pick([4, 8, 16]), go = P * b / 8;
+    return {
+      enonce: p('Un modèle compte ' + P + ' milliards de paramètres, chacun stocké sur ' + b + ' bits. Calculer la mémoire occupée par ses poids, en gigaoctets (un milliard d’octets), puis dire s’il tient dans une carte graphique de 24 Go.'),
+      champs: [num(go, '\\text{Go}', 0.01), choix(go <= 24 ? 0 : 1, '\\text{24 Go}', ['il tient', 'il ne tient pas'])],
+      corrige: '\\[' + P + '\\times 10^9\\times\\frac{' + b + '}{8}\\ \\text{octets}=' + tx(go) + '\\ \\text{Go}\\]' +
+        p(go <= 24 ? 'Les poids tiennent dans 24 Go ; il faut encore un peu de mémoire pour le contexte.' : 'Les poids ne tiennent pas dans 24 Go : il faut quantifier davantage le modèle, ou choisir un modèle plus petit.')
+    };
+  } };
+
+  T['softmax-temp'] = { titre: 'Probabilités d’un softmax avec température', gen: function (R) {
+    var z = [R.int(10, 40) / 10, R.int(0, 30) / 10, R.int(-10, 20) / 10], T = R.pick([0.5, 1, 1.5, 2]);
+    var e = z.map(function (v) { return Math.exp(v / T); }), s = e[0] + e[1] + e[2];
+    return {
+      enonce: p('Un modèle attribue les scores (logits) \\(' + z.map(function (v) { return tx(v); }).join(',\\ ') + '\\) à trois tokens candidats. Avec une température \\(T=' + tx(T) + '\\), calculer la probabilité de tirer le premier token.'),
+      champs: [num(e[0] / s, 'p_1', 0.003)],
+      corrige: '\\[p_1=\\frac{\\mathrm{e}^{z_1/T}}{\\mathrm{e}^{z_1/T}+\\mathrm{e}^{z_2/T}+\\mathrm{e}^{z_3/T}}=\\frac{' + tx(e[0], 3) + '}{' + tx(e[0], 3) + '+' + tx(e[1], 3) + '+' + tx(e[2], 3) + '}=' + tx(e[0] / s, 4) + '\\]' +
+        p('Une température plus basse concentre la probabilité sur le token de plus grand score ; une température plus haute l’étale.')
+    };
+  } };
+
+  T['fiabilite-etapes'] = { titre: 'Fiabilité d’un agent à plusieurs étapes', gen: function (R) {
+    var p0 = R.int(900, 995) / 1000, n = R.int(3, 25);
+    return {
+      enonce: p('Un agent enchaîne ' + n + ' étapes indépendantes, réussies chacune avec la probabilité ' + tx(p0, 3) + '. Calculer la probabilité qu’il mène toute la tâche à bien, puis le nombre moyen d’échecs sur 1 000 tâches.'),
+      champs: [num(Math.pow(p0, n), 'P', 0.003), num(1000 * (1 - Math.pow(p0, n)), '\\text{échecs}', 2)],
+      corrige: '\\[P=' + tx(p0, 3) + '^{' + n + '}=' + tx(Math.pow(p0, n), 4) + '\\]' +
+        p('Sur 1 000 tâches, environ ' + tx(1000 * (1 - Math.pow(p0, n)), 0) + ' échouent : la fiabilité d’une chaîne décroît vite avec sa longueur.')
+    };
+  } };
+
+  T['cosinus-vecteurs'] = { titre: 'Similarité cosinus de deux plongements', gen: function (R) {
+    var u = [R.int(-4, 5), R.int(-4, 5), R.int(-4, 5)], v = [R.int(-4, 5), R.int(-4, 5), R.int(-4, 5)];
+    if (!u[0] && !u[1] && !u[2]) u[0] = 1; if (!v[0] && !v[1] && !v[2]) v[1] = 1;
+    var ps = u[0] * v[0] + u[1] * v[1] + u[2] * v[2], nu = Math.sqrt(u[0] * u[0] + u[1] * u[1] + u[2] * u[2]), nv = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+    return {
+      enonce: p('Calculer le produit scalaire, puis la similarité cosinus des plongements \\(u=(' + u.join(',') + ')\\) et \\(v=(' + v.join(',') + ')\\).'),
+      champs: [num(ps, 'u\\cdot v', 0.001), num(ps / (nu * nv), '\\cos(u,v)', 0.003)],
+      corrige: '\\[u\\cdot v=' + ps + '\\qquad\\lVert u\\rVert=' + tx(nu, 4) + '\\qquad\\lVert v\\rVert=' + tx(nv, 4) + '\\qquad\\cos(u,v)=\\frac{' + ps + '}{' + tx(nu, 4) + '\\times' + tx(nv, 4) + '}=' + tx(ps / (nu * nv), 4) + '\\]'
+    };
+  } };
+
+  T['minutes-actions'] = { titre: 'Minutes consommées par un workflow planifié', gen: function (R) {
+    var f = R.pick([5, 10, 15, 20, 30, 60]), d = R.int(1, 5), q = R.pick([2000, 3000]);
+    var m = 60 / f * 24 * 30 * d;
+    return {
+      enonce: p('Un workflow GitHub Actions s’exécute toutes les ' + f + ' minutes et dure ' + d + ' minute' + (d > 1 ? 's' : '') + '. Combien de minutes consomme-t-il en 30 jours ? Le quota de ' + q + ' minutes d’un dépôt privé suffit-il ?'),
+      champs: [num(m, '\\text{minutes}', 1), choix(m <= q ? 0 : 1, '\\text{quota}', ['il suffit', 'il ne suffit pas'])],
+      corrige: '\\[\\frac{60}{' + f + '}\\times 24\\times 30\\times' + d + '=' + m + '\\ \\text{minutes}\\]' +
+        p(m <= q ? 'Le quota suffit.' : 'Le quota est dépassé : on peut rendre le dépôt public, sans secret ni donnée personnelle, ou réduire la fréquence des exécutions.')
+    };
+  } };
+
   /* ---------------- Rendu d'un exercice ---------------- */
   var params = new URLSearchParams(location.search);
   function okValue(f, raw) {

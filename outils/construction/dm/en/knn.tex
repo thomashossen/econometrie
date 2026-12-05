@@ -1,0 +1,65 @@
+\subsection{The $k$ nearest neighbours}
+
+\subsubsection{The principle}
+
+The $k$ nearest neighbours method, introduced by Fix and Hodges in 1951 and studied by \citet{CoverHart1967}, is probably the simplest of supervised learning methods: to predict the class of a new individual, one looks for the $k$ individuals of the training set that most resemble it, and assigns to it the most frequent class among them. It estimates no parameter: the model is the training set itself.
+
+\begin{defi}[$k$ nearest neighbours rule]
+We have a training set of $n$ pairs $(\textbf{x}_i,y_i)$ and a distance $d$ between vectors of explanatory variables, generally the Euclidean distance. For a point $\textbf{x}$, we write $V_k(\textbf{x})$ for the set of indices of the $k$ observations closest to $\textbf{x}$. In classification, the prediction is the majority class among the $y_i$, $i\in V_k(\textbf{x})$; in regression, it is their mean:
+$$\widehat{f}(\textbf{x})=\dfrac{1}{k}\dsum{i\in V_k(\textbf{x})}{}y_i$$
+\end{defi}
+
+The Euclidean distance adds up squared gaps: a variable expressed in large units, such as an income in euros, would crush a variable expressed in small units, such as a number of children. The variables are therefore scaled before computing distances, with the means and standard deviations of the training set; qualitative variables are encoded as indicators (page \lien{B.2.0}). The method has no training phase, but each prediction requires computing the $n$ distances to the point to be classified, which becomes costly on large databases.
+
+\subsubsection{The choice of $k$ and the curse of dimensionality}
+
+The number of neighbours $k$ governs the bias-variance trade-off (page \lien{B.2.1a}). With $k=1$, the decision boundary follows every observation: bias is low, but variance is high, because a single mislabelled observation creates an island around it. With $k=n$, all individuals receive the majority class: variance is zero, but bias is maximal.
+
+\begin{prop}[Training error of the nearest neighbour]
+If the $\textbf{x}_i$ of the training set are pairwise distinct, the nearest neighbour rule ($k=1$) makes no error on the training set.
+\end{prop}
+
+\begin{proof}
+For an observation $\textbf{x}_i$ of the training set, $d(\textbf{x}_i,\textbf{x}_i)=0$, whereas $d(\textbf{x}_i,\textbf{x}_j)>0$ for every $j\neq i$: its nearest neighbour is itself, and the rule assigns to it its own class $y_i$.
+\end{proof}
+
+The training error therefore says nothing about the value of $k$ to retain: $k$ is chosen by cross-validation. \citet{CoverHart1967} nevertheless show that, as $n$ tends to infinity, the error of the nearest neighbour rule does not exceed twice the Bayes error, the smallest achievable error: a remarkable result for such a simple rule. This guarantee assumes, however, that the neighbours are really close, which becomes false as the number of variables increases.
+
+\begin{prop}[Curse of dimensionality]
+Assume the observations are uniformly distributed in the hypercube $[0,1]^p$. For a hypercube of side $c$ to contain on average a proportion $r$ of the observations, we need:
+$$c=r^{1/p}$$
+\end{prop}
+
+\begin{proof}
+The mean proportion of observations contained in a hypercube included in $[0,1]^p$ is equal to its volume, $c^p$. The equality $c^p=r$ gives the result.
+\end{proof}
+
+To gather 1\% of the observations, an interval of length 0.01 is enough with one variable, but a hypercube of side $0{,}01^{1/10}\approx 0{,}63$ is needed with ten variables: the “nearest” neighbours then cover nearly two thirds of the range of each variable, and are no longer close at all. In high dimension, the distances between points become almost all equal, and the method loses its meaning. The dimension is then reduced beforehand, for example by a principal component analysis (chapter \lien{B.4}), or models that select the useful variables, such as trees, are preferred.
+
+\subsubsection{Practice on the iris data}
+
+\begin{code}
+We use the split of the iris data used for decision trees and neural networks: 120 flowers for training, 30 for testing. The four measurements are scaled with the means and standard deviations of the training set, then $k$ is chosen by leave-one-out cross-validation:
+
+\begin{lstlisting}
+library(class) # Fonctions knn et knn.cv
+library(caTools)
+data(iris)
+set.seed(1)
+sample <- sample.split(iris, SplitRatio = 0.80) # Même partage que pour les arbres et les réseaux de neurones
+train <- subset(iris, sample == TRUE)
+test <- subset(iris, sample == FALSE)
+moy <- colMeans(train[, 1:4]); et <- apply(train[, 1:4], 2, sd)
+Xtrain <- scale(train[, 1:4], center = moy, scale = et) # Réduction avec les moyennes et écarts-types d'entraînement
+Xtest <- scale(test[, 1:4], center = moy, scale = et)
+erreur <- sapply(1:25, function(k) mean(knn.cv(Xtrain, train$Species, k = k) != train$Species))
+round(erreur, 3) # Erreur de validation croisée « un contre tous » pour k = 1, ..., 25
+k <- which.min(erreur)
+pred <- knn(Xtrain, Xtest, train$Species, k = k)
+table(pred, test$Species) # Matrice de confusion sur le jeu de test
+mean(pred == test$Species)
+mean(knn(Xtrain, Xtrain, train$Species, k = 1) == train$Species) # 1 plus proche voisin : aucune erreur d'entraînement
+\end{lstlisting}
+
+The cross-validation error is 5\% for $k=1$, falls to 2.5\% between $k=8$ and $k=11$, then rises to 7.5\% for $k=25$: this is the U-shaped curve of the bias-variance trade-off. With $k=8$, the smallest value that minimises the error, 27 of the 30 flowers of the test set are correctly classified, that is 90\%; all the errors concern the versicolor and virginica species, which overlap, the setosa all being recognised. The nearest neighbour, for its part, correctly classifies the 120 training flowers, in line with the proposition, without being better in cross-validation.
+\end{code}

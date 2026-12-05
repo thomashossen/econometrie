@@ -1013,6 +1013,434 @@ sizing a model for an 8 GB card
 ranking passages by cosine similarity
 @@ D576df64d5b
 choosing between prompt, RAG, fine-tuning and tool calling
+@@ D04d9cee1e8
+A local authority wants an assistant that summarises council deliberations and answers staff questions. It hesitates between a proprietary model accessed by API and an open-weight model installed on its own servers.
+
+(a) Recall what distinguishes an open-weight model from a proprietary model.
+
+(b) Give two arguments in favour of each solution in this context.
+
+(c) The deliberations include scanned tables. Which modality must the model handle, and what consequence does this have on the choice?
+@@ D9615f43621
+(a) The provider of an open-weight model publishes the file of its parameters: it can be downloaded, run on one's own machine and adapted. A proprietary model is only accessible through its provider's application or API, which runs the computation on its servers.
+
+(b) For the proprietary model: generally better performance on difficult tasks, and no infrastructure to manage. For the open-weight model: the data of staff and citizens do not leave the authority's servers, and the cost does not depend on the volume of requests once the hardware is acquired.
+
+(c) Scanned tables are images: a multimodal model, able to read an image, is needed, or a prior optical character recognition step. Not all open-weight models handle images; this criterion narrows the choice, and must be checked before comparing costs.
+@@ D81fbdead61
+A student submits to an assistant a 40-page report, of about 500 words per page, and asks for an 800-word summary citing its sources.
+
+(a) Counting about 1.3 tokens per word, estimate the number of tokens read and produced.
+
+(b) The model has a context window of 32,000 tokens. Does the request fit? What should be done otherwise?
+
+(c) The assistant adds references found on the web. Why must they be checked, and what is gained by a search grounded in consulted sources?
+@@ D8992f878c3
+(a) The report contains about \(40\times 500=20,000\) words, that is about 26,000 tokens read; the summary, about \(800\times 1.3\approx 1,040\) tokens produced.
+
+(b) The instruction and the answer must be added: about 27,000 tokens, below the 32,000 limit, but with little margin. Otherwise, the report is split into parts summarised separately, then the summaries are synthesised, or a model with a larger window is chosen.
+
+(c) A model can produce plausible but non-existent references: it generates a likely text, not a verified fact. A grounded search actually consults pages and cites those it has read: the links can be clicked and one can check that the source does say what is attributed to it.
+@@ D1cc9383350
+An assistant proposes the following Python function to compute the average of a list of marks: def moyenne(notes): return sum(notes) / len(notes).
+
+(a) In which case does this function fail? Propose a correction.
+
+(b) Why must code produced by an assistant be tested before being used, even if it looks correct?
+
+(c) What advantage does an assistant integrated into the development environment bring compared with a conversational assistant, and what additional risk must be watched?
+@@ D863be76e0c
+(a) For an empty list, the division by zero raises an error. One can write return sum(notes) / len(notes) if notes else None, or raise an explicit error, depending on what the program must do in this case.
+
+(b) The model produces plausible code, not verified code: it may ignore edge cases, use a function that does not exist in the installed version of a library or misunderstand the request. Tests on simple and edge cases detect these errors before they reach the results.
+
+(c) The integrated assistant sees the project: it proposes code consistent with the other files and can run the tests. But it can modify several files at once: each change must be reviewed, preferably with a version control system that makes it possible to go back.
+@@ D8d9489e7e0
+An SME with 25 employees uses free individual accounts of a conversational assistant, on which employees sometimes paste customer emails.
+
+(a) What risks does this practice create for the company?
+
+(b) What guarantees does a business account generally provide?
+
+(c) Under the GDPR, what questions must the company ask itself before authorising the sending of customer data to a provider?
+@@ D4bbc1e7f5a
+(a) On an individual account, conversations may be used to train the models, depending on the provider's terms; the company controls neither access, nor the retention period, nor what happens when an employee leaves. Customers' personal data are thus transmitted without any framework.
+
+(b) A business account generally excludes the use of data for training, offers centralised access management, contractual commitments on data retention and security, and sometimes hosting in a chosen region.
+
+(c) On what legal basis are the data processed? Is the processing necessary, or can the emails be anonymised? Where are the data hosted, and is a transfer outside the European Union regulated? Does a data processing agreement specify the provider's obligations? Are customers informed?
+@@ Df525f93616
+A department must handle three types of requests every day: 2,000 classifications of messages by topic, 200 personalised replies to complaints, and 5 legal analyses of contracts.
+
+(a) Rank these tasks by level of complexity.
+
+(b) A light model costs 0.2 euro per million tokens and a reasoning model 10 euros. With 1,000 tokens per classification, what is the daily cost of the classifications with each of the two models?
+
+(c) Propose an allocation of tasks between models, and a precaution for the legal analyses.
+@@ D1bbce6ed26
+(a) Classification is a simple task; the personalised reply, an intermediate writing task; the legal analysis, a complex task that requires multi-step reasoning.
+
+(b) The classifications represent \(2,000\times 1,000=2\) million tokens per day: 0.4 euro with the light model, 20 euros with the reasoning model, fifty times more for a comparable result.
+
+(c) The light model for classifications, a general-purpose model for complaints, a reasoning model for contracts. The legal analyses, few in number but high-stakes, must be reviewed by a lawyer: the model prepares the work, it does not validate it.
+@@ D06b52bac37
+A student writes the following script and publishes it on a public repository: client = OpenAI(api_key="sk-abc123...").
+
+(a) What is the risk, and what must he do immediately?
+
+(b) How should he have passed the key to the program?
+
+(c) Why does programmatic access allow uses that are impossible in the online interface? Give an example.
+@@ De4e472a211
+(a) Anyone who reads the repository can use the key, and the calls are billed to his account. He must revoke the key on the provider's platform and create a new one; deleting it from the file is not enough, since it remains in the repository's history.
+
+(b) Through an environment variable, read by the program (os.environ["OPENAI_API_KEY"]), possibly defined in a .env file excluded from the repository by the .gitignore file.
+
+(c) A script can send hundreds of requests, reuse the answers in a computation and set the generation parameters. For example, automatically classifying the 3,000 comments of a survey and counting the topics, which would take days of copy and paste in the interface.
+@@ D277a3b1889
+We want to summarise 10,000 customer reviews, of 150 tokens each on average, with a 40-token summary per review. The model costs 0.5 euro per million tokens read and 1.5 euros per million tokens produced.
+
+(a) Compute the total cost of the processing.
+
+(b) The script stops at review 6,214 after a rate limit error. Which good practices would have avoided restarting everything?
+
+(c) Why must a sample of the summaries be checked, and how should it be chosen?
+@@ D041f927d76
+(a) Tokens read: \(10,000\times 150=1.5\) million, that is 0.75 euro; tokens produced: \(10,000\times 40=0.4\) million, that is 0.60 euro; total, 1.35 euros, to which the instruction repeated in each request must be added.
+
+(b) Saving each result as it goes, to resume where the script stopped; respecting the rate limit, by spacing requests and retrying after an increasing wait; first testing the script on a few dozen reviews.
+
+(c) Automatic processing can produce systematic errors, such as summaries that reverse the meaning of negative reviews. A few dozen reviews are drawn at random, including short, long and negative ones, and the summaries are compared with the texts.
+@@ D6a61b028a7
+A model with 7 billion parameters is downloaded in GGUF format, quantised to 4 bits.
+
+(a) What does the downloaded file contain, and what software is needed to use it?
+
+(b) Estimate the size of the file, then that of the same model in 16 bits.
+
+(c) Can a 70-billion-parameter model be used on a laptop with 16 GB of memory? Justify.
+@@ D6d56cd8949
+(a) The file contains the model's weights, that is, its learned parameters, and metadata. An inference engine, such as llama.cpp or Ollama, which wraps it, is needed to load these weights and compute the answers.
+
+(b) In 4 bits, each parameter takes half a byte: about \(7\times 0.5=3.5\) billion bytes, that is 3.5 GB, a little more in practice. In 16 bits, two bytes per parameter: about 14 GB.
+
+(c) Even in 4 bits, about \(70\times 0.5=35\) GB are needed for the weights alone: the model does not fit in memory. A more powerful machine or a smaller model is needed.
+@@ D9ca1954fdf
+A medical practice considers having its consultation reports summarised by an AI. An online offer costs 20 euros per month per practitioner; a local solution requires a 2,400-euro computer, depreciated over four years, for the five practitioners.
+
+(a) Which argument is decisive in favour of local AI in this context?
+
+(b) Compare the monthly cost of the two solutions.
+
+(c) Give two drawbacks of the local solution.
+@@ D5318029cc2
+(a) Confidentiality: the reports contain health data, subject to medical secrecy and protected by the GDPR. With a local AI, they never leave the practice's machine.
+
+(b) Online: \(5\times 20=100\) euros per month. Locally: \(2,400/48=50\) euros per month, excluding electricity and maintenance. The local solution is cheaper here, all the more so as the volume of use has no effect on its cost.
+
+(c) Models that can be run locally are generally less capable than the best online models, and security, updates and backups rest on the practice.
+@@ D5475f50235
+(a) Which command downloads the llama3.2 model without running it? Which one runs it in conversational mode? Which one lists the installed models?
+
+(b) We want an assistant that always answers in French, concisely, with a temperature of 0.2. Write the content of the corresponding Modelfile, and the command that creates the custom model assistant.
+
+(c) Why does a low temperature suit this use?
+@@ D05f43c98fa
+(a) ollama pull llama3.2 downloads the model; ollama run llama3.2 runs it (and downloads it if it is missing); ollama list lists the installed models.
+
+(b) The file contains three lines: FROM llama3.2, PARAMETER temperature 0.2 and SYSTEM "Tu réponds toujours en français, de façon concise.". The command ollama create assistant -f Modelfile creates the model, which is run with ollama run assistant.
+
+(c) A low temperature concentrates probability on the most likely tokens: answers are more stable and more factual, which is expected from a work assistant, at the cost of less variety.
+@@ D74363f694a
+A laboratory of five researchers wants to use a local model with a graphical interface.
+
+(a) What is the difference between Open WebUI and a desktop application such as LM Studio?
+
+(b) Which solution suits use shared by the five researchers from their workstations? What precaution should be taken?
+
+(c) Do the conversations stay local with Open WebUI? Under what condition?
+@@ Df736097c6c
+(a) Open WebUI is a web application that connects to the Ollama service and is used in a browser; it can serve several users. A desktop application is installed on one workstation and bundles the engine and the interface for a single user.
+
+(b) Open WebUI, installed on a laboratory machine with a graphics card, and opened to the workstations of the local network. One account per user must be created and the service must not be exposed on the Internet without authentication or encryption.
+
+(c) Yes, as long as the model runs on a laboratory machine and the functions that call external services, such as a web search or an online model, are not activated.
+@@ Dd2fd1a80f2
+Ollama's local API is queried from Python with requests.post("http://localhost:11434/api/generate", json={"model": "llama3.2", "prompt": "Résume ce texte : ...", "stream": False}).
+
+(a) What do localhost and 11434 correspond to?
+
+(b) What does the stream parameter change?
+
+(c) A colleague on another machine of the network cannot reach the API at the same address. Why?
+@@ Dec07d0b6b4
+(a) localhost refers to the machine itself; 11434 is the port on which the Ollama service waits for requests. The call therefore does not leave the computer.
+
+(b) With stream set to False, the answer arrives all at once, when it is complete. With True, it arrives piece by piece, as it is generated, which makes it possible to display the text progressively.
+
+(c) On his machine, localhost refers to his own computer, where Ollama is not running. The address of the machine hosting Ollama must be used, and Ollama must be configured to listen on the network, which requires restricting access.
+@@ D17e27e4173
+A human resources department installs a local model to answer employees' questions about the collective agreement.
+
+(a) Since the AI is local, is the department exempt from any obligation under the GDPR? Justify.
+
+(b) Cite two security measures for the workstation hosting the model.
+
+(c) The model states that an employee is entitled to 12 days of leave for a wedding, whereas the agreement provides for 4. How can this type of error be limited?
+@@ D3fd6752f6b
+(a) No: if the questions contain personal data, the processing remains subject to the GDPR (purpose, minimisation, retention period, information of the persons concerned). Local AI only avoids transferring the data to a third party.
+
+(b) Disk encryption, access control to the machine and to the service, and regular application of updates.
+
+(c) It is a hallucination: the model produces a plausible answer without a source. It is given the text of the agreement through retrieval-augmented generation, asked to cite the article it relies on, and employees are reminded that the answer must be checked with the department.
+@@ D2909bffdda
+A student writes the prompt: “Tell me about inflation.”
+
+(a) Why is the answer likely to be disappointing?
+
+(b) Rewrite the prompt specifying the five components: role, task, context, format and constraints, to prepare a five-minute oral presentation in a bachelor's degree in economics.
+
+(c) The answer obtained is too technical. Propose a follow-up that improves it without starting over.
+@@ Da6b5ab9039
+(a) It says neither who the reader is, nor what they want to do with the answer, nor in what form: the model will produce a general text, of arbitrary length and level.
+
+(b) For example: “You are an economics teacher (role). Prepare the outline of a five-minute oral presentation on inflation (task), for undergraduate students who know supply and demand but not monetary policy (context). Present a three-part outline with, for each part, two ideas and a recent figure to be checked (format). Do not use any equation and flag the figures you are not sure about (constraints).”
+
+(c) “Rewrite the second part for a non-specialist audience: replace technical terms with everyday examples, without changing the outline.” The follow-up targets what does not work and keeps the rest.
+@@ Dce6d548f44
+A health insurer wants to turn a technical note on the reimbursement of glasses into a message for its members.
+
+(a) What elements must be specified to the model to adapt the register?
+
+(b) The model proposes: “Dear members, every man will be able to benefit...”. What must be corrected, and how can it be avoided in the future?
+
+(c) Write a short system instruction for the insurer's writing assistant.
+@@ Df7271a0b80
+(a) The recipient (non-specialist members of all ages), the channel (email, letter, website), the length, the tone (clear and friendly) and what must be preserved (amounts, conditions, deadlines).
+
+(b) “Every man” excludes part of the members: one writes “every member” or “every person”. It is avoided by explicitly asking for inclusive wording, in the prompt or in the system instruction.
+
+(c) For example: “You write messages for the insurer's members. Use clear language, without jargon, with short sentences. Write inclusively. Keep exactly the amounts, conditions and deadlines of the note provided, and flag any missing information instead of making it up.”
+@@ D6e64281aea
+A student installs all his Python libraries directly on his machine. An old project stops working after a library is updated for a new project.
+
+(a) Explain what happened, and how a virtual environment would have avoided it.
+
+(b) Write the commands that create a virtual environment .venv, activate it on macOS or Linux, then install fastapi and uvicorn.
+
+(c) How can a classmate reproduce the environment exactly?
+@@ D831f0b32fc
+(a) Both projects shared the same installation: the update required by the new project introduced a version incompatible with the old one. A virtual environment gives each project its own libraries, in the versions it requires.
+
+(b) python3 -m venv .venv, then source .venv/bin/activate, then pip install fastapi uvicorn.
+
+(c) The installed versions are recorded in a requirements.txt file, with pip freeze > requirements.txt or by writing it by hand, and placed in the repository; the classmate creates his own environment and runs pip install -r requirements.txt. The .venv folder itself is not versioned.
+@@ D5b58f6a932
+An application displays a web page where the user asks a question; the answer is produced by a model called with an API key.
+
+(a) Which tasks belong to the frontend, and which to the backend?
+
+(b) Why must the API key never appear in the frontend code?
+
+(c) Give the sequence of Git commands that records a change to the main.py file with a message, then sends it to the remote repository.
+@@ Dad77d2e634
+(a) The frontend displays the page, collects the question and presents the answer; the backend receives the question, calls the model with the key, possibly queries a database, and returns the answer.
+
+(b) The frontend code runs in the user's browser, who can read it: a key that appears in it is public. Only the backend, on the server, must know it, through an environment variable.
+
+(c) git add main.py, then git commit -m "Ajoute la route de question", then git push.
+@@ D17023d3604
+An agent receives each invoice sent by email, extracts the amount and the supplier, records it in a spreadsheet and alerts the accountant in case of an anomaly.
+
+(a) Why is this an agent and not a mere assistant? What is its trigger?
+
+(b) Each of the four steps succeeds with probability 0.97, independently of the others. What is the probability that an invoice is processed without error? Out of 500 invoices per month, how many errors should be expected?
+
+(c) Propose two ways of making the agent more reliable.
+@@ D69d0648a65
+(a) It chains steps and triggers actions, reading, extracting, writing, alerting, without being asked; it is triggered by an event, the arrival of an email.
+
+(b) \(0.97^4\approx 0.885\): about 11.5% of invoices contain at least one error, that is nearly 58 invoices out of 500.
+
+(c) Adding a verification step, for example a consistency check between the amount before tax, the VAT and the total, which catches part of the errors; having the accountant validate invoices above an amount or those whose extraction is uncertain.
+@@ Db7c3d06965
+An agent answers the questions of an online shop's customers. Each conversation involves on average four calls to the model, of 2,000 tokens read and 300 tokens produced each. The model costs 1 euro per million tokens read and 4 euros per million tokens produced.
+
+(a) Compute the cost of a conversation, then the monthly cost for 3,000 conversations.
+
+(b) Why does the number of tokens read increase from one call to the next within the same conversation?
+
+(c) Which indicators should be monitored to supervise the agent once deployed?
+@@ D5fcb671b53
+(a) Per call: \(2,000\times 10^{-6}+300\times 4\times 10^{-6}=0.002+0.0012=0.0032\) euro; per conversation, \(4\times 0.0032=0.0128\) euro; for 3,000 conversations, about 38 euros per month.
+
+(b) Each call rereads the conversation history, which grows with each exchange: the cost of a long conversation grows faster than its number of exchanges.
+
+(c) The daily cost and the number of tokens per conversation, the error or failure rate of calls, the share of conversations handed over to a human, and a sample of answers reviewed regularly to check their quality.
+@@ Dec0f12207e
+A project folder contains: app/main.py, requirements.txt, .env (with an API key), .venv/ and data/cache.json, regenerated at each run.
+
+(a) Which files must be versioned, and which excluded? Write the .gitignore file.
+
+(b) What is the difference between git commit and git push?
+
+(c) A commit containing .env has already been pushed to a public repository. What should be done?
+@@ D4f68285bbe
+(a) app/main.py and requirements.txt are versioned. .env, which contains a secret, .venv/, specific to each machine and recreatable, and data/cache.json, produced by the program, are excluded. The .gitignore file contains the three lines .env, .venv/ and data/cache.json.
+
+(b) git commit records a snapshot in the local repository; git push sends the local commits to the remote repository, on GitHub.
+
+(c) Consider the key compromised: revoke it and create a new one. Removing it from the repository is not enough, since it remains in the history; .env is added to the .gitignore file for the future.
+@@ D2e94e3c647
+A workflow collects data every fifteen minutes; each run lasts two minutes. The repository is private, with a quota of 2,000 minutes per month.
+
+(a) How many minutes does the workflow use per 30-day month? Is the quota enough?
+
+(b) Propose two solutions.
+
+(c) Why is the runner described as an ephemeral computer, and what consequence does this have for the files produced?
+@@ D08b0714d2d
+(a) \(4\times 24\times 30=2,880\) runs of two minutes, that is 5,760 minutes: the quota is far exceeded.
+
+(b) Making the repository public, if the code contains no secret or personal data, since minutes are free and unlimited there; or reducing the frequency, for example to one collection per hour (1,440 minutes per month), or shortening each run.
+
+(c) GitHub creates a fresh virtual machine for each run and destroys it at the end: every file produced disappears. The results must be saved elsewhere, in the repository, in a release or in external storage.
+@@ Db3468ae888
+A project fits in a single folder mixing main.py, index.html, style.css, test_main.py, logo.png and personal notes.
+
+(a) Propose a tree that follows the standard organisation.
+
+(b) Which files must the root contain?
+
+(c) Why must versions be specified in requirements.txt, for example fastapi==0.115.0?
+@@ D8156f573f0
+(a) app/main.py for the code, templates/index.html for the page template, static/style.css and static/logo.png for the files sent as they are to the browser, tests/test_main.py for the tests; the personal notes leave the repository.
+
+(b) The project description files: README.md, requirements.txt, .gitignore, and the host's configuration file if there is one.
+
+(c) Without a fixed version, the host installs the latest version available at deployment time, which may be incompatible with the code: the site works locally and fails online. Fixing the versions makes the installation reproducible.
+@@ D829e18a734
+A FastAPI application works locally with uvicorn app.main:app, but the host reports that no service is responding.
+
+(a) On which address and port does Uvicorn listen by default? Why is this a problem at the host?
+
+(b) Write the appropriate start command, knowing that the host provides the port in the environment variable PORT.
+
+(c) What is a health page such as /sante for, and what must it return?
+@@ D30b8287956
+(a) By default, Uvicorn listens on 127.0.0.1, the local address, and on port 8000. At the host, requests come from outside the machine and on the port it has chosen: the application does not receive them.
+
+(b) uvicorn app.main:app --host 0.0.0.0 --port $PORT: the application listens on all interfaces, on the port provided by the host.
+
+(c) It allows the host, or a monitoring tool, to check that the application responds. It must be lightweight and quickly return a 200 code with a short message, for example {"statut": "ok"}, without calling any external service.
+@@ Dec14a622be
+(a) Write the sequence of commands that turns a local folder into a Git repository, records a first commit and sends it to the remote repository https://github.com/utilisateur/projet.git.
+
+(b) During git push, the terminal asks for a password and rejects that of the GitHub account. Why, and what must be used?
+
+(c) Should a public or private repository be chosen for a site that displays public data, with a GitHub Actions robot? Justify.
+@@ De8a80fcffa
+(a) git init, git add ., git commit -m "Premier commit", git branch -M main, git remote add origin https://github.com/utilisateur/projet.git, then git push -u origin main.
+
+(b) GitHub no longer accepts the account password for Git operations over HTTPS. A personal access token, entered instead of the password, or an SSH key, or GitHub's command-line tool which handles authentication, must be used.
+
+(c) A public repository, if the code contains no secret or personal data: GitHub Actions minutes are free and unlimited there. Secrets are stored in the repository settings, never in the code.
+@@ D012cf58e3a
+A workflow contains the lines on: schedule: - cron: "*/15 * * * *" and concurrency: collecte, and publishes its results in a release.
+
+(a) What does the expression */15 * * * * mean? Which time zone does it refer to?
+
+(b) What is the concurrency section for?
+
+(c) The run fails with a permission error when publishing the release. Which section must be added?
+@@ D96dc9795ad
+(a) One run every fifteen minutes, at every hour, every day. GitHub Actions schedules are expressed in Coordinated Universal Time (UTC), and scheduled runs may be delayed at busy times.
+
+(b) It guarantees that only one run of the collecte group takes place at a time: if a run is still in progress, the next one waits, which prevents two passes from writing the same results at the same time.
+
+(c) The permissions section, with contents: write, which allows the workflow's automatic token to write to the repository, and therefore to publish the release.
+@@ D7252556f05
+After a git push, the deployed site displays an error. The faulty commit is the last one.
+
+(a) Which command cancels its effects without rewriting history? Why is this preferable on a shared repository?
+
+(b) What happens next for the site?
+
+(c) For the next feature, describe the cycle with a branch and a pull request.
+@@ D1f6edbee8e
+(a) git revert HEAD, followed by git push: it creates a new commit that undoes the previous one. History is preserved, so collaborators who have already fetched the faulty commit do not end up with an incompatible history.
+
+(b) The new commit triggers an automatic redeployment: the site returns to the state before the error.
+
+(c) A branch is created (git switch -c nouvelle-fonction), the feature is developed and tested on it, sent to GitHub, then a pull request is opened; after review and the automatic tests passing, it is merged into main, which triggers deployment.
+@@ D7d38c86ef5
+Since this morning, the site has been showing the previous day's data. GitHub's Actions tab shows that the last successful run was last night; the following ones failed with the message “401 Unauthorized”.
+
+(a) Apply the method: what is the symptom, where should one look, what hypothesis should be formulated?
+
+(b) What is the most likely cause of the 401 error, and how can it be fixed?
+
+(c) How can one be warned earlier next time?
+@@ D0f7f41c054
+(a) The symptom: data that are no longer updated, while the site responds. One looks at the logs of the step that produces the data, here the workflow runs. The 401 error indicates an authentication refusal: the hypothesis is a token or key that has become invalid.
+
+(b) An expired or revoked token or API key. A new one is created with the service concerned, it replaces the old one in the repository secrets, then the workflow is rerun manually to check.
+
+(c) Enabling workflow failure notifications, noting token expiry dates to renew them in advance, and displaying on the site the date of the last data update.
+@@ Dc136c08f55
+choosing between a proprietary and an open-weight model
+@@ Dca9f1e7aab
+counting tokens and judging a grounded search
+@@ D2ad019a13c
+reviewing code produced by an assistant
+@@ D552944fa1a
+individual account, business account and GDPR
+@@ D90f31af324
+choosing a model according to complexity and cost
+@@ Db64c3e72dc
+protecting an API key
+@@ Dda22ae8857
+batch processing and good practice
+@@ D2ae291afe7
+open weights, inference engine and model size
+@@ D4762f9c770
+weighing local AI against online AI
+@@ Dd1b73c5716
+Ollama’s essential commands
+@@ Dbfcff47889
+choosing an interface for local AI
+@@ D8c7052eb0e
+querying Ollama’s local API
+@@ Ddab1048545
+security, GDPR and hallucinations of a local AI
+@@ Dcaf90ae172
+building a prompt with five components
+@@ D431222b440
+adapting the register and writing a system instruction
+@@ D79eb298b77
+virtual environment and dependencies
+@@ D7304ec4e21
+frontend, backend and version control
+@@ Defe90bc2e9
+designing an agent and measuring its reliability
+@@ D4ae796ff3f
+cost of a deployed agent
+@@ Df1138c05f3
+commits, remote repository and files to exclude
+@@ Da0057db6c7
+GitHub Actions triggers and quota
+@@ D4491229664
+organising a repository ready for deployment
+@@ Dc4d7a207f3
+address, port and health page
+@@ Df7eeb6daca
+publishing a project on GitHub
+@@ D70acc9a529
+reading and correcting a workflow
+@@ D1e95c5d01f
+going back and working on a branch
+@@ D250cd5d5f7
+diagnosing a failure
 @@ D301701c9ad
 An association wants to put online, for free, a dashboard that retrieves public air quality measurements every hour, aggregates them and displays them.
 

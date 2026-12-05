@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conclusion sur l’endogénéité et l’inférence asymptotique | Économétrie</title>
 <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
-<link rel="stylesheet" href="../assets/css/site.css?v=027fd732">
+<link rel="stylesheet" href="../assets/css/site.css?v=27edb2b3">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="../" data-shared="../" data-page="5.4" data-course="econometrie">
@@ -285,6 +285,24 @@
 <div class="sec"><a href="../econometrie/6-6-conclusion-demarche-danalyse-dune-serie-temporelle.html">Conclusion : démarche d’analyse d’une série temporelle</a>
 </div>
 </div></div>
+<div class="chap"><a href="../econometrie/chapitre-7.html"><span class="n">7</span><span>Compléments <span class="hp">(M1)</span></span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie/7-1-variables-dependantes-limitees-et-selection.html">Variables dépendantes limitées et sélection</a>
+<div class="subs">
+<a href="../econometrie/7-1-1-donnees-de-comptage-la-regression-de-poisson.html">Données de comptage : la régression de Poisson</a>
+<a href="../econometrie/7-1-2-donnees-censurees-le-modele-tobit.html">Données censurées : le modèle Tobit</a>
+<a href="../econometrie/7-1-3-biais-de-selection-le-modele-de-heckman.html">Biais de sélection : le modèle de Heckman</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/7-2-regression-quantile-et-bootstrap.html">Régression quantile et bootstrap</a>
+<div class="subs">
+<a href="../econometrie/7-2-1-la-regression-quantile.html">La régression quantile</a>
+<a href="../econometrie/7-2-2-le-bootstrap.html">Le bootstrap</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/7-3-conclusion-choisir-un-modele-selon-la-variable-exp.html">Conclusion : choisir un modèle selon la variable expliquée</a>
+</div>
+</div></div>
 <div class="chap"><a href="../econometrie/tables-statistiques.html"><span class="n"></span><span>Tables statistiques</span></a>
 <div class="secs">
 <div class="sec"><a href="../econometrie/c-table-de-la-loi-normale-centree-reduite.html">Table de la loi normale centrée réduite</a>
@@ -303,10 +321,7 @@
 <main class="page" id="contenu"><article class="article">
 <div class="fil"><a href="../econometrie/chapitre-5.html">Chapitre 5 · Endogénéité des régresseurs et non-normalité des erreurs</a> · 5.4</div><h1 class="titre">Conclusion sur l’endogénéité et l’inférence asymptotique</h1>
 <div class="prose">
-<p>Cette fiche rassemble les résultats du chapitre sous une forme directement utilisable pour réviser. Chaque rubrique renvoie à la page du cours où la notion est démontrée et illustrée.</p>
-<div class="retenir-chap"><h2 id="retenir-chapitre">Ce qu’il faut retenir du chapitre</h2>
 <p>Les moindres carrés ordinaires ne sont convergents que si les régresseurs sont exogènes, c’est-à-dire non corrélés aux perturbations. Les erreurs de mesure, l’omission d’une variable pertinente et la simultanéité rendent un régresseur endogène, et l’estimateur des MCO reste alors biaisé même avec un très grand échantillon. La méthode des variables instrumentales et les doubles moindres carrés rétablissent la convergence à condition de disposer d’instruments exogènes et suffisamment corrélés aux régresseurs endogènes. Sans hypothèse de normalité, les théorèmes limites fournissent des lois asymptotiques qui justifient les tests de Student, de Fisher et de Wald, ainsi que le test de Durbin-Wu-Hausman qui compare les MCO et les doubles moindres carrés.</p>
-</div>
 <h2 id="les-outils-probabilistes"><span class="hn">5.4.1</span> Les outils probabilistes</h2>
 <p>L’espérance conditionnée <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>Y</mi><mi mathvariant="normal">∣</mi><mi>X</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\mathbb E[Y|X]</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathbb">E</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mclose">]</span></span></span></span> est une variable aléatoire, fonction de <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span>,</span> qui donne la meilleure prévision de <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span></span></span></span> connaissant <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span>.</span> Ses propriétés reviennent dans toutes les démonstrations du chapitre (sous-section <a href="../econometrie/5-1-3-esperance-conditionnee-par-une-variable-aleatoire.html">5.1.3</a>) :</p>
 <ul>
@@ -457,11 +472,11 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"></path><
 
 </div>
 <section class="comprehension" id="comprehension"><h2>Questions de compréhension</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="1"><p class="qq"><span class="qn">1</span>Dans un modèle où un régresseur est mesuré avec erreur, augmenter la taille de l’échantillon :</p><div class="qopts"><button class="qopt" data-i="0" type="button">supprime le biais des MCO</button><button class="qopt" data-i="1" type="button">ne supprime pas le biais : les MCO restent non convergents</button><button class="qopt" data-i="2" type="button">rend les MCO sans biais mais non convergents</button><button class="qopt" data-i="3" type="button">rend inutile tout instrument</button></div><div class="qexp" hidden=""><p>Le biais d’endogénéité ne disparaît pas avec <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> :</span> l’estimateur converge vers une valeur différente de <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>.</span></p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">2</span>Un bon instrument d’un régresseur endogène doit être :</p><div class="qopts"><button class="qopt" data-i="0" type="button">corrélé à la perturbation et au régresseur</button><button class="qopt" data-i="1" type="button">non corrélé à la perturbation et corrélé au régresseur</button><button class="qopt" data-i="2" type="button">non corrélé au régresseur</button><button class="qopt" data-i="3" type="button">égal à la variable expliquée retardée</button></div><div class="qexp" hidden=""><p>Ce sont les conditions d’exogénéité et de pertinence.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">3</span>Le test de Durbin-Wu-Hausman compare :</p><div class="qopts"><button class="qopt" data-i="0" type="button">les MCO et les MCG</button><button class="qopt" data-i="1" type="button">les MCO et les doubles moindres carrés</button><button class="qopt" data-i="2" type="button">deux spécifications emboîtées par un test de Fisher</button><button class="qopt" data-i="3" type="button">les résidus à une loi normale</button></div><div class="qexp" hidden=""><p>Sous l’hypothèse d’exogénéité, les deux estimateurs sont convergents : un écart important conduit à la rejeter.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Recommencer les questions</button></p></section><nav class="voisins" aria-label="Pages voisines"><a class="prec" href="../econometrie/5-3-2-tests-asymptotiques-student-fisher-wald.html">← Tests asymptotiques : Student, Fisher, Wald</a><a class="suiv" href="../econometrie/chapitre-6.html">Séries temporelles →</a></nav></article>
-<aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#retenir-chapitre">Ce qu’il faut retenir du chapitre</a></li><li><a href="#les-outils-probabilistes">5.4.1 Les outils probabilistes</a></li><li><a href="#lexogénéité-et-ses-violations">5.4.2 L’exogénéité et ses violations</a></li><li><a href="#les-propriétés-asymptotiques-des-mco">5.4.3 Les propriétés asymptotiques des MCO</a></li><li><a href="#variables-instrumentales-et-doubles-moindres-carrés">5.4.4 Variables instrumentales et doubles moindres carrés</a></li><li><a href="#les-tests-asymptotiques">5.4.5 Les tests asymptotiques</a></li><li><a href="#quel-estimateur-choisir">5.4.6 Quel estimateur choisir</a></li><li><a href="#méthode-type-face-à-un-régresseur-suspect">5.4.7 Méthode type face à un régresseur suspect</a></li><li><a href="#comprehension">Questions de compréhension</a></li></ol></aside></main>
+<aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#les-outils-probabilistes">5.4.1 Les outils probabilistes</a></li><li><a href="#lexogénéité-et-ses-violations">5.4.2 L’exogénéité et ses violations</a></li><li><a href="#les-propriétés-asymptotiques-des-mco">5.4.3 Les propriétés asymptotiques des MCO</a></li><li><a href="#variables-instrumentales-et-doubles-moindres-carrés">5.4.4 Variables instrumentales et doubles moindres carrés</a></li><li><a href="#les-tests-asymptotiques">5.4.5 Les tests asymptotiques</a></li><li><a href="#quel-estimateur-choisir">5.4.6 Quel estimateur choisir</a></li><li><a href="#méthode-type-face-à-un-régresseur-suspect">5.4.7 Méthode type face à un régresseur suspect</a></li><li><a href="#comprehension">Questions de compréhension</a></li></ol></aside></main>
 </div>
 <footer class="pied">© Thomas Hossen · Tous droits réservés</footer>
-<script src="../assets/js/donnees.js?v=94568b60"></script>
-<script src="../assets/js/glossaire-donnees.js?v=f3f8e9d1"></script>
+<script src="../assets/js/donnees.js?v=aab72e63"></script>
+<script src="../assets/js/glossaire-donnees.js?v=96fde73f"></script>
 <script src="../assets/js/site.js?v=24f80ec1"></script>
 </body>
 </html>

@@ -416,7 +416,7 @@
     if (g1[0] === g2[0] && g1[1] === g2[1]) g2[0] += 2;
     var p1 = n1 / N, p2 = n2 / N, d2 = Math.pow(g1[0] - g2[0], 2) + Math.pow(g1[1] - g2[1], 2), w = p1 * p2 / (p1 + p2) * d2;
     return {
-      enonce: p('Among ' + N + ' equally weighted individuals, class \\(C_1\\) contains ' + n1 + ' individual' + (n1 > 1 ? 's' : '') + ' with centre of gravity \\(g_1=(' + g1.join(',') + ')\\), and class \\(C_2\\) contains ' + n2 + ' with centre \\(g_2=(' + g2.join(',') + ')\\). Compute the Ward distance between the two classes.'),
+      enonce: p('Out of ' + N + ' equally weighted individuals, class \\(C_1\\) contains ' + n1 + ' individual' + (n1 > 1 ? 's' : '') + ' with centre of gravity \\(g_1=(' + g1.join(',') + ')\\), and class \\(C_2\\) contains ' + n2 + ' with centre \\(g_2=(' + g2.join(',') + ')\\). Compute the Ward distance between the two classes.'),
       champs: [num(w, '\\Delta(C_1,C_2)', 0.005)],
       corrige: p('The weights of the classes are \\(p_1=' + n1 + '/' + N + '\\) and \\(p_2=' + n2 + '/' + N + '\\), and \\(\\lVert g_1-g_2\\rVert^2=' + d2 + '\\) :') +
         '\\[\\Delta(C_1,C_2)=\\frac{p_1p_2}{p_1+p_2}\\lVert g_1-g_2\\rVert^2=\\frac{' + tx(p1, 4) + '\\times' + tx(p2, 4) + '}{' + tx(p1 + p2, 4) + '}\\times' + d2 + '=' + tx(w, 4) + '\\]' +
@@ -570,6 +570,239 @@
   } };
 
   ECO.FLASH = T;
+
+  /* ---------------- Data mining : apprentissage supervisé et règles d'association ---------------- */
+  T['imputation-tukey'] = { titre: 'Mean imputation and Tukey’s rule', gen: function (R) {
+    var n = R.pick([50, 80, 100, 120, 200]), n1 = n - R.int(2, 8) * 5, s1 = R.int(20, 90), q1 = R.int(10, 30), q3 = q1 + R.int(4, 16);
+    var s2 = n1 / n * s1, ei = q3 - q1;
+    return {
+      enonce: p('A variable is observed for ' + n1 + ' of the ' + n + ' individuals of a training set; the empirical variance of the observed values is ' + s1 + '. Missing values are replaced by the mean of the observed values. Compute the empirical variance of the completed series.') +
+        p('The quartiles of the observed values are \\(Q_1=' + q1 + '\\) and \\(Q_3=' + q3 + '\\). Compute the bounds of Tukey’s rule.'),
+      champs: [num(s2, 's^2', 0.01), num(q1 - 1.5 * ei, '\\text{lower bound}'), num(q3 + 1.5 * ei, '\\text{upper bound}')],
+      corrige: '\\[s^2=\\frac{n_1}{n}\\,s_1^2=\\frac{' + n1 + '}{' + n + '}\\times' + s1 + '=' + tx(s2, 3) + '\\]' +
+        p('The interquartile range is \\(' + q3 + '-' + q1 + '=' + ei + '\\), hence the bounds \\(' + q1 + '-1{,}5\\times' + ei + '=' + tx(q1 - 1.5 * ei) + '\\) and \\(' + q3 + '+1{,}5\\times' + ei + '=' + tx(q3 + 1.5 * ei) + '\\).')
+    };
+  } };
+
+  T['matrice-confusion'] = { titre: 'Measures derived from a confusion matrix', gen: function (R) {
+    var t1 = R.int(20, 80), f0 = R.int(3, 25), f1 = R.int(3, 25), t0 = R.int(40, 150), n = t1 + t0 + f1 + f0;
+    return {
+      enonce: p('On a test set, a classifier correctly predicts ' + t1 + ' individuals of class 1 and ' + t0 + ' of class 0; it wrongly predicts 1 for ' + f1 + ' individuals and wrongly predicts 0 for ' + f0 + '. Compute the accuracy, the precision, the recall and the specificity.'),
+      champs: [num((t1 + t0) / n, '\\text{accuracy}', 0.002), num(t1 / (t1 + f1), '\\text{precision}', 0.002), num(t1 / (t1 + f0), '\\text{recall}', 0.002), num(t0 / (t0 + f1), '\\text{specificity}', 0.002)],
+      corrige: '\\[\\text{accuracy}=\\frac{' + t1 + '+' + t0 + '}{' + n + '}=' + tx((t1 + t0) / n, 4) + '\\qquad\\text{precision}=\\frac{' + t1 + '}{' + t1 + '+' + f1 + '}=' + tx(t1 / (t1 + f1), 4) + '\\]' +
+        '\\[\\text{recall}=\\frac{' + t1 + '}{' + t1 + '+' + f0 + '}=' + tx(t1 / (t1 + f0), 4) + '\\qquad\\text{specificity}=\\frac{' + t0 + '}{' + t0 + '+' + f1 + '}=' + tx(t0 / (t0 + f1), 4) + '\\]'
+    };
+  } };
+
+  T['adaboost-poids'] = { titre: 'Weight of a learner in AdaBoost', gen: function (R) {
+    var e = R.int(5, 40) / 100, a = 0.5 * Math.log((1 - e) / e);
+    return {
+      enonce: p('A weak learner has a weighted error \\(\\varepsilon=' + tx(e) + '\\). Compute its weight \\(\\alpha\\) in AdaBoost, then the factor by which the weight of a misclassified observation is multiplied.'),
+      champs: [num(a, '\\alpha', 0.002), num(Math.exp(a), '\\mathrm{e}^{\\alpha}', 0.002)],
+      corrige: '\\[\\alpha=\\frac{1}{2}\\ln\\frac{1-\\varepsilon}{\\varepsilon}=\\frac{1}{2}\\ln\\frac{' + tx(1 - e) + '}{' + tx(e) + '}=' + tx(a, 4) + '\\]' +
+        p('The weight of a misclassified observation is multiplied by \\(\\mathrm{e}^{\\alpha}=\\sqrt{(1-\\varepsilon)/\\varepsilon}=' + tx(Math.exp(a), 4) + '\\), that of a correctly classified observation by \\(\\mathrm{e}^{-\\alpha}=' + tx(Math.exp(-a), 4) + '\\).')
+    };
+  } };
+
+  T['gini-decoupage'] = { titre: 'Gini index of a split', gen: function (R) {
+    var a1 = R.int(5, 30), a0 = R.int(1, 15), b1 = R.int(1, 15), b0 = R.int(5, 30);
+    function g(x, y) { var n = x + y, p1 = x / n; return 1 - p1 * p1 - (1 - p1) * (1 - p1); }
+    var n = a1 + a0 + b1 + b0, gp = g(a1 + b1, a0 + b0), gf = ((a1 + a0) * g(a1, a0) + (b1 + b0) * g(b1, b0)) / n;
+    return {
+      enonce: p('A node contains ' + (a1 + b1) + ' individuals of class 1 and ' + (a0 + b0) + ' of class 0. A split sends to the left ' + a1 + ' individuals of class 1 and ' + a0 + ' of class 0, and the others to the right. Compute the Gini index of the node, then the mean index of the two children, weighted by their sizes.'),
+      champs: [num(gp, 'G_{\\text{parent}}', 0.002), num(gf, 'G_{\\text{children}}', 0.002)],
+      corrige: p('The Gini index of a node in which the proportion of class 1 is \\(p\\) is \\(G=1-p^2-(1-p)^2=2p(1-p)\\).') +
+        '\\[G_{\\text{parent}}=2\\times\\frac{' + (a1 + b1) + '}{' + n + '}\\times\\frac{' + (a0 + b0) + '}{' + n + '}=' + tx(gp, 4) + '\\]' +
+        p('The left child has an index of ' + tx(g(a1, a0), 4) + ', the right child ' + tx(g(b1, b0), 4) + ', hence:') +
+        '\\[G_{\\text{children}}=\\frac{' + (a1 + a0) + '\\times' + tx(g(a1, a0), 4) + '+' + (b1 + b0) + '\\times' + tx(g(b1, b0), 4) + '}{' + n + '}=' + tx(gf, 4) + '\\]' +
+        p('The split reduces impurity by ' + tx(gp - gf, 4) + '.')
+    };
+  } };
+
+  T['knn-vote'] = { titre: 'Classifying a point by nearest neighbours', gen: function (R) {
+    var d = [], c = [];
+    while (d.length < 7) { var v = R.int(5, 60) / 10; if (d.indexOf(v) < 0) { d.push(v); c.push(R.int(0, 1)); } }
+    var o = d.map(function (v, i) { return i; }).sort(function (a, b) { return d[a] - d[b]; });
+    function vote(k) { var s = 0; for (var j = 0; j < k; j++) s += c[o[j]]; return s * 2 > k ? 1 : 0; }
+    var lig = d.map(function (v, i) { return '\\(d_' + (i + 1) + '=' + tx(v) + '\\) (class ' + c[i] + ')'; }).join(', ');
+    return {
+      enonce: p('The distances from a new point to the seven individuals of a training set, and their classes, are: ' + lig + '. Classify the point with the \\(k\\) nearest neighbours rule for \\(k=1\\), \\(k=3\\) and \\(k=5\\).'),
+      champs: [choix(vote(1), 'k=1', ['class 0', 'class 1']), choix(vote(3), 'k=3', ['class 0', 'class 1']), choix(vote(5), 'k=5', ['class 0', 'class 1'])],
+      corrige: p('By increasing distance, the individuals are ' + o.map(function (i) { return (i + 1) + ' (class ' + c[i] + ')'; }).join(', ') + '.') +
+        p('The nearest neighbour is of class ' + vote(1) + '; among the three nearest, the majority class is ' + vote(3) + '; among the five nearest, ' + vote(5) + '.')
+    };
+  } };
+
+  T['support-lift'] = { titre: 'Support, confidence and lift of an association rule', gen: function (R) {
+    var n = R.pick([100, 200, 400, 500, 1000]), a = R.int(15, 40) * n / 100, b = R.int(10, 50) * n / 100, ab = Math.round(R.int(20, 80) / 100 * Math.min(a, b));
+    var s = ab / n, c = ab / a, l = c / (b / n);
+    return {
+      enonce: p('Out of ' + n + ' till receipts, ' + a + ' contain product A, ' + b + ' product B, and ' + ab + ' both. Compute the support, the confidence and the lift of the rule \\(A\\Rightarrow B\\).'),
+      champs: [num(s, '\\text{support}', 0.002), num(c, '\\text{confidence}', 0.002), num(l, '\\text{lift}', 0.005)],
+      corrige: '\\[s(A\\cup B)=\\frac{' + ab + '}{' + n + '}=' + tx(s, 4) + '\\qquad c(A\\Rightarrow B)=\\frac{' + ab + '}{' + a + '}=' + tx(c, 4) + '\\qquad\\text{lift}=\\frac{' + tx(c, 4) + '}{' + tx(b / n, 4) + '}=' + tx(l, 4) + '\\]' +
+        p(l > 1 ? 'The lift is greater than 1: A and B are bought together more often than if they were independent.' : 'The lift is less than or equal to 1: the rule reveals no positive association.')
+    };
+  } };
+
+  T['silhouette'] = { titre: 'Silhouette index of an individual', gen: function (R) {
+    var a = R.int(5, 40) / 10, b = R.int(5, 40) / 10;
+    if (a === b) b += 0.5;
+    var s = (b - a) / Math.max(a, b);
+    return {
+      enonce: p('An individual is on average at distance \\(a=' + tx(a) + '\\) from the other individuals of its cluster, and at distance \\(b=' + tx(b) + '\\) from the individuals of the neighbouring cluster. Compute its silhouette index.'),
+      champs: [num(s, 's', 0.002)],
+      corrige: '\\[s=\\frac{b-a}{\\max(a,b)}=\\frac{' + tx(b) + '-' + tx(a) + '}{' + tx(Math.max(a, b)) + '}=' + tx(s, 4) + '\\]' +
+        p(s < 0 ? 'The index is negative: the individual is closer to the neighbouring cluster than to its own, it is probably misclassified.' : 'The index is positive: the individual is closer to its cluster than to the neighbouring cluster.')
+    };
+  } };
+
+  T['acp-inertie'] = { titre: 'Share of inertia explained by the first axes', gen: function (R) {
+    var p0 = R.int(4, 6), v = [];
+    for (var i = 0; i < p0; i++) v.push(R.int(5, 30) / 10);
+    v.sort(function (a, b) { return b - a; });
+    var tot = v.reduce(function (s, x) { return s + x; }, 0), k = (v[0] + v[1]) / tot;
+    return {
+      enonce: p('The eigenvalues of a PCA are \\(' + v.map(function (x) { return tx(x); }).join(',\\ ') + '\\). Compute the total inertia and the share of inertia explained by the first factorial plane.'),
+      champs: [num(tot, 'I_T', 0.01), num(k, '\\text{share}', 0.002)],
+      corrige: p('The total inertia is the sum of the eigenvalues, \\(' + tx(tot) + '\\); the first plane explains the share:') +
+        '\\[\\frac{\\lambda_1+\\lambda_2}{I_T}=\\frac{' + tx(v[0]) + '+' + tx(v[1]) + '}{' + tx(tot) + '}=' + tx(k, 4) + '\\]'
+    };
+  } };
+
+  /* ---------------- Économétrie, chapitre 7 ---------------- */
+  T['poisson-taux'] = { titre: 'Incidence rate ratio of a Poisson model', gen: function (R) {
+    var b0 = -R.int(5, 20) / 10, b = R.pick([-1, 1]) * R.int(5, 40) / 100, x = R.int(1, 5);
+    var l = Math.exp(b0 + b * x);
+    return {
+      enonce: p('In a Poisson model, \\(\\ln\\mathbb E[Y\\,|\\,x]=' + tx(b0) + sgn(b) + 'x\\). Compute the predicted mean number of events for \\(x=' + x + '\\), the incidence rate ratio of \\(x\\), and the probability of observing no event for \\(x=' + x + '\\).'),
+      champs: [num(l, '\\lambda', 0.002), num(Math.exp(b), '\\mathrm{e}^{b}', 0.002), num(Math.exp(-l), 'P(Y=0)', 0.002)],
+      corrige: '\\[\\lambda=\\exp(' + tx(b0) + sgn(b) + '\\times' + x + ')=' + tx(l, 4) + '\\qquad\\mathrm{e}^{b}=' + tx(Math.exp(b), 4) + '\\qquad P(Y=0)=\\mathrm{e}^{-\\lambda}=' + tx(Math.exp(-l), 4) + '\\]' +
+        p('A one-unit increase in \\(x\\) multiplies the mean number of events by ' + tx(Math.exp(b), 4) + ', that is a change of ' + tx(100 * (Math.exp(b) - 1), 1) + ' %.')
+    };
+  } };
+
+  T['tobit-effet'] = { titre: 'Marginal effect in a Tobit model', gen: function (R) {
+    var xb = R.int(-15, 15) / 10, sig = R.int(10, 30) / 10, b = R.int(2, 20) / 10, z = xb / sig;
+    function Ph(t) { var u = Math.abs(t), k = 1 / (1 + 0.2316419 * u), d = Math.exp(-u * u / 2) / Math.sqrt(2 * Math.PI), q = 1 - d * k * (0.31938153 + k * (-0.356563782 + k * (1.781477937 + k * (-1.821255978 + k * 1.330274429)))); return t >= 0 ? q : 1 - q; }
+    var P = Ph(z);
+    return {
+      enonce: p('In a Tobit model censored at 0, the index of an individual is \\(\\textbf{x}_i^T\\textbf{b}=' + tx(xb) + '\\), with \\(\\sigma=' + tx(sig) + '\\). The coefficient of a variable is ' + tx(b) + '. Compute the probability that the individual is uncensored, then the marginal effect of the variable on \\(\\mathbb E[Y_i\\,|\\,\\textbf{x}_i]\\).'),
+      champs: [num(P, '\\Phi(z_i)', 0.005), num(P * b, '\\text{marginal effect}', 0.005)],
+      corrige: p('We have \\(z_i=' + tx(xb) + '/' + tx(sig) + '=' + tx(z, 4) + '\\), hence \\(P(Y_i>0)=\\Phi(z_i)\\approx ' + tx(P, 4) + '\\).') +
+        '\\[\\frac{\\partial\\mathbb E[Y_i\\,|\\,\\textbf{x}_i]}{\\partial x_{i,j}}=\\Phi(z_i)\\,b_j\\approx ' + tx(P, 4) + '\\times' + tx(b) + '=' + tx(P * b, 4) + '\\]'
+    };
+  } };
+
+  /* ---------------- Économétrie appliquée ---------------- */
+  T['doubles-differences'] = { titre: 'Difference-in-differences estimator', gen: function (R) {
+    var c0 = R.int(40, 70), c1 = c0 + R.int(-5, 8), t0 = c0 + R.int(-10, 10), t1 = t0 + (c1 - c0) + R.int(-6, 9);
+    var dd = (t1 - t0) - (c1 - c0);
+    return {
+      enonce: p('The mean outcome of a treated group goes from ' + t0 + ' before the reform to ' + t1 + ' after; that of a control group goes from ' + c0 + ' to ' + c1 + '. Compute the difference-in-differences estimator.'),
+      champs: [num(dd, '\\widehat{\\delta}', 0.001)],
+      corrige: '\\[\\widehat{\\delta}=(' + t1 + '-' + t0 + ')-(' + c1 + '-' + c0 + ')=' + (t1 - t0) + (c1 - c0 < 0 ? '+' + (c0 - c1) : '-' + (c1 - c0)) + '=' + dd + '\\]' +
+        p('It attributes to the reform the gap in evolution between the two groups, assuming that the treated group would have evolved like the control group without it.')
+    };
+  } };
+
+  T['wald-late'] = { titre: 'Wald estimator and local treatment effect', gen: function (R) {
+    var p0 = R.int(5, 30) / 100, p1 = p0 + R.int(10, 50) / 100, y0 = R.int(100, 200) * 10, eff = R.int(2, 40) * 10, y1 = y0 + eff * (p1 - p0);
+    y1 = Math.round(y1);
+    var w = (y1 - y0) / (p1 - p0);
+    return {
+      enonce: p('A binary instrument \\(Z\\) raises the share of treated individuals from ' + tx(p0) + ' (for \\(Z=0\\)) to ' + tx(p1) + ' (for \\(Z=1\\)). The mean outcome is ' + y0 + ' for \\(Z=0\\) and ' + y1 + ' for \\(Z=1\\). Compute the Wald estimator.'),
+      champs: [num(w, '\\widehat{b}_{\\text{Wald}}', Math.max(0.5, Math.abs(w) * 0.005))],
+      corrige: '\\[\\widehat{b}_{\\text{Wald}}=\\frac{' + y1 + '-' + y0 + '}{' + tx(p1) + '-' + tx(p0) + '}=\\frac{' + (y1 - y0) + '}{' + tx(p1 - p0) + '}=' + tx(w, 2) + '\\]' +
+        p('Under the monotonicity assumption, this is the average treatment effect on compliers, the ' + tx(100 * (p1 - p0), 0) + '% of individuals whose treatment is changed by the instrument.')
+    };
+  } };
+
+  T['synthetique-poids'] = { titre: 'Weight of a synthetic control with two control units', gen: function (R) {
+    var a = R.int(40, 55), b = a + R.int(8, 20), w = R.int(2, 8) / 10, y = Math.round((w * a + (1 - w) * b) * 10) / 10;
+    var a2 = a + R.int(1, 4), b2 = b + R.int(1, 6), eff = R.int(-5, 5), yt = Math.round((w * a2 + (1 - w) * b2 + eff) * 10) / 10;
+    return {
+      enonce: p('Before the policy, the treated unit is ' + tx(y) + ', and two control units are ' + a + ' and ' + b + '. Find the weight \\(w\\) of the first control unit, such that \\(w\\times' + a + '+(1-w)\\times' + b + '=' + tx(y) + '\\). After the policy, the treated unit is ' + tx(yt) + ' and the controls ' + a2 + ' and ' + b2 + ': estimate the effect of the policy.'),
+      champs: [num(w, 'w', 0.005), num(yt - (w * a2 + (1 - w) * b2), '\\widehat{\\tau}', 0.05)],
+      corrige: '\\[w=\\frac{' + b + '-' + tx(y) + '}{' + b + '-' + a + '}=' + tx(w, 3) + '\\]' +
+        p('After the policy, the synthetic unit is \\(' + tx(w) + '\\times' + a2 + '+' + tx(1 - w) + '\\times' + b2 + '=' + tx(w * a2 + (1 - w) * b2, 2) + '\\), hence the estimated effect \\(' + tx(yt) + '-' + tx(w * a2 + (1 - w) * b2, 2) + '=' + tx(yt - (w * a2 + (1 - w) * b2), 2) + '\\).')
+    };
+  } };
+
+  T['hausman-simple'] = { titre: 'Hausman test on a coefficient', gen: function (R) {
+    var bfe = R.int(-30, 30) / 100, bre = bfe + R.pick([-1, 1]) * R.int(1, 15) / 100, vfe = R.int(20, 60) / 10000, vre = vfe - R.int(5, 15) / 10000;
+    var H = Math.pow(bfe - bre, 2) / (vfe - vre);
+    return {
+      enonce: p('The fixed effects estimator of a coefficient is ' + tx(bfe) + ', with variance ' + tx(vfe, 4) + '; the random effects estimator is ' + tx(bre) + ', with variance ' + tx(vre, 4) + '. Compute the Hausman statistic and conclude at the 5% level (the quantile of the \\(\\chi^2(1)\\) distribution is 3.84).'),
+      champs: [num(H, 'H', Math.max(0.01, H * 0.005)), choix(H > 3.841 ? 0 : 1, '\\text{decision}', ['fixed effects', 'random effects'])],
+      corrige: '\\[H=\\frac{(\\widehat{b}_{\\text{FE}}-\\widehat{b}_{\\text{RE}})^2}{\\text{Var}(\\widehat{b}_{\\text{FE}})-\\text{Var}(\\widehat{b}_{\\text{RE}})}=\\frac{(' + tx(bfe - bre, 2) + ')^2}{' + tx(vfe - vre, 4) + '}=' + tx(H, 3) + '\\]' +
+        p(H > 3.841 ? 'The null hypothesis is rejected: the individual effects are correlated with the regressors, and fixed effects are retained.' : 'The null hypothesis is not rejected: random effects, which are more precise, can be retained.')
+    };
+  } };
+
+  /* ---------------- Intelligence artificielle ---------------- */
+  T['cout-requete'] = { titre: 'Cost of processing by API', gen: function (R) {
+    var n = R.pick([500, 1000, 2000, 5000, 10000]), ti = R.int(2, 30) * 100, to = R.int(1, 10) * 50, pi = R.pick([0.15, 0.5, 1, 2.5, 3]), po = pi * R.pick([2, 4, 5]);
+    var c = n * (ti * pi + to * po) / 1e6;
+    return {
+      enonce: p('A script sends ' + n + ' requests of ' + ti + ' tokens each, and receives ' + to + ' tokens per answer. The model costs ' + tx(pi) + ' euro per million tokens read and ' + tx(po) + ' euros per million tokens produced. Compute the total number of tokens read, then the total cost in euros.'),
+      champs: [num(n * ti, '\\text{tokens read}', 1), num(c, '\\text{cost}', Math.max(0.01, c * 0.005))],
+      corrige: '\\[' + n + '\\times' + ti + '=' + (n * ti) + '\\ \\text{tokens read}\\qquad ' + n + '\\times' + to + '=' + (n * to) + '\\ \\text{tokens produced}\\]' +
+        '\\[\\text{cost}=\\frac{' + (n * ti) + '\\times' + tx(pi) + '+' + (n * to) + '\\times' + tx(po) + '}{10^6}=' + tx(c, 3) + '\\ \\text{euros}\\]'
+    };
+  } };
+
+  T['memoire-poids'] = { titre: 'Memory taken by the weights of a model', gen: function (R) {
+    var P = R.pick([1, 3, 7, 8, 13, 14, 32, 70]), b = R.pick([4, 8, 16]), go = P * b / 8;
+    return {
+      enonce: p('A model has ' + P + ' billion parameters, each stored on ' + b + ' bits. Compute the memory taken by its weights, in gigabytes (one billion bytes), then say whether it fits in a 24 GB graphics card.'),
+      champs: [num(go, '\\text{GB}', 0.01), choix(go <= 24 ? 0 : 1, '\\text{24 GB}', ['it fits', 'it does not fit'])],
+      corrige: '\\[' + P + '\\times 10^9\\times\\frac{' + b + '}{8}\\ \\text{bytes}=' + tx(go) + '\\ \\text{GB}\\]' +
+        p(go <= 24 ? 'The weights fit in 24 GB; some memory is still needed for the context.' : 'The weights do not fit in 24 GB: the model must be quantised further, or a smaller model chosen.')
+    };
+  } };
+
+  T['softmax-temp'] = { titre: 'Probabilities of a softmax with temperature', gen: function (R) {
+    var z = [R.int(10, 40) / 10, R.int(0, 30) / 10, R.int(-10, 20) / 10], T = R.pick([0.5, 1, 1.5, 2]);
+    var e = z.map(function (v) { return Math.exp(v / T); }), s = e[0] + e[1] + e[2];
+    return {
+      enonce: p('A model assigns the scores (logits) \\(' + z.map(function (v) { return tx(v); }).join(',\\ ') + '\\) to three candidate tokens. With a temperature \\(T=' + tx(T) + '\\), compute the probability of drawing the first token.'),
+      champs: [num(e[0] / s, 'p_1', 0.003)],
+      corrige: '\\[p_1=\\frac{\\mathrm{e}^{z_1/T}}{\\mathrm{e}^{z_1/T}+\\mathrm{e}^{z_2/T}+\\mathrm{e}^{z_3/T}}=\\frac{' + tx(e[0], 3) + '}{' + tx(e[0], 3) + '+' + tx(e[1], 3) + '+' + tx(e[2], 3) + '}=' + tx(e[0] / s, 4) + '\\]' +
+        p('A lower temperature concentrates probability on the token with the highest score; a higher temperature spreads it out.')
+    };
+  } };
+
+  T['fiabilite-etapes'] = { titre: 'Reliability of a multi-step agent', gen: function (R) {
+    var p0 = R.int(900, 995) / 1000, n = R.int(3, 25);
+    return {
+      enonce: p('An agent chains ' + n + ' independent steps, each succeeding with probability ' + tx(p0, 3) + '. Compute the probability that it completes the whole task, then the mean number of failures out of 1,000 tasks.'),
+      champs: [num(Math.pow(p0, n), 'P', 0.003), num(1000 * (1 - Math.pow(p0, n)), '\\text{failures}', 2)],
+      corrige: '\\[P=' + tx(p0, 3) + '^{' + n + '}=' + tx(Math.pow(p0, n), 4) + '\\]' +
+        p('Out of 1,000 tasks, about ' + tx(1000 * (1 - Math.pow(p0, n)), 0) + ' fail: the reliability of a chain decreases quickly with its length.')
+    };
+  } };
+
+  T['cosinus-vecteurs'] = { titre: 'Cosine similarity of two embeddings', gen: function (R) {
+    var u = [R.int(-4, 5), R.int(-4, 5), R.int(-4, 5)], v = [R.int(-4, 5), R.int(-4, 5), R.int(-4, 5)];
+    if (!u[0] && !u[1] && !u[2]) u[0] = 1; if (!v[0] && !v[1] && !v[2]) v[1] = 1;
+    var ps = u[0] * v[0] + u[1] * v[1] + u[2] * v[2], nu = Math.sqrt(u[0] * u[0] + u[1] * u[1] + u[2] * u[2]), nv = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+    return {
+      enonce: p('Compute the scalar product, then the cosine similarity of the embeddings \\(u=(' + u.join(',') + ')\\) and \\(v=(' + v.join(',') + ')\\).'),
+      champs: [num(ps, 'u\\cdot v', 0.001), num(ps / (nu * nv), '\\cos(u,v)', 0.003)],
+      corrige: '\\[u\\cdot v=' + ps + '\\qquad\\lVert u\\rVert=' + tx(nu, 4) + '\\qquad\\lVert v\\rVert=' + tx(nv, 4) + '\\qquad\\cos(u,v)=\\frac{' + ps + '}{' + tx(nu, 4) + '\\times' + tx(nv, 4) + '}=' + tx(ps / (nu * nv), 4) + '\\]'
+    };
+  } };
+
+  T['minutes-actions'] = { titre: 'Minutes used by a scheduled workflow', gen: function (R) {
+    var f = R.pick([5, 10, 15, 20, 30, 60]), d = R.int(1, 5), q = R.pick([2000, 3000]);
+    var m = 60 / f * 24 * 30 * d;
+    return {
+      enonce: p('A GitHub Actions workflow runs every ' + f + ' minutes and lasts ' + d + ' minute' + (d > 1 ? 's' : '') + '. How many minutes does it use in 30 days? Is the quota of ' + q + ' minutes of a private repository enough?'),
+      champs: [num(m, '\\text{minutes}', 1), choix(m <= q ? 0 : 1, '\\text{quota}', ['it is enough', 'it is not enough'])],
+      corrige: '\\[\\frac{60}{' + f + '}\\times 24\\times 30\\times' + d + '=' + m + '\\ \\text{minutes}\\]' +
+        p(m <= q ? 'The quota is enough.' : 'The quota is exceeded: the repository can be made public, with no secret or personal data, or the frequency of runs reduced.')
+    };
+  } };
 
   /* ---------------- Rendu d'un exercice ---------------- */
   var params = new URLSearchParams(location.search);

@@ -1,0 +1,654 @@
+### Chapitre 7 (compléments), généré par cp/aligner.py à partir de cp/en/
+### page Compléments
+@@ T31a9dae2ad
+Further topics
+@@ f0e686e7f7
+The previous chapters rely on the linear model, estimated by least squares, and on standard errors obtained from formulas. This chapter presents five tools that extend this framework. The first three deal with dependent variables whose nature rules out the linear model: numbers of events, censored variables and variables observed for only part of the sample. The last two change the object or the method of inference: quantile regression describes the whole conditional distribution and not only its mean, and the bootstrap estimates the precision of an estimator when no formula is available or reliable. All the examples rely on classic datasets, distributed with R's \texttt{AER} and \texttt{quantreg} packages.
+@@ cc02886442
+The previous chapters rely on the linear model, estimated by least squares, and on standard errors obtained from formulas. This chapter presents five tools that extend this framework. The first three deal with dependent variables whose nature rules out the linear model: numbers of events, censored variables and variables observed for only part of the sample. The last two change the object or the method of inference: quantile regression describes the whole conditional distribution and not only its mean, and the bootstrap estimates the precision of an estimator when no formula is available or reliable. All the examples rely on classic datasets, distributed with R's \texttt{AER} and \texttt{quantreg} packages.
+### page Variables dépendantes limitées et sélection
+@@ Tb1b423ba25
+Limited dependent variables and selection
+@@ b7534cf2a1
+The linear model implicitly assumes that the dependent variable can take any real value. This is not the case for a number of medical visits, which is a non-negative integer, for a number of hours worked, which is zero for part of the population, or for a wage, which is observed only for people who work. In these three situations, ordinary least squares give biased estimates or inconsistent predictions. This section presents the model suited to each: Poisson regression, the Tobit model and Heckman's selection model. All three are estimated by maximum likelihood or by methods inspired by it.
+@@ b55222c12b
+The linear model implicitly assumes that the dependent variable can take any real value. This is not the case for a number of medical visits, which is a non-negative integer, for a number of hours worked, which is zero for part of the population, or for a wage, which is observed only for people who work. In these three situations, ordinary least squares give biased estimates or inconsistent predictions. This section presents the model suited to each: Poisson regression, the Tobit model and Heckman's selection model. All three are estimated by maximum likelihood or by methods inspired by it.
+### page Données de comptage : la régression de Poisson
+@@ T342ae1e163
+Count data: Poisson regression
+@@ 29f9c24ecf
+\subsubsection{The Poisson model}
+@@ 1c82243424
+\subsubsection{The Poisson model}
+@@ d7167bff15
+A count variable counts events: visits to the doctor, patents filed by a firm, claims reported to an insurer, goals scored in a match. It takes non-negative integer values, often small, with many zeros. A linear model can predict negative values and assumes a constant variance, whereas the dispersion of a count generally increases with its level. The Poisson model, studied in econometrics by \citet{CameronTrivedi1986}, respects both constraints.
+@@ 8f0842fe0a
+A count variable counts events: visits to the doctor, patents filed by a firm, claims reported to an insurer, goals scored in a match. It takes non-negative integer values, often small, with many zeros. A linear model can predict negative values and assumes a constant variance, whereas the dispersion of a count generally increases with its level. The Poisson model, studied in econometrics by \citet{CameronTrivedi1986}, respects both constraints.
+@@ e3009701ed
+⟨1⟩[Poisson model]
+We observe ⟨2⟩ pairs ⟨3⟩, where ⟨4⟩ takes values in ⟨5⟩ and ⟨6⟩ is a column vector of ⟨7⟩ explanatory variables, the first of which equals 1. The Poisson model assumes that the observations are independent and that, conditionally on ⟨8⟩, ⟨9⟩ follows a Poisson distribution with parameter ⟨10⟩:
+@@ 34a358184c
+⟨1⟩[Poisson model]
+We observe ⟨2⟩ pairs ⟨3⟩, where ⟨4⟩ takes values in ⟨5⟩ and ⟨6⟩ is a column vector of ⟨7⟩ explanatory variables, the first of which equals 1. The Poisson model assumes that the observations are independent and that, conditionally on ⟨8⟩, ⟨9⟩ follows a Poisson distribution with parameter ⟨10⟩:
+@@ fbd336926a
+The exponential function ensures that the parameter is strictly positive, whatever the value of ⟨1⟩.
+@@ bfa03ac896
+The exponential function ensures that the parameter is strictly positive, whatever the value of ⟨1⟩.
+@@ 848b3e8175
+⟨1⟩[Moments and interpretation of the coefficients]
+In the Poisson model, ⟨2⟩. If the ⟨3⟩-th explanatory variable is continuous, ⟨4⟩ is the derivative of ⟨5⟩ with respect to ⟨6⟩; a one-unit increase in ⟨7⟩, the other variables being held fixed, multiplies the conditional expectation of ⟨8⟩ by ⟨9⟩.
+⟨10⟩
+@@ dc84aa72ed
+⟨1⟩[Moments and interpretation of the coefficients]
+In the Poisson model, ⟨2⟩. If the ⟨3⟩-th explanatory variable is continuous, ⟨4⟩ is the derivative of ⟨5⟩ with respect to ⟨6⟩; a one-unit increase in ⟨7⟩, the other variables being held fixed, multiplies the conditional expectation of ⟨8⟩ by ⟨9⟩.
+⟨10⟩
+@@ df486cef14
+⟨1⟩
+⟨2⟩
+\item \textsc{Expectation.} For a variable ⟨3⟩ with a Poisson distribution of parameter ⟨4⟩, the term ⟨5⟩ is zero, and setting ⟨6⟩ we obtain:
+@@ 57f20a3fbc
+⟨1⟩
+⟨2⟩
+\item \textsc{Expectation.} For a variable ⟨3⟩ with a Poisson distribution of parameter ⟨4⟩, the term ⟨5⟩ is zero, and setting ⟨6⟩ we obtain:
+@@ 98c875004f
+\item \textsc{Variance.} The same computation, carried out by setting ⟨1⟩, gives ⟨2⟩. We deduce ⟨3⟩, then ⟨4⟩.
+\item \textsc{Interpretation.} We have ⟨5⟩, whose derivative with respect to ⟨6⟩ is ⟨7⟩. Finally, replacing ⟨8⟩ by ⟨9⟩ adds ⟨10⟩ to ⟨11⟩, hence multiplies ⟨12⟩ by ⟨13⟩.
+⟨14⟩
+⟨15⟩
+@@ 77a39833bc
+\item \textsc{Variance.} The same computation, carried out by setting ⟨1⟩, gives ⟨2⟩. We deduce ⟨3⟩, then ⟨4⟩.
+\item \textsc{Interpretation.} We have ⟨5⟩, whose derivative with respect to ⟨6⟩ is ⟨7⟩. Finally, replacing ⟨8⟩ by ⟨9⟩ adds ⟨10⟩ to ⟨11⟩, hence multiplies ⟨12⟩ by ⟨13⟩.
+⟨14⟩
+⟨15⟩
+@@ d76c446bdd
+\item \textsc{Variance.} The same computation, carried out by setting ⟨1⟩, gives ⟨2⟩. We deduce ⟨3⟩, then ⟨4⟩.
+\item \textsc{Interpretation.} We have ⟨5⟩, whose derivative with respect to ⟨6⟩ is ⟨7⟩. Finally, replacing ⟨8⟩ by ⟨9⟩ adds ⟨10⟩ to ⟨11⟩, hence multiplies ⟨12⟩ by ⟨13⟩.
+⟨14⟩
+⟨15⟩
+@@ 1da76ecb67
+The coefficient ⟨1⟩ is therefore interpreted as a semi-elasticity: ⟨2⟩ is approximately the percentage change in the mean number of events when ⟨3⟩ increases by one unit, and ⟨4⟩ is called the \emph{incidence rate ratio}. The effect on the mean number itself, ⟨5⟩, depends on the individual; it is generally summarised by its mean over the sample.
+@@ bc8b0adde7
+The coefficient ⟨1⟩ is therefore interpreted as a semi-elasticity: ⟨2⟩ is approximately the percentage change in the mean number of events when ⟨3⟩ increases by one unit, and ⟨4⟩ is called the \emph{incidence rate ratio}. The effect on the mean number itself, ⟨5⟩, depends on the individual; it is generally summarised by its mean over the sample.
+@@ 01e0f5ea54
+\subsubsection{Maximum likelihood estimation}
+@@ 6792debfaa
+\subsubsection{Maximum likelihood estimation}
+@@ 20a0c53a60
+The logarithm of the likelihood of the sample is:
+@@ 3920b95ae2
+The logarithm of the likelihood of the sample is:
+@@ 48547151bc
+⟨1⟩[Likelihood equations]
+Assume that the matrix ⟨2⟩, whose rows are the ⟨3⟩, has rank ⟨4⟩. The function ⟨5⟩ is then strictly concave, and the maximum likelihood estimator ⟨6⟩, if it exists, is the unique solution of the system:
+@@ 287fe8dd75
+⟨1⟩[Likelihood equations]
+Assume that the matrix ⟨2⟩, whose rows are the ⟨3⟩, has rank ⟨4⟩. The function ⟨5⟩ is then strictly concave, and the maximum likelihood estimator ⟨6⟩, if it exists, is the unique solution of the system:
+@@ 456818f2e2
+In particular, the mean of the fitted values ⟨1⟩ equals the mean of the ⟨2⟩.
+⟨3⟩
+@@ 4352c0791f
+In particular, the mean of the fitted values ⟨1⟩ equals the mean of the ⟨2⟩.
+⟨3⟩
+@@ fa4427fa9e
+In particular, the mean of the fitted values ⟨1⟩ equals the mean of the ⟨2⟩.
+⟨3⟩
+@@ 045c9dc34b
+⟨1⟩
+⟨2⟩
+\item \textsc{Gradient.} The derivative of ⟨3⟩ with respect to ⟨4⟩ is ⟨5⟩: the stated system expresses that the gradient of ⟨6⟩ vanishes.
+\item \textsc{Concavity.} Differentiating a second time, we obtain the Hessian matrix ⟨7⟩. For any non-zero vector ⟨8⟩, ⟨9⟩, a sum of non-negative terms, which is zero only if ⟨10⟩, which the rank assumption rules out. The Hessian is therefore negative definite, and ⟨11⟩ is strictly concave: a point where the gradient vanishes is the unique maximum.
+\item \textsc{Mean of the fitted values.} The first component of ⟨12⟩ equals 1: the first equation of the system reads ⟨13⟩.
+⟨14⟩
+⟨15⟩
+@@ 54b9c429ae
+⟨1⟩
+⟨2⟩
+\item \textsc{Gradient.} The derivative of ⟨3⟩ with respect to ⟨4⟩ is ⟨5⟩: the stated system expresses that the gradient of ⟨6⟩ vanishes.
+\item \textsc{Concavity.} Differentiating a second time, we obtain the Hessian matrix ⟨7⟩. For any non-zero vector ⟨8⟩, ⟨9⟩, a sum of non-negative terms, which is zero only if ⟨10⟩, which the rank assumption rules out. The Hessian is therefore negative definite, and ⟨11⟩ is strictly concave: a point where the gradient vanishes is the unique maximum.
+\item \textsc{Mean of the fitted values.} The first component of ⟨12⟩ equals 1: the first equation of the system reads ⟨13⟩.
+⟨14⟩
+⟨15⟩
+@@ c5b278fbb3
+The system has no explicit solution: it is solved numerically, by the Newton-Raphson algorithm. The likelihood equations involve only the conditional expectation of ⟨1⟩, and not the rest of the Poisson distribution. This remark, developed by \citet{Gourieroux1984}, has an important consequence.
+@@ b238082f08
+The system has no explicit solution: it is solved numerically, by the Newton-Raphson algorithm. The likelihood equations involve only the conditional expectation of ⟨1⟩, and not the rest of the Poisson distribution. This remark, developed by \citet{Gourieroux1984}, has an important consequence.
+@@ a2833d4e21
+⟨1⟩[Moment condition]
+Assume only that ⟨2⟩, without any assumption on the distribution of ⟨3⟩. Then:
+@@ c36c266a37
+⟨1⟩[Moment condition]
+Assume only that ⟨2⟩, without any assumption on the distribution of ⟨3⟩. Then:
+@@ 0d2b862083
+⟨1⟩
+By the law of total expectation, the expectation in question is that of ⟨2⟩, which is zero by assumption.
+⟨3⟩
+@@ f02502ac23
+⟨1⟩
+By the law of total expectation, the expectation in question is that of ⟨2⟩, which is zero by assumption.
+⟨3⟩
+@@ f04dacc5a7
+The Poisson estimator solves the empirical counterpart of this condition: it remains consistent as soon as the conditional expectation is correctly specified, even if the data do not follow a Poisson distribution. It is then called a \emph{pseudo-maximum likelihood} estimator. On the other hand, the usual standard errors, which rely on the equality of the expectation and the variance, are no longer valid: they must be replaced by robust standard errors, built on the same principle as White's.
+@@ d81f4428b2
+The Poisson estimator solves the empirical counterpart of this condition: it remains consistent as soon as the conditional expectation is correctly specified, even if the data do not follow a Poisson distribution. It is then called a \emph{pseudo-maximum likelihood} estimator. On the other hand, the usual standard errors, which rely on the equality of the expectation and the variance, are no longer valid: they must be replaced by robust standard errors, built on the same principle as White's.
+@@ 541ca49c04
+\subsubsection{Overdispersion and the negative binomial distribution}
+@@ 359117185f
+\subsubsection{Overdispersion and the negative binomial distribution}
+@@ 7a21232a43
+In practice, the variance of a count often exceeds its expectation: this is \emph{overdispersion}. It arises in particular when unobserved factors make the intensity of events vary from one individual to another. \citet{CameronTrivedi1990} propose to test it by assuming ⟨1⟩, or ⟨2⟩, and testing ⟨3⟩ against ⟨4⟩ with an auxiliary regression. The negative binomial distribution models this heterogeneity directly.
+@@ 54ac07e749
+In practice, the variance of a count often exceeds its expectation: this is \emph{overdispersion}. It arises in particular when unobserved factors make the intensity of events vary from one individual to another. \citet{CameronTrivedi1990} propose to test it by assuming ⟨1⟩, or ⟨2⟩, and testing ⟨3⟩ against ⟨4⟩ with an auxiliary regression. The negative binomial distribution models this heterogeneity directly.
+@@ 5f1b034c53
+⟨1⟩[Mixture of Poisson distributions]
+Let ⟨2⟩ be a strictly positive random variable, with expectation 1 and variance ⟨3⟩, where ⟨4⟩, and ⟨5⟩ a variable which, conditionally on ⟨6⟩, follows a Poisson distribution with parameter ⟨7⟩. Then ⟨8⟩ and:
+@@ 44f254fefd
+⟨1⟩[Mixture of Poisson distributions]
+Let ⟨2⟩ be a strictly positive random variable, with expectation 1 and variance ⟨3⟩, where ⟨4⟩, and ⟨5⟩ a variable which, conditionally on ⟨6⟩, follows a Poisson distribution with parameter ⟨7⟩. Then ⟨8⟩ and:
+@@ 61d0dfe1bb
+⟨1⟩
+By the proposition on the moments of the Poisson distribution, ⟨2⟩. The law of total expectation gives ⟨3⟩, and the variance decomposition formula gives ⟨4⟩, hence the result.
+⟨5⟩
+@@ f2f1daf896
+⟨1⟩
+By the proposition on the moments of the Poisson distribution, ⟨2⟩. The law of total expectation gives ⟨3⟩, and the variance decomposition formula gives ⟨4⟩, hence the result.
+⟨5⟩
+@@ f1f1737b38
+When ⟨1⟩ follows a gamma distribution, ⟨2⟩ follows a negative binomial distribution. The parameter ⟨3⟩ measures heterogeneity: the Poisson distribution is the limiting case where ⟨4⟩ tends to infinity. The coefficients are interpreted as in the Poisson model.
+@@ a7435a97ef
+When ⟨1⟩ follows a gamma distribution, ⟨2⟩ follows a negative binomial distribution. The parameter ⟨3⟩ measures heterogeneity: the Poisson distribution is the limiting case where ⟨4⟩ tends to infinity. The coefficients are interpreted as in the Poisson model.
+@@ e81fe21520
+⟨1⟩
+The \texttt{DoctorVisits} dataset, studied by \citet{CameronTrivedi1986}, comes from the 1977-1978 Australian Health Survey: for 5~190 adults, it gives the number of doctor visits during the previous two weeks, sex, age (in hundreds of years), annual income (in tens of thousands of dollars), the number of illnesses and of days of reduced activity during the two weeks, and a health score, which is higher the worse the health:
+@@ d867c1dd86
+⟨1⟩
+The \texttt{DoctorVisits} dataset, studied by \citet{CameronTrivedi1986}, comes from the 1977-1978 Australian Health Survey: for 5~190 adults, it gives the number of doctor visits during the previous two weeks, sex, age (in hundreds of years), annual income (in tens of thousands of dollars), the number of illnesses and of days of reduced activity during the two weeks, and a health score, which is higher the worse the health:
+@@ 8753250edf
+The mean number of visits is 0.30, for a variance of 0.64: the data are overdispersed. In the Poisson model, each additional illness multiplies the mean number of visits by ⟨1⟩, an increase of 22\%, and each day of reduced activity multiplies it by 1.14; with equal characteristics, women visit 21\% more often than men. Income has no significant effect. The overdispersion test estimates the ratio of the variance to the expectation at 1.41, with a statistic of 6.59: the equidispersion hypothesis is rejected. The robust standard errors are thus about 1.4 times larger than the usual standard errors, but all the significant effects remain so. The negative binomial regression, with ⟨2⟩, gives similar coefficients and a much lower Akaike criterion (6~428 against 6~743): it describes the distribution of visits better, in particular the proportion of zeros, observed at 79.8\%, which the Poisson model underestimates at 77.3\%.
+⟨3⟩
+@@ ff25424edb
+The mean number of visits is 0.30, for a variance of 0.64: the data are overdispersed. In the Poisson model, each additional illness multiplies the mean number of visits by ⟨1⟩, an increase of 22\%, and each day of reduced activity multiplies it by 1.14; with equal characteristics, women visit 21\% more often than men. Income has no significant effect. The overdispersion test estimates the ratio of the variance to the expectation at 1.41, with a statistic of 6.59: the equidispersion hypothesis is rejected. The robust standard errors are thus about 1.4 times larger than the usual standard errors, but all the significant effects remain so. The negative binomial regression, with ⟨2⟩, gives similar coefficients and a much lower Akaike criterion (6~428 against 6~743): it describes the distribution of visits better, in particular the proportion of zeros, observed at 79.8\%, which the Poisson model underestimates at 77.3\%.
+⟨3⟩
+### page Données censurées : le modèle Tobit
+@@ T3c4a2a1003
+Censored data: the Tobit model
+@@ ba5d5c832a
+\subsubsection{Latent variable and censoring}
+@@ 6f0bccbd6f
+\subsubsection{Latent variable and censoring}
+@@ 70afd3c16c
+Many variables are zero for a large part of the population and strictly positive for the rest: hours worked, spending on durable goods, the amount given to charities. \citet{Tobin1958} proposes to represent them as the positive part of a latent variable, which follows a classical linear model.
+@@ 80ec543277
+Many variables are zero for a large part of the population and strictly positive for the rest: hours worked, spending on durable goods, the amount given to charities. \citet{Tobin1958} proposes to represent them as the positive part of a latent variable, which follows a classical linear model.
+@@ 471cb0c23c
+⟨1⟩[Tobit model]
+Assume that ⟨2⟩, where the ⟨3⟩ are independent of the ⟨4⟩, independent of each other and distributed as ⟨5⟩. We do not observe ⟨6⟩, but only:
+@@ ea6e5fa7a4
+⟨1⟩[Tobit model]
+Assume that ⟨2⟩, where the ⟨3⟩ are independent of the ⟨4⟩, independent of each other and distributed as ⟨5⟩. We do not observe ⟨6⟩, but only:
+@@ 220b5d0fa6
+We write ⟨1⟩ and ⟨2⟩ for the distribution function and the density of the standard normal distribution, and ⟨3⟩.
+@@ 7ab6bf3162
+We write ⟨1⟩ and ⟨2⟩ for the distribution function and the density of the standard normal distribution, and ⟨3⟩.
+@@ a6f68a9e3a
+⟨1⟩[Expectations in the Tobit model]
+In the Tobit model, ⟨2⟩ as well as:
+@@ f87fe243b5
+⟨1⟩[Expectations in the Tobit model]
+In the Tobit model, ⟨2⟩ as well as:
+@@ b04a89e9ff
+⟨1⟩
+⟨2⟩
+\item \textsc{A Gaussian lemma.} Let ⟨3⟩ be distributed as ⟨4⟩ and ⟨5⟩ a real number. Since ⟨6⟩, we have ⟨7⟩, hence ⟨8⟩.
+\item \textsc{Probability of censoring.} Setting ⟨9⟩, distributed as ⟨10⟩, we have ⟨11⟩ if, and only if, ⟨12⟩, an event of probability ⟨13⟩.
+\item \textsc{Truncated expectation.} We have ⟨14⟩ if, and only if, ⟨15⟩. The lemma, the evenness of ⟨16⟩ and the equality ⟨17⟩ give ⟨18⟩.
+\item \textsc{Expectation.} Since ⟨19⟩ is zero on the complementary event, ⟨20⟩, which gives the second formula.
+⟨21⟩
+⟨22⟩
+@@ 908d567f17
+⟨1⟩
+⟨2⟩
+\item \textsc{A Gaussian lemma.} Let ⟨3⟩ be distributed as ⟨4⟩ and ⟨5⟩ a real number. Since ⟨6⟩, we have ⟨7⟩, hence ⟨8⟩.
+\item \textsc{Probability of censoring.} Setting ⟨9⟩, distributed as ⟨10⟩, we have ⟨11⟩ if, and only if, ⟨12⟩, an event of probability ⟨13⟩.
+\item \textsc{Truncated expectation.} We have ⟨14⟩ if, and only if, ⟨15⟩. The lemma, the evenness of ⟨16⟩ and the equality ⟨17⟩ give ⟨18⟩.
+\item \textsc{Expectation.} Since ⟨19⟩ is zero on the complementary event, ⟨20⟩, which gives the second formula.
+⟨21⟩
+⟨22⟩
+@@ 520d1fb95f
+Neither expectation is linear in ⟨1⟩: regressing ⟨2⟩ on ⟨3⟩ by least squares, on the whole sample or on the positive observations only, gives biased estimators of ⟨4⟩. On the positive observations, the term ⟨5⟩ plays the role of an omitted variable, correlated with ⟨6⟩. The ratio ⟨7⟩ is called the \emph{inverse Mills ratio}.
+@@ 27b5acdfea
+Neither expectation is linear in ⟨1⟩: regressing ⟨2⟩ on ⟨3⟩ by least squares, on the whole sample or on the positive observations only, gives biased estimators of ⟨4⟩. On the positive observations, the term ⟨5⟩ plays the role of an omitted variable, correlated with ⟨6⟩. The ratio ⟨7⟩ is called the \emph{inverse Mills ratio}.
+@@ ee278b29bb
+\subsubsection{Likelihood and marginal effects}
+@@ 06656138a8
+\subsubsection{Likelihood and marginal effects}
+@@ 4fb9a71fb8
+A zero observation contributes to the likelihood through its probability, a positive observation through its density. The logarithm of the likelihood is therefore:
+@@ c54bae7c9e
+A zero observation contributes to the likelihood through its probability, a positive observation through its density. The logarithm of the likelihood is therefore:
+@@ e1f4c00c98
+It is maximised numerically. The coefficients ⟨1⟩ measure the effects of the explanatory variables on the latent variable, not on the observed variable.
+@@ 69dfe68ab4
+It is maximised numerically. The coefficients ⟨1⟩ measure the effects of the explanatory variables on the latent variable, not on the observed variable.
+@@ ee34db9f13
+It is maximised numerically. The coefficients ⟨1⟩ measure the effects of the explanatory variables on the latent variable, not on the observed variable.
+@@ 86013a9443
+⟨1⟩[Marginal effect]
+If the ⟨2⟩-th explanatory variable is continuous, the marginal effect of ⟨3⟩ on the expectation of the observed variable is:
+@@ 8c5bada502
+⟨1⟩[Marginal effect]
+If the ⟨2⟩-th explanatory variable is continuous, the marginal effect of ⟨3⟩ on the expectation of the observed variable is:
+@@ e62d7e0fc7
+⟨1⟩
+We differentiate the expression of ⟨2⟩, using ⟨3⟩, ⟨4⟩, ⟨5⟩ and ⟨6⟩:
+@@ ae444c7031
+⟨1⟩
+We differentiate the expression of ⟨2⟩, using ⟨3⟩, ⟨4⟩, ⟨5⟩ and ⟨6⟩:
+@@ dcffe3743f
+The marginal effect is therefore the coefficient multiplied by the probability of being uncensored, which lies between 0 and 1: it is summarised by the average marginal effect, ⟨1⟩ multiplied by the mean of the ⟨2⟩. The Tobit model relies on strong assumptions: if the disturbances are not normal or are heteroscedastic, the maximum likelihood estimator is no longer consistent. It also imposes that the same variables, with the same coefficients, determine whether the variable is positive and the level reached, a restriction that the Heckman model makes it possible to relax.
+@@ 3003a2d50a
+The marginal effect is therefore the coefficient multiplied by the probability of being uncensored, which lies between 0 and 1: it is summarised by the average marginal effect, ⟨1⟩ multiplied by the mean of the ⟨2⟩. The Tobit model relies on strong assumptions: if the disturbances are not normal or are heteroscedastic, the maximum likelihood estimator is no longer consistent. It also imposes that the same variables, with the same coefficients, determine whether the variable is positive and the level reached, a restriction that the Heckman model makes it possible to relax.
+@@ 8260f49aab
+⟨1⟩
+The \texttt{Affairs} dataset, compiled by \citet{Fair1978} from a 1969 survey, gives for 601 married people the number of extramarital affairs during the past year, zero for 75\% of them, as well as age, the length of the marriage, religiousness and the rating of the marriage (from 1 to 5), and occupational category:
+@@ 495b094a4e
+⟨1⟩
+The \texttt{Affairs} dataset, compiled by \citet{Fair1978} from a 1969 survey, gives for 601 married people the number of extramarital affairs during the past year, zero for 75\% of them, as well as age, the length of the marriage, religiousness and the rating of the marriage (from 1 to 5), and occupational category:
+@@ dba34eb137
+The Tobit model estimates ⟨1⟩ and, for the rating of the marriage, a coefficient of ⟨2⟩ on the latent variable. The mean probability of being uncensored is 0.256: one more point in the rating of the marriage reduces the expected number of affairs on average by ⟨3⟩. Religiousness (⟨4⟩ as an average marginal effect) and the length of the marriage (⟨5⟩ per year) also have significant effects. Least squares on the whole sample give effects of the same sign but of different magnitude (⟨6⟩ for the rating of the marriage), because they fit a straight line to an expectation that is not linear.
+⟨7⟩
+@@ 95008cf7a6
+The Tobit model estimates ⟨1⟩ and, for the rating of the marriage, a coefficient of ⟨2⟩ on the latent variable. The mean probability of being uncensored is 0.256: one more point in the rating of the marriage reduces the expected number of affairs on average by ⟨3⟩. Religiousness (⟨4⟩ as an average marginal effect) and the length of the marriage (⟨5⟩ per year) also have significant effects. Least squares on the whole sample give effects of the same sign but of different magnitude (⟨6⟩ for the rating of the marriage), because they fit a straight line to an expectation that is not linear.
+⟨7⟩
+### page Biais de sélection : le modèle de Heckman
+@@ T1009580a87
+Selection bias: the Heckman model
+@@ f484c3d9df
+\subsubsection{The selection problem}
+@@ 060a96561d
+\subsubsection{The selection problem}
+@@ 71fd70978e
+We want to estimate the wage equation of married women. The wage is observed only for those who work, and the decision to work is not random: it depends in particular on the wage they could obtain. Working women are therefore not representative, and the regression of the wage on the sample of working women may be biased. \citet{Heckman1979} shows that this selection bias can be analysed as an omitted variable problem.
+@@ 124dc8a31c
+We want to estimate the wage equation of married women. The wage is observed only for those who work, and the decision to work is not random: it depends in particular on the wage they could obtain. Working women are therefore not representative, and the regression of the wage on the sample of working women may be biased. \citet{Heckman1979} shows that this selection bias can be analysed as an omitted variable problem.
+@@ c0247bf9c6
+⟨1⟩[Selection model]
+The model comprises a selection equation and an equation of interest:
+@@ aef7e714b3
+⟨1⟩[Selection model]
+The model comprises a selection equation and an equation of interest:
+@@ 2946deabb6
+where ⟨1⟩ is observed only if ⟨2⟩, and where the pairs ⟨3⟩ are independent of the explanatory variables, independent of each other, and follow a centred bivariate normal distribution, with ⟨4⟩, ⟨5⟩ and ⟨6⟩.
+⟨7⟩
+@@ 38ba9a20f6
+where ⟨1⟩ is observed only if ⟨2⟩, and where the pairs ⟨3⟩ are independent of the explanatory variables, independent of each other, and follow a centred bivariate normal distribution, with ⟨4⟩, ⟨5⟩ and ⟨6⟩.
+⟨7⟩
+@@ 5b1a028317
+where ⟨1⟩ is observed only if ⟨2⟩, and where the pairs ⟨3⟩ are independent of the explanatory variables, independent of each other, and follow a centred bivariate normal distribution, with ⟨4⟩, ⟨5⟩ and ⟨6⟩.
+⟨7⟩
+@@ f07659d5f1
+The variance of ⟨1⟩ is set to 1 because only the sign of ⟨2⟩ is observed: the selection equation is a probit model. The coefficient ⟨3⟩ measures the correlation between the unobservables of the two equations.
+@@ 05657483f6
+The variance of ⟨1⟩ is set to 1 because only the sign of ⟨2⟩ is observed: the selection equation is a probit model. The coefficient ⟨3⟩ measures the correlation between the unobservables of the two equations.
+@@ 9ede072e24
+⟨1⟩[Expectation on the selected sample]
+In the selection model, writing ⟨2⟩ for the inverse Mills ratio:
+@@ 90bb779c18
+⟨1⟩[Expectation on the selected sample]
+In the selection model, writing ⟨2⟩ for the inverse Mills ratio:
+@@ d3091c05e1
+⟨1⟩
+⟨2⟩
+\item \textsc{Decomposition of the disturbance.} Let ⟨3⟩. The pair ⟨4⟩ is Gaussian, and ⟨5⟩: ⟨6⟩ is independent of ⟨7⟩, and centred.
+\item \textsc{Conditioning.} The event ⟨8⟩ reads ⟨9⟩. Since ⟨10⟩ is independent of ⟨11⟩ and of the explanatory variables, ⟨12⟩.
+\item \textsc{Conclusion.} The Gaussian lemma used for the Tobit model gives ⟨13⟩ for every real ⟨14⟩, hence the result.
+⟨15⟩
+⟨16⟩
+@@ a4e07ba064
+⟨1⟩
+⟨2⟩
+\item \textsc{Decomposition of the disturbance.} Let ⟨3⟩. The pair ⟨4⟩ is Gaussian, and ⟨5⟩: ⟨6⟩ is independent of ⟨7⟩, and centred.
+\item \textsc{Conditioning.} The event ⟨8⟩ reads ⟨9⟩. Since ⟨10⟩ is independent of ⟨11⟩ and of the explanatory variables, ⟨12⟩.
+\item \textsc{Conclusion.} The Gaussian lemma used for the Tobit model gives ⟨13⟩ for every real ⟨14⟩, hence the result.
+⟨15⟩
+⟨16⟩
+@@ 6eca4a3b7a
+Regressing ⟨1⟩ on ⟨2⟩ in the selected sample therefore amounts to omitting the variable ⟨3⟩. The estimators are biased only if ⟨4⟩, that is, if the unobservables that push towards participation are correlated with those that determine ⟨5⟩, and if this omitted variable is correlated with ⟨6⟩.
+@@ e7ed45dc36
+Regressing ⟨1⟩ on ⟨2⟩ in the selected sample therefore amounts to omitting the variable ⟨3⟩. The estimators are biased only if ⟨4⟩, that is, if the unobservables that push towards participation are correlated with those that determine ⟨5⟩, and if this omitted variable is correlated with ⟨6⟩.
+@@ b899a247d9
+\subsubsection{Heckman's two-step correction}
+@@ 1a9aaebfd1
+\subsubsection{Heckman's two-step correction}
+@@ 7699874e8f
+The previous proposition suggests a two-step estimation method:
+⟨1⟩
+\item Estimate the probit model of ⟨2⟩ on ⟨3⟩ on the whole sample, and compute for each selected individual ⟨4⟩.
+\item Regress by least squares ⟨5⟩ on ⟨6⟩ and ⟨7⟩ on the selected sample. The coefficients of ⟨8⟩ estimate ⟨9⟩, and that of ⟨10⟩ estimates ⟨11⟩.
+⟨12⟩
+The Student test of nullity of the coefficient of ⟨13⟩ is a test of the absence of selection bias. When this coefficient is not zero, the standard errors of the second step must be corrected, because ⟨14⟩ is estimated: one uses the formulas of \citet{Heckman1979} or the bootstrap. The two equations can also be estimated simultaneously by maximum likelihood.
+@@ d30593fc0d
+The previous proposition suggests a two-step estimation method:
+⟨1⟩
+\item Estimate the probit model of ⟨2⟩ on ⟨3⟩ on the whole sample, and compute for each selected individual ⟨4⟩.
+\item Regress by least squares ⟨5⟩ on ⟨6⟩ and ⟨7⟩ on the selected sample. The coefficients of ⟨8⟩ estimate ⟨9⟩, and that of ⟨10⟩ estimates ⟨11⟩.
+⟨12⟩
+The Student test of nullity of the coefficient of ⟨13⟩ is a test of the absence of selection bias. When this coefficient is not zero, the standard errors of the second step must be corrected, because ⟨14⟩ is estimated: one uses the formulas of \citet{Heckman1979} or the bootstrap. The two equations can also be estimated simultaneously by maximum likelihood.
+@@ 084dc9bdd1
+Identification requires a precaution. If ⟨1⟩, the variable ⟨2⟩ is merely a non-linear function of the variables of the equation of interest, often almost linear over the range of the data: it is then highly correlated with ⟨3⟩, and the estimates are imprecise. An \emph{exclusion restriction} is therefore imposed: at least one variable of the selection equation influences participation without directly influencing ⟨4⟩.
+@@ 48bb9d6059
+Identification requires a precaution. If ⟨1⟩, the variable ⟨2⟩ is merely a non-linear function of the variables of the equation of interest, often almost linear over the range of the data: it is then highly correlated with ⟨3⟩, and the estimates are imprecise. An \emph{exclusion restriction} is therefore imposed: at least one variable of the selection equation influences participation without directly influencing ⟨4⟩.
+@@ 27faef5445
+⟨1⟩
+The \texttt{PSID1976} dataset, studied by \citet{Mroz1987}, describes 753 married women in 1975, 428 of whom work. The selection equation involves age, household income, the presence of children and education; the wage equation, experience, education and living in a city. Age, household income and the presence of children are excluded from the wage equation:
+@@ f749991076
+⟨1⟩
+The \texttt{PSID1976} dataset, studied by \citet{Mroz1987}, describes 753 married women in 1975, 428 of whom work. The selection equation involves age, household income, the presence of children and education; the wage equation, experience, education and living in a city. Age, household income and the presence of children are excluded from the wage equation:
+@@ b4a22f992b
+The presence of children reduces the probability of working, education increases it. On the sample of working women, least squares estimate the return to one year of education at 10.6\%; Heckman's correction brings it down to 8.4\%. The coefficient of the inverse Mills ratio is ⟨1⟩, with a t statistic of ⟨2⟩: the absence of selection bias is not rejected at the 5\% level. This test is valid under the null hypothesis, but the other standard errors of the second step should be corrected: R's \texttt{sampleSelection} package does so, and also gives the maximum likelihood estimate.
+⟨3⟩
+@@ 85ffef0370
+The presence of children reduces the probability of working, education increases it. On the sample of working women, least squares estimate the return to one year of education at 10.6\%; Heckman's correction brings it down to 8.4\%. The coefficient of the inverse Mills ratio is ⟨1⟩, with a t statistic of ⟨2⟩: the absence of selection bias is not rejected at the 5\% level. This test is valid under the null hypothesis, but the other standard errors of the second step should be corrected: R's \texttt{sampleSelection} package does so, and also gives the maximum likelihood estimate.
+⟨3⟩
+### page Régression quantile et bootstrap
+@@ T0d74e7cdcc
+Quantile regression and the bootstrap
+@@ 555cadaa01
+Linear regression describes the expectation of the dependent variable conditionally on the explanatory variables. Two groups can nevertheless have the same mean and very different distributions, and a policy may mainly affect the bottom or the top of a distribution. Quantile regression, introduced by \citet{KoenkerBassett1978}, estimates the effect of the explanatory variables on each quantile of the conditional distribution. Its standard errors, like those of many estimators, have no simple expression: the bootstrap of \citet{Efron1979} makes it possible to obtain them by simulation, from the sample itself.
+@@ 5f31baba10
+Linear regression describes the expectation of the dependent variable conditionally on the explanatory variables. Two groups can nevertheless have the same mean and very different distributions, and a policy may mainly affect the bottom or the top of a distribution. Quantile regression, introduced by \citet{KoenkerBassett1978}, estimates the effect of the explanatory variables on each quantile of the conditional distribution. Its standard errors, like those of many estimators, have no simple expression: the bootstrap of \citet{Efron1979} makes it possible to obtain them by simulation, from the sample itself.
+### page La régression quantile
+@@ Te2e6cf8f1d
+Quantile regression
+@@ 14205a3dcc
+\subsubsection{Quantiles as solutions of a minimisation problem}
+@@ feeeb21c48
+\subsubsection{Quantiles as solutions of a minimisation problem}
+@@ 8fc0ba846f
+The mean of a random variable minimises the expectation of the squared deviation, and the median the expectation of its absolute value. The other quantiles minimise an asymmetric loss.
+@@ c6a91e846d
+The mean of a random variable minimises the expectation of the squared deviation, and the median the expectation of its absolute value. The other quantiles minimise an asymmetric loss.
+@@ eac36ca952
+⟨1⟩[Quantile loss function]
+For ⟨2⟩, the function ⟨3⟩ is defined on ⟨4⟩ by:
+@@ 9051cc1c36
+⟨1⟩[Quantile loss function]
+For ⟨2⟩, the function ⟨3⟩ is defined on ⟨4⟩ by:
+@@ 28790a200a
+The function ⟨1⟩ is piecewise affine and convex: it equals ⟨2⟩ for ⟨3⟩ and ⟨4⟩ for ⟨5⟩. Positive deviations are penalised with weight ⟨6⟩, negative deviations with weight ⟨7⟩; for ⟨8⟩, ⟨9⟩.
+@@ b9dc860575
+The function ⟨1⟩ is piecewise affine and convex: it equals ⟨2⟩ for ⟨3⟩ and ⟨4⟩ for ⟨5⟩. Positive deviations are penalised with weight ⟨6⟩, negative deviations with weight ⟨7⟩; for ⟨8⟩, ⟨9⟩.
+@@ 28f19cfdca
+⟨1⟩[Characterisation of quantiles]
+Let ⟨2⟩ be a random variable with an expectation, whose distribution function ⟨3⟩ is continuous and strictly increasing. For every ⟨4⟩, the function ⟨5⟩ reaches its minimum at a unique point: the quantile of order ⟨6⟩ of ⟨7⟩, ⟨8⟩.
+⟨9⟩
+@@ 77633a5d9d
+⟨1⟩[Characterisation of quantiles]
+Let ⟨2⟩ be a random variable with an expectation, whose distribution function ⟨3⟩ is continuous and strictly increasing. For every ⟨4⟩, the function ⟨5⟩ reaches its minimum at a unique point: the quantile of order ⟨6⟩ of ⟨7⟩, ⟨8⟩.
+⟨9⟩
+@@ 756184785a
+⟨1⟩
+⟨2⟩
+\item \textsc{Writing the loss.} Separating positive and negative deviations, we obtain:
+@@ 6f63e3d22a
+⟨1⟩
+⟨2⟩
+\item \textsc{Writing the loss.} Separating positive and negative deviations, we obtain:
+@@ 0d218c6bb5
+\item \textsc{Derivative.} For ⟨1⟩, the first term decreases by at least ⟨2⟩ and at most ⟨3⟩ when ⟨4⟩ becomes ⟨5⟩. Since ⟨6⟩ is continuous, its derivative at ⟨7⟩ is therefore ⟨8⟩, and likewise that of the second term is ⟨9⟩. The derivative of the loss is thus ⟨10⟩.
+\item \textsc{Minimum.} This derivative is strictly increasing in ⟨11⟩, negative for ⟨12⟩ and positive for ⟨13⟩: the loss is strictly decreasing then strictly increasing, and its minimum is reached at ⟨14⟩ only.
+⟨15⟩
+⟨16⟩
+@@ 6fbae8d457
+\item \textsc{Derivative.} For ⟨1⟩, the first term decreases by at least ⟨2⟩ and at most ⟨3⟩ when ⟨4⟩ becomes ⟨5⟩. Since ⟨6⟩ is continuous, its derivative at ⟨7⟩ is therefore ⟨8⟩, and likewise that of the second term is ⟨9⟩. The derivative of the loss is thus ⟨10⟩.
+\item \textsc{Minimum.} This derivative is strictly increasing in ⟨11⟩, negative for ⟨12⟩ and positive for ⟨13⟩: the loss is strictly decreasing then strictly increasing, and its minimum is reached at ⟨14⟩ only.
+⟨15⟩
+⟨16⟩
+@@ 77e3dfd2f5
+\item \textsc{Derivative.} For ⟨1⟩, the first term decreases by at least ⟨2⟩ and at most ⟨3⟩ when ⟨4⟩ becomes ⟨5⟩. Since ⟨6⟩ is continuous, its derivative at ⟨7⟩ is therefore ⟨8⟩, and likewise that of the second term is ⟨9⟩. The derivative of the loss is thus ⟨10⟩.
+\item \textsc{Minimum.} This derivative is strictly increasing in ⟨11⟩, negative for ⟨12⟩ and positive for ⟨13⟩: the loss is strictly decreasing then strictly increasing, and its minimum is reached at ⟨14⟩ only.
+⟨15⟩
+⟨16⟩
+@@ 45146943b9
+\subsubsection{Estimation and interpretation}
+@@ 198e880ceb
+\subsubsection{Estimation and interpretation}
+@@ 4ab30103d9
+⟨1⟩[Quantile regression]
+The quantile regression model of order ⟨2⟩ assumes that the quantile of order ⟨3⟩ of ⟨4⟩ conditionally on ⟨5⟩ is ⟨6⟩. The quantile regression estimator is:
+@@ 649f7b9f12
+⟨1⟩[Quantile regression]
+The quantile regression model of order ⟨2⟩ assumes that the quantile of order ⟨3⟩ of ⟨4⟩ conditionally on ⟨5⟩ is ⟨6⟩. The quantile regression estimator is:
+@@ 6b92febcf4
+The criterion is not differentiable everywhere: it is minimised by linear programming, and the solution has no explicit expression. Median regression, for ⟨1⟩, minimises the sum of the absolute values of the residuals; it is much less sensitive than least squares to extreme values of ⟨2⟩. The coefficient ⟨3⟩ measures the effect of a variable on the quantile of order ⟨4⟩ of the conditional distribution: it does not say how the variable of a given individual changes, but how the distribution is distorted. Since quantiles are preserved by increasing transformations, the conditional quantile of ⟨5⟩ is the logarithm of that of ⟨6⟩, which is not true of the expectation. The following proposition explains when the coefficients vary with ⟨7⟩.
+@@ 5c0006acef
+The criterion is not differentiable everywhere: it is minimised by linear programming, and the solution has no explicit expression. Median regression, for ⟨1⟩, minimises the sum of the absolute values of the residuals; it is much less sensitive than least squares to extreme values of ⟨2⟩. The coefficient ⟨3⟩ measures the effect of a variable on the quantile of order ⟨4⟩ of the conditional distribution: it does not say how the variable of a given individual changes, but how the distribution is distorted. Since quantiles are preserved by increasing transformations, the conditional quantile of ⟨5⟩ is the logarithm of that of ⟨6⟩, which is not true of the expectation. The following proposition explains when the coefficients vary with ⟨7⟩.
+@@ d4e15e88fc
+⟨1⟩[Location-scale model]
+Assume that ⟨2⟩, where ⟨3⟩ and where ⟨4⟩ is independent of ⟨5⟩, with a continuous and strictly increasing distribution function ⟨6⟩. Then the conditional quantile of order ⟨7⟩ of ⟨8⟩ is:
+@@ 1dc4719008
+⟨1⟩[Location-scale model]
+Assume that ⟨2⟩, where ⟨3⟩ and where ⟨4⟩ is independent of ⟨5⟩, with a continuous and strictly increasing distribution function ⟨6⟩. Then the conditional quantile of order ⟨7⟩ of ⟨8⟩ is:
+@@ 63295a4512
+⟨1⟩
+Since ⟨2⟩ and ⟨3⟩ is independent of ⟨4⟩, we have, for every real ⟨5⟩, ⟨6⟩. This probability equals ⟨7⟩ for ⟨8⟩, hence the result.
+⟨9⟩
+@@ f179863966
+⟨1⟩
+Since ⟨2⟩ and ⟨3⟩ is independent of ⟨4⟩, we have, for every real ⟨5⟩, ⟨6⟩. This probability equals ⟨7⟩ for ⟨8⟩, hence the result.
+⟨9⟩
+@@ 3b1f420ce3
+If the disturbances are homoscedastic, ⟨1⟩ is a constant: only the intercept of the model depends on ⟨2⟩, and all the quantile regression lines are parallel. Slopes that vary with ⟨3⟩ therefore signal that the dispersion of ⟨4⟩ depends on the explanatory variables; \citet{KoenkerBassett1982} derive a heteroscedasticity test from this.
+@@ d24aca460f
+If the disturbances are homoscedastic, ⟨1⟩ is a constant: only the intercept of the model depends on ⟨2⟩, and all the quantile regression lines are parallel. Slopes that vary with ⟨3⟩ therefore signal that the dispersion of ⟨4⟩ depends on the explanatory variables; \citet{KoenkerBassett1982} derive a heteroscedasticity test from this.
+@@ a00bea945b
+⟨1⟩
+The \texttt{engel} dataset contains Ernst Engel's data on the annual income and food expenditure of 235 Belgian working-class households in the nineteenth century, in Belgian francs:
+@@ b6c6121cc4
+⟨1⟩
+The \texttt{engel} dataset contains Ernst Engel's data on the annual income and food expenditure of 235 Belgian working-class households in the nineteenth century, in Belgian francs:
+@@ af32011435
+The least squares slope is 0.485: one more franc of income increases mean food expenditure by 0.49 franc. The quantile regression slopes increase with ⟨1⟩: 0.40 for the first decile, 0.47 for the first quartile, 0.56 for the median, 0.64 for the third quartile and 0.69 for the last decile. The lines move apart as income increases: the dispersion of food expenditure grows with income, and the test of equality of the slopes of the two quartiles clearly rejects it (⟨2⟩). The median slope exceeds the least squares slope, which a few very high-income households with relatively low food expenditure pull down.
+⟨3⟩
+@@ 537ea05304
+The least squares slope is 0.485: one more franc of income increases mean food expenditure by 0.49 franc. The quantile regression slopes increase with ⟨1⟩: 0.40 for the first decile, 0.47 for the first quartile, 0.56 for the median, 0.64 for the third quartile and 0.69 for the last decile. The lines move apart as income increases: the dispersion of food expenditure grows with income, and the test of equality of the slopes of the two quartiles clearly rejects it (⟨2⟩). The median slope exceeds the least squares slope, which a few very high-income households with relatively low food expenditure pull down.
+⟨3⟩
+### page Le bootstrap
+@@ T8c774178c1
+The bootstrap
+@@ 37a62e39e0
+\subsubsection{The principle of the bootstrap}
+@@ 1a530fbbe3
+\subsubsection{The principle of the bootstrap}
+@@ 02c1347e04
+To judge the precision of an estimator ⟨1⟩, one would need to know its distribution, which depends on the unknown distribution ⟨2⟩ of the observations. When this distribution has no simple expression, as for a median, a ratio or Heckman's two-step estimator, \citet{Efron1979} proposes to replace ⟨3⟩ by the empirical distribution of the sample.
+@@ 470c5a3703
+To judge the precision of an estimator ⟨1⟩, one would need to know its distribution, which depends on the unknown distribution ⟨2⟩ of the observations. When this distribution has no simple expression, as for a median, a ratio or Heckman's two-step estimator, \citet{Efron1979} proposes to replace ⟨3⟩ by the empirical distribution of the sample.
+@@ 4a7a860a0f
+⟨1⟩[Non-parametric bootstrap]
+The empirical distribution ⟨2⟩ of the sample ⟨3⟩ assigns probability ⟨4⟩ to each observation. A bootstrap sample ⟨5⟩ consists of ⟨6⟩ independent draws from ⟨7⟩, that is, of ⟨8⟩ draws with replacement among the observations. The draw is repeated ⟨9⟩ times, the estimator ⟨10⟩ is computed each time, and the standard error of ⟨11⟩ is estimated by the empirical standard deviation of the ⟨12⟩.
+⟨13⟩
+@@ 4783f94c19
+⟨1⟩[Non-parametric bootstrap]
+The empirical distribution ⟨2⟩ of the sample ⟨3⟩ assigns probability ⟨4⟩ to each observation. A bootstrap sample ⟨5⟩ consists of ⟨6⟩ independent draws from ⟨7⟩, that is, of ⟨8⟩ draws with replacement among the observations. The draw is repeated ⟨9⟩ times, the estimator ⟨10⟩ is computed each time, and the standard error of ⟨11⟩ is estimated by the empirical standard deviation of the ⟨12⟩.
+⟨13⟩
+@@ d367f720f9
+The percentile confidence interval, at level ⟨1⟩, has as bounds the quantiles of orders ⟨2⟩ and ⟨3⟩ of the ⟨4⟩. ⟨5⟩ is generally taken between 1~000 and 2~000: the simulation error then becomes negligible compared with the sampling uncertainty.
+@@ 257dd3192d
+The percentile confidence interval, at level ⟨1⟩, has as bounds the quantiles of orders ⟨2⟩ and ⟨3⟩ of the ⟨4⟩. ⟨5⟩ is generally taken between 1~000 and 2~000: the simulation error then becomes negligible compared with the sampling uncertainty.
+@@ ef497dfa1a
+⟨1⟩[Composition of a bootstrap sample]
+The probability that a given observation does not appear in a bootstrap sample is ⟨2⟩, which tends to ⟨3⟩ as ⟨4⟩ tends to infinity.
+⟨5⟩
+@@ 314b8c340e
+⟨1⟩[Composition of a bootstrap sample]
+The probability that a given observation does not appear in a bootstrap sample is ⟨2⟩, which tends to ⟨3⟩ as ⟨4⟩ tends to infinity.
+⟨5⟩
+@@ 80a8dba79f
+⟨1⟩
+Each of the ⟨2⟩ independent draws misses the observation with probability ⟨3⟩, hence the probability ⟨4⟩. Since ⟨5⟩ as ⟨6⟩ tends to 0, the exponent tends to ⟨7⟩.
+⟨8⟩
+@@ 305e42fa79
+⟨1⟩
+Each of the ⟨2⟩ independent draws misses the observation with probability ⟨3⟩, hence the probability ⟨4⟩. Since ⟨5⟩ as ⟨6⟩ tends to 0, the exponent tends to ⟨7⟩.
+⟨8⟩
+@@ c1d60bb3e5
+A bootstrap sample therefore contains on average about 63\% of the distinct observations, some of them several times. The case of the mean shows that the method recovers the known formulas.
+@@ 9274fe2dbe
+A bootstrap sample therefore contains on average about 63\% of the distinct observations, some of them several times. The case of the mean shows that the method recovers the known formulas.
+@@ 86cf9446b1
+⟨1⟩[Bootstrap of the mean]
+Conditionally on the observed sample, the bootstrap mean ⟨2⟩ has expectation ⟨3⟩ and variance ⟨4⟩, where ⟨5⟩.
+⟨6⟩
+@@ ae8818e5ee
+⟨1⟩[Bootstrap of the mean]
+Conditionally on the observed sample, the bootstrap mean ⟨2⟩ has expectation ⟨3⟩ and variance ⟨4⟩, where ⟨5⟩.
+⟨6⟩
+@@ 9f28e18cab
+⟨1⟩
+⟨2⟩
+\item \textsc{One draw.} Each ⟨3⟩ takes the value ⟨4⟩ with probability ⟨5⟩: its expectation is ⟨6⟩, and its variance ⟨7⟩.
+\item \textsc{The mean.} By linearity, ⟨8⟩ has expectation ⟨9⟩, and since the draws are independent, its variance is ⟨10⟩.
+⟨11⟩
+⟨12⟩
+@@ 0c6a6933cb
+⟨1⟩
+⟨2⟩
+\item \textsc{One draw.} Each ⟨3⟩ takes the value ⟨4⟩ with probability ⟨5⟩: its expectation is ⟨6⟩, and its variance ⟨7⟩.
+\item \textsc{The mean.} By linearity, ⟨8⟩ has expectation ⟨9⟩, and since the draws are independent, its variance is ⟨10⟩.
+⟨11⟩
+⟨12⟩
+@@ 0ab0ab5691
+The bootstrap variance of the mean is therefore the usual estimator ⟨1⟩ of the variance of ⟨2⟩, up to the factor ⟨3⟩: the bootstrap reproduces the known formula, and applies in the same way where no formula exists. It nevertheless has limits: it fails for extreme statistics such as the maximum, requires precautions for dependent data, which are then resampled in blocks, and remains an asymptotic approximation.
+@@ 4793816fe7
+The bootstrap variance of the mean is therefore the usual estimator ⟨1⟩ of the variance of ⟨2⟩, up to the factor ⟨3⟩: the bootstrap reproduces the known formula, and applies in the same way where no formula exists. It nevertheless has limits: it fails for extreme statistics such as the maximum, requires precautions for dependent data, which are then resampled in blocks, and remains an asymptotic approximation.
+@@ 48a31bd49f
+\subsubsection{Bootstrapping a regression}
+@@ e185629386
+\subsubsection{Bootstrapping a regression}
+@@ 7affef3d4b
+In a regression, one can resample in two ways:
+⟨1⟩
+\item The \emph{pairs bootstrap} draws with replacement ⟨2⟩ pairs ⟨3⟩ and re-estimates the model on each sample. It does not assume that the disturbances have the same variance: it is robust to heteroscedasticity.
+\item The \emph{residual bootstrap} keeps the ⟨4⟩, draws with replacement ⟨5⟩ residuals ⟨6⟩ and builds ⟨7⟩. It assumes independent and identically distributed disturbances, hence homoscedastic ones.
+⟨8⟩
+@@ 04a6181b30
+In a regression, one can resample in two ways:
+⟨1⟩
+\item The \emph{pairs bootstrap} draws with replacement ⟨2⟩ pairs ⟨3⟩ and re-estimates the model on each sample. It does not assume that the disturbances have the same variance: it is robust to heteroscedasticity.
+\item The \emph{residual bootstrap} keeps the ⟨4⟩, draws with replacement ⟨5⟩ residuals ⟨6⟩ and builds ⟨7⟩. It assumes independent and identically distributed disturbances, hence homoscedastic ones.
+⟨8⟩
+@@ fd2fbab91d
+⟨1⟩
+We return to Engel's data. We first estimate the standard error of the median income, for which there is no simple formula, then the standard errors of the least squares slope by the two bootstrap methods, which we compare with the usual standard errors and with White's:
+@@ bd5d1cf4e8
+⟨1⟩
+We return to Engel's data. We first estimate the standard error of the median income, for which there is no simple formula, then the standard errors of the least squares slope by the two bootstrap methods, which we compare with the usual standard errors and with White's:
+@@ ebb59a4b26
+The median income is 884 francs, with a bootstrap standard error of 25 and a 95\% percentile interval of ⟨1⟩. For the slope, the usual standard error is 0.014, and so is that of the residual bootstrap: both assume homoscedasticity. White's standard error is 0.052, and that of the pairs bootstrap 0.051: they are more than three times larger. As quantile regression showed, the dispersion of expenditure grows with income; the usual standard errors therefore greatly underestimate the uncertainty, and the percentile interval of the pairs bootstrap, ⟨2⟩, has the right order of magnitude.
+⟨3⟩
+@@ 6ef1dba838
+The median income is 884 francs, with a bootstrap standard error of 25 and a 95\% percentile interval of ⟨1⟩. For the slope, the usual standard error is 0.014, and so is that of the residual bootstrap: both assume homoscedasticity. White's standard error is 0.052, and that of the pairs bootstrap 0.051: they are more than three times larger. As quantile regression showed, the dispersion of expenditure grows with income; the usual standard errors therefore greatly underestimate the uncertainty, and the percentile interval of the pairs bootstrap, ⟨2⟩, has the right order of magnitude.
+⟨3⟩
+### page Conclusion : choisir un modèle selon la variable expliquée
+@@ T7957e49201
+Conclusion: choosing a model according to the dependent variable
+@@ a4002863b8
+The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model. All three are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable.
+@@ cace371bb7
+The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model. All three are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable.
+@@ c5d57b0474
+Quantile regression describes the effect of the explanatory variables on the whole conditional distribution. The bootstrap estimates the precision of an estimator by resampling the data, without a formula.
+@@ 29226c6dd0
+Quantile regression describes the effect of the explanatory variables on the whole conditional distribution. The bootstrap estimates the precision of an estimator by resampling the data, without a formula.
+@@ 63a79535bc
+\subsubsection{Three models for limited dependent variables}
+@@ 3da07491e7
+\subsubsection{Three models for limited dependent variables}
+@@ 145f037b11
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Model & Conditional expectation & Reading the coefficients\\
+⟨4⟩
+Poisson (⟨5⟩) & ⟨6⟩ & ⟨7⟩: incidence rate ratio\\
+Tobit (⟨8⟩) & ⟨9⟩ & marginal effect ⟨10⟩\\
+Heckman (⟨11⟩) & ⟨12⟩ if ⟨13⟩ & ⟨14⟩, once selection is corrected\\
+⟨15⟩
+⟨16⟩
+⟨17⟩
+@@ 950b5ca587
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Model & Conditional expectation & Reading the coefficients\\
+⟨4⟩
+Poisson (⟨5⟩) & ⟨6⟩ & ⟨7⟩: incidence rate ratio\\
+Tobit (⟨8⟩) & ⟨9⟩ & marginal effect ⟨10⟩\\
+Heckman (⟨11⟩) & ⟨12⟩ if ⟨13⟩ & ⟨14⟩, once selection is corrected\\
+⟨15⟩
+⟨16⟩
+⟨17⟩
+@@ 14dda972aa
+In the Poisson model, the conditional expectation and variance are equal; the estimator remains consistent if only the expectation is correctly specified, provided robust standard errors are used. The negative binomial distribution, a mixture of Poisson distributions, allows a variance greater than the expectation (subsection ⟨1⟩):
+@@ 3e0230decc
+In the Poisson model, the conditional expectation and variance are equal; the estimator remains consistent if only the expectation is correctly specified, provided robust standard errors are used. The negative binomial distribution, a mixture of Poisson distributions, allows a variance greater than the expectation (subsection ⟨1⟩):
+@@ 14c1f368d7
+In the Tobit model, ⟨1⟩ with ⟨2⟩ distributed as ⟨3⟩, and ⟨4⟩. Least squares are biased, on the whole sample as on the positive observations (subsection ⟨5⟩). Heckman's correction first estimates a selection probit, then adds the inverse Mills ratio ⟨6⟩ to the equation of interest; a variable that influences selection without influencing ⟨7⟩ is needed for solid identification (subsection ⟨8⟩).
+@@ 2db44c4bc6
+In the Tobit model, ⟨1⟩ with ⟨2⟩ distributed as ⟨3⟩, and ⟨4⟩. Least squares are biased, on the whole sample as on the positive observations (subsection ⟨5⟩). Heckman's correction first estimates a selection probit, then adds the inverse Mills ratio ⟨6⟩ to the equation of interest; a variable that influences selection without influencing ⟨7⟩ is needed for solid identification (subsection ⟨8⟩).
+@@ d00f47ea7a
+In the Tobit model, ⟨1⟩ with ⟨2⟩ distributed as ⟨3⟩, and ⟨4⟩. Least squares are biased, on the whole sample as on the positive observations (subsection ⟨5⟩). Heckman's correction first estimates a selection probit, then adds the inverse Mills ratio ⟨6⟩ to the equation of interest; a variable that influences selection without influencing ⟨7⟩ is needed for solid identification (subsection ⟨8⟩).
+@@ 433ae27de1
+\subsubsection{Quantile regression and the bootstrap}
+@@ 6457cde7b0
+\subsubsection{Quantile regression and the bootstrap}
+@@ 6e2f21fae3
+The quantile of order ⟨1⟩ minimises the expectation of the loss ⟨2⟩, and quantile regression minimises its empirical counterpart (subsection ⟨3⟩):
+@@ 9d11c08725
+The quantile of order ⟨1⟩ minimises the expectation of the loss ⟨2⟩, and quantile regression minimises its empirical counterpart (subsection ⟨3⟩):
+@@ e0e6f6ce8a
+If the disturbances are homoscedastic, only the intercepts depend on ⟨1⟩; slopes that vary with ⟨2⟩ signal a dispersion that depends on the explanatory variables. The bootstrap draws ⟨3⟩ samples with replacement, re-estimates the model on each, and takes the standard deviation of the estimates; the pairs bootstrap is robust to heteroscedasticity, the residual bootstrap is not (subsection ⟨4⟩).
+@@ 782b052cac
+If the disturbances are homoscedastic, only the intercepts depend on ⟨1⟩; slopes that vary with ⟨2⟩ signal a dispersion that depends on the explanatory variables. The bootstrap draws ⟨3⟩ samples with replacement, re-estimates the model on each, and takes the standard deviation of the estimates; the pairs bootstrap is robust to heteroscedasticity, the residual bootstrap is not (subsection ⟨4⟩).
+@@ 7e98fe049a
+If the disturbances are homoscedastic, only the intercepts depend on ⟨1⟩; slopes that vary with ⟨2⟩ signal a dispersion that depends on the explanatory variables. The bootstrap draws ⟨3⟩ samples with replacement, re-estimates the model on each, and takes the standard deviation of the estimates; the pairs bootstrap is robust to heteroscedasticity, the residual bootstrap is not (subsection ⟨4⟩).
+@@ 518bd292ec
+\subsubsection{Standard method}
+@@ 5cdaeefa3f
+\subsubsection{Standard method}
+@@ 89ad988355
+⟨1⟩
+\item Examine the distribution of the dependent variable: integer values, share of zeros, missing observations for part of the sample.
+\item For a count, estimate a Poisson model, test for overdispersion, and switch to the negative binomial distribution or to robust standard errors if it is significant.
+\item For a censored variable, estimate a Tobit model and present the average marginal effects, not the coefficients of the latent variable.
+\item For a variable observed on a selected subsample, justify an exclusion restriction, then estimate the Heckman model and test the nullity of the coefficient of the inverse Mills ratio.
+\item When the dispersion or the tails of the distribution matter, supplement the regression with quantile regressions, and estimate the precision of estimators without a simple formula by the bootstrap.
+⟨2⟩
+@@ 376ac358eb
+⟨1⟩
+\item Examine the distribution of the dependent variable: integer values, share of zeros, missing observations for part of the sample.
+\item For a count, estimate a Poisson model, test for overdispersion, and switch to the negative binomial distribution or to robust standard errors if it is significant.
+\item For a censored variable, estimate a Tobit model and present the average marginal effects, not the coefficients of the latent variable.
+\item For a variable observed on a selected subsample, justify an exclusion restriction, then estimate the Heckman model and test the nullity of the coefficient of the inverse Mills ratio.
+\item When the dispersion or the tails of the distribution matter, supplement the regression with quantile regressions, and estimate the precision of estimators without a simple formula by the bootstrap.
+⟨2⟩
+@@ 886bf558e7
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Reading the coefficients of a Tobit model as effects on the observed variable: they refer to the latent variable.
+\item Using the usual standard errors of the Poisson model on overdispersed data.
+\item Estimating a Heckman model without an exclusion variable, relying solely on the non-linearity of the inverse Mills ratio.
+\item Interpreting the coefficient of a quantile regression as the effect on the individuals located at that quantile.
+\item Resampling the residuals of a heteroscedastic model, or dependent observations without taking their dependence into account.
+⟨3⟩
+⟨4⟩
+@@ 9a9d5003de
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Reading the coefficients of a Tobit model as effects on the observed variable: they refer to the latent variable.
+\item Using the usual standard errors of the Poisson model on overdispersed data.
+\item Estimating a Heckman model without an exclusion variable, relying solely on the non-linearity of the inverse Mills ratio.
+\item Interpreting the coefficient of a quantile regression as the effect on the individuals located at that quantile.
+\item Resampling the residuals of a heteroscedastic model, or dependent observations without taking their dependence into account.
+⟨3⟩
+⟨4⟩

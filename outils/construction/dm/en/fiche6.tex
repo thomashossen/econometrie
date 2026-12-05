@@ -1,17 +1,13 @@
 \subsection{Conclusion on unsupervised clustering}
 
-This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is proved and illustrated.
-
-\begin{retenir}
-Unsupervised clustering groups similar individuals without any variable to predict. A good partition has homogeneous clusters, hence a low within-cluster inertia, and well-separated clusters, hence a high between-cluster inertia; Huygens' theorem shows that these two objectives are one and the same. HAC merges step by step the two closest clusters and produces a dendrogram, which is cut where the height of the merges jumps. $k$-means fix the number of clusters and alternate assignment and computation of the barycentres; they converge to a local minimum, hence the interest of initialising them with a HAC, which gives mixed clustering.
-\end{retenir}
+Unsupervised clustering groups similar individuals without any variable to predict. A good partition has homogeneous clusters, hence a low within-cluster inertia, and well-separated clusters, hence a high between-cluster inertia; Huygens' theorem shows that these two objectives are one and the same. HAC merges step by step the two closest clusters and produces a dendrogram, which is cut where the height of the merges jumps. $k$-means fix the number of clusters and alternate assignment and computation of the barycentres; they converge to a local minimum, hence the interest of initialising them with a HAC, which gives mixed clustering. The silhouette index helps to choose the number of clusters. Association rules, finally, look for the items that are often present together in transactions.
 
 \subsubsection{Inertia and Ward's criterion}
 
-For a partition of the $n$ individuals into $k$ clusters $C_1,\ldots,C_k$, with barycentres $\overline{\textbf{X}}_{C_j}$, the total inertia of the cloud splits into the within-cluster inertia $I_W$, which measures the dispersion inside the clusters, and the between-cluster inertia $I_B$, which measures the gap between the barycentres of the clusters and the overall barycentre $\overline{\textbf{X}}_G$ (section \lien{B.7.2}):
+For a partition of the $n$ individuals into $k$ clusters $C_1,\ldots,C_k$, with weights $p_j:=n_j/n$ and barycentres $\overline{\textbf{X}}_{C_j}$, the total inertia of the cloud splits into the within-cluster inertia $I_W$, which measures the dispersion inside the clusters, and the between-cluster inertia $I_B$, which measures the gap between the barycentres of the clusters and the overall barycentre $\overline{\textbf{X}}_G$ (section \lien{B.7.1}):
 $$I_T=I_B+I_W$$
 Minimising the within-cluster inertia therefore amounts to maximising the between-cluster inertia, and the ratio $I_B/I_T$ measures the share of inertia explained by the partition. Merging two clusters always loses between-cluster inertia. Ward's method merges at each step the two clusters whose merger loses the least between-cluster inertia, a loss that equals:
-$$P_B=\dfrac{n_{j_1}n_{j_2}}{n_{j_1}+n_{j_2}}\left|\left|\overline{\textbf{X}}_{C_{j_1}}-\overline{\textbf{X}}_{C_{j_2}}\right|\right|^2$$
+$$P_B=\dfrac{p_{j_1}p_{j_2}}{p_{j_1}+p_{j_2}}\left|\left|\overline{\textbf{X}}_{C_{j_1}}-\overline{\textbf{X}}_{C_{j_2}}\right|\right|^2$$
 It tends to merge clusters that are close and have small sizes. The minimum distance and the maximum distance are other linkage criteria (section \lien{B.7.1}).
 
 \subsubsection{HAC and the k-means method}
@@ -30,7 +26,15 @@ Limit & a merge is never called into question & local minimum, depends on the st
 \end{tabular}
 \end{center}
 
-The dendrogram represents each merge by a branch whose height is the distance between the merged clusters; it is cut just before a large jump in height, because beyond it very different clusters would be grouped together (section \lien{B.7.3}). $k$-means decrease the within-cluster inertia at each iteration that changes the partition and stop after a finite number of steps, but the partition obtained depends on the starting centres: several initialisations are run and the best one is kept. To choose $k$, $I_W/I_T$ is plotted as a function of $k$, and the value beyond which this share hardly decreases any more is kept (section \lien{B.7.4}).
+The dendrogram represents each merge by a branch whose height is the distance between the merged clusters; it is cut just before a large jump in height, because beyond it very different clusters would be grouped together (section \lien{B.7.3}). $k$-means decrease the within-cluster inertia at each iteration that changes the partition and stop after a finite number of steps, but the partition obtained depends on the starting centres: several initialisations are run and the best one is kept. To choose $k$, $I_W/I_T$ is plotted as a function of $k$, and the value beyond which this share hardly decreases any more is kept (section \lien{B.7.4}). One can also keep the number of clusters that maximises the mean silhouette, the mean over the individuals of:
+$$s(i)=\dfrac{b(i)-a(i)}{\max\left(a(i),b(i)\right)}$$
+where $a(i)$ is the mean distance from $i$ to the other members of its cluster and $b(i)$ the smallest mean distance from $i$ to the members of another cluster. A mean silhouette below 0.25 signals poorly separated clusters (section \lien{B.7.4a}).
+
+\subsubsection{Association rules}
+
+In a transaction database, the support $s(A)$ of a set of items is the proportion of transactions that contain it. A rule $A\Rightarrow B$ is judged by three indicators:
+$$s(A\cup B)\qquad c(A\Rightarrow B)=\dfrac{s(A\cup B)}{s(A)}\qquad\text{lift}(A\Rightarrow B)=\dfrac{s(A\cup B)}{s(A)\,s(B)}$$
+The rules whose support and confidence exceed set thresholds are kept, then ranked by lift: a lift greater than 1 signals a positive association. The support of a set never exceeds that of its subsets; the Apriori algorithm relies on this principle to discard, without counting them, the sets that contain a non-frequent set (section \lien{B.7.4a}).
 
 \subsubsection{Standard method}
 
@@ -38,7 +42,7 @@ The dendrogram represents each merge by a branch whose height is the distance be
 \item Prepare the data: scale the variables expressed in different units, or work on the first factorial coordinates of a PCA, a CA or an MCA, which removes part of the noise.
 \item Run a HAC with Ward's criterion and plot the dendrogram.
 \item Choose the number of clusters at the sharpest jump in height, checking that the clusters obtained can be interpreted.
-\item Consolidate the partition with $k$-means initialised at the barycentres of the clusters of the HAC.
+\item Consolidate the partition with $k$-means initialised at the barycentres of the clusters of the HAC, then check the mean silhouette and spot the individuals with a negative silhouette.
 \item Describe each cluster by the means of its variables compared with those of the whole sample, and by its individuals closest to the barycentre.
 \end{enumerate}
 
@@ -48,5 +52,6 @@ The dendrogram represents each merge by a branch whose height is the distance be
 \item Drawing conclusions from a single run of $k$-means, whose result depends on the starting centres.
 \item Choosing the number of clusters that maximises $I_B/I_T$, which leads to putting each individual in its own cluster.
 \item Giving the clusters a meaning that does not appear in their statistical description.
+\item Judging an association rule on its confidence alone: a rule that concludes to a very frequent item has a high confidence without revealing any association, as a lift close to 1 shows.
 \end{itemize}
 \end{vigilance}

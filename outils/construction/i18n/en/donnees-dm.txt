@@ -43,6 +43,168 @@ True
 False
 @@ D4fc7ded3c1
 This is information leakage: the means and standard deviations must be computed on the training data of each fold only.
+@@ Dbf24b7eae1
+The silhouette index of an individual compares the mean distance to its cluster with the mean distance to the neighbouring cluster; it lies between −1 and 1.
+@@ D9f5402eb19
+The number of clusters that makes the mean silhouette largest is kept; a mean silhouette below 0.25 signals a weak structure.
+@@ Dbf4677d452
+An association rule A ⇒ B is judged by its support, its confidence and its lift; a lift greater than 1 signals a positive association.
+@@ Dfdb0ae1866
+By the Apriori principle, a set of items cannot be more frequent than any of its subsets, which makes it possible to discard candidates without counting them.
+@@ D58b6a4a425
+An individual has a negative silhouette index. This means that it is:
+@@ D20ee400d19
+perfectly classified
+@@ D06e76ca921
+on average closer to another cluster than to its own
+@@ D55409dd53c
+alone in its cluster
+@@ D8915bd673f
+at the centre of its cluster
+@@ D10f70ab371
+We then have \(b(i)<a(i)\): the individual is probably misclassified.
+@@ D0f4a01fa97
+To choose the number of clusters with the silhouette index, one keeps the number that:
+@@ D4323913831
+minimises the mean silhouette
+@@ D91178533fd
+maximises the mean silhouette
+@@ Da15c372255
+gives a zero mean silhouette
+@@ D36285fc6a4
+maximises the within-cluster inertia
+@@ D9a9e0379e5
+A high mean silhouette reflects clusters that are both homogeneous and well separated.
+@@ D4bc6b04755
+A rule A ⇒ B has a confidence of 0.9 and a lift of 1. One concludes that:
+@@ D66c34304bf
+A and B are strongly associated
+@@ Dd41c622566
+buying A does not change the probability of buying B
+@@ Df16a962c7a
+B is rare
+@@ D58a19028f2
+the rule is false
+@@ Db620779515
+A lift of 1 means that the confidence equals the support of B: the rule merely reflects the frequency of B.
+@@ D02723bb09f
+If the set {bread, butter} is not frequent, the set {bread, butter, milk}:
+@@ D1d9c93f153
+may be frequent
+@@ D5b862ebe65
+is not frequent either
+@@ D7657d13189
+has a higher support
+@@ D08659bd594
+has a lift greater than 1
+@@ Dc8f60f0a1e
+This is the Apriori principle: the support of a set never exceeds that of its subsets.
+@@ Dd7d369e93b
+A variable is missing completely at random (MCAR), at random (MAR) or not at random (MNAR); in the latter case, no simple method is enough.
+@@ Da398359695
+Replacing missing values by the mean multiplies the empirical variance by the share \(n_1/n\) of observed values.
+@@ Da911719a5e
+Tukey’s rule flags the observations outside \([Q_1-1.5\,\text{IQR}\,;\,Q_3+1.5\,\text{IQR}]\): it spots values to examine, not to delete.
+@@ D75cda49b89
+A qualitative variable with \(m\) categories is encoded as indicators; with an intercept, \(m-1\) of them are kept. Imputations, bounds and encodings are computed on the training set only.
+@@ D6110c687e0
+In a survey, high earners refuse more often to report their income. These missing data are:
+@@ Dae14690f66
+MCAR
+@@ Da8d9b8dee4
+MAR
+@@ D331a71bf45
+MNAR
+@@ Dc122b42eea
+without consequence
+@@ D9a14d88e29
+Whether income is missing depends on the value of income itself.
+@@ D46e8ae52a7
+20 missing values out of 100 are imputed by the mean of the 80 observed values, whose empirical variance is 50. The empirical variance of the completed series is:
+@@ D6b711618b4
+It is \((n_1/n)\,s_1^2=0.8\times 50=40\).
+@@ D7eab635419
+With \(Q_1=10\) and \(Q_3=20\), Tukey’s rule declares as an outlier a value greater than:
+@@ Dc7c3eb4857
+The interquartile range is 10, and the upper bound \(20+1.5\times 10=35\).
+@@ Ddcba0ed115
+In a regression with an intercept, the five indicators of a variable with five categories can all be included.
+@@ Db1290e6aa3
+Their sum equals the intercept column: the matrix of explanatory variables is not of full rank.
+@@ D50c0752bca
+Boosting builds weak learners one after the other, each focusing on the errors of the previous ones; it mainly reduces bias, whereas a forest reduces variance.
+@@ D7d30ab5a16
+AdaBoost gives a learner with weighted error \(\varepsilon_t\) the weight \(\alpha_t=\frac{1}{2}\ln((1-\varepsilon_t)/\varepsilon_t)\), which minimises the exponential loss.
+@@ D12b5e81b58
+Gradient boosting fits each tree to the pseudo-residuals, the opposites of the derivative of the loss: the residuals for the squared loss, \(y_i-p_i\) for the logistic loss.
+@@ Ddf768f9a72
+The number of trees, the learning rate and the depth are tuned by cross-validation: boosting overfits when the number of trees becomes too large.
+@@ D450ebadcb5
+A weak learner has a weighted error of 0.2. Its weight in AdaBoost is:
+@@ Da53b635c25
+\(\ln 2\approx 0.69\)
+@@ D53050ec675
+\(\ln 4\approx 1.39\)
+@@ Dda82ac5767
+\(\alpha=\frac{1}{2}\ln(0.8/0.2)=\frac{1}{2}\ln 4=\ln 2\).
+@@ Da0a967317e
+After AdaBoost’s weight update, the weighted error of the learner that has just been added is:
+@@ Dbd14eefcb5
+\(\varepsilon_t\)
+@@ Dd1f12d92fe
+Correctly and incorrectly classified observations then have the same total weight, \(\sqrt{\varepsilon_t(1-\varepsilon_t)}\).
+@@ Dd0cb1b9b5c
+In gradient boosting with the squared loss, each tree is fitted:
+@@ D1c8a074789
+to the values \(y_i\)
+@@ D0632dc72a1
+to the residuals of the current model
+@@ D3d99339788
+to the weights of the observations
+@@ D64a2758f30
+to the predicted probabilities
+@@ Dd3dbe70821
+The opposite of the derivative of \(\frac{1}{2}(y-F)^2\) with respect to \(F\) is the residual \(y-F\).
+@@ D466c465d28
+Like a random forest, boosting does not overfit when the number of trees increases.
+@@ Dec413461ae
+Each tree corrects the remaining errors, noise included: beyond a certain number of trees, the validation error rises again.
+@@ D67615c4816
+The \(k\) nearest neighbours predict the majority class, or the mean, of the \(k\) closest training observations; the method estimates no parameter.
+@@ D7cdaf88be7
+The variables must be scaled, with the means and standard deviations of the training set, so that none crushes the others in the distance.
+@@ Dd04c3b7581
+A small \(k\) gives low bias and high variance, a large \(k\) the opposite; \(k\) is chosen by cross-validation, the training error of \(k=1\) being always zero.
+@@ Dc2aa06fc5f
+In high dimension, the neighbours are no longer close: a hypercube containing a proportion \(r\) of the observations has side \(r^{1/p}\).
+@@ D43b06733a5
+With \(k=1\) and distinct observations, the training error of the nearest neighbours is:
+@@ De4877b2fe0
+the Bayes error
+@@ D8321059e63
+the cross-validation error
+@@ Df6cb64d7f9
+Each training observation is its own nearest neighbour.
+@@ Daab76eded7
+As \(k\) increases, the \(k\) nearest neighbours rule:
+@@ D6a92729aa7
+sees its variance increase
+@@ D2808094961
+sees its bias increase and its variance decrease
+@@ Deced42fb81
+overfits more
+@@ D53c2c9f9ec
+does not change
+@@ Dbdf268250a
+The prediction becomes smoother: in the limit \(k=n\), it is constant.
+@@ D6ca130ccaa
+With ten uniform variables, the side of a hypercube containing on average 1% of the observations is about:
+@@ D338ba9d79b
+\(0.01^{1/10}=10^{-0.2}\approx 0.63\).
+@@ Dc30e699b18
+There is no need to scale the variables before applying nearest neighbours, since the method estimates no parameter.
+@@ D1fa1fc3653
+The Euclidean distance is dominated by the variables with large variance: without scaling, they alone decide the neighbours.
 @@ De26ab0707f
 The AUC does not depend on any threshold: it measures how well the score ranks the individuals; the choice of the threshold, which fixes the confusion matrix, is made afterwards according to the relative cost of the two errors.
 @@ D8fcfdc0c82
@@ -75,8 +237,84 @@ A classifier assigns the following scores to eight individuals, whose actual cla
 (b) There are \(4\times 4=16\) pairs. The scores of class 1 are 0.9, 0.8, 0.6 and 0.4; those of class 0 are 0.7, 0.5, 0.3 and 0.2. The score 0.9 exceeds the four scores of class 0, as does 0.8; 0.6 exceeds three of them (0.5, 0.3, 0.2); 0.4 exceeds two (0.3, 0.2). That is \(4+4+3+2=13\) correctly ranked pairs: \(\text{AUC}=13/16\approx 0.81\).
 
 (c) The threshold would be chosen on the test set itself: it is no longer unseen, and the reported accuracy is optimistic. The threshold must be chosen on the training set, by cross-validation, then the performance measured only once on the test set.
+@@ D946e60d68f
+A retailer observes 200 till receipts: 80 contain pasta, 50 tomato sauce, 40 both pasta and tomato sauce, and 30 parmesan, 20 of which also contain pasta.
+
+(a) Compute the support, the confidence and the lift of the rules “pasta \(\Rightarrow\) tomato sauce” and “tomato sauce \(\Rightarrow\) pasta”. Comment.
+
+(b) Same questions for the rule “parmesan \(\Rightarrow\) pasta”.
+
+(c) With a support threshold of 0.15 and a confidence threshold of 0.6, which rules are kept? Which is the most useful for placing products on the shelves?
+
+(d) At most how many receipts can contain pasta, tomato sauce and parmesan all at once? What property does this illustrate?
+@@ D004356cf3b
+(a) The support of the rule is \(s(\text{pasta}\cup\text{sauce})=40/200=0.2\). The rule “pasta \(\Rightarrow\) sauce” has a confidence of \(0.2/0.4=0.5\) and a lift of \(0.5/0.25=2\); the rule “sauce \(\Rightarrow\) pasta” has a confidence of \(0.2/0.25=0.8\) and the same lift, 2, since the lift is symmetric. The two products are bought together twice as often as if they were independent; but the confidence depends on the direction of the rule: 80% of sauce buyers take pasta, only half of pasta buyers take sauce.
+
+(b) The support is \(20/200=0.1\), the confidence \(0.1/0.15\approx 0.67\) and the lift \(0.67/0.4\approx 1.67\).
+
+(c) The rule “pasta \(\Rightarrow\) sauce” has too low a confidence (0.5) and the rule “parmesan \(\Rightarrow\) pasta” too low a support (0.1): only “tomato sauce \(\Rightarrow\) pasta” is kept. With a lift of 2 and a confidence of 0.8, it justifies placing pasta near the tomato sauce.
+
+(d) At most 20, since these receipts are among the 20 receipts that contain both pasta and parmesan: the support of a set never exceeds that of its subsets. This is the Apriori principle.
+@@ D8999a169f2
+We have the following ten values of a variable, two of which are missing: \(4\), \(7\), \(5\), NA, \(6\), \(8\), \(5\), NA, \(30\), \(6\).
+
+(a) Compute the mean and the empirical variance of the eight observed values.
+
+(b) The two missing values are imputed by the mean. Compute the mean and the empirical variance of the completed series, and check the formula of the course.
+
+(c) Compute the quartiles of the eight observed values (take for \(Q_1\) the mean of the second and third ordered values, and for \(Q_3\) that of the sixth and seventh), then apply Tukey's rule. What should be done with the flagged value?
+
+(d) Redo question (b) with imputation by the median of the observed values. Why is the median preferable here?
+@@ D1102b3b643
+(a) The sum is \(4+7+5+6+8+5+30+6=71\), hence \(\overline{x}=71/8=8.875\). The sum of squares is \(16+49+25+36+64+25+900+36=1,151\), hence \(s_1^2=1,151/8-8.875^2\approx 143.875-78.77=65.11\).
+
+(b) The mean remains \(8.875\). The imputed values add nothing to the sum of squared deviations: \(s^2=8\times 65.11/10\approx 52.09=(8/10)\,s_1^2\).
+
+(c) The ordered values are \(4, 5, 5, 6, 6, 7, 8, 30\): \(Q_1=5\), \(Q_3=7.5\), \(\text{IQR}=2.5\). Tukey's interval is \([1.25\,;\,11.25]\): the value 30 is flagged. One first checks whether it is a data entry error (a 3 followed by a stray 0, for example); if it is a real value, it is kept, and this is reported.
+
+(d) The median of the observed values is 6. The completed series has mean \((71+12)/10=8.3\). The median is not pulled upwards by the value 30, whereas the mean, 8.875, exceeds seven of the eight observed values: it poorly represents a typical value.
+@@ D3274713511
+AdaBoost is applied to five observations, with labels \(y=(1, 1, -1, -1, 1)\) and initial weights equal to \(1/5\). The first weak learner predicts \(h_1=(1, 1, -1, 1, -1)\).
+
+(a) Compute the weighted error \(\varepsilon_1\) and the weight \(\alpha_1\) of this learner.
+
+(b) Compute the new weights, then normalise them so that they sum to 1.
+
+(c) Check that the weighted error of \(h_1\) with the new weights is 1/2.
+
+(d) The second learner predicts \(h_2=(1, 1, -1, -1, -1)\). Compute its weighted error with the new weights and its weight \(\alpha_2\). What is the prediction of the classifier \(\text{sign}(\alpha_1h_1+\alpha_2h_2)\) for each observation?
+@@ Df5b42e3657
+(a) \(h_1\) is wrong on observations 4 and 5: \(\varepsilon_1=2/5=0.4\), and \(\alpha_1=\frac{1}{2}\ln(0.6/0.4)=\frac{1}{2}\ln 1.5\approx 0.203\).
+
+(b) The weights of the correctly classified observations are multiplied by \(\mathrm{e}^{-\alpha_1}=\sqrt{0.4/0.6}\approx 0.816\), those of the misclassified ones by \(\mathrm{e}^{\alpha_1}\approx 1.225\): we obtain \(0.163\) for observations 1 to 3 and \(0.245\) for observations 4 and 5. Their sum is \(3\times 0.163+2\times 0.245\approx 0.980\); after normalisation: \(1/6\approx 0.167\) for the first three, \(1/4=0.25\) for the last two.
+
+(c) The weighted error of \(h_1\) is the weight of observations 4 and 5: \(0.25+0.25=0.5\).
+
+(d) \(h_2\) is wrong only on observation 5: \(\varepsilon_2=0.25\), and \(\alpha_2=\frac{1}{2}\ln 3\approx 0.549\). We have \(F=\alpha_1h_1+\alpha_2h_2=(0.752\,;\,0.752\,;\,-0.752\,;\,-0.346\,;\,-0.752)\), hence the predictions \((1, 1, -1, -1, -1)\): only observation 5 remains misclassified.
+@@ D179dad1ebb
+The training set contains six points of the plane, with their class: \(A=(1,1)\) and \(B=(2,1)\) of class 0, \(C=(1,3)\) of class 1, \(D=(4,4)\) and \(E=(5,3)\) of class 1, \(F=(3,1)\) of class 0. The point \(\textbf{x}=(3,3)\) is classified with the Euclidean distance.
+
+(a) Compute the distances from \(\textbf{x}\) to the six points and sort them in increasing order.
+
+(b) Classify \(\textbf{x}\) with the \(k\) nearest neighbours rule for \(k=1\), \(k=3\) and \(k=5\).
+
+(c) The second coordinate of all the points is multiplied by 10, as if it were expressed in a unit ten times smaller. What is then the nearest neighbour of \(\textbf{x}=(3,30)\)? What should be concluded?
+@@ D2e89c66656
+(a) \(d(\textbf{x},C)=2\), \(d(\textbf{x},D)=\sqrt{2}\approx 1.41\), \(d(\textbf{x},E)=2\), \(d(\textbf{x},F)=2\), \(d(\textbf{x},B)=\sqrt{5}\approx 2.24\), \(d(\textbf{x},A)=\sqrt{8}\approx 2.83\). In increasing order: \(D\), then \(C\), \(E\) and \(F\) tied, then \(B\) and \(A\).
+
+(b) For \(k=1\), the nearest neighbour is \(D\), of class 1. For \(k=3\), three points at distance 2 must be separated; whichever two are kept with \(D\), at least one is of class 1 (\(C\) or \(E\)), so at least two neighbours out of three are of class 1: \(\textbf{x}\) is classified 1. For \(k=5\), the neighbours are \(D, C, E, F, B\): three of class 1, two of class 0, and \(\textbf{x}\) is classified 1.
+
+(c) The points become \(A=(1,10)\), \(B=(2,10)\), \(C=(1,30)\), \(D=(4,40)\), \(E=(5,30)\), \(F=(3,10)\). The nearest neighbour of \((3,30)\) is now \(C\) or \(E\), at distance 2, whereas \(D\) is at distance \(\sqrt{1+100}\approx 10.05\): the second coordinate dominates the distance. The result depends on the units: the variables must be scaled before applying the method.
 @@ De9e6c2ec18
 confusion matrix, ROC curve and AUC by hand
+@@ D87cff55970
+support, confidence and lift of a basket
+@@ D6b4e0f030d
+imputation, variance and Tukey’s rule
+@@ D0b32e300de
+two steps of AdaBoost by hand
+@@ D616d045730
+classifying a point by hand and the effect of units
 @@ Da513946785
 Bias-variance trade-off
 @@ Df5663b875e
@@ -117,3 +355,73 @@ hyperparameter
 hyperparameters
 @@ D155647e774
 Setting of a model that is not learnt from the data but fixed before training, such as the depth of a tree or the number of variables drawn at each node of a random forest. It is chosen by cross-validation.
+@@ D8dea8322e3
+Silhouette index
+@@ D8b74c9b6e5
+silhouette index
+@@ D58c9c57d78
+silhouette index
+@@ D81ad01f79d
+mean silhouette
+@@ D62e49332eb
+Index between −1 and 1 that compares, for an individual, the mean distance to the other members of its cluster and the mean distance to the neighbouring cluster. The mean silhouette of a partition is used to choose the number of clusters.
+@@ Dfef132d98c
+Association rule
+@@ D9c260264fc
+association rule
+@@ D594f080793
+association rule
+@@ Dd00d475985
+association rules
+@@ D9c328ab43c
+Rule of the form A ⇒ B between two sets of items in a transaction database, judged by its support, its confidence and its lift. It is used in particular for market basket analysis.
+@@ Defd0976a0a
+Lift
+@@ D72ae14480b
+Ratio between the confidence of an association rule A ⇒ B and the support of B. A lift greater than 1 signals that A and B are bought together more often than if they were independent.
+@@ D7bb3267106
+Missing data
+@@ D86239b4b59
+missing data
+@@ D402cb8dde2
+missing values
+@@ D81d03acef1
+missing value
+@@ Dabbed05f0a
+missing data
+@@ De702c8f1d2
+Values absent from a database. They are missing completely at random (MCAR), at random (MAR) or not at random (MNAR), which determines the treatment: deletion, imputation or modelling of the mechanism.
+@@ D558f82b1cb
+Imputation
+@@ Db874c69a61
+Replacement of a missing value by an estimated value: mean, median, prediction by a model. Mean imputation artificially reduces the variance.
+@@ Ddc601cdd09
+One-hot encoding
+@@ Dd9d3f35295
+one-hot encoding
+@@ D0fafa9f109
+disjunctive encoding
+@@ D1d712aeb22
+Transformation of a qualitative variable with \(m\) categories into \(m\) indicators. In a model with an intercept, that of the reference category is removed.
+@@ D70ddd8630e
+Boosting
+@@ D4bc711d8aa
+gradient boosting
+@@ D7271fb1bc6
+Ensemble method that builds weak learners one after the other, each focusing on the errors of the previous ones: AdaBoost reweights the observations, gradient boosting fits each tree to the pseudo-residuals.
+@@ D054a9a0439
+\(k\) nearest neighbours
+@@ Dab560333b3
+k nearest neighbours
+@@ Db842354ee7
+nearest neighbours
+@@ D3553d9e8fe
+Method that predicts the majority class, or the mean, of the \(k\) training observations closest to the point to be classified, after scaling the variables.
+@@ D610db359fc
+Curse of dimensionality
+@@ Deb2ef90989
+curse of dimensionality
+@@ Df1f8f0ec75
+curse of dimensionality
+@@ D98ae4d9ca6
+Set of difficulties that appear as the number of variables increases: observations become sparse in space, and the distances between points become almost all equal.

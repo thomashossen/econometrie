@@ -171,6 +171,180 @@ The naive comparison mixes the effect of the measure with a selection bias, whic
 The estimators of Callaway and Sant’Anna or of Sun and Abraham avoid using already treated individuals as controls.
 @@ Df315c8ed9e
 They compare each cohort with never-treated or not-yet-treated individuals, then aggregate these effects.
+@@ Da6e910872c
+With one instrument, the instrumental variables estimator divides the effect of the instrument on the outcome (reduced form) by its effect on the endogenous variable (first stage).
+@@ Dc8db508d24
+A first-stage F statistic below 10 signals weak instruments; Sargan’s test checks the consistency of several instruments, not the exogeneity of a single instrument.
+@@ D2df5b97129
+If the effect varies between individuals, the estimator measures, under monotonicity, the average effect on compliers, those whose treatment is changed by the instrument (LATE).
+@@ D0afddf85d7
+A lottery increases the probability of taking a training course by 0.4 and increases the mean wage by 200 euros. The Wald estimator of the effect of training is:
+@@ D3596731326
+80 euros
+@@ Da4a285c6c1
+200 euros
+@@ D5d457ed631
+500 euros
+@@ Dfdde8d2ecc
+0.4 euro
+@@ D7b937f6ca4
+It divides the reduced form by the first stage: \(200/0.4=500\) euros.
+@@ Dffff0ba9e1
+In the first stage, the F statistic for the nullity of the coefficients of the instruments is 4. One concludes that:
+@@ Dc1c4c0517a
+the instruments are exogenous
+@@ D8bfebaeb89
+the instruments are weak
+@@ D6cae60d62b
+the variable is not endogenous
+@@ Dc98e371475
+the model is overidentified
+@@ D565d20c944
+A value below 10 signals weak instruments: the estimator is imprecise and biased towards least squares.
+@@ D9314f4beaf
+Under Imbens and Angrist’s assumptions, the instrumental variables estimator measures:
+@@ D23d5d818f7
+the average effect in the population
+@@ D8ade1b52e3
+the average effect on the treated
+@@ D88a55daa99
+the average effect on compliers
+@@ D16cfb13faf
+the effect on the untreated
+@@ D7333167ed6
+Only the individuals whose treatment is changed by the instrument contribute to the numerator and to the denominator.
+@@ D773f689fd1
+A non-significant Sargan test proves that the instruments are exogenous.
+@@ Dc3cb034485
+It only checks that the instruments give estimates consistent with each other: if they are all biased in the same direction, it does not detect it.
+@@ D80acd35dcf
+In a sharp regression discontinuity design, treatment is assigned above a threshold of the score; the jump of the expectation of the outcome at the threshold identifies the effect at the threshold.
+@@ D6fedb9a26d
+The key assumption is the continuity of potential outcomes at the threshold; it fails if individuals manipulate their score, which is tested by the density of the score at the threshold.
+@@ Dd035b2a00e
+The effect is estimated by local linear regressions on each side of the threshold, for several bandwidths; high-order global polynomials are to be avoided.
+@@ D4f72469617
+A grant is given to municipalities with fewer than 3,500 inhabitants. The effect estimated by discontinuity concerns:
+@@ D0a8b0bdcf3
+all municipalities
+@@ Dd11833eb62
+municipalities close to 3,500 inhabitants
+@@ D6c55d1d3ff
+large cities
+@@ Dc0cf2f345d
+municipalities that receive no grant
+@@ D018c1cbc71
+Identification relies on the comparison in the immediate neighbourhood of the threshold.
+@@ D3d7a929ed8
+A strong concentration of municipalities just below 3,500 inhabitants suggests:
+@@ D47a9abb97f
+a large effect of the grant
+@@ D392f9a0dbd
+manipulation of the score
+@@ D742773788e
+a fuzzy design
+@@ D2745b7c11e
+a bandwidth that is too wide
+@@ Deafa7b3ba0
+If municipalities adjust their declared population to obtain the grant, those just below the threshold are no longer comparable to the others.
+@@ Dc7f894a369
+Widening the bandwidth of a local regression:
+@@ D603083525a
+reduces the variance and may increase the bias
+@@ D35407a926b
+reduces bias and variance
+@@ D53d991d119
+increases the variance
+@@ Ddaf1873c73
+changes nothing
+@@ D3fe3bca393
+More observations reduce the variance, but the relationship is assumed linear over a wider interval.
+@@ Da7cf99d6eb
+In a fuzzy design, the jump of the outcome at the threshold is divided by the jump of the probability of being treated.
+@@ Df8add7c35f
+This is the Wald estimator, with the indicator of crossing the threshold as the instrument.
+@@ D5f340ff2eb
+Matching assumes the conditional independence of the outcome without treatment and of treatment, given the observed characteristics, and a common support.
+@@ Dc20c79fabc
+According to Rosenbaum and Rubin, it is then enough to match on the propensity score \(p(\textbf{x})=\P(D=1\,|\,\textbf{x})\), generally estimated by a logistic regression.
+@@ D3c3986cde9
+The balance of the characteristics after matching is checked; matching never corrects unobserved differences.
+@@ De438865a46
+The propensity score of an individual is:
+@@ D1ed34b3cec
+their predicted outcome
+@@ Df004cef3a8
+their probability of being treated given their characteristics
+@@ De5ac8f76d6
+the effect of treatment on them
+@@ D6f1885b4bf
+their rank in the sample
+@@ D8aed738fbf
+It is \(p(\textbf{x}_i)=\P(D_i=1\,|\,\textbf{x}_i)\).
+@@ Db0fbdb348c
+A beneficiary has a propensity score of 0.98, and no non-beneficiary has a score above 0.8. Which assumption is at stake?
+@@ Df6a1504ce2
+Conditional independence
+@@ De4a96b841c
+Common support
+@@ Dfc5e9b74bf
+Monotonicity
+@@ De41ca3ab67
+Parallel trends
+@@ Dc8a62d567c
+No comparable non-beneficiary exists: the beneficiary is excluded from the analysis or the estimated effect is restricted to the common support.
+@@ Da8e27a639a
+After matching, the standardised difference of a characteristic is 0.05. One concludes that:
+@@ D2f0f251f26
+matching has failed
+@@ D304be48245
+the two groups are balanced on this characteristic
+@@ D9d609f1cc4
+the effect is zero
+@@ D102752a4da
+the score is poorly estimated
+@@ Db76dae4e63
+A standardised difference below 0.1 in absolute value is considered satisfactory.
+@@ Dfac8d955fc
+A matching perfectly balanced on the observed characteristics guarantees the absence of bias.
+@@ D45bc253214
+An unobserved factor, such as motivation, may still differ between the groups.
+@@ D4275b57625
+The synthetic control estimates the effect of a policy on a single unit by comparing it with a weighted average of control units, with positive weights summing to 1, which reproduces its trajectory before the policy.
+@@ Dee0230c1b3
+In a factor model, it is unbiased if the weights reproduce the exposure of the treated unit to the factor, whereas difference-in-differences is biased as soon as the effect of the factor varies over time.
+@@ D6c906e0579
+Inference relies on placebos: the p-value is the rank of the treated unit divided by the number of units.
+@@ Ded25ea0078
+The weights of a synthetic control are:
+@@ D6c23f1856d
+positive and summing to 1
+@@ D268a33ed79
+equal
+@@ Df7d7492317
+estimated by unconstrained least squares
+@@ D79770e46c7
+The constraints rule out extrapolation: the synthetic unit is an average of existing units.
+@@ D69cae22e30
+Difference-in-differences with the mean of the controls corresponds to a synthetic control:
+@@ Dc69a61733c
+with equal weights
+@@ D6c72877c3d
+with zero weights
+@@ D888aa8a8bb
+with a single control
+@@ D1d5e5ef7ce
+with negative weights
+@@ D3738ff84c0
+Each control then receives the weight \(1/J\).
+@@ D49cfdce71b
+With 30 units, the treated unit has the largest ratio of gaps after and before the policy. The p-value of the placebo test is:
+@@ D704a21599c
+It is the rank divided by the number of units, \(1/30\approx 0.033\).
+@@ D2aea41c211
+A treated unit whose outcome exceeds that of all control units before the policy is well reproduced by a synthetic control.
+@@ D09d4c03c1d
+An average of units with lower outcomes cannot reach its level: it lies outside the hull of the controls.
 @@ Dce2eafc971
 Consider the model \(Y_{it}=\alpha_i+bX_{it}+\varepsilon_{it}\), observed for \(N\) individuals at two dates only, \(t=1\) and \(t=2\).
 
@@ -179,11 +353,11 @@ Consider the model \(Y_{it}=\alpha_i+bX_{it}+\varepsilon_{it}\), observed for \(
 (b) Deduce that the fixed effects estimator of \(b\) coincides with the least squares estimator of the regression of \(\Delta Y_i\) on \(\Delta X_i\), without a constant.
 
 (c) In the road mortality data, the regression in differences between 1982 and 1988 gives \(-1.04\), and the fixed effects estimator over the seven years \(-0.66\). Why can these two estimates differ?
-@@ D96f4d8c3c6
+@@ D4e2d5506a4
 (a) The individual mean is \(\overline{Y}_i=(Y_{i1}+Y_{i2})/2\), hence \(Y_{i1}-\overline{Y}_i=-\Delta Y_i/2\) and \(Y_{i2}-\overline{Y}_i=\Delta Y_i/2\). Likewise for \(X\).
 
 (b) The fixed effects estimator is:
-\[\widehat{b}_{\text{FE}}=\dfrac{\dsum{i=1}{N}\dsum{t=1}{2}\left(X_{it}-\overline{X}_i\right)\left(Y_{it}-\overline{Y}_i\right)}{\dsum{i=1}{N}\dsum{t=1}{2}\left(X_{it}-\overline{X}_i\right)^2}=\dfrac{\dsum{i=1}{N}2\times\dfrac{\Delta X_i\Delta Y_i}{4}}{\dsum{i=1}{N}2\times\dfrac{\Delta X_i^2}{4}}=\dfrac{\dsum{i=1}{N}\Delta X_i\Delta Y_i}{\dsum{i=1}{N}\Delta X_i^2}\]
+\[\widehat{b}_{\text{FE}}=\dfrac{\sum_{i=1}^{N}\sum_{t=1}^{2}\left(X_{it}-\overline{X}_i\right)\left(Y_{it}-\overline{Y}_i\right)}{\sum_{i=1}^{N}\sum_{t=1}^{2}\left(X_{it}-\overline{X}_i\right)^2}=\dfrac{\sum_{i=1}^{N}2\times\dfrac{\Delta X_i\Delta Y_i}{4}}{\sum_{i=1}^{N}2\times\dfrac{\Delta X_i^2}{4}}=\dfrac{\sum_{i=1}^{N}\Delta X_i\Delta Y_i}{\sum_{i=1}^{N}\Delta X_i^2}\]
 This is the least squares estimator of the regression of \(\Delta Y_i\) on \(\Delta X_i\) without a constant.
 
 (c) With more than two dates, the two estimators differ: here the first differences use only two years, the fixed effects estimator the deviations of each year from the state's mean over the seven years. They estimate the same coefficient if the model is correctly specified, but weight the observations differently; a large gap may also signal an effect that varies over time or measurement errors, to which differences between distant dates are less sensitive.
@@ -231,6 +405,74 @@ An event study evaluates a hiring bonus introduced in 2019 in some regions. The 
 (b) The single coefficient compares after with before on average; it captures the pre-existing trend as much as any effect of the bonus. The result is not credible as long as the difference in trends has not been dealt with, for instance by choosing a more comparable control group or by modelling group-specific trends, with caution.
 
 (c) The two-way fixed effects model then also compares the regions that adopt the bonus in 2021 with those that adopted it in 2019, which are already treated. Since the effect in the latter is still growing, the change of the control group contains part of the treatment effect, and the estimate is biased, possibly with the opposite sign to the effect. Estimators that compare each cohort only with never-treated or not-yet-treated regions are preferred.
+@@ D76a4391642
+To estimate the effect of one year of schooling on wages, the proximity of a university during childhood, \(Z_i\in\{0,1\}\), is used as an instrument. In the sample, individuals who grew up near a university completed on average 13.5 years of schooling, against 12.9 for the others; the logarithm of their wage is on average higher by 0.072.
+
+(a) Compute the Wald estimator of the effect of one year of schooling on the logarithm of the wage, and interpret it.
+
+(b) The regression of the length of schooling on \(Z_i\), with the control variables, gives an F statistic of 15 for the nullity of the coefficient of \(Z_i\). Comment.
+
+(c) Give a reason why the exogeneity of the instrument can be questioned.
+
+(d) To which individuals does the estimated effect apply?
+@@ D3d42ead347
+(a) \(\widehat{b}=0.072/(13.5-12.9)=0.072/0.6=0.12\): one more year of schooling increases the wage by about 12%.
+
+(b) The statistic exceeds 10: the instrument is not weak according to Staiger and Stock's rule, even if the difference of 0.6 year is modest.
+
+(c) Families living near a university may have higher incomes, education levels or access to employment: proximity would then affect wages through channels other than schooling, which violates the exclusion restriction. One therefore controls for family and regional characteristics.
+
+(d) To compliers: the individuals who studied longer because a university was nearby, and who would not have done so otherwise. The effect may differ from that of the population as a whole.
+@@ D24feafaacb
+A grant is given to students whose baccalauréat mark reaches 14. Just below the threshold, 10% of students obtain their bachelor's degree in three years; just above, 25%. But some students above the threshold do not apply for the grant: the share of grant holders goes from 0% just below the threshold to 60% just above.
+
+(a) Is the design sharp or fuzzy? Justify.
+
+(b) Estimate the effect of the grant on the probability of obtaining the degree in three years, and specify to which students it applies.
+
+(c) What would the estimated effect be if one mistakenly divided by 1 instead of 0.6? How should it be interpreted?
+
+(d) The examiners know that 14 entitles to the grant. What problem can this cause, and how can it be detected?
+@@ D8c7698691a
+(a) The design is fuzzy: crossing the threshold does not make treatment certain, it raises the probability of holding the grant from 0 to 0.6.
+
+(b) The Wald estimator is \((0.25-0.10)/(0.6-0)=0.25\): the grant increases the probability of obtaining the degree in three years by 25 points, for students close to the threshold who apply for the grant when entitled to it (the compliers).
+
+(c) One would obtain 0.15: this is the effect of entitlement to the grant, not of the grant itself (the intention-to-treat effect), diluted by the 40% of entitled students who do not apply.
+
+(d) Examiners could raise to 14 papers marked 13.5, which would distort the comparison: students just above the threshold would no longer be comparable to those just below. This is detected by an excess of students just above the threshold in the histogram of marks (McCrary's test), and by discontinuities in observed characteristics at the threshold.
+@@ D9d8a908ea8
+A training programme is evaluated. Three beneficiaries have propensity scores of 0.60, 0.45 and 0.30 and post-programme incomes of 1,500, 1,300 and 1,200 euros. Five non-beneficiaries have scores of 0.58, 0.40, 0.32, 0.15 and 0.05, and incomes of 1,350, 1,250, 1,100, 1,000 and 900 euros.
+
+(a) Compute the naive difference between the mean income of beneficiaries and that of non-beneficiaries.
+
+(b) Match each beneficiary with the non-beneficiary with the closest score, and estimate the average effect on the treated.
+
+(c) Why is the naive difference higher? Which assumption justifies the estimate of question (b)?
+
+(d) Two non-beneficiaries served as a control for nobody. Is this a problem?
+@@ Da063f9acde
+(a) The mean income of beneficiaries is \((1,500+1,300+1,200)/3\approx 1,333\) euros, that of non-beneficiaries \((1,350+1,250+1,100+1,000+900)/5=1,120\) euros: the naive difference is about 213 euros.
+
+(b) The controls are the non-beneficiaries with scores 0.58, 0.40 and 0.32, with incomes of 1,350, 1,250 and 1,100 euros. The gaps are 150, 50 and 100 euros, hence an average effect on the treated of 100 euros.
+
+(c) The non-beneficiaries with low scores and low incomes bear little resemblance to the beneficiaries: the naive comparison attributes to the programme part of the gap due to characteristics. Estimate (b) assumes that, at equal score, income without the programme does not depend on participation (conditional independence).
+
+(d) No: these individuals, with scores 0.15 and 0.05, resemble no beneficiary. Discarding them is precisely what corrects the comparison; only a little precision is lost.
+@@ D2ce5d146a6
+A region adopts a policy in 2020. Before 2020, its employment rate was 60, 62 and 64% in 2017, 2018 and 2019. Two control regions had 56, 57 and 58% for region A, and 66, 69.5 and 73% for region B. In 2021, the rates are 64% in the treated region, 60% in region A and 80% in region B.
+
+(a) Find the weights \(w_A\) and \(w_B=1-w_A\) that exactly reproduce the treated region from 2017 to 2019.
+
+(b) Deduce the effect of the policy in 2021.
+
+(c) Compute the effect estimated by difference-in-differences, comparing 2021 with the mean of 2017 to 2019 and taking the simple mean of the two control regions. Explain the gap with (b).
+@@ D7c09dd4342
+(a) In 2017, \(56w_A+66(1-w_A)=60\) gives \(w_A=0.6\) and \(w_B=0.4\). Check: \(0.6\times 57+0.4\times 69.5=62\) and \(0.6\times 58+0.4\times 73=64\).
+
+(b) The synthetic region is \(0.6\times 60+0.4\times 80=68\)% in 2021; the estimated effect is \(64-68=-4\) points.
+
+(c) The treated region goes from 62% on average to 64%, that is \(+2\) points; the mean of the controls goes from \((57+69.5)/2=63.25\) to \((60+80)/2=70\), that is \(+6.75\) points. Difference-in-differences gives \(2-6.75=-4.75\) points. It assumes that, without the policy, the treated region would have followed the mean trend of the controls, \(+2.25\) points per year, whereas it was progressing by 2 points per year, like the combination \(0.6A+0.4B\): difference-in-differences overstates the effect of the policy here.
 @@ D09b182e9cc
 first differences and fixed effects with two dates
 @@ D3af61c70e9
@@ -239,6 +481,14 @@ computing and interpreting the Hausman test
 Card and Krueger’s difference-in-differences
 @@ D4150301669
 reading an event study
+@@ D19eda69763
+Wald estimator and proximity of a university
+@@ D8636bdc72e
+fuzzy discontinuity and study grant
+@@ Df50b48b981
+matching on the propensity score by hand
+@@ Dc3c5069901
+building a synthetic control with two regions
 @@ D071519b3e8
 Unobserved heterogeneity
 @@ D366b76909f
@@ -301,3 +551,45 @@ event study
 event studies
 @@ D042fa8e3f4
 Version of difference-in-differences that estimates one effect for each date relative to the reform. The coefficients of later dates describe the dynamics of the effect; those of earlier dates, which should be zero, test parallel trends.
+@@ De79236a3f8
+Local average treatment effect
+@@ D28f16df092
+local average treatment effect
+@@ D81bee3db6c
+local average treatment effect
+@@ D5e6b6dbfe4
+Average effect of treatment on compliers, the individuals whose treatment is changed by the instrument. This is what the instrumental variables estimator measures when the effect varies between individuals, under a monotonicity assumption.
+@@ D09c07ad9b1
+Weak instrument
+@@ Da53d1e3809
+weak instrument
+@@ Da1312b6a28
+weak instruments
+@@ D311bb97887
+weak instrument
+@@ Dbc79bad260
+Instrument weakly correlated with the endogenous variable. The instrumental variables estimator is then imprecise and biased towards least squares; a first-stage F statistic below 10 is the sign of it.
+@@ De60648c910
+Regression discontinuity design
+@@ D3da825a995
+regression discontinuity design
+@@ D73d799a102
+regression discontinuity
+@@ Db17cd2c533
+Evaluation method that compares the individuals just above and just below a threshold for assigning a treatment, defined on a score variable.
+@@ Dfa69ca4361
+Propensity score
+@@ Da3ece025cf
+propensity score
+@@ D6e2679b4b2
+propensity score
+@@ D2c43c71aea
+Probability of being treated given the observed characteristics. Under conditional independence, matching on this single number is enough to compare similar individuals.
+@@ D1206cfbf78
+Synthetic control
+@@ D88cb5d2468
+synthetic control
+@@ D9b5df7e023
+synthetic control
+@@ D2ca7608c9a
+Method that estimates the effect of a policy on a single unit by comparing it with a weighted average of control units, with positive weights summing to 1, which reproduces its trajectory before the policy.

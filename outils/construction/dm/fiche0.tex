@@ -1,0 +1,45 @@
+\subsection{Conclusion sur les fondements de l'apprentissage supervisé}
+
+L'apprentissage supervisé cherche, à partir d'exemples étiquetés, le prédicteur qui minimise le risque, c'est-à-dire l'espérance d'une fonction de perte. Il commence par la préparation des données : traitement des valeurs manquantes et aberrantes, encodage des variables qualitatives. Un modèle se juge sur des données qui n'ont pas servi à l'entraîner : l'erreur d'entraînement décroît toujours quand la complexité augmente, alors que l'erreur de test finit par remonter, ce qui signale le surapprentissage. La validation croisée sert à choisir les hyperparamètres, la matrice de confusion et la courbe ROC à mesurer la qualité d'une classification. Le \emph{boosting} combine des modèles simples construits l'un après l'autre, chacun corrigeant les erreurs des précédents.
+
+\subsubsection{Préparer les données}
+
+Une valeur manque complètement au hasard (MCAR) si le fait qu'elle manque ne dépend d'aucune variable, au hasard (MAR) s'il ne dépend que de variables observées, et de façon non aléatoire (MNAR) s'il dépend de la valeur manquante elle-même. Supprimer les observations incomplètes réduit l'échantillon ; remplacer les $n-n_1$ valeurs manquantes par la moyenne des $n_1$ valeurs observées réduit la variance (section \lien{B.2.0}) :
+$$s^2=\dfrac{n_1}{n}\,s_1^2$$
+La règle de Tukey déclare aberrante toute observation extérieure à l'intervalle $\left[Q_1-1{,}5\,\text{EI}\,;\,Q_3+1{,}5\,\text{EI}\right]$, où $\text{EI}=Q_3-Q_1$ ; pour une loi normale, elle signale environ 0,7~\% des observations. Une variable qualitative à $m$ modalités s'encode en $m$ indicatrices ; dans un modèle avec constante, on en retire une, celle de la modalité de référence, car leur somme est égale à la constante. Les valeurs imputées, les bornes et les moyennes de réduction se calculent sur le seul jeu d'entraînement.
+
+\subsubsection{Le cadre et l'évaluation d'un modèle}
+
+On dispose d'un jeu de données $\mathcal D_n$ de $n$ observations $(X_i,Y_i)$, que l'on partage en un jeu d'entraînement $\mathcal S$ et un jeu de test $\mathcal T$, souvent dans la proportion 80~\%~/~20~\%. Le prédicteur $f^*$ est choisi sur $\mathcal S$ pour minimiser le risque, puis évalué sur $\mathcal T$ (section \lien{B.2.1}). Pour une variable à expliquer binaire, la matrice de confusion du jeu de test donne les effectifs $t_1$ et $t_0$ des 1 et des 0 correctement prédits, $f_1$ et $f_0$ des 1 et des 0 prédits à tort, d'où les mesures suivantes :
+$$\begin{aligned}\text{Accuracy}&=\dfrac{t_1+t_0}{t_1+t_0+f_1+f_0}&\qquad\text{Precision}&=\dfrac{t_1}{t_1+f_1}\\\text{Recall}&=\dfrac{t_1}{t_1+f_0}&\qquad\text{Specificity}&=\dfrac{t_0}{t_0+f_1}\end{aligned}$$
+Le recall est le taux de vrais positifs, et le complément à 1 de la specificity le taux de faux positifs. La courbe ROC trace le premier en fonction du second quand le seuil de décision varie ; l'aire sous cette courbe, l'AUC, est la probabilité qu'un individu de la classe 1 reçoive un score plus élevé qu'un individu de la classe 0. Elle vaut $0{,}5$ pour un classement au hasard et 1 pour un classement parfait (section \lien{B.2.1a}).
+
+\subsubsection{Biais, variance et boosting}
+
+L'erreur de prédiction en un point se décompose en une erreur irréductible, le carré du biais et la variance de l'estimateur (section \lien{B.2.1a}) :
+$$\E{\left(Y-\widehat g(x)\right)^2}=\sigma^2+\left(g(x)-\E{\widehat g(x)}\right)^2+\Var{\widehat g(x)}$$
+Un modèle trop simple est biaisé (sous-apprentissage), un modèle trop souple est très variable (surapprentissage). On règle donc sa complexité, c'est-à-dire ses hyperparamètres, en minimisant l'erreur de validation croisée à $K$ blocs, calculée sur le seul jeu d'entraînement, chaque bloc servant tour à tour d'échantillon de validation :
+$$\text{CV}_K=\dfrac{1}{K}\dsum{k=1}{K}\widehat R_k$$
+Le \emph{boosting} construit un modèle par étapes, chaque apprenant faible se concentrant sur les erreurs des précédents (section \lien{B.2.1b}). AdaBoost donne à l'apprenant d'erreur pondérée $\varepsilon_t$ le poids $\alpha_t=\frac{1}{2}\ln\left((1-\varepsilon_t)/\varepsilon_t\right)$, puis multiplie le poids des observations mal classées par $\ee^{\alpha_t}$. Le \emph{gradient boosting} ajoute à chaque étape un petit arbre ajusté aux pseudo-résidus, opposés de la dérivée de la perte, avec un taux d'apprentissage $\nu$ :
+$$F_m=F_{m-1}+\nu h_m\qquad r_{i,m}=-\dfrac{\partial L\left(y_i,F\right)}{\partial F}\bigg|_{F=F_{m-1}(\textbf{x}_i)}$$
+Pour la perte quadratique, ce sont les résidus ; pour la perte logistique, les écarts $y_i-p_i$. Contrairement à une forêt aléatoire, le boosting surapprend quand le nombre d'arbres augmente : on choisit ce nombre par validation croisée.
+
+\subsubsection{Méthode type}
+
+\begin{enumerate}[leftmargin=*]
+\item Définir la variable à prédire et les variables explicatives, puis partager les données en jeu d'entraînement et jeu de test après avoir fixé la graine de l'aléa.
+\item Préparer les données à partir du seul jeu d'entraînement : imputer les valeurs manquantes, examiner les valeurs aberrantes, encoder les variables qualitatives, réduire les variables si le modèle utilise des distances.
+\item Choisir les hyperparamètres par validation croisée sur le seul jeu d'entraînement, puis réestimer le modèle retenu sur tout ce jeu.
+\item Évaluer une seule fois ce modèle sur le jeu de test : matrice de confusion, accuracy, recall, specificity et AUC.
+\item Comparer le résultat à celui d'un modèle de référence simple, comme la prédiction de la classe majoritaire ou une régression logistique.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Évaluer un modèle sur ses données d'entraînement, ce qui surestime sa performance.
+\item Choisir les hyperparamètres ou les variables à l'aide du jeu de test, qui ne mesure plus alors l'erreur de généralisation.
+\item Centrer, réduire ou sélectionner les variables sur toutes les données avant le partage, ce qui crée une fuite d'information.
+\item Juger une classification déséquilibrée sur la seule accuracy : avec 95~\% de 0, prédire toujours 0 donne une accuracy de 95~\%.
+\item Remplacer les valeurs manquantes par la moyenne sans signaler que la dispersion et les corrélations sont alors sous-estimées.
+\end{itemize}
+\end{vigilance}

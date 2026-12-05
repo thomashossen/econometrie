@@ -2144,6 +2144,618 @@
     caption(fig, 'Chaque passage du document (en gris) et la question (en rouge) sont représentés par un vecteur, leur plongement. La similarité cosinus entre la question et un passage est le cosinus de l’angle qui les sépare : elle vaut 1 pour deux directions identiques, 0 pour deux directions orthogonales, et ne dépend pas de la longueur des vecteurs. Le système transmet au modèle les k passages les plus similaires (en bleu). Les vrais plongements comptent des centaines de dimensions ; le plan sert seulement à visualiser le principe.');
   };
 
+  /* ---- Data mining : k plus proches voisins, frontière de décision selon k ---- */
+  F['knn-frontiere'] = function (fig) {
+    var seed = 5, n = 80, nt = 400, A, T;
+    function tirer() {
+      var R = S.rng(seed), E = normales(seed + 1, 4 * (n + nt));
+      function pt(k) { var c = R.u() < 0.5 ? 0 : 1, cx = c ? 0.62 : 0.38, cy = c ? 0.58 : 0.42; return { x: cx + 0.17 * E[2 * k], y: cy + 0.17 * E[2 * k + 1], c: c }; }
+      A = []; T = [];
+      for (var i = 0; i < n; i++) A.push(pt(i));
+      for (i = 0; i < nt; i++) T.push(pt(n + i));
+    }
+    function pred(p, k, exclu) {
+      var d = A.map(function (q, i) { return { d: i === exclu ? Infinity : (q.x - p.x) * (q.x - p.x) + (q.y - p.y) * (q.y - p.y), c: q.c }; });
+      d.sort(function (a, b) { return a.d - b.d; });
+      var s = 0; for (var j = 0; j < k; j++) s += d[j].c;
+      return s * 2 > k ? 1 : 0;
+    }
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Erreur sur les 80 points d’entraînement</div><div class="fi-grand" data-a style="font-size:26px"></div><div class="fi-petit">Erreur sur 400 points de test</div><div class="fi-grand" data-t style="font-size:26px"></div>');
+    var kk = curseur(c, 'Nombre de voisins k', 1, 39, 1, 2);
+    var nouveau = bouton(c, 'Nouvel échantillon →');
+    function update() {
+      var k = kk.v(); kk.aff(k); vider(z);
+      var R = repere(z, { x: [0, 1], y: [0, 1], xt: [0, 0.5, 1], yt: [0, 0.5, 1], xl: 'x₁', label: 'Points d’entraînement et frontière de décision des k plus proches voisins' });
+      R.svg.style.width = '100%';
+      var m = 40, pas = 1 / m;
+      for (var i = 0; i < m; i++) for (var j = 0; j < m; j++) {
+        var cl = pred({ x: (i + 0.5) * pas, y: (j + 0.5) * pas }, k, -1);
+        el('rect', { x: R.X(i * pas), y: R.Y((j + 1) * pas), width: R.X(pas) - R.X(0) + 0.5, height: R.Y(0) - R.Y(pas) + 0.5, fill: cl ? 'rgba(179,38,30,.10)' : 'rgba(36,72,199,.10)' }, R.g);
+      }
+      A.forEach(function (p) { el('circle', { cx: R.X(p.x), cy: R.Y(p.y), r: 4, fill: p.c ? ROUGE : BLEU }, R.g); });
+      var ea = 0, et = 0;
+      A.forEach(function (p) { if (pred(p, k, -1) !== p.c) ea++; });
+      T.forEach(function (p) { if (pred(p, k, -1) !== p.c) et++; });
+      c.querySelector('[data-a]').textContent = fr(100 * ea / n, 1) + ' %';
+      c.querySelector('[data-t]').textContent = fr(100 * et / nt, 1) + ' %';
+    }
+    lien([kk.inp], update);
+    nouveau.addEventListener('click', function () { seed = graine(); tirer(); update(); });
+    tirer(); update();
+    caption(fig, 'Deux classes (en bleu et en rouge) se chevauchent. Chaque point du plan est coloré selon la classe majoritaire de ses k plus proches voisins parmi les 80 points d’entraînement. Avec k = 1, la frontière épouse chaque point et l’erreur d’entraînement est nulle, mais l’erreur de test est élevée : c’est le surapprentissage. Quand k augmente, la frontière se lisse ; au-delà d’une certaine valeur, elle devient trop raide et l’erreur de test remonte.');
+  };
+
+  /* ---- Data mining : découpages successifs d'un arbre de décision ---- */
+  F['arbre-decoupage'] = function (fig) {
+    var seed = 8, n = 120, P;
+    function tirer() {
+      var R = S.rng(seed); P = [];
+      for (var i = 0; i < n; i++) {
+        var x = R.u(), y = R.u(), p = (x > 0.55 && y > 0.35) || (x < 0.3 && y > 0.7) ? 0.85 : 0.15;
+        P.push({ x: x, y: y, c: R.u() < p ? 1 : 0 });
+      }
+    }
+    function gini(pts) { if (!pts.length) return 0; var p = pts.reduce(function (s, q) { return s + q.c; }, 0) / pts.length; return 2 * p * (1 - p); }
+    function decouper(pts, prof, maxi, boite, out) {
+      var p1 = pts.reduce(function (s, q) { return s + q.c; }, 0) / Math.max(1, pts.length);
+      if (prof === maxi || pts.length < 6 || gini(pts) === 0) { out.push({ b: boite, c: p1 > 0.5 ? 1 : 0, n: pts.length }); return; }
+      var best = null;
+      ['x', 'y'].forEach(function (v) {
+        var vals = pts.map(function (q) { return q[v]; }).sort(function (a, b) { return a - b; });
+        for (var i = 1; i < vals.length; i++) {
+          var s = (vals[i - 1] + vals[i]) / 2, g = pts.filter(function (q) { return q[v] <= s; }), d = pts.filter(function (q) { return q[v] > s; });
+          if (g.length < 3 || d.length < 3) continue;
+          var imp = (g.length * gini(g) + d.length * gini(d)) / pts.length;
+          if (!best || imp < best.imp) best = { v: v, s: s, g: g, d: d, imp: imp };
+        }
+      });
+      if (!best || best.imp >= gini(pts) - 1e-9) { out.push({ b: boite, c: p1 > 0.5 ? 1 : 0, n: pts.length }); return; }
+      var bg = boite.slice(), bd = boite.slice();
+      if (best.v === 'x') { bg[1] = best.s; bd[0] = best.s; } else { bg[3] = best.s; bd[2] = best.s; }
+      out.push({ trait: best.v, s: best.s, b: boite });
+      decouper(best.g, prof + 1, maxi, bg, out); decouper(best.d, prof + 1, maxi, bd, out);
+    }
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Nombre de feuilles</div><div class="fi-grand" data-f style="font-size:26px"></div><div class="fi-petit">Erreur sur les données d’entraînement</div><div class="fi-grand" data-e style="font-size:26px"></div>');
+    var pp = curseur(c, 'Profondeur maximale de l’arbre', 0, 6, 2, 1);
+    var nouveau = bouton(c, 'Nouvel échantillon →');
+    function update() {
+      var d = pp.v(); pp.aff(d); vider(z);
+      var R = repere(z, { x: [0, 1], y: [0, 1], xt: [0, 0.5, 1], yt: [0, 0.5, 1], xl: 'x₁', label: 'Découpages d’un arbre de décision' });
+      R.svg.style.width = '100%';
+      var out = []; decouper(P, 0, d, [0, 1, 0, 1], out);
+      var feuilles = out.filter(function (o) { return o.trait === undefined; }), err = 0;
+      feuilles.forEach(function (f) {
+        el('rect', { x: R.X(f.b[0]), y: R.Y(f.b[3]), width: R.X(f.b[1]) - R.X(f.b[0]), height: R.Y(f.b[2]) - R.Y(f.b[3]), fill: f.c ? 'rgba(179,38,30,.10)' : 'rgba(36,72,199,.10)' }, R.g);
+      });
+      out.forEach(function (o) {
+        if (o.trait === 'x') el('line', { x1: R.X(o.s), x2: R.X(o.s), y1: R.Y(o.b[2]), y2: R.Y(o.b[3]), stroke: NOIR, 'stroke-width': 1.5 }, R.g);
+        if (o.trait === 'y') el('line', { x1: R.X(o.b[0]), x2: R.X(o.b[1]), y1: R.Y(o.s), y2: R.Y(o.s), stroke: NOIR, 'stroke-width': 1.5 }, R.g);
+      });
+      P.forEach(function (p) {
+        var f = feuilles.filter(function (f) { return p.x >= f.b[0] && p.x <= f.b[1] && p.y >= f.b[2] && p.y <= f.b[3]; })[0];
+        if (f && f.c !== p.c) err++;
+        el('circle', { cx: R.X(p.x), cy: R.Y(p.y), r: 3.5, fill: p.c ? ROUGE : BLEU }, R.g);
+      });
+      c.querySelector('[data-f]').textContent = feuilles.length;
+      c.querySelector('[data-e]').textContent = fr(100 * err / n, 1) + ' %';
+    }
+    lien([pp.inp], update);
+    nouveau.addEventListener('click', function () { seed = graine(); tirer(); update(); });
+    tirer(); update();
+    caption(fig, 'À chaque nœud, l’arbre choisit la variable et le seuil qui réduisent le plus l’indice de Gini des deux nœuds fils ; chaque découpage est un trait noir parallèle à un axe. Les régions colorées sont les feuilles, qui prédisent leur classe majoritaire. Plus l’arbre est profond, plus l’erreur d’entraînement baisse, jusqu’à découper des régions autour de points isolés : un nouvel échantillon donne alors un arbre très différent, ce qui illustre l’instabilité des arbres.');
+  };
+
+  /* ---- Data mining : marge d'un hyperplan séparateur ---- */
+  F['svm-marge'] = function (fig) {
+    var P = [[0.18, 0.30, 0], [0.25, 0.55, 0], [0.32, 0.20, 0], [0.40, 0.42, 0], [0.12, 0.62, 0], [0.48, 0.18, 0], [0.30, 0.70, 0],
+             [0.62, 0.78, 1], [0.70, 0.55, 1], [0.82, 0.70, 1], [0.58, 0.62, 1], [0.88, 0.40, 1], [0.75, 0.88, 1], [0.66, 0.40, 1]];
+    function marge(t) {
+      var u = [Math.cos(t), Math.sin(t)], p0 = [], p1 = [];
+      P.forEach(function (p) { (p[2] ? p1 : p0).push(p[0] * u[0] + p[1] * u[1]); });
+      var a = Math.max.apply(null, p0), b = Math.min.apply(null, p1);
+      return { u: u, m: (b - a) / 2, s: (a + b) / 2, a: a, b: b };
+    }
+    var best = 0, bm = -1;
+    for (var k = 0; k <= 3600; k++) { var t = -Math.PI / 2 + Math.PI * k / 3600, r = marge(t); if (r.m > bm) { bm = r.m; best = t; } }
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Demi-marge de la droite choisie</div><div class="fi-grand" data-m style="font-size:26px"></div><div class="fi-petit">Demi-marge maximale (SVM)</div><div class="fi-grand" style="font-size:26px">' + fr(bm, 3) + '</div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var an = curseur(c, 'Orientation de la droite (degrés)', -80, 80, -10, 1);
+    var opt = bouton(c, 'Afficher la droite de marge maximale →');
+    function update() {
+      var t = an.v() * Math.PI / 180; an.aff(an.v()); vider(z);
+      var r = marge(t), u = r.u;
+      var R = repere(z, { x: [0, 1], y: [0, 1], xt: [0, 0.5, 1], yt: [0, 0.5, 1], xl: 'x₁', label: 'Droite séparatrice et marge' });
+      R.svg.style.width = '100%';
+      function droite(s, st, w, dash) {
+        var pts = [], v = [-u[1], u[0]];
+        pts.push([s * u[0] - 2 * v[0], s * u[1] - 2 * v[1]]); pts.push([s * u[0] + 2 * v[0], s * u[1] + 2 * v[1]]);
+        el('path', { d: chemin(pts, R.X, R.Y), stroke: st, 'stroke-width': w, fill: 'none', 'stroke-dasharray': dash || '' }, R.g);
+      }
+      if (r.m > 0) { droite(r.a, GRIS, 1.5, '5 4'); droite(r.b, GRIS, 1.5, '5 4'); }
+      droite(r.s, r.m > 0 ? NOIR : ROUGE, 2.5);
+      P.forEach(function (p) {
+        var proj = p[0] * u[0] + p[1] * u[1], sv = r.m > 0 && Math.min(Math.abs(proj - r.a), Math.abs(proj - r.b)) < 1e-9;
+        el('circle', { cx: R.X(p[0]), cy: R.Y(p[1]), r: sv ? 7 : 5, fill: p[2] ? ROUGE : BLEU, stroke: sv ? NOIR : 'none', 'stroke-width': 2 }, R.g);
+      });
+      c.querySelector('[data-m]').textContent = r.m > 0 ? fr(r.m, 3) : 'aucune';
+      c.querySelector('[data-st]').textContent = r.m <= 0 ? 'Aucune droite de cette orientation ne sépare les deux classes.' : Math.abs(r.m - bm) < 0.002 ? 'C’est la droite de marge maximale : elle ne dépend que des points cerclés, les vecteurs de support.' : 'Les points cerclés, les plus proches de la droite, fixent la marge.';
+    }
+    lien([an.inp], update);
+    opt.addEventListener('click', function () { an.inp.value = Math.round(best * 180 / Math.PI); update(); });
+    update();
+    caption(fig, 'Pour une orientation donnée, la droite séparatrice (en noir) est placée à égale distance des deux classes ; les droites en pointillés passent par les points les plus proches, et l’écart entre elles est la marge. Le SVM choisit l’orientation qui rend cette marge maximale. Seuls les points cerclés, les vecteurs de support, déterminent la solution : déplacer un autre point sans franchir les pointillés ne la change pas.');
+  };
+
+  /* ---- Data mining : un neurone et sa fonction d'activation ---- */
+  F['neurone'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Sortie du réseau en x = 0</div><div class="fi-grand" data-s style="font-size:26px"></div>');
+    var act = choixListe(c, 'Fonction d’activation', ['sigmoïde', 'ReLU', 'tangente hyperbolique']);
+    var w1 = curseur(c, 'Poids du neurone 1', -6, 6, 4, 0.5), b1 = curseur(c, 'Biais du neurone 1', -6, 6, 2, 0.5);
+    var w2 = curseur(c, 'Poids du neurone 2', -6, 6, 4, 0.5), b2 = curseur(c, 'Biais du neurone 2', -6, 6, -2, 0.5);
+    var sg = curseur(c, 'Signe du neurone 2 dans la sortie', -1, 1, -1, 2);
+    function f(a, x) { return a === 0 ? 1 / (1 + Math.exp(-x)) : a === 1 ? Math.max(0, x) : Math.tanh(x); }
+    function update() {
+      var a = +act.value, W1 = w1.v(), B1 = b1.v(), W2 = w2.v(), B2 = b2.v(), sgn = sg.v();
+      w1.aff(fr(W1, 1)); b1.aff(fr(B1, 1)); w2.aff(fr(W2, 1)); b2.aff(fr(B2, 1)); sg.aff(sgn > 0 ? '+' : '−');
+      vider(z);
+      var lo = a === 1 ? -3 : -2, hi = a === 1 ? 6 : 2;
+      var R = repere(z, { x: [-2, 2], y: [lo, hi], xt: [-2, -1, 0, 1, 2], yt: graduations(lo, hi, 4), xl: 'x', label: 'Sorties des deux neurones et du réseau' });
+      R.svg.style.width = '100%';
+      var p1 = [], p2 = [], p3 = [];
+      for (var k = 0; k <= 200; k++) {
+        var x = -2 + 4 * k / 200, h1 = f(a, W1 * x + B1), h2 = f(a, W2 * x + B2);
+        p1.push([x, h1]); p2.push([x, h2]); p3.push([x, Math.max(lo - 1, Math.min(hi + 1, h1 + sgn * h2))]);
+      }
+      el('path', { d: chemin(p1, R.X, R.Y), fill: 'none', stroke: BLEU, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, R.g);
+      el('path', { d: chemin(p2, R.X, R.Y), fill: 'none', stroke: VERT, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, R.g);
+      el('path', { d: chemin(p3, R.X, R.Y), fill: 'none', stroke: ORANGE, 'stroke-width': 3 }, R.g);
+      c.querySelector('[data-s]').textContent = fr(f(a, B1) + sgn * f(a, B2), 3);
+    }
+    lien([act, w1.inp, b1.inp, w2.inp, b2.inp, sg.inp], update);
+    update();
+    caption(fig, 'Chaque neurone calcule φ(wx + b) : le poids règle la pente de la transition, le biais sa position. Les sorties des deux neurones (en pointillés bleus et verts) sont combinées en une sortie (en orange). Avec la sigmoïde et un signe négatif, la différence de deux marches décalées forme une « bosse » : en additionnant assez de bosses, un réseau à une couche cachée peut approcher n’importe quelle fonction continue.');
+  };
+
+  /* ---- Data mining : écart à l'indépendance dans un tableau de contingence ---- */
+  F['afc-ecart'] = function (fig) {
+    var LIG = ['Paris', 'Province'], COL = ['Train', 'Voiture', 'Avion'];
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Statistique du khi-deux</div><div class="fi-grand" data-k style="font-size:26px"></div><div class="fi-petit">Inertie totale Φ² = χ²/n</div><div class="fi-grand" data-p style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var s = [curseur(c, 'Paris, train', 0, 200, 120, 5), curseur(c, 'Paris, voiture', 0, 200, 40, 5), curseur(c, 'Paris, avion', 0, 200, 40, 5),
+             curseur(c, 'Province, train', 0, 200, 60, 5), curseur(c, 'Province, voiture', 0, 200, 110, 5), curseur(c, 'Province, avion', 0, 200, 30, 5)];
+    function update() {
+      var N = s.map(function (q) { q.aff(q.v()); return q.v(); }), n = N.reduce(function (a, b) { return a + b; }, 0) || 1;
+      var L = [N[0] + N[1] + N[2], N[3] + N[4] + N[5]], C = [N[0] + N[3], N[1] + N[4], N[2] + N[5]], chi = 0, tab = '';
+      vider(z);
+      var W = 460, H = 300, svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'fi-graphe', role: 'img', 'aria-label': 'Profils-lignes comparés au profil moyen' }, z);
+      svg.style.width = '100%';
+      var cols = [BLEU, ORANGE, VERT], larg = 340, x0 = 100;
+      [['Paris', L[0], N.slice(0, 3)], ['Province', L[1], N.slice(3)], ['Profil moyen', n, C]].forEach(function (r, i) {
+        var y = 40 + 80 * i, cum = 0;
+        txt(svg, x0 - 10, y + 22, r[0], 'end', { fill: NOIR, 'font-size': 13 });
+        r[2].forEach(function (v, j) {
+          var w = r[1] ? larg * v / r[1] : 0;
+          el('rect', { x: x0 + cum, y: y, width: w, height: 34, fill: cols[j], opacity: i === 2 ? 0.45 : 0.85 }, svg);
+          if (w > 40) txt(svg, x0 + cum + w / 2, y + 22, fr(100 * v / r[1], 0) + ' %', 'middle', { fill: '#fff', 'font-size': 12 });
+          cum += w;
+        });
+      });
+      COL.forEach(function (m, j) { el('rect', { x: x0 + 110 * j, y: 270, width: 12, height: 12, fill: cols[j] }, svg); txt(svg, x0 + 110 * j + 18, 281, m, 'start', { fill: NOIR }); });
+      for (var i = 0; i < 2; i++) for (var j = 0; j < 3; j++) { var e = L[i] * C[j] / n; if (e > 0) chi += Math.pow(N[3 * i + j] - e, 2) / e; }
+      c.querySelector('[data-k]').textContent = fr(chi, 1);
+      c.querySelector('[data-p]').textContent = fr(chi / n, 3);
+      c.querySelector('[data-st]').textContent = 'Seuil du test au niveau de 5 % (2 degrés de liberté) : 5,99. ' + (chi > 5.99 ? 'On rejette l’indépendance.' : 'On ne rejette pas l’indépendance.');
+    }
+    lien(s.map(function (q) { return q.inp; }), update);
+    update();
+    caption(fig, 'Les curseurs fixent les effectifs d’un tableau de contingence croisant la région de résidence et le mode de transport. Chaque barre est un profil-ligne : la répartition des modes de transport dans une région. Sous l’indépendance, tous les profils-lignes sont égaux au profil moyen. La statistique du khi-deux mesure l’écart entre les profils, et l’inertie totale Φ² = χ²/n, que l’AFC décompose sur ses axes, en est la version rapportée à l’effectif.');
+  };
+
+  /* ---- Data mining : du questionnaire au tableau disjonctif complet et au tableau de Burt ---- */
+  F['acm-disjonctif'] = function (fig) {
+    var Q = [['Sexe', ['F', 'H']], ['Âge', ['jeune', 'âgé']], ['Transport', ['train', 'voiture', 'vélo']]];
+    var IND = [[0, 0, 2], [1, 0, 1], [0, 1, 0], [1, 1, 1], [0, 0, 0], [1, 1, 1]];
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit" data-st></div>');
+    var sel = Q.map(function (q) { return choixListe(c, 'Individu 6, ' + q[0].toLowerCase(), q[1]); });
+    sel.forEach(function (s, k) { s.value = IND[5][k]; });
+    function update() {
+      IND[5] = sel.map(function (s) { return +s.value; });
+      vider(z);
+      var mods = []; Q.forEach(function (q, k) { q[1].forEach(function (m, j) { mods.push({ q: k, j: j, lab: m }); }); });
+      var Z = IND.map(function (r) { return mods.map(function (m) { return r[m.q] === m.j ? 1 : 0; }); });
+      var h = '<table class="fi-table" style="font-size:13px;border-collapse:collapse;margin-bottom:12px"><tr><th></th>' + mods.map(function (m) { return '<th style="padding:2px 6px">' + m.lab + '</th>'; }).join('') + '</tr>';
+      Z.forEach(function (r, i) { h += '<tr><th style="padding:2px 6px;text-align:left">' + (i + 1) + '</th>' + r.map(function (v) { return '<td style="padding:2px 6px;text-align:center;' + (i === 5 ? 'color:#2448c7;font-weight:600' : '') + '">' + v + '</td>'; }).join('') + '</tr>'; });
+      h += '<tr><th style="padding:2px 6px;text-align:left">Total</th>' + mods.map(function (m, j) { return '<td style="padding:2px 6px;text-align:center;font-weight:600">' + Z.reduce(function (s, r) { return s + r[j]; }, 0) + '</td>'; }).join('') + '</tr></table>';
+      var B = mods.map(function (a, i) { return mods.map(function (b, j) { return Z.reduce(function (s, r) { return s + r[i] * r[j]; }, 0); }); });
+      h += '<div class="fi-petit" style="margin-bottom:4px">Tableau de Burt</div><table class="fi-table" style="font-size:13px;border-collapse:collapse"><tr><th></th>' + mods.map(function (m) { return '<th style="padding:2px 6px">' + m.lab + '</th>'; }).join('') + '</tr>';
+      B.forEach(function (r, i) { h += '<tr><th style="padding:2px 6px;text-align:left">' + mods[i].lab + '</th>' + r.map(function (v, j) { var diag = mods[i].q === mods[j].q; return '<td style="padding:2px 6px;text-align:center;' + (diag ? 'background:#f3f4f7' : '') + '">' + v + '</td>'; }).join('') + '</tr>'; });
+      h += '</table>';
+      var d = document.createElement('div'); d.innerHTML = h; z.appendChild(d);
+      c.querySelector('[data-st]').textContent = 'Chaque ligne du tableau disjonctif contient exactement trois 1, un par question. Les blocs grisés du tableau de Burt, sur la diagonale, sont diagonaux : ils donnent les effectifs de chaque modalité.';
+    }
+    sel.forEach(function (s) { s.addEventListener('change', update); });
+    update();
+    caption(fig, 'Six individus répondent à trois questions. Le tableau disjonctif complet consacre une colonne à chaque modalité et met un 1 dans la colonne de la réponse choisie. Le tableau de Burt croise toutes les modalités : il juxtapose tous les tableaux de contingence des questions prises deux à deux. Modifier les réponses de l’individu 6 met à jour les deux tableaux ; l’ACM est l’AFC de l’un ou de l’autre.');
+  };
+
+  /* ---- Économétrie appliquée : tendances parallèles et doubles différences ---- */
+  F['tendances-paralleles'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Estimation par doubles différences</div><div class="fi-grand" data-d style="font-size:26px"></div><div class="fi-petit">Vrai effet</div><div class="fi-grand" data-v style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var ef = curseur(c, 'Effet de la politique', -2, 4, 2, 0.5);
+    var dv = curseur(c, 'Écart de pente annuel du groupe traité, hors politique', -1, 1, 0, 0.1);
+    function update() {
+      var e = ef.v(), d = dv.v(); ef.aff(fr(e, 1)); dv.aff(fr(d, 1)); vider(z);
+      var an = [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023], t0 = 2020;
+      var temoin = an.map(function (a) { return 10 + 0.5 * (a - 2016); });
+      var cf = an.map(function (a) { return 13 + (0.5 + d) * (a - 2016); });
+      var traite = an.map(function (a, i) { return cf[i] + (a >= t0 ? e : 0); });
+      var ys = temoin.concat(traite, cf), lo = Math.floor(Math.min.apply(null, ys)) - 1, hi = Math.ceil(Math.max.apply(null, ys)) + 1;
+      var R = repere(z, { x: [2015.5, 2023.5], y: [lo, hi], xt: an, yt: graduations(lo, hi, 5), xf: function (v) { return String(v); }, yf: function (v) { return fr(v, 0); }, xl: 'année', label: 'Évolution du groupe traité et du groupe témoin' });
+      R.svg.style.width = '100%';
+      el('line', { x1: R.X(t0 - 0.5), x2: R.X(t0 - 0.5), y1: R.Y(lo), y2: R.Y(hi), stroke: GRIS, 'stroke-dasharray': '4 4' }, R.g);
+      var par = an.map(function (a, i) { return [a, temoin[i] + 3]; });
+      el('path', { d: chemin(par.filter(function (p) { return p[0] >= t0 - 1; }), R.X, R.Y), fill: 'none', stroke: GRIS, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }, R.g);
+      el('path', { d: chemin(an.map(function (a, i) { return [a, cf[i]]; }).filter(function (p) { return p[0] >= t0 - 1; }), R.X, R.Y), fill: 'none', stroke: ROUGE, 'stroke-width': 1.5, 'stroke-dasharray': '2 4' }, R.g);
+      [[temoin, BLEU], [traite, ROUGE]].forEach(function (s) {
+        var pts = an.map(function (a, i) { return [a, s[0][i]]; });
+        el('path', { d: chemin(pts, R.X, R.Y), fill: 'none', stroke: s[1], 'stroke-width': 2.5 }, R.g);
+        pts.forEach(function (p) { el('circle', { cx: R.X(p[0]), cy: R.Y(p[1]), r: 3.5, fill: s[1] }, R.g); });
+      });
+      function moy(v, apres) { var s = 0, k = 0; an.forEach(function (a, i) { if ((a >= t0) === apres) { s += v[i]; k++; } }); return s / k; }
+      var dd = (moy(traite, true) - moy(traite, false)) - (moy(temoin, true) - moy(temoin, false));
+      c.querySelector('[data-d]').textContent = fr(dd, 2);
+      c.querySelector('[data-v]').textContent = fr(e, 2);
+      c.querySelector('[data-st]').textContent = Math.abs(d) < 1e-9 ? 'Tendances parallèles : les doubles différences retrouvent l’effet.' : 'Les tendances ne sont pas parallèles avant 2020 : le biais vaut ' + fr(dd - e, 2) + '.';
+    }
+    lien([ef.inp, dv.inp], update);
+    update();
+    caption(fig, 'Le groupe témoin (en bleu) et le groupe traité (en rouge) sont observés de 2016 à 2023 ; la politique s’applique au groupe traité à partir de 2020. Les pointillés rouges montrent ce qu’aurait été le groupe traité sans la politique, les pointillés gris l’évolution que supposent les doubles différences, parallèle à celle du groupe témoin. Si les tendances divergent avant 2020, l’écart de pente se prolonge et les doubles différences l’attribuent à tort à la politique : c’est ce que révèlent les coefficients avant la réforme d’une étude d’événement.');
+  };
+
+  /* ---- Économétrie appliquée : régression sur discontinuité et fenêtre ---- */
+  F['rdd-fenetre'] = function (fig) {
+    var seed = 2, n = 400, X, Y;
+    function tirer() {
+      var R = S.rng(seed), E = normales(seed + 1, n); X = []; Y = [];
+      for (var i = 0; i < n; i++) { var x = -6 + 12 * R.u(); X.push(x); Y.push(6 + 0.3 * x + 0.02 * x * x * x + (x >= 0 ? 1 : 0) + 1.2 * E[i]); }
+    }
+    function droite(xs, ys, ws) {
+      var sw = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+      xs.forEach(function (x, i) { var w = ws[i]; sw += w; sx += w * x; sy += w * ys[i]; sxx += w * x * x; sxy += w * x * ys[i]; });
+      var b = (sw * sxy - sx * sy) / (sw * sxx - sx * sx); return { a: (sy - b * sx) / sw, b: b };
+    }
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Effet estimé au seuil</div><div class="fi-grand" data-e style="font-size:26px"></div><div class="fi-petit">Vrai effet : 1 · observations utilisées</div><div class="fi-grand" data-n style="font-size:26px"></div>');
+    var hh = curseur(c, 'Fenêtre h (points de part et d’autre du seuil)', 0.5, 6, 2, 0.5);
+    var nouveau = bouton(c, 'Nouvel échantillon →');
+    function update() {
+      var h = hh.v(); hh.aff(fr(h, 1)); vider(z);
+      var R = repere(z, { x: [-6, 6], y: [-2, 14], xt: [-6, -3, 0, 3, 6], yt: [0, 4, 8, 12], xf: function (v) { return fr(v + 10, 0); }, yf: function (v) { return fr(v, 0); }, xl: 'note à l’examen', label: 'Régression sur discontinuité' });
+      R.svg.style.width = '100%';
+      el('rect', { x: R.X(-h), y: R.Y(14), width: R.X(h) - R.X(-h), height: R.Y(-2) - R.Y(14), fill: 'rgba(36,72,199,.06)' }, R.g);
+      el('line', { x1: R.X(0), x2: R.X(0), y1: R.Y(-2), y2: R.Y(14), stroke: GRIS, 'stroke-dasharray': '4 4' }, R.g);
+      X.forEach(function (x, i) { el('circle', { cx: R.X(x), cy: R.Y(Y[i]), r: 2.5, fill: Math.abs(x) < h ? (x >= 0 ? ROUGE : BLEU) : '#c9ccd4' }, R.g); });
+      var res = [-1, 1].map(function (cote) {
+        var xs = [], ys = [], ws = [];
+        X.forEach(function (x, i) { if (Math.abs(x) < h && (cote > 0 ? x >= 0 : x < 0)) { xs.push(x); ys.push(Y[i]); ws.push(1 - Math.abs(x) / h); } });
+        var d = xs.length > 2 ? droite(xs, ys, ws) : { a: NaN, b: 0 };
+        if (isFinite(d.a)) el('path', { d: chemin([[0, d.a], [cote * h, d.a + d.b * cote * h]], R.X, R.Y), stroke: cote > 0 ? ROUGE : BLEU, 'stroke-width': 3, fill: 'none' }, R.g);
+        return { a: d.a, n: xs.length };
+      });
+      var vrai = []; for (var k = -60; k <= 60; k++) { var x = k / 10; vrai.push([x, 6 + 0.3 * x + 0.02 * x * x * x + (x >= 0 ? 1 : 0)]); }
+      el('path', { d: chemin(vrai.filter(function (p) { return p[0] < 0; }), R.X, R.Y), stroke: NOIR, 'stroke-width': 1, fill: 'none', 'stroke-dasharray': '3 3' }, R.g);
+      el('path', { d: chemin(vrai.filter(function (p) { return p[0] >= 0; }), R.X, R.Y), stroke: NOIR, 'stroke-width': 1, fill: 'none', 'stroke-dasharray': '3 3' }, R.g);
+      c.querySelector('[data-e]').textContent = isFinite(res[1].a - res[0].a) ? fr(res[1].a - res[0].a, 2) : '—';
+      c.querySelector('[data-n]').textContent = res[0].n + res[1].n;
+    }
+    lien([hh.inp], update);
+    nouveau.addEventListener('click', function () { seed = graine(); tirer(); update(); });
+    tirer(); update();
+    caption(fig, 'Les élèves dont la note atteint 10 reçoivent une bourse, qui augmente d’un point leur note de l’année suivante. La relation entre les deux notes (en pointillés noirs) n’est pas linéaire. On ajuste une droite de chaque côté du seuil, sur les seules observations de la fenêtre (en couleur), en pondérant davantage les plus proches ; l’effet estimé est l’écart entre les deux droites au seuil. Une fenêtre étroite donne une estimation sans biais mais variable ; une fenêtre large, une estimation précise mais biaisée par la courbure.');
+  };
+
+  /* ---- Économétrie : biais des MCO sous endogénéité et variables instrumentales ---- */
+  F['vi-biais'] = function (fig) {
+    var seed = 4, n = 200, b = 1;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Pente des moindres carrés</div><div class="fi-grand" data-m style="font-size:26px"></div><div class="fi-petit">Pente des variables instrumentales</div><div class="fi-grand" data-v style="font-size:26px"></div><div class="fi-petit">Vraie pente : 1</div>');
+    var rho = curseur(c, 'Corrélation entre X et la perturbation', -0.8, 0.8, 0.5, 0.1);
+    var force = curseur(c, 'Force de l’instrument (corrélation entre Z et X)', 0.05, 0.9, 0.6, 0.05);
+    var nouveau = bouton(c, 'Nouvel échantillon →');
+    function update() {
+      var r = rho.v(), f = force.v(); rho.aff(fr(r, 1)); force.aff(fr(f, 2)); vider(z);
+      var E = normales(seed, 3 * n), x = [], y = [], zz = [];
+      for (var i = 0; i < n; i++) {
+        var zi = E[i], u = E[n + i], v = E[2 * n + i];
+        var xi = f * zi + Math.sqrt(1 - f * f) * (r * u + Math.sqrt(1 - r * r) * v);
+        zz.push(zi); x.push(xi); y.push(b * xi + u);
+      }
+      var mx = moyenne(x), my = moyenne(y), mz = moyenne(zz), sxy = 0, sxx = 0, szy = 0, szx = 0;
+      for (i = 0; i < n; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) * (x[i] - mx); szy += (zz[i] - mz) * (y[i] - my); szx += (zz[i] - mz) * (x[i] - mx); }
+      var bm = sxy / sxx, bv = szy / szx;
+      var R = repere(z, { x: [-3.5, 3.5], y: [-5, 5], xt: [-3, -2, -1, 0, 1, 2, 3], yt: [-4, -2, 0, 2, 4], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 0); }, xl: 'X', label: 'Nuage de points, vraie droite, droite des MCO et droite des variables instrumentales' });
+      R.svg.style.width = '100%';
+      x.forEach(function (xi, i) { el('circle', { cx: R.X(xi), cy: R.Y(y[i]), r: 2.5, fill: '#c9ccd4' }, R.g); });
+      [[b, my - b * mx, NOIR, '5 4'], [bm, my - bm * mx, ROUGE, ''], [bv, my - bv * mx, BLEU, '']].forEach(function (d) {
+        el('path', { d: chemin([[-3.5, d[1] - 3.5 * d[0]], [3.5, d[1] + 3.5 * d[0]]], R.X, R.Y), stroke: d[2], 'stroke-width': 2.5, fill: 'none', 'stroke-dasharray': d[3] }, R.g);
+      });
+      c.querySelector('[data-m]').textContent = fr(bm, 3);
+      c.querySelector('[data-v]').textContent = isFinite(bv) && Math.abs(bv) < 100 ? fr(bv, 3) : '—';
+    }
+    lien([rho.inp, force.inp], update);
+    nouveau.addEventListener('click', function () { seed = graine(); update(); });
+    update();
+    caption(fig, 'On simule 200 observations de Y = X + u, où X est corrélée avec la perturbation u. La droite des moindres carrés (en rouge) s’écarte de la vraie droite (en pointillés noirs) d’autant plus que cette corrélation est forte, quelle que soit la taille de l’échantillon. L’instrument Z, corrélé avec X mais pas avec u, donne la pente des variables instrumentales (en bleu), Cov(Z, Y)/Cov(Z, X), proche de la vraie. Avec un instrument faible, cette pente devient très instable d’un échantillon à l’autre.');
+  };
+
+  /* ---- Économétrie : convergence de l'estimateur des MCO ---- */
+  F['mco-convergence'] = function (fig) {
+    var seed = 6, M = 400;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Écart-type des 400 estimations de la pente</div><div class="fi-grand" data-s style="font-size:26px"></div><div class="fi-petit">Écart-type théorique σ/(σₓ√n)</div><div class="fi-grand" data-t style="font-size:26px"></div>');
+    var nn = curseur(c, 'Taille de l’échantillon n', 10, 1000, 20, 10);
+    var loi = choixListe(c, 'Loi des perturbations', ['normale', 'uniforme', 'exponentielle centrée']);
+    var nouveau = bouton(c, 'Nouvelles simulations →');
+    function update() {
+      var n = nn.v(), L = +loi.value; nn.aff(n); vider(z);
+      var R0 = S.rng(seed), est = [];
+      for (var m = 0; m < M; m++) {
+        var sx = 0, sy = 0, sxx = 0, sxy = 0;
+        for (var i = 0; i < n; i++) {
+          var x = R0.normal(), u = L === 0 ? R0.normal() : L === 1 ? Math.sqrt(12) * (R0.u() - 0.5) : -Math.log(1 - R0.u()) - 1, y = 2 + x + u;
+          sx += x; sy += y; sxx += x * x; sxy += x * y;
+        }
+        est.push((n * sxy - sx * sy) / (n * sxx - sx * sx));
+      }
+      var sd = 1 / Math.sqrt(n), hi = Math.max(2, Math.ceil(1.25 * phi(0) / sd)), pts = [];
+      var R = repere(z, { x: [0, 2], y: [0, hi], xt: [0, 0.5, 1, 1.5, 2], yt: graduations(0, hi, 4), xf: function (v) { return fr(v, 1); }, yf: function (v) { return fr(v, 0); }, xl: 'pente estimée', label: 'Distribution des 400 estimations de la pente' });
+      R.svg.style.width = '100%';
+      histogramme(R.g, R.X, R.Y, est, 0, 2, n > 200 ? 0.01 : 0.04, 'rgba(36,72,199,.55)');
+      for (var k = 0; k <= 400; k++) { var v = k / 200; pts.push([v, phi((v - 1) / sd) / sd]); }
+      el('path', { d: chemin(pts, R.X, R.Y), fill: 'none', stroke: ROUGE, 'stroke-width': 2 }, R.g);
+      el('line', { x1: R.X(1), x2: R.X(1), y1: R.Y(0), y2: R.Y(hi), stroke: NOIR, 'stroke-dasharray': '4 4' }, R.g);
+      c.querySelector('[data-s]').textContent = fr(Math.sqrt(varEmp(est)), 3);
+      c.querySelector('[data-t]').textContent = fr(sd, 3);
+    }
+    lien([nn.inp, loi], update);
+    nouveau.addEventListener('click', function () { seed = graine(); update(); });
+    update();
+    caption(fig, 'On estime 400 fois la pente du modèle Y = 2 + X + u sur des échantillons de taille n. L’histogramme se resserre autour de la vraie pente, 1, à la vitesse 1/√n : l’estimateur est convergent. Il se rapproche aussi de la loi normale (courbe rouge) quelle que soit la loi des perturbations, même asymétrique : c’est ce que garantit le théorème central limite, qui justifie les tests asymptotiques.');
+  };
+
+  /* ---- Économétrie, chapitre 1 : une matrice 2 × 2 transforme le carré unité ---- */
+  F['matrice-aire'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Déterminant ad − bc</div><div class="fi-grand" data-d style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var A = [curseur(c, 'a', -2, 2, 1.5, 0.1), curseur(c, 'b', -2, 2, 0.5, 0.1), curseur(c, 'c', -2, 2, 0.3, 0.1), curseur(c, 'd', -2, 2, 1, 0.1)];
+    function update() {
+      var a = A[0].v(), b = A[1].v(), cc = A[2].v(), d = A[3].v(); A.forEach(function (q) { q.aff(fr(q.v(), 1)); }); vider(z);
+      var R = repere(z, { x: [-3, 3], y: [-3, 3], xt: [-3, -2, -1, 0, 1, 2, 3], yt: [-3, -2, -1, 0, 1, 2, 3], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 0); }, label: 'Image du carré unité par la matrice' });
+      R.svg.style.width = '100%';
+      el('line', { x1: R.X(-3), x2: R.X(3), y1: R.Y(0), y2: R.Y(0), stroke: '#c9ccd4' }, R.g);
+      el('line', { x1: R.X(0), x2: R.X(0), y1: R.Y(-3), y2: R.Y(3), stroke: '#c9ccd4' }, R.g);
+      el('path', { d: chemin([[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]], R.X, R.Y), fill: 'rgba(138,143,155,.12)', stroke: GRIS, 'stroke-dasharray': '4 4' }, R.g);
+      var det = a * d - b * cc;
+      el('path', { d: chemin([[0, 0], [a, cc], [a + b, cc + d], [b, d], [0, 0]], R.X, R.Y), fill: det >= 0 ? 'rgba(36,72,199,.18)' : 'rgba(179,38,30,.18)', stroke: det >= 0 ? BLEU : ROUGE, 'stroke-width': 2 }, R.g);
+      el('line', { x1: R.X(0), y1: R.Y(0), x2: R.X(a), y2: R.Y(cc), stroke: BLEU, 'stroke-width': 3 }, R.g);
+      el('line', { x1: R.X(0), y1: R.Y(0), x2: R.X(b), y2: R.Y(d), stroke: ORANGE, 'stroke-width': 3 }, R.g);
+      var tr = a + d, disc = tr * tr - 4 * det;
+      if (disc >= 0) {
+        [(tr + Math.sqrt(disc)) / 2, (tr - Math.sqrt(disc)) / 2].forEach(function (l) {
+          var vx = Math.abs(b) > 1e-9 ? b : (Math.abs(l - a) > 1e-9 ? 0 : 1), vy = Math.abs(b) > 1e-9 ? l - a : (Math.abs(l - a) > 1e-9 ? 1 : 0);
+          if (Math.abs(b) <= 1e-9 && Math.abs(cc) > 1e-9 && Math.abs(l - d) <= 1e-9) { vx = l - d; vy = cc; }
+          var nv = Math.sqrt(vx * vx + vy * vy) || 1;
+          el('path', { d: chemin([[-4 * vx / nv, -4 * vy / nv], [4 * vx / nv, 4 * vy / nv]], R.X, R.Y), stroke: VERT, 'stroke-width': 1.2, 'stroke-dasharray': '6 4', fill: 'none' }, R.g);
+        });
+      }
+      c.querySelector('[data-d]').textContent = fr(det, 2);
+      c.querySelector('[data-st]').textContent = (Math.abs(det) < 1e-9 ? 'Déterminant nul : le carré est aplati sur une droite, la matrice n’est pas inversible. ' : det < 0 ? 'Déterminant négatif : l’orientation est inversée. ' : '') + (disc >= 0 ? 'Valeurs propres réelles : ' + fr((tr + Math.sqrt(disc)) / 2, 2) + ' et ' + fr((tr - Math.sqrt(disc)) / 2, 2) + ' ; leurs directions propres sont en vert.' : 'Pas de valeur propre réelle : la matrice fait tourner le plan.');
+    }
+    lien(A.map(function (q) { return q.inp; }), update);
+    update();
+    caption(fig, 'La matrice de coefficients a, b, c, d envoie le carré unité (en gris) sur un parallélogramme, construit sur ses deux colonnes (en bleu et en orange). L’aire du parallélogramme est la valeur absolue du déterminant, et son signe indique si l’orientation est conservée. Les droites vertes sont les directions propres : les vecteurs qu’elles portent sont seulement dilatés par la matrice, du facteur égal à la valeur propre.');
+  };
+
+  /* ---- Économétrie, chapitre 1 : dérivée, sécante et tangente ---- */
+  F['derivee-tangente'] = function (fig) {
+    var FCT = [['x²', function (x) { return x * x; }, function (x) { return 2 * x; }], ['exp(x)', Math.exp, Math.exp], ['ln(x)', Math.log, function (x) { return 1 / x; }], ['√x', Math.sqrt, function (x) { return 0.5 / Math.sqrt(x); }]];
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Pente de la sécante (f(a + h) − f(a))/h</div><div class="fi-grand" data-s style="font-size:26px"></div><div class="fi-petit">Dérivée f′(a)</div><div class="fi-grand" data-d style="font-size:26px"></div>');
+    var ch = choixListe(c, 'Fonction', FCT.map(function (f) { return f[0]; }));
+    var aa = curseur(c, 'Point a', 0.2, 2.5, 1, 0.1), hh = curseur(c, 'Pas h', -1, 1.5, 1, 0.05);
+    function update() {
+      var f = FCT[+ch.value], a = aa.v(), h = hh.v(); if (Math.abs(h) < 1e-6) h = 1e-6; if (a + h <= 0.05 && +ch.value >= 2) h = 0.05 - a;
+      aa.aff(fr(a, 2)); hh.aff(fr(h, 2)); vider(z);
+      var lo = -1, hi = +ch.value === 1 ? 14 : 7;
+      var R = repere(z, { x: [0, 3], y: [lo, hi], xt: [0, 1, 2, 3], yt: graduations(lo, hi, 4), xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 0); }, xl: 'x', label: 'Courbe, sécante et tangente' });
+      R.svg.style.width = '100%';
+      var pts = []; for (var k = 1; k <= 300; k++) { var x = 3 * k / 300; pts.push([x, Math.max(lo - 1, Math.min(hi + 1, f[1](x)))]); }
+      el('path', { d: chemin(pts, R.X, R.Y), fill: 'none', stroke: NOIR, 'stroke-width': 2 }, R.g);
+      var s = (f[1](a + h) - f[1](a)) / h, d = f[2](a);
+      [[s, ROUGE, ''], [d, BLEU, '6 4']].forEach(function (q) { el('path', { d: chemin([[0, f[1](a) - q[0] * a], [3, f[1](a) + q[0] * (3 - a)]], R.X, R.Y), stroke: q[1], 'stroke-width': 2, fill: 'none', 'stroke-dasharray': q[2] }, R.g); });
+      el('circle', { cx: R.X(a), cy: R.Y(f[1](a)), r: 5, fill: BLEU }, R.g);
+      el('circle', { cx: R.X(a + h), cy: R.Y(f[1](a + h)), r: 5, fill: ROUGE }, R.g);
+      c.querySelector('[data-s]').textContent = fr(s, 3);
+      c.querySelector('[data-d]').textContent = fr(d, 3);
+    }
+    lien([ch, aa.inp, hh.inp], update);
+    update();
+    caption(fig, 'La sécante (en rouge) passe par les points d’abscisses a et a + h de la courbe. Quand le pas h tend vers 0, sa pente tend vers le nombre dérivé f′(a), pente de la tangente (en pointillés bleus). La tangente est la meilleure approximation affine de la fonction au voisinage de a : f(a + h) ≈ f(a) + f′(a) h.');
+  };
+
+  /* ---- Économétrie, chapitre 1 : lois usuelles ---- */
+  F['lois-usuelles'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Espérance</div><div class="fi-grand" data-e style="font-size:26px"></div><div class="fi-petit">Variance</div><div class="fi-grand" data-v style="font-size:26px"></div>');
+    var loi = choixListe(c, 'Loi', ['binomiale B(n, p)', 'Poisson P(λ)', 'normale N(μ, σ²)', 'exponentielle E(λ)']);
+    var p1 = curseur(c, 'Premier paramètre', 1, 30, 10, 1), p2 = curseur(c, 'Second paramètre', 0.05, 0.95, 0.3, 0.05);
+    function lfact(k) { var s = 0; for (var i = 2; i <= k; i++) s += Math.log(i); return s; }
+    function update() {
+      var L = +loi.value; vider(z);
+      var a = p1.v(), b = p2.v(), esp, vr;
+      var R = repere(z, { x: [-1, 31], y: [0, 0.5], xt: [0, 5, 10, 15, 20, 25, 30], yt: [0, 0.1, 0.2, 0.3, 0.4, 0.5], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 1); }, xl: 'x', label: 'Loi de probabilité ou densité' });
+      R.svg.style.width = '100%';
+      if (L === 0 || L === 1) {
+        var lam = L === 1 ? a * (0.5 + b) : 0;
+        p1.aff(L === 0 ? 'n = ' + a : 'λ = ' + fr(lam, 2)); p2.aff(L === 0 ? 'p = ' + fr(b, 2) : '—');
+        for (var k = 0; k <= 30; k++) {
+          var pr = L === 0 ? (k > a ? 0 : Math.exp(lfact(a) - lfact(k) - lfact(a - k) + k * Math.log(b) + (a - k) * Math.log(1 - b))) : Math.exp(-lam + k * Math.log(lam) - lfact(k));
+          el('rect', { x: R.X(k - 0.3), y: R.Y(Math.min(pr, 0.5)), width: R.X(0.6) - R.X(0), height: R.Y(0) - R.Y(Math.min(pr, 0.5)), fill: BLEU }, R.g);
+        }
+        esp = L === 0 ? a * b : lam; vr = L === 0 ? a * b * (1 - b) : lam;
+      } else {
+        var mu = a, sg = 0.5 + 6 * b, l2 = 0.1 + b;
+        p1.aff(L === 2 ? 'μ = ' + a : '—'); p2.aff(L === 2 ? 'σ = ' + fr(sg, 2) : 'λ = ' + fr(l2, 2));
+        var pts = [];
+        for (k = 0; k <= 400; k++) { var x = -1 + 32 * k / 400, d = L === 2 ? phi((x - mu) / sg) / sg : (x < 0 ? 0 : l2 * Math.exp(-l2 * x)); pts.push([x, Math.min(d, 0.52)]); }
+        el('path', { d: chemin(pts, R.X, R.Y), fill: 'rgba(36,72,199,.15)', stroke: BLEU, 'stroke-width': 2 }, R.g);
+        esp = L === 2 ? mu : 1 / l2; vr = L === 2 ? sg * sg : 1 / (l2 * l2);
+      }
+      el('line', { x1: R.X(esp), x2: R.X(esp), y1: R.Y(0), y2: R.Y(0.5), stroke: ROUGE, 'stroke-dasharray': '4 4' }, R.g);
+      c.querySelector('[data-e]').textContent = fr(esp, 2);
+      c.querySelector('[data-v]').textContent = fr(vr, 2);
+    }
+    lien([loi, p1.inp, p2.inp], update);
+    update();
+    caption(fig, 'Les curseurs règlent les paramètres de la loi choisie ; le trait rouge marque l’espérance. La loi binomiale B(n, p) compte les succès de n épreuves indépendantes, d’espérance np et de variance np(1 − p) ; la loi de Poisson a une espérance et une variance égales à λ ; la loi normale N(μ, σ²) est symétrique autour de μ ; la loi exponentielle de paramètre λ a pour espérance 1/λ et pour variance 1/λ². Pour n grand, la loi binomiale prend la forme d’une loi normale.');
+  };
+
+  /* ---- Économétrie, chapitre 7 : censure et modèle Tobit ---- */
+  F['tobit-censure'] = function (fig) {
+    var seed = 9, n = 300;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Pente des MCO sur tout l’échantillon</div><div class="fi-grand" data-a style="font-size:24px"></div><div class="fi-petit">Pente des MCO sur les observations positives</div><div class="fi-grand" data-p style="font-size:24px"></div><div class="fi-petit">Vraie pente de la variable latente : 1 · part de zéros</div><div class="fi-grand" data-z style="font-size:24px"></div>');
+    var cst = curseur(c, 'Constante de la variable latente', -3, 3, 0, 0.25);
+    var nouveau = bouton(c, 'Nouvel échantillon →');
+    function update() {
+      var a0 = cst.v(); cst.aff(fr(a0, 2)); vider(z);
+      var R0 = S.rng(seed), X = [], Y = [], zeros = 0;
+      for (var i = 0; i < n; i++) { var x = -3 + 6 * R0.u(), ys = a0 + x + 1.5 * R0.normal(); X.push(x); Y.push(Math.max(0, ys)); if (ys <= 0) zeros++; }
+      var all = droiteMCO(X, Y), xp = [], yp = [];
+      X.forEach(function (x, i) { if (Y[i] > 0) { xp.push(x); yp.push(Y[i]); } });
+      var pos = xp.length > 2 ? droiteMCO(xp, yp) : null;
+      var R = repere(z, { x: [-3, 3], y: [-4, 8], xt: [-3, -2, -1, 0, 1, 2, 3], yt: [-4, -2, 0, 2, 4, 6, 8], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 0); }, xl: 'x', label: 'Variable censurée en zéro et droites ajustées' });
+      R.svg.style.width = '100%';
+      el('line', { x1: R.X(-3), x2: R.X(3), y1: R.Y(0), y2: R.Y(0), stroke: '#c9ccd4' }, R.g);
+      X.forEach(function (x, i) { el('circle', { cx: R.X(x), cy: R.Y(Y[i]), r: 2.5, fill: Y[i] > 0 ? BLEU : ROUGE, opacity: 0.6 }, R.g); });
+      el('path', { d: chemin([[-3, a0 - 3], [3, a0 + 3]], R.X, R.Y), stroke: NOIR, 'stroke-width': 2, 'stroke-dasharray': '5 4', fill: 'none' }, R.g);
+      var esp = []; for (var k = 0; k <= 120; k++) { var xx = -3 + 6 * k / 120, zz = (a0 + xx) / 1.5; esp.push([xx, Phi(zz) * (a0 + xx) + 1.5 * phi(zz)]); }
+      el('path', { d: chemin(esp, R.X, R.Y), stroke: VERT, 'stroke-width': 2.5, fill: 'none' }, R.g);
+      el('path', { d: chemin([[-3, all.a - 3 * all.b], [3, all.a + 3 * all.b]], R.X, R.Y), stroke: ORANGE, 'stroke-width': 2, fill: 'none' }, R.g);
+      if (pos) el('path', { d: chemin([[-3, pos.a - 3 * pos.b], [3, pos.a + 3 * pos.b]], R.X, R.Y), stroke: BLEU, 'stroke-width': 2, fill: 'none' }, R.g);
+      c.querySelector('[data-a]').textContent = fr(all.b, 3);
+      c.querySelector('[data-p]').textContent = pos ? fr(pos.b, 3) : '—';
+      c.querySelector('[data-z]').textContent = fr(100 * zeros / n, 0) + ' %';
+    }
+    lien([cst.inp], update);
+    nouveau.addEventListener('click', function () { seed = graine(); update(); });
+    update();
+    caption(fig, 'La variable latente suit la droite en pointillés noirs, de pente 1, mais on n’observe que sa partie positive : les observations censurées (en rouge) sont ramenées à zéro. L’espérance de la variable observée (en vert) n’est pas linéaire. Les moindres carrés sur tout l’échantillon (en orange) et sur les seules observations positives (en bleu) sous-estiment la pente, d’autant plus que la part de zéros est grande ; le maximum de vraisemblance du modèle Tobit corrige ce biais.');
+  };
+
+  /* ---- Économétrie, chapitre 7 : droites de régression quantile ---- */
+  F['quantile-droites'] = function (fig) {
+    var seed = 12, n = 300;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Pentes des quantiles d’ordres 0,1, 0,5 et 0,9</div><div class="fi-grand" data-p style="font-size:22px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var het = curseur(c, 'Hétéroscédasticité (croissance de l’écart-type avec x)', 0, 1, 0.6, 0.1);
+    var nouveau = bouton(c, 'Nouvel échantillon →');
+    function rq(X, Y, tau) {
+      var best = null;
+      for (var i = 0; i < X.length; i += 3) for (var j = i + 1; j < X.length; j += 3) {
+        if (Math.abs(X[j] - X[i]) < 0.2) continue;
+        var b = (Y[j] - Y[i]) / (X[j] - X[i]), a = Y[i] - b * X[i], s = 0;
+        for (var k = 0; k < X.length; k++) { var u = Y[k] - a - b * X[k]; s += u * (tau - (u < 0 ? 1 : 0)); }
+        if (!best || s < best.s) best = { a: a, b: b, s: s };
+      }
+      return best;
+    }
+    function update() {
+      var h = het.v(); het.aff(fr(h, 1)); vider(z);
+      var R0 = S.rng(seed), X = [], Y = [];
+      for (var i = 0; i < n; i++) { var x = 10 * R0.u(); X.push(x); Y.push(2 + 0.5 * x + (0.5 + h * x) * R0.normal()); }
+      var R = repere(z, { x: [0, 10], y: [-10, 25], xt: [0, 2, 4, 6, 8, 10], yt: [-10, 0, 10, 20], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 0); }, xl: 'x', label: 'Droites de régression quantile' });
+      R.svg.style.width = '100%';
+      X.forEach(function (x, i) { el('circle', { cx: R.X(x), cy: R.Y(Y[i]), r: 2.3, fill: '#c9ccd4' }, R.g); });
+      var res = [0.1, 0.5, 0.9].map(function (t, k) {
+        var d = rq(X, Y, t);
+        el('path', { d: chemin([[0, d.a], [10, d.a + 10 * d.b]], R.X, R.Y), stroke: [BLEU, NOIR, ROUGE][k], 'stroke-width': 2.5, fill: 'none' }, R.g);
+        return d.b;
+      });
+      var m = droiteMCO(X, Y);
+      el('path', { d: chemin([[0, m.a], [10, m.a + 10 * m.b]], R.X, R.Y), stroke: ORANGE, 'stroke-width': 2, fill: 'none', 'stroke-dasharray': '5 4' }, R.g);
+      c.querySelector('[data-p]').textContent = res.map(function (b) { return fr(b, 2); }).join(' · ');
+      c.querySelector('[data-st]').textContent = h < 0.05 ? 'Perturbations homoscédastiques : les droites sont presque parallèles.' : 'L’écart entre les quantiles extrêmes croît avec x : la dispersion dépend de x.';
+    }
+    lien([het.inp], update);
+    nouveau.addEventListener('click', function () { seed = graine(); update(); });
+    update();
+    caption(fig, 'On simule Y = 2 + 0,5 x + (0,5 + h x) ε, où h règle l’hétéroscédasticité. Les droites de régression quantile d’ordres 0,1 (en bleu), 0,5 (en noir) et 0,9 (en rouge) minimisent la perte asymétrique ρτ ; la droite des moindres carrés est en pointillés orange. Sans hétéroscédasticité, les droites sont parallèles et ne diffèrent que par leur constante ; quand la dispersion croît avec x, leurs pentes s’écartent, comme dans le modèle de localisation-échelle.');
+  };
+
+  /* ---- Intelligence artificielle : fiabilité d'un agent qui enchaîne des étapes ---- */
+  F['agent-fiabilite'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Probabilité de réussir toute la tâche</div><div class="fi-grand" data-p style="font-size:26px"></div><div class="fi-petit">Avec une vérification qui rattrape une partie des erreurs</div><div class="fi-grand" data-v style="font-size:26px"></div>');
+    var pp = curseur(c, 'Fiabilité de chaque étape (%)', 80, 99.9, 95, 0.1);
+    var nn = curseur(c, 'Nombre d’étapes de la tâche', 1, 50, 10, 1);
+    var rr = curseur(c, 'Part des erreurs rattrapées par la vérification (%)', 0, 90, 50, 5);
+    function update() {
+      var p = pp.v() / 100, n = nn.v(), r = rr.v() / 100; pp.aff(fr(100 * p, 1) + ' %'); nn.aff(n); rr.aff(fr(100 * r, 0) + ' %'); vider(z);
+      var pv = p + (1 - p) * r;
+      var R = repere(z, { x: [0, 50], y: [0, 1], xt: [0, 10, 20, 30, 40, 50], yt: [0, 0.25, 0.5, 0.75, 1], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(100 * v, 0) + ' %'; }, xl: 'nombre d’étapes', label: 'Probabilité de réussite selon le nombre d’étapes' });
+      R.svg.style.width = '100%';
+      [[p, ROUGE], [pv, BLEU]].forEach(function (q) {
+        var pts = []; for (var k = 0; k <= 50; k++) pts.push([k, Math.pow(q[0], k)]);
+        el('path', { d: chemin(pts, R.X, R.Y), fill: 'none', stroke: q[1], 'stroke-width': 2.5 }, R.g);
+        el('circle', { cx: R.X(n), cy: R.Y(Math.pow(q[0], n)), r: 5, fill: q[1] }, R.g);
+      });
+      c.querySelector('[data-p]').textContent = fr(100 * Math.pow(p, n), 1) + ' %';
+      c.querySelector('[data-v]').textContent = fr(100 * Math.pow(pv, n), 1) + ' %';
+    }
+    lien([pp.inp, nn.inp, rr.inp], update);
+    update();
+    caption(fig, 'Un agent qui enchaîne n étapes indépendantes, réussies chacune avec la probabilité p, mène toute la tâche à bien avec la probabilité pⁿ (en rouge) : avec 95 % de fiabilité par étape, dix étapes ne réussissent ensemble que six fois sur dix. Une étape de vérification qui détecte et corrige une partie des erreurs relève la fiabilité de chaque étape (en bleu). C’est pourquoi les agents utiles découpent la tâche, contrôlent leurs résultats intermédiaires et laissent un humain valider les actions importantes.');
+  };
+
+  /* ---- Intelligence artificielle : remplissage de la fenêtre de contexte ---- */
+  F['fenetre-contexte'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Tokens utilisés</div><div class="fi-grand" data-u style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var fen = choixListe(c, 'Taille de la fenêtre de contexte', ['8 000 tokens', '32 000 tokens', '128 000 tokens', '1 000 000 de tokens']);
+    fen.value = 1;
+    var sys = curseur(c, 'Instructions système (tokens)', 0, 4000, 800, 100);
+    var doc = curseur(c, 'Documents joints (pages, environ 500 tokens chacune)', 0, 300, 20, 1);
+    var tours = curseur(c, 'Échanges déjà menés (environ 600 tokens chacun)', 0, 200, 15, 1);
+    var rep = curseur(c, 'Réponse attendue (tokens)', 200, 8000, 1500, 100);
+    function update() {
+      var W = [8000, 32000, 128000, 1000000][+fen.value], parts = [sys.v(), 500 * doc.v(), 600 * tours.v(), rep.v()];
+      sys.aff(sys.v()); doc.aff(doc.v()); tours.aff(tours.v()); rep.aff(rep.v()); vider(z);
+      var tot = parts.reduce(function (a, b) { return a + b; }, 0);
+      var Wd = 460, H = 170, svg = el('svg', { viewBox: '0 0 ' + Wd + ' ' + H, class: 'fi-graphe', role: 'img', 'aria-label': 'Occupation de la fenêtre de contexte' }, z);
+      svg.style.width = '100%';
+      var x0 = 20, larg = 420, cum = 0, cols = [GRIS, VERT, BLEU, ORANGE], noms = ['instructions', 'documents', 'historique', 'réponse'];
+      el('rect', { x: x0, y: 40, width: larg, height: 44, fill: '#f3f4f7', stroke: '#c9ccd4' }, svg);
+      parts.forEach(function (v, i) {
+        var w = Math.min(larg - cum, larg * v / W);
+        if (w > 0) el('rect', { x: x0 + cum, y: 40, width: w, height: 44, fill: cols[i], opacity: 0.85 }, svg);
+        cum += Math.max(0, w);
+        el('rect', { x: x0 + 110 * i, y: 110, width: 12, height: 12, fill: cols[i] }, svg); txt(svg, x0 + 110 * i + 18, 121, noms[i], 'start', { fill: NOIR });
+      });
+      if (tot > W) txt(svg, x0 + larg, 30, 'dépassement : ' + fr(tot - W, 0) + ' tokens', 'end', { fill: ROUGE, 'font-size': 13 });
+      c.querySelector('[data-u]').textContent = fr(tot, 0) + ' / ' + fr(W, 0);
+      c.querySelector('[data-st]').textContent = tot > W ? 'La fenêtre est dépassée : il faut résumer l’historique, ne joindre que les passages utiles (recherche augmentée) ou choisir un modèle à fenêtre plus large.' : tot > 0.75 * W ? 'La fenêtre est presque pleine : les informations noyées au milieu d’un long contexte sont moins bien prises en compte.' : 'La requête tient largement dans la fenêtre.';
+    }
+    lien([fen, sys.inp, doc.inp, tours.inp, rep.inp], update);
+    update();
+    caption(fig, 'Tout ce que le modèle lit et écrit dans une conversation occupe sa fenêtre de contexte, mesurée en tokens : les instructions système, les documents joints, l’historique des échanges et la réponse elle-même. Au-delà de la fenêtre, les éléments les plus anciens sont tronqués ou la requête est refusée. Chaque token lu est aussi facturé lors d’un usage par API : un long historique coûte à chaque nouvel échange.');
+  };
+
   document.querySelectorAll('.figure-int[data-figure]').forEach(function (div) {
     var fig = document.createElement('figure');
     fig.style.margin = '0'; fig.style.textAlign = 'left';

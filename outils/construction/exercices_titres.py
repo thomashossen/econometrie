@@ -129,6 +129,10 @@ from ia_exercices import TITRES as _T_IA  # noqa: E402
 for _k, _v in _T_IA.items():
     TITRES.setdefault(_k, []).extend(_v)
 
+# Intelligence artificielle, chapitres 2 à 5 (ia5/ia_exos_plus2.py)
+from ia5.ia_exos_plus2 import TITRES as _T_IAP2  # noqa: E402
+TITRES.update(_T_IAP2)
+
 # Chapitre 6 (séries temporelles) : ts/ts_exos.py
 from ts.ts_exos import TFR as _TS_T  # noqa: E402
 TITRES.update(_TS_T)
@@ -149,3 +153,16 @@ TITRES.update(_T_DM)
 # Économétrie appliquée, chapitre 3 (données de panel et évaluation des politiques) : ea/ea_donnees.py
 from ea.ea_donnees import TITRES as _T_EA  # noqa: E402
 TITRES.update(_T_EA)
+
+# Économétrie, chapitre 7 (compléments) : cp/cp_donnees.py
+from cp.cp_donnees import TITRES as _T_CP  # noqa: E402
+TITRES.update(_T_CP)
+
+# Ajouts rédigés pour le site dans des pages existantes (plus/plus_donnees.py)
+from plus.plus_donnees import TITRES as _T_PL  # noqa: E402
+for _k, _v in _T_PL.items():
+    TITRES.setdefault(_k, []).extend(_v)
+
+# Pages fusionnées (pages_site.FUSIONS) : les données de la page absorbée rejoignent la page conservée
+from pages_site import fusionner as _fusionner  # noqa: E402
+_fusionner(TITRES)

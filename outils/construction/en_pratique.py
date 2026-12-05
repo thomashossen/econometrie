@@ -145,3 +145,7 @@ EP.update(_TS_EP)
 # Data mining : pages rédigées pour le site (dm/dm_donnees.py)
 from dm.dm_donnees import EP as _DM_EP  # noqa: E402
 EP.update(_DM_EP)
+
+# Pages fusionnées (pages_site.FUSIONS) : les données de la page absorbée rejoignent la page conservée
+from pages_site import fusionner as _fusionner  # noqa: E402
+_fusionner(EP)

@@ -25,6 +25,7 @@ FILES = [
     ('chap04_tests_statistiques.tex', '4'),
     ('chap05_master.tex', '5'),
     ('site:ts', '6'),
+    ('site:cp', '7'),
     ('chap97_exercices.tex', 'A'),
     ('chap98_intro_ia.tex', 'B'),
     ('ia:IA2', 'IA2'),
@@ -388,8 +389,19 @@ def inserer_pages_site(pages):
         m = re.match(r'\s*\\(sub)?section\{', src)
         assert m, 'titre introuvable dans %s' % fichier
         titre, j = T.read_group(src, m.end() - 1)
-        pages.insert(idx + 1, dict(kind=niveau, chap=ref['chap'], num=num, title=titre, short=None, body=src[j:],
-                                   course=ref['course'], sec=ref.get('sec') if niveau == 'sub' else num, file=fichier))
+        nouvelle = dict(kind=niveau, chap=ref['chap'], num=num, title=titre, short=None, body=src[j:], course=ref['course'],
+                        sec=(ref.get('sec') or ref['num']) if niveau == 'sub' else num, file=fichier)
+        if niveau == 'section':
+            nouvelle.update(has_subs=True, has_intro=True)
+        pages.insert(idx + 1, nouvelle)
+    for num, origine in PS.SCISSIONS:
+        # les pages du chapitre d'origine placées après le nouveau chapitre lui sont rattachées
+        idx = next(i for i, p in enumerate(pages) if p.get('num') == num)
+        for p in pages[idx + 1:]:
+            if p['kind'] != 'sub':
+                break
+            if p.get('sec') == origine:
+                p['sec'] = num
     for prefixe, num, fichier in PS.CHAPITRES:
         idx = max(i for i, p in enumerate(pages) if p.get('num') == prefixe or (p.get('num') or '').startswith(prefixe + '.'))
         ref = pages[idx]
@@ -401,6 +413,12 @@ def inserer_pages_site(pages):
             nouvelles.append(dict(kind='sub', chap=num.split('.')[0], num='%s.%d' % (num, k), title=sub['title'],
                                   short=sub['short'], body=sub['body'], course=ref['course'], sec=num, file=fichier))
         pages[idx + 1:idx + 1] = nouvelles
+    for garde, absorbee, titre in PS.FUSIONS:
+        qa = next(p for p in pages if p.get('num') == garde)
+        qb = next(p for p in pages if p.get('num') == absorbee)
+        qa['body'] = qa['body'].rstrip() + '\n\n' + qb['body'].lstrip()
+        qa['title'], qa['short'] = titre, None
+        pages.remove(qb)
     for num, fichier in PS.FINS:
         q = next(p for p in pages if p.get('num') == num)
         q['body'] = q['body'].rstrip() + '\n\n' + T.strip_comments(open(os.path.join(ici, fichier), encoding='utf-8').read())
@@ -606,11 +624,7 @@ def renumeroter(pages):
             elif p['kind'] == 'chapter':
                 p['niv'], p['aff'], p['achap'] = None, '', ''
             else:
-                # chapitre 1 passé au cours d'intelligence artificielle : B.2 -> 1, B.3 -> 2…
-                t = n[2:].split('.')
-                t[0] = str(int(t[0]) - 1)
-                p['aff'] = '.'.join(t)
-                p['achap'] = t[0]
+                # chapitres numérotés dans l'ordre (voir plus bas) : B.2 -> 1, B.2m -> 2, B.3 -> 3…
                 p['niv'] = 'chapter' if p['kind'] == 'section' else 'section'
         else:
             if n.startswith('EA.'):
@@ -628,6 +642,17 @@ def renumeroter(pages):
         if p['course'] == 'econometrie' and p['niv'] == 'sub' and p.get('sec') and p['aff']:
             compte[p['sec']] = compte.get(p['sec'], 0) + 1
             p['aff'] = '%s.%d' % (p['sec'], compte[p['sec']])
+    # data mining : chapitres numérotés dans l'ordre (le chapitre 1 passé au cours d'intelligence artificielle, l'ancien
+    # chapitre 2 coupé en deux, voir pages_site.SCISSIONS), pages rattachées au chapitre de leur section
+    chapitres, k = {}, 0
+    for p in pages:
+        if p['course'] == 'data-mining' and p['niv'] == 'chapter' and p['kind'] == 'section':
+            k += 1
+            chapitres[p['num']] = p['aff'] = p['achap'] = str(k)
+    for p in pages:
+        if p['course'] == 'data-mining' and p['niv'] == 'section' and p.get('sec') in chapitres:
+            p['achap'] = chapitres[p['sec']]
+            p['aff'] = p['achap']
     # data mining : pages numérotées dans l'ordre (pages rédigées pour le site insérées au milieu d'un chapitre)
     compte = {}
     for p in pages:
@@ -655,6 +680,9 @@ def main():
             # chapitre 6 (séries temporelles), rédigé pour le site : ts/ts1.tex à ts/ts4.tex
             src = T.strip_comments(''.join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ts', 'ts%d.tex' % k), encoding='utf-8').read() + '\n'
                                            for k in range(1, 5)))
+        elif fname == 'site:cp':
+            # chapitre 7 (compléments), rédigé pour le site : cp/cp7.tex
+            src = T.strip_comments(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cp', 'cp7.tex'), encoding='utf-8').read())
         else:
             src = T.load_chapter(fname)
         # liens personnels (stockage en ligne) du LaTeX : neutralisés avant les retouches, qui les remplacent
@@ -682,7 +710,7 @@ def main():
             secs[0]['body'] = '\n\n' + T.strip_comments(open(fiche, encoding='utf-8').read()) + '\n'
         # data mining : page « Quelques mots sur les k-means » rédigée pour le site (dm/kmeans.tex), après la CAH
         if key == 'B':
-            secs = [s_ for s_ in tree['sections'] if s_['title'].startswith('Introduction à la classification non-supervisée')]
+            secs = [s_ for s_ in tree['sections'] if s_['title'].startswith(('Introduction à la classification non-supervisée', 'Introduction à la classification non supervisée'))]
             assert len(secs) == 1, 'chapitre de la CAH introuvable'
             km = T.strip_comments(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dm', 'kmeans.tex'), encoding='utf-8').read())
             secs[0]['subs'].append(T.split_structure('\\chapter{X}\n\\section{X}\n' + km)['sections'][0]['subs'][0])

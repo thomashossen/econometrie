@@ -15,7 +15,7 @@ Ce cours est une introduction complète et rigoureuse à l'économétrie, c'est-
 
 Les chapitres 2, 3 et 4 forment le cœur du cours : le modèle de régression linéaire simple, le modèle de régression linéaire multiple et les tests statistiques. L'objectif est d'acquérir le niveau requis pour suivre sans difficulté les cours d'économétrie de master les plus exigeants. Tous les résultats y sont démontrés : savoir d'où vient une formule est le meilleur moyen de savoir quand on a le droit de s'en servir, et quand on ne l'a pas.
 
-Le chapitre 1 rassemble les rappels de mathématiques et de probabilités sur lesquels tout le reste s'appuie ; chaque rappel y est suivi d'un court exercice corrigé. Les chapitres 5 (théorie asymptotique, endogénéité, variables instrumentales, maximum de vraisemblance) et 6 (séries temporelles) prolongent le cours au niveau M1, pour ceux qui poursuivront en master. Les exercices corrigés sont placés dans les pages du cours, au plus près des notions qu'ils mettent en œuvre, et les tables statistiques sont réunies en annexe.
+Le chapitre 1 rassemble les rappels de mathématiques et de probabilités sur lesquels tout le reste s'appuie ; chaque rappel y est suivi d'un court exercice corrigé. Les chapitres 5 (théorie asymptotique, endogénéité, variables instrumentales, maximum de vraisemblance), 6 (séries temporelles) et 7 (régression de Poisson, modèles Tobit et de Heckman, régression quantile, bootstrap) prolongent le cours au niveau M1, pour ceux qui poursuivront en master. Les exercices corrigés sont placés dans les pages du cours, au plus près des notions qu'ils mettent en œuvre, et les tables statistiques sont réunies en annexe.
 
 \subsection*{Ce que vous saurez faire}
 
@@ -117,7 +117,8 @@ Ce cours a pour objectif de savoir mettre en pratique les principales méthodes 
 
 \begin{itemize}
 \item Expliquer les principes de l'apprentissage supervisé et non supervisé.
-\item Comprendre le fonctionnement des arbres de décision, des forêts aléatoires, des machines à vecteurs de support et des réseaux de neurones.
+\item Préparer des données : valeurs manquantes, valeurs aberrantes et encodage des variables qualitatives.
+\item Comprendre le fonctionnement des $k$ plus proches voisins, des arbres de décision, des forêts aléatoires, du \emph{boosting}, des machines à vecteurs de support et des réseaux de neurones.
 \item Compléter et interpréter un tableau d'analyse de la variance à un ou deux facteurs, avec les tests de Levene, de Shapiro-Wilk et de Tukey.
 \item Réaliser une analyse en composantes principales à la main et en interpréter les sorties : éboulis des valeurs propres, cercle des corrélations, plans factoriels, contributions et qualités de représentation.
 \item Réaliser et interpréter une analyse factorielle des correspondances, et lire une analyse des correspondances multiples.
@@ -127,7 +128,8 @@ Ce cours a pour objectif de savoir mettre en pratique les principales méthodes 
 \subsection*{Progression conseillée}
 
 \begin{enumerate}
-\item \textbf{L'apprentissage supervisé.} Arbres de décision, simples à lire mais peu robustes, puis forêts aléatoires, appliqués à la classification d'espèces de fleurs ; machines à vecteurs de support et notion de séparabilité linéaire ; réseaux de neurones (chapitre \lien{B.2}).
+\item \textbf{Les fondements de l'apprentissage supervisé.} Préparation des données, principes de l'apprentissage, évaluation d'un modèle par validation croisée et courbe ROC, puis \emph{boosting} (chapitre \lien{B.2}).
+\item \textbf{Les principaux modèles supervisés.} $k$ plus proches voisins ; arbres de décision, simples à lire mais peu robustes, puis forêts aléatoires, appliqués à la classification d'espèces de fleurs ; machines à vecteurs de support et notion de séparabilité linéaire ; réseaux de neurones (chapitre \lien{B.2m}).
 \item \textbf{L'analyse de la variance.} Repérer rapidement les liens entre une variable quantitative et des variables qualitatives ; l'ANOVA lue comme un cas particulier de régression linéaire multiple ; théorie complète à un facteur et grandes lignes à deux facteurs (chapitre \lien{B.3}), puis exercices d'application.
 \item \textbf{L'analyse en composantes principales.} Réduire la dimension d'un jeu de données pour l'analyser simplement et visuellement ; application aux profils des participants d'un décathlon (chapitre \lien{B.4}), puis une ACP réalisée à la main.
 \item \textbf{L'analyse des correspondances.} Tableaux de contingence, écart à l'indépendance, analyse factorielle des correspondances (chapitre \lien{B.5}) et son extension aux questionnaires, l'analyse des correspondances multiples (chapitre \lien{B.6}).
@@ -155,6 +157,7 @@ Ce cours a une vocation pratique. Son premier chapitre apprend à programmer en 
 \item Juger un \emph{backtest} à l'aide des indicateurs de \emph{money management} : \emph{value at risk}, \emph{expected shortfall}, \emph{drawdown} et \emph{run-up}, selon le profil de risque de l'investisseur.
 \item Estimer un modèle à effets fixes ou à effets aléatoires sur des données de panel, avec des erreurs-types groupées, et choisir entre les deux par le test de Hausman.
 \item Évaluer une politique par la méthode des doubles différences et vérifier l'hypothèse des tendances parallèles par une étude d'événement.
+\item Estimer un effet par les variables instrumentales, une régression sur discontinuité, un appariement sur le score de propension ou un contrôle synthétique, en discutant les hypothèses de chaque méthode.
 \end{itemize}
 
 \subsection*{Progression conseillée}
@@ -167,6 +170,7 @@ Ce cours a une vocation pratique. Son premier chapitre apprend à programmer en 
 \item \textbf{Évaluer une stratégie.} Critères d'un bon \emph{backtest} et indicateurs de \emph{money management} (section \lien{B.9.3}).
 \item \textbf{Les données de panel.} Hétérogénéité inobservée, différences premières, effets fixes et effets aléatoires, test de Hausman (sections \lien{EA.3.1} et \lien{EA.3.2}).
 \item \textbf{Évaluer une politique.} Résultats potentiels, doubles différences, modèle à double effet fixe et étude d'événement (sections \lien{EA.3.3} et \lien{EA.3.4}).
+\item \textbf{Les méthodes quasi expérimentales.} Variables instrumentales et effet local du traitement, régression sur discontinuité, appariement sur le score de propension, contrôle synthétique (chapitre \lien{EA.4}).
 \end{enumerate}
 
 \subsection*{Avertissement}

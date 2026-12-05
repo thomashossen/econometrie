@@ -322,6 +322,9 @@ figure figcaption b { color: var(--ink); font-weight: 600; }
   .recherche-btn button { width: auto; padding: 9px 12px; }
   .recherche-btn button span, .recherche-btn kbd { display: none; }
   .plan { top: 0; z-index: 60; padding-top: 16px; }
+  /* menu ouvert sur téléphone : hauteur de l'écran et défilement propre (align-self: start, hérité de la version
+     large, ramenait sinon la hauteur à celle du contenu, et le bas du plan devenait inaccessible) */
+  .plan.ouvert { align-self: stretch; bottom: 0; height: 100vh; height: 100dvh; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .plan .fermer-plan { display: block; }
   html { scroll-padding-top: 112px; }
 }

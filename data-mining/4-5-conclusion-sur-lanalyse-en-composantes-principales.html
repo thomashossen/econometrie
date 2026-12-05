@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conclusion sur l’analyse en composantes principales | Data mining</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../assets/css/site.css?v=27edb2b3">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../" data-page="B.4.5" data-course="data-mining">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Analyse de données</span></a><nav class="cours-onglets" aria-label="Choix du cours"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Économétrie</a><a href="../intelligence-artificielle/chapitre-1.html">Intelligence artificielle</a><a href="../data-mining/chapitre-1.html" aria-current="page">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html">Économétrie appliquée</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Rechercher dans le site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Outils"><a href="../exercices.html">Exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a class="langue" href="../en/data-mining/4-5-conclusion-sur-lanalyse-en-composantes-principales.html" hreflang="en" lang="en" title="English version">EN</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Plan du cours"><div class="titre-cours">Data mining</div>
+<div class="chap"><a href="../data-mining/a-propos-du-cours.html"><span class="n"></span><span>Présentation du cours</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-1.html"><span class="n">1</span><span>Fondements du machine learning supervisé</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/1-1-preparation-des-donnees.html">Préparation des données</a>
+</div>
+<div class="sec"><a href="../data-mining/1-2-principes-de-base-du-ml-applique-a-lapprentissage.html">Principes de base du ML appliqué à l’apprentissage supervisé</a>
+</div>
+<div class="sec"><a href="../data-mining/1-3-evaluer-un-modele-compromis-biais-variance-validat.html">Évaluer un modèle : compromis biais-variance, validation croisée et courbe ROC</a>
+</div>
+<div class="sec"><a href="../data-mining/1-4-le-boosting.html">Le boosting</a>
+</div>
+<div class="sec"><a href="../data-mining/1-5-conclusion-sur-les-fondements-de-lapprentissage-su.html">Conclusion sur les fondements de l’apprentissage supervisé</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-2.html"><span class="n">2</span><span>Les principaux modèles de machine learning supervisés</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/2-1-les-k-plus-proches-voisins.html">Les k plus proches voisins</a>
+</div>
+<div class="sec"><a href="../data-mining/2-2-des-arbres-de-decision-aux-forets-aleatoires.html">Des arbres de décision aux forêts aléatoires</a>
+</div>
+<div class="sec"><a href="../data-mining/2-3-premiere-approche-des-machines-a-support-vectoriel.html">Première approche des machines à support vectoriel</a>
+</div>
+<div class="sec"><a href="../data-mining/2-4-introduction-aux-reseaux-de-neurones.html">Introduction aux réseaux de neurones</a>
+</div>
+<div class="sec"><a href="../data-mining/2-5-conclusion-sur-les-principaux-modeles-dapprentissa.html">Conclusion sur les principaux modèles d’apprentissage supervisé</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-3.html"><span class="n">3</span><span>Des data warehouses au data mining : repérer des interactions grâce à l’ANOVA</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/3-1-analyse-de-variance-a-un-facteur.html">Analyse de variance à un facteur</a>
+</div>
+<div class="sec"><a href="../data-mining/3-2-quelques-mots-sur-lanalyse-de-variance-a-deux-fact.html">Quelques mots sur l’analyse de variance à deux facteurs</a>
+</div>
+<div class="sec"><a href="../data-mining/3-3-conclusion-sur-les-apports-et-les-limites-de-lanov.html">Conclusion sur les apports et les limites de l’ANOVA</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../data-mining/chapitre-4.html"><span class="n">4</span><span>Introduction à l’analyse en composantes principales (ACP)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/4-1-la-question-du-centrage-et-de-la-reduction-des-don.html">La question du centrage et de la réduction des données</a>
+</div>
+<div class="sec"><a href="../data-mining/4-2-reduction-des-dimensions-du-nuage-des-individus.html">Réduction des dimensions du nuage des individus</a>
+</div>
+<div class="sec"><a href="../data-mining/4-3-reduction-des-dimensions-du-nuage-des-variables.html">Réduction des dimensions du nuage des variables</a>
+</div>
+<div class="sec"><a href="../data-mining/4-4-mise-en-pratique-de-lacp.html">Mise en pratique de l’ACP</a>
+</div>
+<div class="sec ouvert"><a href="../data-mining/4-5-conclusion-sur-lanalyse-en-composantes-principales.html" aria-current="page">Conclusion sur l’analyse en composantes principales</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-5.html"><span class="n">5</span><span>Analyse factorielle des correspondances (AFC)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/5-1-du-tableau-de-contingence-a-lecart-a-lindependance.html">Du tableau de contingence à l’écart à l’indépendance</a>
+</div>
+<div class="sec"><a href="../data-mining/5-2-transformation-du-tableau-de-contingence.html">Transformation du tableau de contingence</a>
+</div>
+<div class="sec"><a href="../data-mining/5-3-realisation-de-lafc.html">Réalisation de l’AFC</a>
+</div>
+<div class="sec"><a href="../data-mining/5-4-interpretation-et-mise-en-uvre-dune-afc.html">Interprétation et mise en œuvre d’une AFC</a>
+</div>
+<div class="sec"><a href="../data-mining/5-5-conclusion-sur-lanalyse-factorielle-des-correspond.html">Conclusion sur l’analyse factorielle des correspondances</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-6.html"><span class="n">6</span><span>Quelques mots sur l’analyse des correspondances multiples (ACM)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/6-1-du-tableau-disjonctif-complet-au-tableau-de-burt.html">Du tableau disjonctif complet au tableau de Burt</a>
+</div>
+<div class="sec"><a href="../data-mining/6-2-lacm-comme-afc-du-tableau-disjonctif-complet.html">L’ACM comme AFC du tableau disjonctif complet</a>
+</div>
+<div class="sec"><a href="../data-mining/6-3-le-probleme-des-valeurs-propres-et-les-corrections.html">Le problème des valeurs propres et les corrections de Benzécri</a>
+</div>
+<div class="sec"><a href="../data-mining/6-4-interpretation-et-mise-en-pratique-de-lacm.html">Interprétation et mise en pratique de l’ACM</a>
+</div>
+<div class="sec"><a href="../data-mining/6-5-conclusion-sur-lanalyse-des-correspondances-multip.html">Conclusion sur l’analyse des correspondances multiples</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-7.html"><span class="n">7</span><span>Introduction à la classification non supervisée</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/7-1-classification-ascendante-hierarchique.html">Classification ascendante hiérarchique</a>
+</div>
+<div class="sec"><a href="../data-mining/7-2-infinite-dendrogram-mise-en-pratique-de-la-cah.html">Infinite Dendrogram : mise en pratique de la CAH</a>
+</div>
+<div class="sec"><a href="../data-mining/7-3-quelques-mots-sur-les-k-means.html">Quelques mots sur les k-means</a>
+</div>
+<div class="sec"><a href="../data-mining/7-4-indice-de-silhouette-et-regles-dassociation.html">Indice de silhouette et règles d’association</a>
+</div>
+<div class="sec"><a href="../data-mining/7-5-conclusion-sur-la-classification-non-supervisee.html">Conclusion sur la classification non supervisée</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../data-mining/chapitre-4.html">Chapitre 4 · Introduction à l’analyse en composantes principales (ACP)</a> · 4.5</div><h1 class="titre">Conclusion sur l’analyse en composantes principales</h1>
+<div class="prose">
+<p>L’ACP résume un tableau de <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> individus décrits par <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> variables quantitatives en un petit nombre de nouvelles variables, les composantes principales, combinaisons linéaires non corrélées des variables de départ qui portent le plus d’inertie possible. Les axes sont les vecteurs propres de la matrice de variance-covariance, ou de la matrice des corrélations dans l’ACP normée, rangés par valeurs propres décroissantes ; chaque valeur propre est l’inertie portée par son axe. On lit les individus sur les plans factoriels et les variables sur le cercle des corrélations, en ne commentant que les points bien représentés.</p>
+<h2 id="les-données-et-linertie"><span class="hn">4.5.1</span> Les données et l’inertie</h2>
+<p>Le tableau des données est une matrice <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="bold">X</mtext></mrow><annotation encoding="application/x-tex">\textbf{X}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6861em;"></span><span class="mord text"><span class="mord textbf">X</span></span></span></span></span> à <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> lignes, les individus, et <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> colonnes, les variables (section <a href="../data-mining/4-1-la-question-du-centrage-et-de-la-reduction-des-don.html">4.1</a>). On centre chaque variable en lui retirant sa moyenne, ce qui donne la matrice <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="bold">Y</mtext></mrow><annotation encoding="application/x-tex">\textbf{Y}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6861em;"></span><span class="mord text"><span class="mord textbf">Y</span></span></span></span></span>,</span> puis on la réduit éventuellement en divisant par son écart-type, ce qui donne la matrice <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="bold">Z</mtext></mrow><annotation encoding="application/x-tex">\textbf{Z}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6861em;"></span><span class="mord text"><span class="mord textbf">Z</span></span></span></span></span>.</span> On réduit lorsque les variables sont exprimées dans des unités différentes : c’est l’ACP normée, qui travaille sur la matrice des corrélations. L’inertie totale du nuage des individus est la somme des variances des variables (section <a href="../data-mining/4-2-reduction-des-dimensions-du-nuage-des-individus.html">4.2</a>) : <span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>T</mi></msub><mo stretchy="false">(</mo><mtext mathvariant="bold">X</mtext><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mstyle displaystyle="true" scriptlevel="0"><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mstyle displaystyle="true" scriptlevel="0"><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msup><mrow><mo fence="true">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo>−</mo><msub><mover accent="true"><mtext mathvariant="bold">X</mtext><mo stretchy="true">‾</mo></mover><mi>j</mi></msub><mo fence="true">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mtext>Tr</mtext><mo stretchy="false">(</mo><mi mathvariant="bold">Ω</mi><mo stretchy="false">)</mo></mstyle></mstyle></mrow><annotation encoding="application/x-tex">I_T(\textbf{X})=\dfrac{1}{n}\displaystyle\sum\limits_{i=1}^{n}\displaystyle\sum\limits_{j=1}^{k}\left(X_{i,j}-\overline{\textbf{X}}_j\right)^2=\text{Tr}({\bm\Omega})</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord text"><span class="mord textbf">X</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.2499em;vertical-align:-1.4138em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8361em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8861em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord textbf">X</span></span></span></span><span style="top:-3.8061em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.0901em;"><span style="top:-3.339em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">Tr</span></span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord"><span class="mord mathbf">Ω</span></span></span></span><span class="mclose">)</span></span></span></span></span> Dans l’ACP normée, chaque variable a une variance égale à 1, et l’inertie totale vaut donc <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span>.</span></p>
+<h2 id="les-axes-les-individus-et-les-variables"><span class="hn">4.5.2</span> Les axes, les individus et les variables</h2>
+<p>Le premier axe est la droite qui rend maximale l’inertie du nuage projeté ; son vecteur directeur est le vecteur propre associé à la plus grande valeur propre <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\lambda_1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>.</span> Les axes suivants maximisent l’inertie restante en restant orthogonaux aux précédents (section <a href="../data-mining/4-2-reduction-des-dimensions-du-nuage-des-individus.html">4.2</a>). La part d’inertie expliquée par l’axe <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℓ</mi></mrow><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">ℓ</span></span></span></span> vaut : <span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi mathvariant="normal">ℓ</mi></msub><mo>=</mo><mfrac><msub><mi>λ</mi><mi mathvariant="normal">ℓ</mi></msub><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>λ</mi><mi>k</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tau_\ell=\dfrac{\lambda_\ell}{\lambda_1+\cdots+\lambda_k}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">ℓ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2074em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">ℓ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span> Le nuage des variables conduit aux mêmes valeurs propres non nulles, ce qui relie les deux représentations (section <a href="../data-mining/4-3-reduction-des-dimensions-du-nuage-des-variables.html">4.3</a>). Dans l’ACP normée, la coordonnée d’une variable sur un axe est son coefficient de corrélation avec la composante principale correspondante : les variables se placent dans le cercle des corrélations, de rayon 1. Une variable proche du cercle est bien représentée ; deux variables bien représentées et proches sont corrélées positivement, opposées elles sont corrélées négativement, orthogonales elles sont peu corrélées.</p>
+<div class="centre">
+<div class="tableau"><table>
+<thead>
+<tr class="header">
+<th style="text-align:left">Indicateur</th>
+<th style="text-align:left">Question</th>
+<th style="text-align:left">Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align:left">Valeur propre et part d’inertie</td>
+<td style="text-align:left">combien d’information porte l’axe</td>
+<td style="text-align:left">choisir le nombre d’axes</td>
+</tr>
+<tr class="even">
+<td style="text-align:left">Contribution</td>
+<td style="text-align:left">quel poids a l’élément dans la construction de l’axe</td>
+<td style="text-align:left">interpréter l’axe</td>
+</tr>
+<tr class="odd">
+<td style="text-align:left">Cosinus carré</td>
+<td style="text-align:left">l’élément est-il bien représenté sur l’axe</td>
+<td style="text-align:left">savoir si on peut le commenter</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="méthode-type-et-choix-de-la-méthode"><span class="hn">4.5.3</span> Méthode type et choix de la méthode</h2>
+<ol>
+<li><p>Choisir entre ACP normée et ACP non normée selon les unités des variables, et repérer d’éventuels individus atypiques.</p></li>
+<li><p>Calculer les valeurs propres et retenir les axes avant le coude de l’éboulis ; dans l’ACP normée, la règle de Kaiser retient les axes de valeur propre supérieure à 1.</p></li>
+<li><p>Interpréter chaque axe à l’aide des variables qui y contribuent le plus et de leur position dans le cercle des corrélations.</p></li>
+<li><p>Placer les individus sur les premiers plans factoriels et ne commenter que ceux qui ont un cosinus carré élevé.</p></li>
+<li><p>Projeter si besoin des individus ou des variables supplémentaires, qui aident à l’interprétation sans modifier les axes (section <a href="../data-mining/4-4-mise-en-pratique-de-lacp.html">4.4</a>).</p></li>
+</ol>
+<p>Le choix de la méthode dépend de la nature des variables (section <a href="../data-mining/4-4-mise-en-pratique-de-lacp.html">4.4</a>).</p>
+<div class="centre">
+<div class="tableau"><table>
+<thead>
+<tr class="header">
+<th style="text-align:left">Question</th>
+<th style="text-align:left">Méthode</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align:left">Expliquer une variable quantitative par des variables quantitatives</td>
+<td style="text-align:left">régression linéaire multiple</td>
+</tr>
+<tr class="even">
+<td style="text-align:left">Expliquer une variable quantitative par des variables qualitatives</td>
+<td style="text-align:left">ANOVA</td>
+</tr>
+<tr class="odd">
+<td style="text-align:left">Décrire les liaisons entre plusieurs variables quantitatives</td>
+<td style="text-align:left">ACP</td>
+</tr>
+<tr class="even">
+<td style="text-align:left">Décrire la liaison entre deux variables qualitatives</td>
+<td style="text-align:left">AFC</td>
+</tr>
+<tr class="odd">
+<td style="text-align:left">Décrire les liaisons entre plusieurs variables qualitatives</td>
+<td style="text-align:left">ACM</td>
+</tr>
+<tr class="even">
+<td style="text-align:left">Regrouper des individus semblables</td>
+<td style="text-align:left">CAH, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span>-means</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="bloc vigilance"><p class="etiquette">Erreurs fréquentes</p>
+<ul>
+<li><p>Mener une ACP non normée sur des variables exprimées dans des unités différentes : les variables de plus grande variance dominent les premiers axes.</p></li>
+<li><p>Commenter la proximité de deux individus ou de deux variables mal représentés sur le plan factoriel.</p></li>
+<li><p>Interpréter la distance entre un point-individu et un point-variable, qui ne sont pas dans le même espace.</p></li>
+<li><p>Confondre une corrélation entre variables avec une relation de cause à effet.</p></li>
+</ul>
+</div>
+
+</div>
+<section class="comprehension" id="comprehension"><h2>Questions de compréhension</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="1"><p class="qq"><span class="qn">1</span>Dans une ACP normée sur 8 variables, l’inertie totale vaut :</p><div class="qopts"><button class="qopt" data-i="0" type="button">1</button><button class="qopt" data-i="1" type="button">8</button><button class="qopt" data-i="2" type="button">la somme des variances des variables brutes</button><button class="qopt" data-i="3" type="button">0</button></div><div class="qexp" hidden=""><p>Chaque variable réduite a une variance égale à 1.</p></div></div><div class="qcm" data-ok="2"><p class="qq"><span class="qn">2</span>Sur le cercle des corrélations, deux variables bien représentées qui forment un angle droit sont :</p><div class="qopts"><button class="qopt" data-i="0" type="button">fortement corrélées positivement</button><button class="qopt" data-i="1" type="button">fortement corrélées négativement</button><button class="qopt" data-i="2" type="button">peu corrélées</button><button class="qopt" data-i="3" type="button">identiques</button></div><div class="qexp" hidden=""><p>Le cosinus de l’angle approche leur coefficient de corrélation.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">3</span>Avant de commenter la position d’un individu sur un plan factoriel, on vérifie :</p><div class="qopts"><button class="qopt" data-i="0" type="button">sa contribution</button><button class="qopt" data-i="1" type="button">son cosinus carré sur ce plan</button><button class="qopt" data-i="2" type="button">sa distance à l’origine</button><button class="qopt" data-i="3" type="button">la valeur propre du troisième axe</button></div><div class="qexp" hidden=""><p>Un individu mal représenté peut paraître proche d’un autre sans l’être.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Recommencer les questions</button></p></section><nav class="voisins" aria-label="Pages voisines"><a class="prec" href="../data-mining/4-4-mise-en-pratique-de-lacp.html">← Mise en pratique de l’ACP</a><a class="suiv" href="../data-mining/chapitre-5.html">Analyse factorielle des correspondances (AFC) →</a></nav></article>
+<aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#les-données-et-linertie">4.5.1 Les données et l’inertie</a></li><li><a href="#les-axes-les-individus-et-les-variables">4.5.2 Les axes, les individus et les variables</a></li><li><a href="#méthode-type-et-choix-de-la-méthode">4.5.3 Méthode type et choix de la méthode</a></li><li><a href="#comprehension">Questions de compréhension</a></li></ol></aside></main>
+</div>
+<footer class="pied">© Thomas Hossen · Tous droits réservés</footer>
+<script src="../assets/js/donnees.js?v=aab72e63"></script>
+<script src="../assets/js/glossaire-donnees.js?v=96fde73f"></script>
+<script src="../assets/js/site.js?v=24f80ec1"></script>
+</body>
+</html>

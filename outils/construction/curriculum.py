@@ -2,17 +2,17 @@
 
 COURSES = {
     'econometrie': dict(titre='Économétrie', dossier='econometrie',
-                        desc='Régression linéaire simple et multiple, moindres carrés, tests statistiques. Rappels mathématiques au chapitre 1, cœur du programme aux chapitres 2 à 4, théorie asymptotique et séries temporelles de niveau M1 aux chapitres 5 et 6.'),
+                        desc='Régression linéaire simple et multiple, moindres carrés, tests statistiques. Rappels mathématiques au chapitre 1, cœur du programme aux chapitres 2 à 4, théorie asymptotique, séries temporelles et compléments de niveau M1 aux chapitres 5 à 7.'),
     'intelligence-artificielle': dict(titre='Intelligence artificielle', dossier='intelligence-artificielle',
                                       desc='Ce que recouvre l’IA, puis l’IA générative en pratique : choisir un modèle, en maîtriser le coût et la gouvernance, l’exécuter en local, rédiger ses invites, bâtir une application en Python et concevoir des agents.'),
     'data-mining': dict(titre='Data mining', dossier='data-mining',
-                        desc='Apprentissage supervisé (arbres de décision, forêts aléatoires, machines à support vectoriel, réseaux de neurones), analyse de la variance, puis méthodes d’analyse des données : ACP, AFC, ACM et classification ascendante hiérarchique.'),
+                        desc='Apprentissage supervisé (préparation et évaluation, boosting, k plus proches voisins, arbres de décision, forêts aléatoires, machines à support vectoriel, réseaux de neurones), analyse de la variance, puis méthodes d’analyse des données : ACP, AFC, ACM et classification ascendante hiérarchique.'),
     'econometrie-appliquee': dict(titre='Économétrie appliquée', dossier='econometrie-appliquee',
-                                  desc='Programmer en R et en Python pour l’économétrie (prise en main, régressions, étude complète), application de l’intelligence artificielle à la bourse (indicateurs techniques, algorithme de trading, évaluation des backtests), puis données de panel et évaluation des politiques : effets fixes, effets aléatoires, doubles différences.'),
+                                  desc='Programmer en R et en Python pour l’économétrie (prise en main, régressions, étude complète), application de l’intelligence artificielle à la bourse (indicateurs techniques, algorithme de trading, évaluation des backtests), puis données de panel et évaluation des politiques : effets fixes, effets aléatoires, doubles différences, variables instrumentales, régression sur discontinuité, appariement et contrôle synthétique.'),
 }
 
 # Chapitres hors programme de L3 (affichés en gris dans le plan, avec la mention « M1 »)
-HORS_PROGRAMME = {'5', '6'}
+HORS_PROGRAMME = {'5', '6', '7'}
 
 # Ancienne annexe A (exercices) : supprimée.
 # - Les exercices qui existent aussi sur le site d'exercices sont remplacés par le générateur
@@ -81,6 +81,8 @@ GENERATEURS = {
                    epreuves=[], notions='Tests de Dickey-Fuller, régression fallacieuse, test d’Engle et Granger, modèle à correction d’erreur'),
     'econ18': dict(titre='Volatilité conditionnelle : modèles ARCH et GARCH, valeur en risque', cours='econometrie', chap='6', page='6.5.2',
                    epreuves=[], notions='Faits stylisés, modèles ARCH et GARCH, prévision de la volatilité, valeur en risque, contrôle a posteriori'),
+    'ia1': dict(titre='Coût et dimensionnement d’un service d’IA générative', cours='intelligence-artificielle', chap='3', page='IA3.1.2',
+                epreuves=[], notions='Tokens et tarification, mémoire d’un modèle quantifié, coût d’une solution locale, seuil de rentabilité, fiabilité d’une chaîne d’étapes'),
     'dm1': dict(titre='Analyse de la variance (ANOVA)', cours='data-mining', chap='B', page='B.3.2',
                 epreuves=['Data mining (années paires)'], notions='ANOVA à un et deux facteurs, Levene, Shapiro-Wilk, Tukey'),
     'dm2': dict(titre='Analyse en composantes principales (ACP)', cours='data-mining', chap='B', page='B.4.4',
@@ -166,10 +168,46 @@ FLASH = {
     '6.4.2': ['demi-vie-mce'],
     '6.5.1': ['arch1-kurtosis'],
     '6.5.2': ['garch-variance'],
+    'B.2.0': ['imputation-tukey'],
+    'B.2.1a': ['matrice-confusion'],
+    'B.2.1b': ['adaboost-poids'],
+    'B.2.2': ['gini-decoupage'],
+    'B.2.1k': ['knn-vote'],
+    'B.7.4a': ['support-lift', 'silhouette'],
+    'B.4.2': ['acp-inertie'],
+    '7.1.1': ['poisson-taux'],
+    '7.1.2': ['tobit-effet'],
+    'EA.3.3': ['doubles-differences'],
+    'EA.3.2': ['hausman-simple'],
+    'EA.4.1': ['wald-late'],
+    'EA.4.4': ['synthetique-poids'],
+    'IA2.2.1': ['cout-requete'],
+    'IA3.1.3': ['memoire-poids'],
+    'IA2.3.1': ['softmax-temp'],
+    'IA4.3.1': ['fiabilite-etapes'],
+    'IA3.3.1': ['cosinus-vecteurs'],
+    'IA5.1.2': ['minutes-actions'],
 }
 
 # Figures interactives (assets/js/figures.js)
 FIGURES = {
+    '1.2.1': ['matrice-aire'],
+    '1.3.1c': ['derivee-tangente'],
+    '1.4.2a': ['lois-usuelles'],
+    '5.2.1': ['mco-convergence'],
+    '5.2.2': ['vi-biais'],
+    '7.1.2': ['tobit-censure'],
+    '7.2.1': ['quantile-droites'],
+    'B.2.1k': ['knn-frontiere'],
+    'B.2.2': ['arbre-decoupage'],
+    'B.2.3': ['svm-marge'],
+    'B.2.4': ['neurone'],
+    'B.5.1': ['afc-ecart'],
+    'B.6.1': ['acm-disjonctif'],
+    'EA.3.3': ['tendances-paralleles'],
+    'EA.4.2': ['rdd-fenetre'],
+    'IA4.3.1': ['agent-fiabilite'],
+    'IA2.1.2': ['fenetre-contexte'],
     '1.4.3': ['tlc'],
     '2.2.2': ['mco-carres'],
     '2.2.3': ['point-influent'],
@@ -234,7 +272,7 @@ EPREUVES = [
          refaire=['3.3.1', '3.3.2', '3.4.1', '3.5.1', '4.1.2', '4.2.2', '4.2.3'],
          flash=['student-decision', 'intervalle-confiance', 'fisher-r2', 'fisher-scr', 'r2-ajuste', 'effet-marginal-quadratique']),
     dict(id='final', titre='Examen final', cours='econometrie', sous_titre='Un problème complet sur les chapitres 2 à 4',
-         format='Le sujet est un problème du type « Problème d’économétrie » : écriture matricielle, propriétés des MCO, tests, autocorrélation, changement structurel, hétéroscédasticité. Les chapitres 5 et 6 sont hors programme ; le chapitre 1 est supposé acquis.',
+         format='Le sujet est un problème du type « Problème d’économétrie » : écriture matricielle, propriétés des MCO, tests, autocorrélation, changement structurel, hétéroscédasticité. Les chapitres 5 à 7 sont hors programme ; le chapitre 1 est supposé acquis.',
          tirage=0, exos=['econ7', 'econ6', 'econ3'],
          sections=['2', '3', '4'],
          refaire=['2.2.2', '2.4.1', '2.4.2', '2.4.3', '3.2.1', '3.3.1', '3.3.2', '3.3.3', '3.5.1', '4.2.3'],
@@ -242,12 +280,12 @@ EPREUVES = [
     dict(id='dm', titre='Data mining', cours='data-mining', sous_titre='', alternance=True,
          format='Les années impaires, l’examen porte sur l’AFC et la CAH ; les années paires, sur l’ANOVA à deux facteurs et l’ACP.',
          tirage=0, exos_impaires=['dm4', 'dm3'], exos_paires=['dm1', 'dm2'],
-         sections=['B.2', 'B.3', 'B.4', 'B.5', 'B.6', 'B.7'],
+         sections=['B.2', 'B.2m', 'B.3', 'B.4', 'B.5', 'B.6', 'B.7'],
          refaire=[],
          flash=['chi2-independance', 'distance-ward', 'centrer-reduire', 'valeurs-propres-sym']),
-    dict(id='appliquee', titre='Économétrie appliquée', cours='econometrie-appliquee', sous_titre='Programmer en R et en Python, le trading algorithmique, les données de panel',
-         format='Le chapitre 1 (apprendre à coder en R et en Python, étude complète), le chapitre 2 (application de l’intelligence artificielle à la bourse) et le chapitre 3 (données de panel et évaluation des politiques).',
-         tirage=0, exos=['econ12'], sections=['A.5', 'B.9', 'EA.3'], refaire=[], flash=[]),
+    dict(id='appliquee', titre='Économétrie appliquée', cours='econometrie-appliquee', sous_titre='Programmer en R et en Python, le trading algorithmique, les données de panel, l’évaluation des politiques',
+         format='Le chapitre 1 (apprendre à coder en R et en Python, étude complète), le chapitre 2 (application de l’intelligence artificielle à la bourse), le chapitre 3 (données de panel et évaluation des politiques) et le chapitre 4 (méthodes quasi expérimentales).',
+         tirage=0, exos=['econ12'], sections=['A.5', 'B.9', 'EA.3', 'EA.4'], refaire=[], flash=[]),
 ]
 
 
@@ -308,3 +346,8 @@ INTROS = {
         "avant l'épreuve.",
     ],
 }
+
+# Pages fusionnées (pages_site.FUSIONS) : les données de la page absorbée rejoignent la page conservée
+from pages_site import fusionner as _fusionner  # noqa: E402
+for _d in (GENERATEURS if isinstance(GENERATEURS, dict) and all(isinstance(v, list) for v in GENERATEURS.values()) else {}, DANS_LES_SUJETS, FLASH, FIGURES):
+    _fusionner(_d)

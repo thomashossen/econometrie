@@ -1,0 +1,65 @@
+\subsection{Les $k$ plus proches voisins}
+
+\subsubsection{Le principe}
+
+La méthode des $k$ plus proches voisins, introduite par Fix et Hodges en 1951 et étudiée par \citet{CoverHart1967}, est sans doute la plus simple des méthodes d'apprentissage supervisé : pour prédire la classe d'un nouvel individu, on cherche les $k$ individus du jeu d'entraînement qui lui ressemblent le plus, et on lui attribue la classe la plus fréquente parmi eux. Elle n'estime aucun paramètre : le modèle, c'est le jeu d'entraînement lui-même.
+
+\begin{defi}[Règle des $k$ plus proches voisins]
+On dispose d'un jeu d'entraînement de $n$ couples $(\textbf{x}_i,y_i)$ et d'une distance $d$ entre vecteurs de variables explicatives, en général la distance euclidienne. Pour un point $\textbf{x}$, on note $V_k(\textbf{x})$ l'ensemble des indices des $k$ observations les plus proches de $\textbf{x}$. En classification, la prédiction est la classe majoritaire parmi les $y_i$, $i\in V_k(\textbf{x})$ ; en régression, c'est leur moyenne :
+$$\widehat{f}(\textbf{x})=\dfrac{1}{k}\dsum{i\in V_k(\textbf{x})}{}y_i$$
+\end{defi}
+
+La distance euclidienne additionne des écarts au carré : une variable exprimée en grandes unités, comme un revenu en euros, écraserait une variable exprimée en petites unités, comme un nombre d'enfants. On réduit donc les variables avant de calculer les distances, avec les moyennes et les écarts-types du jeu d'entraînement ; les variables qualitatives sont encodées en indicatrices (page \lien{B.2.0}). La méthode n'a pas de phase d'entraînement, mais chaque prédiction demande de calculer les $n$ distances au point à classer, ce qui devient coûteux sur de grandes bases.
+
+\subsubsection{Le choix de $k$ et le fléau de la dimension}
+
+Le nombre de voisins $k$ règle le compromis biais-variance (page \lien{B.2.1a}). Avec $k=1$, la frontière de décision épouse chaque observation : le biais est faible, mais la variance élevée, car une seule observation mal étiquetée crée un îlot autour d'elle. Avec $k=n$, tous les individus reçoivent la classe majoritaire : la variance est nulle, mais le biais maximal.
+
+\begin{prop}[Erreur d'entraînement du plus proche voisin]
+Si les $\textbf{x}_i$ du jeu d'entraînement sont deux à deux distincts, la règle du plus proche voisin ($k=1$) ne commet aucune erreur sur le jeu d'entraînement.
+\end{prop}
+
+\begin{proof}
+Pour une observation $\textbf{x}_i$ du jeu d'entraînement, on a $d(\textbf{x}_i,\textbf{x}_i)=0$, alors que $d(\textbf{x}_i,\textbf{x}_j)>0$ pour tout $j\neq i$ : son plus proche voisin est elle-même, et la règle lui attribue sa propre classe $y_i$.
+\end{proof}
+
+L'erreur d'entraînement ne dit donc rien de la valeur de $k$ à retenir : on choisit $k$ par validation croisée. \citet{CoverHart1967} montrent néanmoins que, lorsque $n$ tend vers l'infini, l'erreur de la règle du plus proche voisin ne dépasse pas le double de l'erreur de Bayes, la plus petite erreur atteignable : un résultat remarquable pour une règle aussi simple. Cette garantie suppose toutefois que les voisins soient vraiment proches, ce qui devient faux quand le nombre de variables augmente.
+
+\begin{prop}[Fléau de la dimension]
+On suppose les observations uniformément réparties dans l'hypercube $[0,1]^p$. Pour qu'un hypercube de côté $c$ contienne en moyenne une proportion $r$ des observations, il faut :
+$$c=r^{1/p}$$
+\end{prop}
+
+\begin{proof}
+La proportion moyenne d'observations contenues dans un hypercube inclus dans $[0,1]^p$ est égale à son volume, $c^p$. L'égalité $c^p=r$ donne le résultat.
+\end{proof}
+
+Pour réunir 1~\% des observations, il suffit d'un intervalle de longueur 0,01 avec une variable, mais il faut un hypercube de côté $0{,}01^{1/10}\approx 0{,}63$ avec dix variables : les « plus proches » voisins couvrent alors près des deux tiers de l'étendue de chaque variable, et ne sont plus proches du tout. En grande dimension, les distances entre points deviennent presque toutes égales, et la méthode perd son sens. On réduit alors la dimension au préalable, par exemple par une analyse en composantes principales (chapitre \lien{B.4}), ou l'on préfère des modèles qui sélectionnent les variables utiles, comme les arbres.
+
+\subsubsection{Mise en pratique sur les iris}
+
+\begin{code}
+On reprend le partage des iris utilisé pour les arbres de décision et les réseaux de neurones : 120 fleurs pour l'entraînement, 30 pour le test. Les quatre mesures sont réduites avec les moyennes et les écarts-types du jeu d'entraînement, puis $k$ est choisi par validation croisée « un contre tous » :
+
+\begin{lstlisting}
+library(class) # Fonctions knn et knn.cv
+library(caTools)
+data(iris)
+set.seed(1)
+sample <- sample.split(iris, SplitRatio = 0.80) # Même partage que pour les arbres et les réseaux de neurones
+train <- subset(iris, sample == TRUE)
+test <- subset(iris, sample == FALSE)
+moy <- colMeans(train[, 1:4]); et <- apply(train[, 1:4], 2, sd)
+Xtrain <- scale(train[, 1:4], center = moy, scale = et) # Réduction avec les moyennes et écarts-types d'entraînement
+Xtest <- scale(test[, 1:4], center = moy, scale = et)
+erreur <- sapply(1:25, function(k) mean(knn.cv(Xtrain, train$Species, k = k) != train$Species))
+round(erreur, 3) # Erreur de validation croisée « un contre tous » pour k = 1, ..., 25
+k <- which.min(erreur)
+pred <- knn(Xtrain, Xtest, train$Species, k = k)
+table(pred, test$Species) # Matrice de confusion sur le jeu de test
+mean(pred == test$Species)
+mean(knn(Xtrain, Xtrain, train$Species, k = 1) == train$Species) # 1 plus proche voisin : aucune erreur d'entraînement
+\end{lstlisting}
+
+L'erreur de validation croisée vaut 5~\% pour $k=1$, descend à 2,5~\% entre $k=8$ et $k=11$, puis remonte jusqu'à 7,5~\% pour $k=25$ : c'est la courbe en U du compromis biais-variance. Avec $k=8$, la plus petite valeur qui minimise l'erreur, 27 des 30 fleurs du jeu de test sont bien classées, soit 90~\% ; toutes les erreurs portent sur les espèces versicolor et virginica, qui se chevauchent, les setosa étant toutes reconnues. Le plus proche voisin, lui, classe correctement les 120 fleurs d'entraînement, conformément à la proposition, sans être meilleur en validation croisée.
+\end{code}

@@ -8,7 +8,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(ICI))
 from i18n.donnees import cle  # noqa: E402
 from ts.gen_trad import paires  # noqa: E402
-from ia5 import ia5_qcm, ia5_misc, ia_retenir, ia_qcm_plus, ia_exos_plus  # noqa: E402
+from ia5 import ia5_qcm, ia5_misc, ia_retenir, ia_qcm_plus, ia_exos_plus, ia_exos_plus2  # noqa: E402
 
 
 def main():
@@ -17,6 +17,8 @@ def main():
     paires(ia_qcm_plus.FR, ia_qcm_plus.EN, out)
     paires(ia_exos_plus.FIN, ia_exos_plus.FIN_EN, out)
     paires(ia_exos_plus.TITRES, ia_exos_plus.TITRES_EN, out)
+    paires(ia_exos_plus2.FIN, ia_exos_plus2.FIN_EN, out)
+    paires(ia_exos_plus2.TITRES, ia_exos_plus2.TITRES_EN, out)
     paires(ia5_misc.FIN, ia5_misc.FIN_EN, out)
     paires(ia5_misc.TITRES, ia5_misc.TITRES_EN, out)
     paires(ia5_misc.GL_FR, ia5_misc.GL_EN, out)

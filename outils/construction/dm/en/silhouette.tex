@@ -1,0 +1,77 @@
+\subsection{Silhouette index and association rules}
+
+\subsubsection{The silhouette index}
+
+Within-cluster inertia always decreases when clusters are added: on its own, it cannot be used to choose their number. The silhouette index of \citet{Rousseeuw1987} compares, for each individual, its closeness to its own cluster and its closeness to the neighbouring cluster. It depends only on the distances between individuals, and therefore applies to any partition, whether it comes from a HAC, from $k$-\emph{means} or from another method.
+
+\begin{defi}[Silhouette index]
+Consider a partition of the individuals into $k\geq 2$ clusters and a distance $d$ between individuals. For an individual $i$ of cluster $C$, we write $a(i)$ for the mean distance between $i$ and the other individuals of $C$, and $b(i)$ for the smallest of the mean distances between $i$ and the individuals of another cluster. The silhouette index of $i$ is:
+$$s(i):=\dfrac{b(i)-a(i)}{\max\left(a(i),b(i)\right)}$$
+with the convention $s(i)=0$ if $i$ is alone in its cluster. The mean silhouette of the partition is the mean of the $s(i)$ over all individuals.
+\end{defi}
+
+The index lies between $-1$ and $1$. It is close to 1 when the individual is much closer to its cluster than to the neighbouring cluster, close to 0 when it lies on the boundary between two clusters, and negative when it is on average closer to another cluster than to its own, which suggests that it is misclassified. The number of clusters is chosen so as to make the mean silhouette as large as possible. \citet{KaufmanRousseeuw1990} propose an indicative reading: above 0.7, the structure is strong; between 0.5 and 0.7, it is reasonable; between 0.25 and 0.5, it is weak; below, no clear structure emerges.
+
+\begin{code}
+Let us return to the decathlon example. The \texttt{cluster} package computes the silhouette index of each athlete for the partition into three clusters obtained by $k$-\emph{means}, then the mean silhouette of the best partitions into 2 to 6 clusters:
+
+\begin{lstlisting}[firstnumber = 35]
+library(cluster)
+d <- dist(coord) # Distances euclidiennes entre les athlètes, sur les cinq premiers axes de l'ACP
+sil <- silhouette(km$cluster, d) # Indice de silhouette de chaque athlète
+round(sil[, "sil_width"], 2)
+mean(sil[, "sil_width"]) # Silhouette moyenne de la partition en trois classes
+moy <- sapply(2:6, function(k) {set.seed(1); cl <- kmeans(coord, centers = k, nstart = 25)$cluster
+                                mean(silhouette(cl, d)[, "sil_width"])})
+round(moy, 3) # Silhouette moyenne pour k = 2, ..., 6
+\end{lstlisting}
+
+The mean silhouette is 0.132 for two clusters, 0.175 for three, then 0.160, 0.162 and 0.165 for four, five and six clusters: the partition into three clusters is the best according to this criterion, which confirms the choice made on the dendrogram. But the value remains low: no athlete exceeds 0.39, and Yurkov, at 0.02, is almost equidistant from his cluster and the neighbouring cluster. With eleven individuals described by five coordinates, the clusters exist, but they touch each other: they summarise athlete profiles rather than separate clearly distinct groups.
+\end{code}
+
+\subsubsection{Association rules}
+
+Association rules, introduced by \citet{Agrawal1993}, look for the products that are often bought together, from till receipts: this is market basket analysis. More generally, they apply to any database of transactions, each being a set of items: pages viewed during a visit, options chosen, symptoms observed.
+
+\begin{defi}[Support, confidence and lift]
+Consider a database of $n$ transactions. The support of a set of items $A$, written $s(A)$, is the proportion of transactions that contain all the items of $A$. An association rule $A\Rightarrow B$ links two disjoint sets of items. Its confidence and its lift are:
+$$c(A\Rightarrow B):=\dfrac{s(A\cup B)}{s(A)}\qquad\text{lift}(A\Rightarrow B):=\dfrac{c(A\Rightarrow B)}{s(B)}=\dfrac{s(A\cup B)}{s(A)\,s(B)}$$
+\end{defi}
+
+The confidence estimates the conditional probability of buying $B$ given that $A$ is bought. The lift compares it with the probability of buying $B$ unconditionally: a lift greater than 1 signals a positive association, a lift equal to 1 independence, a lift less than 1 a negative association. The lift is symmetric in $A$ and $B$, unlike the confidence. The rules whose support and confidence exceed thresholds set in advance are kept, then ranked by decreasing lift. A high confidence is not enough: if almost all customers buy bread, the rule “jam $\Rightarrow$ bread” has a high confidence without revealing anything in particular.
+
+With $p$ items, there are $2^p-1$ non-empty sets: they cannot all be examined. The Apriori algorithm relies on the following property.
+
+\begin{prop}[Apriori principle]
+If $A\subset B$, then $s(B)\leq s(A)$. Consequently, if a set of items is not frequent, that is, if its support is below the threshold, no set that contains it is frequent.
+\end{prop}
+
+\begin{proof}
+Any transaction that contains all the items of $B$ contains in particular those of $A$: the transactions counted in $s(B)$ are also counted in $s(A)$, hence the inequality.
+\end{proof}
+
+The algorithm therefore first looks for the frequent items, then forms pairs only from these, triples only from the frequent pairs, and so on: at each step, the candidates that contain a non-frequent set are discarded without computation. It finally builds the rules from the frequent sets.
+
+\begin{code}
+Consider ten fictitious till receipts from a bakery. The code builds the binary table of purchases, computes the support of each product, then the confidence and lift of all the rules between two products, and keeps those whose support reaches 0.3 and whose confidence reaches 0.6:
+
+\begin{lstlisting}[firstnumber = 1]
+paniers <- list(c("pain", "beurre", "confiture"), c("pain", "beurre"), c("pain", "lait"),
+                c("croissant", "café"), c("pain", "beurre", "lait"), c("croissant", "café", "lait"),
+                c("pain", "beurre", "confiture", "café"), c("croissant", "café"),
+                c("pain", "confiture"), c("pain", "beurre", "café"))
+produits <- sort(unique(unlist(paniers)))
+X <- t(sapply(paniers, function(p) as.integer(produits %in% p))) # Un ticket par ligne, un produit par colonne
+colnames(X) <- produits
+support <- colMeans(X) # Support de chaque produit
+regles <- expand.grid(A = produits, B = produits, stringsAsFactors = FALSE)
+regles <- subset(regles, A != B) # Toutes les règles A => B entre deux produits
+regles$support <- mapply(function(a, b) mean(X[, a] * X[, b]), regles$A, regles$B)
+regles$confiance <- regles$support / support[regles$A]
+regles$lift <- regles$confiance / support[regles$B]
+retenues <- subset(regles, support >= 0.3 & confiance >= 0.6) # Seuils de support et de confiance
+retenues[order(-retenues$lift), ]
+\end{lstlisting}
+
+Bread appears on seven receipts, butter and coffee on five, jam, milk and croissant on three. Five rules pass both thresholds. The rules “croissant $\Rightarrow$ coffee” and “coffee $\Rightarrow$ croissant” have the highest lift, equal to 2: customers who buy a croissant buy coffee twice as often as customers as a whole. The rule “butter $\Rightarrow$ bread” has a confidence of 1, but a lift of only 1.43, because bread is very frequent anyway. On real data, with thousands of receipts and products, an implementation of Apriori is used, such as R's \texttt{arules} package or Python's \texttt{mlxtend} library.
+\end{code}

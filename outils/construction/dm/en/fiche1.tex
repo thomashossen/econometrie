@@ -1,30 +1,15 @@
-\subsection{Conclusion on supervised learning models}
+\subsection{Conclusion on the main supervised learning models}
 
-This sheet gathers the results of the chapter in a form that can be used directly for revision. Each heading refers to the page of the course where the notion is presented and illustrated.
+The models of this chapter all fit into the framework of chapter \lien{B.2}: they are trained on a training set, their hyperparameters are tuned by cross-validation and they are evaluated on a test set. The $k$ nearest neighbours estimate no parameter and predict from the most similar observations. Decision trees are readable but unstable, random forests stabilise them by aggregating many trees, SVMs look for the maximum-margin boundary, possibly after an embedding through a kernel, and neural networks chain linear combinations and activation functions.
 
-\begin{retenir}
-Supervised learning looks, from labelled examples, for the predictor that minimises the risk, that is, the expectation of a loss function. A model is judged on data that were not used to train it: the training error always decreases as complexity increases, whereas the test error eventually rises again, which signals overfitting. Cross-validation is used to choose the hyperparameters, the confusion matrix and the ROC curve to measure the quality of a classification. Decision trees are readable but unstable, random forests stabilise them by aggregating many trees, SVMs look for the maximum-margin boundary, possibly after an embedding through a kernel, and neural networks chain linear combinations and activation functions.
-\end{retenir}
-
-\subsubsection{The framework and the evaluation of a model}
-
-A data set $\mathcal D_n$ of $n$ observations $(X_i,Y_i)$ is available, and is split into a training set $\mathcal S$ and a test set $\mathcal T$, often in the proportion 80~\%~/~20~\%. The predictor $f^*$ is chosen on $\mathcal S$ to minimise the risk, then evaluated on $\mathcal T$ (section \lien{B.2.1}). For a binary target variable, the confusion matrix of the test set gives the numbers $t_1$ and $t_0$ of 1s and 0s correctly predicted, $f_1$ and $f_0$ of 1s and 0s wrongly predicted, hence the following measures:
-$$\begin{aligned}\text{Accuracy}&=\dfrac{t_1+t_0}{t_1+t_0+f_1+f_0}&\qquad\text{Precision}&=\dfrac{t_1}{t_1+f_1}\\\text{Recall}&=\dfrac{t_1}{t_1+f_0}&\qquad\text{Specificity}&=\dfrac{t_0}{t_0+f_1}\end{aligned}$$
-The recall is the true positive rate, and one minus the specificity is the false positive rate. The ROC curve plots the former against the latter as the decision threshold varies; the area under this curve, the AUC, is the probability that an individual of class 1 receives a higher score than an individual of class 0. It equals $0{,}5$ for a random ranking and 1 for a perfect ranking (section \lien{B.2.1a}).
-
-\subsubsection{Bias, variance and choice of complexity}
-
-The prediction error at a point breaks down into an irreducible error, the squared bias and the variance of the estimator (section \lien{B.2.1a}):
-$$\E{\left(Y-\widehat g(x)\right)^2}=\sigma^2+\left(g(x)-\E{\widehat g(x)}\right)^2+\Var{\widehat g(x)}$$
-A model that is too simple is biased (underfitting), a model that is too flexible is highly variable (overfitting). Its complexity, that is, its hyperparameters, is therefore set by minimising the $K$-fold cross-validation error, computed on the training set only, each fold serving in turn as the validation sample:
-$$\text{CV}_K=\dfrac{1}{K}\dsum{k=1}{K}\widehat R_k$$
-The following table summarises the four families of models of the chapter.
+\subsubsection{Five models}
 
 \begin{center}
 \begin{tabular}{|l|l|l|}
 \hline
 Model & Principle & Strengths and limits\\
 \hline
+$k$ nearest neighbours (\lien{B.2.1k}) & vote of the $k$ closest observations & no parameter, sensitive to dimension\\
 Decision tree (\lien{B.2.2}) & successive splits that reduce impurity & readable, but very unstable\\
 Random forest (\lien{B.2.2}) & vote of trees trained on randomly drawn samples & robust, OOB error, less readable\\
 SVM (\lien{B.2.3}) & maximum-margin separating hyperplane & non-linear boundaries thanks to kernels\\
@@ -33,24 +18,24 @@ Neural network (\lien{B.2.4}) & layers of linear combinations and activation fun
 \end{tabular}
 \end{center}
 
-At each node, a tree chooses the variable $X_j$ and the threshold $s_j$ that minimise the Gini index of the child nodes, $G=1-p_1^2-\cdots-p_d^2$, where $p_k$ is the proportion of observations in category $C_k$. A forest aggregates $T$ trees, each trained on about two thirds of the observations (\emph{bagging}); the error made by each tree on the observations it has not seen gives the OOB error. An SVM looks for the hyperplane $\lambda_0+\lambda_1x_1+\cdots+\lambda_px_p=0$ that maximises the distance to the nearest point, while tolerating errors charged by a loss function. A neuron computes $\phi(b_0+b_1X_1+\cdots+b_mX_m)$, where $\phi$ is an activation function (sigmoid, ReLU); the weights are adjusted by gradient descent.
+The $k$ nearest neighbours assign to a point the majority class of its $k$ neighbours, after scaling the variables; $k$ is chosen by cross-validation, and the method loses its meaning in high dimension, because a hypercube containing a proportion $r$ of the observations has side $r^{1/p}$. At each node, a tree chooses the variable $X_j$ and the threshold $s_j$ that minimise the Gini index of the child nodes, $G=1-p_1^2-\cdots-p_d^2$, where $p_k$ is the proportion of observations in category $C_k$. A forest aggregates $T$ trees, each trained on about two thirds of the observations (\emph{bagging}); the error made by each tree on the observations it has not seen gives the OOB error. An SVM looks for the hyperplane $\lambda_0+\lambda_1x_1+\cdots+\lambda_px_p=0$ that maximises the distance to the nearest point, while tolerating errors charged by a loss function. A neuron computes $\phi(b_0+b_1X_1+\cdots+b_mX_m)$, where $\phi$ is an activation function (sigmoid, ReLU); the weights are adjusted by gradient descent.
 
-\subsubsection{Standard method}
+\subsubsection{Choosing a model}
 
 \begin{enumerate}[leftmargin=*]
-\item Define the variable to be predicted and the explanatory variables, then split the data into a training set and a test set after fixing the random seed.
-\item Choose the hyperparameters (depth of a tree, number of trees, kernel and cost of an SVM, number of neurons) by cross-validation on the training set only.
-\item Re-estimate the selected model on the whole training set.
-\item Evaluate this model only once on the test set: confusion matrix, accuracy, recall, specificity and AUC.
-\item Compare the result with that of a simple reference model, such as predicting the majority class or a logistic regression.
+\item Start with a simple reference model: the majority class, then a logistic or linear regression.
+\item Scale the variables for the models that use distances or scalar products: $k$ nearest neighbours, SVMs, neural networks.
+\item Choose the hyperparameters of each candidate model by cross-validation on the training set: $k$, depth of a tree, number of trees, kernel and cost of an SVM, number of neurons.
+\item Compare the candidate models by their cross-validation error, then evaluate only the selected model on the test set.
+\item Prefer, for similar performance, the simplest and most readable model.
 \end{enumerate}
 
 \begin{vigilance}[Common mistakes]
 \begin{itemize}[leftmargin=*]
-\item Evaluating a model on its training data, which overestimates its performance.
-\item Choosing the hyperparameters or the variables using the test set, which then no longer measures the generalisation error.
-\item Centring, scaling or selecting the variables on all the data before the split, which creates information leakage.
-\item Judging an imbalanced classification on accuracy alone: with 95~\% of 0s, always predicting 0 gives an accuracy of 95~\%.
+\item Applying $k$ nearest neighbours, an SVM or a neural network to unscaled variables.
+\item Using nearest neighbours with a large number of variables, where distances lose their meaning.
+\item Interpreting a single tree as a stable description of the data, whereas a slight change in the sample can transform it.
 \item Reading the variable importance of a random forest as a causal effect.
+\item Concluding that a complex model is superior without having compared it with a simple reference model.
 \end{itemize}
 \end{vigilance}

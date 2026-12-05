@@ -741,3 +741,321 @@ Ajuster la direction de la question (degrés) ⟶ Adjust the direction of the qu
 Nombre k de passages transmis au modèle ⟶ Number k of passages passed to the model
 Passages et question dans un espace de plongement à deux dimensions ⟶ Passages and question in a two-dimensional embedding space
 Chaque passage du document (en gris) et la question (en rouge) sont représentés par un vecteur, leur plongement. La similarité cosinus entre la question et un passage est le cosinus de l’angle qui les sépare : elle vaut 1 pour deux directions identiques, 0 pour deux directions orthogonales, et ne dépend pas de la longueur des vecteurs. Le système transmet au modèle les k passages les plus similaires (en bleu). Les vrais plongements comptent des centaines de dimensions ; le plan sert seulement à visualiser le principe. ⟶ Each passage of the document (in grey) and the question (in red) are represented by a vector, their embedding. The cosine similarity between the question and a passage is the cosine of the angle between them: it equals 1 for two identical directions, 0 for two orthogonal directions, and does not depend on the length of the vectors. The system passes the k most similar passages (in blue) to the model. Real embeddings have hundreds of dimensions; the plane only serves to visualise the principle.
+## Figures ajoutées le 5 décembre 2026 (chapitres 1, 5 et 7 d’économétrie, data mining, économétrie appliquée, IA)
+<div class="fi-petit">Erreur sur les 80 points d’entraînement</div><div class="fi-grand" data-a style="font-size:26px"></div><div class="fi-petit">Erreur sur 400 points de test</div><div class="fi-grand" data-t style="font-size:26px"></div> ⟶ <div class="fi-petit">Error on the 80 training points</div><div class="fi-grand" data-a style="font-size:26px"></div><div class="fi-petit">Error on 400 test points</div><div class="fi-grand" data-t style="font-size:26px"></div>
+Nombre de voisins k ⟶ Number of neighbours k
+Points d’entraînement et frontière de décision des k plus proches voisins ⟶ Training points and decision boundary of the k nearest neighbours
+Deux classes (en bleu et en rouge) se chevauchent. Chaque point du plan est coloré selon la classe majoritaire de ses k plus proches voisins parmi les 80 points d’entraînement. Avec k = 1, la frontière épouse chaque point et l’erreur d’entraînement est nulle, mais l’erreur de test est élevée : c’est le surapprentissage. Quand k augmente, la frontière se lisse ; au-delà d’une certaine valeur, elle devient trop raide et l’erreur de test remonte. ⟶ Two classes (in blue and red) overlap. Each point of the plane is coloured according to the majority class of its k nearest neighbours among the 80 training points. With k = 1, the boundary follows every point and the training error is zero, but the test error is high: this is overfitting. As k increases, the boundary becomes smoother; beyond a certain value, it becomes too rigid and the test error rises again.
+<div class="fi-petit">Nombre de feuilles</div><div class="fi-grand" data-f style="font-size:26px"></div><div class="fi-petit">Erreur sur les données d’entraînement</div><div class="fi-grand" data-e style="font-size:26px"></div> ⟶ <div class="fi-petit">Number of leaves</div><div class="fi-grand" data-f style="font-size:26px"></div><div class="fi-petit">Error on the training data</div><div class="fi-grand" data-e style="font-size:26px"></div>
+Profondeur maximale de l’arbre ⟶ Maximum depth of the tree
+Découpages d’un arbre de décision ⟶ Splits of a decision tree
+À chaque nœud, l’arbre choisit la variable et le seuil qui réduisent le plus l’indice de Gini des deux nœuds fils ; chaque découpage est un trait noir parallèle à un axe. Les régions colorées sont les feuilles, qui prédisent leur classe majoritaire. Plus l’arbre est profond, plus l’erreur d’entraînement baisse, jusqu’à découper des régions autour de points isolés : un nouvel échantillon donne alors un arbre très différent, ce qui illustre l’instabilité des arbres. ⟶ At each node, the tree chooses the variable and the threshold that most reduce the Gini index of the two child nodes; each split is a black line parallel to an axis. The coloured regions are the leaves, which predict their majority class. The deeper the tree, the lower the training error, until isolated points are singled out: a new sample then gives a very different tree, which illustrates the instability of trees.
+<div class="fi-petit">Demi-marge de la droite choisie</div><div class="fi-grand" data-m style="font-size:26px"></div><div class="fi-petit">Demi-marge maximale (SVM)</div><div class="fi-grand" style="font-size:26px"> ⟶ <div class="fi-petit">Half-margin of the chosen line</div><div class="fi-grand" data-m style="font-size:26px"></div><div class="fi-petit">Maximum half-margin (SVM)</div><div class="fi-grand" style="font-size:26px">
+Orientation de la droite (degrés) ⟶ Orientation of the line (degrees)
+Afficher la droite de marge maximale → ⟶ Show the maximum-margin line →
+Droite séparatrice et marge ⟶ Separating line and margin
+aucune ⟶ none
+Aucune droite de cette orientation ne sépare les deux classes. ⟶ No line with this orientation separates the two classes.
+C’est la droite de marge maximale : elle ne dépend que des points cerclés, les vecteurs de support. ⟶ This is the maximum-margin line: it depends only on the circled points, the support vectors.
+Les points cerclés, les plus proches de la droite, fixent la marge. ⟶ The circled points, closest to the line, set the margin.
+Pour une orientation donnée, la droite séparatrice (en noir) est placée à égale distance des deux classes ; les droites en pointillés passent par les points les plus proches, et l’écart entre elles est la marge. Le SVM choisit l’orientation qui rend cette marge maximale. Seuls les points cerclés, les vecteurs de support, déterminent la solution : déplacer un autre point sans franchir les pointillés ne la change pas. ⟶ For a given orientation, the separating line (in black) is placed equidistant from the two classes; the dashed lines pass through the closest points, and the gap between them is the margin. The SVM chooses the orientation that maximises this margin. Only the circled points, the support vectors, determine the solution: moving another point without crossing the dashed lines does not change it.
+<div class="fi-petit">Sortie du réseau en x = 0</div><div class="fi-grand" data-s style="font-size:26px"></div> ⟶ <div class="fi-petit">Network output at x = 0</div><div class="fi-grand" data-s style="font-size:26px"></div>
+Fonction d’activation ⟶ Activation function
+sigmoïde ⟶ sigmoid
+tangente hyperbolique ⟶ hyperbolic tangent
+Poids du neurone 1 ⟶ Weight of neuron 1
+Biais du neurone 1 ⟶ Bias of neuron 1
+Poids du neurone 2 ⟶ Weight of neuron 2
+Biais du neurone 2 ⟶ Bias of neuron 2
+Signe du neurone 2 dans la sortie ⟶ Sign of neuron 2 in the output
+Sorties des deux neurones et du réseau ⟶ Outputs of the two neurons and of the network
+Chaque neurone calcule φ(wx + b) : le poids règle la pente de la transition, le biais sa position. Les sorties des deux neurones (en pointillés bleus et verts) sont combinées en une sortie (en orange). Avec la sigmoïde et un signe négatif, la différence de deux marches décalées forme une « bosse » : en additionnant assez de bosses, un réseau à une couche cachée peut approcher n’importe quelle fonction continue. ⟶ Each neuron computes φ(wx + b): the weight sets the slope of the transition, the bias its position. The outputs of the two neurons (in dashed blue and green) are combined into one output (in orange). With the sigmoid and a negative sign, the difference of two shifted steps forms a “bump”: by adding enough bumps, a network with one hidden layer can approximate any continuous function.
+<div class="fi-petit">Statistique du khi-deux</div><div class="fi-grand" data-k style="font-size:26px"></div><div class="fi-petit">Inertie totale Φ² = χ²/n</div><div class="fi-grand" data-p style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div> ⟶ <div class="fi-petit">Chi-square statistic</div><div class="fi-grand" data-k style="font-size:26px"></div><div class="fi-petit">Total inertia Φ² = χ²/n</div><div class="fi-grand" data-p style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>
+Paris ⟶ Paris
+Province ⟶ Provinces
+Train ⟶ Train
+Voiture ⟶ Car
+Avion ⟶ Plane
+Paris, train ⟶ Paris, train
+Paris, voiture ⟶ Paris, car
+Paris, avion ⟶ Paris, plane
+Province, train ⟶ Provinces, train
+Province, voiture ⟶ Provinces, car
+Province, avion ⟶ Provinces, plane
+Profils-lignes comparés au profil moyen ⟶ Row profiles compared with the average profile
+Profil moyen ⟶ Average profile
+Seuil du test au niveau de 5 % (2 degrés de liberté) : 5,99.  ⟶ Test threshold at the 5% level (2 degrees of freedom): 5.99. 
+On rejette l’indépendance. ⟶ Independence is rejected.
+On ne rejette pas l’indépendance. ⟶ Independence is not rejected.
+Les curseurs fixent les effectifs d’un tableau de contingence croisant la région de résidence et le mode de transport. Chaque barre est un profil-ligne : la répartition des modes de transport dans une région. Sous l’indépendance, tous les profils-lignes sont égaux au profil moyen. La statistique du khi-deux mesure l’écart entre les profils, et l’inertie totale Φ² = χ²/n, que l’AFC décompose sur ses axes, en est la version rapportée à l’effectif. ⟶ The sliders set the counts of a contingency table crossing the region of residence and the mode of transport. Each bar is a row profile: the distribution of modes of transport in a region. Under independence, all row profiles are equal to the average profile. The chi-square statistic measures the gap between the profiles, and the total inertia Φ² = χ²/n, which CA decomposes along its axes, is its version divided by the sample size.
+Sexe ⟶ Sex
+Âge ⟶ Age
+jeune ⟶ young
+âgé ⟶ old
+Transport ⟶ Transport
+train ⟶ train
+voiture ⟶ car
+vélo ⟶ bike
+Individu 6,  ⟶ Individual 6, 
+<tr><th style="padding:2px 6px;text-align:left">Total</th> ⟶ <tr><th style="padding:2px 6px;text-align:left">Total</th>
+<div class="fi-petit" style="margin-bottom:4px">Tableau de Burt</div><table class="fi-table" style="font-size:13px;border-collapse:collapse"><tr><th></th> ⟶ <div class="fi-petit" style="margin-bottom:4px">Burt table</div><table class="fi-table" style="font-size:13px;border-collapse:collapse"><tr><th></th>
+Chaque ligne du tableau disjonctif contient exactement trois 1, un par question. Les blocs grisés du tableau de Burt, sur la diagonale, sont diagonaux : ils donnent les effectifs de chaque modalité. ⟶ Each row of the disjunctive table contains exactly three 1s, one per question. The grey blocks of the Burt table, on the diagonal, are diagonal: they give the counts of each category.
+Six individus répondent à trois questions. Le tableau disjonctif complet consacre une colonne à chaque modalité et met un 1 dans la colonne de la réponse choisie. Le tableau de Burt croise toutes les modalités : il juxtapose tous les tableaux de contingence des questions prises deux à deux. Modifier les réponses de l’individu 6 met à jour les deux tableaux ; l’ACM est l’AFC de l’un ou de l’autre. ⟶ Six individuals answer three questions. The complete disjunctive table devotes one column to each category and puts a 1 in the column of the chosen answer. The Burt table crosses all the categories: it puts side by side all the contingency tables of the questions taken two by two. Changing the answers of individual 6 updates both tables; MCA is the CA of either one.
+<div class="fi-petit">Estimation par doubles différences</div><div class="fi-grand" data-d style="font-size:26px"></div><div class="fi-petit">Vrai effet</div><div class="fi-grand" data-v style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div> ⟶ <div class="fi-petit">Difference-in-differences estimate</div><div class="fi-grand" data-d style="font-size:26px"></div><div class="fi-petit">True effect</div><div class="fi-grand" data-v style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>
+Effet de la politique ⟶ Effect of the policy
+Écart de pente annuel du groupe traité, hors politique ⟶ Annual slope gap of the treated group, excluding the policy
+année ⟶ year
+Évolution du groupe traité et du groupe témoin ⟶ Evolution of the treated group and of the control group
+Tendances parallèles : les doubles différences retrouvent l’effet. ⟶ Parallel trends: difference-in-differences recovers the effect.
+Les tendances ne sont pas parallèles avant 2020 : le biais vaut  ⟶ Trends are not parallel before 2020: the bias is 
+Le groupe témoin (en bleu) et le groupe traité (en rouge) sont observés de 2016 à 2023 ; la politique s’applique au groupe traité à partir de 2020. Les pointillés rouges montrent ce qu’aurait été le groupe traité sans la politique, les pointillés gris l’évolution que supposent les doubles différences, parallèle à celle du groupe témoin. Si les tendances divergent avant 2020, l’écart de pente se prolonge et les doubles différences l’attribuent à tort à la politique : c’est ce que révèlent les coefficients avant la réforme d’une étude d’événement. ⟶ The control group (in blue) and the treated group (in red) are observed from 2016 to 2023; the policy applies to the treated group from 2020. The red dots show what the treated group would have been without the policy, the grey dashes the evolution assumed by difference-in-differences, parallel to that of the control group. If trends diverge before 2020, the slope gap continues and difference-in-differences wrongly attributes it to the policy: this is what the pre-reform coefficients of an event study reveal.
+<div class="fi-petit">Effet estimé au seuil</div><div class="fi-grand" data-e style="font-size:26px"></div><div class="fi-petit">Vrai effet : 1 · observations utilisées</div><div class="fi-grand" data-n style="font-size:26px"></div> ⟶ <div class="fi-petit">Estimated effect at the threshold</div><div class="fi-grand" data-e style="font-size:26px"></div><div class="fi-petit">True effect: 1 · observations used</div><div class="fi-grand" data-n style="font-size:26px"></div>
+Fenêtre h (points de part et d’autre du seuil) ⟶ Bandwidth h (points on either side of the threshold)
+note à l’examen ⟶ exam mark
+Régression sur discontinuité ⟶ Regression discontinuity
+Les élèves dont la note atteint 10 reçoivent une bourse, qui augmente d’un point leur note de l’année suivante. La relation entre les deux notes (en pointillés noirs) n’est pas linéaire. On ajuste une droite de chaque côté du seuil, sur les seules observations de la fenêtre (en couleur), en pondérant davantage les plus proches ; l’effet estimé est l’écart entre les deux droites au seuil. Une fenêtre étroite donne une estimation sans biais mais variable ; une fenêtre large, une estimation précise mais biaisée par la courbure. ⟶ Pupils whose mark reaches 10 receive a grant, which raises their mark the following year by one point. The relationship between the two marks (in dashed black) is not linear. A line is fitted on each side of the threshold, on the observations of the bandwidth only (in colour), giving more weight to the closest ones; the estimated effect is the gap between the two lines at the threshold. A narrow bandwidth gives an unbiased but variable estimate; a wide bandwidth, a precise estimate biased by the curvature.
+<div class="fi-petit">Pente des moindres carrés</div><div class="fi-grand" data-m style="font-size:26px"></div><div class="fi-petit">Pente des variables instrumentales</div><div class="fi-grand" data-v style="font-size:26px"></div><div class="fi-petit">Vraie pente : 1</div> ⟶ <div class="fi-petit">Least squares slope</div><div class="fi-grand" data-m style="font-size:26px"></div><div class="fi-petit">Instrumental variables slope</div><div class="fi-grand" data-v style="font-size:26px"></div><div class="fi-petit">True slope: 1</div>
+Corrélation entre X et la perturbation ⟶ Correlation between X and the disturbance
+Force de l’instrument (corrélation entre Z et X) ⟶ Strength of the instrument (correlation between Z and X)
+Nuage de points, vraie droite, droite des MCO et droite des variables instrumentales ⟶ Scatter plot, true line, OLS line and instrumental variables line
+On simule 200 observations de Y = X + u, où X est corrélée avec la perturbation u. La droite des moindres carrés (en rouge) s’écarte de la vraie droite (en pointillés noirs) d’autant plus que cette corrélation est forte, quelle que soit la taille de l’échantillon. L’instrument Z, corrélé avec X mais pas avec u, donne la pente des variables instrumentales (en bleu), Cov(Z, Y)/Cov(Z, X), proche de la vraie. Avec un instrument faible, cette pente devient très instable d’un échantillon à l’autre. ⟶ 200 observations of Y = X + u are simulated, where X is correlated with the disturbance u. The least squares line (in red) moves away from the true line (in dashed black) all the more as this correlation is strong, whatever the sample size. The instrument Z, correlated with X but not with u, gives the instrumental variables slope (in blue), Cov(Z, Y)/Cov(Z, X), close to the true one. With a weak instrument, this slope becomes very unstable from one sample to another.
+<div class="fi-petit">Écart-type des 400 estimations de la pente</div><div class="fi-grand" data-s style="font-size:26px"></div><div class="fi-petit">Écart-type théorique σ/(σₓ√n)</div><div class="fi-grand" data-t style="font-size:26px"></div> ⟶ <div class="fi-petit">Standard deviation of the 400 slope estimates</div><div class="fi-grand" data-s style="font-size:26px"></div><div class="fi-petit">Theoretical standard deviation σ/(σₓ√n)</div><div class="fi-grand" data-t style="font-size:26px"></div>
+Taille de l’échantillon n ⟶ Sample size n
+Loi des perturbations ⟶ Distribution of the disturbances
+exponentielle centrée ⟶ centred exponential
+Nouvelles simulations → ⟶ New simulations →
+pente estimée ⟶ estimated slope
+Distribution des 400 estimations de la pente ⟶ Distribution of the 400 slope estimates
+On estime 400 fois la pente du modèle Y = 2 + X + u sur des échantillons de taille n. L’histogramme se resserre autour de la vraie pente, 1, à la vitesse 1/√n : l’estimateur est convergent. Il se rapproche aussi de la loi normale (courbe rouge) quelle que soit la loi des perturbations, même asymétrique : c’est ce que garantit le théorème central limite, qui justifie les tests asymptotiques. ⟶ The slope of the model Y = 2 + X + u is estimated 400 times on samples of size n. The histogram tightens around the true slope, 1, at the rate 1/√n: the estimator is consistent. It also gets closer to the normal distribution (red curve) whatever the distribution of the disturbances, even asymmetric: this is what the central limit theorem guarantees, which justifies asymptotic tests.
+<div class="fi-petit">Déterminant ad − bc</div><div class="fi-grand" data-d style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div> ⟶ <div class="fi-petit">Determinant ad − bc</div><div class="fi-grand" data-d style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>
+Image du carré unité par la matrice ⟶ Image of the unit square under the matrix
+Déterminant nul : le carré est aplati sur une droite, la matrice n’est pas inversible.  ⟶ Zero determinant: the square is flattened onto a line, the matrix is not invertible. 
+Déterminant négatif : l’orientation est inversée.  ⟶ Negative determinant: the orientation is reversed. 
+Valeurs propres réelles :  ⟶ Real eigenvalues: 
+ ; leurs directions propres sont en vert. ⟶ ; their eigendirections are in green.
+Pas de valeur propre réelle : la matrice fait tourner le plan. ⟶ No real eigenvalue: the matrix rotates the plane.
+La matrice de coefficients a, b, c, d envoie le carré unité (en gris) sur un parallélogramme, construit sur ses deux colonnes (en bleu et en orange). L’aire du parallélogramme est la valeur absolue du déterminant, et son signe indique si l’orientation est conservée. Les droites vertes sont les directions propres : les vecteurs qu’elles portent sont seulement dilatés par la matrice, du facteur égal à la valeur propre. ⟶ The matrix with entries a, b, c, d maps the unit square (in grey) onto a parallelogram, built on its two columns (in blue and orange). The area of the parallelogram is the absolute value of the determinant, and its sign indicates whether the orientation is preserved. The green lines are the eigendirections: the vectors they carry are only stretched by the matrix, by the factor equal to the eigenvalue.
+<div class="fi-petit">Pente de la sécante (f(a + h) − f(a))/h</div><div class="fi-grand" data-s style="font-size:26px"></div><div class="fi-petit">Dérivée f′(a)</div><div class="fi-grand" data-d style="font-size:26px"></div> ⟶ <div class="fi-petit">Slope of the secant (f(a + h) − f(a))/h</div><div class="fi-grand" data-s style="font-size:26px"></div><div class="fi-petit">Derivative f′(a)</div><div class="fi-grand" data-d style="font-size:26px"></div>
+Fonction ⟶ Function
+Point a ⟶ Point a
+Pas h ⟶ Step h
+Courbe, sécante et tangente ⟶ Curve, secant and tangent
+La sécante (en rouge) passe par les points d’abscisses a et a + h de la courbe. Quand le pas h tend vers 0, sa pente tend vers le nombre dérivé f′(a), pente de la tangente (en pointillés bleus). La tangente est la meilleure approximation affine de la fonction au voisinage de a : f(a + h) ≈ f(a) + f′(a) h. ⟶ The secant (in red) passes through the points of the curve with abscissae a and a + h. As the step h tends to 0, its slope tends to the derivative f′(a), the slope of the tangent (in dashed blue). The tangent is the best affine approximation of the function near a: f(a + h) ≈ f(a) + f′(a) h.
+<div class="fi-petit">Espérance</div><div class="fi-grand" data-e style="font-size:26px"></div><div class="fi-petit">Variance</div><div class="fi-grand" data-v style="font-size:26px"></div> ⟶ <div class="fi-petit">Expectation</div><div class="fi-grand" data-e style="font-size:26px"></div><div class="fi-petit">Variance</div><div class="fi-grand" data-v style="font-size:26px"></div>
+Loi ⟶ Distribution
+binomiale B(n, p) ⟶ binomial B(n, p)
+Poisson P(λ) ⟶ Poisson P(λ)
+normale N(μ, σ²) ⟶ normal N(μ, σ²)
+exponentielle E(λ) ⟶ exponential E(λ)
+Premier paramètre ⟶ First parameter
+Second paramètre ⟶ Second parameter
+Loi de probabilité ou densité ⟶ Probability distribution or density
+Les curseurs règlent les paramètres de la loi choisie ; le trait rouge marque l’espérance. La loi binomiale B(n, p) compte les succès de n épreuves indépendantes, d’espérance np et de variance np(1 − p) ; la loi de Poisson a une espérance et une variance égales à λ ; la loi normale N(μ, σ²) est symétrique autour de μ ; la loi exponentielle de paramètre λ a pour espérance 1/λ et pour variance 1/λ². Pour n grand, la loi binomiale prend la forme d’une loi normale. ⟶ The sliders set the parameters of the chosen distribution; the red line marks the expectation. The binomial distribution B(n, p) counts the successes of n independent trials, with expectation np and variance np(1 − p); the Poisson distribution has expectation and variance both equal to λ; the normal distribution N(μ, σ²) is symmetric around μ; the exponential distribution with parameter λ has expectation 1/λ and variance 1/λ². For large n, the binomial distribution takes the shape of a normal distribution.
+<div class="fi-petit">Pente des MCO sur tout l’échantillon</div><div class="fi-grand" data-a style="font-size:24px"></div><div class="fi-petit">Pente des MCO sur les observations positives</div><div class="fi-grand" data-p style="font-size:24px"></div><div class="fi-petit">Vraie pente de la variable latente : 1 · part de zéros</div><div class="fi-grand" data-z style="font-size:24px"></div> ⟶ <div class="fi-petit">OLS slope on the whole sample</div><div class="fi-grand" data-a style="font-size:24px"></div><div class="fi-petit">OLS slope on the positive observations</div><div class="fi-grand" data-p style="font-size:24px"></div><div class="fi-petit">True slope of the latent variable: 1 · share of zeros</div><div class="fi-grand" data-z style="font-size:24px"></div>
+Constante de la variable latente ⟶ Intercept of the latent variable
+Variable censurée en zéro et droites ajustées ⟶ Variable censored at zero and fitted lines
+La variable latente suit la droite en pointillés noirs, de pente 1, mais on n’observe que sa partie positive : les observations censurées (en rouge) sont ramenées à zéro. L’espérance de la variable observée (en vert) n’est pas linéaire. Les moindres carrés sur tout l’échantillon (en orange) et sur les seules observations positives (en bleu) sous-estiment la pente, d’autant plus que la part de zéros est grande ; le maximum de vraisemblance du modèle Tobit corrige ce biais. ⟶ The latent variable follows the dashed black line, with slope 1, but only its positive part is observed: the censored observations (in red) are set to zero. The expectation of the observed variable (in green) is not linear. Least squares on the whole sample (in orange) and on the positive observations only (in blue) underestimate the slope, all the more as the share of zeros is large; maximum likelihood of the Tobit model corrects this bias.
+<div class="fi-petit">Pentes des quantiles d’ordres 0,1, 0,5 et 0,9</div><div class="fi-grand" data-p style="font-size:22px"></div><div class="fi-petit" data-st style="margin-top:6px"></div> ⟶ <div class="fi-petit">Slopes of the quantiles of orders 0.1, 0.5 and 0.9</div><div class="fi-grand" data-p style="font-size:22px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>
+Hétéroscédasticité (croissance de l’écart-type avec x) ⟶ Heteroscedasticity (growth of the standard deviation with x)
+Droites de régression quantile ⟶ Quantile regression lines
+Perturbations homoscédastiques : les droites sont presque parallèles. ⟶ Homoscedastic disturbances: the lines are almost parallel.
+L’écart entre les quantiles extrêmes croît avec x : la dispersion dépend de x. ⟶ The gap between the extreme quantiles grows with x: the dispersion depends on x.
+On simule Y = 2 + 0,5 x + (0,5 + h x) ε, où h règle l’hétéroscédasticité. Les droites de régression quantile d’ordres 0,1 (en bleu), 0,5 (en noir) et 0,9 (en rouge) minimisent la perte asymétrique ρτ ; la droite des moindres carrés est en pointillés orange. Sans hétéroscédasticité, les droites sont parallèles et ne diffèrent que par leur constante ; quand la dispersion croît avec x, leurs pentes s’écartent, comme dans le modèle de localisation-échelle. ⟶ Y = 2 + 0.5 x + (0.5 + h x) ε is simulated, where h sets the heteroscedasticity. The quantile regression lines of orders 0.1 (in blue), 0.5 (in black) and 0.9 (in red) minimise the asymmetric loss ρτ; the least squares line is in dashed orange. Without heteroscedasticity, the lines are parallel and differ only by their intercept; when the dispersion grows with x, their slopes diverge, as in the location-scale model.
+<div class="fi-petit">Probabilité de réussir toute la tâche</div><div class="fi-grand" data-p style="font-size:26px"></div><div class="fi-petit">Avec une vérification qui rattrape une partie des erreurs</div><div class="fi-grand" data-v style="font-size:26px"></div> ⟶ <div class="fi-petit">Probability of completing the whole task</div><div class="fi-grand" data-p style="font-size:26px"></div><div class="fi-petit">With a check that catches part of the errors</div><div class="fi-grand" data-v style="font-size:26px"></div>
+Fiabilité de chaque étape (%) ⟶ Reliability of each step (%)
+Nombre d’étapes de la tâche ⟶ Number of steps in the task
+Part des erreurs rattrapées par la vérification (%) ⟶ Share of errors caught by the check (%)
+nombre d’étapes ⟶ number of steps
+Probabilité de réussite selon le nombre d’étapes ⟶ Probability of success according to the number of steps
+Un agent qui enchaîne n étapes indépendantes, réussies chacune avec la probabilité p, mène toute la tâche à bien avec la probabilité pⁿ (en rouge) : avec 95 % de fiabilité par étape, dix étapes ne réussissent ensemble que six fois sur dix. Une étape de vérification qui détecte et corrige une partie des erreurs relève la fiabilité de chaque étape (en bleu). C’est pourquoi les agents utiles découpent la tâche, contrôlent leurs résultats intermédiaires et laissent un humain valider les actions importantes. ⟶ An agent that chains n independent steps, each succeeding with probability p, completes the whole task with probability pⁿ (in red): with 95% reliability per step, ten steps succeed together only six times out of ten. A check step that detects and corrects part of the errors raises the reliability of each step (in blue). This is why useful agents split the task, check their intermediate results and let a human validate important actions.
+<div class="fi-petit">Tokens utilisés</div><div class="fi-grand" data-u style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div> ⟶ <div class="fi-petit">Tokens used</div><div class="fi-grand" data-u style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>
+Taille de la fenêtre de contexte ⟶ Size of the context window
+8 000 tokens ⟶ 8,000 tokens
+32 000 tokens ⟶ 32,000 tokens
+128 000 tokens ⟶ 128,000 tokens
+1 000 000 de tokens ⟶ 1,000,000 tokens
+Instructions système (tokens) ⟶ System instructions (tokens)
+Documents joints (pages, environ 500 tokens chacune) ⟶ Attached documents (pages, about 500 tokens each)
+Échanges déjà menés (environ 600 tokens chacun) ⟶ Exchanges already held (about 600 tokens each)
+Réponse attendue (tokens) ⟶ Expected answer (tokens)
+Occupation de la fenêtre de contexte ⟶ Occupation of the context window
+instructions ⟶ instructions
+documents ⟶ documents
+historique ⟶ history
+réponse ⟶ answer
+dépassement :  ⟶ overflow: 
+ tokens ⟶  tokens
+La fenêtre est dépassée : il faut résumer l’historique, ne joindre que les passages utiles (recherche augmentée) ou choisir un modèle à fenêtre plus large. ⟶ The window is exceeded: the history must be summarised, only the useful passages attached (retrieval augmentation) or a model with a larger window chosen.
+La fenêtre est presque pleine : les informations noyées au milieu d’un long contexte sont moins bien prises en compte. ⟶ The window is almost full: information buried in the middle of a long context is less well taken into account.
+La requête tient largement dans la fenêtre. ⟶ The request easily fits in the window.
+Tout ce que le modèle lit et écrit dans une conversation occupe sa fenêtre de contexte, mesurée en tokens : les instructions système, les documents joints, l’historique des échanges et la réponse elle-même. Au-delà de la fenêtre, les éléments les plus anciens sont tronqués ou la requête est refusée. Chaque token lu est aussi facturé lors d’un usage par API : un long historique coûte à chaque nouvel échange. ⟶ Everything the model reads and writes in a conversation takes up its context window, measured in tokens: the system instructions, the attached documents, the history of exchanges and the answer itself. Beyond the window, the oldest elements are truncated or the request is refused. Each token read is also billed in API usage: a long history costs at each new exchange.
+## Entraînements ajoutés le 5 décembre 2026 (data mining, économétrie appliquée, IA, chapitre 7)
+Imputation par la moyenne et règle de Tukey ⟶ Mean imputation and Tukey’s rule
+Une variable est observée sur  ⟶ A variable is observed for 
+ des  ⟶  of the 
+ individus d’un jeu d’entraînement ; la variance empirique des valeurs observées vaut  ⟶  individuals of a training set; the empirical variance of the observed values is 
+. On remplace les valeurs manquantes par la moyenne des valeurs observées. Calculer la variance empirique de la série complétée. ⟶ . Missing values are replaced by the mean of the observed values. Compute the empirical variance of the completed series.
+Les quartiles des valeurs observées valent \\(Q_1= ⟶ The quartiles of the observed values are \\(Q_1=
+\\) et \\(Q_3= ⟶ \\) and \\(Q_3=
+\\). Calculer les bornes de la règle de Tukey. ⟶ \\). Compute the bounds of Tukey’s rule.
+\\text{borne inférieure} ⟶ \\text{lower bound}
+\\text{borne supérieure} ⟶ \\text{upper bound}
+L’écart interquartile vaut \\( ⟶ The interquartile range is \\(
+\\), d’où les bornes \\( ⟶ \\), hence the bounds \\(
+Mesures tirées d’une matrice de confusion ⟶ Measures derived from a confusion matrix
+Sur un jeu de test, un classifieur prédit correctement  ⟶ On a test set, a classifier correctly predicts 
+ individus de la classe 1 et  ⟶  individuals of class 1 and 
+ de la classe 0 ; il prédit 1 à tort pour  ⟶  of class 0; it wrongly predicts 1 for 
+ individus et 0 à tort pour  ⟶  individuals and wrongly predicts 0 for 
+. Calculer l’accuracy, la précision, le rappel (recall) et la spécificité. ⟶ . Compute the accuracy, the precision, the recall and the specificity.
+\\text{précision} ⟶ \\text{precision}
+\\text{spécificité} ⟶ \\text{specificity}
+\\text{rappel} ⟶ \\text{recall}
+\\qquad\\text{précision}=\\frac{ ⟶ \\qquad\\text{precision}=\\frac{
+\\qquad\\text{spécificité}=\\frac{ ⟶ \\qquad\\text{specificity}=\\frac{
+\\[\\text{rappel}=\\frac{ ⟶ \\[\\text{recall}=\\frac{
+Poids d’un apprenant dans AdaBoost ⟶ Weight of a learner in AdaBoost
+Un apprenant faible a une erreur pondérée \\(\\varepsilon= ⟶ A weak learner has a weighted error \\(\\varepsilon=
+\\). Calculer son poids \\(\\alpha\\) dans AdaBoost, puis le facteur par lequel est multiplié le poids d’une observation mal classée. ⟶ \\). Compute its weight \\(\\alpha\\) in AdaBoost, then the factor by which the weight of a misclassified observation is multiplied.
+Le poids d’une observation mal classée est multiplié par \\(\\mathrm{e}^{\\alpha}=\\sqrt{(1-\\varepsilon)/\\varepsilon}= ⟶ The weight of a misclassified observation is multiplied by \\(\\mathrm{e}^{\\alpha}=\\sqrt{(1-\\varepsilon)/\\varepsilon}=
+\\), celui d’une observation bien classée par \\(\\mathrm{e}^{-\\alpha}= ⟶ \\), that of a correctly classified observation by \\(\\mathrm{e}^{-\\alpha}=
+Indice de Gini d’un découpage ⟶ Gini index of a split
+Un nœud contient  ⟶ A node contains 
+ de la classe 0. Un découpage envoie à gauche  ⟶  of class 0. A split sends to the left 
+ de la classe 0, et à droite les autres. Calculer l’indice de Gini du nœud, puis l’indice moyen des deux fils, pondéré par leurs effectifs. ⟶  of class 0, and the others to the right. Compute the Gini index of the node, then the mean index of the two children, weighted by their sizes.
+L’indice de Gini d’un nœud où la proportion de la classe 1 vaut \\(p\\) est \\(G=1-p^2-(1-p)^2=2p(1-p)\\). ⟶ The Gini index of a node in which the proportion of class 1 is \\(p\\) is \\(G=1-p^2-(1-p)^2=2p(1-p)\\).
+Le fils gauche a un indice de  ⟶ The left child has an index of 
+, le fils droit de  ⟶ , the right child 
+, d’où : ⟶ , hence:
+Le découpage réduit l’impureté de  ⟶ The split reduces impurity by 
+G_{\\text{fils}} ⟶ G_{\\text{children}}
+\\[G_{\\text{fils}}=\\frac{ ⟶ \\[G_{\\text{children}}=\\frac{
+Classer un point par les plus proches voisins ⟶ Classifying a point by nearest neighbours
+Les distances d’un nouveau point aux sept individus d’un jeu d’entraînement, et leurs classes, sont :  ⟶ The distances from a new point to the seven individuals of a training set, and their classes, are: 
+. Classer le point par la règle des \\(k\\) plus proches voisins pour \\(k=1\\), \\(k=3\\) et \\(k=5\\). ⟶ . Classify the point with the \\(k\\) nearest neighbours rule for \\(k=1\\), \\(k=3\\) and \\(k=5\\).
+\\) (classe  ⟶ \\) (class 
+ (classe  ⟶  (class 
+classe 0 ⟶ class 0
+classe 1 ⟶ class 1
+Par distance croissante, les individus sont  ⟶ By increasing distance, the individuals are 
+Le plus proche voisin est de classe  ⟶ The nearest neighbour is of class 
+ ; parmi les trois plus proches, la classe majoritaire est  ⟶ ; among the three nearest, the majority class is 
+ ; parmi les cinq plus proches,  ⟶ ; among the five nearest, 
+Support, confiance et lift d’une règle d’association ⟶ Support, confidence and lift of an association rule
+Sur  ⟶ Out of 
+ tickets de caisse,  ⟶  till receipts, 
+ contiennent le produit A,  ⟶  contain product A, 
+ le produit B, et  ⟶  product B, and 
+ les deux. Calculer le support, la confiance et le lift de la règle \\(A\\Rightarrow B\\). ⟶  both. Compute the support, the confidence and the lift of the rule \\(A\\Rightarrow B\\).
+\\text{confiance} ⟶ \\text{confidence}
+Le lift est supérieur à 1 : A et B sont achetés ensemble plus souvent que s’ils étaient indépendants. ⟶ The lift is greater than 1: A and B are bought together more often than if they were independent.
+Le lift est inférieur ou égal à 1 : la règle ne révèle pas d’association positive. ⟶ The lift is less than or equal to 1: the rule reveals no positive association.
+Indice de silhouette d’un individu ⟶ Silhouette index of an individual
+Un individu est en moyenne à la distance \\(a= ⟶ An individual is on average at distance \\(a=
+\\) des autres individus de sa classe, et à la distance \\(b= ⟶ \\) from the other individuals of its cluster, and at distance \\(b=
+\\) des individus de la classe voisine. Calculer son indice de silhouette. ⟶ \\) from the individuals of the neighbouring cluster. Compute its silhouette index.
+L’indice est négatif : l’individu est plus proche de la classe voisine que de la sienne, il est probablement mal classé. ⟶ The index is negative: the individual is closer to the neighbouring cluster than to its own, it is probably misclassified.
+L’indice est positif : l’individu est plus proche de sa classe que de la classe voisine. ⟶ The index is positive: the individual is closer to its cluster than to the neighbouring cluster.
+Part d’inertie expliquée par les premiers axes ⟶ Share of inertia explained by the first axes
+Les valeurs propres d’une ACP sont \\( ⟶ The eigenvalues of a PCA are \\(
+\\). Calculer l’inertie totale et la part d’inertie expliquée par le premier plan factoriel. ⟶ \\). Compute the total inertia and the share of inertia explained by the first factorial plane.
+\\text{part} ⟶ \\text{share}
+L’inertie totale est la somme des valeurs propres, \\( ⟶ The total inertia is the sum of the eigenvalues, \\(
+\\) ; le premier plan en explique la part : ⟶ \\); the first plane explains the share:
+Rapport des taux d’incidence d’un modèle de Poisson ⟶ Incidence rate ratio of a Poisson model
+Dans un modèle de Poisson, \\(\\ln\\mathbb E[Y\\,|\\,x]= ⟶ In a Poisson model, \\(\\ln\\mathbb E[Y\\,|\\,x]=
+x\\). Calculer le nombre moyen d’événements prévu pour \\(x= ⟶ x\\). Compute the predicted mean number of events for \\(x=
+\\), le rapport des taux d’incidence de \\(x\\), et la probabilité de n’observer aucun événement pour \\(x= ⟶ \\), the incidence rate ratio of \\(x\\), and the probability of observing no event for \\(x=
+Une hausse d’une unité de \\(x\\) multiplie le nombre moyen d’événements par  ⟶ A one-unit increase in \\(x\\) multiplies the mean number of events by 
+, soit une variation de  ⟶ , that is a change of 
+Effet marginal dans un modèle Tobit ⟶ Marginal effect in a Tobit model
+Dans un modèle Tobit censuré en 0, l’indice d’un individu vaut \\(\\textbf{x}_i^T\\textbf{b}= ⟶ In a Tobit model censored at 0, the index of an individual is \\(\\textbf{x}_i^T\\textbf{b}=
+\\), avec \\(\\sigma= ⟶ \\), with \\(\\sigma=
+\\). Le coefficient d’une variable vaut  ⟶ \\). The coefficient of a variable is 
+. Calculer la probabilité que l’individu soit non censuré, puis l’effet marginal de la variable sur \\(\\mathbb E[Y_i\\,|\\,\\textbf{x}_i]\\). ⟶ . Compute the probability that the individual is uncensored, then the marginal effect of the variable on \\(\\mathbb E[Y_i\\,|\\,\\textbf{x}_i]\\).
+\\text{effet marginal} ⟶ \\text{marginal effect}
+On a \\(z_i= ⟶ We have \\(z_i=
+\\), d’où \\(P(Y_i>0)=\\Phi(z_i)\\approx  ⟶ \\), hence \\(P(Y_i>0)=\\Phi(z_i)\\approx 
+Estimateur des doubles différences ⟶ Difference-in-differences estimator
+Le résultat moyen d’un groupe traité passe de  ⟶ The mean outcome of a treated group goes from 
+ avant la réforme à  ⟶  before the reform to 
+ après ; celui d’un groupe témoin passe de  ⟶  after; that of a control group goes from 
+ à  ⟶  to 
+. Calculer l’estimateur des doubles différences. ⟶ . Compute the difference-in-differences estimator.
+Il attribue à la réforme l’écart d’évolution entre les deux groupes, en supposant que le groupe traité aurait évolué comme le groupe témoin sans elle. ⟶ It attributes to the reform the gap in evolution between the two groups, assuming that the treated group would have evolved like the control group without it.
+Estimateur de Wald et effet local du traitement ⟶ Wald estimator and local treatment effect
+Un instrument binaire \\(Z\\) fait passer la part des individus traités de  ⟶ A binary instrument \\(Z\\) raises the share of treated individuals from 
+ (pour \\(Z=0\\)) à  ⟶  (for \\(Z=0\\)) to 
+ (pour \\(Z=1\\)). Le résultat moyen vaut  ⟶  (for \\(Z=1\\)). The mean outcome is 
+ pour \\(Z=0\\) et  ⟶  for \\(Z=0\\) and 
+ pour \\(Z=1\\). Calculer l’estimateur de Wald. ⟶  for \\(Z=1\\). Compute the Wald estimator.
+Sous l’hypothèse de monotonie, c’est l’effet moyen du traitement sur les complieurs, les  ⟶ Under the monotonicity assumption, this is the average treatment effect on compliers, the 
+ % d’individus dont l’instrument modifie le traitement. ⟶ % of individuals whose treatment is changed by the instrument.
+Poids d’un contrôle synthétique à deux témoins ⟶ Weight of a synthetic control with two control units
+Avant la politique, l’unité traitée vaut  ⟶ Before the policy, the treated unit is 
+, et deux unités témoins valent  ⟶ , and two control units are 
+. Trouver le poids \\(w\\) de la première témoin, de façon que \\(w\\times ⟶ . Find the weight \\(w\\) of the first control unit, such that \\(w\\times
+\\). Après la politique, l’unité traitée vaut  ⟶ \\). After the policy, the treated unit is 
+ et les témoins  ⟶  and the controls 
+ : estimer l’effet de la politique. ⟶ : estimate the effect of the policy.
+L’unité synthétique vaut après la politique \\( ⟶ After the policy, the synthetic unit is \\(
+\\), d’où l’effet estimé \\( ⟶ \\), hence the estimated effect \\(
+Test de Hausman sur un coefficient ⟶ Hausman test on a coefficient
+L’estimateur à effets fixes d’un coefficient vaut  ⟶ The fixed effects estimator of a coefficient is 
+, de variance  ⟶ , with variance 
+ ; l’estimateur à effets aléatoires vaut  ⟶ ; the random effects estimator is 
+. Calculer la statistique de Hausman et conclure au niveau de 5 % (le quantile de la loi du \\(\\chi^2(1)\\) vaut 3,84). ⟶ . Compute the Hausman statistic and conclude at the 5% level (the quantile of the \\(\\chi^2(1)\\) distribution is 3.84).
+\\text{décision} ⟶ \\text{decision}
+effets fixes ⟶ fixed effects
+effets aléatoires ⟶ random effects
+On rejette l’hypothèse nulle : les effets individuels sont corrélés aux régresseurs, et l’on retient les effets fixes. ⟶ The null hypothesis is rejected: the individual effects are correlated with the regressors, and fixed effects are retained.
+On ne rejette pas l’hypothèse nulle : on peut retenir les effets aléatoires, plus précis. ⟶ The null hypothesis is not rejected: random effects, which are more precise, can be retained.
+Coût d’un traitement par API ⟶ Cost of processing by API
+Un script envoie  ⟶ A script sends 
+ requêtes de  ⟶  requests of 
+ tokens chacune, et reçoit  ⟶  tokens each, and receives 
+ tokens par réponse. Le modèle coûte  ⟶  tokens per answer. The model costs 
+ euro par million de tokens lus et  ⟶  euro per million tokens read and 
+ euros par million de tokens produits. Calculer le nombre total de tokens lus, puis le coût total en euros. ⟶  euros per million tokens produced. Compute the total number of tokens read, then the total cost in euros.
+\\text{tokens lus} ⟶ \\text{tokens read}
+\\text{coût} ⟶ \\text{cost}
+\\ \\text{tokens lus}\\qquad  ⟶ \\ \\text{tokens read}\\qquad 
+\\ \\text{tokens produits}\\] ⟶ \\ \\text{tokens produced}\\]
+\\[\\text{coût}=\\frac{ ⟶ \\[\\text{cost}=\\frac{
+Mémoire occupée par les poids d’un modèle ⟶ Memory taken by the weights of a model
+Un modèle compte  ⟶ A model has 
+ milliards de paramètres, chacun stocké sur  ⟶  billion parameters, each stored on 
+ bits. Calculer la mémoire occupée par ses poids, en gigaoctets (un milliard d’octets), puis dire s’il tient dans une carte graphique de 24 Go. ⟶  bits. Compute the memory taken by its weights, in gigabytes (one billion bytes), then say whether it fits in a 24 GB graphics card.
+\\text{Go} ⟶ \\text{GB}
+\\text{24 Go} ⟶ \\text{24 GB}
+\\ \\text{Go}\\] ⟶ \\ \\text{GB}\\]
+}{8}\\ \\text{octets}= ⟶ }{8}\\ \\text{bytes}=
+il tient ⟶ it fits
+il ne tient pas ⟶ it does not fit
+Les poids tiennent dans 24 Go ; il faut encore un peu de mémoire pour le contexte. ⟶ The weights fit in 24 GB; some memory is still needed for the context.
+Les poids ne tiennent pas dans 24 Go : il faut quantifier davantage le modèle, ou choisir un modèle plus petit. ⟶ The weights do not fit in 24 GB: the model must be quantised further, or a smaller model chosen.
+Probabilités d’un softmax avec température ⟶ Probabilities of a softmax with temperature
+Un modèle attribue les scores (logits) \\( ⟶ A model assigns the scores (logits) \\(
+\\) à trois tokens candidats. Avec une température \\(T= ⟶ \\) to three candidate tokens. With a temperature \\(T=
+\\), calculer la probabilité de tirer le premier token. ⟶ \\), compute the probability of drawing the first token.
+Une température plus basse concentre la probabilité sur le token de plus grand score ; une température plus haute l’étale. ⟶ A lower temperature concentrates probability on the token with the highest score; a higher temperature spreads it out.
+Fiabilité d’un agent à plusieurs étapes ⟶ Reliability of a multi-step agent
+Un agent enchaîne  ⟶ An agent chains 
+ étapes indépendantes, réussies chacune avec la probabilité  ⟶  independent steps, each succeeding with probability 
+. Calculer la probabilité qu’il mène toute la tâche à bien, puis le nombre moyen d’échecs sur 1 000 tâches. ⟶ . Compute the probability that it completes the whole task, then the mean number of failures out of 1,000 tasks.
+\\text{échecs} ⟶ \\text{failures}
+Sur 1 000 tâches, environ  ⟶ Out of 1,000 tasks, about 
+ échouent : la fiabilité d’une chaîne décroît vite avec sa longueur. ⟶  fail: the reliability of a chain decreases quickly with its length.
+Similarité cosinus de deux plongements ⟶ Cosine similarity of two embeddings
+Calculer le produit scalaire, puis la similarité cosinus des plongements \\(u=( ⟶ Compute the scalar product, then the cosine similarity of the embeddings \\(u=(
+)\\) et \\(v=( ⟶ )\\) and \\(v=(
+Minutes consommées par un workflow planifié ⟶ Minutes used by a scheduled workflow
+Un workflow GitHub Actions s’exécute toutes les  ⟶ A GitHub Actions workflow runs every 
+ minutes et dure  ⟶  minutes and lasts 
+. Combien de minutes consomme-t-il en 30 jours ? Le quota de  ⟶ . How many minutes does it use in 30 days? Is the quota of 
+ minutes d’un dépôt privé suffit-il ? ⟶  minutes of a private repository enough?
+il suffit ⟶ it is enough
+il ne suffit pas ⟶ it is not enough
+Le quota suffit. ⟶ The quota is enough.
+Le quota est dépassé : on peut rendre le dépôt public, sans secret ni donnée personnelle, ou réduire la fréquence des exécutions. ⟶ The quota is exceeded: the repository can be made public, with no secret or personal data, or the frequency of runs reduced.
+X\\quad\\text{donc en }X= ⟶ X\\quad\\text{so at }X=

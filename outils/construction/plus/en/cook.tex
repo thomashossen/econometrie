@@ -1,0 +1,27 @@
+\subsubsection{Diagnosis: Cook's distance}
+
+Leverage only measures a potential influence: it depends solely on the values of the regressors. A high-leverage point lying in line with the others hardly changes the estimate, whereas a poorly modelled high-leverage point can shift it considerably. To measure the actual influence of an observation, the estimates obtained with and without it are compared. We write $\widehat{\textbf{b}}_{(i)}$ for the ordinary least squares estimator computed without the $i$-th observation, $\textbf{x}_i$ for the column vector formed by the $i$-th row of $\textbf{X}$ and $\widehat{\sigma}^2$ for the unbiased estimator of the variance of the disturbances.
+
+\begin{defi}[Cook's distance]
+The Cook's distance of the $i$-th observation measures the shift in the estimated coefficients when this observation is removed, weighted by the matrix $\textbf{X}^T\textbf{X}$ and divided by the number of coefficients:
+$$D_i:=\dfrac{\left(\widehat{\textbf{b}}-\widehat{\textbf{b}}_{(i)}\right)^T\textbf{X}^T\textbf{X}\left(\widehat{\textbf{b}}-\widehat{\textbf{b}}_{(i)}\right)}{(k+1)\,\widehat{\sigma}^2}$$
+\end{defi}
+
+Since $\textbf{X}\widehat{\textbf{b}}-\textbf{X}\widehat{\textbf{b}}_{(i)}$ is the vector of the gaps between the fitted values with and without the $i$-th observation, the numerator is also the sum of the squares of these gaps: Cook's distance measures how much all the predictions move when a single point is removed. There is no need to run $n$ regressions to compute it.
+
+\begin{prop}[Cook's distance, leverage and residual]
+For every observation $i$ such that $h_{i,i}<1$, we have:
+$$D_i=\dfrac{\widehat{u}_i^2}{(k+1)\,\widehat{\sigma}^2}\times\dfrac{h_{i,i}}{\left(1-h_{i,i}\right)^2}$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Removing an observation.} We write $\textbf{A}:=\textbf{X}^T\textbf{X}$. Without the $i$-th observation, the cross-product matrix becomes $\textbf{A}-\textbf{x}_i\textbf{x}_i^T$ and the vector $\textbf{X}^T\textbf{Y}$ becomes $\textbf{X}^T\textbf{Y}-\textbf{x}_iY_i$. The Sherman-Morrison formula, which is checked by multiplying both sides by $\textbf{A}-\textbf{x}_i\textbf{x}_i^T$, gives, since $h_{i,i}=\textbf{x}_i^T\textbf{A}^{-1}\textbf{x}_i$:
+$$\left(\textbf{A}-\textbf{x}_i\textbf{x}_i^T\right)^{-1}=\textbf{A}^{-1}+\dfrac{\textbf{A}^{-1}\textbf{x}_i\textbf{x}_i^T\textbf{A}^{-1}}{1-h_{i,i}}$$
+\item \textsc{The gap between the two estimators.} Expanding the product of this matrix by $\textbf{X}^T\textbf{Y}-\textbf{x}_iY_i$, and using $\textbf{A}^{-1}\textbf{X}^T\textbf{Y}=\widehat{\textbf{b}}$ and $\textbf{x}_i^T\widehat{\textbf{b}}=\widehat{Y}_i$, we obtain:
+$$\widehat{\textbf{b}}_{(i)}=\widehat{\textbf{b}}+\dfrac{\textbf{A}^{-1}\textbf{x}_i}{1-h_{i,i}}\left(-\left(1-h_{i,i}\right)Y_i+\widehat{Y}_i-h_{i,i}Y_i\right)=\widehat{\textbf{b}}-\dfrac{\widehat{u}_i}{1-h_{i,i}}\textbf{A}^{-1}\textbf{x}_i$$
+\item \textsc{The quadratic form.} It follows that the numerator of $D_i$ equals $\widehat{u}_i^2\,\textbf{x}_i^T\textbf{A}^{-1}\textbf{A}\textbf{A}^{-1}\textbf{x}_i/\left(1-h_{i,i}\right)^2=\widehat{u}_i^2\,h_{i,i}/\left(1-h_{i,i}\right)^2$, which gives the stated formula.
+\end{itemize}
+\end{proof}
+
+Cook's distance is therefore the product of two factors: the squared residual, which measures how outlying the observation is, and an increasing function of leverage, which measures how influential it is. Only points that are both influential and outlying have a large distance; this is the previous typology, summarised in a single number. In practice, one examines the observations whose distance exceeds 1, the threshold proposed by \citet{Cook1977}, or, more cautiously, $4/n$. As for leverage, these thresholds are guidelines: one first checks that the observation is not a data entry error, then compares the estimates obtained with and without it, and removes it only if it stems from a mechanism different from the one described by the model, stating so.

@@ -1,0 +1,427 @@
+\chapter{Compléments}
+
+Les chapitres précédents reposent sur le modèle linéaire, estimé par les moindres carrés, et sur des écarts-types obtenus par des formules. Ce chapitre présente cinq outils qui prolongent ce cadre. Les trois premiers traitent des variables expliquées dont la nature interdit le modèle linéaire : les nombres d'événements, les variables censurées et les variables observées seulement pour une partie de l'échantillon. Les deux derniers changent l'objet ou la méthode de l'inférence : la régression quantile décrit toute la distribution conditionnelle et non sa seule moyenne, et le bootstrap estime la précision d'un estimateur lorsqu'aucune formule n'est disponible ou fiable. Tous les exemples s'appuient sur des bases de données classiques, distribuées avec les packages \texttt{AER} et \texttt{quantreg} de R.
+
+\section{Variables dépendantes limitées et sélection}
+
+Le modèle linéaire suppose implicitement que la variable expliquée peut prendre n'importe quelle valeur réelle. Ce n'est pas le cas d'un nombre de consultations médicales, entier et positif, d'un nombre d'heures travaillées, nul pour une partie de la population, ou d'un salaire, que l'on n'observe que pour les personnes qui travaillent. Dans ces trois situations, les moindres carrés ordinaires donnent des estimations biaisées ou des prévisions incohérentes. Cette section présente le modèle adapté à chacune : la régression de Poisson, le modèle Tobit et le modèle de sélection de Heckman. Tous trois s'estiment par le maximum de vraisemblance ou en s'en inspirant.
+
+\subsection{Données de comptage : la régression de Poisson}
+
+\subsubsection{Le modèle de Poisson}
+
+Une variable de comptage dénombre des événements : visites chez le médecin, brevets déposés par une entreprise, sinistres déclarés à un assureur, buts marqués lors d'un match. Elle prend des valeurs entières positives, souvent petites, avec beaucoup de zéros. Un modèle linéaire peut prévoir des valeurs négatives et suppose une variance constante, alors que la dispersion d'un comptage augmente en général avec son niveau. Le modèle de Poisson, étudié par \citet{CameronTrivedi1986} en économétrie, respecte ces deux contraintes.
+
+\begin{defi}[Modèle de Poisson]
+On observe $n$ couples $(Y_i,\textbf{x}_i)$, où $Y_i$ est à valeurs dans $\N$ et $\textbf{x}_i$ est un vecteur colonne de $k+1$ variables explicatives dont la première vaut 1. Le modèle de Poisson suppose que les observations sont indépendantes et que, conditionnellement à $\textbf{x}_i$, $Y_i$ suit une loi de Poisson de paramètre $\lambda_i:=\exp\left(\textbf{x}_i^T\textbf{b}\right)$ :
+$$\P\left(Y_i=y\,|\,\textbf{x}_i\right)=\dfrac{\ee^{-\lambda_i}\lambda_i^y}{y!}\qquad y\in\N$$
+\end{defi}
+
+La fonction exponentielle garantit que le paramètre est strictement positif, quelle que soit la valeur de $\textbf{b}$.
+
+\begin{prop}[Moments et interprétation des coefficients]
+Dans le modèle de Poisson, on a $\E{Y_i\,|\,\textbf{x}_i}=\Var{Y_i\,|\,\textbf{x}_i}=\lambda_i$. Si la $j$-ème variable explicative est continue, $b_j$ est la dérivée de $\ln\E{Y_i\,|\,\textbf{x}_i}$ par rapport à $x_{i,j}$ ; une hausse d'une unité de $x_{i,j}$, les autres variables étant fixées, multiplie l'espérance conditionnelle de $Y_i$ par $\exp(b_j)$.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Espérance.} Pour une variable $Y$ de loi de Poisson de paramètre $\lambda$, le terme $y=0$ est nul, et en posant $z=y-1$ on obtient :
+$$\E{Y}=\dsum{y=1}{+\infty}y\,\dfrac{\ee^{-\lambda}\lambda^y}{y!}=\lambda\dsum{z=0}{+\infty}\dfrac{\ee^{-\lambda}\lambda^z}{z!}=\lambda$$
+\item \textsc{Variance.} Le même calcul, mené en posant $z=y-2$, donne $\E{Y(Y-1)}=\lambda^2$. On en déduit $\E{Y^2}=\lambda^2+\lambda$, puis $\Var{Y}=\E{Y^2}-\E{Y}^2=\lambda$.
+\item \textsc{Interprétation.} On a $\ln\E{Y_i\,|\,\textbf{x}_i}=\textbf{x}_i^T\textbf{b}$, dont la dérivée par rapport à $x_{i,j}$ vaut $b_j$. Enfin, remplacer $x_{i,j}$ par $x_{i,j}+1$ ajoute $b_j$ à $\textbf{x}_i^T\textbf{b}$, donc multiplie $\exp\left(\textbf{x}_i^T\textbf{b}\right)$ par $\exp(b_j)$.
+\end{itemize}
+\end{proof}
+
+Le coefficient $b_j$ s'interprète donc comme une semi-élasticité : $100\,b_j$ est approximativement la variation, en pourcentage, du nombre moyen d'événements lorsque $x_{i,j}$ augmente d'une unité, et $\exp(b_j)$ est appelé le \emph{rapport des taux d'incidence}. L'effet sur le nombre moyen lui-même, $b_j\lambda_i$, dépend de l'individu ; on le résume en général par sa moyenne sur l'échantillon.
+
+\subsubsection{Estimation par le maximum de vraisemblance}
+
+Le logarithme de la vraisemblance de l'échantillon s'écrit :
+$$\ell(\textbf{b})=\dsum{i=1}{n}\left(Y_i\,\textbf{x}_i^T\textbf{b}-\exp\left(\textbf{x}_i^T\textbf{b}\right)-\ln\left(Y_i!\right)\right)$$
+
+\begin{prop}[Équations de vraisemblance]
+On suppose que la matrice $\textbf{X}$, dont les lignes sont les $\textbf{x}_i^T$, est de rang $k+1$. La fonction $\ell$ est alors strictement concave, et l'estimateur du maximum de vraisemblance $\widehat{\textbf{b}}$, s'il existe, est l'unique solution du système :
+$$\dsum{i=1}{n}\left(Y_i-\exp\left(\textbf{x}_i^T\widehat{\textbf{b}}\right)\right)\textbf{x}_i=\textbf{0}$$
+En particulier, la moyenne des valeurs ajustées $\widehat{\lambda}_i:=\exp\left(\textbf{x}_i^T\widehat{\textbf{b}}\right)$ est égale à la moyenne des $Y_i$.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Gradient.} La dérivée de $Y_i\,\textbf{x}_i^T\textbf{b}-\exp\left(\textbf{x}_i^T\textbf{b}\right)$ par rapport à $\textbf{b}$ vaut $\left(Y_i-\exp\left(\textbf{x}_i^T\textbf{b}\right)\right)\textbf{x}_i$ : le système annoncé exprime l'annulation du gradient de $\ell$.
+\item \textsc{Concavité.} En dérivant une seconde fois, on obtient la matrice hessienne $-\sum_{i=1}^n\lambda_i\textbf{x}_i\textbf{x}_i^T$. Pour tout vecteur $\textbf{v}$ non nul, on a $\textbf{v}^T\left(\sum_{i=1}^n\lambda_i\textbf{x}_i\textbf{x}_i^T\right)\textbf{v}=\sum_{i=1}^n\lambda_i\left(\textbf{x}_i^T\textbf{v}\right)^2$, somme de termes positifs, qui n'est nulle que si $\textbf{X}\textbf{v}=\textbf{0}$, ce qu'exclut l'hypothèse de rang. La hessienne est donc définie négative, et $\ell$ est strictement concave : un point où le gradient s'annule est l'unique maximum.
+\item \textsc{Moyenne des valeurs ajustées.} La première composante de $\textbf{x}_i$ vaut 1 : la première équation du système s'écrit $\sum_{i=1}^n\left(Y_i-\widehat{\lambda}_i\right)=0$.
+\end{itemize}
+\end{proof}
+
+Le système n'a pas de solution explicite : on le résout numériquement, par l'algorithme de Newton-Raphson. Les équations de vraisemblance ne font intervenir que l'espérance conditionnelle de $Y_i$, et non le reste de la loi de Poisson. Cette remarque, développée par \citet{Gourieroux1984}, a une conséquence importante.
+
+\begin{prop}[Condition de moments]
+On suppose seulement que $\E{Y_i\,|\,\textbf{x}_i}=\exp\left(\textbf{x}_i^T\textbf{b}_0\right)$, sans faire d'hypothèse sur la loi de $Y_i$. Alors :
+$$\E{\left(Y_i-\exp\left(\textbf{x}_i^T\textbf{b}_0\right)\right)\textbf{x}_i}=\textbf{0}$$
+\end{prop}
+
+\begin{proof}
+D'après le théorème de l'espérance totale, l'espérance cherchée est celle de $\left(\E{Y_i\,|\,\textbf{x}_i}-\exp\left(\textbf{x}_i^T\textbf{b}_0\right)\right)\textbf{x}_i$, qui est nulle par hypothèse.
+\end{proof}
+
+L'estimateur de Poisson résout la contrepartie empirique de cette condition : il reste convergent dès que l'espérance conditionnelle est bien spécifiée, même si les données ne suivent pas une loi de Poisson. On parle alors d'estimateur du \emph{pseudo-maximum de vraisemblance}. En revanche, les écarts-types usuels, qui reposent sur l'égalité de l'espérance et de la variance, ne sont plus valables : il faut les remplacer par des écarts-types robustes, construits sur le même principe que ceux de White.
+
+\subsubsection{Surdispersion et loi binomiale négative}
+
+En pratique, la variance d'un comptage dépasse souvent son espérance : c'est la \emph{surdispersion}. Elle apparaît notamment lorsque des facteurs inobservés font varier l'intensité des événements d'un individu à l'autre. \citet{CameronTrivedi1990} proposent de la tester en supposant $\Var{Y_i\,|\,\textbf{x}_i}=(1+\alpha)\lambda_i$, ou $\lambda_i+\alpha\lambda_i^2$, et en testant $(H_0):\alpha=0$ contre $(H_1):\alpha>0$ par une régression auxiliaire. La loi binomiale négative modélise directement cette hétérogénéité.
+
+\begin{prop}[Mélange de lois de Poisson]
+Soit $\nu$ une variable aléatoire strictement positive, d'espérance 1 et de variance $1/\theta$, avec $\theta>0$, et $Y$ une variable qui, conditionnellement à $\nu$, suit une loi de Poisson de paramètre $\lambda\nu$. Alors $\E{Y}=\lambda$ et :
+$$\Var{Y}=\lambda+\dfrac{\lambda^2}{\theta}$$
+\end{prop}
+
+\begin{proof}
+D'après la proposition sur les moments de la loi de Poisson, $\E{Y\,|\,\nu}=\Var{Y\,|\,\nu}=\lambda\nu$. Le théorème de l'espérance totale donne $\E{Y}=\E{\lambda\nu}=\lambda$, et la formule de décomposition de la variance donne $\Var{Y}=\E{\Var{Y\,|\,\nu}}+\Var{\E{Y\,|\,\nu}}=\lambda+\lambda^2\Var{\nu}$, d'où le résultat.
+\end{proof}
+
+Lorsque $\nu$ suit une loi gamma, $Y$ suit une loi binomiale négative. Le paramètre $\theta$ mesure l'hétérogénéité : la loi de Poisson est le cas limite où $\theta$ tend vers l'infini. Les coefficients s'interprètent comme dans le modèle de Poisson.
+
+\begin{code}
+La base \texttt{DoctorVisits}, étudiée par \citet{CameronTrivedi1986}, provient de l'enquête australienne sur la santé de 1977-1978 : pour 5 190 adultes, elle donne le nombre de consultations médicales au cours des deux semaines précédentes, le sexe, l'âge (en centaines d'années), le revenu annuel (en dizaines de milliers de dollars), le nombre de maladies et de jours d'activité réduite au cours des deux semaines, et un score de santé, d'autant plus élevé que la santé est mauvaise :
+
+\begin{lstlisting}
+library(AER) # Données DoctorVisits, test de surdispersion, écarts-types robustes
+library(MASS) # Régression binomiale négative
+data("DoctorVisits")
+c(mean(DoctorVisits$visits), var(DoctorVisits$visits)) # Moyenne et variance des consultations
+m <- glm(visits ~ gender + age + income + illness + reduced + health, family = poisson, data = DoctorVisits)
+summary(m)
+round(exp(coef(m)), 3) # Rapports de taux d'incidence
+dispersiontest(m) # Test de surdispersion
+coeftest(m, vcov = sandwich) # Écarts-types robustes à la surdispersion
+nb <- glm.nb(visits ~ gender + age + income + illness + reduced + health, data = DoctorVisits)
+summary(nb)
+AIC(m, nb)
+\end{lstlisting}
+
+Le nombre moyen de consultations est de 0,30, pour une variance de 0,64 : les données sont surdispersées. Dans le modèle de Poisson, chaque maladie supplémentaire multiplie le nombre moyen de consultations par $\exp(0{,}198)\approx 1{,}22$, soit une hausse de 22~\%, et chaque jour d'activité réduite le multiplie par 1,14 ; à caractéristiques égales, les femmes consultent 21~\% plus souvent que les hommes. Le revenu n'a pas d'effet significatif. Le test de surdispersion estime le rapport entre la variance et l'espérance à 1,41, avec une statistique de 6,59 : l'hypothèse d'équidispersion est rejetée. Les écarts-types robustes sont ainsi environ 1,4 fois plus grands que les écarts-types usuels, mais tous les effets significatifs le restent. La régression binomiale négative, avec $\widehat{\theta}=0{,}93$, donne des coefficients proches et un critère d'Akaike nettement plus faible (6 428 contre 6 743) : elle décrit mieux la distribution des consultations, en particulier la proportion de zéros, observée à 79,8~\%, que le modèle de Poisson sous-estime à 77,3~\%.
+\end{code}
+
+\subsection{Données censurées : le modèle Tobit}
+
+\subsubsection{Variable latente et censure}
+
+De nombreuses variables sont nulles pour une partie importante de la population et strictement positives pour l'autre : les heures travaillées, les dépenses en biens durables, le montant donné à des associations. \citet{Tobin1958} propose de les représenter comme la partie positive d'une variable latente, qui suit un modèle linéaire classique.
+
+\begin{defi}[Modèle Tobit]
+On suppose que $Y_i^\star=\textbf{x}_i^T\textbf{b}+u_i$, où les $u_i$ sont indépendants des $\textbf{x}_i$, indépendants entre eux et de loi $\mathcal N(0,\sigma^2)$. On n'observe pas $Y_i^\star$, mais seulement :
+$$Y_i=\max\left(0,Y_i^\star\right)$$
+\end{defi}
+
+On note $\Phi$ et $\varphi$ la fonction de répartition et la densité de la loi normale centrée réduite, et $z_i:=\textbf{x}_i^T\textbf{b}/\sigma$.
+
+\begin{prop}[Espérances du modèle Tobit]
+Dans le modèle Tobit, on a $\P\left(Y_i=0\,|\,\textbf{x}_i\right)=1-\Phi(z_i)$ ainsi que :
+$$\E{Y_i\,|\,\textbf{x}_i,Y_i>0}=\textbf{x}_i^T\textbf{b}+\sigma\,\dfrac{\varphi(z_i)}{\Phi(z_i)}\qquad\E{Y_i\,|\,\textbf{x}_i}=\Phi(z_i)\,\textbf{x}_i^T\textbf{b}+\sigma\varphi(z_i)$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Un lemme gaussien.} Soit $U$ de loi $\mathcal N(0,1)$ et $c$ un réel. Comme $\varphi'(u)=-u\varphi(u)$, on a $\int_c^{+\infty}u\varphi(u)\,\dd u=\varphi(c)$, d'où $\E{U\,|\,U>c}=\varphi(c)/\left(1-\Phi(c)\right)$.
+\item \textsc{Probabilité de censure.} En posant $U_i:=u_i/\sigma$, de loi $\mathcal N(0,1)$, on a $Y_i=0$ si, et seulement si, $U_i\leq-z_i$, événement de probabilité $\Phi(-z_i)=1-\Phi(z_i)$.
+\item \textsc{Espérance tronquée.} On a $Y_i>0$ si, et seulement si, $U_i>-z_i$. Le lemme, la parité de $\varphi$ et l'égalité $1-\Phi(-z_i)=\Phi(z_i)$ donnent $\E{Y_i\,|\,\textbf{x}_i,Y_i>0}=\textbf{x}_i^T\textbf{b}+\sigma\E{U_i\,|\,U_i>-z_i}=\textbf{x}_i^T\textbf{b}+\sigma\varphi(z_i)/\Phi(z_i)$.
+\item \textsc{Espérance.} Comme $Y_i$ est nulle sur l'événement complémentaire, $\E{Y_i\,|\,\textbf{x}_i}=\P\left(Y_i>0\,|\,\textbf{x}_i\right)\E{Y_i\,|\,\textbf{x}_i,Y_i>0}$, ce qui donne la seconde formule.
+\end{itemize}
+\end{proof}
+
+Aucune des deux espérances n'est linéaire en $\textbf{x}_i$ : régresser $Y_i$ sur $\textbf{x}_i$ par les moindres carrés, sur tout l'échantillon ou sur les seules observations positives, donne des estimateurs biaisés de $\textbf{b}$. Sur les observations positives, le terme $\sigma\varphi(z_i)/\Phi(z_i)$ joue le rôle d'une variable omise, corrélée avec $\textbf{x}_i$. Le rapport $\varphi/\Phi$ est appelé \emph{inverse du ratio de Mills}.
+
+\subsubsection{Vraisemblance et effets marginaux}
+
+Une observation nulle contribue à la vraisemblance par sa probabilité, une observation positive par sa densité. Le logarithme de la vraisemblance vaut donc :
+$$\ell(\textbf{b},\sigma)=\dsum{i\,:\,Y_i=0}{}\ln\left(1-\Phi\left(\dfrac{\textbf{x}_i^T\textbf{b}}{\sigma}\right)\right)+\dsum{i\,:\,Y_i>0}{}\left(\ln\varphi\left(\dfrac{Y_i-\textbf{x}_i^T\textbf{b}}{\sigma}\right)-\ln\sigma\right)$$
+On la maximise numériquement. Les coefficients $\textbf{b}$ mesurent les effets des variables explicatives sur la variable latente, et non sur la variable observée.
+
+\begin{prop}[Effet marginal]
+Si la $j$-ème variable explicative est continue, l'effet marginal de $x_{i,j}$ sur l'espérance de la variable observée vaut :
+$$\dfrac{\partial\E{Y_i\,|\,\textbf{x}_i}}{\partial x_{i,j}}=\Phi(z_i)\,b_j$$
+\end{prop}
+
+\begin{proof}
+On dérive l'expression de $\E{Y_i\,|\,\textbf{x}_i}$, en utilisant $\partial z_i/\partial x_{i,j}=b_j/\sigma$, $\Phi'=\varphi$, $\varphi'(z)=-z\varphi(z)$ et $\textbf{x}_i^T\textbf{b}=\sigma z_i$ :
+$$\dfrac{\partial\E{Y_i\,|\,\textbf{x}_i}}{\partial x_{i,j}}=\varphi(z_i)\,\dfrac{b_j}{\sigma}\,\sigma z_i+\Phi(z_i)\,b_j-\sigma z_i\varphi(z_i)\,\dfrac{b_j}{\sigma}=\Phi(z_i)\,b_j$$
+\end{proof}
+
+L'effet marginal est donc le coefficient multiplié par la probabilité d'être non censuré, comprise entre 0 et 1 : on le résume par l'effet marginal moyen, $b_j$ multiplié par la moyenne des $\Phi(\widehat{z}_i)$. Le modèle Tobit repose sur des hypothèses fortes : si les perturbations ne sont pas normales ou sont hétéroscédastiques, l'estimateur du maximum de vraisemblance n'est plus convergent. Il impose aussi que les mêmes variables, avec les mêmes coefficients, déterminent le fait d'être positif et le niveau atteint, ce que le modèle de Heckman permet de relâcher.
+
+\begin{code}
+La base \texttt{Affairs}, constituée par \citet{Fair1978} à partir d'une enquête de 1969, donne pour 601 personnes mariées le nombre de relations extraconjugales au cours de l'année passée, nul pour 75~\% d'entre elles, ainsi que l'âge, la durée du mariage, la religiosité et l'évaluation du mariage (de 1 à 5), et la catégorie professionnelle :
+
+\begin{lstlisting}
+library(AER) # Données Affairs et fonction tobit
+data("Affairs")
+mean(Affairs$affairs == 0) # Part des observations censurées en 0
+f <- affairs ~ age + yearsmarried + religiousness + occupation + rating
+round(coef(lm(f, data = Affairs)), 3) # MCO sur l'échantillon complet
+tob <- tobit(f, left = 0, data = Affairs)
+summary(tob)
+z <- predict(tob, type = "lp") / tob$scale # Indice x'b/sigma de chaque individu
+mean(pnorm(z)) # Facteur d'échelle moyen
+round(mean(pnorm(z)) * coef(tob), 3) # Effets marginaux moyens sur E(Y|x)
+\end{lstlisting}
+
+Le modèle Tobit estime $\widehat{\sigma}=8{,}25$ et, pour l'évaluation du mariage, un coefficient de $-2{,}28$ sur la variable latente. La probabilité moyenne d'être non censuré vaut 0,256 : un point supplémentaire dans l'évaluation du mariage réduit en moyenne le nombre attendu de relations de $0{,}256\times 2{,}28\approx 0{,}58$. La religiosité ($-0{,}43$ en effet marginal moyen) et la durée du mariage ($+0{,}14$ par année) ont aussi des effets significatifs. Les moindres carrés sur l'échantillon complet donnent des effets de même signe mais d'ampleur différente ($-0{,}71$ pour l'évaluation du mariage), car ils ajustent une droite à une espérance qui n'est pas linéaire.
+\end{code}
+
+\subsection{Biais de sélection : le modèle de Heckman}
+
+\subsubsection{Le problème de la sélection}
+
+On cherche à estimer l'équation de salaire des femmes mariées. Le salaire n'est observé que pour celles qui travaillent, et la décision de travailler n'est pas aléatoire : elle dépend notamment du salaire qu'elles pourraient obtenir. Les femmes actives ne sont donc pas représentatives, et la régression du salaire sur l'échantillon des actives peut être biaisée. \citet{Heckman1979} montre que ce biais de sélection s'analyse comme un problème de variable omise.
+
+\begin{defi}[Modèle de sélection]
+Le modèle comprend une équation de sélection et une équation d'intérêt :
+$$D_i=\Ind_{\left\{\textbf{z}_i^T\textbf{g}+v_i>0\right\}}\qquad Y_i=\textbf{x}_i^T\textbf{b}+u_i$$
+où $Y_i$ n'est observée que si $D_i=1$, et où les couples $(u_i,v_i)$ sont indépendants des variables explicatives, indépendants entre eux, et suivent une loi normale bivariée centrée, avec $\Var{v_i}=1$, $\Var{u_i}=\sigma^2$ et $\Cov{u_i,v_i}=\rho\sigma$.
+\end{defi}
+
+La variance de $v_i$ est fixée à 1 car seul le signe de $\textbf{z}_i^T\textbf{g}+v_i$ est observé : l'équation de sélection est un modèle probit. Le coefficient $\rho$ mesure la corrélation entre les inobservables des deux équations.
+
+\begin{prop}[Espérance sur l'échantillon sélectionné]
+Dans le modèle de sélection, en notant $\lambda(c):=\varphi(c)/\Phi(c)$ l'inverse du ratio de Mills :
+$$\E{Y_i\,|\,\textbf{x}_i,\textbf{z}_i,D_i=1}=\textbf{x}_i^T\textbf{b}+\rho\sigma\,\lambda\left(\textbf{z}_i^T\textbf{g}\right)$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Décomposition de la perturbation.} On pose $e_i:=u_i-\rho\sigma v_i$. Le couple $(e_i,v_i)$ est gaussien, et $\Cov{e_i,v_i}=\rho\sigma-\rho\sigma=0$ : $e_i$ est indépendante de $v_i$, et centrée.
+\item \textsc{Conditionnement.} L'événement $D_i=1$ s'écrit $v_i>-\textbf{z}_i^T\textbf{g}$. Comme $e_i$ est indépendante de $v_i$ et des variables explicatives, $\E{u_i\,|\,\textbf{x}_i,\textbf{z}_i,D_i=1}=\rho\sigma\E{v_i\,|\,v_i>-\textbf{z}_i^T\textbf{g}}$.
+\item \textsc{Conclusion.} Le lemme gaussien utilisé pour le modèle Tobit donne $\E{v_i\,|\,v_i>-c}=\varphi(-c)/\left(1-\Phi(-c)\right)=\lambda(c)$ pour tout réel $c$, d'où le résultat.
+\end{itemize}
+\end{proof}
+
+Régresser $Y_i$ sur $\textbf{x}_i$ dans l'échantillon sélectionné revient donc à omettre la variable $\lambda\left(\textbf{z}_i^T\textbf{g}\right)$. Les estimateurs ne sont biaisés que si $\rho\neq 0$, c'est-à-dire si les inobservables qui poussent à participer sont corrélés avec ceux qui déterminent $Y_i$, et si cette variable omise est corrélée avec $\textbf{x}_i$.
+
+\subsubsection{La correction de Heckman en deux étapes}
+
+La proposition précédente suggère une méthode d'estimation en deux étapes :
+\begin{enumerate}[leftmargin=*]
+\item Estimer le modèle probit de $D_i$ sur $\textbf{z}_i$ sur tout l'échantillon, et calculer pour chaque individu sélectionné $\widehat{\lambda}_i:=\lambda\left(\textbf{z}_i^T\widehat{\textbf{g}}\right)$.
+\item Régresser par les moindres carrés $Y_i$ sur $\textbf{x}_i$ et $\widehat{\lambda}_i$ sur l'échantillon sélectionné. Les coefficients de $\textbf{x}_i$ estiment $\textbf{b}$, et celui de $\widehat{\lambda}_i$ estime $\rho\sigma$.
+\end{enumerate}
+Le test de Student de nullité du coefficient de $\widehat{\lambda}_i$ est un test de l'absence de biais de sélection. Lorsque ce coefficient n'est pas nul, les écarts-types de la seconde étape doivent être corrigés, car $\widehat{\lambda}_i$ est estimée : on utilise les formules de \citet{Heckman1979} ou le bootstrap. On peut aussi estimer les deux équations simultanément par le maximum de vraisemblance.
+
+L'identification demande une précaution. Si $\textbf{z}_i=\textbf{x}_i$, la variable $\widehat{\lambda}_i$ n'est qu'une fonction non linéaire des variables de l'équation d'intérêt, souvent presque linéaire sur l'étendue des données : elle est alors très corrélée avec $\textbf{x}_i$, et les estimations sont imprécises. On impose donc une \emph{restriction d'exclusion} : au moins une variable de l'équation de sélection influence la participation sans influencer directement $Y_i$.
+
+\begin{code}
+La base \texttt{PSID1976}, étudiée par \citet{Mroz1987}, décrit 753 femmes mariées en 1975, dont 428 travaillent. L'équation de sélection fait intervenir l'âge, le revenu du ménage, la présence d'enfants et l'éducation ; l'équation de salaire, l'expérience, l'éducation et le fait d'habiter en ville. L'âge, le revenu du ménage et la présence d'enfants sont exclus de l'équation de salaire :
+
+\begin{lstlisting}
+library(AER) # Données PSID1976
+data("PSID1976")
+d <- PSID1976
+d$activite <- as.integer(d$participation == "yes") # Participation au marché du travail
+d$enfants <- as.integer(d$youngkids + d$oldkids > 0) # Présence d'enfants dans le ménage
+d$revenu <- d$fincome / 1000 # Revenu du ménage, en milliers de dollars
+mean(d$activite)
+probit <- glm(activite ~ age + I(age^2) + revenu + enfants + education, family = binomial(link = "probit"), data = d)
+summary(probit) # Première étape : équation de sélection
+zg <- predict(probit, type = "link")
+d$mills <- dnorm(zg) / pnorm(zg) # Inverse du ratio de Mills
+actives <- subset(d, activite == 1)
+naif <- lm(log(wage) ~ experience + I(experience^2) + education + city, data = actives)
+heck <- lm(log(wage) ~ experience + I(experience^2) + education + city + mills, data = actives)
+round(cbind(naif = c(coef(naif), mills = NA), heckman = coef(heck)), 4) # Seconde étape
+summary(heck)$coefficients["mills", ]
+\end{lstlisting}
+
+La présence d'enfants réduit la probabilité de travailler, l'éducation l'augmente. Sur l'échantillon des actives, les moindres carrés estiment le rendement d'une année d'éducation à 10,6~\% ; la correction de Heckman le ramène à 8,4~\%. Le coefficient de l'inverse du ratio de Mills vaut $-0{,}37$, avec une statistique de Student de $-1{,}40$ : on ne rejette pas l'absence de biais de sélection au niveau de 5~\%. Ce test est valable sous l'hypothèse nulle, mais les autres écarts-types de la seconde étape devraient être corrigés : le package \texttt{sampleSelection} de R le fait, et donne aussi l'estimation par le maximum de vraisemblance.
+\end{code}
+
+\section{Régression quantile et bootstrap}
+
+La régression linéaire décrit l'espérance de la variable expliquée conditionnellement aux variables explicatives. Deux groupes peuvent pourtant avoir la même moyenne et des distributions très différentes, et une politique peut affecter surtout le bas ou le haut d'une distribution. La régression quantile, introduite par \citet{KoenkerBassett1978}, estime l'effet des variables explicatives sur chaque quantile de la distribution conditionnelle. Ses écarts-types, comme ceux de nombreux estimateurs, n'ont pas d'expression simple : le bootstrap de \citet{Efron1979} permet de les obtenir par simulation, à partir de l'échantillon lui-même.
+
+\subsection{La régression quantile}
+
+\subsubsection{Les quantiles comme solutions d'un problème de minimisation}
+
+La moyenne d'une variable aléatoire minimise l'espérance du carré de l'écart, et la médiane l'espérance de sa valeur absolue. Les autres quantiles minimisent une perte asymétrique.
+
+\begin{defi}[Fonction de perte quantile]
+Pour $\tau\in\left]0,1\right[$, on définit la fonction $\rho_\tau$ sur $\R$ par :
+$$\rho_\tau(u):=u\left(\tau-\Ind_{\{u<0\}}\right)$$
+\end{defi}
+
+La fonction $\rho_\tau$ est affine par morceaux et convexe : elle vaut $\tau u$ pour $u\geq 0$ et $(\tau-1)u$ pour $u<0$. Les écarts positifs sont pénalisés avec le poids $\tau$, les écarts négatifs avec le poids $1-\tau$ ; pour $\tau=1/2$, $\rho_\tau(u)=|u|/2$.
+
+\begin{prop}[Caractérisation des quantiles]
+Soit $Y$ une variable aléatoire admettant une espérance, dont la fonction de répartition $F$ est continue et strictement croissante. Pour tout $\tau\in\left]0,1\right[$, la fonction $q\mapsto\E{\rho_\tau(Y-q)}$ atteint son minimum en un unique point : le quantile d'ordre $\tau$ de $Y$, $q_\tau:=F^{-1}(\tau)$.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Écriture de la perte.} En séparant les écarts positifs et négatifs, on obtient :
+$$\E{\rho_\tau(Y-q)}=\tau\E{(Y-q)\Ind_{\{Y>q\}}}+(1-\tau)\E{(q-Y)\Ind_{\{Y<q\}}}$$
+\item \textsc{Dérivée.} Pour $h>0$, le premier terme diminue de $\tau h\,\P(Y>q+h)$ au moins et de $\tau h\,\P(Y>q)$ au plus lorsque $q$ devient $q+h$. Comme $F$ est continue, sa dérivée en $q$ vaut donc $-\tau\left(1-F(q)\right)$, et de même celle du second terme vaut $(1-\tau)F(q)$. La dérivée de la perte est ainsi $F(q)-\tau$.
+\item \textsc{Minimum.} Cette dérivée est strictement croissante en $q$, négative pour $q<q_\tau$ et positive pour $q>q_\tau$ : la perte est strictement décroissante puis strictement croissante, et son minimum est atteint en $q_\tau$ seulement.
+\end{itemize}
+\end{proof}
+
+\subsubsection{Estimation et interprétation}
+
+\begin{defi}[Régression quantile]
+Le modèle de régression quantile d'ordre $\tau$ suppose que le quantile d'ordre $\tau$ de $Y_i$ conditionnellement à $\textbf{x}_i$ vaut $\textbf{x}_i^T\textbf{b}(\tau)$. L'estimateur de la régression quantile est :
+$$\widehat{\textbf{b}}(\tau)\in\underset{\textbf{b}\in\R^{k+1}}{\text{argmin}}\dsum{i=1}{n}\rho_\tau\left(Y_i-\textbf{x}_i^T\textbf{b}\right)$$
+\end{defi}
+
+Le critère n'est pas dérivable partout : on le minimise par programmation linéaire, et la solution n'a pas d'expression explicite. La régression médiane, pour $\tau=1/2$, minimise la somme des valeurs absolues des résidus ; elle est beaucoup moins sensible que les moindres carrés aux valeurs extrêmes de $Y_i$. Le coefficient $b_j(\tau)$ mesure l'effet d'une variable sur le quantile d'ordre $\tau$ de la distribution conditionnelle : il ne dit pas comment évolue la variable d'un individu donné, mais comment se déforme la distribution. Comme les quantiles sont conservés par les transformations croissantes, le quantile conditionnel de $\ln Y_i$ est le logarithme de celui de $Y_i$, ce qui n'est pas vrai de l'espérance. La proposition suivante explique quand les coefficients varient avec $\tau$.
+
+\begin{prop}[Modèle de localisation-échelle]
+On suppose que $Y_i=\textbf{x}_i^T\textbf{b}+\left(\textbf{x}_i^T\textbf{g}\right)\varepsilon_i$, où $\textbf{x}_i^T\textbf{g}>0$ et où $\varepsilon_i$ est indépendante de $\textbf{x}_i$, de fonction de répartition $F_\varepsilon$ continue et strictement croissante. Alors le quantile conditionnel d'ordre $\tau$ de $Y_i$ vaut :
+$$q_\tau\left(Y_i\,|\,\textbf{x}_i\right)=\textbf{x}_i^T\left(\textbf{b}+F_\varepsilon^{-1}(\tau)\,\textbf{g}\right)$$
+\end{prop}
+
+\begin{proof}
+Comme $\textbf{x}_i^T\textbf{g}>0$ et que $\varepsilon_i$ est indépendante de $\textbf{x}_i$, on a, pour tout réel $q$, $\P\left(Y_i\leq\textbf{x}_i^T\textbf{b}+\left(\textbf{x}_i^T\textbf{g}\right)q\,|\,\textbf{x}_i\right)=\P\left(\varepsilon_i\leq q\right)=F_\varepsilon(q)$. Cette probabilité vaut $\tau$ pour $q=F_\varepsilon^{-1}(\tau)$, d'où le résultat.
+\end{proof}
+
+Si les perturbations sont homoscédastiques, $\textbf{x}_i^T\textbf{g}$ est une constante : seule la constante du modèle dépend de $\tau$, et toutes les droites de régression quantile sont parallèles. Des pentes qui varient avec $\tau$ signalent donc que la dispersion de $Y_i$ dépend des variables explicatives ; \citet{KoenkerBassett1982} en tirent un test d'hétéroscédasticité.
+
+\begin{code}
+La base \texttt{engel} reprend les données d'Ernst Engel sur les revenus et les dépenses alimentaires annuels de 235 ménages ouvriers belges au dix-neuvième siècle, en francs belges :
+
+\begin{lstlisting}
+library(quantreg) # Régression quantile et données engel
+data("engel")
+mco <- lm(foodexp ~ income, data = engel)
+coef(mco)
+rq_tau <- rq(foodexp ~ income, tau = c(0.1, 0.25, 0.5, 0.75, 0.9), data = engel)
+round(coef(rq_tau), 3) # Une colonne par quantile
+summary(rq(foodexp ~ income, tau = 0.5, data = engel), se = "nid") # Régression médiane
+anova(rq(foodexp ~ income, tau = 0.25, data = engel), rq(foodexp ~ income, tau = 0.75, data = engel)) # Égalité des pentes
+plot(engel$income, engel$foodexp, xlab = "Revenu", ylab = "Dépense alimentaire")
+for (j in 1:5) abline(coef(rq_tau)[, j], col = "grey40")
+abline(mco, col = "red", lty = 2)
+\end{lstlisting}
+
+La pente des moindres carrés vaut 0,485 : un franc de revenu supplémentaire augmente la dépense alimentaire moyenne de 0,49 franc. Les pentes de la régression quantile croissent avec $\tau$ : 0,40 pour le premier décile, 0,47 pour le premier quartile, 0,56 pour la médiane, 0,64 pour le troisième quartile et 0,69 pour le dernier décile. Les droites s'écartent quand le revenu augmente : la dispersion des dépenses alimentaires croît avec le revenu, et le test d'égalité des pentes des deux quartiles la rejette nettement ($F=30{,}9$). La pente médiane dépasse celle des moindres carrés, que quelques ménages à revenu très élevé et à dépense alimentaire relativement faible tirent vers le bas.
+\end{code}
+
+\subsection{Le bootstrap}
+
+\subsubsection{Le principe du bootstrap}
+
+Pour juger de la précision d'un estimateur $\widehat{\theta}=T(X_1,\ldots,X_n)$, il faudrait connaître sa loi, qui dépend de la loi $F$, inconnue, des observations. Lorsque cette loi n'a pas d'expression simple, comme pour une médiane, un rapport ou l'estimateur en deux étapes de Heckman, \citet{Efron1979} propose de remplacer $F$ par la loi empirique de l'échantillon.
+
+\begin{defi}[Bootstrap non paramétrique]
+La loi empirique $F_n$ de l'échantillon $(x_1,\ldots,x_n)$ attribue la probabilité $1/n$ à chaque observation. Un échantillon bootstrap $(X_1^\star,\ldots,X_n^\star)$ est formé de $n$ tirages indépendants selon $F_n$, c'est-à-dire de $n$ tirages avec remise parmi les observations. On répète $B$ fois le tirage, on calcule à chaque fois l'estimateur $\widehat{\theta}^\star_b:=T(X_{1}^\star,\ldots,X_{n}^\star)$, et l'on estime l'écart-type de $\widehat{\theta}$ par l'écart-type empirique des $\widehat{\theta}^\star_b$.
+\end{defi}
+
+L'intervalle de confiance des percentiles, au niveau $1-\alpha$, a pour bornes les quantiles d'ordres $\alpha/2$ et $1-\alpha/2$ des $\widehat{\theta}^\star_b$. On prend en général $B$ entre 1 000 et 2 000 : l'erreur de simulation devient alors négligeable devant l'incertitude d'échantillonnage.
+
+\begin{prop}[Composition d'un échantillon bootstrap]
+La probabilité qu'une observation donnée ne figure pas dans un échantillon bootstrap vaut $\left(1-1/n\right)^n$, qui tend vers $\ee^{-1}\approx 0{,}368$ lorsque $n$ tend vers l'infini.
+\end{prop}
+
+\begin{proof}
+Chacun des $n$ tirages indépendants manque l'observation avec la probabilité $1-1/n$, d'où la probabilité $\left(1-1/n\right)^n=\exp\left(n\ln(1-1/n)\right)$. Comme $\ln(1-x)\sim -x$ lorsque $x$ tend vers 0, l'exposant tend vers $-1$.
+\end{proof}
+
+Un échantillon bootstrap contient donc en moyenne environ 63~\% des observations distinctes, certaines plusieurs fois. Le cas de la moyenne montre que la méthode retrouve les formules connues.
+
+\begin{prop}[Bootstrap de la moyenne]
+Conditionnellement à l'échantillon observé, la moyenne bootstrap $\overline{X}^\star$ a pour espérance $\overline{x}$ et pour variance $\widehat{\sigma}^2/n$, où $\widehat{\sigma}^2:=\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2$.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Un tirage.} Chaque $X_j^\star$ prend la valeur $x_i$ avec la probabilité $1/n$ : son espérance vaut $\overline{x}$, et sa variance $\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2=\widehat{\sigma}^2$.
+\item \textsc{La moyenne.} Par linéarité, $\overline{X}^\star$ a pour espérance $\overline{x}$, et comme les tirages sont indépendants, sa variance vaut $n\widehat{\sigma}^2/n^2=\widehat{\sigma}^2/n$.
+\end{itemize}
+\end{proof}
+
+La variance bootstrap de la moyenne est donc l'estimateur usuel $s^2/n$ de la variance de $\overline{X}$, au facteur $(n-1)/n$ près : le bootstrap reproduit la formule connue, et s'applique de la même façon là où aucune formule n'existe. Il a cependant des limites : il échoue pour les statistiques extrêmes comme le maximum, demande des précautions pour les données dépendantes, que l'on rééchantillonne alors par blocs, et reste une approximation asymptotique.
+
+\subsubsection{Bootstrap d'une régression}
+
+Dans une régression, on peut rééchantillonner de deux façons :
+\begin{itemize}[leftmargin=*]
+\item Le \emph{bootstrap des couples} tire avec remise $n$ couples $(Y_i,\textbf{x}_i)$ et réestime le modèle sur chaque échantillon. Il ne suppose pas que les perturbations ont la même variance : il est robuste à l'hétéroscédasticité.
+\item Le \emph{bootstrap des résidus} conserve les $\textbf{x}_i$, tire avec remise $n$ résidus $\widehat{u}_i^\star$ et construit $Y_i^\star:=\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{u}_i^\star$. Il suppose les perturbations indépendantes et de même loi, donc homoscédastiques.
+\end{itemize}
+
+\begin{code}
+On reprend les données d'Engel. On estime d'abord l'écart-type de la médiane du revenu, pour laquelle il n'existe pas de formule simple, puis les écarts-types de la pente des moindres carrés par les deux méthodes de bootstrap, que l'on compare aux écarts-types usuels et à ceux de White :
+
+\begin{lstlisting}
+library(boot) # Fonctions boot et boot.ci
+library(sandwich) # Écarts-types de White
+library(quantreg) # Données engel
+data("engel")
+mediane <- function(x, i) median(x[i]) # Statistique calculée sur l'échantillon tiré
+set.seed(1)
+b1 <- boot(engel$income, mediane, R = 2000)
+b1 # Médiane, biais et écart-type bootstrap
+boot.ci(b1, type = "perc") # Intervalle des percentiles
+mco <- lm(foodexp ~ income, data = engel)
+pente <- function(d, i) coef(lm(foodexp ~ income, data = d[i, ]))[2]
+set.seed(1)
+b2 <- boot(engel, pente, R = 2000) # Bootstrap des couples
+residus <- residuals(mco)
+ajustes <- fitted(mco)
+pente_res <- function(r, i) coef(lm(ajustes + r[i] ~ engel$income))[2]
+set.seed(1)
+b3 <- boot(residus, pente_res, R = 2000) # Bootstrap des résidus
+round(c(mco = summary(mco)$coef[2, 2], white = sqrt(vcovHC(mco, type = "HC1")[2, 2]),
+        couples = sd(b2$t), residus = sd(b3$t)), 4) # Quatre écarts-types de la pente
+boot.ci(b2, type = "perc")
+\end{lstlisting}
+
+La médiane du revenu vaut 884 francs, avec un écart-type bootstrap de 25 et un intervalle des percentiles à 95~\% de $[830\,;\,927]$. Pour la pente, l'écart-type usuel vaut 0,014 et celui du bootstrap des résidus aussi : tous deux supposent l'homoscédasticité. L'écart-type de White vaut 0,052, et celui du bootstrap des couples 0,051 : ils sont plus de trois fois plus grands. Comme l'a montré la régression quantile, la dispersion des dépenses croît avec le revenu ; les écarts-types usuels sous-estiment donc fortement l'incertitude, et l'intervalle des percentiles du bootstrap des couples, $[0{,}41\,;\,0{,}59]$, est le bon ordre de grandeur.
+\end{code}
+
+\section{Conclusion : choisir un modèle selon la variable expliquée}
+
+La nature de la variable expliquée guide le choix du modèle. Un comptage appelle un modèle de Poisson, ou binomial négatif en cas de surdispersion ; une variable nulle pour une partie de la population, un modèle Tobit ; une variable observée seulement pour un sous-échantillon qui s'est sélectionné lui-même, un modèle de Heckman. Tous trois s'estiment par le maximum de vraisemblance, et leurs coefficients ne s'interprètent pas comme des effets marginaux sur la variable observée.
+
+La régression quantile décrit l'effet des variables explicatives sur toute la distribution conditionnelle. Le bootstrap estime la précision d'un estimateur en rééchantillonnant les données, sans formule.
+
+\subsubsection{Trois modèles pour des variables dépendantes limitées}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Modèle & Espérance conditionnelle & Lecture des coefficients\\
+\hline
+Poisson (\lien{7.1.1}) & $\exp\left(\textbf{x}_i^T\textbf{b}\right)$ & $\exp(b_j)$ : rapport des taux d'incidence\\
+Tobit (\lien{7.1.2}) & $\Phi(z_i)\,\textbf{x}_i^T\textbf{b}+\sigma\varphi(z_i)$ & effet marginal $\Phi(z_i)\,b_j$\\
+Heckman (\lien{7.1.3}) & $\textbf{x}_i^T\textbf{b}+\rho\sigma\,\lambda\left(\textbf{z}_i^T\textbf{g}\right)$ si $D_i=1$ & $b_j$, une fois corrigée la sélection\\
+\hline
+\end{tabular}
+\end{center}
+
+Dans le modèle de Poisson, l'espérance et la variance conditionnelles sont égales ; l'estimateur reste convergent si seule l'espérance est bien spécifiée, à condition d'utiliser des écarts-types robustes. La loi binomiale négative, mélange de lois de Poisson, autorise une variance supérieure à l'espérance (sous-section \lien{7.1.1}) :
+$$\Var{Y_i\,|\,\textbf{x}_i}=\lambda_i+\dfrac{\lambda_i^2}{\theta}$$
+Dans le modèle Tobit, $Y_i=\max\left(0,\textbf{x}_i^T\textbf{b}+u_i\right)$ avec $u_i$ de loi $\mathcal N(0,\sigma^2)$, et $z_i=\textbf{x}_i^T\textbf{b}/\sigma$. Les moindres carrés sont biaisés, sur tout l'échantillon comme sur les observations positives (sous-section \lien{7.1.2}). La correction de Heckman estime d'abord un probit de sélection, puis ajoute l'inverse du ratio de Mills $\lambda=\varphi/\Phi$ à l'équation d'intérêt ; une variable qui influence la sélection sans influencer $Y_i$ est nécessaire à une identification solide (sous-section \lien{7.1.3}).
+
+\subsubsection{Régression quantile et bootstrap}
+
+Le quantile d'ordre $\tau$ minimise l'espérance de la perte $\rho_\tau(u)=u\left(\tau-\Ind_{\{u<0\}}\right)$, et la régression quantile minimise sa contrepartie empirique (sous-section \lien{7.2.1}) :
+$$\widehat{\textbf{b}}(\tau)\in\underset{\textbf{b}}{\text{argmin}}\dsum{i=1}{n}\rho_\tau\left(Y_i-\textbf{x}_i^T\textbf{b}\right)$$
+Si les perturbations sont homoscédastiques, seules les constantes dépendent de $\tau$ ; des pentes qui varient avec $\tau$ signalent une dispersion qui dépend des variables explicatives. Le bootstrap tire $B$ échantillons avec remise, réestime le modèle sur chacun, et prend l'écart-type des estimations ; le bootstrap des couples est robuste à l'hétéroscédasticité, le bootstrap des résidus ne l'est pas (sous-section \lien{7.2.2}).
+
+\subsubsection{Méthode type}
+
+\begin{enumerate}[leftmargin=*]
+\item Examiner la distribution de la variable expliquée : valeurs entières, part de zéros, observations manquantes pour une partie de l'échantillon.
+\item Pour un comptage, estimer un modèle de Poisson, tester la surdispersion, et passer à la loi binomiale négative ou aux écarts-types robustes si elle est significative.
+\item Pour une variable censurée, estimer un modèle Tobit et présenter les effets marginaux moyens, non les coefficients de la variable latente.
+\item Pour une variable observée sur un sous-échantillon sélectionné, justifier une restriction d'exclusion, puis estimer le modèle de Heckman et tester la nullité du coefficient de l'inverse du ratio de Mills.
+\item Lorsque la dispersion ou les queues de la distribution importent, compléter la régression par des régressions quantiles, et estimer la précision des estimateurs sans formule simple par le bootstrap.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Lire les coefficients d'un modèle Tobit comme des effets sur la variable observée : ils portent sur la variable latente.
+\item Utiliser les écarts-types usuels du modèle de Poisson sur des données surdispersées.
+\item Estimer un modèle de Heckman sans variable d'exclusion, en comptant sur la seule non-linéarité de l'inverse du ratio de Mills.
+\item Interpréter le coefficient d'une régression quantile comme l'effet sur les individus situés à ce quantile.
+\item Rééchantillonner les résidus d'un modèle hétéroscédastique, ou des observations dépendantes sans tenir compte de leur dépendance.
+\end{itemize}
+\end{vigilance}

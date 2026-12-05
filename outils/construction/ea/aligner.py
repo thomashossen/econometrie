@@ -12,7 +12,7 @@ import texparse as T  # noqa: E402
 import decoupe as D  # noqa: E402
 from ts import aligner as A  # noqa: E402
 
-FICHIERS = ['ea3.tex']
+FICHIERS = ['ea3.tex', 'ea4.tex']
 
 
 def lire(chemin):

@@ -1,0 +1,87 @@
+\subsection{Boosting}
+
+\subsubsection{The principle of boosting and the AdaBoost algorithm}
+
+A random forest makes many deep trees vote, trained independently of one another: aggregation reduces their variance. \emph{Boosting} proceeds the other way round: it combines very simple models, called \emph{weak learners}, barely better than chance, such as trees with one or two splits, building them one after the other. Each new model focuses on the observations that the previous ones predict poorly: aggregation then mainly reduces bias. The first algorithm of this type, AdaBoost, is due to \citet{FreundSchapire1997}.
+
+\begin{defi}[AdaBoost]
+We observe $n$ pairs $(\textbf{x}_i,y_i)$, with $y_i\in\{-1,1\}$. We start from the weights $w_i=1/n$, then, for $t=1,\ldots,T$:
+\begin{enumerate}[leftmargin=*]
+\item A weak learner $h_t$, with values in $\{-1,1\}$, is trained on the observations weighted by the $w_i$, and its weighted error $\varepsilon_t:=\sum_{i\,:\,h_t(\textbf{x}_i)\neq y_i}w_i\big/\sum_{i=1}^nw_i$ is computed.
+\item It is given the weight $\alpha_t:=\frac{1}{2}\ln\left(\left(1-\varepsilon_t\right)/\varepsilon_t\right)$.
+\item The weights are updated: $w_i\leftarrow w_i\exp\left(-\alpha_ty_ih_t(\textbf{x}_i)\right)$.
+\end{enumerate}
+The final classifier is the sign of $F_T(\textbf{x}):=\sum_{t=1}^T\alpha_th_t(\textbf{x})$.
+\end{defi}
+
+A weak learner has a weighted error below 1/2: its weight $\alpha_t$ is then positive, and all the larger as it makes few mistakes. The update multiplies the weight of misclassified observations by $\ee^{\alpha_t}>1$ and that of correctly classified observations by $\ee^{-\alpha_t}<1$. These choices are not arbitrary: they minimise the \emph{exponential loss} $\sum_{i=1}^n\exp\left(-y_iF(\textbf{x}_i)\right)$, which penalises an observation all the more as its margin $y_iF(\textbf{x}_i)$ is negative.
+
+\begin{prop}[Weight of a learner in AdaBoost]
+Assume the weights are normalised, summing to 1, and $0<\varepsilon_t<1/2$. The real number $\alpha$ that minimises the weighted exponential loss $\sum_{i=1}^nw_i\exp\left(-\alpha y_ih_t(\textbf{x}_i)\right)$ is $\alpha_t$. After the update, the weighted error of $h_t$ is exactly 1/2.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{The loss.} We have $y_ih_t(\textbf{x}_i)=1$ for correctly classified observations, of total weight $1-\varepsilon_t$, and $-1$ for the others, of total weight $\varepsilon_t$. The loss is therefore $L(\alpha)=(1-\varepsilon_t)\ee^{-\alpha}+\varepsilon_t\ee^{\alpha}$.
+\item \textsc{The minimum.} The function $L$ is strictly convex, and its derivative $-(1-\varepsilon_t)\ee^{-\alpha}+\varepsilon_t\ee^{\alpha}$ vanishes when $\ee^{2\alpha}=(1-\varepsilon_t)/\varepsilon_t$, that is at $\alpha=\alpha_t$.
+\item \textsc{The error after the update.} The misclassified observations now have a total weight $\varepsilon_t\ee^{\alpha_t}=\sqrt{\varepsilon_t(1-\varepsilon_t)}$, and the correctly classified observations $(1-\varepsilon_t)\ee^{-\alpha_t}=\sqrt{\varepsilon_t(1-\varepsilon_t)}$: the two weights are equal.
+\end{itemize}
+\end{proof}
+
+The last point explains how the algorithm works: after each step, the learner that has just been added does no better than chance on the new weights. The next learner is therefore forced to find new information, by focusing on the difficult observations.
+
+\subsubsection{Gradient boosting}
+
+\citet{Friedman2001} generalises this idea to any differentiable loss function, in regression as in classification. The model is built step by step: $F_m=F_{m-1}+\nu h_m$, where $h_m$ is a small tree and $\nu\in\left]0,1\right]$ a \emph{learning rate}. At each step, the tree $h_m$ is fitted to the \emph{pseudo-residuals}, the opposites of the derivative of the loss $L$ with respect to the prediction:
+$$r_{i,m}:=-\dfrac{\partial L\left(y_i,F\right)}{\partial F}\bigg|_{F=F_{m-1}(\textbf{x}_i)}$$
+This is a gradient descent, not on parameters, but on the predicted values: each tree takes a small step in the direction that decreases the loss the most.
+
+\begin{prop}[Pseudo-residuals]
+For the squared loss $L(y,F)=\frac{1}{2}(y-F)^2$, the pseudo-residuals are the residuals $y_i-F_{m-1}(\textbf{x}_i)$. For a variable $y_i\in\{0,1\}$ and the logistic loss $L(y,F)=\ln\left(1+\ee^{F}\right)-yF$, where $F$ is the log-odds, they are $y_i-p_i$, where $p_i:=1/\left(1+\ee^{-F_{m-1}(\textbf{x}_i)}\right)$ is the predicted probability.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Squared loss.} The derivative of $\frac{1}{2}(y-F)^2$ with respect to $F$ is $-(y-F)$, whose opposite is the residual.
+\item \textsc{Logistic loss.} The derivative of $\ln\left(1+\ee^{F}\right)-yF$ is $\ee^{F}/\left(1+\ee^{F}\right)-y=1/\left(1+\ee^{-F}\right)-y$, whose opposite is $y-p$.
+\end{itemize}
+\end{proof}
+
+In regression with the squared loss, each tree is therefore fitted to the errors made by the current model; in classification, to the gaps between the observed classes and the predicted probabilities. Three hyperparameters tune the algorithm:
+\begin{itemize}[leftmargin=*]
+\item The number of trees $M$. Unlike random forests, boosting overfits when $M$ becomes too large: it is chosen by cross-validation, or by stopping the algorithm when the error on a validation sample stops decreasing.
+\item The learning rate $\nu$. A low rate, such as 0.01 or 0.1, slows learning down but generally improves prediction; it requires more trees.
+\item The depth of the trees, which sets the order of the interactions between variables that the model can represent: trees with one split give an additive model, trees of depth 2 interactions between two variables.
+\end{itemize}
+Drawing part of the observations at each step, as in forests, further reduces variance. Modern implementations of gradient boosting, such as XGBoost, proposed by \citet{ChenGuestrin2016}, or LightGBM, add a penalty on the complexity of the trees and very fast computations; on tabular data, they are among the best-performing methods.
+
+\subsubsection{Practice on medical data}
+
+\begin{code}
+The \texttt{Pima.tr} and \texttt{Pima.te} datasets of the \texttt{MASS} package describe 532 women of Pima heritage, aged at least 21 and living near Phoenix, Arizona, for whom it is known whether they are diabetic: number of pregnancies, blood glucose, blood pressure, skinfold thickness, body mass index, family history and age. The first, of 200 women, is used for training; the second, of 332 women, for testing. We compare gradient boosting, a random forest and a logistic regression:
+
+\begin{lstlisting}
+library(MASS) # Données Pima.tr et Pima.te
+library(gbm) # Gradient boosting
+library(randomForest)
+library(pROC)
+train <- Pima.tr; test <- Pima.te
+train$y <- as.integer(train$type == "Yes"); test$y <- as.integer(test$type == "Yes")
+set.seed(1)
+gb <- gbm(y ~ npreg + glu + bp + skin + bmi + ped + age, data = train, distribution = "bernoulli",
+          n.trees = 2000, interaction.depth = 2, shrinkage = 0.01, cv.folds = 5) # 2 000 arbres de profondeur 2
+nb <- gbm.perf(gb, method = "cv", plot.it = FALSE) # Nombre d'arbres qui minimise l'erreur de validation croisée
+nb
+p_gb <- predict(gb, test, n.trees = nb, type = "response")
+set.seed(1)
+rf <- randomForest(factor(y) ~ npreg + glu + bp + skin + bmi + ped + age, data = train, ntree = 500)
+p_rf <- predict(rf, test, type = "prob")[, 2]
+lg <- glm(y ~ npreg + glu + bp + skin + bmi + ped + age, data = train, family = binomial)
+p_lg <- predict(lg, test, type = "response")
+round(c(boosting = auc(test$y, p_gb, quiet = TRUE), foret = auc(test$y, p_rf, quiet = TRUE),
+        logit = auc(test$y, p_lg, quiet = TRUE)), 3) # AUC sur le jeu de test
+summary(gb, n.trees = nb, plotit = FALSE) # Influence relative des variables
+\end{lstlisting}
+
+Cross-validation retains 285 trees out of the 2~000 built: beyond that, the validation error rises again. On the test set, the AUC of boosting is 0.846, against 0.820 for the random forest; but logistic regression does better than both, with 0.866. With 200 observations and relationships close to linearity, a simple model is hard to beat: the gains of boosting appear mainly on large samples, with marked interactions and non-linearities. Blood glucose alone accounts for 37\% of the reduction in the loss, ahead of age (21\%), family history and body mass index (14\% each).
+\end{code}

@@ -330,3 +330,9 @@ from ea.ea_donnees import PY as _PY_EA  # noqa: E402
 for _page, _blocs in sorted(_PY_EA.items()):
     PAGES[_page] = (len(PY), len(PY) + len(_blocs))
     PY.extend(_blocs)
+
+# Économétrie, chapitre 7 (compléments) : voir cp/cp_donnees.py
+from cp.cp_donnees import PY as _PY_CP  # noqa: E402
+for _page, _blocs in sorted(_PY_CP.items()):
+    PAGES[_page] = (len(PY), len(PY) + len(_blocs))
+    PY.extend(_blocs)

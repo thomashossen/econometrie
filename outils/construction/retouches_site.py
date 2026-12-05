@@ -228,3 +228,55 @@ R.append(('chap98_intro_ia.tex', 'méthode des centres mobiles (dont la théorie
 # ANOVA à un facteur : la somme des carrés factorielle pondère chaque écart de moyenne par l'effectif du groupe
 R.append(('chap98_intro_ia.tex', "&=\\left(\\overline{\\textbf{Y}}_1-\\overline{\\textbf{Y}}\\right)^2+\\cdots+\\left(\\overline{\\textbf{Y}}_k-\\overline{\\textbf{Y}}\\right)^2=\\dsum{j=1}{k}\\left(\\overline{\\textbf{Y}}_j-\\overline{\\textbf{Y}}\\right)^2",
           "&=\\dsum{j=1}{k}\\dsum{i_j=1}{n_j}\\left(\\overline{\\textbf{Y}}_j-\\overline{\\textbf{Y}}\\right)^2=\\dsum{j=1}{k}n_j\\left(\\overline{\\textbf{Y}}_j-\\overline{\\textbf{Y}}\\right)^2"))
+
+# 3.2.3 Matrices de projection et typologie des points : trois sous-sous-parties, dont la distance de Cook ;
+# calcul de la trace de la matrice de projection corrigé (X n'est pas inversible : on utilise Tr(AB)=Tr(BA))
+R += [
+    (C3, "\\subsection{Matrices de projection et typologie des points}\\label{THESEC}\n\n",
+         "\\subsection{Matrices de projection et typologie des points}\\label{THESEC}\n\n\\subsubsection{Les matrices de projection}\n\n"),
+    (C3, "\nPar ailleurs, la décomposition $\\widehat{\\textbf{Y}}=\\textbf{H}_{\\textbf{X}}{\\textbf{Y}}$ permet d'obtenir une typologie",
+         "\n\\subsubsection{Levier et typologie des points}\n\nPar ailleurs, la décomposition $\\widehat{\\textbf{Y}}=\\textbf{H}_{\\textbf{X}}{\\textbf{Y}}$ permet d'obtenir une typologie"),
+    (C3, "&=\\text{Tr}\\left(\\textbf{X}(\\textbf{X}^T\\textbf{X})^{-1}\\textbf{X}^T\\right)\\\\\n&=\\text{Tr}\\left(\\textbf{X}\\left(\\textbf{X}^{-1}\\left(\\textbf{X}^T\\right)^{-1}\\right)\\textbf{X}^T\\right)\\\\\n&=\\text{Tr}\\left(\\left(\\textbf{X}\\textbf{X}^{-1}\\right)\\left(\\left(\\textbf{X}^T\\right)^{-1}\\textbf{X}^T\\right)\\right)\\\\\n",
+         "&=\\text{Tr}\\left(\\textbf{X}(\\textbf{X}^T\\textbf{X})^{-1}\\textbf{X}^T\\right)\\\\\n&=\\text{Tr}\\left((\\textbf{X}^T\\textbf{X})^{-1}\\textbf{X}^T\\textbf{X}\\right)\\\\\n"),
+    (C3, "&=\\text{Tr}\\left(\\textbf{I}_{k+1}\\textbf{I}_{k+1}\\right)\\\\\n&=\\text{Tr}(\\textbf{I}_{k+1})\\\\\n",
+         "&=\\text{Tr}(\\textbf{I}_{k+1})\\\\\n"),
+]
+R += [
+    (C3, "et Tr l'opérateur trace matricielle, on a:",
+         "et Tr l'opérateur trace matricielle, qui vérifie $\\text{Tr}(\\textbf{A}\\textbf{B})=\\text{Tr}(\\textbf{B}\\textbf{A})$ pour toutes matrices $\\textbf{A}$ et $\\textbf{B}$ dont les produits sont définis, on a:"),
+    (C3, "(\\emph{rule of thumb}, en anglais).\\label{GRODWA}\n",
+         "(\\emph{rule of thumb}, en anglais).\\label{GRODWA}\n\n" + open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'plus', 'cook.tex'), encoding='utf-8').read()),
+]
+
+# Data mining, chapitre 6 : la classification non supervisée ne se limite plus à la CAH (k-means, silhouette, règles d'association)
+R.append(('chap98_intro_ia.tex', "\\section{Introduction à la classification non-supervisée: la classification ascendante hiérarchique (CAH)}",
+          "\\section{Introduction à la classification non supervisée}"))
+
+# 1.2.1 Calcul matriciel : « Matrices par blocs » devient une sous-sous-partie, comme les autres notions de la page,
+# et les indices des blocs sont corrigés (A_{1,2}, A_{2,2}, B_{1,2}, B_{2,2}, dimensions des blocs de C)
+C1 = 'chap01_prise_de_vue.tex'
+R += [
+    (C1, "\\textbf{Matrices par blocs.} Une \\emph{matrice par blocs}", "\\paragraph{Matrices par blocs.} Une \\emph{matrice par blocs}"),
+    (C1, "$\\textbf{A}_{1,1}$ une matrice à $n_1$ lignes et $p_1$ colonnes, $\\textbf{A}_{2,1}$ une matrice à $n_1$ lignes et $p_2$ colonnes,",
+         "$\\textbf{A}_{1,1}$ une matrice à $n_1$ lignes et $p_1$ colonnes, $\\textbf{A}_{1,2}$ une matrice à $n_1$ lignes et $p_2$ colonnes,"),
+    (C1, "$\\textbf{B}_{1,1}$ est une matrice à $n_1$ lignes et $p_1$ colonnes, $\\textbf{B}_{2,1}$ une matrice à $n_1$ lignes et $p_2$ colonnes,",
+         "$\\textbf{B}_{1,1}$ est une matrice à $n_1$ lignes et $p_1$ colonnes, $\\textbf{B}_{1,2}$ une matrice à $n_1$ lignes et $p_2$ colonnes,"),
+    (C1, "\\textbf{A}_{1,1}&\\textbf{A}_{1,2}\\\\\\hline\\textbf{A}_{2,1}&\\textbf{A}_{2,1}\n\\end{array}\\right)^T",
+         "\\textbf{A}_{1,1}&\\textbf{A}_{1,2}\\\\\\hline\\textbf{A}_{2,1}&\\textbf{A}_{2,2}\n\\end{array}\\right)^T"),
+    (C1, "\\textbf{A}_{1,1}&\\textbf{A}_{1,2}\\\\\\hline\\textbf{A}_{2,1}&\\textbf{A}_{2,1}\n\\end{array}\\right)}_{\\text{$n_1+n_2$ lignes, $p_1+p_2$ colonnes}}+",
+         "\\textbf{A}_{1,1}&\\textbf{A}_{1,2}\\\\\\hline\\textbf{A}_{2,1}&\\textbf{A}_{2,2}\n\\end{array}\\right)}_{\\text{$n_1+n_2$ lignes, $p_1+p_2$ colonnes}}+"),
+    (C1, "\\textbf{B}_{1,1}&\\textbf{B}_{1,2}\\\\\\hline\\textbf{B}_{2,1}&\\textbf{B}_{2,1}\n", "\\textbf{B}_{1,1}&\\textbf{B}_{1,2}\\\\\\hline\\textbf{B}_{2,1}&\\textbf{B}_{2,2}\n"),
+    (C1, "\\textbf{A}_{2,1}+\\textbf{B}_{2,1}&\\textbf{A}_{2,1}+\\textbf{B}_{2,2}", "\\textbf{A}_{2,1}+\\textbf{B}_{2,1}&\\textbf{A}_{2,2}+\\textbf{B}_{2,2}"),
+    (C1, "$\\textbf{C}_{1,2}$ une matrice à $p_2$ lignes et $m_1$ colonnes, $\\textbf{C}_{2,1}$ une matrice à $p_1$ lignes et $m_2$ colonnes et $\\textbf{C}_{2,2}$ une matrice à $p_2$ lignes et $m_2$ colonnes où $m_1$ et $m_2$ son des entiers naturels)",
+         "$\\textbf{C}_{1,2}$ une matrice à $p_1$ lignes et $m_2$ colonnes, $\\textbf{C}_{2,1}$ une matrice à $p_2$ lignes et $m_1$ colonnes et $\\textbf{C}_{2,2}$ une matrice à $p_2$ lignes et $m_2$ colonnes (où $m_1$ et $m_2$ sont des entiers naturels)"),
+]
+
+# Data mining : le chapitre 1 est coupé en deux (pages_site.SCISSIONS). Le chapitre 1 devient « Fondements du machine
+# learning supervisé » ; le chapitre 2 « Les principaux modèles de machine learning supervisés » (dm/modeles.tex)
+R += [
+    ('chap98_intro_ia.tex', _B2, '\\section{Fondements du \\emph{machine learning} supervisé}'),
+    ('chap98_intro_ia.tex', "Ce premier chapitre présente les principaux modèles d'apprentissage statistique (\\emph{machine learning}, ML) supervisé.",
+     "Ce premier chapitre présente les fondements de l'apprentissage statistique (\\emph{machine learning}, ML) supervisé, dont le chapitre~\\lien{B.2m} décrit les principaux modèles."),
+    ('chap98_intro_ia.tex', "Ce chapitre se concentre sur les algorithmes d'apprentissage supervisé:",
+     "Les deux premiers chapitres se concentrent sur les algorithmes d'apprentissage supervisé:"),
+]

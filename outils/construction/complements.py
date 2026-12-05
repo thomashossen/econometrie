@@ -564,3 +564,13 @@ Q.update(_DM_Q)
 from fiches.fiches_qcm import Q as _FI_Q  # noqa: E402
 for _k, _v in _FI_Q.items():
     Q.setdefault(_k, []).extend(_v)
+
+# Ajouts rédigés pour le site dans des pages existantes (plus/plus_donnees.py)
+from plus.plus_donnees import Q as _PL_Q  # noqa: E402
+for _k, _v in _PL_Q.items():
+    Q.setdefault(_k, []).extend(_v)
+
+# Pages fusionnées (pages_site.FUSIONS) : les données de la page absorbée rejoignent la page conservée
+from pages_site import fusionner as _fusionner  # noqa: E402
+_fusionner(R)
+_fusionner(Q)

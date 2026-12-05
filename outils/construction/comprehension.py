@@ -1013,3 +1013,11 @@ P.update(_DM_P)
 # Économétrie appliquée, chapitre 3 (données de panel et évaluation des politiques) : ea/ea_donnees.py
 from ea.ea_donnees import P as _EA_P  # noqa: E402
 P.update(_EA_P)
+
+# Économétrie, chapitre 7 (compléments) : cp/cp_donnees.py
+from cp.cp_donnees import P as _CP_P  # noqa: E402
+P.update(_CP_P)
+
+# Pages fusionnées (pages_site.FUSIONS) : les données de la page absorbée rejoignent la page conservée
+from pages_site import fusionner as _fusionner  # noqa: E402
+_fusionner(P)

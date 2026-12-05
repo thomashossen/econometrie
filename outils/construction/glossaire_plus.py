@@ -241,3 +241,11 @@ NOUVEAUX.extend(_DM_GL)
 # Économétrie appliquée, chapitre 3 (données de panel et évaluation des politiques) : ea/ea_donnees.py
 from ea.ea_donnees import GL as _EA_GL  # noqa: E402
 NOUVEAUX.extend(_EA_GL)
+
+# Économétrie, chapitre 7 (compléments) : cp/cp_donnees.py
+from cp.cp_donnees import GL as _CP_GL  # noqa: E402
+NOUVEAUX.extend(_CP_GL)
+
+# Ajouts rédigés pour le site dans des pages existantes (plus/plus_donnees.py)
+from plus.plus_donnees import GL as _PL_GL  # noqa: E402
+NOUVEAUX.extend(_PL_GL)

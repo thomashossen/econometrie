@@ -122,7 +122,8 @@ def liste(cles, entrees=None):
 def traiter(src):
     """Chapitre chap98 (pages 1.1 et 1.2 du cours d'IA) : appels et listes de références."""
     a = src.index('\\subsection{Du langage')
-    b = src.index('\\section{Les principaux modèles')
+    # premier chapitre de data mining (renommé « Fondements du machine learning supervisé », voir retouches_site)
+    b = src.index('\\section{Fondements du') if '\\section{Fondements du' in src else src.index('\\section{Les principaux modèles')
     t = src[a:b]
     # faits : la première victoire d'une machine sur le champion du monde d'échecs date de 1997
     t = t.replace("les meilleurs joueurs d'échecs (1951) ou plus récemment les meilleurs joueurs de go (mars 2016)",

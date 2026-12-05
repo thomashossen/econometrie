@@ -1,0 +1,77 @@
+\subsection{Indice de silhouette et règles d'association}
+
+\subsubsection{L'indice de silhouette}
+
+L'inertie intra-classe diminue toujours quand on ajoute des classes : elle ne permet pas, à elle seule, de choisir leur nombre. L'indice de silhouette de \citet{Rousseeuw1987} compare, pour chaque individu, sa proximité avec sa propre classe et sa proximité avec la classe voisine. Il ne dépend que des distances entre individus, et s'applique donc à toute partition, qu'elle vienne d'une CAH, des $k$-\emph{means} ou d'une autre méthode.
+
+\begin{defi}[Indice de silhouette]
+Soit une partition des individus en $k\geq 2$ classes et $d$ une distance entre individus. Pour un individu $i$ de la classe $C$, on note $a(i)$ la distance moyenne entre $i$ et les autres individus de $C$, et $b(i)$ la plus petite des distances moyennes entre $i$ et les individus d'une autre classe. L'indice de silhouette de $i$ vaut :
+$$s(i):=\dfrac{b(i)-a(i)}{\max\left(a(i),b(i)\right)}$$
+avec la convention $s(i)=0$ si $i$ est seul dans sa classe. La silhouette moyenne de la partition est la moyenne des $s(i)$ sur tous les individus.
+\end{defi}
+
+L'indice est compris entre $-1$ et $1$. Il est proche de 1 lorsque l'individu est beaucoup plus proche de sa classe que de la classe voisine, proche de 0 lorsqu'il se situe à la frontière entre deux classes, et négatif lorsqu'il est en moyenne plus proche d'une autre classe que de la sienne, ce qui suggère qu'il est mal classé. On choisit le nombre de classes qui rend la silhouette moyenne la plus grande. \citet{KaufmanRousseeuw1990} proposent une lecture indicative : au-delà de 0,7, la structure est forte ; entre 0,5 et 0,7, elle est raisonnable ; entre 0,25 et 0,5, elle est faible ; en dessous, aucune structure nette ne se dégage.
+
+\begin{code}
+Reprenons l'exemple du décathlon. Le package \texttt{cluster} calcule l'indice de silhouette de chaque athlète pour la partition en trois classes obtenue par les $k$-\emph{means}, puis la silhouette moyenne des meilleures partitions en 2 à 6 classes :
+
+\begin{lstlisting}[firstnumber = 35]
+library(cluster)
+d <- dist(coord) # Distances euclidiennes entre les athlètes, sur les cinq premiers axes de l'ACP
+sil <- silhouette(km$cluster, d) # Indice de silhouette de chaque athlète
+round(sil[, "sil_width"], 2)
+mean(sil[, "sil_width"]) # Silhouette moyenne de la partition en trois classes
+moy <- sapply(2:6, function(k) {set.seed(1); cl <- kmeans(coord, centers = k, nstart = 25)$cluster
+                                mean(silhouette(cl, d)[, "sil_width"])})
+round(moy, 3) # Silhouette moyenne pour k = 2, ..., 6
+\end{lstlisting}
+
+La silhouette moyenne vaut 0,132 pour deux classes, 0,175 pour trois, puis 0,160, 0,162 et 0,165 pour quatre, cinq et six classes : la partition en trois classes est la meilleure selon ce critère, ce qui confirme le choix fait sur le dendrogramme. Mais la valeur reste faible : aucun athlète ne dépasse 0,39, et Yurkov, à 0,02, est presque à égale distance de sa classe et de la classe voisine. Avec onze individus décrits par cinq coordonnées, les classes existent, mais elles se touchent : elles résument des profils d'athlètes plutôt qu'elles ne séparent des groupes nettement distincts.
+\end{code}
+
+\subsubsection{Les règles d'association}
+
+Les règles d'association, introduites par \citet{Agrawal1993}, cherchent les produits qui sont souvent achetés ensemble, à partir des tickets de caisse : c'est l'analyse du panier de la ménagère. Plus généralement, elles s'appliquent à toute base de transactions, chacune étant un ensemble d'articles : pages consultées lors d'une visite, options choisies, symptômes observés.
+
+\begin{defi}[Support, confiance et lift]
+Soit une base de $n$ transactions. Le support d'un ensemble d'articles $A$, noté $s(A)$, est la proportion des transactions qui contiennent tous les articles de $A$. Une règle d'association $A\Rightarrow B$ relie deux ensembles d'articles disjoints. Sa confiance et son lift valent :
+$$c(A\Rightarrow B):=\dfrac{s(A\cup B)}{s(A)}\qquad\text{lift}(A\Rightarrow B):=\dfrac{c(A\Rightarrow B)}{s(B)}=\dfrac{s(A\cup B)}{s(A)\,s(B)}$$
+\end{defi}
+
+La confiance estime la probabilité conditionnelle d'acheter $B$ sachant que l'on achète $A$. Le lift la compare à la probabilité d'acheter $B$ sans condition : un lift supérieur à 1 signale une association positive, un lift égal à 1 l'indépendance, un lift inférieur à 1 une association négative. Le lift est symétrique en $A$ et $B$, contrairement à la confiance. On retient les règles dont le support et la confiance dépassent des seuils fixés à l'avance, puis on les classe par lift décroissant. Une confiance élevée ne suffit pas : si presque tous les clients achètent du pain, la règle « confiture $\Rightarrow$ pain » a une confiance élevée sans rien révéler de particulier.
+
+Avec $p$ articles, il existe $2^p-1$ ensembles non vides : on ne peut pas tous les examiner. L'algorithme Apriori repose sur la propriété suivante.
+
+\begin{prop}[Principe d'Apriori]
+Si $A\subset B$, alors $s(B)\leq s(A)$. Par conséquent, si un ensemble d'articles n'est pas fréquent, c'est-à-dire si son support est inférieur au seuil, aucun ensemble qui le contient ne l'est.
+\end{prop}
+
+\begin{proof}
+Toute transaction qui contient tous les articles de $B$ contient en particulier ceux de $A$ : les transactions comptées dans $s(B)$ le sont aussi dans $s(A)$, d'où l'inégalité.
+\end{proof}
+
+L'algorithme cherche donc d'abord les articles fréquents, puis ne forme des paires qu'à partir de ceux-ci, des triplets qu'à partir des paires fréquentes, et ainsi de suite : à chaque étape, les candidats qui contiennent un ensemble non fréquent sont écartés sans calcul. Il construit enfin les règles à partir des ensembles fréquents.
+
+\begin{code}
+On considère dix tickets de caisse fictifs d'une boulangerie. Le code construit le tableau binaire des achats, calcule le support de chaque produit, puis la confiance et le lift de toutes les règles entre deux produits, et retient celles dont le support atteint 0,3 et la confiance 0,6 :
+
+\begin{lstlisting}[firstnumber = 1]
+paniers <- list(c("pain", "beurre", "confiture"), c("pain", "beurre"), c("pain", "lait"),
+                c("croissant", "café"), c("pain", "beurre", "lait"), c("croissant", "café", "lait"),
+                c("pain", "beurre", "confiture", "café"), c("croissant", "café"),
+                c("pain", "confiture"), c("pain", "beurre", "café"))
+produits <- sort(unique(unlist(paniers)))
+X <- t(sapply(paniers, function(p) as.integer(produits %in% p))) # Un ticket par ligne, un produit par colonne
+colnames(X) <- produits
+support <- colMeans(X) # Support de chaque produit
+regles <- expand.grid(A = produits, B = produits, stringsAsFactors = FALSE)
+regles <- subset(regles, A != B) # Toutes les règles A => B entre deux produits
+regles$support <- mapply(function(a, b) mean(X[, a] * X[, b]), regles$A, regles$B)
+regles$confiance <- regles$support / support[regles$A]
+regles$lift <- regles$confiance / support[regles$B]
+retenues <- subset(regles, support >= 0.3 & confiance >= 0.6) # Seuils de support et de confiance
+retenues[order(-retenues$lift), ]
+\end{lstlisting}
+
+Le pain figure sur sept tickets, le beurre et le café sur cinq, la confiture, le lait et le croissant sur trois. Cinq règles franchissent les deux seuils. Les règles « croissant $\Rightarrow$ café » et « café $\Rightarrow$ croissant » ont le lift le plus élevé, égal à 2 : les clients qui achètent un croissant achètent deux fois plus souvent du café que l'ensemble des clients. La règle « beurre $\Rightarrow$ pain » a une confiance de 1, mais un lift de 1,43 seulement, car le pain est de toute façon très fréquent. Sur de vraies données, qui comptent des milliers de tickets et de produits, on utilise une implémentation d'Apriori, comme le package \texttt{arules} de R ou la bibliothèque \texttt{mlxtend} de Python.
+\end{code}

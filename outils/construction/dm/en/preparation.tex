@@ -1,0 +1,106 @@
+\subsection{Data preparation}
+
+\subsubsection{Missing values}
+
+Before training a model, the data must be prepared: missing values and outliers must be handled, and qualitative variables transformed into numerical variables. These choices often weigh more on the quality of the predictions than the choice of the algorithm itself. Most algorithms cannot handle an observation in which a variable is missing, and the appropriate treatment depends on why it is missing. \citet{Rubin1976} distinguishes three situations.
+
+\begin{defi}[Missing data mechanisms]
+A variable is missing \emph{completely at random} (MCAR) if whether it is missing is independent of all variables, observed or not. It is missing \emph{at random} (MAR) if this depends only on observed variables. It is missing \emph{not at random} (MNAR) if it depends on the missing value itself.
+\end{defi}
+
+A sensor that breaks down at random produces MCAR data; a survey in which young people answer a question less often, age being known, produces MAR data; a survey in which high earners withhold their income produces MNAR data. Three treatments are common:
+\begin{itemize}[leftmargin=*]
+\item Deleting incomplete observations. This is the default choice of most software; it does not bias the estimates in the MCAR case, but it reduces the sample, sometimes sharply when missing values are spread over several variables.
+\item Replacing each missing value by the mean or the median of the variable. This is simple, but it artificially reduces dispersion, as the following proposition shows.
+\item Predicting each missing value from the other variables, by a regression or by nearest neighbours, possibly several times to reflect the uncertainty of the prediction: this is multiple imputation.
+\end{itemize}
+In the MNAR case, none of these methods is enough: the mechanism that produces the missing values must be modelled.
+
+\begin{prop}[Mean imputation]
+We observe $n_1$ values $x_1,\ldots,x_{n_1}$ of a variable on $n>n_1$ individuals, with mean $\overline{x}$ and empirical variance $s_1^2:=\frac{1}{n_1}\sum_{i=1}^{n_1}\left(x_i-\overline{x}\right)^2$. If the $n-n_1$ missing values are replaced by $\overline{x}$, the completed series has mean $\overline{x}$ and empirical variance:
+$$s^2=\dfrac{n_1}{n}\,s_1^2$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Mean.} The sum of the completed values is $n_1\overline{x}+(n-n_1)\overline{x}=n\overline{x}$.
+\item \textsc{Variance.} The imputed values are equal to the mean: they add zero terms to the sum of squared deviations, which remains equal to $n_1s_1^2$, but is now divided by $n$.
+\end{itemize}
+\end{proof}
+
+The variance is therefore underestimated all the more as the share of missing values is large, and the correlations with the other variables are weakened. Finally, the imputed value must be computed on the training set only, then applied as such to the test set: computing it on all the data would bring into training information taken from the test set.
+
+\subsubsection{Outliers}
+
+An outlier is an observation very far from the others. It may come from a data entry or measurement error, which must be corrected, or from a real but rare phenomenon, which must be kept. Models based on means and squares, such as linear regression, are very sensitive to them; decision trees are hardly sensitive. The most widely used rule to detect them is that of \citet{Tukey1977}.
+
+\begin{defi}[Tukey's rule]
+Let $Q_1$ and $Q_3$ be the first and third quartiles of a variable, and $\text{EI}:=Q_3-Q_1$ the interquartile range. An observation is considered an outlier if it does not belong to the interval:
+$$\left[Q_1-1{,}5\,\text{EI}\,;\,Q_3+1{,}5\,\text{EI}\right]$$
+\end{defi}
+
+These are the limits of the whiskers of a box plot. Quartiles are hardly affected by extreme values, unlike the mean and the standard deviation: the rule “more than three standard deviations from the mean” can on the contrary mask an outlier, which itself inflates the standard deviation.
+
+\begin{prop}[Tukey's rule and the normal distribution]
+If the variable follows a normal distribution, the probability that an observation is declared an outlier by Tukey's rule is about 0.7\%.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{The bounds.} For a $\mathcal N(\mu,\sigma^2)$ distribution, $Q_1=\mu-0{,}674\,\sigma$ and $Q_3=\mu+0{,}674\,\sigma$, so $\text{EI}=1{,}349\,\sigma$, and the upper bound is $\mu+(0{,}674+1{,}5\times 1{,}349)\sigma=\mu+2{,}698\,\sigma$; the lower bound is symmetric to it.
+\item \textsc{The probability.} Writing $\Phi$ for the distribution function of the standard normal distribution, the probability of falling outside the interval is $2\left(1-\Phi(2{,}698)\right)\approx 2\times 0{,}0035=0{,}007$.
+\end{itemize}
+\end{proof}
+
+Out of 1~000 normal observations, the rule therefore flags about seven values that are not abnormal in any way: it serves to spot the observations to examine, not to delete them automatically. One first checks that it is not an error; if the value is plausible, it is kept, possibly by transforming the variable (logarithm) or by choosing a robust model.
+
+\begin{code}
+R's \texttt{airquality} dataset gives the ozone concentration, solar radiation, wind and temperature in New York, for 153 days from May to September 1973. We count the missing values, impute ozone with the median computed on a training set, then spot the outliers with Tukey's rule:
+
+\begin{lstlisting}
+data("airquality") # Qualité de l'air à New York, de mai à septembre 1973 (153 jours)
+colSums(is.na(airquality)) # Nombre de valeurs manquantes par variable
+mean(complete.cases(airquality)) # Part des jours sans valeur manquante
+set.seed(1)
+train <- sample(nrow(airquality), 115) # Jeu d'entraînement : 75 % des jours
+oz <- airquality$Ozone
+med <- median(oz[train], na.rm = TRUE) # Médiane calculée sur le seul jeu d'entraînement
+oz_imp <- ifelse(is.na(oz), med, oz) # Imputation par la médiane
+c(med, sd(oz, na.rm = TRUE), sd(oz_imp)) # L'imputation réduit la dispersion
+q <- quantile(oz[train], c(0.25, 0.75), na.rm = TRUE)
+bornes <- c(q[1] - 1.5 * (q[2] - q[1]), q[2] + 1.5 * (q[2] - q[1])) # Règle de Tukey
+bornes
+oz[which(oz < bornes[1] | oz > bornes[2])] # Valeurs aberrantes au sens de cette règle
+\end{lstlisting}
+
+Ozone is missing on 37 days and solar radiation on 7: only 73\% of days are complete, and deleting the others would lose more than a quarter of the sample. Imputation by the median of the training set, 32, brings the standard deviation of ozone from 33.0 down to 29.0. Tukey's rule, applied with the quartiles of the training set, flags three days whose concentration exceeds 119: 122, 135 and 168. These are plausible pollution peaks in midsummer, which should be kept; they rather invite modelling the logarithm of ozone.
+\end{code}
+
+\subsubsection{Encoding qualitative variables}
+
+Most algorithms handle only numbers. A qualitative variable with $m$ categories is generally transformed into indicators: the variable $D_j$ equals 1 if the individual has category $j$, and 0 otherwise. This is \emph{disjunctive encoding}, or \emph{one-hot encoding}, which produces the complete disjunctive table of multiple correspondence analysis (chapter \lien{B.6}). Coding the categories by integers $1,2,\ldots,m$ would on the contrary impose an order and equal gaps between categories that make no sense for a nominal variable; this coding suits only an ordinal variable, and even then only if its categories are evenly spaced.
+
+\begin{prop}[Indicators and intercept]
+In a linear model that includes an intercept, the $m$ indicators of a qualitative variable cannot all be included at once: the matrix $\textbf{X}$ is then not of full rank.
+\end{prop}
+
+\begin{proof}
+Each individual has one and only one category: for every $i$, $D_{i,1}+\cdots+D_{i,m}=1$. The sum of the $m$ indicator columns is therefore equal to the intercept column, and the columns of $\textbf{X}$ are linearly dependent.
+\end{proof}
+
+One indicator is therefore removed, that of the \emph{reference category}: the coefficient of each other indicator measures the gap with this category, the other variables being held fixed. Trees, random forests and nearest neighbours, which do not estimate a linear combination, use all $m$ indicators instead. When the variable has many categories (municipalities, product codes), disjunctive encoding creates many almost empty columns; rare categories are then grouped, or each category is replaced by the mean of the variable to be predicted within this category, computed on the training set only and preferably by cross-validation, to avoid overfitting.
+
+\begin{code}
+We encode the month, a qualitative variable with five categories, and use it in a regression of ozone on temperature:
+
+\begin{lstlisting}
+airquality$Mois <- factor(airquality$Month, labels = c("mai", "juin", "juillet", "août", "septembre"))
+head(model.matrix(~ Temp + Mois, data = airquality), 3) # Constante et quatre indicatrices : mai est la référence
+onehot <- model.matrix(~ Mois - 1, data = airquality) # Cinq indicatrices, sans constante
+colSums(onehot)
+m <- lm(Ozone ~ Temp + Mois, data = airquality) # Les jours où l'ozone manque sont écartés
+round(coef(m), 2)
+\end{lstlisting}
+
+The \texttt{model.matrix} function automatically creates four indicators and takes May, the first category, as the reference. At equal temperature, the ozone concentration is lower by 25 in June, by 11 in July and August and by 20 in September than in May; each additional degree Fahrenheit raises it by 2.7. The regression discards the 37 days on which ozone is missing: this is the deletion of incomplete observations, applied without saying so.
+\end{code}
