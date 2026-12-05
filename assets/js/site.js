@@ -437,3 +437,42 @@
   });
   appliquer(lire());
 })();
+
+/* ---------- Formules en ligne trop larges (téléphone) ----------
+   Une formule en ligne sans coupure possible et plus large que sa colonne passe sur une ligne à part,
+   qui défile horizontalement ; la ponctuation qui la suit (span.colle) reste avec elle. */
+(function () {
+  'use strict';
+  function verifier(racine) {
+    var els = (racine || document).querySelectorAll('.prose .katex');
+    for (var i = 0; i < els.length; i++) {
+      var k = els[i];
+      if (k.closest('.katex-display, .tableau, .trop-large, figure, .figure-bloc')) continue;
+      var bloc = k.closest('.colle') || k;
+      var col = bloc.parentElement;
+      while (col && getComputedStyle(col).display.indexOf('inline') === 0) col = col.parentElement;
+      if (!col) continue;
+      var cr = col.getBoundingClientRect();
+      if (!cr.width) continue;
+      var bases = k.querySelectorAll('.katex-html > .base'), deborde = false;
+      for (var j = 0; j < bases.length && !deborde; j++) {
+        var br = bases[j].getBoundingClientRect();
+        if (br.width && (br.right > cr.right + 1 || br.width > cr.width)) deborde = true;
+      }
+      if (deborde) bloc.classList.add('trop-large');
+    }
+  }
+  function lancer() { verifier(document); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lancer); else lancer();
+  window.addEventListener('load', lancer);
+  var t = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      var tl = document.querySelectorAll('.trop-large');
+      for (var i = 0; i < tl.length; i++) tl[i].classList.remove('trop-large');
+      lancer();
+    }, 200);
+  });
+  document.addEventListener('toggle', function (e) { if (e.target && e.target.open) verifier(e.target); }, true);
+})();

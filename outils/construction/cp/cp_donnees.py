@@ -292,6 +292,58 @@ FIN_EN['7.2.2'] = [(r"""We have the sample \((1, 4, 7)\).
 TITRES['7.2.2'] = ['bootstrap d’un échantillon de trois valeurs']
 TITRES_EN['7.2.2'] = ['bootstrap of a sample of three values']
 
+# ---------------------------------------------------------------------------- 7.1.4 logit multinomial et ordonné
+P['7.1.4'] = dict(
+    retenir=['Dans le logit multinomial, \\(\\ln\\left(\\mathbb{P}(Y_i=j)/\\mathbb{P}(Y_i=0)\\right)=\\textbf{x}_i^T\\textbf{b}_j\\) : \\(\\exp(b_{j,m})\\) est le rapport des risques relatifs par rapport à la modalité de référence.',
+             'Le logit multinomial vérifie l’indépendance des alternatives non pertinentes : le rapport des probabilités de deux modalités ne dépend pas des autres, ce qui est restrictif lorsque des modalités sont proches.',
+             'Le logit ordonné repose sur une variable latente et des seuils : \\(\\mathbb{P}(Y_i\\leq j)=\\Lambda(c_{j+1}-\\textbf{x}_i^T\\textbf{b})\\), et \\(\\exp(b_m)\\) multiplie la cote de dépasser chaque seuil.'],
+    qcm=[('Une variable qualitative a 4 modalités non ordonnées et le modèle comporte une constante et 3 variables explicatives. Le logit multinomial compte :', ['4 paramètres', '12 paramètres', '16 paramètres', '7 paramètres'], 1,
+          'Il y a \\(J=3\\) vecteurs de \\(k+1=4\\) coefficients, la modalité de référence ayant des coefficients nuls : \\(J(k+1)=12\\).'),
+         ('Dans un logit ordonné, un coefficient positif :', ['augmente la probabilité de chaque modalité', 'augmente la probabilité de la modalité la plus élevée et diminue celle de la plus basse', 'n’a d’effet que sur la modalité intermédiaire', 'diminue la probabilité de la modalité la plus élevée'], 1,
+          'Il déplace la distribution vers le haut ; l’effet sur une modalité intermédiaire peut être de signe quelconque.'),
+         ('Avec 3 modalités ordonnées et 5 variables explicatives, le logit ordonné compte :', ['5 paramètres', '7 paramètres', '12 paramètres', '18 paramètres'], 1,
+          'Il compte \\(k+J=5+2=7\\) paramètres : un coefficient par variable et deux seuils, qui remplacent la constante.'),
+         ('Dans le logit multinomial, l’ajout d’une nouvelle modalité ne change pas le rapport des probabilités de deux modalités existantes.', VF, 0,
+          'C’est l’indépendance des alternatives non pertinentes : le rapport vaut \\(\\exp(\\textbf{x}_i^T(\\textbf{b}_j-\\textbf{b}_l))\\).')])
+P_EN['7.1.4'] = dict(
+    retenir=['In the multinomial logit, \\(\\ln\\left(\\mathbb{P}(Y_i=j)/\\mathbb{P}(Y_i=0)\\right)=\\textbf{x}_i^T\\textbf{b}_j\\): \\(\\exp(b_{j,m})\\) is the relative risk ratio with respect to the reference category.',
+             'The multinomial logit satisfies the independence of irrelevant alternatives: the ratio of the probabilities of two categories does not depend on the others, which is restrictive when some categories are close substitutes.',
+             'The ordered logit rests on a latent variable and thresholds: \\(\\mathbb{P}(Y_i\\leq j)=\\Lambda(c_{j+1}-\\textbf{x}_i^T\\textbf{b})\\), and \\(\\exp(b_m)\\) multiplies the odds of exceeding each threshold.'],
+    qcm=[('A qualitative variable has 4 unordered categories and the model includes an intercept and 3 explanatory variables. The multinomial logit has:', ['4 parameters', '12 parameters', '16 parameters', '7 parameters'], 1,
+          'There are \\(J=3\\) vectors of \\(k+1=4\\) coefficients, the reference category having zero coefficients: \\(J(k+1)=12\\).'),
+         ('In an ordered logit, a positive coefficient:', ['increases the probability of every category', 'increases the probability of the highest category and decreases that of the lowest', 'only affects the intermediate category', 'decreases the probability of the highest category'], 1,
+          'It shifts the distribution upwards; the effect on an intermediate category may have either sign.'),
+         ('With 3 ordered categories and 5 explanatory variables, the ordered logit has:', ['5 parameters', '7 parameters', '12 parameters', '18 parameters'], 1,
+          'It has \\(k+J=5+2=7\\) parameters: one coefficient per variable and two thresholds, which replace the intercept.'),
+         ('In the multinomial logit, adding a new category does not change the ratio of the probabilities of two existing categories.', VF_EN, 0,
+          'This is the independence of irrelevant alternatives: the ratio equals \\(\\exp(\\textbf{x}_i^T(\\textbf{b}_j-\\textbf{b}_l))\\).')])
+FIN['7.1.4'] = [(r"""On étudie la satisfaction de clients, codée 0 (insatisfait), 1 (neutre) et 2 (satisfait), en fonction d'une indicatrice \(D_i\) de livraison en retard. Un logit ordonné donne \(\widehat{b}_D=-1{,}2\) et les seuils \(\widehat{c}_1=-1\) et \(\widehat{c}_2=1\). On rappelle que \(\Lambda(t)=1/(1+\mathrm{e}^{-t})\), et l'on donne \(\Lambda(-1)\approx 0{,}269\), \(\Lambda(1)\approx 0{,}731\), \(\Lambda(0{,}2)\approx 0{,}550\) et \(\Lambda(2{,}2)\approx 0{,}900\).
+
+(a) Calculer les probabilités des trois modalités pour un client livré à l'heure (\(D_i=0\)).
+
+(b) Même question pour un client livré en retard.
+
+(c) Interpréter \(\exp(\widehat{b}_D)\approx 0{,}30\). Comment varie la probabilité d'être neutre ?""",
+r"""(a) Pour \(D_i=0\) : \(\mathbb{P}(Y_i\leq 0)=\Lambda(-1)\approx 0{,}269\) et \(\mathbb{P}(Y_i\leq 1)=\Lambda(1)\approx 0{,}731\). D'où \(\mathbb{P}(Y_i=0)\approx 0{,}269\), \(\mathbb{P}(Y_i=1)\approx 0{,}731-0{,}269=0{,}462\) et \(\mathbb{P}(Y_i=2)\approx 0{,}269\).
+
+(b) Pour \(D_i=1\), \(\textbf{x}_i^T\widehat{\textbf{b}}=-1{,}2\) : \(\mathbb{P}(Y_i\leq 0)=\Lambda(-1+1{,}2)=\Lambda(0{,}2)\approx 0{,}550\) et \(\mathbb{P}(Y_i\leq 1)=\Lambda(2{,}2)\approx 0{,}900\). D'où \(\mathbb{P}(Y_i=0)\approx 0{,}550\), \(\mathbb{P}(Y_i=1)\approx 0{,}350\) et \(\mathbb{P}(Y_i=2)\approx 0{,}100\).
+
+(c) Un retard multiplie par 0,30 la cote d'être au-dessus de n'importe quel seuil : la cote d'être satisfait plutôt que neutre ou insatisfait, comme celle d'être au moins neutre plutôt qu'insatisfait, est divisée par plus de trois. La probabilité d'être neutre baisse ici, de 0,462 à 0,350 : l'effet sur une modalité intermédiaire n'est pas lu dans le signe du coefficient, il se calcule.""")]
+FIN_EN['7.1.4'] = [(r"""We study customer satisfaction, coded 0 (dissatisfied), 1 (neutral) and 2 (satisfied), as a function of an indicator \(D_i\) of late delivery. An ordered logit gives \(\widehat{b}_D=-1.2\) and the thresholds \(\widehat{c}_1=-1\) and \(\widehat{c}_2=1\). Recall that \(\Lambda(t)=1/(1+\mathrm{e}^{-t})\), and we give \(\Lambda(-1)\approx 0.269\), \(\Lambda(1)\approx 0.731\), \(\Lambda(0.2)\approx 0.550\) and \(\Lambda(2.2)\approx 0.900\).
+
+(a) Compute the probabilities of the three categories for a customer delivered on time (\(D_i=0\)).
+
+(b) Same question for a customer delivered late.
+
+(c) Interpret \(\exp(\widehat{b}_D)\approx 0.30\). How does the probability of being neutral change?""",
+r"""(a) For \(D_i=0\): \(\mathbb{P}(Y_i\leq 0)=\Lambda(-1)\approx 0.269\) and \(\mathbb{P}(Y_i\leq 1)=\Lambda(1)\approx 0.731\). Hence \(\mathbb{P}(Y_i=0)\approx 0.269\), \(\mathbb{P}(Y_i=1)\approx 0.731-0.269=0.462\) and \(\mathbb{P}(Y_i=2)\approx 0.269\).
+
+(b) For \(D_i=1\), \(\textbf{x}_i^T\widehat{\textbf{b}}=-1.2\): \(\mathbb{P}(Y_i\leq 0)=\Lambda(-1+1.2)=\Lambda(0.2)\approx 0.550\) and \(\mathbb{P}(Y_i\leq 1)=\Lambda(2.2)\approx 0.900\). Hence \(\mathbb{P}(Y_i=0)\approx 0.550\), \(\mathbb{P}(Y_i=1)\approx 0.350\) and \(\mathbb{P}(Y_i=2)\approx 0.100\).
+
+(c) A late delivery multiplies by 0.30 the odds of being above any threshold: the odds of being satisfied rather than neutral or dissatisfied, like those of being at least neutral rather than dissatisfied, are divided by more than three. The probability of being neutral falls here, from 0.462 to 0.350: the effect on an intermediate category is not read from the sign of the coefficient, it must be computed.""")]
+TITRES['7.1.4'] = ['probabilités prédites par un logit ordonné']
+TITRES_EN['7.1.4'] = ['probabilities predicted by an ordered logit']
+
 GL = [
     ('regression-poisson', 'Régression de Poisson', 'Poisson regression', ['régression de Poisson', 'modèle de Poisson'], '7.1.1',
      'Modèle d’une variable de comptage dans lequel, conditionnellement aux variables explicatives, \\(Y_i\\) suit une loi de Poisson de paramètre \\(\\exp(\\textbf{x}_i^T\\textbf{b})\\). \\(\\exp(b_j)\\) est le rapport des taux d’incidence.'),
@@ -309,6 +361,12 @@ GL = [
      'Régression qui estime le quantile d’ordre \\(\\tau\\) de la variable expliquée conditionnellement aux variables explicatives, en minimisant \\(\\sum_i\\rho_\\tau(Y_i-\\textbf{x}_i^T\\textbf{b})\\).'),
     ('bootstrap', 'Bootstrap', 'bootstrap', ['bootstrap'], '7.2.2',
      'Méthode de rééchantillonnage qui estime la loi d’un estimateur en le recalculant sur des échantillons tirés avec remise parmi les observations.'),
+    ('logit-multinomial', 'Logit multinomial', 'multinomial logit', ['logit multinomial'], '7.1.4',
+     'Modèle d’une variable qualitative à plus de deux modalités non ordonnées, dans lequel \\(\\mathbb{P}(Y_i=j)\\) est proportionnelle à \\(\\exp(\\textbf{x}_i^T\\textbf{b}_j)\\), les coefficients d’une modalité de référence étant nuls.'),
+    ('logit-ordonne', 'Logit ordonné', 'ordered logit', ['logit ordonné'], '7.1.4',
+     'Modèle d’une variable qualitative à modalités ordonnées, définie par les intervalles où tombe une variable latente \\(\\textbf{x}_i^T\\textbf{b}+u_i\\) de perturbation logistique : \\(\\mathbb{P}(Y_i\\leq j)=\\Lambda(c_{j+1}-\\textbf{x}_i^T\\textbf{b})\\).'),
+    ('independance-alternatives', 'Indépendance des alternatives non pertinentes', 'independence of irrelevant alternatives', ['indépendance des alternatives non pertinentes'], '7.1.4',
+     'Propriété du logit multinomial selon laquelle le rapport des probabilités de deux modalités ne dépend pas des autres modalités proposées.'),
 ]
 GL_EN = [
     ('regression-poisson', 'Poisson regression', 'Poisson regression', ['Poisson regression', 'Poisson model'], '7.1.1',
@@ -327,12 +385,19 @@ GL_EN = [
      'Regression that estimates the quantile of order \\(\\tau\\) of the dependent variable conditionally on the explanatory variables, by minimising \\(\\sum_i\\rho_\\tau(Y_i-\\textbf{x}_i^T\\textbf{b})\\).'),
     ('bootstrap', 'Bootstrap', 'bootstrap', ['bootstrap'], '7.2.2',
      'Resampling method that estimates the distribution of an estimator by recomputing it on samples drawn with replacement from the observations.'),
+    ('logit-multinomial', 'Multinomial logit', 'multinomial logit', ['multinomial logit'], '7.1.4',
+     'Model of a qualitative variable with more than two unordered categories, in which \\(\\mathbb{P}(Y_i=j)\\) is proportional to \\(\\exp(\\textbf{x}_i^T\\textbf{b}_j)\\), the coefficients of a reference category being zero.'),
+    ('logit-ordonne', 'Ordered logit', 'ordered logit', ['ordered logit'], '7.1.4',
+     'Model of a qualitative variable with ordered categories, defined by the intervals in which a latent variable \\(\\textbf{x}_i^T\\textbf{b}+u_i\\) with a logistic disturbance falls: \\(\\mathbb{P}(Y_i\\leq j)=\\Lambda(c_{j+1}-\\textbf{x}_i^T\\textbf{b})\\).'),
+    ('independance-alternatives', 'Independence of irrelevant alternatives', 'independence of irrelevant alternatives', ['independence of irrelevant alternatives'], '7.1.4',
+     'Property of the multinomial logit according to which the ratio of the probabilities of two categories does not depend on the other categories offered.'),
 ]
 
 PY = {
     '7.1.1': ['import numpy as np\nimport statsmodels.api as sm\nimport statsmodels.formula.api as smf\nd = sm.datasets.get_rdataset("DoctorVisits", "AER").data\nprint(d["visits"].mean(), d["visits"].var())  # Moyenne et variance des consultations\nf = \'visits ~ C(gender, Treatment("male")) + age + income + illness + reduced + health\'\nm = smf.glm(f, data=d, family=sm.families.Poisson()).fit()\nprint(m.summary())\nprint(np.exp(m.params).round(3))  # Rapports de taux d\'incidence\nmu = m.fittedvalues\naux = sm.OLS(((d["visits"] - mu) ** 2 - d["visits"]) / mu, np.ones(len(d))).fit()  # Test de surdispersion\nprint(1 + aux.params.iloc[0], aux.tvalues.iloc[0])  # Dispersion estimée et statistique de test\nprint(smf.glm(f, data=d, family=sm.families.Poisson()).fit(cov_type="HC0").summary())  # Écarts-types robustes\nnb = smf.negativebinomial(f, data=d).fit()  # Régression binomiale négative\nprint(nb.summary())\nprint(m.aic, nb.aic)'],
     '7.1.2': ['import numpy as np\nimport statsmodels.api as sm\nimport statsmodels.formula.api as smf\nfrom scipy import optimize, stats\na = sm.datasets.get_rdataset("Affairs", "AER").data\nprint((a["affairs"] == 0).mean())  # Part des observations censurées en 0\nf = "affairs ~ age + yearsmarried + religiousness + occupation + rating"\nprint(smf.ols(f, data=a).fit().params.round(3))  # MCO sur l\'échantillon complet\nX = sm.add_constant(a[["age", "yearsmarried", "religiousness", "occupation", "rating"]]).to_numpy()\ny = a["affairs"].to_numpy()\ndef moins_logvrais(theta):  # Opposé de la log-vraisemblance du Tobit, theta = (b, ln sigma)\n    b, s = theta[:-1], np.exp(theta[-1])\n    xb = X @ b\n    return -np.sum(np.where(y == 0, stats.norm.logcdf(-xb / s), stats.norm.logpdf((y - xb) / s) - np.log(s)))\ndepart = np.append(np.linalg.lstsq(X, y, rcond=None)[0], np.log(y.std()))\nres = optimize.minimize(moins_logvrais, depart, method="BFGS")\nb, sigma = res.x[:-1], np.exp(res.x[-1])\nprint(b.round(5), sigma)  # Coefficients et écart-type sigma\nfacteur = stats.norm.cdf(X @ b / sigma).mean()  # Facteur d\'échelle moyen\nprint(facteur, (facteur * b).round(3))  # Effets marginaux moyens sur E(Y|x)'],
     '7.1.3': ['import numpy as np\nimport statsmodels.api as sm\nimport statsmodels.formula.api as smf\nfrom scipy import stats\nd = sm.datasets.get_rdataset("PSID1976", "AER").data\nd["activite"] = (d["participation"] == "yes").astype(int)  # Participation au marché du travail\nd["enfants"] = (d["youngkids"] + d["oldkids"] > 0).astype(int)  # Présence d\'enfants dans le ménage\nd["revenu"] = d["fincome"] / 1000  # Revenu du ménage, en milliers de dollars\nprint(d["activite"].mean())\nprobit = smf.probit("activite ~ age + I(age**2) + revenu + enfants + education", data=d).fit()\nprint(probit.summary())  # Première étape : équation de sélection\nzg = probit.fittedvalues  # Indice linéaire z\'g\nd["mills"] = stats.norm.pdf(zg) / stats.norm.cdf(zg)  # Inverse du ratio de Mills\nactives = d[d["activite"] == 1].copy()\nactives["lwage"] = np.log(actives["wage"])\nnaif = smf.ols("lwage ~ experience + I(experience**2) + education + city", data=actives).fit()\nheck = smf.ols("lwage ~ experience + I(experience**2) + education + city + mills", data=actives).fit()\nprint(naif.params.round(4))\nprint(heck.params.round(4))  # Seconde étape\nprint(heck.params["mills"], heck.tvalues["mills"])'],
+    '7.1.4': ['import numpy as np\nimport pandas as pd\nimport statsmodels.api as sm\nfrom statsmodels.miscmodels.ordinal_model import OrderedModel\nh = sm.datasets.get_rdataset("housing", "MASS").data\nd = h.loc[h.index.repeat(h["Freq"])].reset_index(drop=True)  # Une ligne par locataire\nd["Sat"] = pd.Categorical(d["Sat"], categories=["Low", "Medium", "High"], ordered=True)\nX = pd.get_dummies(d[["Infl", "Type", "Cont"]]).astype(float)\nX = X.drop(columns=["Infl_Low", "Type_Tower", "Cont_Low"])  # Modalités de référence\nord_ = OrderedModel(d["Sat"], X, distr="logit").fit(method="bfgs", disp=False)\nprint(ord_.summary())  # Le second seuil est paramétré par le logarithme de son écart au premier\nprint(np.exp(ord_.params[:6]).round(2))  # Rapports de cotes\nmul = sm.MNLogit(d["Sat"].cat.codes, sm.add_constant(X)).fit(disp=False)\nprint(mul.params.round(3))\nprint(ord_.aic, mul.aic)  # Critères d\'Akaike des deux modèles\nnd = pd.DataFrame(0.0, index=[0, 1], columns=X.columns)\nnd.loc[1, "Infl_High"] = 1.0  # Tour, peu de contacts ; influence faible puis élevée\nprint(ord_.predict(nd).round(3))  # Probabilités prédites, logit ordonné\nprint(mul.predict(sm.add_constant(nd, has_constant="add")).round(3))  # Probabilités prédites, logit multinomial'],
     '7.2.1': ['import numpy as np\nimport matplotlib.pyplot as plt\nimport statsmodels.api as sm\nimport statsmodels.formula.api as smf\nengel = sm.datasets.engel.load_pandas().data\nmco = smf.ols("foodexp ~ income", data=engel).fit()\nprint(mco.params)\ntaus = [0.1, 0.25, 0.5, 0.75, 0.9]\ncoefs = {t: smf.quantreg("foodexp ~ income", data=engel).fit(q=t).params for t in taus}\nprint(np.round(np.column_stack([coefs[t] for t in taus]), 3))  # Une colonne par quantile\nprint(smf.quantreg("foodexp ~ income", data=engel).fit(q=0.5).summary())  # Régression médiane\nplt.scatter(engel["income"], engel["foodexp"], s=8)\nx = np.linspace(engel["income"].min(), engel["income"].max(), 50)\nfor t in taus:\n    plt.plot(x, coefs[t]["Intercept"] + coefs[t]["income"] * x, color="grey")\nplt.plot(x, mco.params["Intercept"] + mco.params["income"] * x, "r--")\nplt.xlabel("Revenu")\nplt.ylabel("Dépense alimentaire")\nplt.show()'],
     '7.2.2': ['import numpy as np\nimport statsmodels.api as sm\nimport statsmodels.formula.api as smf\nengel = sm.datasets.engel.load_pandas().data\nrng = np.random.default_rng(1)\nn, B = len(engel), 2000\nrevenu = engel["income"].to_numpy()\nmed = np.array([np.median(rng.choice(revenu, n)) for _ in range(B)])  # Médianes des échantillons tirés\nprint(np.median(revenu), med.mean() - np.median(revenu), med.std(ddof=1))  # Médiane, biais et écart-type\nprint(np.percentile(med, [2.5, 97.5]))  # Intervalle des percentiles\nmco = smf.ols("foodexp ~ income", data=engel).fit()\nX, y = sm.add_constant(revenu), engel["foodexp"].to_numpy()\ncouples, residus = [], []\nfor _ in range(B):\n    i = rng.integers(0, n, n)\n    couples.append(np.linalg.lstsq(X[i], y[i], rcond=None)[0][1])  # Bootstrap des couples\n    y_etoile = mco.fittedvalues.to_numpy() + mco.resid.to_numpy()[rng.integers(0, n, n)]\n    residus.append(np.linalg.lstsq(X, y_etoile, rcond=None)[0][1])  # Bootstrap des résidus\nprint(mco.bse["income"], smf.ols("foodexp ~ income", data=engel).fit(cov_type="HC1").bse["income"],\n      np.std(couples, ddof=1), np.std(residus, ddof=1))  # Quatre écarts-types de la pente\nprint(np.percentile(couples, [2.5, 97.5]))'],
 }

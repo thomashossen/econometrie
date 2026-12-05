@@ -1,0 +1,40 @@
+\subsection{Conclusion on algorithmic trading}
+
+Technical analysis only looks at past prices and volumes. Its indicators, such as Bollinger bands, the MACD and the RSI, are computed from moving averages, and are combined into simple buying and selling rules. A strategy is judged by a \emph{backtest} on data that were not used to build it, taking fees into account, then by risk indicators suited to the investor's profile.
+
+\subsubsection{Technical indicators}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Indicator & Construction & Reading\\
+\hline
+Bollinger bands & moving average plus or minus two standard deviations & price close to a band: extreme move\\
+MACD & gap between two exponential moving averages & crossing with its signal line\\
+RSI & relative strength of rises and falls, between 0 and 100 & overbought above 70, oversold below 30\\
+\hline
+\end{tabular}
+\end{center}
+
+Divergences between an indicator and the price are signals; the indicators are computed on data aggregated at the desired scale, from the hour to the month (section \lien{B.9.1}).
+
+\subsubsection{Building and evaluating a strategy}
+
+Signals that are simple to encode are preferred; too many simultaneous conditions give a strategy that almost never takes a position (section \lien{B.9.2}). Transaction fees and the type of order, market or limit, change the result substantially. As in statistical learning, the construction data and the test data are separated, to avoid overfitting. The evaluation depends on the risk profile (section \lien{B.9.3}): the value at risk is the loss that should not be exceeded with a given probability, the \emph{expected shortfall} the average loss beyond this value, and the maximum \emph{drawdown} the largest fall between a peak and a trough.
+
+\subsubsection{Standard method}
+
+\begin{enumerate}[leftmargin=*]
+\item Aggregate prices at the time scale of the strategy, then compute the indicators.
+\item Write a simple entry and exit rule, with its parameters.
+\item Choose the parameters on a first period, then test the strategy on a separate period, fees included.
+\item Evaluate the result by its return, but also by its value at risk, its \emph{expected shortfall} and its maximum \emph{drawdown}.
+\end{enumerate}
+
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Optimising the parameters on the test period, which overestimates future performance.
+\item Neglecting transaction fees, which often cancel the gain of very active strategies.
+\item Judging a strategy on its return alone, without measuring the risk taken.
+\end{itemize}
+\end{vigilance}

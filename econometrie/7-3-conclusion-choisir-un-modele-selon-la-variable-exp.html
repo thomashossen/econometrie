@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conclusion : choisir un modèle selon la variable expliquée | Économétrie</title>
 <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
-<link rel="stylesheet" href="../assets/css/site.css?v=27edb2b3">
+<link rel="stylesheet" href="../assets/css/site.css?v=237099c7">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="../" data-shared="../" data-page="7.3" data-course="econometrie">
@@ -145,7 +145,7 @@
 <div class="subs">
 <a href="../econometrie/3-6-1-effets-de-la-quasi-multicolinearite-et-premieres-s.html">Effets de la quasi-multicolinéarité et premières solutions</a>
 <a href="../econometrie/3-6-2-lestimateur-des-moindres-carres-sous-contrainte-mc.html">L’estimateur des moindres carrés sous contrainte (MCC)</a>
-<a href="../econometrie/3-6-3-la-regression-ridge.html">La régression ridge</a>
+<a href="../econometrie/3-6-3-les-regressions-ridge-et-lasso.html">Les régressions ridge et lasso</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie/3-7-1-modeles-lineaires-multiples-sans-constante.html">Interprétation des modèles et limites</a>
@@ -233,6 +233,7 @@
 <a href="../econometrie/5-2-1-proprietes-asymptotiques-des-estimateurs-des-mco.html">Propriétés asymptotiques des estimateurs des MCO</a>
 <a href="../econometrie/5-2-2-la-methode-des-variables-instrumentales.html">La méthode des variables instrumentales</a>
 <a href="../econometrie/5-2-3-application-introduction-aux-modeles-a-equations-s.html">Application : introduction aux modèles à équations simultanées</a>
+<a href="../econometrie/5-2-4-la-methode-des-moments-generalises.html">La méthode des moments généralisés</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie/5-3-1-maximum-de-vraisemblance-et-distribution-asymptoti.html">Tests statistiques avancés</a>
@@ -292,6 +293,7 @@
 <a href="../econometrie/7-1-1-donnees-de-comptage-la-regression-de-poisson.html">Données de comptage : la régression de Poisson</a>
 <a href="../econometrie/7-1-2-donnees-censurees-le-modele-tobit.html">Données censurées : le modèle Tobit</a>
 <a href="../econometrie/7-1-3-biais-de-selection-le-modele-de-heckman.html">Biais de sélection : le modèle de Heckman</a>
+<a href="../econometrie/7-1-4-variables-qualitatives-a-plusieurs-modalites-logit.html">Variables qualitatives à plusieurs modalités : logit multinomial et logit ordonné</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie/7-2-regression-quantile-et-bootstrap.html">Régression quantile et bootstrap</a>
@@ -321,7 +323,7 @@
 <main class="page" id="contenu"><article class="article">
 <div class="fil"><a href="../econometrie/chapitre-7.html">Chapitre 7 · Compléments</a> · 7.3</div><h1 class="titre">Conclusion : choisir un modèle selon la variable expliquée</h1>
 <div class="prose">
-<p>La nature de la variable expliquée guide le choix du modèle. Un comptage appelle un modèle de Poisson, ou binomial négatif en cas de surdispersion ; une variable nulle pour une partie de la population, un modèle Tobit ; une variable observée seulement pour un sous-échantillon qui s’est sélectionné lui-même, un modèle de Heckman. Tous trois s’estiment par le maximum de vraisemblance, et leurs coefficients ne s’interprètent pas comme des effets marginaux sur la variable observée.</p>
+<p>La nature de la variable expliquée guide le choix du modèle. Un comptage appelle un modèle de Poisson, ou binomial négatif en cas de surdispersion ; une variable nulle pour une partie de la population, un modèle Tobit ; une variable observée seulement pour un sous-échantillon qui s’est sélectionné lui-même, un modèle de Heckman ; une variable qualitative à plus de deux modalités, un logit multinomial ou, si les modalités sont ordonnées, un logit ordonné. Tous ces modèles s’estiment par le maximum de vraisemblance, et leurs coefficients ne s’interprètent pas comme des effets marginaux sur la variable observée.</p>
 <p>La régression quantile décrit l’effet des variables explicatives sur toute la distribution conditionnelle. Le bootstrap estime la précision d’un estimateur en rééchantillonnant les données, sans formule.</p>
 <h2 id="trois-modèles-pour-des-variables-dépendantes-limitées"><span class="hn">7.3.1</span> Trois modèles pour des variables dépendantes limitées</h2>
 <div class="centre">
@@ -362,6 +364,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"></path><
 <li><p>Pour un comptage, estimer un modèle de Poisson, tester la surdispersion, et passer à la loi binomiale négative ou aux écarts-types robustes si elle est significative.</p></li>
 <li><p>Pour une variable censurée, estimer un modèle Tobit et présenter les effets marginaux moyens, non les coefficients de la variable latente.</p></li>
 <li><p>Pour une variable observée sur un sous-échantillon sélectionné, justifier une restriction d’exclusion, puis estimer le modèle de Heckman et tester la nullité du coefficient de l’inverse du ratio de Mills.</p></li>
+<li><p>Pour une variable qualitative à plus de deux modalités, estimer un logit ordonné si les modalités sont ordonnées, un logit multinomial sinon, et présenter des probabilités prédites plutôt que les coefficients.</p></li>
 <li><p>Lorsque la dispersion ou les queues de la distribution importent, compléter la régression par des régressions quantiles, et estimer la précision des estimateurs sans formule simple par le bootstrap.</p></li>
 </ol>
 <div class="bloc vigilance"><p class="etiquette">Erreurs fréquentes</p>
@@ -369,18 +372,19 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"></path><
 <li><p>Lire les coefficients d’un modèle Tobit comme des effets sur la variable observée : ils portent sur la variable latente.</p></li>
 <li><p>Utiliser les écarts-types usuels du modèle de Poisson sur des données surdispersées.</p></li>
 <li><p>Estimer un modèle de Heckman sans variable d’exclusion, en comptant sur la seule non-linéarité de l’inverse du ratio de Mills.</p></li>
+<li><p>Déduire du signe d’un coefficient d’un logit ordonné le sens de l’effet sur une modalité intermédiaire.</p></li>
 <li><p>Interpréter le coefficient d’une régression quantile comme l’effet sur les individus situés à ce quantile.</p></li>
 <li><p>Rééchantillonner les résidus d’un modèle hétéroscédastique, ou des observations dépendantes sans tenir compte de leur dépendance.</p></li>
 </ul>
 </div>
 
 </div>
-<nav class="voisins" aria-label="Pages voisines"><a class="prec" href="../econometrie/7-2-2-le-bootstrap.html">← Le bootstrap</a><a class="suiv" href="../econometrie/tables-statistiques.html">Tables statistiques →</a></nav></article>
-<aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#trois-modèles-pour-des-variables-dépendantes-limitées">7.3.1 Trois modèles pour des variables dépendantes limitées</a></li><li><a href="#régression-quantile-et-bootstrap">7.3.2 Régression quantile et bootstrap</a></li><li><a href="#méthode-type">7.3.3 Méthode type</a></li></ol></aside></main>
+<section aria-labelledby="t-retenir" class="bloc retenir" id="a-retenir"><h2 id="t-retenir">À retenir</h2><ul class="prose liste-retenir"><li><p>Un comptage appelle un modèle de Poisson, ou binomial négatif en cas de surdispersion ; une variable nulle pour une partie de la population, un modèle Tobit ; une variable observée sur un sous-échantillon sélectionné, un modèle de Heckman.</p></li><li><p>Une variable qualitative à plusieurs modalités appelle un logit multinomial, ou un logit ordonné si ses modalités sont ordonnées.</p></li><li><p>La régression quantile décrit toute la distribution conditionnelle ; le bootstrap estime la précision d’un estimateur sans formule.</p></li></ul></section><section class="comprehension" id="comprehension"><h2>Questions de compréhension</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="1"><p class="qq"><span class="qn">1</span>Pour expliquer le nombre de visites d’un client dans un magasin au cours d’un mois, on utilise d’abord :</p><div class="qopts"><button class="qopt" data-i="0" type="button">un modèle Tobit</button><button class="qopt" data-i="1" type="button">une régression de Poisson</button><button class="qopt" data-i="2" type="button">un logit ordonné</button><button class="qopt" data-i="3" type="button">une régression quantile</button></div><div class="qexp" hidden=""><p>Le nombre de visites est un comptage : entier, positif, souvent petit.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">2</span>Une enquête classe les répondants en « pas d’accord », « neutre » et « d’accord ». Le modèle le plus économe est :</p><div class="qopts"><button class="qopt" data-i="0" type="button">le logit multinomial</button><button class="qopt" data-i="1" type="button">le logit ordonné</button><button class="qopt" data-i="2" type="button">le modèle de Heckman</button><button class="qopt" data-i="3" type="button">le modèle Tobit</button></div><div class="qexp" hidden=""><p>Les modalités sont ordonnées : le logit ordonné compte <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k+2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> paramètres, contre <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2(k+1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> pour le logit multinomial.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Recommencer les questions</button></p></section><h2 class="titre-probleme" id="exercice-econ19"><span class="fi-kicker">Problème</span>Comptages, censure et choix discrets</h2><section aria-label="Comptages, censure et choix discrets" class="generateur" data-gen="econ19" data-q="" id="generateur-econ19"><div class="gbarre"><strong>Comptages, censure et choix discrets</strong><button class="lien-bouton" data-action="lien" style="min-height:0" type="button">Copier le lien de cet énoncé</button><a data-action="plein-ecran" href="../generateurs/econ19.html" rel="noopener" target="_blank">Plein écran ↗</a></div><div class="gvide">Le générateur se charge…</div></section><nav class="voisins" aria-label="Pages voisines"><a class="prec" href="../econometrie/7-2-2-le-bootstrap.html">← Le bootstrap</a><a class="suiv" href="../econometrie/tables-statistiques.html">Tables statistiques →</a></nav></article>
+<aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#trois-modèles-pour-des-variables-dépendantes-limitées">7.3.1 Trois modèles pour des variables dépendantes limitées</a></li><li><a href="#régression-quantile-et-bootstrap">7.3.2 Régression quantile et bootstrap</a></li><li><a href="#méthode-type">7.3.3 Méthode type</a></li><li><a href="#a-retenir">À retenir</a></li><li><a href="#comprehension">Questions de compréhension</a></li><li><a href="#exercice-econ19">Comptages, censure et choix discrets</a></li></ol></aside></main>
 </div>
 <footer class="pied">© Thomas Hossen · Tous droits réservés</footer>
-<script src="../assets/js/donnees.js?v=aab72e63"></script>
-<script src="../assets/js/glossaire-donnees.js?v=96fde73f"></script>
-<script src="../assets/js/site.js?v=24f80ec1"></script>
+<script src="../assets/js/donnees.js?v=f3b70ba3"></script>
+<script src="../assets/js/glossaire-donnees.js?v=ba53f629"></script>
+<script src="../assets/js/site.js?v=226d5d47"></script>
 </body>
 </html>

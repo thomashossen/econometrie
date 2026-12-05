@@ -1,6 +1,6 @@
 \subsection{Conclusion sur la classification non supervisée}
 
-La classification non supervisée regroupe des individus semblables sans variable à prédire. Une bonne partition a des classes homogènes, donc une inertie intra-classe faible, et bien séparées, donc une inertie inter-classes élevée ; le théorème de Huygens montre que ces deux objectifs n'en font qu'un. La CAH fusionne pas à pas les deux classes les plus proches et produit un dendrogramme, que l'on coupe là où la hauteur des fusions fait un saut. Les $k$-means fixent le nombre de classes et alternent affectation et calcul des barycentres ; ils convergent vers un minimum local, d'où l'intérêt de les initialiser par une CAH, ce qui donne la classification mixte. L'indice de silhouette aide à choisir le nombre de classes. Les règles d'association, enfin, cherchent les articles souvent présents ensemble dans des transactions.
+La classification non supervisée regroupe des individus semblables sans variable à prédire. Une bonne partition a des classes homogènes, donc une inertie intra-classe faible, et bien séparées, donc une inertie inter-classes élevée ; le théorème de Huygens montre que ces deux objectifs n'en font qu'un. La CAH fusionne pas à pas les deux classes les plus proches et produit un dendrogramme, que l'on coupe là où la hauteur des fusions fait un saut. Les $k$-means fixent le nombre de classes et alternent affectation et calcul des barycentres ; ils convergent vers un minimum local, d'où l'intérêt de les initialiser par une CAH, ce qui donne la classification mixte. L'indice de silhouette aide à choisir le nombre de classes. DBSCAN définit les classes comme des régions denses et isole les points de bruit. Les règles d'association, enfin, cherchent les articles souvent présents ensemble dans des transactions.
 
 \subsubsection{Inertie et critère de Ward}
 
@@ -10,18 +10,18 @@ Minimiser l'inertie intra-classe revient donc à maximiser l'inertie inter-class
 $$P_B=\dfrac{p_{j_1}p_{j_2}}{p_{j_1}+p_{j_2}}\left|\left|\overline{\textbf{X}}_{C_{j_1}}-\overline{\textbf{X}}_{C_{j_2}}\right|\right|^2$$
 Elle tend à fusionner des classes proches et de petits effectifs. La distance du minimum et la distance du maximum sont d'autres critères d'agrégation (section \lien{B.7.1}).
 
-\subsubsection{CAH et méthode des k-means}
+\subsubsection{CAH, k-means et DBSCAN}
 
 \begin{center}
-\begin{tabular}{|l|l|l|}
+\begin{tabular}{|l|l|l|l|}
 \hline
- & CAH (\lien{B.7.1}) & $k$-means (\lien{B.7.4})\\
+ & CAH (\lien{B.7.1}) & $k$-means (\lien{B.7.4}) & DBSCAN (\lien{B.7.4b})\\
 \hline
-Nombre de classes & choisi après coup sur le dendrogramme & fixé à l'avance\\
-Principe & fusions successives des classes les plus proches & affectation au centre le plus proche, puis barycentres\\
-Résultat & hiérarchie complète de partitions & une partition\\
-Coût & $n(n-1)/2$ distances à calculer & faible, adapté aux grands effectifs\\
-Limite & une fusion n'est jamais remise en cause & minimum local, dépend des centres de départ\\
+Nombre de classes & choisi après coup sur le dendrogramme & fixé à l'avance & déduit de $\varepsilon$ et $m$\\
+Principe & fusions successives des classes les plus proches & affectation au centre le plus proche, puis barycentres & régions denses reliées de proche en proche\\
+Résultat & hiérarchie complète de partitions & une partition & une partition et des points de bruit\\
+Coût & $n(n-1)/2$ distances à calculer & faible, adapté aux grands effectifs & recherche des voisinages\\
+Limite & une fusion n'est jamais remise en cause & minimum local, dépend des centres de départ & une seule densité pour toutes les classes\\
 \hline
 \end{tabular}
 \end{center}
@@ -43,6 +43,7 @@ On retient les règles dont le support et la confiance dépassent des seuils fix
 \item Réaliser une CAH avec le critère de Ward et tracer le dendrogramme.
 \item Choisir le nombre de classes au saut de hauteur le plus net, en vérifiant que les classes obtenues sont interprétables.
 \item Consolider la partition par des $k$-means initialisés aux barycentres des classes de la CAH, puis contrôler la silhouette moyenne et repérer les individus de silhouette négative.
+\item Si les classes attendues sont allongées ou courbes, ou si les données contiennent des points isolés, essayer DBSCAN, en choisissant $\varepsilon$ au coude de la courbe des distances au $(m-1)$-ème plus proche voisin.
 \item Décrire chaque classe par les moyennes de ses variables comparées à celles de l'ensemble, et par ses individus les plus proches du barycentre.
 \end{enumerate}
 
@@ -50,6 +51,7 @@ On retient les règles dont le support et la confiance dépassent des seuils fix
 \begin{itemize}[leftmargin=*]
 \item Classer des individus sur des variables non réduites exprimées dans des unités différentes : la variable de plus grande variance impose sa partition.
 \item Conclure à partir d'un seul lancement des $k$-means, dont le résultat dépend des centres de départ.
+\item Appliquer les $k$-means à des classes de forme allongée ou courbe, qu'ils découpent en morceaux compacts.
 \item Choisir le nombre de classes qui maximise $I_B/I_T$, ce qui conduit à mettre chaque individu dans sa propre classe.
 \item Donner aux classes un sens qui n'apparaît pas dans leur description statistique.
 \item Juger une règle d'association sur sa seule confiance : une règle qui conclut à un article très fréquent a une confiance élevée sans révéler d'association, ce que montre un lift proche de 1.

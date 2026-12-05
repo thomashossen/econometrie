@@ -1,0 +1,59 @@
+\subsection{Density-based clustering: DBSCAN}
+
+Hierarchical agglomerative clustering with Ward's criterion and $k$-\emph{means} form compact, roughly spherical clusters, and assign every individual to a cluster. When the groups have elongated or curved shapes, or when the data contain isolated points, these methods fail. The DBSCAN method (\emph{density-based spatial clustering of applications with noise}) of \citet{Ester1996} defines a cluster, on the contrary, as a dense region of space, separated from the others by sparse regions: it finds clusters of any shape, does not require their number to be fixed, and labels the isolated points as noise.
+
+\subsubsection{Core points, border points and noise}
+
+\begin{defi}[Core points, border points and noise]
+Let $d$ be a distance between individuals, $\varepsilon$ a strictly positive real number and $m$ a non-zero natural number. The $\varepsilon$-neighbourhood of an individual $i$ is the set of individuals located at a distance at most $\varepsilon$ from $i$, $i$ included. We say that:
+\begin{itemize}[leftmargin=*]
+\item Individual $i$ is a \emph{core point} if its $\varepsilon$-neighbourhood contains at least $m$ individuals.
+\item Individual $i$ is a \emph{border point} if it is not a core point but belongs to the $\varepsilon$-neighbourhood of a core point.
+\item Individual $i$ is \emph{noise} if it is neither a core point nor a border point.
+\end{itemize}
+\end{defi}
+
+Two core points are linked when each belongs to the $\varepsilon$-neighbourhood of the other. A DBSCAN cluster consists of a maximal set of core points linked step by step by such links, to which the border points of their neighbourhoods are added. The algorithm goes through the individuals: when it meets a core point not yet assigned, it opens a new cluster and adds to it, step by step, all the individuals of the neighbourhoods of its core points; the individuals reached by no cluster form the noise. The result does not depend on the order in which the points are visited for core points and noise; only a border point neighbouring two clusters may be attached to one or the other.
+
+\begin{prop}[A cluster does not split]
+If two core points $i$ and $j$ are at a distance at most $\varepsilon$ from each other, they belong to the same cluster. In particular, two distinct clusters are separated by a distance strictly greater than $\varepsilon$ between their core points.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Direct link.} Since $d(i,j)=d(j,i)\leq\varepsilon$, each of the two points belongs to the $\varepsilon$-neighbourhood of the other: they are linked.
+\item \textsc{Same cluster.} When the algorithm adds $i$ to a cluster, it adds to it all the individuals of its $\varepsilon$-neighbourhood, hence $j$; since $j$ is a core point, the cluster then extends from $j$. The two points therefore end up in the same cluster, whichever one is met first.
+\item \textsc{Separation.} If a core point of cluster $C$ were at a distance at most $\varepsilon$ from a core point of cluster $C'$, these two points would be in the same cluster, which contradicts $C\neq C'$.
+\end{itemize}
+\end{proof}
+
+\subsubsection{Choosing $\varepsilon$ and $m$}
+
+The number $m$ sets the minimum density of a cluster: $m$ is often taken at least equal to the dimension of the data plus 1, and all the larger as the data are noisy. To choose $\varepsilon$, the distance from each individual to its $(m-1)$-th nearest neighbour is computed, and these distances are sorted in increasing order: the curve obtained remains low for the points located in dense regions, then rises sharply for the isolated points. The value at the elbow is kept for $\varepsilon$. Too small an $\varepsilon$ fragments the clusters and multiplies the noise; too large an $\varepsilon$ merges distinct clusters.
+
+DBSCAN has two limits. A single pair $(\varepsilon,m)$ describes a single density: if the clusters have very different densities, no choice suits all of them, and one turns to its extensions OPTICS or HDBSCAN, which explore all values of $\varepsilon$. Like any distance-based method, it suffers in high dimension, where the distances between individuals all become similar: it is then applied to the first components of a principal component analysis (chapter~\lien{B.4}). Finally, the variables must be scaled if they are not expressed in the same units.
+
+\begin{code}
+We build 206 points of the plane: two interleaved half-moons of 100 points each, slightly perturbed, and six isolated points. The perturbation is a sine function and not a random draw, so that the \texttt{R} and \texttt{Python} codes produce exactly the same data.
+
+\begin{lstlisting}
+library(dbscan) # Fonctions dbscan et kNNdist
+t <- seq(0, pi, length.out = 100)
+bruit <- function(u, a) 0.06 * sin(a * u) # Perturbation déterministe : mêmes données en R et en Python
+lune1 <- cbind(cos(t) + bruit(t, 37), sin(t) + bruit(t, 53))
+lune2 <- cbind(1 - cos(t) + bruit(t, 41), 0.5 - sin(t) + bruit(t, 29))
+isoles <- cbind(c(-1.2, 2.3, 0.5, 1.6, -0.6, 2.4), c(-0.8, 1.1, 1.6, -0.9, 0.6, -0.2))
+x <- rbind(lune1, lune2, isoles) # 206 points : deux demi-lunes et six points isolés
+groupe <- rep(c("lune 1", "lune 2", "isolé"), c(100, 100, 6))
+d4 <- sort(kNNdist(x, k = 4)) # Distance au 4e plus proche voisin, pour m = 5
+round(quantile(d4, c(0.5, 0.9, 0.97, 0.99)), 3)
+plot(d4, type = "l") # Courbe des distances triées : coude vers 0,2
+db <- dbscan(x, eps = 0.2, minPts = 5)
+table(db$cluster, groupe) # Classe 0 : bruit
+set.seed(1)
+km <- kmeans(x, centers = 2, nstart = 25)
+table(km$cluster, groupe)
+\end{lstlisting}
+
+The distances to the fourth nearest neighbour remain below 0.13 for 90~\% of the points, then soar beyond 0.2 for the isolated points: $\varepsilon=0{,}2$ is kept with $m=5$. DBSCAN then recovers the two half-moons exactly and classifies five of the six isolated points as noise; the sixth, close to the first half-moon, is attached to it as a border point. The result is the same for any value of $\varepsilon$ between 0.15 and 0.3, whereas $\varepsilon=0{,}1$ fragments the data into 18 clusters and $\varepsilon=0{,}5$ merges the two half-moons. The two-cluster $k$-\emph{means}, for their part, cut each half-moon in two: each of their clusters gathers 75 points of one half-moon and 25 of the other.
+\end{code}

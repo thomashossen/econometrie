@@ -1,0 +1,43 @@
+\section{Conclusion: from the prompt to deployment}
+
+An effective prompt specifies the role, the task, the context, the format and examples; a prompt chain breaks a complex task down into controllable steps. A project that calls a model is organised in a virtual environment, separates the front end from the back end, keeps its secrets out of the code and versions its history with Git. An agent chains reasoning and actions through tool calling; its autonomy requires minimal permissions, a spending cap and human supervision.
+
+\subsubsection{Writing and securing}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+Practice & Effect\\
+\hline
+Five components of the prompt (\lien{IA4.1.1}) & precise and stable answers\\
+Prompt chain (\lien{IA4.1.1}) & controllable steps, one model per step\\
+System prompt (\lien{IA4.1.2}) & requirements fixed for the whole conversation\\
+Unversioned \texttt{.env} file (\lien{IA4.1.3}) & secrets separated from the code\\
+\hline
+\end{tabular}
+\end{center}
+
+Adapting content to an audience, its inclusiveness and its accessibility must be requested explicitly, but require human proofreading, because the model reproduces the biases of its data (section \lien{IA4.1.2}).
+
+\subsubsection{Building, deploying, orchestrating}
+
+A Python project is set up in a virtual environment, freezes its dependencies in \texttt{requirements.txt} and separates its folders by role (section \lien{IA4.2.1}). The back end, written with FastAPI, calls the model with the key read from the environment, never from the front end (sections \lien{IA4.2.2} and \lien{IA4.2.3}). For robustness, requests are spaced out and retried with exponential backoff. The cost of an agent is estimated as the volume of \emph{tokens} per request multiplied by the number of requests (section \lien{IA4.3.2}). An agent alternates thinking, acting and observing; the MCP protocol standardises its tools (section \lien{IA4.3.3}). If each step succeeds with probability $p$, independently, a chain of $k$ steps succeeds with probability $p^k$: reliability falls quickly with the length of the chain.
+
+\subsubsection{Standard method}
+
+\begin{enumerate}[leftmargin=*]
+\item Write the prompt with its five components and test it on a few examples, then fix it as a system prompt.
+\item Create the virtual environment, the Git repository, the \texttt{.gitignore} file and the \texttt{.env.example} file.
+\item Call the model from the back end, with error handling, retries and token tracking.
+\item Prefer a fixed workflow; only resort to an agent if the path depends on intermediate results.
+\item Cap spending, restrict permissions and have a person validate actions with consequences.
+\end{enumerate}
+
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Versioning a \texttt{.env} file or exposing an API key in the front-end code.
+\item Writing a vague prompt and blaming the model for errors that come from the instruction.
+\item Multiplying agents and tools needlessly, which increases cost, latency and points of failure.
+\item Letting an agent act without a spending cap or human validation.
+\end{itemize}
+\end{vigilance}

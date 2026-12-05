@@ -2,17 +2,17 @@
 ### page Compléments
 @@ T31a9dae2ad
 Further topics
-@@ f0e686e7f7
-The previous chapters rely on the linear model, estimated by least squares, and on standard errors obtained from formulas. This chapter presents five tools that extend this framework. The first three deal with dependent variables whose nature rules out the linear model: numbers of events, censored variables and variables observed for only part of the sample. The last two change the object or the method of inference: quantile regression describes the whole conditional distribution and not only its mean, and the bootstrap estimates the precision of an estimator when no formula is available or reliable. All the examples rely on classic datasets, distributed with R's \texttt{AER} and \texttt{quantreg} packages.
-@@ cc02886442
-The previous chapters rely on the linear model, estimated by least squares, and on standard errors obtained from formulas. This chapter presents five tools that extend this framework. The first three deal with dependent variables whose nature rules out the linear model: numbers of events, censored variables and variables observed for only part of the sample. The last two change the object or the method of inference: quantile regression describes the whole conditional distribution and not only its mean, and the bootstrap estimates the precision of an estimator when no formula is available or reliable. All the examples rely on classic datasets, distributed with R's \texttt{AER} and \texttt{quantreg} packages.
+@@ c79558fe8c
+The previous chapters rely on the linear model, estimated by least squares, and on standard errors obtained from formulas. This chapter presents six tools that extend this framework. The first four deal with dependent variables whose nature rules out the linear model: numbers of events, censored variables, variables observed for only part of the sample and qualitative variables with more than two categories. The last two change the object or the method of inference: quantile regression describes the whole conditional distribution and not only its mean, and the bootstrap estimates the precision of an estimator when no formula is available or reliable. All the examples rely on classic datasets, distributed with R's \texttt{AER}, \texttt{MASS} and \texttt{quantreg} packages.
+@@ b30b966ef4
+The previous chapters rely on the linear model, estimated by least squares, and on standard errors obtained from formulas. This chapter presents six tools that extend this framework. The first four deal with dependent variables whose nature rules out the linear model: numbers of events, censored variables, variables observed for only part of the sample and qualitative variables with more than two categories. The last two change the object or the method of inference: quantile regression describes the whole conditional distribution and not only its mean, and the bootstrap estimates the precision of an estimator when no formula is available or reliable. All the examples rely on classic datasets, distributed with R's \texttt{AER}, \texttt{MASS} and \texttt{quantreg} packages.
 ### page Variables dépendantes limitées et sélection
 @@ Tb1b423ba25
 Limited dependent variables and selection
-@@ b7534cf2a1
-The linear model implicitly assumes that the dependent variable can take any real value. This is not the case for a number of medical visits, which is a non-negative integer, for a number of hours worked, which is zero for part of the population, or for a wage, which is observed only for people who work. In these three situations, ordinary least squares give biased estimates or inconsistent predictions. This section presents the model suited to each: Poisson regression, the Tobit model and Heckman's selection model. All three are estimated by maximum likelihood or by methods inspired by it.
-@@ b55222c12b
-The linear model implicitly assumes that the dependent variable can take any real value. This is not the case for a number of medical visits, which is a non-negative integer, for a number of hours worked, which is zero for part of the population, or for a wage, which is observed only for people who work. In these three situations, ordinary least squares give biased estimates or inconsistent predictions. This section presents the model suited to each: Poisson regression, the Tobit model and Heckman's selection model. All three are estimated by maximum likelihood or by methods inspired by it.
+@@ ff2e0408a4
+The linear model implicitly assumes that the dependent variable can take any real value. This is not the case for a number of medical visits, which is a non-negative integer, for a number of hours worked, which is zero for part of the population, or for a wage, which is observed only for people who work. In these three situations, ordinary least squares give biased estimates or inconsistent predictions. This section presents the model suited to each: Poisson regression, the Tobit model and Heckman's selection model. All three are estimated by maximum likelihood or by methods inspired by it. The section ends with the models of a qualitative variable with more than two categories, ordered or not: the multinomial logit and the ordered logit.
+@@ 2a8883e590
+The linear model implicitly assumes that the dependent variable can take any real value. This is not the case for a number of medical visits, which is a non-negative integer, for a number of hours worked, which is zero for part of the population, or for a wage, which is observed only for people who work. In these three situations, ordinary least squares give biased estimates or inconsistent predictions. This section presents the model suited to each: Poisson regression, the Tobit model and Heckman's selection model. All three are estimated by maximum likelihood or by methods inspired by it. The section ends with the models of a qualitative variable with more than two categories, ordered or not: the multinomial logit and the ordered logit.
 ### page Données de comptage : la régression de Poisson
 @@ T342ae1e163
 Count data: Poisson regression
@@ -349,6 +349,142 @@ The presence of children reduces the probability of working, education increases
 @@ 85ffef0370
 The presence of children reduces the probability of working, education increases it. On the sample of working women, least squares estimate the return to one year of education at 10.6\%; Heckman's correction brings it down to 8.4\%. The coefficient of the inverse Mills ratio is ⟨1⟩, with a t statistic of ⟨2⟩: the absence of selection bias is not rejected at the 5\% level. This test is valid under the null hypothesis, but the other standard errors of the second step should be corrected: R's \texttt{sampleSelection} package does so, and also gives the maximum likelihood estimate.
 ⟨3⟩
+### page Variables qualitatives à plusieurs modalités : logit multino
+@@ T1f5848f2a9
+Qualitative variables with several categories: multinomial logit and ordered logit
+@@ ea49cd3842
+The logit and probit models of section~⟨1⟩ explain a binary variable. Many qualitative variables have more than two categories: the mode of transport used to commute to work, the course of study chosen after secondary school, the level of satisfaction reported in a survey. When the categories are not ordered, the multinomial logit is used; when they are, the ordered logit takes this order into account with far fewer parameters.
+@@ f4cf66598e
+The logit and probit models of section~⟨1⟩ explain a binary variable. Many qualitative variables have more than two categories: the mode of transport used to commute to work, the course of study chosen after secondary school, the level of satisfaction reported in a survey. When the categories are not ordered, the multinomial logit is used; when they are, the ordered logit takes this order into account with far fewer parameters.
+@@ 165865daa7
+\subsubsection{The multinomial logit}
+@@ bb8b60369d
+\subsubsection{The multinomial logit}
+@@ d92939868b
+⟨1⟩[Multinomial logit]
+The variable ⟨2⟩ takes its values in ⟨3⟩, and ⟨4⟩ is a column vector of ⟨5⟩ explanatory variables, the first of which equals 1. The multinomial logit assumes that the observations are independent and that, for every ⟨6⟩ in ⟨7⟩:
+@@ bdcd43df63
+⟨1⟩[Multinomial logit]
+The variable ⟨2⟩ takes its values in ⟨3⟩, and ⟨4⟩ is a column vector of ⟨5⟩ explanatory variables, the first of which equals 1. The multinomial logit assumes that the observations are independent and that, for every ⟨6⟩ in ⟨7⟩:
+@@ a06002171e
+We normalise ⟨1⟩: category 0 serves as the reference.
+⟨2⟩
+@@ f2b3891dfe
+We normalise ⟨1⟩: category 0 serves as the reference.
+⟨2⟩
+@@ 8050266247
+We normalise ⟨1⟩: category 0 serves as the reference.
+⟨2⟩
+@@ 3430a8c179
+The normalisation is necessary, because adding the same vector to all the ⟨1⟩ changes none of the probabilities. The model has ⟨2⟩ parameters, and the binary logit is recovered for ⟨3⟩. The coefficients are read relative to the reference category, since we have:
+@@ 50d464cd3d
+The normalisation is necessary, because adding the same vector to all the ⟨1⟩ changes none of the probabilities. The model has ⟨2⟩ parameters, and the binary logit is recovered for ⟨3⟩. The coefficients are read relative to the reference category, since we have:
+@@ 88dd5fde93
+A one-unit increase in the ⟨1⟩-th explanatory variable therefore multiplies the ratio of the probabilities of categories ⟨2⟩ and 0 by ⟨3⟩, called the \emph{relative risk ratio}. The sign of ⟨4⟩ alone does not give the direction of the effect on ⟨5⟩, which also depends on the coefficients of the other categories. The model is estimated by maximum likelihood, whose objective function is concave.
+@@ a2ee4bb14f
+A one-unit increase in the ⟨1⟩-th explanatory variable therefore multiplies the ratio of the probabilities of categories ⟨2⟩ and 0 by ⟨3⟩, called the \emph{relative risk ratio}. The sign of ⟨4⟩ alone does not give the direction of the effect on ⟨5⟩, which also depends on the coefficients of the other categories. The model is estimated by maximum likelihood, whose objective function is concave.
+@@ 719f8af6ed
+A one-unit increase in the ⟨1⟩-th explanatory variable therefore multiplies the ratio of the probabilities of categories ⟨2⟩ and 0 by ⟨3⟩, called the \emph{relative risk ratio}. The sign of ⟨4⟩ alone does not give the direction of the effect on ⟨5⟩, which also depends on the coefficients of the other categories. The model is estimated by maximum likelihood, whose objective function is concave.
+@@ 4de909d364
+⟨1⟩[Random utility foundation]
+Assume that individual ⟨2⟩ chooses the category that gives the highest utility, with ⟨3⟩, where the ⟨4⟩ are independent and follow the Gumbel distribution, with distribution function ⟨5⟩. Then the choice probabilities are those of the multinomial logit.
+⟨6⟩
+@@ 4463903027
+⟨1⟩[Random utility foundation]
+Assume that individual ⟨2⟩ chooses the category that gives the highest utility, with ⟨3⟩, where the ⟨4⟩ are independent and follow the Gumbel distribution, with distribution function ⟨5⟩. Then the choice probabilities are those of the multinomial logit.
+⟨6⟩
+@@ b2de278a2f
+⟨1⟩
+⟨2⟩
+\item \textsc{Choice probability.} Let ⟨3⟩. Category ⟨4⟩ is chosen if, and only if, ⟨5⟩ for every ⟨6⟩. Conditioning on ⟨7⟩, with density ⟨8⟩, independence gives:
+@@ 78b22d1921
+⟨1⟩
+⟨2⟩
+\item \textsc{Choice probability.} Let ⟨3⟩. Category ⟨4⟩ is chosen if, and only if, ⟨5⟩ for every ⟨6⟩. Conditioning on ⟨7⟩, with density ⟨8⟩, independence gives:
+@@ 6e16067769
+\item \textsc{Computing the integral.} The factor ⟨1⟩ of ⟨2⟩ and the product of the other exponentials combine into ⟨3⟩, with ⟨4⟩. The change of variable ⟨5⟩ then turns the integral into ⟨6⟩.
+\item \textsc{Conclusion.} We obtain ⟨7⟩, which is the formula of the multinomial logit.
+⟨8⟩
+⟨9⟩
+@@ b82bbcfe25
+\item \textsc{Computing the integral.} The factor ⟨1⟩ of ⟨2⟩ and the product of the other exponentials combine into ⟨3⟩, with ⟨4⟩. The change of variable ⟨5⟩ then turns the integral into ⟨6⟩.
+\item \textsc{Conclusion.} We obtain ⟨7⟩, which is the formula of the multinomial logit.
+⟨8⟩
+⟨9⟩
+@@ d00d03886e
+\item \textsc{Computing the integral.} The factor ⟨1⟩ of ⟨2⟩ and the product of the other exponentials combine into ⟨3⟩, with ⟨4⟩. The change of variable ⟨5⟩ then turns the integral into ⟨6⟩.
+\item \textsc{Conclusion.} We obtain ⟨7⟩, which is the formula of the multinomial logit.
+⟨8⟩
+⟨9⟩
+@@ de00989bd9
+This interpretation, due to \citet{McFadden1974}, has a restrictive consequence. The ratio of the probabilities of two categories, ⟨1⟩, does not depend on the other categories: this is the property of \emph{independence of irrelevant alternatives}. Suppose a traveller chooses between the car and a red bus with probabilities equal to 1/2. If a blue bus identical in every respect to the red one is added, one expects the car to keep probability 1/2 and the two buses to share the other half. The multinomial logit, which preserves the ratio between the car and the red bus, gives instead 1/3 to each mode. When some categories are close substitutes, models that allow correlations between the ⟨2⟩, such as the nested logit or the multinomial probit, are preferred.
+@@ e4b90e6491
+This interpretation, due to \citet{McFadden1974}, has a restrictive consequence. The ratio of the probabilities of two categories, ⟨1⟩, does not depend on the other categories: this is the property of \emph{independence of irrelevant alternatives}. Suppose a traveller chooses between the car and a red bus with probabilities equal to 1/2. If a blue bus identical in every respect to the red one is added, one expects the car to keep probability 1/2 and the two buses to share the other half. The multinomial logit, which preserves the ratio between the car and the red bus, gives instead 1/3 to each mode. When some categories are close substitutes, models that allow correlations between the ⟨2⟩, such as the nested logit or the multinomial probit, are preferred.
+@@ e957c327d0
+\subsubsection{The ordered logit}
+@@ 9237839836
+\subsubsection{The ordered logit}
+@@ 9ad0edd592
+When the categories are ordered (low, medium or high satisfaction), the multinomial logit ignores this information. The ordered logit, or proportional odds model of \citet{McCullagh1980}, represents it with a latent variable, like the Tobit model of subsection~⟨1⟩.
+@@ 123a8638ae
+When the categories are ordered (low, medium or high satisfaction), the multinomial logit ignores this information. The ordered logit, or proportional odds model of \citet{McCullagh1980}, represents it with a latent variable, like the Tobit model of subsection~⟨1⟩.
+@@ 730e6041ac
+⟨1⟩[Ordered logit]
+The variable ⟨2⟩ takes its values in the ordered set ⟨3⟩. Assume that there exist a latent variable ⟨4⟩, where ⟨5⟩ follows the logistic distribution, with distribution function ⟨6⟩, and thresholds ⟨7⟩ such that ⟨8⟩ if, and only if, ⟨9⟩, with the conventions ⟨10⟩ and ⟨11⟩. The vector ⟨12⟩ contains no constant: the thresholds take its place.
+⟨13⟩
+@@ 6de50274c1
+⟨1⟩[Ordered logit]
+The variable ⟨2⟩ takes its values in the ordered set ⟨3⟩. Assume that there exist a latent variable ⟨4⟩, where ⟨5⟩ follows the logistic distribution, with distribution function ⟨6⟩, and thresholds ⟨7⟩ such that ⟨8⟩ if, and only if, ⟨9⟩, with the conventions ⟨10⟩ and ⟨11⟩. The vector ⟨12⟩ contains no constant: the thresholds take its place.
+⟨13⟩
+@@ 4d5e35181b
+⟨1⟩[Probabilities and proportional odds]
+In the ordered logit, for every ⟨2⟩ in ⟨3⟩, we have:
+@@ 9de97361a6
+⟨1⟩[Probabilities and proportional odds]
+In the ordered logit, for every ⟨2⟩ in ⟨3⟩, we have:
+@@ 1ae29a1831
+The logarithm of the odds ⟨1⟩ is therefore ⟨2⟩: a one-unit increase in the ⟨3⟩-th explanatory variable multiplies by ⟨4⟩ the odds of exceeding any of the thresholds.
+⟨5⟩
+@@ 557a751a87
+The logarithm of the odds ⟨1⟩ is therefore ⟨2⟩: a one-unit increase in the ⟨3⟩-th explanatory variable multiplies by ⟨4⟩ the odds of exceeding any of the thresholds.
+⟨5⟩
+@@ d980e0380b
+The logarithm of the odds ⟨1⟩ is therefore ⟨2⟩: a one-unit increase in the ⟨3⟩-th explanatory variable multiplies by ⟨4⟩ the odds of exceeding any of the thresholds.
+⟨5⟩
+@@ 647340d327
+⟨1⟩
+⟨2⟩
+\item \textsc{Distribution function.} We have ⟨3⟩ if, and only if, ⟨4⟩, that is ⟨5⟩, an event of probability ⟨6⟩.
+\item \textsc{Odds.} Since ⟨7⟩, the odds of the event ⟨8⟩ are ⟨9⟩; those of ⟨10⟩ are their inverse, with logarithm ⟨11⟩. Replacing ⟨12⟩ by ⟨13⟩ adds ⟨14⟩ to this logarithm, whatever ⟨15⟩.
+⟨16⟩
+⟨17⟩
+@@ 30e2427cad
+⟨1⟩
+⟨2⟩
+\item \textsc{Distribution function.} We have ⟨3⟩ if, and only if, ⟨4⟩, that is ⟨5⟩, an event of probability ⟨6⟩.
+\item \textsc{Odds.} Since ⟨7⟩, the odds of the event ⟨8⟩ are ⟨9⟩; those of ⟨10⟩ are their inverse, with logarithm ⟨11⟩. Replacing ⟨12⟩ by ⟨13⟩ adds ⟨14⟩ to this logarithm, whatever ⟨15⟩.
+⟨16⟩
+⟨17⟩
+@@ c0bc323280
+The model has ⟨1⟩ parameters, against ⟨2⟩ for the multinomial logit. A positive coefficient shifts the distribution of ⟨3⟩ towards the high categories: it increases the probability of the last category and decreases that of the first, but its effect on an intermediate category may have either sign. Predicted probabilities are therefore presented. The proportional odds assumption, according to which the same coefficients apply to all thresholds, is open to discussion: the more flexible multinomial logit serves as a benchmark.
+@@ f78b12a96a
+The model has ⟨1⟩ parameters, against ⟨2⟩ for the multinomial logit. A positive coefficient shifts the distribution of ⟨3⟩ towards the high categories: it increases the probability of the last category and decreases that of the first, but its effect on an intermediate category may have either sign. Predicted probabilities are therefore presented. The proportional odds assumption, according to which the same coefficients apply to all thresholds, is open to discussion: the more flexible multinomial logit serves as a benchmark.
+@@ b1ce1be8ad
+\subsubsection{In practice}
+@@ 516920e359
+\subsubsection{In practice}
+@@ 1d9a1ddd4f
+⟨1⟩
+The \texttt{housing} dataset of the \texttt{MASS} package comes from a survey of 1~681 tenants in Copenhagen. It cross-classifies satisfaction with the housing (low, medium, high), the perceived influence on its management (low, medium, high), the type of housing (tower block, apartment, atrium house, terraced house) and the degree of contact with other residents (low, high). Each row gives the count of one combination, used as a weight.
+@@ f2b9af9d85
+⟨1⟩
+The \texttt{housing} dataset of the \texttt{MASS} package comes from a survey of 1~681 tenants in Copenhagen. It cross-classifies satisfaction with the housing (low, medium, high), the perceived influence on its management (low, medium, high), the type of housing (tower block, apartment, atrium house, terraced house) and the degree of contact with other residents (low, high). Each row gives the count of one combination, used as a weight.
+@@ 704c3b133b
+In the ordered logit, a strong perceived influence multiplies by 3.63 the odds of a higher satisfaction, compared with a low perceived influence, and a high contact with neighbours multiplies them by 1.43. Residents of terraced houses are the least satisfied: their odds are 0.34 times those of tower block residents. The estimated thresholds are ⟨1⟩ and 0.69. For a tenant of a tower block with little contact, the probability of a high satisfaction rises from 0.33 to 0.65 when the perceived influence goes from low to high, and that of a low satisfaction falls from 0.38 to 0.14. The multinomial logit, which has 14 parameters instead of 8, gives similar probabilities (0.34 and 0.66 for a high satisfaction) and a slightly higher Akaike criterion (3~498 against 3~495): the ordered model, more parsimonious, summarises the data well.
+⟨2⟩
+@@ ab323dbf14
+In the ordered logit, a strong perceived influence multiplies by 3.63 the odds of a higher satisfaction, compared with a low perceived influence, and a high contact with neighbours multiplies them by 1.43. Residents of terraced houses are the least satisfied: their odds are 0.34 times those of tower block residents. The estimated thresholds are ⟨1⟩ and 0.69. For a tenant of a tower block with little contact, the probability of a high satisfaction rises from 0.33 to 0.65 when the perceived influence goes from low to high, and that of a low satisfaction falls from 0.38 to 0.14. The multinomial logit, which has 14 parameters instead of 8, gives similar probabilities (0.34 and 0.66 for a high satisfaction) and a slightly higher Akaike criterion (3~498 against 3~495): the ordered model, more parsimonious, summarises the data well.
+⟨2⟩
 ### page Régression quantile et bootstrap
 @@ T0d74e7cdcc
 Quantile regression and the bootstrap
@@ -552,10 +688,10 @@ The median income is 884 francs, with a bootstrap standard error of 25 and a 95\
 ### page Conclusion : choisir un modèle selon la variable expliquée
 @@ T7957e49201
 Conclusion: choosing a model according to the dependent variable
-@@ a4002863b8
-The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model. All three are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable.
-@@ cace371bb7
-The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model. All three are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable.
+@@ a9917a545c
+The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model; a qualitative variable with more than two categories, a multinomial logit or, if the categories are ordered, an ordered logit. All these models are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable.
+@@ 159ee9b8e1
+The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model; a qualitative variable with more than two categories, a multinomial logit or, if the categories are ordered, an ordered logit. All these models are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable.
 @@ c5d57b0474
 Quantile regression describes the effect of the explanatory variables on the whole conditional distribution. The bootstrap estimates the precision of an estimator by resampling the data, without a formula.
 @@ 29226c6dd0
@@ -616,38 +752,42 @@ If the disturbances are homoscedastic, only the intercepts depend on ⟨1⟩; sl
 \subsubsection{Standard method}
 @@ 5cdaeefa3f
 \subsubsection{Standard method}
-@@ 89ad988355
+@@ 5f551dc6c4
 ⟨1⟩
 \item Examine the distribution of the dependent variable: integer values, share of zeros, missing observations for part of the sample.
 \item For a count, estimate a Poisson model, test for overdispersion, and switch to the negative binomial distribution or to robust standard errors if it is significant.
 \item For a censored variable, estimate a Tobit model and present the average marginal effects, not the coefficients of the latent variable.
 \item For a variable observed on a selected subsample, justify an exclusion restriction, then estimate the Heckman model and test the nullity of the coefficient of the inverse Mills ratio.
+\item For a qualitative variable with more than two categories, estimate an ordered logit if the categories are ordered, a multinomial logit otherwise, and present predicted probabilities rather than the coefficients.
 \item When the dispersion or the tails of the distribution matter, supplement the regression with quantile regressions, and estimate the precision of estimators without a simple formula by the bootstrap.
 ⟨2⟩
-@@ 376ac358eb
+@@ 7d546c151f
 ⟨1⟩
 \item Examine the distribution of the dependent variable: integer values, share of zeros, missing observations for part of the sample.
 \item For a count, estimate a Poisson model, test for overdispersion, and switch to the negative binomial distribution or to robust standard errors if it is significant.
 \item For a censored variable, estimate a Tobit model and present the average marginal effects, not the coefficients of the latent variable.
 \item For a variable observed on a selected subsample, justify an exclusion restriction, then estimate the Heckman model and test the nullity of the coefficient of the inverse Mills ratio.
+\item For a qualitative variable with more than two categories, estimate an ordered logit if the categories are ordered, a multinomial logit otherwise, and present predicted probabilities rather than the coefficients.
 \item When the dispersion or the tails of the distribution matter, supplement the regression with quantile regressions, and estimate the precision of estimators without a simple formula by the bootstrap.
 ⟨2⟩
-@@ 886bf558e7
+@@ 4bb00c58ac
 ⟨1⟩[Common mistakes]
 ⟨2⟩
 \item Reading the coefficients of a Tobit model as effects on the observed variable: they refer to the latent variable.
 \item Using the usual standard errors of the Poisson model on overdispersed data.
 \item Estimating a Heckman model without an exclusion variable, relying solely on the non-linearity of the inverse Mills ratio.
+\item Inferring from the sign of a coefficient of an ordered logit the direction of the effect on an intermediate category.
 \item Interpreting the coefficient of a quantile regression as the effect on the individuals located at that quantile.
 \item Resampling the residuals of a heteroscedastic model, or dependent observations without taking their dependence into account.
 ⟨3⟩
 ⟨4⟩
-@@ 9a9d5003de
+@@ 9a4476fa7f
 ⟨1⟩[Common mistakes]
 ⟨2⟩
 \item Reading the coefficients of a Tobit model as effects on the observed variable: they refer to the latent variable.
 \item Using the usual standard errors of the Poisson model on overdispersed data.
 \item Estimating a Heckman model without an exclusion variable, relying solely on the non-linearity of the inverse Mills ratio.
+\item Inferring from the sign of a coefficient of an ordered logit the direction of the effect on an intermediate category.
 \item Interpreting the coefficient of a quantile regression as the effect on the individuals located at that quantile.
 \item Resampling the residuals of a heteroscedastic model, or dependent observations without taking their dependence into account.
 ⟨3⟩

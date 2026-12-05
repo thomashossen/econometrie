@@ -1,10 +1,10 @@
 \chapter{Further topics}
 
-The previous chapters rely on the linear model, estimated by least squares, and on standard errors obtained from formulas. This chapter presents five tools that extend this framework. The first three deal with dependent variables whose nature rules out the linear model: numbers of events, censored variables and variables observed for only part of the sample. The last two change the object or the method of inference: quantile regression describes the whole conditional distribution and not only its mean, and the bootstrap estimates the precision of an estimator when no formula is available or reliable. All the examples rely on classic datasets, distributed with R's \texttt{AER} and \texttt{quantreg} packages.
+The previous chapters rely on the linear model, estimated by least squares, and on standard errors obtained from formulas. This chapter presents six tools that extend this framework. The first four deal with dependent variables whose nature rules out the linear model: numbers of events, censored variables, variables observed for only part of the sample and qualitative variables with more than two categories. The last two change the object or the method of inference: quantile regression describes the whole conditional distribution and not only its mean, and the bootstrap estimates the precision of an estimator when no formula is available or reliable. All the examples rely on classic datasets, distributed with R's \texttt{AER}, \texttt{MASS} and \texttt{quantreg} packages.
 
 \section{Limited dependent variables and selection}
 
-The linear model implicitly assumes that the dependent variable can take any real value. This is not the case for a number of medical visits, which is a non-negative integer, for a number of hours worked, which is zero for part of the population, or for a wage, which is observed only for people who work. In these three situations, ordinary least squares give biased estimates or inconsistent predictions. This section presents the model suited to each: Poisson regression, the Tobit model and Heckman's selection model. All three are estimated by maximum likelihood or by methods inspired by it.
+The linear model implicitly assumes that the dependent variable can take any real value. This is not the case for a number of medical visits, which is a non-negative integer, for a number of hours worked, which is zero for part of the population, or for a wage, which is observed only for people who work. In these three situations, ordinary least squares give biased estimates or inconsistent predictions. This section presents the model suited to each: Poisson regression, the Tobit model and Heckman's selection model. All three are estimated by maximum likelihood or by methods inspired by it. The section ends with the models of a qualitative variable with more than two categories, ordered or not: the multinomial logit and the ordered logit.
 
 \subsection{Count data: Poisson regression}
 
@@ -233,6 +233,83 @@ summary(heck)$coefficients["mills", ]
 The presence of children reduces the probability of working, education increases it. On the sample of working women, least squares estimate the return to one year of education at 10.6\%; Heckman's correction brings it down to 8.4\%. The coefficient of the inverse Mills ratio is $-0{,}37$, with a t statistic of $-1{,}40$: the absence of selection bias is not rejected at the 5\% level. This test is valid under the null hypothesis, but the other standard errors of the second step should be corrected: R's \texttt{sampleSelection} package does so, and also gives the maximum likelihood estimate.
 \end{code}
 
+\subsection{Qualitative variables with several categories: multinomial logit and ordered logit}
+
+The logit and probit models of section~\lien{3.9} explain a binary variable. Many qualitative variables have more than two categories: the mode of transport used to commute to work, the course of study chosen after secondary school, the level of satisfaction reported in a survey. When the categories are not ordered, the multinomial logit is used; when they are, the ordered logit takes this order into account with far fewer parameters.
+
+\subsubsection{The multinomial logit}
+
+\begin{defi}[Multinomial logit]
+The variable $Y_i$ takes its values in $\{0,1,\ldots,J\}$, and $\textbf{x}_i$ is a column vector of $k+1$ explanatory variables, the first of which equals 1. The multinomial logit assumes that the observations are independent and that, for every $j$ in $\{0,\ldots,J\}$:
+$$\P\left(Y_i=j\,|\,\textbf{x}_i\right)=\dfrac{\exp\left(\textbf{x}_i^T\textbf{b}_j\right)}{\dsum{l=0}{J}\exp\left(\textbf{x}_i^T\textbf{b}_l\right)}$$
+We normalise $\textbf{b}_0=\textbf{0}$: category 0 serves as the reference.
+\end{defi}
+
+The normalisation is necessary, because adding the same vector to all the $\textbf{b}_j$ changes none of the probabilities. The model has $J(k+1)$ parameters, and the binary logit is recovered for $J=1$. The coefficients are read relative to the reference category, since we have:
+$$\ln\dfrac{\P\left(Y_i=j\,|\,\textbf{x}_i\right)}{\P\left(Y_i=0\,|\,\textbf{x}_i\right)}=\textbf{x}_i^T\textbf{b}_j$$
+A one-unit increase in the $m$-th explanatory variable therefore multiplies the ratio of the probabilities of categories $j$ and 0 by $\exp(b_{j,m})$, called the \emph{relative risk ratio}. The sign of $b_{j,m}$ alone does not give the direction of the effect on $\P(Y_i=j\,|\,\textbf{x}_i)$, which also depends on the coefficients of the other categories. The model is estimated by maximum likelihood, whose objective function is concave.
+
+\begin{prop}[Random utility foundation]
+Assume that individual $i$ chooses the category that gives the highest utility, with $U_{i,j}=\textbf{x}_i^T\textbf{b}_j+\varepsilon_{i,j}$, where the $\varepsilon_{i,j}$ are independent and follow the Gumbel distribution, with distribution function $F(t)=\exp\left(-\ee^{-t}\right)$. Then the choice probabilities are those of the multinomial logit.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Choice probability.} Let $v_l:=\textbf{x}_i^T\textbf{b}_l$. Category $j$ is chosen if, and only if, $\varepsilon_{i,l}<\varepsilon_{i,j}+v_j-v_l$ for every $l\neq j$. Conditioning on $\varepsilon_{i,j}=t$, with density $f(t)=\ee^{-t}\exp\left(-\ee^{-t}\right)$, independence gives:
+$$\P\left(Y_i=j\right)=\int_{-\infty}^{+\infty}f(t)\prod_{l\neq j}\exp\left(-\ee^{-(t+v_j-v_l)}\right)\mathrm{d}t$$
+\item \textsc{Computing the integral.} The factor $\exp\left(-\ee^{-t}\right)$ of $f(t)$ and the product of the other exponentials combine into $\exp\left(-A\,\ee^{-t}\right)$, with $A:=\sum_{l=0}^J\ee^{v_l-v_j}$. The change of variable $s=\ee^{-t}$ then turns the integral into $\int_0^{+\infty}\ee^{-As}\,\mathrm{d}s=1/A$.
+\item \textsc{Conclusion.} We obtain $\P(Y_i=j)=1/A=\ee^{v_j}/\sum_{l=0}^J\ee^{v_l}$, which is the formula of the multinomial logit.
+\end{itemize}
+\end{proof}
+
+This interpretation, due to \citet{McFadden1974}, has a restrictive consequence. The ratio of the probabilities of two categories, $\exp\left(\textbf{x}_i^T(\textbf{b}_j-\textbf{b}_l)\right)$, does not depend on the other categories: this is the property of \emph{independence of irrelevant alternatives}. Suppose a traveller chooses between the car and a red bus with probabilities equal to 1/2. If a blue bus identical in every respect to the red one is added, one expects the car to keep probability 1/2 and the two buses to share the other half. The multinomial logit, which preserves the ratio between the car and the red bus, gives instead 1/3 to each mode. When some categories are close substitutes, models that allow correlations between the $\varepsilon_{i,j}$, such as the nested logit or the multinomial probit, are preferred.
+
+\subsubsection{The ordered logit}
+
+When the categories are ordered (low, medium or high satisfaction), the multinomial logit ignores this information. The ordered logit, or proportional odds model of \citet{McCullagh1980}, represents it with a latent variable, like the Tobit model of subsection~\lien{7.1.2}.
+
+\begin{defi}[Ordered logit]
+The variable $Y_i$ takes its values in the ordered set $\{0,1,\ldots,J\}$. Assume that there exist a latent variable $Y_i^\star=\textbf{x}_i^T\textbf{b}+u_i$, where $u_i$ follows the logistic distribution, with distribution function $\Lambda(t)=1/\left(1+\ee^{-t}\right)$, and thresholds $c_1<c_2<\cdots<c_J$ such that $Y_i=j$ if, and only if, $c_j<Y_i^\star\leq c_{j+1}$, with the conventions $c_0=-\infty$ and $c_{J+1}=+\infty$. The vector $\textbf{x}_i$ contains no constant: the thresholds take its place.
+\end{defi}
+
+\begin{prop}[Probabilities and proportional odds]
+In the ordered logit, for every $j$ in $\{0,\ldots,J-1\}$, we have:
+$$\P\left(Y_i\leq j\,|\,\textbf{x}_i\right)=\Lambda\left(c_{j+1}-\textbf{x}_i^T\textbf{b}\right)$$
+The logarithm of the odds $\P(Y_i>j\,|\,\textbf{x}_i)/\P(Y_i\leq j\,|\,\textbf{x}_i)$ is therefore $\textbf{x}_i^T\textbf{b}-c_{j+1}$: a one-unit increase in the $m$-th explanatory variable multiplies by $\exp(b_m)$ the odds of exceeding any of the thresholds.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Distribution function.} We have $Y_i\leq j$ if, and only if, $Y_i^\star\leq c_{j+1}$, that is $u_i\leq c_{j+1}-\textbf{x}_i^T\textbf{b}$, an event of probability $\Lambda\left(c_{j+1}-\textbf{x}_i^T\textbf{b}\right)$.
+\item \textsc{Odds.} Since $\Lambda(t)/\left(1-\Lambda(t)\right)=\ee^t$, the odds of the event $Y_i\leq j$ are $\exp\left(c_{j+1}-\textbf{x}_i^T\textbf{b}\right)$; those of $Y_i>j$ are their inverse, with logarithm $\textbf{x}_i^T\textbf{b}-c_{j+1}$. Replacing $x_{i,m}$ by $x_{i,m}+1$ adds $b_m$ to this logarithm, whatever $j$.
+\end{itemize}
+\end{proof}
+
+The model has $k+J$ parameters, against $J(k+1)$ for the multinomial logit. A positive coefficient shifts the distribution of $Y_i$ towards the high categories: it increases the probability of the last category and decreases that of the first, but its effect on an intermediate category may have either sign. Predicted probabilities are therefore presented. The proportional odds assumption, according to which the same coefficients apply to all thresholds, is open to discussion: the more flexible multinomial logit serves as a benchmark.
+
+\subsubsection{In practice}
+
+\begin{code}
+The \texttt{housing} dataset of the \texttt{MASS} package comes from a survey of 1~681 tenants in Copenhagen. It cross-classifies satisfaction with the housing (low, medium, high), the perceived influence on its management (low, medium, high), the type of housing (tower block, apartment, atrium house, terraced house) and the degree of contact with other residents (low, high). Each row gives the count of one combination, used as a weight.
+
+\begin{lstlisting}
+library(MASS) # Données housing et logit ordonné (polr)
+library(nnet) # Logit multinomial (multinom)
+data(housing)
+ord <- polr(Sat ~ Infl + Type + Cont, weights = Freq, data = housing, Hess = TRUE)
+summary(ord)
+round(exp(coef(ord)), 2) # Rapports de cotes
+mul <- multinom(Sat ~ Infl + Type + Cont, weights = Freq, data = housing, trace = FALSE)
+round(coef(mul), 3)
+c(AIC(ord), AIC(mul)) # Critères d'Akaike des deux modèles
+nd <- data.frame(Infl = c("Low", "High"), Type = "Tower", Cont = "Low")
+round(predict(ord, newdata = nd, type = "probs"), 3) # Probabilités prédites, logit ordonné
+round(predict(mul, newdata = nd, type = "probs"), 3) # Probabilités prédites, logit multinomial
+\end{lstlisting}
+
+In the ordered logit, a strong perceived influence multiplies by 3.63 the odds of a higher satisfaction, compared with a low perceived influence, and a high contact with neighbours multiplies them by 1.43. Residents of terraced houses are the least satisfied: their odds are 0.34 times those of tower block residents. The estimated thresholds are $-0{,}50$ and 0.69. For a tenant of a tower block with little contact, the probability of a high satisfaction rises from 0.33 to 0.65 when the perceived influence goes from low to high, and that of a low satisfaction falls from 0.38 to 0.14. The multinomial logit, which has 14 parameters instead of 8, gives similar probabilities (0.34 and 0.66 for a high satisfaction) and a slightly higher Akaike criterion (3~498 against 3~495): the ordered model, more parsimonious, summarises the data well.
+\end{code}
+
 \section{Quantile regression and the bootstrap}
 
 Linear regression describes the expectation of the dependent variable conditionally on the explanatory variables. Two groups can nevertheless have the same mean and very different distributions, and a policy may mainly affect the bottom or the top of a distribution. Quantile regression, introduced by \citet{KoenkerBassett1978}, estimates the effect of the explanatory variables on each quantile of the conditional distribution. Its standard errors, like those of many estimators, have no simple expression: the bootstrap of \citet{Efron1979} makes it possible to obtain them by simulation, from the sample itself.
@@ -378,7 +455,7 @@ The median income is 884 francs, with a bootstrap standard error of 25 and a 95\
 
 \section{Conclusion: choosing a model according to the dependent variable}
 
-The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model. All three are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable.
+The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model; a qualitative variable with more than two categories, a multinomial logit or, if the categories are ordered, an ordered logit. All these models are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable.
 
 Quantile regression describes the effect of the explanatory variables on the whole conditional distribution. The bootstrap estimates the precision of an estimator by resampling the data, without a formula.
 
@@ -413,6 +490,7 @@ If the disturbances are homoscedastic, only the intercepts depend on $\tau$; slo
 \item For a count, estimate a Poisson model, test for overdispersion, and switch to the negative binomial distribution or to robust standard errors if it is significant.
 \item For a censored variable, estimate a Tobit model and present the average marginal effects, not the coefficients of the latent variable.
 \item For a variable observed on a selected subsample, justify an exclusion restriction, then estimate the Heckman model and test the nullity of the coefficient of the inverse Mills ratio.
+\item For a qualitative variable with more than two categories, estimate an ordered logit if the categories are ordered, a multinomial logit otherwise, and present predicted probabilities rather than the coefficients.
 \item When the dispersion or the tails of the distribution matter, supplement the regression with quantile regressions, and estimate the precision of estimators without a simple formula by the bootstrap.
 \end{enumerate}
 
@@ -421,6 +499,7 @@ If the disturbances are homoscedastic, only the intercepts depend on $\tau$; slo
 \item Reading the coefficients of a Tobit model as effects on the observed variable: they refer to the latent variable.
 \item Using the usual standard errors of the Poisson model on overdispersed data.
 \item Estimating a Heckman model without an exclusion variable, relying solely on the non-linearity of the inverse Mills ratio.
+\item Inferring from the sign of a coefficient of an ordered logit the direction of the effect on an intermediate category.
 \item Interpreting the coefficient of a quantile regression as the effect on the individuals located at that quantile.
 \item Resampling the residuals of a heteroscedastic model, or dependent observations without taking their dependence into account.
 \end{itemize}

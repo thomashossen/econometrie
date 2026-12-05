@@ -1,0 +1,40 @@
+\subsection{Conclusion sur le trading algorithmique}
+
+L'analyse technique ne regarde que les prix et les volumes passés. Ses indicateurs, comme les bandes de Bollinger, le MACD et le RSI, se calculent à partir de moyennes mobiles, et se combinent en règles simples d'achat et de vente. Une stratégie se juge par un \emph{backtest} sur des données qui n'ont pas servi à la construire, en tenant compte des frais, puis par des indicateurs de risque adaptés au profil de l'investisseur.
+
+\subsubsection{Les indicateurs techniques}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Indicateur & Construction & Lecture\\
+\hline
+Bandes de Bollinger & moyenne mobile plus ou moins deux écarts-types & prix proche d'une bande : mouvement extrême\\
+MACD & écart entre deux moyennes mobiles exponentielles & croisement avec sa ligne de signal\\
+RSI & force relative des hausses et des baisses, entre 0 et 100 & surachat au-delà de 70, survente en deçà de 30\\
+\hline
+\end{tabular}
+\end{center}
+
+Les divergences entre un indicateur et le prix sont des signaux ; les indicateurs se calculent sur des données agrégées à l'échelle voulue, de l'heure au mois (section \lien{B.9.1}).
+
+\subsubsection{Construire et évaluer une stratégie}
+
+On privilégie des signaux simples à encoder ; trop de conditions simultanées donnent une stratégie qui ne prend presque jamais position (section \lien{B.9.2}). Les frais de transaction et le type d'ordre, au marché ou à cours limité, modifient sensiblement le résultat. Comme en apprentissage statistique, on sépare les données de construction et les données de test, pour éviter le surapprentissage. L'évaluation dépend du profil de risque (section \lien{B.9.3}) : la valeur en risque est la perte qui ne devrait pas être dépassée avec une probabilité donnée, l'\emph{expected shortfall} la perte moyenne au-delà de cette valeur, et le \emph{drawdown} maximal la plus forte baisse entre un sommet et un creux.
+
+\subsubsection{Méthode type}
+
+\begin{enumerate}[leftmargin=*]
+\item Agréger les cours à l'échelle de temps de la stratégie, puis calculer les indicateurs.
+\item Écrire une règle d'entrée et de sortie simple, avec ses paramètres.
+\item Choisir les paramètres sur une première période, puis tester la stratégie sur une période distincte, frais compris.
+\item Évaluer le résultat par sa rentabilité, mais aussi par sa valeur en risque, son \emph{expected shortfall} et son \emph{drawdown} maximal.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Optimiser les paramètres sur la période de test, ce qui surestime la performance future.
+\item Négliger les frais de transaction, qui annulent souvent le gain des stratégies très actives.
+\item Juger une stratégie sur sa seule rentabilité, sans mesurer le risque pris.
+\end{itemize}
+\end{vigilance}

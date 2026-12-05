@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Overview of the econometrics course | Econometrics</title>
 <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=3f94e1b7">
-<link rel="stylesheet" href="../../assets/css/site.css?v=27edb2b3">
+<link rel="stylesheet" href="../../assets/css/site.css?v=237099c7">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="../" data-shared="../../" data-page="a-propos-du-cours.html" data-course="econometrie">
@@ -145,7 +145,7 @@
 <div class="subs">
 <a href="../econometrie/3-6-1-effets-de-la-quasi-multicolinearite-et-premieres-s.html">Effects of near-multicollinearity and first remedies</a>
 <a href="../econometrie/3-6-2-lestimateur-des-moindres-carres-sous-contrainte-mc.html">The restricted least squares (RLS) estimator</a>
-<a href="../econometrie/3-6-3-la-regression-ridge.html">Ridge regression</a>
+<a href="../econometrie/3-6-3-les-regressions-ridge-et-lasso.html">Ridge and lasso regressions</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie/3-7-1-modeles-lineaires-multiples-sans-constante.html">Interpreting models and their limits</a>
@@ -233,6 +233,7 @@
 <a href="../econometrie/5-2-1-proprietes-asymptotiques-des-estimateurs-des-mco.html">Asymptotic properties of the OLS estimators</a>
 <a href="../econometrie/5-2-2-la-methode-des-variables-instrumentales.html">The instrumental variables method</a>
 <a href="../econometrie/5-2-3-application-introduction-aux-modeles-a-equations-s.html">Application: an introduction to simultaneous equation models</a>
+<a href="../econometrie/5-2-4-la-methode-des-moments-generalises.html">The generalized method of moments</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie/5-3-1-maximum-de-vraisemblance-et-distribution-asymptoti.html">Advanced statistical tests</a>
@@ -292,6 +293,7 @@
 <a href="../econometrie/7-1-1-donnees-de-comptage-la-regression-de-poisson.html">Count data: Poisson regression</a>
 <a href="../econometrie/7-1-2-donnees-censurees-le-modele-tobit.html">Censored data: the Tobit model</a>
 <a href="../econometrie/7-1-3-biais-de-selection-le-modele-de-heckman.html">Selection bias: the Heckman model</a>
+<a href="../econometrie/7-1-4-variables-qualitatives-a-plusieurs-modalites-logit.html">Qualitative variables with several categories: multinomial logit and ordered logit</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie/7-2-regression-quantile-et-bootstrap.html">Quantile regression and the bootstrap</a>
@@ -324,7 +326,7 @@
 <p>This course is a complete and rigorous introduction to econometrics, that is, the art of confronting an economic model with data in order to estimate its parameters, test its hypotheses and draw forecasts from it. It is intended for students at the end of a bachelor’s degree and in a master’s programme who want to understand regression methods, and not merely apply them.</p>
 <h2 class="unnumbered" id="aim-of-the-course">Aim of the course</h2>
 <p>Chapters 2, 3 and 4 form the core of the course: the simple linear regression model, the multiple linear regression model and statistical tests. The aim is to reach the level required to follow the most demanding master’s econometrics courses without difficulty. Every result is proved: knowing where a formula comes from is the best way to know when you are allowed to use it, and when you are not.</p>
-<p>Chapter 1 gathers the mathematical and probability refreshers on which everything else relies; each refresher is followed by a short worked exercise. Chapters 5 (asymptotic theory, endogeneity, instrumental variables, maximum likelihood), 6 (time series) and 7 (Poisson regression, Tobit and Heckman models, quantile regression, bootstrap) extend the course to master’s level (M1), for those who will go on to a master’s degree. The worked exercises are placed in the course pages, as close as possible to the concepts they use, and the statistical tables are gathered in an appendix.</p>
+<p>Chapter 1 gathers the mathematical and probability refreshers on which everything else relies; each refresher is followed by a short worked exercise. Chapters 5 (asymptotic theory, endogeneity, instrumental variables, generalised method of moments, maximum likelihood), 6 (time series) and 7 (Poisson regression, Tobit and Heckman models, multinomial and ordered logit, quantile regression, bootstrap) extend the course to master’s level (M1), for those who will go on to a master’s degree. The worked exercises are placed in the course pages, as close as possible to the concepts they use, and the statistical tables are gathered in an appendix.</p>
 <h2 class="unnumbered" id="what-you-will-be-able-to-do">What you will be able to do</h2>
 <ul>
 <li><p>Estimate a simple or multiple linear model by ordinary least squares, and interpret its coefficients: models in levels or in logarithms, elasticities, marginal effects, dummy variables and interaction variables.</p></li>
@@ -341,10 +343,10 @@
 <li><p><strong>The Gauss-Markov theorem.</strong> Among linear unbiased estimators, the ordinary least squares estimators are those with minimum variance; estimation of this variance and standard errors: sections <a href="../econometrie/2-4-le-theoreme-de-gauss-markov.html">2.4</a> and <a href="../econometrie/2-5-1-estimateur-de-la-variance-de-lalea-sous-hypothese.html">2.5</a>, then the exercises on pages <a href="../econometrie/2-6-3-modeles-linearisables-et-interpretation-de-la-pent.html?seed-econ1=1#exercice-econ1">2.6.3</a> and <a href="../econometrie/2-5-1-estimateur-de-la-variance-de-lalea-sous-hypothese.html#exercice-econ9">2.5.1</a>. Chapter 2 ends with models without a constant and the economic interpretation of the coefficients (section <a href="../econometrie/2-6-1-statut-de-la-constante-et-modeles-lineaires-simple.html">2.6</a>).</p></li>
 <li><p><strong>The multiple model in matrix form.</strong> Omitted-variable bias, ordinary least squares estimators in matrix form, projection matrices, the Gauss-Markov theorem in the multiple case: sections <a href="../econometrie/3-1-1-le-biais-domission-ou-les-limites-du-modele-lineai.html">3.1</a> to <a href="../econometrie/3-4-1-estimateur-de-la-variance-de-lalea-sous-lhypothese.html">3.4</a>, then the exercises on pages <a href="../econometrie/3-1-3-labsence-de-multicolinearite-une-specificite-du-mo.html#exercice-a-2-1">3.1.3</a> and <a href="../econometrie/3-7-2-interpretation-des-effets-marginaux.html#exercice-a-2-3">3.7.2</a>.</p></li>
 <li><p><strong>Relaxing the Gauss-Markov assumptions.</strong> Autocorrelation of the errors, frequent in time series, and heteroskedasticity, frequent when individuals are heterogeneous: generalized least squares, first-order autoregressive model, weighted least squares (section <a href="../econometrie/3-5-1-estimateur-des-moindres-carres-generalises-mcg.html">3.5</a> and the exam exercise on page <a href="../econometrie/3-5-2-heteroscedasticite-des-perturbations-et-moindres-c.html#exercice-econ13">3.5.2</a>).</p></li>
-<li><p><strong>Multicollinearity and interpretation.</strong> Restricted least squares and <em>ridge</em> regression (section <a href="../econometrie/3-6-multicolinearite-et-ajout-dinformations-a-priori.html">3.6</a>), threshold effects, dummy variables, interaction variables, difference-in-differences and the linear probability model (sections <a href="../econometrie/3-7-1-modeles-lineaires-multiples-sans-constante.html">3.7</a> and <a href="../econometrie/3-8-utilisation-de-variables-dichotomiques.html">3.8</a>), then the logit model of the exercise on page <a href="../econometrie/3-9-1-le-modele-logit.html#exercice-econ10">3.9.1</a>.</p></li>
-<li><p><strong>Statistical tests.</strong> Principle of a test, normality tests, Student test and Fisher test (sections <a href="../econometrie/4-1-1-rappels-de-premiere-et-deuxieme-annees-sur-la-loi.html">4.1</a> and <a href="../econometrie/4-2-1-la-loi-du-khi2.html">4.2</a>), then tests of no autocorrelation, of homoskedasticity, and detection of multicollinearity (sections <a href="../econometrie/4-3-tester-labsence-dautocorrelation-entre-les-erreurs.html">4.3</a> to <a href="../econometrie/4-5-detecter-les-risques-de-quasi-multicolinearite.html">4.5</a>).</p></li>
+<li><p><strong>Multicollinearity and interpretation.</strong> Restricted least squares, <em>ridge</em> and <em>lasso</em> regressions (section <a href="../econometrie/3-6-multicolinearite-et-ajout-dinformations-a-priori.html">3.6</a>), threshold effects, dummy variables, interaction variables, difference-in-differences and the linear probability model (sections <a href="../econometrie/3-7-1-modeles-lineaires-multiples-sans-constante.html">3.7</a> and <a href="../econometrie/3-8-utilisation-de-variables-dichotomiques.html">3.8</a>), then the logit model of the exercise on page <a href="../econometrie/3-9-1-le-modele-logit.html#exercice-econ10">3.9.1</a>.</p></li>
+<li><p><strong>Statistical tests.</strong> Principle of a test, Shapiro-Wilk and Jarque-Bera normality tests, Student test, Fisher test and the RESET test of the functional form (sections <a href="../econometrie/4-1-1-rappels-de-premiere-et-deuxieme-annees-sur-la-loi.html">4.1</a> and <a href="../econometrie/4-2-1-la-loi-du-khi2.html">4.2</a>), then tests of no autocorrelation, of homoskedasticity, and detection of multicollinearity (sections <a href="../econometrie/4-3-tester-labsence-dautocorrelation-entre-les-erreurs.html">4.3</a> to <a href="../econometrie/4-5-detecter-les-risques-de-quasi-multicolinearite.html">4.5</a>).</p></li>
 <li><p><strong>Revision sheets.</strong> The conclusions of chapters 2, 3 and 4 (sections <a href="../econometrie/2-7-conclusion-sur-le-modele-lineaire-simple.html">2.7</a>, <a href="../econometrie/3-10-conclusion-sur-le-modele-lineaire-multiple.html">3.10</a> and <a href="../econometrie/4-6-conclusion-sur-la-statistique-inferentielle.html">4.6</a>) each summarise their chapter: assumptions, formulas, tables of tests, standard methods and common mistakes.</p></li>
-<li><p><strong>Going further.</strong> At M1 level, asymptotic theory, endogeneity and maximum likelihood (chapter 5), then time series: stationarity, ARMA processes, unit-root tests, cointegration, VAR and GARCH models (chapter 6).</p></li>
+<li><p><strong>Going further.</strong> At M1 level, asymptotic theory, endogeneity, generalised method of moments and maximum likelihood (chapter 5), time series: stationarity, ARMA processes, unit-root tests, cointegration, VAR and GARCH models (chapter 6), then complements: counts, censored variables, selection, multinomial and ordered logit, quantile regression and bootstrap (chapter 7).</p></li>
 <li><p><strong>Typical exam questions.</strong> The exam exercises, placed in the pages of chapters 2 to 4 and gathered on the <a href="../exercices.html">Exercises</a> page, prepare you for the exam: interpreting a regression output, computational exercises using Student and Fisher tests. Each exercise is drawn at random, with its solution.</p></li>
 </ol>
 <h2 class="unnumbered" id="assessment">Assessment</h2>
@@ -363,7 +365,7 @@
 <li><p><a href="https://doi.org/10.2307/1911963">Breusch, T. S. and Pagan, A. R. (1979). A simple test for heteroscedasticity and random coefficient variation. Econometrica, 47(5), 1287-1294.</a></p></li>
 <li><p><a href="https://doi.org/10.1002/jae.3950010104">Cameron, A. C. and Trivedi, P. K. (1986). Econometric models based on count data: comparisons and applications of some estimators and tests. Journal of Applied Econometrics, 1(1), 29-53.</a></p></li>
 <li><p><a href="https://doi.org/10.1016/0304-4076(90)90014-K">Cameron, A. C. and Trivedi, P. K. (1990). Regression-based tests for overdispersion in the Poisson model. Journal of Econometrics, 46(3), 347-364.</a></p></li>
-<li><p><a href="https://davidcard.berkeley.edu/papers/causal_educ_earnings.pdf">Card, D. (1999). The causal effect of education on earnings. In O. Ashenfelter and D. Card (Eds.), Handbook of labor economics (vol. 3A, pp. 1801-1863). Elsevier.</a></p></li>
+<li><p><a href="https://davidcard.berkeley.edu/papers/causal_educ_earnings.pdf">Card, D. (1999). The causal effect of education on earnings. In O. Ashenfelter and D. Card (Eds.), Handbook of labor economics (Vol. 3A, pp. 1801-1863). Elsevier.</a></p></li>
 <li><p><a href="https://doi.org/10.2307/1910133">Chow, G. C. (1960). Tests of equality between sets of coefficients in two linear regressions. Econometrica, 28(3), 591-605.</a></p></li>
 <li><p><a href="https://doi.org/10.1037/0033-2909.112.1.155">Cohen, J. (1992). A power primer. Psychological Bulletin, 112(1), 155-159.</a></p></li>
 <li><p><a href="https://doi.org/10.1080/00401706.1977.10489493">Cook, R. D. (1977). Detection of influential observation in linear regression. Technometrics, 19(1), 15-18.</a></p></li>
@@ -380,20 +382,27 @@
 <li><p><a href="https://doi.org/10.2307/1913472">Gouriéroux, C., Monfort, A. and Trognon, A. (1984). Pseudo maximum likelihood methods: applications to Poisson models. Econometrica, 52(3), 701-720.</a></p></li>
 <li><p><a href="https://doi.org/10.2307/1912791">Granger, C. W. J. (1969). Investigating causal relations by econometric models and cross-spectral methods. Econometrica, 37(3), 424-438.</a></p></li>
 <li><p><a href="https://doi.org/10.1016/0304-4076(74)90034-7">Granger, C. W. J. and Newbold, P. (1974). Spurious regressions in econometrics. Journal of Econometrics, 2(2), 111-120.</a></p></li>
+<li><p><a href="https://doi.org/10.2307/1912775">Hansen, L. P. (1982). Large sample properties of generalized method of moments estimators. Econometrica, 50(4), 1029-1054.</a></p></li>
 <li><p><a href="https://doi.org/10.2307/1913827">Hausman, J. A. (1978). Specification tests in econometrics. Econometrica, 46(6), 1251-1271.</a></p></li>
 <li><p><a href="https://doi.org/10.2307/1912352">Heckman, J. J. (1979). Sample selection bias as a specification error. Econometrica, 47(1), 153-161.</a></p></li>
+<li><p><a href="https://doi.org/10.1016/0165-1765(80)90024-5">Jarque, C. M. and Bera, A. K. (1980). Efficient tests for normality, homoscedasticity and serial independence of regression residuals. Economics Letters, 6(3), 255-259.</a></p></li>
 <li><p><a href="https://doi.org/10.1016/0165-1889(88)90041-3">Johansen, S. (1988). Statistical analysis of cointegration vectors. Journal of Economic Dynamics and Control, 12(2-3), 231-254.</a></p></li>
 <li><p><a href="https://doi.org/10.2307/1913643">Koenker, R. and Bassett, G. (1978). Regression quantiles. Econometrica, 46(1), 33-50.</a></p></li>
 <li><p><a href="https://doi.org/10.2307/1912528">Koenker, R. and Bassett, G. (1982). Robust tests for heteroscedasticity based on regression quantiles. Econometrica, 50(1), 43-61.</a></p></li>
 <li><p><a href="https://doi.org/10.1016/0304-4076(92)90104-Y">Kwiatkowski, D., Phillips, P. C. B., Schmidt, P. and Shin, Y. (1992). Testing the null hypothesis of stationarity against the alternative of a unit root: how sure are we that economic time series have a unit root? Journal of Econometrics, 54(1-3), 159-178.</a></p></li>
 <li><p><a href="https://doi.org/10.1093/biomet/65.2.297">Ljung, G. M. and Box, G. E. P. (1978). On a measure of lack of fit in time series models. Biometrika, 65(2), 297-303.</a></p></li>
 <li><p><a href="https://ageconsearch.umn.edu/record/273723/files/qed_wp_1227.pdf">MacKinnon, J. G. (2010). Critical values for cointegration tests. Queen’s Economics Department Working Paper 1227, Queen’s University.</a></p></li>
+<li><p><a href="https://doi.org/10.1111/j.2517-6161.1980.tb01109.x">McCullagh, P. (1980). Regression models for ordinal data. Journal of the Royal Statistical Society, Series B (Methodological), 42(2), 109-142.</a></p></li>
+<li><p>McFadden, D. (1974). Conditional logit analysis of qualitative choice behavior. In P. Zarembka (Ed.), Frontiers in econometrics (pp. 105-142). Academic Press.</p></li>
 <li><p><a href="https://doi.org/10.2307/1911029">Mroz, T. A. (1987). The sensitivity of an empirical model of married women’s hours of work to economic and statistical assumptions. Econometrica, 55(4), 765-799.</a></p></li>
 <li><p><a href="https://doi.org/10.2307/1913610">Newey, W. K. and West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. Econometrica, 55(3), 703-708.</a></p></li>
 <li><p><a href="https://doi.org/10.1016/0304-4076(86)90001-1">Phillips, P. C. B. (1986). Understanding spurious regressions in econometrics. Journal of Econometrics, 33(3), 311-340.</a></p></li>
+<li><p><a href="https://doi.org/10.1111/j.2517-6161.1969.tb00796.x">Ramsey, J. B. (1969). Tests for specification errors in classical linear least-squares regression analysis. Journal of the Royal Statistical Society, Series B (Methodological), 31(2), 350-371.</a></p></li>
 <li><p><a href="https://doi.org/10.2307/2289065">Rubin, D. B. (1986). Comment: which ifs have causal answers. Journal of the American Statistical Association, 81(396), 961-962.</a></p></li>
 <li><p><a href="https://doi.org/10.1093/biomet/71.3.599">Said, S. E. and Dickey, D. A. (1984). Testing for unit roots in autoregressive-moving average models of unknown order. Biometrika, 71(3), 599-607.</a></p></li>
+<li><p><a href="https://doi.org/10.2307/1907619">Sargan, J. D. (1958). The estimation of economic relationships using instrumental variables. Econometrica, 26(3), 393-415.</a></p></li>
 <li><p><a href="https://doi.org/10.2307/1912017">Sims, C. A. (1980). Macroeconomics and reality. Econometrica, 48(1), 1-48.</a></p></li>
+<li><p><a href="https://doi.org/10.1111/j.2517-6161.1996.tb02080.x">Tibshirani, R. (1996). Regression shrinkage and selection via the lasso. Journal of the Royal Statistical Society, Series B (Methodological), 58(1), 267-288.</a></p></li>
 <li><p><a href="https://doi.org/10.2307/1907382">Tobin, J. (1958). Estimation of relationships for limited dependent variables. Econometrica, 26(1), 24-36.</a></p></li>
 <li><p><a href="https://doi.org/10.2307/1912934">White, H. (1980). A heteroskedasticity-consistent covariance matrix estimator and a direct test for heteroskedasticity. Econometrica, 48(4), 817-838.</a></p></li>
 <li><p>Wold, H. (1938). A study in the analysis of stationary time series. Almqvist and Wiksell.</p></li>
@@ -404,8 +413,8 @@
 <aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#aim-of-the-course">Aim of the course</a></li><li><a href="#what-you-will-be-able-to-do">What you will be able to do</a></li><li><a href="#suggested-progression">Suggested progression</a></li><li><a href="#assessment">Assessment</a></li><li><a href="#how-to-use-this-site">How to use this site</a></li><li><a href="#the-r-and-python-languages">The R and Python languages</a></li><li><a href="#references">References</a></li></ol></aside></main>
 </div>
 <footer class="pied">© Thomas Hossen · All rights reserved</footer>
-<script src="../assets/js/donnees.js?v=488699f1"></script>
-<script src="../assets/js/glossaire-donnees.js?v=bb6ce4f5"></script>
-<script src="../../assets/js/site.js?v=24f80ec1"></script>
+<script src="../assets/js/donnees.js?v=f82db9c9"></script>
+<script src="../assets/js/glossaire-donnees.js?v=515821bf"></script>
+<script src="../../assets/js/site.js?v=226d5d47"></script>
 </body>
 </html>

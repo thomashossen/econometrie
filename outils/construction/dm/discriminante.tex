@@ -1,0 +1,74 @@
+\subsection{Analyse discriminante et classifieur bayésien naïf}
+
+Les $k$ plus proches voisins classent un individu d'après ses voisins, sans modèle. Les deux méthodes de cette page partent au contraire d'un modèle probabiliste : on décrit la loi des variables explicatives dans chaque classe, puis la formule de Bayes donne la probabilité de chaque classe sachant les valeurs observées. Elles fournissent ainsi, en plus d'une classe prédite, une probabilité, que l'on peut seuiller comme celle d'une régression logistique.
+
+\subsubsection{La règle de Bayes}
+
+On observe un vecteur $\textbf{x}$ de $p$ variables explicatives, et la variable à prédire $Y$ prend $K$ valeurs, les classes $1,\ldots,K$. On note $\pi_k:=\P(Y=k)$ la probabilité \emph{a priori} de la classe $k$ et $f_k$ la densité de $\textbf{x}$ dans cette classe. La formule de Bayes donne la probabilité \emph{a posteriori} de la classe $k$ :
+$$\P\left(Y=k\,|\,\textbf{x}\right)=\dfrac{\pi_kf_k(\textbf{x})}{\dsum{l=1}{K}\pi_lf_l(\textbf{x})}$$
+
+\begin{prop}[Classifieur de Bayes]
+Parmi toutes les règles de classement, celle qui affecte $\textbf{x}$ à la classe de plus grande probabilité \emph{a posteriori}, c'est-à-dire à la classe qui maximise $\pi_kf_k(\textbf{x})$, a la plus petite probabilité d'erreur.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Erreur conditionnelle.} Une règle de classement $g$ associe une classe $g(\textbf{x})$ à chaque valeur de $\textbf{x}$. Sachant $\textbf{x}$, elle se trompe avec la probabilité $1-\P\left(Y=g(\textbf{x})\,|\,\textbf{x}\right)$, d'autant plus petite que $\P\left(Y=g(\textbf{x})\,|\,\textbf{x}\right)$ est grande.
+\item \textsc{Minimisation.} Pour chaque $\textbf{x}$, la règle de Bayes choisit la classe qui rend cette probabilité maximale : son erreur conditionnelle est la plus petite possible pour chaque valeur de $\textbf{x}$, donc aussi en moyenne sur $\textbf{x}$. Comme le dénominateur de la formule de Bayes ne dépend pas de $k$, maximiser la probabilité \emph{a posteriori} revient à maximiser $\pi_kf_k(\textbf{x})$.
+\end{itemize}
+\end{proof}
+
+Les lois $f_k$ étant inconnues, il faut les estimer. Les deux méthodes qui suivent le font sous des hypothèses opposées : l'analyse discriminante suppose des lois normales qui ne diffèrent que par leur moyenne ; le classifieur bayésien naïf suppose les variables indépendantes au sein de chaque classe.
+
+\subsubsection{L'analyse discriminante linéaire}
+
+\begin{prop}[Fonctions discriminantes linéaires]
+On suppose que, dans chaque classe $k$, le vecteur $\textbf{x}$ suit une loi normale de moyenne $\bm{\mu}_k$ et de matrice de variance $\bm{\Sigma}$, la même pour toutes les classes. La règle de Bayes affecte alors $\textbf{x}$ à la classe qui maximise la fonction discriminante :
+$$\delta_k(\textbf{x}):=\textbf{x}^T\bm{\Sigma}^{-1}\bm{\mu}_k-\dfrac{1}{2}\bm{\mu}_k^T\bm{\Sigma}^{-1}\bm{\mu}_k+\ln\pi_k$$
+Les frontières entre deux classes, où $\delta_k(\textbf{x})=\delta_l(\textbf{x})$, sont des hyperplans.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Logarithme.} La densité de la loi normale donne $\ln\left(\pi_kf_k(\textbf{x})\right)=\ln\pi_k-\dfrac{1}{2}\left(\textbf{x}-\bm{\mu}_k\right)^T\bm{\Sigma}^{-1}\left(\textbf{x}-\bm{\mu}_k\right)+c$, où la constante $c$ ne dépend ni de $k$ ni de $\textbf{x}$, puisque $\bm{\Sigma}$ est commune à toutes les classes.
+\item \textsc{Développement.} La forme quadratique vaut $\textbf{x}^T\bm{\Sigma}^{-1}\textbf{x}-2\textbf{x}^T\bm{\Sigma}^{-1}\bm{\mu}_k+\bm{\mu}_k^T\bm{\Sigma}^{-1}\bm{\mu}_k$, car $\bm{\Sigma}^{-1}$ est symétrique. Le terme $\textbf{x}^T\bm{\Sigma}^{-1}\textbf{x}$ est le même pour toutes les classes : maximiser $\pi_kf_k(\textbf{x})$ revient à maximiser $\delta_k(\textbf{x})$.
+\item \textsc{Frontières.} La différence $\delta_k(\textbf{x})-\delta_l(\textbf{x})$ est une fonction affine de $\textbf{x}$ : l'ensemble où elle s'annule est un hyperplan.
+\end{itemize}
+\end{proof}
+
+En pratique, on estime $\pi_k$ par la fréquence de la classe $k$ dans l'échantillon d'apprentissage, $\bm{\mu}_k$ par le vecteur des moyennes de la classe, et $\bm{\Sigma}$ par la matrice de variance intra-classe, moyenne pondérée des matrices de variance des classes. Cette méthode remonte à \citet{Fisher1936}, qui l'a introduite précisément sur les données des iris ; il la présentait comme la recherche des combinaisons linéaires des variables qui séparent le mieux les classes, c'est-à-dire qui maximisent le rapport de la variance inter-classe à la variance intra-classe. Avec $K$ classes, il y a au plus $K-1$ telles combinaisons, appelées axes discriminants : comme l'analyse en composantes principales (chapitre~\lien{B.4}), l'analyse discriminante fournit une représentation plane des individus, mais elle choisit les axes qui séparent les classes, et non ceux qui dispersent le plus les individus. Si l'on autorise une matrice de variance différente dans chaque classe, le terme quadratique ne s'élimine plus : c'est l'analyse discriminante quadratique, plus souple, mais qui compte beaucoup plus de paramètres.
+
+\subsubsection{Le classifieur bayésien naïf}
+
+Le classifieur bayésien naïf suppose que, dans chaque classe, les $p$ variables sont indépendantes : la densité $f_k(\textbf{x})$ est alors le produit des densités de chaque variable, $f_k(\textbf{x})=f_{k,1}(x_1)\times\cdots\times f_{k,p}(x_p)$. Chacune de ces lois à une dimension s'estime séparément : par une loi normale pour une variable quantitative, par les fréquences de ses modalités pour une variable qualitative. L'hypothèse d'indépendance est presque toujours fausse, d'où le qualificatif de \og naïf\fg{} ; mais elle réduit considérablement le nombre de paramètres, et le classement reste souvent bon, car il suffit que la bonne classe obtienne le plus grand produit, même si les probabilités sont mal estimées. Le classifieur bayésien naïf est ainsi très employé lorsque les variables sont très nombreuses, par exemple pour filtrer les courriers indésirables à partir des mots qu'ils contiennent.
+
+Prenons un filtre qui estime à 40~\% la part des courriers indésirables. Le mot \og gratuit\fg{} apparaît dans 30~\% d'entre eux et dans 2~\% des autres courriers ; le mot \og réunion\fg{} dans 1~\% d'entre eux et dans 10~\% des autres. Pour un courrier qui contient \og gratuit\fg{} mais pas \og réunion\fg, le produit vaut $0{,}4\times 0{,}30\times 0{,}99\approx 0{,}119$ pour la classe des courriers indésirables et $0{,}6\times 0{,}02\times 0{,}90=0{,}0108$ pour l'autre classe. La probabilité \emph{a posteriori} que le courrier soit indésirable vaut donc $0{,}119/(0{,}119+0{,}0108)\approx 0{,}92$. Si un mot n'apparaît jamais dans une classe de l'échantillon d'apprentissage, sa fréquence estimée est nulle, et le produit s'annule quelle que soit la valeur des autres variables : on ajoute alors une petite quantité à tous les effectifs (lissage de Laplace).
+
+\begin{code}
+On reprend le partage des iris en un jeu d'entraînement de 120 fleurs et un jeu de test de 30 fleurs utilisé pour les $k$ plus proches voisins (page~\lien{B.2.1k}). Le package \texttt{MASS} estime l'analyse discriminante linéaire, et le package \texttt{e1071} le classifieur bayésien naïf, avec une loi normale pour chaque variable.
+
+\begin{lstlisting}
+library(MASS) # Analyse discriminante linéaire (lda)
+library(e1071) # Classifieur bayésien naïf (naiveBayes)
+library(caTools)
+data(iris)
+set.seed(1)
+sample <- sample.split(iris, SplitRatio = 0.80) # Même partage que pour les k plus proches voisins
+train <- subset(iris, sample == TRUE)
+test <- subset(iris, sample == FALSE)
+adl <- lda(Species ~ ., data = train)
+round(adl$means, 2) # Moyennes des variables dans chaque classe
+pred_adl <- predict(adl, test)
+table(pred_adl$class, test$Species) # Matrice de confusion
+mean(pred_adl$class == test$Species)
+round(adl$svd^2 / sum(adl$svd^2), 3) # Part de la séparation portée par chaque axe discriminant
+nb <- naiveBayes(Species ~ ., data = train)
+pred_nb <- predict(nb, test)
+table(pred_nb, test$Species)
+mean(pred_nb == test$Species)
+cv <- lda(Species ~ ., data = iris, CV = TRUE) # Validation croisée « un contre tous » sur les 150 fleurs
+mean(cv$class == iris$Species)
+\end{lstlisting}
+
+Les classes ayant le même effectif dans le jeu d'entraînement, les probabilités \emph{a priori} valent 1/3. L'analyse discriminante classe correctement 28 des 30 fleurs du jeu de test, soit 93~\% ; le classifieur bayésien naïf en classe 29, soit 97~\%, contre 27 pour les $k$ plus proches voisins. Sur 30 fleurs, ces écarts d'une fleur ne sont pas significatifs : en validation croisée sur les 150 fleurs, l'analyse discriminante atteint 98~\% de bons classements. Comme pour les autres méthodes, les seules erreurs confondent versicolor et virginica. Le premier axe discriminant porte à lui seul 99,3~\% de la séparation entre les espèces.
+\end{code}

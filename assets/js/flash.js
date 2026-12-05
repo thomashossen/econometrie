@@ -804,6 +804,70 @@
     };
   } };
 
+  /* ---------------- Décembre 2026 : Jarque-Bera, lasso, logit ordonné, Bayes naïf, DBSCAN ---------------- */
+  T['jarque-bera'] = { titre: 'Statistique de Jarque-Bera', gen: function (R) {
+    var n = R.pick([50, 80, 100, 150, 200, 300, 500]), Sk = R.int(-8, 8) / 10, K = R.int(25, 55) / 10;
+    var jb = n / 6 * (Sk * Sk + (K - 3) * (K - 3) / 4), rej = jb > 5.99 ? 0 : 1;
+    return {
+      enonce: p('Les résidus d’une régression estimée sur \\(n=' + n + '\\) observations ont un coefficient d’asymétrie \\(S=' + tx(Sk) + '\\) et un coefficient d’aplatissement \\(K=' + tx(K) + '\\). Calculer la statistique de Jarque-Bera et conclure au niveau de 5 %, sachant que le quantile d’ordre 0,95 de la loi du \\(\\chi^2\\) à deux degrés de liberté vaut 5,99.'),
+      champs: [num(jb, '\\text{JB}', 0.02), choix(rej, 'Décision', DEC_REJ)],
+      corrige: '\\[\\text{JB}=\\frac{' + n + '}{6}\\left((' + tx(Sk) + ')^2+\\frac{(' + tx(K) + '-3)^2}{4}\\right)=' + tx(jb, 3) + '\\]' +
+        p(rej === 0 ? 'La statistique dépasse 5,99 : on rejette l’hypothèse de normalité des perturbations.' : 'La statistique ne dépasse pas 5,99 : on ne rejette pas l’hypothèse de normalité des perturbations.')
+    };
+  } };
+
+  T['lasso-seuil'] = { titre: 'Estimations ridge et lasso de régresseurs orthonormés', gen: function (R) {
+    var b = R.int(-30, 30) / 10, lam = R.pick([0.5, 1, 1.5, 2, 3, 4]);
+    if (b === 0) b = 1.2;
+    var rid = b / (1 + lam), las = (b > 0 ? 1 : -1) * Math.max(Math.abs(b) - lam / 2, 0);
+    return {
+      enonce: p('Les régresseurs sont centrés et orthonormés, et l’estimation des moindres carrés d’un coefficient vaut \\(\\widehat{b}_j=' + tx(b) + '\\). Calculer son estimation par la régression ridge et par le lasso, pour \\(\\lambda=' + tx(lam) + '\\).'),
+      champs: [num(rid, '\\widehat{b}_{j,\\text{ridge}}', 0.002), num(las, '\\widehat{b}_{j,\\text{lasso}}', 0.002)],
+      corrige: '\\[\\widehat{b}_{j,\\text{ridge}}=\\frac{' + tx(b) + '}{1+' + tx(lam) + '}=' + tx(rid, 4) + '\\qquad\\widehat{b}_{j,\\text{lasso}}=\\text{signe}(\\widehat{b}_j)\\max\\left(|' + tx(b) + '|-' + tx(lam / 2) + ',0\\right)=' + tx(las, 4) + '\\]' +
+        p(las === 0 ? 'Le seuil \\(\\lambda/2\\) dépasse la valeur absolue du coefficient : le lasso l’annule, alors que la régression ridge le réduit seulement.' : 'Le lasso retranche \\(\\lambda/2\\) à la valeur absolue du coefficient ; la régression ridge le divise par \\(1+\\lambda\\).')
+    };
+  } };
+
+  T['logit-ordonne'] = { titre: 'Probabilités d’un logit ordonné', gen: function (R) {
+    var c1 = R.int(-20, 0) / 10, c2 = c1 + R.int(10, 25) / 10, v = R.int(-15, 15) / 10;
+    function L(t) { return 1 / (1 + Math.exp(-t)); }
+    var p0 = L(c1 - v), p1 = L(c2 - v) - L(c1 - v), p2 = 1 - L(c2 - v);
+    return {
+      enonce: p('Dans un logit ordonné à trois modalités (0, 1 et 2), les seuils valent \\(c_1=' + tx(c1) + '\\) et \\(c_2=' + tx(c2) + '\\), et l’indice d’un individu vaut \\(\\textbf{x}_i^T\\textbf{b}=' + tx(v) + '\\). Calculer les probabilités des trois modalités, avec \\(\\Lambda(t)=1/(1+\\mathrm{e}^{-t})\\).'),
+      champs: [num(p0, '\\mathbb{P}(Y_i=0)', 0.003), num(p1, '\\mathbb{P}(Y_i=1)', 0.003), num(p2, '\\mathbb{P}(Y_i=2)', 0.003)],
+      corrige: '\\[\\mathbb{P}(Y_i\\leq 0)=\\Lambda(' + tx(c1) + '-(' + tx(v) + '))=' + tx(p0, 4) + '\\qquad\\mathbb{P}(Y_i\\leq 1)=\\Lambda(' + tx(c2) + '-(' + tx(v) + '))=' + tx(p0 + p1, 4) + '\\]' +
+        p('D’où \\(\\mathbb{P}(Y_i=0)\\approx ' + tx(p0, 3) + '\\), \\(\\mathbb{P}(Y_i=1)\\approx ' + tx(p1, 3) + '\\) et \\(\\mathbb{P}(Y_i=2)\\approx ' + tx(p2, 3) + '\\).')
+    };
+  } };
+
+  T['bayes-naif'] = { titre: 'Probabilité a posteriori d’un classifieur bayésien naïf', gen: function (R) {
+    var pi = R.int(10, 50) / 100, a1 = R.int(20, 60) / 100, a0 = R.int(2, 15) / 100, b1 = R.int(1, 10) / 100, b0 = R.int(10, 40) / 100;
+    var s1 = pi * a1 * (1 - b1), s0 = (1 - pi) * a0 * (1 - b0), post = s1 / (s1 + s0);
+    return {
+      enonce: p('Un filtre estime à ' + tx(100 * pi, 0) + ' % la part des courriers indésirables. Le mot A apparaît dans ' + tx(100 * a1, 0) + ' % des courriers indésirables et dans ' + tx(100 * a0, 0) + ' % des autres ; le mot B dans ' + tx(100 * b1, 0) + ' % des courriers indésirables et dans ' + tx(100 * b0, 0) + ' % des autres. Un courrier contient A mais pas B. Calculer, avec l’hypothèse du classifieur bayésien naïf, la probabilité a posteriori qu’il soit indésirable.'),
+      champs: [num(post, '\\mathbb{P}(\\text{indésirable}\\,|\\,A,\\bar{B})', 0.003)],
+      corrige: '\\[\\frac{' + tx(pi) + '\\times ' + tx(a1) + '\\times ' + tx(1 - b1) + '}{' + tx(pi) + '\\times ' + tx(a1) + '\\times ' + tx(1 - b1) + '+' + tx(1 - pi) + '\\times ' + tx(a0) + '\\times ' + tx(1 - b0) + '}=\\frac{' + tx(s1, 5) + '}{' + tx(s1 + s0, 5) + '}\\approx ' + tx(post, 4) + '\\]' +
+        p('Les deux mots sont supposés indépendants dans chaque classe : la vraisemblance d’une classe est le produit des probabilités de chaque mot, présent ou absent.')
+    };
+  } };
+
+  T['dbscan-points'] = { titre: 'Points centraux et bruit pour DBSCAN', gen: function (R) {
+    var x = [], v = 0;
+    for (var i = 0; i < 9; i++) { v += R.pick([0.5, 0.5, 1, 1, 1.5, 2, 3]); x.push(v); }
+    var eps = R.pick([1, 1.5]), m = R.pick([3, 3, 4]);
+    var SEPD = ' ; ';
+    var vois = x.map(function (a) { return x.filter(function (b) { return Math.abs(a - b) <= eps + 1e-9; }).length; });
+    var cen = vois.map(function (k) { return k >= m; });
+    var bord = x.map(function (a, i) { return !cen[i] && x.some(function (b, j) { return cen[j] && Math.abs(a - b) <= eps + 1e-9; }); });
+    var nc = cen.filter(Boolean).length, nb = x.filter(function (a, i) { return !cen[i] && !bord[i]; }).length;
+    return {
+      enonce: p('On applique DBSCAN, avec \\(\\varepsilon=' + tx(eps) + '\\) et \\(m=' + m + '\\) (le point lui-même compris), à neuf points d’une droite d’abscisses ' + x.map(function (a) { return '\\(' + tx(a) + '\\)'; }).join(SEPD) + '. Combien de points sont centraux ? Combien sont du bruit ?'),
+      champs: [num(nc, '\\text{points centraux}', 0), num(nb, '\\text{bruit}', 0)],
+      corrige: p('Effectifs des \\(\\varepsilon\\)-voisinages, point compris : ' + x.map(function (a, i) { return '\\(' + tx(a) + '\\) (' + vois[i] + ')'; }).join(SEPD) + '.') +
+        p('Les points dont le voisinage compte au moins ' + m + ' points sont centraux (' + nc + ') ; les autres sont des points de bord s’ils sont voisins d’un point central, du bruit sinon (' + nb + ').')
+    };
+  } };
+
   /* ---------------- Rendu d'un exercice ---------------- */
   var params = new URLSearchParams(location.search);
   function okValue(f, raw) {

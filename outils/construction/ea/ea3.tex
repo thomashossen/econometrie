@@ -241,3 +241,47 @@ coeftest(dfe, vcov = vcovHC(dfe, cluster = "group", type = "HC1"))
 
 La comparaison naïve associe la peine de prison à 0,35 décès de plus pour 10 000 habitants, un écart significatif au niveau de 5~\% : ce sont surtout les États les plus touchés qui ont adopté la mesure. Le modèle à double effet fixe ramène le coefficient à 0,09, avec une erreur-type de 0,10 : on ne décèle aucun effet de la mesure. Cette estimation repose sur les six seuls États qui ont changé de législation, ce qui explique son manque de précision et invite à la prudence ; le coefficient de la taxe sur la bière, $-0{,}67$, est en revanche stable.
 \end{code}
+
+\subsection{Conclusion sur les données de panel et l'évaluation des politiques}
+
+Un panel suit les mêmes individus à plusieurs dates. Un effet individuel inobservé corrélé aux régresseurs biaise les moindres carrés empilés ; les différences premières et les effets fixes l'éliminent, les effets aléatoires supposent qu'il est indépendant des régresseurs. Évaluer une politique, c'est comparer le résultat des traités à celui qu'ils auraient eu sans elle, qui n'est pas observé : les doubles différences le reconstituent à partir d'un groupe de contrôle, sous l'hypothèse des tendances parallèles.
+
+\subsubsection{Trois estimateurs de panel}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Estimateur & Principe & Hypothèse sur l'effet individuel\\
+\hline
+Moindres carrés empilés & toutes les observations ensemble & non corrélé aux régresseurs\\
+Effets fixes (\lien{EA.3.2}) & écarts à la moyenne de chaque individu & aucune\\
+Effets aléatoires (\lien{EA.3.2}) & moindres carrés généralisés & indépendant des régresseurs\\
+\hline
+\end{tabular}
+\end{center}
+
+Les effets fixes éliminent toute caractéristique constante dans le temps, mais aussi l'effet des variables qui ne varient pas. Le test de Hausman compare les estimations à effets fixes et à effets aléatoires : un rejet conduit à retenir les effets fixes. Les erreurs-types se groupent par individu (sections \lien{EA.3.1} et \lien{EA.3.2}).
+
+\subsubsection{Les doubles différences}
+
+L'estimateur des doubles différences retranche à l'évolution du groupe traité celle du groupe de contrôle (section \lien{EA.3.3}) :
+$$\widehat{\delta}=\left(\overline{Y}_{T,\text{après}}-\overline{Y}_{T,\text{avant}}\right)-\left(\overline{Y}_{C,\text{après}}-\overline{Y}_{C,\text{avant}}\right)$$
+C'est le coefficient du produit de l'indicatrice de traitement et de l'indicatrice de période dans une régression. Avec plusieurs groupes et plusieurs dates, le modèle à double effet fixe le généralise ; une étude d'événement estime un effet par date relative à la réforme, et ses coefficients antérieurs, qui doivent être nuls, testent les tendances parallèles. Avec des adoptions échelonnées et des effets hétérogènes, on préfère les estimateurs récents qui évitent les comparaisons inappropriées (section \lien{EA.3.4}).
+
+\subsubsection{Méthode type}
+
+\begin{enumerate}[leftmargin=*]
+\item Décrire le panel : individus, dates, variabilité inter-individuelle et intra-individuelle des variables.
+\item Estimer les modèles à effets fixes et à effets aléatoires, avec des erreurs-types groupées, puis les départager par le test de Hausman.
+\item Pour évaluer une politique, définir le groupe traité, le groupe de contrôle et la date de la réforme, puis estimer les doubles différences.
+\item Représenter l'étude d'événement et vérifier la nullité des coefficients antérieurs à la réforme.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Comparer simplement traités et non-traités, ce qui ajoute un biais de sélection à l'effet.
+\item Retenir les effets aléatoires alors que le test de Hausman les rejette.
+\item Calculer des erreurs-types usuelles sur un panel, qui sous-estiment l'incertitude.
+\item Interpréter le coefficient d'un modèle à double effet fixe sans vérifier les tendances parallèles.
+\end{itemize}
+\end{vigilance}

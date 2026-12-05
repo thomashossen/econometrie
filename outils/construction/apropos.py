@@ -15,7 +15,7 @@ Ce cours est une introduction complète et rigoureuse à l'économétrie, c'est-
 
 Les chapitres 2, 3 et 4 forment le cœur du cours : le modèle de régression linéaire simple, le modèle de régression linéaire multiple et les tests statistiques. L'objectif est d'acquérir le niveau requis pour suivre sans difficulté les cours d'économétrie de master les plus exigeants. Tous les résultats y sont démontrés : savoir d'où vient une formule est le meilleur moyen de savoir quand on a le droit de s'en servir, et quand on ne l'a pas.
 
-Le chapitre 1 rassemble les rappels de mathématiques et de probabilités sur lesquels tout le reste s'appuie ; chaque rappel y est suivi d'un court exercice corrigé. Les chapitres 5 (théorie asymptotique, endogénéité, variables instrumentales, maximum de vraisemblance), 6 (séries temporelles) et 7 (régression de Poisson, modèles Tobit et de Heckman, régression quantile, bootstrap) prolongent le cours au niveau M1, pour ceux qui poursuivront en master. Les exercices corrigés sont placés dans les pages du cours, au plus près des notions qu'ils mettent en œuvre, et les tables statistiques sont réunies en annexe.
+Le chapitre 1 rassemble les rappels de mathématiques et de probabilités sur lesquels tout le reste s'appuie ; chaque rappel y est suivi d'un court exercice corrigé. Les chapitres 5 (théorie asymptotique, endogénéité, variables instrumentales, méthode des moments généralisés, maximum de vraisemblance), 6 (séries temporelles) et 7 (régression de Poisson, modèles Tobit et de Heckman, logit multinomial et ordonné, régression quantile, bootstrap) prolongent le cours au niveau M1, pour ceux qui poursuivront en master. Les exercices corrigés sont placés dans les pages du cours, au plus près des notions qu'ils mettent en œuvre, et les tables statistiques sont réunies en annexe.
 
 \subsection*{Ce que vous saurez faire}
 
@@ -36,10 +36,10 @@ Le chapitre 1 rassemble les rappels de mathématiques et de probabilités sur le
 \item \textbf{Le théorème de Gauss-Markov.} Les estimateurs des moindres carrés ordinaires sont, parmi les estimateurs linéaires sans biais, ceux de variance minimale ; estimation de cette variance et erreurs-types : sections \lien{2.4} et \lien{2.5}, puis les exercices des pages \lien{A.1.1} et \lien{A.1.2}. On termine le chapitre 2 par les modèles sans constante et l'interprétation économique des coefficients (section \lien{2.6}).
 \item \textbf{Le modèle multiple sous forme matricielle.} Biais d'omission, estimateurs des moindres carrés ordinaires sous forme matricielle, matrices de projection, théorème de Gauss-Markov dans le cas multiple : sections \lien{3.1} à \lien{3.4}, puis les exercices des pages \lien{A.2.1} et \lien{A.2.3}.
 \item \textbf{Lever les hypothèses de Gauss-Markov.} Autocorrélation des erreurs, fréquente en séries temporelles, et hétéroscédasticité, fréquente quand les individus sont hétérogènes : moindres carrés généralisés, modèle autorégressif d'ordre 1, moindres carrés pondérés (section \lien{3.5} et exercice d'examen de la page \lien{A.2.4}).
-\item \textbf{Multicolinéarité et interprétation.} Moindres carrés sous contrainte et régression \emph{ridge} (section \lien{3.6}), effets de seuil, variables dichotomiques, variables d'interaction, doubles différences et modèle de probabilité linéaire (sections \lien{3.7} et \lien{3.8}), puis le modèle logit de l'exercice de la page \lien{A.2.5}.
-\item \textbf{Tests statistiques.} Principe d'un test, tests de normalité, test de Student et test de Fisher (sections \lien{4.1} et \lien{4.2}), puis tests d'absence d'autocorrélation, d'homoscédasticité et de détection de la multicolinéarité (sections \lien{4.3} à \lien{4.5}).
+\item \textbf{Multicolinéarité et interprétation.} Moindres carrés sous contrainte, régressions \emph{ridge} et \emph{lasso} (section \lien{3.6}), effets de seuil, variables dichotomiques, variables d'interaction, doubles différences et modèle de probabilité linéaire (sections \lien{3.7} et \lien{3.8}), puis le modèle logit de l'exercice de la page \lien{A.2.5}.
+\item \textbf{Tests statistiques.} Principe d'un test, tests de normalité de Shapiro-Wilk et de Jarque-Bera, test de Student, test de Fisher et test RESET de la forme fonctionnelle (sections \lien{4.1} et \lien{4.2}), puis tests d'absence d'autocorrélation, d'homoscédasticité et de détection de la multicolinéarité (sections \lien{4.3} à \lien{4.5}).
 \item \textbf{Fiches de révision.} Les conclusions des chapitres 2, 3 et 4 (sections \lien{2.7}, \lien{3.10} et \lien{4.6}) résument chacune leur chapitre : hypothèses, formules, tableaux des tests, méthodes types et erreurs fréquentes.
-\item \textbf{Pour aller plus loin.} Au niveau M1, théorie asymptotique, endogénéité et maximum de vraisemblance (chapitre 5), puis séries temporelles : stationnarité, processus ARMA, tests de racine unitaire, cointégration, modèles VAR et GARCH (chapitre 6).
+\item \textbf{Pour aller plus loin.} Au niveau M1, théorie asymptotique, endogénéité, méthode des moments généralisés et maximum de vraisemblance (chapitre 5), séries temporelles : stationnarité, processus ARMA, tests de racine unitaire, cointégration, modèles VAR et GARCH (chapitre 6), puis compléments : comptages, variables censurées, sélection, logit multinomial et ordonné, régression quantile et bootstrap (chapitre 7).
 \item \textbf{Sujets types.} Les exercices d'examen, placés dans les pages des chapitres 2 à 4 et regroupés sur la page \href{../exercices.html}{Exercices}, préparent à l'épreuve : interprétation d'une sortie de régression, exercices calculatoires mettant en œuvre des tests de Student et de Fisher. Chaque énoncé est tiré au hasard, avec son corrigé.
 \end{enumerate}
 
@@ -87,7 +87,7 @@ Ce cours part d'une question simple -- que recouvre au juste l'intelligence arti
 
 Le cours se lit à deux niveaux. Le parcours essentiel -- le texte de chaque page, les points \og À retenir\fg{} et les questions de compréhension en bas de page -- suffit à en maîtriser la substance. Le parcours approfondi y ajoute les encadrés \og Focus\fg, qui approfondissent une notion, et les approfondissements mathématiques, repliés par défaut, que l'on peut sauter sans rompre le fil. Les encadrés \og Point de vigilance\fg{} signalent une erreur fréquente, les encadrés \og Débat\fg{} une question ouverte, sans réponse unique. Les questions de compréhension du cours peuvent comporter une ou plusieurs bonnes réponses; chaque section se termine par une série de questions qui en reprend l'ensemble, et chaque section des chapitres~\lien{IA4} et~\lien{IA5} par une mise en pratique corrigée.
 
-Les noms de modèles, les tarifs et les tableaux comparatifs donnent des repères datés de mi-2026, appelés à évoluer: ce qui compte est la méthode de choix, plus durable que les produits. Les termes techniques soulignés en pointillés renvoient au \href{../glossaire.html}{glossaire}.
+Les noms de modèles, les tarifs et les tableaux comparatifs donnent des repères datés de décembre 2026, appelés à évoluer: ce qui compte est la méthode de choix, plus durable que les produits. Les termes techniques soulignés en pointillés renvoient au \href{../glossaire.html}{glossaire}.
 
 \subsection*{Références}
 
@@ -118,22 +118,22 @@ Ce cours a pour objectif de savoir mettre en pratique les principales méthodes 
 \begin{itemize}
 \item Expliquer les principes de l'apprentissage supervisé et non supervisé.
 \item Préparer des données : valeurs manquantes, valeurs aberrantes et encodage des variables qualitatives.
-\item Comprendre le fonctionnement des $k$ plus proches voisins, des arbres de décision, des forêts aléatoires, du \emph{boosting}, des machines à vecteurs de support et des réseaux de neurones.
+\item Comprendre le fonctionnement des $k$ plus proches voisins, de l'analyse discriminante, du classifieur bayésien naïf, des arbres de décision, des forêts aléatoires, du \emph{boosting}, des machines à vecteurs de support et des réseaux de neurones, et régulariser une régression par la régression \emph{ridge} ou le \emph{lasso}.
 \item Compléter et interpréter un tableau d'analyse de la variance à un ou deux facteurs, avec les tests de Levene, de Shapiro-Wilk et de Tukey.
 \item Réaliser une analyse en composantes principales à la main et en interpréter les sorties : éboulis des valeurs propres, cercle des corrélations, plans factoriels, contributions et qualités de représentation.
 \item Réaliser et interpréter une analyse factorielle des correspondances, et lire une analyse des correspondances multiples.
-\item Réaliser une classification ascendante hiérarchique à la main, construire le dendrogramme et choisir le nombre de classes.
+\item Réaliser une classification ascendante hiérarchique à la main, construire le dendrogramme et choisir le nombre de classes, puis comparer le résultat à ceux des $k$-\emph{means} et de DBSCAN.
 \end{itemize}
 
 \subsection*{Progression conseillée}
 
 \begin{enumerate}
-\item \textbf{Les fondements de l'apprentissage supervisé.} Préparation des données, principes de l'apprentissage, évaluation d'un modèle par validation croisée et courbe ROC, puis \emph{boosting} (chapitre \lien{B.2}).
-\item \textbf{Les principaux modèles supervisés.} $k$ plus proches voisins ; arbres de décision, simples à lire mais peu robustes, puis forêts aléatoires, appliqués à la classification d'espèces de fleurs ; machines à vecteurs de support et notion de séparabilité linéaire ; réseaux de neurones (chapitre \lien{B.2m}).
+\item \textbf{Les fondements de l'apprentissage supervisé.} Préparation des données, principes de l'apprentissage, évaluation d'un modèle par validation croisée et courbe ROC, régularisation par les régressions \emph{ridge} et \emph{lasso}, puis \emph{boosting} (chapitre \lien{B.2}).
+\item \textbf{Les principaux modèles supervisés.} $k$ plus proches voisins ; analyse discriminante et classifieur bayésien naïf ; arbres de décision, simples à lire mais peu robustes, puis forêts aléatoires, appliqués à la classification d'espèces de fleurs ; machines à vecteurs de support et notion de séparabilité linéaire ; réseaux de neurones (chapitre \lien{B.2m}).
 \item \textbf{L'analyse de la variance.} Repérer rapidement les liens entre une variable quantitative et des variables qualitatives ; l'ANOVA lue comme un cas particulier de régression linéaire multiple ; théorie complète à un facteur et grandes lignes à deux facteurs (chapitre \lien{B.3}), puis exercices d'application.
 \item \textbf{L'analyse en composantes principales.} Réduire la dimension d'un jeu de données pour l'analyser simplement et visuellement ; application aux profils des participants d'un décathlon (chapitre \lien{B.4}), puis une ACP réalisée à la main.
 \item \textbf{L'analyse des correspondances.} Tableaux de contingence, écart à l'indépendance, analyse factorielle des correspondances (chapitre \lien{B.5}) et son extension aux questionnaires, l'analyse des correspondances multiples (chapitre \lien{B.6}).
-\item \textbf{La classification ascendante hiérarchique.} Distances entre classes (Ward, minimum, maximum), dendrogramme, choix du nombre de classes, et une classification réalisée à la main (chapitre \lien{B.7}).
+\item \textbf{La classification non supervisée.} Distances entre classes (Ward, minimum, maximum), dendrogramme, choix du nombre de classes, et une classification réalisée à la main ; $k$-\emph{means}, indice de silhouette, classification par densité avec DBSCAN et règles d'association (chapitre \lien{B.7}).
 \end{enumerate}
 
 \subsection*{Évaluation}

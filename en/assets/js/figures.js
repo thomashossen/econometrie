@@ -2756,6 +2756,120 @@
     caption(fig, 'Everything the model reads and writes in a conversation takes up its context window, measured in tokens: the system instructions, the attached documents, the history of exchanges and the answer itself. Beyond the window, the oldest elements are truncated or the request is refused. Each token read is also billed in API usage: a long history costs at each new exchange.');
   };
 
+  /* ---- Data mining : pénalisations ridge, lasso et elastic net (régresseurs orthonormés) ---- */
+  F['penalisation'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Variables kept</div><div class="fi-grand" data-k style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var meth = choixListe(c, 'Penalty', ['ridge', 'lasso', 'elastic net (half and half)']);
+    meth.value = 1;
+    var lam = curseur(c, 'Penalty parameter λ', 0, 6, 1, 0.1);
+    var B = [2.4, -1.6, 1.1, 0.6, -0.35, 0.15];
+    function update() {
+      var L = lam.v(), m = +meth.value, a = [0, 1, 0.5][m]; lam.aff(fr(L, 1)); vider(z);
+      var P = B.map(function (b) { var s = (b > 0 ? 1 : -1) * Math.max(Math.abs(b) - a * L / 2, 0); return s / (1 + (1 - a) * L); });
+      var R = repere(z, { x: [0, 6], y: [-2, 3], xt: [], yt: [-2, -1, 0, 1, 2, 3], yf: function (v) { return fr(v, 0); }, label: 'Least squares coefficients and penalised coefficients' });
+      R.svg.style.width = '100%';
+      el('line', { x1: R.X(0), x2: R.X(6), y1: R.Y(0), y2: R.Y(0), stroke: '#c9ccd4' }, R.g);
+      B.forEach(function (b, i) {
+        var x = i + 0.5;
+        el('rect', { x: R.X(x - 0.38), y: R.Y(Math.max(b, 0)), width: R.X(0.36) - R.X(0), height: Math.abs(R.Y(b) - R.Y(0)), fill: '#d9dce3' }, R.g);
+        el('rect', { x: R.X(x + 0.02), y: R.Y(Math.max(P[i], 0)), width: R.X(0.36) - R.X(0), height: Math.max(Math.abs(R.Y(P[i]) - R.Y(0)), P[i] === 0 ? 0 : 1), fill: BLEU }, R.g);
+        txt(R.svg, R.X(x), R.h - R.mb + 18, 'b' + (i + 1));
+      });
+      var k = P.filter(function (v) { return v !== 0; }).length;
+      c.querySelector('[data-k]').textContent = k + ' / 6';
+      c.querySelector('[data-st]').textContent = m === 0 ? 'Ridge regression shrinks every coefficient in the same proportion, without setting any of them to zero.' : m === 1 ? 'The lasso subtracts λ/2 from each absolute value: coefficients smaller than this threshold are set to zero.' : 'The elastic net sets the smallest coefficients to zero, like the lasso, and shrinks the others, like ridge regression.';
+    }
+    lien([meth, lam.inp], update);
+    update();
+    caption(fig, 'With orthonormal explanatory variables, each penalised coefficient (in blue) follows from the least squares coefficient (in grey). Ridge regression divides it by 1 + λ; the lasso moves it towards 0 by λ/2 and sets it to zero if it is smaller than this threshold; the elastic net, which splits the penalty between the two, does both at once. As λ increases, the lasso keeps fewer and fewer variables.');
+  };
+
+  /* ---- Data mining : DBSCAN sur deux demi-lunes et six points isolés ---- */
+  F['dbscan'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Clusters</div><div class="fi-grand" data-k style="font-size:26px"></div><div class="fi-petit">Noise points</div><div class="fi-grand" data-b style="font-size:26px"></div>');
+    var eps = curseur(c, 'Radius ε', 0.05, 0.6, 0.2, 0.01);
+    var mm = curseur(c, 'Minimum number of points m', 2, 12, 5, 1);
+    var pts = [], k;
+    for (k = 0; k < 100; k++) { var t = Math.PI * k / 99; pts.push([Math.cos(t) + 0.06 * Math.sin(37 * t), Math.sin(t) + 0.06 * Math.sin(53 * t)]); }
+    for (k = 0; k < 100; k++) { var u = Math.PI * k / 99; pts.push([1 - Math.cos(u) + 0.06 * Math.sin(41 * u), 0.5 - Math.sin(u) + 0.06 * Math.sin(29 * u)]); }
+    [[-1.2, -0.8], [2.3, 1.1], [0.5, 1.6], [1.6, -0.9], [-0.6, 0.6], [2.4, -0.2]].forEach(function (q) { pts.push(q); });
+    var n = pts.length, D = [];
+    for (var i = 0; i < n; i++) { D.push([]); for (var j = 0; j < n; j++) D[i].push(Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1])); }
+    var COUL = [BLEU, ORANGE, VERT, ROUGE, '#7b4fb8', '#0f8b8d', '#a0522d', '#c2185b'];
+    function update() {
+      var e = eps.v(), m = mm.v(); eps.aff(fr(e, 2)); mm.aff(m); vider(z);
+      var vois = [], cl = new Array(n).fill(-1), central = [], nc = 0;
+      for (var i = 0; i < n; i++) { vois.push([]); for (var j = 0; j < n; j++) if (D[i][j] <= e) vois[i].push(j); central.push(vois[i].length >= m); }
+      for (i = 0; i < n; i++) {
+        if (!central[i] || cl[i] >= 0) continue;
+        var pile = [i]; cl[i] = nc;
+        while (pile.length) { var q = pile.pop(); if (!central[q]) continue; vois[q].forEach(function (r) { if (cl[r] < 0) { cl[r] = nc; pile.push(r); } }); }
+        nc++;
+      }
+      var R = repere(z, { x: [-1.5, 2.6], y: [-1.1, 1.8], xt: [-1, 0, 1, 2], yt: [-1, 0, 1], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 0); }, label: 'Clusters found by DBSCAN' });
+      R.svg.style.width = '100%';
+      var nb = 0;
+      pts.forEach(function (q, i) {
+        if (cl[i] < 0) { nb++; el('path', { d: 'M' + (R.X(q[0]) - 4) + ' ' + (R.Y(q[1]) - 4) + 'l8 8m0 -8l-8 8', stroke: GRIS, 'stroke-width': 1.6 }, R.g); }
+        else el('circle', { cx: R.X(q[0]), cy: R.Y(q[1]), r: central[i] ? 3.6 : 2.4, fill: COUL[cl[i] % COUL.length], opacity: central[i] ? 0.9 : 0.55 }, R.g);
+      });
+      c.querySelector('[data-k]').textContent = nc;
+      c.querySelector('[data-b]').textContent = nb;
+    }
+    lien([eps.inp, mm.inp], update);
+    update();
+    caption(fig, 'A point is a core point if at least m points, itself included, lie within distance ε; a cluster gathers core points that are neighbours step by step and the border points around them (small discs). The grey crosses are noise. With ε = 0.2 and m = 5, DBSCAN recovers the two half-moons and isolates almost all the isolated points; too small an ε breaks the half-moons up, too large an ε merges them.');
+  };
+
+  /* ---- Intelligence artificielle : la chaîne de déploiement GitHub, GitHub Actions, Render ---- */
+  F['deploiement'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">What happens</div><div class="fi-petit" data-st style="margin-top:6px;color:#16181d;font-size:14px;line-height:1.5"></div><div class="fi-petit" style="margin-top:12px">What to do?</div><div class="fi-petit" data-r style="margin-top:6px;color:#16181d;font-size:14px;line-height:1.5"></div>');
+    var sc = choixListe(c, 'Situation', ['a commit is pushed to main', 'the robot runs', 'Build failed on Render', 'Render token expired', 'collections stopped', 'first visitor after a long quiet spell']);
+    c.insertBefore(sc.parentNode, c.firstChild); sc.parentNode.style.marginBottom = '14px';
+    var noms = [['Local machine', 'edit, test'], ['GitHub repository', 'main branch'], ['Render', 'build, start'], ['GitHub Actions', 'every 15 min'], ['Release', 'compressed database'], ['Live site', 'reads the database']];
+    var arcs = [[0, 1], [1, 2], [2, 5], [1, 3], [3, 4], [4, 5]];
+    var CAS = [
+      { on: [0, 1, 2, 5], a: [0, 1, 2], st: 'git push sends the commit to main; Render fetches the code, builds it and restarts the site within a few minutes. The robot’s next collection will also use the new code; the data, stored in the release, are not touched.', r: 'Nothing: check the live page and the service logs.' },
+      { on: [1, 3, 4, 5], a: [3, 4, 5], st: 'The runner fetches the code from the repository and the database from the release, collects and analyses the sources, then republishes the database. The site downloads the new database at most five minutes later.', r: 'Nothing: each run appears in green in the Actions tab.' },
+      { on: [0, 1], a: [0, 1], ko: 2, st: 'A dependency cannot be found or the Python version is not suitable: the build fails and the new deploy does not take place. The site keeps serving the last successful deploy.', r: 'Read the build log, check requirements.txt and PYTHON_VERSION, then push a corrective commit.' },
+      { on: [1, 3, 4, 2], a: [3, 4], ko: 5, st: 'The Render logs show a 401 or 403 error: the site can no longer download the database. At best it only has its last copy, lost at the next spin-down.', r: 'Create a new token and replace it in the Environment tab of the service, never in the code.' },
+      { on: [1, 2, 4, 5], a: [2, 5], ko: 3, st: 'After sixty days without activity in the repository, or in a fork whose workflows have not been enabled, scheduled runs are suspended: the release is no longer updated and the site displays frozen data.', r: 'Re-enable the workflow in the Actions tab, then start a run by hand.' },
+      { on: [2, 4, 5], a: [2, 5], att: 2, st: 'The free service spun down after fifteen minutes without a visit and its files were erased. It restarts, downloads the latest database and answers after about a minute.', r: 'Nothing: this is a feature of the free plan, not a failure.' }];
+    var POS = [[14, 26], [170, 26], [326, 26], [170, 150], [170, 274], [326, 274]], uid = ++NUMFIG;
+    function update() {
+      var k = +sc.value, C = CAS[k]; vider(z);
+      var W = 480, H = 340, svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'fi-graphe', role: 'img', 'aria-label': 'Deployment chain' }, z);
+      svg.style.width = '100%';
+      var def = el('defs', {}, svg);
+      [['fl-b', BLEU], ['fl-g', '#c9ccd4']].forEach(function (m) {
+        var mk = el('marker', { id: m[0] + uid, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, def);
+        el('path', { d: 'M0 0L10 5L0 10z', fill: m[1] }, mk);
+      });
+      function centre(i) { return [POS[i][0] + 70, POS[i][1] + 26]; }
+      arcs.forEach(function (a, n) {
+        var p = centre(a[0]), q = centre(a[1]), dx = q[0] - p[0], dy = q[1] - p[1];
+        var x1 = p[0] + (dx ? Math.sign(dx) * 70 : 0), y1 = p[1] + (dy ? Math.sign(dy) * 26 : 0), x2 = q[0] - (dx ? Math.sign(dx) * 70 : 0), y2 = q[1] - (dy ? Math.sign(dy) * 26 : 0);
+        var actif = C.a.indexOf(n) >= 0, d = 'M' + x1 + ' ' + y1 + ' L' + (x2 - (dx ? Math.sign(dx) * 2 : 0)) + ' ' + (y2 - (dy ? Math.sign(dy) * 2 : 0));
+        el('path', { d: d, fill: 'none', stroke: actif ? BLEU : '#c9ccd4', 'stroke-width': actif ? 2.5 : 1.5, 'marker-end': 'url(#' + (actif ? 'fl-b' : 'fl-g') + uid + ')' }, svg);
+      });
+      noms.forEach(function (nm, i) {
+        var x = POS[i][0], y = POS[i][1], on = C.on.indexOf(i) >= 0, ko = C.ko === i, att = C.att === i;
+        var fond = ko ? ROUGE : att ? ORANGE : on ? '#dfe6fb' : '#f3f4f7', trait = ko ? ROUGE : att ? ORANGE : on ? BLEU : '#c9ccd4', coul = ko || att ? '#fff' : on ? NOIR : GRIS;
+        el('rect', { x: x, y: y, width: 140, height: 52, rx: 10, fill: fond, stroke: trait, 'stroke-width': 1.5 }, svg);
+        txt(svg, x + 70, y + 23, nm[0], 'middle', { fill: coul, 'font-size': 13, 'font-weight': 600 });
+        txt(svg, x + 70, y + 40, nm[1], 'middle', { fill: coul, 'font-size': 11 });
+      });
+      c.querySelector('[data-st]').textContent = C.st;
+      c.querySelector('[data-r]').textContent = C.r;
+    }
+    lien([sc], update);
+    update();
+    caption(fig, 'The GitHub repository feeds two circuits. Each commit pushed to main redeploys the site on Render; every fifteen minutes, GitHub Actions collects and analyses the sources, then places the database in the release, which the site downloads and merely reads. Choosing a situation shows the circuit involved, in blue, and the failing link, in red: this is the second diagnostic reflex, locating the failure on the chain.');
+  };
+
   document.querySelectorAll('.figure-int[data-figure]').forEach(function (div) {
     var fig = document.createElement('figure');
     fig.style.margin = '0'; fig.style.textAlign = 'left';

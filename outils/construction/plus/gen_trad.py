@@ -12,7 +12,7 @@ from plus import plus_donnees as M  # noqa: E402
 
 def main():
     out = []
-    for fr, en in ((M.Q, M.Q_EN), (M.FIN, M.FIN_EN), (M.TITRES, M.TITRES_EN), (M.GL, M.GL_EN)):
+    for fr, en in ((M.Q, M.Q_EN), (M.R, M.R_EN), (M.P, M.P_EN), (M.FIN, M.FIN_EN), (M.TITRES, M.TITRES_EN), (M.GL, M.GL_EN)):
         paires(fr, en, out)
     vus, lignes = {}, ['### Ajouts dans les pages existantes (généré par plus/gen_trad.py)']
     for fr, en in out:

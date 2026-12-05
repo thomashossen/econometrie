@@ -1,0 +1,57 @@
+\subsection{La régularisation : \emph{ridge}, \emph{lasso} et \emph{elastic net}}
+
+La page précédente a montré qu'un modèle trop complexe apprend le bruit de l'échantillon d'apprentissage : son erreur d'entraînement est faible, mais son erreur de test est élevée. Lorsque les variables explicatives sont nombreuses, par exemple parce que l'on ajoute toutes leurs interactions, la régression linéaire estimée par les moindres carrés tombe dans ce travers. La \emph{régularisation} limite la complexité du modèle en pénalisant la taille des coefficients : elle accepte un peu de biais pour réduire fortement la variance.
+
+\subsubsection{Pénaliser la taille des coefficients}
+
+On dispose de $n$ observations d'une variable à prédire $Y_i$ et de $p$ variables explicatives $x_{i,1},\ldots,x_{i,p}$. Les variables explicatives sont centrées et réduites, pour que la pénalité traite toutes les variables de la même façon, et la constante, égale à la moyenne de $Y$, n'est pas pénalisée. Pour un réel $\lambda$ positif, on estime les coefficients en minimisant la somme des carrés des résidus augmentée d'une pénalité :
+$$\dsum{i=1}{n}\left(Y_i-b_0-\dsum{j=1}{p}b_jx_{i,j}\right)^2+\lambda\,\text{pen}(\textbf{b})$$
+La régression \emph{ridge} pénalise la somme des carrés des coefficients, $\text{pen}(\textbf{b})=\sum_jb_j^2$ ; le \emph{lasso} de \citet{Tibshirani1996} pénalise la somme de leurs valeurs absolues, $\text{pen}(\textbf{b})=\sum_j|b_j|$ ; l'\emph{elastic net} de \citet{ZouHastie2005} combine les deux. Le réel $\lambda$ règle la complexité : pour $\lambda=0$, on retrouve les moindres carrés ; lorsque $\lambda$ croît, les coefficients sont tirés vers 0. Comme le nombre de voisins des $k$ plus proches voisins, c'est un hyperparamètre, que l'on choisit par validation croisée.
+
+Les deux pénalités n'ont pas le même effet. Lorsque les variables explicatives sont orthonormées, la régression \emph{ridge} divise chaque coefficient des moindres carrés par $1+\lambda$, sans en annuler aucun, tandis que le \emph{lasso} les rapproche tous de 0 d'une même quantité $\lambda/2$ et annule ceux qui sont plus petits que ce seuil (démonstration à la sous-section~\lien{3.6.3} du cours d'économétrie). Le \emph{lasso} sélectionne donc les variables : plus $\lambda$ est grand, moins le modèle en retient. Graphiquement, minimiser la somme des carrés des résidus sous la contrainte $\sum_j|b_j|\leq t$ revient à chercher le premier point de contact entre les courbes de niveau de cette somme, des ellipses, et un losange dont les sommets sont sur les axes ; ce contact a souvent lieu en un sommet, où certains coefficients sont nuls. La contrainte de la régression \emph{ridge}, un disque, n'a pas de sommet.
+
+\begin{prop}[Valeur de $\lambda$ qui annule tous les coefficients du \emph{lasso}]
+On suppose $Y$ et les variables explicatives centrées, et l'on note $\textbf{X}_j$ la $j$-ème colonne de la matrice $\textbf{X}$. Le vecteur nul minimise le critère du \emph{lasso} $\Vert\textbf{Y}-\textbf{X}\textbf{b}\Vert^2+\lambda\sum_j|b_j|$ si, et seulement si, on a :
+$$\lambda\geq\lambda_{\max}:=2\max_{1\leq j\leq p}\left\vert\textbf{X}_j^T\textbf{Y}\right\vert$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Variation au voisinage de 0.} Pour tout vecteur $\textbf{v}$ et tout réel $t>0$, le critère vaut en $t\textbf{v}$ : $\Vert\textbf{Y}\Vert^2-2t\,\textbf{v}^T\textbf{X}^T\textbf{Y}+t^2\Vert\textbf{X}\textbf{v}\Vert^2+\lambda t\sum_j|v_j|$. Comme le critère est convexe, 0 en est un minimum si, et seulement si, pour tout $\textbf{v}$, le terme d'ordre 1 en $t$ est positif : $\lambda\sum_j|v_j|\geq 2\,\textbf{v}^T\textbf{X}^T\textbf{Y}$.
+\item \textsc{Condition nécessaire.} En prenant pour $\textbf{v}$ le $j$-ème vecteur de base, ou son opposé, on obtient $\lambda\geq 2\left\vert\textbf{X}_j^T\textbf{Y}\right\vert$ pour tout $j$, donc $\lambda\geq\lambda_{\max}$.
+\item \textsc{Condition suffisante.} Si $\lambda\geq\lambda_{\max}$, on a, pour tout $\textbf{v}$, $2\,\textbf{v}^T\textbf{X}^T\textbf{Y}=2\sum_jv_j\textbf{X}_j^T\textbf{Y}\leq\lambda_{\max}\sum_j|v_j|\leq\lambda\sum_j|v_j|$.
+\end{itemize}
+\end{proof}
+
+Les logiciels calculent donc les solutions pour une grille de valeurs de $\lambda$ décroissant à partir de $\lambda_{\max}$, où aucune variable n'est retenue : c'est le \emph{chemin de régularisation}, le long duquel les variables entrent une à une dans le modèle.
+
+\subsubsection{Choisir $\lambda$ et interpréter le résultat}
+
+Pour chaque valeur de $\lambda$ de la grille, la validation croisée à $K$ blocs (page~\lien{B.2.1a}) estime l'erreur de prévision. On retient la valeur qui la minimise, ou, de façon plus prudente, la plus grande valeur dont l'erreur reste à moins d'un écart-type de ce minimum : le modèle obtenu est plus simple, pour une erreur à peine supérieure. Le \emph{lasso} convient lorsque l'on pense que peu de variables comptent vraiment ; la régression \emph{ridge}, lorsque beaucoup de variables ont chacune un petit effet. Lorsque des variables sont très corrélées, le \emph{lasso} en retient une presque au hasard et écarte les autres, d'où l'intérêt de l'\emph{elastic net}, qui tend à les garder ensemble. Enfin, les coefficients régularisés sont biaisés vers 0 : ils servent à prévoir, et leurs écarts-types usuels n'ont pas de sens. Pour interpréter les variables retenues, il faut revenir aux méthodes de l'économétrie.
+
+\begin{code}
+La base \texttt{HousePrices} du package \texttt{AER} décrit 546 maisons vendues à Windsor, au Canada, en 1987 : prix, surface du terrain, nombre de chambres, de salles de bains et d'étages, présence d'une allée, d'une salle de jeux, d'un sous-sol, du chauffage au gaz, de la climatisation, nombre de places de garage et situation dans un quartier recherché. On prédit le logarithme du prix à partir de ces onze variables et de toutes leurs interactions deux à deux, soit 66 variables explicatives, en apprenant sur 400 maisons et en testant sur les 146 autres.
+
+\begin{lstlisting}
+library(AER) # Données HousePrices
+library(glmnet) # Régressions ridge, lasso et elastic net
+data("HousePrices")
+y <- log(HousePrices$price)
+X <- model.matrix(~ .^2, data = HousePrices[, -1])[, -1] # Variables et toutes leurs interactions deux à deux
+dim(X)
+set.seed(1)
+app <- sample(nrow(X), 400) # 400 maisons pour l'apprentissage, 146 pour le test
+mco <- lm(y[app] ~ X[app, ])
+pred_mco <- cbind(1, X[-app, ]) %*% ifelse(is.na(coef(mco)), 0, coef(mco))
+rid <- cv.glmnet(X[app, ], y[app], alpha = 0) # Ridge, lambda choisi par validation croisée à 10 blocs
+las <- cv.glmnet(X[app, ], y[app], alpha = 1) # Lasso
+eqm <- function(p) mean((y[-app] - p)^2) # Erreur quadratique moyenne sur le jeu de test
+round(c(mco = eqm(pred_mco), ridge = eqm(predict(rid, X[-app, ], s = "lambda.min")),
+        lasso = eqm(predict(las, X[-app, ], s = "lambda.min"))), 4)
+sum(coef(las, s = "lambda.min")[-1] != 0) # Nombre de variables retenues par le lasso
+sum(coef(las, s = "lambda.1se")[-1] != 0) # Avec la règle d'un écart-type
+plot(las$glmnet.fit, xvar = "lambda") # Chemin de régularisation
+\end{lstlisting}
+
+Sur le jeu de test, l'erreur quadratique moyenne vaut 0,046 pour les moindres carrés, 0,037 pour la régression \emph{ridge} et 0,038 pour le \emph{lasso} : la régularisation réduit l'erreur de près de 20~\%. Le \emph{lasso} ne retient que 30 des 66 variables, et 24 avec la règle d'un écart-type, pour une erreur de 0,039. Les fonctions de \texttt{glmnet} réduisent elles-mêmes les variables explicatives et expriment les coefficients dans les unités d'origine.
+\end{code}

@@ -1,6 +1,6 @@
 \subsection{Conclusion on unsupervised clustering}
 
-Unsupervised clustering groups similar individuals without any variable to predict. A good partition has homogeneous clusters, hence a low within-cluster inertia, and well-separated clusters, hence a high between-cluster inertia; Huygens' theorem shows that these two objectives are one and the same. HAC merges step by step the two closest clusters and produces a dendrogram, which is cut where the height of the merges jumps. $k$-means fix the number of clusters and alternate assignment and computation of the barycentres; they converge to a local minimum, hence the interest of initialising them with a HAC, which gives mixed clustering. The silhouette index helps to choose the number of clusters. Association rules, finally, look for the items that are often present together in transactions.
+Unsupervised clustering groups similar individuals without any variable to predict. A good partition has homogeneous clusters, hence a low within-cluster inertia, and well-separated clusters, hence a high between-cluster inertia; Huygens' theorem shows that these two objectives are one and the same. HAC merges step by step the two closest clusters and produces a dendrogram, which is cut where the height of the merges jumps. $k$-means fix the number of clusters and alternate assignment and computation of the barycentres; they converge to a local minimum, hence the interest of initialising them with a HAC, which gives mixed clustering. The silhouette index helps to choose the number of clusters. DBSCAN defines clusters as dense regions and isolates the noise points. Association rules, finally, look for the items that are often present together in transactions.
 
 \subsubsection{Inertia and Ward's criterion}
 
@@ -10,18 +10,18 @@ Minimising the within-cluster inertia therefore amounts to maximising the betwee
 $$P_B=\dfrac{p_{j_1}p_{j_2}}{p_{j_1}+p_{j_2}}\left|\left|\overline{\textbf{X}}_{C_{j_1}}-\overline{\textbf{X}}_{C_{j_2}}\right|\right|^2$$
 It tends to merge clusters that are close and have small sizes. The minimum distance and the maximum distance are other linkage criteria (section \lien{B.7.1}).
 
-\subsubsection{HAC and the k-means method}
+\subsubsection{HAC, k-means and DBSCAN}
 
 \begin{center}
-\begin{tabular}{|l|l|l|}
+\begin{tabular}{|l|l|l|l|}
 \hline
- & HAC (\lien{B.7.1}) & $k$-means (\lien{B.7.4})\\
+ & HAC (\lien{B.7.1}) & $k$-means (\lien{B.7.4}) & DBSCAN (\lien{B.7.4b})\\
 \hline
-Number of clusters & chosen afterwards on the dendrogram & fixed in advance\\
-Principle & successive merges of the closest clusters & assignment to the nearest centre, then barycentres\\
-Result & complete hierarchy of partitions & one partition\\
-Cost & $n(n-1)/2$ distances to compute & low, suited to large samples\\
-Limit & a merge is never called into question & local minimum, depends on the starting centres\\
+Number of clusters & chosen afterwards on the dendrogram & fixed in advance & deduced from $\varepsilon$ and $m$\\
+Principle & successive merges of the closest clusters & assignment to the nearest centre, then barycentres & dense regions linked step by step\\
+Result & complete hierarchy of partitions & one partition & one partition and noise points\\
+Cost & $n(n-1)/2$ distances to compute & low, suited to large samples & search for neighbourhoods\\
+Limit & a merge is never called into question & local minimum, depends on the starting centres & a single density for all clusters\\
 \hline
 \end{tabular}
 \end{center}
@@ -43,6 +43,7 @@ The rules whose support and confidence exceed set thresholds are kept, then rank
 \item Run a HAC with Ward's criterion and plot the dendrogram.
 \item Choose the number of clusters at the sharpest jump in height, checking that the clusters obtained can be interpreted.
 \item Consolidate the partition with $k$-means initialised at the barycentres of the clusters of the HAC, then check the mean silhouette and spot the individuals with a negative silhouette.
+\item If the expected clusters are elongated or curved, or if the data contain isolated points, try DBSCAN, choosing $\varepsilon$ at the elbow of the curve of the distances to the $(m-1)$-th nearest neighbour.
 \item Describe each cluster by the means of its variables compared with those of the whole sample, and by its individuals closest to the barycentre.
 \end{enumerate}
 
@@ -50,6 +51,7 @@ The rules whose support and confidence exceed set thresholds are kept, then rank
 \begin{itemize}[leftmargin=*]
 \item Clustering individuals on unscaled variables expressed in different units: the variable with the largest variance imposes its partition.
 \item Drawing conclusions from a single run of $k$-means, whose result depends on the starting centres.
+\item Applying $k$-means to elongated or curved clusters, which they cut into compact pieces.
 \item Choosing the number of clusters that maximises $I_B/I_T$, which leads to putting each individual in its own cluster.
 \item Giving the clusters a meaning that does not appear in their statistical description.
 \item Judging an association rule on its confidence alone: a rule that concludes to a very frequent item has a high confidence without revealing any association, as a lift close to 1 shows.

@@ -1,0 +1,52 @@
+\subsection{Conclusion sur la programmation pour l'économétrie}
+
+\texttt{R} et \texttt{Python} offrent les mêmes outils : tables de données, statistiques descriptives, graphiques, régressions et modèles de séries temporelles. Une étude économétrique part d'une question de recherche, décrit les données, vérifie les hypothèses du modèle avant d'en interpréter les coefficients, puis compare les modèles candidats. Le code rend chaque étape reproductible.
+
+\subsubsection{Les commandes essentielles}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Étape & \texttt{R} & \texttt{Python}\\
+\hline
+Importer une table & \texttt{read.csv} & \texttt{pandas.read\_csv}\\
+Décrire & \texttt{summary}, \texttt{mean}, \texttt{sd} & \texttt{describe}, \texttt{mean}, \texttt{std}\\
+Grouper et résumer & \texttt{group\_by}, \texttt{summarize} & \texttt{groupby}, \texttt{agg}\\
+Régression linéaire & \texttt{lm(Y \textasciitilde{} X1 + X2)} & \texttt{smf.ols("Y \textasciitilde{} X1 + X2")}\\
+Autocorrélations & \texttt{acf}, \texttt{pacf} & \texttt{plot\_acf}, \texttt{plot\_pacf}\\
+\hline
+\end{tabular}
+\end{center}
+
+Les deux langages distinguent les majuscules des minuscules, et le type d'un objet s'obtient par \texttt{class} en \texttt{R} et par \texttt{type} en \texttt{Python} (section \lien{A.5.1}). Le résumé d'une régression donne les estimations, leurs erreurs-types, les tests de Student, le $R^2$ et le test de Fisher (section \lien{A.5.2}).
+
+\subsubsection{Méthode type : la démarche d'une étude}
+
+Une étude économétrique respecte des règles formelles, comme une bibliographie au format APA, mais surtout une démarche. L'ordre de ses étapes est indicatif ; on s'en écarte le moins possible pour les premières :
+
+\begin{enumerate}[leftmargin=*]
+\item Rechercher ce que disent la théorie économique et la littérature sur la question étudiée.
+\item Collecter les données et construire, au besoin, des variables proxy pour les variables non observables (section \lien{A.5.3}).
+\item Présenter la structure de la base de données par des statistiques descriptives.
+\item Représenter graphiquement les variables pour apprécier leur distribution.
+\item Proposer un modèle estimable à partir des données et vérifier l'absence de multicolinéarité et de quasi-multicolinéarité.
+\item Estimer le modèle, le plus souvent par les moindres carrés ordinaires.
+\item Vérifier la fiabilité de la relation avant de l'interpréter : normalité, absence d'autocorrélation et homoscédasticité des résidus.
+\item Si les hypothèses de Gauss-Markov sont plausibles, interpréter la relation estimée et la confronter aux valeurs attendues par la théorie économique.
+\item Commenter le coefficient de détermination, tester la significativité globale du modèle, puis celle de chaque paramètre.
+\item Simplifier le modèle en retirant les variables non significatives, dont la $p$-value du test de Student est élevée.
+\item Comparer les modèles candidats par le $R^2$ ajusté et retenir celui dont le $R^2$ ajusté est le plus élevé.
+\item Utiliser le modèle retenu pour une prévision, par exemple la valeur suivante d'une série temporelle.
+\end{enumerate}
+
+Les hypothèses se testent par les tests de Shapiro-Wilk ou de Jarque-Bera pour la normalité, de White pour l'homoscédasticité et de Breusch-Godfrey pour l'absence d'autocorrélation (section \lien{A.5.2}). Une série temporelle s'étudie par ses autocorrélations simples et partielles, et l'ordre d'un modèle ARMA se choisit par le critère d'Akaike. Le script complet, conservé avec les données, permet de refaire toute l'étude.
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Interpréter les coefficients avant d'avoir vérifié les hypothèses du modèle.
+\item Comparer par leur $R^2$ des modèles qui n'ont pas le même nombre de variables explicatives.
+\item Commencer par l'estimation, sans avoir étudié la littérature ni décrit les données.
+\item Confondre deux variables dont les noms ne diffèrent que par la casse.
+\item Modifier les données à la main, hors du script, ce qui rend l'étude impossible à reproduire.
+\end{itemize}
+\end{vigilance}

@@ -1,0 +1,74 @@
+\subsection{Discriminant analysis and the naive Bayes classifier}
+
+The $k$ nearest neighbours classify an individual according to its neighbours, without a model. The two methods of this page, on the contrary, start from a probabilistic model: the distribution of the explanatory variables is described in each class, then Bayes' formula gives the probability of each class given the observed values. In addition to a predicted class, they thus provide a probability, which can be thresholded like that of a logistic regression.
+
+\subsubsection{Bayes' rule}
+
+We observe a vector $\textbf{x}$ of $p$ explanatory variables, and the variable to predict $Y$ takes $K$ values, the classes $1,\ldots,K$. Let $\pi_k:=\P(Y=k)$ be the \emph{prior} probability of class $k$ and $f_k$ the density of $\textbf{x}$ in this class. Bayes' formula gives the \emph{posterior} probability of class $k$:
+$$\P\left(Y=k\,|\,\textbf{x}\right)=\dfrac{\pi_kf_k(\textbf{x})}{\dsum{l=1}{K}\pi_lf_l(\textbf{x})}$$
+
+\begin{prop}[Bayes classifier]
+Among all classification rules, the one that assigns $\textbf{x}$ to the class with the highest \emph{posterior} probability, that is to the class that maximises $\pi_kf_k(\textbf{x})$, has the smallest probability of error.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Conditional error.} A classification rule $g$ associates a class $g(\textbf{x})$ with each value of $\textbf{x}$. Given $\textbf{x}$, it is wrong with probability $1-\P\left(Y=g(\textbf{x})\,|\,\textbf{x}\right)$, which is all the smaller as $\P\left(Y=g(\textbf{x})\,|\,\textbf{x}\right)$ is large.
+\item \textsc{Minimisation.} For each $\textbf{x}$, Bayes' rule chooses the class that makes this probability maximal: its conditional error is the smallest possible for each value of $\textbf{x}$, hence also on average over $\textbf{x}$. Since the denominator of Bayes' formula does not depend on $k$, maximising the \emph{posterior} probability amounts to maximising $\pi_kf_k(\textbf{x})$.
+\end{itemize}
+\end{proof}
+
+The distributions $f_k$ being unknown, they must be estimated. The two methods that follow do so under opposite assumptions: discriminant analysis assumes normal distributions that differ only in their mean; the naive Bayes classifier assumes the variables independent within each class.
+
+\subsubsection{Linear discriminant analysis}
+
+\begin{prop}[Linear discriminant functions]
+Assume that, in each class $k$, the vector $\textbf{x}$ follows a normal distribution with mean $\bm{\mu}_k$ and variance matrix $\bm{\Sigma}$, the same for all classes. Bayes' rule then assigns $\textbf{x}$ to the class that maximises the discriminant function:
+$$\delta_k(\textbf{x}):=\textbf{x}^T\bm{\Sigma}^{-1}\bm{\mu}_k-\dfrac{1}{2}\bm{\mu}_k^T\bm{\Sigma}^{-1}\bm{\mu}_k+\ln\pi_k$$
+The boundaries between two classes, where $\delta_k(\textbf{x})=\delta_l(\textbf{x})$, are hyperplanes.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Logarithm.} The density of the normal distribution gives $\ln\left(\pi_kf_k(\textbf{x})\right)=\ln\pi_k-\dfrac{1}{2}\left(\textbf{x}-\bm{\mu}_k\right)^T\bm{\Sigma}^{-1}\left(\textbf{x}-\bm{\mu}_k\right)+c$, where the constant $c$ depends neither on $k$ nor on $\textbf{x}$, since $\bm{\Sigma}$ is common to all classes.
+\item \textsc{Expansion.} The quadratic form equals $\textbf{x}^T\bm{\Sigma}^{-1}\textbf{x}-2\textbf{x}^T\bm{\Sigma}^{-1}\bm{\mu}_k+\bm{\mu}_k^T\bm{\Sigma}^{-1}\bm{\mu}_k$, because $\bm{\Sigma}^{-1}$ is symmetric. The term $\textbf{x}^T\bm{\Sigma}^{-1}\textbf{x}$ is the same for all classes: maximising $\pi_kf_k(\textbf{x})$ amounts to maximising $\delta_k(\textbf{x})$.
+\item \textsc{Boundaries.} The difference $\delta_k(\textbf{x})-\delta_l(\textbf{x})$ is an affine function of $\textbf{x}$: the set where it vanishes is a hyperplane.
+\end{itemize}
+\end{proof}
+
+In practice, $\pi_k$ is estimated by the frequency of class $k$ in the training sample, $\bm{\mu}_k$ by the vector of the means of the class, and $\bm{\Sigma}$ by the within-class variance matrix, a weighted average of the variance matrices of the classes. This method goes back to \citet{Fisher1936}, who introduced it precisely on the iris data; he presented it as the search for the linear combinations of the variables that best separate the classes, that is, that maximise the ratio of the between-class variance to the within-class variance. With $K$ classes, there are at most $K-1$ such combinations, called discriminant axes: like principal component analysis (chapter~\lien{B.4}), discriminant analysis provides a planar representation of the individuals, but it chooses the axes that separate the classes, and not those that spread the individuals the most. If a different variance matrix is allowed in each class, the quadratic term no longer cancels out: this is quadratic discriminant analysis, more flexible, but with many more parameters.
+
+\subsubsection{The naive Bayes classifier}
+
+The naive Bayes classifier assumes that, in each class, the $p$ variables are independent: the density $f_k(\textbf{x})$ is then the product of the densities of each variable, $f_k(\textbf{x})=f_{k,1}(x_1)\times\cdots\times f_{k,p}(x_p)$. Each of these one-dimensional distributions is estimated separately: by a normal distribution for a quantitative variable, by the frequencies of its categories for a qualitative variable. The independence assumption is almost always false, hence the qualifier “naive”; but it considerably reduces the number of parameters, and the classification often remains good, because it is enough for the right class to get the largest product, even if the probabilities are poorly estimated. The naive Bayes classifier is thus widely used when the variables are very numerous, for example to filter unwanted e-mails from the words they contain.
+
+Consider a filter that estimates the share of unwanted e-mails at 40~\%. The word “free” appears in 30~\% of them and in 2~\% of the other e-mails; the word “meeting” in 1~\% of them and in 10~\% of the others. For an e-mail that contains “free” but not “meeting”, the product equals $0{,}4\times 0{,}30\times 0{,}99\approx 0{,}119$ for the class of unwanted e-mails and $0{,}6\times 0{,}02\times 0{,}90=0{,}0108$ for the other class. The \emph{posterior} probability that the e-mail is unwanted is therefore $0{,}119/(0{,}119+0{,}0108)\approx 0{,}92$. If a word never appears in a class of the training sample, its estimated frequency is zero, and the product vanishes whatever the value of the other variables: a small quantity is then added to all counts (Laplace smoothing).
+
+\begin{code}
+We use again the split of the iris data into a training set of 120 flowers and a test set of 30 flowers used for the $k$ nearest neighbours (page~\lien{B.2.1k}). The \texttt{MASS} package estimates linear discriminant analysis, and the \texttt{e1071} package the naive Bayes classifier, with a normal distribution for each variable.
+
+\begin{lstlisting}
+library(MASS) # Analyse discriminante linéaire (lda)
+library(e1071) # Classifieur bayésien naïf (naiveBayes)
+library(caTools)
+data(iris)
+set.seed(1)
+sample <- sample.split(iris, SplitRatio = 0.80) # Même partage que pour les k plus proches voisins
+train <- subset(iris, sample == TRUE)
+test <- subset(iris, sample == FALSE)
+adl <- lda(Species ~ ., data = train)
+round(adl$means, 2) # Moyennes des variables dans chaque classe
+pred_adl <- predict(adl, test)
+table(pred_adl$class, test$Species) # Matrice de confusion
+mean(pred_adl$class == test$Species)
+round(adl$svd^2 / sum(adl$svd^2), 3) # Part de la séparation portée par chaque axe discriminant
+nb <- naiveBayes(Species ~ ., data = train)
+pred_nb <- predict(nb, test)
+table(pred_nb, test$Species)
+mean(pred_nb == test$Species)
+cv <- lda(Species ~ ., data = iris, CV = TRUE) # Validation croisée « un contre tous » sur les 150 fleurs
+mean(cv$class == iris$Species)
+\end{lstlisting}
+
+Since the classes have the same size in the training set, the prior probabilities equal 1/3. Discriminant analysis correctly classifies 28 of the 30 flowers of the test set, that is 93~\%; the naive Bayes classifier classifies 29, that is 97~\%, against 27 for the $k$ nearest neighbours. On 30 flowers, these differences of one flower are not significant: in cross-validation on the 150 flowers, discriminant analysis reaches 98~\% of correct classifications. As for the other methods, the only errors confuse versicolor and virginica. The first discriminant axis alone carries 99.3~\% of the separation between the species.
+\end{code}

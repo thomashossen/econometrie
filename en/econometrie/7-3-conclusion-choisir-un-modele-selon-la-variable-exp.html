@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conclusion: choosing a model according to the dependent variable | Econometrics</title>
 <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=3f94e1b7">
-<link rel="stylesheet" href="../../assets/css/site.css?v=27edb2b3">
+<link rel="stylesheet" href="../../assets/css/site.css?v=237099c7">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="../" data-shared="../../" data-page="7.3" data-course="econometrie">
@@ -145,7 +145,7 @@
 <div class="subs">
 <a href="../econometrie/3-6-1-effets-de-la-quasi-multicolinearite-et-premieres-s.html">Effects of near-multicollinearity and first remedies</a>
 <a href="../econometrie/3-6-2-lestimateur-des-moindres-carres-sous-contrainte-mc.html">The restricted least squares (RLS) estimator</a>
-<a href="../econometrie/3-6-3-la-regression-ridge.html">Ridge regression</a>
+<a href="../econometrie/3-6-3-les-regressions-ridge-et-lasso.html">Ridge and lasso regressions</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie/3-7-1-modeles-lineaires-multiples-sans-constante.html">Interpreting models and their limits</a>
@@ -233,6 +233,7 @@
 <a href="../econometrie/5-2-1-proprietes-asymptotiques-des-estimateurs-des-mco.html">Asymptotic properties of the OLS estimators</a>
 <a href="../econometrie/5-2-2-la-methode-des-variables-instrumentales.html">The instrumental variables method</a>
 <a href="../econometrie/5-2-3-application-introduction-aux-modeles-a-equations-s.html">Application: an introduction to simultaneous equation models</a>
+<a href="../econometrie/5-2-4-la-methode-des-moments-generalises.html">The generalized method of moments</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie/5-3-1-maximum-de-vraisemblance-et-distribution-asymptoti.html">Advanced statistical tests</a>
@@ -292,6 +293,7 @@
 <a href="../econometrie/7-1-1-donnees-de-comptage-la-regression-de-poisson.html">Count data: Poisson regression</a>
 <a href="../econometrie/7-1-2-donnees-censurees-le-modele-tobit.html">Censored data: the Tobit model</a>
 <a href="../econometrie/7-1-3-biais-de-selection-le-modele-de-heckman.html">Selection bias: the Heckman model</a>
+<a href="../econometrie/7-1-4-variables-qualitatives-a-plusieurs-modalites-logit.html">Qualitative variables with several categories: multinomial logit and ordered logit</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie/7-2-regression-quantile-et-bootstrap.html">Quantile regression and the bootstrap</a>
@@ -321,7 +323,7 @@
 <main class="page" id="contenu"><article class="article">
 <div class="fil"><a href="../econometrie/chapitre-7.html">Chapter 7 · Further topics</a> · 7.3</div><h1 class="titre">Conclusion: choosing a model according to the dependent variable</h1>
 <div class="prose">
-<p>The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model. All three are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable.</p>
+<p>The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model; a qualitative variable with more than two categories, a multinomial logit or, if the categories are ordered, an ordered logit. All these models are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable.</p>
 <p>Quantile regression describes the effect of the explanatory variables on the whole conditional distribution. The bootstrap estimates the precision of an estimator by resampling the data, without a formula.</p>
 <h2 id="three-models-for-limited-dependent-variables"><span class="hn">7.3.1</span> Three models for limited dependent variables</h2>
 <div class="centre">
@@ -362,6 +364,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"></path><
 <li><p>For a count, estimate a Poisson model, test for overdispersion, and switch to the negative binomial distribution or to robust standard errors if it is significant.</p></li>
 <li><p>For a censored variable, estimate a Tobit model and present the average marginal effects, not the coefficients of the latent variable.</p></li>
 <li><p>For a variable observed on a selected subsample, justify an exclusion restriction, then estimate the Heckman model and test the nullity of the coefficient of the inverse Mills ratio.</p></li>
+<li><p>For a qualitative variable with more than two categories, estimate an ordered logit if the categories are ordered, a multinomial logit otherwise, and present predicted probabilities rather than the coefficients.</p></li>
 <li><p>When the dispersion or the tails of the distribution matter, supplement the regression with quantile regressions, and estimate the precision of estimators without a simple formula by the bootstrap.</p></li>
 </ol>
 <div class="bloc vigilance"><p class="etiquette">Common mistakes</p>
@@ -369,18 +372,19 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"></path><
 <li><p>Reading the coefficients of a Tobit model as effects on the observed variable: they refer to the latent variable.</p></li>
 <li><p>Using the usual standard errors of the Poisson model on overdispersed data.</p></li>
 <li><p>Estimating a Heckman model without an exclusion variable, relying solely on the non-linearity of the inverse Mills ratio.</p></li>
+<li><p>Inferring from the sign of a coefficient of an ordered logit the direction of the effect on an intermediate category.</p></li>
 <li><p>Interpreting the coefficient of a quantile regression as the effect on the individuals located at that quantile.</p></li>
 <li><p>Resampling the residuals of a heteroscedastic model, or dependent observations without taking their dependence into account.</p></li>
 </ul>
 </div>
 
 </div>
-<nav class="voisins" aria-label="Neighbouring pages"><a class="prec" href="../econometrie/7-2-2-le-bootstrap.html">← The bootstrap</a><a class="suiv" href="../econometrie/tables-statistiques.html">Statistical tables →</a></nav></article>
-<aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#three-models-for-limited-dependent-variables">7.3.1 Three models for limited dependent variables</a></li><li><a href="#quantile-regression-and-the-bootstrap">7.3.2 Quantile regression and the bootstrap</a></li><li><a href="#standard-method">7.3.3 Standard method</a></li></ol></aside></main>
+<section aria-labelledby="t-retenir" class="bloc retenir" id="a-retenir"><h2 id="t-retenir">Key points</h2><ul class="prose liste-retenir"><li><p>A count calls for a Poisson model, or a negative binomial one in case of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed on a selected subsample, a Heckman model.</p></li><li><p>A qualitative variable with several categories calls for a multinomial logit, or an ordered logit if its categories are ordered.</p></li><li><p>Quantile regression describes the whole conditional distribution; the bootstrap estimates the precision of an estimator without a formula.</p></li></ul></section><section class="comprehension" id="comprehension"><h2>Comprehension questions</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="1"><p class="qq"><span class="qn">1</span>To explain the number of visits of a customer to a shop during a month, one first uses:</p><div class="qopts"><button class="qopt" data-i="0" type="button">a Tobit model</button><button class="qopt" data-i="1" type="button">a Poisson regression</button><button class="qopt" data-i="2" type="button">an ordered logit</button><button class="qopt" data-i="3" type="button">a quantile regression</button></div><div class="qexp" hidden=""><p>The number of visits is a count: an integer, non-negative, often small.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">2</span>A survey classifies respondents as “disagree”, “neutral” and “agree”. The most parsimonious model is:</p><div class="qopts"><button class="qopt" data-i="0" type="button">the multinomial logit</button><button class="qopt" data-i="1" type="button">the ordered logit</button><button class="qopt" data-i="2" type="button">the Heckman model</button><button class="qopt" data-i="3" type="button">the Tobit model</button></div><div class="qexp" hidden=""><p>The categories are ordered: the ordered logit has <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k+2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> parameters, against <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2(k+1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> for the multinomial logit.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Start the questions again</button></p></section><h2 class="titre-probleme" id="exercice-econ19"><span class="fi-kicker">Problem</span>Counts, censoring and discrete choices</h2><section aria-label="Counts, censoring and discrete choices" class="generateur" data-gen="econ19" data-q="" id="generateur-econ19"><div class="gbarre"><strong>Counts, censoring and discrete choices</strong><button class="lien-bouton" data-action="lien" style="min-height:0" type="button">Copy the link to this exercise</button><a data-action="plein-ecran" href="../../generateurs/econ19.html?lang=en" rel="noopener" target="_blank">Full screen ↗</a></div><div class="gvide">Loading the generator…</div></section><nav class="voisins" aria-label="Neighbouring pages"><a class="prec" href="../econometrie/7-2-2-le-bootstrap.html">← The bootstrap</a><a class="suiv" href="../econometrie/tables-statistiques.html">Statistical tables →</a></nav></article>
+<aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#three-models-for-limited-dependent-variables">7.3.1 Three models for limited dependent variables</a></li><li><a href="#quantile-regression-and-the-bootstrap">7.3.2 Quantile regression and the bootstrap</a></li><li><a href="#standard-method">7.3.3 Standard method</a></li><li><a href="#a-retenir">Key points</a></li><li><a href="#comprehension">Comprehension questions</a></li><li><a href="#exercice-econ19">Counts, censoring and discrete choices</a></li></ol></aside></main>
 </div>
 <footer class="pied">© Thomas Hossen · All rights reserved</footer>
-<script src="../assets/js/donnees.js?v=488699f1"></script>
-<script src="../assets/js/glossaire-donnees.js?v=bb6ce4f5"></script>
-<script src="../../assets/js/site.js?v=24f80ec1"></script>
+<script src="../assets/js/donnees.js?v=f82db9c9"></script>
+<script src="../assets/js/glossaire-donnees.js?v=515821bf"></script>
+<script src="../../assets/js/site.js?v=226d5d47"></script>
 </body>
 </html>

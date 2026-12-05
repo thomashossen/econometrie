@@ -804,6 +804,70 @@
     };
   } };
 
+  /* ---------------- Décembre 2026 : Jarque-Bera, lasso, logit ordonné, Bayes naïf, DBSCAN ---------------- */
+  T['jarque-bera'] = { titre: 'Jarque-Bera statistic', gen: function (R) {
+    var n = R.pick([50, 80, 100, 150, 200, 300, 500]), Sk = R.int(-8, 8) / 10, K = R.int(25, 55) / 10;
+    var jb = n / 6 * (Sk * Sk + (K - 3) * (K - 3) / 4), rej = jb > 5.99 ? 0 : 1;
+    return {
+      enonce: p('The residuals of a regression estimated on \\(n=' + n + '\\) observations have a skewness coefficient \\(S=' + tx(Sk) + '\\) and a kurtosis coefficient \\(K=' + tx(K) + '\\). Compute the Jarque-Bera statistic and conclude at the 5% level, given that the 0.95 quantile of the \\(\\chi^2\\) distribution with two degrees of freedom equals 5.99.'),
+      champs: [num(jb, '\\text{JB}', 0.02), choix(rej, 'Decision', DEC_REJ)],
+      corrige: '\\[\\text{JB}=\\frac{' + n + '}{6}\\left((' + tx(Sk) + ')^2+\\frac{(' + tx(K) + '-3)^2}{4}\\right)=' + tx(jb, 3) + '\\]' +
+        p(rej === 0 ? 'The statistic exceeds 5.99: the hypothesis of normal disturbances is rejected.' : 'The statistic does not exceed 5.99: the hypothesis of normal disturbances is not rejected.')
+    };
+  } };
+
+  T['lasso-seuil'] = { titre: 'Ridge and lasso estimates with orthonormal regressors', gen: function (R) {
+    var b = R.int(-30, 30) / 10, lam = R.pick([0.5, 1, 1.5, 2, 3, 4]);
+    if (b === 0) b = 1.2;
+    var rid = b / (1 + lam), las = (b > 0 ? 1 : -1) * Math.max(Math.abs(b) - lam / 2, 0);
+    return {
+      enonce: p('The regressors are centred and orthonormal, and the least squares estimate of a coefficient equals \\(\\widehat{b}_j=' + tx(b) + '\\). Compute its ridge regression and lasso estimates, for \\(\\lambda=' + tx(lam) + '\\).'),
+      champs: [num(rid, '\\widehat{b}_{j,\\text{ridge}}', 0.002), num(las, '\\widehat{b}_{j,\\text{lasso}}', 0.002)],
+      corrige: '\\[\\widehat{b}_{j,\\text{ridge}}=\\frac{' + tx(b) + '}{1+' + tx(lam) + '}=' + tx(rid, 4) + '\\qquad\\widehat{b}_{j,\\text{lasso}}=\\text{sign}(\\widehat{b}_j)\\max\\left(|' + tx(b) + '|-' + tx(lam / 2) + ',0\\right)=' + tx(las, 4) + '\\]' +
+        p(las === 0 ? 'The threshold \\(\\lambda/2\\) exceeds the absolute value of the coefficient: the lasso sets it to zero, whereas ridge regression only shrinks it.' : 'The lasso subtracts \\(\\lambda/2\\) from the absolute value of the coefficient; ridge regression divides it by \\(1+\\lambda\\).')
+    };
+  } };
+
+  T['logit-ordonne'] = { titre: 'Probabilities of an ordered logit', gen: function (R) {
+    var c1 = R.int(-20, 0) / 10, c2 = c1 + R.int(10, 25) / 10, v = R.int(-15, 15) / 10;
+    function L(t) { return 1 / (1 + Math.exp(-t)); }
+    var p0 = L(c1 - v), p1 = L(c2 - v) - L(c1 - v), p2 = 1 - L(c2 - v);
+    return {
+      enonce: p('In an ordered logit with three categories (0, 1 and 2), the thresholds equal \\(c_1=' + tx(c1) + '\\) and \\(c_2=' + tx(c2) + '\\), and the index of an individual equals \\(\\textbf{x}_i^T\\textbf{b}=' + tx(v) + '\\). Compute the probabilities of the three categories, with \\(\\Lambda(t)=1/(1+\\mathrm{e}^{-t})\\).'),
+      champs: [num(p0, '\\mathbb{P}(Y_i=0)', 0.003), num(p1, '\\mathbb{P}(Y_i=1)', 0.003), num(p2, '\\mathbb{P}(Y_i=2)', 0.003)],
+      corrige: '\\[\\mathbb{P}(Y_i\\leq 0)=\\Lambda(' + tx(c1) + '-(' + tx(v) + '))=' + tx(p0, 4) + '\\qquad\\mathbb{P}(Y_i\\leq 1)=\\Lambda(' + tx(c2) + '-(' + tx(v) + '))=' + tx(p0 + p1, 4) + '\\]' +
+        p('Hence \\(\\mathbb{P}(Y_i=0)\\approx ' + tx(p0, 3) + '\\), \\(\\mathbb{P}(Y_i=1)\\approx ' + tx(p1, 3) + '\\) and \\(\\mathbb{P}(Y_i=2)\\approx ' + tx(p2, 3) + '\\).')
+    };
+  } };
+
+  T['bayes-naif'] = { titre: 'Posterior probability of a naive Bayes classifier', gen: function (R) {
+    var pi = R.int(10, 50) / 100, a1 = R.int(20, 60) / 100, a0 = R.int(2, 15) / 100, b1 = R.int(1, 10) / 100, b0 = R.int(10, 40) / 100;
+    var s1 = pi * a1 * (1 - b1), s0 = (1 - pi) * a0 * (1 - b0), post = s1 / (s1 + s0);
+    return {
+      enonce: p('According to a filter, spam makes up ' + tx(100 * pi, 0) + '% of emails. Word A appears in ' + tx(100 * a1, 0) + '% of spam emails and in ' + tx(100 * a0, 0) + '% of the others; word B in ' + tx(100 * b1, 0) + '% of spam emails and in ' + tx(100 * b0, 0) + '% of the others. An email contains A but not B. Compute, under the naive Bayes assumption, the posterior probability that it is spam.'),
+      champs: [num(post, '\\mathbb{P}(\\text{spam}\\,|\\,A,\\bar{B})', 0.003)],
+      corrige: '\\[\\frac{' + tx(pi) + '\\times ' + tx(a1) + '\\times ' + tx(1 - b1) + '}{' + tx(pi) + '\\times ' + tx(a1) + '\\times ' + tx(1 - b1) + '+' + tx(1 - pi) + '\\times ' + tx(a0) + '\\times ' + tx(1 - b0) + '}=\\frac{' + tx(s1, 5) + '}{' + tx(s1 + s0, 5) + '}\\approx ' + tx(post, 4) + '\\]' +
+        p('The two words are assumed independent within each class: the likelihood of a class is the product of the probabilities of each word, present or absent.')
+    };
+  } };
+
+  T['dbscan-points'] = { titre: 'Core points and noise for DBSCAN', gen: function (R) {
+    var x = [], v = 0;
+    for (var i = 0; i < 9; i++) { v += R.pick([0.5, 0.5, 1, 1, 1.5, 2, 3]); x.push(v); }
+    var eps = R.pick([1, 1.5]), m = R.pick([3, 3, 4]);
+    var SEPD = '; ';
+    var vois = x.map(function (a) { return x.filter(function (b) { return Math.abs(a - b) <= eps + 1e-9; }).length; });
+    var cen = vois.map(function (k) { return k >= m; });
+    var bord = x.map(function (a, i) { return !cen[i] && x.some(function (b, j) { return cen[j] && Math.abs(a - b) <= eps + 1e-9; }); });
+    var nc = cen.filter(Boolean).length, nb = x.filter(function (a, i) { return !cen[i] && !bord[i]; }).length;
+    return {
+      enonce: p('DBSCAN is applied, with \\(\\varepsilon=' + tx(eps) + '\\) and \\(m=' + m + '\\) (the point itself included), to nine points on a line with abscissae ' + x.map(function (a) { return '\\(' + tx(a) + '\\)'; }).join(SEPD) + '. How many points are core points? How many are noise?'),
+      champs: [num(nc, '\\text{core points}', 0), num(nb, '\\text{noise}', 0)],
+      corrige: p('Sizes of the \\(\\varepsilon\\)-neighbourhoods, point included: ' + x.map(function (a, i) { return '\\(' + tx(a) + '\\) (' + vois[i] + ')'; }).join(SEPD) + '.') +
+        p('The points whose neighbourhood contains at least ' + m + ' points are core points (' + nc + '); the others are border points if they are neighbours of a core point, noise otherwise (' + nb + ').')
+    };
+  } };
+
   /* ---------------- Rendu d'un exercice ---------------- */
   var params = new URLSearchParams(location.search);
   function okValue(f, raw) {

@@ -1,0 +1,44 @@
+\section{Conclusion: choosing and using a generative AI model}
+
+Choosing a generative AI model means identifying a precise version of a model, not a brand or an application, then matching it to the task, the budget and the regulatory framework. Models differ by their size, their modalities and their proprietary or open-weight nature. Two modes of access coexist: the subscription, for the human who converses, and the API billed per \emph{token}, for the program that automates. Generation parameters set the style and stability of the answers, never their accuracy.
+
+\subsubsection{Landscape and choice of a model}
+
+In December 2026, each provider divides its family into ranges: Haiku, Sonnet, Opus and Fable at Anthropic, Luna, Sol and Astra for GPT-6 at OpenAI, Flash and Gemini~4 at Google, to which open-weight models are added (section \lien{IA2.1.1}). These names change within a few months: what lasts are the criteria. Writing hardly separates the leading models; complex reasoning favours reasoning variants, slower and more expensive; information retrieval requires grounding in sources; images call for distinguishing understanding from generation (section \lien{IA2.1.2}). The guiding principle is adequacy: the least powerful model that suffices (section \lien{IA2.2.3}).
+
+\subsubsection{Cost and governance}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+ & Subscription & API\\
+\hline
+Billing & monthly flat fee, from 0 to 500 dollars & input and output \emph{tokens}\\
+Suitable use & interactive human work & automated processing, in volume\\
+Savings levers & choose the useful tier & small model, batch processing, cache\\
+\hline
+\end{tabular}
+\end{center}
+
+The cost of a call equals the number of input \emph{tokens} multiplied by their price, plus the number of output \emph{tokens} multiplied by theirs, about five times higher (section \lien{IA2.2.1}):
+$$C=\dfrac{T_{\text{entrée}}\,p_{\text{entrée}}+T_{\text{sortie}}\,p_{\text{sortie}}}{10^6}$$
+Business accounts add centralised administration and, above all, the commitment not to reuse data for training: sensitive data are never submitted to a consumer account (section \lien{IA2.2.2}). The GDPR and the AI Act apply whatever the tool.
+
+\subsubsection{Standard method}
+
+\begin{enumerate}[leftmargin=*]
+\item Qualify the request: complexity, need for up-to-date information, modality, confidentiality of the data, volume.
+\item Choose the mode of access: subscription for interactive use, API for automated processing, business account or local model for sensitive data.
+\item Keep the least powerful model that suffices, after a test on a sample of real cases, noting its version and date.
+\item Set the parameters: low temperature for extraction, code or facts, higher for creativity.
+\item Estimate the cost before launching processing in volume, then cap it.
+\end{enumerate}
+
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Judging a whole brand on the answer of an entry-level model, for lack of having identified the version used.
+\item Using an expensive reasoning model for a simple task, or a small model for a demanding analysis.
+\item Expecting accurate answers from a zero temperature: it only makes them constant.
+\item Writing an API key in plain text in the code, or submitting sensitive data to a consumer account.
+\end{itemize}
+\end{vigilance}

@@ -420,3 +420,196 @@ GL_EN += [
 PY['B.2.0'] = ['import numpy as np\nimport statsmodels.api as sm\naq = sm.datasets.get_rdataset("airquality").data  # Qualité de l\'air à New York, de mai à septembre 1973 (153 jours)\nprint(aq.isna().sum())  # Nombre de valeurs manquantes par variable\nprint(aq.notna().all(axis=1).mean())  # Part des jours sans valeur manquante\nrng = np.random.default_rng(1)\ntrain = rng.choice(len(aq), 115, replace=False)  # Jeu d\'entraînement : 75 % des jours (tirage différent de celui de R)\noz = aq["Ozone"]\nmed = oz.iloc[train].median()  # Médiane calculée sur le seul jeu d\'entraînement\noz_imp = oz.fillna(med)  # Imputation par la médiane\nprint(med, oz.std(), oz_imp.std())  # L\'imputation réduit la dispersion\nq1, q3 = oz.iloc[train].quantile([0.25, 0.75])\nbornes = (q1 - 1.5 * (q3 - q1), q3 + 1.5 * (q3 - q1))  # Règle de Tukey\nprint(bornes)\nprint(oz[(oz < bornes[0]) | (oz > bornes[1])])  # Valeurs aberrantes au sens de cette règle', 'import pandas as pd\nimport statsmodels.formula.api as smf\nmois = ["mai", "juin", "juillet", "août", "septembre"]\naq["Mois"] = pd.Categorical(aq["Month"].map(dict(zip(range(5, 10), mois))), categories=mois)\nprint(pd.get_dummies(aq["Mois"], prefix="Mois", drop_first=True, dtype=int).head(3))  # Quatre indicatrices : mai est la référence\nonehot = pd.get_dummies(aq["Mois"], prefix="Mois", dtype=int)  # Cinq indicatrices (encodage one-hot)\nprint(onehot.sum())\nm = smf.ols("Ozone ~ Temp + Mois", data=aq).fit()  # Les jours où l\'ozone manque sont écartés\nprint(m.params.round(2))']
 PY['B.2.1b'] = ['import numpy as np\nimport statsmodels.api as sm\nfrom sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import GridSearchCV\nfrom sklearn.metrics import roc_auc_score\ntrain = sm.datasets.get_rdataset("Pima.tr", "MASS").data\ntest = sm.datasets.get_rdataset("Pima.te", "MASS").data\nx = ["npreg", "glu", "bp", "skin", "bmi", "ped", "age"]\ny_train, y_test = (train["type"] == "Yes").astype(int), (test["type"] == "Yes").astype(int)\ngrille = GridSearchCV(GradientBoostingClassifier(learning_rate=0.01, max_depth=2, random_state=1),\n                      {"n_estimators": [100, 200, 300, 500, 1000, 2000]}, cv=5, scoring="neg_log_loss")\ngrille.fit(train[x], y_train)  # Nombre d\'arbres choisi par validation croisée\nprint(grille.best_params_)\np_gb = grille.predict_proba(test[x])[:, 1]\np_rf = RandomForestClassifier(n_estimators=500, random_state=1).fit(train[x], y_train).predict_proba(test[x])[:, 1]\np_lg = LogisticRegression(C=np.inf, max_iter=1000).fit(train[x], y_train).predict_proba(test[x])[:, 1]\nprint([round(roc_auc_score(y_test, p), 3) for p in (p_gb, p_rf, p_lg)])  # AUC sur le jeu de test\nprint(dict(zip(x, grille.best_estimator_.feature_importances_.round(3))))  # Importance des variables']
 PY['B.2.1k'] = ["import numpy as np\nfrom sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split, cross_val_score, LeaveOneOut\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.metrics import confusion_matrix\niris = load_iris(as_frame=True)\nX_app, X_test, y_app, y_test = train_test_split(iris.data, iris.target, test_size=30, random_state=1,\n                                                stratify=iris.target)  # Partage différent de celui de R\nreduc = StandardScaler().fit(X_app)  # Moyennes et écarts-types du seul jeu d'entraînement\nZ_app, Z_test = reduc.transform(X_app), reduc.transform(X_test)\nerreur = [1 - cross_val_score(KNeighborsClassifier(n_neighbors=k), Z_app, y_app, cv=LeaveOneOut()).mean()\n          for k in range(1, 26)]\nprint(np.round(erreur, 3))  # Erreur de validation croisée « un contre tous » pour k = 1, ..., 25\nk = int(np.argmin(erreur)) + 1\nknn = KNeighborsClassifier(n_neighbors=k).fit(Z_app, y_app)\nprint(k, confusion_matrix(y_test, knn.predict(Z_test)), knn.score(Z_test, y_test))\nprint(KNeighborsClassifier(n_neighbors=1).fit(Z_app, y_app).score(Z_app, y_app))  # 1 plus proche voisin : aucune erreur"]
+
+
+# ---------------------------------------------------------------------------- décembre 2026 : régularisation (B.2.1r),
+# analyse discriminante et classifieur bayésien naïf (B.2.1l), DBSCAN (B.7.4b)
+P['B.2.1r'] = dict(
+    retenir=['La régularisation ajoute à la somme des carrés des résidus une pénalité \\(\\lambda\\sum_jb_j^2\\) (ridge) ou \\(\\lambda\\sum_j|b_j|\\) (lasso), sur des variables réduites ; \\(\\lambda\\) se choisit par validation croisée.',
+             'Le lasso annule les plus petits coefficients et sélectionne ainsi les variables ; il n’en retient aucune dès que \\(\\lambda\\geq 2\\max_j|\\textbf{X}_j^T\\textbf{Y}|\\).',
+             'L’elastic net combine les deux pénalités et garde ensemble des variables très corrélées ; les coefficients régularisés sont biaisés et servent à prévoir, non à interpréter.'],
+    qcm=[('Quand \\(\\lambda\\) augmente, les coefficients d’un lasso :', ['augmentent', 'se rapprochent de 0, certains devenant exactement nuls', 'ne changent pas', 'deviennent tous égaux'], 1,
+          'La pénalité tire les coefficients vers 0 ; la valeur absolue, non dérivable en 0, en annule certains exactement.'),
+         ('Avant d’estimer une régression ridge ou un lasso, on réduit les variables explicatives :', ['pour que la pénalité traite toutes les variables de la même façon', 'pour que les résidus soient normaux', 'pour supprimer la constante', 'pour réduire le nombre de variables'], 0,
+          'Sans réduction, la pénalité dépendrait des unités : un coefficient exprimé dans une petite unité serait davantage pénalisé.'),
+         ('Avec des variables très corrélées, il vaut mieux utiliser :', ['le lasso seul, qui garde toutes ces variables', 'l’elastic net, qui tend à garder ensemble les variables corrélées', 'les moindres carrés sans pénalité', 'une valeur de \\(\\lambda\\) nulle'], 1,
+          'Le lasso en retient une presque au hasard ; l’elastic net, grâce à sa part de pénalité ridge, les garde ensemble.'),
+         ('Les écarts-types usuels des coefficients d’un lasso permettent de tester leur significativité.', VF, 1,
+          'Les coefficients régularisés sont biaisés vers 0 et choisis par les données : les tests usuels ne s’appliquent pas.')])
+P_EN['B.2.1r'] = dict(
+    retenir=['Regularisation adds to the residual sum of squares a penalty \\(\\lambda\\sum_jb_j^2\\) (ridge) or \\(\\lambda\\sum_j|b_j|\\) (lasso), on scaled variables; \\(\\lambda\\) is chosen by cross-validation.',
+             'The lasso sets the smallest coefficients to zero and thus selects variables; it keeps none as soon as \\(\\lambda\\geq 2\\max_j|\\textbf{X}_j^T\\textbf{Y}|\\).',
+             'The elastic net combines the two penalties and keeps highly correlated variables together; regularised coefficients are biased and serve to predict, not to interpret.'],
+    qcm=[('As \\(\\lambda\\) increases, the coefficients of a lasso:', ['increase', 'move towards 0, some becoming exactly zero', 'do not change', 'all become equal'], 1,
+          'The penalty pulls the coefficients towards 0; the absolute value, not differentiable at 0, sets some of them exactly to zero.'),
+         ('Before estimating a ridge regression or a lasso, the explanatory variables are scaled:', ['so that the penalty treats all variables in the same way', 'so that the residuals are normal', 'to remove the intercept', 'to reduce the number of variables'], 0,
+          'Without scaling, the penalty would depend on the units: a coefficient expressed in a small unit would be penalised more.'),
+         ('With highly correlated variables, it is better to use:', ['the lasso alone, which keeps all these variables', 'the elastic net, which tends to keep correlated variables together', 'least squares without a penalty', 'a zero value of \\(\\lambda\\)'], 1,
+          'The lasso keeps one of them almost at random; the elastic net, thanks to its ridge part, keeps them together.'),
+         ('The usual standard errors of the coefficients of a lasso make it possible to test their significance.', VF_EN, 1,
+          'Regularised coefficients are biased towards 0 and chosen by the data: the usual tests do not apply.')])
+FIN['B.2.1r'] = [(r"""On dispose de trois variables explicatives centrées et réduites, orthonormées, et d'une variable à prédire centrée. On a calculé \(\textbf{X}_1^T\textbf{Y}=4\), \(\textbf{X}_2^T\textbf{Y}=-1{,}5\) et \(\textbf{X}_3^T\textbf{Y}=0{,}6\) ; ce sont aussi les coefficients des moindres carrés.
+
+(a) Calculer \(\lambda_{\max}\), la plus petite valeur de \(\lambda\) pour laquelle le lasso n'en retient aucune.
+
+(b) Donner les coefficients du lasso pour \(\lambda=2\), puis pour \(\lambda=4\).
+
+(c) Donner les coefficients de la régression ridge pour \(\lambda=2\). Quelle différence essentielle observe-t-on ?
+
+(d) Comment choisirait-on \(\lambda\) en pratique ?""",
+r"""(a) \(\lambda_{\max}=2\max_j|\textbf{X}_j^T\textbf{Y}|=2\times 4=8\).
+
+(b) Le lasso retranche \(\lambda/2\) aux valeurs absolues et remplace les résultats négatifs par 0. Pour \(\lambda=2\) (seuil 1) : \((3\,;\,-0{,}5\,;\,0)\). Pour \(\lambda=4\) (seuil 2) : \((2\,;\,0\,;\,0)\).
+
+(c) La régression ridge divise par \(1+\lambda=3\) : \((1{,}33\,;\,-0{,}5\,;\,0{,}2)\). Elle réduit tous les coefficients sans en annuler aucun, alors que le lasso annule les plus petits et sélectionne les variables.
+
+(d) Par validation croisée à \(K\) blocs sur le jeu d'entraînement : on retient la valeur qui minimise l'erreur de validation croisée, ou la plus grande valeur dont l'erreur reste à moins d'un écart-type de ce minimum.""")]
+FIN_EN['B.2.1r'] = [(r"""We have three centred, scaled and orthonormal explanatory variables, and a centred variable to predict. We have computed \(\textbf{X}_1^T\textbf{Y}=4\), \(\textbf{X}_2^T\textbf{Y}=-1.5\) and \(\textbf{X}_3^T\textbf{Y}=0.6\); these are also the least squares coefficients.
+
+(a) Compute \(\lambda_{\max}\), the smallest value of \(\lambda\) for which the lasso keeps none of them.
+
+(b) Give the lasso coefficients for \(\lambda=2\), then for \(\lambda=4\).
+
+(c) Give the ridge regression coefficients for \(\lambda=2\). What essential difference is observed?
+
+(d) How would \(\lambda\) be chosen in practice?""",
+r"""(a) \(\lambda_{\max}=2\max_j|\textbf{X}_j^T\textbf{Y}|=2\times 4=8\).
+
+(b) The lasso subtracts \(\lambda/2\) from the absolute values and replaces negative results by 0. For \(\lambda=2\) (threshold 1): \((3,\,-0.5,\,0)\). For \(\lambda=4\) (threshold 2): \((2,\,0,\,0)\).
+
+(c) Ridge regression divides by \(1+\lambda=3\): \((1.33,\,-0.5,\,0.2)\). It shrinks all the coefficients without setting any to zero, whereas the lasso sets the smallest to zero and selects variables.
+
+(d) By \(K\)-fold cross-validation on the training set: the value that minimises the cross-validation error is kept, or the largest value whose error remains within one standard error of this minimum.""")]
+TITRES['B.2.1r'] = ['lasso et ridge à la main']
+TITRES_EN['B.2.1r'] = ['lasso and ridge by hand']
+
+P['B.2.1l'] = dict(
+    retenir=['La règle de Bayes affecte un individu à la classe qui maximise \\(\\pi_kf_k(\\textbf{x})\\) : c’est la règle de plus petite probabilité d’erreur.',
+             'L’analyse discriminante linéaire suppose des lois normales de même matrice de variance dans chaque classe ; les frontières entre classes sont alors des hyperplans.',
+             'Le classifieur bayésien naïf suppose les variables indépendantes dans chaque classe ; malgré cette hypothèse irréaliste, il classe souvent bien, surtout avec de très nombreuses variables.'],
+    qcm=[('La règle de Bayes affecte \\(\\textbf{x}\\) à la classe qui maximise :', ['\\(f_k(\\textbf{x})\\) seulement', '\\(\\pi_kf_k(\\textbf{x})\\)', '\\(\\pi_k\\) seulement', 'la distance à la moyenne de la classe'], 1,
+          'La probabilité a posteriori est proportionnelle à \\(\\pi_kf_k(\\textbf{x})\\), le dénominateur de la formule de Bayes ne dépendant pas de \\(k\\).'),
+         ('Dans l’analyse discriminante linéaire, les frontières entre classes sont linéaires parce que :', ['les variables sont indépendantes', 'les classes ont la même matrice de variance', 'les classes ont la même moyenne', 'les probabilités a priori sont égales'], 1,
+          'Avec une matrice de variance commune, le terme quadratique \\(\\textbf{x}^T\\bm{\\Sigma}^{-1}\\textbf{x}\\) est le même pour toutes les classes et s’élimine.'),
+         ('Dans un classifieur bayésien naïf, un mot jamais observé dans une classe rend nulle la probabilité de cette classe, sauf si l’on applique :', ['une réduction des variables', 'un lissage de Laplace', 'une validation croisée', 'une analyse discriminante'], 1,
+          'Le lissage ajoute une petite quantité à tous les effectifs, ce qui évite les fréquences estimées nulles.'),
+         ('Avec \\(K\\) classes, l’analyse discriminante fournit au plus \\(K-1\\) axes discriminants.', VF, 0,
+          'Les moyennes des \\(K\\) classes engendrent un espace de dimension au plus \\(K-1\\) une fois centrées.')])
+P_EN['B.2.1l'] = dict(
+    retenir=['Bayes’ rule assigns an individual to the class that maximises \\(\\pi_kf_k(\\textbf{x})\\): it is the rule with the smallest probability of error.',
+             'Linear discriminant analysis assumes normal distributions with the same variance matrix in each class; the boundaries between classes are then hyperplanes.',
+             'The naive Bayes classifier assumes the variables independent within each class; despite this unrealistic assumption, it often classifies well, especially with very many variables.'],
+    qcm=[('Bayes’ rule assigns \\(\\textbf{x}\\) to the class that maximises:', ['\\(f_k(\\textbf{x})\\) only', '\\(\\pi_kf_k(\\textbf{x})\\)', '\\(\\pi_k\\) only', 'the distance to the mean of the class'], 1,
+          'The posterior probability is proportional to \\(\\pi_kf_k(\\textbf{x})\\), the denominator of Bayes’ formula not depending on \\(k\\).'),
+         ('In linear discriminant analysis, the boundaries between classes are linear because:', ['the variables are independent', 'the classes have the same variance matrix', 'the classes have the same mean', 'the prior probabilities are equal'], 1,
+          'With a common variance matrix, the quadratic term \\(\\textbf{x}^T\\bm{\\Sigma}^{-1}\\textbf{x}\\) is the same for all classes and cancels out.'),
+         ('In a naive Bayes classifier, a word never observed in a class makes the probability of this class zero, unless one applies:', ['a scaling of the variables', 'Laplace smoothing', 'cross-validation', 'a discriminant analysis'], 1,
+          'Smoothing adds a small quantity to all counts, which avoids zero estimated frequencies.'),
+         ('With \\(K\\) classes, discriminant analysis provides at most \\(K-1\\) discriminant axes.', VF_EN, 0,
+          'Once centred, the means of the \\(K\\) classes span a space of dimension at most \\(K-1\\).')])
+FIN['B.2.1l'] = [(r"""Une banque classe les demandes de crédit en deux classes, défaut (D) et remboursement (R), à partir d'une seule variable, le taux d'endettement \(x\), en pour cent. Dans chaque classe, \(x\) suit une loi normale d'écart-type 10 : de moyenne 50 pour la classe D et de moyenne 30 pour la classe R. La proportion de défauts est de 10 %.
+
+(a) Montrer que la règle de Bayes classe en défaut les demandes pour lesquelles \(x\) dépasse un seuil, et calculer ce seuil.
+
+(b) Que devient ce seuil si les deux classes étaient également probables ?
+
+(c) Pour une demande avec \(x=48\), calculer la probabilité a posteriori de défaut. On donne \(\ln 9\approx 2{,}197\) et \(\mathrm{e}^{0{,}597}\approx 1{,}82\).""",
+r"""(a) On compare \(\pi_Df_D(x)\) et \(\pi_Rf_R(x)\), soit, en logarithme et après simplification des constantes communes : \(\ln 0{,}1-\frac{(x-50)^2}{200}\) et \(\ln 0{,}9-\frac{(x-30)^2}{200}\). La différence vaut \(\frac{(x-30)^2-(x-50)^2}{200}+\ln\frac{0{,}1}{0{,}9}=\frac{40x-1\,600}{200}-\ln 9=0{,}2x-8-\ln 9\). Elle est positive si, et seulement si, \(x>(8+\ln 9)/0{,}2\approx(8+2{,}197)/0{,}2\approx 51{,}0\) : on classe en défaut au-delà de 51 % d'endettement.
+
+(b) Avec \(\pi_D=\pi_R\), le terme \(\ln 9\) disparaît et le seuil vaut \(8/0{,}2=40\), le milieu des deux moyennes. La rareté des défauts déplace le seuil vers la classe D.
+
+(c) Pour \(x=48\), la différence des logarithmes vaut \(0{,}2\times 48-8-\ln 9=1{,}6-2{,}197\approx-0{,}597\). La probabilité a posteriori de défaut est donc \(1/(1+\mathrm{e}^{0{,}597})\approx 1/(1+1{,}82)\approx 0{,}35\) : la demande est classée en remboursement, bien qu'elle soit plus proche de la moyenne des défauts.""")]
+FIN_EN['B.2.1l'] = [(r"""A bank classifies credit applications into two classes, default (D) and repayment (R), from a single variable, the debt ratio \(x\), in percent. In each class, \(x\) follows a normal distribution with standard deviation 10: with mean 50 for class D and mean 30 for class R. The proportion of defaults is 10%.
+
+(a) Show that Bayes’ rule classifies as default the applications for which \(x\) exceeds a threshold, and compute this threshold.
+
+(b) What would this threshold become if the two classes were equally likely?
+
+(c) For an application with \(x=48\), compute the posterior probability of default. We give \(\ln 9\approx 2.197\) and \(\mathrm{e}^{0.597}\approx 1.82\).""",
+r"""(a) We compare \(\pi_Df_D(x)\) and \(\pi_Rf_R(x)\), that is, in logarithms and after cancelling the common constants: \(\ln 0.1-\frac{(x-50)^2}{200}\) and \(\ln 0.9-\frac{(x-30)^2}{200}\). The difference equals \(\frac{(x-30)^2-(x-50)^2}{200}+\ln\frac{0.1}{0.9}=\frac{40x-1600}{200}-\ln 9=0.2x-8-\ln 9\). It is positive if, and only if, \(x>(8+\ln 9)/0.2\approx(8+2.197)/0.2\approx 51.0\): applications are classified as default beyond a 51% debt ratio.
+
+(b) With \(\pi_D=\pi_R\), the term \(\ln 9\) disappears and the threshold is \(8/0.2=40\), the midpoint of the two means. The rarity of defaults shifts the threshold towards class D.
+
+(c) For \(x=48\), the difference of the logarithms equals \(0.2\times 48-8-\ln 9=1.6-2.197\approx-0.597\). The posterior probability of default is therefore \(1/(1+\mathrm{e}^{0.597})\approx 1/(1+1.82)\approx 0.35\): the application is classified as repayment, even though it is closer to the mean of the defaults.""")]
+TITRES['B.2.1l'] = ['seuil de Bayes avec des classes déséquilibrées']
+TITRES_EN['B.2.1l'] = ['Bayes threshold with unbalanced classes']
+
+P['B.7.4b'] = dict(
+    retenir=['Pour DBSCAN, un point est central si son \\(\\varepsilon\\)-voisinage compte au moins \\(m\\) points ; une classe réunit des points centraux reliés de proche en proche et leurs points de bord.',
+             'Les points qui ne sont ni centraux ni dans le voisinage d’un point central forment le bruit ; le nombre de classes n’est pas fixé à l’avance.',
+             'On choisit \\(\\varepsilon\\) au coude de la courbe triée des distances au \\((m-1)\\)-ème plus proche voisin ; un seul couple \\((\\varepsilon,m)\\) ne convient pas à des classes de densités très différentes.'],
+    qcm=[('Un point dont le \\(\\varepsilon\\)-voisinage compte moins de \\(m\\) points mais qui appartient au voisinage d’un point central est :', ['un point central', 'un point de bord', 'du bruit', 'le centre d’une nouvelle classe'], 1,
+          'Il n’est pas assez entouré pour être central, mais il est atteint par une classe : c’est un point de bord.'),
+         ('Contrairement aux \\(k\\)-means, DBSCAN :', ['exige de fixer le nombre de classes', 'peut trouver des classes de forme courbe et isoler des points de bruit', 'donne toujours des classes sphériques', 'ne dépend d’aucun paramètre'], 1,
+          'Une classe y est une région dense de forme quelconque, et les points isolés ne sont affectés à aucune classe.'),
+         ('Si \\(\\varepsilon\\) est choisi trop grand :', ['les classes sont morcelées et le bruit augmente', 'des classes distinctes fusionnent', 'il n’y a plus aucun point central', 'le résultat ne change pas'], 1,
+          'Les voisinages s’étendent et relient des régions denses distinctes ; un \\(\\varepsilon\\) trop petit, à l’inverse, morcelle les classes.'),
+         ('Deux points centraux situés à une distance inférieure à \\(\\varepsilon\\) l’un de l’autre peuvent appartenir à deux classes différentes.', VF, 1,
+          'Ils sont reliés, et la classe qui contient l’un s’étend à l’autre : ils sont toujours dans la même classe.')])
+P_EN['B.7.4b'] = dict(
+    retenir=['For DBSCAN, a point is a core point if its \\(\\varepsilon\\)-neighbourhood contains at least \\(m\\) points; a cluster gathers core points linked step by step and their border points.',
+             'The points that are neither core points nor in the neighbourhood of a core point form the noise; the number of clusters is not fixed in advance.',
+             '\\(\\varepsilon\\) is chosen at the elbow of the sorted curve of the distances to the \\((m-1)\\)-th nearest neighbour; a single pair \\((\\varepsilon,m)\\) does not suit clusters of very different densities.'],
+    qcm=[('A point whose \\(\\varepsilon\\)-neighbourhood contains fewer than \\(m\\) points but which belongs to the neighbourhood of a core point is:', ['a core point', 'a border point', 'noise', 'the centre of a new cluster'], 1,
+          'It is not surrounded enough to be a core point, but it is reached by a cluster: it is a border point.'),
+         ('Unlike \\(k\\)-means, DBSCAN:', ['requires the number of clusters to be fixed', 'can find curved clusters and isolate noise points', 'always gives spherical clusters', 'depends on no parameter'], 1,
+          'A cluster there is a dense region of any shape, and isolated points are assigned to no cluster.'),
+         ('If \\(\\varepsilon\\) is chosen too large:', ['the clusters are fragmented and the noise increases', 'distinct clusters merge', 'there is no longer any core point', 'the result does not change'], 1,
+          'The neighbourhoods widen and link distinct dense regions; too small an \\(\\varepsilon\\), conversely, fragments the clusters.'),
+         ('Two core points located at a distance less than \\(\\varepsilon\\) from each other can belong to two different clusters.', VF_EN, 1,
+          'They are linked, and the cluster that contains one extends to the other: they are always in the same cluster.')])
+FIN['B.7.4b'] = [(r"""On applique DBSCAN avec \(\varepsilon=1{,}5\) et \(m=3\) (le point lui-même compris), et la distance euclidienne, aux huit points du plan suivants : \(A=(0,0)\), \(B=(1,0)\), \(C=(2,0)\), \(D=(3,0)\), \(E=(4{,}2\,,\,0)\), \(F=(8,0)\), \(G=(9,0)\) et \(H=(9,1)\).
+
+(a) Déterminer le \(\varepsilon\)-voisinage de chaque point et la liste des points centraux.
+
+(b) En déduire les classes, les points de bord et le bruit.
+
+(c) Que donneraient les \(k\)-means avec deux classes ? Commenter.""",
+r"""(a) Voisinages (point compris) : \(A:\{A,B\}\) ; \(B:\{A,B,C\}\) ; \(C:\{B,C,D\}\) ; \(D:\{C,D,E\}\), car \(d(D,E)=1{,}2\) ; \(E:\{D,E\}\) ; et, comme \(d(F,G)=d(G,H)=1\) et \(d(F,H)=\sqrt{2}\approx 1{,}41\leq 1{,}5\), \(F\), \(G\) et \(H\) ont chacun pour voisinage \(\{F,G,H\}\). Les points centraux sont ceux dont le voisinage compte au moins 3 points : \(B\), \(C\), \(D\), \(F\), \(G\) et \(H\).
+
+(b) \(B\), \(C\) et \(D\) sont reliés de proche en proche : ils forment une classe, à laquelle s'ajoutent les points de bord \(A\) (voisin de \(B\)) et \(E\) (voisin de \(D\)). \(F\), \(G\) et \(H\), centraux et voisins deux à deux, forment une seconde classe. Aucun point n'est du bruit.
+
+(c) Les \(k\)-means à deux classes séparent aussi \(\{A,B,C,D,E\}\) et \(\{F,G,H\}\), car les deux groupes sont compacts et bien séparés. Les deux méthodes s'accordent ici ; elles divergent lorsque les classes ont des formes allongées ou courbes, ou en présence de points isolés, que DBSCAN classe comme bruit.""")]
+FIN_EN['B.7.4b'] = [(r"""DBSCAN is applied with \(\varepsilon=1.5\) and \(m=3\) (the point itself included), and the Euclidean distance, to the following eight points of the plane: \(A=(0,0)\), \(B=(1,0)\), \(C=(2,0)\), \(D=(3,0)\), \(E=(4.2,\,0)\), \(F=(8,0)\), \(G=(9,0)\) and \(H=(9,1)\).
+
+(a) Determine the \(\varepsilon\)-neighbourhood of each point and the list of core points.
+
+(b) Deduce the clusters, the border points and the noise.
+
+(c) What would two-cluster \(k\)-means give? Comment.""",
+r"""(a) Neighbourhoods (point included): \(A:\{A,B\}\); \(B:\{A,B,C\}\); \(C:\{B,C,D\}\); \(D:\{C,D,E\}\), since \(d(D,E)=1.2\); \(E:\{D,E\}\); and, since \(d(F,G)=d(G,H)=1\) and \(d(F,H)=\sqrt{2}\approx 1.41\leq 1.5\), \(F\), \(G\) and \(H\) each have the neighbourhood \(\{F,G,H\}\). The core points are those whose neighbourhood contains at least 3 points: \(B\), \(C\), \(D\), \(F\), \(G\) and \(H\).
+
+(b) \(B\), \(C\) and \(D\) are linked step by step: they form a cluster, to which the border points \(A\) (neighbour of \(B\)) and \(E\) (neighbour of \(D\)) are added. \(F\), \(G\) and \(H\), core points and pairwise neighbours, form a second cluster. No point is noise.
+
+(c) Two-cluster \(k\)-means also separate \(\{A,B,C,D,E\}\) and \(\{F,G,H\}\), because the two groups are compact and well separated. The two methods agree here; they diverge when the clusters have elongated or curved shapes, or in the presence of isolated points, which DBSCAN classifies as noise.""")]
+TITRES['B.7.4b'] = ['DBSCAN à la main sur huit points']
+TITRES_EN['B.7.4b'] = ['DBSCAN by hand on eight points']
+
+GL += [
+    ('regularisation', 'Régularisation', 'regularisation', ['régularisation'], 'B.2.1r',
+     'Technique qui limite la complexité d’un modèle en pénalisant la taille de ses coefficients, comme la régression ridge, le lasso ou l’elastic net ; le poids de la pénalité se choisit par validation croisée.'),
+    ('elastic-net', 'Elastic net', 'elastic net', ['elastic net'], 'B.2.1r',
+     'Régression pénalisée par une combinaison des pénalités ridge et lasso : elle sélectionne des variables tout en gardant ensemble les variables très corrélées.'),
+    ('analyse-discriminante', 'Analyse discriminante linéaire', 'linear discriminant analysis', ['analyse discriminante linéaire', 'analyse discriminante'], 'B.2.1l',
+     'Méthode de classement qui suppose, dans chaque classe, une loi normale de même matrice de variance et applique la règle de Bayes ; les frontières entre classes sont des hyperplans.'),
+    ('bayes-naif', 'Classifieur bayésien naïf', 'naive Bayes classifier', ['classifieur bayésien naïf', 'Bayes naïf'], 'B.2.1l',
+     'Méthode de classement qui suppose les variables indépendantes dans chaque classe, estime la loi de chacune séparément et applique la règle de Bayes.'),
+    ('dbscan', 'DBSCAN', 'DBSCAN', ['DBSCAN'], 'B.7.4b',
+     'Méthode de classification qui définit une classe comme une région dense, réunissant des points centraux, dont le \\(\\varepsilon\\)-voisinage compte au moins \\(m\\) points, et leurs points de bord ; les points isolés forment le bruit.'),
+]
+GL_EN += [
+    ('regularisation', 'Regularisation', 'regularisation', ['regularisation'], 'B.2.1r',
+     'Technique that limits the complexity of a model by penalising the size of its coefficients, like ridge regression, the lasso or the elastic net; the weight of the penalty is chosen by cross-validation.'),
+    ('elastic-net', 'Elastic net', 'elastic net', ['elastic net'], 'B.2.1r',
+     'Regression penalised by a combination of the ridge and lasso penalties: it selects variables while keeping highly correlated variables together.'),
+    ('analyse-discriminante', 'Linear discriminant analysis', 'linear discriminant analysis', ['linear discriminant analysis', 'discriminant analysis'], 'B.2.1l',
+     'Classification method that assumes, in each class, a normal distribution with the same variance matrix and applies Bayes’ rule; the boundaries between classes are hyperplanes.'),
+    ('bayes-naif', 'Naive Bayes classifier', 'naive Bayes classifier', ['naive Bayes classifier', 'naive Bayes'], 'B.2.1l',
+     'Classification method that assumes the variables independent within each class, estimates the distribution of each separately and applies Bayes’ rule.'),
+    ('dbscan', 'DBSCAN', 'DBSCAN', ['DBSCAN'], 'B.7.4b',
+     'Clustering method that defines a cluster as a dense region, gathering core points, whose \\(\\varepsilon\\)-neighbourhood contains at least \\(m\\) points, and their border points; isolated points form the noise.'),
+]
+
+PY['B.2.1r'] = ['import numpy as np\nimport pandas as pd\nfrom sklearn.preprocessing import PolynomialFeatures, StandardScaler\nfrom sklearn.linear_model import LinearRegression, RidgeCV, LassoCV\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nimport statsmodels.api as sm\nhp = sm.datasets.get_rdataset("HousePrices", "AER").data\ny = np.log(hp["price"])\nbase = pd.get_dummies(hp.drop(columns="price"), drop_first=True).astype(float)\nX = PolynomialFeatures(degree=2, interaction_only=True, include_bias=False).fit_transform(base)  # Variables et interactions deux à deux\nprint(X.shape)\nX_app, X_test, y_app, y_test = train_test_split(X, y, train_size=400, random_state=1)  # Partage différent de celui de R\neqm = lambda m: np.mean((y_test - m.fit(X_app, y_app).predict(X_test)) ** 2)  # Erreur quadratique moyenne sur le jeu de test\nmco = LinearRegression()\nridge = make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(-3, 4, 100)))  # Ridge, lambda choisi par validation croisée\nlasso = make_pipeline(StandardScaler(), LassoCV(cv=10, random_state=1, max_iter=50000))  # Lasso, lambda choisi par validation croisée à 10 blocs\nprint(round(eqm(mco), 4), round(eqm(ridge), 4), round(eqm(lasso), 4))\nprint((lasso[-1].coef_ != 0).sum())  # Nombre de variables retenues par le lasso']
+PY['B.2.1l'] = ['import numpy as np\nfrom sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split, cross_val_score, LeaveOneOut\nfrom sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nfrom sklearn.naive_bayes import GaussianNB\nfrom sklearn.metrics import confusion_matrix\niris = load_iris(as_frame=True)\nX_app, X_test, y_app, y_test = train_test_split(iris.data, iris.target, test_size=30, random_state=1,\n                                                stratify=iris.target)  # Partage différent de celui de R\nadl = LinearDiscriminantAnalysis().fit(X_app, y_app)\nprint(adl.means_.round(2))  # Moyennes des variables dans chaque classe\nprint(confusion_matrix(y_test, adl.predict(X_test)), adl.score(X_test, y_test))\nprint(adl.explained_variance_ratio_.round(3))  # Part de la séparation portée par chaque axe discriminant\nnb = GaussianNB().fit(X_app, y_app)\nprint(confusion_matrix(y_test, nb.predict(X_test)), nb.score(X_test, y_test))\nprint(cross_val_score(LinearDiscriminantAnalysis(), iris.data, iris.target, cv=LeaveOneOut()).mean())  # Validation croisée « un contre tous »']
+PY['B.7.4b'] = ['import numpy as np\nimport pandas as pd\nfrom sklearn.cluster import DBSCAN, KMeans\nfrom sklearn.neighbors import NearestNeighbors\nt = np.linspace(0, np.pi, 100)\nbruit = lambda u, a: 0.06 * np.sin(a * u)  # Perturbation déterministe : mêmes données en R et en Python\nlune1 = np.column_stack([np.cos(t) + bruit(t, 37), np.sin(t) + bruit(t, 53)])\nlune2 = np.column_stack([1 - np.cos(t) + bruit(t, 41), 0.5 - np.sin(t) + bruit(t, 29)])\nisoles = np.column_stack([[-1.2, 2.3, 0.5, 1.6, -0.6, 2.4], [-0.8, 1.1, 1.6, -0.9, 0.6, -0.2]])\nx = np.vstack([lune1, lune2, isoles])  # 206 points : deux demi-lunes et six points isolés\ngroupe = np.repeat(["lune 1", "lune 2", "isolé"], [100, 100, 6])\ndist, _ = NearestNeighbors(n_neighbors=5).fit(x).kneighbors(x)\nd4 = np.sort(dist[:, 4])  # Distance au 4e plus proche voisin (la colonne 0 est le point lui-même)\nprint(np.quantile(d4, [0.5, 0.9, 0.97, 0.99]).round(3))\ndb = DBSCAN(eps=0.2, min_samples=5).fit(x)  # min_samples compte le point lui-même, comme minPts\nprint(pd.crosstab(db.labels_, groupe))  # Classe -1 : bruit\nkm = KMeans(n_clusters=2, n_init=25, random_state=1).fit(x)\nprint(pd.crosstab(km.labels_, groupe))']

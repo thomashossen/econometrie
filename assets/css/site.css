@@ -121,6 +121,8 @@ h1.titre .num { color: var(--faint); font-weight: 500; margin-right: .3em; }
 .prose ol > li { counter-increment: it; position: relative; }
 .prose ol > li::before { content: '(' counter(it) ')'; position: absolute; left: -32px; width: 26px; text-align: right; font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--accent); }
 .prose ol ol > li::before { content: '(' counter(it, lower-alpha) ')'; }
+.prose ol:has(> li:nth-child(10)) { padding-left: 38px; }
+.prose ol:has(> li:nth-child(10)) > li::before { left: -38px; width: 32px; }
 .prose ol[type="A"] > li::before { content: counter(it, upper-alpha) "."; }
 .prose ul { list-style: none; }
 .prose ul > li { position: relative; }
@@ -486,6 +488,18 @@ pre[hidden], .lab-r[hidden], .lab-py[hidden] { display: none; }
 
 /* Formule courte et ponctuation qui la suit : jamais séparées par un retour à la ligne */
 .colle { white-space: nowrap; }
+/* Une formule en ligne trop longue peut passer à la ligne à ses relations et opérateurs (coupures prévues par KaTeX),
+   la ponctuation qui la suit restant collée à sa fin */
+.colle .katex-html { white-space: normal; }
+/* Le MathML caché de KaTeX est positionné en absolu : rattaché à sa formule, il ne déborde plus des zones qui défilent */
+.katex { position: relative; }
+/* Code en ligne : coupure possible des adresses et appels longs */
+.prose p code, .prose li code, .prose td code { overflow-wrap: anywhere; }
+.prose p, .prose li { overflow-wrap: break-word; }
+details.repli > summary { max-width: 100%; flex-wrap: wrap; }
+/* Formule en ligne plus large que la colonne (téléphone) : site.js la place sur une ligne qui défile */
+.trop-large { display: block; overflow-x: auto; overflow-y: hidden; white-space: nowrap; max-width: 100%; padding: 6px 0; }
+.trop-large .katex-html { white-space: nowrap; }
 
 /* Bascule de langue (FR / EN) */
 .outils a.langue { margin-left: 6px; padding: 3px 10px; border: 1px solid var(--accent-rule); border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; color: var(--accent); }

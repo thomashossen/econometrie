@@ -280,3 +280,63 @@ R += [
     ('chap98_intro_ia.tex', "Ce chapitre se concentre sur les algorithmes d'apprentissage supervisé:",
      "Les deux premiers chapitres se concentrent sur les algorithmes d'apprentissage supervisé:"),
 ]
+
+# 4.1.3 : test de Jarque-Bera ; 4.2.3 : test RESET de Ramsey ; 3.6.3 : régression lasso (décembre 2026)
+_JB = r"""Le test de \citet{JarqueBera1980}, très employé en économétrie, procède autrement : plutôt que de comparer toute la distribution des observations à la loi normale, il en vérifie deux propriétés, la symétrie et l'épaisseur des queues. On note $\overline{X}$ la moyenne empirique des observations et, pour tout entier $r$ au moins égal à 2, $m_r:=\frac{1}{n}\sum_{i=1}^n\left(X_i-\overline{X}\right)^r$ leur moment centré empirique d'ordre $r$. Le \emph{coefficient d'asymétrie} empirique $S:=m_3/m_2^{3/2}$ est nul pour une distribution symétrique, et le \emph{coefficient d'aplatissement} empirique $K:=m_4/m_2^2$ vaut 3 pour une loi normale.
+
+\begin{prop}[Test de Jarque-Bera]
+On suppose que les observations $X_1,\ldots,X_n$ sont indépendantes et de même loi. On veut tester l'hypothèse nulle $(H_0)$ selon laquelle elles suivent une loi normale contre l'hypothèse alternative $(H_1)$ selon laquelle elles n'en suivent pas. Sous l'hypothèse nulle, la statistique suivante suit asymptotiquement une loi du $\chi^2$ à deux degrés de liberté :
+$$\text{JB}:=\dfrac{n}{6}\left(S^2+\dfrac{(K-3)^2}{4}\right)$$
+On rejette donc la normalité au niveau $\alpha$ si, et seulement si, JB dépasse le quantile d'ordre $1-\alpha$ de cette loi, qui vaut 5,99 pour $\alpha=5~\%$.
+\end{prop}
+
+Sous l'hypothèse de normalité, $\sqrt{n}\,S$ et $\sqrt{n}\,(K-3)$ sont asymptotiquement indépendantes et suivent des lois normales centrées de variances respectives 6 et 24 : JB est la somme des carrés de deux variables asymptotiquement normales centrées réduites, ce qui explique la loi du $\chi^2$ à deux degrés de liberté, présentée à la sous-section~\lien{4.2.1}. Par exemple, pour $n=200$ résidus dont le coefficient d'asymétrie vaut 0,4 et le coefficient d'aplatissement 3,8, on obtient $\text{JB}=\frac{200}{6}\left(0{,}16+\frac{0{,}64}{4}\right)\approx 10{,}7$, valeur supérieure à 5,99 : on rejette la normalité au niveau de 5~\%. Le test étant asymptotique, la loi du $\chi^2$ approche mal celle de JB dans les petits échantillons, où l'on préfère le test de Shapiro-Wilk. En \texttt{R}, la commande \texttt{jarque.bera.test(df\$res)} du package \texttt{tseries} réalise le test ; en \texttt{Python}, c'est la fonction \texttt{jarque\_bera} de \texttt{scipy.stats}.
+
+"""
+
+_RESET = r"""Une application courante du test de Fisher porte sur la forme fonctionnelle du modèle. Le test RESET (\emph{regression equation specification error test}) de \citet{Ramsey1969} examine si des fonctions non linéaires des régresseurs améliorent significativement l'ajustement, ce qui signalerait une relation mal spécifiée ou une variable omise.
+
+\begin{prop}[Test RESET de Ramsey]
+Soit $q$ un entier au moins égal à 2. On estime par les MCO le modèle $Y_i=b_0+b_1X_{1,i}+\cdots+b_kX_{k,i}+u_i$ et l'on note $\widehat{Y}_i$ ses valeurs ajustées. On estime ensuite le modèle augmenté des puissances de ces valeurs ajustées :
+$$Y_i=b_0+b_1X_{1,i}+\cdots+b_kX_{k,i}+\gamma_2\widehat{Y}_i^2+\cdots+\gamma_q\widehat{Y}_i^q+v_i$$
+Le test RESET est le test de Fisher de l'hypothèse nulle $(H_0):\gamma_2=\cdots=\gamma_q=0$, qui compte $p=q-1$ contraintes. Sous l'hypothèse nulle et les hypothèses du modèle linéaire gaussien, la statistique suit une loi de Fisher à $q-1$ et $n-(k+1)-(q-1)$ degrés de liberté.
+\end{prop}
+
+Les puissances de $\widehat{Y}_i$ combinent les carrés, les cubes et les produits croisés des régresseurs sans les ajouter un à un, ce qui économise des degrés de liberté. Le plus souvent, on retient $q=3$, c'est-à-dire le carré et le cube. Par exemple, avec $n=50$ observations et $k=2$ régresseurs, si la somme des carrés des résidus vaut 120 dans le modèle initial et 96 dans le modèle augmenté avec $q=3$, on obtient :
+$$\widehat{F}=\dfrac{120-96}{96}\times\dfrac{50-3-2}{2}=5{,}625$$
+Cette valeur dépasse le quantile d'ordre 0,95 de la loi de Fisher à 2 et 45 degrés de liberté, qui vaut environ 3,20 : on rejette la forme linéaire au niveau de 5~\%. Un rejet ne dit pas quelle forme retenir : on essaie alors une transformation logarithmique, un terme quadratique ou une interaction, puis on refait le test. En \texttt{R}, la commande \texttt{resettest(reg, power = 2:3)} du package \texttt{lmtest} réalise le test ; en \texttt{Python}, c'est la fonction \texttt{linear\_reset} de \texttt{statsmodels.stats.diagnostic}.
+
+"""
+
+_LASSO = r"""
+
+L'estimateur \emph{ridge} est aussi la solution d'un problème de minimisation : le gradient de $\textbf{b}\mapsto\Vert\textbf{Y}-\textbf{X}\textbf{b}\Vert^2+\lambda\Vert\textbf{b}\Vert^2$ vaut $-2\textbf{X}^T\left(\textbf{Y}-\textbf{X}\textbf{b}\right)+2\lambda\textbf{b}$, et il s'annule si, et seulement si, $\left(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_{k+1}\right)\textbf{b}=\textbf{X}^T\textbf{Y}$. La somme des carrés des résidus y est pénalisée par le carré de la norme euclidienne des coefficients. \citet{Tibshirani1996} propose de la pénaliser par la somme de leurs valeurs absolues : c'est la régression \emph{lasso} (\emph{least absolute shrinkage and selection operator}). Les régresseurs sont alors centrés et réduits, pour que la pénalité traite toutes les variables de la même façon, et la constante n'est pas pénalisée. Dans la suite, on suppose la variable expliquée et les régresseurs centrés : le modèle ne comporte pas de constante, et la matrice $\textbf{X}$ a $k$ colonnes.
+
+\begin{defi}[Régression \emph{lasso}]
+Soit $\lambda$ un réel strictement positif. L'estimateur \emph{lasso} est défini par :
+$$\widehat{\textbf{b}}_{\emph{lasso}}\in\underset{\textbf{b}\in\mathbb{R}^k}{\text{arg min}}\left(\Vert\textbf{Y}-\textbf{X}\textbf{b}\Vert^2+\lambda\dsum{j=1}{k}\vert b_j\vert\right)$$
+\end{defi}
+
+Contrairement à l'estimateur \emph{ridge}, l'estimateur \emph{lasso} n'a pas, en général, d'expression explicite, car la valeur absolue n'est pas dérivable en 0 : on le calcule par des algorithmes itératifs. Le cas de régresseurs orthonormés éclaire toutefois la différence entre les deux pénalités.
+
+\begin{prop}[\emph{Ridge} et \emph{lasso} pour des régresseurs orthonormés]
+On suppose que $\textbf{X}^T\textbf{X}=\textbf{I}_k$ et l'on note $\widehat{b}_j$ la $j$-ème coordonnée de l'estimateur des MCO $\widehat{\textbf{b}}=\textbf{X}^T\textbf{Y}$. Alors, pour tout entier $j$ compris entre 1 et $k$, l'estimateur \emph{ridge} associé à la pénalité $\lambda\Vert\textbf{b}\Vert^2$ a pour $j$-ème coordonnée $\widehat{b}_j/(1+\lambda)$, et l'estimateur \emph{lasso} a pour $j$-ème coordonnée :
+$$\widehat{b}_{j,\emph{lasso}}=\text{signe}\left(\widehat{b}_j\right)\max\left(\vert\widehat{b}_j\vert-\dfrac{\lambda}{2}\,,\,0\right)$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Séparation.} Comme $\textbf{X}^T\textbf{X}=\textbf{I}_k$ et $\textbf{X}^T\textbf{Y}=\widehat{\textbf{b}}$, on a, pour tout $\textbf{b}$ de $\mathbb{R}^k$, $\Vert\textbf{Y}-\textbf{X}\textbf{b}\Vert^2=\Vert\textbf{Y}\Vert^2-2\textbf{b}^T\widehat{\textbf{b}}+\textbf{b}^T\textbf{b}=\Vert\textbf{Y}\Vert^2+\sum_{j=1}^k\left(b_j^2-2b_j\widehat{b}_j\right)$. Les deux critères pénalisés se séparent donc en $k$ problèmes à une seule variable.
+\item \textsc{\emph{Ridge}.} La fonction $b\mapsto(1+\lambda)b^2-2b\widehat{b}_j$ est minimale lorsque sa dérivée $2(1+\lambda)b-2\widehat{b}_j$ s'annule, soit en $b=\widehat{b}_j/(1+\lambda)$.
+\item \textsc{\emph{Lasso}.} La fonction $f:b\mapsto b^2-2b\widehat{b}_j+\lambda\vert b\vert$ est strictement convexe. Sur $]0,+\infty[$, sa dérivée $2b-2\widehat{b}_j+\lambda$ s'annule en $\widehat{b}_j-\lambda/2$, qui appartient à cet intervalle si, et seulement si, $\widehat{b}_j>\lambda/2$. De même, sur $]-\infty,0[$, la dérivée $2b-2\widehat{b}_j-\lambda$ s'annule en $\widehat{b}_j+\lambda/2$, qui est négatif si, et seulement si, $\widehat{b}_j<-\lambda/2$. Si $\vert\widehat{b}_j\vert\leq\lambda/2$, la dérivée est positive sur $]0,+\infty[$ et négative sur $]-\infty,0[$, et le minimum est atteint en 0. Ces trois cas donnent la formule annoncée.
+\end{itemize}
+\end{proof}
+
+La régression \emph{ridge} réduit tous les coefficients dans la même proportion, sans en annuler aucun ; le \emph{lasso} les réduit tous d'une même quantité et annule ceux dont l'estimation des MCO est petite en valeur absolue. Il opère ainsi une \emph{sélection de variables} : plus $\lambda$ est grand, moins le modèle retenu compte de régresseurs. Par exemple, avec $\lambda=1$ et des estimations des MCO égales à 2, $-0{,}3$ et 0,8, la régression \emph{ridge} donne 1, $-0{,}15$ et 0,4, tandis que le \emph{lasso} donne 1,5, 0 et 0,3. Comme pour la régression \emph{ridge}, on choisit $\lambda$ par validation croisée (page~\lien{B.2.1a} du cours de data mining). La pénalité \emph{elastic net}, somme pondérée des deux, combine la sélection opérée par le \emph{lasso} et la stabilité de la régression \emph{ridge} lorsque des régresseurs sont très corrélés. En \texttt{R}, la fonction \texttt{glmnet} du package du même nom estime ces modèles (\texttt{alpha = 1} pour le \emph{lasso}, \texttt{alpha = 0} pour la régression \emph{ridge}), et \texttt{cv.glmnet} choisit $\lambda$ par validation croisée ; en \texttt{Python}, ce sont les classes \texttt{Lasso} et \texttt{LassoCV} de \texttt{sklearn.linear\_model}."""
+
+R += [
+    (Q, "Parfois, le fait de supposer les perturbations normales quoi qu'il en soit", _JB + "Parfois, le fait de supposer les perturbations normales quoi qu'il en soit"),
+    (Q, "\\section{Tester l'absence d'autocorrélation entre les erreurs}", _RESET + "\\section{Tester l'absence d'autocorrélation entre les erreurs}"),
+    (C3, "alors on privilégiera la régression \\emph{ridge}.\n", "alors on privilégiera la régression \\emph{ridge}." + _LASSO + "\n"),
+]
+R.append((C3, "\\subsection{La régression \\emph{ridge}}", "\\subsection{Les régressions \\emph{ridge} et \\emph{lasso}}"))

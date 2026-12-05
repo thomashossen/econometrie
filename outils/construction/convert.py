@@ -311,6 +311,8 @@ def _table_fisher(niveau):
 
 # Tables de Fisher : une seule table par niveau de risque ; intertitres sans lettre
 # (les \\input sont déjà inclus : on reconnaît les tables à leur contenu)
+# Économétrie appliquée 1.3 : l'encadré « Ce qu'il faut retenir du chapitre » est repris dans la page de conclusion 1.4 (plus/fiche_ea1.tex)
+RETOUCHES.append(('chap97_exercices.tex', r'\\bigskip\s*\\begin\{retenir\}\s*Pour réaliser une \\og bonne\\fg\{\} étude économétrique.*?\\end\{retenir\}', ''))
 RETOUCHES.append(('chap99_annexes.tex', r'\\newpage\s*\\paragraph\{[abc]\) Niveau de risque [^\n]*?\(suite\)\.\}.*?\\end\{table\}', ''))
 
 

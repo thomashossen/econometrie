@@ -336,3 +336,9 @@ from cp.cp_donnees import PY as _PY_CP  # noqa: E402
 for _page, _blocs in sorted(_PY_CP.items()):
     PAGES[_page] = (len(PY), len(PY) + len(_blocs))
     PY.extend(_blocs)
+
+# Pages ajoutées dans des chapitres existants : voir plus/plus_donnees.py
+from plus.plus_donnees import PY as _PY_PL  # noqa: E402
+for _page, _blocs in sorted(_PY_PL.items()):
+    PAGES[_page] = (len(PY), len(PY) + len(_blocs))
+    PY.extend(_blocs)

@@ -12,7 +12,7 @@ import texparse as T  # noqa: E402
 import decoupe as D  # noqa: E402
 from ts import aligner as A  # noqa: E402
 
-FICHIERS = ['kmeans.tex', 'evaluation.tex', 'fiche1.tex', 'fiche2.tex', 'fiche3.tex', 'fiche4.tex', 'fiche5.tex', 'fiche6.tex', 'silhouette.tex', 'preparation.tex', 'boosting.tex', 'knn.tex', 'fiche0.tex', 'modeles.tex']
+FICHIERS = ['kmeans.tex', 'evaluation.tex', 'fiche1.tex', 'fiche2.tex', 'fiche3.tex', 'fiche4.tex', 'fiche5.tex', 'fiche6.tex', 'silhouette.tex', 'preparation.tex', 'boosting.tex', 'knn.tex', 'fiche0.tex', 'modeles.tex', 'regularisation.tex', 'discriminante.tex', 'dbscan.tex']
 
 
 def lire(chemin):

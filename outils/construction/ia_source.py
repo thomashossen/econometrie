@@ -411,6 +411,65 @@ def _qcm(bloc_ex, bloc_co):
 # Figures de l'avant-propos : étiquettes qui se chevauchaient une fois rendues
 RETOUCHES += [('  \\node[align=center] at (-0.85,0) {\\bfseries Traitement\\\\ \\bfseries du langage\\\\(NLP)};\n  \\node[align=center] at (3.6,0) {\\bfseries Apprentissage\\\\ \\bfseries automatique\\\\(ML)};', '  \\node[align=center] at (-1.0,-0.2) {\\bfseries Traitement\\\\ \\bfseries du langage\\\\(NLP)};\n  \\node[align=center] at (3.8,-0.2) {\\bfseries Apprentissage\\\\ \\bfseries automatique\\\\(ML)};'), ('  \\node[align=center, font=\\footnotesize] at (1.4,0) {NLP moderne\\\\(statistique,\\\\neuronal)};\n  \\node[align=center, font=\\scriptsize\\itshape] at (-0.5,1.5) {NLP symbolique\\\\(règles écrites à la main)};\n  \\node[align=center, font=\\scriptsize\\itshape] at (3.15,1.5) {Vision, audio,\\\\prévision, fraude\\ldots};', '  \\node[align=center, font=\\scriptsize] at (1.4,0) {NLP\\\\moderne\\\\(statistique,\\\\neuronal)};\n  \\node[align=center, font=\\scriptsize\\itshape] at (-0.95,1.35) {NLP symbolique\\\\(règles écrites\\\\à la main)};\n  \\node[align=center, font=\\scriptsize\\itshape] at (3.75,1.35) {Vision, audio,\\\\prévision,\\\\fraude\\ldots};'), ("  \\node[align=center, font=\\scriptsize] at (8.75,1.35) {Distribution sur le vocabulaire\\\\ $\\rightarrow$ on \\emph{tire} un \\emph{token}, on l'ajoute, on recommence};", "  \\node[align=center, font=\\scriptsize] at (8.3,2.0) {Distribution sur le vocabulaire\\\\ $\\rightarrow$ on \\emph{tire} un \\emph{token}, on l'ajoute, on recommence};")]
 
+
+# Panorama de l'IA mis à jour en décembre 2026 (modèles, abonnements, tarifs d'API)
+RETOUCHES += [
+    ("Anthropic, par exemple, distingue mi-2026 trois gammes -- {Haiku}, {Sonnet} et {Opus} -- par ordre croissant de puissance, de latence et de coût; OpenAI propose des variantes de GPT plus ou moins rapides et plus ou moins orientées vers le raisonnement; Google sépare ses modèles {Flash}, optimisés pour la vitesse et le faible coût, de ses modèles {Pro}, plus capables mais plus onéreux.",
+     "Anthropic, par exemple, distingue en décembre 2026 quatre gammes -- {Haiku}, {Sonnet}, {Opus} et, au-dessus, {Fable} -- par ordre croissant de puissance, de latence et de coût; OpenAI décline sa famille GPT-6 en trois modèles, {Luna} (rapide et économique), {Sol} (généraliste) et {Astra} (raisonnement de pointe); Google sépare ses modèles {Flash}, optimisés pour la vitesse et le faible coût, de ses modèles Gemini~4 ({Hydrogen}, {Neon} et {Carbon}), plus capables mais plus onéreux."),
+    ("(par exemple GPT-5.5, Gemini~3.1~Pro ou Claude Opus~4.8 mi-2026)",
+     "(par exemple GPT-6.1 Sol, Gemini~4 Carbon ou Claude Opus~5.5 en décembre 2026)"),
+    ("À la mi-2026, la génération d'images dans ChatGPT repose sur un modèle dédié",
+     "En décembre 2026, la génération d'images dans ChatGPT repose sur un modèle dédié"),
+    ("Mi-2026, la famille Gemini de Google est fréquemment citée",
+     "En décembre 2026, la famille Gemini de Google est fréquemment citée"),
+    ("\\textbf{Modèles souvent cités (mi-2026)}", "\\textbf{Modèles souvent cités (décembre 2026)}"),
+    ("Modèles à poids ouverts en local (Llama)", "Modèles à poids ouverts en local (Llama, Mistral, Qwen, gpt-oss)"),
+    ("À la mi-2026, une structure commune se dégage nettement chez les principaux fournisseurs",
+     "En décembre 2026, une structure commune se dégage nettement chez les principaux fournisseurs"),
+    ("située autour de 24~euros par mois,", "située autour de 20~dollars hors taxes par mois (24~euros toutes taxes comprises),"),
+    ("Ainsi ChatGPT propose une formule {Plus} à environ 20~dollars et des formules {Pro} à 100 puis 200~dollars; Claude une formule {Pro} à 20~dollars et une formule {Max} échelonnée de 100 à 200~dollars; Gemini une formule {AI~Pro} à environ 20~dollars et une formule {AI~Ultra} autour de 100~dollars; Perplexity une formule \\emph{Pro} à 20~dollars et une formule {Max} à 200~dollars (montant hors TVA à chaque fois).",
+     "Ainsi ChatGPT propose une formule d'entrée {Go} à 8~dollars, une formule {Plus} à 20~dollars et trois formules {Pro} à 100, 200 et 500~dollars; Claude une formule {Pro} à 20~dollars, une formule {Max} à 100~dollars et une formule {Ultra} à 200~dollars; Google une formule {AI~Plus} à 8~dollars, une formule {AI~Pro} à 20~dollars et deux formules {AI~Ultra} à 100 et 200~dollars; Perplexity une formule \\emph{Pro} à 20~dollars et une formule {Max} à 200~dollars (montants hors taxes à chaque fois)."),
+    ("ChatGPT (OpenAI)   & Oui & Plus: environ 20 euros & Pro: environ 200 euros \\\\\nClaude (Anthropic) & Oui & Pro: environ 20 euros  & Max: de 100 à 200 euros \\\\\nGemini (Google)    & Oui & AI~Pro: environ 20 euros & AI~Ultra: environ 200 euros \\\\\nPerplexity         & Oui & Pro: environ 20 euros  & Max: environ 200 euros \\\\\nCopilot (Microsoft)& Chat gratuit & Pro: environ 20 euros (individuel) & Entreprise: environ 30 euros par poste + licence Office 365 \\\\",
+     "ChatGPT (OpenAI)   & Oui & Go: 8 dollars; Plus: 20 dollars & Pro: 100, 200 ou 500 dollars \\\\\nClaude (Anthropic) & Oui & Pro: 20 dollars & Max: 100 dollars; Ultra: 200 dollars \\\\\nGemini (Google)    & Oui & AI~Plus: 8 dollars; AI~Pro: 20 dollars & AI~Ultra: 100 ou 200 dollars \\\\\nPerplexity         & Oui & Pro: 20 dollars & Max: 200 dollars \\\\\nCopilot (Microsoft)& Chat gratuit & Microsoft~365 Premium: 20 dollars (individuel) & Microsoft~365 Pro: 100 dollars; entreprise: 18 à 30 dollars par poste en plus de la licence Microsoft~365 \\\\"),
+    ("\\caption{Ordres de grandeur des prix mensuels des abonnements grand public et professionnels (mi-2026)}",
+     "\\caption{Prix mensuels des abonnements grand public et professionnels, hors taxes (décembre 2026)}"),
+    ("Mi-2026, le modèle {Sonnet}~4.6 de Claude est facturé environ 3~dollars par million de \\emph{tokens} d'entrée et 15~dollars par million en sortie, le modèle {Opus}~4.8 environ 5~dollars et 25~dollars, tandis que le modèle de pointe d'OpenAI, GPT~5.5 se situe autour de 5~dollars et 30~dollars, et un modèle {Pro} de Gemini autour de 2~dollars et 12~dollars.",
+     "En décembre 2026, le modèle {Sonnet}~5.5 de Claude est facturé 2~dollars par million de \\emph{tokens} d'entrée et 10~dollars par million en sortie, le modèle {Opus}~5.5 4~dollars et 20~dollars, tandis que le modèle généraliste d'OpenAI, GPT-6.1 Sol, se situe à 2~dollars et 10~dollars, son modèle de pointe GPT-6 Astra à 10~dollars et 50~dollars, et le modèle Gemini~4 Carbon de Google à 4~dollars et 20~dollars."),
+    ("# Tarifs indicatifs ($ / million de tokens)\n# 1. Modèle standard de gamme intermédiaire\nTARIF_E_STD = 3.0\nTARIF_S_STD = 15.0\n# 2. Petit modèle économique (open-source optimisé, etc.)\nTARIF_E_ECO = 0.5\nTARIF_S_ECO = 1.5",
+     "# Tarifs indicatifs ($ / million de tokens, décembre 2026)\n# 1. Modèle standard de gamme intermédiaire\nTARIF_E_STD = 2.0\nTARIF_S_STD = 10.0\n# 2. Petit modèle économique (open-source optimisé, etc.)\nTARIF_E_ECO = 0.1\nTARIF_S_ECO = 0.5"),
+    ("À la mi-2026, ces formules d'entreprise se situent typiquement autour de 25 à 40~dollars par poste et par mois",
+     "En décembre 2026, ces formules d'entreprise se situent typiquement autour de 20 à 40~dollars par poste et par mois"),
+    ("son tarif d'environ 30~dollars par utilisateur et par mois s'{ajoute}",
+     "son tarif d'environ 30~dollars par utilisateur et par mois pour les grandes organisations (18 à 21~dollars pour les structures de moins de 300 postes) s'{ajoute}"),
+    ("{GPT 5.3 Instant}, {Gemini 3.5 Flash}, {Claude 4.5 Haiku}, {Llama 3.1 8B}",
+     "{GPT-6 Luna}, {Gemini 3.8 Flash}, {Claude Haiku 5.5}, petits modèles {Qwen} ou {Gemma}"),
+    ("GPT 5.5, Claude 4.6 Sonnet, {Gemini 3.5 Thinking}", "{GPT-6.1 Sol}, {Claude Sonnet 5.5}, {Gemini 4 Neon}"),
+    ("GPT~5.5 Thinking, {Claude 4.8 Opus}, recherche approfondie activée",
+     "{GPT-6 Pro} (modèle Astra), {Claude Opus 5.5}, {Gemini 4 Carbon}, recherche approfondie activée"),
+    ("{Gemini 3.1 Pro}, {Claude 4.6 Sonnet}, GPT 5.5 Thinking", "{Gemini 4 Carbon}, {Claude Sonnet 5.5}, {GPT-6.1 Sol}"),
+    ("{Midjourney}, {DALL-E} (via ChatGPT), NanoBanana (via Gemini)", "{Midjourney}, {GPT Image} (via ChatGPT), {Nano Banana} (via Gemini)"),
+    ("{Llama 3.3 70B} (en local via Ollama), instances privées {Azure OpenAI}",
+     "{gpt-oss}, {Qwen} ou {Mistral} en local via Ollama, instances privées {Azure OpenAI}"),
+    ("\\caption{Grille de décision: du profil de la requête aux choix précis des modèles et outils}",
+     "\\caption{Grille de décision: du profil de la requête aux choix précis des modèles et outils (décembre 2026)}"),
+    ("\\myind{DeepSeek-R1} met l'accent sur le raisonnement explicite, utile pour la logique et les mathématiques.",
+     "\\myind{DeepSeek-R1} met l'accent sur le raisonnement explicite, utile pour la logique et les mathématiques. Les modèles {gpt-oss} d'OpenAI, de 20 et 120~milliards de paramètres, offrent un raisonnement réglable sous licence permissive."),
+    ("DeepSeek-R1 & variable & Raisonnement explicite, logique et mathématiques \\\\",
+     "DeepSeek-R1 & variable & Raisonnement explicite, logique et mathématiques \\\\\ngpt-oss (OpenAI) & 20 et 120 milliards & Raisonnement réglable, licence permissive \\\\"),
+    ("une formule coûtant une vingtaine d'euros par mois qui est le standard professionnel, des formules intensives à 100 euros mensuels minimum)",
+     "une formule coûtant une vingtaine de dollars par mois qui est le standard professionnel, des formules intensives de 100 à 500 dollars par mois)"),
+    ("pour un tarif typique de 25 à 40~dollars par poste,", "pour un tarif typique de 20 à 40~dollars par poste,"),
+    ("\\caption{Repères indicatifs sur quelques familles de modèles à poids ouverts}",
+     "\\caption{Repères indicatifs sur quelques familles de modèles à poids ouverts (décembre 2026)}"),
+]
+
+# Dates restées à « mi-2026 » dans le panorama et la conclusion du cours
+RETOUCHES += [
+    ("Mi-2026, ChatGPT s'appuie sur un modèle d'images dédié", "En décembre 2026, ChatGPT s'appuie sur un modèle d'images dédié"),
+    ("pour l'état du marché mi-2026", "pour l'état du marché en décembre 2026"),
+    ("l'état décrit est celui de mi-2026, et il aura changé", "l'état décrit est celui de décembre 2026, et il aura changé"),
+]
+
 _CACHE = {}
 
 

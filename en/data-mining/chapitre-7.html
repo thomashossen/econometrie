@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Introduction to unsupervised clustering | Data mining</title>
 <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=3f94e1b7">
-<link rel="stylesheet" href="../../assets/css/site.css?v=27edb2b3">
+<link rel="stylesheet" href="../../assets/css/site.css?v=237099c7">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="../" data-shared="../../" data-page="B.7" data-course="data-mining">
@@ -24,22 +24,26 @@
 </div>
 <div class="sec"><a href="../data-mining/1-3-evaluer-un-modele-compromis-biais-variance-validat.html">Evaluating a model: bias-variance trade-off, cross-validation and ROC curve</a>
 </div>
-<div class="sec"><a href="../data-mining/1-4-le-boosting.html">Boosting</a>
+<div class="sec"><a href="../data-mining/1-4-la-regularisation-ridge-lasso-et-elastic-net.html">Regularisation: ridge, lasso and elastic net</a>
 </div>
-<div class="sec"><a href="../data-mining/1-5-conclusion-sur-les-fondements-de-lapprentissage-su.html">Conclusion on the foundations of supervised learning</a>
+<div class="sec"><a href="../data-mining/1-5-le-boosting.html">Boosting</a>
+</div>
+<div class="sec"><a href="../data-mining/1-6-conclusion-sur-les-fondements-de-lapprentissage-su.html">Conclusion on the foundations of supervised learning</a>
 </div>
 </div></div>
 <div class="chap"><a href="../data-mining/chapitre-2.html"><span class="n">2</span><span>The main supervised machine learning models</span></a>
 <div class="secs">
 <div class="sec"><a href="../data-mining/2-1-les-k-plus-proches-voisins.html">The k nearest neighbours</a>
 </div>
-<div class="sec"><a href="../data-mining/2-2-des-arbres-de-decision-aux-forets-aleatoires.html">From decision trees to random forests</a>
+<div class="sec"><a href="../data-mining/2-2-analyse-discriminante-et-classifieur-bayesien-naif.html">Discriminant analysis and the naive Bayes classifier</a>
 </div>
-<div class="sec"><a href="../data-mining/2-3-premiere-approche-des-machines-a-support-vectoriel.html">A first look at support vector machines</a>
+<div class="sec"><a href="../data-mining/2-3-des-arbres-de-decision-aux-forets-aleatoires.html">From decision trees to random forests</a>
 </div>
-<div class="sec"><a href="../data-mining/2-4-introduction-aux-reseaux-de-neurones.html">Introduction to neural networks</a>
+<div class="sec"><a href="../data-mining/2-4-premiere-approche-des-machines-a-support-vectoriel.html">A first look at support vector machines</a>
 </div>
-<div class="sec"><a href="../data-mining/2-5-conclusion-sur-les-principaux-modeles-dapprentissa.html">Conclusion on the main supervised learning models</a>
+<div class="sec"><a href="../data-mining/2-5-introduction-aux-reseaux-de-neurones.html">Introduction to neural networks</a>
+</div>
+<div class="sec"><a href="../data-mining/2-6-conclusion-sur-les-principaux-modeles-dapprentissa.html">Conclusion on the main supervised learning models</a>
 </div>
 </div></div>
 <div class="chap"><a href="../data-mining/chapitre-3.html"><span class="n">3</span><span>From data warehouses to data mining: detecting interactions with ANOVA</span></a>
@@ -100,7 +104,9 @@
 </div>
 <div class="sec"><a href="../data-mining/7-4-indice-de-silhouette-et-regles-dassociation.html">Silhouette index and association rules</a>
 </div>
-<div class="sec"><a href="../data-mining/7-5-conclusion-sur-la-classification-non-supervisee.html">Conclusion on unsupervised clustering</a>
+<div class="sec"><a href="../data-mining/7-5-classification-par-densite-dbscan.html">Density-based clustering: DBSCAN</a>
+</div>
+<div class="sec"><a href="../data-mining/7-6-conclusion-sur-la-classification-non-supervisee.html">Conclusion on unsupervised clustering</a>
 </div>
 </div></div>
 <div class="sep"></div><a href="../exercices.html">All exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a>
@@ -109,14 +115,14 @@
 <div class="fil">Chapter 7</div><h1 class="titre">Introduction to unsupervised clustering</h1>
 <div class="prose">
 <p>In our application of PCA (to the decathlon), we had distinguished, from the correlation circle of the variables, two groups of variables (those associated with aerobic effort and those associated with anaerobic effort). However, it is not always possible to group variables simply, because no common denominator can be seen between the different groups. Yet the question of grouping (<em>clustering</em>) is fundamental. For example, in genetics, PCA reveals how close different species are; grouping will then bring out the groups of species most likely to share a common ancestor. Another example: in sociology, starting from a cloud of individuals with a multitude of characteristics (many variables), one would like to group them into social classes or categories; an objective <em>clustering</em> method is then needed so that the groupings are not too coloured by ideology. The aim of this part is therefore, starting from a cloud of points (individual-points or variable-points), to form objective and relevant groups.</p>
-<ul class="liste-sections"><li><a href="../data-mining/7-1-classification-ascendante-hierarchique.html"><span class="n">7.1</span>Hierarchical agglomerative clustering</a></li><li><a href="../data-mining/7-2-infinite-dendrogram-mise-en-pratique-de-la-cah.html"><span class="n">7.2</span>Infinite Dendrogram: HAC in practice</a></li><li><a href="../data-mining/7-3-quelques-mots-sur-les-k-means.html"><span class="n">7.3</span>A few words on k-means</a></li><li><a href="../data-mining/7-4-indice-de-silhouette-et-regles-dassociation.html"><span class="n">7.4</span>Silhouette index and association rules</a></li><li><a href="../data-mining/7-5-conclusion-sur-la-classification-non-supervisee.html"><span class="n">7.5</span>Conclusion on unsupervised clustering</a></li></ul>
+<ul class="liste-sections"><li><a href="../data-mining/7-1-classification-ascendante-hierarchique.html"><span class="n">7.1</span>Hierarchical agglomerative clustering</a></li><li><a href="../data-mining/7-2-infinite-dendrogram-mise-en-pratique-de-la-cah.html"><span class="n">7.2</span>Infinite Dendrogram: HAC in practice</a></li><li><a href="../data-mining/7-3-quelques-mots-sur-les-k-means.html"><span class="n">7.3</span>A few words on k-means</a></li><li><a href="../data-mining/7-4-indice-de-silhouette-et-regles-dassociation.html"><span class="n">7.4</span>Silhouette index and association rules</a></li><li><a href="../data-mining/7-5-classification-par-densite-dbscan.html"><span class="n">7.5</span>Density-based clustering: DBSCAN</a></li><li><a href="../data-mining/7-6-conclusion-sur-la-classification-non-supervisee.html"><span class="n">7.6</span>Conclusion on unsupervised clustering</a></li></ul>
 </div>
 <nav class="voisins" aria-label="Neighbouring pages"><a class="prec" href="../data-mining/6-5-conclusion-sur-lanalyse-des-correspondances-multip.html">← Conclusion on multiple correspondence analysis</a><a class="suiv" href="../data-mining/7-1-classification-ascendante-hierarchique.html">Hierarchical agglomerative clustering →</a></nav></article>
 <aside class="sommaire" aria-label="On this page"></aside></main>
 </div>
 <footer class="pied">© Thomas Hossen · All rights reserved</footer>
-<script src="../assets/js/donnees.js?v=488699f1"></script>
-<script src="../assets/js/glossaire-donnees.js?v=bb6ce4f5"></script>
-<script src="../../assets/js/site.js?v=24f80ec1"></script>
+<script src="../assets/js/donnees.js?v=f82db9c9"></script>
+<script src="../assets/js/glossaire-donnees.js?v=515821bf"></script>
+<script src="../../assets/js/site.js?v=226d5d47"></script>
 </body>
 </html>

@@ -2756,6 +2756,120 @@
     caption(fig, 'Tout ce que le modèle lit et écrit dans une conversation occupe sa fenêtre de contexte, mesurée en tokens : les instructions système, les documents joints, l’historique des échanges et la réponse elle-même. Au-delà de la fenêtre, les éléments les plus anciens sont tronqués ou la requête est refusée. Chaque token lu est aussi facturé lors d’un usage par API : un long historique coûte à chaque nouvel échange.');
   };
 
+  /* ---- Data mining : pénalisations ridge, lasso et elastic net (régresseurs orthonormés) ---- */
+  F['penalisation'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Variables retenues</div><div class="fi-grand" data-k style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var meth = choixListe(c, 'Pénalité', ['ridge', 'lasso', 'elastic net (moitié-moitié)']);
+    meth.value = 1;
+    var lam = curseur(c, 'Paramètre de pénalité λ', 0, 6, 1, 0.1);
+    var B = [2.4, -1.6, 1.1, 0.6, -0.35, 0.15];
+    function update() {
+      var L = lam.v(), m = +meth.value, a = [0, 1, 0.5][m]; lam.aff(fr(L, 1)); vider(z);
+      var P = B.map(function (b) { var s = (b > 0 ? 1 : -1) * Math.max(Math.abs(b) - a * L / 2, 0); return s / (1 + (1 - a) * L); });
+      var R = repere(z, { x: [0, 6], y: [-2, 3], xt: [], yt: [-2, -1, 0, 1, 2, 3], yf: function (v) { return fr(v, 0); }, label: 'Coefficients des moindres carrés et coefficients pénalisés' });
+      R.svg.style.width = '100%';
+      el('line', { x1: R.X(0), x2: R.X(6), y1: R.Y(0), y2: R.Y(0), stroke: '#c9ccd4' }, R.g);
+      B.forEach(function (b, i) {
+        var x = i + 0.5;
+        el('rect', { x: R.X(x - 0.38), y: R.Y(Math.max(b, 0)), width: R.X(0.36) - R.X(0), height: Math.abs(R.Y(b) - R.Y(0)), fill: '#d9dce3' }, R.g);
+        el('rect', { x: R.X(x + 0.02), y: R.Y(Math.max(P[i], 0)), width: R.X(0.36) - R.X(0), height: Math.max(Math.abs(R.Y(P[i]) - R.Y(0)), P[i] === 0 ? 0 : 1), fill: BLEU }, R.g);
+        txt(R.svg, R.X(x), R.h - R.mb + 18, 'b' + (i + 1));
+      });
+      var k = P.filter(function (v) { return v !== 0; }).length;
+      c.querySelector('[data-k]').textContent = k + ' / 6';
+      c.querySelector('[data-st]').textContent = m === 0 ? 'La régression ridge réduit chaque coefficient dans la même proportion, sans en annuler aucun.' : m === 1 ? 'Le lasso retranche λ/2 à chaque valeur absolue : les coefficients plus petits que ce seuil sont annulés.' : 'L’elastic net annule les plus petits coefficients, comme le lasso, et réduit les autres, comme la régression ridge.';
+    }
+    lien([meth, lam.inp], update);
+    update();
+    caption(fig, 'Avec des variables explicatives orthonormées, chaque coefficient pénalisé (en bleu) se déduit du coefficient des moindres carrés (en gris). La régression ridge le divise par 1 + λ ; le lasso le rapproche de 0 de λ/2 et l’annule s’il est plus petit que ce seuil ; l’elastic net, qui partage la pénalité entre les deux, fait les deux à la fois. Quand λ augmente, le lasso retient de moins en moins de variables.');
+  };
+
+  /* ---- Data mining : DBSCAN sur deux demi-lunes et six points isolés ---- */
+  F['dbscan'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Classes</div><div class="fi-grand" data-k style="font-size:26px"></div><div class="fi-petit">Points de bruit</div><div class="fi-grand" data-b style="font-size:26px"></div>');
+    var eps = curseur(c, 'Rayon ε', 0.05, 0.6, 0.2, 0.01);
+    var mm = curseur(c, 'Nombre minimal de points m', 2, 12, 5, 1);
+    var pts = [], k;
+    for (k = 0; k < 100; k++) { var t = Math.PI * k / 99; pts.push([Math.cos(t) + 0.06 * Math.sin(37 * t), Math.sin(t) + 0.06 * Math.sin(53 * t)]); }
+    for (k = 0; k < 100; k++) { var u = Math.PI * k / 99; pts.push([1 - Math.cos(u) + 0.06 * Math.sin(41 * u), 0.5 - Math.sin(u) + 0.06 * Math.sin(29 * u)]); }
+    [[-1.2, -0.8], [2.3, 1.1], [0.5, 1.6], [1.6, -0.9], [-0.6, 0.6], [2.4, -0.2]].forEach(function (q) { pts.push(q); });
+    var n = pts.length, D = [];
+    for (var i = 0; i < n; i++) { D.push([]); for (var j = 0; j < n; j++) D[i].push(Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1])); }
+    var COUL = [BLEU, ORANGE, VERT, ROUGE, '#7b4fb8', '#0f8b8d', '#a0522d', '#c2185b'];
+    function update() {
+      var e = eps.v(), m = mm.v(); eps.aff(fr(e, 2)); mm.aff(m); vider(z);
+      var vois = [], cl = new Array(n).fill(-1), central = [], nc = 0;
+      for (var i = 0; i < n; i++) { vois.push([]); for (var j = 0; j < n; j++) if (D[i][j] <= e) vois[i].push(j); central.push(vois[i].length >= m); }
+      for (i = 0; i < n; i++) {
+        if (!central[i] || cl[i] >= 0) continue;
+        var pile = [i]; cl[i] = nc;
+        while (pile.length) { var q = pile.pop(); if (!central[q]) continue; vois[q].forEach(function (r) { if (cl[r] < 0) { cl[r] = nc; pile.push(r); } }); }
+        nc++;
+      }
+      var R = repere(z, { x: [-1.5, 2.6], y: [-1.1, 1.8], xt: [-1, 0, 1, 2], yt: [-1, 0, 1], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 0); }, label: 'Classes trouvées par DBSCAN' });
+      R.svg.style.width = '100%';
+      var nb = 0;
+      pts.forEach(function (q, i) {
+        if (cl[i] < 0) { nb++; el('path', { d: 'M' + (R.X(q[0]) - 4) + ' ' + (R.Y(q[1]) - 4) + 'l8 8m0 -8l-8 8', stroke: GRIS, 'stroke-width': 1.6 }, R.g); }
+        else el('circle', { cx: R.X(q[0]), cy: R.Y(q[1]), r: central[i] ? 3.6 : 2.4, fill: COUL[cl[i] % COUL.length], opacity: central[i] ? 0.9 : 0.55 }, R.g);
+      });
+      c.querySelector('[data-k]').textContent = nc;
+      c.querySelector('[data-b]').textContent = nb;
+    }
+    lien([eps.inp, mm.inp], update);
+    update();
+    caption(fig, 'Un point est central si au moins m points, lui compris, se trouvent à une distance au plus ε ; une classe réunit des points centraux voisins de proche en proche et les points de bord qui les entourent (petits disques). Les croix grises sont le bruit. Avec ε = 0,2 et m = 5, DBSCAN retrouve les deux demi-lunes et isole presque tous les points isolés ; un ε trop petit morcelle les demi-lunes, un ε trop grand les fusionne.');
+  };
+
+  /* ---- Intelligence artificielle : la chaîne de déploiement GitHub, GitHub Actions, Render ---- */
+  F['deploiement'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Ce qui se passe</div><div class="fi-petit" data-st style="margin-top:6px;color:#16181d;font-size:14px;line-height:1.5"></div><div class="fi-petit" style="margin-top:12px">Que faire ?</div><div class="fi-petit" data-r style="margin-top:6px;color:#16181d;font-size:14px;line-height:1.5"></div>');
+    var sc = choixListe(c, 'Situation', ['un commit est envoyé sur main', 'le robot s’exécute', 'Build failed sur Render', 'jeton de Render expiré', 'collectes arrêtées', 'premier visiteur après un long calme']);
+    c.insertBefore(sc.parentNode, c.firstChild); sc.parentNode.style.marginBottom = '14px';
+    var noms = [['Poste local', 'modifier, tester'], ['Dépôt GitHub', 'branche main'], ['Render', 'construire, démarrer'], ['GitHub Actions', 'toutes les 15 min'], ['Release', 'base compressée'], ['Site en ligne', 'lit la base']];
+    var arcs = [[0, 1], [1, 2], [2, 5], [1, 3], [3, 4], [4, 5]];
+    var CAS = [
+      { on: [0, 1, 2, 5], a: [0, 1, 2], st: 'git push envoie le commit sur main ; Render récupère le code, le construit et redémarre le site en quelques minutes. La collecte suivante du robot utilisera aussi le nouveau code ; les données, rangées dans la release, ne sont pas touchées.', r: 'Rien : vérifier la page en ligne et les journaux du service.' },
+      { on: [1, 3, 4, 5], a: [3, 4, 5], st: 'Le runner récupère le code du dépôt et la base de la release, collecte et analyse les sources, puis republie la base. Le site télécharge la nouvelle base au plus tard cinq minutes plus tard.', r: 'Rien : chaque exécution apparaît en vert dans l’onglet Actions.' },
+      { on: [0, 1], a: [0, 1], ko: 2, st: 'Une dépendance est introuvable ou la version de Python ne convient pas : la construction échoue et le nouveau déploiement n’a pas lieu. Le site continue de servir le dernier déploiement réussi.', r: 'Lire le journal de construction, vérifier requirements.txt et PYTHON_VERSION, puis envoyer un commit correctif.' },
+      { on: [1, 3, 4, 2], a: [3, 4], ko: 5, st: 'Les journaux de Render affichent une erreur 401 ou 403 : le site ne peut plus télécharger la base. Il ne dispose au mieux que de sa dernière copie, perdue à la prochaine mise en veille.', r: 'Créer un nouveau jeton et le remplacer dans l’onglet Environment du service, jamais dans le code.' },
+      { on: [1, 2, 4, 5], a: [2, 5], ko: 3, st: 'Après soixante jours sans activité dans le dépôt, ou dans une copie dont les workflows n’ont pas été activés, les exécutions programmées sont suspendues : la release n’est plus mise à jour et le site affiche des données figées.', r: 'Réactiver le workflow dans l’onglet Actions, puis lancer une exécution à la main.' },
+      { on: [2, 4, 5], a: [2, 5], att: 2, st: 'Le service gratuit s’est mis en veille après quinze minutes sans visite et ses fichiers ont été effacés. Il redémarre, télécharge la dernière base et répond au bout d’environ une minute.', r: 'Rien : c’est une caractéristique de l’offre gratuite, non une panne.' }];
+    var POS = [[14, 26], [170, 26], [326, 26], [170, 150], [170, 274], [326, 274]], uid = ++NUMFIG;
+    function update() {
+      var k = +sc.value, C = CAS[k]; vider(z);
+      var W = 480, H = 340, svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'fi-graphe', role: 'img', 'aria-label': 'Chaîne de déploiement' }, z);
+      svg.style.width = '100%';
+      var def = el('defs', {}, svg);
+      [['fl-b', BLEU], ['fl-g', '#c9ccd4']].forEach(function (m) {
+        var mk = el('marker', { id: m[0] + uid, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, def);
+        el('path', { d: 'M0 0L10 5L0 10z', fill: m[1] }, mk);
+      });
+      function centre(i) { return [POS[i][0] + 70, POS[i][1] + 26]; }
+      arcs.forEach(function (a, n) {
+        var p = centre(a[0]), q = centre(a[1]), dx = q[0] - p[0], dy = q[1] - p[1];
+        var x1 = p[0] + (dx ? Math.sign(dx) * 70 : 0), y1 = p[1] + (dy ? Math.sign(dy) * 26 : 0), x2 = q[0] - (dx ? Math.sign(dx) * 70 : 0), y2 = q[1] - (dy ? Math.sign(dy) * 26 : 0);
+        var actif = C.a.indexOf(n) >= 0, d = 'M' + x1 + ' ' + y1 + ' L' + (x2 - (dx ? Math.sign(dx) * 2 : 0)) + ' ' + (y2 - (dy ? Math.sign(dy) * 2 : 0));
+        el('path', { d: d, fill: 'none', stroke: actif ? BLEU : '#c9ccd4', 'stroke-width': actif ? 2.5 : 1.5, 'marker-end': 'url(#' + (actif ? 'fl-b' : 'fl-g') + uid + ')' }, svg);
+      });
+      noms.forEach(function (nm, i) {
+        var x = POS[i][0], y = POS[i][1], on = C.on.indexOf(i) >= 0, ko = C.ko === i, att = C.att === i;
+        var fond = ko ? ROUGE : att ? ORANGE : on ? '#dfe6fb' : '#f3f4f7', trait = ko ? ROUGE : att ? ORANGE : on ? BLEU : '#c9ccd4', coul = ko || att ? '#fff' : on ? NOIR : GRIS;
+        el('rect', { x: x, y: y, width: 140, height: 52, rx: 10, fill: fond, stroke: trait, 'stroke-width': 1.5 }, svg);
+        txt(svg, x + 70, y + 23, nm[0], 'middle', { fill: coul, 'font-size': 13, 'font-weight': 600 });
+        txt(svg, x + 70, y + 40, nm[1], 'middle', { fill: coul, 'font-size': 11 });
+      });
+      c.querySelector('[data-st]').textContent = C.st;
+      c.querySelector('[data-r]').textContent = C.r;
+    }
+    lien([sc], update);
+    update();
+    caption(fig, 'Le dépôt GitHub alimente deux circuits. Chaque commit envoyé sur main redéploie le site sur Render ; toutes les quinze minutes, GitHub Actions collecte et analyse les sources, puis dépose la base dans la release, que le site télécharge et se contente de lire. Choisir une situation montre le circuit en jeu, en bleu, et le maillon en panne, en rouge : c’est le deuxième réflexe de diagnostic, localiser la panne sur la chaîne.');
+  };
+
   document.querySelectorAll('.figure-int[data-figure]').forEach(function (div) {
     var fig = document.createElement('figure');
     fig.style.margin = '0'; fig.style.textAlign = 'left';

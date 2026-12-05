@@ -267,46 +267,60 @@ Logistic regression obtains a mean AUC of 0.778, with a standard deviation of 0.
 ### fiche1.tex : Conclusion sur les principaux modèles d'apprentissage superv
 @@ Te1574d85db
 Conclusion on the main supervised learning models
-@@ ba9f660a8a
-The models of this chapter all fit into the framework of chapter ⟨1⟩: they are trained on a training set, their hyperparameters are tuned by cross-validation and they are evaluated on a test set. The ⟨2⟩ nearest neighbours estimate no parameter and predict from the most similar observations. Decision trees are readable but unstable, random forests stabilise them by aggregating many trees, SVMs look for the maximum-margin boundary, possibly after an embedding through a kernel, and neural networks chain linear combinations and activation functions.
-@@ 6cf0f376e4
-The models of this chapter all fit into the framework of chapter ⟨1⟩: they are trained on a training set, their hyperparameters are tuned by cross-validation and they are evaluated on a test set. The ⟨2⟩ nearest neighbours estimate no parameter and predict from the most similar observations. Decision trees are readable but unstable, random forests stabilise them by aggregating many trees, SVMs look for the maximum-margin boundary, possibly after an embedding through a kernel, and neural networks chain linear combinations and activation functions.
-@@ aad7a80b95
-\subsubsection{Five models}
-@@ 407d165a42
-\subsubsection{Five models}
-@@ ed46bf2d63
+@@ c88e409906
+The models of this chapter all fit into the framework of chapter ⟨1⟩: they are trained on a training set, their hyperparameters are tuned by cross-validation and they are evaluated on a test set. The ⟨2⟩ nearest neighbours estimate no parameter and predict from the most similar observations. Discriminant analysis and the naive Bayes classifier model the distribution of the variables in each class and apply Bayes' formula. Decision trees are readable but unstable, random forests stabilise them by aggregating many trees, SVMs look for the maximum-margin boundary, possibly after an embedding through a kernel, and neural networks chain linear combinations and activation functions.
+@@ 37dd678c46
+The models of this chapter all fit into the framework of chapter ⟨1⟩: they are trained on a training set, their hyperparameters are tuned by cross-validation and they are evaluated on a test set. The ⟨2⟩ nearest neighbours estimate no parameter and predict from the most similar observations. Discriminant analysis and the naive Bayes classifier model the distribution of the variables in each class and apply Bayes' formula. Decision trees are readable but unstable, random forests stabilise them by aggregating many trees, SVMs look for the maximum-margin boundary, possibly after an embedding through a kernel, and neural networks chain linear combinations and activation functions.
+@@ 4cc4615f1b
+\subsubsection{The models of the chapter}
+@@ 8f43f4abd7
+\subsubsection{The models of the chapter}
+@@ e23c4f195d
 ⟨1⟩
 ⟨2⟩
 ⟨3⟩
 Model & Principle & Strengths and limits\\
 ⟨4⟩
 ⟨5⟩ nearest neighbours (⟨6⟩) & vote of the ⟨7⟩ closest observations & no parameter, sensitive to dimension\\
-Decision tree (⟨8⟩) & successive splits that reduce impurity & readable, but very unstable\\
-Random forest (⟨9⟩) & vote of trees trained on randomly drawn samples & robust, OOB error, less readable\\
-SVM (⟨10⟩) & maximum-margin separating hyperplane & non-linear boundaries thanks to kernels\\
-Neural network (⟨11⟩) & layers of linear combinations and activation functions & very flexible, black box\\
-⟨12⟩
-⟨13⟩
+Discriminant analysis (⟨8⟩) & normal distributions with the same variance in each class & linear boundaries, discriminant axes\\
+Naive Bayes (⟨9⟩) & independent variables in each class & very few parameters, unrealistic assumption\\
+Decision tree (⟨10⟩) & successive splits that reduce impurity & readable, but very unstable\\
+Random forest (⟨11⟩) & vote of trees trained on randomly drawn samples & robust, OOB error, less readable\\
+SVM (⟨12⟩) & maximum-margin separating hyperplane & non-linear boundaries thanks to kernels\\
+Neural network (⟨13⟩) & layers of linear combinations and activation functions & very flexible, black box\\
 ⟨14⟩
-@@ 449c5a736f
+⟨15⟩
+⟨16⟩
+@@ a22a38104c
 ⟨1⟩
 ⟨2⟩
 ⟨3⟩
 Model & Principle & Strengths and limits\\
 ⟨4⟩
 ⟨5⟩ nearest neighbours (⟨6⟩) & vote of the ⟨7⟩ closest observations & no parameter, sensitive to dimension\\
-Decision tree (⟨8⟩) & successive splits that reduce impurity & readable, but very unstable\\
-Random forest (⟨9⟩) & vote of trees trained on randomly drawn samples & robust, OOB error, less readable\\
-SVM (⟨10⟩) & maximum-margin separating hyperplane & non-linear boundaries thanks to kernels\\
-Neural network (⟨11⟩) & layers of linear combinations and activation functions & very flexible, black box\\
-⟨12⟩
-⟨13⟩
+Discriminant analysis (⟨8⟩) & normal distributions with the same variance in each class & linear boundaries, discriminant axes\\
+Naive Bayes (⟨9⟩) & independent variables in each class & very few parameters, unrealistic assumption\\
+Decision tree (⟨10⟩) & successive splits that reduce impurity & readable, but very unstable\\
+Random forest (⟨11⟩) & vote of trees trained on randomly drawn samples & robust, OOB error, less readable\\
+SVM (⟨12⟩) & maximum-margin separating hyperplane & non-linear boundaries thanks to kernels\\
+Neural network (⟨13⟩) & layers of linear combinations and activation functions & very flexible, black box\\
 ⟨14⟩
+⟨15⟩
+⟨16⟩
 @@ 49a5717cc7
 The ⟨1⟩ nearest neighbours assign to a point the majority class of its ⟨2⟩ neighbours, after scaling the variables; ⟨3⟩ is chosen by cross-validation, and the method loses its meaning in high dimension, because a hypercube containing a proportion ⟨4⟩ of the observations has side ⟨5⟩. At each node, a tree chooses the variable ⟨6⟩ and the threshold ⟨7⟩ that minimise the Gini index of the child nodes, ⟨8⟩, where ⟨9⟩ is the proportion of observations in category ⟨10⟩. A forest aggregates ⟨11⟩ trees, each trained on about two thirds of the observations (\emph{bagging}); the error made by each tree on the observations it has not seen gives the OOB error. An SVM looks for the hyperplane ⟨12⟩ that maximises the distance to the nearest point, while tolerating errors charged by a loss function. A neuron computes ⟨13⟩, where ⟨14⟩ is an activation function (sigmoid, ReLU); the weights are adjusted by gradient descent.
 @@ eb91a9ab7d
 The ⟨1⟩ nearest neighbours assign to a point the majority class of its ⟨2⟩ neighbours, after scaling the variables; ⟨3⟩ is chosen by cross-validation, and the method loses its meaning in high dimension, because a hypercube containing a proportion ⟨4⟩ of the observations has side ⟨5⟩. At each node, a tree chooses the variable ⟨6⟩ and the threshold ⟨7⟩ that minimise the Gini index of the child nodes, ⟨8⟩, where ⟨9⟩ is the proportion of observations in category ⟨10⟩. A forest aggregates ⟨11⟩ trees, each trained on about two thirds of the observations (\emph{bagging}); the error made by each tree on the observations it has not seen gives the OOB error. An SVM looks for the hyperplane ⟨12⟩ that maximises the distance to the nearest point, while tolerating errors charged by a loss function. A neuron computes ⟨13⟩, where ⟨14⟩ is an activation function (sigmoid, ReLU); the weights are adjusted by gradient descent.
+@@ e823459a69
+Bayes' rule assigns an individual to the class that maximises ⟨1⟩, the product of the prior probability of the class and of the density of the variables in this class; it minimises the probability of error (section ⟨2⟩). If the variables follow in each class a normal distribution with a common variance matrix ⟨3⟩, it amounts to maximising an affine function of ⟨4⟩, hence linear boundaries:
+@@ 842a2156a1
+Bayes' rule assigns an individual to the class that maximises ⟨1⟩, the product of the prior probability of the class and of the density of the variables in this class; it minimises the probability of error (section ⟨2⟩). If the variables follow in each class a normal distribution with a common variance matrix ⟨3⟩, it amounts to maximising an affine function of ⟨4⟩, hence linear boundaries:
+@@ 03132fe7d1
+The naive Bayes classifier assumes the variables independent within each class, which reduces the estimation of ⟨1⟩ to that of one-dimensional distributions; smoothing avoids zero probabilities.
+@@ 861d111524
+The naive Bayes classifier assumes the variables independent within each class, which reduces the estimation of ⟨1⟩ to that of one-dimensional distributions; smoothing avoids zero probabilities.
+@@ 96e165bbb5
+The naive Bayes classifier assumes the variables independent within each class, which reduces the estimation of ⟨1⟩ to that of one-dimensional distributions; smoothing avoids zero probabilities.
 @@ dec0384e98
 \subsubsection{Choosing a model}
 @@ f032cec9bc
@@ -758,10 +772,10 @@ Finally, each eigenvalue is the mean, over the variables, of the correlation rat
 ### fiche6.tex : Conclusion sur la classification non supervisée
 @@ Tf33128ab83
 Conclusion on unsupervised clustering
-@@ 9ac2db9b9b
-Unsupervised clustering groups similar individuals without any variable to predict. A good partition has homogeneous clusters, hence a low within-cluster inertia, and well-separated clusters, hence a high between-cluster inertia; Huygens' theorem shows that these two objectives are one and the same. HAC merges step by step the two closest clusters and produces a dendrogram, which is cut where the height of the merges jumps. ⟨1⟩-means fix the number of clusters and alternate assignment and computation of the barycentres; they converge to a local minimum, hence the interest of initialising them with a HAC, which gives mixed clustering. The silhouette index helps to choose the number of clusters. Association rules, finally, look for the items that are often present together in transactions.
-@@ 485e780a6f
-Unsupervised clustering groups similar individuals without any variable to predict. A good partition has homogeneous clusters, hence a low within-cluster inertia, and well-separated clusters, hence a high between-cluster inertia; Huygens' theorem shows that these two objectives are one and the same. HAC merges step by step the two closest clusters and produces a dendrogram, which is cut where the height of the merges jumps. ⟨1⟩-means fix the number of clusters and alternate assignment and computation of the barycentres; they converge to a local minimum, hence the interest of initialising them with a HAC, which gives mixed clustering. The silhouette index helps to choose the number of clusters. Association rules, finally, look for the items that are often present together in transactions.
+@@ bef5834eaf
+Unsupervised clustering groups similar individuals without any variable to predict. A good partition has homogeneous clusters, hence a low within-cluster inertia, and well-separated clusters, hence a high between-cluster inertia; Huygens' theorem shows that these two objectives are one and the same. HAC merges step by step the two closest clusters and produces a dendrogram, which is cut where the height of the merges jumps. ⟨1⟩-means fix the number of clusters and alternate assignment and computation of the barycentres; they converge to a local minimum, hence the interest of initialising them with a HAC, which gives mixed clustering. The silhouette index helps to choose the number of clusters. DBSCAN defines clusters as dense regions and isolates the noise points. Association rules, finally, look for the items that are often present together in transactions.
+@@ 109c40dc04
+Unsupervised clustering groups similar individuals without any variable to predict. A good partition has homogeneous clusters, hence a low within-cluster inertia, and well-separated clusters, hence a high between-cluster inertia; Huygens' theorem shows that these two objectives are one and the same. HAC merges step by step the two closest clusters and produces a dendrogram, which is cut where the height of the merges jumps. ⟨1⟩-means fix the number of clusters and alternate assignment and computation of the barycentres; they converge to a local minimum, hence the interest of initialising them with a HAC, which gives mixed clustering. The silhouette index helps to choose the number of clusters. DBSCAN defines clusters as dense regions and isolates the noise points. Association rules, finally, look for the items that are often present together in transactions.
 @@ c37e35955c
 \subsubsection{Inertia and Ward's criterion}
 @@ 7d2c005afb
@@ -782,38 +796,38 @@ It tends to merge clusters that are close and have small sizes. The minimum dist
 It tends to merge clusters that are close and have small sizes. The minimum distance and the maximum distance are other linkage criteria (section ⟨1⟩).
 @@ 13b446a0ab
 It tends to merge clusters that are close and have small sizes. The minimum distance and the maximum distance are other linkage criteria (section ⟨1⟩).
-@@ 694f9c390d
-\subsubsection{HAC and the k-means method}
-@@ f69915fb47
-\subsubsection{HAC and the k-means method}
-@@ b1ecc756a9
+@@ 19220fbca3
+\subsubsection{HAC, k-means and DBSCAN}
+@@ 7db08dded3
+\subsubsection{HAC, k-means and DBSCAN}
+@@ 9098724d87
 ⟨1⟩
 ⟨2⟩
 ⟨3⟩
- & HAC (⟨4⟩) & ⟨5⟩-means (⟨6⟩)\\
-⟨7⟩
-Number of clusters & chosen afterwards on the dendrogram & fixed in advance\\
-Principle & successive merges of the closest clusters & assignment to the nearest centre, then barycentres\\
-Result & complete hierarchy of partitions & one partition\\
-Cost & ⟨8⟩ distances to compute & low, suited to large samples\\
-Limit & a merge is never called into question & local minimum, depends on the starting centres\\
-⟨9⟩
-⟨10⟩
-⟨11⟩
-@@ fd263329a9
+ & HAC (⟨4⟩) & ⟨5⟩-means (⟨6⟩) & DBSCAN (⟨7⟩)\\
+⟨8⟩
+Number of clusters & chosen afterwards on the dendrogram & fixed in advance & deduced from ⟨9⟩ and ⟨10⟩\\
+Principle & successive merges of the closest clusters & assignment to the nearest centre, then barycentres & dense regions linked step by step\\
+Result & complete hierarchy of partitions & one partition & one partition and noise points\\
+Cost & ⟨11⟩ distances to compute & low, suited to large samples & search for neighbourhoods\\
+Limit & a merge is never called into question & local minimum, depends on the starting centres & a single density for all clusters\\
+⟨12⟩
+⟨13⟩
+⟨14⟩
+@@ 1bf4971016
 ⟨1⟩
 ⟨2⟩
 ⟨3⟩
- & HAC (⟨4⟩) & ⟨5⟩-means (⟨6⟩)\\
-⟨7⟩
-Number of clusters & chosen afterwards on the dendrogram & fixed in advance\\
-Principle & successive merges of the closest clusters & assignment to the nearest centre, then barycentres\\
-Result & complete hierarchy of partitions & one partition\\
-Cost & ⟨8⟩ distances to compute & low, suited to large samples\\
-Limit & a merge is never called into question & local minimum, depends on the starting centres\\
-⟨9⟩
-⟨10⟩
-⟨11⟩
+ & HAC (⟨4⟩) & ⟨5⟩-means (⟨6⟩) & DBSCAN (⟨7⟩)\\
+⟨8⟩
+Number of clusters & chosen afterwards on the dendrogram & fixed in advance & deduced from ⟨9⟩ and ⟨10⟩\\
+Principle & successive merges of the closest clusters & assignment to the nearest centre, then barycentres & dense regions linked step by step\\
+Result & complete hierarchy of partitions & one partition & one partition and noise points\\
+Cost & ⟨11⟩ distances to compute & low, suited to large samples & search for neighbourhoods\\
+Limit & a merge is never called into question & local minimum, depends on the starting centres & a single density for all clusters\\
+⟨12⟩
+⟨13⟩
+⟨14⟩
 @@ 7e6bb7611d
 The dendrogram represents each merge by a branch whose height is the distance between the merged clusters; it is cut just before a large jump in height, because beyond it very different clusters would be grouped together (section ⟨1⟩). ⟨2⟩-means decrease the within-cluster inertia at each iteration that changes the partition and stop after a finite number of steps, but the partition obtained depends on the starting centres: several initialisations are run and the best one is kept. To choose ⟨3⟩, ⟨4⟩ is plotted as a function of ⟨5⟩, and the value beyond which this share hardly decreases any more is kept (section ⟨6⟩). One can also keep the number of clusters that maximises the mean silhouette, the mean over the individuals of:
 @@ bd8006927c
@@ -842,42 +856,46 @@ The rules whose support and confidence exceed set thresholds are kept, then rank
 \subsubsection{Standard method}
 @@ 5cdaeefa3f
 \subsubsection{Standard method}
-@@ d9eb2d8927
+@@ 2e54e9c66e
 ⟨1⟩
 \item Prepare the data: scale the variables expressed in different units, or work on the first factorial coordinates of a PCA, a CA or an MCA, which removes part of the noise.
 \item Run a HAC with Ward's criterion and plot the dendrogram.
 \item Choose the number of clusters at the sharpest jump in height, checking that the clusters obtained can be interpreted.
 \item Consolidate the partition with ⟨2⟩-means initialised at the barycentres of the clusters of the HAC, then check the mean silhouette and spot the individuals with a negative silhouette.
+\item If the expected clusters are elongated or curved, or if the data contain isolated points, try DBSCAN, choosing ⟨3⟩ at the elbow of the curve of the distances to the ⟨4⟩-th nearest neighbour.
 \item Describe each cluster by the means of its variables compared with those of the whole sample, and by its individuals closest to the barycentre.
-⟨3⟩
-@@ 2f126189a5
+⟨5⟩
+@@ 1bed7d78dd
 ⟨1⟩
 \item Prepare the data: scale the variables expressed in different units, or work on the first factorial coordinates of a PCA, a CA or an MCA, which removes part of the noise.
 \item Run a HAC with Ward's criterion and plot the dendrogram.
 \item Choose the number of clusters at the sharpest jump in height, checking that the clusters obtained can be interpreted.
 \item Consolidate the partition with ⟨2⟩-means initialised at the barycentres of the clusters of the HAC, then check the mean silhouette and spot the individuals with a negative silhouette.
+\item If the expected clusters are elongated or curved, or if the data contain isolated points, try DBSCAN, choosing ⟨3⟩ at the elbow of the curve of the distances to the ⟨4⟩-th nearest neighbour.
 \item Describe each cluster by the means of its variables compared with those of the whole sample, and by its individuals closest to the barycentre.
-⟨3⟩
-@@ 0005c7a2c8
+⟨5⟩
+@@ 1dae1d8ffb
 ⟨1⟩[Common mistakes]
 ⟨2⟩
 \item Clustering individuals on unscaled variables expressed in different units: the variable with the largest variance imposes its partition.
 \item Drawing conclusions from a single run of ⟨3⟩-means, whose result depends on the starting centres.
-\item Choosing the number of clusters that maximises ⟨4⟩, which leads to putting each individual in its own cluster.
+\item Applying ⟨4⟩-means to elongated or curved clusters, which they cut into compact pieces.
+\item Choosing the number of clusters that maximises ⟨5⟩, which leads to putting each individual in its own cluster.
 \item Giving the clusters a meaning that does not appear in their statistical description.
 \item Judging an association rule on its confidence alone: a rule that concludes to a very frequent item has a high confidence without revealing any association, as a lift close to 1 shows.
-⟨5⟩
 ⟨6⟩
-@@ a1ae77148c
+⟨7⟩
+@@ 4cfc201bc6
 ⟨1⟩[Common mistakes]
 ⟨2⟩
 \item Clustering individuals on unscaled variables expressed in different units: the variable with the largest variance imposes its partition.
 \item Drawing conclusions from a single run of ⟨3⟩-means, whose result depends on the starting centres.
-\item Choosing the number of clusters that maximises ⟨4⟩, which leads to putting each individual in its own cluster.
+\item Applying ⟨4⟩-means to elongated or curved clusters, which they cut into compact pieces.
+\item Choosing the number of clusters that maximises ⟨5⟩, which leads to putting each individual in its own cluster.
 \item Giving the clusters a meaning that does not appear in their statistical description.
 \item Judging an association rule on its confidence alone: a rule that concludes to a very frequent item has a high confidence without revealing any association, as a lift close to 1 shows.
-⟨5⟩
 ⟨6⟩
+⟨7⟩
 ### silhouette.tex : Indice de silhouette et règles d'association
 @@ T080c8ed896
 Silhouette index and association rules
@@ -1346,10 +1364,10 @@ The cross-validation error is 5\% for ⟨1⟩, falls to 2.5\% between ⟨2⟩ an
 ### fiche0.tex : Conclusion sur les fondements de l'apprentissage supervisé
 @@ T4dd433a54b
 Conclusion on the foundations of supervised learning
-@@ e5e4d26542
-Supervised learning looks, from labelled examples, for the predictor that minimises the risk, that is, the expectation of a loss function. It starts with data preparation: handling missing values and outliers, encoding qualitative variables. A model is judged on data that were not used to train it: the training error always decreases as complexity increases, whereas the test error eventually rises again, which signals overfitting. Cross-validation is used to choose the hyperparameters, the confusion matrix and the ROC curve to measure the quality of a classification. \emph{Boosting} combines simple models built one after the other, each correcting the errors of the previous ones.
-@@ e7aeb1eecf
-Supervised learning looks, from labelled examples, for the predictor that minimises the risk, that is, the expectation of a loss function. It starts with data preparation: handling missing values and outliers, encoding qualitative variables. A model is judged on data that were not used to train it: the training error always decreases as complexity increases, whereas the test error eventually rises again, which signals overfitting. Cross-validation is used to choose the hyperparameters, the confusion matrix and the ROC curve to measure the quality of a classification. \emph{Boosting} combines simple models built one after the other, each correcting the errors of the previous ones.
+@@ 7cfcf4d679
+Supervised learning looks, from labelled examples, for the predictor that minimises the risk, that is, the expectation of a loss function. It starts with data preparation: handling missing values and outliers, encoding qualitative variables. A model is judged on data that were not used to train it: the training error always decreases as complexity increases, whereas the test error eventually rises again, which signals overfitting. Cross-validation is used to choose the hyperparameters, the confusion matrix and the ROC curve to measure the quality of a classification. Regularisation limits the complexity of a regression by penalising the size of its coefficients. \emph{Boosting} combines simple models built one after the other, each correcting the errors of the previous ones.
+@@ 4f37e8382b
+Supervised learning looks, from labelled examples, for the predictor that minimises the risk, that is, the expectation of a loss function. It starts with data preparation: handling missing values and outliers, encoding qualitative variables. A model is judged on data that were not used to train it: the training error always decreases as complexity increases, whereas the test error eventually rises again, which signals overfitting. Cross-validation is used to choose the hyperparameters, the confusion matrix and the ROC curve to measure the quality of a classification. Regularisation limits the complexity of a regression by penalising the size of its coefficients. \emph{Boosting} combines simple models built one after the other, each correcting the errors of the previous ones.
 @@ b9730340f1
 \subsubsection{Preparing the data}
 @@ 26f96fe771
@@ -1378,10 +1396,10 @@ The recall is the true positive rate, and one minus the specificity is the false
 The recall is the true positive rate, and one minus the specificity is the false positive rate. The ROC curve plots the former against the latter as the decision threshold varies; the area under this curve, the AUC, is the probability that an individual of class 1 receives a higher score than an individual of class 0. It equals ⟨1⟩ for a random ranking and 1 for a perfect ranking (section ⟨2⟩).
 @@ 12ebe54319
 The recall is the true positive rate, and one minus the specificity is the false positive rate. The ROC curve plots the former against the latter as the decision threshold varies; the area under this curve, the AUC, is the probability that an individual of class 1 receives a higher score than an individual of class 0. It equals ⟨1⟩ for a random ranking and 1 for a perfect ranking (section ⟨2⟩).
-@@ 742786c1b4
-\subsubsection{Bias, variance and boosting}
-@@ 628a84b51b
-\subsubsection{Bias, variance and boosting}
+@@ 103aca05a8
+\subsubsection{Bias, variance, regularisation and boosting}
+@@ d597b64d15
+\subsubsection{Bias, variance, regularisation and boosting}
 @@ a167d54ccd
 The prediction error at a point breaks down into an irreducible error, the squared bias and the variance of the estimator (section ⟨1⟩):
 @@ 23fc017907
@@ -1392,12 +1410,12 @@ A model that is too simple is biased (underfitting), a model that is too flexibl
 A model that is too simple is biased (underfitting), a model that is too flexible is highly variable (overfitting). Its complexity, that is, its hyperparameters, is therefore set by minimising the ⟨1⟩-fold cross-validation error, computed on the training set only, each fold serving in turn as the validation sample:
 @@ f14a09fc3b
 A model that is too simple is biased (underfitting), a model that is too flexible is highly variable (overfitting). Its complexity, that is, its hyperparameters, is therefore set by minimising the ⟨1⟩-fold cross-validation error, computed on the training set only, each fold serving in turn as the validation sample:
-@@ 7980ba271a
-\emph{Boosting} builds a model step by step, each weak learner focusing on the errors of the previous ones (section ⟨1⟩). AdaBoost gives the learner with weighted error ⟨2⟩ the weight ⟨3⟩, then multiplies the weight of misclassified observations by ⟨4⟩. \emph{Gradient boosting} adds at each step a small tree fitted to the pseudo-residuals, the opposites of the derivative of the loss, with a learning rate ⟨5⟩:
-@@ 5a8767c1f2
-\emph{Boosting} builds a model step by step, each weak learner focusing on the errors of the previous ones (section ⟨1⟩). AdaBoost gives the learner with weighted error ⟨2⟩ the weight ⟨3⟩, then multiplies the weight of misclassified observations by ⟨4⟩. \emph{Gradient boosting} adds at each step a small tree fitted to the pseudo-residuals, the opposites of the derivative of the loss, with a learning rate ⟨5⟩:
-@@ 5549728730
-\emph{Boosting} builds a model step by step, each weak learner focusing on the errors of the previous ones (section ⟨1⟩). AdaBoost gives the learner with weighted error ⟨2⟩ the weight ⟨3⟩, then multiplies the weight of misclassified observations by ⟨4⟩. \emph{Gradient boosting} adds at each step a small tree fitted to the pseudo-residuals, the opposites of the derivative of the loss, with a learning rate ⟨5⟩:
+@@ 546ac29952
+Regularisation adds to the residual sum of squares a penalty ⟨1⟩ (\emph{ridge} regression) or ⟨2⟩ (\emph{lasso}), computed on scaled variables (section ⟨3⟩). The \emph{lasso} sets the smallest coefficients to zero and thus selects variables; it keeps none of them as soon as ⟨4⟩. The real number ⟨5⟩ is chosen by cross-validation. \emph{Boosting} builds a model step by step, each weak learner focusing on the errors of the previous ones (section ⟨6⟩). AdaBoost gives the learner with weighted error ⟨7⟩ the weight ⟨8⟩, then multiplies the weight of misclassified observations by ⟨9⟩. \emph{Gradient boosting} adds at each step a small tree fitted to the pseudo-residuals, the opposites of the derivative of the loss, with a learning rate ⟨10⟩:
+@@ f08cd91694
+Regularisation adds to the residual sum of squares a penalty ⟨1⟩ (\emph{ridge} regression) or ⟨2⟩ (\emph{lasso}), computed on scaled variables (section ⟨3⟩). The \emph{lasso} sets the smallest coefficients to zero and thus selects variables; it keeps none of them as soon as ⟨4⟩. The real number ⟨5⟩ is chosen by cross-validation. \emph{Boosting} builds a model step by step, each weak learner focusing on the errors of the previous ones (section ⟨6⟩). AdaBoost gives the learner with weighted error ⟨7⟩ the weight ⟨8⟩, then multiplies the weight of misclassified observations by ⟨9⟩. \emph{Gradient boosting} adds at each step a small tree fitted to the pseudo-residuals, the opposites of the derivative of the loss, with a learning rate ⟨10⟩:
+@@ c754123e94
+Regularisation adds to the residual sum of squares a penalty ⟨1⟩ (\emph{ridge} regression) or ⟨2⟩ (\emph{lasso}), computed on scaled variables (section ⟨3⟩). The \emph{lasso} sets the smallest coefficients to zero and thus selects variables; it keeps none of them as soon as ⟨4⟩. The real number ⟨5⟩ is chosen by cross-validation. \emph{Boosting} builds a model step by step, each weak learner focusing on the errors of the previous ones (section ⟨6⟩). AdaBoost gives the learner with weighted error ⟨7⟩ the weight ⟨8⟩, then multiplies the weight of misclassified observations by ⟨9⟩. \emph{Gradient boosting} adds at each step a small tree fitted to the pseudo-residuals, the opposites of the derivative of the loss, with a learning rate ⟨10⟩:
 @@ 9cd527674b
 For the squared loss, these are the residuals; for the logistic loss, the gaps ⟨1⟩. Unlike a random forest, boosting overfits as the number of trees increases: this number is chosen by cross-validation.
 @@ cebe41efd1
@@ -1451,3 +1469,259 @@ The main supervised \emph{machine learning} models
 The previous chapter laid down the framework of supervised learning: preparing the data, choosing a predictor that minimises the risk, evaluating it on data it has not seen and tuning its complexity by cross-validation. This chapter presents the main families of models that fit into this framework. The ⟨1⟩ nearest neighbours predict from the most similar observations, without estimating any parameter. Decision trees split the space of variables into homogeneous regions, and random forests make a large number of them vote to reduce their instability. Support vector machines look for the boundary that separates the classes with the largest margin, possibly after a change of space through a kernel. Neural networks, finally, chain linear combinations and non-linear transformations, and are the basis of deep learning. Most examples use the same data, Fisher's iris, which makes it possible to compare the methods.
 @@ b9354feba6
 The previous chapter laid down the framework of supervised learning: preparing the data, choosing a predictor that minimises the risk, evaluating it on data it has not seen and tuning its complexity by cross-validation. This chapter presents the main families of models that fit into this framework. The ⟨1⟩ nearest neighbours predict from the most similar observations, without estimating any parameter. Decision trees split the space of variables into homogeneous regions, and random forests make a large number of them vote to reduce their instability. Support vector machines look for the boundary that separates the classes with the largest margin, possibly after a change of space through a kernel. Neural networks, finally, chain linear combinations and non-linear transformations, and are the basis of deep learning. Most examples use the same data, Fisher's iris, which makes it possible to compare the methods.
+### regularisation.tex : La régularisation : \emph{ridge}, \emph{lasso} et \emph{elas
+@@ Ta00aae4a7c
+Regularisation: \emph{ridge}, \emph{lasso} and \emph{elastic net}
+@@ a98f57ec9f
+The previous page showed that a model that is too complex learns the noise of the training sample: its training error is low, but its test error is high. When the explanatory variables are numerous, for example because all their interactions are added, linear regression estimated by least squares falls into this trap. \emph{Regularisation} limits the complexity of the model by penalising the size of the coefficients: it accepts a little bias to reduce the variance substantially.
+@@ cdee6e1a3f
+The previous page showed that a model that is too complex learns the noise of the training sample: its training error is low, but its test error is high. When the explanatory variables are numerous, for example because all their interactions are added, linear regression estimated by least squares falls into this trap. \emph{Regularisation} limits the complexity of the model by penalising the size of the coefficients: it accepts a little bias to reduce the variance substantially.
+@@ 67f84bdd8b
+\subsubsection{Penalising the size of the coefficients}
+@@ 875dba09b3
+\subsubsection{Penalising the size of the coefficients}
+@@ 69c5d2099b
+We have ⟨1⟩ observations of a variable to predict ⟨2⟩ and of ⟨3⟩ explanatory variables ⟨4⟩. The explanatory variables are centred and scaled, so that the penalty treats all variables in the same way, and the intercept, equal to the mean of ⟨5⟩, is not penalised. For a non-negative real number ⟨6⟩, the coefficients are estimated by minimising the residual sum of squares plus a penalty:
+@@ d8f327f931
+We have ⟨1⟩ observations of a variable to predict ⟨2⟩ and of ⟨3⟩ explanatory variables ⟨4⟩. The explanatory variables are centred and scaled, so that the penalty treats all variables in the same way, and the intercept, equal to the mean of ⟨5⟩, is not penalised. For a non-negative real number ⟨6⟩, the coefficients are estimated by minimising the residual sum of squares plus a penalty:
+@@ bbe2a53453
+\emph{Ridge} regression penalises the sum of the squares of the coefficients, ⟨1⟩; the \emph{lasso} of \citet{Tibshirani1996} penalises the sum of their absolute values, ⟨2⟩; the \emph{elastic net} of \citet{ZouHastie2005} combines the two. The real number ⟨3⟩ sets the complexity: for ⟨4⟩, least squares is recovered; as ⟨5⟩ increases, the coefficients are pulled towards 0. Like the number of neighbours of the ⟨6⟩ nearest neighbours, it is a hyperparameter, chosen by cross-validation.
+@@ 363ce4f287
+\emph{Ridge} regression penalises the sum of the squares of the coefficients, ⟨1⟩; the \emph{lasso} of \citet{Tibshirani1996} penalises the sum of their absolute values, ⟨2⟩; the \emph{elastic net} of \citet{ZouHastie2005} combines the two. The real number ⟨3⟩ sets the complexity: for ⟨4⟩, least squares is recovered; as ⟨5⟩ increases, the coefficients are pulled towards 0. Like the number of neighbours of the ⟨6⟩ nearest neighbours, it is a hyperparameter, chosen by cross-validation.
+@@ 87e59cb021
+\emph{Ridge} regression penalises the sum of the squares of the coefficients, ⟨1⟩; the \emph{lasso} of \citet{Tibshirani1996} penalises the sum of their absolute values, ⟨2⟩; the \emph{elastic net} of \citet{ZouHastie2005} combines the two. The real number ⟨3⟩ sets the complexity: for ⟨4⟩, least squares is recovered; as ⟨5⟩ increases, the coefficients are pulled towards 0. Like the number of neighbours of the ⟨6⟩ nearest neighbours, it is a hyperparameter, chosen by cross-validation.
+@@ aa33c21221
+The two penalties do not have the same effect. When the explanatory variables are orthonormal, \emph{ridge} regression divides each least squares coefficient by ⟨1⟩, without setting any to zero, while the \emph{lasso} moves them all towards 0 by the same amount ⟨2⟩ and sets to zero those that are smaller than this threshold (proof in subsection~⟨3⟩ of the econometrics course). The \emph{lasso} therefore selects variables: the larger ⟨4⟩, the fewer variables the model keeps. Graphically, minimising the residual sum of squares under the constraint ⟨5⟩ amounts to looking for the first point of contact between the level curves of this sum, which are ellipses, and a diamond whose vertices lie on the axes; this contact often occurs at a vertex, where some coefficients are zero. The constraint of \emph{ridge} regression, a disc, has no vertex.
+@@ 29cac27ed4
+The two penalties do not have the same effect. When the explanatory variables are orthonormal, \emph{ridge} regression divides each least squares coefficient by ⟨1⟩, without setting any to zero, while the \emph{lasso} moves them all towards 0 by the same amount ⟨2⟩ and sets to zero those that are smaller than this threshold (proof in subsection~⟨3⟩ of the econometrics course). The \emph{lasso} therefore selects variables: the larger ⟨4⟩, the fewer variables the model keeps. Graphically, minimising the residual sum of squares under the constraint ⟨5⟩ amounts to looking for the first point of contact between the level curves of this sum, which are ellipses, and a diamond whose vertices lie on the axes; this contact often occurs at a vertex, where some coefficients are zero. The constraint of \emph{ridge} regression, a disc, has no vertex.
+@@ c8a0d51753
+⟨1⟩[Value of ⟨2⟩ that sets all the \emph{lasso} coefficients to zero]
+Assume ⟨3⟩ and the explanatory variables centred, and let ⟨4⟩ be the ⟨5⟩-th column of the matrix ⟨6⟩. The zero vector minimises the \emph{lasso} criterion ⟨7⟩ if, and only if, we have:
+@@ b21cffbaad
+⟨1⟩[Value of ⟨2⟩ that sets all the \emph{lasso} coefficients to zero]
+Assume ⟨3⟩ and the explanatory variables centred, and let ⟨4⟩ be the ⟨5⟩-th column of the matrix ⟨6⟩. The zero vector minimises the \emph{lasso} criterion ⟨7⟩ if, and only if, we have:
+@@ fbaad53c7f
+⟨1⟩
+⟨2⟩
+\item \textsc{Variation near 0.} For every vector ⟨3⟩ and every real number ⟨4⟩, the criterion at ⟨5⟩ equals: ⟨6⟩. Since the criterion is convex, 0 is a minimum if, and only if, for every ⟨7⟩, the first-order term in ⟨8⟩ is non-negative: ⟨9⟩.
+\item \textsc{Necessary condition.} Taking for ⟨10⟩ the ⟨11⟩-th basis vector, or its opposite, we obtain ⟨12⟩ for every ⟨13⟩, hence ⟨14⟩.
+\item \textsc{Sufficient condition.} If ⟨15⟩, we have, for every ⟨16⟩, ⟨17⟩.
+⟨18⟩
+⟨19⟩
+@@ aa9c330364
+⟨1⟩
+⟨2⟩
+\item \textsc{Variation near 0.} For every vector ⟨3⟩ and every real number ⟨4⟩, the criterion at ⟨5⟩ equals: ⟨6⟩. Since the criterion is convex, 0 is a minimum if, and only if, for every ⟨7⟩, the first-order term in ⟨8⟩ is non-negative: ⟨9⟩.
+\item \textsc{Necessary condition.} Taking for ⟨10⟩ the ⟨11⟩-th basis vector, or its opposite, we obtain ⟨12⟩ for every ⟨13⟩, hence ⟨14⟩.
+\item \textsc{Sufficient condition.} If ⟨15⟩, we have, for every ⟨16⟩, ⟨17⟩.
+⟨18⟩
+⟨19⟩
+@@ cd167420d2
+Software therefore computes the solutions for a grid of values of ⟨1⟩ decreasing from ⟨2⟩, where no variable is kept: this is the \emph{regularisation path}, along which the variables enter the model one by one.
+@@ 98a87c8dc7
+Software therefore computes the solutions for a grid of values of ⟨1⟩ decreasing from ⟨2⟩, where no variable is kept: this is the \emph{regularisation path}, along which the variables enter the model one by one.
+@@ adb3f59592
+\subsubsection{Choosing ⟨1⟩ and interpreting the result}
+@@ bc53a27aca
+\subsubsection{Choosing ⟨1⟩ and interpreting the result}
+@@ c03afd67f5
+For each value of ⟨1⟩ in the grid, ⟨2⟩-fold cross-validation (page~⟨3⟩) estimates the prediction error. The value that minimises it is kept, or, more cautiously, the largest value whose error remains within one standard error of this minimum: the model obtained is simpler, for a barely higher error. The \emph{lasso} is suitable when one thinks that few variables really matter; \emph{ridge} regression, when many variables each have a small effect. When some variables are highly correlated, the \emph{lasso} keeps one of them almost at random and discards the others, hence the interest of the \emph{elastic net}, which tends to keep them together. Finally, regularised coefficients are biased towards 0: they serve to predict, and their usual standard errors are meaningless. To interpret the variables kept, one must return to the methods of econometrics.
+@@ 5d8fe6365a
+For each value of ⟨1⟩ in the grid, ⟨2⟩-fold cross-validation (page~⟨3⟩) estimates the prediction error. The value that minimises it is kept, or, more cautiously, the largest value whose error remains within one standard error of this minimum: the model obtained is simpler, for a barely higher error. The \emph{lasso} is suitable when one thinks that few variables really matter; \emph{ridge} regression, when many variables each have a small effect. When some variables are highly correlated, the \emph{lasso} keeps one of them almost at random and discards the others, hence the interest of the \emph{elastic net}, which tends to keep them together. Finally, regularised coefficients are biased towards 0: they serve to predict, and their usual standard errors are meaningless. To interpret the variables kept, one must return to the methods of econometrics.
+@@ 174d167c6a
+⟨1⟩
+The \texttt{HousePrices} dataset of the \texttt{AER} package describes 546 houses sold in Windsor, Canada, in 1987: price, lot size, number of bedrooms, bathrooms and storeys, presence of a driveway, a recreation room, a basement, gas heating, air conditioning, number of garage places and location in a preferred neighbourhood. The logarithm of the price is predicted from these eleven variables and all their pairwise interactions, that is 66 explanatory variables, learning on 400 houses and testing on the other 146.
+@@ bd0938b007
+⟨1⟩
+The \texttt{HousePrices} dataset of the \texttt{AER} package describes 546 houses sold in Windsor, Canada, in 1987: price, lot size, number of bedrooms, bathrooms and storeys, presence of a driveway, a recreation room, a basement, gas heating, air conditioning, number of garage places and location in a preferred neighbourhood. The logarithm of the price is predicted from these eleven variables and all their pairwise interactions, that is 66 explanatory variables, learning on 400 houses and testing on the other 146.
+@@ 9967397520
+On the test set, the mean squared error is 0.046 for least squares, 0.037 for \emph{ridge} regression and 0.038 for the \emph{lasso}: regularisation reduces the error by nearly 20~\%. The \emph{lasso} keeps only 30 of the 66 variables, and 24 with the one-standard-error rule, for an error of 0.039. The \texttt{glmnet} functions scale the explanatory variables themselves and express the coefficients in the original units.
+⟨1⟩
+@@ d448816b0e
+On the test set, the mean squared error is 0.046 for least squares, 0.037 for \emph{ridge} regression and 0.038 for the \emph{lasso}: regularisation reduces the error by nearly 20~\%. The \emph{lasso} keeps only 30 of the 66 variables, and 24 with the one-standard-error rule, for an error of 0.039. The \texttt{glmnet} functions scale the explanatory variables themselves and express the coefficients in the original units.
+⟨1⟩
+### discriminante.tex : Analyse discriminante et classifieur bayésien naïf
+@@ Te05711bdcc
+Discriminant analysis and the naive Bayes classifier
+@@ d6d5194077
+The ⟨1⟩ nearest neighbours classify an individual according to its neighbours, without a model. The two methods of this page, on the contrary, start from a probabilistic model: the distribution of the explanatory variables is described in each class, then Bayes' formula gives the probability of each class given the observed values. In addition to a predicted class, they thus provide a probability, which can be thresholded like that of a logistic regression.
+@@ 7bb7022880
+The ⟨1⟩ nearest neighbours classify an individual according to its neighbours, without a model. The two methods of this page, on the contrary, start from a probabilistic model: the distribution of the explanatory variables is described in each class, then Bayes' formula gives the probability of each class given the observed values. In addition to a predicted class, they thus provide a probability, which can be thresholded like that of a logistic regression.
+@@ 022a0ad004
+\subsubsection{Bayes' rule}
+@@ 2bb04ced89
+\subsubsection{Bayes' rule}
+@@ d84afbe779
+We observe a vector ⟨1⟩ of ⟨2⟩ explanatory variables, and the variable to predict ⟨3⟩ takes ⟨4⟩ values, the classes ⟨5⟩. Let ⟨6⟩ be the \emph{prior} probability of class ⟨7⟩ and ⟨8⟩ the density of ⟨9⟩ in this class. Bayes' formula gives the \emph{posterior} probability of class ⟨10⟩:
+@@ d75bd0e7bf
+We observe a vector ⟨1⟩ of ⟨2⟩ explanatory variables, and the variable to predict ⟨3⟩ takes ⟨4⟩ values, the classes ⟨5⟩. Let ⟨6⟩ be the \emph{prior} probability of class ⟨7⟩ and ⟨8⟩ the density of ⟨9⟩ in this class. Bayes' formula gives the \emph{posterior} probability of class ⟨10⟩:
+@@ 429ed4dc0d
+⟨1⟩[Bayes classifier]
+Among all classification rules, the one that assigns ⟨2⟩ to the class with the highest \emph{posterior} probability, that is to the class that maximises ⟨3⟩, has the smallest probability of error.
+⟨4⟩
+@@ 003e849f45
+⟨1⟩[Bayes classifier]
+Among all classification rules, the one that assigns ⟨2⟩ to the class with the highest \emph{posterior} probability, that is to the class that maximises ⟨3⟩, has the smallest probability of error.
+⟨4⟩
+@@ 1645b13308
+⟨1⟩
+⟨2⟩
+\item \textsc{Conditional error.} A classification rule ⟨3⟩ associates a class ⟨4⟩ with each value of ⟨5⟩. Given ⟨6⟩, it is wrong with probability ⟨7⟩, which is all the smaller as ⟨8⟩ is large.
+\item \textsc{Minimisation.} For each ⟨9⟩, Bayes' rule chooses the class that makes this probability maximal: its conditional error is the smallest possible for each value of ⟨10⟩, hence also on average over ⟨11⟩. Since the denominator of Bayes' formula does not depend on ⟨12⟩, maximising the \emph{posterior} probability amounts to maximising ⟨13⟩.
+⟨14⟩
+⟨15⟩
+@@ 8565af221c
+⟨1⟩
+⟨2⟩
+\item \textsc{Conditional error.} A classification rule ⟨3⟩ associates a class ⟨4⟩ with each value of ⟨5⟩. Given ⟨6⟩, it is wrong with probability ⟨7⟩, which is all the smaller as ⟨8⟩ is large.
+\item \textsc{Minimisation.} For each ⟨9⟩, Bayes' rule chooses the class that makes this probability maximal: its conditional error is the smallest possible for each value of ⟨10⟩, hence also on average over ⟨11⟩. Since the denominator of Bayes' formula does not depend on ⟨12⟩, maximising the \emph{posterior} probability amounts to maximising ⟨13⟩.
+⟨14⟩
+⟨15⟩
+@@ a7fdca1cbe
+The distributions ⟨1⟩ being unknown, they must be estimated. The two methods that follow do so under opposite assumptions: discriminant analysis assumes normal distributions that differ only in their mean; the naive Bayes classifier assumes the variables independent within each class.
+@@ e7c61a1df2
+The distributions ⟨1⟩ being unknown, they must be estimated. The two methods that follow do so under opposite assumptions: discriminant analysis assumes normal distributions that differ only in their mean; the naive Bayes classifier assumes the variables independent within each class.
+@@ 37a3d91a92
+\subsubsection{Linear discriminant analysis}
+@@ bf613f8785
+\subsubsection{Linear discriminant analysis}
+@@ e2099827e4
+⟨1⟩[Linear discriminant functions]
+Assume that, in each class ⟨2⟩, the vector ⟨3⟩ follows a normal distribution with mean ⟨4⟩ and variance matrix ⟨5⟩, the same for all classes. Bayes' rule then assigns ⟨6⟩ to the class that maximises the discriminant function:
+@@ 23d058fe41
+⟨1⟩[Linear discriminant functions]
+Assume that, in each class ⟨2⟩, the vector ⟨3⟩ follows a normal distribution with mean ⟨4⟩ and variance matrix ⟨5⟩, the same for all classes. Bayes' rule then assigns ⟨6⟩ to the class that maximises the discriminant function:
+@@ 5d37d43976
+The boundaries between two classes, where ⟨1⟩, are hyperplanes.
+⟨2⟩
+@@ c060f8aebe
+The boundaries between two classes, where ⟨1⟩, are hyperplanes.
+⟨2⟩
+@@ b5c3f53e09
+The boundaries between two classes, where ⟨1⟩, are hyperplanes.
+⟨2⟩
+@@ fee9308f63
+⟨1⟩
+⟨2⟩
+\item \textsc{Logarithm.} The density of the normal distribution gives ⟨3⟩, where the constant ⟨4⟩ depends neither on ⟨5⟩ nor on ⟨6⟩, since ⟨7⟩ is common to all classes.
+\item \textsc{Expansion.} The quadratic form equals ⟨8⟩, because ⟨9⟩ is symmetric. The term ⟨10⟩ is the same for all classes: maximising ⟨11⟩ amounts to maximising ⟨12⟩.
+\item \textsc{Boundaries.} The difference ⟨13⟩ is an affine function of ⟨14⟩: the set where it vanishes is a hyperplane.
+⟨15⟩
+⟨16⟩
+@@ 569009418b
+⟨1⟩
+⟨2⟩
+\item \textsc{Logarithm.} The density of the normal distribution gives ⟨3⟩, where the constant ⟨4⟩ depends neither on ⟨5⟩ nor on ⟨6⟩, since ⟨7⟩ is common to all classes.
+\item \textsc{Expansion.} The quadratic form equals ⟨8⟩, because ⟨9⟩ is symmetric. The term ⟨10⟩ is the same for all classes: maximising ⟨11⟩ amounts to maximising ⟨12⟩.
+\item \textsc{Boundaries.} The difference ⟨13⟩ is an affine function of ⟨14⟩: the set where it vanishes is a hyperplane.
+⟨15⟩
+⟨16⟩
+@@ e63ee4aec6
+In practice, ⟨1⟩ is estimated by the frequency of class ⟨2⟩ in the training sample, ⟨3⟩ by the vector of the means of the class, and ⟨4⟩ by the within-class variance matrix, a weighted average of the variance matrices of the classes. This method goes back to \citet{Fisher1936}, who introduced it precisely on the iris data; he presented it as the search for the linear combinations of the variables that best separate the classes, that is, that maximise the ratio of the between-class variance to the within-class variance. With ⟨5⟩ classes, there are at most ⟨6⟩ such combinations, called discriminant axes: like principal component analysis (chapter~⟨7⟩), discriminant analysis provides a planar representation of the individuals, but it chooses the axes that separate the classes, and not those that spread the individuals the most. If a different variance matrix is allowed in each class, the quadratic term no longer cancels out: this is quadratic discriminant analysis, more flexible, but with many more parameters.
+@@ c03cf1d17a
+In practice, ⟨1⟩ is estimated by the frequency of class ⟨2⟩ in the training sample, ⟨3⟩ by the vector of the means of the class, and ⟨4⟩ by the within-class variance matrix, a weighted average of the variance matrices of the classes. This method goes back to \citet{Fisher1936}, who introduced it precisely on the iris data; he presented it as the search for the linear combinations of the variables that best separate the classes, that is, that maximise the ratio of the between-class variance to the within-class variance. With ⟨5⟩ classes, there are at most ⟨6⟩ such combinations, called discriminant axes: like principal component analysis (chapter~⟨7⟩), discriminant analysis provides a planar representation of the individuals, but it chooses the axes that separate the classes, and not those that spread the individuals the most. If a different variance matrix is allowed in each class, the quadratic term no longer cancels out: this is quadratic discriminant analysis, more flexible, but with many more parameters.
+@@ ba4b816693
+\subsubsection{The naive Bayes classifier}
+@@ c11fff4c3a
+\subsubsection{The naive Bayes classifier}
+@@ 59be61c6c0
+The naive Bayes classifier assumes that, in each class, the ⟨1⟩ variables are independent: the density ⟨2⟩ is then the product of the densities of each variable, ⟨3⟩. Each of these one-dimensional distributions is estimated separately: by a normal distribution for a quantitative variable, by the frequencies of its categories for a qualitative variable. The independence assumption is almost always false, hence the qualifier “naive”; but it considerably reduces the number of parameters, and the classification often remains good, because it is enough for the right class to get the largest product, even if the probabilities are poorly estimated. The naive Bayes classifier is thus widely used when the variables are very numerous, for example to filter unwanted e-mails from the words they contain.
+@@ 8785a4dbfd
+The naive Bayes classifier assumes that, in each class, the ⟨1⟩ variables are independent: the density ⟨2⟩ is then the product of the densities of each variable, ⟨3⟩. Each of these one-dimensional distributions is estimated separately: by a normal distribution for a quantitative variable, by the frequencies of its categories for a qualitative variable. The independence assumption is almost always false, hence the qualifier “naive”; but it considerably reduces the number of parameters, and the classification often remains good, because it is enough for the right class to get the largest product, even if the probabilities are poorly estimated. The naive Bayes classifier is thus widely used when the variables are very numerous, for example to filter unwanted e-mails from the words they contain.
+@@ 3bdf5e2c00
+Consider a filter that estimates the share of unwanted e-mails at 40~\%. The word “free” appears in 30~\% of them and in 2~\% of the other e-mails; the word “meeting” in 1~\% of them and in 10~\% of the others. For an e-mail that contains “free” but not “meeting”, the product equals ⟨1⟩ for the class of unwanted e-mails and ⟨2⟩ for the other class. The \emph{posterior} probability that the e-mail is unwanted is therefore ⟨3⟩. If a word never appears in a class of the training sample, its estimated frequency is zero, and the product vanishes whatever the value of the other variables: a small quantity is then added to all counts (Laplace smoothing).
+@@ 50c20324e3
+Consider a filter that estimates the share of unwanted e-mails at 40~\%. The word “free” appears in 30~\% of them and in 2~\% of the other e-mails; the word “meeting” in 1~\% of them and in 10~\% of the others. For an e-mail that contains “free” but not “meeting”, the product equals ⟨1⟩ for the class of unwanted e-mails and ⟨2⟩ for the other class. The \emph{posterior} probability that the e-mail is unwanted is therefore ⟨3⟩. If a word never appears in a class of the training sample, its estimated frequency is zero, and the product vanishes whatever the value of the other variables: a small quantity is then added to all counts (Laplace smoothing).
+@@ acc0b26172
+⟨1⟩
+We use again the split of the iris data into a training set of 120 flowers and a test set of 30 flowers used for the ⟨2⟩ nearest neighbours (page~⟨3⟩). The \texttt{MASS} package estimates linear discriminant analysis, and the \texttt{e1071} package the naive Bayes classifier, with a normal distribution for each variable.
+@@ 81d5ae0ca9
+⟨1⟩
+We use again the split of the iris data into a training set of 120 flowers and a test set of 30 flowers used for the ⟨2⟩ nearest neighbours (page~⟨3⟩). The \texttt{MASS} package estimates linear discriminant analysis, and the \texttt{e1071} package the naive Bayes classifier, with a normal distribution for each variable.
+@@ 973b66e86f
+Since the classes have the same size in the training set, the prior probabilities equal 1/3. Discriminant analysis correctly classifies 28 of the 30 flowers of the test set, that is 93~\%; the naive Bayes classifier classifies 29, that is 97~\%, against 27 for the ⟨1⟩ nearest neighbours. On 30 flowers, these differences of one flower are not significant: in cross-validation on the 150 flowers, discriminant analysis reaches 98~\% of correct classifications. As for the other methods, the only errors confuse versicolor and virginica. The first discriminant axis alone carries 99.3~\% of the separation between the species.
+⟨2⟩
+@@ 18ae0ec724
+Since the classes have the same size in the training set, the prior probabilities equal 1/3. Discriminant analysis correctly classifies 28 of the 30 flowers of the test set, that is 93~\%; the naive Bayes classifier classifies 29, that is 97~\%, against 27 for the ⟨1⟩ nearest neighbours. On 30 flowers, these differences of one flower are not significant: in cross-validation on the 150 flowers, discriminant analysis reaches 98~\% of correct classifications. As for the other methods, the only errors confuse versicolor and virginica. The first discriminant axis alone carries 99.3~\% of the separation between the species.
+⟨2⟩
+### dbscan.tex : Classification par densité : DBSCAN
+@@ T037f1cc2fe
+Density-based clustering: DBSCAN
+@@ e326232ac1
+Hierarchical agglomerative clustering with Ward's criterion and ⟨1⟩-\emph{means} form compact, roughly spherical clusters, and assign every individual to a cluster. When the groups have elongated or curved shapes, or when the data contain isolated points, these methods fail. The DBSCAN method (\emph{density-based spatial clustering of applications with noise}) of \citet{Ester1996} defines a cluster, on the contrary, as a dense region of space, separated from the others by sparse regions: it finds clusters of any shape, does not require their number to be fixed, and labels the isolated points as noise.
+@@ d9654d68eb
+Hierarchical agglomerative clustering with Ward's criterion and ⟨1⟩-\emph{means} form compact, roughly spherical clusters, and assign every individual to a cluster. When the groups have elongated or curved shapes, or when the data contain isolated points, these methods fail. The DBSCAN method (\emph{density-based spatial clustering of applications with noise}) of \citet{Ester1996} defines a cluster, on the contrary, as a dense region of space, separated from the others by sparse regions: it finds clusters of any shape, does not require their number to be fixed, and labels the isolated points as noise.
+@@ d6905a9a32
+\subsubsection{Core points, border points and noise}
+@@ 646e65c465
+\subsubsection{Core points, border points and noise}
+@@ c9ed266852
+⟨1⟩[Core points, border points and noise]
+Let ⟨2⟩ be a distance between individuals, ⟨3⟩ a strictly positive real number and ⟨4⟩ a non-zero natural number. The ⟨5⟩-neighbourhood of an individual ⟨6⟩ is the set of individuals located at a distance at most ⟨7⟩ from ⟨8⟩, ⟨9⟩ included. We say that:
+⟨10⟩
+\item Individual ⟨11⟩ is a \emph{core point} if its ⟨12⟩-neighbourhood contains at least ⟨13⟩ individuals.
+\item Individual ⟨14⟩ is a \emph{border point} if it is not a core point but belongs to the ⟨15⟩-neighbourhood of a core point.
+\item Individual ⟨16⟩ is \emph{noise} if it is neither a core point nor a border point.
+⟨17⟩
+⟨18⟩
+@@ 4d7d7717a2
+⟨1⟩[Core points, border points and noise]
+Let ⟨2⟩ be a distance between individuals, ⟨3⟩ a strictly positive real number and ⟨4⟩ a non-zero natural number. The ⟨5⟩-neighbourhood of an individual ⟨6⟩ is the set of individuals located at a distance at most ⟨7⟩ from ⟨8⟩, ⟨9⟩ included. We say that:
+⟨10⟩
+\item Individual ⟨11⟩ is a \emph{core point} if its ⟨12⟩-neighbourhood contains at least ⟨13⟩ individuals.
+\item Individual ⟨14⟩ is a \emph{border point} if it is not a core point but belongs to the ⟨15⟩-neighbourhood of a core point.
+\item Individual ⟨16⟩ is \emph{noise} if it is neither a core point nor a border point.
+⟨17⟩
+⟨18⟩
+@@ 8f9f323af6
+Two core points are linked when each belongs to the ⟨1⟩-neighbourhood of the other. A DBSCAN cluster consists of a maximal set of core points linked step by step by such links, to which the border points of their neighbourhoods are added. The algorithm goes through the individuals: when it meets a core point not yet assigned, it opens a new cluster and adds to it, step by step, all the individuals of the neighbourhoods of its core points; the individuals reached by no cluster form the noise. The result does not depend on the order in which the points are visited for core points and noise; only a border point neighbouring two clusters may be attached to one or the other.
+@@ 03052137d2
+Two core points are linked when each belongs to the ⟨1⟩-neighbourhood of the other. A DBSCAN cluster consists of a maximal set of core points linked step by step by such links, to which the border points of their neighbourhoods are added. The algorithm goes through the individuals: when it meets a core point not yet assigned, it opens a new cluster and adds to it, step by step, all the individuals of the neighbourhoods of its core points; the individuals reached by no cluster form the noise. The result does not depend on the order in which the points are visited for core points and noise; only a border point neighbouring two clusters may be attached to one or the other.
+@@ 7f301b7e40
+⟨1⟩[A cluster does not split]
+If two core points ⟨2⟩ and ⟨3⟩ are at a distance at most ⟨4⟩ from each other, they belong to the same cluster. In particular, two distinct clusters are separated by a distance strictly greater than ⟨5⟩ between their core points.
+⟨6⟩
+@@ c9ee367844
+⟨1⟩[A cluster does not split]
+If two core points ⟨2⟩ and ⟨3⟩ are at a distance at most ⟨4⟩ from each other, they belong to the same cluster. In particular, two distinct clusters are separated by a distance strictly greater than ⟨5⟩ between their core points.
+⟨6⟩
+@@ 30636b4ef9
+⟨1⟩
+⟨2⟩
+\item \textsc{Direct link.} Since ⟨3⟩, each of the two points belongs to the ⟨4⟩-neighbourhood of the other: they are linked.
+\item \textsc{Same cluster.} When the algorithm adds ⟨5⟩ to a cluster, it adds to it all the individuals of its ⟨6⟩-neighbourhood, hence ⟨7⟩; since ⟨8⟩ is a core point, the cluster then extends from ⟨9⟩. The two points therefore end up in the same cluster, whichever one is met first.
+\item \textsc{Separation.} If a core point of cluster ⟨10⟩ were at a distance at most ⟨11⟩ from a core point of cluster ⟨12⟩, these two points would be in the same cluster, which contradicts ⟨13⟩.
+⟨14⟩
+⟨15⟩
+@@ b2bec793c7
+⟨1⟩
+⟨2⟩
+\item \textsc{Direct link.} Since ⟨3⟩, each of the two points belongs to the ⟨4⟩-neighbourhood of the other: they are linked.
+\item \textsc{Same cluster.} When the algorithm adds ⟨5⟩ to a cluster, it adds to it all the individuals of its ⟨6⟩-neighbourhood, hence ⟨7⟩; since ⟨8⟩ is a core point, the cluster then extends from ⟨9⟩. The two points therefore end up in the same cluster, whichever one is met first.
+\item \textsc{Separation.} If a core point of cluster ⟨10⟩ were at a distance at most ⟨11⟩ from a core point of cluster ⟨12⟩, these two points would be in the same cluster, which contradicts ⟨13⟩.
+⟨14⟩
+⟨15⟩
+@@ d247773177
+\subsubsection{Choosing ⟨1⟩ and ⟨2⟩}
+@@ 865fbb5af5
+\subsubsection{Choosing ⟨1⟩ and ⟨2⟩}
+@@ f538ae1e72
+The number ⟨1⟩ sets the minimum density of a cluster: ⟨2⟩ is often taken at least equal to the dimension of the data plus 1, and all the larger as the data are noisy. To choose ⟨3⟩, the distance from each individual to its ⟨4⟩-th nearest neighbour is computed, and these distances are sorted in increasing order: the curve obtained remains low for the points located in dense regions, then rises sharply for the isolated points. The value at the elbow is kept for ⟨5⟩. Too small an ⟨6⟩ fragments the clusters and multiplies the noise; too large an ⟨7⟩ merges distinct clusters.
+@@ 6c2ffd7244
+The number ⟨1⟩ sets the minimum density of a cluster: ⟨2⟩ is often taken at least equal to the dimension of the data plus 1, and all the larger as the data are noisy. To choose ⟨3⟩, the distance from each individual to its ⟨4⟩-th nearest neighbour is computed, and these distances are sorted in increasing order: the curve obtained remains low for the points located in dense regions, then rises sharply for the isolated points. The value at the elbow is kept for ⟨5⟩. Too small an ⟨6⟩ fragments the clusters and multiplies the noise; too large an ⟨7⟩ merges distinct clusters.
+@@ 4c6af0067b
+DBSCAN has two limits. A single pair ⟨1⟩ describes a single density: if the clusters have very different densities, no choice suits all of them, and one turns to its extensions OPTICS or HDBSCAN, which explore all values of ⟨2⟩. Like any distance-based method, it suffers in high dimension, where the distances between individuals all become similar: it is then applied to the first components of a principal component analysis (chapter~⟨3⟩). Finally, the variables must be scaled if they are not expressed in the same units.
+@@ f1ca941397
+DBSCAN has two limits. A single pair ⟨1⟩ describes a single density: if the clusters have very different densities, no choice suits all of them, and one turns to its extensions OPTICS or HDBSCAN, which explore all values of ⟨2⟩. Like any distance-based method, it suffers in high dimension, where the distances between individuals all become similar: it is then applied to the first components of a principal component analysis (chapter~⟨3⟩). Finally, the variables must be scaled if they are not expressed in the same units.
+@@ 93082e948e
+⟨1⟩
+We build 206 points of the plane: two interleaved half-moons of 100 points each, slightly perturbed, and six isolated points. The perturbation is a sine function and not a random draw, so that the \texttt{R} and \texttt{Python} codes produce exactly the same data.
+@@ e0d77ed6ca
+⟨1⟩
+We build 206 points of the plane: two interleaved half-moons of 100 points each, slightly perturbed, and six isolated points. The perturbation is a sine function and not a random draw, so that the \texttt{R} and \texttt{Python} codes produce exactly the same data.
+@@ db58247c7b
+The distances to the fourth nearest neighbour remain below 0.13 for 90~\% of the points, then soar beyond 0.2 for the isolated points: ⟨1⟩ is kept with ⟨2⟩. DBSCAN then recovers the two half-moons exactly and classifies five of the six isolated points as noise; the sixth, close to the first half-moon, is attached to it as a border point. The result is the same for any value of ⟨3⟩ between 0.15 and 0.3, whereas ⟨4⟩ fragments the data into 18 clusters and ⟨5⟩ merges the two half-moons. The two-cluster ⟨6⟩-\emph{means}, for their part, cut each half-moon in two: each of their clusters gathers 75 points of one half-moon and 25 of the other.
+⟨7⟩
+@@ 29d0987fa6
+The distances to the fourth nearest neighbour remain below 0.13 for 90~\% of the points, then soar beyond 0.2 for the isolated points: ⟨1⟩ is kept with ⟨2⟩. DBSCAN then recovers the two half-moons exactly and classifies five of the six isolated points as noise; the sixth, close to the first half-moon, is attached to it as a border point. The result is the same for any value of ⟨3⟩ between 0.15 and 0.3, whereas ⟨4⟩ fragments the data into 18 clusters and ⟨5⟩ merges the two half-moons. The two-cluster ⟨6⟩-\emph{means}, for their part, cut each half-moon in two: each of their clusters gathers 75 points of one half-moon and 25 of the other.
+⟨7⟩

@@ -1,0 +1,57 @@
+\subsection{Regularisation: \emph{ridge}, \emph{lasso} and \emph{elastic net}}
+
+The previous page showed that a model that is too complex learns the noise of the training sample: its training error is low, but its test error is high. When the explanatory variables are numerous, for example because all their interactions are added, linear regression estimated by least squares falls into this trap. \emph{Regularisation} limits the complexity of the model by penalising the size of the coefficients: it accepts a little bias to reduce the variance substantially.
+
+\subsubsection{Penalising the size of the coefficients}
+
+We have $n$ observations of a variable to predict $Y_i$ and of $p$ explanatory variables $x_{i,1},\ldots,x_{i,p}$. The explanatory variables are centred and scaled, so that the penalty treats all variables in the same way, and the intercept, equal to the mean of $Y$, is not penalised. For a non-negative real number $\lambda$, the coefficients are estimated by minimising the residual sum of squares plus a penalty:
+$$\dsum{i=1}{n}\left(Y_i-b_0-\dsum{j=1}{p}b_jx_{i,j}\right)^2+\lambda\,\text{pen}(\textbf{b})$$
+\emph{Ridge} regression penalises the sum of the squares of the coefficients, $\text{pen}(\textbf{b})=\sum_jb_j^2$; the \emph{lasso} of \citet{Tibshirani1996} penalises the sum of their absolute values, $\text{pen}(\textbf{b})=\sum_j|b_j|$; the \emph{elastic net} of \citet{ZouHastie2005} combines the two. The real number $\lambda$ sets the complexity: for $\lambda=0$, least squares is recovered; as $\lambda$ increases, the coefficients are pulled towards 0. Like the number of neighbours of the $k$ nearest neighbours, it is a hyperparameter, chosen by cross-validation.
+
+The two penalties do not have the same effect. When the explanatory variables are orthonormal, \emph{ridge} regression divides each least squares coefficient by $1+\lambda$, without setting any to zero, while the \emph{lasso} moves them all towards 0 by the same amount $\lambda/2$ and sets to zero those that are smaller than this threshold (proof in subsection~\lien{3.6.3} of the econometrics course). The \emph{lasso} therefore selects variables: the larger $\lambda$, the fewer variables the model keeps. Graphically, minimising the residual sum of squares under the constraint $\sum_j|b_j|\leq t$ amounts to looking for the first point of contact between the level curves of this sum, which are ellipses, and a diamond whose vertices lie on the axes; this contact often occurs at a vertex, where some coefficients are zero. The constraint of \emph{ridge} regression, a disc, has no vertex.
+
+\begin{prop}[Value of $\lambda$ that sets all the \emph{lasso} coefficients to zero]
+Assume $Y$ and the explanatory variables centred, and let $\textbf{X}_j$ be the $j$-th column of the matrix $\textbf{X}$. The zero vector minimises the \emph{lasso} criterion $\Vert\textbf{Y}-\textbf{X}\textbf{b}\Vert^2+\lambda\sum_j|b_j|$ if, and only if, we have:
+$$\lambda\geq\lambda_{\max}:=2\max_{1\leq j\leq p}\left\vert\textbf{X}_j^T\textbf{Y}\right\vert$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Variation near 0.} For every vector $\textbf{v}$ and every real number $t>0$, the criterion at $t\textbf{v}$ equals: $\Vert\textbf{Y}\Vert^2-2t\,\textbf{v}^T\textbf{X}^T\textbf{Y}+t^2\Vert\textbf{X}\textbf{v}\Vert^2+\lambda t\sum_j|v_j|$. Since the criterion is convex, 0 is a minimum if, and only if, for every $\textbf{v}$, the first-order term in $t$ is non-negative: $\lambda\sum_j|v_j|\geq 2\,\textbf{v}^T\textbf{X}^T\textbf{Y}$.
+\item \textsc{Necessary condition.} Taking for $\textbf{v}$ the $j$-th basis vector, or its opposite, we obtain $\lambda\geq 2\left\vert\textbf{X}_j^T\textbf{Y}\right\vert$ for every $j$, hence $\lambda\geq\lambda_{\max}$.
+\item \textsc{Sufficient condition.} If $\lambda\geq\lambda_{\max}$, we have, for every $\textbf{v}$, $2\,\textbf{v}^T\textbf{X}^T\textbf{Y}=2\sum_jv_j\textbf{X}_j^T\textbf{Y}\leq\lambda_{\max}\sum_j|v_j|\leq\lambda\sum_j|v_j|$.
+\end{itemize}
+\end{proof}
+
+Software therefore computes the solutions for a grid of values of $\lambda$ decreasing from $\lambda_{\max}$, where no variable is kept: this is the \emph{regularisation path}, along which the variables enter the model one by one.
+
+\subsubsection{Choosing $\lambda$ and interpreting the result}
+
+For each value of $\lambda$ in the grid, $K$-fold cross-validation (page~\lien{B.2.1a}) estimates the prediction error. The value that minimises it is kept, or, more cautiously, the largest value whose error remains within one standard error of this minimum: the model obtained is simpler, for a barely higher error. The \emph{lasso} is suitable when one thinks that few variables really matter; \emph{ridge} regression, when many variables each have a small effect. When some variables are highly correlated, the \emph{lasso} keeps one of them almost at random and discards the others, hence the interest of the \emph{elastic net}, which tends to keep them together. Finally, regularised coefficients are biased towards 0: they serve to predict, and their usual standard errors are meaningless. To interpret the variables kept, one must return to the methods of econometrics.
+
+\begin{code}
+The \texttt{HousePrices} dataset of the \texttt{AER} package describes 546 houses sold in Windsor, Canada, in 1987: price, lot size, number of bedrooms, bathrooms and storeys, presence of a driveway, a recreation room, a basement, gas heating, air conditioning, number of garage places and location in a preferred neighbourhood. The logarithm of the price is predicted from these eleven variables and all their pairwise interactions, that is 66 explanatory variables, learning on 400 houses and testing on the other 146.
+
+\begin{lstlisting}
+library(AER) # Données HousePrices
+library(glmnet) # Régressions ridge, lasso et elastic net
+data("HousePrices")
+y <- log(HousePrices$price)
+X <- model.matrix(~ .^2, data = HousePrices[, -1])[, -1] # Variables et toutes leurs interactions deux à deux
+dim(X)
+set.seed(1)
+app <- sample(nrow(X), 400) # 400 maisons pour l'apprentissage, 146 pour le test
+mco <- lm(y[app] ~ X[app, ])
+pred_mco <- cbind(1, X[-app, ]) %*% ifelse(is.na(coef(mco)), 0, coef(mco))
+rid <- cv.glmnet(X[app, ], y[app], alpha = 0) # Ridge, lambda choisi par validation croisée à 10 blocs
+las <- cv.glmnet(X[app, ], y[app], alpha = 1) # Lasso
+eqm <- function(p) mean((y[-app] - p)^2) # Erreur quadratique moyenne sur le jeu de test
+round(c(mco = eqm(pred_mco), ridge = eqm(predict(rid, X[-app, ], s = "lambda.min")),
+        lasso = eqm(predict(las, X[-app, ], s = "lambda.min"))), 4)
+sum(coef(las, s = "lambda.min")[-1] != 0) # Nombre de variables retenues par le lasso
+sum(coef(las, s = "lambda.1se")[-1] != 0) # Avec la règle d'un écart-type
+plot(las$glmnet.fit, xvar = "lambda") # Chemin de régularisation
+\end{lstlisting}
+
+On the test set, the mean squared error is 0.046 for least squares, 0.037 for \emph{ridge} regression and 0.038 for the \emph{lasso}: regularisation reduces the error by nearly 20~\%. The \emph{lasso} keeps only 30 of the 66 variables, and 24 with the one-standard-error rule, for an error of 0.039. The \texttt{glmnet} functions scale the explanatory variables themselves and express the coefficients in the original units.
+\end{code}

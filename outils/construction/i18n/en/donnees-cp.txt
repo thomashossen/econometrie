@@ -201,6 +201,48 @@ By drawing the residuals independently of the \(\textbf{x}_i\), it assumes homos
 The bootstrap gives a good approximation of the distribution of the sample maximum.
 @@ Dc393044fa6
 This is a known failure: the bootstrap maximum cannot exceed the observed maximum, and takes this value with a probability close to 63%.
+@@ D4d8024cf1f
+In the multinomial logit, \(\ln\left(\mathbb{P}(Y_i=j)/\mathbb{P}(Y_i=0)\right)=\textbf{x}_i^T\textbf{b}_j\): \(\exp(b_{j,m})\) is the relative risk ratio with respect to the reference category.
+@@ D9fe9e54f56
+The multinomial logit satisfies the independence of irrelevant alternatives: the ratio of the probabilities of two categories does not depend on the others, which is restrictive when some categories are close substitutes.
+@@ D9e832ae445
+The ordered logit rests on a latent variable and thresholds: \(\mathbb{P}(Y_i\leq j)=\Lambda(c_{j+1}-\textbf{x}_i^T\textbf{b})\), and \(\exp(b_m)\) multiplies the odds of exceeding each threshold.
+@@ Dfc448ea8c1
+A qualitative variable has 4 unordered categories and the model includes an intercept and 3 explanatory variables. The multinomial logit has:
+@@ Dfa45ba8d09
+4 parameters
+@@ Db3eef21e0f
+12 parameters
+@@ Dd4d298fb2f
+16 parameters
+@@ Dcac6d3730d
+7 parameters
+@@ D9a9b2ebcef
+There are \(J=3\) vectors of \(k+1=4\) coefficients, the reference category having zero coefficients: \(J(k+1)=12\).
+@@ Dd9f72830f8
+In an ordered logit, a positive coefficient:
+@@ Df01608073d
+increases the probability of every category
+@@ D6991b52294
+increases the probability of the highest category and decreases that of the lowest
+@@ Da757fd6780
+only affects the intermediate category
+@@ D41ac234db8
+decreases the probability of the highest category
+@@ D7f28ee6f3e
+It shifts the distribution upwards; the effect on an intermediate category may have either sign.
+@@ Dde52a7727e
+With 3 ordered categories and 5 explanatory variables, the ordered logit has:
+@@ D31301aa58e
+5 parameters
+@@ Db4a0f03e72
+18 parameters
+@@ D6b7806332d
+It has \(k+J=5+2=7\) parameters: one coefficient per variable and two thresholds, which replace the intercept.
+@@ Dcbc3b08109
+In the multinomial logit, adding a new category does not change the ratio of the probabilities of two existing categories.
+@@ Dce742205a3
+This is the independence of irrelevant alternatives: the ratio equals \(\exp(\textbf{x}_i^T(\textbf{b}_j-\textbf{b}_l))\).
 @@ Dab57dfcd1d
 An insurer models the annual number of claims \(Y_i\) of a policyholder with a Poisson model, with an intercept, the driver's age in decades \(A_i\) and an indicator \(U_i\) of urban driving. The estimation gives \(\widehat{b}_0=-1.2\), \(\widehat{b}_A=-0.15\) and \(\widehat{b}_U=0.4\).
 
@@ -283,6 +325,20 @@ We have the sample \((1, 4, 7)\).
 (c) The median of three draws equals 4 if at least two draws equal 4, or if the three values are distinct. At least twice 4: \(3\times 2+1=7\) samples; three distinct values: \(3!=6\) samples. The probability is \(13/27\approx 0.48\).
 
 (d) \((2/3)^3=8/27\approx 0.30\), already close to \(\mathrm{e}^{-1}\approx 0.37\); the gap narrows as \(n\) increases.
+@@ D196b24b1c4
+We study customer satisfaction, coded 0 (dissatisfied), 1 (neutral) and 2 (satisfied), as a function of an indicator \(D_i\) of late delivery. An ordered logit gives \(\widehat{b}_D=-1.2\) and the thresholds \(\widehat{c}_1=-1\) and \(\widehat{c}_2=1\). Recall that \(\Lambda(t)=1/(1+\mathrm{e}^{-t})\), and we give \(\Lambda(-1)\approx 0.269\), \(\Lambda(1)\approx 0.731\), \(\Lambda(0.2)\approx 0.550\) and \(\Lambda(2.2)\approx 0.900\).
+
+(a) Compute the probabilities of the three categories for a customer delivered on time (\(D_i=0\)).
+
+(b) Same question for a customer delivered late.
+
+(c) Interpret \(\exp(\widehat{b}_D)\approx 0.30\). How does the probability of being neutral change?
+@@ D8ef0f22de9
+(a) For \(D_i=0\): \(\mathbb{P}(Y_i\leq 0)=\Lambda(-1)\approx 0.269\) and \(\mathbb{P}(Y_i\leq 1)=\Lambda(1)\approx 0.731\). Hence \(\mathbb{P}(Y_i=0)\approx 0.269\), \(\mathbb{P}(Y_i=1)\approx 0.731-0.269=0.462\) and \(\mathbb{P}(Y_i=2)\approx 0.269\).
+
+(b) For \(D_i=1\), \(\textbf{x}_i^T\widehat{\textbf{b}}=-1.2\): \(\mathbb{P}(Y_i\leq 0)=\Lambda(-1+1.2)=\Lambda(0.2)\approx 0.550\) and \(\mathbb{P}(Y_i\leq 1)=\Lambda(2.2)\approx 0.900\). Hence \(\mathbb{P}(Y_i=0)\approx 0.550\), \(\mathbb{P}(Y_i=1)\approx 0.350\) and \(\mathbb{P}(Y_i=2)\approx 0.100\).
+
+(c) A late delivery multiplies by 0.30 the odds of being above any threshold: the odds of being satisfied rather than neutral or dissatisfied, like those of being at least neutral rather than dissatisfied, are divided by more than three. The probability of being neutral falls here, from 0.462 to 0.350: the effect on an intermediate category is not read from the sign of the coefficient, it must be computed.
 @@ D09ebf26605
 number of claims and Poisson model
 @@ D901e2ba0e3
@@ -293,6 +349,8 @@ interpreting a Heckman correction
 median, quantile and asymmetric loss
 @@ D97a0c83e1d
 bootstrap of a sample of three values
+@@ D7cd0f56b02
+probabilities predicted by an ordered logit
 @@ Dbbf76ef4b0
 Poisson regression
 @@ D0ad80c8fde
@@ -357,3 +415,27 @@ Regression that estimates the quantile of order \(\tau\) of the dependent variab
 Bootstrap
 @@ D96693439fa
 Resampling method that estimates the distribution of an estimator by recomputing it on samples drawn with replacement from the observations.
+@@ D4490fdd34d
+Multinomial logit
+@@ D8db9dd0332
+multinomial logit
+@@ Dd6e4eb732f
+multinomial logit
+@@ D70b3b52ce2
+Model of a qualitative variable with more than two unordered categories, in which \(\mathbb{P}(Y_i=j)\) is proportional to \(\exp(\textbf{x}_i^T\textbf{b}_j)\), the coefficients of a reference category being zero.
+@@ D32ceb76945
+Ordered logit
+@@ Dbab234abe9
+ordered logit
+@@ D60a7ac7bd7
+ordered logit
+@@ D06f25ca151
+Model of a qualitative variable with ordered categories, defined by the intervals in which a latent variable \(\textbf{x}_i^T\textbf{b}+u_i\) with a logistic disturbance falls: \(\mathbb{P}(Y_i\leq j)=\Lambda(c_{j+1}-\textbf{x}_i^T\textbf{b})\).
+@@ D902d97f8b2
+Independence of irrelevant alternatives
+@@ De019a888dc
+independence of irrelevant alternatives
+@@ Db5d9e3c196
+independence of irrelevant alternatives
+@@ D5a92e916ef
+Property of the multinomial logit according to which the ratio of the probabilities of two categories does not depend on the other categories offered.

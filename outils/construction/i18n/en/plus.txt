@@ -54,3 +54,669 @@ For every observation ⟨2⟩ such that ⟨3⟩, we have:
 Cook's distance is therefore the product of two factors: the squared residual, which measures how outlying the observation is, and an increasing function of leverage, which measures how influential it is. Only points that are both influential and outlying have a large distance; this is the previous typology, summarised in a single number. In practice, one examines the observations whose distance exceeds 1, the threshold proposed by \citet{Cook1977}, or, more cautiously, ⟨1⟩. As for leverage, these thresholds are guidelines: one first checks that the observation is not a data entry error, then compares the estimates obtained with and without it, and removes it only if it stems from a mechanism different from the one described by the model, stating so.
 @@ 7543cf3670
 Cook's distance is therefore the product of two factors: the squared residual, which measures how outlying the observation is, and an increasing function of leverage, which measures how influential it is. Only points that are both influential and outlying have a large distance; this is the previous typology, summarised in a single number. In practice, one examines the observations whose distance exceeds 1, the threshold proposed by \citet{Cook1977}, or, more cautiously, ⟨1⟩. As for leverage, these thresholds are guidelines: one first checks that the observation is not a data entry error, then compares the estimates obtained with and without it, and removes it only if it stems from a mechanism different from the one described by the model, stating so.
+### fiche_ea1.tex : Conclusion sur la programmation pour l'économétrie
+@@ T7e45eadb4b
+Conclusion on programming for econometrics
+@@ d9ecdf63db
+\texttt{R} and \texttt{Python} offer the same tools: data tables, descriptive statistics, graphs, regressions and time series models. An econometric study starts from a research question, describes the data, checks the assumptions of the model before interpreting its coefficients, then compares the candidate models. Code makes each step reproducible.
+@@ 60eeb3cb75
+\texttt{R} and \texttt{Python} offer the same tools: data tables, descriptive statistics, graphs, regressions and time series models. An econometric study starts from a research question, describes the data, checks the assumptions of the model before interpreting its coefficients, then compares the candidate models. Code makes each step reproducible.
+@@ 40e34dbb03
+\subsubsection{The essential commands}
+@@ ba025e1825
+\subsubsection{The essential commands}
+@@ 6b91b65951
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Step & \texttt{R} & \texttt{Python}\\
+⟨4⟩
+Import a table & \texttt{read.csv} & \texttt{pandas.read\_csv}\\
+Describe & \texttt{summary}, \texttt{mean}, \texttt{sd} & \texttt{describe}, \texttt{mean}, \texttt{std}\\
+Group and summarise & \texttt{group\_by}, \texttt{summarize} & \texttt{groupby}, \texttt{agg}\\
+Linear regression & \texttt{lm(Y \textasciitilde{} X1 + X2)} & \texttt{smf.ols("Y \textasciitilde{} X1 + X2")}\\
+Autocorrelations & \texttt{acf}, \texttt{pacf} & \texttt{plot\_acf}, \texttt{plot\_pacf}\\
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ c00e7951cd
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Step & \texttt{R} & \texttt{Python}\\
+⟨4⟩
+Import a table & \texttt{read.csv} & \texttt{pandas.read\_csv}\\
+Describe & \texttt{summary}, \texttt{mean}, \texttt{sd} & \texttt{describe}, \texttt{mean}, \texttt{std}\\
+Group and summarise & \texttt{group\_by}, \texttt{summarize} & \texttt{groupby}, \texttt{agg}\\
+Linear regression & \texttt{lm(Y \textasciitilde{} X1 + X2)} & \texttt{smf.ols("Y \textasciitilde{} X1 + X2")}\\
+Autocorrelations & \texttt{acf}, \texttt{pacf} & \texttt{plot\_acf}, \texttt{plot\_pacf}\\
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ 83ca1aa49c
+Both languages distinguish upper case from lower case, and the type of an object is obtained with \texttt{class} in \texttt{R} and with \texttt{type} in \texttt{Python} (section ⟨1⟩). The summary of a regression gives the estimates, their standard errors, the Student tests, the ⟨2⟩ and the Fisher test (section ⟨3⟩).
+@@ dc3751c8cd
+Both languages distinguish upper case from lower case, and the type of an object is obtained with \texttt{class} in \texttt{R} and with \texttt{type} in \texttt{Python} (section ⟨1⟩). The summary of a regression gives the estimates, their standard errors, the Student tests, the ⟨2⟩ and the Fisher test (section ⟨3⟩).
+@@ 405e1d609a
+\subsubsection{Standard method: the steps of a study}
+@@ 0663fc9597
+\subsubsection{Standard method: the steps of a study}
+@@ 92fedce3b7
+An econometric study follows formal rules, such as a bibliography in APA format, but above all an approach. The order of its steps is indicative; one departs from it as little as possible for the first ones:
+@@ c3690963a9
+An econometric study follows formal rules, such as a bibliography in APA format, but above all an approach. The order of its steps is indicative; one departs from it as little as possible for the first ones:
+@@ 29a3c772c6
+⟨1⟩
+\item Find out what economic theory and the literature say about the question studied.
+\item Collect the data and build, if needed, proxy variables for the unobservable variables (section ⟨2⟩).
+\item Present the structure of the database with descriptive statistics.
+\item Plot the variables to assess their distribution.
+\item Propose a model that can be estimated from the data and check the absence of multicollinearity and near-multicollinearity.
+\item Estimate the model, most often by ordinary least squares.
+\item Check the reliability of the relationship before interpreting it: normality, absence of autocorrelation and homoskedasticity of the residuals.
+\item If the Gauss-Markov assumptions are plausible, interpret the estimated relationship and compare it with the values expected from economic theory.
+\item Comment on the coefficient of determination, test the overall significance of the model, then that of each parameter.
+\item Simplify the model by removing the non-significant variables, whose Student test ⟨3⟩-value is high.
+\item Compare the candidate models by the adjusted ⟨4⟩ and keep the one with the highest adjusted ⟨5⟩.
+\item Use the selected model for a forecast, for example the next value of a time series.
+⟨6⟩
+@@ c682d88bd2
+⟨1⟩
+\item Find out what economic theory and the literature say about the question studied.
+\item Collect the data and build, if needed, proxy variables for the unobservable variables (section ⟨2⟩).
+\item Present the structure of the database with descriptive statistics.
+\item Plot the variables to assess their distribution.
+\item Propose a model that can be estimated from the data and check the absence of multicollinearity and near-multicollinearity.
+\item Estimate the model, most often by ordinary least squares.
+\item Check the reliability of the relationship before interpreting it: normality, absence of autocorrelation and homoskedasticity of the residuals.
+\item If the Gauss-Markov assumptions are plausible, interpret the estimated relationship and compare it with the values expected from economic theory.
+\item Comment on the coefficient of determination, test the overall significance of the model, then that of each parameter.
+\item Simplify the model by removing the non-significant variables, whose Student test ⟨3⟩-value is high.
+\item Compare the candidate models by the adjusted ⟨4⟩ and keep the one with the highest adjusted ⟨5⟩.
+\item Use the selected model for a forecast, for example the next value of a time series.
+⟨6⟩
+@@ 9ca8ec8fee
+The assumptions are tested with the Shapiro-Wilk or Jarque-Bera tests for normality, the White test for homoskedasticity and the Breusch-Godfrey test for the absence of autocorrelation (section ⟨1⟩). A time series is studied through its simple and partial autocorrelations, and the order of an ARMA model is chosen with the Akaike criterion. The complete script, kept with the data, makes it possible to redo the whole study.
+@@ f16e929e01
+The assumptions are tested with the Shapiro-Wilk or Jarque-Bera tests for normality, the White test for homoskedasticity and the Breusch-Godfrey test for the absence of autocorrelation (section ⟨1⟩). A time series is studied through its simple and partial autocorrelations, and the order of an ARMA model is chosen with the Akaike criterion. The complete script, kept with the data, makes it possible to redo the whole study.
+@@ f60b26d8ce
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Interpreting the coefficients before checking the assumptions of the model.
+\item Comparing by their ⟨3⟩ models that do not have the same number of explanatory variables.
+\item Starting with the estimation, without having studied the literature or described the data.
+\item Confusing two variables whose names differ only by case.
+\item Modifying the data by hand, outside the script, which makes the study impossible to reproduce.
+⟨4⟩
+⟨5⟩
+@@ ed669db11d
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Interpreting the coefficients before checking the assumptions of the model.
+\item Comparing by their ⟨3⟩ models that do not have the same number of explanatory variables.
+\item Starting with the estimation, without having studied the literature or described the data.
+\item Confusing two variables whose names differ only by case.
+\item Modifying the data by hand, outside the script, which makes the study impossible to reproduce.
+⟨4⟩
+⟨5⟩
+### fiche_ea2.tex : Conclusion sur le trading algorithmique
+@@ T2c18ce24c0
+Conclusion on algorithmic trading
+@@ 0f460a6df5
+Technical analysis only looks at past prices and volumes. Its indicators, such as Bollinger bands, the MACD and the RSI, are computed from moving averages, and are combined into simple buying and selling rules. A strategy is judged by a \emph{backtest} on data that were not used to build it, taking fees into account, then by risk indicators suited to the investor's profile.
+@@ b642dc0dbb
+Technical analysis only looks at past prices and volumes. Its indicators, such as Bollinger bands, the MACD and the RSI, are computed from moving averages, and are combined into simple buying and selling rules. A strategy is judged by a \emph{backtest} on data that were not used to build it, taking fees into account, then by risk indicators suited to the investor's profile.
+@@ b76c40e753
+\subsubsection{Technical indicators}
+@@ 953b99fc1d
+\subsubsection{Technical indicators}
+@@ 01bf4c73b2
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Indicator & Construction & Reading\\
+⟨4⟩
+Bollinger bands & moving average plus or minus two standard deviations & price close to a band: extreme move\\
+MACD & gap between two exponential moving averages & crossing with its signal line\\
+RSI & relative strength of rises and falls, between 0 and 100 & overbought above 70, oversold below 30\\
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ 24f7ac8195
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Indicator & Construction & Reading\\
+⟨4⟩
+Bollinger bands & moving average plus or minus two standard deviations & price close to a band: extreme move\\
+MACD & gap between two exponential moving averages & crossing with its signal line\\
+RSI & relative strength of rises and falls, between 0 and 100 & overbought above 70, oversold below 30\\
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ 3cadf1c650
+Divergences between an indicator and the price are signals; the indicators are computed on data aggregated at the desired scale, from the hour to the month (section ⟨1⟩).
+@@ d2efe75315
+Divergences between an indicator and the price are signals; the indicators are computed on data aggregated at the desired scale, from the hour to the month (section ⟨1⟩).
+@@ 4a22f53dcb
+\subsubsection{Building and evaluating a strategy}
+@@ 95b16ee76f
+\subsubsection{Building and evaluating a strategy}
+@@ 0ad6833dce
+Signals that are simple to encode are preferred; too many simultaneous conditions give a strategy that almost never takes a position (section ⟨1⟩). Transaction fees and the type of order, market or limit, change the result substantially. As in statistical learning, the construction data and the test data are separated, to avoid overfitting. The evaluation depends on the risk profile (section ⟨2⟩): the value at risk is the loss that should not be exceeded with a given probability, the \emph{expected shortfall} the average loss beyond this value, and the maximum \emph{drawdown} the largest fall between a peak and a trough.
+@@ e09c2a3753
+Signals that are simple to encode are preferred; too many simultaneous conditions give a strategy that almost never takes a position (section ⟨1⟩). Transaction fees and the type of order, market or limit, change the result substantially. As in statistical learning, the construction data and the test data are separated, to avoid overfitting. The evaluation depends on the risk profile (section ⟨2⟩): the value at risk is the loss that should not be exceeded with a given probability, the \emph{expected shortfall} the average loss beyond this value, and the maximum \emph{drawdown} the largest fall between a peak and a trough.
+@@ 518bd292ec
+\subsubsection{Standard method}
+@@ 5cdaeefa3f
+\subsubsection{Standard method}
+@@ a7d8d85612
+⟨1⟩
+\item Aggregate prices at the time scale of the strategy, then compute the indicators.
+\item Write a simple entry and exit rule, with its parameters.
+\item Choose the parameters on a first period, then test the strategy on a separate period, fees included.
+\item Evaluate the result by its return, but also by its value at risk, its \emph{expected shortfall} and its maximum \emph{drawdown}.
+⟨2⟩
+@@ dbd494c6f6
+⟨1⟩
+\item Aggregate prices at the time scale of the strategy, then compute the indicators.
+\item Write a simple entry and exit rule, with its parameters.
+\item Choose the parameters on a first period, then test the strategy on a separate period, fees included.
+\item Evaluate the result by its return, but also by its value at risk, its \emph{expected shortfall} and its maximum \emph{drawdown}.
+⟨2⟩
+@@ 8c98038871
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Optimising the parameters on the test period, which overestimates future performance.
+\item Neglecting transaction fees, which often cancel the gain of very active strategies.
+\item Judging a strategy on its return alone, without measuring the risk taken.
+⟨3⟩
+⟨4⟩
+@@ 4f75587155
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Optimising the parameters on the test period, which overestimates future performance.
+\item Neglecting transaction fees, which often cancel the gain of very active strategies.
+\item Judging a strategy on its return alone, without measuring the risk taken.
+⟨3⟩
+⟨4⟩
+### fiche_ia1.tex : Conclusion sur ce que recouvre l'intelligence artificielle
+@@ T03ed1988ce
+Conclusion on what artificial intelligence covers
+@@ 435f132d9e
+Artificial intelligence simulates intelligent behaviour without having the experience of the world on which human language and understanding rest. It is a field of research rather than a technique: a symbolic approach programs rules, a statistical approach learns from data. Machine learning, deep learning, natural language processing and generative AI are nested or overlap, but are not defined by the same criterion. Generative AI produces what is plausible, not what is true: this is the key to its uses as well as to its limits.
+@@ 2c6956de72
+Artificial intelligence simulates intelligent behaviour without having the experience of the world on which human language and understanding rest. It is a field of research rather than a technique: a symbolic approach programs rules, a statistical approach learns from data. Machine learning, deep learning, natural language processing and generative AI are nested or overlap, but are not defined by the same criterion. Generative AI produces what is plausible, not what is true: this is the key to its uses as well as to its limits.
+@@ 988bef4771
+\subsubsection{Language, emotions and intelligence}
+@@ 539c7188fb
+\subsubsection{Language, emotions and intelligence}
+@@ a698fca107
+Human language is rooted in the experience of the body and of the world, which the machine does not have: a credible interaction between humans and machines requires understanding how this language is built (section ⟨1⟩). Weak AI simulates intelligent behaviour; strong AI would denote a genuine, conscious intelligence, which does not exist. Emotions play a central role in human learning, and affective computing seeks to recognise them; the Turing test only assesses whether a machine can be told apart from a human in a conversation (section ⟨2⟩).
+@@ 13eb0a769c
+Human language is rooted in the experience of the body and of the world, which the machine does not have: a credible interaction between humans and machines requires understanding how this language is built (section ⟨1⟩). Weak AI simulates intelligent behaviour; strong AI would denote a genuine, conscious intelligence, which does not exist. Emotions play a central role in human learning, and affective computing seeks to recognise them; the Turing test only assesses whether a machine can be told apart from a human in a conversation (section ⟨2⟩).
+@@ f98d93bc03
+\subsubsection{The nested notions}
+@@ f6c8137f86
+\subsubsection{The nested notions}
+@@ ff5b44d524
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Notion & What defines it\\
+⟨4⟩
+Artificial intelligence & a field of research: simulating intelligent behaviour\\
+Machine learning & a method: learning a rule from data\\
+Deep learning & an architecture: neural networks with many layers\\
+Natural language processing & an object: language, whatever the method\\
+Generative AI & an act: producing new content\\
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ 9e8382fb81
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Notion & What defines it\\
+⟨4⟩
+Artificial intelligence & a field of research: simulating intelligent behaviour\\
+Machine learning & a method: learning a rule from data\\
+Deep learning & an architecture: neural networks with many layers\\
+Natural language processing & an object: language, whatever the method\\
+Generative AI & an act: producing new content\\
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ 978fae281a
+A generative language model predicts the most probable next word, then starts again: it produces a plausible text, whose accuracy is not guaranteed (section ⟨1⟩). A fluent and confident answer can therefore be false, and verification remains necessary.
+@@ 1f4c648a19
+A generative language model predicts the most probable next word, then starts again: it produces a plausible text, whose accuracy is not guaranteed (section ⟨1⟩). A fluent and confident answer can therefore be false, and verification remains necessary.
+@@ 518bd292ec
+\subsubsection{Standard method}
+@@ 5cdaeefa3f
+\subsubsection{Standard method}
+@@ b543c620f6
+⟨1⟩
+\item Place a tool in the table of notions: which method it uses, on which object, to produce what.
+\item Distinguish what the tool simulates from what it understands: a fluent text proves neither understanding nor accuracy.
+\item Check the factual claims of a generative model against independent sources before using them.
+⟨2⟩
+@@ 56a34633b1
+⟨1⟩
+\item Place a tool in the table of notions: which method it uses, on which object, to produce what.
+\item Distinguish what the tool simulates from what it understands: a fluent text proves neither understanding nor accuracy.
+\item Check the factual claims of a generative model against independent sources before using them.
+⟨2⟩
+@@ 21c57d59e8
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Confusing artificial intelligence with generative AI, whereas the latter is only a part of the former.
+\item Attributing intentions, emotions or an understanding of the world to a language model.
+\item Taking the plausibility of an answer as a guarantee of its accuracy.
+⟨3⟩
+⟨4⟩
+@@ dd229b88d1
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Confusing artificial intelligence with generative AI, whereas the latter is only a part of the former.
+\item Attributing intentions, emotions or an understanding of the world to a language model.
+\item Taking the plausibility of an answer as a guarantee of its accuracy.
+⟨3⟩
+⟨4⟩
+### fiche_ia2.tex : Conclusion : choisir et exploiter un modèle d'IA générative
+@@ Te11fb50416
+Conclusion: choosing and using a generative AI model
+@@ 8328096854
+Choosing a generative AI model means identifying a precise version of a model, not a brand or an application, then matching it to the task, the budget and the regulatory framework. Models differ by their size, their modalities and their proprietary or open-weight nature. Two modes of access coexist: the subscription, for the human who converses, and the API billed per \emph{token}, for the program that automates. Generation parameters set the style and stability of the answers, never their accuracy.
+@@ eb40b9278f
+Choosing a generative AI model means identifying a precise version of a model, not a brand or an application, then matching it to the task, the budget and the regulatory framework. Models differ by their size, their modalities and their proprietary or open-weight nature. Two modes of access coexist: the subscription, for the human who converses, and the API billed per \emph{token}, for the program that automates. Generation parameters set the style and stability of the answers, never their accuracy.
+@@ 269ca7ebb7
+\subsubsection{Landscape and choice of a model}
+@@ 313f8661b9
+\subsubsection{Landscape and choice of a model}
+@@ 50b95b3470
+In December 2026, each provider divides its family into ranges: Haiku, Sonnet, Opus and Fable at Anthropic, Luna, Sol and Astra for GPT-6 at OpenAI, Flash and Gemini~4 at Google, to which open-weight models are added (section ⟨1⟩). These names change within a few months: what lasts are the criteria. Writing hardly separates the leading models; complex reasoning favours reasoning variants, slower and more expensive; information retrieval requires grounding in sources; images call for distinguishing understanding from generation (section ⟨2⟩). The guiding principle is adequacy: the least powerful model that suffices (section ⟨3⟩).
+@@ f3e7c61c36
+In December 2026, each provider divides its family into ranges: Haiku, Sonnet, Opus and Fable at Anthropic, Luna, Sol and Astra for GPT-6 at OpenAI, Flash and Gemini~4 at Google, to which open-weight models are added (section ⟨1⟩). These names change within a few months: what lasts are the criteria. Writing hardly separates the leading models; complex reasoning favours reasoning variants, slower and more expensive; information retrieval requires grounding in sources; images call for distinguishing understanding from generation (section ⟨2⟩). The guiding principle is adequacy: the least powerful model that suffices (section ⟨3⟩).
+@@ 97e9761c4d
+\subsubsection{Cost and governance}
+@@ fa45e45632
+\subsubsection{Cost and governance}
+@@ dc1a8bea09
+⟨1⟩
+⟨2⟩
+⟨3⟩
+ & Subscription & API\\
+⟨4⟩
+Billing & monthly flat fee, from 0 to 500 dollars & input and output \emph{tokens}\\
+Suitable use & interactive human work & automated processing, in volume\\
+Savings levers & choose the useful tier & small model, batch processing, cache\\
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ 5cc33b2bd0
+⟨1⟩
+⟨2⟩
+⟨3⟩
+ & Subscription & API\\
+⟨4⟩
+Billing & monthly flat fee, from 0 to 500 dollars & input and output \emph{tokens}\\
+Suitable use & interactive human work & automated processing, in volume\\
+Savings levers & choose the useful tier & small model, batch processing, cache\\
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ 2af9f1fdb0
+The cost of a call equals the number of input \emph{tokens} multiplied by their price, plus the number of output \emph{tokens} multiplied by theirs, about five times higher (section ⟨1⟩):
+@@ f0072bc767
+The cost of a call equals the number of input \emph{tokens} multiplied by their price, plus the number of output \emph{tokens} multiplied by theirs, about five times higher (section ⟨1⟩):
+@@ 80c70d08e5
+Business accounts add centralised administration and, above all, the commitment not to reuse data for training: sensitive data are never submitted to a consumer account (section ⟨1⟩). The GDPR and the AI Act apply whatever the tool.
+@@ 63830b449d
+Business accounts add centralised administration and, above all, the commitment not to reuse data for training: sensitive data are never submitted to a consumer account (section ⟨1⟩). The GDPR and the AI Act apply whatever the tool.
+@@ 50a513bea9
+Business accounts add centralised administration and, above all, the commitment not to reuse data for training: sensitive data are never submitted to a consumer account (section ⟨1⟩). The GDPR and the AI Act apply whatever the tool.
+@@ 518bd292ec
+\subsubsection{Standard method}
+@@ 5cdaeefa3f
+\subsubsection{Standard method}
+@@ ff16a65346
+⟨1⟩
+\item Qualify the request: complexity, need for up-to-date information, modality, confidentiality of the data, volume.
+\item Choose the mode of access: subscription for interactive use, API for automated processing, business account or local model for sensitive data.
+\item Keep the least powerful model that suffices, after a test on a sample of real cases, noting its version and date.
+\item Set the parameters: low temperature for extraction, code or facts, higher for creativity.
+\item Estimate the cost before launching processing in volume, then cap it.
+⟨2⟩
+@@ ca3f8f9641
+⟨1⟩
+\item Qualify the request: complexity, need for up-to-date information, modality, confidentiality of the data, volume.
+\item Choose the mode of access: subscription for interactive use, API for automated processing, business account or local model for sensitive data.
+\item Keep the least powerful model that suffices, after a test on a sample of real cases, noting its version and date.
+\item Set the parameters: low temperature for extraction, code or facts, higher for creativity.
+\item Estimate the cost before launching processing in volume, then cap it.
+⟨2⟩
+@@ 0299cd8683
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Judging a whole brand on the answer of an entry-level model, for lack of having identified the version used.
+\item Using an expensive reasoning model for a simple task, or a small model for a demanding analysis.
+\item Expecting accurate answers from a zero temperature: it only makes them constant.
+\item Writing an API key in plain text in the code, or submitting sensitive data to a consumer account.
+⟨3⟩
+⟨4⟩
+@@ cb966573b8
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Judging a whole brand on the answer of an entry-level model, for lack of having identified the version used.
+\item Using an expensive reasoning model for a simple task, or a small model for a demanding analysis.
+\item Expecting accurate answers from a zero temperature: it only makes them constant.
+\item Writing an API key in plain text in the code, or submitting sensitive data to a consumer account.
+⟨3⟩
+⟨4⟩
+### fiche_ia3.tex : Conclusion sur l'IA générative locale
+@@ Tc47c881978
+Conclusion on local generative AI
+@@ af130a695d
+Local AI runs an open-weight model on one's own machine. It guarantees that data do not leave the organisation, replaces a cost proportional to use by a fixed cost, and works offline; its quality is capped by the hardware. Ollama, Open WebUI and the local API make it simple to use. RAG brings it documentary knowledge, fine-tuning a behaviour, tool calling the ability to act; governance remains the user's responsibility.
+@@ fb6b12215c
+Local AI runs an open-weight model on one's own machine. It guarantees that data do not leave the organisation, replaces a cost proportional to use by a fixed cost, and works offline; its quality is capped by the hardware. Ollama, Open WebUI and the local API make it simple to use. RAG brings it documentary knowledge, fine-tuning a behaviour, tool calling the ability to act; governance remains the user's responsibility.
+@@ 3f098d285f
+\subsubsection{Sizing and implementing}
+@@ cd840259a8
+\subsubsection{Sizing and implementing}
+@@ 51e1b2f399
+A model must fit entirely in memory. Its weights take the number of parameters multiplied by the number of bytes per parameter: 2 bytes in 16 bits, half a byte after quantisation to 4 bits, plus a margin for the context (section ⟨1⟩):
+@@ f8c078a697
+A model must fit entirely in memory. Its weights take the number of parameters multiplied by the number of bytes per parameter: 2 bytes in 16 bits, half a byte after quantisation to 4 bits, plus a margin for the context (section ⟨1⟩):
+@@ 81a503a7b4
+A 7-billion-parameter model quantised to 4 bits thus takes about 5 gigabytes and is a reasonable entry point. Ollama installs and runs models in a few commands (\texttt{ollama pull}, \texttt{run}, \texttt{list}, \texttt{rm}), a \emph{modelfile} customises them, Open WebUI gives them a web interface, and the local API, on port 11434, makes them accessible from Python (sections ⟨1⟩ to ⟨2⟩).
+@@ c6c62226d1
+A 7-billion-parameter model quantised to 4 bits thus takes about 5 gigabytes and is a reasonable entry point. Ollama installs and runs models in a few commands (\texttt{ollama pull}, \texttt{run}, \texttt{list}, \texttt{rm}), a \emph{modelfile} customises them, Open WebUI gives them a web interface, and the local API, on port 11434, makes them accessible from Python (sections ⟨1⟩ to ⟨2⟩).
+@@ 999b26f852
+A 7-billion-parameter model quantised to 4 bits thus takes about 5 gigabytes and is a reasonable entry point. Ollama installs and runs models in a few commands (\texttt{ollama pull}, \texttt{run}, \texttt{list}, \texttt{rm}), a \emph{modelfile} customises them, Open WebUI gives them a web interface, and the local API, on port 11434, makes them accessible from Python (sections ⟨1⟩ to ⟨2⟩).
+@@ 599df89cac
+\subsubsection{Enriching, adapting, governing}
+@@ 53c1b1ebb6
+\subsubsection{Enriching, adapting, governing}
+@@ 8130209a5c
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Lever & What it brings & Limit\\
+⟨4⟩
+RAG (⟨5⟩) & facts drawn from one's own documents & retrieval can fail\\
+Fine-tuning (⟨6⟩) & a style, a format, a tone & does not bring reliable knowledge\\
+Tool calling (⟨7⟩) & the ability to act & requires supervision of the actions\\
+⟨8⟩
+⟨9⟩
+⟨10⟩
+@@ 5996639666
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Lever & What it brings & Limit\\
+⟨4⟩
+RAG (⟨5⟩) & facts drawn from one's own documents & retrieval can fail\\
+Fine-tuning (⟨6⟩) & a style, a format, a tone & does not bring reliable knowledge\\
+Tool calling (⟨7⟩) & the ability to act & requires supervision of the actions\\
+⟨8⟩
+⟨9⟩
+⟨10⟩
+@@ 072f4a7fd6
+One proceeds from the lightest to the heaviest: prompt and parameters, then RAG, then fine-tuning with LoRA or QLoRA if it is essential. Running locally exempts neither from the GDPR nor from the AI Act; the provenance and licence of the models must also be checked, and human supervision maintained (section ⟨1⟩).
+@@ 0808e1a116
+One proceeds from the lightest to the heaviest: prompt and parameters, then RAG, then fine-tuning with LoRA or QLoRA if it is essential. Running locally exempts neither from the GDPR nor from the AI Act; the provenance and licence of the models must also be checked, and human supervision maintained (section ⟨1⟩).
+@@ 518bd292ec
+\subsubsection{Standard method}
+@@ 5cdaeefa3f
+\subsubsection{Standard method}
+@@ b3fc1f5aa5
+⟨1⟩
+\item Justify the choice of local AI: confidentiality, volume, need to work offline, sovereignty.
+\item Size the model to the available memory, quantisation included, and read its licence.
+\item Test several models on real cases, for example in Open WebUI, before keeping one.
+\item Add a RAG for documentary knowledge, citing the sources of the answers.
+\item Govern use: workstation security, logging, human supervision of the results.
+⟨2⟩
+@@ 3eca9a19c2
+⟨1⟩
+\item Justify the choice of local AI: confidentiality, volume, need to work offline, sovereignty.
+\item Size the model to the available memory, quantisation included, and read its licence.
+\item Test several models on real cases, for example in Open WebUI, before keeping one.
+\item Add a RAG for documentary knowledge, citing the sources of the answers.
+\item Govern use: workstation security, logging, human supervision of the results.
+⟨2⟩
+@@ 8c5a9bd13a
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Aiming for a model too large for the memory of the machine.
+\item Confusing open weights with free software, and ignoring the licence of the model.
+\item Expecting fine-tuning to teach facts, which is the role of RAG.
+\item Believing that running locally exempts from the obligations of the GDPR.
+⟨3⟩
+⟨4⟩
+@@ 727093846b
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Aiming for a model too large for the memory of the machine.
+\item Confusing open weights with free software, and ignoring the licence of the model.
+\item Expecting fine-tuning to teach facts, which is the role of RAG.
+\item Believing that running locally exempts from the obligations of the GDPR.
+⟨3⟩
+⟨4⟩
+### fiche_ia4.tex : Conclusion : de l'invite au déploiement
+@@ Tdda2385ef8
+Conclusion: from the prompt to deployment
+@@ 54fba9450f
+An effective prompt specifies the role, the task, the context, the format and examples; a prompt chain breaks a complex task down into controllable steps. A project that calls a model is organised in a virtual environment, separates the front end from the back end, keeps its secrets out of the code and versions its history with Git. An agent chains reasoning and actions through tool calling; its autonomy requires minimal permissions, a spending cap and human supervision.
+@@ 9d15d1dcfe
+An effective prompt specifies the role, the task, the context, the format and examples; a prompt chain breaks a complex task down into controllable steps. A project that calls a model is organised in a virtual environment, separates the front end from the back end, keeps its secrets out of the code and versions its history with Git. An agent chains reasoning and actions through tool calling; its autonomy requires minimal permissions, a spending cap and human supervision.
+@@ 65937e4c76
+\subsubsection{Writing and securing}
+@@ 8e84f44e64
+\subsubsection{Writing and securing}
+@@ 0697f663df
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Practice & Effect\\
+⟨4⟩
+Five components of the prompt (⟨5⟩) & precise and stable answers\\
+Prompt chain (⟨6⟩) & controllable steps, one model per step\\
+System prompt (⟨7⟩) & requirements fixed for the whole conversation\\
+Unversioned \texttt{.env} file (⟨8⟩) & secrets separated from the code\\
+⟨9⟩
+⟨10⟩
+⟨11⟩
+@@ 1b6aba25e8
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Practice & Effect\\
+⟨4⟩
+Five components of the prompt (⟨5⟩) & precise and stable answers\\
+Prompt chain (⟨6⟩) & controllable steps, one model per step\\
+System prompt (⟨7⟩) & requirements fixed for the whole conversation\\
+Unversioned \texttt{.env} file (⟨8⟩) & secrets separated from the code\\
+⟨9⟩
+⟨10⟩
+⟨11⟩
+@@ 6d6d80aef2
+Adapting content to an audience, its inclusiveness and its accessibility must be requested explicitly, but require human proofreading, because the model reproduces the biases of its data (section ⟨1⟩).
+@@ 3d87d062b8
+Adapting content to an audience, its inclusiveness and its accessibility must be requested explicitly, but require human proofreading, because the model reproduces the biases of its data (section ⟨1⟩).
+@@ 58fc866ae7
+\subsubsection{Building, deploying, orchestrating}
+@@ 5a2c5e72b2
+\subsubsection{Building, deploying, orchestrating}
+@@ e8a29fc3da
+A Python project is set up in a virtual environment, freezes its dependencies in \texttt{requirements.txt} and separates its folders by role (section ⟨1⟩). The back end, written with FastAPI, calls the model with the key read from the environment, never from the front end (sections ⟨2⟩ and ⟨3⟩). For robustness, requests are spaced out and retried with exponential backoff. The cost of an agent is estimated as the volume of \emph{tokens} per request multiplied by the number of requests (section ⟨4⟩). An agent alternates thinking, acting and observing; the MCP protocol standardises its tools (section ⟨5⟩). If each step succeeds with probability ⟨6⟩, independently, a chain of ⟨7⟩ steps succeeds with probability ⟨8⟩: reliability falls quickly with the length of the chain.
+@@ 9e0ed931e6
+A Python project is set up in a virtual environment, freezes its dependencies in \texttt{requirements.txt} and separates its folders by role (section ⟨1⟩). The back end, written with FastAPI, calls the model with the key read from the environment, never from the front end (sections ⟨2⟩ and ⟨3⟩). For robustness, requests are spaced out and retried with exponential backoff. The cost of an agent is estimated as the volume of \emph{tokens} per request multiplied by the number of requests (section ⟨4⟩). An agent alternates thinking, acting and observing; the MCP protocol standardises its tools (section ⟨5⟩). If each step succeeds with probability ⟨6⟩, independently, a chain of ⟨7⟩ steps succeeds with probability ⟨8⟩: reliability falls quickly with the length of the chain.
+@@ 518bd292ec
+\subsubsection{Standard method}
+@@ 5cdaeefa3f
+\subsubsection{Standard method}
+@@ 7997a2c0af
+⟨1⟩
+\item Write the prompt with its five components and test it on a few examples, then fix it as a system prompt.
+\item Create the virtual environment, the Git repository, the \texttt{.gitignore} file and the \texttt{.env.example} file.
+\item Call the model from the back end, with error handling, retries and token tracking.
+\item Prefer a fixed workflow; only resort to an agent if the path depends on intermediate results.
+\item Cap spending, restrict permissions and have a person validate actions with consequences.
+⟨2⟩
+@@ 5ffb242e4e
+⟨1⟩
+\item Write the prompt with its five components and test it on a few examples, then fix it as a system prompt.
+\item Create the virtual environment, the Git repository, the \texttt{.gitignore} file and the \texttt{.env.example} file.
+\item Call the model from the back end, with error handling, retries and token tracking.
+\item Prefer a fixed workflow; only resort to an agent if the path depends on intermediate results.
+\item Cap spending, restrict permissions and have a person validate actions with consequences.
+⟨2⟩
+@@ bac647fdb5
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Versioning a \texttt{.env} file or exposing an API key in the front-end code.
+\item Writing a vague prompt and blaming the model for errors that come from the instruction.
+\item Multiplying agents and tools needlessly, which increases cost, latency and points of failure.
+\item Letting an agent act without a spending cap or human validation.
+⟨3⟩
+⟨4⟩
+@@ 909ddd0e82
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Versioning a \texttt{.env} file or exposing an API key in the front-end code.
+\item Writing a vague prompt and blaming the model for errors that come from the instruction.
+\item Multiplying agents and tools needlessly, which increases cost, latency and points of failure.
+\item Letting an agent act without a spending cap or human validation.
+⟨3⟩
+⟨4⟩
+### gmm.tex : La méthode des moments généralisés
+@@ T62ffce09e4
+The generalized method of moments
+@@ 1bb0ede87b
+The estimators studied so far rest on moment conditions: ordinary least squares on the orthogonality of the regressors and the disturbances, ⟨1⟩, the instrumental variables method on that of the instruments and the disturbances, ⟨2⟩. When there are more conditions than parameters, they cannot, in general, all be set to zero in the sample. The generalized method of moments (GMM), due to \citet{Hansen1982}, makes them as close to zero as possible by weighting them in the best way. It encompasses most estimators of econometrics and provides a test of the validity of the instruments.
+@@ b2369cff15
+The estimators studied so far rest on moment conditions: ordinary least squares on the orthogonality of the regressors and the disturbances, ⟨1⟩, the instrumental variables method on that of the instruments and the disturbances, ⟨2⟩. When there are more conditions than parameters, they cannot, in general, all be set to zero in the sample. The generalized method of moments (GMM), due to \citet{Hansen1982}, makes them as close to zero as possible by weighting them in the best way. It encompasses most estimators of econometrics and provides a test of the validity of the instruments.
+@@ dc55938011
+\subsubsection{Moment conditions and estimator}
+@@ 1a47a76bc5
+\subsubsection{Moment conditions and estimator}
+@@ a7f29089f9
+Consider the model ⟨1⟩, where ⟨2⟩ is a column vector of ⟨3⟩ regressors, some of which may be endogenous, and suppose a column vector ⟨4⟩ of ⟨5⟩ instruments is available, with ⟨6⟩; the exogenous regressors, including the constant, are part of the instruments. Let ⟨7⟩ and ⟨8⟩ be the matrices whose rows are the ⟨9⟩ and the ⟨10⟩, and assume the observations are independent and identically distributed. The moment conditions ⟨11⟩ form ⟨12⟩ equations in ⟨13⟩ unknowns. Their empirical counterpart is:
+@@ 032a8a439b
+Consider the model ⟨1⟩, where ⟨2⟩ is a column vector of ⟨3⟩ regressors, some of which may be endogenous, and suppose a column vector ⟨4⟩ of ⟨5⟩ instruments is available, with ⟨6⟩; the exogenous regressors, including the constant, are part of the instruments. Let ⟨7⟩ and ⟨8⟩ be the matrices whose rows are the ⟨9⟩ and the ⟨10⟩, and assume the observations are independent and identically distributed. The moment conditions ⟨11⟩ form ⟨12⟩ equations in ⟨13⟩ unknowns. Their empirical counterpart is:
+@@ 8d5113c207
+If ⟨1⟩, the model is \emph{just identified}: ⟨2⟩ can be set to zero, which gives the instrumental variables estimator ⟨3⟩ of subsection~⟨4⟩. If ⟨5⟩, the model is \emph{overidentified}: the system ⟨6⟩ has in general no solution, and one seeks to make ⟨7⟩ as small as possible.
+@@ 26d19c819f
+If ⟨1⟩, the model is \emph{just identified}: ⟨2⟩ can be set to zero, which gives the instrumental variables estimator ⟨3⟩ of subsection~⟨4⟩. If ⟨5⟩, the model is \emph{overidentified}: the system ⟨6⟩ has in general no solution, and one seeks to make ⟨7⟩ as small as possible.
+@@ 8e9148adbf
+If ⟨1⟩, the model is \emph{just identified}: ⟨2⟩ can be set to zero, which gives the instrumental variables estimator ⟨3⟩ of subsection~⟨4⟩. If ⟨5⟩, the model is \emph{overidentified}: the system ⟨6⟩ has in general no solution, and one seeks to make ⟨7⟩ as small as possible.
+@@ cad602cfff
+⟨1⟩[Generalized method of moments estimator]
+Let ⟨2⟩ be a square matrix of order ⟨3⟩, symmetric and positive definite, called the \emph{weighting matrix}. The generalized method of moments estimator associated with ⟨4⟩ minimises the following quadratic form:
+@@ a3e308ff4f
+⟨1⟩[Generalized method of moments estimator]
+Let ⟨2⟩ be a square matrix of order ⟨3⟩, symmetric and positive definite, called the \emph{weighting matrix}. The generalized method of moments estimator associated with ⟨4⟩ minimises the following quadratic form:
+@@ 5c08445ccd
+⟨1⟩[Expression of the estimator]
+Assume that the matrix ⟨2⟩ has rank ⟨3⟩. The generalized method of moments estimator associated with ⟨4⟩ is then unique and equals:
+@@ 2242af7d75
+⟨1⟩[Expression of the estimator]
+Assume that the matrix ⟨2⟩ has rank ⟨3⟩. The generalized method of moments estimator associated with ⟨4⟩ is then unique and equals:
+@@ c8a2189f3e
+With ⟨1⟩, it is the two-stage least squares estimator.
+⟨2⟩
+@@ 21ab7ca277
+With ⟨1⟩, it is the two-stage least squares estimator.
+⟨2⟩
+@@ bf92b05212
+With ⟨1⟩, it is the two-stage least squares estimator.
+⟨2⟩
+@@ 926b1fafa8
+⟨1⟩
+⟨2⟩
+\item \textsc{Gradient.} We have ⟨3⟩. This is a quadratic function of ⟨4⟩, whose gradient is ⟨5⟩, since ⟨6⟩ is symmetric.
+\item \textsc{Minimum.} Its Hessian matrix ⟨7⟩ is positive definite: for every non-zero vector ⟨8⟩, the vector ⟨9⟩ is non-zero, because ⟨10⟩ has rank ⟨11⟩, and ⟨12⟩. The function is therefore strictly convex, and its unique minimum is the point where the gradient vanishes, which gives the stated formula.
+\item \textsc{Two-stage least squares.} Let ⟨13⟩ be the orthogonal projection matrix onto the space spanned by the instruments. With ⟨14⟩, the formula becomes ⟨15⟩. Since ⟨16⟩ is symmetric and idempotent, this is the least squares estimator of ⟨17⟩ on ⟨18⟩, the matrix of fitted values of the first stage.
+⟨19⟩
+⟨20⟩
+@@ 225f3c787d
+⟨1⟩
+⟨2⟩
+\item \textsc{Gradient.} We have ⟨3⟩. This is a quadratic function of ⟨4⟩, whose gradient is ⟨5⟩, since ⟨6⟩ is symmetric.
+\item \textsc{Minimum.} Its Hessian matrix ⟨7⟩ is positive definite: for every non-zero vector ⟨8⟩, the vector ⟨9⟩ is non-zero, because ⟨10⟩ has rank ⟨11⟩, and ⟨12⟩. The function is therefore strictly convex, and its unique minimum is the point where the gradient vanishes, which gives the stated formula.
+\item \textsc{Two-stage least squares.} Let ⟨13⟩ be the orthogonal projection matrix onto the space spanned by the instruments. With ⟨14⟩, the formula becomes ⟨15⟩. Since ⟨16⟩ is symmetric and idempotent, this is the least squares estimator of ⟨17⟩ on ⟨18⟩, the matrix of fitted values of the first stage.
+⟨19⟩
+⟨20⟩
+@@ 100be54ccd
+When ⟨1⟩, the matrix ⟨2⟩ is square and invertible, and the formula reduces to ⟨3⟩ whatever ⟨4⟩: the weighting only matters in an overidentified model.
+@@ 04f5e1871a
+When ⟨1⟩, the matrix ⟨2⟩ is square and invertible, and the formula reduces to ⟨3⟩ whatever ⟨4⟩: the weighting only matters in an overidentified model.
+@@ b9a3b03f18
+\subsubsection{The optimal weighting matrix}
+@@ 70440cb68d
+\subsubsection{The optimal weighting matrix}
+@@ 387c131c58
+Under regularity conditions, the estimator ⟨1⟩ is consistent and asymptotically normal whatever the matrix ⟨2⟩. Let ⟨3⟩ and let ⟨4⟩ be the variance matrix of the moment conditions ⟨5⟩. The asymptotic variance of ⟨6⟩ is:
+@@ eceb8fd543
+Under regularity conditions, the estimator ⟨1⟩ is consistent and asymptotically normal whatever the matrix ⟨2⟩. Let ⟨3⟩ and let ⟨4⟩ be the variance matrix of the moment conditions ⟨5⟩. The asymptotic variance of ⟨6⟩ is:
+@@ 1092e32899
+⟨1⟩[Optimal weighting]
+Assume that ⟨2⟩ has rank ⟨3⟩ and that ⟨4⟩ is positive definite. For every weighting matrix ⟨5⟩, the matrix ⟨6⟩ is symmetric positive semi-definite. The asymptotic variance is therefore minimal for ⟨7⟩, and then equals ⟨8⟩.
+⟨9⟩
+@@ 732fac4752
+⟨1⟩[Optimal weighting]
+Assume that ⟨2⟩ has rank ⟨3⟩ and that ⟨4⟩ is positive definite. For every weighting matrix ⟨5⟩, the matrix ⟨6⟩ is symmetric positive semi-definite. The asymptotic variance is therefore minimal for ⟨7⟩, and then equals ⟨8⟩.
+⟨9⟩
+@@ 2382ecb26a
+⟨1⟩
+⟨2⟩
+\item \textsc{Two expressions.} Let ⟨3⟩ and ⟨4⟩. We have ⟨5⟩ and, simplifying ⟨6⟩, ⟨7⟩.
+\item \textsc{Cross products.} Since ⟨8⟩, we have ⟨9⟩, and likewise for its transpose ⟨10⟩.
+\item \textsc{Conclusion.} Expanding, we obtain ⟨11⟩. For every vector ⟨12⟩, we have ⟨13⟩, because ⟨14⟩ is positive definite: the difference is indeed positive semi-definite.
+⟨15⟩
+⟨16⟩
+@@ fc55916cd5
+⟨1⟩
+⟨2⟩
+\item \textsc{Two expressions.} Let ⟨3⟩ and ⟨4⟩. We have ⟨5⟩ and, simplifying ⟨6⟩, ⟨7⟩.
+\item \textsc{Cross products.} Since ⟨8⟩, we have ⟨9⟩, and likewise for its transpose ⟨10⟩.
+\item \textsc{Conclusion.} Expanding, we obtain ⟨11⟩. For every vector ⟨12⟩, we have ⟨13⟩, because ⟨14⟩ is positive definite: the difference is indeed positive semi-definite.
+⟨15⟩
+⟨16⟩
+@@ 7a653751ba
+The matrix ⟨1⟩ is unknown. The \emph{efficient two-step} estimator first computes two-stage least squares, estimates ⟨2⟩ from their residuals ⟨3⟩ by ⟨4⟩, then re-estimates ⟨5⟩ with ⟨6⟩. This estimate of ⟨7⟩ does not assume homoskedasticity. If the disturbances are homoskedastic, ⟨8⟩ is proportional to the limit of ⟨9⟩: two-stage least squares is then the efficient estimator, which explains why it is so widely used. In the presence of heteroskedasticity, the two-step estimator is asymptotically more precise.
+@@ 1f0635faa7
+The matrix ⟨1⟩ is unknown. The \emph{efficient two-step} estimator first computes two-stage least squares, estimates ⟨2⟩ from their residuals ⟨3⟩ by ⟨4⟩, then re-estimates ⟨5⟩ with ⟨6⟩. This estimate of ⟨7⟩ does not assume homoskedasticity. If the disturbances are homoskedastic, ⟨8⟩ is proportional to the limit of ⟨9⟩: two-stage least squares is then the efficient estimator, which explains why it is so widely used. In the presence of heteroskedasticity, the two-step estimator is asymptotically more precise.
+@@ 37d862467a
+\subsubsection{Hansen's overidentification test}
+@@ ea294df1ad
+\subsubsection{Hansen's overidentification test}
+@@ 9b0e6ef607
+When ⟨1⟩, the value of the quadratic form at the minimum provides a test of the validity of the moment conditions.
+@@ 682df425ca
+When ⟨1⟩, the value of the quadratic form at the minimum provides a test of the validity of the moment conditions.
+@@ ec2bce91bd
+⟨1⟩[Hansen's J test]
+Assume that the ⟨2⟩ moment conditions are valid and let ⟨3⟩ be the efficient two-step estimator. The following statistic then asymptotically follows a ⟨4⟩ distribution with ⟨5⟩ degrees of freedom:
+@@ 714b9f5b05
+⟨1⟩[Hansen's J test]
+Assume that the ⟨2⟩ moment conditions are valid and let ⟨3⟩ be the efficient two-step estimator. The following statistic then asymptotically follows a ⟨4⟩ distribution with ⟨5⟩ degrees of freedom:
+@@ 79d30b7966
+The number of degrees of freedom is the number of surplus conditions: ⟨1⟩ conditions are used to estimate ⟨2⟩, and only the ⟨3⟩ others can be tested. A rejection indicates that at least one instrument is not exogenous, without saying which. A non-rejection does not prove the validity of the instruments: the test assumes that at least ⟨4⟩ of them are valid, and it does not detect instruments that are all biased in the same direction. Under homoskedasticity, the same statistic computed with two-stage least squares is the test of \citet{Sargan1958}.
+@@ 5db555f0b4
+The number of degrees of freedom is the number of surplus conditions: ⟨1⟩ conditions are used to estimate ⟨2⟩, and only the ⟨3⟩ others can be tested. A rejection indicates that at least one instrument is not exogenous, without saying which. A non-rejection does not prove the validity of the instruments: the test assumes that at least ⟨4⟩ of them are valid, and it does not detect instruments that are all biased in the same direction. Under homoskedasticity, the same statistic computed with two-stage least squares is the test of \citet{Sargan1958}.
+@@ 87b51d681d
+⟨1⟩
+We return to the example of cigarette consumption in the United States in 1995 (page~⟨2⟩ of the applied econometrics course): the logarithm of the number of packs per capita is regressed on the logarithm of the real price, which is endogenous, and on that of real income. The general sales tax and the specific tax on cigarettes instrument the price: there are ⟨3⟩ conditions (constant, income and two taxes) for ⟨4⟩ parameters. The estimator is computed directly with the matrix formulas.
+@@ b700c911d7
+⟨1⟩
+We return to the example of cigarette consumption in the United States in 1995 (page~⟨2⟩ of the applied econometrics course): the logarithm of the number of packs per capita is regressed on the logarithm of the real price, which is endogenous, and on that of real income. The general sales tax and the specific tax on cigarettes instrument the price: there are ⟨3⟩ conditions (constant, income and two taxes) for ⟨4⟩ parameters. The estimator is computed directly with the matrix formulas.
+@@ cd4ce8bc01
+Two-stage least squares estimates the price elasticity at ⟨1⟩, the efficient two-step estimator at ⟨2⟩, with a standard error of 0.24; the income elasticity goes from 0.28 to 0.32, with a standard error of 0.24, and is not significant. The two estimates are close, because heteroskedasticity is moderate. With two instruments for a single endogenous regressor, one condition is in surplus: the ⟨3⟩ statistic is 0.34, a ⟨4⟩-value of 0.56, and the validity of the instruments is not rejected.
+⟨5⟩
+@@ 0767b2d3c6
+Two-stage least squares estimates the price elasticity at ⟨1⟩, the efficient two-step estimator at ⟨2⟩, with a standard error of 0.24; the income elasticity goes from 0.28 to 0.32, with a standard error of 0.24, and is not significant. The two estimates are close, because heteroskedasticity is moderate. With two instruments for a single endogenous regressor, one condition is in surplus: the ⟨3⟩ statistic is 0.34, a ⟨4⟩-value of 0.56, and the validity of the instruments is not rejected.
+⟨5⟩

@@ -1018,6 +1018,10 @@ P.update(_EA_P)
 from cp.cp_donnees import P as _CP_P  # noqa: E402
 P.update(_CP_P)
 
+# Pages ajoutées dans des chapitres existants (plus/plus_donnees.py : 5.2.4)
+from plus.plus_donnees import P as _PL_P  # noqa: E402
+P.update(_PL_P)
+
 # Pages fusionnées (pages_site.FUSIONS) : les données de la page absorbée rejoignent la page conservée
 from pages_site import fusionner as _fusionner  # noqa: E402
 _fusionner(P)

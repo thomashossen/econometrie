@@ -1,0 +1,90 @@
+\subsection{The generalized method of moments}
+
+The estimators studied so far rest on moment conditions: ordinary least squares on the orthogonality of the regressors and the disturbances, $\E{\textbf{x}_iu_i}=\textbf{0}$, the instrumental variables method on that of the instruments and the disturbances, $\E{\textbf{z}_iu_i}=\textbf{0}$. When there are more conditions than parameters, they cannot, in general, all be set to zero in the sample. The generalized method of moments (GMM), due to \citet{Hansen1982}, makes them as close to zero as possible by weighting them in the best way. It encompasses most estimators of econometrics and provides a test of the validity of the instruments.
+
+\subsubsection{Moment conditions and estimator}
+
+Consider the model $Y_i=\textbf{x}_i^T\textbf{b}+u_i$, where $\textbf{x}_i$ is a column vector of $K$ regressors, some of which may be endogenous, and suppose a column vector $\textbf{z}_i$ of $L$ instruments is available, with $L\geq K$; the exogenous regressors, including the constant, are part of the instruments. Let $\textbf{X}$ and $\textbf{Z}$ be the matrices whose rows are the $\textbf{x}_i^T$ and the $\textbf{z}_i^T$, and assume the observations are independent and identically distributed. The moment conditions $\E{\textbf{z}_i\left(Y_i-\textbf{x}_i^T\textbf{b}\right)}=\textbf{0}$ form $L$ equations in $K$ unknowns. Their empirical counterpart is:
+$$\overline{\textbf{g}}_n(\textbf{b}):=\dfrac{1}{n}\dsum{i=1}{n}\textbf{z}_i\left(Y_i-\textbf{x}_i^T\textbf{b}\right)=\dfrac{1}{n}\textbf{Z}^T\left(\textbf{Y}-\textbf{X}\textbf{b}\right)$$
+If $L=K$, the model is \emph{just identified}: $\overline{\textbf{g}}_n$ can be set to zero, which gives the instrumental variables estimator $\left(\textbf{Z}^T\textbf{X}\right)^{-1}\textbf{Z}^T\textbf{Y}$ of subsection~\lien{5.2.2}. If $L>K$, the model is \emph{overidentified}: the system $\overline{\textbf{g}}_n(\textbf{b})=\textbf{0}$ has in general no solution, and one seeks to make $\overline{\textbf{g}}_n(\textbf{b})$ as small as possible.
+
+\begin{defi}[Generalized method of moments estimator]
+Let $\textbf{W}$ be a square matrix of order $L$, symmetric and positive definite, called the \emph{weighting matrix}. The generalized method of moments estimator associated with $\textbf{W}$ minimises the following quadratic form:
+$$Q_n(\textbf{b}):=\overline{\textbf{g}}_n(\textbf{b})^T\,\textbf{W}\,\overline{\textbf{g}}_n(\textbf{b})$$
+\end{defi}
+
+\begin{prop}[Expression of the estimator]
+Assume that the matrix $\textbf{Z}^T\textbf{X}$ has rank $K$. The generalized method of moments estimator associated with $\textbf{W}$ is then unique and equals:
+$$\widehat{\textbf{b}}_{\textbf{W}}=\left(\textbf{X}^T\textbf{Z}\,\textbf{W}\,\textbf{Z}^T\textbf{X}\right)^{-1}\textbf{X}^T\textbf{Z}\,\textbf{W}\,\textbf{Z}^T\textbf{Y}$$
+With $\textbf{W}=\left(\textbf{Z}^T\textbf{Z}\right)^{-1}$, it is the two-stage least squares estimator.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Gradient.} We have $n^2Q_n(\textbf{b})=\left(\textbf{Y}-\textbf{X}\textbf{b}\right)^T\textbf{Z}\textbf{W}\textbf{Z}^T\left(\textbf{Y}-\textbf{X}\textbf{b}\right)$. This is a quadratic function of $\textbf{b}$, whose gradient is $-2\textbf{X}^T\textbf{Z}\textbf{W}\textbf{Z}^T\left(\textbf{Y}-\textbf{X}\textbf{b}\right)$, since $\textbf{W}$ is symmetric.
+\item \textsc{Minimum.} Its Hessian matrix $2\textbf{X}^T\textbf{Z}\textbf{W}\textbf{Z}^T\textbf{X}$ is positive definite: for every non-zero vector $\textbf{v}$, the vector $\textbf{Z}^T\textbf{X}\textbf{v}$ is non-zero, because $\textbf{Z}^T\textbf{X}$ has rank $K$, and $\textbf{v}^T\textbf{X}^T\textbf{Z}\textbf{W}\textbf{Z}^T\textbf{X}\textbf{v}=\left(\textbf{Z}^T\textbf{X}\textbf{v}\right)^T\textbf{W}\left(\textbf{Z}^T\textbf{X}\textbf{v}\right)>0$. The function is therefore strictly convex, and its unique minimum is the point where the gradient vanishes, which gives the stated formula.
+\item \textsc{Two-stage least squares.} Let $\textbf{P}_\textbf{Z}:=\textbf{Z}\left(\textbf{Z}^T\textbf{Z}\right)^{-1}\textbf{Z}^T$ be the orthogonal projection matrix onto the space spanned by the instruments. With $\textbf{W}=\left(\textbf{Z}^T\textbf{Z}\right)^{-1}$, the formula becomes $\left(\textbf{X}^T\textbf{P}_\textbf{Z}\textbf{X}\right)^{-1}\textbf{X}^T\textbf{P}_\textbf{Z}\textbf{Y}$. Since $\textbf{P}_\textbf{Z}$ is symmetric and idempotent, this is the least squares estimator of $\textbf{Y}$ on $\textbf{P}_\textbf{Z}\textbf{X}$, the matrix of fitted values of the first stage.
+\end{itemize}
+\end{proof}
+
+When $L=K$, the matrix $\textbf{Z}^T\textbf{X}$ is square and invertible, and the formula reduces to $\left(\textbf{Z}^T\textbf{X}\right)^{-1}\textbf{Z}^T\textbf{Y}$ whatever $\textbf{W}$: the weighting only matters in an overidentified model.
+
+\subsubsection{The optimal weighting matrix}
+
+Under regularity conditions, the estimator $\widehat{\textbf{b}}_{\textbf{W}}$ is consistent and asymptotically normal whatever the matrix $\textbf{W}$. Let $\textbf{G}:=\E{\textbf{z}_i\textbf{x}_i^T}$ and let $\textbf{S}:=\E{u_i^2\,\textbf{z}_i\textbf{z}_i^T}$ be the variance matrix of the moment conditions $\textbf{z}_iu_i$. The asymptotic variance of $\sqrt{n}\left(\widehat{\textbf{b}}_{\textbf{W}}-\textbf{b}\right)$ is:
+$$\textbf{V}_{\textbf{W}}=\left(\textbf{G}^T\textbf{W}\textbf{G}\right)^{-1}\textbf{G}^T\textbf{W}\textbf{S}\textbf{W}\textbf{G}\left(\textbf{G}^T\textbf{W}\textbf{G}\right)^{-1}$$
+
+\begin{prop}[Optimal weighting]
+Assume that $\textbf{G}$ has rank $K$ and that $\textbf{S}$ is positive definite. For every weighting matrix $\textbf{W}$, the matrix $\textbf{V}_{\textbf{W}}-\left(\textbf{G}^T\textbf{S}^{-1}\textbf{G}\right)^{-1}$ is symmetric positive semi-definite. The asymptotic variance is therefore minimal for $\textbf{W}=\textbf{S}^{-1}$, and then equals $\left(\textbf{G}^T\textbf{S}^{-1}\textbf{G}\right)^{-1}$.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Two expressions.} Let $\textbf{C}:=\left(\textbf{G}^T\textbf{W}\textbf{G}\right)^{-1}\textbf{G}^T\textbf{W}$ and $\textbf{D}:=\left(\textbf{G}^T\textbf{S}^{-1}\textbf{G}\right)^{-1}\textbf{G}^T\textbf{S}^{-1}$. We have $\textbf{V}_{\textbf{W}}=\textbf{C}\textbf{S}\textbf{C}^T$ and, simplifying $\textbf{S}^{-1}\textbf{S}\textbf{S}^{-1}$, $\textbf{D}\textbf{S}\textbf{D}^T=\left(\textbf{G}^T\textbf{S}^{-1}\textbf{G}\right)^{-1}$.
+\item \textsc{Cross products.} Since $\textbf{S}\textbf{S}^{-1}=\textbf{I}_L$, we have $\textbf{C}\textbf{S}\textbf{D}^T=\left(\textbf{G}^T\textbf{W}\textbf{G}\right)^{-1}\textbf{G}^T\textbf{W}\textbf{G}\left(\textbf{G}^T\textbf{S}^{-1}\textbf{G}\right)^{-1}=\left(\textbf{G}^T\textbf{S}^{-1}\textbf{G}\right)^{-1}$, and likewise for its transpose $\textbf{D}\textbf{S}\textbf{C}^T$.
+\item \textsc{Conclusion.} Expanding, we obtain $\left(\textbf{C}-\textbf{D}\right)\textbf{S}\left(\textbf{C}-\textbf{D}\right)^T=\textbf{V}_{\textbf{W}}-\left(\textbf{G}^T\textbf{S}^{-1}\textbf{G}\right)^{-1}$. For every vector $\textbf{v}$, we have $\textbf{v}^T\left(\textbf{C}-\textbf{D}\right)\textbf{S}\left(\textbf{C}-\textbf{D}\right)^T\textbf{v}\geq 0$, because $\textbf{S}$ is positive definite: the difference is indeed positive semi-definite.
+\end{itemize}
+\end{proof}
+
+The matrix $\textbf{S}$ is unknown. The \emph{efficient two-step} estimator first computes two-stage least squares, estimates $\textbf{S}$ from their residuals $\widehat{u}_i$ by $\widehat{\textbf{S}}:=\frac{1}{n}\sum_{i=1}^n\widehat{u}_i^2\,\textbf{z}_i\textbf{z}_i^T$, then re-estimates $\textbf{b}$ with $\textbf{W}=\widehat{\textbf{S}}^{-1}$. This estimate of $\textbf{S}$ does not assume homoskedasticity. If the disturbances are homoskedastic, $\textbf{S}=\sigma^2\E{\textbf{z}_i\textbf{z}_i^T}$ is proportional to the limit of $\textbf{Z}^T\textbf{Z}/n$: two-stage least squares is then the efficient estimator, which explains why it is so widely used. In the presence of heteroskedasticity, the two-step estimator is asymptotically more precise.
+
+\subsubsection{Hansen's overidentification test}
+
+When $L>K$, the value of the quadratic form at the minimum provides a test of the validity of the moment conditions.
+
+\begin{prop}[Hansen's J test]
+Assume that the $L$ moment conditions are valid and let $\widehat{\textbf{b}}$ be the efficient two-step estimator. The following statistic then asymptotically follows a $\chi^2$ distribution with $L-K$ degrees of freedom:
+$$J:=n\,\overline{\textbf{g}}_n\left(\widehat{\textbf{b}}\right)^T\widehat{\textbf{S}}^{-1}\,\overline{\textbf{g}}_n\left(\widehat{\textbf{b}}\right)$$
+\end{prop}
+
+The number of degrees of freedom is the number of surplus conditions: $K$ conditions are used to estimate $\textbf{b}$, and only the $L-K$ others can be tested. A rejection indicates that at least one instrument is not exogenous, without saying which. A non-rejection does not prove the validity of the instruments: the test assumes that at least $K$ of them are valid, and it does not detect instruments that are all biased in the same direction. Under homoskedasticity, the same statistic computed with two-stage least squares is the test of \citet{Sargan1958}.
+
+\begin{code}
+We return to the example of cigarette consumption in the United States in 1995 (page~\lien{EA.4.1} of the applied econometrics course): the logarithm of the number of packs per capita is regressed on the logarithm of the real price, which is endogenous, and on that of real income. The general sales tax and the specific tax on cigarettes instrument the price: there are $L=4$ conditions (constant, income and two taxes) for $K=3$ parameters. The estimator is computed directly with the matrix formulas.
+
+\begin{lstlisting}
+library(AER) # Données CigarettesSW
+data("CigarettesSW")
+c95 <- subset(CigarettesSW, year == "1995")
+c95$rprice <- c95$price / c95$cpi # Prix réel du paquet
+c95$rincome <- c95$income / c95$population / c95$cpi # Revenu réel par habitant
+c95$salestax <- (c95$taxs - c95$tax) / c95$cpi # Taxe générale sur les ventes, en termes réels
+c95$cigtax <- c95$tax / c95$cpi # Taxe spécifique sur les cigarettes, en termes réels
+y <- log(c95$packs)
+X <- cbind(1, log(c95$rprice), log(c95$rincome)) # Constante, prix (endogène), revenu
+Z <- cbind(1, log(c95$rincome), c95$salestax, c95$cigtax) # L = 4 conditions pour K = 3 paramètres
+n <- length(y)
+gmm <- function(W) solve(t(X) %*% Z %*% W %*% t(Z) %*% X, t(X) %*% Z %*% W %*% t(Z) %*% y)
+b1 <- gmm(solve(crossprod(Z) / n)) # Première étape : doubles moindres carrés
+u1 <- as.vector(y - X %*% b1)
+S <- crossprod(Z * u1) / n # Variance estimée des conditions de moments
+b2 <- gmm(solve(S)) # Seconde étape : matrice de pondération optimale
+gbar <- t(Z) %*% (y - X %*% b2) / n
+J <- as.numeric(n * t(gbar) %*% solve(S) %*% gbar) # Statistique J de Hansen
+V <- n * solve(t(X) %*% Z %*% solve(S) %*% t(Z) %*% X) # Variance estimée de l'estimateur
+round(cbind(dmc = b1, gmm = b2, et = sqrt(diag(V))), 3)
+c(J = round(J, 3), p = round(1 - pchisq(J, 1), 3))
+\end{lstlisting}
+
+Two-stage least squares estimates the price elasticity at $-1{,}28$, the efficient two-step estimator at $-1{,}30$, with a standard error of 0.24; the income elasticity goes from 0.28 to 0.32, with a standard error of 0.24, and is not significant. The two estimates are close, because heteroskedasticity is moderate. With two instruments for a single endogenous regressor, one condition is in surplus: the $J$ statistic is 0.34, a $p$-value of 0.56, and the validity of the instruments is not rejected.
+\end{code}

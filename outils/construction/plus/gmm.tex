@@ -1,0 +1,90 @@
+\subsection{La méthode des moments généralisés}
+
+Les estimateurs étudiés jusqu'ici reposent sur des conditions de moments : les moindres carrés ordinaires sur l'orthogonalité des régresseurs et des perturbations, $\E{\textbf{x}_iu_i}=\textbf{0}$, la méthode des variables instrumentales sur celle des instruments et des perturbations, $\E{\textbf{z}_iu_i}=\textbf{0}$. Lorsque l'on dispose de plus de conditions que de paramètres, on ne peut pas, en général, les annuler toutes dans l'échantillon. La méthode des moments généralisés (\emph{generalized method of moments}, GMM), due à \citet{Hansen1982}, les rend aussi proches que possible de zéro en les pondérant au mieux. Elle englobe la plupart des estimateurs de l'économétrie et fournit un test de la validité des instruments.
+
+\subsubsection{Conditions de moments et estimateur}
+
+On considère le modèle $Y_i=\textbf{x}_i^T\textbf{b}+u_i$, où $\textbf{x}_i$ est un vecteur colonne de $K$ régresseurs, dont certains peuvent être endogènes, et l'on dispose d'un vecteur colonne $\textbf{z}_i$ de $L$ instruments, avec $L\geq K$ ; les régresseurs exogènes, dont la constante, font partie des instruments. On note $\textbf{X}$ et $\textbf{Z}$ les matrices dont les lignes sont les $\textbf{x}_i^T$ et les $\textbf{z}_i^T$, et l'on suppose les observations indépendantes et identiquement distribuées. Les conditions de moments $\E{\textbf{z}_i\left(Y_i-\textbf{x}_i^T\textbf{b}\right)}=\textbf{0}$ forment $L$ équations pour $K$ inconnues. Leur contrepartie empirique est :
+$$\overline{\textbf{g}}_n(\textbf{b}):=\dfrac{1}{n}\dsum{i=1}{n}\textbf{z}_i\left(Y_i-\textbf{x}_i^T\textbf{b}\right)=\dfrac{1}{n}\textbf{Z}^T\left(\textbf{Y}-\textbf{X}\textbf{b}\right)$$
+Si $L=K$, le modèle est \emph{juste identifié} : on peut annuler $\overline{\textbf{g}}_n$, ce qui donne l'estimateur des variables instrumentales $\left(\textbf{Z}^T\textbf{X}\right)^{-1}\textbf{Z}^T\textbf{Y}$ de la sous-section~\lien{5.2.2}. Si $L>K$, le modèle est \emph{suridentifié} : le système $\overline{\textbf{g}}_n(\textbf{b})=\textbf{0}$ n'a en général pas de solution, et l'on cherche à rendre $\overline{\textbf{g}}_n(\textbf{b})$ aussi petit que possible.
+
+\begin{defi}[Estimateur des moments généralisés]
+Soit $\textbf{W}$ une matrice carrée d'ordre $L$, symétrique et définie positive, appelée \emph{matrice de pondération}. L'estimateur des moments généralisés associé à $\textbf{W}$ minimise la forme quadratique suivante :
+$$Q_n(\textbf{b}):=\overline{\textbf{g}}_n(\textbf{b})^T\,\textbf{W}\,\overline{\textbf{g}}_n(\textbf{b})$$
+\end{defi}
+
+\begin{prop}[Expression de l'estimateur]
+On suppose que la matrice $\textbf{Z}^T\textbf{X}$ est de rang $K$. L'estimateur des moments généralisés associé à $\textbf{W}$ est alors unique et vaut :
+$$\widehat{\textbf{b}}_{\textbf{W}}=\left(\textbf{X}^T\textbf{Z}\,\textbf{W}\,\textbf{Z}^T\textbf{X}\right)^{-1}\textbf{X}^T\textbf{Z}\,\textbf{W}\,\textbf{Z}^T\textbf{Y}$$
+Avec $\textbf{W}=\left(\textbf{Z}^T\textbf{Z}\right)^{-1}$, c'est l'estimateur des doubles moindres carrés.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Gradient.} On a $n^2Q_n(\textbf{b})=\left(\textbf{Y}-\textbf{X}\textbf{b}\right)^T\textbf{Z}\textbf{W}\textbf{Z}^T\left(\textbf{Y}-\textbf{X}\textbf{b}\right)$. C'est une fonction quadratique de $\textbf{b}$, dont le gradient vaut $-2\textbf{X}^T\textbf{Z}\textbf{W}\textbf{Z}^T\left(\textbf{Y}-\textbf{X}\textbf{b}\right)$, puisque $\textbf{W}$ est symétrique.
+\item \textsc{Minimum.} Sa matrice hessienne $2\textbf{X}^T\textbf{Z}\textbf{W}\textbf{Z}^T\textbf{X}$ est définie positive : pour tout vecteur $\textbf{v}$ non nul, le vecteur $\textbf{Z}^T\textbf{X}\textbf{v}$ est non nul, car $\textbf{Z}^T\textbf{X}$ est de rang $K$, et l'on a $\textbf{v}^T\textbf{X}^T\textbf{Z}\textbf{W}\textbf{Z}^T\textbf{X}\textbf{v}=\left(\textbf{Z}^T\textbf{X}\textbf{v}\right)^T\textbf{W}\left(\textbf{Z}^T\textbf{X}\textbf{v}\right)>0$. La fonction est donc strictement convexe, et son unique minimum est le point où le gradient s'annule, ce qui donne la formule annoncée.
+\item \textsc{Doubles moindres carrés.} On note $\textbf{P}_\textbf{Z}:=\textbf{Z}\left(\textbf{Z}^T\textbf{Z}\right)^{-1}\textbf{Z}^T$ la matrice de projection orthogonale sur l'espace engendré par les instruments. Avec $\textbf{W}=\left(\textbf{Z}^T\textbf{Z}\right)^{-1}$, la formule devient $\left(\textbf{X}^T\textbf{P}_\textbf{Z}\textbf{X}\right)^{-1}\textbf{X}^T\textbf{P}_\textbf{Z}\textbf{Y}$. Comme $\textbf{P}_\textbf{Z}$ est symétrique et idempotente, c'est l'estimateur des moindres carrés de $\textbf{Y}$ sur $\textbf{P}_\textbf{Z}\textbf{X}$, matrice des valeurs ajustées de la première étape.
+\end{itemize}
+\end{proof}
+
+Lorsque $L=K$, la matrice $\textbf{Z}^T\textbf{X}$ est carrée et inversible, et la formule se réduit à $\left(\textbf{Z}^T\textbf{X}\right)^{-1}\textbf{Z}^T\textbf{Y}$ quelle que soit $\textbf{W}$ : la pondération ne joue que dans un modèle suridentifié.
+
+\subsubsection{La matrice de pondération optimale}
+
+Sous des conditions de régularité, l'estimateur $\widehat{\textbf{b}}_{\textbf{W}}$ est convergent et asymptotiquement normal quelle que soit la matrice $\textbf{W}$. On note $\textbf{G}:=\E{\textbf{z}_i\textbf{x}_i^T}$ et $\textbf{S}:=\E{u_i^2\,\textbf{z}_i\textbf{z}_i^T}$ la matrice de variance des conditions de moments $\textbf{z}_iu_i$. La variance asymptotique de $\sqrt{n}\left(\widehat{\textbf{b}}_{\textbf{W}}-\textbf{b}\right)$ vaut :
+$$\textbf{V}_{\textbf{W}}=\left(\textbf{G}^T\textbf{W}\textbf{G}\right)^{-1}\textbf{G}^T\textbf{W}\textbf{S}\textbf{W}\textbf{G}\left(\textbf{G}^T\textbf{W}\textbf{G}\right)^{-1}$$
+
+\begin{prop}[Pondération optimale]
+On suppose que $\textbf{G}$ est de rang $K$ et que $\textbf{S}$ est définie positive. Pour toute matrice de pondération $\textbf{W}$, la matrice $\textbf{V}_{\textbf{W}}-\left(\textbf{G}^T\textbf{S}^{-1}\textbf{G}\right)^{-1}$ est symétrique positive. La variance asymptotique est donc minimale pour $\textbf{W}=\textbf{S}^{-1}$, et vaut alors $\left(\textbf{G}^T\textbf{S}^{-1}\textbf{G}\right)^{-1}$.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Deux écritures.} On pose $\textbf{C}:=\left(\textbf{G}^T\textbf{W}\textbf{G}\right)^{-1}\textbf{G}^T\textbf{W}$ et $\textbf{D}:=\left(\textbf{G}^T\textbf{S}^{-1}\textbf{G}\right)^{-1}\textbf{G}^T\textbf{S}^{-1}$. On a $\textbf{V}_{\textbf{W}}=\textbf{C}\textbf{S}\textbf{C}^T$ et, en simplifiant $\textbf{S}^{-1}\textbf{S}\textbf{S}^{-1}$, $\textbf{D}\textbf{S}\textbf{D}^T=\left(\textbf{G}^T\textbf{S}^{-1}\textbf{G}\right)^{-1}$.
+\item \textsc{Produits croisés.} Comme $\textbf{S}\textbf{S}^{-1}=\textbf{I}_L$, on a $\textbf{C}\textbf{S}\textbf{D}^T=\left(\textbf{G}^T\textbf{W}\textbf{G}\right)^{-1}\textbf{G}^T\textbf{W}\textbf{G}\left(\textbf{G}^T\textbf{S}^{-1}\textbf{G}\right)^{-1}=\left(\textbf{G}^T\textbf{S}^{-1}\textbf{G}\right)^{-1}$, et de même pour sa transposée $\textbf{D}\textbf{S}\textbf{C}^T$.
+\item \textsc{Conclusion.} En développant, on obtient $\left(\textbf{C}-\textbf{D}\right)\textbf{S}\left(\textbf{C}-\textbf{D}\right)^T=\textbf{V}_{\textbf{W}}-\left(\textbf{G}^T\textbf{S}^{-1}\textbf{G}\right)^{-1}$. Pour tout vecteur $\textbf{v}$, on a $\textbf{v}^T\left(\textbf{C}-\textbf{D}\right)\textbf{S}\left(\textbf{C}-\textbf{D}\right)^T\textbf{v}\geq 0$, car $\textbf{S}$ est définie positive : la différence est bien positive.
+\end{itemize}
+\end{proof}
+
+La matrice $\textbf{S}$ est inconnue. L'estimateur \emph{efficace en deux étapes} calcule d'abord les doubles moindres carrés, estime $\textbf{S}$ à partir de leurs résidus $\widehat{u}_i$ par $\widehat{\textbf{S}}:=\frac{1}{n}\sum_{i=1}^n\widehat{u}_i^2\,\textbf{z}_i\textbf{z}_i^T$, puis réestime $\textbf{b}$ avec $\textbf{W}=\widehat{\textbf{S}}^{-1}$. Cette estimation de $\textbf{S}$ ne suppose pas l'homoscédasticité. Si les perturbations sont homoscédastiques, $\textbf{S}=\sigma^2\E{\textbf{z}_i\textbf{z}_i^T}$ est proportionnelle à la limite de $\textbf{Z}^T\textbf{Z}/n$ : les doubles moindres carrés sont alors l'estimateur efficace, ce qui explique leur usage si répandu. En présence d'hétéroscédasticité, l'estimateur en deux étapes est asymptotiquement plus précis.
+
+\subsubsection{Le test de suridentification de Hansen}
+
+Lorsque $L>K$, la valeur de la forme quadratique au minimum fournit un test de la validité des conditions de moments.
+
+\begin{prop}[Test J de Hansen]
+On suppose que les $L$ conditions de moments sont valides et l'on note $\widehat{\textbf{b}}$ l'estimateur efficace en deux étapes. La statistique suivante suit alors asymptotiquement une loi du $\chi^2$ à $L-K$ degrés de liberté :
+$$J:=n\,\overline{\textbf{g}}_n\left(\widehat{\textbf{b}}\right)^T\widehat{\textbf{S}}^{-1}\,\overline{\textbf{g}}_n\left(\widehat{\textbf{b}}\right)$$
+\end{prop}
+
+Le nombre de degrés de liberté est le nombre de conditions en surnombre : $K$ conditions servent à estimer $\textbf{b}$, et seules les $L-K$ autres peuvent être testées. Un rejet indique qu'au moins un instrument n'est pas exogène, sans dire lequel. Un non-rejet ne prouve pas la validité des instruments : le test suppose qu'au moins $K$ d'entre eux sont valides, et il ne détecte pas des instruments tous biaisés dans le même sens. Sous l'hypothèse d'homoscédasticité, la même statistique calculée avec les doubles moindres carrés est le test de \citet{Sargan1958}.
+
+\begin{code}
+On reprend l'exemple de la consommation de cigarettes aux États-Unis en 1995 (page~\lien{EA.4.1} du cours d'économétrie appliquée) : le logarithme du nombre de paquets par habitant est régressé sur le logarithme du prix réel, endogène, et celui du revenu réel. La taxe générale sur les ventes et la taxe spécifique sur les cigarettes instrumentent le prix : on a $L=4$ conditions (constante, revenu et deux taxes) pour $K=3$ paramètres. L'estimateur est calculé directement par les formules matricielles.
+
+\begin{lstlisting}
+library(AER) # Données CigarettesSW
+data("CigarettesSW")
+c95 <- subset(CigarettesSW, year == "1995")
+c95$rprice <- c95$price / c95$cpi # Prix réel du paquet
+c95$rincome <- c95$income / c95$population / c95$cpi # Revenu réel par habitant
+c95$salestax <- (c95$taxs - c95$tax) / c95$cpi # Taxe générale sur les ventes, en termes réels
+c95$cigtax <- c95$tax / c95$cpi # Taxe spécifique sur les cigarettes, en termes réels
+y <- log(c95$packs)
+X <- cbind(1, log(c95$rprice), log(c95$rincome)) # Constante, prix (endogène), revenu
+Z <- cbind(1, log(c95$rincome), c95$salestax, c95$cigtax) # L = 4 conditions pour K = 3 paramètres
+n <- length(y)
+gmm <- function(W) solve(t(X) %*% Z %*% W %*% t(Z) %*% X, t(X) %*% Z %*% W %*% t(Z) %*% y)
+b1 <- gmm(solve(crossprod(Z) / n)) # Première étape : doubles moindres carrés
+u1 <- as.vector(y - X %*% b1)
+S <- crossprod(Z * u1) / n # Variance estimée des conditions de moments
+b2 <- gmm(solve(S)) # Seconde étape : matrice de pondération optimale
+gbar <- t(Z) %*% (y - X %*% b2) / n
+J <- as.numeric(n * t(gbar) %*% solve(S) %*% gbar) # Statistique J de Hansen
+V <- n * solve(t(X) %*% Z %*% solve(S) %*% t(Z) %*% X) # Variance estimée de l'estimateur
+round(cbind(dmc = b1, gmm = b2, et = sqrt(diag(V))), 3)
+c(J = round(J, 3), p = round(1 - pchisq(J, 1), 3))
+\end{lstlisting}
+
+Les doubles moindres carrés estiment l'élasticité-prix à $-1{,}28$, l'estimateur efficace en deux étapes à $-1{,}30$, avec un écart-type de 0,24 ; l'élasticité-revenu passe de 0,28 à 0,32, avec un écart-type de 0,24, et n'est pas significative. Les deux estimations sont proches, car l'hétéroscédasticité est modérée. Avec deux instruments pour un seul régresseur endogène, une condition est en surnombre : la statistique $J$ vaut 0,34, soit une $p$-value de 0,56, et l'on ne rejette pas la validité des instruments.
+\end{code}

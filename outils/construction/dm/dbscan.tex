@@ -1,0 +1,59 @@
+\subsection{Classification par densité : DBSCAN}
+
+La classification ascendante hiérarchique avec le critère de Ward et les $k$-\emph{means} forment des classes compactes, à peu près sphériques, et affectent chaque individu à une classe. Lorsque les groupes ont des formes allongées ou courbes, ou que les données contiennent des points isolés, ces méthodes échouent. La méthode DBSCAN (\emph{density-based spatial clustering of applications with noise}) de \citet{Ester1996} définit au contraire une classe comme une région dense de l'espace, séparée des autres par des régions peu denses : elle trouve des classes de forme quelconque, n'exige pas d'en fixer le nombre, et désigne comme bruit les points isolés.
+
+\subsubsection{Points centraux, points de bord et bruit}
+
+\begin{defi}[Points centraux, points de bord et bruit]
+Soit $d$ une distance entre individus, $\varepsilon$ un réel strictement positif et $m$ un entier naturel non nul. Le $\varepsilon$-voisinage d'un individu $i$ est l'ensemble des individus situés à une distance au plus $\varepsilon$ de $i$, $i$ compris. On dit que :
+\begin{itemize}[leftmargin=*]
+\item L'individu $i$ est un \emph{point central} si son $\varepsilon$-voisinage compte au moins $m$ individus.
+\item L'individu $i$ est un \emph{point de bord} s'il n'est pas central mais appartient au $\varepsilon$-voisinage d'un point central.
+\item L'individu $i$ est du \emph{bruit} s'il n'est ni central ni de bord.
+\end{itemize}
+\end{defi}
+
+Deux points centraux sont reliés lorsque chacun appartient au $\varepsilon$-voisinage de l'autre. Une classe de DBSCAN est formée d'un ensemble maximal de points centraux reliés de proche en proche par de tels liens, auquel on ajoute les points de bord de leurs voisinages. L'algorithme parcourt les individus : lorsqu'il rencontre un point central non encore classé, il ouvre une nouvelle classe et y ajoute, de proche en proche, tous les individus des voisinages de ses points centraux ; les individus qui ne sont atteints par aucune classe forment le bruit. Le résultat ne dépend pas de l'ordre de parcours pour les points centraux et le bruit ; seul un point de bord voisin de deux classes peut être rattaché à l'une ou à l'autre.
+
+\begin{prop}[Une classe ne se coupe pas]
+Si deux points centraux $i$ et $j$ sont à une distance au plus $\varepsilon$ l'un de l'autre, ils appartiennent à la même classe. En particulier, deux classes distinctes sont séparées par une distance strictement supérieure à $\varepsilon$ entre leurs points centraux.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Lien direct.} Comme $d(i,j)=d(j,i)\leq\varepsilon$, chacun des deux points appartient au $\varepsilon$-voisinage de l'autre : ils sont reliés.
+\item \textsc{Même classe.} Lorsque l'algorithme ajoute $i$ à une classe, il y ajoute tous les individus de son $\varepsilon$-voisinage, donc $j$ ; comme $j$ est central, la classe se prolonge ensuite à partir de $j$. Les deux points se retrouvent donc dans la même classe, quel que soit celui qui est rencontré le premier.
+\item \textsc{Séparation.} Si un point central de la classe $C$ était à une distance au plus $\varepsilon$ d'un point central de la classe $C'$, ces deux points seraient dans la même classe, ce qui contredit $C\neq C'$.
+\end{itemize}
+\end{proof}
+
+\subsubsection{Choisir $\varepsilon$ et $m$}
+
+Le nombre $m$ fixe la densité minimale d'une classe : on prend souvent $m$ au moins égal à la dimension des données augmentée de 1, et d'autant plus grand que les données sont bruitées. Pour choisir $\varepsilon$, on calcule pour chaque individu la distance à son $(m-1)$-ème plus proche voisin, puis on trie ces distances par ordre croissant : la courbe obtenue reste basse pour les points situés dans les régions denses, puis monte brusquement pour les points isolés. On retient pour $\varepsilon$ la valeur du coude. Un $\varepsilon$ trop petit morcelle les classes et multiplie le bruit ; un $\varepsilon$ trop grand fusionne des classes distinctes.
+
+DBSCAN a deux limites. Un seul couple $(\varepsilon,m)$ décrit une seule densité : si les classes ont des densités très différentes, aucun choix ne convient à toutes, et l'on se tourne vers ses extensions OPTICS ou HDBSCAN, qui explorent toutes les valeurs de $\varepsilon$. Comme toute méthode fondée sur des distances, il souffre en grande dimension, où les distances entre individus deviennent toutes voisines : on l'applique alors aux premières composantes d'une analyse en composantes principales (chapitre~\lien{B.4}). Enfin, les variables doivent être réduites si elles ne sont pas exprimées dans les mêmes unités.
+
+\begin{code}
+On construit 206 points du plan : deux demi-lunes entrelacées de 100 points chacune, légèrement perturbées, et six points isolés. La perturbation est une fonction sinusoïdale et non un tirage aléatoire, pour que les codes \texttt{R} et \texttt{Python} produisent exactement les mêmes données.
+
+\begin{lstlisting}
+library(dbscan) # Fonctions dbscan et kNNdist
+t <- seq(0, pi, length.out = 100)
+bruit <- function(u, a) 0.06 * sin(a * u) # Perturbation déterministe : mêmes données en R et en Python
+lune1 <- cbind(cos(t) + bruit(t, 37), sin(t) + bruit(t, 53))
+lune2 <- cbind(1 - cos(t) + bruit(t, 41), 0.5 - sin(t) + bruit(t, 29))
+isoles <- cbind(c(-1.2, 2.3, 0.5, 1.6, -0.6, 2.4), c(-0.8, 1.1, 1.6, -0.9, 0.6, -0.2))
+x <- rbind(lune1, lune2, isoles) # 206 points : deux demi-lunes et six points isolés
+groupe <- rep(c("lune 1", "lune 2", "isolé"), c(100, 100, 6))
+d4 <- sort(kNNdist(x, k = 4)) # Distance au 4e plus proche voisin, pour m = 5
+round(quantile(d4, c(0.5, 0.9, 0.97, 0.99)), 3)
+plot(d4, type = "l") # Courbe des distances triées : coude vers 0,2
+db <- dbscan(x, eps = 0.2, minPts = 5)
+table(db$cluster, groupe) # Classe 0 : bruit
+set.seed(1)
+km <- kmeans(x, centers = 2, nstart = 25)
+table(km$cluster, groupe)
+\end{lstlisting}
+
+Les distances au quatrième plus proche voisin restent inférieures à 0,13 pour 90~\% des points, puis s'envolent au-delà de 0,2 pour les points isolés : on retient $\varepsilon=0{,}2$ avec $m=5$. DBSCAN retrouve alors exactement les deux demi-lunes et classe cinq des six points isolés comme bruit ; le sixième, proche de la première demi-lune, lui est rattaché comme point de bord. Le résultat est le même pour toute valeur de $\varepsilon$ comprise entre 0,15 et 0,3, alors que $\varepsilon=0{,}1$ morcelle les données en 18 classes et que $\varepsilon=0{,}5$ fusionne les deux demi-lunes. Les $k$-\emph{means} à deux classes, eux, coupent chaque demi-lune en deux : chacune de leurs classes réunit 75 points d'une demi-lune et 25 de l'autre.
+\end{code}

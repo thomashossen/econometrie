@@ -1,0 +1,52 @@
+\subsection{Conclusion on programming for econometrics}
+
+\texttt{R} and \texttt{Python} offer the same tools: data tables, descriptive statistics, graphs, regressions and time series models. An econometric study starts from a research question, describes the data, checks the assumptions of the model before interpreting its coefficients, then compares the candidate models. Code makes each step reproducible.
+
+\subsubsection{The essential commands}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Step & \texttt{R} & \texttt{Python}\\
+\hline
+Import a table & \texttt{read.csv} & \texttt{pandas.read\_csv}\\
+Describe & \texttt{summary}, \texttt{mean}, \texttt{sd} & \texttt{describe}, \texttt{mean}, \texttt{std}\\
+Group and summarise & \texttt{group\_by}, \texttt{summarize} & \texttt{groupby}, \texttt{agg}\\
+Linear regression & \texttt{lm(Y \textasciitilde{} X1 + X2)} & \texttt{smf.ols("Y \textasciitilde{} X1 + X2")}\\
+Autocorrelations & \texttt{acf}, \texttt{pacf} & \texttt{plot\_acf}, \texttt{plot\_pacf}\\
+\hline
+\end{tabular}
+\end{center}
+
+Both languages distinguish upper case from lower case, and the type of an object is obtained with \texttt{class} in \texttt{R} and with \texttt{type} in \texttt{Python} (section \lien{A.5.1}). The summary of a regression gives the estimates, their standard errors, the Student tests, the $R^2$ and the Fisher test (section \lien{A.5.2}).
+
+\subsubsection{Standard method: the steps of a study}
+
+An econometric study follows formal rules, such as a bibliography in APA format, but above all an approach. The order of its steps is indicative; one departs from it as little as possible for the first ones:
+
+\begin{enumerate}[leftmargin=*]
+\item Find out what economic theory and the literature say about the question studied.
+\item Collect the data and build, if needed, proxy variables for the unobservable variables (section \lien{A.5.3}).
+\item Present the structure of the database with descriptive statistics.
+\item Plot the variables to assess their distribution.
+\item Propose a model that can be estimated from the data and check the absence of multicollinearity and near-multicollinearity.
+\item Estimate the model, most often by ordinary least squares.
+\item Check the reliability of the relationship before interpreting it: normality, absence of autocorrelation and homoskedasticity of the residuals.
+\item If the Gauss-Markov assumptions are plausible, interpret the estimated relationship and compare it with the values expected from economic theory.
+\item Comment on the coefficient of determination, test the overall significance of the model, then that of each parameter.
+\item Simplify the model by removing the non-significant variables, whose Student test $p$-value is high.
+\item Compare the candidate models by the adjusted $R^2$ and keep the one with the highest adjusted $R^2$.
+\item Use the selected model for a forecast, for example the next value of a time series.
+\end{enumerate}
+
+The assumptions are tested with the Shapiro-Wilk or Jarque-Bera tests for normality, the White test for homoskedasticity and the Breusch-Godfrey test for the absence of autocorrelation (section \lien{A.5.2}). A time series is studied through its simple and partial autocorrelations, and the order of an ARMA model is chosen with the Akaike criterion. The complete script, kept with the data, makes it possible to redo the whole study.
+
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Interpreting the coefficients before checking the assumptions of the model.
+\item Comparing by their $R^2$ models that do not have the same number of explanatory variables.
+\item Starting with the estimation, without having studied the literature or described the data.
+\item Confusing two variables whose names differ only by case.
+\item Modifying the data by hand, outside the script, which makes the study impossible to reproduce.
+\end{itemize}
+\end{vigilance}

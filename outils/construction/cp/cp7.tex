@@ -1,10 +1,10 @@
 \chapter{Compléments}
 
-Les chapitres précédents reposent sur le modèle linéaire, estimé par les moindres carrés, et sur des écarts-types obtenus par des formules. Ce chapitre présente cinq outils qui prolongent ce cadre. Les trois premiers traitent des variables expliquées dont la nature interdit le modèle linéaire : les nombres d'événements, les variables censurées et les variables observées seulement pour une partie de l'échantillon. Les deux derniers changent l'objet ou la méthode de l'inférence : la régression quantile décrit toute la distribution conditionnelle et non sa seule moyenne, et le bootstrap estime la précision d'un estimateur lorsqu'aucune formule n'est disponible ou fiable. Tous les exemples s'appuient sur des bases de données classiques, distribuées avec les packages \texttt{AER} et \texttt{quantreg} de R.
+Les chapitres précédents reposent sur le modèle linéaire, estimé par les moindres carrés, et sur des écarts-types obtenus par des formules. Ce chapitre présente six outils qui prolongent ce cadre. Les quatre premiers traitent des variables expliquées dont la nature interdit le modèle linéaire : les nombres d'événements, les variables censurées, les variables observées seulement pour une partie de l'échantillon et les variables qualitatives à plus de deux modalités. Les deux derniers changent l'objet ou la méthode de l'inférence : la régression quantile décrit toute la distribution conditionnelle et non sa seule moyenne, et le bootstrap estime la précision d'un estimateur lorsqu'aucune formule n'est disponible ou fiable. Tous les exemples s'appuient sur des bases de données classiques, distribuées avec les packages \texttt{AER}, \texttt{MASS} et \texttt{quantreg} de R.
 
 \section{Variables dépendantes limitées et sélection}
 
-Le modèle linéaire suppose implicitement que la variable expliquée peut prendre n'importe quelle valeur réelle. Ce n'est pas le cas d'un nombre de consultations médicales, entier et positif, d'un nombre d'heures travaillées, nul pour une partie de la population, ou d'un salaire, que l'on n'observe que pour les personnes qui travaillent. Dans ces trois situations, les moindres carrés ordinaires donnent des estimations biaisées ou des prévisions incohérentes. Cette section présente le modèle adapté à chacune : la régression de Poisson, le modèle Tobit et le modèle de sélection de Heckman. Tous trois s'estiment par le maximum de vraisemblance ou en s'en inspirant.
+Le modèle linéaire suppose implicitement que la variable expliquée peut prendre n'importe quelle valeur réelle. Ce n'est pas le cas d'un nombre de consultations médicales, entier et positif, d'un nombre d'heures travaillées, nul pour une partie de la population, ou d'un salaire, que l'on n'observe que pour les personnes qui travaillent. Dans ces trois situations, les moindres carrés ordinaires donnent des estimations biaisées ou des prévisions incohérentes. Cette section présente le modèle adapté à chacune : la régression de Poisson, le modèle Tobit et le modèle de sélection de Heckman. Tous trois s'estiment par le maximum de vraisemblance ou en s'en inspirant. La section se termine par les modèles d'une variable qualitative à plus de deux modalités, ordonnées ou non : le logit multinomial et le logit ordonné.
 
 \subsection{Données de comptage : la régression de Poisson}
 
@@ -233,6 +233,83 @@ summary(heck)$coefficients["mills", ]
 La présence d'enfants réduit la probabilité de travailler, l'éducation l'augmente. Sur l'échantillon des actives, les moindres carrés estiment le rendement d'une année d'éducation à 10,6~\% ; la correction de Heckman le ramène à 8,4~\%. Le coefficient de l'inverse du ratio de Mills vaut $-0{,}37$, avec une statistique de Student de $-1{,}40$ : on ne rejette pas l'absence de biais de sélection au niveau de 5~\%. Ce test est valable sous l'hypothèse nulle, mais les autres écarts-types de la seconde étape devraient être corrigés : le package \texttt{sampleSelection} de R le fait, et donne aussi l'estimation par le maximum de vraisemblance.
 \end{code}
 
+\subsection{Variables qualitatives à plusieurs modalités : logit multinomial et logit ordonné}
+
+Les modèles logit et probit de la section~\lien{3.9} expliquent une variable binaire. Beaucoup de variables qualitatives ont plus de deux modalités : le mode de transport utilisé pour se rendre au travail, la filière choisie après le baccalauréat, le niveau de satisfaction déclaré dans une enquête. Lorsque les modalités ne sont pas ordonnées, on utilise le logit multinomial ; lorsqu'elles le sont, le logit ordonné tient compte de cet ordre avec beaucoup moins de paramètres.
+
+\subsubsection{Le logit multinomial}
+
+\begin{defi}[Logit multinomial]
+La variable $Y_i$ prend ses valeurs dans $\{0,1,\ldots,J\}$, et $\textbf{x}_i$ est un vecteur colonne de $k+1$ variables explicatives dont la première vaut 1. Le logit multinomial suppose que les observations sont indépendantes et que, pour tout $j$ de $\{0,\ldots,J\}$ :
+$$\P\left(Y_i=j\,|\,\textbf{x}_i\right)=\dfrac{\exp\left(\textbf{x}_i^T\textbf{b}_j\right)}{\dsum{l=0}{J}\exp\left(\textbf{x}_i^T\textbf{b}_l\right)}$$
+On normalise $\textbf{b}_0=\textbf{0}$ : la modalité 0 sert de référence.
+\end{defi}
+
+La normalisation est nécessaire, car ajouter un même vecteur à tous les $\textbf{b}_j$ ne change aucune probabilité. Le modèle compte $J(k+1)$ paramètres, et l'on retrouve le logit binaire pour $J=1$. Les coefficients se lisent par rapport à la modalité de référence, puisque l'on a :
+$$\ln\dfrac{\P\left(Y_i=j\,|\,\textbf{x}_i\right)}{\P\left(Y_i=0\,|\,\textbf{x}_i\right)}=\textbf{x}_i^T\textbf{b}_j$$
+Une hausse d'une unité de la $m$-ème variable explicative multiplie donc le rapport des probabilités des modalités $j$ et 0 par $\exp(b_{j,m})$, appelé \emph{rapport des risques relatifs}. Le signe de $b_{j,m}$ ne donne pas, à lui seul, le sens de l'effet sur $\P(Y_i=j\,|\,\textbf{x}_i)$, qui dépend aussi des coefficients des autres modalités. Le modèle s'estime par le maximum de vraisemblance, dont la fonction objectif est concave.
+
+\begin{prop}[Fondement par l'utilité aléatoire]
+On suppose que l'individu $i$ choisit la modalité qui lui procure l'utilité la plus élevée, avec $U_{i,j}=\textbf{x}_i^T\textbf{b}_j+\varepsilon_{i,j}$, où les $\varepsilon_{i,j}$ sont indépendants et suivent la loi de Gumbel, de fonction de répartition $F(t)=\exp\left(-\ee^{-t}\right)$. Alors les probabilités de choix sont celles du logit multinomial.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Probabilité de choix.} On note $v_l:=\textbf{x}_i^T\textbf{b}_l$. La modalité $j$ est choisie si, et seulement si, $\varepsilon_{i,l}<\varepsilon_{i,j}+v_j-v_l$ pour tout $l\neq j$. En conditionnant par $\varepsilon_{i,j}=t$, de densité $f(t)=\ee^{-t}\exp\left(-\ee^{-t}\right)$, l'indépendance donne :
+$$\P\left(Y_i=j\right)=\int_{-\infty}^{+\infty}f(t)\prod_{l\neq j}\exp\left(-\ee^{-(t+v_j-v_l)}\right)\mathrm{d}t$$
+\item \textsc{Calcul de l'intégrale.} Le facteur $\exp\left(-\ee^{-t}\right)$ de $f(t)$ et le produit des autres exponentielles se regroupent en $\exp\left(-A\,\ee^{-t}\right)$, avec $A:=\sum_{l=0}^J\ee^{v_l-v_j}$. Le changement de variable $s=\ee^{-t}$ transforme alors l'intégrale en $\int_0^{+\infty}\ee^{-As}\,\mathrm{d}s=1/A$.
+\item \textsc{Conclusion.} On obtient $\P(Y_i=j)=1/A=\ee^{v_j}/\sum_{l=0}^J\ee^{v_l}$, qui est la formule du logit multinomial.
+\end{itemize}
+\end{proof}
+
+Cette interprétation, due à \citet{McFadden1974}, a une conséquence restrictive. Le rapport des probabilités de deux modalités, $\exp\left(\textbf{x}_i^T(\textbf{b}_j-\textbf{b}_l)\right)$, ne dépend pas des autres modalités : c'est la propriété d'\emph{indépendance des alternatives non pertinentes}. Supposons qu'un voyageur choisisse entre la voiture et un bus rouge avec des probabilités égales à 1/2. Si l'on ajoute un bus bleu en tout point identique au rouge, on s'attend à ce que la voiture garde la probabilité 1/2 et que les deux bus se partagent l'autre moitié. Le logit multinomial, qui conserve le rapport entre la voiture et le bus rouge, donne au contraire 1/3 à chaque mode. Lorsque des modalités sont proches, on lui préfère des modèles qui autorisent des corrélations entre les $\varepsilon_{i,j}$, comme le logit emboîté ou le probit multinomial.
+
+\subsubsection{Le logit ordonné}
+
+Lorsque les modalités sont ordonnées (satisfaction faible, moyenne ou élevée), le logit multinomial ignore cette information. Le logit ordonné, ou modèle à cotes proportionnelles de \citet{McCullagh1980}, la représente par une variable latente, comme le modèle Tobit de la sous-section~\lien{7.1.2}.
+
+\begin{defi}[Logit ordonné]
+La variable $Y_i$ prend ses valeurs dans l'ensemble ordonné $\{0,1,\ldots,J\}$. On suppose qu'il existe une variable latente $Y_i^\star=\textbf{x}_i^T\textbf{b}+u_i$, où $u_i$ suit la loi logistique, de fonction de répartition $\Lambda(t)=1/\left(1+\ee^{-t}\right)$, et des seuils $c_1<c_2<\cdots<c_J$ tels que $Y_i=j$ si, et seulement si, $c_j<Y_i^\star\leq c_{j+1}$, avec les conventions $c_0=-\infty$ et $c_{J+1}=+\infty$. Le vecteur $\textbf{x}_i$ ne contient pas de constante : les seuils en tiennent lieu.
+\end{defi}
+
+\begin{prop}[Probabilités et cotes proportionnelles]
+Dans le logit ordonné, pour tout $j$ de $\{0,\ldots,J-1\}$, on a :
+$$\P\left(Y_i\leq j\,|\,\textbf{x}_i\right)=\Lambda\left(c_{j+1}-\textbf{x}_i^T\textbf{b}\right)$$
+Le logarithme de la cote $\P(Y_i>j\,|\,\textbf{x}_i)/\P(Y_i\leq j\,|\,\textbf{x}_i)$ vaut donc $\textbf{x}_i^T\textbf{b}-c_{j+1}$ : une hausse d'une unité de la $m$-ème variable explicative multiplie par $\exp(b_m)$ la cote de dépasser n'importe lequel des seuils.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Fonction de répartition.} On a $Y_i\leq j$ si, et seulement si, $Y_i^\star\leq c_{j+1}$, c'est-à-dire $u_i\leq c_{j+1}-\textbf{x}_i^T\textbf{b}$, événement de probabilité $\Lambda\left(c_{j+1}-\textbf{x}_i^T\textbf{b}\right)$.
+\item \textsc{Cote.} Comme $\Lambda(t)/\left(1-\Lambda(t)\right)=\ee^t$, la cote de l'événement $Y_i\leq j$ vaut $\exp\left(c_{j+1}-\textbf{x}_i^T\textbf{b}\right)$ ; celle de $Y_i>j$ est son inverse, de logarithme $\textbf{x}_i^T\textbf{b}-c_{j+1}$. Remplacer $x_{i,m}$ par $x_{i,m}+1$ ajoute $b_m$ à ce logarithme, quel que soit $j$.
+\end{itemize}
+\end{proof}
+
+Le modèle compte $k+J$ paramètres, contre $J(k+1)$ pour le logit multinomial. Un coefficient positif déplace la distribution de $Y_i$ vers les modalités élevées : il augmente la probabilité de la dernière modalité et diminue celle de la première, mais son effet sur une modalité intermédiaire peut être de signe quelconque. On présente donc des probabilités prédites. L'hypothèse de cotes proportionnelles, selon laquelle les mêmes coefficients valent pour tous les seuils, se discute : le logit multinomial, plus souple, sert de point de comparaison.
+
+\subsubsection{Mise en pratique}
+
+\begin{code}
+La base \texttt{housing} du package \texttt{MASS} provient d'une enquête réalisée à Copenhague auprès de 1~681 locataires. Elle croise la satisfaction à l'égard du logement (faible, moyenne, élevée), le sentiment d'influence sur sa gestion (faible, moyen, élevé), le type de logement (tour, appartement, atrium, maison mitoyenne) et le degré de contact avec les autres résidents (faible, élevé). Chaque ligne donne l'effectif d'une combinaison, utilisé comme poids.
+
+\begin{lstlisting}
+library(MASS) # Données housing et logit ordonné (polr)
+library(nnet) # Logit multinomial (multinom)
+data(housing)
+ord <- polr(Sat ~ Infl + Type + Cont, weights = Freq, data = housing, Hess = TRUE)
+summary(ord)
+round(exp(coef(ord)), 2) # Rapports de cotes
+mul <- multinom(Sat ~ Infl + Type + Cont, weights = Freq, data = housing, trace = FALSE)
+round(coef(mul), 3)
+c(AIC(ord), AIC(mul)) # Critères d'Akaike des deux modèles
+nd <- data.frame(Infl = c("Low", "High"), Type = "Tower", Cont = "Low")
+round(predict(ord, newdata = nd, type = "probs"), 3) # Probabilités prédites, logit ordonné
+round(predict(mul, newdata = nd, type = "probs"), 3) # Probabilités prédites, logit multinomial
+\end{lstlisting}
+
+Dans le logit ordonné, un fort sentiment d'influence multiplie par 3,63 la cote d'une satisfaction plus élevée, par rapport à un sentiment d'influence faible, et un contact élevé avec les voisins la multiplie par 1,43. Les habitants de maisons mitoyennes sont les moins satisfaits : leur cote vaut 0,34 fois celle des habitants des tours. Les seuils estimés valent $-0{,}50$ et 0,69. Pour un locataire d'une tour ayant peu de contacts, la probabilité d'une satisfaction élevée passe de 0,33 à 0,65 lorsque le sentiment d'influence passe de faible à élevé, et celle d'une satisfaction faible de 0,38 à 0,14. Le logit multinomial, qui compte 14 paramètres au lieu de 8, donne des probabilités voisines (0,34 et 0,66 pour une satisfaction élevée) et un critère d'Akaike un peu plus élevé (3~498 contre 3~495) : le modèle ordonné, plus économe, résume bien les données.
+\end{code}
+
 \section{Régression quantile et bootstrap}
 
 La régression linéaire décrit l'espérance de la variable expliquée conditionnellement aux variables explicatives. Deux groupes peuvent pourtant avoir la même moyenne et des distributions très différentes, et une politique peut affecter surtout le bas ou le haut d'une distribution. La régression quantile, introduite par \citet{KoenkerBassett1978}, estime l'effet des variables explicatives sur chaque quantile de la distribution conditionnelle. Ses écarts-types, comme ceux de nombreux estimateurs, n'ont pas d'expression simple : le bootstrap de \citet{Efron1979} permet de les obtenir par simulation, à partir de l'échantillon lui-même.
@@ -378,7 +455,7 @@ La médiane du revenu vaut 884 francs, avec un écart-type bootstrap de 25 et un
 
 \section{Conclusion : choisir un modèle selon la variable expliquée}
 
-La nature de la variable expliquée guide le choix du modèle. Un comptage appelle un modèle de Poisson, ou binomial négatif en cas de surdispersion ; une variable nulle pour une partie de la population, un modèle Tobit ; une variable observée seulement pour un sous-échantillon qui s'est sélectionné lui-même, un modèle de Heckman. Tous trois s'estiment par le maximum de vraisemblance, et leurs coefficients ne s'interprètent pas comme des effets marginaux sur la variable observée.
+La nature de la variable expliquée guide le choix du modèle. Un comptage appelle un modèle de Poisson, ou binomial négatif en cas de surdispersion ; une variable nulle pour une partie de la population, un modèle Tobit ; une variable observée seulement pour un sous-échantillon qui s'est sélectionné lui-même, un modèle de Heckman ; une variable qualitative à plus de deux modalités, un logit multinomial ou, si les modalités sont ordonnées, un logit ordonné. Tous ces modèles s'estiment par le maximum de vraisemblance, et leurs coefficients ne s'interprètent pas comme des effets marginaux sur la variable observée.
 
 La régression quantile décrit l'effet des variables explicatives sur toute la distribution conditionnelle. Le bootstrap estime la précision d'un estimateur en rééchantillonnant les données, sans formule.
 
@@ -413,6 +490,7 @@ Si les perturbations sont homoscédastiques, seules les constantes dépendent de
 \item Pour un comptage, estimer un modèle de Poisson, tester la surdispersion, et passer à la loi binomiale négative ou aux écarts-types robustes si elle est significative.
 \item Pour une variable censurée, estimer un modèle Tobit et présenter les effets marginaux moyens, non les coefficients de la variable latente.
 \item Pour une variable observée sur un sous-échantillon sélectionné, justifier une restriction d'exclusion, puis estimer le modèle de Heckman et tester la nullité du coefficient de l'inverse du ratio de Mills.
+\item Pour une variable qualitative à plus de deux modalités, estimer un logit ordonné si les modalités sont ordonnées, un logit multinomial sinon, et présenter des probabilités prédites plutôt que les coefficients.
 \item Lorsque la dispersion ou les queues de la distribution importent, compléter la régression par des régressions quantiles, et estimer la précision des estimateurs sans formule simple par le bootstrap.
 \end{enumerate}
 
@@ -421,6 +499,7 @@ Si les perturbations sont homoscédastiques, seules les constantes dépendent de
 \item Lire les coefficients d'un modèle Tobit comme des effets sur la variable observée : ils portent sur la variable latente.
 \item Utiliser les écarts-types usuels du modèle de Poisson sur des données surdispersées.
 \item Estimer un modèle de Heckman sans variable d'exclusion, en comptant sur la seule non-linéarité de l'inverse du ratio de Mills.
+\item Déduire du signe d'un coefficient d'un logit ordonné le sens de l'effet sur une modalité intermédiaire.
 \item Interpréter le coefficient d'une régression quantile comme l'effet sur les individus situés à ce quantile.
 \item Rééchantillonner les résidus d'un modèle hétéroscédastique, ou des observations dépendantes sans tenir compte de leur dépendance.
 \end{itemize}

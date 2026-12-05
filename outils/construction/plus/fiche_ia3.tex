@@ -1,0 +1,44 @@
+\section{Conclusion sur l'IA générative locale}
+
+L'IA locale exécute un modèle à poids ouverts sur sa propre machine. Elle garantit que les données ne quittent pas l'organisation, remplace un coût proportionnel à l'usage par un coût fixe, et fonctionne hors ligne ; sa qualité est plafonnée par le matériel. Ollama, Open WebUI et l'API locale en rendent l'usage simple. Le RAG lui apporte des connaissances documentaires, l'ajustement fin un comportement, l'appel d'outils la capacité d'agir ; la gouvernance reste à la charge de l'utilisateur.
+
+\subsubsection{Dimensionner et mettre en œuvre}
+
+Un modèle doit tenir entièrement en mémoire. Ses poids occupent le nombre de paramètres multiplié par le nombre d'octets par paramètre : 2 octets en 16 bits, un demi-octet après quantification sur 4 bits, à quoi s'ajoute une marge pour le contexte (section \lien{IA3.1.3}) :
+$$M\approx 1{,}2\times N_{\text{paramètres}}\times\dfrac{b}{8}$$
+Un modèle de 7 milliards de paramètres quantifié sur 4 bits occupe ainsi environ 5 gigaoctets et constitue un point d'entrée raisonnable. Ollama installe et exécute les modèles en quelques commandes (\texttt{ollama pull}, \texttt{run}, \texttt{list}, \texttt{rm}), un \emph{modelfile} les personnalise, Open WebUI leur donne une interface web, et l'API locale, sur le port 11434, les rend accessibles depuis Python (sections \lien{IA3.2.1} à \lien{IA3.2.3}).
+
+\subsubsection{Enrichir, adapter, encadrer}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Levier & Ce qu'il apporte & Limite\\
+\hline
+RAG (\lien{IA3.3.1}) & des faits tirés de documents propres & la récupération peut échouer\\
+Ajustement fin (\lien{IA3.3.2}) & un style, un format, un ton & n'apporte pas de connaissances fiables\\
+Appel d'outils (\lien{IA3.3.2}) & la capacité d'agir & exige un encadrement des actions\\
+\hline
+\end{tabular}
+\end{center}
+
+On procède du plus léger au plus lourd : invite et paramètres, puis RAG, puis ajustement fin par LoRA ou QLoRA si c'est indispensable. L'exécution locale n'exempte ni du RGPD ni de l'AI Act ; il faut aussi vérifier la provenance et la licence des modèles, et maintenir une supervision humaine (section \lien{IA3.3.3}).
+
+\subsubsection{Méthode type}
+
+\begin{enumerate}[leftmargin=*]
+\item Justifier le choix du local : confidentialité, volume, besoin de fonctionner hors ligne, souveraineté.
+\item Dimensionner le modèle à la mémoire disponible, quantification comprise, et lire sa licence.
+\item Tester plusieurs modèles sur des cas réels, par exemple dans Open WebUI, avant d'en retenir un.
+\item Ajouter un RAG pour les connaissances documentaires, en citant les sources des réponses.
+\item Encadrer l'usage : sécurité du poste, journalisation, supervision humaine des résultats.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Viser un modèle trop grand pour la mémoire de la machine.
+\item Confondre poids ouverts et logiciel libre, et ignorer la licence du modèle.
+\item Attendre de l'ajustement fin qu'il apprenne des faits, ce qui relève du RAG.
+\item Croire que l'exécution locale dispense des obligations du RGPD.
+\end{itemize}
+\end{vigilance}

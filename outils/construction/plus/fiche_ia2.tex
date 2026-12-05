@@ -1,0 +1,44 @@
+\section{Conclusion : choisir et exploiter un modèle d'IA générative}
+
+Choisir un modèle d'IA générative, c'est identifier une version précise d'un modèle, et non une marque ou une application, puis l'ajuster à la tâche, au budget et au cadre réglementaire. Les modèles se distinguent par leur taille, leurs modalités et leur caractère propriétaire ou à poids ouverts. Deux modes d'accès coexistent : l'abonnement, pour l'humain qui dialogue, et l'API facturée aux \emph{tokens}, pour le programme qui automatise. Les paramètres de génération règlent le style et la stabilité des réponses, jamais leur exactitude.
+
+\subsubsection{Panorama et choix d'un modèle}
+
+En décembre 2026, chaque fournisseur décline sa famille en gammes : Haiku, Sonnet, Opus et Fable chez Anthropic, Luna, Sol et Astra pour GPT-6 chez OpenAI, Flash et Gemini~4 chez Google, auxquels s'ajoutent les modèles à poids ouverts (section \lien{IA2.1.1}). Ces noms changent en quelques mois : ce qui dure, ce sont les critères. La rédaction sépare peu les modèles de pointe ; le raisonnement complexe favorise les variantes de raisonnement, plus lentes et plus coûteuses ; la recherche d'information exige un ancrage dans des sources ; l'image distingue la compréhension de la génération (section \lien{IA2.1.2}). Le principe directeur est l'adéquation : le modèle le moins puissant qui suffit (section \lien{IA2.2.3}).
+
+\subsubsection{Coût et gouvernance}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+ & Abonnement & API\\
+\hline
+Facturation & forfait mensuel, de 0 à 500 dollars & \emph{tokens} d'entrée et de sortie\\
+Usage adapté & travail humain interactif & traitement automatisé, en volume\\
+Leviers d'économie & choisir le palier utile & petit modèle, traitement par lots, cache\\
+\hline
+\end{tabular}
+\end{center}
+
+Le coût d'un appel vaut le nombre de \emph{tokens} d'entrée multiplié par leur tarif, augmenté du nombre de \emph{tokens} de sortie multiplié par le leur, environ cinq fois plus élevé (section \lien{IA2.2.1}) :
+$$C=\dfrac{T_{\text{entrée}}\,p_{\text{entrée}}+T_{\text{sortie}}\,p_{\text{sortie}}}{10^6}$$
+Les comptes d'entreprise ajoutent l'administration centralisée et, surtout, l'engagement de ne pas réutiliser les données pour l'entraînement : on ne soumet jamais de données sensibles à un compte grand public (section \lien{IA2.2.2}). Le RGPD et l'AI Act s'appliquent quel que soit l'outil.
+
+\subsubsection{Méthode type}
+
+\begin{enumerate}[leftmargin=*]
+\item Qualifier la requête : complexité, besoin d'actualité, modalité, confidentialité des données, volume.
+\item Choisir le mode d'accès : abonnement pour un usage interactif, API pour un traitement automatisé, compte d'entreprise ou modèle local pour des données sensibles.
+\item Retenir le modèle le moins puissant qui suffit, après un essai sur un échantillon de cas réels, en notant sa version et sa date.
+\item Régler les paramètres : température basse pour l'extraction, le code ou les faits, plus élevée pour la créativité.
+\item Estimer le coût avant de lancer un traitement en volume, puis le plafonner.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Juger toute une marque sur la réponse d'un modèle d'entrée de gamme, faute d'avoir identifié la version utilisée.
+\item Mobiliser un modèle de raisonnement coûteux pour une tâche simple, ou un petit modèle pour une analyse exigeante.
+\item Attendre d'une température nulle des réponses exactes : elle les rend seulement constantes.
+\item Écrire une clef API en clair dans le code, ou soumettre des données sensibles à un compte grand public.
+\end{itemize}
+\end{vigilance}

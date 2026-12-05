@@ -1059,3 +1059,89 @@ il ne suffit pas ⟶ it is not enough
 Le quota suffit. ⟶ The quota is enough.
 Le quota est dépassé : on peut rendre le dépôt public, sans secret ni donnée personnelle, ou réduire la fréquence des exécutions. ⟶ The quota is exceeded: the repository can be made public, with no secret or personal data, or the frequency of runs reduced.
 X\\quad\\text{donc en }X= ⟶ X\\quad\\text{so at }X=
+
+## Décembre 2026 : figures pénalisation, dbscan, déploiement ; exercices flash
+<div class="fi-petit">Variables retenues</div><div class="fi-grand" data-k style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div> ⟶ <div class="fi-petit">Variables kept</div><div class="fi-grand" data-k style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>
+Pénalité ⟶ Penalty
+elastic net (moitié-moitié) ⟶ elastic net (half and half)
+Paramètre de pénalité λ ⟶ Penalty parameter λ
+Coefficients des moindres carrés et coefficients pénalisés ⟶ Least squares coefficients and penalised coefficients
+La régression ridge réduit chaque coefficient dans la même proportion, sans en annuler aucun. ⟶ Ridge regression shrinks every coefficient in the same proportion, without setting any of them to zero.
+Le lasso retranche λ/2 à chaque valeur absolue : les coefficients plus petits que ce seuil sont annulés. ⟶ The lasso subtracts λ/2 from each absolute value: coefficients smaller than this threshold are set to zero.
+L’elastic net annule les plus petits coefficients, comme le lasso, et réduit les autres, comme la régression ridge. ⟶ The elastic net sets the smallest coefficients to zero, like the lasso, and shrinks the others, like ridge regression.
+Avec des variables explicatives orthonormées, chaque coefficient pénalisé (en bleu) se déduit du coefficient des moindres carrés (en gris). La régression ridge le divise par 1 + λ ; le lasso le rapproche de 0 de λ/2 et l’annule s’il est plus petit que ce seuil ; l’elastic net, qui partage la pénalité entre les deux, fait les deux à la fois. Quand λ augmente, le lasso retient de moins en moins de variables. ⟶ With orthonormal explanatory variables, each penalised coefficient (in blue) follows from the least squares coefficient (in grey). Ridge regression divides it by 1 + λ; the lasso moves it towards 0 by λ/2 and sets it to zero if it is smaller than this threshold; the elastic net, which splits the penalty between the two, does both at once. As λ increases, the lasso keeps fewer and fewer variables.
+<div class="fi-petit">Classes</div><div class="fi-grand" data-k style="font-size:26px"></div><div class="fi-petit">Points de bruit</div><div class="fi-grand" data-b style="font-size:26px"></div> ⟶ <div class="fi-petit">Clusters</div><div class="fi-grand" data-k style="font-size:26px"></div><div class="fi-petit">Noise points</div><div class="fi-grand" data-b style="font-size:26px"></div>
+Rayon ε ⟶ Radius ε
+Nombre minimal de points m ⟶ Minimum number of points m
+Classes trouvées par DBSCAN ⟶ Clusters found by DBSCAN
+Un point est central si au moins m points, lui compris, se trouvent à une distance au plus ε ; une classe réunit des points centraux voisins de proche en proche et les points de bord qui les entourent (petits disques). Les croix grises sont le bruit. Avec ε = 0,2 et m = 5, DBSCAN retrouve les deux demi-lunes et isole presque tous les points isolés ; un ε trop petit morcelle les demi-lunes, un ε trop grand les fusionne. ⟶ A point is a core point if at least m points, itself included, lie within distance ε; a cluster gathers core points that are neighbours step by step and the border points around them (small discs). The grey crosses are noise. With ε = 0.2 and m = 5, DBSCAN recovers the two half-moons and isolates almost all the isolated points; too small an ε breaks the half-moons up, too large an ε merges them.
+<div class="fi-petit">Ce qui se passe</div><div class="fi-petit" data-st style="margin-top:6px;color:#16181d;font-size:14px;line-height:1.5"></div><div class="fi-petit" style="margin-top:12px">Que faire ?</div><div class="fi-petit" data-r style="margin-top:6px;color:#16181d;font-size:14px;line-height:1.5"></div> ⟶ <div class="fi-petit">What happens</div><div class="fi-petit" data-st style="margin-top:6px;color:#16181d;font-size:14px;line-height:1.5"></div><div class="fi-petit" style="margin-top:12px">What to do?</div><div class="fi-petit" data-r style="margin-top:6px;color:#16181d;font-size:14px;line-height:1.5"></div>
+un commit est envoyé sur main ⟶ a commit is pushed to main
+le robot s’exécute ⟶ the robot runs
+Build failed sur Render ⟶ Build failed on Render
+jeton de Render expiré ⟶ Render token expired
+collectes arrêtées ⟶ collections stopped
+premier visiteur après un long calme ⟶ first visitor after a long quiet spell
+Poste local ⟶ Local machine
+modifier, tester ⟶ edit, test
+Dépôt GitHub ⟶ GitHub repository
+branche main ⟶ main branch
+construire, démarrer ⟶ build, start
+toutes les 15 min ⟶ every 15 min
+base compressée ⟶ compressed database
+Site en ligne ⟶ Live site
+lit la base ⟶ reads the database
+git push envoie le commit sur main ; Render récupère le code, le construit et redémarre le site en quelques minutes. La collecte suivante du robot utilisera aussi le nouveau code ; les données, rangées dans la release, ne sont pas touchées. ⟶ git push sends the commit to main; Render fetches the code, builds it and restarts the site within a few minutes. The robot’s next collection will also use the new code; the data, stored in the release, are not touched.
+Rien : vérifier la page en ligne et les journaux du service. ⟶ Nothing: check the live page and the service logs.
+Le runner récupère le code du dépôt et la base de la release, collecte et analyse les sources, puis republie la base. Le site télécharge la nouvelle base au plus tard cinq minutes plus tard. ⟶ The runner fetches the code from the repository and the database from the release, collects and analyses the sources, then republishes the database. The site downloads the new database at most five minutes later.
+Rien : chaque exécution apparaît en vert dans l’onglet Actions. ⟶ Nothing: each run appears in green in the Actions tab.
+Une dépendance est introuvable ou la version de Python ne convient pas : la construction échoue et le nouveau déploiement n’a pas lieu. Le site continue de servir le dernier déploiement réussi. ⟶ A dependency cannot be found or the Python version is not suitable: the build fails and the new deploy does not take place. The site keeps serving the last successful deploy.
+Lire le journal de construction, vérifier requirements.txt et PYTHON_VERSION, puis envoyer un commit correctif. ⟶ Read the build log, check requirements.txt and PYTHON_VERSION, then push a corrective commit.
+Les journaux de Render affichent une erreur 401 ou 403 : le site ne peut plus télécharger la base. Il ne dispose au mieux que de sa dernière copie, perdue à la prochaine mise en veille. ⟶ The Render logs show a 401 or 403 error: the site can no longer download the database. At best it only has its last copy, lost at the next spin-down.
+Créer un nouveau jeton et le remplacer dans l’onglet Environment du service, jamais dans le code. ⟶ Create a new token and replace it in the Environment tab of the service, never in the code.
+Après soixante jours sans activité dans le dépôt, ou dans une copie dont les workflows n’ont pas été activés, les exécutions programmées sont suspendues : la release n’est plus mise à jour et le site affiche des données figées. ⟶ After sixty days without activity in the repository, or in a fork whose workflows have not been enabled, scheduled runs are suspended: the release is no longer updated and the site displays frozen data.
+Réactiver le workflow dans l’onglet Actions, puis lancer une exécution à la main. ⟶ Re-enable the workflow in the Actions tab, then start a run by hand.
+Le service gratuit s’est mis en veille après quinze minutes sans visite et ses fichiers ont été effacés. Il redémarre, télécharge la dernière base et répond au bout d’environ une minute. ⟶ The free service spun down after fifteen minutes without a visit and its files were erased. It restarts, downloads the latest database and answers after about a minute.
+Rien : c’est une caractéristique de l’offre gratuite, non une panne. ⟶ Nothing: this is a feature of the free plan, not a failure.
+Chaîne de déploiement ⟶ Deployment chain
+Le dépôt GitHub alimente deux circuits. Chaque commit envoyé sur main redéploie le site sur Render ; toutes les quinze minutes, GitHub Actions collecte et analyse les sources, puis dépose la base dans la release, que le site télécharge et se contente de lire. Choisir une situation montre le circuit en jeu, en bleu, et le maillon en panne, en rouge : c’est le deuxième réflexe de diagnostic, localiser la panne sur la chaîne. ⟶ The GitHub repository feeds two circuits. Each commit pushed to main redeploys the site on Render; every fifteen minutes, GitHub Actions collects and analyses the sources, then places the database in the release, which the site downloads and merely reads. Choosing a situation shows the circuit involved, in blue, and the failing link, in red: this is the second diagnostic reflex, locating the failure on the chain.
+Statistique de Jarque-Bera ⟶ Jarque-Bera statistic
+Les résidus d’une régression estimée sur \\(n= ⟶ The residuals of a regression estimated on \\(n=
+\\) observations ont un coefficient d’asymétrie \\(S= ⟶ \\) observations have a skewness coefficient \\(S=
+\\) et un coefficient d’aplatissement \\(K= ⟶ \\) and a kurtosis coefficient \\(K=
+\\). Calculer la statistique de Jarque-Bera et conclure au niveau de 5 %, sachant que le quantile d’ordre 0,95 de la loi du \\(\\chi^2\\) à deux degrés de liberté vaut 5,99. ⟶ \\). Compute the Jarque-Bera statistic and conclude at the 5% level, given that the 0.95 quantile of the \\(\\chi^2\\) distribution with two degrees of freedom equals 5.99.
+La statistique dépasse 5,99 : on rejette l’hypothèse de normalité des perturbations. ⟶ The statistic exceeds 5.99: the hypothesis of normal disturbances is rejected.
+La statistique ne dépasse pas 5,99 : on ne rejette pas l’hypothèse de normalité des perturbations. ⟶ The statistic does not exceed 5.99: the hypothesis of normal disturbances is not rejected.
+Estimations ridge et lasso de régresseurs orthonormés ⟶ Ridge and lasso estimates with orthonormal regressors
+Les régresseurs sont centrés et orthonormés, et l’estimation des moindres carrés d’un coefficient vaut \\(\\widehat{b}_j= ⟶ The regressors are centred and orthonormal, and the least squares estimate of a coefficient equals \\(\\widehat{b}_j=
+\\). Calculer son estimation par la régression ridge et par le lasso, pour \\(\\lambda= ⟶ \\). Compute its ridge regression and lasso estimates, for \\(\\lambda=
+\\qquad\\widehat{b}_{j,\\text{lasso}}=\\text{signe}(\\widehat{b}_j)\\max\\left(| ⟶ \\qquad\\widehat{b}_{j,\\text{lasso}}=\\text{sign}(\\widehat{b}_j)\\max\\left(|
+Le seuil \\(\\lambda/2\\) dépasse la valeur absolue du coefficient : le lasso l’annule, alors que la régression ridge le réduit seulement. ⟶ The threshold \\(\\lambda/2\\) exceeds the absolute value of the coefficient: the lasso sets it to zero, whereas ridge regression only shrinks it.
+Le lasso retranche \\(\\lambda/2\\) à la valeur absolue du coefficient ; la régression ridge le divise par \\(1+\\lambda\\). ⟶ The lasso subtracts \\(\\lambda/2\\) from the absolute value of the coefficient; ridge regression divides it by \\(1+\\lambda\\).
+Probabilités d’un logit ordonné ⟶ Probabilities of an ordered logit
+Dans un logit ordonné à trois modalités (0, 1 et 2), les seuils valent \\(c_1= ⟶ In an ordered logit with three categories (0, 1 and 2), the thresholds equal \\(c_1=
+\\) et \\(c_2= ⟶ \\) and \\(c_2=
+\\), et l’indice d’un individu vaut \\(\\textbf{x}_i^T\\textbf{b}= ⟶ \\), and the index of an individual equals \\(\\textbf{x}_i^T\\textbf{b}=
+\\). Calculer les probabilités des trois modalités, avec \\(\\Lambda(t)=1/(1+\\mathrm{e}^{-t})\\). ⟶ \\). Compute the probabilities of the three categories, with \\(\\Lambda(t)=1/(1+\\mathrm{e}^{-t})\\).
+D’où \\(\\mathbb{P}(Y_i=0)\\approx  ⟶ Hence \\(\\mathbb{P}(Y_i=0)\\approx 
+\\) et \\(\\mathbb{P}(Y_i=2)\\approx  ⟶ \\) and \\(\\mathbb{P}(Y_i=2)\\approx 
+Probabilité a posteriori d’un classifieur bayésien naïf ⟶ Posterior probability of a naive Bayes classifier
+Un filtre estime à  ⟶ According to a filter, spam makes up 
+ % la part des courriers indésirables. Le mot A apparaît dans  ⟶ % of emails. Word A appears in 
+ % des courriers indésirables et dans  ⟶ % of spam emails and in 
+ % des autres ; le mot B dans  ⟶ % of the others; word B in 
+ % des autres. Un courrier contient A mais pas B. Calculer, avec l’hypothèse du classifieur bayésien naïf, la probabilité a posteriori qu’il soit indésirable. ⟶ % of the others. An email contains A but not B. Compute, under the naive Bayes assumption, the posterior probability that it is spam.
+\\mathbb{P}(\\text{indésirable}\\,|\\,A,\\bar{B}) ⟶ \\mathbb{P}(\\text{spam}\\,|\\,A,\\bar{B})
+Les deux mots sont supposés indépendants dans chaque classe : la vraisemblance d’une classe est le produit des probabilités de chaque mot, présent ou absent. ⟶ The two words are assumed independent within each class: the likelihood of a class is the product of the probabilities of each word, present or absent.
+Points centraux et bruit pour DBSCAN ⟶ Core points and noise for DBSCAN
+On applique DBSCAN, avec \\(\\varepsilon= ⟶ DBSCAN is applied, with \\(\\varepsilon=
+\\) et \\(m= ⟶ \\) and \\(m=
+\\) (le point lui-même compris), à neuf points d’une droite d’abscisses  ⟶ \\) (the point itself included), to nine points on a line with abscissae 
+. Combien de points sont centraux ? Combien sont du bruit ? ⟶ . How many points are core points? How many are noise?
+Effectifs des \\(\\varepsilon\\)-voisinages, point compris :  ⟶ Sizes of the \\(\\varepsilon\\)-neighbourhoods, point included: 
+Les points dont le voisinage compte au moins  ⟶ The points whose neighbourhood contains at least 
+ points sont centraux ( ⟶  points are core points (
+) ; les autres sont des points de bord s’ils sont voisins d’un point central, du bruit sinon ( ⟶ ); the others are border points if they are neighbours of a core point, noise otherwise (
+\\text{points centraux} ⟶ \\text{core points}
+\\text{bruit} ⟶ \\text{noise}
+§var SEPD = ' ; '; ⟶ var SEPD = '; ';

@@ -6,7 +6,7 @@ COURSES = {
     'intelligence-artificielle': dict(titre='Intelligence artificielle', dossier='intelligence-artificielle',
                                       desc='Ce que recouvre l’IA, puis l’IA générative en pratique : choisir un modèle, en maîtriser le coût et la gouvernance, l’exécuter en local, rédiger ses invites, bâtir une application en Python et concevoir des agents.'),
     'data-mining': dict(titre='Data mining', dossier='data-mining',
-                        desc='Apprentissage supervisé (préparation et évaluation, boosting, k plus proches voisins, arbres de décision, forêts aléatoires, machines à support vectoriel, réseaux de neurones), analyse de la variance, puis méthodes d’analyse des données : ACP, AFC, ACM et classification ascendante hiérarchique.'),
+                        desc='Apprentissage supervisé (préparation et évaluation, régularisation, boosting, k plus proches voisins, analyse discriminante, Bayes naïf, arbres de décision, forêts aléatoires, machines à support vectoriel, réseaux de neurones), analyse de la variance, puis méthodes d’analyse des données : ACP, AFC, ACM et classification non supervisée (CAH, k-means, DBSCAN).'),
     'econometrie-appliquee': dict(titre='Économétrie appliquée', dossier='econometrie-appliquee',
                                   desc='Programmer en R et en Python pour l’économétrie (prise en main, régressions, étude complète), application de l’intelligence artificielle à la bourse (indicateurs techniques, algorithme de trading, évaluation des backtests), puis données de panel et évaluation des politiques : effets fixes, effets aléatoires, doubles différences, variables instrumentales, régression sur discontinuité, appariement et contrôle synthétique.'),
 }
@@ -83,6 +83,12 @@ GENERATEURS = {
                    epreuves=[], notions='Faits stylisés, modèles ARCH et GARCH, prévision de la volatilité, valeur en risque, contrôle a posteriori'),
     'ia1': dict(titre='Coût et dimensionnement d’un service d’IA générative', cours='intelligence-artificielle', chap='3', page='IA3.1.2',
                 epreuves=[], notions='Tokens et tarification, mémoire d’un modèle quantifié, coût d’une solution locale, seuil de rentabilité, fiabilité d’une chaîne d’étapes'),
+    'econ19': dict(titre='Comptages, censure et choix discrets', cours='econometrie', chap='7', page='7.3',
+                   epreuves=[], notions='Régression de Poisson et surdispersion, modèle Tobit, logit ordonné, logit multinomial et indépendance des alternatives non pertinentes'),
+    'ea1': dict(titre='Évaluer une politique publique', cours='econometrie-appliquee', chap='EA.4', page='EA.4.5',
+                epreuves=[], notions='Doubles différences, effets fixes et différences premières, estimateur de Wald, régression sur discontinuité floue'),
+    'dm6': dict(titre='Évaluer et comparer des méthodes de classement', cours='data-mining', chap='B', page='B.2.1a',
+                epreuves=[], notions='Matrice de confusion, accuracy, precision, recall, specificity, AUC, k plus proches voisins, indice de Gini'),
     'dm1': dict(titre='Analyse de la variance (ANOVA)', cours='data-mining', chap='B', page='B.3.2',
                 epreuves=['Data mining (années paires)'], notions='ANOVA à un et deux facteurs, Levene, Shapiro-Wilk, Tukey'),
     'dm2': dict(titre='Analyse en composantes principales (ACP)', cours='data-mining', chap='B', page='B.4.4',
@@ -187,6 +193,11 @@ FLASH = {
     'IA4.3.1': ['fiabilite-etapes'],
     'IA3.3.1': ['cosinus-vecteurs'],
     'IA5.1.2': ['minutes-actions'],
+    '4.1.3': ['jarque-bera'],
+    '3.6.3': ['lasso-seuil'],
+    '7.1.4': ['logit-ordonne'],
+    'B.2.1l': ['bayes-naif'],
+    'B.7.4b': ['dbscan-points'],
 }
 
 # Figures interactives (assets/js/figures.js)
@@ -208,6 +219,9 @@ FIGURES = {
     'EA.4.2': ['rdd-fenetre'],
     'IA4.3.1': ['agent-fiabilite'],
     'IA2.1.2': ['fenetre-contexte'],
+    'IA5.1.3': ['deploiement'],
+    'B.2.1r': ['penalisation'],
+    'B.7.4b': ['dbscan'],
     '1.4.3': ['tlc'],
     '2.2.2': ['mco-carres'],
     '2.2.3': ['point-influent'],
@@ -285,7 +299,7 @@ EPREUVES = [
          flash=['chi2-independance', 'distance-ward', 'centrer-reduire', 'valeurs-propres-sym']),
     dict(id='appliquee', titre='Économétrie appliquée', cours='econometrie-appliquee', sous_titre='Programmer en R et en Python, le trading algorithmique, les données de panel, l’évaluation des politiques',
          format='Le chapitre 1 (apprendre à coder en R et en Python, étude complète), le chapitre 2 (application de l’intelligence artificielle à la bourse), le chapitre 3 (données de panel et évaluation des politiques) et le chapitre 4 (méthodes quasi expérimentales).',
-         tirage=0, exos=['econ12'], sections=['A.5', 'B.9', 'EA.3', 'EA.4'], refaire=[], flash=[]),
+         tirage=0, exos=['econ12', 'ea1'], sections=['A.5', 'B.9', 'EA.3', 'EA.4'], refaire=[], flash=[]),
 ]
 
 

@@ -1,8 +1,8 @@
 \subsection{Conclusion on the main supervised learning models}
 
-The models of this chapter all fit into the framework of chapter \lien{B.2}: they are trained on a training set, their hyperparameters are tuned by cross-validation and they are evaluated on a test set. The $k$ nearest neighbours estimate no parameter and predict from the most similar observations. Decision trees are readable but unstable, random forests stabilise them by aggregating many trees, SVMs look for the maximum-margin boundary, possibly after an embedding through a kernel, and neural networks chain linear combinations and activation functions.
+The models of this chapter all fit into the framework of chapter \lien{B.2}: they are trained on a training set, their hyperparameters are tuned by cross-validation and they are evaluated on a test set. The $k$ nearest neighbours estimate no parameter and predict from the most similar observations. Discriminant analysis and the naive Bayes classifier model the distribution of the variables in each class and apply Bayes' formula. Decision trees are readable but unstable, random forests stabilise them by aggregating many trees, SVMs look for the maximum-margin boundary, possibly after an embedding through a kernel, and neural networks chain linear combinations and activation functions.
 
-\subsubsection{Five models}
+\subsubsection{The models of the chapter}
 
 \begin{center}
 \begin{tabular}{|l|l|l|}
@@ -10,6 +10,8 @@ The models of this chapter all fit into the framework of chapter \lien{B.2}: the
 Model & Principle & Strengths and limits\\
 \hline
 $k$ nearest neighbours (\lien{B.2.1k}) & vote of the $k$ closest observations & no parameter, sensitive to dimension\\
+Discriminant analysis (\lien{B.2.1l}) & normal distributions with the same variance in each class & linear boundaries, discriminant axes\\
+Naive Bayes (\lien{B.2.1l}) & independent variables in each class & very few parameters, unrealistic assumption\\
 Decision tree (\lien{B.2.2}) & successive splits that reduce impurity & readable, but very unstable\\
 Random forest (\lien{B.2.2}) & vote of trees trained on randomly drawn samples & robust, OOB error, less readable\\
 SVM (\lien{B.2.3}) & maximum-margin separating hyperplane & non-linear boundaries thanks to kernels\\
@@ -19,6 +21,10 @@ Neural network (\lien{B.2.4}) & layers of linear combinations and activation fun
 \end{center}
 
 The $k$ nearest neighbours assign to a point the majority class of its $k$ neighbours, after scaling the variables; $k$ is chosen by cross-validation, and the method loses its meaning in high dimension, because a hypercube containing a proportion $r$ of the observations has side $r^{1/p}$. At each node, a tree chooses the variable $X_j$ and the threshold $s_j$ that minimise the Gini index of the child nodes, $G=1-p_1^2-\cdots-p_d^2$, where $p_k$ is the proportion of observations in category $C_k$. A forest aggregates $T$ trees, each trained on about two thirds of the observations (\emph{bagging}); the error made by each tree on the observations it has not seen gives the OOB error. An SVM looks for the hyperplane $\lambda_0+\lambda_1x_1+\cdots+\lambda_px_p=0$ that maximises the distance to the nearest point, while tolerating errors charged by a loss function. A neuron computes $\phi(b_0+b_1X_1+\cdots+b_mX_m)$, where $\phi$ is an activation function (sigmoid, ReLU); the weights are adjusted by gradient descent.
+
+Bayes' rule assigns an individual to the class that maximises $\pi_kf_k(\textbf{x})$, the product of the prior probability of the class and of the density of the variables in this class; it minimises the probability of error (section \lien{B.2.1l}). If the variables follow in each class a normal distribution with a common variance matrix $\bm{\Sigma}$, it amounts to maximising an affine function of $\textbf{x}$, hence linear boundaries:
+$$\delta_k(\textbf{x})=\textbf{x}^T\bm{\Sigma}^{-1}\bm{\mu}_k-\dfrac{1}{2}\bm{\mu}_k^T\bm{\Sigma}^{-1}\bm{\mu}_k+\ln\pi_k$$
+The naive Bayes classifier assumes the variables independent within each class, which reduces the estimation of $f_k$ to that of one-dimensional distributions; smoothing avoids zero probabilities.
 
 \subsubsection{Choosing a model}
 

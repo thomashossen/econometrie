@@ -1,0 +1,43 @@
+\section{Conclusion : de l'invite au déploiement}
+
+Une invite efficace précise le rôle, la tâche, le contexte, le format et des exemples ; une chaîne d'invites décompose une tâche complexe en étapes contrôlables. Un projet qui appelle un modèle s'organise en environnement virtuel, sépare la façade de la dorsale, garde ses secrets hors du code et versionne son historique avec Git. Un agent enchaîne raisonnement et actions par l'appel d'outils ; son autonomie impose des permissions minimales, un plafond de dépense et une supervision humaine.
+
+\subsubsection{Rédiger et sécuriser}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+Pratique & Effet\\
+\hline
+Cinq composants de l'invite (\lien{IA4.1.1}) & des réponses précises et stables\\
+Chaîne d'invites (\lien{IA4.1.1}) & des étapes contrôlables, un modèle par étape\\
+Consigne système (\lien{IA4.1.2}) & des exigences fixées pour toute la conversation\\
+Fichier \texttt{.env} non versionné (\lien{IA4.1.3}) & des secrets séparés du code\\
+\hline
+\end{tabular}
+\end{center}
+
+L'adaptation d'un contenu à un public, son inclusivité et son accessibilité se demandent explicitement, mais exigent une relecture humaine, car le modèle reproduit les biais de ses données (section \lien{IA4.1.2}).
+
+\subsubsection{Construire, déployer, orchestrer}
+
+Un projet Python s'installe dans un environnement virtuel, fige ses dépendances dans \texttt{requirements.txt} et sépare ses dossiers par rôle (section \lien{IA4.2.1}). La dorsale, écrite avec FastAPI, appelle le modèle avec la clef lue dans l'environnement, jamais depuis la façade (sections \lien{IA4.2.2} et \lien{IA4.2.3}). Pour la robustesse, on espace les requêtes et on réessaie avec un recul exponentiel. Le coût d'un agent s'estime comme le volume de \emph{tokens} par requête multiplié par le nombre de requêtes (section \lien{IA4.3.2}). Un agent alterne penser, agir et observer ; le protocole MCP standardise ses outils (section \lien{IA4.3.3}). Si chaque étape réussit avec la probabilité $p$, indépendamment, une chaîne de $k$ étapes réussit avec la probabilité $p^k$ : la fiabilité baisse vite avec la longueur de la chaîne.
+
+\subsubsection{Méthode type}
+
+\begin{enumerate}[leftmargin=*]
+\item Rédiger l'invite avec ses cinq composants et la tester sur quelques exemples, puis la fixer en consigne système.
+\item Créer l'environnement virtuel, le dépôt Git, le fichier \texttt{.gitignore} et le fichier \texttt{.env.example}.
+\item Appeler le modèle depuis la dorsale, avec gestion des erreurs, réessais et suivi des \emph{tokens}.
+\item Préférer un enchaînement fixe ; ne recourir à un agent que si le parcours dépend des résultats intermédiaires.
+\item Plafonner la dépense, restreindre les permissions et faire valider par une personne les actions à conséquence.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Versionner un fichier \texttt{.env} ou exposer une clef API dans le code de la façade.
+\item Rédiger une invite vague et attribuer au modèle des erreurs qui viennent de la consigne.
+\item Multiplier les agents et les outils sans nécessité, ce qui accroît le coût, la latence et les points de défaillance.
+\item Laisser un agent agir sans plafond de dépense ni validation humaine.
+\end{itemize}
+\end{vigilance}
