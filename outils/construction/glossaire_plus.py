@@ -249,3 +249,9 @@ NOUVEAUX.extend(_CP_GL)
 # Ajouts rédigés pour le site dans des pages existantes (plus/plus_donnees.py)
 from plus.plus_donnees import GL as _PL_GL  # noqa: E402
 NOUVEAUX.extend(_PL_GL)
+
+# Le chapitre des fondements de l'IA générative devient la page de référence de ces notions
+PAGES.update({'attention': 'IAF.2.1', 'transformer': 'IAF.2.2', 'token': 'IAF.1.1', 'embedding': 'IAF.1.2', 'softmax': 'IAF.2.1'})
+VOIR.setdefault('perplexite', []).extend(['pre-entrainement', 'softmax'])
+VOIR.setdefault('rlhf', []).extend(['pre-entrainement', 'ajustement-fin'])
+VOIR.setdefault('lois-echelle', []).extend(['pre-entrainement', 'perplexite'])

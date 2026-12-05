@@ -42,6 +42,20 @@ def cle(texte):
     return hashlib.sha1(texte.encode('utf-8')).hexdigest()[:10]
 
 
+def variantes(texte):
+    """Clefs du même paragraphe aux blancs de début et de fin près (pages découpées : un paragraphe
+    peut perdre ou gagner un retour à la ligne à la frontière d'une page)."""
+    out = []
+    coeur = texte.strip()
+    for v in (texte, coeur, texte.lstrip(), texte.rstrip(), '\n' + coeur, coeur + '\n', '\n' + coeur + '\n',
+              '\n\n' + coeur, coeur + '\n\n', '\n\n' + coeur + '\n\n', '\n' + coeur + '\n\n', '\n\n' + coeur + '\n',
+              ' ' + coeur, coeur + ' ', '\n' + texte.lstrip(), texte.rstrip() + '\n'):
+        k = cle(v)
+        if k not in out:
+            out.append(k)
+    return out
+
+
 # « $a$$b$ » : deux formules en ligne accolées (tables de régression), à ne pas prendre pour « $$ ».
 ACCOLEES = re.compile(r'(?<![\$\\])\$[^$\n]{1,40}(\$\$)(?=[^$\n]{1,80}\$)')
 

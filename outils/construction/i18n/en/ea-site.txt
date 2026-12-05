@@ -17,6 +17,38 @@ Panel data and unobserved heterogeneity
 ⟨1⟩ individuals, indexed by ⟨2⟩, are observed at ⟨3⟩ dates, indexed by ⟨4⟩. The dependent variable ⟨5⟩ and the vector of the ⟨6⟩ regressors ⟨7⟩ therefore carry two indices. When each individual is observed at every date, the panel is said to be \emph{balanced} and has ⟨8⟩ observations; otherwise, it is said to be \emph{unbalanced}. Software most often expects the \emph{long} format, one row per pair ⟨9⟩, with one column for the individual and one column for the date.
 @@ 1aad88d02e
 ⟨1⟩ individuals, indexed by ⟨2⟩, are observed at ⟨3⟩ dates, indexed by ⟨4⟩. The dependent variable ⟨5⟩ and the vector of the ⟨6⟩ regressors ⟨7⟩ therefore carry two indices. When each individual is observed at every date, the panel is said to be \emph{balanced} and has ⟨8⟩ observations; otherwise, it is said to be \emph{unbalanced}. Software most often expects the \emph{long} format, one row per pair ⟨9⟩, with one column for the individual and one column for the date.
+@@ 75f2d9594f
+The following table shows this format for two fictitious firms observed over three years; each row is an observation, identified by the pair formed by the firm and the year:
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Firm & Year & Productivity & Hours of training\\
+⟨4⟩
+A & 2021 & 52 & 10\\
+A & 2022 & 54 & 14\\
+A & 2023 & 55 & 15\\
+B & 2021 & 47 & 4\\
+B & 2022 & 48 & 6\\
+B & 2023 & 50 & 9\\
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ 79aedb8de6
+The following table shows this format for two fictitious firms observed over three years; each row is an observation, identified by the pair formed by the firm and the year:
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Firm & Year & Productivity & Hours of training\\
+⟨4⟩
+A & 2021 & 52 & 10\\
+A & 2022 & 54 & 14\\
+A & 2023 & 55 & 15\\
+B & 2021 & 47 & 4\\
+B & 2022 & 48 & 6\\
+B & 2023 & 50 & 9\\
+⟨5⟩
+⟨6⟩
+⟨7⟩
 @@ 97c813c5a6
 Usual panels have many individuals and few dates: the asymptotic results of this chapter let ⟨1⟩ tend to infinity, ⟨2⟩ being fixed. Writing ⟨3⟩ for the mean of individual ⟨4⟩ and ⟨5⟩ for the overall mean, total variability splits into \emph{between-individual} variability, between the means of the individuals, and \emph{within-individual} variability, around the mean of each individual:
 @@ 1238605cea
@@ -27,6 +59,14 @@ This decomposition is that of one-way analysis of variance, the factor being the
 This decomposition is that of one-way analysis of variance, the factor being the individual. It shows where the information comes from: a variable that is almost constant over time for each individual has little within-individual variability, and the methods that rely on it alone will estimate its effect poorly.
 @@ c4c2279046
 This decomposition is that of one-way analysis of variance, the factor being the individual. It shows where the information comes from: a variable that is almost constant over time for each individual has little within-individual variability, and the methods that rely on it alone will estimate its effect poorly.
+@@ d9b650bc70
+⟨1⟩
+Two individuals are observed at three dates. The first has values 2, 3 and 4, with mean 3; the second 6, 7 and 8, with mean 7; the overall mean is 5. The total sum of squared deviations is ⟨2⟩. The between part equals ⟨3⟩, the within part ⟨4⟩, and one checks that ⟨5⟩. Most of the variability, 86\%, here opposes the two individuals: a method that relies only on within variability exploits only 14\% of it.
+⟨6⟩
+@@ 515459db98
+⟨1⟩
+Two individuals are observed at three dates. The first has values 2, 3 and 4, with mean 3; the second 6, 7 and 8, with mean 7; the overall mean is 5. The total sum of squared deviations is ⟨2⟩. The between part equals ⟨3⟩, the within part ⟨4⟩, and one checks that ⟨5⟩. Most of the variability, 86\%, here opposes the two individuals: a method that relies only on within variability exploits only 14\% of it.
+⟨6⟩
 @@ 2600b9dbb9
 \subsubsection{Unobserved heterogeneity bias}
 @@ 6b177a76d6
@@ -35,12 +75,22 @@ This decomposition is that of one-way analysis of variance, the factor being the
 The basic model adds to the linear model an \emph{individual effect} ⟨1⟩, constant over time, which summarises all the characteristics of individual ⟨2⟩ that are not observed:
 @@ 2afff93ac8
 The basic model adds to the linear model an \emph{individual effect} ⟨1⟩, constant over time, which summarises all the characteristics of individual ⟨2⟩ that are not observed:
-@@ 9000891b55
+@@ abd153aad9
 where the idiosyncratic disturbance ⟨1⟩ satisfies ⟨2⟩. Ordinary least squares applied to the ⟨3⟩ pooled observations, without taking ⟨4⟩ into account, put the individual effect into the composite disturbance ⟨5⟩. If ⟨6⟩ is correlated with the regressors, so is this disturbance: this is omitted variable bias, which the sample size does not correct.
-@@ 338c639ffc
+@@ 90ff856b97
 where the idiosyncratic disturbance ⟨1⟩ satisfies ⟨2⟩. Ordinary least squares applied to the ⟨3⟩ pooled observations, without taking ⟨4⟩ into account, put the individual effect into the composite disturbance ⟨5⟩. If ⟨6⟩ is correlated with the regressors, so is this disturbance: this is omitted variable bias, which the sample size does not correct.
-@@ 7ca7ec735b
+@@ 132e478775
 where the idiosyncratic disturbance ⟨1⟩ satisfies ⟨2⟩. Ordinary least squares applied to the ⟨3⟩ pooled observations, without taking ⟨4⟩ into account, put the individual effect into the composite disturbance ⟨5⟩. If ⟨6⟩ is correlated with the regressors, so is this disturbance: this is omitted variable bias, which the sample size does not correct.
+@@ bb79ec2982
+In the case of a single regressor, the limit of the pooled least squares estimator shows this directly:
+@@ 043ce44f2d
+In the case of a single regressor, the limit of the pooled least squares estimator shows this directly:
+@@ 13cd2e5a28
+The bias has the sign of the covariance between the regressor and the individual effect. In the road fatalities example studied below, if the states where driving is dangerous for lasting reasons, such as an unsafe road network or a low population density, are also those that tax beer the most, the covariance is positive: the least squares slope is pulled upwards, to the point of possibly changing sign. The following figure illustrates this paradox. Within each individual, the relationship is decreasing, but the individuals whose regressors are the highest also have the highest individual effects, so that the overall cloud is increasing.
+@@ 7c1dbac060
+The bias has the sign of the covariance between the regressor and the individual effect. In the road fatalities example studied below, if the states where driving is dangerous for lasting reasons, such as an unsafe road network or a low population density, are also those that tax beer the most, the covariance is positive: the least squares slope is pulled upwards, to the point of possibly changing sign. The following figure illustrates this paradox. Within each individual, the relationship is decreasing, but the individuals whose regressors are the highest also have the highest individual effects, so that the overall cloud is increasing.
+@@ afcdbb612f
+The bias has the sign of the covariance between the regressor and the individual effect. In the road fatalities example studied below, if the states where driving is dangerous for lasting reasons, such as an unsafe road network or a low population density, are also those that tax beer the most, the covariance is positive: the least squares slope is pulled upwards, to the point of possibly changing sign. The following figure illustrates this paradox. Within each individual, the relationship is decreasing, but the individuals whose regressors are the highest also have the highest individual effects, so that the overall cloud is increasing.
 @@ 8848516e3e
 ⟨1⟩[First differences remove the individual effect]
 For every individual ⟨2⟩ and every date ⟨3⟩, we have:
@@ -56,14 +106,14 @@ Ordinary least squares applied to this equation estimate ⟨1⟩ without bias, u
 @@ 1314b7f149
 Ordinary least squares applied to this equation estimate ⟨1⟩ without bias, under the assumption above and provided that the regressors vary over time.
 ⟨2⟩
-@@ 4bce521773
+@@ 51bad92468
 ⟨1⟩
 ⟨2⟩
 \item \textsc{Removing the individual effect.} It suffices to subtract the equation for date ⟨3⟩ from that for date ⟨4⟩: the term ⟨5⟩, identical at both dates, disappears.
 \item \textsc{Unbiasedness.} The disturbance of the equation in differences, ⟨6⟩, has zero expectation conditional on all the regressors of the individual, hence on their differences. The assumptions of the linear model are satisfied, and the least squares estimator of the equation in differences is unbiased.
 ⟨7⟩
 ⟨8⟩
-@@ bc21889c86
+@@ 149c433693
 ⟨1⟩
 ⟨2⟩
 \item \textsc{Removing the individual effect.} It suffices to subtract the equation for date ⟨3⟩ from that for date ⟨4⟩: the term ⟨5⟩, identical at both dates, disappears.
@@ -133,17 +183,29 @@ The fixed effects estimator coincides with the ordinary least squares estimator 
 \item \textsc{The coefficient of the regressors.} Substituting this value, the residual of observation ⟨7⟩ becomes ⟨8⟩. It remains to minimise the sum of their squares: this is exactly the programme of the fixed effects estimator.
 ⟨9⟩
 ⟨10⟩
-@@ 137efc6754
+@@ 064e6318ac
 This result, a special case of the Frisch-Waugh theorem, gives the right number of degrees of freedom: estimation uses up ⟨1⟩ individual effect parameters in addition to the ⟨2⟩ coefficients, and the unbiased estimator of the variance of ⟨3⟩ divides the residual sum of squares by ⟨4⟩. One can likewise add \emph{time effects} ⟨5⟩, common to all individuals, which capture the shocks of each date, such as the business cycle or a national reform: this is the two-way fixed effects model, ⟨6⟩.
-@@ a9aebb94d3
+@@ 4d0452d886
 This result, a special case of the Frisch-Waugh theorem, gives the right number of degrees of freedom: estimation uses up ⟨1⟩ individual effect parameters in addition to the ⟨2⟩ coefficients, and the unbiased estimator of the variance of ⟨3⟩ divides the residual sum of squares by ⟨4⟩. One can likewise add \emph{time effects} ⟨5⟩, common to all individuals, which capture the shocks of each date, such as the business cycle or a national reform: this is the two-way fixed effects model, ⟨6⟩.
+@@ 365592cfc6
+⟨1⟩
+Two individuals are observed at three dates. For the first, ⟨2⟩ equals 1, 2 and 3 and ⟨3⟩ equals 5, 4 and 3; for the second, ⟨4⟩ equals 4, 5 and 6 and ⟨5⟩ equals 9, 8 and 7. For each of them, ⟨6⟩ falls by one unit when ⟨7⟩ increases by one unit, but the second has higher values of both variables. Pooled least squares, which also compare the two individuals, give a positive slope: around the overall means, 3.5 for ⟨8⟩ and 6 for ⟨9⟩, the sum of the products of the deviations equals 14 and the sum of the squared deviations of ⟨10⟩ equals 17.5, hence a slope of ⟨11⟩. The data centred on the individual means equal ⟨12⟩, 0 and 1 for ⟨13⟩ and 1, 0 and ⟨14⟩ for ⟨15⟩, for both individuals: the fixed effects slope is ⟨16⟩, the true relationship within each individual. The estimated individual effects are ⟨17⟩, that is ⟨18⟩ and ⟨19⟩.
+⟨20⟩
+@@ 0f5936a11a
+⟨1⟩
+Two individuals are observed at three dates. For the first, ⟨2⟩ equals 1, 2 and 3 and ⟨3⟩ equals 5, 4 and 3; for the second, ⟨4⟩ equals 4, 5 and 6 and ⟨5⟩ equals 9, 8 and 7. For each of them, ⟨6⟩ falls by one unit when ⟨7⟩ increases by one unit, but the second has higher values of both variables. Pooled least squares, which also compare the two individuals, give a positive slope: around the overall means, 3.5 for ⟨8⟩ and 6 for ⟨9⟩, the sum of the products of the deviations equals 14 and the sum of the squared deviations of ⟨10⟩ equals 17.5, hence a slope of ⟨11⟩. The data centred on the individual means equal ⟨12⟩, 0 and 1 for ⟨13⟩ and 1, 0 and ⟨14⟩ for ⟨15⟩, for both individuals: the fixed effects slope is ⟨16⟩, the true relationship within each individual. The estimated individual effects are ⟨17⟩, that is ⟨18⟩ and ⟨19⟩.
+⟨20⟩
+@@ e86914cecd
+On the road fatalities data, with 48 states, 7 years and one regressor, the unbiased estimator of the variance of the disturbance divides the sum of squared residuals by ⟨1⟩: these are the degrees of freedom of the Fisher test presented below.
+@@ a90e4a3ffa
+On the road fatalities data, with 48 states, 7 years and one regressor, the unbiased estimator of the variance of the disturbance divides the sum of squared residuals by ⟨1⟩: these are the degrees of freedom of the Fisher test presented below.
 @@ 8d7e723b63
 \subsubsection{The random effects model}
 @@ 6e80a5286b
 \subsubsection{The random effects model}
-@@ 0c23ec3f70
+@@ aefd8591df
 The random effects model writes ⟨1⟩, with a composite disturbance ⟨2⟩, and assumes the individual effects ⟨3⟩ centred, with variance ⟨4⟩ and independent of the regressors, the ⟨5⟩ having variance ⟨6⟩. Pooled least squares are then consistent, but they are not efficient, because the composite disturbance is correlated across the dates of the same individual. For two distinct dates ⟨7⟩ and ⟨8⟩, we indeed have:
-@@ 33bd30dfc5
+@@ 5554cba496
 The random effects model writes ⟨1⟩, with a composite disturbance ⟨2⟩, and assumes the individual effects ⟨3⟩ centred, with variance ⟨4⟩ and independent of the regressors, the ⟨5⟩ having variance ⟨6⟩. Pooled least squares are then consistent, but they are not efficient, because the composite disturbance is correlated across the dates of the same individual. For two distinct dates ⟨7⟩ and ⟨8⟩, we indeed have:
 @@ 5d21eccfbe
 Generalised least squares take this structure into account. They amount to applying ordinary least squares to \emph{quasi-demeaned} data, from which only a fraction ⟨1⟩ of the individual mean is removed:
@@ -157,6 +219,16 @@ The random effects estimator therefore lies between pooled least squares, obtain
 The random effects estimator therefore lies between pooled least squares, obtained for ⟨1⟩, and fixed effects, towards which it tends as ⟨2⟩ tends to 1, that is, when ⟨3⟩ is large or individual heterogeneity dominates. It makes it possible to estimate the effect of time-invariant variables. But if the individual effect is correlated with the regressors, it is biased, like pooled least squares.
 @@ 5d5fd4c1c7
 The random effects estimator therefore lies between pooled least squares, obtained for ⟨1⟩, and fixed effects, towards which it tends as ⟨2⟩ tends to 1, that is, when ⟨3⟩ is large or individual heterogeneity dominates. It makes it possible to estimate the effect of time-invariant variables. But if the individual effect is correlated with the regressors, it is biased, like pooled least squares.
+@@ 6493ce049a
+The parameter ⟨1⟩ is easy to read. If the variance of the individual effects is zero, ⟨2⟩, and random effects coincide with pooled least squares. If it dominates that of the idiosyncratic disturbance, or if ⟨3⟩ is large, ⟨4⟩ approaches 1. On the road fatalities data, where the individual effects account for 88\% of the variance of the disturbance and where ⟨5⟩, we obtain:
+@@ d1f3150d3a
+The parameter ⟨1⟩ is easy to read. If the variance of the individual effects is zero, ⟨2⟩, and random effects coincide with pooled least squares. If it dominates that of the idiosyncratic disturbance, or if ⟨3⟩ is large, ⟨4⟩ approaches 1. On the road fatalities data, where the individual effects account for 88\% of the variance of the disturbance and where ⟨5⟩, we obtain:
+@@ fcffc8bab3
+The following figure shows how the estimate moves continuously from pooled least squares to fixed effects as the share of the individual mean removed increases.
+@@ b8bdc712dc
+The following figure shows how the estimate moves continuously from pooled least squares to fixed effects as the share of the individual mean removed increases.
+@@ a3f278a072
+The following figure shows how the estimate moves continuously from pooled least squares to fixed effects as the share of the individual mean removed increases.
 @@ d4de4177c0
 \subsubsection{Inference and model choice}
 @@ 171a5b0455
@@ -173,6 +245,16 @@ The disturbances of the same individual often remain correlated across dates, ev
 \item \textsc{Fisher test of individual effects.} The joint nullity of the ⟨2⟩ gaps between individual effects is tested in the fixed effects model: a rejection rules out pooled least squares.
 \item \textsc{Breusch-Pagan test.} In the random effects model, ⟨3⟩ is tested from the pooled least squares residuals: a rejection also indicates the presence of individual effects.
 \item \textsc{Hausman test.} Under the null hypothesis of no correlation between individual effects and regressors, both estimators are consistent and the random effects estimator is the more precise; under the alternative, only the fixed effects estimator is consistent. The statistic of \citet{Hausman1978} compares the two estimates and asymptotically follows a ⟨4⟩ distribution with ⟨5⟩ degrees of freedom under the null hypothesis:
+@@ 8e276aa540
+The idea of the Hausman test can be summed up as follows. If the individual effects are not correlated with the regressors, the two estimators target the same value, and their gap reflects only sampling randomness; if they are, the random effects estimator is biased, and the gap reflects this bias. The statistic relates the observed gap to its expected variability under the null hypothesis, which is simply the difference of the two variances, because the efficient estimator is not correlated with its gap from the consistent estimator. With a single regressor, it is written:
+@@ 02bf25bc4f
+The idea of the Hausman test can be summed up as follows. If the individual effects are not correlated with the regressors, the two estimators target the same value, and their gap reflects only sampling randomness; if they are, the random effects estimator is biased, and the gap reflects this bias. The statistic relates the observed gap to its expected variability under the null hypothesis, which is simply the difference of the two variances, because the efficient estimator is not correlated with its gap from the consistent estimator. With a single regressor, it is written:
+@@ 3ee7ed0d22
+The null hypothesis is rejected at the 5\% level when ⟨1⟩ exceeds 3.84, the 0.95 quantile of the ⟨2⟩ distribution with one degree of freedom.
+@@ 83b3e3f3d2
+The null hypothesis is rejected at the 5\% level when ⟨1⟩ exceeds 3.84, the 0.95 quantile of the ⟨2⟩ distribution with one degree of freedom.
+@@ b044388cc3
+The null hypothesis is rejected at the 5\% level when ⟨1⟩ exceeds 3.84, the 0.95 quantile of the ⟨2⟩ distribution with one degree of freedom.
 @@ a489d190c8
 ⟨1⟩[The Hausman test does not validate random effects]
 Not rejecting the null hypothesis only means that the data cannot distinguish the two estimates. In economics, correlation between unobserved heterogeneity and the regressors is the rule rather than the exception: the fixed effects estimator remains the default choice, and the two approaches can be reconciled by adding the individual means of the regressors to the random effects model, as proposed by \citet{Mundlak1978}.
@@ -220,6 +302,14 @@ The selection bias is zero when the treatment is assigned at random, as in a con
 The selection bias is zero when the treatment is assigned at random, as in a controlled experiment. When the treated individuals differ from the others, for instance because a measure targets regions in difficulty, an identification assumption is needed to replace random assignment.
 @@ 771601f19a
 The selection bias is zero when the treatment is assigned at random, as in a controlled experiment. When the treated individuals differ from the others, for instance because a measure targets regions in difficulty, an identification assumption is needed to replace random assignment.
+@@ 25d7a6a2d5
+⟨1⟩
+An employment subsidy is offered first to the least qualified unemployed. Without the subsidy, the beneficiaries would have had an employment rate of 40\% one year later, against 60\% for the non-beneficiaries, who are more qualified; with the subsidy, the employment rate of the beneficiaries reaches 50\%. The effect on the treated is 10 points, but the naive comparison gives ⟨2⟩ points: the selection bias, ⟨3⟩ points, outweighs the effect and makes the subsidy look harmful.
+⟨4⟩
+@@ 6f48060d76
+⟨1⟩
+An employment subsidy is offered first to the least qualified unemployed. Without the subsidy, the beneficiaries would have had an employment rate of 40\% one year later, against 60\% for the non-beneficiaries, who are more qualified; with the subsidy, the employment rate of the beneficiaries reaches 50\%. The effect on the treated is 10 points, but the naive comparison gives ⟨2⟩ points: the selection bias, ⟨3⟩ points, outweighs the effect and makes the subsidy look harmful.
+⟨4⟩
 @@ 948a085d88
 \subsubsection{The difference-in-differences estimator}
 @@ d3db8c8614
@@ -263,6 +353,14 @@ Then the expectation of the difference-in-differences estimator is the average t
 The parallel trends assumption allows the two groups to differ in level, by a constant amount, but not in change. It cannot be tested directly, since the counterfactual change of the treated group is not observed; it is made plausible by checking that the two groups were moving in parallel before the reform. The classic study by \citet{CardKrueger1994} thus compares employment in fast-food restaurants in New Jersey, which raised its minimum wage in 1992, and in neighbouring eastern Pennsylvania, which did not.
 @@ b9c695ca80
 The parallel trends assumption allows the two groups to differ in level, by a constant amount, but not in change. It cannot be tested directly, since the counterfactual change of the treated group is not observed; it is made plausible by checking that the two groups were moving in parallel before the reform. The classic study by \citet{CardKrueger1994} thus compares employment in fast-food restaurants in New Jersey, which raised its minimum wage in 1992, and in neighbouring eastern Pennsylvania, which did not.
+@@ 295ad91c37
+⟨1⟩
+In the study by \citet{CardKrueger1994}, average employment per restaurant, in full-time equivalents, goes from 20.44 to 21.03 in New Jersey, where the minimum wage rises, and from 23.33 to 21.17 in Pennsylvania. The before-after comparison in New Jersey gives ⟨2⟩, but it mixes the effect of the rise with the business cycle, which lowers employment by 2.16 in Pennsylvania. The differences in differences give ⟨3⟩ jobs per restaurant: the rise in the minimum wage goes together with a relative rise in employment in New Jersey, contrary to the prediction of the competitive model, and this result sparked a long debate on the data and the method.
+⟨4⟩
+@@ 02dad32c7a
+⟨1⟩
+In the study by \citet{CardKrueger1994}, average employment per restaurant, in full-time equivalents, goes from 20.44 to 21.03 in New Jersey, where the minimum wage rises, and from 23.33 to 21.17 in Pennsylvania. The before-after comparison in New Jersey gives ⟨2⟩, but it mixes the effect of the rise with the business cycle, which lowers employment by 2.16 in Pennsylvania. The differences in differences give ⟨3⟩ jobs per restaurant: the rise in the minimum wage goes together with a relative rise in employment in New Jersey, contrary to the prediction of the competitive model, and this result sparked a long debate on the data and the method.
+⟨4⟩
 @@ f3ba013fd3
 In practice, difference-in-differences are estimated by a regression, which directly provides the standard error:
 @@ 632f93adc4
@@ -273,6 +371,34 @@ where ⟨1⟩ equals 1 after the reform. The coefficient ⟨2⟩ measures the in
 where ⟨1⟩ equals 1 after the reform. The coefficient ⟨2⟩ measures the initial gap between groups, ⟨3⟩ the change of the control group, and ⟨4⟩, the coefficient of the interaction term, is the difference-in-differences estimator. Control variables can be added and ⟨5⟩ replaced by individual fixed effects.
 @@ 648dc6368d
 where ⟨1⟩ equals 1 after the reform. The coefficient ⟨2⟩ measures the initial gap between groups, ⟨3⟩ the change of the control group, and ⟨4⟩, the coefficient of the interaction term, is the difference-in-differences estimator. Control variables can be added and ⟨5⟩ replaced by individual fixed effects.
+@@ 87fc6400c6
+The following table gives the expectation of ⟨1⟩ in each of the four cells: the difference of the changes, like that of the gaps, does isolate ⟨2⟩.
+⟨3⟩
+⟨4⟩
+⟨5⟩
+ & Before (⟨6⟩) & After (⟨7⟩) & Change\\
+⟨8⟩
+Control group (⟨9⟩) & ⟨10⟩ & ⟨11⟩ & ⟨12⟩\\
+Treated group (⟨13⟩) & ⟨14⟩ & ⟨15⟩ & ⟨16⟩\\
+⟨17⟩
+Gap & ⟨18⟩ & ⟨19⟩ & ⟨20⟩\\
+⟨21⟩
+⟨22⟩
+⟨23⟩
+@@ c32ee11847
+The following table gives the expectation of ⟨1⟩ in each of the four cells: the difference of the changes, like that of the gaps, does isolate ⟨2⟩.
+⟨3⟩
+⟨4⟩
+⟨5⟩
+ & Before (⟨6⟩) & After (⟨7⟩) & Change\\
+⟨8⟩
+Control group (⟨9⟩) & ⟨10⟩ & ⟨11⟩ & ⟨12⟩\\
+Treated group (⟨13⟩) & ⟨14⟩ & ⟨15⟩ & ⟨16⟩\\
+⟨17⟩
+Gap & ⟨18⟩ & ⟨19⟩ & ⟨20⟩\\
+⟨21⟩
+⟨22⟩
+⟨23⟩
 @@ 90f9d66de9
 \subsubsection{An evaluation on simulated data}
 @@ d550660615
@@ -324,6 +450,10 @@ The period preceding the reform, ⟨1⟩, serves as the reference. The coefficie
 The period preceding the reform, ⟨1⟩, serves as the reference. The coefficients ⟨2⟩ of later dates describe the dynamics of the effect; those of earlier dates, which should be zero, make it possible to check that the groups were moving in parallel before the reform. Significant earlier coefficients signal anticipation of the measure or a difference in trends, which invalidates identification.
 @@ b30f1d1a47
 The period preceding the reform, ⟨1⟩, serves as the reference. The coefficients ⟨2⟩ of later dates describe the dynamics of the effect; those of earlier dates, which should be zero, make it possible to check that the groups were moving in parallel before the reform. Significant earlier coefficients signal anticipation of the measure or a difference in trends, which invalidates identification.
+@@ c3404215d6
+The graph of an event study is read in three steps. First, one checks that the coefficients prior to the reform are close to zero and that their confidence intervals contain zero. Next, one reads the subsequent coefficients, which give the effect date by date: an immediate and stable effect, an effect that builds up gradually, or an effect that fades. Finally, one is wary of a slope already present before the reform and continuing after it: it signals that the two groups were not evolving in parallel, and the gap observed after the reform then does not measure the effect of the policy. The following figure presents these situations on simulated data.
+@@ 462ff7a5cc
+The graph of an event study is read in three steps. First, one checks that the coefficients prior to the reform are close to zero and that their confidence intervals contain zero. Next, one reads the subsequent coefficients, which give the effect date by date: an immediate and stable effect, an effect that builds up gradually, or an effect that fades. Finally, one is wary of a slope already present before the reform and continuing after it: it signals that the two groups were not evolving in parallel, and the gap observed after the reform then does not measure the effect of the policy. The following figure presents these situations on simulated data.
 @@ 979bf4ba5b
 ⟨1⟩
 The simulated data of the previous section are taken up again and the event study is estimated, the year 2020 serving as the reference:
@@ -344,6 +474,24 @@ The coefficients for 2018 and 2019, 0.02 and 0.12, are close to zero and not sig
 When individuals are treated at different dates and the effect of the policy varies with the adoption date or grows over time, the coefficient ⟨1⟩ of the two-way fixed effects model is no longer an interpretable average effect. \citet{GoodmanBacon2021} shows that it is a weighted average of all the two-group, two-period difference-in-differences that can be formed in the data, including those that use already treated individuals as controls; some weights may even be negative \citep{deChaisemartinDHaultfoeuille2020}. Recent estimators, such as those of \citet{CallawaySantAnna2021} or \citet{SunAbraham2021}, compare each cohort of treated individuals only with never-treated or not-yet-treated individuals, then aggregate these effects. In all cases, the analysis is complemented by placebo tests, which apply the method to a false reform date or to an unaffected group, and one checks that the composition of the groups does not change with the reform.
 @@ 94026612dc
 When individuals are treated at different dates and the effect of the policy varies with the adoption date or grows over time, the coefficient ⟨1⟩ of the two-way fixed effects model is no longer an interpretable average effect. \citet{GoodmanBacon2021} shows that it is a weighted average of all the two-group, two-period difference-in-differences that can be formed in the data, including those that use already treated individuals as controls; some weights may even be negative \citep{deChaisemartinDHaultfoeuille2020}. Recent estimators, such as those of \citet{CallawaySantAnna2021} or \citet{SunAbraham2021}, compare each cohort of treated individuals only with never-treated or not-yet-treated individuals, then aggregate these effects. In all cases, the analysis is complemented by placebo tests, which apply the method to a false reform date or to an unaffected group, and one checks that the composition of the groups does not change with the reform.
+@@ 28f39296f8
+A simple example sheds light on this result. Two groups are treated at different dates, one early, the other late, and a third is never treated. The two-way fixed effects model then combines four comparisons:
+⟨1⟩
+\item The group treated early, compared with the never-treated group.
+\item The group treated late, compared with the never-treated group.
+\item The group treated early, compared with the group treated late before the latter is treated.
+\item The group treated late, compared with the group treated early after the latter has been treated.
+⟨2⟩
+The first three are legitimate differences in differences. The last one takes an already treated group as control: if the effect of the policy grows over time, this group keeps progressing because of its own treatment, and this progression is wrongly subtracted. When this comparison weighs heavily, the coefficient of the model can strongly underestimate the effect, or even change sign.
+@@ debce4a1c3
+A simple example sheds light on this result. Two groups are treated at different dates, one early, the other late, and a third is never treated. The two-way fixed effects model then combines four comparisons:
+⟨1⟩
+\item The group treated early, compared with the never-treated group.
+\item The group treated late, compared with the never-treated group.
+\item The group treated early, compared with the group treated late before the latter is treated.
+\item The group treated late, compared with the group treated early after the latter has been treated.
+⟨2⟩
+The first three are legitimate differences in differences. The last one takes an already treated group as control: if the effect of the policy grows over time, this group keeps progressing because of its own treatment, and this progression is wrongly subtracted. When this comparison weighs heavily, the coefficient of the model can strongly underestimate the effect, or even change sign.
 @@ a556de7912
 ⟨1⟩
 The road mortality data indicate whether each state imposes a mandatory jail sentence on drivers convicted of drink-driving. Nine states impose it throughout the period, thirty-two never do, and six change their legislation. The naive estimate and the two-way fixed effects model are compared, controlling for the beer tax:
@@ -463,6 +611,12 @@ Instrumental variables in practice
 When an explanatory variable is correlated with the disturbance, for example because the price of a good is determined at the same time as the quantity demanded, least squares are biased and inconsistent. The instrumental variables method (section ⟨1⟩) uses a variable ⟨2⟩, the \emph{instrument}, which satisfies two conditions: it is correlated with the endogenous variable (\emph{relevance}) and it is not correlated with the disturbance (\emph{exogeneity}), which means that it affects the outcome only through the endogenous variable. With several instruments, two-stage least squares are used: the endogenous variable is first regressed on the instruments and the exogenous variables (\emph{first stage}), then the outcome on the predicted value and the exogenous variables (\emph{second stage}).
 @@ b4a26a092d
 When an explanatory variable is correlated with the disturbance, for example because the price of a good is determined at the same time as the quantity demanded, least squares are biased and inconsistent. The instrumental variables method (section ⟨1⟩) uses a variable ⟨2⟩, the \emph{instrument}, which satisfies two conditions: it is correlated with the endogenous variable (\emph{relevance}) and it is not correlated with the disturbance (\emph{exogeneity}), which means that it affects the outcome only through the endogenous variable. With several instruments, two-stage least squares are used: the endogenous variable is first regressed on the instruments and the exogenous variables (\emph{first stage}), then the outcome on the predicted value and the exogenous variables (\emph{second stage}).
+@@ a3f0577ac7
+The following graph sums up these two conditions. The instrument ⟨1⟩ acts on the treatment ⟨2⟩; an unobserved factor ⟨3⟩, such as motivation, acts both on the treatment and on the outcome ⟨4⟩, which makes the treatment endogenous; the instrument has no path to the outcome other than the one going through the treatment, and it is not linked to the unobserved factor.
+⟨5⟩
+@@ cf8c51d9de
+The following graph sums up these two conditions. The instrument ⟨1⟩ acts on the treatment ⟨2⟩; an unobserved factor ⟨3⟩, such as motivation, acts both on the treatment and on the outcome ⟨4⟩, which makes the treatment endogenous; the instrument has no path to the outcome other than the one going through the treatment, and it is not linked to the unobserved factor.
+⟨5⟩
 @@ 83c1bd9965
 ⟨1⟩[Wald estimator]
 In the model ⟨2⟩, with a single instrument ⟨3⟩, the instrumental variables estimator is the ratio between the coefficient of the regression of ⟨4⟩ on ⟨5⟩ (\emph{reduced form}) and that of the regression of ⟨6⟩ on ⟨7⟩ (\emph{first stage}):
@@ -481,6 +635,14 @@ The instrumental variables estimator sets to zero the empirical covariance betwe
 The effect of ⟨1⟩ on ⟨2⟩ is therefore the effect of the instrument on ⟨3⟩, divided by the effect of the instrument on ⟨4⟩. When the instrument has almost no effect on ⟨5⟩, the denominator is close to 0: this is the weak instruments problem.
 @@ ac2a2730f0
 The effect of ⟨1⟩ on ⟨2⟩ is therefore the effect of the instrument on ⟨3⟩, divided by the effect of the instrument on ⟨4⟩. When the instrument has almost no effect on ⟨5⟩, the denominator is close to 0: this is the weak instruments problem.
+@@ 3949922785
+⟨1⟩
+In the cigarettes example treated below, suppose that a rise in the specific tax increases the real price of a pack by 8\% and reduces consumption by 10\%. The price elasticity estimated by instrumental variables then equals ⟨2⟩. The tax only serves to isolate a variation in price that does not originate in demand, and the effect of the tax on consumption is related to its effect on the price.
+⟨3⟩
+@@ 13d612a1cb
+⟨1⟩
+In the cigarettes example treated below, suppose that a rise in the specific tax increases the real price of a pack by 8\% and reduces consumption by 10\%. The price elasticity estimated by instrumental variables then equals ⟨2⟩. The tax only serves to isolate a variation in price that does not originate in demand, and the effect of the tax on consumption is related to its effect on the price.
+⟨3⟩
 @@ ab71356e25
 \subsubsection{Weak instruments and tests}
 @@ c961832b38
@@ -489,6 +651,10 @@ The effect of ⟨1⟩ on ⟨2⟩ is therefore the effect of the instrument on �
 A weak instrument makes the estimator very imprecise, and biased towards least squares even in large samples. \citet{StaigerStock1997} propose to judge the strength of the instruments by the F statistic of the test of nullity of their coefficients in the first stage: a value below 10 signals weak instruments. When there are more instruments than endogenous variables, their consistency can be tested by the overidentification test of \citet{Sargan1958}: if all are exogenous, they must lead to similar estimates. This test never validates the exogeneity of a single instrument; it is justified by economic reasoning. Finally, the Wu-Hausman test compares least squares and instrumental variables: if they do not differ significantly, the variable is not considered endogenous.
 @@ 0f3ed37482
 A weak instrument makes the estimator very imprecise, and biased towards least squares even in large samples. \citet{StaigerStock1997} propose to judge the strength of the instruments by the F statistic of the test of nullity of their coefficients in the first stage: a value below 10 signals weak instruments. When there are more instruments than endogenous variables, their consistency can be tested by the overidentification test of \citet{Sargan1958}: if all are exogenous, they must lead to similar estimates. This test never validates the exogeneity of a single instrument; it is justified by economic reasoning. Finally, the Wu-Hausman test compares least squares and instrumental variables: if they do not differ significantly, the variable is not considered endogenous.
+@@ 06f1ca8b19
+The Wald estimator helps to understand these two defects. When the effect of the instrument on the endogenous variable is close to zero, small estimation errors in the denominator produce very large variations in the ratio, and a correlation, even a weak one, between the instrument and the disturbance is amplified by the division. In a finite sample, the first stage also fits part of the noise of the endogenous variable, so that the predicted value remains slightly correlated with the disturbance: the less informative the instrument, the more this noise dominates, and the closer the estimator gets to least squares.
+@@ 2d2c11c026
+The Wald estimator helps to understand these two defects. When the effect of the instrument on the endogenous variable is close to zero, small estimation errors in the denominator produce very large variations in the ratio, and a correlation, even a weak one, between the instrument and the disturbance is amplified by the division. In a finite sample, the first stage also fits part of the noise of the endogenous variable, so that the predicted value remains slightly correlated with the disturbance: the less informative the instrument, the more this noise dominates, and the closer the estimator gets to least squares.
 @@ 1994cce596
 ⟨1⟩
 The \texttt{CigarettesSW} dataset of the \texttt{AER} package gives, for the 48 contiguous states of the United States in 1985 and 1995, cigarette consumption per capita, the price and the taxes. The price is endogenous, because it results from the equilibrium between supply and demand. Taxes, set by the states, change the price without being determined by the demand of each year: they serve as instruments to estimate the price elasticity of demand in 1995:
@@ -535,6 +701,36 @@ Assume that the instrument is independent of ⟨2⟩, that it changes the treatm
 The estimator therefore measures the local average treatment effect (LATE): the effect on compliers, who cannot be identified individually. Two valid instruments can thus give different estimates, because they do not move the same individuals. In the cigarettes example, the estimated elasticity is that of demand in the face of the price variations induced by taxes.
 @@ 8bc4b1f95b
 The estimator therefore measures the local average treatment effect (LATE): the effect on compliers, who cannot be identified individually. Two valid instruments can thus give different estimates, because they do not move the same individuals. In the cigarettes example, the estimated elasticity is that of demand in the face of the price variations induced by taxes.
+@@ 9374c673c6
+Four types of individuals are indeed distinguished according to their reaction to the instrument:
+⟨1⟩
+\item The \emph{always-takers} receive the treatment whatever the value of the instrument: ⟨2⟩.
+\item The \emph{never-takers} never receive it: ⟨3⟩.
+\item The \emph{compliers} receive it if, and only if, the instrument equals 1.
+\item The \emph{defiers} receive it if, and only if, the instrument equals 0; the monotonicity assumption rules out their existence.
+⟨4⟩
+The instrument changes the treatment of neither the always-takers nor the never-takers: their outcomes are, on average, the same in the two groups defined by the instrument, and they vanish from the difference of the means. Only the compliers contribute to the numerator as well as to the denominator.
+@@ 4ecdbc4c6e
+Four types of individuals are indeed distinguished according to their reaction to the instrument:
+⟨1⟩
+\item The \emph{always-takers} receive the treatment whatever the value of the instrument: ⟨2⟩.
+\item The \emph{never-takers} never receive it: ⟨3⟩.
+\item The \emph{compliers} receive it if, and only if, the instrument equals 1.
+\item The \emph{defiers} receive it if, and only if, the instrument equals 0; the monotonicity assumption rules out their existence.
+⟨4⟩
+The instrument changes the treatment of neither the always-takers nor the never-takers: their outcomes are, on average, the same in the two groups defined by the instrument, and they vanish from the difference of the means. Only the compliers contribute to the numerator as well as to the denominator.
+@@ ebecf306c4
+⟨1⟩
+Training vouchers are allocated by lottery. Among the people who receive a voucher, 60\% take the training; among the others, 10\% take it anyway, at their own expense. There are therefore 10\% always-takers, 50\% compliers and 40\% never-takers. If the mean income of the people who received a voucher exceeds that of the others by 1~000 euros, the Wald estimator equals ⟨2⟩ euros: this is the average effect of the training on the compliers, the people whom the voucher persuaded to train.
+⟨3⟩
+@@ 61c84466cd
+⟨1⟩
+Training vouchers are allocated by lottery. Among the people who receive a voucher, 60\% take the training; among the others, 10\% take it anyway, at their own expense. There are therefore 10\% always-takers, 50\% compliers and 40\% never-takers. If the mean income of the people who received a voucher exceeds that of the others by 1~000 euros, the Wald estimator equals ⟨2⟩ euros: this is the average effect of the training on the compliers, the people whom the voucher persuaded to train.
+⟨3⟩
+@@ 0968c1cac9
+The following figure represents these groups and shows that the Wald estimator recovers the effect on the compliers, whatever the effects on the other types.
+@@ fcf033b611
+The following figure represents these groups and shows that the Wald estimator recovers the effect on the compliers, whatever the effects on the other types.
 ### ea4.tex : La régression sur discontinuité
 @@ Tec300818e2
 Regression discontinuity
@@ -578,6 +774,18 @@ In a sharp design, assume that ⟨2⟩ and ⟨3⟩ are continuous at ⟨4⟩. Th
 The continuity assumption says that nothing else changes abruptly at the threshold. It fails if individuals can manipulate their score to cross the threshold: one then checks that the density of the score does not jump at the threshold, with the test of \citet{McCrary2008}, and that the observed characteristics of individuals are continuous at the threshold. The estimated effect is that of individuals close to the threshold, and does not generalise without further assumptions to individuals far from it. In a fuzzy design, the jump of the outcome divided by the jump of the probability of treatment estimates a local effect: this is the Wald estimator, with the instrument ⟨1⟩.
 @@ e8ae39e356
 The continuity assumption says that nothing else changes abruptly at the threshold. It fails if individuals can manipulate their score to cross the threshold: one then checks that the density of the score does not jump at the threshold, with the test of \citet{McCrary2008}, and that the observed characteristics of individuals are continuous at the threshold. The estimated effect is that of individuals close to the threshold, and does not generalise without further assumptions to individuals far from it. In a fuzzy design, the jump of the outcome divided by the jump of the probability of treatment estimates a local effect: this is the Wald estimator, with the instrument ⟨1⟩.
+@@ 6a64cb2072
+Why compare only in the neighbourhood of the threshold? Far from the threshold, students with and without a grant differ by their mark, which directly influences their future results; near the threshold, they have almost the same mark, and differ hardly at all except by the grant. Being just above or just below the threshold is then largely a matter of chance in the exam: regression discontinuity exploits a form of local random assignment.
+@@ 46d217753d
+Why compare only in the neighbourhood of the threshold? Far from the threshold, students with and without a grant differ by their mark, which directly influences their future results; near the threshold, they have almost the same mark, and differ hardly at all except by the grant. Being just above or just below the threshold is then largely a matter of chance in the exam: regression discontinuity exploits a form of local random assignment.
+@@ f78ac6abcc
+⟨1⟩
+In a fuzzy design, the grant is awarded on application, and the mark only changes the probability of obtaining it. If this probability goes from 20\% just below the threshold to 80\% just above it, and the following year's mark jumps by 0.6 point at the threshold, the effect of the grant equals ⟨2⟩ point for the students whose crossing of the threshold changes the treatment.
+⟨3⟩
+@@ 7b1bf53535
+⟨1⟩
+In a fuzzy design, the grant is awarded on application, and the mark only changes the probability of obtaining it. If this probability goes from 20\% just below the threshold to 80\% just above it, and the following year's mark jumps by 0.6 point at the threshold, the effect of the grant equals ⟨2⟩ point for the students whose crossing of the threshold changes the treatment.
+⟨3⟩
 @@ be1ddc1cc4
 \subsubsection{Estimation by local regression}
 @@ 474dd49c75
@@ -621,6 +829,14 @@ The \emph{conditional independence} assumption states that, conditionally on the
 Under these assumptions, each treated individual can be compared with untreated individuals who have the same characteristics. With many variables, finding individuals identical on all of them is impossible. \citet{RosenbaumRubin1983} show that it is enough to match them on a single number, the propensity score.
 @@ a3c9dd40b8
 Under these assumptions, each treated individual can be compared with untreated individuals who have the same characteristics. With many variables, finding individuals identical on all of them is impossible. \citet{RosenbaumRubin1983} show that it is enough to match them on a single number, the propensity score.
+@@ 917ad7d845
+⟨1⟩
+A training programme mainly attracts young people: 80\% of the beneficiaries are under 30, against 30\% of the non-beneficiaries. Now young people earn less than the others, with or without training. Comparing the mean incomes of the two groups therefore amounts to comparing mostly young people with mostly older people. Matching instead compares each young beneficiary with a young non-beneficiary and each older beneficiary with an older non-beneficiary, then averages the gaps by weighting each age class by its share among the beneficiaries, 80\% and 20\%. If the training raises income by 1~500 euros among young people and by 500 euros among older people, the average effect on the treated equals ⟨2⟩ euros.
+⟨3⟩
+@@ 34e2bd24b0
+⟨1⟩
+A training programme mainly attracts young people: 80\% of the beneficiaries are under 30, against 30\% of the non-beneficiaries. Now young people earn less than the others, with or without training. Comparing the mean incomes of the two groups therefore amounts to comparing mostly young people with mostly older people. Matching instead compares each young beneficiary with a young non-beneficiary and each older beneficiary with an older non-beneficiary, then averages the gaps by weighting each age class by its share among the beneficiaries, 80\% and 20\%. If the training raises income by 1~500 euros among young people and by 500 euros among older people, the average effect on the treated equals ⟨2⟩ euros.
+⟨3⟩
 @@ df266efd29
 ⟨1⟩[Property of the propensity score]
 If ⟨2⟩, then ⟨3⟩.
@@ -653,6 +869,10 @@ If ⟨2⟩, then ⟨3⟩.
 The propensity score is estimated by a logistic regression of treatment on the characteristics, then each treated individual is associated with the untreated individual whose score is closest, possibly with replacement. The average effect on the treated is the mean difference in outcomes between the treated and their controls. \emph{Balance} is then checked: after matching, the characteristics of the two groups must be close, which is measured by the difference in means divided by the standard deviation; an absolute value below 0.1, or at most 0.25, is considered satisfactory. Matching corrects only observed differences: if an unobserved factor, such as motivation, influences both participation and the outcome, the estimate remains biased. \citet{LaLonde1986} showed that non-experimental methods could deviate sharply from the result of a randomised experiment on the same beneficiaries; \citet{DehejiaWahba1999} showed that careful propensity score matching came close to it.
 @@ 4345c7b91c
 The propensity score is estimated by a logistic regression of treatment on the characteristics, then each treated individual is associated with the untreated individual whose score is closest, possibly with replacement. The average effect on the treated is the mean difference in outcomes between the treated and their controls. \emph{Balance} is then checked: after matching, the characteristics of the two groups must be close, which is measured by the difference in means divided by the standard deviation; an absolute value below 0.1, or at most 0.25, is considered satisfactory. Matching corrects only observed differences: if an unobserved factor, such as motivation, influences both participation and the outcome, the estimate remains biased. \citet{LaLonde1986} showed that non-experimental methods could deviate sharply from the result of a randomised experiment on the same beneficiaries; \citet{DehejiaWahba1999} showed that careful propensity score matching came close to it.
+@@ 3f4125d8aa
+The following figure shows the two checks to be carried out. First, one compares the distributions of the propensity score among the treated and among the non-treated: where the treated have scores that almost no non-treated individual reaches, common support is lacking, and matching relies on a few controls reused many times. Next, one checks that after matching, the distributions of the two groups overlap.
+@@ aefb80f037
+The following figure shows the two checks to be carried out. First, one compares the distributions of the propensity score among the treated and among the non-treated: where the treated have scores that almost no non-treated individual reaches, common support is lacking, and matching relies on a few controls reused many times. Next, one checks that after matching, the distributions of the two groups overlap.
 @@ 759c404b2a
 ⟨1⟩
 The \texttt{lalonde} dataset of the \texttt{MatchIt} package compares 185 beneficiaries of a US employment programme of the 1970s, whose effect was measured by a randomised experiment, with 429 non-beneficiaries drawn from a general survey. The variable \texttt{re78} is 1978 earnings, in dollars; the others describe age, education, origin, family situation and earnings in 1974 and 1975:
@@ -686,6 +906,14 @@ Unit 1 is treated from date ⟨2⟩; units ⟨3⟩ never are. Weights ⟨4⟩, p
 The constraints rule out extrapolation: the synthetic unit is an average of existing units, and many weights are zero, which makes it possible to read which units make up the control. The method assumes that the treated unit lies “inside” the control units: an extreme unit cannot be reproduced.
 @@ cc38e1b424
 The constraints rule out extrapolation: the synthetic unit is an average of existing units, and many weights are zero, which makes it possible to read which units make up the control. The method assumes that the treated unit lies “inside” the control units: an extreme unit cannot be reproduced.
+@@ 030132a8ce
+⟨1⟩
+A treated region had, during the three years preceding the policy, an outcome of 10, 12 and 14. Two control regions had 8, 9 and 10 for one, 14, 18 and 22 for the other: their simple mean, 11, 13.5 and 16, grows faster than the treated region. With the weights 2/3 and 1/3, the synthetic region has outcomes ⟨2⟩, then 12 and 14: it exactly reproduces the past trajectory. The following year, the two controls reach 11 and 26, and the synthetic region ⟨3⟩; if the treated region reaches 15, the estimated effect is ⟨4⟩. The differences in differences with the mean of the controls would give ⟨5⟩, because this mean grows faster than the treated region.
+⟨6⟩
+@@ 64844f1c3a
+⟨1⟩
+A treated region had, during the three years preceding the policy, an outcome of 10, 12 and 14. Two control regions had 8, 9 and 10 for one, 14, 18 and 22 for the other: their simple mean, 11, 13.5 and 16, grows faster than the treated region. With the weights 2/3 and 1/3, the synthetic region has outcomes ⟨2⟩, then 12 and 14: it exactly reproduces the past trajectory. The following year, the two controls reach 11 and 26, and the synthetic region ⟨3⟩; if the treated region reaches 15, the estimated effect is ⟨4⟩. The differences in differences with the mean of the controls would give ⟨5⟩, because this mean grows faster than the treated region.
+⟨6⟩
 @@ d9e906bbbc
 ⟨1⟩[Factor model and absence of bias]
 Assume that, without the policy, ⟨2⟩, where ⟨3⟩ is a common trend, ⟨4⟩ an unobserved characteristic of unit ⟨5⟩, whose effect ⟨6⟩ varies over time, and where the ⟨7⟩ have zero expectation. If the weights satisfy ⟨8⟩, then, for every ⟨9⟩:
@@ -712,6 +940,10 @@ Difference-in-differences with the mean of the control units corresponds to equa
 With a single treated unit, the usual standard errors make no sense. One proceeds by \emph{placebos}: the method is applied to each control unit as if it had been treated, and the gap of the truly treated unit is compared with the distribution of placebo gaps. Units are ranked by the ratio between the root mean squared gap after the policy and the root mean squared gap before; if the treated unit ranks ⟨1⟩ among the ⟨2⟩ units, the p-value is ⟨3⟩.
 @@ ece58d4517
 With a single treated unit, the usual standard errors make no sense. One proceeds by \emph{placebos}: the method is applied to each control unit as if it had been treated, and the gap of the truly treated unit is compared with the distribution of placebo gaps. Units are ranked by the ratio between the root mean squared gap after the policy and the root mean squared gap before; if the treated unit ranks ⟨1⟩ among the ⟨2⟩ units, the p-value is ⟨3⟩.
+@@ f268123085
+The following figure simulates the method. Before the policy, the synthetic region closely follows the treated region, whereas the mean of the control regions moves away from it; afterwards, the gap between the treated region and the synthetic region estimates the effect. The placebo trajectories, obtained by fictitiously treating each control region, show the size of the gaps observed without any policy.
+@@ a6b051b9b6
+The following figure simulates the method. Before the policy, the synthetic region closely follows the treated region, whereas the mean of the control regions moves away from it; afterwards, the gap between the treated region and the synthetic region estimates the effect. The placebo trajectories, obtained by fictitiously treating each control region, show the size of the gaps observed without any policy.
 @@ 476925526e
 ⟨1⟩
 We simulate 21 regions observed for 20 years, according to a factor model whose effect grows over time. Region 1, highly exposed to the factor, adopts a policy from year 16, which reduces its outcome by 1.5: this is the effect to be recovered.

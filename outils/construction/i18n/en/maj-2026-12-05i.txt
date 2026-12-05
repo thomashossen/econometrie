@@ -1,0 +1,162 @@
+### Unités dont seules les formules ont changé (harmonisation des notations) : traductions reprises
+@@ 1a23f1b9cd
+\paragraph{Confidence interval.} An estimate says nothing about its own precision. A \emph{confidence interval} at level ⟨1⟩ (for example 95~\%) for ⟨2⟩ is a random interval, computed from the sample, which contains ⟨3⟩ with probability ⟨4⟩, exactly or asymptotically. If ⟨5⟩ are independent with distribution ⟨6⟩ and ⟨7⟩ is known, the variable ⟨8⟩ follows the ⟨9⟩ distribution. Denoting by ⟨10⟩ the quantile of order ⟨11⟩ of this distribution (1.96 for ⟨12⟩~\%), we obtain the following confidence interval for ⟨13⟩, centred on ⟨14⟩:
+@@ 6d4bd1248a
+These models have a natural interpretation in terms of a latent variable. Suppose there is an unobserved variable ⟨1⟩ (a propensity to buy, a utility, a financial fragility) and that we only observe ⟨2⟩ if ⟨3⟩ and ⟨4⟩ otherwise. If ⟨5⟩ has a symmetric distribution with cumulative distribution function ⟨6⟩, then:
+@@ 6075000497
+The logit model corresponds to logistic errors, the probit model to Gaussian errors. Since only the sign of ⟨1⟩ is observed, the scale of ⟨2⟩ is not identifiable: it is fixed by convention (variance equal to 1 for the probit, to ⟨3⟩ for the logit), which explains why the coefficients of the two models are not on the same scale.
+@@ f09f52a03f
+⟨1⟩
+Let us write the two equations as a single model with ⟨2⟩ coefficients, written ⟨3⟩:
+@@ 84a8a7613a
+The null hypothesis ⟨1⟩ reads ⟨2⟩, where ⟨3⟩ is the matrix of size ⟨4⟩ made up of the identity matrix ⟨5⟩ followed by ⟨6⟩. It has rank ⟨7⟩: this is a set of ⟨8⟩ linear constraints. Under these constraints, the two subsamples share the same coefficient vector ⟨9⟩, and the model becomes the regression on the full sample:
+@@ 4090b112c4
+⟨1⟩[Prediction interval]
+Assume moreover that ⟨2⟩ is a Gaussian vector, and let ⟨3⟩. Then ⟨4⟩ follows a Student distribution with ⟨5⟩ degrees of freedom. Writing ⟨6⟩ for the quantile of order ⟨7⟩ of this distribution, the following interval contains ⟨8⟩ with probability ⟨9⟩:
+@@ 5b8f80bdf9
+⟨1⟩
+The error ⟨2⟩ is a linear combination of the components of the Gaussian vector ⟨3⟩: it is Gaussian, centred and with variance ⟨4⟩, so that ⟨5⟩ follows a standard normal distribution. Moreover, we saw in subsection ⟨6⟩ that ⟨7⟩ follows a ⟨8⟩ distribution with ⟨9⟩ degrees of freedom and that the vector of residuals, of which ⟨10⟩ is a function, is independent of ⟨11⟩. Since ⟨12⟩ is moreover independent of ⟨13⟩ (uncorrelated Gaussian variables are independent), ⟨14⟩, which depends only on ⟨15⟩ and ⟨16⟩, is independent of ⟨17⟩. The following quotient therefore follows, by definition, a Student distribution with ⟨18⟩ degrees of freedom:
+@@ 056d864010
+The interval follows by writing that ⟨1⟩ with probability ⟨2⟩.
+⟨3⟩
+@@ a50f90b676
+The problem with this test is that, to determine ⟨1⟩ and ⟨2⟩, Durbin and Watson made many restrictive assumptions: the initial model must include a constant, the number of observations ⟨3⟩ must be at least equal to ⟨4⟩ (the Durbin-Watson test is therefore not suited to small samples) and, most importantly, the explained variable ⟨5⟩ must not appear among the explanatory variables. In other words, it is impossible to estimate with the Durbin-Watson test a first-order autocorrelation of the errors for a model of the type ⟨6⟩ with ⟨7⟩ (⟨8⟩ being a white noise and ⟨9⟩ satisfying ⟨10⟩). In particular, the Durbin-Watson test is not suited to autoregressive models (notably the ⟨11⟩ model studied earlier). \citet{Durbin1970} nevertheless proposed an adjustment of the 1950 test when the lagged endogenous variable ⟨12⟩ appears among the explanatory variables; this adjusted test is sometimes known as \emph{Durbin's test}. The adjusted test statistic is then defined by ⟨13⟩,⟨14⟩ where ⟨15⟩ is the variance of the coefficient ⟨16⟩ estimated by ordinary least squares. Now, under the null hypothesis ⟨17⟩, Durbin showed that ⟨18⟩ asymptotically follows a standard normal distribution.
+@@ ebe550f1db
+However, the \citeforme{LjungBox1978}{Ljung-Box test}, like the \citeforme{BoxPierce1970}{Box-Pierce test} for that matter, has the same limitation as the \citeforme{DurbinWatson1950}{Durbin-Watson test}: it is not valid if the lagged endogenous variable ⟨1⟩ appears among the explanatory variables. Consequently, the \citeforme{LjungBox1978}{Ljung-Box test} is not suited to testing for autocorrelation of the errors in an autoregressive model of the type ⟨2⟩ with ⟨3⟩ (⟨4⟩ being a white noise and ⟨5⟩ satisfying ⟨6⟩). To overcome this problem, \citet{Breusch1978} and \citet{Godfrey1978} proposed a test procedure that remains valid even when the variable ⟨7⟩ appears among the explanatory variables: (i) first, the model ⟨8⟩ (or even ⟨9⟩) is estimated by ordinary least squares and its residuals ⟨10⟩ are extracted; (ii) through an \emph{auxiliary regression}, the residuals are regressed on their ⟨11⟩ past values: ⟨12⟩ (there are therefore no longer ⟨13⟩ observations but ⟨14⟩); let ⟨15⟩ denote the coefficient of determination of this auxiliary regression (the presence of the constant ⟨16⟩ is precisely what makes the ⟨17⟩ well defined); (iii) under the null hypothesis ⟨18⟩ (⟨19⟩ constraints), \citet{Breusch1978} and \citet{Godfrey1978} proved that the statistic ⟨20⟩ asymptotically follows a ⟨21⟩ distribution with ⟨22⟩ degrees of freedom. The decision rule is then the following: if ⟨23⟩, where ⟨24⟩ is the quantile of order ⟨25⟩ of a ⟨26⟩ distribution with ⟨27⟩ degrees of freedom, the null hypothesis of no serial autocorrelation is not rejected at confidence level ⟨28⟩; conversely, if ⟨29⟩, the null hypothesis is rejected, and we will therefore conclude that there is serial autocorrelation at some order up to ⟨30⟩.
+@@ 278844b963
+In the presence of heteroskedasticity, the ordinary least squares estimators remain unbiased, but the formula ⟨1⟩ for their variance-covariance matrix becomes wrong, and with it the standard errors, the Student and Fisher tests and the confidence intervals. When the form of heteroskedasticity is known, generalized least squares (section ⟨2⟩) give more precise estimators. When it is not, ordinary least squares are often kept and only their standard errors corrected.
+@@ f845aba039
+If ⟨1⟩, we recover ⟨2⟩.
+⟨3⟩
+@@ 53c5a5d567
+If ⟨1⟩, the expression simplifies to ⟨2⟩.
+⟨3⟩
+@@ c783284424
+The terms of this average are independent, centred (since ⟨1⟩) and have bounded variances: by the weak law of large numbers, their average tends to ⟨2⟩ in probability. Finally, ⟨3⟩, and the central limit theorem applied to the independent and centred vectors ⟨4⟩ shows that ⟨5⟩ is asymptotically normal, with asymptotic variance-covariance matrix ⟨6⟩, where ⟨7⟩ is the limit of ⟨8⟩. Since ⟨9⟩ times the White estimator converges to this matrix, the robust Student statistics are asymptotically standard normal.
+⟨10⟩
+@@ 16b96a1fb5
+When the disturbances of a time series are, in addition, autocorrelated (section ⟨1⟩), ⟨2⟩ is no longer diagonal and the cross terms no longer vanish. Assume the process ⟨3⟩ is stationary and denote, for every integer ⟨4⟩, by ⟨5⟩ its autocovariance of order ⟨6⟩. Grouping the pairs of dates ⟨7⟩ according to their gap ⟨8⟩, and noting that the gap ⟨9⟩ is reached by ⟨10⟩ pairs such that ⟨11⟩, we obtain:
+@@ 4f06ebb010
+⟨1⟩
+Each hidden neuron (and each output neuron) should be seen as its own linear regression model: it takes the numerical information ⟨2⟩ of each upstream neuron, weights it in the form ⟨3⟩, and is activated if this value exceeds a certain threshold. The aim of an NN algorithm is then to determine the weights that optimize the prediction (and hence minimize a certain loss function), taking into account the exogenous parameters of the neural network. What are these exogenous parameters? First, the number of hidden layers: the larger it is, the longer the processing time. Next, the neural activation function: the usual activation functions ⟨4⟩ are Heaviside (⟨5⟩), ReLU (⟨6⟩), Leaky ReLU (⟨7⟩ with ⟨8⟩), sigmoid (⟨9⟩)\ldots{} Finally, minimizing the loss function requires a specific algorithm: the most commonly used is the gradient descent algorithm (\emph{stochastic gradient descent}, SGD). High-level NNs are implemented in \texttt{Python} with the ML \emph{packages} \texttt{tensorflow} and \texttt{keras}\footnote{These \emph{packages} can be imported into \texttt{R}, but this would then be a course aimed more at mathematicians or computer scientists than at economists and managers. The most curious can nevertheless consult this reference: Donnet, S., \&{} Ambroise, C. (2018, 12 April). Deep Learning avec R, \emph{GitHub}. ⟨10⟩ (accessed on 11 August 2022).}; \texttt{R}, for its part, has a less powerful \emph{package}, \texttt{nnet}, which is sufficient for this course.
+@@ e02c833c4b
+The practical implementation of the test follows without difficulty. We choose a type I error risk ⟨1⟩ (usually ⟨2⟩, i.e. a 95~\% confidence level) and denote by ⟨3⟩ the ⟨4⟩ quantile of the ⟨5⟩ distribution with ⟨6⟩ degrees of freedom, read from the table of the ⟨7⟩ distribution given in the appendix. The decision rule is then as follows: the null hypothesis of independence is rejected at level ⟨8⟩ if, and only if, the observed value ⟨9⟩ of the statistic exceeds this quantile. Equivalently, and this is what all software provides, we compute the ⟨10⟩-value ⟨11⟩ and reject ⟨12⟩ if, and only if, it is less than ⟨13⟩. Two precautions are nevertheless necessary. First, the result established above is purely \emph{asymptotic}: it is valid only for large ⟨14⟩, and the usual rule of thumb (known as Cochran's rule) requires that no expected frequency ⟨15⟩ be less than 5, or at least that no more than 20~\%{} of them be. When this condition is not met, two strategies exist: merging neighbouring levels so as to “fill” the sparsely populated cells, or resorting to an exact test (Fisher's exact test for a ⟨16⟩ table, or a Monte Carlo simulation in the general case). Second, and this is an obvious point that is sometimes forgotten, the test assumes that the observations are independent: applying a ⟨17⟩ test to paired data (for example the answers of the same individuals before and after an advertising campaign) would make no sense and would lead to erroneous conclusions.
+@@ 15f6d019f5
+⟨1⟩
+Let ⟨2⟩ be a positive integer and ⟨3⟩ a real number strictly between 0 and 1. If ⟨4⟩ is a random variable following a Student distribution with ⟨5⟩ degrees of freedom, the table gives the value ⟨6⟩ such that ⟨7⟩. \textsc{Example}: at the intersection of row ⟨8⟩ and column ⟨9⟩, we read 1.533. This means that, if ⟨10⟩ is a random variable following a Student distribution with four degrees of freedom, then ⟨11⟩, or equivalently ⟨12⟩.
+@@ a4b76a7cb8
+⟨1⟩
+Let ⟨2⟩ be a positive integer and ⟨3⟩ a real number strictly between 0 and 1. If ⟨4⟩ is a random variable following a ⟨5⟩ distribution with ⟨6⟩ degrees of freedom, the table gives the value ⟨7⟩ such that ⟨8⟩. \textsc{Example}: at the intersection of row ⟨9⟩ and column ⟨10⟩, we read 7.815. This means that, if ⟨11⟩ is a random variable following a ⟨12⟩ distribution with 3 degrees of freedom, then ⟨13⟩, or equivalently ⟨14⟩.
+### Modèles logit et probit (3.9), estimateur de White (notation Omega), transposition (IA)
+@@ 489aa483cb
+The logit model answers a simple question: how can a probability be made to depend on several explanatory variables without ever leaving the interval ⟨1⟩? First, as in linear regression, a score ⟨2⟩ is computed, which can take any real value, then it is turned into a probability by the logistic function ⟨3⟩. The higher the score, the more likely the event, and a zero score corresponds to an even chance. The following table gives some values of ⟨4⟩.
+@@ 1520852a40
+The curve of ⟨1⟩ is S-shaped: it is almost flat for very negative or very positive scores, and steep around 0. The same one-unit increase in the score raises the probability from 0.5 to 0.731 in the middle of the curve, but only from 0.018 to 0.047 at the very bottom: the effect of a variable on the probability depends on the starting point, which will reappear with marginal effects. The following properties of ⟨2⟩ are used throughout.
+@@ 7c029803e4
+⟨1⟩
+A probability of 0.2 corresponds to odds of ⟨2⟩: the event is four times less likely than its complement. A probability of 0.5 gives odds of 1, a probability of 0.8 odds of 4. The logarithms of these odds are ⟨3⟩, 0 and ⟨4⟩: moving to the odds, then to their logarithm, turns a quantity lying between 0 and 1 into a quantity that can take any real value, positive when the event is more likely than its complement and negative otherwise. It is this quantity that the logit model writes as an affine function of the regressors.
+⟨5⟩
+@@ 179252b4e3
+⟨1⟩
+A telecom operator estimates the following model for the probability ⟨2⟩ that a customer cancels their subscription during the year, where ⟨3⟩ equals 1 if the customer has contacted the after-sales service and ⟨4⟩ is the number of breakdowns they have experienced:
+@@ 1e396d97bc
+For a customer with no contact with the after-sales service and a single breakdown, the score equals ⟨1⟩, hence ⟨2⟩. If they have contacted the service, the score becomes ⟨3⟩ and the probability ⟨4⟩: the odds go from ⟨5⟩ to ⟨6⟩, a multiplication by ⟨7⟩, and the probability rises by 6.7 points. For a customer who has experienced four breakdowns, the score equals 0 without contact and 0.4 with contact: the probability goes from 0.5 to ⟨8⟩, 9.9 points more, whereas the odds are multiplied by the same factor 1.49. The odds ratio is the same for all customers; the effect on the probability, however, depends on the customer.
+⟨9⟩
+@@ 4001842e2d
+The latent variable model of subsection ⟨1⟩ gives the probit a concrete reading. For a given individual, the unobserved variable ⟨2⟩ follows a normal distribution with mean ⟨3⟩ and variance 1, and ⟨4⟩ is observed when it is positive. The probability of the event is therefore the area to the right of 0 under the curve of this normal distribution, as the following diagram shows.
+@@ de29f29108
+When ⟨1⟩ increases by one unit, the curve shifts by ⟨2⟩ to the right and the shaded area increases if ⟨3⟩. Since the latent variable has a standard deviation equal to 1, a probit coefficient reads in standard deviations of the latent variable: ⟨4⟩ means that one more unit of ⟨5⟩ shifts the propensity by a quarter of a standard deviation.
+@@ a139e04777
+⟨1⟩
+In a probit model, an individual whose index equals ⟨2⟩ has a probability ⟨3⟩ of experiencing the event. If the coefficient of ⟨4⟩ equals ⟨5⟩, one more unit of ⟨6⟩ raises the index to 0.75 and the probability to ⟨7⟩, 8.2 points more. For an individual with index ⟨8⟩, the same increase raises the probability from ⟨9⟩ to ⟨10⟩, only 1.7 points: as for the logit, the effect on the probability is small in the tails of the distribution.
+⟨11⟩
+@@ 2f52e2e0ce
+⟨1⟩
+On the same data, a logit and a probit give for example coefficients of 0.40 and 0.24 for the same variable: the ratio, about 1.6, reflects no substantive difference between the two models, only the difference in the scale of the latent variable. The predicted probabilities are almost identical: ⟨2⟩ for a logit index equal to 0.8, and ⟨3⟩ for the corresponding probit index, equal to ⟨4⟩. The coefficients of two different models are therefore never compared directly: their predicted probabilities or their marginal effects are compared.
+⟨5⟩
+@@ ac86c2d27b
+In linear regression, the coefficient ⟨1⟩ directly measures the effect of a one-unit increase in ⟨2⟩ on the expectation of ⟨3⟩, whatever the individual. In an index model, the variable ⟨4⟩ first acts on the index, then the index acts on the probability through the link function: the effect of ⟨5⟩ on the probability is therefore obtained by differentiating the composite function ⟨6⟩.
+@@ ff0ae28521
+⟨1⟩
+We return to the cancellation model of subsection ⟨2⟩, where the coefficient of the number of breakdowns equals 0.5. For the customer with no contact with the after-sales service and a single breakdown, ⟨3⟩ and the marginal effect of an additional breakdown equals ⟨4⟩, that is 7.5 points; for the customer with no contact who has experienced four breakdowns, ⟨5⟩ and the effect equals ⟨6⟩, that is 12.5 points, the maximum ⟨7⟩. For the indicator variable ⟨8⟩, the difference in predicted probabilities is computed, 6.7 points for the first customer: the approximation by the derivative, ⟨9⟩, slightly underestimates this gap, because a one-unit change is not small on the scale of the curve. If the sample consists only of these two customers and a third one, with probability 0.9, the average marginal effect of a breakdown equals ⟨10⟩.
+⟨11⟩
+@@ 5845d093a9
+Marginal effects have a second advantage: they are comparable from one model to another. At the centre of the distribution, the marginal effect of a logit equals a quarter of its coefficient, and that of a probit equals ⟨1⟩ times its coefficient; since logit coefficients are about 1.6 times larger, these two effects are almost equal. Software reports average marginal effects and their standard errors: in \texttt{R}, the function \texttt{avg\_slopes} of the \texttt{marginaleffects} \emph{package}; in \texttt{Python}, the method \texttt{get\_margeff} of the result of an estimation by \texttt{smf.logit} or \texttt{smf.probit} in \texttt{statsmodels}.
+@@ b857cfb1ad
+The principle is to retain the value of ⟨1⟩ that makes the observations most probable. Each individual for whom ⟨2⟩ contributes the logarithm of the predicted probability of the event, each individual for whom ⟨3⟩ the logarithm of the predicted probability of its complement: the log-likelihood is all the closer to 0 as the model assigns high probabilities to what actually happened.
+@@ 1b930b7dcf
+⟨1⟩
+In the model reduced to the constant, the probability ⟨2⟩ is the same for all individuals. If the event occurred for 3 individuals out of 10, the log-likelihood equals ⟨3⟩. Its derivative, ⟨4⟩, vanishes for ⟨5⟩: the maximum likelihood estimator is the observed frequency. The maximum log-likelihood then equals ⟨6⟩, whereas it would equal ⟨7⟩ with ⟨8⟩: the value 0.3 describes the observations better.
+⟨9⟩
+@@ 3fc31161d7
+The Newton-Raphson algorithm replaces, at each step, the log-likelihood by its second-order approximation around the current value, and moves directly to the maximum of this approximation. For the logit, it proceeds as follows:
+⟨1⟩
+\item Start from an initial value, for example ⟨2⟩, which gives probability ⟨3⟩ to all individuals.
+\item Compute the probabilities ⟨4⟩, the gradient ⟨5⟩ and the Hessian ⟨6⟩.
+\item Update the estimate by setting ⟨7⟩.
+\item Repeat until ⟨8⟩ no longer changes, which usually takes fewer than ten iterations.
+⟨9⟩
+Each update amounts to a weighted least squares regression, with weights ⟨10⟩: the method is also called iteratively reweighted least squares. In \texttt{R}, the function \texttt{glm}, with the option \texttt{family = binomial(link = "logit")} or \texttt{binomial(link = "probit")}, estimates these models; in \texttt{Python}, the functions \texttt{smf.logit} and \texttt{smf.probit} of \texttt{statsmodels} do so.
+@@ 73e5753fb4
+Under the assumptions of the model, the maximum likelihood estimator is consistent and asymptotically normal, and its variance-covariance matrix is estimated by the inverse of the opposite of the Hessian at the point ⟨1⟩:
+@@ 39a0da35ef
+where ⟨1⟩. The square roots of its diagonal terms are the standard errors of the coefficients. To test ⟨2⟩, ⟨3⟩ is computed and compared with the quantile ⟨4⟩ of the standard normal distribution (1.96 at the 5~\% level): this is the Wald test, the asymptotic analogue of the Student test, which software reports in the column \texttt{z value}.
+@@ 8780970959
+⟨1⟩
+On 500 customers, the estimation of the cancellation model gives ⟨2⟩, ⟨3⟩ and ⟨4⟩, with standard errors of 0.25, 0.20 and 0.09. The Wald statistics equal ⟨5⟩ and ⟨6⟩: both variables are significant at the 5~\% level. The odds ratio associated with contacting the after-sales service equals ⟨7⟩, and its 95~\% confidence interval is obtained by taking the exponential of the bounds of the interval ⟨8⟩, which gives ⟨9⟩. The maximum log-likelihood equals ⟨10⟩, against ⟨11⟩ for the model reduced to the constant: the pseudo-⟨12⟩ equals ⟨13⟩ and the likelihood ratio statistic ⟨14⟩, far above 5.99, the 0.95 quantile of the ⟨15⟩ distribution with 2 degrees of freedom: the two variables are jointly significant.
+⟨16⟩
+@@ 304f80e34f
+⟨1⟩
+Among these 500 customers, 120 cancelled. With the threshold of 1/2, the model predicts the cancellation of 60 customers, 40 of whom actually cancelled, and 360 of the 380 customers who stayed are correctly classified: the rate of correct predictions equals ⟨2⟩~\%. This rate looks high, but the rule that predicts that no customer cancels already achieves ⟨3⟩~\%, and the model detects only a third of the customers who cancel, 40 out of 120. With the threshold of 0.24, the observed frequency of cancellation, it detects more of them, at the cost of more false alarms: the choice of the threshold depends on the cost of each type of error, and the ROC curve of the data mining course summarises this trade-off for all thresholds.
+⟨4⟩
+@@ 4bbeac9df9
+In practice, the study of a binary variable follows these steps:
+⟨1⟩
+\item Estimate a logit or a probit, and check that the algorithm has converged.
+\item Read the sign and significance of each coefficient with the Wald test, and the overall significance with the likelihood ratio test.
+\item Measure the size of the effects with odds ratios for a logit, and with average marginal effects for both models.
+\item Judge the fit with the pseudo-⟨2⟩, and the predictive ability with the rate of correct predictions on a test sample, choosing the threshold according to the cost of errors.
+⟨3⟩
+@@ c79f70974b
+⟨1⟩[Variance of OLS under heteroskedasticity]
+Assume that ⟨2⟩ is non-stochastic, that ⟨3⟩ and that ⟨4⟩, where ⟨5⟩ is any symmetric positive definite matrix (section ⟨6⟩). Then:
+@@ e08ae4d63d
+The formula of the previous proposition is called a \og sandwich\fg{} formula: the matrix ⟨1⟩, which contains all the information on the form of the disturbances, is squeezed between two matrices ⟨2⟩. When the disturbances are independent but heteroskedastic, ⟨3⟩ is diagonal, and the matrix ⟨4⟩ has as diagonal terms the variances ⟨5⟩ of the disturbances. Denoting by ⟨6⟩ the ⟨7⟩-th row of ⟨8⟩, we have ⟨9⟩, and only the diagonal terms remain:
+@@ 717c9598a3
+The operation ⟨1⟩ (⟨2⟩ denoting the matrix transposition operator) systematically assesses the geometric alignment between all pairs of positions in the sequence, while the \emph{softmax} function converts these raw scores into a strict probability distribution, determining how much attention each \emph{token} should pay to the others. The denominator ⟨3⟩, where ⟨4⟩ represents the vector dimension of the keys, acts as an indispensable variance regulator: without this division, the magnitude of the dot product would grow excessively with dimensionality, pushing the \emph{softmax} function towards saturated extremes where the learning gradients vanish. To enrich the representation, this operation is not monolithic but split into multiple parallel subspaces, hence the name multi-head attention. To remove any ambiguity of notation with the hidden state ⟨5⟩, let ⟨6⟩ denote this number of independent heads. The outputs of these ⟨7⟩ attention heads, each having specialised in a distinct linguistic facet (syntactic, coreferential, positional), are then mathematically concatenated. Finally, this vector mosaic is multiplied by the output projection matrix ⟨8⟩, a square matrix strictly internal to the attention block whose sole role is to merge harmoniously the findings of each head so as to restore the initial dimension of the vector before it is passed on to the next neural layer: ⟨9⟩⟨10⟩. However, the attention mechanism described above has an interesting property: it is {permutation invariant}. Since the dot product ⟨11⟩ depends only on the contents, and not on their place, a raw {Transformer} would treat \og the cat eats the mouse\fg{} and \og the mouse eats the cat\fg{} as identical. The {positional information} must therefore be injected explicitly. Recent models (Llama, Mistral) abandon additive positional embeddings in favour of {rotary embeddings} (\emph{rotary position embeddings}, RoPE), which encode position not by addition but by {rotation}. At position ⟨12⟩, a block-diagonal orthogonal rotation matrix is applied to the vectors ⟨13⟩ and ⟨14⟩, each block rotating a pair of coordinates by an angle proportional to ⟨15⟩:⟨16⟩ ⟨17⟩, with ⟨18⟩. The subtlety, which gives the method all its power, lies in an identity of the algebra of rotations: the dot product of two vectors rotated in this way, one at position ⟨19⟩ and the other at position ⟨20⟩, depends only on their {difference} ⟨21⟩, that is, on the {relative} distance between them, and not on their absolute positions. The model thus encodes, within the attention computation itself and without significant additional computing power, the idea \og these two \emph{tokens} are ⟨22⟩ positions apart\fg, a property that carries over naturally to contexts longer than those seen in training. The frequency of the rotations decreases geometrically according to ⟨23⟩: the first pairs of coordinates rotate quickly and capture local dependencies, the last ones rotate slowly and encode long-range dependencies -- a multi-scale organisation analogous, in its logic, to a Fourier decomposition of position.}, generally denoted by the variable ⟨24⟩. This vector has a fixed and highly overparameterised dimensionality, denoted ⟨25⟩, corresponding for example to 4096~dimensions in the Mistral or Llama~3 architectures. The vector ⟨26⟩ mathematically embodies the AI's intention of formulation at the exact moment it is about to generate the next \emph{token}. To project this abstract intention ⟨27⟩ onto the model's concrete dictionary, the system relies on a weight matrix learnt during training, called the output \textbf{\emph{embedding} matrix} and denoted ⟨28⟩, whose dimensions are the total number of \emph{tokens} in the vocabulary ⟨29⟩ by the hidden dimension ⟨30⟩. Each row of this matrix, which can be isolated as a row vector ⟨31⟩ of dimension ⟨32⟩, is the semantic profile and mathematical signature of the \emph{token} ⟨33⟩. The fundamental equation governing the computation of the \emph{logit} ⟨34⟩ then rests on a linear dot product to which a bias parameter is added, that is, ⟨35⟩, where the operator ⟨36⟩ represents the standard dot product, meaning that the processor multiplies each coordinate of the intention vector ⟨37⟩ by the corresponding coordinate of the semantic row ⟨38⟩, before adding them up. The term ⟨39⟩, for its part, denotes the scalar bias permanently associated with the \emph{token} ⟨40⟩, acting as a context-independent base weight, a slightly positive bias being assigned to universal syntactic structures (such as determiners or punctuation) to make them easier to produce. Geometrically, the dot product operation ⟨41⟩ assesses the collinearity and level of alignment of two directional arrows within a high-dimensional Euclidean space. If the context vector ⟨42⟩ describes a conceptual entity relating to an opalescent liquid secreted by mammals, and the weight row ⟨43⟩ corresponds to the \emph{token} associated with the word \og milk \fg, the geometric alignment will be maximal, maximising the value of the dot product and producing a \emph{logit} ⟨44⟩ of high magnitude. If the two vector structures turn out to be orthogonal, the dot product collapses towards zero, or even towards strongly negative values if the concepts are opposites. In computational practice, graphics processors parallelise all these operations for the tens of thousands of tokens making up the dictionary through a single global matrix equation ⟨45⟩. The resulting vector ⟨46⟩ thus gathers all the \emph{logits} ⟨47⟩, materialising the raw distribution of relevance scores. It is precisely this sequence of \emph{logits} that is then passed to the inference hyperparameters, where each ⟨48⟩ will be divided by the temperature ⟨49⟩ before being fed into the exponential of the \emph{softmax} function in order to convert these raw scores into a rigorous probability distribution usable for the final random draw.
+⟨50⟩
+### Données : notations harmonisées
+@@ D9c034466bb
+In an AR(1) process \(u_t=\rho u_{t-1}+v_t\), the stationarity condition is:
+@@ D15d519fb1c
+Confidence interval: \(\widehat b_j\pm t_{\alpha/2}\,\widehat\sigma_{\widehat b_j}\); it contains \(b_j^0\) if and only if \(b_j=b_j^0\) is not rejected.
+@@ Dabf6dcefde
+It can be read as a latent variable \(Y_i^*=\textbf{x}_i^T\textbf{b}+u_i\) of which only the sign is observed.
+@@ D6da0372e86
+the error \(u_i\)
+@@ D730f52fc83
+This is why the scale of \(u_i\) must be fixed by convention.
+@@ D60d9f7ce9f
+Prediction interval: \(\widehat{Y}_0\pm t_{\alpha/2}(n-K)\,\widehat{\sigma}\,v_0^{1/2}\), where \(v_0=1+\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0\).
+@@ D076eb0f06d
+The disturbances of a model follow an AR(1) process: \(u_t=0.5\,u_{t-1}+v_t\), where \((v_t)\) is a white noise with variance \(0.75\).
+
+(a) Compute \(\textbf{Var}(u_t)\), \(\textbf{Cov}(u_t,u_{t-1})\) and \(\textbf{Cov}(u_t,u_{t-2})\).
+
+(b) Write the variance-covariance matrix of \((u_1,u_2,u_3)\). Which Gauss-Markov assumptions are violated?
+@@ D61db987562
+A binary choice is modelled by a latent variable \(Y_i^*=\textbf{x}_i^T\textbf{b}+u_i\), with \(Y_i=1\) if \(Y_i^*>0\) and \(Y_i=0\) otherwise. The distribution of \(u_i\) is symmetric, with cumulative distribution function \(F\).
+
+(a) Show that \(\mathbb{P}(Y_i=1)=F(\textbf{x}_i^T\textbf{b})\).
+
+(b) Why does this model fix the main flaw of the linear probability model?
+@@ Dd3adf87653
+(a) \(\mathbb{P}(Y_i=1)=\mathbb{P}(u_i>-\textbf{x}_i^T\textbf{b})=1-F(-\textbf{x}_i^T\textbf{b})=F(\textbf{x}_i^T\textbf{b})\), the last equality following from the symmetry of the distribution.
+
+(b) A cumulative distribution function takes its values in \([0,1]\): the predicted probabilities always lie between 0 and 1, whatever \(\textbf{x}_i\). With \(F=\Lambda\) we obtain the logit, with \(F=\Phi\) the probit.
+@@ Dffdf5633f9
+Set of values of the test statistic that lead to rejecting the null hypothesis; it is constructed so that its probability under \((H_0)\) equals the risk \(\alpha\). For a two-sided Student test, it is the set of \(\widehat{t}\) such that \(|\widehat{t}|>t_{\alpha/2}\); for a one-sided test, it comprises only one tail of the distribution. Its bounds are the critical values.
+@@ D1d03af102f
+Under heteroskedasticity, OLS remains unbiased but its variance equals \(\sigma_{\textbf{u}}^2(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\bm{\Omega}_{\textbf{u}}\textbf{X}(\textbf{X}^T\textbf{X})^{-1}\), where \(\sigma_{\textbf{u}}^2\bm{\Omega}_{\textbf{u}}=\text{\textbf{Var}}(\textbf{u})\).
+@@ D3c17067a38
+With \(\bm{\Omega}_{\textbf{u}}=\textbf{I}_n\), the factors simplify.

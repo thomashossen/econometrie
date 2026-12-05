@@ -31,7 +31,7 @@ P_EN['EA.3.1'] = dict(
          ('With the first-difference regression, the effect of a time-invariant variable can be estimated.', VF_EN, 1,
           'Its difference is zero for every individual: its effect disappears with the individual effect.')])
 
-FIN['EA.3.1'] = [(r"""On considère le modèle \(Y_{it}=\alpha_i+bX_{it}+\varepsilon_{it}\), observé pour \(N\) individus à deux dates seulement, \(t=1\) et \(t=2\).
+FIN['EA.3.1'] = [(r"""On considère le modèle \(Y_{it}=\alpha_i+bX_{it}+u_{it}\), observé pour \(N\) individus à deux dates seulement, \(t=1\) et \(t=2\).
 
 (a) Écrire la transformation intra-individuelle de \(Y_{i1}\) et de \(Y_{i2}\) en fonction de \(\Delta Y_i:=Y_{i2}-Y_{i1}\).
 
@@ -46,7 +46,7 @@ C'est l'estimateur des moindres carrés de la régression de \(\Delta Y_i\) sur 
 
 (c) Avec plus de deux dates, les deux estimateurs diffèrent : les différences premières n'utilisent ici que deux années, l'estimateur à effets fixes les écarts de chaque année à la moyenne de l'État sur les sept années. Ils estiment le même coefficient si le modèle est bien spécifié, mais pondèrent différemment les observations ; un écart important peut aussi signaler un effet qui varie dans le temps ou des erreurs de mesure, auxquelles les différences entre dates éloignées sont moins sensibles.""")]
 TITRES['EA.3.1'] = ['différences premières et effets fixes avec deux dates']
-FIN_EN['EA.3.1'] = [(r"""Consider the model \(Y_{it}=\alpha_i+bX_{it}+\varepsilon_{it}\), observed for \(N\) individuals at two dates only, \(t=1\) and \(t=2\).
+FIN_EN['EA.3.1'] = [(r"""Consider the model \(Y_{it}=\alpha_i+bX_{it}+u_{it}\), observed for \(N\) individuals at two dates only, \(t=1\) and \(t=2\).
 
 (a) Write the within transformation of \(Y_{i1}\) and \(Y_{i2}\) as a function of \(\Delta Y_i:=Y_{i2}-Y_{i1}\).
 
@@ -71,7 +71,7 @@ P['EA.3.2'] = dict(
     qcm=[('Dans un modèle à effets fixes individuels, on ne peut pas estimer l’effet :', ['d’une variable qui varie dans le temps', 'd’une variable constante dans le temps pour chaque individu', 'des effets temporels', 'de la taxe sur la bière'], 1,
           'La transformation intra-individuelle l’annule, comme l’effet individuel.'),
          ('Le paramètre \\(\\theta\\) de la quasi-différenciation des effets aléatoires tend vers 1 lorsque :', ['la variance des effets individuels est nulle', '\\(T\\) devient grand', 'les régresseurs sont constants', 'le nombre d’individus diminue'], 1,
-          'Puisque \\(\\theta=1-\\sqrt{\\sigma^2_\\varepsilon/(\\sigma^2_\\varepsilon+T\\sigma^2_\\alpha)}\\), l’estimateur se rapproche alors des effets fixes.'),
+          'Puisque \\(\\theta=1-\\sqrt{\\sigma^2_u/(\\sigma^2_u+T\\sigma^2_\\alpha)}\\), l’estimateur se rapproche alors des effets fixes.'),
          ('Le test de Hausman donne une \\(p\\)-value de \\(2\\times 10^{-5}\\). On retient :', ['les effets aléatoires', 'les effets fixes', 'les moindres carrés empilés', 'aucun modèle'], 1,
           'L’hypothèse nulle d’absence de corrélation entre effets individuels et régresseurs est rejetée : seul l’estimateur à effets fixes est convergent.'),
          ('Dans un panel, les erreurs-types usuelles des moindres carrés sont souvent :', ['trop grandes', 'trop faibles, car les perturbations d’un même individu sont corrélées', 'exactes', 'nulles'], 1,
@@ -84,7 +84,7 @@ P_EN['EA.3.2'] = dict(
     qcm=[('In a model with individual fixed effects, one cannot estimate the effect:', ['of a time-varying variable', 'of a variable that is constant over time for each individual', 'of time effects', 'of the beer tax'], 1,
           'The within transformation cancels it out, like the individual effect.'),
          ('The parameter \\(\\theta\\) of the quasi-demeaning in random effects tends to 1 when:', ['the variance of the individual effects is zero', '\\(T\\) becomes large', 'the regressors are constant', 'the number of individuals decreases'], 1,
-          'Since \\(\\theta=1-\\sqrt{\\sigma^2_\\varepsilon/(\\sigma^2_\\varepsilon+T\\sigma^2_\\alpha)}\\), the estimator then gets closer to fixed effects.'),
+          'Since \\(\\theta=1-\\sqrt{\\sigma^2_u/(\\sigma^2_u+T\\sigma^2_\\alpha)}\\), the estimator then gets closer to fixed effects.'),
          ('The Hausman test gives a \\(p\\)-value of \\(2\\times 10^{-5}\\). One keeps:', ['random effects', 'fixed effects', 'pooled least squares', 'no model'], 1,
           'The null hypothesis of no correlation between individual effects and regressors is rejected: only the fixed effects estimator is consistent.'),
          ('In a panel, the usual least squares standard errors are often:', ['too large', 'too small, because the disturbances of the same individual are correlated', 'exact', 'zero'], 1,
@@ -129,7 +129,7 @@ P['EA.3.3'] = dict(
              'En régression, l’estimateur des doubles différences est le coefficient du produit de l’indicatrice de traitement et de l’indicatrice de période.'],
     qcm=[('L’hypothèse des tendances parallèles impose que les deux groupes :', ['aient le même niveau moyen avant la réforme', 'auraient évolué de la même façon en l’absence de la réforme', 'aient le même nombre d’individus', 'soient tirés au hasard'], 1,
           'Les niveaux peuvent différer d’un montant constant ; seule l’évolution contrefactuelle doit être commune.'),
-         ('Dans la régression \\(Y_{it}=b_0+b_1D_i+b_2P_t+\\delta D_iP_t+\\varepsilon_{it}\\), le coefficient \\(b_1\\) mesure :', ['l’effet de la politique', 'l’écart entre groupes avant la réforme', 'l’évolution du groupe de contrôle', 'le biais de sélection après la réforme'], 1,
+         ('Dans la régression \\(Y_{it}=b_0+b_1D_i+b_2P_t+\\delta D_iP_t+u_{it}\\), le coefficient \\(b_1\\) mesure :', ['l’effet de la politique', 'l’écart entre groupes avant la réforme', 'l’évolution du groupe de contrôle', 'le biais de sélection après la réforme'], 1,
           '\\(b_2\\) mesure l’évolution du groupe de contrôle et \\(\\delta\\) l’effet de la politique.'),
          ('Dans la simulation du cours, la comparaison avant-après du groupe traité surestime l’effet de l’aide parce que :', ['l’aide est mal mesurée', 'elle inclut la tendance commune à toutes les entreprises', 'le groupe de contrôle est trop petit', 'les entreprises traitées sont plus productives au départ'], 1,
           'La productivité progresse d’un point par an pour toutes les entreprises : cette tendance s’ajoute à l’effet de l’aide.')])
@@ -140,7 +140,7 @@ P_EN['EA.3.3'] = dict(
              'In a regression, the difference-in-differences estimator is the coefficient of the product of the treatment indicator and the period indicator.'],
     qcm=[('The parallel trends assumption requires the two groups to:', ['have the same mean level before the reform', 'have changed in the same way in the absence of the reform', 'have the same number of individuals', 'be drawn at random'], 1,
           'The levels may differ by a constant amount; only the counterfactual change must be common.'),
-         ('In the regression \\(Y_{it}=b_0+b_1D_i+b_2P_t+\\delta D_iP_t+\\varepsilon_{it}\\), the coefficient \\(b_1\\) measures:', ['the effect of the policy', 'the gap between groups before the reform', 'the change of the control group', 'the selection bias after the reform'], 1,
+         ('In the regression \\(Y_{it}=b_0+b_1D_i+b_2P_t+\\delta D_iP_t+u_{it}\\), the coefficient \\(b_1\\) measures:', ['the effect of the policy', 'the gap between groups before the reform', 'the change of the control group', 'the selection bias after the reform'], 1,
           '\\(b_2\\) measures the change of the control group and \\(\\delta\\) the effect of the policy.'),
          ('In the course simulation, the before-after comparison of the treated group overestimates the effect of the subsidy because:', ['the subsidy is poorly measured', 'it includes the trend common to all firms', 'the control group is too small', 'the treated firms are more productive at the start'], 1,
           'Productivity rises by one point a year for all firms: this trend adds to the effect of the subsidy.')])

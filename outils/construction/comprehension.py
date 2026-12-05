@@ -544,7 +544,7 @@ P['4.2.1'] = dict(
 P['4.2.2'] = dict(
     retenir=['\\(\\widehat t=(\\widehat b_j-b_j)/\\widehat\\sigma_{\\widehat b_j}\\) suit une loi de Student à \\(n-k-1\\) degrés de liberté.',
              'Significativité : on teste \\(b_j=0\\) ; bilatéral à 5 %, on rejette si \\(|\\widehat t|>t_{0{,}975}(n-k-1)\\).',
-             'Intervalle de confiance : \\(\\widehat b_j\\pm t_{1-\\alpha/2}\\,\\widehat\\sigma_{\\widehat b_j}\\) ; il contient \\(b_j^0\\) si et seulement si on ne rejette pas \\(b_j=b_j^0\\).'],
+             'Intervalle de confiance : \\(\\widehat b_j\\pm t_{\\alpha/2}\\,\\widehat\\sigma_{\\widehat b_j}\\) ; il contient \\(b_j^0\\) si et seulement si on ne rejette pas \\(b_j=b_j^0\\).'],
     qcm=[('\\(\\widehat b_1=0{,}6\\), erreur-type 0,2, 60 degrés de liberté. La statistique de significativité vaut :', ['0,12', '3', '0,6', '1,96'], 1,
           '\\(0{,}6/0{,}2=3\\), supérieur à 2 environ : \\(b_1\\) est significatif à 5 %.'),
          ('Pour \\((H_1):b_1>0\\), la région de rejet est :', ['\\(|\\widehat t|>t_{0{,}975}\\)', '\\(\\widehat t>t_{0{,}95}\\)', '\\(\\widehat t<t_{0{,}05}\\)', '\\(\\widehat t>t_{0{,}975}\\)'], 1,

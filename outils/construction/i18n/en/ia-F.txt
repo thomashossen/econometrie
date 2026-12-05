@@ -1,0 +1,458 @@
+### Intelligence artificielle, chapitre 5, généré par ia5/aligner.py à partir de ia5/en/
+### page Les fondements de l'IA générative
+@@ Teac53df8a8
+The foundations of generative AI
+@@ 57124cd681
+⟨1⟩ A generative language model does only one thing: from a text, it computes the probability of every possible continuation, chooses a word, appends it to the text and starts again. This mechanism, simple in principle, rests on four ideas that this chapter presents in the order in which the model applies them. The first section shows how a text becomes a sequence of numbers: \textbf{tokens}, then \textbf{embeddings}, vectors that represent meaning. The second describes the architecture that transforms these vectors, the \textbf{Transformer}, and its central ingredient, the \textbf{attention mechanism}. The third explains how the model learns, by predicting the next word on huge corpora, how it is turned into a useful assistant, and how it produces a text, which also sheds light on its errors. The following chapters, devoted to the use of models, build on these notions.
+@@ 010997ae09
+⟨1⟩ A generative language model does only one thing: from a text, it computes the probability of every possible continuation, chooses a word, appends it to the text and starts again. This mechanism, simple in principle, rests on four ideas that this chapter presents in the order in which the model applies them. The first section shows how a text becomes a sequence of numbers: \textbf{tokens}, then \textbf{embeddings}, vectors that represent meaning. The second describes the architecture that transforms these vectors, the \textbf{Transformer}, and its central ingredient, the \textbf{attention mechanism}. The third explains how the model learns, by predicting the next word on huge corpora, how it is turned into a useful assistant, and how it produces a text, which also sheds light on its errors. The following chapters, devoted to the use of models, build on these notions.
+### page Du texte aux nombres
+@@ T1a2c9d1d0a
+From text to numbers
+@@ 13a8b88868
+⟨1⟩ A neural network computes only on numbers. Before any processing, the text is therefore split into elementary units, tokens, then each token is replaced by a vector of real numbers, its embedding. These two steps determine what the model can see of the text, and explain several of its behaviours.
+@@ ec34d58445
+⟨1⟩ A neural network computes only on numbers. Before any processing, the text is therefore split into elementary units, tokens, then each token is replaced by a vector of real numbers, its embedding. These two steps determine what the model can see of the text, and explain several of its behaviours.
+### page Les tokens
+@@ T37068643ad
+Tokens
+@@ d6a1e03f3f
+\subsubsection{Splitting the text}
+@@ a75567281e
+\subsubsection{Splitting the text}
+@@ ac7e477ee3
+A \textbf{token} is a unit of text: a common word, a piece of a word, a punctuation mark or a space followed by a few letters. The model has a \textbf{vocabulary} fixed once and for all, a list of numbered tokens, whose size ranges from a few tens of thousands to about two hundred thousand entries depending on the model. Splitting a text into tokens, \textbf{tokenisation}, turns the sentence into a sequence of integers, the numbers of its tokens in the vocabulary. It is on this sequence that the model works, and it is this sequence that providers bill (⟨1⟩).
+@@ 92548bf6a7
+A \textbf{token} is a unit of text: a common word, a piece of a word, a punctuation mark or a space followed by a few letters. The model has a \textbf{vocabulary} fixed once and for all, a list of numbered tokens, whose size ranges from a few tens of thousands to about two hundred thousand entries depending on the model. Splitting a text into tokens, \textbf{tokenisation}, turns the sentence into a sequence of integers, the numbers of its tokens in the vocabulary. It is on this sequence that the model works, and it is this sequence that providers bill (⟨1⟩).
+@@ f6d7ab3c70
+Why not simply split into words? Because a language has millions of forms: conjugations, agreements, proper nouns, typos, compound words. A vocabulary of words would be gigantic, and any missing word would be unreadable. Why not split into characters? Because texts would become very long, whereas the computational cost of a model grows with the length of the text (⟨1⟩). Tokens are a compromise: frequent words form a single token, rare words break down into shorter pieces, and any text remains representable, letter by letter if need be. In English, a token corresponds on average to three or four characters, that is about three quarters of a word; French, less present in the corpora used to build vocabularies, generally needs a few more tokens for the same content.
+@@ 449cb01bc9
+Why not simply split into words? Because a language has millions of forms: conjugations, agreements, proper nouns, typos, compound words. A vocabulary of words would be gigantic, and any missing word would be unreadable. Why not split into characters? Because texts would become very long, whereas the computational cost of a model grows with the length of the text (⟨1⟩). Tokens are a compromise: frequent words form a single token, rare words break down into shorter pieces, and any text remains representable, letter by letter if need be. In English, a token corresponds on average to three or four characters, that is about three quarters of a word; French, less present in the corpora used to build vocabularies, generally needs a few more tokens for the same content.
+@@ 1c31a99beb
+\subsubsection{The pair merging algorithm}
+@@ af057241e7
+\subsubsection{The pair merging algorithm}
+@@ 908396abe0
+The vocabulary is built automatically from a large corpus, most often by the \textbf{byte pair encoding} algorithm (BPE), adapted to language processing by \citet{Sennrich2016}. One starts from a vocabulary reduced to characters, then repeats the same operation: count, over the whole corpus, the pairs of adjacent symbols, and merge the most frequent pair into a new symbol, added to the vocabulary. One stops when the vocabulary reaches the desired size.
+@@ 9961c9bfda
+The vocabulary is built automatically from a large corpus, most often by the \textbf{byte pair encoding} algorithm (BPE), adapted to language processing by \citet{Sennrich2016}. One starts from a vocabulary reduced to characters, then repeats the same operation: count, over the whole corpus, the pairs of adjacent symbols, and merge the most frequent pair into a new symbol, added to the vocabulary. One stops when the vocabulary reaches the desired size.
+@@ 569e381041
+Consider a corpus reduced to three words, with their numbers of occurrences: \og bas\fg{} (4 times), \og basse\fg{} (2 times) and \og as\fg{} (3 times). At the start, each word is a sequence of characters. The adjacent pairs are \og b a\fg{}, present ⟨1⟩ times, \og a s\fg{}, present ⟨2⟩ times, \og s s\fg{} and \og s e\fg{}, present 2 times each. The most frequent pair, \og a s\fg, is merged: the words become \og b as\fg, \og b as s e\fg{} and \og as\fg. Counting again, the pair \og b as\fg{} appears ⟨3⟩ times, more than any other, and becomes the symbol \og bas\fg. After two merges, the vocabulary therefore contains the tokens \og as\fg{} and \og bas\fg, and the word \og basse\fg{} is split into \og bas\fg, \og s\fg, \og e\fg. On a real corpus, tens of thousands of merges produce tokens for the most frequent words and pieces of words.
+@@ 131783188b
+Consider a corpus reduced to three words, with their numbers of occurrences: \og bas\fg{} (4 times), \og basse\fg{} (2 times) and \og as\fg{} (3 times). At the start, each word is a sequence of characters. The adjacent pairs are \og b a\fg{}, present ⟨1⟩ times, \og a s\fg{}, present ⟨2⟩ times, \og s s\fg{} and \og s e\fg{}, present 2 times each. The most frequent pair, \og a s\fg, is merged: the words become \og b as\fg, \og b as s e\fg{} and \og as\fg. Counting again, the pair \og b as\fg{} appears ⟨3⟩ times, more than any other, and becomes the symbol \og bas\fg. After two merges, the vocabulary therefore contains the tokens \og as\fg{} and \og bas\fg, and the word \og basse\fg{} is split into \og bas\fg, \og s\fg, \og e\fg. On a real corpus, tens of thousands of merges produce tokens for the most frequent words and pieces of words.
+@@ 93edbd48d4
+\subsubsection{Practical consequences}
+@@ 5931930b7d
+\subsubsection{Practical consequences}
+@@ fddcab93c7
+Tokenisation explains several surprising behaviours of models. A model does not see the letters of a word made of a single token: counting the letters of a word, writing it backwards or finding a rhyme is harder for it than it seems. Numbers are split into pieces of a few digits, which complicates exact computation on large numbers; this is why assistants increasingly hand calculations over to a tool (⟨1⟩). Finally, the length of a text in tokens, not in words, determines both its cost and how much of the context window it takes up (⟨2⟩): a text full of technical terms, figures or code counts more tokens than an ordinary text of the same length.
+@@ 04a13bce43
+Tokenisation explains several surprising behaviours of models. A model does not see the letters of a word made of a single token: counting the letters of a word, writing it backwards or finding a rhyme is harder for it than it seems. Numbers are split into pieces of a few digits, which complicates exact computation on large numbers; this is why assistants increasingly hand calculations over to a tool (⟨1⟩). Finally, the length of a text in tokens, not in words, determines both its cost and how much of the context window it takes up (⟨2⟩): a text full of technical terms, figures or code counts more tokens than an ordinary text of the same length.
+@@ 09a62ed167
+⟨1⟩
+The text is split into {tokens}, words or pieces of words taken from a vocabulary of a few tens to a few hundreds of thousands of entries, built by merging the most frequent pairs (BPE). A token is worth on average three or four characters in English, slightly fewer in French. The splitting explains why models struggle to count letters or to compute with large numbers, and why the cost of a text is measured in tokens.
+⟨2⟩
+@@ 4c94306f37
+⟨1⟩
+The text is split into {tokens}, words or pieces of words taken from a vocabulary of a few tens to a few hundreds of thousands of entries, built by merging the most frequent pairs (BPE). A token is worth on average three or four characters in English, slightly fewer in French. The splitting explains why models struggle to count letters or to compute with large numbers, and why the cost of a text is measured in tokens.
+⟨2⟩
+### page Les plongements
+@@ T3099f57b81
+Embeddings
+@@ 8ecdbab942
+\subsubsection{A vector for each token}
+@@ e52fe9187b
+\subsubsection{A vector for each token}
+@@ 187c3d2265
+Once the text has been split, each token is replaced by an \textbf{embedding}: a vector of ⟨1⟩ real numbers, with ⟨2⟩ of the order of a few thousand in large models. These vectors are stored in a matrix ⟨3⟩ with ⟨4⟩ rows and ⟨5⟩ columns, where ⟨6⟩ is the size of the vocabulary: the embedding of token number ⟨7⟩ is the ⟨8⟩-th row of ⟨9⟩. With ⟨10⟩ and ⟨11⟩, this matrix alone has ⟨12⟩ million parameters. Its coefficients are not chosen by hand: they are learnt during training, like all the other parameters of the model.
+@@ 3c2b2d091e
+Once the text has been split, each token is replaced by an \textbf{embedding}: a vector of ⟨1⟩ real numbers, with ⟨2⟩ of the order of a few thousand in large models. These vectors are stored in a matrix ⟨3⟩ with ⟨4⟩ rows and ⟨5⟩ columns, where ⟨6⟩ is the size of the vocabulary: the embedding of token number ⟨7⟩ is the ⟨8⟩-th row of ⟨9⟩. With ⟨10⟩ and ⟨11⟩, this matrix alone has ⟨12⟩ million parameters. Its coefficients are not chosen by hand: they are learnt during training, like all the other parameters of the model.
+@@ 1eff739ba4
+Learning gives this space a geometry: two tokens used in similar contexts receive close vectors. This is the \textbf{distributional hypothesis} of linguistics, according to which the meaning of a word can be inferred from the words around it. The closeness of two embeddings ⟨1⟩ and ⟨2⟩ is measured by their \textbf{cosine similarity}, the cosine of the angle they form:
+@@ 1475027045
+Learning gives this space a geometry: two tokens used in similar contexts receive close vectors. This is the \textbf{distributional hypothesis} of linguistics, according to which the meaning of a word can be inferred from the words around it. The closeness of two embeddings ⟨1⟩ and ⟨2⟩ is measured by their \textbf{cosine similarity}, the cosine of the angle they form:
+@@ cbcf37f32a
+It equals 1 for two vectors with the same direction, 0 for two orthogonal vectors and ⟨1⟩ for two opposite vectors. The same measure is used to retrieve the relevant passages of a document in retrieval-augmented generation (⟨2⟩).
+@@ ebe714aeb4
+It equals 1 for two vectors with the same direction, 0 for two orthogonal vectors and ⟨1⟩ for two opposite vectors. The same measure is used to retrieve the relevant passages of a document in retrieval-augmented generation (⟨2⟩).
+@@ 592961eaef
+It equals 1 for two vectors with the same direction, 0 for two orthogonal vectors and ⟨1⟩ for two opposite vectors. The same measure is used to retrieve the relevant passages of a document in retrieval-augmented generation (⟨2⟩).
+@@ 619ca71cfa
+\subsubsection{Directions that carry meaning}
+@@ da42d99049
+\subsubsection{Directions that carry meaning}
+@@ 79395a8c6a
+\citet{Mikolov2013} showed that, in a well-trained embedding space, some directions correspond to relations of meaning. The difference between the vectors of \og king\fg{} and \og man\fg{} is close to the difference between those of \og queen\fg{} and \og woman\fg, so that the vector closest to ⟨1⟩ is often that of \og queen\fg. Likewise, the difference between a country and its capital is found, roughly, from one pair to another. These regularities are only approximate, but they show that the embedding space encodes part of the structure of language without any rule having been written.
+@@ 92d2f77012
+\citet{Mikolov2013} showed that, in a well-trained embedding space, some directions correspond to relations of meaning. The difference between the vectors of \og king\fg{} and \og man\fg{} is close to the difference between those of \og queen\fg{} and \og woman\fg, so that the vector closest to ⟨1⟩ is often that of \og queen\fg. Likewise, the difference between a country and its capital is found, roughly, from one pair to another. These regularities are only approximate, but they show that the embedding space encodes part of the structure of language without any rule having been written.
+@@ bbed49d6c4
+\subsubsection{Context and position}
+@@ f82ae4a91c
+\subsubsection{Context and position}
+@@ f82d49b89e
+The initial embedding of a token is the same in every sentence: \og bank\fg{} receives the same vector by the river and in the city. It is the layers of the Transformer, presented in the next section, that modify these vectors according to the neighbouring tokens: at the output of the model, each position carries a \textbf{contextual embedding}, which distinguishes the river bank from the savings bank.
+@@ e518a9b994
+The initial embedding of a token is the same in every sentence: \og bank\fg{} receives the same vector by the river and in the city. It is the layers of the Transformer, presented in the next section, that modify these vectors according to the neighbouring tokens: at the output of the model, each position carries a \textbf{contextual embedding}, which distinguishes the river bank from the savings bank.
+@@ 15da06b3ed
+One piece of information remains to be provided: the order of the tokens. The attention mechanism, as we shall see, treats the tokens as a set and ignores their order; yet \og the cat eats the mouse\fg{} and \og the mouse eats the cat\fg{} do not have the same meaning. Each embedding is therefore given \textbf{position} information: a vector that depends on the rank of the token in the text, defined by sinusoidal functions in the founding article by \citet{Vaswani2017}, learnt, or applied as a rotation in more recent models.
+@@ e98c528870
+One piece of information remains to be provided: the order of the tokens. The attention mechanism, as we shall see, treats the tokens as a set and ignores their order; yet \og the cat eats the mouse\fg{} and \og the mouse eats the cat\fg{} do not have the same meaning. Each embedding is therefore given \textbf{position} information: a vector that depends on the rank of the token in the text, defined by sinusoidal functions in the founding article by \citet{Vaswani2017}, learnt, or applied as a rotation in more recent models.
+@@ 29e3b9d2ae
+⟨1⟩
+Each token is represented by an {embedding}, a vector of a few thousand numbers learnt during training, so that tokens used in similar contexts have close vectors in the sense of cosine similarity. Some directions of this space correspond to relations of meaning. The layers of the model make these vectors depend on the context, and position information indicates the order of the tokens.
+⟨2⟩
+@@ 8d1f987e43
+⟨1⟩
+Each token is represented by an {embedding}, a vector of a few thousand numbers learnt during training, so that tokens used in similar contexts have close vectors in the sense of cosine similarity. Some directions of this space correspond to relations of meaning. The layers of the model make these vectors depend on the context, and position information indicates the order of the tokens.
+⟨2⟩
+### page L'architecture Transformer
+@@ T51f6e039f8
+The Transformer architecture
+@@ 834d064e31
+⟨1⟩ Today's language models almost all rely on the \textbf{Transformer} architecture, introduced by \citet{Vaswani2017} for machine translation. It transforms the sequence of embeddings through a succession of identical layers, whose essential ingredient lets each token draw information from all the others: the attention mechanism.
+@@ 3b94dfd041
+⟨1⟩ Today's language models almost all rely on the \textbf{Transformer} architecture, introduced by \citet{Vaswani2017} for machine translation. It transforms the sequence of embeddings through a succession of identical layers, whose essential ingredient lets each token draw information from all the others: the attention mechanism.
+### page Le mécanisme d'attention
+@@ T48c137783e
+The attention mechanism
+@@ 509573bba1
+\subsubsection{Queries, keys and values}
+@@ bba1ee0fba
+\subsubsection{Queries, keys and values}
+@@ 6ef4e0fe31
+Consider a text of ⟨1⟩ tokens, whose vectors, of dimension ⟨2⟩, form the rows of a matrix ⟨3⟩ with ⟨4⟩ rows and ⟨5⟩ columns. To understand the word \og it\fg{} in \og The cat ate the mouse, then it fell asleep\fg, one needs to know which noun it refers to: the vector of \og it\fg{} must fetch information from that of \og cat\fg. Attention organises this search like a database lookup. Each token formulates a \textbf{query}, each token exposes a \textbf{key} that indicates what it contains, and each token provides a \textbf{value}, the information passed on if it is selected. Queries, keys and values are obtained by multiplying ⟨6⟩ by three matrices of learnt parameters, ⟨7⟩, ⟨8⟩ and ⟨9⟩, with ⟨10⟩ rows and ⟨11⟩ columns:
+@@ 2c6449d3bf
+Consider a text of ⟨1⟩ tokens, whose vectors, of dimension ⟨2⟩, form the rows of a matrix ⟨3⟩ with ⟨4⟩ rows and ⟨5⟩ columns. To understand the word \og it\fg{} in \og The cat ate the mouse, then it fell asleep\fg, one needs to know which noun it refers to: the vector of \og it\fg{} must fetch information from that of \og cat\fg. Attention organises this search like a database lookup. Each token formulates a \textbf{query}, each token exposes a \textbf{key} that indicates what it contains, and each token provides a \textbf{value}, the information passed on if it is selected. Queries, keys and values are obtained by multiplying ⟨6⟩ by three matrices of learnt parameters, ⟨7⟩, ⟨8⟩ and ⟨9⟩, with ⟨10⟩ rows and ⟨11⟩ columns:
+@@ 60576d2e78
+⟨1⟩[Scaled dot-product attention]
+Let ⟨2⟩ and ⟨3⟩ be two positive integers, and ⟨4⟩, ⟨5⟩, ⟨6⟩ three real matrices with ⟨7⟩ rows and ⟨8⟩ columns, whose rows are denoted ⟨9⟩, ⟨10⟩ and ⟨11⟩. For all integers ⟨12⟩ and ⟨13⟩ between 1 and ⟨14⟩, the \emph{score} of ⟨15⟩ for ⟨16⟩ is the real number ⟨17⟩ and the \emph{attention weight} is the real number:
+@@ 76b8f7b19e
+⟨1⟩[Scaled dot-product attention]
+Let ⟨2⟩ and ⟨3⟩ be two positive integers, and ⟨4⟩, ⟨5⟩, ⟨6⟩ three real matrices with ⟨7⟩ rows and ⟨8⟩ columns, whose rows are denoted ⟨9⟩, ⟨10⟩ and ⟨11⟩. For all integers ⟨12⟩ and ⟨13⟩ between 1 and ⟨14⟩, the \emph{score} of ⟨15⟩ for ⟨16⟩ is the real number ⟨17⟩ and the \emph{attention weight} is the real number:
+@@ 9717ffb9e2
+The output of attention for token ⟨1⟩ is the vector ⟨2⟩. In matrix form, the matrix of outputs is ⟨3⟩, the softmax function being applied to each row.
+⟨4⟩
+@@ fa92c01e82
+The output of attention for token ⟨1⟩ is the vector ⟨2⟩. In matrix form, the matrix of outputs is ⟨3⟩, the softmax function being applied to each row.
+⟨4⟩
+@@ f9cbc0f59c
+The output of attention for token ⟨1⟩ is the vector ⟨2⟩. In matrix form, the matrix of outputs is ⟨3⟩, the softmax function being applied to each row.
+⟨4⟩
+@@ 508c4bd6e2
+⟨1⟩[Properties of the attention weights]
+With the notation of the previous definition, for every integer ⟨2⟩ between 1 and ⟨3⟩, the weights ⟨4⟩ are strictly positive and sum to 1: the output ⟨5⟩ is a weighted average of the values ⟨6⟩. If moreover the coordinates of ⟨7⟩ and ⟨8⟩ are independent random variables with mean zero and variance 1, then the score ⟨9⟩ has mean zero and variance 1.
+⟨10⟩
+@@ 83f56038bd
+⟨1⟩[Properties of the attention weights]
+With the notation of the previous definition, for every integer ⟨2⟩ between 1 and ⟨3⟩, the weights ⟨4⟩ are strictly positive and sum to 1: the output ⟨5⟩ is a weighted average of the values ⟨6⟩. If moreover the coordinates of ⟨7⟩ and ⟨8⟩ are independent random variables with mean zero and variance 1, then the score ⟨9⟩ has mean zero and variance 1.
+⟨10⟩
+@@ 1e9a6db4c1
+⟨1⟩
+⟨2⟩
+\item \textsc{Positivity.} For every ⟨3⟩, ⟨4⟩, and the denominator is a sum of strictly positive terms: ⟨5⟩.
+\item \textsc{Sum.} The weights ⟨6⟩ have the same denominator, equal to the sum of their numerators: they sum to 1, and ⟨7⟩ is a convex combination of the ⟨8⟩.
+\item \textsc{Variance of the score.} Denote by ⟨9⟩ and ⟨10⟩ the coordinates of ⟨11⟩ and ⟨12⟩. By independence, ⟨13⟩ and ⟨14⟩. The ⟨15⟩ products ⟨16⟩ are independent, so ⟨17⟩ has mean zero and variance ⟨18⟩, and ⟨19⟩, divided by ⟨20⟩, has mean zero and variance 1.
+⟨21⟩
+⟨22⟩
+@@ 5a21e08c1b
+⟨1⟩
+⟨2⟩
+\item \textsc{Positivity.} For every ⟨3⟩, ⟨4⟩, and the denominator is a sum of strictly positive terms: ⟨5⟩.
+\item \textsc{Sum.} The weights ⟨6⟩ have the same denominator, equal to the sum of their numerators: they sum to 1, and ⟨7⟩ is a convex combination of the ⟨8⟩.
+\item \textsc{Variance of the score.} Denote by ⟨9⟩ and ⟨10⟩ the coordinates of ⟨11⟩ and ⟨12⟩. By independence, ⟨13⟩ and ⟨14⟩. The ⟨15⟩ products ⟨16⟩ are independent, so ⟨17⟩ has mean zero and variance ⟨18⟩, and ⟨19⟩, divided by ⟨20⟩, has mean zero and variance 1.
+⟨21⟩
+⟨22⟩
+@@ 23159aa7d1
+Division by ⟨1⟩ is therefore not a detail: without it, the scores would have a standard deviation of the order of ⟨2⟩, that is 8 for ⟨3⟩, the softmax function would give a weight almost equal to 1 to the largest score and almost zero to the others, and learning, which adjusts the weights by small steps, would be paralysed.
+@@ e7d22134f3
+Division by ⟨1⟩ is therefore not a detail: without it, the scores would have a standard deviation of the order of ⟨2⟩, that is 8 for ⟨3⟩, the softmax function would give a weight almost equal to 1 to the largest score and almost zero to the others, and learning, which adjusts the weights by small steps, would be paralysed.
+@@ ca381ac8e2
+\subsubsection{A numerical example}
+@@ 34cae65142
+\subsubsection{A numerical example}
+@@ 43ff499234
+Take three tokens and suppose that the scores of the first are ⟨1⟩, ⟨2⟩ and ⟨3⟩. The exponentials are ⟨4⟩, ⟨5⟩ and ⟨6⟩, with sum ⟨7⟩. The attention weights are therefore ⟨8⟩, ⟨9⟩ and ⟨10⟩: the first token keeps mostly its own value, a quarter of that of the second and a tenth of that of the third. If the values are the two-coordinate vectors ⟨11⟩, ⟨12⟩ and ⟨13⟩, the output is ⟨14⟩. Adding 1 to all the scores changes nothing: the exponentials are all multiplied by ⟨15⟩, and their ratios are unchanged. Only the differences between scores matter.
+@@ dcc8daaf07
+Take three tokens and suppose that the scores of the first are ⟨1⟩, ⟨2⟩ and ⟨3⟩. The exponentials are ⟨4⟩, ⟨5⟩ and ⟨6⟩, with sum ⟨7⟩. The attention weights are therefore ⟨8⟩, ⟨9⟩ and ⟨10⟩: the first token keeps mostly its own value, a quarter of that of the second and a tenth of that of the third. If the values are the two-coordinate vectors ⟨11⟩, ⟨12⟩ and ⟨13⟩, the output is ⟨14⟩. Adding 1 to all the scores changes nothing: the exponentials are all multiplied by ⟨15⟩, and their ratios are unchanged. Only the differences between scores matter.
+@@ 4e25b12a12
+\subsubsection{Causal mask and multiple heads}
+@@ d4fd8fc831
+\subsubsection{Causal mask and multiple heads}
+@@ 56095a2592
+A model that generates text must not look into the future: to predict token ⟨1⟩, token ⟨2⟩ may consult only tokens ⟨3⟩. A \textbf{causal mask} is therefore imposed: the scores ⟨4⟩ are replaced by ⟨5⟩ for ⟨6⟩, so that the corresponding weights are zero. The matrix of attention weights is then lower triangular.
+@@ 9e645c7678
+A model that generates text must not look into the future: to predict token ⟨1⟩, token ⟨2⟩ may consult only tokens ⟨3⟩. A \textbf{causal mask} is therefore imposed: the scores ⟨4⟩ are replaced by ⟨5⟩ for ⟨6⟩, so that the corresponding weights are zero. The matrix of attention weights is then lower triangular.
+@@ 7e6d3d3894
+A single attention captures only one type of relation at a time. The Transformer computes several in parallel, the \textbf{heads}: each has its own matrices ⟨1⟩, ⟨2⟩ and ⟨3⟩, and can specialise, one in the link between a pronoun and its antecedent, another in the agreement of the verb with its subject, a third in the relative position of the tokens. With ⟨4⟩ heads of dimension ⟨5⟩, the outputs are concatenated then multiplied by a final matrix ⟨6⟩, square of order ⟨7⟩. The cost of attention grows as the square of the length of the text, since each token computes a score with all the others: doubling the length of the context multiplies this cost by four, which explains why the context window is limited and why long contexts are billed more.
+@@ 76749fc0cc
+A single attention captures only one type of relation at a time. The Transformer computes several in parallel, the \textbf{heads}: each has its own matrices ⟨1⟩, ⟨2⟩ and ⟨3⟩, and can specialise, one in the link between a pronoun and its antecedent, another in the agreement of the verb with its subject, a third in the relative position of the tokens. With ⟨4⟩ heads of dimension ⟨5⟩, the outputs are concatenated then multiplied by a final matrix ⟨6⟩, square of order ⟨7⟩. The cost of attention grows as the square of the length of the text, since each token computes a score with all the others: doubling the length of the context multiplies this cost by four, which explains why the context window is limited and why long contexts are billed more.
+@@ 798dec1df3
+⟨1⟩
+Attention lets each token draw information from the others: it compares its {query} with the {keys} of all the tokens through dot products divided by ⟨2⟩, turns these scores into positive weights summing to 1 with the softmax function, and receives the weighted average of the {values}. A causal mask forbids looking at the following tokens, and several heads capture several relations at once. The cost of attention grows as the square of the length of the text.
+⟨3⟩
+@@ a2e61e6f1c
+⟨1⟩
+Attention lets each token draw information from the others: it compares its {query} with the {keys} of all the tokens through dot products divided by ⟨2⟩, turns these scores into positive weights summing to 1 with the softmax function, and receives the weighted average of the {values}. A causal mask forbids looking at the following tokens, and several heads capture several relations at once. The cost of attention grows as the square of the length of the text.
+⟨3⟩
+### page Le bloc Transformer
+@@ T6ee861367b
+The Transformer block
+@@ 754d9c6b98
+\subsubsection{A layer of the model}
+@@ 050832ce39
+\subsubsection{A layer of the model}
+@@ d812fded90
+A Transformer stacks ⟨1⟩ layers of identical form, from a few dozen to more than a hundred depending on the size of the model. Each layer, or \textbf{block}, applies two successive treatments to the sequence of vectors. The first is multi-head attention: each token gathers information from the others. The second is a small neural network, the \textbf{feed-forward network}, applied to each token separately: it projects the vector into a space of larger dimension, generally ⟨2⟩, applies a non-linear function, then returns to dimension ⟨3⟩. It is often considered that attention moves information between tokens, while the feed-forward network processes it and stores a large share of the knowledge learnt.
+@@ 0985bf3375
+A Transformer stacks ⟨1⟩ layers of identical form, from a few dozen to more than a hundred depending on the size of the model. Each layer, or \textbf{block}, applies two successive treatments to the sequence of vectors. The first is multi-head attention: each token gathers information from the others. The second is a small neural network, the \textbf{feed-forward network}, applied to each token separately: it projects the vector into a space of larger dimension, generally ⟨2⟩, applies a non-linear function, then returns to dimension ⟨3⟩. It is often considered that attention moves information between tokens, while the feed-forward network processes it and stores a large share of the knowledge learnt.
+@@ 2a71e50acf
+Two devices make the stacking possible. \textbf{Residual connections} add to the output of each treatment the vector that entered it: if ⟨1⟩ is the vector of a token, the layer computes ⟨2⟩, then adds the output of the feed-forward network in the same way. Each layer thus only brings a correction to the vector, and information flows without being lost through dozens of layers. \textbf{Normalisation} centres and scales each vector before each treatment, which stabilises learning.
+@@ e7eae7920a
+Two devices make the stacking possible. \textbf{Residual connections} add to the output of each treatment the vector that entered it: if ⟨1⟩ is the vector of a token, the layer computes ⟨2⟩, then adds the output of the feed-forward network in the same way. Each layer thus only brings a correction to the vector, and information flows without being lost through dozens of layers. \textbf{Normalisation} centres and scales each vector before each treatment, which stabilises learning.
+@@ 16e7e4732e
+\subsubsection{From the last layer to the probability of the next token}
+@@ b0b1140505
+\subsubsection{From the last layer to the probability of the next token}
+@@ 90440d4c64
+At the output of the last layer, the vector of the last position summarises the whole preceding text. It is multiplied by a matrix with ⟨1⟩ rows and ⟨2⟩ columns, which gives a score, or \textbf{logit}, for each token of the vocabulary. The softmax function turns these ⟨3⟩ logits into a probability distribution: this is the model's prediction for the next token. A generative language model is therefore nothing other than a function that associates with any beginning of a text a probability distribution over its vocabulary.
+@@ 402400f5ba
+At the output of the last layer, the vector of the last position summarises the whole preceding text. It is multiplied by a matrix with ⟨1⟩ rows and ⟨2⟩ columns, which gives a score, or \textbf{logit}, for each token of the vocabulary. The softmax function turns these ⟨3⟩ logits into a probability distribution: this is the model's prediction for the next token. A generative language model is therefore nothing other than a function that associates with any beginning of a text a probability distribution over its vocabulary.
+@@ 19c98750c0
+\subsubsection{Counting the parameters}
+@@ 7bc14cc0d9
+\subsubsection{Counting the parameters}
+@@ 449bbba315
+The size of a model is measured by its number of parameters, which determines its memory and its computational cost (⟨1⟩). In a block, the four attention matrices ⟨2⟩, ⟨3⟩, ⟨4⟩ and ⟨5⟩, concatenated over all the heads, have ⟨6⟩ coefficients each, that is ⟨7⟩; the feed-forward network has two matrices of ⟨8⟩ coefficients, that is ⟨9⟩. A block therefore has about ⟨10⟩ parameters, and the model about:
+@@ 80cb524da6
+The size of a model is measured by its number of parameters, which determines its memory and its computational cost (⟨1⟩). In a block, the four attention matrices ⟨2⟩, ⟨3⟩, ⟨4⟩ and ⟨5⟩, concatenated over all the heads, have ⟨6⟩ coefficients each, that is ⟨7⟩; the feed-forward network has two matrices of ⟨8⟩ coefficients, that is ⟨9⟩. A block therefore has about ⟨10⟩ parameters, and the model about:
+@@ 9541e67d8a
+to which the embeddings are added. With ⟨1⟩ layers and ⟨2⟩, one obtains ⟨3⟩, that is about 174 billion parameters: this is the order of magnitude of the 2020 GPT-3 model, which had 175 billion. A model with 7 billion parameters corresponds for instance to ⟨4⟩ and ⟨5⟩, since ⟨6⟩.
+@@ bc31ff6951
+to which the embeddings are added. With ⟨1⟩ layers and ⟨2⟩, one obtains ⟨3⟩, that is about 174 billion parameters: this is the order of magnitude of the 2020 GPT-3 model, which had 175 billion. A model with 7 billion parameters corresponds for instance to ⟨4⟩ and ⟨5⟩, since ⟨6⟩.
+@@ d983fdcf81
+to which the embeddings are added. With ⟨1⟩ layers and ⟨2⟩, one obtains ⟨3⟩, that is about 174 billion parameters: this is the order of magnitude of the 2020 GPT-3 model, which had 175 billion. A model with 7 billion parameters corresponds for instance to ⟨4⟩ and ⟨5⟩, since ⟨6⟩.
+@@ 6aeba04237
+⟨1⟩
+A Transformer stacks {blocks}, each made of a multi-head attention and a feed-forward network, linked by residual connections and preceded by normalisation. The last layer gives a score for each token of the vocabulary, turned into a probability by the softmax function. A block has about ⟨2⟩ parameters, hence about ⟨3⟩ parameters for ⟨4⟩ blocks.
+⟨5⟩
+@@ e9bf44230b
+⟨1⟩
+A Transformer stacks {blocks}, each made of a multi-head attention and a feed-forward network, linked by residual connections and preceded by normalisation. The last layer gives a score for each token of the vocabulary, turned into a probability by the softmax function. A block has about ⟨2⟩ parameters, hence about ⟨3⟩ parameters for ⟨4⟩ blocks.
+⟨5⟩
+### page Apprendre à prédire le mot suivant
+@@ T48030fa74f
+Learning to predict the next word
+@@ 9d36d84157
+⟨1⟩ A newly created Transformer has randomly drawn parameters and produces meaningless text. It becomes a language model by learning, on a huge corpus, to predict the next token; it becomes a useful assistant through a second, shorter training on examples of dialogues and human preferences. Its predictions then remain to be turned into text, which calls for a few choices.
+@@ 35ab7cd827
+⟨1⟩ A newly created Transformer has randomly drawn parameters and produces meaningless text. It becomes a language model by learning, on a huge corpus, to predict the next token; it becomes a useful assistant through a second, shorter training on examples of dialogues and human preferences. Its predictions then remain to be turned into text, which calls for a few choices.
+### page Le pré-entraînement
+@@ Tbfaf1e4ea0
+Pre-training
+@@ c0b93698e5
+\subsubsection{The cross-entropy loss}
+@@ 85aa72b97f
+\subsubsection{The cross-entropy loss}
+@@ 72bfefddf9
+Denote by ⟨1⟩ the set of parameters of the model and by ⟨2⟩ the probability it assigns to token ⟨3⟩ given the tokens that precede it. On a text of ⟨4⟩ tokens, learning looks for the parameters that make the observed text as probable as possible: this is the principle of maximum likelihood. Maximising the probability of the text amounts to minimising the \textbf{cross-entropy loss}, the average of the negatives of the logarithms of the probabilities assigned to the right tokens:
+@@ a02f9912ba
+Denote by ⟨1⟩ the set of parameters of the model and by ⟨2⟩ the probability it assigns to token ⟨3⟩ given the tokens that precede it. On a text of ⟨4⟩ tokens, learning looks for the parameters that make the observed text as probable as possible: this is the principle of maximum likelihood. Maximising the probability of the text amounts to minimising the \textbf{cross-entropy loss}, the average of the negatives of the logarithms of the probabilities assigned to the right tokens:
+@@ 8aa21c5507
+If the model assigns probability 1 to the right token at each position, the loss is zero; if it assigns it a probability close to 0, the loss is very large. The loss is often summarised by the \textbf{perplexity} ⟨1⟩: it is the inverse of the geometric mean of the probabilities of the right tokens. A perplexity of 4 means that the model hesitates, on average, as if it were choosing at random between four equally likely tokens.
+@@ fd9de27aa1
+If the model assigns probability 1 to the right token at each position, the loss is zero; if it assigns it a probability close to 0, the loss is very large. The loss is often summarised by the \textbf{perplexity} ⟨1⟩: it is the inverse of the geometric mean of the probabilities of the right tokens. A perplexity of 4 means that the model hesitates, on average, as if it were choosing at random between four equally likely tokens.
+@@ 27550a7663
+If the model assigns probability 1 to the right token at each position, the loss is zero; if it assigns it a probability close to 0, the loss is very large. The loss is often summarised by the \textbf{perplexity} ⟨1⟩: it is the inverse of the geometric mean of the probabilities of the right tokens. A perplexity of 4 means that the model hesitates, on average, as if it were choosing at random between four equally likely tokens.
+@@ 4e4928ae87
+The loss is minimised by \textbf{gradient descent}: the derivative of ⟨1⟩ with respect to each parameter is computed by the backpropagation algorithm, then each parameter is moved by a small step in the direction that lowers the loss, and one starts again on a new batch of texts. The text is self-sufficient: each token serves as the right answer for the prediction made from the previous ones, without any human having to annotate anything. This is what makes it possible to train models on thousands of billions of tokens taken from the web, books, articles and code.
+@@ a6bf019e79
+The loss is minimised by \textbf{gradient descent}: the derivative of ⟨1⟩ with respect to each parameter is computed by the backpropagation algorithm, then each parameter is moved by a small step in the direction that lowers the loss, and one starts again on a new batch of texts. The text is self-sufficient: each token serves as the right answer for the prediction made from the previous ones, without any human having to annotate anything. This is what makes it possible to train models on thousands of billions of tokens taken from the web, books, articles and code.
+@@ 278dbf400e
+\subsubsection{The cost of training}
+@@ 2d2f553bbe
+\subsubsection{The cost of training}
+@@ e5b5156e00
+The computation of a pre-training is measured in operations on real numbers, or FLOP. For a model with ⟨1⟩ parameters trained on ⟨2⟩ tokens, it is approximately:
+@@ ccb192e14c
+The computation of a pre-training is measured in operations on real numbers, or FLOP. For a model with ⟨1⟩ parameters trained on ⟨2⟩ tokens, it is approximately:
+@@ 132e9a831e
+two operations per parameter and per token to compute the predictions, four to compute the gradients. For ⟨1⟩ parameters and ⟨2⟩ tokens, one obtains ⟨3⟩ operations. A data-centre graphics card that actually performs ⟨4⟩ of them per second would take ⟨5⟩ seconds, more than six years; a thousand cards manage it in a little over two days. This order of magnitude explains why only a few players train cutting-edge models, and why most organisations use already trained models.
+@@ f98097554e
+two operations per parameter and per token to compute the predictions, four to compute the gradients. For ⟨1⟩ parameters and ⟨2⟩ tokens, one obtains ⟨3⟩ operations. A data-centre graphics card that actually performs ⟨4⟩ of them per second would take ⟨5⟩ seconds, more than six years; a thousand cards manage it in a little over two days. This order of magnitude explains why only a few players train cutting-edge models, and why most organisations use already trained models.
+@@ 4daf0e8231
+two operations per parameter and per token to compute the predictions, four to compute the gradients. For ⟨1⟩ parameters and ⟨2⟩ tokens, one obtains ⟨3⟩ operations. A data-centre graphics card that actually performs ⟨4⟩ of them per second would take ⟨5⟩ seconds, more than six years; a thousand cards manage it in a little over two days. This order of magnitude explains why only a few players train cutting-edge models, and why most organisations use already trained models.
+@@ 67b30c6514
+\subsubsection{Scaling laws}
+@@ 860d9f5b87
+\subsubsection{Scaling laws}
+@@ 012ec6bfec
+\citet{Kaplan2020} observed that the loss of a language model falls steadily, according to a power law, when the number of parameters, the amount of data or the computation is increased: each tenfold increase in computation lowers the loss by a roughly constant amount. These \textbf{scaling laws} guided the race for model size. \citet{Hoffmann2022} then showed that, for a given computation, many models were too large and trained on too little data: the optimum lies at about twenty training tokens per parameter. Recent models go well beyond this ratio, because a smaller model trained for longer is cheaper to use, which matters as soon as it serves millions of requests.
+@@ af68b0d1b3
+\citet{Kaplan2020} observed that the loss of a language model falls steadily, according to a power law, when the number of parameters, the amount of data or the computation is increased: each tenfold increase in computation lowers the loss by a roughly constant amount. These \textbf{scaling laws} guided the race for model size. \citet{Hoffmann2022} then showed that, for a given computation, many models were too large and trained on too little data: the optimum lies at about twenty training tokens per parameter. Recent models go well beyond this ratio, because a smaller model trained for longer is cheaper to use, which matters as soon as it serves millions of requests.
+@@ 50cbd2f330
+⟨1⟩
+Pre-training adjusts the parameters to maximise the probability of the texts of the corpus, that is, to minimise the {cross-entropy loss}, whose exponential is the {perplexity}. It requires no annotation, each token serving as the answer to the prediction made from the previous ones. Its computation amounts to about ⟨2⟩ operations for ⟨3⟩ parameters and ⟨4⟩ tokens; the loss falls according to scaling laws as the size of the model, the data and the computation increase.
+⟨5⟩
+@@ 63a841d728
+⟨1⟩
+Pre-training adjusts the parameters to maximise the probability of the texts of the corpus, that is, to minimise the {cross-entropy loss}, whose exponential is the {perplexity}. It requires no annotation, each token serving as the answer to the prediction made from the previous ones. Its computation amounts to about ⟨2⟩ operations for ⟨3⟩ parameters and ⟨4⟩ tokens; the loss falls according to scaling laws as the size of the model, the data and the computation increase.
+⟨5⟩
+### page Ajustement et alignement
+@@ T19c0cf1477
+Fine-tuning and alignment
+@@ 493079a8bd
+\subsubsection{From language model to assistant}
+@@ 6e2df0aab0
+\subsubsection{From language model to assistant}
+@@ 04062b3d8c
+A model that has only been pre-trained continues texts plausibly, but does not answer questions: to \og What is the capital of Australia?\fg, it may reply with three other quiz questions, since that is a frequent continuation in its corpus. To turn it into an assistant, training continues on examples of dialogues written by humans, an instruction followed by the expected answer: this is \textbf{supervised fine-tuning}. The loss is the same cross-entropy, computed on the tokens of the answer only. A few tens of thousands of examples suffice, because the model already knows almost everything: it mainly learns a format and a behaviour.
+@@ 87192f5497
+A model that has only been pre-trained continues texts plausibly, but does not answer questions: to \og What is the capital of Australia?\fg, it may reply with three other quiz questions, since that is a frequent continuation in its corpus. To turn it into an assistant, training continues on examples of dialogues written by humans, an instruction followed by the expected answer: this is \textbf{supervised fine-tuning}. The loss is the same cross-entropy, computed on the tokens of the answer only. A few tens of thousands of examples suffice, because the model already knows almost everything: it mainly learns a format and a behaviour.
+@@ 7a44f7e927
+\subsubsection{Learning from human preferences}
+@@ 9e7d7e5fd8
+\subsubsection{Learning from human preferences}
+@@ 4a0ecab686
+It is easier to judge an answer than to write a perfect one. \textbf{Reinforcement learning from human feedback} (RLHF), whose implementation for assistants was described by \citet{Ouyang2022}, exploits this asymmetry in three stages. Annotators first compare, for the same question, two answers of the model and indicate their favourite. A \textbf{reward model} ⟨1⟩ that scores an answer is then trained, so that the probability of preferring answer ⟨2⟩ to answer ⟨3⟩ is ⟨4⟩, where ⟨5⟩ is the logistic function already met with the logit model. Finally, the model is adjusted to produce high-reward answers, while being penalised if it moves too far from the starting model, which prevents it from exploiting the flaws of the reward model. The direct preference optimisation method (DPO) of \citet{Rafailov2023} achieves a comparable result without an explicit reward model, by adjusting the model directly on the compared pairs.
+@@ 4a0a8431fe
+It is easier to judge an answer than to write a perfect one. \textbf{Reinforcement learning from human feedback} (RLHF), whose implementation for assistants was described by \citet{Ouyang2022}, exploits this asymmetry in three stages. Annotators first compare, for the same question, two answers of the model and indicate their favourite. A \textbf{reward model} ⟨1⟩ that scores an answer is then trained, so that the probability of preferring answer ⟨2⟩ to answer ⟨3⟩ is ⟨4⟩, where ⟨5⟩ is the logistic function already met with the logit model. Finally, the model is adjusted to produce high-reward answers, while being penalised if it moves too far from the starting model, which prevents it from exploiting the flaws of the reward model. The direct preference optimisation method (DPO) of \citet{Rafailov2023} achieves a comparable result without an explicit reward model, by adjusting the model directly on the compared pairs.
+@@ 42ea733d4e
+This \textbf{alignment} stage makes the model useful, honest as far as possible, and cautious with dangerous requests. It also shapes its style: length of answers, politeness, propensity to ask questions. Recent reasoning models add a reinforcement learning stage on problems whose answer can be checked automatically, in mathematics or programming: there the model learns to produce a long chain of reasoning before answering, which consumes more tokens but markedly improves results on difficult tasks (⟨1⟩).
+@@ 12183ba9c2
+This \textbf{alignment} stage makes the model useful, honest as far as possible, and cautious with dangerous requests. It also shapes its style: length of answers, politeness, propensity to ask questions. Recent reasoning models add a reinforcement learning stage on problems whose answer can be checked automatically, in mathematics or programming: there the model learns to produce a long chain of reasoning before answering, which consumes more tokens but markedly improves results on difficult tasks (⟨1⟩).
+@@ a3b9688d19
+⟨1⟩
+A pre-trained model continues texts without answering questions. {Supervised fine-tuning} on dialogues written by humans teaches it the format of an assistant; {reinforcement learning from human feedback} then adjusts it to produce the answers that annotators prefer, by means of a reward model. This alignment shapes the usefulness, caution and style of the model; reasoning models add learning on verifiable problems.
+⟨2⟩
+@@ de5bdb0b25
+⟨1⟩
+A pre-trained model continues texts without answering questions. {Supervised fine-tuning} on dialogues written by humans teaches it the format of an assistant; {reinforcement learning from human feedback} then adjusts it to produce the answers that annotators prefer, by means of a reward model. This alignment shapes the usefulness, caution and style of the model; reasoning models add learning on verifiable problems.
+⟨2⟩
+### page Générer du texte
+@@ T3760a2d237
+Generating text
+@@ 48a17ab7fb
+\subsubsection{The generation loop}
+@@ 188862f92a
+\subsubsection{The generation loop}
+@@ 8d85a4a445
+Generating a text means repeating the same operation: compute the probability distribution of the next token, choose a token according to this distribution, append it to the text, and start again with the longer text, until the model produces a special end token or the maximum length is reached. Each token produced requires a complete pass through the network, hence the generation speed, of the order of a few tens to a few hundreds of tokens per second, and the higher cost of output tokens. The model keeps in memory the keys and values already computed for the previous tokens, which avoids recomputing everything at each step.
+@@ 1fff940737
+Generating a text means repeating the same operation: compute the probability distribution of the next token, choose a token according to this distribution, append it to the text, and start again with the longer text, until the model produces a special end token or the maximum length is reached. Each token produced requires a complete pass through the network, hence the generation speed, of the order of a few tens to a few hundreds of tokens per second, and the higher cost of output tokens. The model keeps in memory the keys and values already computed for the previous tokens, which avoids recomputing everything at each step.
+@@ 57652f8c60
+\subsubsection{Choosing the next token}
+@@ 0848baf636
+\subsubsection{Choosing the next token}
+@@ 37ef51e714
+From the logits ⟨1⟩, the probability of token ⟨2⟩ at \textbf{temperature} ⟨3⟩ is:
+@@ 69c32851e5
+From the logits ⟨1⟩, the probability of token ⟨2⟩ at \textbf{temperature} ⟨3⟩ is:
+@@ 55413de418
+At temperature 1, one recovers the model's distribution. A low temperature accentuates the differences and concentrates probability on the most probable tokens; a high temperature flattens them and makes choices more varied. \textbf{Greedy decoding} always chooses the most probable token, which amounts to letting the temperature tend to 0: the text is stable, but tends to repeat itself. One generally prefers to draw at random according to the distribution ⟨1⟩, restricting oneself to the ⟨2⟩ most probable tokens (\emph{top-k}) or to the smallest set of tokens whose cumulative probability reaches a threshold ⟨3⟩ (\emph{top-p}, or nucleus sampling, proposed by \citet{Holtzman2020}). These generation parameters, set in programming interfaces, are presented in practice in ⟨4⟩.
+@@ 8dc735040e
+At temperature 1, one recovers the model's distribution. A low temperature accentuates the differences and concentrates probability on the most probable tokens; a high temperature flattens them and makes choices more varied. \textbf{Greedy decoding} always chooses the most probable token, which amounts to letting the temperature tend to 0: the text is stable, but tends to repeat itself. One generally prefers to draw at random according to the distribution ⟨1⟩, restricting oneself to the ⟨2⟩ most probable tokens (\emph{top-k}) or to the smallest set of tokens whose cumulative probability reaches a threshold ⟨3⟩ (\emph{top-p}, or nucleus sampling, proposed by \citet{Holtzman2020}). These generation parameters, set in programming interfaces, are presented in practice in ⟨4⟩.
+@@ 58089c7b8e
+At temperature 1, one recovers the model's distribution. A low temperature accentuates the differences and concentrates probability on the most probable tokens; a high temperature flattens them and makes choices more varied. \textbf{Greedy decoding} always chooses the most probable token, which amounts to letting the temperature tend to 0: the text is stable, but tends to repeat itself. One generally prefers to draw at random according to the distribution ⟨1⟩, restricting oneself to the ⟨2⟩ most probable tokens (\emph{top-k}) or to the smallest set of tokens whose cumulative probability reaches a threshold ⟨3⟩ (\emph{top-p}, or nucleus sampling, proposed by \citet{Holtzman2020}). These generation parameters, set in programming interfaces, are presented in practice in ⟨4⟩.
+@@ 77b91d80c7
+For example, if three tokens have logits 2, 1 and 0, their probabilities at temperature 1 are ⟨1⟩, ⟨2⟩ and ⟨3⟩, as in the attention example. At temperature ⟨4⟩, the logits divided by ⟨5⟩ are 4, 2 and 0, and the probabilities become ⟨6⟩, ⟨7⟩ and ⟨8⟩: the most probable token almost always wins. At temperature 2, they become ⟨9⟩, ⟨10⟩ and ⟨11⟩.
+@@ 8c46a49c09
+For example, if three tokens have logits 2, 1 and 0, their probabilities at temperature 1 are ⟨1⟩, ⟨2⟩ and ⟨3⟩, as in the attention example. At temperature ⟨4⟩, the logits divided by ⟨5⟩ are 4, 2 and 0, and the probabilities become ⟨6⟩, ⟨7⟩ and ⟨8⟩: the most probable token almost always wins. At temperature 2, they become ⟨9⟩, ⟨10⟩ and ⟨11⟩.
+@@ cbe99f30c5
+\subsubsection{Why a model gets things wrong}
+@@ eca5b1cbf6
+\subsubsection{Why a model gets things wrong}
+@@ 136b7bf710
+The model produces the most plausible text given its training, not the true text. Most of the time the two coincide, because the texts of the corpus mostly say accurate things. But when a piece of information is rare in the corpus, absent, later than the training, or when the question calls for a precise detail that the model does not have, the most plausible continuation may be false while looking like an accurate answer: a plausible but non-existent bibliographic reference, a figure of the right order of magnitude but inexact. These \textbf{hallucinations} are not occasional breakdowns: they follow from the very principle of generation, which consults no database of facts. They are reduced by providing the model with the relevant documents (⟨1⟩), by giving it access to search or computation tools, and by checking the statements that matter.
+@@ 6be5268a5c
+The model produces the most plausible text given its training, not the true text. Most of the time the two coincide, because the texts of the corpus mostly say accurate things. But when a piece of information is rare in the corpus, absent, later than the training, or when the question calls for a precise detail that the model does not have, the most plausible continuation may be false while looking like an accurate answer: a plausible but non-existent bibliographic reference, a figure of the right order of magnitude but inexact. These \textbf{hallucinations} are not occasional breakdowns: they follow from the very principle of generation, which consults no database of facts. They are reduced by providing the model with the relevant documents (⟨1⟩), by giving it access to search or computation tools, and by checking the statements that matter.
+@@ c3a1801c54
+⟨1⟩
+A model generates a text token by token: it computes the distribution of the next token, chooses one, appends it and starts again. The {temperature} sets the dispersion of this distribution; greedy decoding always takes the most probable token, {top-k} or {top-p} sampling draws at random among the most probable. The model produces the plausible, not the true: {hallucinations} follow from this principle, and are fought by providing sources, tools and verification.
+⟨2⟩
+@@ 85c10ecd05
+⟨1⟩
+A model generates a text token by token: it computes the distribution of the next token, chooses one, appends it and starts again. The {temperature} sets the dispersion of this distribution; greedy decoding always takes the most probable token, {top-k} or {top-p} sampling draws at random among the most probable. The model produces the plausible, not the true: {hallucinations} follow from this principle, and are fought by providing sources, tools and verification.
+⟨2⟩
+### page Conclusion : ce qu'il faut retenir des fondements
+@@ T39d387a679
+Conclusion: what to remember about the foundations
+@@ 97bb37e39e
+A generative language model splits text into tokens, represents each token by a vector, transforms these vectors through a stack of Transformer blocks where attention moves information between tokens, and computes the probability distribution of the next token. It learns by predicting the next token on a huge corpus, becomes an assistant through supervised fine-tuning and learning from human preferences, and generates a text by drawing one token after another. It thus produces the plausible, which is not always the true.
+@@ c6c197a64a
+A generative language model splits text into tokens, represents each token by a vector, transforms these vectors through a stack of Transformer blocks where attention moves information between tokens, and computes the probability distribution of the next token. It learns by predicting the next token on a huge corpus, becomes an assistant through supervised fine-tuning and learning from human preferences, and generates a text by drawing one token after another. It thus produces the plausible, which is not always the true.
+@@ 9e8a2c9dda
+\subsubsection{The steps of the computation}
+@@ 762a08f369
+\subsubsection{The steps of the computation}
+@@ 035d9bb0fe
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Step & What is computed & Order of magnitude\\
+⟨4⟩
+Tokenisation & sequence of integers & 3 to 4 characters per token in English\\
+Embeddings & one vector per token & ⟨5⟩ from 1~000 to 16~000\\
+Attention & weighted average of the values & cost in ⟨6⟩\\
+Transformer block & attention, network, residuals & about ⟨7⟩ parameters\\
+Output & distribution of the next token & ⟨8⟩ from 30~000 to 200~000\\
+⟨9⟩
+⟨10⟩
+⟨11⟩
+@@ 2c310a7a2e
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Step & What is computed & Order of magnitude\\
+⟨4⟩
+Tokenisation & sequence of integers & 3 to 4 characters per token in English\\
+Embeddings & one vector per token & ⟨5⟩ from 1~000 to 16~000\\
+Attention & weighted average of the values & cost in ⟨6⟩\\
+Transformer block & attention, network, residuals & about ⟨7⟩ parameters\\
+Output & distribution of the next token & ⟨8⟩ from 30~000 to 200~000\\
+⟨9⟩
+⟨10⟩
+⟨11⟩
+@@ e1c535098b
+\subsubsection{The formulas to know}
+@@ 355e4d1575
+\subsubsection{The formulas to know}
+@@ e83d0ec1a6
+Attention is written ⟨1⟩; a model with ⟨2⟩ blocks of dimension ⟨3⟩ has about ⟨4⟩ parameters; its pre-training on ⟨5⟩ tokens requires about ⟨6⟩ operations; the cross-entropy loss is the average of the ⟨7⟩ and the perplexity its exponential; the temperature ⟨8⟩ divides the logits before the softmax function.
+@@ ab03164184
+Attention is written ⟨1⟩; a model with ⟨2⟩ blocks of dimension ⟨3⟩ has about ⟨4⟩ parameters; its pre-training on ⟨5⟩ tokens requires about ⟨6⟩ operations; the cross-entropy loss is the average of the ⟨7⟩ and the perplexity its exponential; the temperature ⟨8⟩ divides the logits before the softmax function.
+@@ 518bd292ec
+\subsubsection{Standard method}
+@@ 5cdaeefa3f
+\subsubsection{Standard method}
+@@ 4aac26e067
+⟨1⟩
+\item Estimate the length of a text in tokens before sending it to a model, to anticipate its cost and check that it fits in the context window.
+\item Choose a low temperature for tasks that require consistency, a higher one for creative tasks.
+\item Provide the model with the documents it needs rather than relying on its memory.
+\item Check facts, figures and references, which the model may produce plausibly but wrongly.
+⟨2⟩
+@@ 7b8d163b35
+⟨1⟩
+\item Estimate the length of a text in tokens before sending it to a model, to anticipate its cost and check that it fits in the context window.
+\item Choose a low temperature for tasks that require consistency, a higher one for creative tasks.
+\item Provide the model with the documents it needs rather than relying on its memory.
+\item Check facts, figures and references, which the model may produce plausibly but wrongly.
+⟨2⟩
+@@ 3768293114
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Confusing words and tokens when estimating a cost or a context window.
+\item Believing that a model consults a knowledge base: it computes probabilities from its parameters.
+\item Thinking that a zero temperature guarantees accuracy: it only guarantees consistency.
+\item Attributing the model's knowledge to alignment, whereas it comes mostly from pre-training.
+⟨3⟩
+⟨4⟩
+@@ 03261a952b
+⟨1⟩[Common mistakes]
+⟨2⟩
+\item Confusing words and tokens when estimating a cost or a context window.
+\item Believing that a model consults a knowledge base: it computes probabilities from its parameters.
+\item Thinking that a zero temperature guarantees accuracy: it only guarantees consistency.
+\item Attributing the model's knowledge to alignment, whereas it comes mostly from pre-training.
+⟨3⟩
+⟨4⟩

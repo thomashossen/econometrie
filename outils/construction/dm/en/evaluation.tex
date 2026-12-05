@@ -4,7 +4,7 @@ The previous subsection set out the principle: a model is trained on a training 
 
 \subsubsection{The bias-variance trade-off}
 
-Assume that the variable to be predicted can be written $Y=g(X)+\varepsilon$, where $g$ is an unknown function and $\varepsilon$ a noise independent of $X$, with zero expectation and variance $\sigma^2$. From a training set $\mathcal S$, itself random, a predictor $\widehat g$ is built: it depends on the training set, and would change if another sample were available. Its quality at a point $x$ is measured by the squared prediction error of a new observation $Y$ taken at that point, independent of $\mathcal S$, the expectation bearing on both $\mathcal S$ and $Y$.
+Assume that the variable to be predicted can be written $Y=g(X)+u$, where $g$ is an unknown function and $u$ a noise independent of $X$, with zero expectation and variance $\sigma^2$. From a training set $\mathcal S$, itself random, a predictor $\widehat g$ is built: it depends on the training set, and would change if another sample were available. Its quality at a point $x$ is measured by the squared prediction error of a new observation $Y$ taken at that point, independent of $\mathcal S$, the expectation bearing on both $\mathcal S$ and $Y$.
 
 \begin{prop}[Bias-variance decomposition]
 At every point $x$, the squared prediction error breaks down into three non-negative terms:
@@ -13,7 +13,7 @@ $$\E{\left(Y-\widehat g(x)\right)^2}=\sigma^2+\left(g(x)-\E{\widehat g(x)}\right
 
 \begin{proof}
 \begin{itemize}[leftmargin=*]
-\item \textsc{Separating the noise.} Write $Y-\widehat g(x)=\varepsilon+\left(g(x)-\widehat g(x)\right)$. The noise $\varepsilon$ of the new observation is independent of $\mathcal S$, hence of $\widehat g(x)$, and has zero expectation: the cross product has zero expectation, and $\E{\left(Y-\widehat g(x)\right)^2}=\sigma^2+\E{\left(g(x)-\widehat g(x)\right)^2}$.
+\item \textsc{Separating the noise.} Write $Y-\widehat g(x)=u+\left(g(x)-\widehat g(x)\right)$. The noise $u$ of the new observation is independent of $\mathcal S$, hence of $\widehat g(x)$, and has zero expectation: the cross product has zero expectation, and $\E{\left(Y-\widehat g(x)\right)^2}=\sigma^2+\E{\left(g(x)-\widehat g(x)\right)^2}$.
 \item \textsc{Separating bias and variance.} Set $m:=\E{\widehat g(x)}$ and write $g(x)-\widehat g(x)=\left(g(x)-m\right)+\left(m-\widehat g(x)\right)$. The first term is deterministic and the second has zero expectation: the cross product again has zero expectation, and $\E{\left(g(x)-\widehat g(x)\right)^2}=\left(g(x)-m\right)^2+\Var{\widehat g(x)}$.
 \end{itemize}
 \end{proof}

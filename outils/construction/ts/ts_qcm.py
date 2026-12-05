@@ -11,8 +11,8 @@ FR['6.1.1'] = dict(
              'Un bruit blanc est stationnaire ; une marche aléatoire ne l’est pas, car sa variance \\(t\\sigma^2\\) croît avec le temps.'],
     qcm=[('Pourquoi a-t-on besoin de l’hypothèse de stationnarité ?', ['Pour pouvoir estimer les moments par des moyennes au cours du temps, à partir d’une seule trajectoire', 'Pour que les observations soient indépendantes', 'Pour que la série soit gaussienne', 'Pour que la série ait une tendance'], 0,
           'On n’observe qu’une réalisation de chaque \\(X_t\\) : sans stationnarité, on ne peut pas remplacer la moyenne sur les réalisations par une moyenne sur les dates.'),
-         ('La marche aléatoire \\(X_t=X_{t-1}+\\varepsilon_t\\), avec \\(X_0=0\\), a une variance égale à :', ['\\(\\sigma^2\\)', '\\(t\\sigma^2\\)', '\\(\\sigma^2/(1-t)\\)', '\\(t^2\\sigma^2\\)'], 1,
-          'On a \\(X_t=\\varepsilon_1+\\cdots+\\varepsilon_t\\), somme de \\(t\\) chocs non corrélés de variance \\(\\sigma^2\\).'),
+         ('La marche aléatoire \\(X_t=X_{t-1}+v_t\\), avec \\(X_0=0\\), a une variance égale à :', ['\\(\\sigma^2\\)', '\\(t\\sigma^2\\)', '\\(\\sigma^2/(1-t)\\)', '\\(t^2\\sigma^2\\)'], 1,
+          'On a \\(X_t=v_1+\\cdots+v_t\\), somme de \\(t\\) chocs non corrélés de variance \\(\\sigma^2\\).'),
          ('Un processus faiblement stationnaire est toujours strictement stationnaire.', VF, 1,
           'C’est faux en général : la stationnarité faible ne porte que sur les moments d’ordre un et deux. L’équivalence vaut pour les processus gaussiens.')])
 EN['6.1.1'] = dict(
@@ -21,8 +21,8 @@ EN['6.1.1'] = dict(
              'White noise is stationary; a random walk is not, because its variance \\(t\\sigma^2\\) grows with time.'],
     qcm=[('Why is the stationarity assumption needed?', ['To estimate moments by averages over time, from a single path', 'To make the observations independent', 'To make the series Gaussian', 'To give the series a trend'], 0,
           'Only one realisation of each \\(X_t\\) is observed: without stationarity, the average over realisations cannot be replaced by an average over dates.'),
-         ('The random walk \\(X_t=X_{t-1}+\\varepsilon_t\\), with \\(X_0=0\\), has variance:', ['\\(\\sigma^2\\)', '\\(t\\sigma^2\\)', '\\(\\sigma^2/(1-t)\\)', '\\(t^2\\sigma^2\\)'], 1,
-          'We have \\(X_t=\\varepsilon_1+\\cdots+\\varepsilon_t\\), a sum of \\(t\\) uncorrelated shocks with variance \\(\\sigma^2\\).'),
+         ('The random walk \\(X_t=X_{t-1}+v_t\\), with \\(X_0=0\\), has variance:', ['\\(\\sigma^2\\)', '\\(t\\sigma^2\\)', '\\(\\sigma^2/(1-t)\\)', '\\(t^2\\sigma^2\\)'], 1,
+          'We have \\(X_t=v_1+\\cdots+v_t\\), a sum of \\(t\\) uncorrelated shocks with variance \\(\\sigma^2\\).'),
          ('A weakly stationary process is always strictly stationary.', TF, 1,
           'False in general: weak stationarity only concerns first- and second-order moments. The two notions coincide for Gaussian processes.')])
 
@@ -51,7 +51,7 @@ FR['6.1.3'] = dict(
     retenir=['L’opérateur retard vérifie \\(LX_t=X_{t-1}\\) ; \\(\\Delta=1-L\\) est l’opérateur de différence.',
              'Un filtre linéaire à coefficients absolument sommables transforme un processus stationnaire en processus stationnaire.',
              'Théorème de Wold : tout processus stationnaire non déterministe est une moyenne mobile infinie de ses innovations, plus une composante déterministe.'],
-    qcm=[('La relation \\(X_t=0{,}5X_{t-1}+\\varepsilon_t\\) s’écrit :', ['\\((1+0{,}5L)X_t=\\varepsilon_t\\)', '\\((1-0{,}5L)X_t=\\varepsilon_t\\)', '\\(0{,}5LX_t=\\varepsilon_t\\)', '\\(\\Delta X_t=0{,}5\\varepsilon_t\\)'], 1,
+    qcm=[('La relation \\(X_t=0{,}5X_{t-1}+v_t\\) s’écrit :', ['\\((1+0{,}5L)X_t=v_t\\)', '\\((1-0{,}5L)X_t=v_t\\)', '\\(0{,}5LX_t=v_t\\)', '\\(\\Delta X_t=0{,}5v_t\\)'], 1,
           'On fait passer \\(0{,}5X_{t-1}=0{,}5LX_t\\) à gauche : \\(X_t-0{,}5LX_t=(1-0{,}5L)X_t\\).'),
          ('Pour \\(|\\phi|<1\\), l’inverse de \\(1-\\phi L\\) est :', ['\\(1+\\phi L\\)', '\\(\\sum_{j\\geq 0}\\phi^jL^j\\)', '\\(\\sum_{j\\geq 0}(-\\phi)^jL^j\\)', '\\(1/(1-\\phi)\\)'], 1,
           'C’est la série géométrique en \\(\\phi L\\), qui converge car \\(|\\phi|<1\\).'),
@@ -61,7 +61,7 @@ EN['6.1.3'] = dict(
     retenir=['The lag operator satisfies \\(LX_t=X_{t-1}\\); \\(\\Delta=1-L\\) is the difference operator.',
              'A linear filter with absolutely summable coefficients turns a stationary process into a stationary process.',
              'Wold’s theorem: every non-deterministic stationary process is an infinite moving average of its innovations, plus a deterministic component.'],
-    qcm=[('The relation \\(X_t=0{,}5X_{t-1}+\\varepsilon_t\\) can be written:', ['\\((1+0{,}5L)X_t=\\varepsilon_t\\)', '\\((1-0{,}5L)X_t=\\varepsilon_t\\)', '\\(0{,}5LX_t=\\varepsilon_t\\)', '\\(\\Delta X_t=0{,}5\\varepsilon_t\\)'], 1,
+    qcm=[('The relation \\(X_t=0{,}5X_{t-1}+v_t\\) can be written:', ['\\((1+0{,}5L)X_t=v_t\\)', '\\((1-0{,}5L)X_t=v_t\\)', '\\(0{,}5LX_t=v_t\\)', '\\(\\Delta X_t=0{,}5v_t\\)'], 1,
           'Move \\(0{,}5X_{t-1}=0{,}5LX_t\\) to the left-hand side: \\(X_t-0{,}5LX_t=(1-0{,}5L)X_t\\).'),
          ('For \\(|\\phi|<1\\), the inverse of \\(1-\\phi L\\) is:', ['\\(1+\\phi L\\)', '\\(\\sum_{j\\geq 0}\\phi^jL^j\\)', '\\(\\sum_{j\\geq 0}(-\\phi)^jL^j\\)', '\\(1/(1-\\phi)\\)'], 1,
           'It is the geometric series in \\(\\phi L\\), which converges because \\(|\\phi|<1\\).'),
@@ -93,7 +93,7 @@ FR['6.2.1'] = dict(
     retenir=['Un MA\\((q)\\) est toujours stationnaire ; \\(\\gamma(h)=\\sigma^2\\sum_{j=0}^{q-h}\\theta_j\\theta_{j+h}\\) pour \\(h\\leq q\\), et 0 au-delà.',
              'Pour un MA(1), \\(\\rho(1)=\\theta/(1+\\theta^2)\\), toujours compris entre \\(-1/2\\) et \\(1/2\\).',
              'On retient la représentation inversible (racines de \\(\\Theta\\) hors du disque unité, \\(|\\theta|<1\\) pour un MA(1)), qui rend le modèle identifiable.'],
-    qcm=[('Pour \\(X_t=\\varepsilon_t+0{,}5\\varepsilon_{t-1}\\), \\(\\rho(1)\\) vaut :', ['0,5', '0,4', '0,25', '0,2'], 1,
+    qcm=[('Pour \\(X_t=v_t+0{,}5v_{t-1}\\), \\(\\rho(1)\\) vaut :', ['0,5', '0,4', '0,25', '0,2'], 1,
           '\\(\\rho(1)=0{,}5/(1+0{,}25)=0{,}4\\).'),
          ('L’autocorrélation d’un MA(2) est nulle :', ['à partir de l’ordre 1', 'à partir de l’ordre 2', 'à partir de l’ordre 3', 'jamais'], 2,
           '\\(\\gamma(h)=0\\) pour \\(h>q=2\\) : \\(X_t\\) et \\(X_{t+3}\\) ne partagent aucun choc.'),
@@ -103,7 +103,7 @@ EN['6.2.1'] = dict(
     retenir=['An MA\\((q)\\) is always stationary; \\(\\gamma(h)=\\sigma^2\\sum_{j=0}^{q-h}\\theta_j\\theta_{j+h}\\) for \\(h\\leq q\\), and 0 beyond.',
              'For an MA(1), \\(\\rho(1)=\\theta/(1+\\theta^2)\\), always between \\(-1/2\\) and \\(1/2\\).',
              'The invertible representation is retained (roots of \\(\\Theta\\) outside the unit disc, \\(|\\theta|<1\\) for an MA(1)), which makes the model identifiable.'],
-    qcm=[('For \\(X_t=\\varepsilon_t+0{,}5\\varepsilon_{t-1}\\), \\(\\rho(1)\\) equals:', ['0,5', '0,4', '0,25', '0,2'], 1,
+    qcm=[('For \\(X_t=v_t+0{,}5v_{t-1}\\), \\(\\rho(1)\\) equals:', ['0,5', '0,4', '0,25', '0,2'], 1,
           '\\(\\rho(1)=0{,}5/(1+0{,}25)=0{,}4\\).'),
          ('The autocorrelation of an MA(2) is zero:', ['from order 1 onwards', 'from order 2 onwards', 'from order 3 onwards', 'never'], 2,
           '\\(\\gamma(h)=0\\) for \\(h>q=2\\): \\(X_t\\) and \\(X_{t+3}\\) share no shock.'),
@@ -114,7 +114,7 @@ FR['6.2.2'] = dict(
     retenir=['AR(1) avec \\(|\\phi|<1\\) : \\(\\mu=c/(1-\\phi)\\), \\(\\gamma(0)=\\sigma^2/(1-\\phi^2)\\) et \\(\\rho(h)=\\phi^h\\).',
              'Un AR\\((p)\\) est stationnaire si et seulement si toutes les racines de \\(\\Phi\\) sont de module strictement supérieur à 1.',
              'Équations de Yule-Walker : \\(\\rho(h)=\\phi_1\\rho(h-1)+\\cdots+\\phi_p\\rho(h-p)\\) ; l’autocorrélation partielle est nulle au-delà de l’ordre \\(p\\).'],
-    qcm=[('Pour \\(X_t=2+0{,}6X_{t-1}+\\varepsilon_t\\), la moyenne vaut :', ['2', '3,33', '5', '1,2'], 2,
+    qcm=[('Pour \\(X_t=2+0{,}6X_{t-1}+v_t\\), la moyenne vaut :', ['2', '3,33', '5', '1,2'], 2,
           '\\(\\mu=c/(1-\\phi)=2/0{,}4=5\\).'),
          ('Lequel de ces AR(2) est stationnaire ?', ['\\(\\phi_1=0{,}5\\), \\(\\phi_2=0{,}6\\)', '\\(\\phi_1=0{,}5\\), \\(\\phi_2=0{,}3\\)', '\\(\\phi_1=1{,}2\\), \\(\\phi_2=-0{,}1\\)', '\\(\\phi_1=0\\), \\(\\phi_2=1\\)'], 1,
           'Il faut \\(\\phi_1+\\phi_2<1\\), \\(\\phi_2-\\phi_1<1\\) et \\(|\\phi_2|<1\\) : seul \\((0{,}5\\,;0{,}3)\\) vérifie les trois.'),
@@ -124,7 +124,7 @@ EN['6.2.2'] = dict(
     retenir=['AR(1) with \\(|\\phi|<1\\): \\(\\mu=c/(1-\\phi)\\), \\(\\gamma(0)=\\sigma^2/(1-\\phi^2)\\) and \\(\\rho(h)=\\phi^h\\).',
              'An AR\\((p)\\) is stationary if and only if all the roots of \\(\\Phi\\) have modulus strictly greater than 1.',
              'Yule-Walker equations: \\(\\rho(h)=\\phi_1\\rho(h-1)+\\cdots+\\phi_p\\rho(h-p)\\); the partial autocorrelation is zero beyond order \\(p\\).'],
-    qcm=[('For \\(X_t=2+0{,}6X_{t-1}+\\varepsilon_t\\), the mean equals:', ['2', '3,33', '5', '1,2'], 2,
+    qcm=[('For \\(X_t=2+0{,}6X_{t-1}+v_t\\), the mean equals:', ['2', '3,33', '5', '1,2'], 2,
           '\\(\\mu=c/(1-\\phi)=2/0{,}4=5\\).'),
          ('Which of these AR(2) processes is stationary?', ['\\(\\phi_1=0{,}5\\), \\(\\phi_2=0{,}6\\)', '\\(\\phi_1=0{,}5\\), \\(\\phi_2=0{,}3\\)', '\\(\\phi_1=1{,}2\\), \\(\\phi_2=-0{,}1\\)', '\\(\\phi_1=0\\), \\(\\phi_2=1\\)'], 1,
           'We need \\(\\phi_1+\\phi_2<1\\), \\(\\phi_2-\\phi_1<1\\) and \\(|\\phi_2|<1\\): only \\((0{,}5\\,;0{,}3)\\) satisfies all three.'),
@@ -132,25 +132,25 @@ EN['6.2.2'] = dict(
           'For an AR\\((p)\\), \\(r(p)=\\phi_p\\) and \\(r(h)=0\\) beyond.')])
 
 FR['6.2.3'] = dict(
-    retenir=['Un ARMA\\((p,q)\\) s’écrit \\(\\Phi(L)X_t=c+\\Theta(L)\\varepsilon_t\\), sans racine commune entre \\(\\Phi\\) et \\(\\Theta\\).',
+    retenir=['Un ARMA\\((p,q)\\) s’écrit \\(\\Phi(L)X_t=c+\\Theta(L)v_t\\), sans racine commune entre \\(\\Phi\\) et \\(\\Theta\\).',
              'Racines de \\(\\Phi\\) hors du disque unité : causalité (moyenne mobile infinie) ; racines de \\(\\Theta\\) hors du disque unité : inversibilité.',
              'AR : autocorrélation partielle coupée après \\(p\\) ; MA : autocorrélation coupée après \\(q\\) ; ARMA : les deux décroissent progressivement.'],
     qcm=[('Un corrélogramme qui décroît géométriquement et un corrélogramme partiel nul après le premier retard suggèrent :', ['un MA(1)', 'un AR(1)', 'un bruit blanc', 'une marche aléatoire'], 1,
           'Coupure de l’autocorrélation partielle après \\(p=1\\) et décroissance de l’autocorrélation : c’est la signature d’un AR(1).'),
          ('Pour un ARMA(1,1), \\(\\psi_1\\) vaut :', ['\\(\\phi\\)', '\\(\\theta\\)', '\\(\\phi+\\theta\\)', '\\(\\phi\\theta\\)'], 2,
           'En identifiant \\((1-\\phi L)\\sum\\psi_jL^j=1+\\theta L\\), on obtient \\(\\psi_1-\\phi=\\theta\\).'),
-         ('Le processus \\((1-0{,}5L)X_t=(1-0{,}5L)\\varepsilon_t\\) est un ARMA(1,1).', VF, 1,
-          'Les deux polynômes ont une racine commune : en simplifiant, \\(X_t=\\varepsilon_t\\) est un bruit blanc.')])
+         ('Le processus \\((1-0{,}5L)X_t=(1-0{,}5L)v_t\\) est un ARMA(1,1).', VF, 1,
+          'Les deux polynômes ont une racine commune : en simplifiant, \\(X_t=v_t\\) est un bruit blanc.')])
 EN['6.2.3'] = dict(
-    retenir=['An ARMA\\((p,q)\\) is written \\(\\Phi(L)X_t=c+\\Theta(L)\\varepsilon_t\\), with no common root between \\(\\Phi\\) and \\(\\Theta\\).',
+    retenir=['An ARMA\\((p,q)\\) is written \\(\\Phi(L)X_t=c+\\Theta(L)v_t\\), with no common root between \\(\\Phi\\) and \\(\\Theta\\).',
              'Roots of \\(\\Phi\\) outside the unit disc: causality (infinite moving average); roots of \\(\\Theta\\) outside the unit disc: invertibility.',
              'AR: partial autocorrelation cut off after \\(p\\); MA: autocorrelation cut off after \\(q\\); ARMA: both decay gradually.'],
     qcm=[('A correlogram that decays geometrically and a partial correlogram that is zero after the first lag suggest:', ['an MA(1)', 'an AR(1)', 'a white noise', 'a random walk'], 1,
           'A partial autocorrelation cut off after \\(p=1\\) and a decaying autocorrelation: this is the signature of an AR(1).'),
          ('For an ARMA(1,1), \\(\\psi_1\\) equals:', ['\\(\\phi\\)', '\\(\\theta\\)', '\\(\\phi+\\theta\\)', '\\(\\phi\\theta\\)'], 2,
           'Identifying \\((1-\\phi L)\\sum\\psi_jL^j=1+\\theta L\\) gives \\(\\psi_1-\\phi=\\theta\\).'),
-         ('The process \\((1-0{,}5L)X_t=(1-0{,}5L)\\varepsilon_t\\) is an ARMA(1,1).', TF, 1,
-          'The two polynomials share a root: after simplification, \\(X_t=\\varepsilon_t\\) is a white noise.')])
+         ('The process \\((1-0{,}5L)X_t=(1-0{,}5L)v_t\\) is an ARMA(1,1).', TF, 1,
+          'The two polynomials share a root: after simplification, \\(X_t=v_t\\) is a white noise.')])
 
 FR['6.2.4'] = dict(
     retenir=['Méthode de Box et Jenkins : stationnarisation, identification, estimation, validation, et retour à l’identification si besoin.',
@@ -199,9 +199,9 @@ FR['6.3.1'] = dict(
              'On retire la tendance d’un processus TS, on différencie un processus I(1) ; différencier un TS crée un MA non inversible.',
              'Régresser l’une sur l’autre deux marches aléatoires indépendantes donne une régression fallacieuse : \\(R^2\\) élevé, Student significatif, Durbin-Watson faible.'],
     qcm=[('Dans un modèle DS, l’effet d’un choc sur le niveau de la série est :', ['transitoire', 'permanent', 'nul', 'négatif'], 1,
-          'Chaque choc s’ajoute définitivement : \\(X_t=X_0+bt+\\varepsilon_1+\\cdots+\\varepsilon_t\\).'),
-         ('Si \\(X_t=a+bt+\\varepsilon_t\\), la série \\(\\Delta X_t\\) est :', ['un bruit blanc', 'un MA(1) de paramètre \\(-1\\)', 'une marche aléatoire', 'un AR(1)'], 1,
-          '\\(\\Delta X_t=b+\\varepsilon_t-\\varepsilon_{t-1}\\) : un MA(1) non inversible.'),
+          'Chaque choc s’ajoute définitivement : \\(X_t=X_0+bt+v_1+\\cdots+v_t\\).'),
+         ('Si \\(X_t=a+bt+v_t\\), la série \\(\\Delta X_t\\) est :', ['un bruit blanc', 'un MA(1) de paramètre \\(-1\\)', 'une marche aléatoire', 'un AR(1)'], 1,
+          '\\(\\Delta X_t=b+v_t-v_{t-1}\\) : un MA(1) non inversible.'),
          ('Selon Phillips, dans une régression fallacieuse, la statistique de Student de la pente diverge quand \\(n\\) augmente.', VF, 0,
           'Elle diverge à la vitesse \\(\\sqrt{n}\\) : le rejet à tort devient presque certain sur de longues séries.')])
 EN['6.3.1'] = dict(
@@ -209,9 +209,9 @@ EN['6.3.1'] = dict(
              'A TS process is detrended, an I(1) process is differenced; differencing a TS process creates a non-invertible MA.',
              'Regressing two independent random walks on each other gives a spurious regression: high \\(R^2\\), significant t-statistic, low Durbin-Watson.'],
     qcm=[('In a DS model, the effect of a shock on the level of the series is:', ['transitory', 'permanent', 'zero', 'negative'], 1,
-          'Each shock is added for good: \\(X_t=X_0+bt+\\varepsilon_1+\\cdots+\\varepsilon_t\\).'),
-         ('If \\(X_t=a+bt+\\varepsilon_t\\), the series \\(\\Delta X_t\\) is:', ['a white noise', 'an MA(1) with parameter \\(-1\\)', 'a random walk', 'an AR(1)'], 1,
-          '\\(\\Delta X_t=b+\\varepsilon_t-\\varepsilon_{t-1}\\): a non-invertible MA(1).'),
+          'Each shock is added for good: \\(X_t=X_0+bt+v_1+\\cdots+v_t\\).'),
+         ('If \\(X_t=a+bt+v_t\\), the series \\(\\Delta X_t\\) is:', ['a white noise', 'an MA(1) with parameter \\(-1\\)', 'a random walk', 'an AR(1)'], 1,
+          '\\(\\Delta X_t=b+v_t-v_{t-1}\\): a non-invertible MA(1).'),
          ('According to Phillips, in a spurious regression the t-statistic of the slope diverges as \\(n\\) grows.', TF, 0,
           'It diverges at rate \\(\\sqrt{n}\\): a false rejection becomes almost certain on long series.')])
 
@@ -301,8 +301,8 @@ EN['6.4.2'] = dict(
 
 FR['6.5.1'] = dict(
     retenir=['Faits stylisés des rendements : pas d’autocorrélation, forte autocorrélation des carrés, queues épaisses.',
-             'ARCH(1) : \\(\\varepsilon_t=\\sigma_t\\eta_t\\), \\(\\sigma_t^2=\\omega+\\alpha\\varepsilon_{t-1}^2\\) ; c’est un bruit blanc de variance \\(\\omega/(1-\\alpha)\\), et \\(\\varepsilon_t^2\\) suit un AR(1).',
-             'Kurtosis d’un ARCH(1) : \\(3(1-\\alpha^2)/(1-3\\alpha^2)>3\\) ; le test d’Engle régresse \\(\\widehat{\\varepsilon}_t^2\\) sur ses retards (\\(nR^2\\sim\\chi^2(q)\\)).'],
+             'ARCH(1) : \\(v_t=\\sigma_t\\eta_t\\), \\(\\sigma_t^2=\\omega+\\alpha v_{t-1}^2\\) ; c’est un bruit blanc de variance \\(\\omega/(1-\\alpha)\\), et \\(v_t^2\\) suit un AR(1).',
+             'Kurtosis d’un ARCH(1) : \\(3(1-\\alpha^2)/(1-3\\alpha^2)>3\\) ; le test d’Engle régresse \\(\\widehat{v}_t^2\\) sur ses retards (\\(nR^2\\sim\\chi^2(q)\\)).'],
     qcm=[('Pour un ARCH(1) avec \\(\\omega=0{,}2\\) et \\(\\alpha=0{,}6\\), la variance non conditionnelle vaut :', ['0,2', '0,32', '0,5', '0,8'], 2,
           '\\(\\omega/(1-\\alpha)=0{,}2/0{,}4=0{,}5\\).'),
          ('Un processus ARCH(1) stationnaire est :', ['autocorrélé', 'un bruit blanc fort', 'un bruit blanc faible mais pas fort', 'non stationnaire'], 2,
@@ -311,8 +311,8 @@ FR['6.5.1'] = dict(
           '\\(nR^2=500\\times 0{,}03=15>11{,}07\\), quantile à 95 % de la loi du \\(\\chi^2\\) à 5 degrés de liberté.')])
 EN['6.5.1'] = dict(
     retenir=['Stylised facts of returns: no autocorrelation, strong autocorrelation of squares, heavy tails.',
-             'ARCH(1): \\(\\varepsilon_t=\\sigma_t\\eta_t\\), \\(\\sigma_t^2=\\omega+\\alpha\\varepsilon_{t-1}^2\\); it is a white noise with variance \\(\\omega/(1-\\alpha)\\), and \\(\\varepsilon_t^2\\) follows an AR(1).',
-             'Kurtosis of an ARCH(1): \\(3(1-\\alpha^2)/(1-3\\alpha^2)>3\\); Engle’s test regresses \\(\\widehat{\\varepsilon}_t^2\\) on its lags (\\(nR^2\\sim\\chi^2(q)\\)).'],
+             'ARCH(1): \\(v_t=\\sigma_t\\eta_t\\), \\(\\sigma_t^2=\\omega+\\alpha v_{t-1}^2\\); it is a white noise with variance \\(\\omega/(1-\\alpha)\\), and \\(v_t^2\\) follows an AR(1).',
+             'Kurtosis of an ARCH(1): \\(3(1-\\alpha^2)/(1-3\\alpha^2)>3\\); Engle’s test regresses \\(\\widehat{v}_t^2\\) on its lags (\\(nR^2\\sim\\chi^2(q)\\)).'],
     qcm=[('For an ARCH(1) with \\(\\omega=0{,}2\\) and \\(\\alpha=0{,}6\\), the unconditional variance equals:', ['0,2', '0,32', '0,5', '0,8'], 2,
           '\\(\\omega/(1-\\alpha)=0{,}2/0{,}4=0{,}5\\).'),
          ('A stationary ARCH(1) process is:', ['autocorrelated', 'a strong white noise', 'a weak but not strong white noise', 'non-stationary'], 2,
@@ -321,7 +321,7 @@ EN['6.5.1'] = dict(
           '\\(nR^2=500\\times 0{,}03=15>11{,}07\\), the 95% quantile of the \\(\\chi^2\\) distribution with 5 degrees of freedom.')])
 
 FR['6.5.2'] = dict(
-    retenir=['GARCH(1,1) : \\(\\sigma_t^2=\\omega+\\alpha\\varepsilon_{t-1}^2+\\beta\\sigma_{t-1}^2\\) ; si \\(\\alpha+\\beta<1\\), variance \\(\\omega/(1-\\alpha-\\beta)\\).',
+    retenir=['GARCH(1,1) : \\(\\sigma_t^2=\\omega+\\alpha v_{t-1}^2+\\beta\\sigma_{t-1}^2\\) ; si \\(\\alpha+\\beta<1\\), variance \\(\\omega/(1-\\alpha-\\beta)\\).',
              '\\(\\alpha+\\beta\\) mesure la persistance ; les carrés suivent un ARMA(1,1) et la prévision de la variance revient vers sa moyenne au rythme \\((\\alpha+\\beta)^{h-1}\\).',
              'Estimation par (quasi-)maximum de vraisemblance ; la volatilité prévue sert au calcul de la valeur en risque.'],
     qcm=[('Pour \\(\\omega=0{,}02\\), \\(\\alpha=0{,}08\\) et \\(\\beta=0{,}9\\), la variance non conditionnelle vaut :', ['0,02', '0,1', '1', '2'], 2,
@@ -331,7 +331,7 @@ FR['6.5.2'] = dict(
          ('Dans un modèle IGARCH (\\(\\alpha+\\beta=1\\)), la variance non conditionnelle est finie.', VF, 1,
           'Elle n’existe pas : les chocs de volatilité sont permanents.')])
 EN['6.5.2'] = dict(
-    retenir=['GARCH(1,1): \\(\\sigma_t^2=\\omega+\\alpha\\varepsilon_{t-1}^2+\\beta\\sigma_{t-1}^2\\); if \\(\\alpha+\\beta<1\\), the variance is \\(\\omega/(1-\\alpha-\\beta)\\).',
+    retenir=['GARCH(1,1): \\(\\sigma_t^2=\\omega+\\alpha v_{t-1}^2+\\beta\\sigma_{t-1}^2\\); if \\(\\alpha+\\beta<1\\), the variance is \\(\\omega/(1-\\alpha-\\beta)\\).',
              '\\(\\alpha+\\beta\\) measures persistence; the squares follow an ARMA(1,1) and the variance forecast reverts to its mean at rate \\((\\alpha+\\beta)^{h-1}\\).',
              'Estimation by (quasi-)maximum likelihood; the forecast volatility is used to compute value at risk.'],
     qcm=[('For \\(\\omega=0{,}02\\), \\(\\alpha=0{,}08\\) and \\(\\beta=0{,}9\\), the unconditional variance equals:', ['0,02', '0,1', '1', '2'], 2,

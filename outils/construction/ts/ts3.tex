@@ -6,12 +6,16 @@ La plupart des grandeurs macroéconomiques et financières ne sont pas stationna
 
 \subsubsection{Deux modèles de croissance}
 
-Considérons deux façons de décrire une série qui croît en moyenne de $b$ par période, $(\varepsilon_t)_{t\geq 1}$ désignant un bruit blanc de variance $\sigma^2$ :
+Considérons deux façons de décrire une série qui croît en moyenne de $b$ par période, $(v_t)_{t\geq 1}$ désignant un bruit blanc de variance $\sigma^2$ :
 \begin{itemize}
 \item Le modèle \emph{stationnaire autour d'une tendance} (TS, pour \emph{trend stationary}) : $X_t=a+bt+u_t$, où $(u_t)_{t\in\Z}$ est un processus stationnaire centré, par exemple un AR(1).
-\item Le modèle \emph{stationnaire en différence} (DS, pour \emph{difference stationary}), ou marche aléatoire avec dérive : $X_t=b+X_{t-1}+\varepsilon_t$, c'est-à-dire $\Delta X_t=b+\varepsilon_t$.
+\item Le modèle \emph{stationnaire en différence} (DS, pour \emph{difference stationary}), ou marche aléatoire avec dérive : $X_t=b+X_{t-1}+v_t$, c'est-à-dire $\Delta X_t=b+v_t$.
 \end{itemize}
-En itérant la seconde équation à partir d'une valeur initiale $X_0$, on obtient $X_t=X_0+bt+\varepsilon_1+\cdots+\varepsilon_t$ : les deux modèles ont la même tendance moyenne $bt$, mais leur comportement est très différent. Dans le modèle TS, un choc ne modifie la série que temporairement, et celle-ci revient vers sa droite de tendance ; dans le modèle DS, chaque choc s'ajoute définitivement au niveau de la série, qui ne revient jamais vers une trajectoire de référence, et la variance $t\sigma^2$ croît sans limite. Savoir si une récession a un effet permanent sur le niveau de la production, ou si l'économie rattrape ensuite sa tendance, revient précisément à trancher entre ces deux modèles.
+En itérant la seconde équation à partir d'une valeur initiale $X_0$, on obtient $X_t=X_0+bt+v_1+\cdots+v_t$ : les deux modèles ont la même tendance moyenne $bt$, mais leur comportement est très différent. Dans le modèle TS, un choc ne modifie la série que temporairement, et celle-ci revient vers sa droite de tendance ; dans le modèle DS, chaque choc s'ajoute définitivement au niveau de la série, qui ne revient jamais vers une trajectoire de référence, et la variance $t\sigma^2$ croît sans limite. Savoir si une récession a un effet permanent sur le niveau de la production, ou si l'économie rattrape ensuite sa tendance, revient précisément à trancher entre ces deux modèles.
+
+\begin{appli}
+Une récession fait baisser le logarithme de la production de 0,02 à une date donnée. Dans un modèle TS dont l'écart à la tendance est un AR(1) de paramètre 0,5, l'effet du choc vaut $-0{,}02$ à la date du choc, puis $-0{,}01$, $-0{,}005$, $-0{,}0025$ : au bout de quelques périodes, la production a rattrapé sa tendance. Dans un modèle DS, l'effet reste égal à $-0{,}02$ pour toujours : la production a perdu définitivement 2~\% par rapport à la trajectoire qu'elle aurait suivie sans la récession.
+\end{appli}
 
 \begin{defi}[Processus intégré]
 Un processus est dit \emph{intégré d'ordre} $d$, noté I$(d)$, s'il faut le différencier $d$ fois pour le rendre stationnaire : $\Delta^dX_t$ est stationnaire, mais $\Delta^{d-1}X_t$ ne l'est pas. Un processus stationnaire est I(0) ; une marche aléatoire est I(1).
@@ -20,20 +24,22 @@ Un processus est dit \emph{intégré d'ordre} $d$, noté I$(d)$, s'il faut le di
 \subsubsection{Comment stationnariser}
 
 \begin{prop}[Différencier un processus stationnaire autour d'une tendance]
-Si $X_t=a+bt+\varepsilon_t$, avec $(\varepsilon_t)_{t\in\Z}$ bruit blanc, alors $\Delta X_t=b+\varepsilon_t-\varepsilon_{t-1}$ : la série différenciée est un MA(1) de paramètre $\theta=-1$, stationnaire mais non inversible.
+Si $X_t=a+bt+v_t$, avec $(v_t)_{t\in\Z}$ bruit blanc, alors $\Delta X_t=b+v_t-v_{t-1}$ : la série différenciée est un MA(1) de paramètre $\theta=-1$, stationnaire mais non inversible.
 \end{prop}
 
 \begin{proof}
-On a $\Delta X_t=(a+bt+\varepsilon_t)-(a+b(t-1)+\varepsilon_{t-1})=b+\varepsilon_t-\varepsilon_{t-1}$. C'est un processus MA(1) de moyenne $b$ et de paramètre $\theta=-1$, dont la racine du polynôme $1-z$ est de module 1 : il n'est pas inversible, et son autocorrélation d'ordre 1 vaut $-1/2$, valeur extrême pour un MA(1).
+On a $\Delta X_t=(a+bt+v_t)-(a+b(t-1)+v_{t-1})=b+v_t-v_{t-1}$. C'est un processus MA(1) de moyenne $b$ et de paramètre $\theta=-1$, dont la racine du polynôme $1-z$ est de module 1 : il n'est pas inversible, et son autocorrélation d'ordre 1 vaut $-1/2$, valeur extrême pour un MA(1).
 \end{proof}
 
-Les deux erreurs de traitement ont donc des conséquences opposées. Différencier un processus TS (sur-différenciation) crée une autocorrélation négative artificielle et un modèle non inversible, difficile à estimer. Retirer une tendance linéaire à un processus DS laisse un résidu qui reste non stationnaire, puisque la somme $\varepsilon_1+\cdots+\varepsilon_t$ n'est pas affectée. La règle est donc la suivante : on retire une tendance déterministe par régression sur le temps à un processus TS, et l'on différencie un processus I(1). Les tests de la sous-section \lien{6.3.2} servent à faire ce choix.
+Les deux erreurs de traitement ont donc des conséquences opposées. Différencier un processus TS (sur-différenciation) crée une autocorrélation négative artificielle et un modèle non inversible, difficile à estimer. Retirer une tendance linéaire à un processus DS laisse un résidu qui reste non stationnaire, puisque la somme $v_1+\cdots+v_t$ n'est pas affectée. La règle est donc la suivante : on retire une tendance déterministe par régression sur le temps à un processus TS, et l'on différencie un processus I(1). Les tests de la sous-section \lien{6.3.2} servent à faire ce choix.
 
 \subsubsection{La régression fallacieuse}
 
 Lorsque deux séries sont non stationnaires, leur régression l'une sur l'autre peut produire des résultats spectaculaires et entièrement faux. \citet{GrangerNewbold1974} ont simulé deux marches aléatoires indépendantes $(X_t)$ et $(Y_t)$ et estimé par les moindres carrés ordinaires la régression $Y_t=a+bX_t+u_t$ : alors que les deux séries n'ont aucun lien, le test de Student usuel au niveau de 5~\% rejetait $b=0$ dans environ trois quarts des cas, avec des coefficients de détermination souvent élevés et une statistique de Durbin-Watson très faible.
 
 \citet{Phillips1986} en a donné l'explication théorique : dans une telle régression, $\widehat{b}$ ne converge pas vers 0 mais vers une variable aléatoire, le $R^2$ a une loi limite non dégénérée, et la statistique de Student diverge à la vitesse $\sqrt{n}$, si bien que la probabilité de rejeter $b=0$ tend vers 1 quand la taille de l'échantillon augmente. Le mécanisme est simple : les résidus $u_t=Y_t-a-bX_t$ sont eux-mêmes une marche aléatoire, donc fortement autocorrélés, et les erreurs-types usuelles, calculées comme si les résidus formaient un bruit blanc, sont beaucoup trop faibles.
+
+Une image résume ce mécanisme. Deux promeneurs égarés avancent chacun au hasard, sans se connaître. Sur une période assez longue, il arrive souvent qu'ils s'éloignent tous deux, par hasard, dans la même direction : leurs positions semblent alors liées. La régression des moindres carrés interprète cette coïncidence comme une relation, et les tests usuels, qui supposent des résidus indépendants, la déclarent significative.
 
 \begin{vigilance}[Un $R^2$ élevé et une statistique de Durbin-Watson faible doivent alerter]
 Granger et Newbold proposaient une règle pratique : lorsque le coefficient de détermination dépasse la statistique de Durbin-Watson, la régression est suspecte. Avant de régresser des séries en niveau, on teste donc leur ordre d'intégration. Deux séries I(1) ne peuvent être reliées en niveau que si elles sont cointégrées (sous-section \lien{6.4.2}) ; sinon, on travaille sur leurs différences.
@@ -43,36 +49,36 @@ Granger et Newbold proposaient une règle pratique : lorsque le coefficient de d
 
 \subsubsection{Le problème statistique}
 
-Considérons le modèle $X_t=\rho X_{t-1}+\varepsilon_t$, avec $X_0=0$ et $(\varepsilon_t)_{t\geq 1}$ bruit blanc fort de variance $\sigma^2$. On veut tester l'hypothèse nulle de racine unitaire $(H_0):\rho=1$, sous laquelle $(X_t)$ est une marche aléatoire, contre l'hypothèse alternative $(H_1):|\rho|<1$ de stationnarité. L'estimateur des moindres carrés vaut :
-$$\widehat{\rho}=\dfrac{\dsum{t=1}{n}X_{t-1}X_t}{\dsum{t=1}{n}X_{t-1}^2}\qquad\text{d'où}\qquad\widehat{\rho}-1=\dfrac{\dsum{t=1}{n}X_{t-1}\varepsilon_t}{\dsum{t=1}{n}X_{t-1}^2}\ \text{sous }(H_0)$$
+Considérons le modèle $X_t=\rho X_{t-1}+v_t$, avec $X_0=0$ et $(v_t)_{t\geq 1}$ bruit blanc fort de variance $\sigma^2$. On veut tester l'hypothèse nulle de racine unitaire $(H_0):\rho=1$, sous laquelle $(X_t)$ est une marche aléatoire, contre l'hypothèse alternative $(H_1):|\rho|<1$ de stationnarité. L'estimateur des moindres carrés vaut :
+$$\widehat{\rho}=\dfrac{\dsum{t=1}{n}X_{t-1}X_t}{\dsum{t=1}{n}X_{t-1}^2}\qquad\text{d'où}\qquad\widehat{\rho}-1=\dfrac{\dsum{t=1}{n}X_{t-1}v_t}{\dsum{t=1}{n}X_{t-1}^2}\ \text{sous }(H_0)$$
 Le théorème de la sous-section \lien{6.2.4} ne s'applique pas : sa variance asymptotique $1-\rho^2$ est nulle pour $\rho=1$. Sous l'hypothèse nulle, l'estimateur converge plus vite que d'habitude, et sa loi limite n'est pas gaussienne.
 
 \begin{prop}[Ordres de grandeur sous l'hypothèse de racine unitaire]
 Sous $(H_0)$, on a :
-$$\E{\dsum{t=1}{n}X_{t-1}^2}=\sigma^2\,\dfrac{n(n-1)}{2}\qquad\E{\dsum{t=1}{n}X_{t-1}\varepsilon_t}=0\qquad\Var{\dsum{t=1}{n}X_{t-1}\varepsilon_t}=\sigma^4\,\dfrac{n(n-1)}{2}$$
+$$\E{\dsum{t=1}{n}X_{t-1}^2}=\sigma^2\,\dfrac{n(n-1)}{2}\qquad\E{\dsum{t=1}{n}X_{t-1}v_t}=0\qquad\Var{\dsum{t=1}{n}X_{t-1}v_t}=\sigma^4\,\dfrac{n(n-1)}{2}$$
 De plus, on a l'identité suivante :
-$$\dsum{t=1}{n}X_{t-1}\varepsilon_t=\dfrac{1}{2}\left(X_n^2-\dsum{t=1}{n}\varepsilon_t^2\right)$$
+$$\dsum{t=1}{n}X_{t-1}v_t=\dfrac{1}{2}\left(X_n^2-\dsum{t=1}{n}v_t^2\right)$$
 \end{prop}
 
 \begin{proof}
 \begin{itemize}
 \item \textsc{Dénominateur.} Sous $(H_0)$, $X_{t-1}$ est une marche aléatoire, de variance $(t-1)\sigma^2$ (sous-section \lien{6.1.1}), d'où $\E{\dsum{t=1}{n}X_{t-1}^2}=\sigma^2\dsum{t=1}{n}(t-1)=\sigma^2n(n-1)/2$.
 
-\item \textsc{Numérateur.} Comme $\varepsilon_t$ est indépendant de $X_{t-1}$, qui ne dépend que des chocs antérieurs, $\E{X_{t-1}\varepsilon_t}=\E{X_{t-1}}\E{\varepsilon_t}=0$. Pour $s<t$, le produit $X_{s-1}\varepsilon_sX_{t-1}$ ne dépend que des chocs antérieurs à $t$, donc $\E{X_{s-1}\varepsilon_sX_{t-1}\varepsilon_t}=\E{X_{s-1}\varepsilon_sX_{t-1}}\E{\varepsilon_t}=0$ : les termes de la somme ne sont pas corrélés, et sa variance est la somme des $\E{X_{t-1}^2}\E{\varepsilon_t^2}=(t-1)\sigma^4$, soit $\sigma^4n(n-1)/2$.
+\item \textsc{Numérateur.} Comme $v_t$ est indépendant de $X_{t-1}$, qui ne dépend que des chocs antérieurs, $\E{X_{t-1}v_t}=\E{X_{t-1}}\E{v_t}=0$. Pour $s<t$, le produit $X_{s-1}v_sX_{t-1}$ ne dépend que des chocs antérieurs à $t$, donc $\E{X_{s-1}v_sX_{t-1}v_t}=\E{X_{s-1}v_sX_{t-1}}\E{v_t}=0$ : les termes de la somme ne sont pas corrélés, et sa variance est la somme des $\E{X_{t-1}^2}\E{v_t^2}=(t-1)\sigma^4$, soit $\sigma^4n(n-1)/2$.
 
-\item \textsc{Identité.} En élevant au carré $X_t=X_{t-1}+\varepsilon_t$, on a $X_t^2-X_{t-1}^2=2X_{t-1}\varepsilon_t+\varepsilon_t^2$ ; en sommant pour $t$ de 1 à $n$, les termes se télescopent et, comme $X_0=0$, il vient $X_n^2=2\dsum{t=1}{n}X_{t-1}\varepsilon_t+\dsum{t=1}{n}\varepsilon_t^2$.
+\item \textsc{Identité.} En élevant au carré $X_t=X_{t-1}+v_t$, on a $X_t^2-X_{t-1}^2=2X_{t-1}v_t+v_t^2$ ; en sommant pour $t$ de 1 à $n$, les termes se télescopent et, comme $X_0=0$, il vient $X_n^2=2\dsum{t=1}{n}X_{t-1}v_t+\dsum{t=1}{n}v_t^2$.
 \end{itemize}
 \end{proof}
 
-Le numérateur de $\widehat{\rho}-1$ est donc de l'ordre de $n$ (son écart-type est de l'ordre de $n\sigma^2/\sqrt{2}$), et le dénominateur de l'ordre de $n^2$ : c'est $n(\widehat{\rho}-1)$, et non $\sqrt{n}(\widehat{\rho}-1)$, qui a une loi limite non dégénérée. On dit que l'estimateur est \emph{superconvergent}. L'identité montre aussi pourquoi cette loi limite est asymétrique : divisé par $n\sigma^2$, le numérateur s'écrit $\frac{1}{2}\left((X_n/\sqrt{n}\sigma)^2-\frac{1}{n\sigma^2}\dsum{t=1}{n}\varepsilon_t^2\right)$. Par le théorème central limite, $X_n/(\sqrt{n}\sigma)$ converge en loi vers la loi $\mathcal N(0,1)$, et la loi des grands nombres envoie le second terme vers 1 : le numérateur normalisé converge en loi vers $(Z^2-1)/2$, avec $Z$ de loi normale centrée réduite. Cette variable est minorée par $-1/2$ et sa loi, celle d'un $\chi^2$ à un degré de liberté décalé, est fortement asymétrique : sous l'hypothèse nulle, $\widehat{\rho}$ est le plus souvent inférieur à 1.
+Le numérateur de $\widehat{\rho}-1$ est donc de l'ordre de $n$ (son écart-type est de l'ordre de $n\sigma^2/\sqrt{2}$), et le dénominateur de l'ordre de $n^2$ : c'est $n(\widehat{\rho}-1)$, et non $\sqrt{n}(\widehat{\rho}-1)$, qui a une loi limite non dégénérée. On dit que l'estimateur est \emph{superconvergent}. L'identité montre aussi pourquoi cette loi limite est asymétrique : divisé par $n\sigma^2$, le numérateur s'écrit $\frac{1}{2}\left((X_n/\sqrt{n}\sigma)^2-\frac{1}{n\sigma^2}\dsum{t=1}{n}v_t^2\right)$. Par le théorème central limite, $X_n/(\sqrt{n}\sigma)$ converge en loi vers la loi $\mathcal N(0,1)$, et la loi des grands nombres envoie le second terme vers 1 : le numérateur normalisé converge en loi vers $(Z^2-1)/2$, avec $Z$ de loi normale centrée réduite. Cette variable est minorée par $-1/2$ et sa loi, celle d'un $\chi^2$ à un degré de liberté décalé, est fortement asymétrique : sous l'hypothèse nulle, $\widehat{\rho}$ est le plus souvent inférieur à 1.
 
 \subsubsection{Les trois régressions de Dickey et Fuller}
 
 \citet{DickeyFuller1979} ont tabulé la loi de la statistique de Student $t_{\widehat{\rho}}:=(\widehat{\rho}-1)/\widehat{\sigma}_{\widehat{\rho}}$ sous $(H_0)$. En pratique, on écrit le modèle en différences, en posant $\gamma:=\rho-1$, et l'on choisit entre trois spécifications selon l'allure de la série :
 \begin{enumerate}
-\item Sans constante : $\Delta X_t=\gamma X_{t-1}+\varepsilon_t$.
-\item Avec constante : $\Delta X_t=\alpha+\gamma X_{t-1}+\varepsilon_t$.
-\item Avec constante et tendance : $\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+\varepsilon_t$.
+\item Sans constante : $\Delta X_t=\gamma X_{t-1}+v_t$.
+\item Avec constante : $\Delta X_t=\alpha+\gamma X_{t-1}+v_t$.
+\item Avec constante et tendance : $\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+v_t$.
 \end{enumerate}
 On teste $(H_0):\gamma=0$ contre $(H_1):\gamma<0$ à l'aide de la statistique de Student $t_{\widehat{\gamma}}=\widehat{\gamma}/\widehat{\sigma}_{\widehat{\gamma}}$ calculée par le logiciel. Le test est unilatéral à gauche, et l'on rejette la racine unitaire lorsque $t_{\widehat{\gamma}}$ est inférieure à la valeur critique de Dickey-Fuller, qui dépend de la spécification et non de la loi de Student. Les valeurs critiques asymptotiques sont les suivantes \citep{MacKinnon2010} :
 
@@ -92,11 +98,23 @@ Loi normale (pour comparaison) & $-2{,}33$ & $-1{,}64$ & $-1{,}28$\\
 
 Ces valeurs sont nettement plus négatives que les quantiles de la loi normale : utiliser la table de Student conduirait à rejeter beaucoup trop souvent la racine unitaire. En petit échantillon, les valeurs critiques sont un peu plus négatives encore ; les logiciels les calculent à partir des formules de \citet{MacKinnon2010}. Le choix de la spécification compte : la régression (3) convient à une série avec tendance, pour laquelle l'alternative est un processus TS ; la régression (2) à une série sans tendance mais de moyenne non nulle ; la régression (1) n'est adaptée qu'aux séries centrées par nature, comme certains écarts ou rendements.
 
+\begin{appli}
+Sur une série sans tendance de 150 observations, la régression (2) donne $\widehat{\gamma}=-0{,}08$, avec un écart-type de 0,035, soit $t_{\widehat{\gamma}}\approx-2{,}29$. Avec la table de la loi normale, on rejetterait la racine unitaire au niveau de 5~\%, puisque $-2{,}29<-1{,}64$. Avec la bonne valeur critique, $-2{,}86$, on ne la rejette pas : la série est compatible avec une marche aléatoire, et il faut la différencier avant de la modéliser. L'écart entre les deux conclusions montre l'importance des tables de Dickey et Fuller.
+\end{appli}
+
 \subsubsection{Le test de Dickey-Fuller augmenté}
 
 Si les perturbations de la régression sont autocorrélées, la loi de la statistique est modifiée. \citet{SaidDickey1984} ont montré qu'il suffit d'ajouter à la régression des retards de la variable différenciée pour absorber cette autocorrélation, même lorsque la vraie dynamique est un ARMA d'ordre inconnu :
-$$\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+\delta_1\Delta X_{t-1}+\cdots+\delta_k\Delta X_{t-k}+\varepsilon_t$$
+$$\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+\delta_1\Delta X_{t-1}+\cdots+\delta_k\Delta X_{t-k}+v_t$$
 C'est le test de Dickey-Fuller \emph{augmenté} (ADF), dont la statistique $t_{\widehat{\gamma}}$ a asymptotiquement les mêmes valeurs critiques que le test simple. Le nombre $k$ de retards se choisit par un critère d'information ou en partant d'un nombre élevé et en retirant le dernier retard tant qu'il n'est pas significatif ; on vérifie ensuite que les résidus de la régression forment un bruit blanc.
+
+En pratique, on procède en quatre étapes :
+\begin{enumerate}
+\item Représenter la série pour choisir la spécification : avec tendance, régression (3) ; sans tendance mais de moyenne non nulle, régression (2).
+\item Choisir le nombre $k$ de retards des différences, puis mener le test ADF.
+\item Si la racine unitaire n'est pas rejetée, recommencer le test sur la série différenciée, généralement avec la régression (2), pour vérifier qu'elle est I(1) et non I(2).
+\item Confirmer la conclusion par le test KPSS, dont l'hypothèse nulle est la stationnarité.
+\end{enumerate}
 
 \begin{vigilance}[Ne pas rejeter la racine unitaire ne prouve pas qu'elle existe]
 Les tests de Dickey-Fuller sont peu puissants contre des alternatives stationnaires très persistantes : sur cinquante années de données, un AR(1) de paramètre $0{,}95$ est très difficile à distinguer d'une marche aléatoire. Le test de \citet{KPSS1992} renverse les rôles, en prenant la stationnarité pour hypothèse nulle. On conclut avec plus d'assurance lorsque les deux tests concordent : rejet par l'ADF et non-rejet par le KPSS pour une série stationnaire, l'inverse pour une série I(1).
@@ -123,23 +141,27 @@ summary(ur.kpss(ds, type = "tau"))                         # Test KPSS (hypothè
 \subsubsection{Processus ARIMA}
 
 \begin{defi}[Processus ARIMA]
-Un processus $(X_t)$ suit un modèle ARIMA$(p,d,q)$ si sa différence d'ordre $d$ est un processus ARMA$(p,q)$ stationnaire et inversible : $\Phi(L)\Delta^dX_t=c+\Theta(L)\varepsilon_t$.
+Un processus $(X_t)$ suit un modèle ARIMA$(p,d,q)$ si sa différence d'ordre $d$ est un processus ARMA$(p,q)$ stationnaire et inversible : $\Phi(L)\Delta^dX_t=c+\Theta(L)v_t$.
 \end{defi}
 
-Le polynôme autorégressif complet $\Phi(z)(1-z)^d$ a donc $d$ racines égales à 1, d'où le nom de racine unitaire. Les séries économiques usuelles sont I(0) ou I(1) ; les indices de prix sont parfois considérés comme I(2), leur taux de croissance, l'inflation, étant lui-même I(1). Pour une série mensuelle saisonnière, on utilise aussi la différence saisonnière $\Delta_{12}X_t:=X_t-X_{t-12}$, et les modèles SARIMA, qui ajoutent des polynômes en $L^{12}$. Le modèle dit \og du transport aérien\fg{} de Box et Jenkins, $\Delta\Delta_{12}\ln X_t=(1+\theta L)(1+\Theta L^{12})\varepsilon_t$, reste une référence pour les séries mensuelles de trafic ou de ventes.
+Le polynôme autorégressif complet $\Phi(z)(1-z)^d$ a donc $d$ racines égales à 1, d'où le nom de racine unitaire. Les séries économiques usuelles sont I(0) ou I(1) ; les indices de prix sont parfois considérés comme I(2), leur taux de croissance, l'inflation, étant lui-même I(1). Pour une série mensuelle saisonnière, on utilise aussi la différence saisonnière $\Delta_{12}X_t:=X_t-X_{t-12}$, et les modèles SARIMA, qui ajoutent des polynômes en $L^{12}$. Le modèle dit \og du transport aérien\fg{} de Box et Jenkins, $\Delta\Delta_{12}\ln X_t=(1+\theta L)(1+\Theta L^{12})v_t$, reste une référence pour les séries mensuelles de trafic ou de ventes.
 
 \subsubsection{Prévision d'une marche aléatoire avec dérive}
 
 \begin{prop}[Prévision d'une marche aléatoire avec dérive]
-Soit $X_t=b+X_{t-1}+\varepsilon_t$, avec $(\varepsilon_t)$ bruit blanc fort de variance $\sigma^2$. Pour tout entier naturel non nul $h$, on a :
+Soit $X_t=b+X_{t-1}+v_t$, avec $(v_t)$ bruit blanc fort de variance $\sigma^2$. Pour tout entier naturel non nul $h$, on a :
 $$\widehat{X}_T(h)=X_T+hb\qquad\Var{X_{T+h}-\widehat{X}_T(h)}=h\sigma^2$$
 \end{prop}
 
 \begin{proof}
-En itérant l'équation, $X_{T+h}=X_T+hb+\varepsilon_{T+1}+\cdots+\varepsilon_{T+h}$. Les chocs futurs sont indépendants du passé et centrés : la prévision optimale est $X_T+hb$, et l'erreur de prévision, somme de $h$ chocs non corrélés, a pour variance $h\sigma^2$.
+En itérant l'équation, $X_{T+h}=X_T+hb+v_{T+1}+\cdots+v_{T+h}$. Les chocs futurs sont indépendants du passé et centrés : la prévision optimale est $X_T+hb$, et l'erreur de prévision, somme de $h$ chocs non corrélés, a pour variance $h\sigma^2$.
 \end{proof}
 
 La comparaison avec la sous-section \lien{6.2.5} est instructive. Pour un processus stationnaire, la prévision revient vers la moyenne et la variance de l'erreur reste bornée par $\gamma(0)$. Pour un processus intégré, la prévision part de la dernière observation, sans aucune force de rappel, et l'intervalle de prévision s'élargit indéfiniment, comme $\sqrt{h}$. Prévoir à dix ans un cours de change est ainsi presque sans contenu : l'intervalle à 95~\% devient si large qu'il exclut peu de scénarios. Pour un ARIMA$(p,1,q)$ général, on prévoit la série différenciée par la méthode de la sous-section \lien{6.2.5}, puis on cumule les prévisions des différences à partir de $X_T$.
+
+\begin{appli}
+Une marche aléatoire avec dérive vaut $X_T=100$, avec une dérive $b=0{,}5$ et des chocs d'écart-type $\sigma=2$. La prévision vaut 100,5 à un pas, 102 à quatre pas et 112,5 à vingt-cinq pas. L'intervalle à 95~\% a pour demi-largeur $1{,}96\times 2\sqrt{h}$ : 3,9 à un pas, 7,8 à quatre pas, 19,6 à vingt-cinq pas. Pour un AR(1) stationnaire, la demi-largeur cesse au contraire de croître au-delà de quelques périodes.
+\end{appli}
 
 \begin{code}
 On estime un modèle ARIMA(1,1,0) sur une série intégrée et on le prévoit :

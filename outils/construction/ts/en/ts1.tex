@@ -10,6 +10,8 @@ A time series is a sequence of observations of the same quantity at successive d
 
 We observe a series $x_1,\ldots,x_n$ over $n$ dates. To make inference possible, it is regarded as the realisation of random variables $X_1,\ldots,X_n$, themselves taken from an infinite sequence of variables indexed by time.
 
+An image helps to understand this point of view. If history could be replayed a large number of times from the same initial conditions, a different path of the unemployment rate would be obtained each time, because the shocks that hit it, a crisis, a reform, an innovation, would be different. The expectation $\E{X_t}$ is the average, at date $t$, of all these possible histories; the observed series is only one of them. The whole difficulty of time series analysis comes from this: only one history is seen, and yet the properties of all the others must be inferred from it.
+
 \begin{defi}[Stochastic process]
 Let $(\Omega,\mathcal A,\P)$ be a probability space. A \emph{stochastic process} (in discrete time) is any sequence $(X_t)_{t\in\Z}$ of real random variables defined on this space. For every element $\omega$ of $\Omega$, the sequence of real numbers $(X_t(\omega))_{t\in\Z}$ is called a \emph{path} of the process. When all the variables $X_t$ have a second moment, the process is said to be \emph{second-order}, and for all integers $t$ and $s$ we define its mean function $m(t):=\E{X_t}$ and its autocovariance function $\gamma(t,s):=\Cov{X_t,X_s}$.
 \end{defi}
@@ -28,6 +30,10 @@ Let $(X_t)_{t\in\Z}$ be a stochastic process.
 
 In the rest of the chapter, the word \emph{stationary} used alone refers to weak stationarity. This assumption is easier to check and is enough for the whole theory based on first- and second-order moments, that is, for least squares estimators and for linear forecasting.
 
+\begin{appli}
+Let $(v_t)$ be a white noise with variance 1, and $X_t:=2+v_t+0{,}5\,v_{t-1}$. By linearity, $\E{X_t}=2$ at every date. Since the $v_t$ are uncorrelated, $\Var{X_t}=1+0{,}5^2=1{,}25$, $\Cov{X_t,X_{t+1}}=\Cov{0{,}5\,v_t,v_t}=0{,}5$, and $\Cov{X_t,X_{t+h}}=0$ for $h\geq 2$, since $X_t$ and $X_{t+h}$ then involve no common shock. None of these quantities depends on $t$: the process is stationary. Conversely, the process $Y_t:=0{,}1\,t+v_t$ has an expectation that increases by 0.1 at each date, and the monthly sales of an ice-cream maker have a higher expectation in summer than in winter: neither is stationary, because their expectation depends on the date.
+\end{appli}
+
 \begin{prop}[Link between the two notions]
 A second-order strictly stationary process is weakly stationary. The converse is false in general, but it holds for Gaussian processes, that is, those whose vectors $(X_{t_1},\ldots,X_{t_k})$ are all Gaussian.
 \end{prop}
@@ -39,22 +45,26 @@ Assume $(X_t)_{t\in\Z}$ is strictly stationary and second-order. For every integ
 \subsubsection{White noise, random walk and deterministic trend}
 
 \begin{defi}[White noise]
-Let $\sigma$ be a strictly positive real number. A process $(\varepsilon_t)_{t\in\Z}$ is a \emph{white noise} with variance $\sigma^2$ if, for all distinct integers $t$ and $s$, $\E{\varepsilon_t}=0$, $\Var{\varepsilon_t}=\sigma^2$ and $\Cov{\varepsilon_t,\varepsilon_s}=0$. It is called a \emph{strong white noise} when the variables $\varepsilon_t$ are moreover independent and identically distributed, and a \emph{Gaussian white noise} when they also follow the distribution $\mathcal N(0,\sigma^2)$.
+Let $\sigma$ be a strictly positive real number. A process $(v_t)_{t\in\Z}$ is a \emph{white noise} with variance $\sigma^2$ if, for all distinct integers $t$ and $s$, $\E{v_t}=0$, $\Var{v_t}=\sigma^2$ and $\Cov{v_t,v_s}=0$. It is called a \emph{strong white noise} when the variables $v_t$ are moreover independent and identically distributed, and a \emph{Gaussian white noise} when they also follow the distribution $\mathcal N(0,\sigma^2)$.
 \end{defi}
 
 A white noise is stationary, with $\mu=0$, $\gamma(0)=\sigma^2$ and $\gamma(h)=0$ for every non-zero integer $h$. It contains no dynamics: knowing the past does not help to forecast the present linearly. It is the elementary building block from which all the models of this chapter will be constructed. The disturbances of the linear model under the Gauss-Markov assumptions (section \lien{2.4}) form precisely a white noise.
 
 \begin{prop}[The random walk is not stationary]
-Let $(\varepsilon_t)_{t\geq 1}$ be a white noise with variance $\sigma^2$. The \emph{random walk} $(X_t)_{t\geq 0}$ is defined by $X_0:=0$ and $X_t:=X_{t-1}+\varepsilon_t$ for every non-zero natural number $t$. Then, for all natural numbers $t$ and $h$:
+Let $(v_t)_{t\geq 1}$ be a white noise with variance $\sigma^2$. The \emph{random walk} $(X_t)_{t\geq 0}$ is defined by $X_0:=0$ and $X_t:=X_{t-1}+v_t$ for every non-zero natural number $t$. Then, for all natural numbers $t$ and $h$:
 $$\E{X_t}=0\qquad\Var{X_t}=t\sigma^2\qquad\Cov{X_t,X_{t+h}}=t\sigma^2$$
 The variance depends on the date: the random walk is not stationary.
 \end{prop}
 
 \begin{proof}
-By an immediate induction, $X_t=\varepsilon_1+\cdots+\varepsilon_t$ for every non-zero natural number $t$. By linearity of expectation, $\E{X_t}=0$. Since the $\varepsilon_j$ are pairwise uncorrelated, the variance of their sum is the sum of their variances, namely $t\sigma^2$. Finally, $X_{t+h}=X_t+\varepsilon_{t+1}+\cdots+\varepsilon_{t+h}$, and the variables $\varepsilon_{t+1},\ldots,\varepsilon_{t+h}$ are uncorrelated with $X_t$, which depends only on $\varepsilon_1,\ldots,\varepsilon_t$: hence $\Cov{X_t,X_{t+h}}=\Var{X_t}=t\sigma^2$.
+By an immediate induction, $X_t=v_1+\cdots+v_t$ for every non-zero natural number $t$. By linearity of expectation, $\E{X_t}=0$. Since the $v_j$ are pairwise uncorrelated, the variance of their sum is the sum of their variances, namely $t\sigma^2$. Finally, $X_{t+h}=X_t+v_{t+1}+\cdots+v_{t+h}$, and the variables $v_{t+1},\ldots,v_{t+h}$ are uncorrelated with $X_t$, which depends only on $v_1,\ldots,v_t$: hence $\Cov{X_t,X_{t+h}}=\Var{X_t}=t\sigma^2$.
 \end{proof}
 
-The random walk is the reference model for stock prices and exchange rates: each shock $\varepsilon_t$ is added for good to the level of the series, so the dispersion of the possible paths grows with time. Another example of non-stationarity is the \emph{deterministic trend} $X_t:=a+bt+\varepsilon_t$, with non-zero $b$: its variance is constant, equal to $\sigma^2$, but its expectation $a+bt$ depends on the date. The two situations do not call for the same treatment, as will be seen in subsection \lien{6.3.1}.
+The random walk is the reference model for stock prices and exchange rates: each shock $v_t$ is added for good to the level of the series, so the dispersion of the possible paths grows with time. Another example of non-stationarity is the \emph{deterministic trend} $X_t:=a+bt+v_t$, with non-zero $b$: its variance is constant, equal to $\sigma^2$, but its expectation $a+bt$ depends on the date. The two situations do not call for the same treatment, as will be seen in subsection \lien{6.3.1}.
+
+\begin{appli}
+With shocks of variance $\sigma^2=1$, the standard deviation of a random walk starting at 0 equals $\sqrt{t}$: 2 after 4 dates, 10 after 100 dates. If the shocks are Gaussian, 95\% of the paths lie, at date 4, between $-3{,}9$ and $3{,}9$, and, at date 100, between $-19{,}6$ and $19{,}6$. The dispersion does not grow in proportion to time, but like its square root: multiplying the horizon by 25 multiplies the uncertainty by 5. For the deterministic trend $X_t=a+bt+v_t$, by contrast, the deviation from the trend keeps the same standard deviation $\sigma$ at all dates.
+\end{appli}
 
 \begin{vigilance}[A series that “oscillates around a value” is not necessarily stationary]
 Stationarity is a property of the process, not of the observed path. A random walk can remain within the same range for several years, and a very persistent stationary process can stray away from it for a long time. The plot of the series gives clues (trend, rising variance, seasonality), but only tests, such as those of section \lien{6.3}, allow a conclusion.
@@ -110,6 +120,10 @@ $$\begin{pmatrix}1&\rho(1)\\\rho(1)&1\end{pmatrix}\begin{pmatrix}\alpha_{2,1}\\\
 When $|\rho(1)|<1$, this system has determinant $1-\rho(1)^2\neq 0$, and Cramer's rule gives $\alpha_{2,2}=(\rho(2)-\rho(1)^2)/(1-\rho(1)^2)$.
 \end{proof}
 
+\begin{appli}
+For the process $X_t=2+v_t+0{,}5\,v_{t-1}$ of subsection \lien{6.1.1}, we have $\rho(1)=0{,}5/1{,}25=0{,}4$ and $\rho(h)=0$ for $h\geq 2$: the autocorrelogram has a single bar. The partial autocorrelation of order 2 equals $r(2)=(0-0{,}4^2)/(1-0{,}4^2)=-0{,}16/0{,}84\approx-0{,}19$: it is not zero, because forecasting $X_t$ from $X_{t-1}$ alone leaves useful information in $X_{t-2}$. For a random walk, by contrast, the sample autocorrelations remain close to 1 over many lags, whereas the partial autocorrelation of order 2 is almost zero: all the memory goes through the last value.
+\end{appli}
+
 The pair formed by the correlogram and the partial correlogram is the identification tool for the models of section \lien{6.2}: we shall see that the autocorrelation of a moving average process of order $q$ vanishes after $q$ lags, and that its partial autocorrelation vanishes after $p$ lags for an autoregressive process of order $p$.
 
 \subsection{Lag operator and linear filters}
@@ -120,7 +134,11 @@ The pair formed by the correlogram and the partial correlogram is the identifica
 The \emph{lag operator} $L$ maps a process $(X_t)_{t\in\Z}$ to the process shifted by one date: $LX_t:=X_{t-1}$. For every natural number $k$, we write $L^kX_t:=X_{t-k}$, with $L^0X_t=X_t$. For every polynomial $P(z)=a_0+a_1z+\cdots+a_pz^p$ with real coefficients, we set $P(L)X_t:=a_0X_t+a_1X_{t-1}+\cdots+a_pX_{t-p}$. The \emph{difference operator} is $\Delta:=1-L$, so that $\Delta X_t=X_t-X_{t-1}$.
 \end{defi}
 
-This notation turns relations between dates into computations on polynomials. Thus the random walk of subsection \lien{6.1.1} is written $\Delta X_t=\varepsilon_t$, and the relation $X_t=\phi X_{t-1}+\varepsilon_t$ is written $(1-\phi L)X_t=\varepsilon_t$. Polynomial operators compose as polynomials multiply: $P(L)Q(L)X_t=(PQ)(L)X_t$, which makes it possible to factorise a recurrence relation.
+This notation turns relations between dates into computations on polynomials. Thus the random walk of subsection \lien{6.1.1} is written $\Delta X_t=v_t$, and the relation $X_t=\phi X_{t-1}+v_t$ is written $(1-\phi L)X_t=v_t$. Polynomial operators compose as polynomials multiply: $P(L)Q(L)X_t=(PQ)(L)X_t$, which makes it possible to factorise a recurrence relation.
+
+\begin{appli}
+With the lag operator, the relation $X_t=0{,}5X_{t-1}+v_t$ is written $(1-0{,}5L)X_t=v_t$. Since $|0{,}5|<1$, $1-0{,}5L$ can be inverted, as will be seen below: $X_t=v_t+0{,}5\,v_{t-1}+0{,}25\,v_{t-2}+0{,}125\,v_{t-3}+\cdots$ A shock that occurred three periods ago therefore still weighs 12.5\% of its size in today's value: this is the \emph{response to a shock}, whose shape is shown by the figure on this page. Likewise, $\Delta^2X_t=(1-L)^2X_t=X_t-2X_{t-1}+X_{t-2}$: $(1-L)^2$ is expanded like the polynomial $(1-z)^2=1-2z+z^2$.
+\end{appli}
 
 \subsubsection{Linear filters}
 
@@ -137,6 +155,10 @@ This quantity depends only on $h$: the process $(Y_t)_{t\in\Z}$ is stationary.
 
 Applied to a white noise with variance $\sigma^2$, for which $\gamma_X(h+j-k)$ is zero unless $k=j+h$, the formula simplifies to $\gamma_Y(h)=\sigma^2\dsum{j\in\Z}{}\psi_j\psi_{j+h}$. All the autocovariances of the processes of section \lien{6.2} will be computed in this way.
 
+\begin{appli}
+The three-date moving average of a white noise, $Y_t:=\frac{1}{3}\left(v_{t-1}+v_t+v_{t+1}\right)$, corresponds to $\psi_{-1}=\psi_0=\psi_1=1/3$. The formula gives $\gamma_Y(0)=\sigma^2(1/9+1/9+1/9)=\sigma^2/3$, $\gamma_Y(1)=\sigma^2(1/9+1/9)=2\sigma^2/9$, $\gamma_Y(2)=\sigma^2/9$ and $\gamma_Y(h)=0$ beyond. Smoothing a white noise therefore creates autocorrelations, $\rho(1)=2/3$ and $\rho(2)=1/3$, which did not exist in the original series: this is the Slutsky effect, a warning against interpreting the cycles of a smoothed series.
+\end{appli}
+
 \subsubsection{Inverting a polynomial in $L$}
 
 Let $\phi$ be a real number with $|\phi|<1$. For every natural number $k$, we have the identity $(1-\phi L)(1+\phi L+\cdots+\phi^kL^k)=1-\phi^{k+1}L^{k+1}$. As $k$ tends to $+\infty$, the term $\phi^{k+1}L^{k+1}X_t=\phi^{k+1}X_{t-k-1}$ tends to 0 in mean square for every stationary process, since its second moment is bounded by $\phi^{2(k+1)}\E{X_0^2}$. We can therefore write:
@@ -147,8 +169,8 @@ More generally, a polynomial $P(L)$ whose complex roots all have modulus strictl
 
 \begin{theo}[Wold decomposition]
 Let $(X_t)_{t\in\Z}$ be a centred, non-deterministic stationary process, that is, one such that the best linear forecast of $X_t$ from its whole past has an error with strictly positive variance. Then $X_t$ can be written uniquely as:
-$$X_t=\dsum{j=0}{+\infty}\psi_j\varepsilon_{t-j}+V_t$$
-where $\psi_0=1$, $\dsum{j=0}{+\infty}\psi_j^2<+\infty$, $(\varepsilon_t)_{t\in\Z}$ is the white noise of one-step forecast errors, called the \emph{innovation process}, and $(V_t)_{t\in\Z}$ is a deterministic process (perfectly predictable linearly from its past), uncorrelated with the innovations.
+$$X_t=\dsum{j=0}{+\infty}\psi_jv_{t-j}+V_t$$
+where $\psi_0=1$, $\dsum{j=0}{+\infty}\psi_j^2<+\infty$, $(v_t)_{t\in\Z}$ is the white noise of one-step forecast errors, called the \emph{innovation process}, and $(V_t)_{t\in\Z}$ is a deterministic process (perfectly predictable linearly from its past), uncorrelated with the innovations.
 \end{theo}
 
 This theorem, due to \citet{Wold1938}, is admitted. It justifies the whole approach of this chapter: up to a deterministic component (a perfectly regular seasonality, for example), every stationary process is an infinite moving average of its innovations. The ARMA models of the next section are parsimonious approximations of this infinite moving average, which describe it with a small number of parameters.
@@ -170,6 +192,10 @@ If $\dsum{h\in\Z}{}|\gamma(h)|$ is finite, each term $(1-|h|/n)\gamma(h)\mathds{
 \end{proof}
 
 The quantity $\dsum{h\in\Z}{}\gamma(h)$ is called the \emph{long-run variance}. With positive autocorrelations, it exceeds $\gamma(0)$: the sample mean is less precise than if the observations were independent, because each new observation partly repeats the information of the previous one. This is exactly the phenomenon corrected by the Newey-West estimator of subsection \lien{4.4.4}, which estimates this long-run variance.
+
+\begin{appli}
+For an AR(1) process with parameter $\phi=0{,}5$, it will be seen in the next section that $\gamma(h)=0{,}5^{|h|}\gamma(0)$. The long-run variance then equals $\gamma(0)\left(1+2(0{,}5+0{,}25+0{,}125+\cdots)\right)=3\gamma(0)$: with $n=100$ observations, the sample mean has the same precision as the mean of $100/3\approx 33$ independent observations. Ignoring the autocorrelation would amount to underestimating the standard error of the mean by a factor $\sqrt{3}\approx 1{,}7$.
+\end{appli}
 
 \subsubsection{Sample autocovariances and autocorrelations}
 
@@ -193,6 +219,10 @@ This result is admitted. It means that, for a white noise, each sample autocorre
 Looking at twenty bars one by one mechanically leads to finding one outside the bands one time in twenty, even for a white noise. \emph{Portmanteau} tests jointly test that the first $H$ autocorrelations are zero. By the previous theorem, under the strong white noise hypothesis, $n\left(\widehat{\rho}(1)^2+\cdots+\widehat{\rho}(H)^2\right)$ is the sum of the squares of $H$ asymptotically independent standard normal variables: this is the statistic of \citet{BoxPierce1970}, which asymptotically follows a $\chi^2$ distribution with $H$ degrees of freedom. \citet{LjungBox1978} propose a version that is better calibrated in small samples:
 $$Q_{\text{LB}}:=n(n+2)\dsum{h=1}{H}\dfrac{\widehat{\rho}(h)^2}{n-h}$$
 The white noise hypothesis is rejected at level $\alpha$ when $Q_{\text{LB}}$ exceeds the quantile of order $1-\alpha$ of the $\chi^2$ distribution with $H$ degrees of freedom. When the test is applied to the residuals of an estimated ARMA$(p,q)$ model, the number $p+q$ of estimated parameters is subtracted from the number of degrees of freedom. These tests were already presented, for the residuals of a regression, in subsection \lien{4.3.2}.
+
+\begin{appli}
+On $n=100$ residuals, the first three sample autocorrelations equal 0.25, 0.10 and $-0{,}05$. Only the first lies outside the bands $\pm 0{,}196$. The Ljung-Box statistic with $H=3$ equals $100\times 102\times\left(0{,}25^2/99+0{,}10^2/98+0{,}05^2/97\right)\approx 7{,}74$, to be compared with the 0.95 quantile of the $\chi^2$ distribution with 3 degrees of freedom, 7.81: the white noise hypothesis is narrowly not rejected at the 5\% level. A single bar outside the bands is therefore not enough to reject white noise, and the global test is more reliable than reading bar by bar.
+\end{appli}
 
 \begin{code}
 We simulate a Gaussian white noise and a random walk, then plot their correlograms and apply the Ljung-Box test:

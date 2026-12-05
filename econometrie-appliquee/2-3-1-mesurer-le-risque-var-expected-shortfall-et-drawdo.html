@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesurer le risque : VaR, expected shortfall et drawdown | Économétrie appliquée</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../assets/css/site.css?v=68305cec">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../" data-page="B.9.3p1" data-course="econometrie-appliquee">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Analyse de données</span></a><nav class="cours-onglets" aria-label="Choix du cours"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Économétrie</a><a href="../intelligence-artificielle/chapitre-1.html">Intelligence artificielle</a><a href="../data-mining/chapitre-1.html">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html" aria-current="page">Économétrie appliquée</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Rechercher dans le site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Outils"><a href="../exercices.html">Exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a><a class="langue" href="../en/econometrie-appliquee/2-3-1-mesurer-le-risque-var-expected-shortfall-et-drawdo.html" hreflang="en" lang="en" title="English version">EN</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Plan du cours"><div class="titre-cours">Économétrie appliquée</div>
+<div class="chap"><a href="../econometrie-appliquee/a-propos-du-cours.html"><span class="n"></span><span>Présentation du cours</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-1.html"><span class="n">1</span><span>Apprendre à coder en R et en Python</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/1-1-1-les-differents-types-de-variables.html">Prise en main de R et de Python</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-1-1-les-differents-types-de-variables.html">Les différents types de variables</a>
+<a href="../econometrie-appliquee/1-1-2-introduction-a-la-gestion-des-bases-de-donnees.html">Introduction à la gestion des bases de données</a>
+<a href="../econometrie-appliquee/1-1-3-statistiques-elementaires-avec-r-et-python.html">Statistiques élémentaires avec R et Python</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Régressions linéaires et séries temporelles</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Deux premières régressions</a>
+<a href="../econometrie-appliquee/1-2-2-modele-multiple-et-tests-statistiques-usuels.html">Modèle multiple et tests statistiques usuels</a>
+<a href="../econometrie-appliquee/1-2-3-quelques-mots-sur-les-series-temporelles.html">Quelques mots sur les séries temporelles</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-3-etude-des-jeux-olympiques-de-tokyo-de-2020.html">Étude des Jeux olympiques de Tokyo de 2020</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-3-1-quid-des-determinants-de-la-reussite-des-nations-a.html">Quid des déterminants de la réussite des nations aux Jeux olympiques ?</a>
+<a href="../econometrie-appliquee/1-3-2-conception-dun-modele-econometrique.html">Conception d’un modèle économétrique</a>
+<a href="../econometrie-appliquee/1-3-3-discussion-et-amendement-du-modele.html">Discussion et amendement du modèle</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-4-conclusion-sur-la-programmation-pour-leconometrie.html">Conclusion sur la programmation pour l’économétrie</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../econometrie-appliquee/chapitre-2.html"><span class="n">2</span><span>Application de l’IA à la bourse : le trading algorithmique</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/2-1-les-principaux-indicateurs-techniques.html">Les principaux indicateurs techniques</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-1-1-les-indicateurs-daide-au-money-management-lexemple.html">Les indicateurs d’aide au money management : l’exemple des bandes de Bollinger</a>
+<a href="../econometrie-appliquee/2-1-2-les-indicateurs-de-tendance-lexemple-du-macd.html">Les indicateurs de tendance : l’exemple du MACD</a>
+<a href="../econometrie-appliquee/2-1-3-les-indicateurs-dintensite-du-marche-lexemple-du-r.html">Les indicateurs d’intensité du marché : l’exemple du RSI</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-2-1-le-choix-des-features.html">Bonnes pratiques de construction d’un algorithme de trading</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-2-1-le-choix-des-features.html">Le choix des features</a>
+<a href="../econometrie-appliquee/2-2-2-la-prise-en-compte-des-differents-frais.html">La prise en compte des différents frais</a>
+<a href="../econometrie-appliquee/2-2-3-encoder-et-backtester-la-strategie.html">Encoder et backtester la stratégie</a>
+</div>
+</div>
+<div class="sec ouvert"><a href="../econometrie-appliquee/2-3-indicateurs-de-money-management-et-criteres-devalu.html">Indicateurs de money management et critères d’évaluation des backtests</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-3-1-mesurer-le-risque-var-expected-shortfall-et-drawdo.html" aria-current="page">Mesurer le risque : VaR, expected shortfall et drawdown</a>
+<a href="../econometrie-appliquee/2-3-2-les-criteres-devaluation-dun-bon-backtest.html">Les critères d’évaluation d’un bon backtest</a>
+<a href="../econometrie-appliquee/2-3-3-exemple-danalyse-dun-backtest.html">Exemple d’analyse d’un backtest</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-4-conclusion-sur-le-trading-algorithmique.html">Conclusion sur le trading algorithmique</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-3.html"><span class="n">3</span><span>Données de panel et évaluation des politiques</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/3-1-les-donnees-de-panel-et-lheterogeneite-inobservee.html">Les données de panel et l’hétérogénéité inobservée</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-2-effets-fixes-et-effets-aleatoires.html">Effets fixes et effets aléatoires</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-3-evaluer-une-politique-la-methode-des-doubles-diffe.html">Évaluer une politique : la méthode des doubles différences</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-4-doubles-differences-generalisees-et-etude-deveneme.html">Doubles différences généralisées et étude d’événement</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-5-conclusion-sur-les-donnees-de-panel-et-levaluation.html">Conclusion sur les données de panel et l’évaluation des politiques</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-4.html"><span class="n">4</span><span>Méthodes quasi expérimentales d’évaluation des politiques</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/4-1-les-variables-instrumentales-en-pratique.html">Les variables instrumentales en pratique</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-2-la-regression-sur-discontinuite.html">La régression sur discontinuité</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-3-lappariement-sur-le-score-de-propension.html">L’appariement sur le score de propension</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-4-la-methode-du-controle-synthetique.html">La méthode du contrôle synthétique</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-5-conclusion-choisir-une-methode-devaluation.html">Conclusion : choisir une méthode d’évaluation</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../econometrie-appliquee/chapitre-2.html">Chapitre 2 · Application de l’IA à la bourse : le trading algorithmique</a> · 2.3.1</div><h1 class="titre">Mesurer le risque : VaR, expected shortfall et drawdown</h1>
+<div class="prose">
+<h2 id="value-at-risk-var-et-expected-shortfall-es"><span class="hn">2.3.1.1</span> <em>Value at risk</em> (VaR) et <em>expected shortfall</em> (ES)</h2>
+<p>Lorsqu’on a créé une stratégie de portefeuille, un indicateur majeur de <span><em>money management</em></span> est la perte maximale qui ne devrait pas être dépassée avec une probabilité donnée sur un horizon temporel défini (une journée s’il s’agit d’une stratégie journalière par exemple) : c’est la <em>value at risk</em> (VaR). Par exemple, si une stratégie journalière indique une VaR à 99 % de 1200 dollars, cela signifie qu’<span>au vu de la performance historique de la stratégie</span>, il ne devrait pas y avoir plus de 1 % de risque que la stratégie dévisse de plus de 1200 dollars sur une journée. On peut aussi exprimer la VaR en pourcentage : une <em>value at risk</em> (VaR) inférieure à <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>100</mn><mtext> </mtext><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">-100~\%</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">100</span><span class="mspace nobreak"> </span><span class="mord">%</span></span></span></span> signifie alors la <span>liquidation totale</span> du portefeuille avec un risque égal au seuil de la VaR. Et même si le passé ne présage pas des performances à venir, la VaR est utilisée par les entreprises, les organismes de réglementation, les fonds d’investissement et même certains particuliers pour évaluer le montant des actifs nécessaire pour <span>couvrir les pertes éventuelles</span>. La VaR est généralement complétée par l’<span><em>expected shortfall</em></span> (ES), c’est-à-dire l’espérance des pertes d’un portefeuille qui excèdent la VaR à un niveau donné. Imaginons que ma VaR à 99 % vaille 1200 dollars. Dans 1 % des cas, je perdrai donc sur une journée plus que 1200 dollars. Combien en moyenne ? C’est la réponse que fournit l’ES.</p>
+<div class="bloc code"><p class="etiquette"><span class="lab-r">Application informatique</span><span class="lab-py" hidden="">Application informatique</span><span aria-label="Langage du code" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
+<p>Si l’on reprend notre code, on constate que les VaR à 99 %, 95 %, 5 % et 1 % ont déjà été calculés : ce sont tout simplement les quantiles de niveaux 1 %, 5 %, 95 % et 99 % de la performance, respectivement. Quid de l’<em>expected shortfall</em> ? Calculons par exemple l’ES de niveau 1 %, c’est-à-dire l’ES associée à la VaR à 1 % :</p>
+<pre class="lang-r" data-startfrom="135"><code>VaR1 &lt;- quantile(db_summary$Performance, probs = 0.01)
+ES1  &lt;- mean(subset(db_summary, Performance &lt;  VaR1)$Performance)</code></pre><pre class="lang-py" hidden=""><code class="language-python">VaR1 = db_summary["Performance"].quantile(0.01)
+ES1 = db_summary.loc[db_summary["Performance"] &lt; VaR1, "Performance"].mean()</code></pre>
+</div>
+<h2 id="drawdown-et-run-up"><span class="hn">2.3.1.2</span> <em>Drawdown</em> et <em>run-up</em></h2>
+<p>Lorsque l’on réalise le <em>backtest</em> d’une stratégie, l’important n’est pas seulement de comparer l’investissement de départ et le résultat à l’arrivée. Il faut en effet étudier comment la stratégie a évolué tout au long de la période de test. En particulier, il peut y avoir de forts à-coups qui faussent la lecture. Que penseriez-vous d’une stratégie qui a fait <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>5</mn><mtext> </mtext><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">-5~\%</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">5</span><span class="mspace nobreak"> </span><span class="mord">%</span></span></span></span> depuis 10 ans, et <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mtext> </mtext><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">200~\%</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">200</span><span class="mspace nobreak"> </span><span class="mord">%</span></span></span></span> l’année dernière. Accepteriez-vous qu’on vous la présente comme une stratégie qui « fait presque du 14 % annuel en moyenne » ? L’année prochaine, vous attendez-vous vraiment à du 14 % compte tenu de ce qui s’est passé au cours des onze dernières années ? Ne diriez-vous pas que l’année dernière fut un coup de chance ? Inversement, imaginons qu’un investissement ait plus que doublé en quatre ans, mais qu’au cours de cette période, votre investissement a perdu 80 % de sa valeur (référence au Bitcoin entre début 2018 et début 2022) : auriez-vous été serein au cours de ces quatre ans ?</p>
+<p>C’est pour comprendre ces points que le <em>drawdown</em> et le <em>run-up</em> ont été conçus : alors que le premier désigne la valeur de la baisse enregistrée entre le point le plus élevé et le plus bas d’un placement, d’un compte client ou d’un fonds, au cours d’une période déterminée, le <em>run-up</em> est l’inverse ; c’est la valeur de la hausse enregistrée entre le point le plus bas et le plus élevé d’un placement, d’un compte client ou d’un fonds, au cours d’une période déterminée. Le <em>drawdown</em> comme le <em>run-up</em> peuvent s’exprimer aussi bien en pourcentage qu’en valeur. Ainsi, le <em>drawdown</em> répond à la question « si j’étais rentré au pire moment de la stratégie et sorti au pire moment, combien aurais-je perdu ? », tandis que le <em>run-up</em> répond à la question « si j’étais rentré au meilleur moment de la stratégie et sorti au meilleur moment, combien aurais-je gagné ? ». Illustrons le concept par l’exemple suivant : imaginons un compte client qui passe de 7000 à 9000 euros pour ensuite retomber à 6000 euros, avant de finir à 7500. Dans ce cas, le <em>drawdown</em> est de 3000 euros <span class="colle">(<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9000</mn><mo>−</mo><mn>6000</mn></mrow><annotation encoding="application/x-tex">9000-6000</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">9000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6000</span></span></span></span>)</span> et le <em>run-up</em> est de 2000 euros <span class="colle">(<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9000</mn><mo>−</mo><mn>7000</mn></mrow><annotation encoding="application/x-tex">9000-7000</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">9000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7000</span></span></span></span>).</span></p><div class="figure-bloc" id="figure-drawdown"><p class="fi-titre"><span class="fi-kicker">Figure interactive</span>Drawdown maximal d’une stratégie</p><div class="figure-int" data-figure="drawdown"></div></div>
+<div class="bloc code"><p class="etiquette"><span class="lab-r">Application informatique</span><span class="lab-py" hidden="">Application informatique</span><span aria-label="Langage du code" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
+<p>Maintenant que l’on a compris en quoi consistaient le <em>drawdown</em> et le <em>run-up</em>, il s’agirait de les encoder. On reprend notre étude :</p>
+<pre class="lang-r" data-startfrom="137"><code>dd  &lt;- cummax(db_week_ts$cumul) - db_week_ts$cumul
+cat('Drawdown :', max(dd), 'USDT')
+run &lt;- db_week_ts$cumul - cummin(db_week_ts$cumul)
+cat('Run-up :',  max(run), 'USDT')</code></pre><pre class="lang-py" hidden=""><code class="language-python">dd = db_week_ts["cumul"].cummax() - db_week_ts["cumul"]
+print("Drawdown :", dd.max(), "USDT")
+run = db_week_ts["cumul"] - db_week_ts["cumul"].cummin()
+print("Run-up :", run.max(), "USDT")</code></pre>
+<p>En cryptomonnaies, on dit souvent qu’il faut être prêt à tout perdre, au vu de l’extrême volatilité du marché. En revanche, sachez que pour les <em>traders</em> professionnels qui échangent d’autres produits que les cryptomonnaies, on les met au placard pour incompétence si leur <em>drawdown</em> venait à dépasser 30 % (voire parfois 20 %) de la valeur du portefeuille qui leur a été confié…</p>
+</div>
+
+</div>
+<nav class="voisins" aria-label="Pages voisines"><a class="prec" href="../econometrie-appliquee/2-3-indicateurs-de-money-management-et-criteres-devalu.html">← Indicateurs de money management et critères d’évaluation des backtests</a><a class="suiv" href="../econometrie-appliquee/2-3-2-les-criteres-devaluation-dun-bon-backtest.html">Les critères d’évaluation d’un bon backtest →</a></nav></article>
+<aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#value-at-risk-var-et-expected-shortfall-es">2.3.1.1 Value at risk (VaR) et expected shortfall (ES)</a></li><li><a href="#drawdown-et-run-up">2.3.1.2 Drawdown et run-up</a></li><li><a href="#figure-drawdown">Drawdown maximal d’une stratégie</a></li></ol></aside></main>
+</div>
+<footer class="pied">© Thomas Hossen · Tous droits réservés</footer>
+<script src="../assets/vendor/katex/katex.min.js?v=4881bfc9"></script>
+<script src="../assets/js/donnees.js?v=de937cb2"></script>
+<script src="../assets/js/glossaire-donnees.js?v=b560a88f"></script>
+<script src="../assets/js/site.js?v=226d5d47"></script>
+<script src="../assets/js/stats.js?v=252143a1"></script>
+<script src="../assets/js/figures.js?v=f1d7366d"></script>
+</body>
+</html>

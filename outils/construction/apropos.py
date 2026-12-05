@@ -64,6 +64,7 @@ Ce cours part d'une question simple -- que recouvre au juste l'intelligence arti
 
 \begin{itemize}
 \item Distinguer intelligence artificielle, apprentissage automatique, apprentissage profond, traitement du langage et IA générative, et expliquer pourquoi un modèle génératif produit le vraisemblable plutôt que le vrai.
+\item Expliquer le fonctionnement d'un grand modèle de langage: \emph{tokens}, plongements, mécanisme d'attention, pré-entraînement, alignement et génération.
 \item Choisir un modèle et un mode d'accès (abonnement, API, compte d'entreprise, exécution locale) selon la tâche, le budget, la confidentialité des données et le cadre réglementaire (RGPD, \emph{AI Act}).
 \item Estimer le coût d'un usage à partir du nombre de \emph{tokens}, et régler les paramètres de génération (température, \emph{top-p}, longueur maximale).
 \item Installer et faire tourner un modèle à poids ouverts sur sa machine avec Ollama, dimensionner le matériel et choisir un niveau de quantification.
@@ -77,6 +78,7 @@ Ce cours part d'une question simple -- que recouvre au juste l'intelligence arti
 
 \begin{enumerate}
 \item \textbf{Ce que recouvre l'intelligence artificielle.} Langage et interaction entre l'homme et la machine, IA faible et IA forte, puis les définitions qui structurent tout le cours: apprentissage automatique, apprentissage profond, traitement du langage et IA générative (chapitre \lien{B.1}).
+\item \textbf{Les fondements de l'IA générative.} \emph{Tokens} et plongements, mécanisme d'attention et architecture Transformer, pré-entraînement et lois d'échelle, ajustement et alignement, génération de texte et hallucinations (chapitre \lien{IAF}).
 \item \textbf{Choisir et exploiter les grands modèles d'IA générative.} Panorama des modèles et de leurs usages, économie de l'usage et gouvernance, paramètres de génération et accès par API (chapitre \lien{IA2}).
 \item \textbf{L'IA générative locale.} Fondements et enjeux, mise en œuvre avec Ollama, génération augmentée par récupération, ajustement fin et gouvernance (chapitre \lien{IA3}).
 \item \textbf{De l'invite au déploiement.} Ingénierie de l'invite, création d'un projet Python qui appelle un modèle, IA agentique et évaluation des coûts (chapitre \lien{IA4}).
@@ -95,14 +97,20 @@ Les noms de modèles, les tarifs et les tableaux comparatifs donnent des repère
 \item \href{https://proceedings.neurips.cc/paper_files/paper/2022/file/c3ba4962c05c49636d4c6206a97e9c8a-Paper-Conference.pdf}{Dettmers, T., Lewis, M., Belkada, Y. et Zettlemoyer, L. (2022). LLM.int8(): 8-bit matrix multiplication for transformers at scale. NeurIPS.}
 \item \href{https://arxiv.org/pdf/2305.14314}{Dettmers, T., Pagnoni, A., Holtzman, A. et Zettlemoyer, L. (2023). QLoRA: efficient finetuning of quantized LLMs. NeurIPS.}
 \item \href{https://github.com/ggml-org/llama.cpp}{Gerganov, G. (2023). llama.cpp: LLM inference in C/C++.}
+\item \href{https://arxiv.org/abs/2203.15556}{Hoffmann, J., Borgeaud, S., Mensch, A. et al. (2022). Training compute-optimal large language models. NeurIPS.}
 \item \href{https://openreview.net/pdf?id=rygGQyrFvH}{Holtzman, A., Buys, J., Du, L., Forbes, M. et Choi, Y. (2020). The curious case of neural text degeneration. ICLR.}
 \item \href{https://arxiv.org/pdf/2106.09685}{Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L. et Chen, W. (2021). LoRA: low-rank adaptation of large language models. arXiv:2106.09685.}
 \item \href{https://arxiv.org/pdf/2310.06825}{Jiang, A. Q., Sablayrolles, A., Mensch, A. et al. (2023). Mistral 7B. arXiv:2310.06825.}
+\item \href{https://arxiv.org/abs/2001.08361}{Kaplan, J., McCandlish, S., Henighan, T. et al. (2020). Scaling laws for neural language models. arXiv:2001.08361.}
 \item \href{https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf}{Lewis, P., Perez, E., Piktus, A. et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS.}
+\item \href{https://arxiv.org/abs/1301.3781}{Mikolov, T., Chen, K., Corrado, G. et Dean, J. (2013). Efficient estimation of word representations in vector space. arXiv:1301.3781.}
 \item \href{https://docs.ollama.com/}{Ollama (2024). Documentation officielle.}
+\item \href{https://arxiv.org/abs/2203.02155}{Ouyang, L., Wu, J., Jiang, X. et al. (2022). Training language models to follow instructions with human feedback. NeurIPS.}
+\item \href{https://arxiv.org/abs/2305.18290}{Rafailov, R., Sharma, A., Mitchell, E., Ermon, S., Manning, C. D. et Finn, C. (2023). Direct preference optimization: your language model is secretly a reward model. NeurIPS.}
 \item \href{https://aclanthology.org/D19-1410.pdf}{Reimers, N. et Gurevych, I. (2019). Sentence-BERT: sentence embeddings using siamese BERT-networks. EMNLP.}
 \item \href{https://eur-lex.europa.eu/eli/reg/2016/679/oj}{Règlement (UE) 2016/679 du 27 avril 2016 relatif à la protection des personnes physiques à l’égard du traitement des données à caractère personnel (RGPD).}
 \item \href{https://eur-lex.europa.eu/eli/reg/2024/1689/oj}{Règlement (UE) 2024/1689 du 13 juin 2024 établissant des règles harmonisées concernant l’intelligence artificielle (AI Act).}
+\item \href{https://doi.org/10.18653/v1/P16-1162}{Sennrich, R., Haddow, B. et Birch, A. (2016). Neural machine translation of rare words with subword units. ACL.}
 \item \href{https://arxiv.org/pdf/2302.13971}{Touvron, H., Lavril, T., Izacard, G. et al. (2023). LLaMA: open and efficient foundation language models. arXiv:2302.13971.}
 \item \href{https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf}{Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L. et Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems (NeurIPS).}
 \item \href{https://openreview.net/pdf?id=_VjQlMeSB_J}{Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E. H., Le, Q. V. et Zhou, D. (2022). Chain-of-thought prompting elicits reasoning in large language models. NeurIPS.}
@@ -118,7 +126,7 @@ Ce cours a pour objectif de savoir mettre en pratique les principales méthodes 
 \begin{itemize}
 \item Expliquer les principes de l'apprentissage supervisé et non supervisé.
 \item Préparer des données : valeurs manquantes, valeurs aberrantes et encodage des variables qualitatives.
-\item Comprendre le fonctionnement des $k$ plus proches voisins, de l'analyse discriminante, du classifieur bayésien naïf, des arbres de décision, des forêts aléatoires, du \emph{boosting}, des machines à vecteurs de support et des réseaux de neurones, et régulariser une régression par la régression \emph{ridge} ou le \emph{lasso}.
+\item Comprendre le fonctionnement des $k$ plus proches voisins, de l'analyse discriminante, du classifieur bayésien naïf, des arbres de décision, des forêts aléatoires, du \emph{boosting}, des machines à vecteurs de support et des réseaux de neurones, régulariser une régression par la régression \emph{ridge} ou le \emph{lasso}, et interpréter un modèle par l'importance des variables, la dépendance partielle et les valeurs de Shapley.
 \item Compléter et interpréter un tableau d'analyse de la variance à un ou deux facteurs, avec les tests de Levene, de Shapiro-Wilk et de Tukey.
 \item Réaliser une analyse en composantes principales à la main et en interpréter les sorties : éboulis des valeurs propres, cercle des corrélations, plans factoriels, contributions et qualités de représentation.
 \item Réaliser et interpréter une analyse factorielle des correspondances, et lire une analyse des correspondances multiples.
@@ -129,7 +137,7 @@ Ce cours a pour objectif de savoir mettre en pratique les principales méthodes 
 
 \begin{enumerate}
 \item \textbf{Les fondements de l'apprentissage supervisé.} Préparation des données, principes de l'apprentissage, évaluation d'un modèle par validation croisée et courbe ROC, régularisation par les régressions \emph{ridge} et \emph{lasso}, puis \emph{boosting} (chapitre \lien{B.2}).
-\item \textbf{Les principaux modèles supervisés.} $k$ plus proches voisins ; analyse discriminante et classifieur bayésien naïf ; arbres de décision, simples à lire mais peu robustes, puis forêts aléatoires, appliqués à la classification d'espèces de fleurs ; machines à vecteurs de support et notion de séparabilité linéaire ; réseaux de neurones (chapitre \lien{B.2m}).
+\item \textbf{Les principaux modèles supervisés.} $k$ plus proches voisins ; analyse discriminante et classifieur bayésien naïf ; arbres de décision, simples à lire mais peu robustes, puis forêts aléatoires, appliqués à la classification d'espèces de fleurs ; machines à vecteurs de support et notion de séparabilité linéaire ; réseaux de neurones ; interprétation des modèles : importance par permutation, dépendance partielle et valeurs de Shapley (chapitre \lien{B.2m}).
 \item \textbf{L'analyse de la variance.} Repérer rapidement les liens entre une variable quantitative et des variables qualitatives ; l'ANOVA lue comme un cas particulier de régression linéaire multiple ; théorie complète à un facteur et grandes lignes à deux facteurs (chapitre \lien{B.3}), puis exercices d'application.
 \item \textbf{L'analyse en composantes principales.} Réduire la dimension d'un jeu de données pour l'analyser simplement et visuellement ; application aux profils des participants d'un décathlon (chapitre \lien{B.4}), puis une ACP réalisée à la main.
 \item \textbf{L'analyse des correspondances.} Tableaux de contingence, écart à l'indépendance, analyse factorielle des correspondances (chapitre \lien{B.5}) et son extension aux questionnaires, l'analyse des correspondances multiples (chapitre \lien{B.6}).

@@ -797,12 +797,21 @@ LANGUES = ('<span class="langages" role="group" aria-label="%s">' % _('Langage d
            '<button type="button" data-lang="py" aria-pressed="false">Python</button></span>')
 
 
+_PY_DEJA = {}
+
+
 def bascule_python(soup, p):
     """Codes R accompagnés de leur équivalent Python : une bascule R / Python dans l'encadré."""
-    if p['num'] not in PYR.PAGES:
+    cle = p.get('py_de', p['num'])
+    if cle not in PYR.PAGES:
         return
-    a, b = PYR.PAGES[p['num']]
+    a, b = PYR.PAGES[cle]
     pres = soup.find_all('pre')
+    if 'py_de' in p:
+        # page découpée (eclatements.py) : ses encadrés suivent ceux des pages précédentes du découpage
+        a += _PY_DEJA.get(cle, 0)
+        _PY_DEJA[cle] = _PY_DEJA.get(cle, 0) + len(pres)
+        b = min(b, a + len(pres))
     assert len(pres) == b - a, (p['num'], len(pres), b - a)
     boites = []
     for k, pre in enumerate(pres):
@@ -1115,7 +1124,7 @@ def nav_html(page):
                 out.append('</div>')
             out.append('</div>')
         out.append('</div></div>')
-    out.append('<div class="sep"></div><a href="../exercices.html">%s</a><a href="../revisions.html">%s</a><a href="../glossaire.html">%s</a>' % (_('Tous les exercices'), _('Révisions'), _('Glossaire')) + '')
+    out.append('<div class="sep"></div><a href="../exercices.html">%s</a><a href="../revisions.html">%s</a><a href="../glossaire.html">%s</a><a href="../formulaire.html">%s</a>' % (_('Tous les exercices'), _('Révisions'), _('Glossaire'), _('Formulaire')) + '')
     out.append('</nav>')
     return '\n'.join(out)
 
@@ -1152,7 +1161,7 @@ def header_html(prefix, course=None, outil=None, chemin=''):
         cur = ' aria-current="page"' if c == course else ''
         onglets.append('<a href="%s%s"%s>%s</a>' % (prefix, first_url(c), cur, info['titre']))
     outils = []
-    for key, href, lab in [('exercices', 'exercices.html', _('Exercices')), ('revisions', 'revisions.html', _('Révisions')), ('glossaire', 'glossaire.html', _('Glossaire'))]:
+    for key, href, lab in [('exercices', 'exercices.html', _('Exercices')), ('revisions', 'revisions.html', _('Révisions')), ('glossaire', 'glossaire.html', _('Glossaire')), ('formulaire', 'formulaire.html', _('Formulaire'))]:
         cur = ' aria-current="page"' if outil == key else ''
         outils.append('<a href="%s%s"%s>%s</a>' % (prefix, href, cur, lab))
     return ('<a class="saut" href="#contenu">%s</a>\n<header class="barre"><div class="barre-in">'
@@ -1231,10 +1240,25 @@ FIG_TITRES = {'mco-carres': 'Somme des carrés des résidus selon la pente',
               'derivee-tangente': 'De la sécante à la tangente',
               'lois-usuelles': 'Lois usuelles, espérance et variance',
               'tobit-censure': 'Censure et biais des moindres carrés',
+              'cusum': 'Test CUSUM sur les résidus récursifs',
+              'dependance-partielle': 'Dépendance partielle et courbes individuelles',
+              'poisson-surdispersion': 'Lois de Poisson et binomiale négative',
+              'heckman-selection': 'Biais de sélection et correction de Heckman',
+              'logit-ordonne-seuils': 'Variable latente et seuils du logit ordonné',
+              'perte-quantile': 'Perte quantile et quantile empirique',
+              'bootstrap-tirages': 'Tirages bootstrap',
+              'panel-heterogeneite': 'Hétérogénéité inobservée et effets fixes',
+              'panel-quasi-centrage': 'Des moindres carrés empilés aux effets fixes',
+              'etude-evenement': 'Lire une étude d’événement',
+              'complieurs': 'Complieurs et estimateur de Wald',
+              'score-propension': 'Support commun et appariement sur le score de propension',
+              'controle-synthetique': 'Contrôle synthétique et placebos',
               'quantile-droites': 'Droites de régression quantile',
               'agent-fiabilite': 'Fiabilité d’un agent selon le nombre d’étapes',
               'fenetre-contexte': 'Remplir la fenêtre de contexte',
               'deploiement': 'Localiser une panne sur la chaîne de déploiement',
+              'attention': 'Les poids d’attention d’une phrase',
+              'plongements': 'Un espace de plongements',
               'penalisation': 'Pénalités ridge, lasso et elastic net',
               'dbscan': 'DBSCAN : rayon, densité et bruit',
               'r2-nuage': 'Corrélation linéaire et coefficient de détermination',
@@ -1299,19 +1323,32 @@ FIG_PLACE = {
     ('1.4.2a', 'lois-usuelles'): ('ul', 2),
     ('5.2.1', 'mco-convergence'): ('p', 3),
     ('5.2.2', 'vi-biais'): ('p', 4),
-    ('7.1.2', 'tobit-censure'): ('p', 3),
-    ('7.2.1', 'quantile-droites'): ('p', 4),
+    ('7.1.1', 'poisson-surdispersion'): ('apres-texte', 'au détriment des valeurs intermédiaires'),
+    ('7.1.2', 'tobit-censure'): ('apres-texte', 'la droite des moindres carrés est aplatie'),
+    ('7.1.3', 'heckman-selection'): ('apres-texte', 'la correction de Heckman la ramène vers elle'),
+    ('7.1.4', 'logit-ordonne-seuils'): ('apres-texte', 'puis décroître celle de la modalité intermédiaire'),
+    ('7.2.1', 'perte-quantile'): ('apres-texte', 'le minimum se déplace vers les grandes valeurs'),
+    ('7.2.1', 'quantile-droites'): ('apres-texte', 'non le comportement d’un ménage particulier'),
+    ('7.2.2', 'bootstrap-tirages'): ('apres-texte', 'se construit au fil des tirages'),
     ('B.2.1k', 'knn-frontiere'): ('p', 4),
     ('B.2.2', 'arbre-decoupage'): ('ol', 1),
     ('B.2.3', 'svm-marge'): ('p', 3),
     ('B.2.4', 'neurone'): ('p', 2),
     ('B.5.1', 'afc-ecart'): ('p', 11),
     ('B.6.1', 'acm-disjonctif'): ('p', 6),
-    ('EA.3.3', 'tendances-paralleles'): ('p', 3),
-    ('EA.4.2', 'rdd-fenetre'): ('p', 3),
+    ('EA.3.1', 'panel-heterogeneite'): ('apres-texte', 'de sorte que le nuage d’ensemble est croissant'),
+    ('EA.3.2', 'panel-quasi-centrage'): ('apres-texte', 'passe continûment des moindres carrés empilés aux effets fixes'),
+    ('EA.3.3', 'tendances-paralleles'): ('apres-texte', 'L’hypothèse des tendances parallèles autorise les deux groupes'),
+    ('EA.3.4', 'etude-evenement'): ('apres-texte', 'La figure suivante présente ces situations sur des données simulées'),
+    ('EA.4.1', 'complieurs'): ('apres-texte', 'quels que soient les effets sur les autres types'),
+    ('EA.4.2', 'rdd-fenetre'): ('apres-texte', 'On présente donc les estimations pour plusieurs fenêtres'),
+    ('EA.4.3', 'score-propension'): ('apres-texte', 'les distributions des deux groupes se superposent'),
+    ('EA.4.4', 'controle-synthetique'): ('apres-texte', 'l’ampleur des écarts que l’on observe sans aucune politique'),
     ('IA4.3.1', 'agent-fiabilite'): ('p', 3),
     ('IA2.1.2', 'fenetre-contexte'): ('div.focus', 1),
     ('IA5.1.3', 'deploiement'): ('div.tableau', 1),
+    ('IAF.2.1', 'attention'): ('apres-texte', 'Seuls comptent les écarts entre scores'),
+    ('IAF.1.2', 'plongements'): ('apres-texte', 'sans qu’aucune règle n’ait été écrite'),
     ('B.2.1r', 'penalisation'): ('p', 3),
     ('B.7.4b', 'dbscan'): ('p', 3),
     ('1.4.3', 'tlc'): ('p', 3),
@@ -1343,6 +1380,8 @@ FIG_PLACE = {
     ('4.2.2', 'test-student'): ('ul', 1),
     ('4.2.3', 'test-fisher'): ('p', 3),
     ('4.2.4', 'chow'): ('p', 3),
+    ('B.2.4i', 'dependance-partielle'): ('apres-texte', 'La figure suivante le montre sur un modèle simulé'),
+    ('4.2.4', 'cusum'): ('apres-texte', 'montre la trajectoire de la somme cumulée et la bande de confiance'),
     ('4.2.5', 'prevision'): ('p', 3),
     ('4.3.1', 'ar1'): ('p', 1),
     ('4.3.1', 'dw-zones'): ('p', 6),
@@ -1351,20 +1390,29 @@ FIG_PLACE = {
     ('B.4.2', 'acp-rotation'): ('figure', 1),
     ('B.9.1', 'bollinger'): ('p', 8),
     ('B.9.3', 'drawdown'): ('p', 4),
-    ('6.2.3', 'acf-pacf'): ('p', 3),
-    ('6.2.5', 'prevision-ar'): ('p', 3),
-    ('6.3.1', 'regression-fallacieuse'): ('p', 5),
-    ('6.3.2', 'dickey-fuller'): ('p', 5),
-    ('6.5.2', 'garch'): ('p', 2),
-    ('6.1.1', 'stationnarite'): ('p', 5),
-    ('6.1.3', 'reponse-choc'): ('p', 4),
-    ('6.1.4', 'bandes-bartlett'): ('p', 4),
-    ('6.2.1', 'ma1-inversibilite'): ('p', 2),
-    ('6.2.2', 'triangle-ar2'): ('p', 2),
-    ('6.4.1', 'irf-var'): ('p', 5),
-    ('6.4.2', 'cointegration'): ('p', 5),
-    ('6.5.1', 'arch-queues'): ('p', 3),
+    ('6.2.3', 'acf-pacf'): ('apres-texte', 'on les estime tous, puis on les compare par des critères d’information'),
+    ('6.2.5', 'prevision-ar'): ('apres-texte', 'La prévision revient géométriquement vers la moyenne'),
+    ('6.3.1', 'regression-fallacieuse'): ('apres-texte', 'calculées comme si les résidus formaient un bruit blanc, sont beaucoup trop faibles'),
+    ('6.3.2', 'dickey-fuller'): ('apres-texte', 'n’est adaptée qu’aux séries centrées par nature'),
+    ('6.5.2', 'garch'): ('apres-texte', 'mesure la persistance de la volatilité. Sur les rendements quotidiens'),
+    ('6.1.1', 'stationnarite'): ('apres-texte', 'Les deux situations n’appellent pas le même traitement'),
+    ('6.1.3', 'reponse-choc'): ('apres-texte', 'qui la décrivent avec un petit nombre de paramètres'),
+    ('6.1.4', 'bandes-bartlett'): ('apres-texte', 'Ces tests ont déjà été présentés, pour les résidus d’une régression'),
+    ('6.2.1', 'ma1-inversibilite'): ('apres-texte', 'on retient par convention la représentation dite'),
+    ('6.2.2', 'triangle-ar2'): ('apres-texte', 'peut ainsi reproduire des cycles'),
+    ('6.4.1', 'irf-var'): ('apres-texte', 'Cet ordre est une hypothèse d’identification, qui doit être justifiée économiquement'),
+    ('6.4.2', 'cointegration'): ('apres-texte', 'la moitié d’un écart à l’équilibre est corrigée en'),
+    ('6.5.1', 'arch-queues'): ('apres-texte', 'mais elles ne sont pas indépendantes'),
 }
+
+# pages découpées (eclatements.py) : leurs données suivent les pages obtenues
+import eclatements as ECL  # noqa: E402
+ECL.remapper(C, CP, EXC, ET, EPR, FIG_PLACE, W)
+
+
+_ANCRES = {}
+if LANG != 'fr' and os.path.exists(os.path.join(HERE, 'work', 'ancres.json')):
+    _ANCRES = json.load(open(os.path.join(HERE, 'work', 'ancres.json')))
 
 
 def figures_dans_le_texte(soup, p):
@@ -1381,7 +1429,28 @@ def figures_dans_le_texte(soup, p):
                              'html.parser').div
         regle = FIG_PLACE.get((p['num'], fid))
         cible = None
-        if regle:
+        if regle and regle[0] == 'apres-texte' and LANG == 'fr':
+            # après le premier bloc du cours qui contient le texte indiqué (robuste aux découpages de pages) ;
+            # le rang du bloc est noté pour la version anglaise, de même structure
+            def _texte(k):
+                k2 = BeautifulSoup(str(k), 'html.parser')
+                for m in k2.select('.katex-mathml'):
+                    m.decompose()
+                return re.sub(r'\s+', ' ', k2.get_text(' '))
+            cible = next((k for k in enfants if regle[1] in _texte(k)), None)
+            if cible is None:
+                print('FIGURE SANS ANCRE', p['num'], fid, regle)
+            else:
+                rang = [k for k in enfants if k.name == cible.name].index(cible) + 1
+                _ANCRES['%s|%s' % (p['num'], fid)] = [cible.name, rang]
+                json.dump(_ANCRES, open(os.path.join(HERE, 'work', 'ancres.json'), 'w'))
+        elif regle and regle[0] == 'apres-texte':
+            nom, rang = _ANCRES.get('%s|%s' % (p['num'], fid), (None, 0))
+            vus = [k for k in enfants if k.name == nom]
+            cible = vus[rang - 1] if 0 < rang <= len(vus) else None
+            if cible is None:
+                print('FIGURE SANS ANCRE', p['num'], fid, regle)
+        elif regle:
             balise, rang = regle[:2]
             nom, _p, classe = balise.partition('.')
             vus = [k for k in enfants if k.name == nom and (not classe or classe in (k.get('class') or []))]
@@ -1486,9 +1555,9 @@ def vocab_html(p, text):
             found.append((m.start(), g))
     if not found:
         return '', 0
-    found.sort(key=lambda x: x[1]['terme'].lower().replace('é', 'e').replace('œ', 'oe'))
+    found.sort(key=lambda x: GL.terme_nu(x[1]['terme']).lower().replace('é', 'e').replace('œ', 'oe'))
     items = ''.join('<div><dt><a href="../glossaire.html#%s">%s</a> <span>· %s</span></dt><dd>%s%s</dd></div>' % (
-        g['id'], H.escape(g['terme']), H.escape(g['en']), g['html'],
+        g['id'], GL.terme_html(g['terme']), H.escape(GL.terme_nu(g['en'])), g['html'],
         ('<span class="g-ex"><span>%s</span> %s</span>' % (_('Exemple'), g['ex'])) if g['ex'] else '') for _k, g in found)
     return ('<section class="vocabulaire" id="vocabulaire"><h2>' + _('Vocabulaire de la page') + '</h2>'
             '<dl class="vocab">%s</dl></section>' % items), len(found)

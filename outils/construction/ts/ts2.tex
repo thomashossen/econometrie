@@ -7,9 +7,9 @@ Le théorème de Wold représente tout processus stationnaire comme une moyenne 
 \subsubsection{Définition et moments}
 
 \begin{defi}[Processus moyenne mobile]
-Soit $q$ un entier naturel non nul, $\mu,\theta_1,\ldots,\theta_q$ des réels avec $\theta_q\neq 0$, et $(\varepsilon_t)_{t\in\Z}$ un bruit blanc de variance $\sigma^2$. Le processus défini, pour tout entier relatif $t$, par :
-$$X_t=\mu+\varepsilon_t+\theta_1\varepsilon_{t-1}+\cdots+\theta_q\varepsilon_{t-q}$$
-est appelé \emph{processus moyenne mobile d'ordre} $q$, noté MA$(q)$. Avec $\Theta(z):=1+\theta_1z+\cdots+\theta_qz^q$, il s'écrit $X_t=\mu+\Theta(L)\varepsilon_t$.
+Soit $q$ un entier naturel non nul, $\mu,\theta_1,\ldots,\theta_q$ des réels avec $\theta_q\neq 0$, et $(v_t)_{t\in\Z}$ un bruit blanc de variance $\sigma^2$. Le processus défini, pour tout entier relatif $t$, par :
+$$X_t=\mu+v_t+\theta_1v_{t-1}+\cdots+\theta_qv_{t-q}$$
+est appelé \emph{processus moyenne mobile d'ordre} $q$, noté MA$(q)$. Avec $\Theta(z):=1+\theta_1z+\cdots+\theta_qz^q$, il s'écrit $X_t=\mu+\Theta(L)v_t$.
 \end{defi}
 
 \begin{prop}[Moments d'un processus MA$(q)$]
@@ -24,10 +24,14 @@ C'est un filtre linéaire fini appliqué au bruit blanc, avec $\psi_j=\theta_j$ 
 
 Cette coupure nette de l'autocorrélogramme après $q$ retards est la signature d'un processus moyenne mobile : un choc influence la série pendant exactement $q$ périodes, puis disparaît. Un retard de livraison qui perturbe la production pendant deux mois, ou des ajustements comptables étalés sur trois trimestres, engendrent de telles dynamiques courtes.
 
+\begin{appli}
+Pour le processus MA(2) $X_t=v_t+0{,}6\,v_{t-1}-0{,}3\,v_{t-2}$, avec $\sigma^2=1$, la proposition donne $\gamma(0)=1+0{,}36+0{,}09=1{,}45$, $\gamma(1)=0{,}6+0{,}6\times(-0{,}3)=0{,}42$ et $\gamma(2)=-0{,}3$, d'où $\rho(1)\approx 0{,}29$ et $\rho(2)\approx-0{,}21$, puis $\rho(h)=0$ pour $h\geq 3$. Un choc agit sur la série du jour, puis sur celle des deux jours suivants, et disparaît ensuite : l'autocorrélogramme compte exactement deux barres non nulles.
+\end{appli}
+
 \subsubsection{Le processus MA(1) et l'inversibilité}
 
 \begin{prop}[Autocorrélation d'un MA(1)]
-Pour le processus $X_t=\mu+\varepsilon_t+\theta\varepsilon_{t-1}$, on a $\gamma(0)=\sigma^2(1+\theta^2)$, $\gamma(1)=\sigma^2\theta$ et $\gamma(h)=0$ pour tout entier $h\geq 2$. Ainsi $\rho(1)=\theta/(1+\theta^2)$, et l'on a toujours $|\rho(1)|\leq 1/2$, avec égalité si et seulement si $|\theta|=1$.
+Pour le processus $X_t=\mu+v_t+\theta v_{t-1}$, on a $\gamma(0)=\sigma^2(1+\theta^2)$, $\gamma(1)=\sigma^2\theta$ et $\gamma(h)=0$ pour tout entier $h\geq 2$. Ainsi $\rho(1)=\theta/(1+\theta^2)$, et l'on a toujours $|\rho(1)|\leq 1/2$, avec égalité si et seulement si $|\theta|=1$.
 \end{prop}
 
 \begin{proof}
@@ -37,35 +41,39 @@ Les deux premières formules sont le cas $q=1$ de la proposition précédente. P
 Un corrélogramme empirique qui présente une seule barre significative, de valeur $0{,}8$, ne peut donc pas provenir d'un MA(1). Par ailleurs, la fonction $\theta\mapsto\theta/(1+\theta^2)$ prend la même valeur en $\theta$ et en $1/\theta$ : les processus MA(1) de paramètres $\theta$ et $1/\theta$ (avec des variances de bruit ajustées) ont exactement la même fonction d'autocovariance, donc, s'ils sont gaussiens, la même loi. Pour que le modèle soit identifiable, on retient par convention la représentation dite \emph{inversible}.
 
 \begin{defi}[Inversibilité]
-Un processus MA$(q)$ $X_t=\mu+\Theta(L)\varepsilon_t$ est dit \emph{inversible} si toutes les racines complexes du polynôme $\Theta$ sont de module strictement supérieur à 1. Pour un MA(1), cela revient à $|\theta|<1$.
+Un processus MA$(q)$ $X_t=\mu+\Theta(L)v_t$ est dit \emph{inversible} si toutes les racines complexes du polynôme $\Theta$ sont de module strictement supérieur à 1. Pour un MA(1), cela revient à $|\theta|<1$.
 \end{defi}
 
-Lorsque $|\theta|<1$, l'inversion de la sous-section \lien{6.1.3} donne $\varepsilon_t=(1+\theta L)^{-1}(X_t-\mu)=\dsum{j=0}{+\infty}(-\theta)^j(X_{t-j}-\mu)$ : le choc courant se reconstruit à partir des valeurs passées de la série. Les $\varepsilon_t$ sont alors les innovations au sens du théorème de Wold, ce qui donne un sens économique aux chocs et permet de prévoir.
+Lorsque $|\theta|<1$, l'inversion de la sous-section \lien{6.1.3} donne $v_t=(1+\theta L)^{-1}(X_t-\mu)=\dsum{j=0}{+\infty}(-\theta)^j(X_{t-j}-\mu)$ : le choc courant se reconstruit à partir des valeurs passées de la série. Les $v_t$ sont alors les innovations au sens du théorème de Wold, ce qui donne un sens économique aux chocs et permet de prévoir.
+
+\begin{appli}
+Les processus MA(1) de paramètres $\theta=0{,}5$ et $\theta=2$ ont la même autocorrélation d'ordre 1, $0{,}5/1{,}25=2/5=0{,}4$. Avec $\theta=0{,}5$, le choc courant se reconstruit par $v_t=(X_t-\mu)-0{,}5(X_{t-1}-\mu)+0{,}25(X_{t-2}-\mu)-\cdots$, avec des poids qui décroissent : les observations anciennes comptent de moins en moins. Avec $\theta=2$, les poids seraient $1$, $-2$, $4$, $-8$, etc. : ils explosent, et le choc d'aujourd'hui dépendrait surtout d'observations très lointaines, ce qui n'a pas de sens. C'est pourquoi on retient la représentation inversible.
+\end{appli}
 
 \subsection{Processus autorégressifs}
 
 \subsubsection{Le processus AR(1)}
 
 \begin{defi}[Processus autorégressif]
-Soit $p$ un entier naturel non nul, $c,\phi_1,\ldots,\phi_p$ des réels avec $\phi_p\neq 0$, et $(\varepsilon_t)_{t\in\Z}$ un bruit blanc de variance $\sigma^2$. On appelle \emph{processus autorégressif d'ordre} $p$, noté AR$(p)$, tout processus stationnaire $(X_t)_{t\in\Z}$ vérifiant, pour tout entier relatif $t$ :
-$$X_t=c+\phi_1X_{t-1}+\cdots+\phi_pX_{t-p}+\varepsilon_t$$
-où $\varepsilon_t$ n'est pas corrélé avec $X_{t-1},X_{t-2},\ldots$ Avec $\Phi(z):=1-\phi_1z-\cdots-\phi_pz^p$, la relation s'écrit $\Phi(L)X_t=c+\varepsilon_t$.
+Soit $p$ un entier naturel non nul, $c,\phi_1,\ldots,\phi_p$ des réels avec $\phi_p\neq 0$, et $(v_t)_{t\in\Z}$ un bruit blanc de variance $\sigma^2$. On appelle \emph{processus autorégressif d'ordre} $p$, noté AR$(p)$, tout processus stationnaire $(X_t)_{t\in\Z}$ vérifiant, pour tout entier relatif $t$ :
+$$X_t=c+\phi_1X_{t-1}+\cdots+\phi_pX_{t-p}+v_t$$
+où $v_t$ n'est pas corrélé avec $X_{t-1},X_{t-2},\ldots$ Avec $\Phi(z):=1-\phi_1z-\cdots-\phi_pz^p$, la relation s'écrit $\Phi(L)X_t=c+v_t$.
 \end{defi}
 
 \begin{theo}[Le processus AR(1)]
-Soit $c$ et $\phi$ deux réels avec $|\phi|<1$. L'équation $X_t=c+\phi X_{t-1}+\varepsilon_t$ admet une unique solution stationnaire, donnée par :
-$$X_t=\dfrac{c}{1-\phi}+\dsum{j=0}{+\infty}\phi^j\varepsilon_{t-j}$$
+Soit $c$ et $\phi$ deux réels avec $|\phi|<1$. L'équation $X_t=c+\phi X_{t-1}+v_t$ admet une unique solution stationnaire, donnée par :
+$$X_t=\dfrac{c}{1-\phi}+\dsum{j=0}{+\infty}\phi^jv_{t-j}$$
 Sa moyenne vaut $\mu=c/(1-\phi)$, et l'on a, pour tout entier naturel $h$ :
 $$\gamma(0)=\dfrac{\sigma^2}{1-\phi^2}\qquad\gamma(h)=\phi^h\gamma(0)\qquad\rho(h)=\phi^h$$
 \end{theo}
 
 \begin{proof}
 \begin{itemize}
-\item \textsc{Unicité.} Soit $(X_t)_{t\in\Z}$ une solution stationnaire, et $\mu$ sa moyenne. En prenant l'espérance de l'équation, $\mu=c+\phi\mu$, donc $\mu=c/(1-\phi)$, et le processus centré $Y_t:=X_t-\mu$ vérifie $Y_t=\phi Y_{t-1}+\varepsilon_t$. En itérant $k$ fois cette relation, on obtient :
-$$Y_t=\phi^{k}Y_{t-k}+\dsum{j=0}{k-1}\phi^j\varepsilon_{t-j}$$
+\item \textsc{Unicité.} Soit $(X_t)_{t\in\Z}$ une solution stationnaire, et $\mu$ sa moyenne. En prenant l'espérance de l'équation, $\mu=c+\phi\mu$, donc $\mu=c/(1-\phi)$, et le processus centré $Y_t:=X_t-\mu$ vérifie $Y_t=\phi Y_{t-1}+v_t$. En itérant $k$ fois cette relation, on obtient :
+$$Y_t=\phi^{k}Y_{t-k}+\dsum{j=0}{k-1}\phi^jv_{t-j}$$
 Le premier terme a un moment d'ordre deux égal à $\phi^{2k}\gamma(0)$, qui tend vers 0 lorsque $k$ tend vers $+\infty$ puisque $|\phi|<1$. La somme partielle converge donc en moyenne quadratique vers $Y_t$ : toute solution stationnaire est égale à la série annoncée.
 
-\item \textsc{Existence.} Comme $\dsum{j\geq 0}{}|\phi|^j=1/(1-|\phi|)$ est finie, la série $\dsum{j\geq 0}{}\phi^j\varepsilon_{t-j}$ définit, d'après la sous-section \lien{6.1.3}, un processus stationnaire, et l'on vérifie directement qu'il satisfait l'équation : $\phi\dsum{j\geq 0}{}\phi^j\varepsilon_{t-1-j}+\varepsilon_t=\dsum{j\geq 0}{}\phi^j\varepsilon_{t-j}$.
+\item \textsc{Existence.} Comme $\dsum{j\geq 0}{}|\phi|^j=1/(1-|\phi|)$ est finie, la série $\dsum{j\geq 0}{}\phi^jv_{t-j}$ définit, d'après la sous-section \lien{6.1.3}, un processus stationnaire, et l'on vérifie directement qu'il satisfait l'équation : $\phi\dsum{j\geq 0}{}\phi^jv_{t-1-j}+v_t=\dsum{j\geq 0}{}\phi^jv_{t-j}$.
 
 \item \textsc{Moments.} La formule des filtres appliquée avec $\psi_j=\phi^j$ donne $\gamma(h)=\sigma^2\dsum{j=0}{+\infty}\phi^j\phi^{j+h}=\sigma^2\phi^h\dsum{j=0}{+\infty}\phi^{2j}=\dfrac{\sigma^2\phi^h}{1-\phi^2}$, d'où les trois formules.
 \end{itemize}
@@ -73,17 +81,21 @@ Le premier terme a un moment d'ordre deux égal à $\phi^{2k}\gamma(0)$, qui ten
 
 L'autocorrélation d'un AR(1) décroît géométriquement : un choc ne disparaît jamais complètement, mais son influence s'amortit au rythme $\phi^h$. Avec $\phi=0{,}9$, il reste encore 35~\% du choc au bout de dix périodes ; avec $\phi=-0{,}5$, la série alterne de signe d'une période à l'autre. La \emph{demi-vie} d'un choc, nombre de périodes au bout duquel son effet est divisé par deux, vaut $\ln(1/2)/\ln|\phi|$. Lorsque $|\phi|=1$, on retrouve la marche aléatoire, qui n'a pas de solution stationnaire : c'est le cas de la racine unitaire, étudié à la section \lien{6.3}.
 
+\begin{appli}
+Soit $X_t=1+0{,}8X_{t-1}+v_t$, avec $\sigma^2=1$. Sa moyenne vaut $\mu=1/(1-0{,}8)=5$ : c'est la valeur vers laquelle la série revient. Sa variance vaut $\gamma(0)=1/(1-0{,}64)\approx 2{,}78$, soit un écart-type de 1,67, supérieur à celui des chocs, car chaque valeur accumule une partie des chocs passés. L'autocorrélation vaut 0,8 au premier retard, $0{,}8^5\approx 0{,}33$ au cinquième. Un choc unitaire relève la série de 1 à la date du choc, de 0,8 à la date suivante, de 0,64 deux dates plus tard ; sa demi-vie vaut $\ln(0{,}5)/\ln(0{,}8)\approx 3{,}1$ périodes.
+\end{appli}
+
 \subsubsection{Stationnarité d'un AR$(p)$}
 
 \begin{theo}[Condition de stationnarité]
-L'équation $\Phi(L)X_t=c+\varepsilon_t$ admet une unique solution stationnaire de la forme $X_t=\mu+\dsum{j=0}{+\infty}\psi_j\varepsilon_{t-j}$, avec $\dsum{j\geq 0}{}|\psi_j|<+\infty$, si et seulement si toutes les racines complexes du polynôme $\Phi$ sont de module strictement supérieur à 1. On a alors $\mu=c/\Phi(1)=c/(1-\phi_1-\cdots-\phi_p)$.
+L'équation $\Phi(L)X_t=c+v_t$ admet une unique solution stationnaire de la forme $X_t=\mu+\dsum{j=0}{+\infty}\psi_jv_{t-j}$, avec $\dsum{j\geq 0}{}|\psi_j|<+\infty$, si et seulement si toutes les racines complexes du polynôme $\Phi$ sont de module strictement supérieur à 1. On a alors $\mu=c/\Phi(1)=c/(1-\phi_1-\cdots-\phi_p)$.
 \end{theo}
 
 \begin{proof}[Démonstration (sens direct, idée)]
-Notons $z_1,\ldots,z_p$ les racines de $\Phi$, de modules strictement supérieurs à 1. Comme $\Phi(0)=1$, on a la factorisation $\Phi(z)=(1-z/z_1)\cdots(1-z/z_p)$, et chaque facteur $(1-L/z_i)$ s'inverse en une série absolument sommable, puisque $|1/z_i|<1$ (sous-section \lien{6.1.3}). Le produit de séries absolument sommables étant absolument sommable, $\Phi(L)^{-1}$ est bien défini, et $X_t=\Phi(L)^{-1}(c+\varepsilon_t)=c/\Phi(1)+\Phi(L)^{-1}\varepsilon_t$ est la solution stationnaire cherchée.
+Notons $z_1,\ldots,z_p$ les racines de $\Phi$, de modules strictement supérieurs à 1. Comme $\Phi(0)=1$, on a la factorisation $\Phi(z)=(1-z/z_1)\cdots(1-z/z_p)$, et chaque facteur $(1-L/z_i)$ s'inverse en une série absolument sommable, puisque $|1/z_i|<1$ (sous-section \lien{6.1.3}). Le produit de séries absolument sommables étant absolument sommable, $\Phi(L)^{-1}$ est bien défini, et $X_t=\Phi(L)^{-1}(c+v_t)=c/\Phi(1)+\Phi(L)^{-1}v_t$ est la solution stationnaire cherchée.
 \end{proof}
 
-Pour un AR(2), $X_t=c+\phi_1X_{t-1}+\phi_2X_{t-2}+\varepsilon_t$, on montre (voir les exercices) que la condition équivaut aux trois inégalités suivantes, qui délimitent un triangle dans le plan des coefficients :
+Pour un AR(2), $X_t=c+\phi_1X_{t-1}+\phi_2X_{t-2}+v_t$, on montre (voir les exercices) que la condition équivaut aux trois inégalités suivantes, qui délimitent un triangle dans le plan des coefficients :
 $$\phi_1+\phi_2<1\qquad\phi_2-\phi_1<1\qquad|\phi_2|<1$$
 Lorsque les racines de $\Phi$ sont complexes, c'est-à-dire lorsque $\phi_1^2+4\phi_2<0$, l'autocorrélation décroît en oscillant comme une sinusoïde amortie : un AR(2) peut ainsi reproduire des cycles, comme le cycle des affaires.
 
@@ -96,10 +108,14 @@ En divisant par $\gamma(0)$, l'autocorrélation vérifie la même récurrence li
 \end{prop}
 
 \begin{proof}
-Soit $Y_t:=X_t-\mu$ le processus centré, qui vérifie $Y_t=\phi_1Y_{t-1}+\cdots+\phi_pY_{t-p}+\varepsilon_t$. Multiplions cette égalité par $Y_{t-h}$ et prenons l'espérance. Pour $h\geq 1$, $Y_{t-h}$ est une fonction des chocs antérieurs à $t$, avec lesquels $\varepsilon_t$ n'est pas corrélé : $\E{\varepsilon_tY_{t-h}}=0$, et il reste $\gamma(h)=\phi_1\gamma(h-1)+\cdots+\phi_p\gamma(h-p)$. Pour $h=0$, on a $\E{\varepsilon_tY_t}=\E{\varepsilon_t(\phi_1Y_{t-1}+\cdots+\varepsilon_t)}=\sigma^2$, d'où la seconde égalité.
+Soit $Y_t:=X_t-\mu$ le processus centré, qui vérifie $Y_t=\phi_1Y_{t-1}+\cdots+\phi_pY_{t-p}+v_t$. Multiplions cette égalité par $Y_{t-h}$ et prenons l'espérance. Pour $h\geq 1$, $Y_{t-h}$ est une fonction des chocs antérieurs à $t$, avec lesquels $v_t$ n'est pas corrélé : $\E{v_tY_{t-h}}=0$, et il reste $\gamma(h)=\phi_1\gamma(h-1)+\cdots+\phi_p\gamma(h-p)$. Pour $h=0$, on a $\E{v_tY_t}=\E{v_t(\phi_1Y_{t-1}+\cdots+v_t)}=\sigma^2$, d'où la seconde égalité.
 \end{proof}
 
 Écrites pour $h=1,\ldots,p$, ces équations forment le système $\boldsymbol{\Gamma}_p\boldsymbol{\phi}=\boldsymbol{\gamma}_p$, avec les notations de la sous-section \lien{6.1.2}. Elles servent dans les deux sens : connaissant les coefficients, on en déduit les autocorrélations ; connaissant les autocorrélations empiriques, on en déduit des estimateurs des coefficients, dits estimateurs de Yule-Walker. Pour un AR(2), les équations pour $h=1$ et $h=2$ donnent par exemple $\rho(1)=\phi_1/(1-\phi_2)$ et $\rho(2)=\phi_1\rho(1)+\phi_2$.
+
+\begin{appli}
+Pour l'AR(2) $X_t=0{,}5X_{t-1}+0{,}3X_{t-2}+v_t$, qui vérifie les trois inégalités de stationnarité ($0{,}8<1$, $-0{,}2<1$ et $0{,}3<1$), les équations de Yule-Walker donnent $\rho(1)=0{,}5/0{,}7\approx 0{,}714$, $\rho(2)=0{,}5\times 0{,}714+0{,}3\approx 0{,}657$, puis $\rho(3)=0{,}5\times 0{,}657+0{,}3\times 0{,}714\approx 0{,}543$ : l'autocorrélation décroît lentement. Dans l'autre sens, si l'on observe $\widehat{\rho}(1)=0{,}714$ et $\widehat{\rho}(2)=0{,}657$, la résolution du système de deux équations à deux inconnues redonne $\widehat{\phi}_1\approx 0{,}5$ et $\widehat{\phi}_2\approx 0{,}3$.
+\end{appli}
 
 \begin{prop}[Autocorrélation partielle d'un AR$(p)$]
 Pour un processus AR$(p)$ stationnaire, on a $r(p)=\phi_p$ et $r(h)=0$ pour tout entier $h>p$.
@@ -116,25 +132,29 @@ L'autocorrélation partielle joue donc pour les processus autorégressifs le rô
 \subsubsection{Définition et représentations}
 
 \begin{defi}[Processus ARMA$(p,q)$]
-Soit $p$ et $q$ deux entiers naturels. On appelle \emph{processus ARMA}$(p,q)$ tout processus stationnaire $(X_t)_{t\in\Z}$ vérifiant, pour tout entier relatif $t$, $\Phi(L)X_t=c+\Theta(L)\varepsilon_t$, c'est-à-dire :
-$$X_t-\phi_1X_{t-1}-\cdots-\phi_pX_{t-p}=c+\varepsilon_t+\theta_1\varepsilon_{t-1}+\cdots+\theta_q\varepsilon_{t-q}$$
-où $(\varepsilon_t)_{t\in\Z}$ est un bruit blanc et où les polynômes $\Phi$ et $\Theta$ n'ont aucune racine commune.
+Soit $p$ et $q$ deux entiers naturels. On appelle \emph{processus ARMA}$(p,q)$ tout processus stationnaire $(X_t)_{t\in\Z}$ vérifiant, pour tout entier relatif $t$, $\Phi(L)X_t=c+\Theta(L)v_t$, c'est-à-dire :
+$$X_t-\phi_1X_{t-1}-\cdots-\phi_pX_{t-p}=c+v_t+\theta_1v_{t-1}+\cdots+\theta_qv_{t-q}$$
+où $(v_t)_{t\in\Z}$ est un bruit blanc et où les polynômes $\Phi$ et $\Theta$ n'ont aucune racine commune.
 \end{defi}
 
-Les deux conditions vues précédemment se combinent. Si les racines de $\Phi$ sont de module strictement supérieur à 1, le processus admet la représentation moyenne mobile infinie $X_t=\mu+\Phi(L)^{-1}\Theta(L)\varepsilon_t=\mu+\dsum{j\geq 0}{}\psi_j\varepsilon_{t-j}$ : il est stationnaire et dit \emph{causal}. Si les racines de $\Theta$ sont de module strictement supérieur à 1, il admet la représentation autorégressive infinie $\Theta(L)^{-1}\Phi(L)(X_t-\mu)=\varepsilon_t$ : il est inversible. La condition d'absence de racine commune évite les représentations redondantes : $(1-0{,}5L)X_t=(1-0{,}5L)\varepsilon_t$ décrit simplement le bruit blanc $X_t=\varepsilon_t$.
+Les deux conditions vues précédemment se combinent. Si les racines de $\Phi$ sont de module strictement supérieur à 1, le processus admet la représentation moyenne mobile infinie $X_t=\mu+\Phi(L)^{-1}\Theta(L)v_t=\mu+\dsum{j\geq 0}{}\psi_jv_{t-j}$ : il est stationnaire et dit \emph{causal}. Si les racines de $\Theta$ sont de module strictement supérieur à 1, il admet la représentation autorégressive infinie $\Theta(L)^{-1}\Phi(L)(X_t-\mu)=v_t$ : il est inversible. La condition d'absence de racine commune évite les représentations redondantes : $(1-0{,}5L)X_t=(1-0{,}5L)v_t$ décrit simplement le bruit blanc $X_t=v_t$.
 
 \subsubsection{Le processus ARMA(1,1)}
 
 \begin{prop}[Moments d'un ARMA(1,1)]
-Soit $X_t=c+\phi X_{t-1}+\varepsilon_t+\theta\varepsilon_{t-1}$, avec $|\phi|<1$ et $\phi+\theta\neq 0$. Les coefficients de sa représentation moyenne mobile infinie sont $\psi_0=1$ et $\psi_j=(\phi+\theta)\phi^{j-1}$ pour tout entier $j\geq 1$, et l'on a :
+Soit $X_t=c+\phi X_{t-1}+v_t+\theta v_{t-1}$, avec $|\phi|<1$ et $\phi+\theta\neq 0$. Les coefficients de sa représentation moyenne mobile infinie sont $\psi_0=1$ et $\psi_j=(\phi+\theta)\phi^{j-1}$ pour tout entier $j\geq 1$, et l'on a :
 $$\gamma(0)=\sigma^2\,\dfrac{1+2\phi\theta+\theta^2}{1-\phi^2}\qquad\rho(1)=\dfrac{(\phi+\theta)(1+\phi\theta)}{1+2\phi\theta+\theta^2}\qquad\rho(h)=\phi^{h-1}\rho(1)\ \text{pour }h\geq 1$$
 \end{prop}
 
 \begin{proof}
 On cherche les $\psi_j$ tels que $(1-\phi L)\dsum{j\geq 0}{}\psi_jL^j=1+\theta L$. En identifiant les coefficients des puissances de $L$, on obtient $\psi_0=1$, $\psi_1-\phi\psi_0=\theta$, et $\psi_j-\phi\psi_{j-1}=0$ pour $j\geq 2$. D'où $\psi_1=\phi+\theta$ et $\psi_j=(\phi+\theta)\phi^{j-1}$. La formule des filtres donne alors :
 $$\gamma(0)=\sigma^2\left(1+(\phi+\theta)^2\dsum{j=1}{+\infty}\phi^{2(j-1)}\right)=\sigma^2\left(1+\dfrac{(\phi+\theta)^2}{1-\phi^2}\right)=\sigma^2\,\dfrac{1+2\phi\theta+\theta^2}{1-\phi^2}$$
-De même, $\gamma(1)=\sigma^2\dsum{j\geq 0}{}\psi_j\psi_{j+1}=\sigma^2(\phi+\theta)\left(1+\dfrac{(\phi+\theta)\phi}{1-\phi^2}\right)=\sigma^2\,\dfrac{(\phi+\theta)(1+\phi\theta)}{1-\phi^2}$, d'où $\rho(1)$. Enfin, pour $h\geq 2$, en multipliant l'équation centrée par $X_{t-h}-\mu$ et en prenant l'espérance, les termes en $\varepsilon_t$ et $\varepsilon_{t-1}$ disparaissent, puisqu'ils ne sont pas corrélés avec $X_{t-h}$ : il reste $\gamma(h)=\phi\gamma(h-1)$, d'où $\rho(h)=\phi^{h-1}\rho(1)$.
+De même, $\gamma(1)=\sigma^2\dsum{j\geq 0}{}\psi_j\psi_{j+1}=\sigma^2(\phi+\theta)\left(1+\dfrac{(\phi+\theta)\phi}{1-\phi^2}\right)=\sigma^2\,\dfrac{(\phi+\theta)(1+\phi\theta)}{1-\phi^2}$, d'où $\rho(1)$. Enfin, pour $h\geq 2$, en multipliant l'équation centrée par $X_{t-h}-\mu$ et en prenant l'espérance, les termes en $v_t$ et $v_{t-1}$ disparaissent, puisqu'ils ne sont pas corrélés avec $X_{t-h}$ : il reste $\gamma(h)=\phi\gamma(h-1)$, d'où $\rho(h)=\phi^{h-1}\rho(1)$.
 \end{proof}
+
+\begin{appli}
+Pour l'ARMA(1,1) $X_t=0{,}5X_{t-1}+v_t+0{,}4\,v_{t-1}$, les coefficients de la moyenne mobile infinie valent $\psi_1=0{,}9$, $\psi_2=0{,}45$, $\psi_3=0{,}225$ : la partie moyenne mobile renforce l'effet immédiat d'un choc, que la partie autorégressive fait ensuite décroître de moitié à chaque période. On obtient $\rho(1)=0{,}9\times 1{,}2/1{,}56\approx 0{,}69$, contre 0,5 pour l'AR(1) de même paramètre, puis $\rho(2)=0{,}5\times 0{,}69\approx 0{,}35$ : au-delà du premier retard, l'autocorrélation décroît comme celle d'un AR(1).
+\end{appli}
 
 \subsubsection{Signatures des autocorrélations}
 
@@ -154,6 +174,14 @@ ARMA$(p,q)$ & décroissance amortie après les $q$ premiers retards & décroissa
 
 En pratique, la frontière n'est pas toujours aussi nette : un AR(1) de paramètre $0{,}3$ a une autocorrélation d'ordre 2 de $0{,}09$, indiscernable de zéro sur 100 observations. Plusieurs modèles sont souvent plausibles ; on les estime tous, puis on les compare par des critères d'information et par l'examen des résidus.
 
+On lit donc les deux autocorrélogrammes dans cet ordre :
+\begin{enumerate}
+\item Si l'autocorrélation décroît très lentement à partir d'une valeur proche de 1, la série n'est probablement pas stationnaire : on la différencie avant toute chose (section \lien{6.3}).
+\item Si l'autocorrélation s'annule nettement après $q$ retards tandis que l'autocorrélation partielle décroît, on essaie un MA$(q)$.
+\item Si l'autocorrélation partielle s'annule nettement après $p$ retards tandis que l'autocorrélation décroît, on essaie un AR$(p)$.
+\item Si les deux décroissent sans coupure nette, on essaie des ARMA$(p,q)$ d'ordres faibles, en commençant par l'ARMA(1,1).
+\end{enumerate}
+
 \subsection{La méthode de Box et Jenkins}
 
 \subsubsection{Les quatre étapes}
@@ -166,30 +194,42 @@ En pratique, la frontière n'est pas toujours aussi nette : un AR(1) de paramèt
 \item \textsc{Validation.} On vérifie que les résidus forment un bruit blanc et que les coefficients sont significatifs, puis on compare les modèles valides. Si aucun ne convient, on revient à l'étape 2.
 \end{enumerate}
 
+\begin{appli}
+Sur $n=200$ observations, les autocorrélations empiriques valent 0,62, 0,41, 0,25 et 0,18 pour les quatre premiers retards, et les autocorrélations partielles 0,62, 0,05, $-0{,}03$ et 0,02. Les bandes à 95~\% valent $\pm 1{,}96/\sqrt{200}\approx\pm 0{,}14$. L'autocorrélation décroît progressivement, tandis que l'autocorrélation partielle n'a qu'une barre significative : on identifie un AR(1), dont le paramètre est proche de $\widehat{\rho}(1)=0{,}62$. On l'estime, on vérifie que ses résidus forment un bruit blanc, puis on le compare, par exemple, à un AR(2) et à un ARMA(1,1).
+\end{appli}
+
 \subsubsection{Estimation}
 
 Pour un AR$(p)$, la méthode la plus simple consiste à régresser $X_t$ sur une constante et $X_{t-1},\ldots,X_{t-p}$ par les moindres carrés ordinaires, sur les dates $t=p+1,\ldots,n$. Les régresseurs sont aléatoires et ne sont pas indépendants des perturbations passées : les résultats des chapitres 2 à 4, établis pour des régresseurs non stochastiques, ne s'appliquent pas tels quels. Ils restent vrais asymptotiquement.
 
 \begin{theo}[Loi asymptotique de l'estimateur d'un AR(1)]
-Soit $(X_t)_{t\in\Z}$ un processus AR(1) centré, $X_t=\phi X_{t-1}+\varepsilon_t$, avec $|\phi|<1$ et un bruit blanc fort $(\varepsilon_t)_{t\in\Z}$ de variance $\sigma^2$. L'estimateur des moindres carrés $\widehat{\phi}:=\dsum{t=2}{n}X_tX_{t-1}\Big/\dsum{t=2}{n}X_{t-1}^2$ vérifie :
+Soit $(X_t)_{t\in\Z}$ un processus AR(1) centré, $X_t=\phi X_{t-1}+v_t$, avec $|\phi|<1$ et un bruit blanc fort $(v_t)_{t\in\Z}$ de variance $\sigma^2$. L'estimateur des moindres carrés $\widehat{\phi}:=\dsum{t=2}{n}X_tX_{t-1}\Big/\dsum{t=2}{n}X_{t-1}^2$ vérifie :
 $$\sqrt{n}\,\left(\widehat{\phi}-\phi\right)\overset{\mathcal L}{\underset{n\to+\infty}{\longrightarrow}}\mathcal N\left(0,1-\phi^2\right)$$
 \end{theo}
 
 \begin{proof}[Démonstration (esquisse)]
-En remplaçant $X_t$ par $\phi X_{t-1}+\varepsilon_t$, on obtient :
-$$\sqrt{n}\,\left(\widehat{\phi}-\phi\right)=\dfrac{\frac{1}{\sqrt{n}}\dsum{t=2}{n}X_{t-1}\varepsilon_t}{\frac{1}{n}\dsum{t=2}{n}X_{t-1}^2}$$
-Au dénominateur, une loi des grands nombres pour les processus stationnaires ergodiques donne la convergence en probabilité de $\frac{1}{n}\dsum{t=2}{n}X_{t-1}^2$ vers $\gamma(0)=\sigma^2/(1-\phi^2)$. Au numérateur, les termes $X_{t-1}\varepsilon_t$ sont centrés et non corrélés entre eux, car $\varepsilon_t$ est indépendant de tout le passé ; leur variance vaut $\E{X_{t-1}^2}\E{\varepsilon_t^2}=\gamma(0)\sigma^2$. Un théorème central limite pour de telles suites (différences de martingale) établit que le numérateur converge en loi vers $\mathcal N(0,\gamma(0)\sigma^2)$. Le lemme de Slutsky conclut : la variance asymptotique vaut $\gamma(0)\sigma^2/\gamma(0)^2=\sigma^2/\gamma(0)=1-\phi^2$.
+En remplaçant $X_t$ par $\phi X_{t-1}+v_t$, on obtient :
+$$\sqrt{n}\,\left(\widehat{\phi}-\phi\right)=\dfrac{\frac{1}{\sqrt{n}}\dsum{t=2}{n}X_{t-1}v_t}{\frac{1}{n}\dsum{t=2}{n}X_{t-1}^2}$$
+Au dénominateur, une loi des grands nombres pour les processus stationnaires ergodiques donne la convergence en probabilité de $\frac{1}{n}\dsum{t=2}{n}X_{t-1}^2$ vers $\gamma(0)=\sigma^2/(1-\phi^2)$. Au numérateur, les termes $X_{t-1}v_t$ sont centrés et non corrélés entre eux, car $v_t$ est indépendant de tout le passé ; leur variance vaut $\E{X_{t-1}^2}\E{v_t^2}=\gamma(0)\sigma^2$. Un théorème central limite pour de telles suites (différences de martingale) établit que le numérateur converge en loi vers $\mathcal N(0,\gamma(0)\sigma^2)$. Le lemme de Slutsky conclut : la variance asymptotique vaut $\gamma(0)\sigma^2/\gamma(0)^2=\sigma^2/\gamma(0)=1-\phi^2$.
 \end{proof}
 
 Les statistiques de Student usuelles restent donc asymptotiquement normales. On remarque que la précision augmente quand $|\phi|$ s'approche de 1 : la variance asymptotique $1-\phi^2$ tend vers 0. À la limite $\phi=1$, la vitesse de convergence change complètement, ce qui est le point de départ des tests de racine unitaire (sous-section \lien{6.3.2}).
 
-Dès qu'une partie moyenne mobile est présente, $\varepsilon_{t-1}$ n'est pas observé et la régression n'est plus possible. On estime alors le modèle par le maximum de vraisemblance gaussien (sous-section \lien{5.3.1}) : la vraisemblance se calcule récursivement, en reconstituant les chocs successifs $\varepsilon_t=X_t-c-\phi_1X_{t-1}-\cdots-\theta_1\varepsilon_{t-1}-\cdots$ à partir de valeurs initiales, puis on la maximise numériquement. Les estimateurs obtenus sont convergents et asymptotiquement normaux, même si le bruit n'est pas gaussien.
+\begin{appli}
+Si l'estimation d'un AR(1) sur $n=200$ observations donne $\widehat{\phi}=0{,}62$, l'écart-type asymptotique vaut $\sqrt{(1-0{,}62^2)/200}\approx 0{,}055$, et l'intervalle de confiance à 95~\% de $\phi$ est $[0{,}51\,;\,0{,}73]$. Il exclut nettement 0, mais aussi 1 : la série est persistante sans avoir de racine unitaire, ce que le test de la section \lien{6.3} permettra de confirmer avec la bonne loi de référence.
+\end{appli}
+
+Dès qu'une partie moyenne mobile est présente, $v_{t-1}$ n'est pas observé et la régression n'est plus possible. On estime alors le modèle par le maximum de vraisemblance gaussien (sous-section \lien{5.3.1}) : la vraisemblance se calcule récursivement, en reconstituant les chocs successifs $v_t=X_t-c-\phi_1X_{t-1}-\cdots-\theta_1v_{t-1}-\cdots$ à partir de valeurs initiales, puis on la maximise numériquement. Les estimateurs obtenus sont convergents et asymptotiquement normaux, même si le bruit n'est pas gaussien.
 
 \subsubsection{Choix du modèle et validation}
 
-Entre plusieurs modèles valides, on retient celui qui minimise un critère d'information (sous-section \lien{3.7.4}). Pour un ARMA$(p,q)$ estimé sur $n$ observations, de variance résiduelle estimée $\widehat{\sigma}^2$, on utilise :
-$$\text{AIC}=n\ln\widehat{\sigma}^2+2(p+q+1)\qquad\text{BIC}=n\ln\widehat{\sigma}^2+(p+q+1)\ln(n)$$
-Le BIC, plus sévère, conduit à des modèles plus parcimonieux ; l'AIC est souvent préféré pour la prévision. La validation porte sur les résidus $\widehat{\varepsilon}_t$ : leur corrélogramme doit rester dans les bandes, et le test de Ljung-Box à $H$ retards, mené avec $H-p-q$ degrés de liberté, ne doit pas rejeter l'hypothèse de bruit blanc. On examine aussi leur normalité et l'éventuelle présence d'une hétéroscédasticité conditionnelle (section \lien{6.5}).
+Entre plusieurs modèles valides, on retient celui qui minimise un critère d'information (sous-section \lien{3.7.4}). Pour un ARMA$(p,q)$ estimé sur $n$ observations, de variance résiduelle estimée $\widehat{\sigma^2}$, on utilise :
+$$\text{AIC}=n\ln\widehat{\sigma^2}+2(p+q+1)\qquad\text{BIC}=n\ln\widehat{\sigma^2}+(p+q+1)\ln(n)$$
+Le BIC, plus sévère, conduit à des modèles plus parcimonieux ; l'AIC est souvent préféré pour la prévision. La validation porte sur les résidus $\widehat{v}_t$ : leur corrélogramme doit rester dans les bandes, et le test de Ljung-Box à $H$ retards, mené avec $H-p-q$ degrés de liberté, ne doit pas rejeter l'hypothèse de bruit blanc. On examine aussi leur normalité et l'éventuelle présence d'une hétéroscédasticité conditionnelle (section \lien{6.5}).
+
+\begin{appli}
+Sur $n=200$ observations, un AR(1) laisse une variance résiduelle de 1,10 et un AR(2) de 1,09. L'AIC vaut $200\ln 1{,}10+4\approx 23{,}06$ pour l'AR(1) et $200\ln 1{,}09+6\approx 23{,}24$ pour l'AR(2) ; le BIC vaut respectivement $19{,}06+2\ln 200\approx 29{,}66$ et $17{,}24+3\ln 200\approx 33{,}13$. Les deux critères retiennent l'AR(1) : la petite baisse de la variance résiduelle ne compense pas le paramètre supplémentaire.
+\end{appli}
 
 \begin{code}
 On simule un processus ARMA(1,1), on l'estime par maximum de vraisemblance et l'on valide les résidus :
@@ -226,27 +266,31 @@ La meilleure prévision de $X$ à partir de $\textbf{Z}$ au sens de l'erreur qua
 Notons $m(\textbf{Z}):=\E{X|\textbf{Z}}$ et développons $(X-g)^2=(X-m)^2+2(X-m)(m-g)+(m-g)^2$. Le double produit est d'espérance nulle : comme $m(\textbf{Z})-g(\textbf{Z})$ est une fonction de $\textbf{Z}$, le théorème de l'espérance totale (sous-section \lien{5.1.3}) donne $\E{(X-m)(m-g)}=\E{(m-g)\E{X-m|\textbf{Z}}}=0$, puisque $\E{X-m|\textbf{Z}}=m(\textbf{Z})-m(\textbf{Z})=0$. Le second terme étant positif, l'erreur est minimale pour $g=m$.
 \end{proof}
 
-Pour un processus ARMA causal et inversible à bruit blanc fort, l'information contenue dans $X_T,X_{T-1},\ldots$ est la même que celle contenue dans $\varepsilon_T,\varepsilon_{T-1},\ldots$, et les chocs futurs sont indépendants du passé. La prévision optimale se calcule donc en remplaçant, dans l'équation du modèle, les chocs futurs par 0 et les valeurs futures par leurs prévisions. On la note $\widehat{X}_T(h)$.
+Pour un processus ARMA causal et inversible à bruit blanc fort, l'information contenue dans $X_T,X_{T-1},\ldots$ est la même que celle contenue dans $v_T,v_{T-1},\ldots$, et les chocs futurs sont indépendants du passé. La prévision optimale se calcule donc en remplaçant, dans l'équation du modèle, les chocs futurs par 0 et les valeurs futures par leurs prévisions. On la note $\widehat{X}_T(h)$.
 
 \subsubsection{Prévision d'un AR(1)}
 
 \begin{prop}[Prévision d'un AR(1)]
-Soit $X_t=c+\phi X_{t-1}+\varepsilon_t$, avec $|\phi|<1$, de moyenne $\mu=c/(1-\phi)$. Pour tout entier naturel non nul $h$, on a :
+Soit $X_t=c+\phi X_{t-1}+v_t$, avec $|\phi|<1$, de moyenne $\mu=c/(1-\phi)$. Pour tout entier naturel non nul $h$, on a :
 $$\widehat{X}_T(h)=\mu+\phi^h\left(X_T-\mu\right)\qquad\Var{X_{T+h}-\widehat{X}_T(h)}=\sigma^2\,\dfrac{1-\phi^{2h}}{1-\phi^2}$$
 \end{prop}
 
 \begin{proof}
-En itérant l'équation centrée $X_{t}-\mu=\phi(X_{t-1}-\mu)+\varepsilon_{t}$ à partir de la date $T$, on obtient :
-$$X_{T+h}-\mu=\phi^h(X_T-\mu)+\dsum{j=0}{h-1}\phi^j\varepsilon_{T+h-j}$$
-Le premier terme est connu à la date $T$. Les chocs $\varepsilon_{T+1},\ldots,\varepsilon_{T+h}$ sont indépendants du passé et d'espérance nulle : l'espérance conditionnelle de la somme est nulle, d'où la prévision. L'erreur de prévision est la somme $\dsum{j=0}{h-1}\phi^j\varepsilon_{T+h-j}$, dont la variance vaut $\sigma^2\dsum{j=0}{h-1}\phi^{2j}=\sigma^2(1-\phi^{2h})/(1-\phi^2)$.
+En itérant l'équation centrée $X_{t}-\mu=\phi(X_{t-1}-\mu)+v_{t}$ à partir de la date $T$, on obtient :
+$$X_{T+h}-\mu=\phi^h(X_T-\mu)+\dsum{j=0}{h-1}\phi^jv_{T+h-j}$$
+Le premier terme est connu à la date $T$. Les chocs $v_{T+1},\ldots,v_{T+h}$ sont indépendants du passé et d'espérance nulle : l'espérance conditionnelle de la somme est nulle, d'où la prévision. L'erreur de prévision est la somme $\dsum{j=0}{h-1}\phi^jv_{T+h-j}$, dont la variance vaut $\sigma^2\dsum{j=0}{h-1}\phi^{2j}=\sigma^2(1-\phi^{2h})/(1-\phi^2)$.
 \end{proof}
 
 La prévision revient géométriquement vers la moyenne $\mu$, et la variance de l'erreur augmente avec l'horizon pour tendre vers $\gamma(0)=\sigma^2/(1-\phi^2)$ : à long terme, la meilleure prévision d'un processus stationnaire est sa moyenne, et l'incertitude est celle de la série elle-même. Sous hypothèse de normalité, l'intervalle de prévision à 95~\% est :
 $$\left[\widehat{X}_T(h)-1{,}96\,\sigma\sqrt{\dfrac{1-\phi^{2h}}{1-\phi^2}}\,;\,\widehat{X}_T(h)+1{,}96\,\sigma\sqrt{\dfrac{1-\phi^{2h}}{1-\phi^2}}\right]$$
 
+\begin{appli}
+On reprend l'AR(1) $X_t=1+0{,}8X_{t-1}+v_t$, de moyenne 5, avec $\sigma=1$, et l'on observe $X_T=8$. Les prévisions valent $5+0{,}8\times 3=7{,}4$ à l'horizon 1, $5+0{,}64\times 3=6{,}92$ à l'horizon 2 et $5+0{,}8^5\times 3\approx 5{,}98$ à l'horizon 5 : elles reviennent vers 5. La variance de l'erreur vaut 1 à l'horizon 1 et $1+0{,}64=1{,}64$ à l'horizon 2, d'où les intervalles à 95~\% $[5{,}44\,;\,9{,}36]$ et $[4{,}41\,;\,9{,}43]$. À long terme, l'intervalle tend vers $5\pm 1{,}96\times 1{,}67$, soit $[1{,}73\,;\,8{,}27]$ : il ne s'élargit plus.
+\end{appli}
+
 \subsubsection{Cas général}
 
-Pour un processus ARMA causal de représentation $X_t=\mu+\dsum{j\geq 0}{}\psi_j\varepsilon_{t-j}$, le même raisonnement montre que l'erreur de prévision à l'horizon $h$ est $\dsum{j=0}{h-1}\psi_j\varepsilon_{T+h-j}$, de variance $\sigma^2\left(\psi_0^2+\psi_1^2+\cdots+\psi_{h-1}^2\right)$. Pour un MA$(q)$, la prévision est égale à la moyenne $\mu$ dès que $h>q$ : au-delà de $q$ périodes, le passé n'apporte plus aucune information. En pratique, les paramètres sont remplacés par leurs estimations, ce qui ajoute une incertitude que les intervalles usuels négligent ; on évalue enfin un modèle de prévision sur des données qui n'ont pas servi à l'estimer, en comparant les erreurs de prévision hors échantillon de plusieurs modèles.
+Pour un processus ARMA causal de représentation $X_t=\mu+\dsum{j\geq 0}{}\psi_jv_{t-j}$, le même raisonnement montre que l'erreur de prévision à l'horizon $h$ est $\dsum{j=0}{h-1}\psi_jv_{T+h-j}$, de variance $\sigma^2\left(\psi_0^2+\psi_1^2+\cdots+\psi_{h-1}^2\right)$. Pour un MA$(q)$, la prévision est égale à la moyenne $\mu$ dès que $h>q$ : au-delà de $q$ périodes, le passé n'apporte plus aucune information. En pratique, les paramètres sont remplacés par leurs estimations, ce qui ajoute une incertitude que les intervalles usuels négligent ; on évalue enfin un modèle de prévision sur des données qui n'ont pas servi à l'estimer, en comparant les erreurs de prévision hors échantillon de plusieurs modèles.
 
 \begin{code}
 On prévoit à l'horizon de 12 périodes le modèle ARMA(1,1) estimé précédemment :

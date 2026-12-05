@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemple d’analyse d’un backtest | Économétrie appliquée</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../assets/css/site.css?v=68305cec">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../" data-page="B.9.3p3" data-course="econometrie-appliquee">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Analyse de données</span></a><nav class="cours-onglets" aria-label="Choix du cours"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Économétrie</a><a href="../intelligence-artificielle/chapitre-1.html">Intelligence artificielle</a><a href="../data-mining/chapitre-1.html">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html" aria-current="page">Économétrie appliquée</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Rechercher dans le site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Outils"><a href="../exercices.html">Exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a><a class="langue" href="../en/econometrie-appliquee/2-3-3-exemple-danalyse-dun-backtest.html" hreflang="en" lang="en" title="English version">EN</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Plan du cours"><div class="titre-cours">Économétrie appliquée</div>
+<div class="chap"><a href="../econometrie-appliquee/a-propos-du-cours.html"><span class="n"></span><span>Présentation du cours</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-1.html"><span class="n">1</span><span>Apprendre à coder en R et en Python</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/1-1-1-les-differents-types-de-variables.html">Prise en main de R et de Python</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-1-1-les-differents-types-de-variables.html">Les différents types de variables</a>
+<a href="../econometrie-appliquee/1-1-2-introduction-a-la-gestion-des-bases-de-donnees.html">Introduction à la gestion des bases de données</a>
+<a href="../econometrie-appliquee/1-1-3-statistiques-elementaires-avec-r-et-python.html">Statistiques élémentaires avec R et Python</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Régressions linéaires et séries temporelles</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Deux premières régressions</a>
+<a href="../econometrie-appliquee/1-2-2-modele-multiple-et-tests-statistiques-usuels.html">Modèle multiple et tests statistiques usuels</a>
+<a href="../econometrie-appliquee/1-2-3-quelques-mots-sur-les-series-temporelles.html">Quelques mots sur les séries temporelles</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-3-etude-des-jeux-olympiques-de-tokyo-de-2020.html">Étude des Jeux olympiques de Tokyo de 2020</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-3-1-quid-des-determinants-de-la-reussite-des-nations-a.html">Quid des déterminants de la réussite des nations aux Jeux olympiques ?</a>
+<a href="../econometrie-appliquee/1-3-2-conception-dun-modele-econometrique.html">Conception d’un modèle économétrique</a>
+<a href="../econometrie-appliquee/1-3-3-discussion-et-amendement-du-modele.html">Discussion et amendement du modèle</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-4-conclusion-sur-la-programmation-pour-leconometrie.html">Conclusion sur la programmation pour l’économétrie</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../econometrie-appliquee/chapitre-2.html"><span class="n">2</span><span>Application de l’IA à la bourse : le trading algorithmique</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/2-1-les-principaux-indicateurs-techniques.html">Les principaux indicateurs techniques</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-1-1-les-indicateurs-daide-au-money-management-lexemple.html">Les indicateurs d’aide au money management : l’exemple des bandes de Bollinger</a>
+<a href="../econometrie-appliquee/2-1-2-les-indicateurs-de-tendance-lexemple-du-macd.html">Les indicateurs de tendance : l’exemple du MACD</a>
+<a href="../econometrie-appliquee/2-1-3-les-indicateurs-dintensite-du-marche-lexemple-du-r.html">Les indicateurs d’intensité du marché : l’exemple du RSI</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-2-1-le-choix-des-features.html">Bonnes pratiques de construction d’un algorithme de trading</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-2-1-le-choix-des-features.html">Le choix des features</a>
+<a href="../econometrie-appliquee/2-2-2-la-prise-en-compte-des-differents-frais.html">La prise en compte des différents frais</a>
+<a href="../econometrie-appliquee/2-2-3-encoder-et-backtester-la-strategie.html">Encoder et backtester la stratégie</a>
+</div>
+</div>
+<div class="sec ouvert"><a href="../econometrie-appliquee/2-3-indicateurs-de-money-management-et-criteres-devalu.html">Indicateurs de money management et critères d’évaluation des backtests</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-3-1-mesurer-le-risque-var-expected-shortfall-et-drawdo.html">Mesurer le risque : VaR, expected shortfall et drawdown</a>
+<a href="../econometrie-appliquee/2-3-2-les-criteres-devaluation-dun-bon-backtest.html">Les critères d’évaluation d’un bon backtest</a>
+<a href="../econometrie-appliquee/2-3-3-exemple-danalyse-dun-backtest.html" aria-current="page">Exemple d’analyse d’un backtest</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-4-conclusion-sur-le-trading-algorithmique.html">Conclusion sur le trading algorithmique</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-3.html"><span class="n">3</span><span>Données de panel et évaluation des politiques</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/3-1-les-donnees-de-panel-et-lheterogeneite-inobservee.html">Les données de panel et l’hétérogénéité inobservée</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-2-effets-fixes-et-effets-aleatoires.html">Effets fixes et effets aléatoires</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-3-evaluer-une-politique-la-methode-des-doubles-diffe.html">Évaluer une politique : la méthode des doubles différences</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-4-doubles-differences-generalisees-et-etude-deveneme.html">Doubles différences généralisées et étude d’événement</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-5-conclusion-sur-les-donnees-de-panel-et-levaluation.html">Conclusion sur les données de panel et l’évaluation des politiques</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-4.html"><span class="n">4</span><span>Méthodes quasi expérimentales d’évaluation des politiques</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/4-1-les-variables-instrumentales-en-pratique.html">Les variables instrumentales en pratique</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-2-la-regression-sur-discontinuite.html">La régression sur discontinuité</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-3-lappariement-sur-le-score-de-propension.html">L’appariement sur le score de propension</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-4-la-methode-du-controle-synthetique.html">La méthode du contrôle synthétique</a>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-5-conclusion-choisir-une-methode-devaluation.html">Conclusion : choisir une méthode d’évaluation</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../econometrie-appliquee/chapitre-2.html">Chapitre 2 · Application de l’IA à la bourse : le trading algorithmique</a> · 2.3.3</div><h1 class="titre">Exemple d’analyse d’un <em>backtest</em></h1>
+<div class="prose">
+<p>On va maintenant mettre à l’épreuve le cahier des charges que nous venons de détailler pour évaluer le <em>backtest</em> d’une stratégie codée (sur <code>Python</code>) qui vise à spéculer sur les rebonds du cours d’une cryptomonnaie, l’Aave. Autrement dit, dès que le cours de l’Aave a chuté de plus d’un certain pourcentage (seuil), alors on achète de l’Aave. Aucune autre information n’est donnée sinon qu’il n’y a pas d’effet de levier (bien qu’on puisse cumuler jusqu’à 24 positions en même temps). On donne les informations suivantes sur le <em>backtest</em> de cette stratégie finalement bien mystérieuse :</p>
+<ol>
+<li><p><span class="smallcaps">Résumé</span></p>
+<ul>
+<li><p>Frais simulés : 0.26 % (performance calculée avec des frais de 0.325 %)</p></li>
+<li><p>Performance totale sans réinvestir les gains : 79.048 % net</p></li>
+<li><p>Période de test (JJ/MM/AAAA) : du 15/10/2020 au 15/10/2021</p></li>
+<li><p>Performance mensuelle moyenne sans réinvestir les gains : 6.497 % net</p></li>
+</ul></li>
+<li><p><span class="smallcaps">Structure des gains et des pertes</span></p>
+<ul>
+<li><p>Nombre de positions : 586</p></li>
+<li><p>Nombre de positions gagnantes : 336</p></li>
+<li><p>Pourcentage de positions gagnantes : 57.338 %</p></li>
+<li><p>Nombre de positions perdantes : 250</p></li>
+<li><p>Pourcentage de positions perdantes : 42.662 %</p></li>
+<li><p>Nombre maximum de positions gagnantes consécutives : 23</p></li>
+<li><p><em>Run-up</em> maximum : 110.544 %</p></li>
+<li><p>Nombre maximum de positions perdantes consécutives : 14</p></li>
+<li><p><em>Drawdown</em> maximum : <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>36.117</mn></mrow><annotation encoding="application/x-tex">-36.117</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">36.117</span></span></span></span> %</span></p></li>
+</ul></li>
+<li><p><span class="smallcaps">Moyenne et écart-type des positions</span></p>
+<ul>
+<li><p>Performance nette moyenne de l’ensemble des positions : 0.135 %</p></li>
+<li><p>Performance nette moyenne des positions gagnantes : 0.945 %</p></li>
+<li><p>Performance nette moyenne des positions perdantes : <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.954</mn></mrow><annotation encoding="application/x-tex">-0.954</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.954</span></span></span></span> %</span></p></li>
+<li><p>Volatilité de l’ensemble des positions : 1.289 %</p></li>
+<li><p>Volatilité des positions gagnantes : 0.898 %</p></li>
+<li><p>Volatilité des positions perdantes : 0.863 %</p></li>
+</ul></li>
+<li><p><span class="smallcaps">Value-at-risk</span></p>
+<ul>
+<li><p>Gain net de la meilleure position : 4.801 %</p></li>
+<li><p>1 % des positions ont rapporté plus de 4.180 % net</p></li>
+<li><p>5 % des positions ont rapporté plus de 2.203 % net</p></li>
+<li><p>10 % des positions ont rapporté plus de 1.494 % net</p></li>
+<li><p>25 % des positions ont rapporté plus de 0.825 % net</p></li>
+<li><p>Performance médiane nette : 0.177 %</p></li>
+<li><p>25 % des positions ont fait perdre plus de <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.55</mn></mrow><annotation encoding="application/x-tex">-0.55</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.55</span></span></span></span> %</span> net</p></li>
+<li><p>10 % des positions ont fait perdre plus de <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1.332</mn></mrow><annotation encoding="application/x-tex">-1.332</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1.332</span></span></span></span> %</span> net</p></li>
+<li><p>5 % des positions ont fait perdre plus de <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2.026</mn></mrow><annotation encoding="application/x-tex">-2.026</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">2.026</span></span></span></span> %</span> net</p></li>
+<li><p>1 % des positions ont fait perdre plus de <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>3.169</mn></mrow><annotation encoding="application/x-tex">-3.169</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">3.169</span></span></span></span> %</span> net</p></li>
+<li><p>Perte nette de la pire position : <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>4.158</mn></mrow><annotation encoding="application/x-tex">-4.158</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">4.158</span></span></span></span> %</span></p></li>
+</ul></li>
+</ol>
+<p>Visuellement, la stratégie a évolué comme suit par rapport à son sous-jacent sur la période :</p>
+<div class="centre">
+<p class="illustration"><img alt="" loading="lazy" src="../assets/img/cours/00-images-aave.svg" style="width:660px"/></p>
+</div>
+<p>Alors, que penser de cette stratégie ? Passons à l’analyse des données :</p>
+<ol>
+<li><p><span class="smallcaps">Structure du <span>backtest</span></span></p>
+<ul>
+<li><p>Les frais simulés sont supérieurs à ceux pratiqués sur Binance : la performance réelle est donc vraisemblablement sous-évaluée ; c’est positif.</p></li>
+<li><p>La période d’étude du <em>backtest</em> (un an pour un <em>timeframe</em> 1h) est un peu courte : quelques mois supplémentaires auraient été appréciés.</p></li>
+<li><p><span>Plus</span> de 400 positions ont été prises, mais le cumul des positions est autorisé (jusqu’à 24 en même temps). Quid du nombre de positions non cumulées ? Réponse : 82, trop faible mais écrit nulle part.</p></li>
+<li><p>La performance est obtenue sans levier. Cela signifie donc, comme il y a jusqu’à 24 positions cumulées, que l’on n’investit que 1/24-ième de son portefeuille à chaque position (pris en compte dans le test).</p></li>
+</ul></li>
+<li><p><span class="smallcaps">Structure des gains et pertes</span></p>
+<ul>
+<li><p>Le pourcentage de positions gagnantes est honorable mais ne suffira pas à convaincre un investisseur prudent ; de même, le <em>drawdown</em> est trop élevé pour l’investisseur prudent.</p></li>
+<li><p>La volatilité est élevée au regard de la performance moyenne des positions. En outre, la relative symétrie des gains et des pertes ne devrait pas rassurer l’investisseur prudent, surtout avec une performance médiane à peine positive.</p></li>
+</ul></li>
+<li><p><span class="smallcaps">Comparaison avec une stratégie <span>buy-and-hold</span></span></p>
+<ul>
+<li><p>Entre mai et juillet 2021, le cours du Aave s’est effondré mais la stratégie a continué à gagner un peu d’argent : ce point rassurera l’investisseur prudent.</p></li>
+<li><p>En revanche, la performance est molle depuis juillet 2021, alors que le cours du Aave a commencé à remonter : ce point rebutera l’investisseur agressif.</p></li>
+</ul></li>
+</ol>
+<p>Ainsi, même si le graphique du <em>backtest</em> semble plutôt alléchant (quoiqu’on pourrait reprocher une performance molle depuis mai 2021), il manque des informations structurelles cruciales pour se positionner ; en outre, aussi bien les investisseurs prudents qu’agressifs peuvent voir des « <em>red flags</em> » dans cette stratégie. Pourtant, si l’on vous avait présenté un robot qui fait 6.5 % net par mois, l’auriez-vous acheté ?</p>
+<details class="repli pouce"><summary><svg aria-hidden="true" fill="none" height="14" stroke="#2448c7" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M9 6l6 6-6 6"></path></svg>Coup de pouce</summary><div class="contenu">
+<p>Vous savez à présent comment analyser une stratégie, et quels sont tous les points d’un <em>backtest</em> à analyser pour en déterminer sa qualité. Charge à vous d’encoder votre propre stratégie à présent. Tout d’abord, sélectionnez la cryptomonnaie qui vous intéresse (vous modifierez donc la ligne 4, puisqu’<em>a priori</em> vous n’allez pas choisir l’Ethereum). N’oubliez pas non plus au préalable de modifier le répertoire de votre fichier, puisque celui indiqué à la ligne 2 correspond à l’ordinateur de votre professeur et non au vôtre ! Par suite, vous choisirez d’implémenter votre stratégie sur un <em>timeframe</em> journalier ou hebdomadaire : évitez ce dernier <em>timeframe</em> s’il n’y a pas au moins 1000 semaines, ce serait bien trop court pour avoir un <em>backtest</em> pertinent (noter qu’il n’y a que 244 semaines de test pour le <em>backtest</em> de la stratégie des trois soldats, mais il s’agit d’un cours pour vous donner les clefs de l’analyse technique ; la stratégie en elle-même ne vaut rien). Autrement dit, de votre côté, vous allez devoir utiliser un <em>timeframe</em> journalier. Pensez donc, à partir de la ligne 35, à remplacer les mentions « <code>db_week</code> » par « <code>db_day</code> », et à ré-intituler les graphiques en remplaçant « Ethereum » par le nom de la cryptomonnaie que vous aurez choisie d’une part, et en remplaçant « hebdomadaire » par « journalier » d’autre part. Reste la partie la plus difficile pour vous, à savoir établir une « vraie » stratégie, donc modifier le signal d’entrée. Par exemple, si votre signal d’entrée est que le RSI soit supérieur à 70 <em>et</em> que le MACD soit positif, remplacez la ligne 65 (si vous êtes sur un <em>timeframe</em> journalier) par :</p>
+<div class="bascule-code"><span aria-label="Langage du code" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></div><pre class="lang-r" data-startfrom="65"><code>db_day_ts$entree &lt;- ifelse((db_day_rsi$rsi &gt; 70) &amp; (db_day_macd$macd) &gt; 0, 1, 0)</code></pre><pre class="lang-py" hidden=""><code class="language-python">db_day_ts["entree"] = ((db_day_rsi["rsi"] &gt; 70) &amp; (db_day_macd["macd"] &gt; 0)).astype(int)</code></pre>
+<p>Notez donc que la <em>conjonction</em> « et » s’exprime par le symbole « &amp; » en <code>R</code> comme en <code>Python</code> (avec <code>pandas</code>). Autre exemple : si votre signal d’entrée est que le RSI soit supérieur à 70 <em>ou</em> que le MACD soit positif, remplacez la ligne 65 (si vous êtes sur un <em>timeframe</em> journalier) par :</p>
+<div class="bascule-code"><span aria-label="Langage du code" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></div><pre class="lang-r" data-startfrom="65"><code>db_day_ts$entree &lt;- ifelse((db_day_rsi$rsi &gt; 70) | (db_day_macd$macd) &gt; 0, 1, 0)</code></pre><pre class="lang-py" hidden=""><code class="language-python">db_day_ts["entree"] = ((db_day_rsi["rsi"] &gt; 70) | (db_day_macd["macd"] &gt; 0)).astype(int)</code></pre>
+<p>Notez donc que la <em>disjonction</em> « ou » s’exprime par le symbole « | » en <code>R</code> comme en <code>Python</code> (avec <code>pandas</code>). À vous de faire de même avec le signal de sortie, pour que vous ayez une première stratégie complète prête à être backtestée et à être analysée par vos soins.</p>
+</div></details>
+
+</div>
+<section aria-labelledby="t-retenir" class="bloc retenir" id="a-retenir"><h2 id="t-retenir">À retenir</h2><ul class="prose liste-retenir"><li><p>L’évaluation d’un backtest dépend du profil de risque de l’investisseur.</p></li><li><p>La VaR est la perte maximale qui ne devrait pas être dépassée avec une probabilité donnée ; l’expected shortfall est la perte moyenne au-delà de la VaR.</p></li><li><p>Le drawdown maximal mesure la plus forte baisse entre un sommet et un creux.</p></li></ul></section><section class="comprehension" id="comprehension"><h2>Questions de compréhension</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="1"><p class="qq"><span class="qn">1</span>La VaR à 95 % est :</p><div class="qopts"><button class="qopt" data-i="0" type="button">la perte moyenne</button><button class="qopt" data-i="1" type="button">la perte qui ne devrait pas être dépassée dans 95 % des cas</button><button class="qopt" data-i="2" type="button">le gain maximal</button><button class="qopt" data-i="3" type="button">la volatilité</button></div><div class="qexp" hidden=""><p>C’est un quantile de la distribution des pertes.</p></div></div><div class="qcm" data-ok="0"><p class="qq"><span class="qn">2</span>L’expected shortfall est toujours au moins égale à la VaR au même niveau.</p><div class="qopts"><button class="qopt" data-i="0" type="button">Vrai</button><button class="qopt" data-i="1" type="button">Faux</button></div><div class="qexp" hidden=""><p>C’est la moyenne des pertes au-delà de la VaR.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">3</span>Le drawdown maximal d’une stratégie mesure :</p><div class="qopts"><button class="qopt" data-i="0" type="button">son gain maximal</button><button class="qopt" data-i="1" type="button">la plus forte baisse de sa valeur entre un sommet et le creux suivant</button><button class="qopt" data-i="2" type="button">sa volatilité annuelle</button><button class="qopt" data-i="3" type="button">le nombre de transactions</button></div><div class="qexp" hidden=""><p>C’est la perte maximale subie par un investisseur entré au pire moment.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">4</span>On vend à découvert 1 BTC à 40 000 euros ; le cours remonte à 50 000 euros au moment de racheter. Quel est le résultat de l’opération ?</p><div class="qopts"><button class="qopt" data-i="0" type="button">Un gain de 10 000 euros</button><button class="qopt" data-i="1" type="button">Une perte de 10 000 euros</button><button class="qopt" data-i="2" type="button">Une perte de 50 000 euros</button><button class="qopt" data-i="3" type="button">Aucun gain ni perte</button></div><div class="qexp" hidden=""><p>Il faut 50 000 euros pour rembourser le bitcoin emprunté, vendu 40 000 euros : la perte est de 10 000 euros. La vente à découvert ne gagne que si le cours baisse.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">5</span>Avec un levier de 10, la position est liquidée dès que le cours baisse d’environ :</p><div class="qopts"><button class="qopt" data-i="0" type="button">1 %</button><button class="qopt" data-i="1" type="button">10 %</button><button class="qopt" data-i="2" type="button">50 %</button><button class="qopt" data-i="3" type="button">90 %</button></div><div class="qexp" hidden=""><p>Avec un levier <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>,</span> une baisse de <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">100/n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">100/</span><span class="mord mathnormal">n</span></span></span></span> % suffit à perdre tout le capital engagé ; les frais de courtage rendent même le seuil un peu plus proche.</p></div></div><div class="qcm" data-ok="0"><p class="qq"><span class="qn">6</span>Un ordre au marché :</p><div class="qopts"><button class="qopt" data-i="0" type="button">s’exécute immédiatement, sans contrôle du prix d’exécution</button><button class="qopt" data-i="1" type="button">s’exécute seulement à un prix fixé ou meilleur</button><button class="qopt" data-i="2" type="button">est toujours gratuit</button><button class="qopt" data-i="3" type="button">n’est possible que sur les actions</button></div><div class="qexp" hidden=""><p>Il est prioritaire et rapide ; l’ordre limite, lui, contrôle le prix, au risque de ne pas être exécuté. On privilégie l’ordre limite pour de gros volumes ou un spread élevé.</p></div></div><div class="qcm" data-ok="0"><p class="qq"><span class="qn">7</span>Une moyenne mobile exponentielle d’ordre <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span> donne aux observations récentes :</p><div class="qopts"><button class="qopt" data-i="0" type="button">plus de poids qu’aux anciennes</button><button class="qopt" data-i="1" type="button">le même poids qu’aux anciennes</button><button class="qopt" data-i="2" type="button">moins de poids qu’aux anciennes</button><button class="qopt" data-i="3" type="button">un poids nul</button></div><div class="qexp" hidden=""><p>C’est ce qui la distingue de la moyenne mobile arithmétique, qui pondère également les <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span> dernières observations.</p></div></div><div class="qcm" data-ok="0"><p class="qq"><span class="qn">8</span>Une divergence baissière du RSI apparaît quand :</p><div class="qopts"><button class="qopt" data-i="0" type="button">le cours fait un nouveau plus haut alors que le RSI n’en fait pas</button><button class="qopt" data-i="1" type="button">le RSI passe sous 50</button><button class="qopt" data-i="2" type="button">le cours et le RSI montent ensemble</button><button class="qopt" data-i="3" type="button">le RSI dépasse 30</button></div><div class="qexp" hidden=""><p>Elle doit apparaître, au moins en partie, en zone de sur-achat ; elle annonce un possible retournement à la baisse.</p></div></div><div class="qcm" data-ok="0"><p class="qq"><span class="qn">9</span>Un compte passe de 7000 à 9000 euros, retombe à 6000 euros, puis finit à 7500 euros. Le drawdown et le run-up valent :</p><div class="qopts"><button class="qopt" data-i="0" type="button">3000 et 2000 euros</button><button class="qopt" data-i="1" type="button">1500 et 500 euros</button><button class="qopt" data-i="2" type="button">2000 et 3000 euros</button><button class="qopt" data-i="3" type="button">3000 et 1500 euros</button></div><div class="qexp" hidden=""><p>Drawdown : <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9000</mn><mo>−</mo><mn>6000</mn><mo>=</mo><mn>3000</mn></mrow><annotation encoding="application/x-tex">9000-6000=3000</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">9000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3000</span></span></span></span> euros ; run-up : <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9000</mn><mo>−</mo><mn>7000</mn><mo>=</mo><mn>2000</mn></mrow><annotation encoding="application/x-tex">9000-7000=2000</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">9000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2000</span></span></span></span> euros.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">10</span>Au-delà de quel drawdown un trader professionnel risque-t-il d’être mis à l’écart ?</p><div class="qopts"><button class="qopt" data-i="0" type="button">5 %</button><button class="qopt" data-i="1" type="button">30 % (parfois 20 %)</button><button class="qopt" data-i="2" type="button">60 %</button><button class="qopt" data-i="3" type="button">90 %</button></div><div class="qexp" hidden=""><p>Le cours indique que les traders professionnels sont écartés si leur drawdown dépasse 30 %, voire 20 %, du portefeuille confié.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Recommencer les questions</button></p></section><section class="exercices-fin" id="exercices"><h2>Exercices</h2><div class="prose"><div class="bloc exo exo-annexe" id="exercice-b-9-3-1"><p class="etiquette">Superposer la stratégie et le cours de l’Ethereum</p><p>Ce petit exercice de codage prolonge le code de la stratégie des trois soldats construit dans les parties précédentes (140 lignes). On souhaite superposer, sur un même graphique, la courbe de l’évolution de la stratégie et celle du cours de clôture de l’Ethereum. On donne ci-dessous l’architecture du code : seules quelques informations manquent (sept en <code>R</code>, cinq en <code>Python</code>), indiquées par des points de suspension.</p>
+<div class="bloc code"><p class="etiquette"><span class="lab-r">Application informatique</span><span class="lab-py" hidden="">Application informatique</span><span aria-label="Langage du code" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
+<pre class="lang-r" data-startfrom="141"><code>perf &lt;- as.data.frame(db_week_ts$cumul)
+rownames(perf) &lt;- seq(length = nrow(perf))
+db_week$perf   &lt;- perf$cumul
+db_week$week   &lt;- as.character(db_week$week)
+db_week$week   &lt;- as.Date(db_week$week)
+
+pdf("plot.pdf")
+plot(main = "...", db_week$..., db_week$Close, type = "l", 
+     col = "blue", las = 1, xaxt = "n", xlab = "", yaxt = "n", ylab = "") 
+axis(side = 2, col = "blue", col.axis = "blue", las = 1) 
+axis.Date(side = 1, at = seq(min(db_week$...), max(db_week$...), by = "3 mon"), 
+          format = "%b. %Y", las = 2) 
+par(new = TRUE) 
+plot(main = "", db_week$..., db_week$perf, type = "l", 
+     col = "red",  axes = FALSE, xlab = "", ylab = "") 
+axis(side = 4, col = "red", col.axis = "red", las = 1)
+lnames &lt;- c("...", "...")
+legend("topleft", legend = lnames, col = c("blue", "red"), 
+       lty = "solid",  cex = 0.85)
+dev.off() </code></pre><pre class="lang-py" hidden=""><code class="language-python">import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+db_week["perf"] = db_week_ts["cumul"].to_numpy()
+db_week["week"] = pd.to_datetime(db_week["week"])
+
+fig, ax1 = plt.subplots()
+ax1.plot(db_week["..."], db_week["Close"], color="blue")
+ax1.tick_params(axis="y", colors="blue")
+ax1.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
+ax1.xaxis.set_major_formatter(mdates.DateFormatter("%b. %Y"))
+plt.setp(ax1.get_xticklabels(), rotation=90)
+ax1.set_title("...")
+ax2 = ax1.twinx()
+ax2.plot(db_week["..."], db_week["perf"], color="red")
+ax2.tick_params(axis="y", colors="red")
+fig.legend(["...", "..."], loc="upper left")
+plt.savefig("plot.pdf")
+plt.close()</code></pre>
+</div>
+<p>Le graphique attendu, enregistré sous le nom « <code>plot.pdf</code> », est le suivant :</p>
+<div class="centre">
+<p class="illustration"><img alt="" loading="lazy" src="../assets/img/cours/02-r-plot.svg" style="width:550px"/></p>
+</div>
+<ol>
+<li><p>Compléter les informations manquantes pour que le code renvoie le graphique attendu.</p></li>
+<li><p>Que remarquez-vous dans le choix des échelles du graphique ? Dans quelle mesure la « double échelle » de l’axe des ordonnées permet-elle de bien retranscrire la performance de la stratégie relativement à celle du sous-jacent ?</p></li>
+<li><p>Analyser la performance de la stratégie en une page environ, en prenant appui sur les critères d’évaluation d’un bon <em>backtest</em> présentés dans cette page.</p></li>
+</ol>
+<details class="repli corrige"><summary><svg aria-hidden="true" fill="none" height="14" stroke="#2448c7" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M9 6l6 6-6 6"></path></svg>Corrigé</summary><div class="contenu">
+<ol class="sousq"><li data-l="1"><p>À la ligne 148, l’argument <code>main</code> donne le titre du graphique, qui se lit sur le graphique attendu (la syntaxe <code>"ligne 1 \n ligne 2"</code> force le retour à la ligne). La syntaxe type du graphe d’une courbe est <code>plot(x, y)</code>, où <code>y</code> est la variable représentée en ordonnée (le prix de clôture, puis la performance de la stratégie) et <code>x</code> la variable en abscisse, la date : c’est la colonne <code>week</code> de la base <code>db_week</code>, d’où <code>db_week$week</code> aux lignes 148 et 154. À la ligne 151, les bornes de l’axe des abscisses sont la date la plus ancienne et la date la plus récente de cette même colonne. Enfin, le vecteur <code>lnames</code> de la ligne 157 (pour <em>legend names</em>) contient les deux libellés de la légende, affichée en haut à gauche par la ligne 158. Le code complété est donc le suivant :</p><div class="bloc code"><p class="etiquette"><span class="lab-r">Application informatique</span><span class="lab-py" hidden="">Application informatique</span><span aria-label="Langage du code" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
+<pre class="lang-r" data-startfrom="141"><code>perf &lt;- as.data.frame(db_week_ts$cumul)
+rownames(perf) &lt;- seq(length = nrow(perf))
+db_week$perf   &lt;- perf$cumul
+db_week$week   &lt;- as.character(db_week$week)
+db_week$week   &lt;- as.Date(db_week$week)
+
+pdf("plot.pdf")
+plot(main = "Étude de la stratégie des trois soldats : \n l'exemple d'Ethereum (ETH)", db_week$week, db_week$Close, type = "l", 
+     col = "blue", las = 1, xaxt = "n", xlab = "", yaxt = "n", ylab = "") 
+axis(side = 2, col = "blue", col.axis = "blue", las = 1) 
+axis.Date(side = 1, at = seq(min(db_week$week), max(db_week$week), by = "3 mon"), 
+          format = "%b. %Y", las = 2) 
+par(new = TRUE) 
+plot(main = "", db_week$week, db_week$perf, type = "l", 
+     col = "red",  axes = FALSE, xlab = "", ylab = "") 
+axis(side = 4, col = "red", col.axis = "red", las = 1)
+lnames &lt;- c("Prix de clôture de l'Ethereum (en USDT)", "Performance cumulée de la stratégie (en %)")
+legend("topleft", legend = lnames, col = c("blue", "red"), 
+       lty = "solid",  cex = 0.85)
+dev.off() </code></pre><pre class="lang-py" hidden=""><code class="language-python">import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+db_week["perf"] = db_week_ts["cumul"].to_numpy()
+db_week["week"] = pd.to_datetime(db_week["week"])
+
+fig, ax1 = plt.subplots()
+ax1.plot(db_week["week"], db_week["Close"], color="blue")
+ax1.tick_params(axis="y", colors="blue")
+ax1.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
+ax1.xaxis.set_major_formatter(mdates.DateFormatter("%b. %Y"))
+plt.setp(ax1.get_xticklabels(), rotation=90)
+ax1.set_title("Étude de la stratégie des trois soldats :\nl'exemple d'Ethereum (ETH)")
+ax2 = ax1.twinx()
+ax2.plot(db_week["week"], db_week["perf"], color="red")
+ax2.tick_params(axis="y", colors="red")
+fig.legend(["Prix de clôture de l'Ethereum (en USDT)", "Performance cumulée de la stratégie (en %)"], loc="upper left")
+plt.savefig("plot.pdf")
+plt.close()</code></pre>
+</div></li><li data-l="2"><p>Les deux courbes n’ont pas la même échelle : le cours de l’Ethereum se lit sur l’axe de gauche (en bleu, de 0 à environ 4500 USDT), la performance cumulée de la stratégie sur l’axe de droite (en rouge, de 0 à environ 900 %). Chaque échelle est choisie pour que sa courbe occupe toute la hauteur du graphique : la double échelle permet donc de comparer le <em>calendrier</em> des deux évolutions (à quels moments la stratégie gagne quand le cours monte, comment elle réagit quand il chute), mais pas leur <em>ampleur</em>. La hauteur relative des deux courbes ne dépend que du choix des échelles et ne dit rien de la performance de l’une par rapport à l’autre. Pour comparer les performances, il faut les exprimer dans la même unité : le cours passe d’environ 300 à environ 3000 USDT, soit une hausse de l’ordre de 900 % pour une simple détention de l’Ethereum (<em>buy-and-hold</em>), quand la stratégie finit autour de 450 %. Le graphique, s’il est lu trop vite, flatte donc la stratégie.</p></li><li data-l="3"><p>Éléments de réponse. La performance finale est inférieure à celle d’une détention simple de l’Ethereum. Les longs paliers horizontaux de la courbe rouge montrent que la stratégie est rarement en position : l’essentiel des gains se concentre sur quelques semaines (début 2018, fin 2021). En contrepartie, elle a préservé l’essentiel de ses gains pendant la chute du cours de 2018, ce que n’aurait pas fait une détention simple. Son <em>drawdown</em> est en revanche très élevé (de plus de 400 points de pourcentage entre 2020 et le printemps 2021), bien au-delà du seuil de 20 à 30 % toléré pour un <em>trader</em> professionnel. La période de test (244 semaines) est enfin courte pour un <em>timeframe</em> hebdomadaire : la stratégie sert d’exemple pour apprendre à construire et analyser un <em>backtest</em>, pas de stratégie à mettre en œuvre.</p></li></ol>
+
+
+
+</div></details>
+</div><div class="bloc exo" id="exercice-2"><p class="etiquette">Drawdown, effet de levier et buy-and-hold</p><ol class="sousq"><li data-l="a"><p>La valeur d’un portefeuille passe successivement par 100, 150, 90 puis 120. Calculer le drawdown maximal.</p></li><li data-l="b"><p>On achète un actif avec un effet de levier de 5. De combien le cours doit-il baisser (hors frais) pour que la marge initiale soit entièrement perdue ?</p></li><li data-l="c"><p>Pourquoi comparer un backtest à une stratégie buy-and-hold sur le même actif ?</p></li></ol><details class="repli corrige"><summary><svg aria-hidden="true" fill="none" height="14" stroke="#2448c7" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M9 6l6 6-6 6"></path></svg>Corrigé</summary><div class="contenu"><ol class="sousq"><li data-l="a"><p>Le plus haut vaut 150 et le plus bas atteint ensuite vaut 90 : le drawdown maximal est de <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>150</mn><mo>−</mo><mn>90</mn></mrow><mn>150</mn></mfrac><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">\frac{150-90}{150}=40</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">150</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">150</span><span class="mbin mtight">−</span><span class="mord mtight">90</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">40</span></span></span></span> %.</p></li><li data-l="b"><p>Avec un levier de 5, la position vaut cinq fois la marge : une baisse de 20 % du cours fait perdre l’équivalent de la marge, et la position est liquidée (en pratique un peu avant, à cause des frais et des marges de maintien).</p></li><li data-l="c"><p>Parce qu’un algorithme n’a d’intérêt que s’il fait mieux, à risque comparable, que la simple détention de l’actif : un rendement positif en période de forte hausse peut cacher une stratégie moins bonne que l’achat suivi de la conservation.</p></li></ol></div></details></div></div></section><nav class="voisins" aria-label="Pages voisines"><a class="prec" href="../econometrie-appliquee/2-3-2-les-criteres-devaluation-dun-bon-backtest.html">← Les critères d’évaluation d’un bon backtest</a><a class="suiv" href="../econometrie-appliquee/2-4-conclusion-sur-le-trading-algorithmique.html">Conclusion sur le trading algorithmique →</a></nav></article>
+<aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#a-retenir">À retenir</a></li><li><a href="#comprehension">Questions de compréhension</a></li><li><a href="#exercices">Exercices</a></li></ol></aside></main>
+</div>
+<footer class="pied">© Thomas Hossen · Tous droits réservés</footer>
+<script src="../assets/js/donnees.js?v=de937cb2"></script>
+<script src="../assets/js/glossaire-donnees.js?v=b560a88f"></script>
+<script src="../assets/js/site.js?v=226d5d47"></script>
+</body>
+</html>

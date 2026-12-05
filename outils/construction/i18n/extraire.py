@@ -92,7 +92,7 @@ if __name__ == '__main__':
             if m is None:
                 continue
             k = D.cle(t)
-            if k in vus or k in deja:
+            if k in vus or k in deja or any(x in deja for x in D.variantes(t)):
                 continue
             vus.add(k)
             L.append('@@ %s\n%s' % (k, m.strip('\n')))

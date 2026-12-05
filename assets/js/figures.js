@@ -412,7 +412,7 @@
       rho.aff(fr(r, 2));
     }
     lien([rho.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
-    caption(fig, 'Perturbations générées par uₜ = ρ uₜ₋₁ + εₜ. Avec ρ proche de 1, la série forme de longues vagues : les erreurs successives se ressemblent, et la statistique de Durbin-Watson s’approche de 0. Avec ρ négatif, la série alterne de signe et la statistique s’approche de 4. Sans autocorrélation, elle vaut environ 2.');
+    caption(fig, 'Perturbations générées par uₜ = ρ uₜ₋₁ + vₜ. Avec ρ proche de 1, la série forme de longues vagues : les erreurs successives se ressemblent, et la statistique de Durbin-Watson s’approche de 0. Avec ρ négatif, la série alterne de signe et la statistique s’approche de 4. Sans autocorrélation, elle vaut environ 2.');
   };
 
   /* ---- Régression ridge : arbitrage biais-variance ---- */
@@ -1263,7 +1263,7 @@
       });
     }
     lien([f1.inp, f2.inp, th.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
-    caption(fig, 'Processus Xₜ = φ₁Xₜ₋₁ + φ₂Xₜ₋₂ + εₜ + θεₜ₋₁. En bleu, les autocorrélations théoriques ; en gris, celles estimées sur la trajectoire simulée ; la bande est ±1,96/√n. Pour un MA(1) (φ₁ = φ₂ = 0), l’autocorrélation s’annule après un retard et l’autocorrélation partielle décroît ; pour un AR(1) ou un AR(2) (θ = 0), c’est l’inverse. Les estimations s’écartent des valeurs théoriques d’une trajectoire à l’autre.');
+    caption(fig, 'Processus Xₜ = φ₁Xₜ₋₁ + φ₂Xₜ₋₂ + vₜ + θvₜ₋₁. En bleu, les autocorrélations théoriques ; en gris, celles estimées sur la trajectoire simulée ; la bande est ±1,96/√n. Pour un MA(1) (φ₁ = φ₂ = 0), l’autocorrélation s’annule après un retard et l’autocorrélation partielle décroît ; pour un AR(1) ou un AR(2) (θ = 0), c’est l’inverse. Les estimations s’écartent des valeurs théoriques d’une trajectoire à l’autre.');
   };
 
   /* ---- Prévision d'un AR(1) : retour à la moyenne ou marche aléatoire ---- */
@@ -1297,7 +1297,7 @@
       phi.aff(fr(p, 2));
     }
     lien([phi.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
-    caption(fig, 'Processus Xₜ = φXₜ₋₁ + εₜ de moyenne nulle, avec σ = 1, observé jusqu’à la date 80, puis prévu sur 40 périodes. Pour φ < 1, la prévision revient vers la moyenne et l’intervalle se stabilise à ±1,96σ/√(1 − φ²). Pour φ = 1, marche aléatoire, la prévision reste égale à la dernière observation et l’intervalle s’élargit sans limite.');
+    caption(fig, 'Processus Xₜ = φXₜ₋₁ + vₜ de moyenne nulle, avec σ = 1, observé jusqu’à la date 80, puis prévu sur 40 périodes. Pour φ < 1, la prévision revient vers la moyenne et l’intervalle se stabilise à ±1,96σ/√(1 − φ²). Pour φ = 1, marche aléatoire, la prévision reste égale à la dernière observation et l’intervalle s’élargit sans limite.');
   };
 
   /* ---- Régression fallacieuse entre marches aléatoires indépendantes ---- */
@@ -1390,7 +1390,7 @@
       rho.aff(fr(r, 2));
     }
     lien([rho.inp, spec], update); nouveau.addEventListener('click', function () { seed = graine(); E = normales(seed, M * n); update(); }); update();
-    caption(fig, 'Mille séries de 100 observations sont simulées selon Xₜ = ρXₜ₋₁ + εₜ, et l’on calcule pour chacune la statistique du test de Dickey-Fuller. Pour ρ = 1, hypothèse nulle, la distribution (en bleu) est décalée vers la gauche par rapport à la loi normale (en rouge) : la valeur critique de Dickey-Fuller (trait bleu) rejette dans 5 % des cas, le quantile de la loi normale (trait rouge) bien plus souvent. Pour ρ < 1, la proportion de rejets mesure la puissance du test, faible tant que ρ reste proche de 1.');
+    caption(fig, 'Mille séries de 100 observations sont simulées selon Xₜ = ρXₜ₋₁ + vₜ, et l’on calcule pour chacune la statistique du test de Dickey-Fuller. Pour ρ = 1, hypothèse nulle, la distribution (en bleu) est décalée vers la gauche par rapport à la loi normale (en rouge) : la valeur critique de Dickey-Fuller (trait bleu) rejette dans 5 % des cas, le quantile de la loi normale (trait rouge) bien plus souvent. Pour ρ < 1, la proportion de rejets mesure la puissance du test, faible tant que ρ reste proche de 1.');
   };
 
   /* ---- Volatilité d'un GARCH(1,1) ---- */
@@ -1425,7 +1425,7 @@
       al.aff(fr(a, 2)); be.aff(fr(b, 2));
     }
     lien([al.inp, be.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
-    caption(fig, 'Rendements εₜ = σₜηₜ avec σₜ² = ω + αεₜ₋₁² + βσₜ₋₁², la constante ω = 1 − α − β fixant la variance non conditionnelle à 1. La bande orange est ±2σₜ. Avec α = 0, la volatilité est constante et l’on retrouve un bruit blanc gaussien, de kurtosis proche de 3. Avec α > 0, les fortes variations se regroupent, les carrés des rendements deviennent autocorrélés alors que les rendements ne le sont pas, et le kurtosis dépasse 3. Plus α + β est proche de 1, plus les épisodes de turbulence durent.');
+    caption(fig, 'Rendements vₜ = σₜηₜ avec σₜ² = ω + αvₜ₋₁² + βσₜ₋₁², la constante ω = 1 − α − β fixant la variance non conditionnelle à 1. La bande orange est ±2σₜ. Avec α = 0, la volatilité est constante et l’on retrouve un bruit blanc gaussien, de kurtosis proche de 3. Avec α > 0, les fortes variations se regroupent, les carrés des rendements deviennent autocorrélés alors que les rendements ne le sont pas, et le kurtosis dépasse 3. Plus α + β est proche de 1, plus les épisodes de turbulence durent.');
   };
 
   /* ---- Chapitre 6 : figures complémentaires ---- */
@@ -1512,7 +1512,7 @@
       f1.aff(fr(a, 2)); f2.aff(fr(b, 2));
     }
     lien([f1.inp, f2.inp], update); update();
-    caption(fig, 'Processus Xₜ = φ₁Xₜ₋₁ + φ₂Xₜ₋₂ + εₜ. Le coefficient ψⱼ de sa représentation Xₜ = Σ ψⱼ εₜ₋ⱼ mesure l’effet, après j périodes, d’un choc unitaire. Il vérifie la même récurrence que le processus : ψⱼ = φ₁ψⱼ₋₁ + φ₂ψⱼ₋₂, avec ψ₀ = 1 et ψ₁ = φ₁. Quand le processus est stationnaire, les ψⱼ décroissent et leur somme des carrés est finie : c’est la condition de la représentation de Wold.');
+    caption(fig, 'Processus Xₜ = φ₁Xₜ₋₁ + φ₂Xₜ₋₂ + vₜ. Le coefficient ψⱼ de sa représentation Xₜ = Σ ψⱼ vₜ₋ⱼ mesure l’effet, après j périodes, d’un choc unitaire. Il vérifie la même récurrence que le processus : ψⱼ = φ₁ψⱼ₋₁ + φ₂ψⱼ₋₂, avec ψ₀ = 1 et ψ₁ = φ₁. Quand le processus est stationnaire, les ψⱼ décroissent et leur somme des carrés est finie : c’est la condition de la représentation de Wold.');
   };
 
   /* ---- Bandes de Bartlett et test de Ljung-Box ---- */
@@ -1569,11 +1569,11 @@
       if (ok) { p2.setAttribute('cx', R.X(1 / t)); p2.setAttribute('cy', R.Y(r)); ligne.setAttribute('x1', R.X(t)); ligne.setAttribute('x2', R.X(Math.max(-3, Math.min(3, 1 / t)))); ligne.setAttribute('y1', R.Y(r)); ligne.setAttribute('y2', R.Y(r)); }
       c.querySelector('[data-r]').textContent = fr(r, 3);
       c.querySelector('[data-i]').textContent = ok ? fr(1 / t, 3) : '—';
-      c.querySelector('[data-st]').textContent = Math.abs(t) < 1 ? 'Représentation inversible : le choc εₜ se reconstitue à partir du passé de la série.' : (Math.abs(t) === 1 ? 'Racine unitaire du polynôme Θ : représentation non inversible.' : 'Représentation non inversible : on lui préfère celle de paramètre 1/θ.');
+      c.querySelector('[data-st]').textContent = Math.abs(t) < 1 ? 'Représentation inversible : le choc vₜ se reconstitue à partir du passé de la série.' : (Math.abs(t) === 1 ? 'Racine unitaire du polynôme Θ : représentation non inversible.' : 'Représentation non inversible : on lui préfère celle de paramètre 1/θ.');
       th.aff(fr(t, 2));
     }
     lien([th.inp], update); update();
-    caption(fig, 'Pour un MA(1), Xₜ = εₜ + θεₜ₋₁, l’autocorrélation d’ordre 1 vaut θ/(1 + θ²) et ne dépasse jamais 1/2 en valeur absolue (pointillés gris). Les paramètres θ et 1/θ (point orange) donnent la même autocorrélation : les données ne permettent pas de les distinguer, et l’on retient par convention la représentation inversible, |θ| < 1 (zone verte).');
+    caption(fig, 'Pour un MA(1), Xₜ = vₜ + θvₜ₋₁, l’autocorrélation d’ordre 1 vaut θ/(1 + θ²) et ne dépasse jamais 1/2 en valeur absolue (pointillés gris). Les paramètres θ et 1/θ (point orange) donnent la même autocorrélation : les données ne permettent pas de les distinguer, et l’on retient par convention la représentation inversible, |θ| < 1 (zone verte).');
   };
 
   /* ---- AR(2) : triangle de stationnarité et autocorrélations ---- */
@@ -1712,7 +1712,7 @@
       al.aff(fr(a, 2));
     }
     lien([al.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); }); update();
-    caption(fig, 'Rendements εₜ = σₜηₜ d’un ARCH(1), avec σₜ² = (1 − α) + αεₜ₋₁² et ηₜ gaussien, ramenés à une variance égale à 1 et comparés à la loi normale (en rouge). Quand α augmente, la distribution devient plus pointue au centre et ses queues s’épaississent : les grandes variations sont bien plus fréquentes que ne le prévoit la loi normale. Au-delà de α = 1/√3 ≈ 0,58, le moment d’ordre 4 n’existe plus et le kurtosis empirique varie fortement d’un tirage à l’autre.');
+    caption(fig, 'Rendements vₜ = σₜηₜ d’un ARCH(1), avec σₜ² = (1 − α) + αvₜ₋₁² et ηₜ gaussien, ramenés à une variance égale à 1 et comparés à la loi normale (en rouge). Quand α augmente, la distribution devient plus pointue au centre et ses queues s’épaississent : les grandes variations sont bien plus fréquentes que ne le prévoit la loi normale. Au-delà de α = 1/√3 ≈ 0,58, le moment d’ordre 4 n’existe plus et le kurtosis empirique varie fortement d’un tirage à l’autre.');
   };
 
   /* ---- Stationnarité en moyenne et en variance : quatre formes de séries ---- */
@@ -2695,7 +2695,7 @@
     lien([het.inp], update);
     nouveau.addEventListener('click', function () { seed = graine(); update(); });
     update();
-    caption(fig, 'On simule Y = 2 + 0,5 x + (0,5 + h x) ε, où h règle l’hétéroscédasticité. Les droites de régression quantile d’ordres 0,1 (en bleu), 0,5 (en noir) et 0,9 (en rouge) minimisent la perte asymétrique ρτ ; la droite des moindres carrés est en pointillés orange. Sans hétéroscédasticité, les droites sont parallèles et ne diffèrent que par leur constante ; quand la dispersion croît avec x, leurs pentes s’écartent, comme dans le modèle de localisation-échelle.');
+    caption(fig, 'On simule Y = 2 + 0,5 x + (0,5 + h x) u, où h règle l’hétéroscédasticité. Les droites de régression quantile d’ordres 0,1 (en bleu), 0,5 (en noir) et 0,9 (en rouge) minimisent la perte asymétrique ρτ ; la droite des moindres carrés est en pointillés orange. Sans hétéroscédasticité, les droites sont parallèles et ne diffèrent que par leur constante ; quand la dispersion croît avec x, leurs pentes s’écartent, comme dans le modèle de localisation-échelle.');
   };
 
   /* ---- Intelligence artificielle : fiabilité d'un agent qui enchaîne des étapes ---- */
@@ -2868,6 +2868,643 @@
     lien([sc], update);
     update();
     caption(fig, 'Le dépôt GitHub alimente deux circuits. Chaque commit envoyé sur main redéploie le site sur Render ; toutes les quinze minutes, GitHub Actions collecte et analyse les sources, puis dépose la base dans la release, que le site télécharge et se contente de lire. Choisir une situation montre le circuit en jeu, en bleu, et le maillon en panne, en rouge : c’est le deuxième réflexe de diagnostic, localiser la panne sur la chaîne.');
+  };
+
+  /* ---- Intelligence artificielle : les poids d'attention d'une phrase ---- */
+  F['attention'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Token le plus consulté</div><div class="fi-grand" data-m style="font-size:24px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var mots = 'Le|chat|a|mangé|la|souris|,|puis|il|dort'.split('|');
+    var q = choixListe(c, 'Token qui interroge', mots);
+    q.value = 8;
+    var masque = choixListe(c, 'Masque causal', ['oui', 'non']);
+    var net = curseur(c, 'Netteté des scores', 0.2, 3, 1, 0.1);
+    // scores illustratifs : chaque ligne donne les scores d'un token pour tous les autres
+    var S = [
+      [2, 0.5, 0, 0, 0, 0, 0, 0, 0, 0], [1.5, 2, 0, 0.5, 0, 0, 0, 0, 0, 0], [0, 1.5, 1, 1, 0, 0, 0, 0, 0, 0],
+      [0, 2.5, 1, 1, 0, 1.5, 0, 0, 0, 0], [0, 0, 0, 0.5, 1, 1.5, 0, 0, 0, 0], [0, 1, 0, 2, 1.5, 1, 0, 0, 0, 0],
+      [0, 0, 0, 1, 0, 1, 1, 0, 0, 0], [0, 0, 0, 1.5, 0, 0.5, 1, 1, 0, 0], [0.5, 3.5, 0, 0.5, 0, 1.5, 0, 0.5, 1, 0.5],
+      [0, 2, 0, 1, 0, 0.5, 0, 0.5, 2.5, 1]];
+    function update() {
+      var i = +q.value, k = net.v(), m = +masque.value === 0; net.aff(fr(k, 1)); vider(z);
+      var e = S[i].map(function (x, j) { return (m && j > i) ? 0 : Math.exp(k * x); });
+      var tot = e.reduce(function (a, b) { return a + b; }, 0), a = e.map(function (x) { return x / tot; });
+      var W = 480, H = 330, svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'fi-graphe', role: 'img', 'aria-label': 'Poids d’attention' }, z);
+      svg.style.width = '100%';
+      var x0 = 80, larg = 360, h = 26;
+      mots.forEach(function (mt, j) {
+        var y = 14 + j * 31, bar = larg * a[j];
+        txt(svg, x0 - 10, y + 18, mt, 'end', { fill: j === i ? BLEU : NOIR, 'font-size': 14, 'font-weight': j === i ? 700 : 400 });
+        el('rect', { x: x0, y: y, width: larg, height: h, fill: '#f3f4f7' }, svg);
+        if (m && j > i) { txt(svg, x0 + 8, y + 18, 'masqué', 'start', { fill: GRIS, 'font-size': 12 }); return; }
+        el('rect', { x: x0, y: y, width: Math.max(bar, 1), height: h, fill: BLEU, opacity: 0.25 + 0.75 * a[j] / Math.max.apply(null, a) }, svg);
+        txt(svg, x0 + Math.max(bar, 1) + 6, y + 18, fr(a[j], 2), 'start', { fill: NOIR, 'font-size': 12 });
+      });
+      var jm = a.indexOf(Math.max.apply(null, a));
+      c.querySelector('[data-m]').textContent = '« ' + mots[jm] + ' »';
+      c.querySelector('[data-st]').textContent = i === 8 && jm === 1 ? 'Le pronom « il » puise l’essentiel de son information dans son antécédent, « chat ».' : 'Les poids sont positifs et de somme 1 ; avec le masque causal, un token ne consulte que lui-même et les tokens qui le précèdent.';
+    }
+    lien([q, masque, net.inp], update);
+    update();
+    caption(fig, 'Pour le token qui interroge, chaque barre donne le poids d’attention accordé à un token du texte : la fonction softmax transforme les scores en poids positifs de somme 1, et la sortie de l’attention est la moyenne des valeurs pondérée par ces poids. Les scores sont ici fixés à la main pour l’illustration ; dans un modèle, ils sont calculés à partir des requêtes et des clefs apprises. Une netteté plus grande, comme une division par un nombre plus petit que √<i>d</i><sub><i>k</i></sub>, concentre le poids sur le score le plus élevé.');
+  };
+
+  /* ---- Intelligence artificielle : un espace de plongements en deux dimensions ---- */
+  F['plongements'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Voisins les plus proches (distance)</div><div class="fi-petit" data-v style="margin-top:6px;color:#16181d;font-size:15px;line-height:1.7"></div>');
+    var mots = 'roi|reine|homme|femme|prince|princesse|Paris|France|Rome|Italie|chat|chien'.split('|');
+    var P = [[1.0, 3.0], [2.7, 3.1], [1.0, 0.8], [2.6, 0.8], [0.5, 2.2], [2.2, 2.1], [-3.2, 2.8], [-3.2, 0.8], [-1.5, 2.7], [-1.6, 0.6], [0.4, -2.4], [1.4, -2.9]];
+    var ch = choixListe(c, 'Mot choisi', mots);
+    var ana = choixListe(c, 'Analogie', ['aucune', 'roi − homme + femme', 'Paris − France + Italie']);
+    function fleche(R, a, b, coul, pointille) {
+      var x1 = R.X(a[0]), y1 = R.Y(a[1]), x2 = R.X(b[0]), y2 = R.Y(b[1]), t = Math.atan2(y2 - y1, x2 - x1), r = 7;
+      el('line', { x1: x1, y1: y1, x2: x2 - r * Math.cos(t), y2: y2 - r * Math.sin(t), stroke: coul, 'stroke-width': 2, 'stroke-dasharray': pointille ? '5 4' : '' }, R.g);
+      el('path', { d: 'M' + (x2 - r * Math.cos(t)) + ',' + (y2 - r * Math.sin(t)) + ' l' + (-9 * Math.cos(t - 0.4)) + ',' + (-9 * Math.sin(t - 0.4)) + ' m' + (9 * Math.cos(t - 0.4)) + ',' + (9 * Math.sin(t - 0.4)) + ' l' + (-9 * Math.cos(t + 0.4)) + ',' + (-9 * Math.sin(t + 0.4)), stroke: coul, 'stroke-width': 2, fill: 'none' }, R.g);
+    }
+    function update() {
+      var k = +ch.value, A = +ana.value; vider(z);
+      var R = repere(z, { x: [-4, 4], y: [-4, 4], xt: [-4, -2, 0, 2, 4], yt: [-4, -2, 0, 2, 4], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 0); }, label: 'Plongements en deux dimensions' });
+      R.svg.style.width = '100%';
+      var cible = P[k], tr = null;
+      if (A === 1) tr = [0, 2, 3];
+      if (A === 2) tr = [6, 7, 9];
+      if (tr) cible = [P[tr[0]][0] - P[tr[1]][0] + P[tr[2]][0], P[tr[0]][1] - P[tr[1]][1] + P[tr[2]][1]];
+      var d = P.map(function (v) { return Math.hypot(v[0] - cible[0], v[1] - cible[1]); });
+      if (tr) { fleche(R, P[tr[1]], P[tr[2]], BLEU, false); fleche(R, P[tr[0]], cible, ROUGE, true); }
+      P.forEach(function (v, j) {
+        var col = (j === k && !A) ? ROUGE : d[j] < 1.2 ? BLEU : GRIS;
+        el('circle', { cx: R.X(v[0]), cy: R.Y(v[1]), r: 5, fill: col }, R.g);
+        txt(R.svg, R.X(v[0]) + 7, R.Y(v[1]) - 6, mots[j], 'start', { fill: NOIR, 'font-size': 12 });
+      });
+      if (A) el('circle', { cx: R.X(cible[0]), cy: R.Y(cible[1]), r: 7, fill: 'none', stroke: ROUGE, 'stroke-width': 2 }, R.g);
+      var ordre = mots.map(function (m, j) { return j; }).filter(function (j) { return A ? tr.indexOf(j) < 0 : j !== k; }).sort(function (a, b) { return d[a] - d[b]; }).slice(0, 4);
+      c.querySelector('[data-v]').innerHTML = ordre.map(function (j) { return mots[j] + ' : ' + fr(d[j], 2); }).join('<br>');
+    }
+    lien([ch, ana], update);
+    update();
+    caption(fig, 'Les plongements réels comptent des milliers de dimensions ; on les représente ici en deux dimensions, avec des positions choisies pour l’illustration. Les mots employés dans des contextes semblables sont voisins ; dans un modèle, la proximité se mesure le plus souvent par la similarité cosinus, qui compare les directions des vecteurs, alors que le plan permet simplement de lire les distances. Les analogies se lisent comme des déplacements : la flèche bleue va de homme à femme, et la même flèche, reportée depuis roi, tombe près de reine ; de même, Paris − France + Italie tombe près de Rome.');
+  };
+
+  /* ---- Outils communs aux figures des chapitres d'économétrie appliquée ---- */
+  function resoudre(Am, v) {
+    var k = v.length, A = Am.map(function (r, i) { return r.slice().concat([v[i]]); }), i, j, r;
+    for (i = 0; i < k; i++) {
+      var p = i; for (r = i + 1; r < k; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r;
+      var t = A[i]; A[i] = A[p]; A[p] = t;
+      for (r = 0; r < k; r++) if (r !== i) { var f = A[r][i] / A[i][i]; for (j = i; j <= k; j++) A[r][j] -= f * A[i][j]; }
+    }
+    return A.map(function (row, i2) { return row[k] / row[i2]; });
+  }
+  /* régression binaire par la méthode de Newton : lien 'probit' ou 'logit' */
+  function binaire(X, d, lienB) {
+    var k = X[0].length, b = new Array(k).fill(0);
+    for (var it = 0; it < 30; it++) {
+      var g = new Array(k).fill(0), H = [], a, c;
+      for (a = 0; a < k; a++) H.push(new Array(k).fill(0));
+      X.forEach(function (x, i) {
+        var s = 0; for (a = 0; a < k; a++) s += x[a] * b[a];
+        var P, w, r;
+        if (lienB === 'logit') { P = 1 / (1 + Math.exp(-s)); w = P * (1 - P); r = d[i] - P; }
+        else { P = Math.min(Math.max(Phi(s), 1e-10), 1 - 1e-10); var f = phi(s); w = f * f / (P * (1 - P)); r = (d[i] - P) * f / (P * (1 - P)); }
+        for (a = 0; a < k; a++) { g[a] += r * x[a]; for (c = 0; c < k; c++) H[a][c] += w * x[a] * x[c]; }
+      });
+      var pas = resoudre(H, g), m = 0;
+      for (a = 0; a < k; a++) { b[a] += pas[a]; m = Math.max(m, Math.abs(pas[a])); }
+      if (m < 1e-9) break;
+    }
+    return b;
+  }
+  /* projection sur le simplexe (poids positifs de somme 1) */
+  function simplexe(v) {
+    var u = v.slice().sort(function (a, b) { return b - a; }), s = 0, t = 0;
+    for (var i = 0; i < u.length; i++) { s += u[i]; var tt = (s - 1) / (i + 1); if (u[i] - tt > 0) t = tt; }
+    return v.map(function (x) { return Math.max(0, x - t); });
+  }
+  /* poids du contrôle synthétique : moindres carrés sous contrainte, par gradient projeté */
+  function poidsSynth(y1b, Y0b) {
+    /* comme les poids sont de somme 1, on peut retirer à chaque date la moyenne des témoins : le problème est le même, mais bien mieux conditionné */
+    var Y0 = Y0b.map(function (row) { var m = moyenne(row); return row.map(function (v) { return v - m; }); });
+    var y1 = y1b.map(function (v, t) { return v - moyenne(Y0b[t]); });
+    var T = y1.length, J = Y0[0].length, w = new Array(J).fill(1 / J), L = 0, t, j, l;
+    for (j = 0; j < J; j++) for (t = 0; t < T; t++) L += Y0[t][j] * Y0[t][j];
+    var pas = 1 / L;
+    for (var it = 0; it < 3000; it++) {
+      var g = new Array(J).fill(0);
+      for (t = 0; t < T; t++) { var e = -y1[t]; for (l = 0; l < J; l++) e += Y0[t][l] * w[l]; for (j = 0; j < J; j++) g[j] += e * Y0[t][j]; }
+      w = simplexe(w.map(function (x, k) { return x - pas * g[k]; }));
+    }
+    return w;
+  }
+  var PALETTE = [BLEU, ROUGE, VERT, ORANGE, '#7b3fb0', '#0f8a9d'];
+
+  /* ---- Économétrie, chapitre 7 : lois de Poisson et binomiale négative ---- */
+  F['poisson-surdispersion'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Probabilité de zéro : Poisson · binomiale négative</div><div class="fi-grand" data-z style="font-size:22px"></div><div class="fi-petit">Variance : Poisson · binomiale négative</div><div class="fi-grand" data-v style="font-size:22px"></div>');
+    var lam = curseur(c, 'Espérance λ', 0.2, 6, 1.5, 0.1);
+    var th = curseur(c, 'Paramètre θ de la binomiale négative', 0.2, 10, 1, 0.1);
+    function update() {
+      var l = lam.v(), t = th.v(); lam.aff(fr(l, 1)); th.aff(fr(t, 1)); vider(z);
+      var K = 12, po = [], nb = [], p = Math.exp(-l), q = Math.pow(t / (t + l), t);
+      for (var y = 0; y <= K; y++) { po.push(p); nb.push(q); p = p * l / (y + 1); q = q * (y + t) / (y + 1) * l / (t + l); }
+      var hi = Math.max(0.2, Math.ceil((Math.max.apply(null, po.concat(nb)) + 0.02) * 10) / 10);
+      var R = repere(z, { x: [-0.7, K + 0.7], y: [0, hi], xt: [0, 2, 4, 6, 8, 10, 12], yt: graduations(0, hi, 4), xf: function (v) { return String(v); }, yf: function (v) { return fr(v, 1); }, xl: 'nombre d’événements', label: 'Lois de Poisson et binomiale négative' });
+      R.svg.style.width = '100%';
+      var w = (R.X(1) - R.X(0)) * 0.38;
+      for (y = 0; y <= K; y++) {
+        el('rect', { x: R.X(y) - w, y: R.Y(po[y]), width: w, height: R.Y(0) - R.Y(po[y]), fill: BLEU }, R.g);
+        el('rect', { x: R.X(y), y: R.Y(nb[y]), width: w, height: R.Y(0) - R.Y(nb[y]), fill: ORANGE }, R.g);
+      }
+      c.querySelector('[data-z]').textContent = fr(po[0], 3) + ' · ' + fr(nb[0], 3);
+      c.querySelector('[data-v]').textContent = fr(l, 2) + ' · ' + fr(l + l * l / t, 2);
+    }
+    lien([lam.inp, th.inp], update);
+    update();
+    caption(fig, 'Pour une même espérance λ, les barres bleues donnent les probabilités de la loi de Poisson, dont la variance vaut λ, et les barres orange celles de la loi binomiale négative, dont la variance vaut λ + λ²/θ. Plus θ est petit, plus l’hétérogénéité est forte : la loi binomiale négative donne davantage de poids à zéro et aux grandes valeurs, au détriment des valeurs proches de l’espérance. Quand θ augmente, elle se rapproche de la loi de Poisson.');
+  };
+
+  /* ---- Économétrie, chapitre 7 : biais de sélection et correction de Heckman ---- */
+  F['heckman-selection'] = function (fig) {
+    var seed = 21, n = 400;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Pente des MCO sur les personnes observées</div><div class="fi-grand" data-m style="font-size:24px"></div><div class="fi-petit">Pente corrigée par la méthode de Heckman</div><div class="fi-grand" data-h style="font-size:24px"></div><div class="fi-petit">Vraie pente : 0,08 · part des personnes observées</div><div class="fi-grand" data-p style="font-size:24px"></div>');
+    var rho = curseur(c, 'Corrélation ρ entre les perturbations', -0.9, 0.9, 0.7, 0.1);
+    var excl = choixListe(c, 'Variable d’exclusion', ['oui', 'non']);
+    var nouveau = bouton(c, 'Nouvel échantillon →');
+    function update() {
+      var r = rho.v(), ex = +excl.value === 0; rho.aff(fr(r, 1)); vider(z);
+      var R0 = S.rng(seed), E = [], Y = [], D = [], Xp = [], Ds = [];
+      for (var i = 0; i < n; i++) {
+        var e = 8 + 10 * R0.u(), k = R0.u() < 0.5 ? 1 : 0, v = R0.normal(), u = 0.45 * (r * v + Math.sqrt(1 - r * r) * R0.normal());
+        var s = ex ? -1.6 + 0.15 * e - 1.2 * k : -2.2 + 0.15 * e;
+        E.push(e); Y.push(1 + 0.08 * e + u); D.push(s + v > 0 ? 1 : 0);
+        Xp.push(ex ? [1, e, k] : [1, e]); Ds.push(D[i]);
+      }
+      var g = binaire(Xp, Ds, 'probit'), xs = [], ys = [], xh = [];
+      E.forEach(function (e, i2) {
+        if (!D[i2]) return;
+        var sg = 0; Xp[i2].forEach(function (x, a) { sg += x * g[a]; });
+        xs.push([1, e]); ys.push(Y[i2]); xh.push([1, e, phi(sg) / Math.max(Phi(sg), 1e-10)]);
+      });
+      var bm = mco(xs, ys).b, bh = mco(xh, ys).b;
+      var R = repere(z, { x: [7.5, 18.5], y: [0, 4], xt: [8, 10, 12, 14, 16, 18], yt: [0, 1, 2, 3, 4], xf: function (v) { return String(v); }, yf: function (v) { return fr(v, 0); }, xl: 'années d’études', label: 'Salaires observés et non observés' });
+      R.svg.style.width = '100%';
+      E.forEach(function (e, i2) {
+        if (D[i2]) el('circle', { cx: R.X(e), cy: R.Y(Y[i2]), r: 2.6, fill: BLEU, opacity: 0.7 }, R.g);
+        else el('circle', { cx: R.X(e), cy: R.Y(Y[i2]), r: 2.4, fill: 'none', stroke: '#b9bdc7' }, R.g);
+      });
+      el('path', { d: chemin([[7.5, 1 + 0.08 * 7.5], [18.5, 1 + 0.08 * 18.5]], R.X, R.Y), stroke: NOIR, 'stroke-width': 2, 'stroke-dasharray': '5 4', fill: 'none' }, R.g);
+      el('path', { d: chemin([[7.5, bm[0] + bm[1] * 7.5], [18.5, bm[0] + bm[1] * 18.5]], R.X, R.Y), stroke: ROUGE, 'stroke-width': 2.5, fill: 'none' }, R.g);
+      el('path', { d: chemin([[7.5, bh[0] + bh[1] * 7.5], [18.5, bh[0] + bh[1] * 18.5]], R.X, R.Y), stroke: VERT, 'stroke-width': 2.5, fill: 'none' }, R.g);
+      c.querySelector('[data-m]').textContent = fr(bm[1], 3);
+      c.querySelector('[data-h]').textContent = fr(bh[1], 3);
+      c.querySelector('[data-p]').textContent = fr(100 * xs.length / n, 0) + ' %';
+    }
+    lien([rho.inp, excl], update);
+    nouveau.addEventListener('click', function () { seed = graine(); update(); });
+    update();
+    caption(fig, 'Le logarithme du salaire potentiel croît avec les années d’études, avec une pente de 0,08 (pointillés noirs), mais il n’est observé que pour les personnes qui travaillent (en bleu) ; les cercles gris sont les salaires potentiels de celles qui ne travaillent pas. La participation dépend de l’éducation, d’une perturbation corrélée à celle du salaire et, si une variable d’exclusion est retenue, de la présence de jeunes enfants. La droite des moindres carrés sur les personnes observées (en rouge) est biaisée dès que ρ n’est pas nul ; la correction en deux étapes de Heckman (en vert) ajoute l’inverse du ratio de Mills, estimé par un probit, et retrouve la vraie pente. Sans variable d’exclusion, la correction varie beaucoup d’un échantillon à l’autre.');
+  };
+
+  /* ---- Économétrie, chapitre 7 : variable latente et seuils du logit ordonné ---- */
+  F['logit-ordonne-seuils'] = function (fig) {
+    var gr = grille(fig), z = zone(gr), c1 = -0.5, c2 = 0.7;
+    var c = cotes(gr, '<div class="fi-petit">Probabilités des trois modalités</div><div class="fi-petit" style="margin-top:6px">faible</div><div class="fi-grand" data-a style="font-size:22px;color:#b3261e"></div><div class="fi-petit">moyenne</div><div class="fi-grand" data-b style="font-size:22px;color:#d98e04"></div><div class="fi-petit">élevée</div><div class="fi-grand" data-c style="font-size:22px;color:#2448c7"></div>');
+    var ind = curseur(c, 'Indice x’b', -3, 3, 0, 0.05);
+    function L(t) { return 1 / (1 + Math.exp(-t)); }
+    function update() {
+      var m = ind.v(); ind.aff(fr(m, 2)); vider(z);
+      var R = repere(z, { h: 230, x: [-7, 7], y: [0, 0.27], xt: [-6, -4, -2, 0, 2, 4, 6], yt: [0, 0.1, 0.2], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 1); }, xl: 'variable latente', label: 'Loi de la variable latente et seuils' });
+      R.svg.style.width = '100%';
+      function aire(a, b, coul) {
+        var pts = [[a, 0]]; for (var k = 0; k <= 80; k++) { var t = a + (b - a) * k / 80, e = Math.exp(-(t - m)); pts.push([t, e / ((1 + e) * (1 + e))]); }
+        pts.push([b, 0]); el('path', { d: chemin(pts, R.X, R.Y) + 'Z', fill: coul, 'fill-opacity': 0.35, stroke: coul }, R.g);
+      }
+      aire(-7, c1, ROUGE); aire(c1, c2, ORANGE); aire(c2, 7, BLEU);
+      [c1, c2].forEach(function (s, k) {
+        el('line', { x1: R.X(s), x2: R.X(s), y1: R.Y(0), y2: R.Y(0.26), stroke: NOIR, 'stroke-dasharray': '4 3' }, R.g);
+        txt(R.svg, R.X(s) + (k ? 4 : -4), R.Y(0.245), k ? 'c₂' : 'c₁', k ? 'start' : 'end', { fill: NOIR, 'font-size': 13 });
+      });
+      el('line', { x1: R.X(m), x2: R.X(m), y1: R.Y(0), y2: R.Y(0.25), stroke: GRIS }, R.g);
+      var P = [], idx = [];
+      for (var k = 0; k <= 120; k++) { var t = -3 + 6 * k / 120; idx.push(t); P.push([L(c1 - t), L(c2 - t) - L(c1 - t), 1 - L(c2 - t)]); }
+      var R2 = repere(z, { h: 200, x: [-3, 3], y: [0, 1], xt: [-3, -2, -1, 0, 1, 2, 3], yt: [0, 0.5, 1], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 1); }, xl: 'indice x’b', label: 'Probabilités des modalités selon l’indice' });
+      R2.svg.style.width = '100%';
+      [ROUGE, ORANGE, BLEU].forEach(function (coul, j) {
+        el('path', { d: chemin(idx.map(function (t, k2) { return [t, P[k2][j]]; }), R2.X, R2.Y), stroke: coul, 'stroke-width': 2.5, fill: 'none' }, R2.g);
+      });
+      el('line', { x1: R2.X(m), x2: R2.X(m), y1: R2.Y(0), y2: R2.Y(1), stroke: GRIS, 'stroke-dasharray': '4 3' }, R2.g);
+      var pa = L(c1 - m), pb = L(c2 - m) - pa, pc = 1 - L(c2 - m);
+      c.querySelector('[data-a]').textContent = fr(pa, 3);
+      c.querySelector('[data-b]').textContent = fr(pb, 3);
+      c.querySelector('[data-c]').textContent = fr(pc, 3);
+    }
+    lien([ind.inp], update);
+    update();
+    caption(fig, 'En haut, la densité logistique de la variable latente, centrée sur l’indice x’b, et les seuils c₁ = −0,5 et c₂ = 0,7 : les aires rouge, orange et bleue sont les probabilités d’une satisfaction faible, moyenne et élevée. En bas, ces trois probabilités en fonction de l’indice. Quand l’indice augmente, toute la loi se déplace vers la droite : la probabilité de la modalité élevée croît, celle de la modalité faible décroît, et celle de la modalité intermédiaire croît puis décroît. Le signe d’un coefficient ne dit donc rien, à lui seul, de son effet sur une modalité intermédiaire.');
+  };
+
+  /* ---- Économétrie, chapitre 7 : perte quantile et quantile empirique ---- */
+  F['perte-quantile'] = function (fig) {
+    var obs = [1, 2, 3, 4, 10];
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Quantile empirique d’ordre τ</div><div class="fi-grand" data-q style="font-size:26px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var tau = curseur(c, 'Ordre τ', 0.05, 0.95, 0.75, 0.05);
+    function rho(u, t) { return u * (t - (u < 0 ? 1 : 0)); }
+    function update() {
+      var t = tau.v(); tau.aff(fr(t, 2)); vider(z);
+      var qs = [], Ls = [], mn = Infinity;
+      for (var k = 0; k <= 1100; k++) { var q = k / 100, s = 0; obs.forEach(function (y) { s += rho(y - q, t); }); qs.push(q); Ls.push(s); mn = Math.min(mn, s); }
+      var arg = qs.filter(function (q, k2) { return Ls[k2] < mn + 1e-9; }), a = arg[0], b = arg[arg.length - 1];
+      var hi = Math.ceil(Math.max.apply(null, Ls) + 1);
+      var R = repere(z, { h: 250, x: [0, 11], y: [0, hi], xt: [0, 2, 4, 6, 8, 10], yt: graduations(0, hi, 4), xf: function (v) { return String(v); }, yf: function (v) { return fr(v, 0); }, xl: 'q', label: 'Perte empirique selon q' });
+      R.svg.style.width = '100%';
+      el('path', { d: chemin(qs.map(function (q, k2) { return [q, Ls[k2]]; }), R.X, R.Y), stroke: BLEU, 'stroke-width': 2.5, fill: 'none' }, R.g);
+      obs.forEach(function (y) { el('circle', { cx: R.X(y), cy: R.Y(0) - 5, r: 4, fill: NOIR }, R.g); });
+      el('path', { d: chemin([[a, mn], [b, mn]], R.X, R.Y), stroke: ROUGE, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, R.g);
+      el('circle', { cx: R.X(a), cy: R.Y(mn), r: 5.5, fill: ROUGE }, R.g); el('circle', { cx: R.X(b), cy: R.Y(mn), r: 5.5, fill: ROUGE }, R.g);
+      var R2 = repere(z, { h: 170, x: [-3, 3], y: [0, 3], xt: [-3, -2, -1, 0, 1, 2, 3], yt: [0, 1, 2, 3], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 0); }, xl: 'u', label: 'Fonction de perte quantile' });
+      R2.svg.style.width = '100%';
+      el('path', { d: chemin([[-3, rho(-3, t)], [0, 0], [3, rho(3, t)]], R2.X, R2.Y), stroke: ORANGE, 'stroke-width': 2.5, fill: 'none' }, R2.g);
+      c.querySelector('[data-q]').textContent = Math.abs(b - a) < 1e-9 ? fr(a, 0) : fr(a, 0) + ' à ' + fr(b, 0);
+      c.querySelector('[data-st]').textContent = Math.abs(b - a) < 1e-9 ? 'La perte est minimale en un seul point.' : 'La perte est minimale sur tout un intervalle : la proportion τ tombe exactement sur une observation.';
+    }
+    lien([tau.inp], update);
+    update();
+    caption(fig, 'En haut, la perte empirique L(q), somme des ρτ(yi − q) sur les cinq observations 1, 2, 3, 4 et 10 (points noirs). Elle est affine entre deux observations, convexe, et minimale au quantile empirique d’ordre τ (en rouge). En bas, la fonction ρτ : de pente τ pour les écarts positifs et 1 − τ, en valeur absolue, pour les écarts négatifs. Pour τ = 0,5, on retrouve la médiane, 3, qui ne dépend pas de la valeur extrême 10.');
+  };
+
+  /* ---- Économétrie, chapitre 7 : tirages bootstrap ---- */
+  F['bootstrap-tirages'] = function (fig) {
+    var X = [12, 15, 17, 18, 21, 22, 24, 26, 29, 33, 41, 58], n = X.length, seed = 5, R0 = S.rng(seed), stats = [], dernier = null;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Statistique sur l’échantillon observé</div><div class="fi-grand" data-o style="font-size:22px"></div><div class="fi-petit">Nombre d’échantillons bootstrap</div><div class="fi-grand" data-b style="font-size:22px"></div><div class="fi-petit">Écart-type bootstrap · formule</div><div class="fi-grand" data-e style="font-size:22px"></div>');
+    var st = choixListe(c, 'Statistique', ['moyenne', 'médiane']);
+    var un = bouton(c, 'Un tirage →'), mille = bouton(c, '1 000 tirages →');
+    un.style.marginRight = '22px';
+    function med(a) { var s = a.slice().sort(function (p, q) { return p - q; }), m = s.length; return m % 2 ? s[(m - 1) / 2] : (s[m / 2 - 1] + s[m / 2]) / 2; }
+    function stat(a) { return +st.value === 0 ? moyenne(a) : med(a); }
+    function tirer() { var cpt = new Array(n).fill(0), a = []; for (var i = 0; i < n; i++) { var j = Math.floor(R0.u() * n); cpt[j]++; a.push(X[j]); } stats.push(stat(a)); dernier = cpt; }
+    function update() {
+      vider(z);
+      var R = repere(z, { h: 130, x: [8, 62], y: [0, 1], xt: [10, 20, 30, 40, 50, 60], yt: [], xf: function (v) { return String(v); }, xl: 'observations (dernier tirage)', label: 'Observations et dernier échantillon bootstrap' });
+      R.svg.style.width = '100%';
+      X.forEach(function (x, j) {
+        var k = dernier ? dernier[j] : 1;
+        el('circle', { cx: R.X(x), cy: R.Y(0.35), r: 6, fill: k ? BLEU : '#fff', stroke: BLEU, 'stroke-width': 1.5, opacity: k ? 0.35 + 0.65 * Math.min(1, k / 3) : 1 }, R.g);
+        if (dernier) txt(R.svg, R.X(x), R.Y(0.35) - 12, '×' + k, 'middle', { fill: k ? NOIR : GRIS, 'font-size': 11 });
+      });
+      var o = stat(X);
+      var R2 = repere(z, { h: 220, x: [10, 42], y: [0, 0.3], xt: [10, 15, 20, 25, 30, 35, 40], yt: [0, 0.1, 0.2, 0.3], xf: function (v) { return String(v); }, yf: function (v) { return fr(v, 1); }, xl: 'statistique bootstrap', label: 'Histogramme des statistiques bootstrap' });
+      R2.svg.style.width = '100%';
+      if (stats.length) histogramme(R2.g, R2.X, R2.Y, stats, 10, 42, 1, BLEU);
+      el('line', { x1: R2.X(o), x2: R2.X(o), y1: R2.Y(0), y2: R2.Y(0.3), stroke: ROUGE, 'stroke-width': 2 }, R2.g);
+      var sd = stats.length > 1 ? Math.sqrt(varEmp(stats)) : NaN, sig = Math.sqrt(varEmp(X) / n);
+      c.querySelector('[data-o]').textContent = fr(o, 2);
+      c.querySelector('[data-b]').textContent = stats.length;
+      c.querySelector('[data-e]').textContent = (isFinite(sd) ? fr(sd, 2) : '—') + ' · ' + (+st.value === 0 ? fr(sig, 2) : '—');
+    }
+    st.addEventListener('change', function () { stats = []; tirer(); update(); });
+    un.addEventListener('click', function () { tirer(); update(); });
+    mille.addEventListener('click', function () { for (var i = 0; i < 1000; i++) tirer(); update(); });
+    tirer(); update();
+    caption(fig, 'Douze revenus annuels, en milliers d’euros, forment l’échantillon observé. Chaque tirage forme un échantillon bootstrap de douze observations tirées avec remise : le nombre au-dessus de chaque point indique combien de fois l’observation a été tirée, et certaines ne l’ont pas été du tout. L’histogramme rassemble les statistiques calculées sur les échantillons bootstrap ; la ligne rouge marque la statistique de l’échantillon observé. Pour la moyenne, l’écart-type bootstrap se rapproche de la formule σ/√n ; pour la médiane, il n’existe pas de formule simple, et le bootstrap en tient lieu.');
+  };
+
+  /* ---- Économétrie appliquée : hétérogénéité inobservée dans un panel ---- */
+  function donneesPanel(seed, lienAX, sigE, sdX) {
+    var R0 = S.rng(seed), N = 6, T = 7, out = [];
+    for (var i = 0; i < N; i++) {
+      var mu = 0.5 + 0.5 * i, a = 1 + lienAX * mu + 0.15 * R0.normal();
+      for (var t = 0; t < T; t++) { var x = mu + (sdX || 0.35) * R0.normal(); out.push({ i: i, x: x, y: a - x + (sigE || 0.15) * R0.normal() }); }
+    }
+    return out;
+  }
+  function moyennesInd(D, N) {
+    var mx = new Array(N).fill(0), my = new Array(N).fill(0), k = new Array(N).fill(0);
+    D.forEach(function (o) { mx[o.i] += o.x; my[o.i] += o.y; k[o.i]++; });
+    return { x: mx.map(function (v, i) { return v / k[i]; }), y: my.map(function (v, i) { return v / k[i]; }) };
+  }
+  F['panel-heterogeneite'] = function (fig) {
+    var seed = 31;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Pente des moindres carrés empilés</div><div class="fi-grand" data-m style="font-size:24px"></div><div class="fi-petit">Pente à effets fixes</div><div class="fi-grand" data-f style="font-size:24px"></div><div class="fi-petit">Vraie pente : −1</div>');
+    var lienAX = curseur(c, 'Lien entre l’effet individuel et le régresseur', -2, 2, 1.6, 0.1);
+    var vue = choixListe(c, 'Droites affichées', ['les deux', 'moindres carrés empilés', 'effets fixes']);
+    var nouveau = bouton(c, 'Nouvel échantillon →');
+    function update() {
+      var k = lienAX.v(), v = +vue.value; lienAX.aff(fr(k, 1)); vider(z);
+      var D = donneesPanel(seed, k), M = moyennesInd(D, 6);
+      var m = droiteMCO(D.map(function (o) { return o.x; }), D.map(function (o) { return o.y; }));
+      var sxy = 0, sxx = 0; D.forEach(function (o) { var dx = o.x - M.x[o.i]; sxy += dx * (o.y - M.y[o.i]); sxx += dx * dx; });
+      var bf = sxy / sxx;
+      var ys = D.map(function (o) { return o.y; }), b = bornes(ys, 0.15);
+      var R = repere(z, { x: [-0.5, 4.5], y: b, xt: [0, 1, 2, 3, 4], yt: graduations(b[0], b[1], 5), xf: function (x) { return fr(x, 0); }, yf: function (y) { return fr(y, Math.abs(y - Math.round(y)) < 1e-9 ? 0 : 1); }, xl: 'régresseur x', label: 'Six individus observés sept fois' });
+      R.svg.style.width = '100%';
+      D.forEach(function (o) { el('circle', { cx: R.X(o.x), cy: R.Y(o.y), r: 3.4, fill: PALETTE[o.i], opacity: 0.8 }, R.g); });
+      if (v !== 1) M.x.forEach(function (mx, i) { var a = M.y[i] - bf * mx; el('path', { d: chemin([[mx - 0.8, a + bf * (mx - 0.8)], [mx + 0.8, a + bf * (mx + 0.8)]], R.X, R.Y), stroke: PALETTE[i], 'stroke-width': 2.2, fill: 'none' }, R.g); });
+      if (v !== 2) el('path', { d: chemin([[-0.5, m.a - 0.5 * m.b], [4.5, m.a + 4.5 * m.b]], R.X, R.Y), stroke: NOIR, 'stroke-width': 2.5, 'stroke-dasharray': '6 4', fill: 'none' }, R.g);
+      c.querySelector('[data-m]').textContent = fr(m.b, 2);
+      c.querySelector('[data-f]').textContent = fr(bf, 2);
+    }
+    lien([lienAX.inp, vue], update);
+    nouveau.addEventListener('click', function () { seed = graine(); update(); });
+    update();
+    caption(fig, 'Six individus, de couleurs différentes, sont observés à sept dates. À l’intérieur de chaque individu, la variable expliquée baisse d’une unité quand le régresseur augmente d’une unité ; mais l’effet individuel, constant dans le temps, est lié au niveau moyen du régresseur. La droite des moindres carrés empilés (en pointillés noirs) mélange les deux sources de variation, et sa pente est biaisée du montant Cov(x, α)/Var(x). Les droites à effets fixes (en couleur) ont une pente commune, estimée sur les seuls écarts aux moyennes individuelles : elle retrouve la vraie pente, quel que soit le lien entre l’effet individuel et le régresseur.');
+  };
+
+  /* ---- Économétrie appliquée : quasi-centrage et effets aléatoires ---- */
+  F['panel-quasi-centrage'] = function (fig) {
+    var seed = 31, lienAX = 1.6;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Pente estimée sur les données quasi centrées</div><div class="fi-grand" data-b style="font-size:26px"></div><div class="fi-petit">θ des effets aléatoires</div><div class="fi-grand" data-t style="font-size:22px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var th = curseur(c, 'Part θ de la moyenne individuelle retirée', 0, 1, 0, 0.01);
+    var bruit = curseur(c, 'Écart-type de la perturbation idiosyncratique', 0.1, 0.8, 0.4, 0.05);
+    var ea = bouton(c, 'Placer θ des effets aléatoires →');
+    var thEA = 0;
+    function update() {
+      var t = th.v(); th.aff(fr(t, 2)); bruit.aff(fr(bruit.v(), 2)); vider(z);
+      var D = donneesPanel(seed, lienAX, bruit.v(), 0.15), M = moyennesInd(D, 6);
+      var X = D.map(function (o) { return o.x - t * M.x[o.i]; }), Y = D.map(function (o) { return o.y - t * M.y[o.i]; });
+      var m = droiteMCO(X, Y);
+      // variances des composantes, estimées sur les résidus intra et inter
+      var sxy = 0, sxx = 0; D.forEach(function (o) { var dx = o.x - M.x[o.i]; sxy += dx * (o.y - M.y[o.i]); sxx += dx * dx; });
+      var bf = sxy / sxx, se2 = 0; D.forEach(function (o) { var r = (o.y - M.y[o.i]) - bf * (o.x - M.x[o.i]); se2 += r * r; }); se2 /= (D.length - 6 - 1);
+      var al = M.x.map(function (mx, i) { return M.y[i] - bf * mx; }), sa2 = Math.max(0, varEmp(al) - se2 / 7);
+      thEA = 1 - Math.sqrt(se2 / (se2 + 7 * sa2));
+      var R = repere(z, { x: [-1.5, 4.5], y: [-1.5, 4.5], xt: [-1, 0, 1, 2, 3, 4], yt: [-1, 0, 1, 2, 3, 4], xf: function (x) { return fr(x, 0); }, yf: function (y) { return fr(y, 0); }, xl: 'x − θ x̄ᵢ', label: 'Données quasi centrées' });
+      R.svg.style.width = '100%';
+      D.forEach(function (o, k) { el('circle', { cx: R.X(X[k]), cy: R.Y(Y[k]), r: 3.4, fill: PALETTE[o.i], opacity: 0.8 }, R.g); });
+      el('path', { d: chemin([[-1.5, m.a - 1.5 * m.b], [4.5, m.a + 4.5 * m.b]], R.X, R.Y), stroke: NOIR, 'stroke-width': 2.5, fill: 'none' }, R.g);
+      c.querySelector('[data-b]').textContent = fr(m.b, 2);
+      c.querySelector('[data-t]').textContent = fr(thEA, 2);
+      c.querySelector('[data-st]').textContent = t < 0.005 ? 'θ = 0 : moindres carrés empilés.' : t > 0.995 ? 'θ = 1 : effets fixes.' : 'Entre les moindres carrés empilés et les effets fixes.';
+    }
+    lien([th.inp, bruit.inp], update);
+    ea.addEventListener('click', function () { th.inp.value = Math.round(thEA * 100) / 100; update(); });
+    update();
+    caption(fig, 'Six individus sont observés à sept dates, comme dans la figure précédente, mais le régresseur varie peu dans le temps pour chacun d’eux. Les données sont quasi centrées : on retire à chaque observation la fraction θ de la moyenne de son individu. Pour θ = 0, on retrouve les moindres carrés empilés, biaisés par le lien entre effet individuel et régresseur ; pour θ = 1, les nuages des individus sont ramenés autour de l’origine et la pente est celle des effets fixes. L’estimateur à effets aléatoires correspond à une valeur intermédiaire de θ, d’autant plus proche de 1 que la variance des effets individuels est grande par rapport à celle de la perturbation idiosyncratique. Comme il suppose à tort ces effets indépendants du régresseur, il garde une partie du biais des moindres carrés empilés, d’autant plus grande que θ est éloigné de 1.');
+  };
+
+  /* ---- Économétrie appliquée : lire une étude d'événement ---- */
+  F['etude-evenement'] = function (fig) {
+    var seed = 17;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit" data-st style="font-size:15px;line-height:1.6;color:#16181d"></div>');
+    var sc = choixListe(c, 'Situation', ['effet immédiat et stable', 'effet progressif', 'anticipation de la réforme', 'tendances divergentes, sans effet']);
+    var nouveau = bouton(c, 'Nouvel échantillon →');
+    var L = [-4, -3, -2, -1, 0, 1, 2, 3];
+    var MSG = ['Les coefficients antérieurs sont nuls : les tendances sont parallèles, et l’effet apparaît dès la réforme.',
+      'Les coefficients antérieurs sont nuls, et l’effet s’installe progressivement après la réforme.',
+      'Les coefficients antérieurs sont négatifs : le résultat a commencé à bouger avant la réforme, que les individus ont anticipée, et les coefficients postérieurs sous-estiment l’effet.',
+      'Les coefficients antérieurs suivent déjà une pente, qui se prolonge après la réforme : l’écart ne mesure pas un effet de la politique.'];
+    function vrai(l, s) {
+      if (s === 0) return l >= 0 ? 1.5 : 0;
+      if (s === 1) return l >= 0 ? 0.5 * (l + 1) : 0;
+      if (s === 2) return l === -1 ? 0 : l < -1 ? -0.8 : 0.7;
+      return 0.3 * (l + 1);
+    }
+    function update() {
+      var s = +sc.value; vider(z);
+      var R0 = S.rng(seed + 100 * s);
+      var R = repere(z, { x: [-4.6, 3.6], y: [-1.6, 2.8], xt: L, yt: [-1, 0, 1, 2], xf: function (v) { return String(v); }, yf: function (v) { return fr(v, 0); }, xl: 'date relative à la réforme', label: 'Coefficients d’une étude d’événement' });
+      R.svg.style.width = '100%';
+      el('line', { x1: R.X(-4.6), x2: R.X(3.6), y1: R.Y(0), y2: R.Y(0), stroke: NOIR }, R.g);
+      el('line', { x1: R.X(-0.5), x2: R.X(-0.5), y1: R.Y(-1.6), y2: R.Y(2.8), stroke: GRIS, 'stroke-dasharray': '4 4' }, R.g);
+      L.forEach(function (l) {
+        var v = vrai(l, s), e = l === -1 ? 0 : v + 0.15 * R0.normal(), h = l === -1 ? 0 : 0.4;
+        if (h) el('line', { x1: R.X(l), x2: R.X(l), y1: R.Y(e - h), y2: R.Y(e + h), stroke: l < 0 ? ORANGE : BLEU, 'stroke-width': 2 }, R.g);
+        el('circle', { cx: R.X(l), cy: R.Y(e), r: 5, fill: l === -1 ? '#fff' : l < 0 ? ORANGE : BLEU, stroke: l < 0 ? ORANGE : BLEU, 'stroke-width': 2 }, R.g);
+      });
+      c.querySelector('[data-st]').textContent = MSG[s];
+    }
+    lien([sc], update);
+    nouveau.addEventListener('click', function () { seed = graine(); update(); });
+    update();
+    caption(fig, 'Chaque point est un coefficient δℓ, avec son intervalle de confiance à 95 %, pour une date ℓ relative à la réforme ; la date −1 sert de référence et son coefficient vaut 0 par construction. Les coefficients antérieurs (en orange) testent les tendances parallèles, les coefficients postérieurs (en bleu) décrivent la dynamique de l’effet. Les quatre situations sont simulées.');
+  };
+
+  /* ---- Économétrie appliquée : complieurs et estimateur de Wald ---- */
+  F['complieurs'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Estimateur de Wald</div><div class="fi-grand" data-w style="font-size:24px"></div><div class="fi-petit">Effet moyen sur les traités</div><div class="fi-grand" data-t style="font-size:24px"></div><div class="fi-petit">Comparaison naïve des traités et des non-traités</div><div class="fi-grand" data-n style="font-size:24px"></div>');
+    var pa = curseur(c, 'Part des toujours-traités', 0, 0.4, 0.1, 0.05);
+    var pn = curseur(c, 'Part des jamais-traités', 0, 0.6, 0.4, 0.05);
+    var tc = curseur(c, 'Effet sur les complieurs', 0, 4, 2, 0.25);
+    var ta = curseur(c, 'Effet sur les toujours-traités', 0, 4, 1, 0.25);
+    function update() {
+      var a = pa.v(), nv = pn.v(), ec = tc.v(), eA = ta.v();
+      if (a + nv > 0.9) { nv = Math.round((0.9 - a) * 100) / 100; pn.inp.value = nv; }
+      var p = 1 - a - nv; pa.aff(fr(a, 2)); pn.aff(fr(nv, 2)); tc.aff(fr(ec, 2)); ta.aff(fr(eA, 2)); vider(z);
+      var y0 = { a: 3, c: 2, n: 1 };
+      var W = 480, H = 220, svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'fi-graphe', role: 'img', 'aria-label': 'Types d’individus selon l’instrument' }, z);
+      svg.style.width = '100%';
+      var x0 = 70, larg = 390;
+      [[0, 'Z = 0'], [1, 'Z = 1']].forEach(function (g) {
+        var y = 40 + g[0] * 90, x = x0;
+        txt(svg, x0 - 10, y + 28, g[1], 'end', { fill: NOIR, 'font-size': 14, 'font-weight': 700 });
+        [['a', a, 'toujours', true], ['c', p, 'complieurs', g[0] === 1], ['n', nv, 'jamais', false]].forEach(function (s) {
+          var w = larg * s[1]; if (w <= 0) return;
+          el('rect', { x: x, y: y, width: w, height: 46, fill: s[3] ? (s[0] === 'c' ? BLEU : '#1b3591') : '#eef0f4', stroke: s[0] === 'c' ? BLEU : '#9aa0ad', 'stroke-width': 1.5 }, svg);
+          if (w > 50) txt(svg, x + w / 2, y + 28, s[2], 'middle', { fill: s[3] ? '#fff' : NOIR, 'font-size': 12 });
+          x += w;
+        });
+      });
+      txt(svg, x0, 210, 'Rectangles foncés : traités ; rectangles clairs : non traités.', 'start', { fill: GRIS, 'font-size': 12 });
+      var wald = p > 0 ? ec : NaN;
+      var att = (a * eA + 0.5 * p * ec) / (a + 0.5 * p);
+      var m1 = (a * (y0.a + eA) + 0.5 * p * (y0.c + ec)) / (a + 0.5 * p), m0 = (nv * y0.n + 0.5 * p * y0.c) / (nv + 0.5 * p);
+      c.querySelector('[data-w]').textContent = fr(wald, 2);
+      c.querySelector('[data-t]').textContent = fr(att, 2);
+      c.querySelector('[data-n]').textContent = fr(m1 - m0, 2);
+    }
+    lien([pa.inp, pn.inp, tc.inp, ta.inp], update);
+    update();
+    caption(fig, 'L’instrument Z est attribué au hasard à la moitié de la population. Les toujours-traités reçoivent le traitement dans les deux groupes, les jamais-traités dans aucun ; seuls les complieurs changent de traitement avec l’instrument. Sans traitement, les toujours-traités auraient le résultat le plus élevé (3), les complieurs un résultat intermédiaire (2) et les jamais-traités le plus faible (1). L’estimateur de Wald rapporte la différence des résultats moyens entre Z = 1 et Z = 0 à la différence des parts de traités : il retrouve exactement l’effet sur les complieurs, quel que soit l’effet sur les toujours-traités. L’effet moyen sur les traités, qui mêle les deux groupes, et la comparaison naïve, biaisée par la sélection, en diffèrent.');
+  };
+
+  /* ---- Économétrie appliquée : support commun et appariement sur le score de propension ---- */
+  F['score-propension'] = function (fig) {
+    var seed = 8, n = 800;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Différence standardisée de la caractéristique</div><div class="fi-grand" data-d style="font-size:22px"></div><div class="fi-petit">Témoins distincts utilisés · réutilisation maximale</div><div class="fi-grand" data-u style="font-size:22px"></div>');
+    var sel = curseur(c, 'Intensité de la sélection sur la caractéristique', 0.5, 3, 1.5, 0.1);
+    var vue = choixListe(c, 'Témoins représentés', ['avant appariement', 'après appariement']);
+    var nouveau = bouton(c, 'Nouvel échantillon →');
+    function update() {
+      var g = sel.v(), apres = +vue.value === 1; sel.aff(fr(g, 1)); vider(z);
+      var R0 = S.rng(seed), x = [], d = [], Xr = [];
+      for (var i = 0; i < n; i++) { var v = R0.normal(); x.push(v); d.push(R0.u() < 1 / (1 + Math.exp(-(-1.2 + g * v))) ? 1 : 0); Xr.push([1, v]); }
+      var b = binaire(Xr, d, 'logit'), p = x.map(function (v) { return 1 / (1 + Math.exp(-(b[0] + b[1] * v))); });
+      var T = [], C = [];
+      p.forEach(function (s, i2) { (d[i2] ? T : C).push(i2); });
+      var poids = new Array(n).fill(0);
+      T.forEach(function (t) { var best = C[0]; C.forEach(function (j) { if (Math.abs(p[j] - p[t]) < Math.abs(p[best] - p[t])) best = j; }); poids[best]++; });
+      var xT = T.map(function (t) { return x[t]; }), xC = C.map(function (j) { return x[j]; }), echelle = Math.sqrt((varEmp(xT) + varEmp(xC)) / 2);
+      function ds(ws) {
+        var s0 = 0, w0 = 0;
+        C.forEach(function (j) { s0 += ws(j) * x[j]; w0 += ws(j); });
+        return (moyenne(xT) - s0 / w0) / echelle;
+      }
+      var avant = ds(function () { return 1; }), apresD = ds(function (j) { return poids[j]; });
+      var W = 480, H = 330, svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'fi-graphe', role: 'img', 'aria-label': 'Distributions du score de propension' }, z);
+      svg.style.width = '100%';
+      var ml = 44, mr = 14, y0 = 145, nb = 20, X = function (s) { return ml + s * (W - ml - mr); };
+      function hist(liste, poidsF) { var h = new Array(nb).fill(0), tot = 0; liste.forEach(function (i2) { var k = Math.min(nb - 1, Math.floor(p[i2] * nb)); h[k] += poidsF(i2); tot += poidsF(i2); }); return h.map(function (v) { return tot ? v / tot : 0; }); }
+      var hT = hist(T, function () { return 1; }), hC = apres ? hist(C, function (j) { return poids[j]; }) : hist(C, function () { return 1; });
+      var mx = Math.max.apply(null, hT.concat(hC)) || 1, ech = 125 / mx;
+      for (var k = 0; k < nb; k++) {
+        el('rect', { x: X(k / nb) + 1, y: y0 - hT[k] * ech, width: (W - ml - mr) / nb - 2, height: hT[k] * ech, fill: ROUGE, 'fill-opacity': 0.6 }, svg);
+        el('rect', { x: X(k / nb) + 1, y: y0, width: (W - ml - mr) / nb - 2, height: hC[k] * ech, fill: BLEU, 'fill-opacity': 0.6 }, svg);
+      }
+      el('line', { x1: ml, x2: W - mr, y1: y0, y2: y0, stroke: NOIR }, svg);
+      [0, 0.25, 0.5, 0.75, 1].forEach(function (s) { txt(svg, X(s), y0 + 145, fr(s, 2)); });
+      txt(svg, ml, H - 6, apres ? 'En rouge : traités ; en bleu : témoins appariés, avec répétitions.' : 'En rouge : traités ; en bleu : non-traités.', 'start', { fill: GRIS, 'font-size': 12 });
+      var util = poids.filter(function (w) { return w > 0; }).length, maxi = Math.max.apply(null, poids);
+      c.querySelector('[data-d]').textContent = fr(apres ? apresD : avant, 2);
+      c.querySelector('[data-u]').textContent = util + ' · ' + maxi;
+    }
+    lien([sel.inp, vue], update);
+    nouveau.addEventListener('click', function () { seed = graine(); update(); });
+    update();
+    caption(fig, 'La probabilité d’être traité croît avec une caractéristique observée, d’autant plus vite que la sélection est intense. Le score de propension est estimé par une régression logistique ; ses distributions sont représentées pour les traités (en rouge, au-dessus de l’axe) et pour les témoins (en bleu, au-dessous). Avant appariement, les témoins sont concentrés sur les faibles scores et la différence standardisée de la caractéristique est forte. Après appariement au plus proche voisin, avec remise, les deux distributions se superposent et la différence standardisée devient faible ; mais quand la sélection est intense, les traités aux scores élevés n’ont que quelques témoins comparables, réutilisés de nombreuses fois.');
+  };
+
+  /* ---- Économétrie appliquée : contrôle synthétique et placebos ---- */
+  F['controle-synthetique'] = function (fig) {
+    var seed = 3, J = 12, T = 20, T0 = 14;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Effet estimé (moyenne des écarts après la politique)</div><div class="fi-grand" data-e style="font-size:24px"></div><div class="fi-petit">Écart quadratique moyen avant la politique</div><div class="fi-grand" data-a style="font-size:22px"></div><div class="fi-petit">Rang de la région traitée parmi les placebos</div><div class="fi-grand" data-r style="font-size:22px"></div>');
+    var ef = curseur(c, 'Effet simulé de la politique', -3, 1, -1.5, 0.25);
+    var vue = choixListe(c, 'Représentation', ['trajectoires', 'écarts et placebos']);
+    var nouveau = bouton(c, 'Nouvel échantillon →');
+    var cache = null;
+    function simuler() {
+      var R0 = S.rng(seed), mu = [], Y = [], t, j;
+      for (j = 0; j <= J; j++) mu.push(j === 0 ? 1.5 : 2 * R0.u());
+      for (t = 0; t < T; t++) {
+        var lam = 0.5 + 2.5 * t / (T - 1), del = 10 + 0.2 * t, row = [];
+        for (j = 0; j <= J; j++) row.push(del + lam * mu[j] + 0.2 * R0.normal());
+        Y.push(row);
+      }
+      var gaps = [];
+      for (j = 0; j <= J; j++) {
+        var autres = [], y1 = [], Y0 = [];
+        for (var l = 0; l <= J; l++) if (l !== j) autres.push(l);
+        for (t = 0; t < T0; t++) { y1.push(Y[t][j]); Y0.push(autres.map(function (l2) { return Y[t][l2]; })); }
+        var w = poidsSynth(y1, Y0);
+        gaps.push(Y.map(function (row2) { var s = 0; autres.forEach(function (l2, k) { s += w[k] * row2[l2]; }); return row2[j] - s; }));
+      }
+      cache = { Y: Y, gaps: gaps };
+    }
+    function update() {
+      var e = ef.v(), v = +vue.value; ef.aff(fr(e, 2)); vider(z);
+      if (!cache) simuler();
+      var Y = cache.Y, t;
+      var tr = Y.map(function (row, t2) { return row[0] + (t2 >= T0 ? e : 0); });
+      var gap0 = cache.gaps[0].map(function (g, t2) { return g + (t2 >= T0 ? e : 0); });
+      var synth = tr.map(function (y, t2) { return y - gap0[t2]; });
+      var moyT = Y.map(function (row) { var s = 0; for (var j = 1; j <= J; j++) s += row[j]; return s / J; });
+      function rmse(g, a, b) { var s = 0; for (var k = a; k < b; k++) s += g[k] * g[k]; return Math.sqrt(s / (b - a)); }
+      var ratios = cache.gaps.map(function (g, j) { var gg = j === 0 ? gap0 : g; return rmse(gg, T0, T) / rmse(gg, 0, T0); });
+      var rang = 1 + ratios.filter(function (r, j) { return j > 0 && r > ratios[0]; }).length;
+      if (v === 0) {
+        var all = tr.concat(synth, moyT), b = bornes(all, 0.1);
+        var R = repere(z, { x: [0.5, T + 0.5], y: b, xt: [1, 5, 10, 15, 20], yt: graduations(b[0], b[1], 5), xf: function (x) { return String(x); }, yf: function (y) { return fr(y, 0); }, xl: 'année', label: 'Région traitée, région synthétique et moyenne des témoins' });
+        R.svg.style.width = '100%';
+        el('line', { x1: R.X(T0 + 0.5), x2: R.X(T0 + 0.5), y1: R.Y(b[0]), y2: R.Y(b[1]), stroke: GRIS, 'stroke-dasharray': '4 4' }, R.g);
+        [[moyT, GRIS, '5 4'], [synth, BLEU, ''], [tr, ROUGE, '']].forEach(function (s) {
+          el('path', { d: chemin(s[0].map(function (y, t2) { return [t2 + 1, y]; }), R.X, R.Y), stroke: s[1], 'stroke-width': 2.5, 'stroke-dasharray': s[2], fill: 'none' }, R.g);
+        });
+      } else {
+        var R2 = repere(z, { x: [0.5, T + 0.5], y: [-4, 3], xt: [1, 5, 10, 15, 20], yt: [-4, -2, 0, 2], xf: function (x) { return String(x); }, yf: function (y) { return fr(y, 0); }, xl: 'année', label: 'Écarts à la région synthétique' });
+        R2.svg.style.width = '100%';
+        el('line', { x1: R2.X(0.5), x2: R2.X(T + 0.5), y1: R2.Y(0), y2: R2.Y(0), stroke: NOIR }, R2.g);
+        el('line', { x1: R2.X(T0 + 0.5), x2: R2.X(T0 + 0.5), y1: R2.Y(-4), y2: R2.Y(3), stroke: GRIS, 'stroke-dasharray': '4 4' }, R2.g);
+        cache.gaps.forEach(function (g, j) { if (j) el('path', { d: chemin(g.map(function (y, t2) { return [t2 + 1, y]; }), R2.X, R2.Y), stroke: '#b9bdc7', 'stroke-width': 1.2, fill: 'none' }, R2.g); });
+        el('path', { d: chemin(gap0.map(function (y, t2) { return [t2 + 1, y]; }), R2.X, R2.Y), stroke: ROUGE, 'stroke-width': 2.8, fill: 'none' }, R2.g);
+      }
+      var eff = 0; for (t = T0; t < T; t++) eff += gap0[t]; eff /= (T - T0);
+      c.querySelector('[data-e]').textContent = fr(eff, 2);
+      c.querySelector('[data-a]').textContent = fr(rmse(gap0, 0, T0), 2);
+      c.querySelector('[data-r]').textContent = rang + ' / ' + (J + 1);
+    }
+    lien([ef.inp, vue], update);
+    nouveau.addEventListener('click', function () { seed = graine(); cache = null; update(); });
+    update();
+    caption(fig, 'Treize régions sont simulées pendant vingt ans selon un modèle à facteur dont l’effet croît dans le temps ; la région traitée (en rouge), très exposée au facteur, adopte une politique à partir de l’année 15. La région synthétique (en bleu), moyenne pondérée des douze régions témoins, reproduit sa trajectoire avant la politique, alors que la moyenne simple des témoins (en pointillés gris) progresse moins vite. La seconde représentation montre l’écart entre chaque région et sa région synthétique : en rouge pour la région traitée, en gris pour les placebos, qui traitent fictivement chaque région témoin. La région traitée se distingue d’autant plus nettement des placebos que l’effet est grand.');
+  };
+
+  /* ---- Économétrie : test CUSUM sur les résidus récursifs ---- */
+  F['cusum'] = function (fig) {
+    var seed = 6, n = 60, K = 2;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Première sortie de la bande à 5 %</div><div class="fi-grand" data-s style="font-size:24px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var delta = curseur(c, 'Variation de la pente à la rupture', -1, 1, 0.5, 0.05);
+    var date = curseur(c, 'Date de la rupture', 10, 55, 30, 1);
+    var nouveau = bouton(c, 'Nouvel échantillon →');
+    function update() {
+      var d = delta.v(), tau = date.v(); delta.aff(fr(d, 2)); date.aff(String(tau)); vider(z);
+      var R0 = S.rng(seed), x = [], y = [], t, w = [];
+      for (t = 1; t <= n; t++) { var xx = 10 * R0.u(); x.push(xx); y.push(2 + (t > tau ? 1 + d : 1) * xx + R0.normal()); }
+      for (t = K; t < n; t++) {
+        var s0 = t, s1 = 0, s2 = 0, sy = 0, sxy = 0;
+        for (var i = 0; i < t; i++) { s1 += x[i]; s2 += x[i] * x[i]; sy += y[i]; sxy += x[i] * y[i]; }
+        var det = s0 * s2 - s1 * s1, b1 = (s0 * sxy - s1 * sy) / det, b0 = (sy - b1 * s1) / s0;
+        var q = (s2 - 2 * s1 * x[t] + s0 * x[t] * x[t]) / det;
+        w.push((y[t] - b0 - b1 * x[t]) / Math.sqrt(1 + q));
+      }
+      var sig = Math.sqrt(varEmp(w) * w.length / (w.length - 1)), W = [], cum = 0;
+      w.forEach(function (v) { cum += v / sig; W.push(cum); });
+      var a = 0.948, rac = Math.sqrt(n - K), borne = function (tt) { return a * (rac + 2 * (tt - K) / rac); };
+      var hi = Math.max(borne(n) + 2, Math.max.apply(null, W.map(Math.abs)) + 2), sortie = null;
+      W.forEach(function (v, k) { var tt = k + K + 1; if (sortie === null && Math.abs(v) > borne(tt)) sortie = tt; });
+      var R = repere(z, { x: [K, n], y: [-hi, hi], xt: [10, 20, 30, 40, 50, 60], yt: graduations(-hi, hi, 5), xf: function (v) { return String(v); }, yf: function (v) { return fr(v, 0); }, xl: 'date t', label: 'Somme cumulée des résidus récursifs' });
+      R.svg.style.width = '100%';
+      el('path', { d: chemin([[K, borne(K)], [n, borne(n)], [n, -borne(n)], [K, -borne(K)]], R.X, R.Y) + 'Z', fill: 'rgba(36,72,199,.07)', stroke: 'none' }, R.g);
+      [1, -1].forEach(function (sg) { el('path', { d: chemin([[K, sg * borne(K)], [n, sg * borne(n)]], R.X, R.Y), stroke: BLEU, 'stroke-width': 1.5, 'stroke-dasharray': '5 4', fill: 'none' }, R.g); });
+      el('line', { x1: R.X(K), x2: R.X(n), y1: R.Y(0), y2: R.Y(0), stroke: '#c9ccd4' }, R.g);
+      el('line', { x1: R.X(tau + 0.5), x2: R.X(tau + 0.5), y1: R.Y(-hi), y2: R.Y(hi), stroke: GRIS, 'stroke-dasharray': '3 4' }, R.g);
+      el('path', { d: chemin(W.map(function (v, k) { return [k + K + 1, v]; }), R.X, R.Y), stroke: ROUGE, 'stroke-width': 2.5, fill: 'none' }, R.g);
+      if (sortie !== null) el('circle', { cx: R.X(sortie), cy: R.Y(W[sortie - K - 1]), r: 5, fill: ROUGE }, R.g);
+      c.querySelector('[data-s]').textContent = sortie === null ? 'aucune' : 't = ' + sortie;
+      c.querySelector('[data-st]').textContent = sortie === null ? 'La trajectoire reste dans la bande : la stabilité n’est pas rejetée.' : 'La trajectoire sort de la bande : la stabilité est rejetée au niveau de 5 %.';
+    }
+    lien([delta.inp, date.inp], update);
+    nouveau.addEventListener('click', function () { seed = graine(); update(); });
+    update();
+    caption(fig, 'On simule soixante observations de Y = 2 + b x + u, où la pente b vaut 1 jusqu’à la date de rupture (trait vertical gris), puis change du montant choisi. La courbe rouge est la somme cumulée des résidus récursifs normalisés ; les droites bleues délimitent la bande de Brown, Durbin et Evans au niveau de 5 %. Sans rupture, la courbe erre autour de zéro ; après une rupture, les prévisions fondées sur l’ancienne pente se trompent toujours dans le même sens et la courbe dérive. Une rupture faible ou tardive peut rester dans la bande.');
+  };
+
+  /* ---- Data mining : dépendance partielle et courbes individuelles ---- */
+  F['dependance-partielle'] = function (fig) {
+    var seed = 14, n = 30;
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Pente de la dépendance partielle</div><div class="fi-grand" data-d style="font-size:24px"></div><div class="fi-petit">Pentes des courbes individuelles des deux groupes</div><div class="fi-grand" data-g style="font-size:22px"></div><div class="fi-petit" data-st style="margin-top:6px"></div>');
+    var moy = curseur(c, 'Effet commun de la variable', -0.4, 0.4, 0, 0.05);
+    var inter = curseur(c, 'Interaction avec le groupe', 0, 0.6, 0.4, 0.05);
+    var nouveau = bouton(c, 'Nouvel échantillon →');
+    function update() {
+      var b = moy.v(), k = inter.v(); moy.aff(fr(b, 2)); inter.aff(fr(k, 2)); vider(z);
+      var R0 = S.rng(seed), ind = [];
+      for (var i = 0; i < n; i++) ind.push({ g: R0.u() < 0.5 ? -1 : 1, c: 5 + 1.2 * R0.normal() });
+      var R = repere(z, { x: [0, 10], y: [-4, 14], xt: [0, 2, 4, 6, 8, 10], yt: [-4, 0, 4, 8, 12], xf: function (v) { return String(v); }, yf: function (v) { return fr(v, 0); }, xl: 'valeur z de la variable', label: 'Courbes individuelles et dépendance partielle' });
+      R.svg.style.width = '100%';
+      ind.forEach(function (o) {
+        var pente = b + k * o.g;
+        el('path', { d: chemin([[0, o.c - 5 * pente], [10, o.c + 5 * pente]], R.X, R.Y), stroke: o.g > 0 ? BLEU : ROUGE, 'stroke-width': 1.2, opacity: 0.45, fill: 'none' }, R.g);
+      });
+      var cm = moyenne(ind.map(function (o) { return o.c; })), pm = b + k * moyenne(ind.map(function (o) { return o.g; }));
+      el('path', { d: chemin([[0, cm - 5 * pm], [10, cm + 5 * pm]], R.X, R.Y), stroke: NOIR, 'stroke-width': 3.5, fill: 'none' }, R.g);
+      c.querySelector('[data-d]').textContent = fr(pm, 2);
+      c.querySelector('[data-g]').textContent = fr(b - k, 2) + ' · ' + fr(b + k, 2);
+      c.querySelector('[data-st]').textContent = k < 0.025 ? 'Sans interaction, les courbes individuelles sont parallèles : la dépendance partielle résume bien l’effet.' : Math.abs(pm) < 0.1 ? 'La dépendance partielle est presque plate, alors que la variable a un effet fort, de sens opposé dans les deux groupes.' : 'Les courbes individuelles ne sont pas parallèles : la dépendance partielle n’en donne que la moyenne.';
+    }
+    lien([moy.inp, inter.inp], update);
+    nouveau.addEventListener('click', function () { seed = graine(); update(); });
+    update();
+    caption(fig, 'Le modèle simulé prédit, pour chaque individu, une valeur qui varie linéairement avec la variable étudiée, avec une pente égale à l’effet commun, augmentée de l’interaction pour les individus du premier groupe (en bleu) et diminuée d’autant pour ceux du second (en rouge) ; une constante propre à chaque individu résume ses autres variables. Les courbes fines sont les courbes individuelles de trente individus, la courbe noire leur moyenne, la dépendance partielle. Avec une interaction et un effet commun nul, la dépendance partielle est presque plate, alors que la variable compte beaucoup pour chacun.');
   };
 
   document.querySelectorAll('.figure-int[data-figure]').forEach(function (div) {

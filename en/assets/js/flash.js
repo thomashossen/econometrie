@@ -445,7 +445,7 @@
     var mu = R.int(-5, 10), th = coefs(R, 1, 9), s2 = R.pick([1, 2, 4, 9]);
     var g0 = s2 * (1 + th * th), g1 = s2 * th, r1 = th / (1 + th * th);
     return {
-      enonce: p('Consider the process \\(X_t=' + mu + '+\\varepsilon_t' + sgn(th) + '\\,\\varepsilon_{t-1}\\), where \\((\\varepsilon_t)\\) is a white noise with variance \\(\\sigma^2=' + s2 + '\\). Compute its variance, its autocovariance of order 1 and its autocorrelations of orders 1 and 2.'),
+      enonce: p('Consider the process \\(X_t=' + mu + '+v_t' + sgn(th) + '\\,v_{t-1}\\), where \\((v_t)\\) is a white noise with variance \\(\\sigma^2=' + s2 + '\\). Compute its variance, its autocovariance of order 1 and its autocorrelations of orders 1 and 2.'),
       champs: [num(g0, '\\gamma(0)', 0.005), num(g1, '\\gamma(1)', 0.005), num(r1, '\\rho(1)', 0.002), num(0, '\\rho(2)', 0.002)],
       corrige: '\\[\\gamma(0)=\\sigma^2(1+\\theta^2)=' + s2 + '\\times(1+' + par(th) + '^2)=' + tx(g0) + '\\qquad\\gamma(1)=\\sigma^2\\theta=' + tx(g1) + '\\]' +
         '\\[\\rho(1)=\\frac{\\theta}{1+\\theta^2}=\\frac{' + tx(th) + '}{' + tx(1 + th * th) + '}=' + tx(r1) + '\\]' +
@@ -457,7 +457,7 @@
     var c = R.nz(-4, 6), phi = coefs(R, 2, 9), s2 = R.pick([1, 2, 4, 9]), h = R.int(2, 4);
     var mu = c / (1 - phi), g0 = s2 / (1 - phi * phi), rh = Math.pow(phi, h);
     return {
-      enonce: p('Consider the stationary process \\(X_t=' + c + sgn(phi) + '\\,X_{t-1}+\\varepsilon_t\\), where \\((\\varepsilon_t)\\) is a white noise with variance \\(\\sigma^2=' + s2 + '\\). Compute its expectation, its variance and its autocorrelation of order ' + h + '.'),
+      enonce: p('Consider the stationary process \\(X_t=' + c + sgn(phi) + '\\,X_{t-1}+v_t\\), where \\((v_t)\\) is a white noise with variance \\(\\sigma^2=' + s2 + '\\). Compute its expectation, its variance and its autocorrelation of order ' + h + '.'),
       champs: [num(mu, '\\mu', 0.005), num(g0, '\\gamma(0)', 0.005), num(rh, '\\rho(' + h + ')', 0.002)],
       corrige: p('Comme \\(|\\phi|=' + tx(Math.abs(phi)) + '<1\\), the process has a stationary solution, and:') +
         '\\[\\mu=\\frac{c}{1-\\phi}=\\frac{' + c + '}{' + tx(1 - phi) + '}=' + tx(mu) + '\\qquad\\gamma(0)=\\frac{\\sigma^2}{1-\\phi^2}=\\frac{' + s2 + '}{' + tx(1 - phi * phi) + '}=' + tx(g0) + '\\qquad\\rho(' + h + ')=\\phi^{' + h + '}=' + tx(rh) + '\\]' +
@@ -470,7 +470,7 @@
     do { f1 = coefs(R, 1, 12); f2 = coefs(R, 1, 8); } while (!(f1 + f2 < 0.95 && f2 - f1 < 0.95 && Math.abs(f2) < 0.95));
     var r1 = f1 / (1 - f2), r2 = f1 * r1 + f2, cplx = f1 * f1 + 4 * f2 < 0;
     return {
-      enonce: p('Consider the process \\(X_t=' + tx(f1) + '\\,X_{t-1}' + sgn(f2) + '\\,X_{t-2}+\\varepsilon_t\\), where \\((\\varepsilon_t)\\) is a white noise. Check that it is stationary, then compute its autocorrelations of orders 1 and 2.'),
+      enonce: p('Consider the process \\(X_t=' + tx(f1) + '\\,X_{t-1}' + sgn(f2) + '\\,X_{t-2}+v_t\\), where \\((v_t)\\) is a white noise. Check that it is stationary, then compute its autocorrelations of orders 1 and 2.'),
       champs: [num(r1, '\\rho(1)', 0.002), num(r2, '\\rho(2)', 0.002)],
       corrige: p('The three conditions are satisfied: \\(\\phi_1+\\phi_2=' + tx(f1 + f2) + '<1\\), \\(\\phi_2-\\phi_1=' + tx(f2 - f1) + '<1\\) and \\(|\\phi_2|=' + tx(Math.abs(f2)) + '<1\\). The Yule-Walker equations for \\(h=1\\) and \\(h=2\\), with \\(\\rho(0)=1\\) and \\(\\rho(-1)=\\rho(1)\\), give:') +
         '\\[\\rho(1)=\\phi_1+\\phi_2\\rho(1)\\quad\\text{so}\\quad\\rho(1)=\\frac{\\phi_1}{1-\\phi_2}=\\frac{' + tx(f1) + '}{' + tx(1 - f2) + '}=' + tx(r1) + '\\]' +
@@ -484,7 +484,7 @@
     do { phi = coefs(R, 2, 8); th = coefs(R, 2, 8); } while (Math.abs(phi + th) < 0.05);
     var psi1 = phi + th, psi2 = psi1 * phi, r1 = (phi + th) * (1 + phi * th) / (1 + 2 * phi * th + th * th), r2 = phi * r1;
     return {
-      enonce: p('Consider the process \\(X_t=' + tx(phi) + '\\,X_{t-1}+\\varepsilon_t' + sgn(th) + '\\,\\varepsilon_{t-1}\\), where \\((\\varepsilon_t)\\) is a white noise. Compute the coefficients \\(\\psi_1\\) and \\(\\psi_2\\) of its infinite moving average representation, then its autocorrelations of orders 1 and 2.'),
+      enonce: p('Consider the process \\(X_t=' + tx(phi) + '\\,X_{t-1}+v_t' + sgn(th) + '\\,v_{t-1}\\), where \\((v_t)\\) is a white noise. Compute the coefficients \\(\\psi_1\\) and \\(\\psi_2\\) of its infinite moving average representation, then its autocorrelations of orders 1 and 2.'),
       champs: [num(psi1, '\\psi_1', 0.002), num(psi2, '\\psi_2', 0.002), num(r1, '\\rho(1)', 0.002), num(r2, '\\rho(2)', 0.002)],
       corrige: '\\[\\psi_1=\\phi+\\theta=' + tx(psi1) + '\\qquad\\psi_2=(\\phi+\\theta)\\phi=' + tx(psi2) + '\\]' +
         '\\[\\rho(1)=\\frac{(\\phi+\\theta)(1+\\phi\\theta)}{1+2\\phi\\theta+\\theta^2}=\\frac{' + tx(psi1) + '\\times' + tx(1 + phi * th) + '}{' + tx(1 + 2 * phi * th + th * th) + '}=' + tx(r1) + '\\qquad\\rho(2)=\\phi\\,\\rho(1)=' + tx(r2) + '\\]' +
@@ -497,7 +497,7 @@
     var c = mu * (1 - phi), xT = mu + R.pick([-1, 1]) * R.int(2, 8) * s;
     var f = mu + Math.pow(phi, h) * (xT - mu), v = s * s * (1 - Math.pow(phi, 2 * h)) / (1 - phi * phi), e = 1.96 * Math.sqrt(v);
     return {
-      enonce: p('The model \\(X_t=' + tx(c) + sgn(phi) + '\\,X_{t-1}+\\varepsilon_t\\) has been estimated, with \\(\\sigma=' + tx(s) + '\\), and the last observation is \\(X_T=' + tx(xT) + '\\). Compute the forecast at horizon \\(h=' + h + '\\) and the 95% forecast interval, under the normality assumption.'),
+      enonce: p('The model \\(X_t=' + tx(c) + sgn(phi) + '\\,X_{t-1}+v_t\\) has been estimated, with \\(\\sigma=' + tx(s) + '\\), and the last observation is \\(X_T=' + tx(xT) + '\\). Compute the forecast at horizon \\(h=' + h + '\\) and the 95% forecast interval, under the normality assumption.'),
       champs: [num(f, '\\widehat{X}_T(' + h + ')', 0.01), num(f - e, '\\text{lower bound}', 0.02), num(f + e, '\\text{upper bound}', 0.02)],
       corrige: p('The expectation of the process is \\(\\mu=c/(1-\\phi)=' + tx(mu) + '\\). The forecast reverts to the mean at rate \\(\\phi^h\\):') +
         '\\[\\widehat{X}_T(' + h + ')=\\mu+\\phi^{' + h + '}(X_T-\\mu)=' + tx(mu) + '+' + par(Math.pow(phi, h)) + '\\times' + par(xT - mu) + '=' + tx(f, 3) + '\\]' +
@@ -509,7 +509,7 @@
   T['dickey-fuller'] = { titre: 'Augmented Dickey-Fuller test', gen: function (R) {
     var sp = R.int(0, 2), cv = [-1.94, -2.86, -3.41][sp];
     var se = R.real(0.02, 0.07, 3), t = R.real(-5, -0.5, 2), g = S.round(t * se, 4), tt = g / se, rej = tt < cv ? 0 : 1;
-    var reg = ['\\Delta X_t=\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+\\varepsilon_t', '\\Delta X_t=\\alpha+\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+\\varepsilon_t', '\\Delta X_t=\\alpha+\\beta t+\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+\\varepsilon_t'][sp];
+    var reg = ['\\Delta X_t=\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+v_t', '\\Delta X_t=\\alpha+\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+v_t', '\\Delta X_t=\\alpha+\\beta t+\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+v_t'][sp];
     var nom = ['without constant', 'with constant', 'with constant and trend'][sp];
     return {
       enonce: p('The regression \\(' + reg + '\\) is estimated by least squares on 200 observations, giving \\(\\widehat{\\gamma}=' + tx(g) + '\\) with a standard error of \\(' + tx(se) + '\\). Compute the test statistic and conclude at the 5% level. The asymptotic 5% critical values are \\(-1.94\\) without constant, \\(-2.86\\) with constant, \\(-3.41\\) with constant and trend.'),
@@ -523,7 +523,7 @@
     var b = R.pick([-1, 1, 1]) * R.int(1, 8) / 10, s = R.pick([0.5, 1, 1.5, 2, 3]), xT = R.int(50, 150), h = R.pick([4, 9, 16, 25]);
     var f = xT + h * b, e = 1.96 * s * Math.sqrt(h);
     return {
-      enonce: p('A series follows the model \\(X_t=' + tx(b) + '+X_{t-1}+\\varepsilon_t\\), where \\((\\varepsilon_t)\\) is a Gaussian white noise with standard deviation \\(\\sigma=' + tx(s) + '\\). The last observation is \\(X_T=' + xT + '\\). Compute the forecast at horizon \\(h=' + h + '\\) and the bounds of the 95% forecast interval.'),
+      enonce: p('A series follows the model \\(X_t=' + tx(b) + '+X_{t-1}+v_t\\), where \\((v_t)\\) is a Gaussian white noise with standard deviation \\(\\sigma=' + tx(s) + '\\). The last observation is \\(X_T=' + xT + '\\). Compute the forecast at horizon \\(h=' + h + '\\) and the bounds of the 95% forecast interval.'),
       champs: [num(f, '\\widehat{X}_T(' + h + ')', 0.01), num(f - e, '\\text{lower bound}', 0.02), num(f + e, '\\text{upper bound}', 0.02)],
       corrige: '\\[\\widehat{X}_T(' + h + ')=X_T+hb=' + xT + '+' + h + '\\times' + par(b) + '=' + tx(f) + '\\qquad\\text{\\textbf{Var}}\\left(X_{T+' + h + '}-\\widehat{X}_T(' + h + ')\\right)=h\\sigma^2=' + tx(h * s * s) + '\\]' +
         p('The 95% forecast interval is \\(' + tx(f) + '\\pm 1{,}96\\times ' + tx(s) + '\\times\\sqrt{' + h + '}\\), that is \\([' + tx(f - e, 3) + '\\,;\\,' + tx(f + e, 3) + ']\\). Its width grows like \\(\\sqrt{h}\\), without limit: there is no restoring force.')
@@ -546,11 +546,11 @@
     var w = R.pick([0.1, 0.2, 0.4, 0.5, 1]), a = R.int(1, 5) / 10;
     var v = w / (1 - a), k = 3 * (1 - a * a) / (1 - 3 * a * a);
     return {
-      enonce: p('The daily returns of an asset, in percent, follow the model \\(\\varepsilon_t=\\sigma_t\\eta_t\\), with \\(\\sigma_t^2=' + tx(w) + '+' + tx(a) + '\\,\\varepsilon_{t-1}^2\\) and \\((\\eta_t)\\) independent with distribution \\(\\mathcal N(0,1)\\). Compute the unconditional variance of the returns and their kurtosis coefficient.'),
-      champs: [num(v, '\\text{\\textbf{Var}}(\\varepsilon_t)', 0.005), num(k, '\\text{kurtosis}', 0.01)],
-      corrige: '\\[\\text{\\textbf{Var}}(\\varepsilon_t)=\\frac{\\omega}{1-\\alpha}=\\frac{' + tx(w) + '}{' + tx(1 - a) + '}=' + tx(v) + '\\]' +
+      enonce: p('The daily returns of an asset, in percent, follow the model \\(v_t=\\sigma_t\\eta_t\\), with \\(\\sigma_t^2=' + tx(w) + '+' + tx(a) + '\\,v_{t-1}^2\\) and \\((\\eta_t)\\) independent with distribution \\(\\mathcal N(0,1)\\). Compute the unconditional variance of the returns and their kurtosis coefficient.'),
+      champs: [num(v, '\\text{\\textbf{Var}}(v_t)', 0.005), num(k, '\\text{kurtosis}', 0.01)],
+      corrige: '\\[\\text{\\textbf{Var}}(v_t)=\\frac{\\omega}{1-\\alpha}=\\frac{' + tx(w) + '}{' + tx(1 - a) + '}=' + tx(v) + '\\]' +
         p('Comme \\(3\\alpha^2=' + tx(3 * a * a) + '<1\\), the fourth moment is finite and:') +
-        '\\[\\frac{\\mathbb{E}(\\varepsilon_t^4)}{\\mathbb{E}(\\varepsilon_t^2)^2}=3\\,\\frac{1-\\alpha^2}{1-3\\alpha^2}=3\\times\\frac{' + tx(1 - a * a) + '}{' + tx(1 - 3 * a * a) + '}=' + tx(k, 3) + '\\]' +
+        '\\[\\frac{\\mathbb{E}(v_t^4)}{\\mathbb{E}(v_t^2)^2}=3\\,\\frac{1-\\alpha^2}{1-3\\alpha^2}=3\\times\\frac{' + tx(1 - a * a) + '}{' + tx(1 - 3 * a * a) + '}=' + tx(k, 3) + '\\]' +
         p('The coefficient exceeds 3: the unconditional distribution of the returns has heavier tails than the normal distribution, although their conditional distribution is normal.')
     };
   } };
@@ -561,7 +561,7 @@
     var s2T = R.real(0.5, 3, 2), eT = R.pick([-1, 1]) * R.real(0.5, 4, 1), h = R.int(5, 20);
     var sbar = w / (1 - a - b), s21 = w + a * eT * eT + b * s2T, fh = sbar + Math.pow(a + b, h - 1) * (s21 - sbar), VaR = 2.33 * Math.sqrt(s21) / 100 * 1e6;
     return {
-      enonce: p('The daily returns of a portfolio, in percent, follow a GARCH(1,1): \\(\\sigma_t^2=' + tx(w) + '+' + tx(a) + '\\,\\varepsilon_{t-1}^2+' + tx(b) + '\\,\\sigma_{t-1}^2\\). On day \\(T\\), \\(\\varepsilon_T=' + tx(eT) + '\\) was observed and \\(\\sigma_T^2=' + tx(s2T) + '\\) is known. Compute the unconditional variance, tomorrow’s conditional variance, its forecast at horizon \\(h=' + h + '\\), then the one-day 99% value at risk, in euros, of a position of 1 million euros.'),
+      enonce: p('The daily returns of a portfolio, in percent, follow a GARCH(1,1): \\(\\sigma_t^2=' + tx(w) + '+' + tx(a) + '\\,v_{t-1}^2+' + tx(b) + '\\,\\sigma_{t-1}^2\\). On day \\(T\\), \\(v_T=' + tx(eT) + '\\) was observed and \\(\\sigma_T^2=' + tx(s2T) + '\\) is known. Compute the unconditional variance, tomorrow’s conditional variance, its forecast at horizon \\(h=' + h + '\\), then the one-day 99% value at risk, in euros, of a position of 1 million euros.'),
       champs: [num(sbar, '\\overline{\\sigma}^2', 0.005), num(s21, '\\sigma_{T+1}^2', 0.005), num(fh, '\\mathbb{E}(\\sigma_{T+' + h + '}^2|\\mathcal F_T)', 0.005), num(VaR, '\\text{VaR}', 50)],
       corrige: '\\[\\overline{\\sigma}^2=\\frac{\\omega}{1-\\alpha-\\beta}=\\frac{' + tx(w) + '}{' + tx(1 - a - b) + '}=' + tx(sbar) + '\\qquad\\sigma_{T+1}^2=' + tx(w) + '+' + tx(a) + '\\times' + par(eT) + '^2+' + tx(b) + '\\times' + tx(s2T) + '=' + tx(s21) + '\\]' +
         '\\[\\mathbb{E}(\\sigma_{T+' + h + '}^2|\\mathcal F_T)=\\overline{\\sigma}^2+(\\alpha+\\beta)^{' + (h - 1) + '}\\left(\\sigma_{T+1}^2-\\overline{\\sigma}^2\\right)=' + tx(fh) + '\\]' +
@@ -865,6 +865,41 @@
       champs: [num(nc, '\\text{core points}', 0), num(nb, '\\text{noise}', 0)],
       corrige: p('Sizes of the \\(\\varepsilon\\)-neighbourhoods, point included: ' + x.map(function (a, i) { return '\\(' + tx(a) + '\\) (' + vois[i] + ')'; }).join(SEPD) + '.') +
         p('The points whose neighbourhood contains at least ' + m + ' points are core points (' + nc + '); the others are border points if they are neighbours of a core point, noise otherwise (' + nb + ').')
+    };
+  } };
+
+  /* ---------------- Intelligence artificielle, chapitre 2 : les fondements ---------------- */
+  T['attention-poids'] = { titre: 'Attention weights of a token', gen: function (R) {
+    var sc = [R.int(-2, 3), R.int(-2, 3), R.int(-2, 3)];
+    var e = sc.map(function (x) { return Math.exp(x); }), tot = e[0] + e[1] + e[2];
+    var a = e.map(function (x) { return x / tot; });
+    return {
+      enonce: p('The attention scores of a token for the three tokens of the text are \\(s_1=' + tx(sc[0]) + '\\), \\(s_2=' + tx(sc[1]) + '\\) and \\(s_3=' + tx(sc[2]) + '\\). Compute the attention weights obtained with the softmax function.'),
+      champs: [num(a[0], 'a_1', 0.003), num(a[1], 'a_2', 0.003), num(a[2], 'a_3', 0.003)],
+      corrige: '\\[a_j=\\frac{\\mathrm{e}^{s_j}}{\\mathrm{e}^{' + tx(sc[0]) + '}+\\mathrm{e}^{' + tx(sc[1]) + '}+\\mathrm{e}^{' + tx(sc[2]) + '}}\\qquad\\mathrm{e}^{s_1}+\\mathrm{e}^{s_2}+\\mathrm{e}^{s_3}\\approx ' + tx(tot, 3) + '\\]' +
+        p('Hence \\(a_1\\approx ' + tx(a[0], 3) + '\\), \\(a_2\\approx ' + tx(a[1], 3) + '\\) and \\(a_3\\approx ' + tx(a[2], 3) + '\\): the weights are positive and sum to 1.')
+    };
+  } };
+
+  T['perplexite'] = { titre: 'Cross-entropy loss and perplexity', gen: function (R) {
+    var pr = [R.pick([0.5, 0.25, 0.125, 0.8, 0.4, 0.2, 0.1]), R.pick([0.5, 0.25, 0.8, 0.4, 0.2]), R.pick([0.5, 0.25, 0.125, 0.8, 0.4])];
+    var L = -(Math.log(pr[0]) + Math.log(pr[1]) + Math.log(pr[2])) / 3, ppl = Math.exp(L);
+    return {
+      enonce: p('On a text of three tokens, a model assigns the right tokens the probabilities \\(' + tx(pr[0]) + '\\), \\(' + tx(pr[1]) + '\\) and \\(' + tx(pr[2]) + '\\). Compute the cross-entropy loss and the perplexity.'),
+      champs: [num(L, '\\mathcal L', 0.005), num(ppl, '\\text{perplexity}', 0.01)],
+      corrige: '\\[\\mathcal L=-\\frac{1}{3}\\left(\\ln ' + tx(pr[0]) + '+\\ln ' + tx(pr[1]) + '+\\ln ' + tx(pr[2]) + '\\right)\\approx ' + tx(L, 4) + '\\qquad\\exp(\\mathcal L)\\approx ' + tx(ppl, 3) + '\\]' +
+        p('Perplexity is the inverse of the geometric mean of the probabilities of the right tokens: the model hesitates as if between ' + tx(ppl, 2) + ' equally likely tokens.')
+    };
+  } };
+
+  T['parametres-transformer'] = { titre: 'Number of parameters of a Transformer', gen: function (R) {
+    var L = R.pick([24, 32, 40, 48, 60, 80]), d = R.pick([2048, 3072, 4096, 5120, 6144, 8192]);
+    var N = 12 * L * d * d / 1e9;
+    return {
+      enonce: p('A Transformer stacks \\(L=' + L + '\\) blocks of dimension \\(d=' + tx(d) + '\\). Estimate its number of parameters, in billions, not counting the embeddings, then the memory needed, in gigabytes, to store them on 16 bits.'),
+      champs: [num(N, 'N\\ (\\text{billions})', Math.max(0.05, 0.01 * N)), num(2 * N, '\\text{memory (GB)}', Math.max(0.1, 0.02 * N))],
+      corrige: '\\[N\\approx 12\\,L\\,d^2=12\\times ' + L + '\\times ' + tx(d) + '^2\\approx ' + tx(N, 2) + '\\times 10^9\\]' +
+        p('Each block has about \\(4d^2\\) attention parameters and \\(8d^2\\) feed-forward network parameters. On 16 bits, that is 2 bytes per parameter, about ' + tx(2 * N, 1) + ' GB.')
     };
   } };
 

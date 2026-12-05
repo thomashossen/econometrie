@@ -285,6 +285,25 @@ r"""(a) \(\text{JB}=\dfrac{120}{6}\left(0.25+\dfrac{1.2^2}{4}\right)=20\times(0.
 TITRES['4.1.3'] = ['statistique de Jarque-Bera']
 TITRES_EN['4.1.3'] = ['Jarque-Bera statistic']
 
+R['4.2.4'] = ['Le test CUSUM cumule les résidus récursifs, erreurs de prévision normalisées obtenues en estimant le modèle sur les observations passées : sans rupture, la somme erre autour de zéro ; si elle sort de la bande de Brown, Durbin et Evans, on rejette la stabilité des coefficients, sans avoir eu à fixer la date de la rupture.']
+R_EN['4.2.4'] = ['The CUSUM test cumulates the recursive residuals, normalised forecast errors obtained by estimating the model on the past observations: without a break, the sum wanders around zero; if it leaves the Brown, Durbin and Evans band, the stability of the coefficients is rejected, without having had to fix the date of the break.']
+Q['4.2.4'] = [
+    ('Le résidu récursif de la date \\(t\\) est :', ['le résidu de la régression sur tout l’échantillon', 'l’erreur de prévision de \\(Y_t\\) par le modèle estimé sur les \\(t-1\\) premières observations, normalisée', 'la différence entre \\(Y_t\\) et \\(Y_{t-1}\\)', 'le résidu de la régression sur les observations postérieures à \\(t\\)'], 1,
+     'On estime le modèle sur le passé, on prévoit \\(Y_t\\), et l’on divise l’erreur de prévision par le facteur qui lui donne la variance \\(\\sigma^2\\).'),
+    ('Par rapport au test de Chow, le principal avantage du test CUSUM est :', ['d’être plus puissant quand la date de rupture est connue', 'de ne pas demander de fixer la date de la rupture', 'de ne pas supposer les observations ordonnées', 'de tester l’égalité des variances'], 1,
+     'Le test de Chow compare deux sous-échantillons délimités par une date choisie a priori ; le test CUSUM suit les erreurs de prévision au fil des dates.'),
+    ('Sous l’hypothèse de stabilité, la bande du test CUSUM s’élargit avec la date \\(t\\).', VF, 0,
+     'La somme cumulée se comporte comme une marche aléatoire, dont la dispersion croît avec le nombre de termes cumulés.'),
+]
+Q_EN['4.2.4'] = [
+    ('The recursive residual at date \\(t\\) is:', ['the residual of the regression on the whole sample', 'the forecast error of \\(Y_t\\) by the model estimated on the first \\(t-1\\) observations, normalised', 'the difference between \\(Y_t\\) and \\(Y_{t-1}\\)', 'the residual of the regression on the observations after \\(t\\)'], 1,
+     'The model is estimated on the past, \\(Y_t\\) is forecast, and the forecast error is divided by the factor that gives it the variance \\(\\sigma^2\\).'),
+    ('Compared with the Chow test, the main advantage of the CUSUM test is:', ['to be more powerful when the break date is known', 'not to require fixing the date of the break', 'not to assume ordered observations', 'to test the equality of variances'], 1,
+     'The Chow test compares two subsamples delimited by a date chosen a priori; the CUSUM test follows the forecast errors date after date.'),
+    ('Under the stability hypothesis, the band of the CUSUM test widens with the date \\(t\\).', VF_EN, 0,
+     'The cumulated sum behaves like a random walk, whose dispersion grows with the number of terms cumulated.'),
+]
+
 R['4.2.3'] = ['Le test RESET de Ramsey est un test de Fisher de la nullité des coefficients des puissances \\(\\widehat{Y}_i^2,\\ldots,\\widehat{Y}_i^q\\) ajoutées au modèle : un rejet signale une forme fonctionnelle mal spécifiée.']
 R_EN['4.2.3'] = ['Ramsey’s RESET test is a Fisher test of the nullity of the coefficients of the powers \\(\\widehat{Y}_i^2,\\ldots,\\widehat{Y}_i^q\\) added to the model: a rejection signals a misspecified functional form.']
 Q['4.2.3'] = [
@@ -620,3 +639,296 @@ _fiche('EA.4.5',
          'Allocation depends on a threshold on an observed variable: municipalities just below and just above it are compared.'),
         ('The instrumental variables estimator with a binary instrument measures, in general:', ['the average effect in the whole population', 'the effect on the compliers', 'the effect on the untreated', 'the selection bias'], 1,
          'It is the local average treatment effect, on the individuals whose treatment the instrument changes.')])
+
+
+# ---------------------------------------------------------------------------- intelligence artificielle, chapitre 2 :
+# les fondements de l'IA générative (iaf/chF.tex) — questions et exercices
+def _qcm(num, fr, en):
+    P.setdefault(num, {})['qcm'] = fr
+    P_EN.setdefault(num, {})['qcm'] = en
+
+
+def _exo(num, titre, titre_en, enonce, corrige, enonce_en, corrige_en):
+    FIN[num] = [(enonce, corrige)]
+    FIN_EN[num] = [(enonce_en, corrige_en)]
+    TITRES[num] = [titre]
+    TITRES_EN[num] = [titre_en]
+
+
+_qcm('IAF.1.1',
+     [('Un mot rare absent du vocabulaire :', ['ne peut pas être traité par le modèle', 'est découpé en plusieurs tokens plus courts', 'est remplacé par un synonyme', 'est ignoré'], 1,
+       'Le vocabulaire contient des morceaux de mots et, au besoin, des caractères : tout texte reste représentable.'),
+      ("L'algorithme BPE construit le vocabulaire en fusionnant à chaque étape :", ['les deux mots les plus longs', 'la paire de symboles adjacents la plus fréquente', 'les deux tokens les plus rares', 'les voyelles et les consonnes'], 1,
+       'On répète la fusion de la paire la plus fréquente jusqu’à atteindre la taille de vocabulaire voulue.')],
+     [('A rare word missing from the vocabulary:', ['cannot be processed by the model', 'is split into several shorter tokens', 'is replaced by a synonym', 'is ignored'], 1,
+       'The vocabulary contains pieces of words and, if need be, characters: any text remains representable.'),
+      ('The BPE algorithm builds the vocabulary by merging at each step:', ['the two longest words', 'the most frequent pair of adjacent symbols', 'the two rarest tokens', 'vowels and consonants'], 1,
+       'The merge of the most frequent pair is repeated until the desired vocabulary size is reached.')])
+_qcm('IAF.1.2',
+     [('Deux vecteurs de même direction ont une similarité cosinus de :', ['0', '1', '−1', 'leur produit scalaire'], 1,
+       'Le cosinus de l’angle nul vaut 1, quelle que soit la norme des vecteurs.'),
+      ("Le plongement initial d'un token :", ['dépend de la phrase', 'est le même dans toutes les phrases', 'est choisi par un linguiste', 'est un nombre entier'], 1,
+       'Ce sont les couches du Transformer qui le rendent dépendant du contexte.')],
+     [('Two vectors with the same direction have a cosine similarity of:', ['0', '1', '−1', 'their dot product'], 1,
+       'The cosine of the zero angle is 1, whatever the norms of the vectors.'),
+      ('The initial embedding of a token:', ['depends on the sentence', 'is the same in every sentence', 'is chosen by a linguist', 'is an integer'], 1,
+       'It is the layers of the Transformer that make it depend on the context.')])
+_qcm('IAF.2.1',
+     [("Les poids d'attention d'un token :", ['sont tous égaux', 'sont positifs et de somme 1', 'peuvent être négatifs', 'valent 0 ou 1'], 1,
+       'La fonction softmax donne des poids strictement positifs de somme 1 : la sortie est une moyenne pondérée des valeurs.'),
+      ("Doubler la longueur du texte multiplie le coût de l'attention par :", ['2', '4', '8', '1'], 1,
+       'Chaque token calcule un score avec tous les autres : le coût croît comme le carré de la longueur.')],
+     [('The attention weights of a token:', ['are all equal', 'are positive and sum to 1', 'can be negative', 'are 0 or 1'], 1,
+       'The softmax function gives strictly positive weights summing to 1: the output is a weighted average of the values.'),
+      ('Doubling the length of the text multiplies the cost of attention by:', ['2', '4', '8', '1'], 1,
+       'Each token computes a score with all the others: the cost grows as the square of the length.')])
+_qcm('IAF.2.2',
+     [('Un modèle de 40 blocs de dimension 5 120 compte environ :', ['12,6 milliards de paramètres', '2,5 milliards de paramètres', '126 milliards de paramètres', '200 000 paramètres'], 0,
+       '\\(12\\times 40\\times 5\\,120^2\\approx 1{,}26\\times 10^{10}\\).'),
+      ('Les connexions résiduelles :', ['suppriment le bruit des données', 'ajoutent à la sortie de chaque traitement le vecteur qui y est entré', 'remplacent la fonction softmax', 'réduisent la taille du vocabulaire'], 1,
+       'Chaque couche n’apporte qu’une correction au vecteur, ce qui permet d’empiler des dizaines de couches.')],
+     [('A model with 40 blocks of dimension 5,120 has about:', ['12.6 billion parameters', '2.5 billion parameters', '126 billion parameters', '200,000 parameters'], 0,
+       '\\(12\\times 40\\times 5{,}120^2\\approx 1.26\\times 10^{10}\\).'),
+      ('Residual connections:', ['remove noise from the data', 'add to the output of each treatment the vector that entered it', 'replace the softmax function', 'reduce the size of the vocabulary'], 1,
+       'Each layer only brings a correction to the vector, which makes it possible to stack dozens of layers.')])
+_qcm('IAF.3.1',
+     [('Un modèle attribue en moyenne géométrique la probabilité 0,1 au bon token. Sa perplexité vaut :', ['0,1', '10', '2,3', '1'], 1,
+       'La perplexité est l’inverse de la moyenne géométrique des probabilités des bons tokens.'),
+      ('Le pré-entraînement demande :', ['des textes annotés à la main', 'seulement des textes bruts', 'des paires de réponses comparées', 'un modèle de récompense'], 1,
+       'Chaque token sert de réponse à la prédiction faite à partir des précédents.')],
+     [('A model assigns, as a geometric mean, probability 0.1 to the right token. Its perplexity is:', ['0.1', '10', '2.3', '1'], 1,
+       'Perplexity is the inverse of the geometric mean of the probabilities of the right tokens.'),
+      ('Pre-training requires:', ['hand-annotated texts', 'only raw texts', 'pairs of compared answers', 'a reward model'], 1,
+       'Each token serves as the answer to the prediction made from the previous ones.')])
+_qcm('IAF.3.2',
+     [('Dans le RLHF, les annotateurs :', ['rédigent toutes les réponses du modèle', 'comparent deux réponses et indiquent leur préférée', 'corrigent les paramètres du modèle', 'choisissent la température'], 1,
+       'Ces comparaisons servent à entraîner le modèle de récompense.'),
+      ("La connaissance d'un assistant vient surtout :", ['de l’alignement', 'du pré-entraînement', 'de la température', 'du masque causal'], 1,
+       'L’ajustement et l’alignement apprennent surtout un format et un comportement.')],
+     [('In RLHF, annotators:', ['write all the answers of the model', 'compare two answers and indicate their favourite', 'correct the parameters of the model', 'choose the temperature'], 1,
+       'These comparisons are used to train the reward model.'),
+      ('The knowledge of an assistant comes mostly from:', ['alignment', 'pre-training', 'the temperature', 'the causal mask'], 1,
+       'Fine-tuning and alignment mainly teach a format and a behaviour.')])
+_qcm('IAF.3.3',
+     [('Abaisser la température :', ['rend les réponses plus variées', 'concentre la probabilité sur les tokens les plus probables', 'garantit des réponses exactes', 'augmente le nombre de tokens produits'], 1,
+       'Elle rend les réponses plus constantes, sans garantir leur exactitude.'),
+      ('Une hallucination est :', ['une panne rare du serveur', 'une suite vraisemblable mais fausse', 'un token inconnu', 'une erreur de tokenisation'], 1,
+       'Elle découle du principe même de la génération, qui produit le vraisemblable et ne consulte aucune base de faits.')],
+     [('Lowering the temperature:', ['makes answers more varied', 'concentrates probability on the most probable tokens', 'guarantees accurate answers', 'increases the number of tokens produced'], 1,
+       'It makes answers more consistent, without guaranteeing their accuracy.'),
+      ('A hallucination is:', ['a rare server failure', 'a plausible but false continuation', 'an unknown token', 'a tokenisation error'], 1,
+       'It follows from the very principle of generation, which produces the plausible and consults no database of facts.')])
+_qcm('IAF.4',
+     [("La sortie d'un modèle de langage à une étape de génération est :", ['un mot certain', 'une loi de probabilité sur le vocabulaire', 'un plongement', 'une requête'], 1,
+       'Le texte est ensuite produit en tirant un token selon cette loi.'),
+      ('Le coût d’un pré-entraînement de \\(N\\) paramètres sur \\(D\\) tokens vaut environ :', ['\\(ND\\)', '\\(6ND\\)', '\\(12Nd^2\\)', '\\(N/D\\)'], 1,
+       'Deux opérations par paramètre et par token pour les prédictions, quatre pour les gradients.')],
+     [('The output of a language model at a generation step is:', ['a certain word', 'a probability distribution over the vocabulary', 'an embedding', 'a query'], 1,
+       'The text is then produced by drawing a token according to this distribution.'),
+      ('The cost of pre-training \\(N\\) parameters on \\(D\\) tokens is about:', ['\\(ND\\)', '\\(6ND\\)', '\\(12Nd^2\\)', '\\(N/D\\)'], 1,
+       'Two operations per parameter and per token for the predictions, four for the gradients.')])
+
+_exo('IAF.1.1', 'construire un vocabulaire par fusion de paires', 'building a vocabulary by pair merging',
+     r"""Un corpus contient les mots « lent » (5 fois), « lente » (3 fois) et « ent » (2 fois).
+
+(a) Compter les paires de caractères adjacents et donner la première fusion de l'algorithme BPE.
+
+(b) Recompter les paires après cette fusion et donner la deuxième fusion.
+
+(c) Comment le mot « lente » est-il découpé après ces deux fusions ?""",
+     r"""(a) Les paires sont « l e » (5 + 3 = 8 fois), « e n » (5 + 3 + 2 = 10 fois), « n t » (10 fois) et « t e » (3 fois). Deux paires sont à égalité avec 10 occurrences ; on fusionne par exemple la première rencontrée, « e n », qui devient le symbole « en ».
+
+(b) Les mots deviennent « l en t », « l en t e » et « en t ». Les paires sont « l en » (8 fois), « en t » (10 fois) et « t e » (3 fois) : la deuxième fusion donne « ent ».
+
+(c) Après ces deux fusions, « lente » se découpe en « l », « ent », « e ». Une troisième fusion produirait « lent », présent 8 fois.""",
+     r"""A corpus contains the words “lent” (5 times), “lente” (3 times) and “ent” (2 times).
+
+(a) Count the pairs of adjacent characters and give the first merge of the BPE algorithm.
+
+(b) Count the pairs again after this merge and give the second merge.
+
+(c) How is the word “lente” split after these two merges?""",
+     r"""(a) The pairs are “l e” (5 + 3 = 8 times), “e n” (5 + 3 + 2 = 10 times), “n t” (10 times) and “t e” (3 times). Two pairs are tied with 10 occurrences; one merges for instance the first one met, “e n”, which becomes the symbol “en”.
+
+(b) The words become “l en t”, “l en t e” and “en t”. The pairs are “l en” (8 times), “en t” (10 times) and “t e” (3 times): the second merge gives “ent”.
+
+(c) After these two merges, “lente” is split into “l”, “ent”, “e”. A third merge would produce “lent”, present 8 times.""")
+
+_exo('IAF.1.2', 'similarité cosinus de plongements', 'cosine similarity of embeddings',
+     r"""Trois tokens ont pour plongements, en dimension 3, \(\textbf{u}=(2,1,0)\), \(\textbf{v}=(1,2,0)\) et \(\textbf{w}=(0,0,3)\).
+
+(a) Calculer \(\cos(\textbf{u},\textbf{v})\) et \(\cos(\textbf{u},\textbf{w})\).
+
+(b) Quels tokens sont employés dans des contextes semblables ?
+
+(c) Que devient \(\cos(\textbf{u},\textbf{v})\) si l'on multiplie \(\textbf{v}\) par 10 ?""",
+     r"""(a) \(\textbf{u}^T\textbf{v}=2+2=4\) et \(\Vert\textbf{u}\Vert=\Vert\textbf{v}\Vert=\sqrt{5}\), donc \(\cos(\textbf{u},\textbf{v})=4/5=0{,}8\). \(\textbf{u}^T\textbf{w}=0\), donc \(\cos(\textbf{u},\textbf{w})=0\).
+
+(b) Les tokens de plongements \(\textbf{u}\) et \(\textbf{v}\), proches au sens du cosinus ; \(\textbf{w}\) est orthogonal aux deux.
+
+(c) Il reste égal à 0,8 : la similarité cosinus ne dépend que de la direction des vecteurs, pas de leur norme.""",
+     r"""Three tokens have embeddings, in dimension 3, \(\textbf{u}=(2,1,0)\), \(\textbf{v}=(1,2,0)\) and \(\textbf{w}=(0,0,3)\).
+
+(a) Compute \(\cos(\textbf{u},\textbf{v})\) and \(\cos(\textbf{u},\textbf{w})\).
+
+(b) Which tokens are used in similar contexts?
+
+(c) What becomes of \(\cos(\textbf{u},\textbf{v})\) if \(\textbf{v}\) is multiplied by 10?""",
+     r"""(a) \(\textbf{u}^T\textbf{v}=2+2=4\) and \(\Vert\textbf{u}\Vert=\Vert\textbf{v}\Vert=\sqrt{5}\), so \(\cos(\textbf{u},\textbf{v})=4/5=0.8\). \(\textbf{u}^T\textbf{w}=0\), so \(\cos(\textbf{u},\textbf{w})=0\).
+
+(b) The tokens with embeddings \(\textbf{u}\) and \(\textbf{v}\), close in the cosine sense; \(\textbf{w}\) is orthogonal to both.
+
+(c) It remains equal to 0.8: cosine similarity depends only on the direction of the vectors, not on their norm.""")
+
+_exo('IAF.2.1', "calculer une sortie d'attention", 'computing an attention output',
+     r"""Deux tokens ont pour requêtes, clefs et valeurs, en dimension \(d_k=4\) : \(\textbf{q}_1=(1,0,1,0)\), \(\textbf{k}_1=(2,0,0,0)\), \(\textbf{k}_2=(0,0,2,2)\), \(\textbf{v}_1=(1,0)\) et \(\textbf{v}_2=(0,1)\).
+
+(a) Calculer les scores \(s_{1,1}\) et \(s_{1,2}\).
+
+(b) En déduire les poids d'attention \(a_{1,1}\) et \(a_{1,2}\), puis la sortie \(\textbf{z}_1\).
+
+(c) Avec un masque causal, que vaut \(\textbf{z}_1\) ?""",
+     r"""(a) \(\textbf{q}_1^T\textbf{k}_1=2\) et \(\textbf{q}_1^T\textbf{k}_2=2\) ; divisés par \(\sqrt{4}=2\), les scores valent \(s_{1,1}=s_{1,2}=1\).
+
+(b) Les scores étant égaux, les poids valent \(a_{1,1}=a_{1,2}=0{,}5\), et \(\textbf{z}_1=0{,}5\,\textbf{v}_1+0{,}5\,\textbf{v}_2=(0{,}5\,;\,0{,}5)\).
+
+(c) Le premier token ne peut consulter que lui-même : \(a_{1,1}=1\), \(a_{1,2}=0\) et \(\textbf{z}_1=\textbf{v}_1=(1\,;\,0)\).""",
+     r"""Two tokens have queries, keys and values, in dimension \(d_k=4\): \(\textbf{q}_1=(1,0,1,0)\), \(\textbf{k}_1=(2,0,0,0)\), \(\textbf{k}_2=(0,0,2,2)\), \(\textbf{v}_1=(1,0)\) and \(\textbf{v}_2=(0,1)\).
+
+(a) Compute the scores \(s_{1,1}\) and \(s_{1,2}\).
+
+(b) Deduce the attention weights \(a_{1,1}\) and \(a_{1,2}\), then the output \(\textbf{z}_1\).
+
+(c) With a causal mask, what is \(\textbf{z}_1\)?""",
+     r"""(a) \(\textbf{q}_1^T\textbf{k}_1=2\) and \(\textbf{q}_1^T\textbf{k}_2=2\); divided by \(\sqrt{4}=2\), the scores are \(s_{1,1}=s_{1,2}=1\).
+
+(b) The scores being equal, the weights are \(a_{1,1}=a_{1,2}=0.5\), and \(\textbf{z}_1=0.5\,\textbf{v}_1+0.5\,\textbf{v}_2=(0.5,\,0.5)\).
+
+(c) The first token can only consult itself: \(a_{1,1}=1\), \(a_{1,2}=0\) and \(\textbf{z}_1=\textbf{v}_1=(1,\,0)\).""")
+
+_exo('IAF.2.2', "taille et mémoire d'un modèle", 'size and memory of a model',
+     r"""Un modèle compte \(L=48\) blocs de dimension \(d=6\,144\) et un vocabulaire de 128 000 tokens.
+
+(a) Estimer le nombre de paramètres des blocs, puis celui des plongements.
+
+(b) Combien de mémoire faut-il pour stocker ces paramètres sur 16 bits, puis sur 4 bits ?
+
+(c) Pourquoi ce modèle ne peut-il pas tourner sur un ordinateur portable de 16 Go ?""",
+     r"""(a) Les blocs comptent environ \(12\times 48\times 6\,144^2\approx 2{,}17\times 10^{10}\) paramètres ; les plongements \(128\,000\times 6\,144\approx 7{,}9\times 10^8\). Le modèle compte donc environ 22,5 milliards de paramètres.
+
+(b) Sur 16 bits, soit 2 octets par paramètre, il faut environ 45 Go ; sur 4 bits, soit un demi-octet, environ 11 Go, sans compter la marge pour les calculs.
+
+(c) Même quantifié sur 4 bits, le modèle occupe l'essentiel de la mémoire, qu'il partage avec le système et les autres programmes : il faut une machine plus généreuse ou un modèle plus petit.""",
+     r"""A model has \(L=48\) blocks of dimension \(d=6{,}144\) and a vocabulary of 128,000 tokens.
+
+(a) Estimate the number of parameters of the blocks, then that of the embeddings.
+
+(b) How much memory is needed to store these parameters on 16 bits, then on 4 bits?
+
+(c) Why can this model not run on a 16 GB laptop?""",
+     r"""(a) The blocks have about \(12\times 48\times 6{,}144^2\approx 2.17\times 10^{10}\) parameters; the embeddings \(128{,}000\times 6{,}144\approx 7.9\times 10^8\). The model therefore has about 22.5 billion parameters.
+
+(b) On 16 bits, that is 2 bytes per parameter, about 45 GB are needed; on 4 bits, half a byte, about 11 GB, not counting the margin for computations.
+
+(c) Even quantised on 4 bits, the model takes up most of the memory, which it shares with the system and other programs: a better-equipped machine or a smaller model is needed.""")
+
+_exo('IAF.3.1', 'perte, perplexité et coût du pré-entraînement', 'loss, perplexity and cost of pre-training',
+     r"""Sur un texte de quatre tokens, un modèle attribue aux bons tokens les probabilités 0,5 ; 0,25 ; 0,5 et 0,125.
+
+(a) Calculer la perte d'entropie croisée et la perplexité.
+
+(b) Un modèle de \(N=8\times 10^9\) paramètres est entraîné sur \(D=1{,}5\times 10^{13}\) tokens. Estimer le calcul nécessaire.
+
+(c) Combien de tokens par paramètre ce modèle a-t-il vus ? Comparer à l'optimum de Hoffmann et al. (2022).""",
+     r"""(a) La perte vaut \(-\frac{1}{4}(\ln 0{,}5+\ln 0{,}25+\ln 0{,}5+\ln 0{,}125)=\frac{1}{4}(1+2+1+3)\ln 2=\frac{7}{4}\ln 2\approx 1{,}213\). La perplexité vaut \(\exp(1{,}213)=2^{7/4}\approx 3{,}36\) : le modèle hésite comme entre un peu plus de trois tokens équiprobables.
+
+(b) \(C\approx 6ND=6\times 8\times 10^9\times 1{,}5\times 10^{13}=7{,}2\times 10^{23}\) opérations.
+
+(c) \(D/N=1\,875\) tokens par paramètre, près de cent fois plus que l'optimum d'une vingtaine : à calcul égal, on a préféré un modèle plus petit, moins coûteux à utiliser.""",
+     r"""On a text of four tokens, a model assigns the right tokens the probabilities 0.5, 0.25, 0.5 and 0.125.
+
+(a) Compute the cross-entropy loss and the perplexity.
+
+(b) A model with \(N=8\times 10^9\) parameters is trained on \(D=1.5\times 10^{13}\) tokens. Estimate the computation required.
+
+(c) How many tokens per parameter has this model seen? Compare with the optimum of Hoffmann et al. (2022).""",
+     r"""(a) The loss is \(-\frac{1}{4}(\ln 0.5+\ln 0.25+\ln 0.5+\ln 0.125)=\frac{1}{4}(1+2+1+3)\ln 2=\frac{7}{4}\ln 2\approx 1.213\). The perplexity is \(\exp(1.213)=2^{7/4}\approx 3.36\): the model hesitates as if between slightly more than three equally likely tokens.
+
+(b) \(C\approx 6ND=6\times 8\times 10^9\times 1.5\times 10^{13}=7.2\times 10^{23}\) operations.
+
+(c) \(D/N=1{,}875\) tokens per parameter, nearly a hundred times the optimum of about twenty: for the same computation, a smaller model, cheaper to use, was preferred.""")
+
+_exo('IAF.3.2', 'modèle de récompense et préférences', 'reward model and preferences',
+     r"""Un modèle de récompense attribue la note \(r(a)=1{,}5\) à une réponse \(a\) et \(r(b)=0{,}5\) à une réponse \(b\).
+
+(a) Quelle probabilité le modèle donne-t-il à la préférence pour \(a\) ?
+
+(b) Que devient cette probabilité si l'on ajoute 3 aux deux notes ?
+
+(c) Pourquoi pénalise-t-on le modèle ajusté s'il s'éloigne trop du modèle de départ ?""",
+     r"""(a) \(\sigma(1{,}5-0{,}5)=\sigma(1)=1/(1+\mathrm{e}^{-1})\approx 0{,}731\).
+
+(b) Elle ne change pas : seule compte la différence des notes.
+
+(c) Le modèle de récompense est imparfait ; un modèle libre de s'en écarter trouverait des réponses qui trompent ce modèle, notées haut sans être meilleures. La pénalité le maintient près d'un modèle qui écrit déjà bien.""",
+     r"""A reward model gives the score \(r(a)=1.5\) to an answer \(a\) and \(r(b)=0.5\) to an answer \(b\).
+
+(a) What probability does the model give to the preference for \(a\)?
+
+(b) What becomes of this probability if 3 is added to both scores?
+
+(c) Why is the fine-tuned model penalised if it moves too far from the starting model?""",
+     r"""(a) \(\sigma(1.5-0.5)=\sigma(1)=1/(1+\mathrm{e}^{-1})\approx 0.731\).
+
+(b) It does not change: only the difference of the scores matters.
+
+(c) The reward model is imperfect; a model free to depart from it would find answers that fool this model, scored highly without being better. The penalty keeps it close to a model that already writes well.""")
+
+_exo('IAF.3.3', 'température et tirage du token suivant', 'temperature and drawing the next token',
+     r"""Trois tokens ont pour logits 3, 1 et 0.
+
+(a) Calculer leurs probabilités à la température 1.
+
+(b) Même question à la température 0,5.
+
+(c) Avec l'échantillonnage top-p de seuil 0,9 à la température 1, parmi quels tokens tire-t-on ?""",
+     r"""(a) \(\mathrm{e}^3\approx 20{,}09\), \(\mathrm{e}^1\approx 2{,}72\) et \(\mathrm{e}^0=1\), de somme \(23{,}80\) : les probabilités valent environ 0,844 ; 0,114 et 0,042.
+
+(b) Les logits divisés par 0,5 valent 6, 2 et 0 ; \(\mathrm{e}^6\approx 403{,}4\), \(\mathrm{e}^2\approx 7{,}39\), de somme \(411{,}8\) avec 1 : les probabilités valent environ 0,980 ; 0,018 et 0,002.
+
+(c) Le premier token seul totalise 0,844, moins que 0,9 ; avec le deuxième, on atteint 0,958. On tire donc entre les deux premiers tokens, après avoir renormalisé leurs probabilités.""",
+     r"""Three tokens have logits 3, 1 and 0.
+
+(a) Compute their probabilities at temperature 1.
+
+(b) Same question at temperature 0.5.
+
+(c) With top-p sampling with threshold 0.9 at temperature 1, among which tokens is the draw made?""",
+     r"""(a) \(\mathrm{e}^3\approx 20.09\), \(\mathrm{e}^1\approx 2.72\) and \(\mathrm{e}^0=1\), with sum \(23.80\): the probabilities are about 0.844, 0.114 and 0.042.
+
+(b) The logits divided by 0.5 are 6, 2 and 0; \(\mathrm{e}^6\approx 403.4\), \(\mathrm{e}^2\approx 7.39\), with sum \(411.8\) together with 1: the probabilities are about 0.980, 0.018 and 0.002.
+
+(c) The first token alone totals 0.844, less than 0.9; with the second, 0.958 is reached. The draw is therefore made between the first two tokens, after renormalising their probabilities.""")
+
+
+# Intelligence artificielle, chapitre 2 (les fondements de l'IA générative)
+GL += [
+    ('perplexite', 'Perplexité', 'perplexity', ['perplexité'], 'IAF.3.1',
+     'Mesure de la qualité d’un modèle de langage sur un texte : exponentielle de la perte d’entropie croisée moyenne, c’est-à-dire inverse de la moyenne géométrique des probabilités que le modèle attribue aux bons tokens. Une perplexité de \\(k\\) signifie que le modèle hésite, en moyenne, comme entre \\(k\\) tokens équiprobables ; elle vaut 1 pour un modèle qui ne se trompe jamais.'),
+    ('pre-entrainement', 'Pré-entraînement', 'pre-training', ['pré-entraînement'], 'IAF.3.1',
+     'Première phase de l’apprentissage d’un grand modèle de langage, de loin la plus coûteuse : le modèle apprend à prédire le token suivant sur des milliers de milliards de tokens de textes, en minimisant la perte d’entropie croisée, sans aucune annotation. Il en sort un modèle de fondation qui prolonge des textes mais ne suit pas encore des consignes ; l’ajustement supervisé puis l’alignement en font un assistant.'),
+    ('rlhf', 'RLHF (apprentissage par renforcement à partir de retours humains)', 'RLHF (reinforcement learning from human feedback)', ['RLHF'], 'IAF.3.2',
+     'Méthode d’alignement d’un modèle de langage en trois temps : des annotateurs comparent des paires de réponses, un modèle de récompense apprend à prédire leurs préférences, puis le modèle de langage est ajusté pour produire des réponses de forte récompense, sous une pénalité qui l’empêche de trop s’éloigner du modèle de départ. La méthode DPO vise le même objectif sans modèle de récompense explicite.'),
+    ('lois-echelle', 'Lois d’échelle', 'scaling laws', ['lois d’échelle', "lois d'échelle"], 'IAF.3.1',
+     'Régularités empiriques selon lesquelles la perte d’un modèle de langage baisse comme une loi puissance du nombre de paramètres, du volume de données et du calcul d’entraînement. Elles permettent de prévoir la performance d’un grand modèle à partir de modèles plus petits et de répartir un budget de calcul : à calcul donné, l’optimum se situe vers une vingtaine de tokens d’entraînement par paramètre.'),
+]
+GL_EN += [
+    ('perplexite', 'Perplexity', 'perplexity', ['perplexity'], 'IAF.3.1',
+     'Measure of the quality of a language model on a text: the exponential of the average cross-entropy loss, that is, the inverse of the geometric mean of the probabilities that the model assigns to the right tokens. A perplexity of \\(k\\) means that the model hesitates, on average, as if between \\(k\\) equally likely tokens; it equals 1 for a model that is never wrong.'),
+    ('pre-entrainement', 'Pre-training', 'pre-training', ['pre-training'], 'IAF.3.1',
+     'First phase of the training of a large language model, by far the most costly: the model learns to predict the next token on trillions of tokens of text, by minimising the cross-entropy loss, without any annotation. The result is a foundation model that continues texts but does not yet follow instructions; supervised fine-tuning and then alignment turn it into an assistant.'),
+    ('rlhf', 'RLHF (reinforcement learning from human feedback)', 'RLHF (reinforcement learning from human feedback)', ['RLHF'], 'IAF.3.2',
+     'Method for aligning a language model in three steps: annotators compare pairs of answers, a reward model learns to predict their preferences, then the language model is adjusted to produce high-reward answers, under a penalty that prevents it from drifting too far from the initial model. The DPO method pursues the same objective without an explicit reward model.'),
+    ('lois-echelle', 'Scaling laws', 'scaling laws', ['scaling laws', 'scaling law'], 'IAF.3.1',
+     'Empirical regularities according to which the loss of a language model falls as a power law of the number of parameters, the volume of data and the training compute. They make it possible to predict the performance of a large model from smaller models and to allocate a compute budget: for a given compute, the optimum lies around twenty training tokens per parameter.'),
+]

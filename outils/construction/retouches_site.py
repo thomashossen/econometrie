@@ -341,3 +341,25 @@ R += [
 ]
 R.append((C3, "\\subsection{La régression \\emph{ridge}}", "\\subsection{Les régressions \\emph{ridge} et \\emph{lasso}}"))
 
+
+# Économétrie appliquée 2.1.1 : seuil de perte d'une vente à découvert (30 000 euros plus 5 % font 31 500, non 32 500),
+# et c'est une hausse du cours qui fait perdre le vendeur à découvert
+R.append(('chap98_intro_ia.tex', "Mon SL sera donc fixé à $(1+0.05)\\times 30~000=32~500$~euros.", "Mon SL sera donc fixé à $(1+0.05)\\times 30~000=31~500$~euros."))
+R.append(('chap98_intro_ia.tex', "pour une quantité de 10~BTC au prix de 32~500~euros. Ainsi, en cas de retournement du marché à la baisse, j’aurais perdu $10\\times(32~500-30~000)=15~000$~euros.",
+          "pour une quantité de 10~BTC au prix de 31~500~euros. Ainsi, en cas de retournement du marché à la hausse, j’aurais perdu $10\\times(31~500-30~000)=15~000$~euros."))
+# Économétrie appliquée 2.1.3 : la moyenne mobile arithmétique d'ordre T porte sur T valeurs, de X_{t-T+1} à X_t
+R.append(('chap98_intro_ia.tex', "${\\overline{X}_t^{(T)}:=\\dfrac{X_{t}+X_{t-1}+\\cdots+X_{t-T}}{T}}$", "${\\overline{X}_t^{(T)}:=\\dfrac{X_{t}+X_{t-1}+\\cdots+X_{t-T+1}}{T}}$"))
+
+
+# Harmonisation des notations et coquilles (décembre 2026)
+# 4.3 : processus autorégressif d'ordre 1 des perturbations, u_t dépend de u_{t-1} (et non de u_{t+1})
+R.append((Q, "u_t=\\rho u_{t+1}+v_t", "u_t=\\rho u_{t-1}+v_t"))
+# Réseaux de neurones : la combinaison linéaire se termine par b_n X_n
+R.append((B, "$b_0+b_1X_1+\\cdots+b_2X_n$", "$b_0+b_1X_1+\\cdots+b_nX_n$"))
+# Quantiles : notation du chapitre 4, t_alpha est la valeur dépassée avec la probabilité alpha (quantile d'ordre 1-alpha)
+R.append((B, "\\chi^2_{1-\\alpha}", "\\chi^2_{\\alpha}"))
+R.append(('chap99_annexes.tex', "t_{1-\\alpha,n}", "t_{\\alpha,n}"))
+R.append(('chap99_annexes.tex', "k_{1-\\alpha,n}", "k_{\\alpha,n}"))
+# Estimateur de la variance des perturbations : noté \widehat{\sigma^2} dans tout le cours
+R.append(('chap05_master.tex', "\\widehat{\\sigma}^2\n&=\\dfrac{n}{n-K}", "\\widehat{\\sigma^2}\n&=\\dfrac{n}{n-K}"))
+R.append((A, "On peut alors l'estimateur $\\widehat{\\sigma}^2$ de la variance", "On peut alors calculer l'estimateur $\\widehat{\\sigma^2}$ de la variance"))

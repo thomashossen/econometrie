@@ -478,7 +478,7 @@ C'est l'estimateur des moindres carrés généralisés : on donne moins de poids
          r"""On estime d'abord le modèle par les moindres carrés ordinaires (estimateur sans biais, mais pas de variance minimale) et l'on récupère les résidus. On estime ensuite la forme de l'hétéroscédasticité, par exemple en régressant \(\widehat{u}_i^2\) sur \(Z_i^2\), ce qui fournit un estimateur \(\widehat{\boldsymbol{\Omega}}\) de \(\boldsymbol{\Omega}\). On applique enfin la formule des moindres carrés généralisés avec \(\widehat{\boldsymbol{\Omega}}\) à la place de \(\boldsymbol{\Omega}\), ce qui revient à pondérer chaque observation par l'inverse de sa variance estimée. On parle de « quasi » parce que \(\boldsymbol{\Omega}\) est estimée et non connue : les bonnes propriétés de l'estimateur ne sont alors garanties qu'asymptotiquement."""),
     ],
     '3.5.3': [
-        (r"""Les perturbations d'un modèle suivent un processus AR(1) : \(u_t=0{,}5\,u_{t-1}+\varepsilon_t\), où \((\varepsilon_t)\) est un bruit blanc de variance \(0{,}75\).
+        (r"""Les perturbations d'un modèle suivent un processus AR(1) : \(u_t=0{,}5\,u_{t-1}+v_t\), où \((v_t)\) est un bruit blanc de variance \(0{,}75\).
 
 (a) Calculer \(\textbf{Var}(u_t)\), \(\textbf{Cov}(u_t,u_{t-1})\) et \(\textbf{Cov}(u_t,u_{t-2})\).
 
@@ -595,12 +595,12 @@ Les perturbations restent homoscédastiques, mais elles sont corrélées : l'hyp
 (b) Les prédictions peuvent sortir de \([0,1]\), ce qui n'a pas de sens pour une probabilité. De plus, la perturbation est hétéroscédastique : sa variance \(p_i(1-p_i)\) dépend de \(X_i\). C'est ce qui motive les modèles logit et probit."""),
     ],
     '3.8.4': [
-        (r"""On modélise un choix binaire par une variable latente \(Y_i^*=\textbf{x}_i^T\textbf{b}+\varepsilon_i\), avec \(Y_i=1\) si \(Y_i^*>0\) et \(Y_i=0\) sinon. La loi de \(\varepsilon_i\) est symétrique, de fonction de répartition \(F\).
+        (r"""On modélise un choix binaire par une variable latente \(Y_i^*=\textbf{x}_i^T\textbf{b}+u_i\), avec \(Y_i=1\) si \(Y_i^*>0\) et \(Y_i=0\) sinon. La loi de \(u_i\) est symétrique, de fonction de répartition \(F\).
 
 (a) Montrer que \(\mathbb{P}(Y_i=1)=F(\textbf{x}_i^T\textbf{b})\).
 
 (b) Pourquoi ce modèle règle-t-il le principal défaut du modèle de probabilité linéaire ?""",
-         r"""(a) \(\mathbb{P}(Y_i=1)=\mathbb{P}(\varepsilon_i>-\textbf{x}_i^T\textbf{b})=1-F(-\textbf{x}_i^T\textbf{b})=F(\textbf{x}_i^T\textbf{b})\), la dernière égalité venant de la symétrie de la loi.
+         r"""(a) \(\mathbb{P}(Y_i=1)=\mathbb{P}(u_i>-\textbf{x}_i^T\textbf{b})=1-F(-\textbf{x}_i^T\textbf{b})=F(\textbf{x}_i^T\textbf{b})\), la dernière égalité venant de la symétrie de la loi.
 
 (b) Une fonction de répartition prend ses valeurs dans \([0,1]\) : les probabilités prédites sont toujours comprises entre 0 et 1, quel que soit \(\textbf{x}_i\). Avec \(F=\Lambda\) on obtient le logit, avec \(F=\Phi\) le probit."""),
     ],

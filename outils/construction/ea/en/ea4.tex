@@ -8,6 +8,22 @@ The previous chapter presented the difference-in-differences method, which compa
 
 When an explanatory variable is correlated with the disturbance, for example because the price of a good is determined at the same time as the quantity demanded, least squares are biased and inconsistent. The instrumental variables method (section \lien{5.2.2}) uses a variable $Z_i$, the \emph{instrument}, which satisfies two conditions: it is correlated with the endogenous variable (\emph{relevance}) and it is not correlated with the disturbance (\emph{exogeneity}), which means that it affects the outcome only through the endogenous variable. With several instruments, two-stage least squares are used: the endogenous variable is first regressed on the instruments and the exogenous variables (\emph{first stage}), then the outcome on the predicted value and the exogenous variables (\emph{second stage}).
 
+The following graph sums up these two conditions. The instrument $Z$ acts on the treatment $D$; an unobserved factor $U$, such as motivation, acts both on the treatment and on the outcome $Y$, which makes the treatment endogenous; the instrument has no path to the outcome other than the one going through the treatment, and it is not linked to the unobserved factor.
+\begin{center}
+\begin{tikzpicture}[v/.style={draw, circle, minimum size=1.05cm, font=\normalsize}, lab/.style={font=\small, align=center}, fleche/.style={->, >=stealth, thick}]
+\node[v] (z) at (0,0) {$Z$};
+\node[v] (d) at (3.8,0) {$D$};
+\node[v] (y) at (7.6,0) {$Y$};
+\node[v, dashed] (u) at (5.7,2.1) {$U$};
+\node[lab] at (5.7,3.1) {facteur inobservé};
+\draw[fleche] (z) -- node[lab, above] {pertinence} (d);
+\draw[fleche] (d) -- node[lab, above] {effet cherché} (y);
+\draw[fleche, dashed] (u) -- (d);
+\draw[fleche, dashed] (u) -- (y);
+\draw[fleche, dotted, chapc] (z) to[bend right=28] node[lab, below, text=chapc] {chemin exclu~: aucun effet direct de $Z$ sur $Y$ (exogénéité)} (y);
+\end{tikzpicture}
+\end{center}
+
 \begin{prop}[Wald estimator]
 In the model $Y_i=a+bX_i+u_i$, with a single instrument $Z_i$, the instrumental variables estimator is the ratio between the coefficient of the regression of $Y_i$ on $Z_i$ (\emph{reduced form}) and that of the regression of $X_i$ on $Z_i$ (\emph{first stage}):
 $$\widehat{b}_{\text{VI}}=\dfrac{\widehat{\text{\textbf{Cov}}}(Z,Y)}{\widehat{\text{\textbf{Cov}}}(Z,X)}=\dfrac{\widehat{\text{\textbf{Cov}}}(Z,Y)/\widehat{\text{\textbf{Var}}}(Z)}{\widehat{\text{\textbf{Cov}}}(Z,X)/\widehat{\text{\textbf{Var}}}(Z)}$$
@@ -19,9 +35,15 @@ The instrumental variables estimator sets to zero the empirical covariance betwe
 
 The effect of $X$ on $Y$ is therefore the effect of the instrument on $Y$, divided by the effect of the instrument on $X$. When the instrument has almost no effect on $X$, the denominator is close to 0: this is the weak instruments problem.
 
+\begin{appli}
+In the cigarettes example treated below, suppose that a rise in the specific tax increases the real price of a pack by 8\% and reduces consumption by 10\%. The price elasticity estimated by instrumental variables then equals $-10/8=-1{,}25$. The tax only serves to isolate a variation in price that does not originate in demand, and the effect of the tax on consumption is related to its effect on the price.
+\end{appli}
+
 \subsubsection{Weak instruments and tests}
 
 A weak instrument makes the estimator very imprecise, and biased towards least squares even in large samples. \citet{StaigerStock1997} propose to judge the strength of the instruments by the F statistic of the test of nullity of their coefficients in the first stage: a value below 10 signals weak instruments. When there are more instruments than endogenous variables, their consistency can be tested by the overidentification test of \citet{Sargan1958}: if all are exogenous, they must lead to similar estimates. This test never validates the exogeneity of a single instrument; it is justified by economic reasoning. Finally, the Wu-Hausman test compares least squares and instrumental variables: if they do not differ significantly, the variable is not considered endogenous.
+
+The Wald estimator helps to understand these two defects. When the effect of the instrument on the endogenous variable is close to zero, small estimation errors in the denominator produce very large variations in the ratio, and a correlation, even a weak one, between the instrument and the disturbance is amplified by the division. In a finite sample, the first stage also fits part of the noise of the endogenous variable, so that the predicted value remains slightly correlated with the disturbance: the less informative the instrument, the more this noise dominates, and the closer the estimator gets to least squares.
 
 \begin{code}
 The \texttt{CigarettesSW} dataset of the \texttt{AER} package gives, for the 48 contiguous states of the United States in 1985 and 1995, cigarette consumption per capita, the price and the taxes. The price is endogenous, because it results from the equilibrium between supply and demand. Taxes, set by the states, change the price without being determined by the demand of each year: they serve as instruments to estimate the price elasticity of demand in 1995:
@@ -64,6 +86,21 @@ $$\dfrac{\E{Y_i\,|\,Z_i=1}-\E{Y_i\,|\,Z_i=0}}{\E{D_i\,|\,Z_i=1}-\E{D_i\,|\,Z_i=0
 
 The estimator therefore measures the local average treatment effect (LATE): the effect on compliers, who cannot be identified individually. Two valid instruments can thus give different estimates, because they do not move the same individuals. In the cigarettes example, the estimated elasticity is that of demand in the face of the price variations induced by taxes.
 
+Four types of individuals are indeed distinguished according to their reaction to the instrument:
+\begin{itemize}[leftmargin=*]
+\item The \emph{always-takers} receive the treatment whatever the value of the instrument: $D_i(0)=D_i(1)=1$.
+\item The \emph{never-takers} never receive it: $D_i(0)=D_i(1)=0$.
+\item The \emph{compliers} receive it if, and only if, the instrument equals 1.
+\item The \emph{defiers} receive it if, and only if, the instrument equals 0; the monotonicity assumption rules out their existence.
+\end{itemize}
+The instrument changes the treatment of neither the always-takers nor the never-takers: their outcomes are, on average, the same in the two groups defined by the instrument, and they vanish from the difference of the means. Only the compliers contribute to the numerator as well as to the denominator.
+
+\begin{appli}
+Training vouchers are allocated by lottery. Among the people who receive a voucher, 60\% take the training; among the others, 10\% take it anyway, at their own expense. There are therefore 10\% always-takers, 50\% compliers and 40\% never-takers. If the mean income of the people who received a voucher exceeds that of the others by 1~000 euros, the Wald estimator equals $1\,000/(0{,}6-0{,}1)=2\,000$ euros: this is the average effect of the training on the compliers, the people whom the voucher persuaded to train.
+\end{appli}
+
+The following figure represents these groups and shows that the Wald estimator recovers the effect on the compliers, whatever the effects on the other types.
+
 \subsection{Regression discontinuity}
 
 \subsubsection{Identification in the neighbourhood of a threshold}
@@ -87,6 +124,12 @@ $$\underset{x\to c^+}{\lim}\E{Y_i\,|\,X_i=x}-\underset{x\to c^-}{\lim}\E{Y_i\,|\
 \end{proof}
 
 The continuity assumption says that nothing else changes abruptly at the threshold. It fails if individuals can manipulate their score to cross the threshold: one then checks that the density of the score does not jump at the threshold, with the test of \citet{McCrary2008}, and that the observed characteristics of individuals are continuous at the threshold. The estimated effect is that of individuals close to the threshold, and does not generalise without further assumptions to individuals far from it. In a fuzzy design, the jump of the outcome divided by the jump of the probability of treatment estimates a local effect: this is the Wald estimator, with the instrument $\Ind_{\{X_i\geq c\}}$.
+
+Why compare only in the neighbourhood of the threshold? Far from the threshold, students with and without a grant differ by their mark, which directly influences their future results; near the threshold, they have almost the same mark, and differ hardly at all except by the grant. Being just above or just below the threshold is then largely a matter of chance in the exam: regression discontinuity exploits a form of local random assignment.
+
+\begin{appli}
+In a fuzzy design, the grant is awarded on application, and the mark only changes the probability of obtaining it. If this probability goes from 20\% just below the threshold to 80\% just above it, and the following year's mark jumps by 0.6 point at the threshold, the effect of the grant equals $0{,}6/(0{,}8-0{,}2)=1$ point for the students whose crossing of the threshold changes the treatment.
+\end{appli}
 
 \subsubsection{Estimation by local regression}
 
@@ -127,6 +170,10 @@ The \emph{conditional independence} assumption states that, conditionally on the
 
 Under these assumptions, each treated individual can be compared with untreated individuals who have the same characteristics. With many variables, finding individuals identical on all of them is impossible. \citet{RosenbaumRubin1983} show that it is enough to match them on a single number, the propensity score.
 
+\begin{appli}
+A training programme mainly attracts young people: 80\% of the beneficiaries are under 30, against 30\% of the non-beneficiaries. Now young people earn less than the others, with or without training. Comparing the mean incomes of the two groups therefore amounts to comparing mostly young people with mostly older people. Matching instead compares each young beneficiary with a young non-beneficiary and each older beneficiary with an older non-beneficiary, then averages the gaps by weighting each age class by its share among the beneficiaries, 80\% and 20\%. If the training raises income by 1~500 euros among young people and by 500 euros among older people, the average effect on the treated equals $0{,}8\times 1\,500+0{,}2\times 500=1\,300$ euros.
+\end{appli}
+
 \begin{prop}[Property of the propensity score]
 If $Y_i(0)\perp D_i\,|\,\textbf{x}_i$, then $Y_i(0)\perp D_i\,|\,p(\textbf{x}_i)$.
 \end{prop}
@@ -142,6 +189,8 @@ If $Y_i(0)\perp D_i\,|\,\textbf{x}_i$, then $Y_i(0)\perp D_i\,|\,p(\textbf{x}_i)
 \subsubsection{Implementation and limits}
 
 The propensity score is estimated by a logistic regression of treatment on the characteristics, then each treated individual is associated with the untreated individual whose score is closest, possibly with replacement. The average effect on the treated is the mean difference in outcomes between the treated and their controls. \emph{Balance} is then checked: after matching, the characteristics of the two groups must be close, which is measured by the difference in means divided by the standard deviation; an absolute value below 0.1, or at most 0.25, is considered satisfactory. Matching corrects only observed differences: if an unobserved factor, such as motivation, influences both participation and the outcome, the estimate remains biased. \citet{LaLonde1986} showed that non-experimental methods could deviate sharply from the result of a randomised experiment on the same beneficiaries; \citet{DehejiaWahba1999} showed that careful propensity score matching came close to it.
+
+The following figure shows the two checks to be carried out. First, one compares the distributions of the propensity score among the treated and among the non-treated: where the treated have scores that almost no non-treated individual reaches, common support is lacking, and matching relies on a few controls reused many times. Next, one checks that after matching, the distributions of the two groups overlap.
 
 \begin{code}
 The \texttt{lalonde} dataset of the \texttt{MatchIt} package compares 185 beneficiaries of a US employment programme of the 1970s, whose effect was measured by a randomised experiment, with 429 non-beneficiaries drawn from a general survey. The variable \texttt{re78} is 1978 earnings, in dollars; the others describe age, education, origin, family situation and earnings in 1974 and 1975:
@@ -177,6 +226,10 @@ $$\widehat{\tau}_t=Y_{1t}-\dsum{j=2}{J+1}w_jY_{jt}$$
 
 The constraints rule out extrapolation: the synthetic unit is an average of existing units, and many weights are zero, which makes it possible to read which units make up the control. The method assumes that the treated unit lies “inside” the control units: an extreme unit cannot be reproduced.
 
+\begin{appli}
+A treated region had, during the three years preceding the policy, an outcome of 10, 12 and 14. Two control regions had 8, 9 and 10 for one, 14, 18 and 22 for the other: their simple mean, 11, 13.5 and 16, grows faster than the treated region. With the weights 2/3 and 1/3, the synthetic region has outcomes $\frac{2}{3}\times 8+\frac{1}{3}\times 14=10$, then 12 and 14: it exactly reproduces the past trajectory. The following year, the two controls reach 11 and 26, and the synthetic region $\frac{2}{3}\times 11+\frac{1}{3}\times 26=16$; if the treated region reaches 15, the estimated effect is $-1$. The differences in differences with the mean of the controls would give $(15-12)-(18{,}5-13{,}5)=-2$, because this mean grows faster than the treated region.
+\end{appli}
+
 \begin{prop}[Factor model and absence of bias]
 Assume that, without the policy, $Y_{jt}(0)=\delta_t+\lambda_t\mu_j+\varepsilon_{jt}$, where $\delta_t$ is a common trend, $\mu_j$ an unobserved characteristic of unit $j$, whose effect $\lambda_t$ varies over time, and where the $\varepsilon_{jt}$ have zero expectation. If the weights satisfy $\sum_{j=2}^{J+1}w_j\mu_j=\mu_1$, then, for every $t$:
 $$\E{Y_{1t}(0)-\dsum{j=2}{J+1}w_jY_{jt}}=0$$
@@ -191,6 +244,8 @@ Difference-in-differences with the mean of the control units corresponds to equa
 \subsubsection{Estimation and placebo inference}
 
 With a single treated unit, the usual standard errors make no sense. One proceeds by \emph{placebos}: the method is applied to each control unit as if it had been treated, and the gap of the truly treated unit is compared with the distribution of placebo gaps. Units are ranked by the ratio between the root mean squared gap after the policy and the root mean squared gap before; if the treated unit ranks $r$ among the $J+1$ units, the p-value is $r/(J+1)$.
+
+The following figure simulates the method. Before the policy, the synthetic region closely follows the treated region, whereas the mean of the control regions moves away from it; afterwards, the gap between the treated region and the synthetic region estimates the effect. The placebo trajectories, obtained by fictitiously treating each control region, show the size of the gaps observed without any policy.
 
 \begin{code}
 We simulate 21 regions observed for 20 years, according to a factor model whose effect grows over time. Region 1, highly exposed to the factor, adopts a policy from year 16, which reduces its outcome by 1.5: this is the effect to be recovered.
@@ -228,6 +283,24 @@ The synthetic region combines two regions, 15 and 19, with weights of 0.46 and 0
 \subsection{Conclusion: choosing an evaluation method}
 
 All evaluation methods seek to reconstruct the outcome that the beneficiaries would have obtained without the policy. None does so without an assumption: the choice depends on how treatment was assigned, and each method estimates an effect specific to a population.
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.3cm and 0.7cm, every node/.style={draw, rounded corners, align=center, font=\small\hyphenpenalty=10000\exhyphenpenalty=10000, inner sep=5pt, minimum height=1cm}, q/.style={text width=6.6cm}, m/.style={text width=4.2cm, fill=chapa!8}, fleche/.style={->, >=stealth, thick}]
+\node[q] (a) {Le traitement est attribué par tirage au sort};
+\node[m, right=of a] (a2) {Comparaison des moyennes (expérience aléatoire)};
+\node[q, below=of a] (b) {Le traitement dépend d'un score et d'un seuil connus};
+\node[m, right=of b] (b2) {Régression sur discontinuité};
+\node[q, below=of b] (c) {Une source de variation extérieure modifie le traitement sans agir directement sur le résultat};
+\node[m, right=of c] (c2) {Variables instrumentales};
+\node[q, below=of c] (d) {Des groupes traités et non traités sont observés avant et après la politique};
+\node[m, right=of d] (d2) {Doubles différences};
+\node[q, below=of d] (e) {Une seule unité est traitée, et elle est observée longtemps avant la politique};
+\node[m, right=of e] (e2) {Contrôle synthétique};
+\node[q, below=of e] (f) {Seules des caractéristiques observées expliquent l'accès au traitement};
+\node[m, right=of f] (f2) {Appariement sur le score de propension};
+\foreach \x in {a,b,c,d,e,f} \draw[fleche] (\x) -- (\x2);
+\end{tikzpicture}
+\end{center}
 
 \subsubsection{Five methods}
 

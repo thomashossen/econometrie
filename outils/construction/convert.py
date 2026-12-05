@@ -28,6 +28,7 @@ FILES = [
     ('site:cp', '7'),
     ('chap97_exercices.tex', 'A'),
     ('chap98_intro_ia.tex', 'B'),
+    ('ia:IAF', 'IAF'),
     ('ia:IA2', 'IA2'),
     ('ia:IA3', 'IA3'),
     ('ia:IA4', 'IA4'),
@@ -567,6 +568,10 @@ def exercice_trading(pages):
     return pages
 
 
+# numéros affichés des chapitres du cours d'intelligence artificielle (le chapitre 1 est l'ancien B.1)
+CHAPITRES_IA = {'F': '2', '2': '3', '3': '4', '4': '5', '5': '6'}
+
+
 def renumeroter(pages):
     """Numérotation propre à chaque cours, distincte de celle du PDF.
 
@@ -627,9 +632,10 @@ def renumeroter(pages):
                 p['achap'] = '1'
                 p['niv'] = 'chapter' if p['kind'] == 'section' else 'section'
             else:
-                # chapitres 2 à 4 (IA2.1.1 -> 2.1.1)
-                p['aff'] = n[2:]
-                p['achap'] = p['aff'].split('.')[0]
+                # chapitres 2 à 6 : les fondements (IAF) puis IA2 à IA5 (IA2.1.1 -> 3.1.1)
+                m = re.match(r'IA([A-Z0-9])(.*)$', n)
+                p['achap'] = CHAPITRES_IA[m.group(1)]
+                p['aff'] = p['achap'] + m.group(2)
         elif c == 'data-mining':
             if n == 'B.8' or n.startswith('B.8.'):
                 # annales supprimées : générateurs dans les pages, QCM découpé en trois exercices
@@ -782,6 +788,11 @@ def main():
     for p in pages:
         if p.get('course') == 'econometrie' and p.get('body') and p.get('num') in ECP.TITRES:
             p['body'] = ECP.restructurer(p['num'], p['body'])
+    # pages trop longues découpées en plusieurs pages (eclatements.py)
+    import eclatements as ECL
+    pages, _ecl = ECL.eclater(pages)
+    with open(os.path.join(WORK, 'eclatements.json'), 'w', encoding='utf-8') as fh:
+        json.dump(_ecl, fh, ensure_ascii=False, indent=1)
     if LANG == 'en':
         from i18n import traduire as TRAD
         TRAD.traduire_pages(pages)

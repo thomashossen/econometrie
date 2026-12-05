@@ -1,0 +1,126 @@
+\subsection{Interpréter un modèle d'apprentissage}
+
+Une forêt aléatoire de 500 arbres, un modèle de boosting ou un réseau de neurones prédisent souvent mieux qu'une régression logistique, mais leur règle de décision ne se lit plus : ce sont des boîtes noires. Cette page présente les méthodes qui permettent de les interpréter malgré tout : l'importance des variables par permutation, la dépendance partielle et les courbes individuelles, puis les valeurs de Shapley, qui expliquent une prédiction particulière. Toutes s'appliquent à n'importe quel modèle, puisqu'elles n'utilisent que ses prédictions.
+
+\subsubsection{Pourquoi et comment interpréter un modèle}
+
+Il faut souvent justifier une prédiction : devant un client dont le crédit est refusé, un médecin qui décide d'un examen, un régulateur. Le règlement général sur la protection des données encadre les décisions entièrement automatisées, et le règlement européen sur l'intelligence artificielle impose transparence et supervision humaine aux systèmes à haut risque. Interpréter sert aussi à contrôler le modèle lui-même : on découvre ainsi qu'il s'appuie sur une variable qui ne devrait pas compter, sur une \emph{fuite d'information}, c'est-à-dire une variable connue seulement après l'événement à prédire, ou qu'il traite différemment deux groupes de la population.
+
+On distingue deux formes d'interprétabilité. Un modèle est \emph{interprétable par construction} lorsque sa règle se lit directement : les coefficients d'une régression linéaire ou logistique, les branches d'un arbre peu profond. Les méthodes \emph{a posteriori}, au contraire, s'appliquent à un modèle déjà estimé, quel qu'il soit, en observant comment ses prédictions réagissent lorsqu'on modifie les variables : on les dit agnostiques. On distingue aussi l'interprétation \emph{globale}, qui décrit le comportement moyen du modèle, de l'interprétation \emph{locale}, qui explique une prédiction donnée.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Méthode & Portée & Question traitée\\
+\hline
+Importance par permutation & globale & quelles variables le modèle utilise-t-il ?\\
+Dépendance partielle & globale & comment la prédiction varie-t-elle avec une variable ?\\
+Courbes individuelles & individuelle & cette variation est-elle la même pour tous ?\\
+Valeurs de Shapley & locale & pourquoi cette prédiction-ci ?\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{L'importance des variables par permutation}
+
+\begin{defi}[Importance par permutation]
+Soit $\widehat{f}$ un modèle estimé et $e_0$ son erreur sur un jeu de test, mesurée par une fonction de perte. On permute aléatoirement les valeurs de la $j$-ème variable entre les individus du jeu de test, les autres variables restant inchangées, et l'on note $e_j$ l'erreur du modèle sur ces données permutées. L'\emph{importance par permutation} de la variable $j$ est $I_j:=e_j-e_0$, moyennée sur plusieurs permutations.
+\end{defi}
+
+La permutation conserve la distribution de la variable, mais rompt son lien avec la variable à prédire et avec les autres variables. Si le modèle n'utilise pas la variable, ses prédictions ne changent pas, et l'importance est nulle aux fluctuations près ; s'il s'appuie fortement sur elle, ses prédictions se dégradent. La méthode ne demande aucun nouvel entraînement : elle ne fait qu'interroger le modèle.
+
+\begin{appli}
+Cinq individus ont pour variables $x_1$ égale à 1, 2, 3, 4 et 5, $x_2$ égale à 3, 1, 4, 1 et 5, et pour réponses 2, 4, 6, 8 et 10. Le modèle $\widehat{f}(x_1,x_2)=2x_1$ prédit parfaitement : son erreur quadratique moyenne vaut $e_0=0$. Si l'on permute $x_1$, par exemple en 3, 1, 5, 2 et 4, les prédictions deviennent 6, 2, 10, 4 et 8, et l'erreur quadratique moyenne vaut $(16+4+16+16+4)/5=11{,}2$ : l'importance de $x_1$ vaut 11,2. Permuter $x_2$ ne change aucune prédiction, puisque le modèle ne l'utilise pas : son importance est nulle.
+\end{appli}
+
+Trois précautions s'imposent. L'importance se calcule sur un jeu de test : sur le jeu d'entraînement, elle récompenserait les variables dont le modèle s'est servi pour apprendre le bruit. Lorsque deux variables sont fortement corrélées, permuter l'une crée des individus irréalistes, par exemple une femme de 22 ans qui a eu dix grossesses, et l'importance peut être surestimée ; à l'inverse, si les deux variables portent la même information, le modèle peut se reporter sur l'autre, et chacune paraît peu importante. Enfin, l'importance décrit le modèle et non le phénomène : une variable inutile au modèle peut être liée à la variable à prédire, et une variable importante n'a pas pour autant d'effet causal. L'importance fondée sur l'impureté, fournie par les forêts aléatoires de \citet{Breiman2001}, mesure quant à elle la part de la réduction de l'impureté due à chaque variable dans les arbres : calculée sur le jeu d'entraînement, elle favorise les variables continues, qui offrent beaucoup de seuils de découpage.
+
+\subsubsection{Dépendance partielle et courbes individuelles}
+
+\begin{defi}[Dépendance partielle]
+On note $\textbf{x}_{i,-j}$ le vecteur des variables de l'individu $i$ autres que la $j$-ème. La \emph{courbe individuelle} de l'individu $i$ est la fonction $z\mapsto\widehat{f}\left(z,\textbf{x}_{i,-j}\right)$, qui donne la prédiction obtenue en remplaçant sa $j$-ème variable par $z$. La \emph{fonction de dépendance partielle} de la variable $j$ en est la moyenne :
+$$\overline{f}_j(z):=\dfrac{1}{n}\dsum{i=1}{n}\widehat{f}\left(z,\textbf{x}_{i,-j}\right)$$
+\end{defi}
+
+La dépendance partielle, introduite par \citet{Friedman2001}, montre comment la prédiction moyenne varie avec une variable, les autres gardant les valeurs observées : c'est l'analogue, pour une boîte noire, de la lecture d'un coefficient de régression. Les courbes individuelles, proposées par \citet{Goldstein2015}, en détaillent la composition.
+
+\begin{prop}[Modèle additif]
+Si le modèle est additif en la variable $j$, c'est-à-dire si $\widehat{f}(\textbf{x})=g_j(x_j)+h\left(\textbf{x}_{-j}\right)$ pour deux fonctions $g_j$ et $h$, alors toutes les courbes individuelles sont parallèles, et la fonction de dépendance partielle est égale à $g_j$ à une constante près.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Courbes individuelles.} La courbe de l'individu $i$ vaut $z\mapsto g_j(z)+h\left(\textbf{x}_{i,-j}\right)$ : elle se déduit de $g_j$ par une translation verticale de $h\left(\textbf{x}_{i,-j}\right)$, qui ne dépend pas de $z$.
+\item \textsc{Dépendance partielle.} En faisant la moyenne sur les individus, on obtient $\overline{f}_j(z)=g_j(z)+c$, avec $c:=\frac{1}{n}\sum_{i=1}^nh\left(\textbf{x}_{i,-j}\right)$.
+\end{itemize}
+\end{proof}
+
+Lorsque la variable interagit avec d'autres, les courbes individuelles ne sont plus parallèles, et leur moyenne peut masquer des comportements opposés : si une variable augmente la prédiction pour la moitié des individus et la diminue autant pour l'autre moitié, la dépendance partielle est plate, alors que la variable compte beaucoup. On représente donc la dépendance partielle avec un échantillon de courbes individuelles. La figure suivante le montre sur un modèle simulé. Comme l'importance par permutation, la dépendance partielle évalue le modèle en des points parfois irréalistes lorsque les variables sont corrélées.
+
+\subsubsection{Expliquer une prédiction : les valeurs de Shapley}
+
+Pour expliquer pourquoi le modèle prédit $\widehat{f}(\textbf{x})$ pour un individu $\textbf{x}$, on cherche à répartir l'écart entre cette prédiction et la prédiction moyenne entre les variables. \citet{Shapley1953} a résolu un problème analogue en théorie des jeux coopératifs : partager équitablement le gain d'une coalition entre ses membres. On note $N$ l'ensemble des $p$ variables et, pour toute partie $S$ de $N$, $v(S)$ la prédiction moyenne obtenue lorsque les variables de $S$ prennent les valeurs de l'individu $\textbf{x}$ et les autres celles des individus de référence $\textbf{x}_1,\ldots,\textbf{x}_n$ :
+$$v(S):=\dfrac{1}{n}\dsum{i=1}{n}\widehat{f}\left(\textbf{x}_S,\textbf{x}_{i,-S}\right)$$
+Ainsi, $v(\emptyset)$ est la prédiction moyenne et $v(N)=\widehat{f}(\textbf{x})$.
+
+\begin{defi}[Valeurs de Shapley]
+La valeur de Shapley de la variable $j$ pour l'individu $\textbf{x}$ est :
+$$\varphi_j:=\dsum{S\subseteq N\setminus\{j\}}{}\dfrac{|S|!\,(p-|S|-1)!}{p!}\Big(v\left(S\cup\{j\}\right)-v(S)\Big)$$
+\end{defi}
+
+La différence $v(S\cup\{j\})-v(S)$ est la contribution marginale de la variable $j$ lorsqu'on la révèle après celles de $S$. Le poids $|S|!\,(p-|S|-1)!/p!$ est la proportion des $p!$ ordres de révélation des variables dans lesquels la variable $j$ arrive juste après celles de $S$ : la valeur de Shapley est la contribution marginale moyenne de la variable, sur tous les ordres possibles.
+
+\begin{prop}[Propriétés des valeurs de Shapley]
+Les valeurs de Shapley vérifient les propriétés suivantes :
+\begin{itemize}[leftmargin=*]
+\item Leur somme est l'écart entre la prédiction et la prédiction moyenne : $\sum_{j=1}^p\varphi_j=\widehat{f}(\textbf{x})-v(\emptyset)$.
+\item Une variable dont la contribution marginale est nulle quelle que soit la partie $S$ a une valeur de Shapley nulle.
+\item Pour un modèle linéaire $\widehat{f}(\textbf{x})=b_0+\sum_{k=1}^pb_kx_k$, on a $\varphi_j=b_j\left(x_j-\overline{x}_j\right)$, où $\overline{x}_j$ est la moyenne de la $j$-ème variable sur les individus de référence.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Somme.} Pour un ordre donné des variables, la somme des contributions marginales successives est télescopique : elle vaut $v(N)-v(\emptyset)$. La valeur de Shapley de chaque variable étant sa contribution moyenne sur tous les ordres, la somme des valeurs de Shapley est la moyenne de ces sommes, soit $v(N)-v(\emptyset)$.
+\item \textsc{Variable sans effet.} Toutes les différences de la définition sont nulles.
+\item \textsc{Modèle linéaire.} On a $v(S)=b_0+\sum_{k\in S}b_kx_k+\sum_{k\notin S}b_k\overline{x}_k$. Pour toute partie $S$ ne contenant pas $j$, la contribution marginale $v(S\cup\{j\})-v(S)$ vaut donc $b_j\left(x_j-\overline{x}_j\right)$. Comme les poids de la définition sont des proportions d'ordres, leur somme vaut 1, d'où le résultat.
+\end{itemize}
+\end{proof}
+
+\begin{appli}
+Un modèle utilise deux variables, la glycémie et l'âge. La prédiction moyenne vaut $v(\emptyset)=0{,}30$. En fixant la seule glycémie à celle d'une patiente, on obtient $v(\{\text{glycémie}\})=0{,}50$ ; en fixant le seul âge, $v(\{\text{âge}\})=0{,}40$ ; en fixant les deux, la prédiction de la patiente, $v(N)=0{,}70$. Avec deux variables, chaque ordre de révélation a le poids $1/2$. La glycémie apporte 0,20 si elle est révélée en premier et $0{,}70-0{,}40=0{,}30$ si elle l'est en second : $\varphi_{\text{glycémie}}=(0{,}20+0{,}30)/2=0{,}25$. De même, $\varphi_{\text{âge}}=(0{,}10+0{,}20)/2=0{,}15$. La somme, 0,40, est bien l'écart entre 0,70 et 0,30 ; l'interaction entre les deux variables, qui vaut $0{,}70-0{,}50-0{,}40+0{,}30=0{,}10$, est partagée à égalité.
+\end{appli}
+
+Le calcul exact demande d'évaluer $v$ sur les $2^p$ parties de $N$, ce qui devient impossible au-delà d'une vingtaine de variables. La méthode SHAP de \citet{LundbergLee2017} l'approche par échantillonnage, ou le calcule exactement pour les arbres. La méthode LIME de \citet{Ribeiro2016} suit une autre voie : elle ajuste, autour de l'individu, un modèle linéaire simple aux prédictions de la boîte noire. Ces explications décrivent le modèle, et non le monde : une forte contribution de la glycémie dit que le modèle s'appuie sur elle pour cette patiente, non qu'une baisse de la glycémie réduirait son risque. Elles dépendent aussi du choix des individus de référence et sont fragiles lorsque les variables sont corrélées.
+
+\begin{code}
+On reprend les données \texttt{Pima.tr} et \texttt{Pima.te} du package \texttt{MASS}, déjà utilisées pour le boosting : on entraîne une forêt aléatoire sur les 200 femmes du jeu d'entraînement, on mesure l'importance des variables par permutation sur les 332 femmes du jeu de test, avec le score de Brier, erreur quadratique moyenne des probabilités prédites, puis on calcule la dépendance partielle et les valeurs de Shapley exactes de la première femme du jeu de test :
+
+\begin{lstlisting}
+library(MASS) # Données Pima.tr et Pima.te
+library(randomForest)
+train <- Pima.tr; test <- Pima.te
+x <- c("npreg", "glu", "bp", "skin", "bmi", "ped", "age")
+set.seed(1)
+rf <- randomForest(type ~ npreg + glu + bp + skin + bmi + ped + age, data = train, ntree = 500)
+brier <- function(d) mean((predict(rf, d, type = "prob")[, "Yes"] - (d$type == "Yes"))^2) # Score de Brier
+e0 <- brier(test)
+set.seed(2)
+imp <- sapply(x, function(v) mean(replicate(20, { d <- test; d[[v]] <- sample(d[[v]]); brier(d) - e0 })))
+round(sort(imp, decreasing = TRUE), 4) # Importance par permutation (moyenne de 20 permutations)
+round(importance(rf)[, 1], 1) # Importance fondée sur l'impureté (indice de Gini)
+dp <- function(v, z) sapply(z, function(a) { d <- train; d[[v]] <- a; mean(predict(rf, d, type = "prob")[, "Yes"]) })
+round(dp("glu", c(80, 100, 120, 140, 160, 180)), 3) # Dépendance partielle à la glycémie
+round(dp("age", c(25, 35, 45, 55)), 3) # Dépendance partielle à l'âge
+x1 <- test[1, x] # Femme dont on explique la prédiction
+v <- function(S) { d <- train[, x]; for (j in S) d[[j]] <- x1[[j]]; mean(predict(rf, d, type = "prob")[, "Yes"]) }
+p <- length(x); phi <- setNames(numeric(p), x)
+for (m in 0:(p - 1)) for (S in combn(seq_len(p), m, simplify = FALSE)) { # Toutes les parties S de taille m
+  w <- factorial(m) * factorial(p - m - 1) / factorial(p); vS <- v(x[S])
+  for (j in setdiff(seq_len(p), S)) phi[j] <- phi[j] + w * (v(x[c(S, j)]) - vS) }
+round(phi, 3) # Valeurs de Shapley
+c(v(character(0)), predict(rf, test[1, ], type = "prob")[, "Yes"], sum(phi))
+\end{lstlisting}
+
+Le score de Brier de la forêt vaut 0,157 sur le jeu de test. Permuter la glycémie le dégrade de 0,046, l'âge de 0,011, l'indice de masse corporelle de 0,007 et les antécédents familiaux de 0,005 ; les autres variables n'ont qu'un effet négligeable, voire légèrement négatif, ce qui traduit une importance nulle aux fluctuations près. L'importance fondée sur l'impureté place aussi la glycémie en tête, mais elle donne à l'épaisseur du pli cutané ou à la pression artérielle un poids comparable à celui du nombre de grossesses, alors que leur importance par permutation est nulle. La dépendance partielle montre que la probabilité moyenne de diabète prédite passe de 0,20 pour une glycémie de 80 à 0,60 pour une glycémie de 180, avec une hausse marquée entre 120 et 140, et de 0,28 à 25 ans à 0,49 à 55 ans. La première femme du jeu de test, âgée de 50 ans, avec une glycémie de 148 et un indice de masse corporelle de 33,6, a une probabilité prédite de 0,76, contre 0,34 en moyenne. L'âge y contribue pour 0,15, la glycémie pour 0,12, les antécédents familiaux pour 0,10 et l'indice de masse corporelle pour 0,05 ; la pression artérielle fait baisser la prédiction de 0,03. La somme des sept valeurs de Shapley, 0,42, est bien l'écart entre 0,76 et 0,34.
+\end{code}

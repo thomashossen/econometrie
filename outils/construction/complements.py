@@ -144,7 +144,7 @@ Q['3.5.1'] = [('Les MCG s’appliquent quand la matrice de variance-covariance d
                'Si \\(\\boldsymbol{\\Omega}\\) doit être estimée, on parle de MCQG.')]
 Q['3.5.2'] = [('Sous hétéroscédasticité, les estimateurs des MCO sont :', ['biaisés', 'sans biais mais plus de variance minimale', 'nuls', 'toujours les meilleurs'], 1,
                'L’absence de biais ne dépend pas de la variance des perturbations ; l’optimalité, si.')]
-Q['3.5.3'] = [('Dans un processus AR(1) \\(u_t=\\rho u_{t-1}+\\varepsilon_t\\), la condition de stationnarité est :', ['\\(\\rho>1\\)', '\\(|\\rho|<1\\)', '\\(\\rho=0\\)', '\\(\\rho<0\\)'], 1,
+Q['3.5.3'] = [('Dans un processus AR(1) \\(u_t=\\rho u_{t-1}+v_t\\), la condition de stationnarité est :', ['\\(\\rho>1\\)', '\\(|\\rho|<1\\)', '\\(\\rho=0\\)', '\\(\\rho<0\\)'], 1,
                'Au-delà, la variance explose.')]
 Q['3.6.1'] = [('Un symptôme classique de quasi-multicolinéarité est :', ['un \\(R^2\\) élevé avec des coefficients individuellement non significatifs', 'un \\(R^2\\) nul', 'des résidus tous positifs', 'une statistique de Durbin-Watson égale à 2'], 0,
                'Les régresseurs expliquent bien \\(Y\\) ensemble, mais leurs effets propres sont mal séparés.'),
@@ -396,11 +396,11 @@ Q['B.9.3'] = [('Le drawdown maximal d’une stratégie mesure :', ['son gain max
 # =============================================================================
 R['D.1.1'] = ['Le modèle de probabilité linéaire peut prédire des probabilités hors de \\([0,1]\\) et a des perturbations hétéroscédastiques.',
               'Un modèle à indice pose \\(\\mathbb{P}(Y_i=1)=F(\\textbf{x}_i^T\\textbf{b})\\), où \\(F\\) est une fonction de répartition : logistique pour le logit, normale pour le probit.',
-              'On peut le lire comme une variable latente \\(Y_i^*=\\textbf{x}_i^T\\textbf{b}+\\varepsilon_i\\) dont on n’observe que le signe.']
+              'On peut le lire comme une variable latente \\(Y_i^*=\\textbf{x}_i^T\\textbf{b}+u_i\\) dont on n’observe que le signe.']
 Q['D.1.1'] = [('Quel défaut du modèle de probabilité linéaire les modèles logit et probit corrigent-ils ?', ['des coefficients biaisés par construction', 'des probabilités prédites qui peuvent sortir de \\([0,1]\\)', 'l’absence de constante', 'la multicolinéarité'], 1,
                'La fonction de répartition \\(F\\) ramène toujours l’indice dans \\([0,1]\\).'),
-              ('Dans le modèle à variable latente, on observe :', ['\\(Y_i^*\\)', 'seulement le signe de \\(Y_i^*\\), c’est-à-dire \\(Y_i\\)', 'l’erreur \\(\\varepsilon_i\\)', 'la probabilité \\(p_i\\)'], 1,
-               'C’est pourquoi l’échelle de \\(\\varepsilon_i\\) doit être fixée par convention.')]
+              ('Dans le modèle à variable latente, on observe :', ['\\(Y_i^*\\)', 'seulement le signe de \\(Y_i^*\\), c’est-à-dire \\(Y_i\\)', 'l’erreur \\(u_i\\)', 'la probabilité \\(p_i\\)'], 1,
+               'C’est pourquoi l’échelle de \\(u_i\\) doit être fixée par convention.')]
 R['D.1.2'] = ['Logit : \\(\\ln\\big(p_i/(1-p_i)\\big)=\\textbf{x}_i^T\\textbf{b}\\) ; le logarithme de la cote est linéaire.',
               'Une hausse d’une unité de \\(X_j\\) multiplie la cote par \\(\\mathrm{e}^{b_j}\\), le rapport des cotes (odds ratio).',
               'La fonction logistique vérifie \\(\\Lambda^{\\prime}=\\Lambda(1-\\Lambda)\\).']
@@ -455,13 +455,13 @@ R['D.3.3'] = ['Le test de Chow équivaut au test de Fisher de nullité des coeff
               'Cette écriture permet de voir quels coefficients changent et de tester la stabilité d’une partie seulement d’entre eux.']
 Q['D.3.3'] = [('Dans la formulation avec indicatrice \\(D\\), la pente de \\(X_1\\) dans le second sous-échantillon vaut :', ['\\(b_1\\)', '\\(\\delta_1\\)', '\\(b_1+\\delta_1\\)', '\\(b_1\\delta_1\\)'], 2,
                'Le coefficient de \\(DX_1\\) est l’écart de pente entre les deux sous-échantillons.')]
-R['D.4.1'] = ['Sous hétéroscédasticité, les MCO restent sans biais mais leur variance vaut \\((\\textbf{X}^T\\textbf{X})^{-1}\\textbf{X}^T\\boldsymbol{\\Sigma}\\textbf{X}(\\textbf{X}^T\\textbf{X})^{-1}\\).',
+R['D.4.1'] = ['Sous hétéroscédasticité, les MCO restent sans biais mais leur variance vaut \\(\\sigma_{\\textbf{u}}^2(\\textbf{X}^T\\textbf{X})^{-1}\\textbf{X}^T\\bm{\\Omega}_{\\textbf{u}}\\textbf{X}(\\textbf{X}^T\\textbf{X})^{-1}\\), où \\(\\sigma_{\\textbf{u}}^2\\bm{\\Omega}_{\\textbf{u}}=\\text{\\textbf{Var}}(\\textbf{u})\\).',
               'L’estimateur de White remplace \\(\\sigma_i^2\\) par \\(\\widehat{u}_i^2\\) : il donne les erreurs-types robustes à l’hétéroscédasticité.',
               'On garde les coefficients des MCO et on corrige seulement les erreurs-types, donc les tests.']
 Q['D.4.1'] = [('Utiliser des erreurs-types robustes modifie :', ['les coefficients estimés', 'les erreurs-types et donc les tests, mais pas les coefficients', 'le \\(R^2\\)', 'les résidus'], 1,
                'Les coefficients restent ceux des MCO.'),
               ('Sous homoscédasticité, la formule en sandwich se réduit à :', ['\\(\\sigma^2\\textbf{I}\\)', '\\(\\sigma^2(\\textbf{X}^T\\textbf{X})^{-1}\\)', '\\((\\textbf{X}^T\\textbf{X})^{-1}\\)', '0'], 1,
-               'Avec \\(\\boldsymbol{\\Sigma}=\\sigma^2\\textbf{I}_n\\), les facteurs se simplifient.')]
+               'Avec \\(\\bm{\\Omega}_{\\textbf{u}}=\\textbf{I}_n\\), les facteurs se simplifient.')]
 R['D.4.2'] = ['Les erreurs-types de Newey-West (HAC) sont robustes à l’hétéroscédasticité et à l’autocorrélation.',
               'Elles pondèrent les produits croisés des résidus décalés par des poids décroissants avec le retard.']
 Q['D.4.2'] = [('Les erreurs-types HAC de Newey-West sont surtout utiles :', ['en coupe transversale sans hétéroscédasticité', 'en séries temporelles aux erreurs autocorrélées', 'pour les modèles logit', 'pour l’ACP'], 1,
@@ -471,7 +471,7 @@ R['D.5.1'] = ['La prévision vaut \\(\\widehat{Y}_0=\\textbf{x}_0^T\\widehat{\\t
               'La prévision est d’autant moins précise que \\(\\textbf{x}_0\\) s’éloigne des données observées.']
 Q['D.5.1'] = [('Quand la taille de l’échantillon tend vers l’infini, la variance de l’erreur de prévision tend vers :', ['0', '\\(\\sigma^2\\)', '\\(2\\sigma^2\\)', 'l’infini'], 1,
                'L’erreur d’estimation disparaît, mais pas l’aléa \\(u_0\\) de la nouvelle observation.')]
-R['D.5.2'] = ['Intervalle de prévision : \\(\\widehat{Y}_0\\pm t_{1-\\alpha/2}(n-K)\\,\\widehat{\\sigma}\\,v_0^{1/2}\\), où \\(v_0=1+\\textbf{x}_0^T(\\textbf{X}^T\\textbf{X})^{-1}\\textbf{x}_0\\).',
+R['D.5.2'] = ['Intervalle de prévision : \\(\\widehat{Y}_0\\pm t_{\\alpha/2}(n-K)\\,\\widehat{\\sigma}\\,v_0^{1/2}\\), où \\(v_0=1+\\textbf{x}_0^T(\\textbf{X}^T\\textbf{X})^{-1}\\textbf{x}_0\\).',
               'L’intervalle de confiance de la valeur moyenne, sans le « 1 + », est toujours plus étroit.']
 Q['D.5.2'] = [('Pour prévoir les ventes d’un magasin donné le mois prochain, on utilise :', ['l’intervalle de confiance de la valeur moyenne', 'l’intervalle de prévision', 'l’intervalle de confiance de la pente', 'le \\(R^2\\)'], 1,
                'On prévoit une observation individuelle, qui comporte son propre aléa.'),

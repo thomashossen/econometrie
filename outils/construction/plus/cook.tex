@@ -1,17 +1,17 @@
 \subsubsection{Diagnostic : la distance de Cook}
 
-Le levier ne mesure qu'une influence potentielle : il dépend seulement des valeurs des régresseurs. Un point à fort levier situé dans l'alignement des autres ne modifie presque pas l'estimation, alors qu'un point à fort levier mal modélisé peut la déplacer fortement. Pour mesurer l'influence effective d'une observation, on compare les estimations obtenues avec et sans elle. On note $\widehat{\textbf{b}}_{(i)}$ l'estimateur des moindres carrés ordinaires calculé sans la $i$-ème observation, $\textbf{x}_i$ le vecteur colonne formé par la $i$-ème ligne de $\textbf{X}$ et $\widehat{\sigma}^2$ l'estimateur sans biais de la variance des perturbations.
+Le levier ne mesure qu'une influence potentielle : il dépend seulement des valeurs des régresseurs. Un point à fort levier situé dans l'alignement des autres ne modifie presque pas l'estimation, alors qu'un point à fort levier mal modélisé peut la déplacer fortement. Pour mesurer l'influence effective d'une observation, on compare les estimations obtenues avec et sans elle. On note $\widehat{\textbf{b}}_{(i)}$ l'estimateur des moindres carrés ordinaires calculé sans la $i$-ème observation, $\textbf{x}_i$ le vecteur colonne formé par la $i$-ème ligne de $\textbf{X}$ et $\widehat{\sigma^2}$ l'estimateur sans biais de la variance des perturbations.
 
 \begin{defi}[Distance de Cook]
 La distance de Cook de la $i$-ème observation mesure le déplacement des coefficients estimés lorsque l'on retire cette observation, pondéré par la matrice $\textbf{X}^T\textbf{X}$ et rapporté au nombre de coefficients :
-$$D_i:=\dfrac{\left(\widehat{\textbf{b}}-\widehat{\textbf{b}}_{(i)}\right)^T\textbf{X}^T\textbf{X}\left(\widehat{\textbf{b}}-\widehat{\textbf{b}}_{(i)}\right)}{(k+1)\,\widehat{\sigma}^2}$$
+$$D_i:=\dfrac{\left(\widehat{\textbf{b}}-\widehat{\textbf{b}}_{(i)}\right)^T\textbf{X}^T\textbf{X}\left(\widehat{\textbf{b}}-\widehat{\textbf{b}}_{(i)}\right)}{(k+1)\,\widehat{\sigma^2}}$$
 \end{defi}
 
 Comme $\textbf{X}\widehat{\textbf{b}}-\textbf{X}\widehat{\textbf{b}}_{(i)}$ est le vecteur des écarts entre les valeurs ajustées avec et sans la $i$-ème observation, le numérateur est aussi la somme des carrés de ces écarts : la distance de Cook mesure de combien l'ensemble des prévisions bouge quand on retire un seul point. Il n'est pas nécessaire de refaire $n$ régressions pour la calculer.
 
 \begin{prop}[Distance de Cook, levier et résidu]
 Pour toute observation $i$ telle que $h_{i,i}<1$, on a :
-$$D_i=\dfrac{\widehat{u}_i^2}{(k+1)\,\widehat{\sigma}^2}\times\dfrac{h_{i,i}}{\left(1-h_{i,i}\right)^2}$$
+$$D_i=\dfrac{\widehat{u}_i^2}{(k+1)\,\widehat{\sigma^2}}\times\dfrac{h_{i,i}}{\left(1-h_{i,i}\right)^2}$$
 \end{prop}
 
 \begin{proof}

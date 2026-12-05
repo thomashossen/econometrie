@@ -341,6 +341,52 @@ The neighbourhoods widen and link distinct dense regions; too small an \(\vareps
 Two core points located at a distance less than \(\varepsilon\) from each other can belong to two different clusters.
 @@ D88d8b14413
 They are linked, and the cluster that contains one extends to the other: they are always in the same cluster.
+@@ D8704435e06
+The permutation importance of a variable is the deterioration of the error on the test set when its values are permuted among the individuals: it measures the use the model makes of the variable, not its causal effect.
+@@ Dcdfd35b354
+The partial dependence of a variable is the mean of the individual curves \(z\mapsto\widehat{f}(z,\textbf{x}_{i,-j})\); non-parallel individual curves signal an interaction that the mean can hide.
+@@ D4467b1c214
+Shapley values share the gap between a prediction and the average prediction among the variables: each is the average marginal contribution of the variable over all orders of revelation, and their sum is exactly this gap.
+@@ Dadcf041b7f
+The permutation importance of a variable is preferably computed:
+@@ D4eba199c97
+on the training set
+@@ D25ce0bf583
+on the test set
+@@ D2260d10a8f
+on the coefficients of the model
+@@ D87bc651170
+without the model
+@@ Dad72fa7783
+On the training set, it would reward the variables the model used to learn noise.
+@@ Dd7c2df7b00
+If the individual curves of a variable are all parallel:
+@@ D0913cb102c
+the variable has no effect
+@@ D5f8a163da3
+the model is additive in this variable, with no interaction with the others
+@@ D34a3c8e917
+the partial dependence is flat
+@@ Dfa8ac3099c
+the variable is correlated with the others
+@@ D91f0609248
+The curves then differ only by a constant, which depends on the other variables of the individual.
+@@ D9ecff881aa
+For a linear model \(b_0+\sum_kb_kx_k\), the Shapley value of variable \(j\) for individual \(\textbf{x}\) equals:
+@@ Dafa45c28d7
+\(b_j\)
+@@ Df6dcf895eb
+\(b_jx_j\)
+@@ Dfeaf16941b
+\(b_j(x_j-\overline{x}_j)\)
+@@ D8e155d316b
+\(x_j-\overline{x}_j\)
+@@ D5956ce5037
+The marginal contribution of the variable is the same for every subset \(S\), and equals \(b_j(x_j-\overline{x}_j)\).
+@@ D66c51e7f95
+A large Shapley value of glucose for a patient shows that lowering her glucose would reduce her risk.
+@@ D844234dfb6
+It only shows that the model relies on glucose to predict this patient’s risk: it is an explanation of the model, not a causal effect.
 @@ De26ab0707f
 The AUC does not depend on any threshold: it measures how well the score ranks the individuals; the choice of the threshold, which fixes the confusion matrix, is made afterwards according to the relative cost of the two errors.
 @@ D8fcfdc0c82
@@ -487,6 +533,20 @@ DBSCAN is applied with \(\varepsilon=1.5\) and \(m=3\) (the point itself include
 (b) \(B\), \(C\) and \(D\) are linked step by step: they form a cluster, to which the border points \(A\) (neighbour of \(B\)) and \(E\) (neighbour of \(D\)) are added. \(F\), \(G\) and \(H\), core points and pairwise neighbours, form a second cluster. No point is noise.
 
 (c) Two-cluster \(k\)-means also separate \(\{A,B,C,D,E\}\) and \(\{F,G,H\}\), because the two groups are compact and well separated. The two methods agree here; they diverge when the clusters have elongated or curved shapes, or in the presence of isolated points, which DBSCAN classifies as noise.
+@@ Dc091ae42c5
+A scoring model predicts the probability of default of a borrower from two variables, income and debt. The average prediction over the reference individuals is 0.10. For a given borrower, one obtains 0.16 by fixing only their income, 0.22 by fixing only their debt, and their prediction, fixing both, is 0.34.
+
+(a) Compute the Shapley values of income and debt for this borrower, and check their sum.
+
+(b) Does the model include an interaction between the two variables? How do the Shapley values share it?
+
+(c) On the test set, the error of the model is 0.080; it is 0.081 when income is permuted and 0.112 when debt is permuted. What can be concluded?
+@@ D7b8fb1890a
+(a) Each order of revelation has weight \(1/2\). Income contributes \(0.16-0.10=0.06\) if it is revealed first and \(0.34-0.22=0.12\) if it is revealed second: \(\varphi_{\text{income}}=(0.06+0.12)/2=0.09\). Debt contributes \(0.12\) first and \(0.34-0.16=0.18\) second: \(\varphi_{\text{debt}}=0.15\). The sum, 0.24, is indeed the gap between the prediction, 0.34, and the average prediction, 0.10.
+
+(b) Without interaction, the contribution of a variable would not depend on the order. Here, it increases by 0.06 when the other variable is already revealed: the interaction equals \(0.34-0.16-0.22+0.10=0.06\), and it is shared equally, 0.03 for each variable.
+
+(c) The permutation importances are 0.001 for income and 0.032 for debt: the model relies mainly on debt, and hardly at all on income over the whole test set. This does not prevent income from contributing for this borrower; permutation importance is global, the Shapley value local. Neither of these measures says that lowering debt would reduce the risk of default.
 @@ De9e6c2ec18
 confusion matrix, ROC curve and AUC by hand
 @@ D87cff55970
@@ -503,6 +563,8 @@ lasso and ridge by hand
 Bayes threshold with unbalanced classes
 @@ Df8ca3a7a59
 DBSCAN by hand on eight points
+@@ Dd235288c5e
+Shapley values by hand
 @@ Da513946785
 Bias-variance trade-off
 @@ Df5663b875e
@@ -649,3 +711,31 @@ Classification method that assumes the variables independent within each class, 
 DBSCAN
 @@ D8ff6046df4
 Clustering method that defines a cluster as a dense region, gathering core points, whose \(\varepsilon\)-neighbourhood contains at least \(m\) points, and their border points; isolated points form the noise.
+@@ D1500b67804
+Permutation importance
+@@ Da705fd9ace
+permutation importance
+@@ D2514646659
+permutation importance
+@@ Dba2fc28923
+Measure of the importance of a variable for any model: the deterioration of its error on a test set when the values of this variable are randomly permuted among the individuals. It requires no new training, but describes the use the model makes of the variable, not its causal effect, and becomes unreliable when variables are strongly correlated.
+@@ D121c8307f4
+Partial dependence
+@@ D42240bf3aa
+partial dependence
+@@ D3b54cc7d58
+partial dependence
+@@ D7349609422
+Function giving the average prediction of a model when a variable is fixed at a value \(z\), the others keeping their observed values: it is the mean of the individual curves \(z\mapsto\widehat{f}(z,\textbf{x}_{i,-j})\). It shows the direction and shape of the effect of a variable in a black box; non-parallel individual curves reveal interactions that it hides.
+@@ D89065be325
+Shapley values
+@@ Da87757e882
+Shapley values
+@@ Ded5d9684ce
+Shapley values
+@@ Db2b9bd6c0e
+Shapley value
+@@ D56d939fc7b
+SHAP
+@@ Ddafe6b0a32
+Sharing of the gap between a prediction and the average prediction among the variables of a model, taken from cooperative game theory: the value of each variable is its average marginal contribution over all the orders in which the variables can be revealed. Their sum is exactly this gap; for a linear model, the value of variable \(j\) equals \(b_j(x_j-\overline{x}_j)\). They explain the model, not the phenomenon.

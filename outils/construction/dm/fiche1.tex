@@ -34,6 +34,7 @@ Le classifieur bayésien naïf suppose les variables indépendantes dans chaque 
 \item Choisir les hyperparamètres de chaque modèle candidat par validation croisée sur le jeu d'entraînement : $k$, profondeur d'un arbre, nombre d'arbres, noyau et coût d'un SVM, nombre de neurones.
 \item Comparer les modèles candidats par leur erreur de validation croisée, puis évaluer le seul modèle retenu sur le jeu de test.
 \item Préférer, à performances voisines, le modèle le plus simple et le plus lisible.
+\item Interpréter le modèle retenu : importance des variables par permutation sur le jeu de test, dépendance partielle et courbes individuelles pour le sens des effets, valeurs de Shapley pour expliquer une prédiction (\lien{B.2.4i}).
 \end{enumerate}
 
 \begin{vigilance}[Erreurs fréquentes]
@@ -41,7 +42,8 @@ Le classifieur bayésien naïf suppose les variables indépendantes dans chaque 
 \item Appliquer les $k$ plus proches voisins, un SVM ou un réseau de neurones à des variables non réduites.
 \item Utiliser les plus proches voisins avec un grand nombre de variables, où les distances perdent leur sens.
 \item Interpréter un arbre unique comme une description stable des données, alors qu'un léger changement de l'échantillon peut le transformer.
-\item Lire l'importance des variables d'une forêt aléatoire comme un effet causal.
+\item Lire l'importance des variables d'une forêt aléatoire, une dépendance partielle ou une valeur de Shapley comme un effet causal.
+\item Calculer l'importance par permutation sur le jeu d'entraînement plutôt que sur le jeu de test.
 \item Conclure à la supériorité d'un modèle complexe sans l'avoir comparé à un modèle de référence simple.
 \end{itemize}
 \end{vigilance}

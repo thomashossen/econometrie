@@ -34,6 +34,7 @@ The naive Bayes classifier assumes the variables independent within each class, 
 \item Choose the hyperparameters of each candidate model by cross-validation on the training set: $k$, depth of a tree, number of trees, kernel and cost of an SVM, number of neurons.
 \item Compare the candidate models by their cross-validation error, then evaluate only the selected model on the test set.
 \item Prefer, for similar performance, the simplest and most readable model.
+\item Interpret the selected model: permutation variable importance on the test set, partial dependence and individual curves for the direction of the effects, Shapley values to explain a prediction (\lien{B.2.4i}).
 \end{enumerate}
 
 \begin{vigilance}[Common mistakes]
@@ -41,7 +42,8 @@ The naive Bayes classifier assumes the variables independent within each class, 
 \item Applying $k$ nearest neighbours, an SVM or a neural network to unscaled variables.
 \item Using nearest neighbours with a large number of variables, where distances lose their meaning.
 \item Interpreting a single tree as a stable description of the data, whereas a slight change in the sample can transform it.
-\item Reading the variable importance of a random forest as a causal effect.
+\item Reading the variable importance of a random forest, a partial dependence or a Shapley value as a causal effect.
+\item Computing permutation importance on the training set rather than on the test set.
 \item Concluding that a complex model is superior without having compared it with a simple reference model.
 \end{itemize}
 \end{vigilance}

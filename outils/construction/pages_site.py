@@ -30,7 +30,9 @@ AJOUTS = [
     # économétrie, chapitre 5 : fiche de révision en conclusion (section 5.4)
     ('5.3.2', '5.4', 'fiches/fiche5.tex', 'section'),
     # data mining : fiches de révision en conclusion des chapitres 1, 3, 4, 5 et 6
-    ('B.2.4', 'B.2.5', 'dm/fiche1.tex', 'sub'),
+    # data mining, chapitre 2 : interpréter un modèle (2.6), avant la fiche de révision
+    ('B.2.4', 'B.2.4i', 'dm/interpretabilite.tex', 'sub'),
+    ('B.2.4i', 'B.2.5', 'dm/fiche1.tex', 'sub'),
     ('B.4.4', 'B.4.5', 'dm/fiche3.tex', 'sub'),
     ('B.5.4', 'B.5.5', 'dm/fiche4.tex', 'sub'),
     ('B.6.4', 'B.6.5', 'dm/fiche5.tex', 'sub'),

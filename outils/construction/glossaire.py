@@ -347,3 +347,18 @@ def visible(cours_entree, cours_page):
     if cours_page == 'intelligence-artificielle':
         return cours_entree in ('intelligence-artificielle', 'data-mining')
     return cours_entree != 'intelligence-artificielle'
+
+
+import re  # noqa: E402
+
+
+def terme_nu(t):
+    """Terme sans balises mathématiques : « \\(k\\) plus proches voisins » devient « k plus proches voisins »."""
+    return re.sub(r'\\\((.*?)\\\)', r'\1', t)
+
+
+def terme_html(t):
+    """Terme en HTML : les formules simples du terme sont mises en italique."""
+    import html as _h
+    morceaux = re.split(r'\\\((.*?)\\\)', t)
+    return ''.join(('<i>%s</i>' if k % 2 else '%s') % _h.escape(m) for k, m in enumerate(morceaux))

@@ -1,17 +1,17 @@
 \subsubsection{Diagnosis: Cook's distance}
 
-Leverage only measures a potential influence: it depends solely on the values of the regressors. A high-leverage point lying in line with the others hardly changes the estimate, whereas a poorly modelled high-leverage point can shift it considerably. To measure the actual influence of an observation, the estimates obtained with and without it are compared. We write $\widehat{\textbf{b}}_{(i)}$ for the ordinary least squares estimator computed without the $i$-th observation, $\textbf{x}_i$ for the column vector formed by the $i$-th row of $\textbf{X}$ and $\widehat{\sigma}^2$ for the unbiased estimator of the variance of the disturbances.
+Leverage only measures a potential influence: it depends solely on the values of the regressors. A high-leverage point lying in line with the others hardly changes the estimate, whereas a poorly modelled high-leverage point can shift it considerably. To measure the actual influence of an observation, the estimates obtained with and without it are compared. We write $\widehat{\textbf{b}}_{(i)}$ for the ordinary least squares estimator computed without the $i$-th observation, $\textbf{x}_i$ for the column vector formed by the $i$-th row of $\textbf{X}$ and $\widehat{\sigma^2}$ for the unbiased estimator of the variance of the disturbances.
 
 \begin{defi}[Cook's distance]
 The Cook's distance of the $i$-th observation measures the shift in the estimated coefficients when this observation is removed, weighted by the matrix $\textbf{X}^T\textbf{X}$ and divided by the number of coefficients:
-$$D_i:=\dfrac{\left(\widehat{\textbf{b}}-\widehat{\textbf{b}}_{(i)}\right)^T\textbf{X}^T\textbf{X}\left(\widehat{\textbf{b}}-\widehat{\textbf{b}}_{(i)}\right)}{(k+1)\,\widehat{\sigma}^2}$$
+$$D_i:=\dfrac{\left(\widehat{\textbf{b}}-\widehat{\textbf{b}}_{(i)}\right)^T\textbf{X}^T\textbf{X}\left(\widehat{\textbf{b}}-\widehat{\textbf{b}}_{(i)}\right)}{(k+1)\,\widehat{\sigma^2}}$$
 \end{defi}
 
 Since $\textbf{X}\widehat{\textbf{b}}-\textbf{X}\widehat{\textbf{b}}_{(i)}$ is the vector of the gaps between the fitted values with and without the $i$-th observation, the numerator is also the sum of the squares of these gaps: Cook's distance measures how much all the predictions move when a single point is removed. There is no need to run $n$ regressions to compute it.
 
 \begin{prop}[Cook's distance, leverage and residual]
 For every observation $i$ such that $h_{i,i}<1$, we have:
-$$D_i=\dfrac{\widehat{u}_i^2}{(k+1)\,\widehat{\sigma}^2}\times\dfrac{h_{i,i}}{\left(1-h_{i,i}\right)^2}$$
+$$D_i=\dfrac{\widehat{u}_i^2}{(k+1)\,\widehat{\sigma^2}}\times\dfrac{h_{i,i}}{\left(1-h_{i,i}\right)^2}$$
 \end{prop}
 
 \begin{proof}

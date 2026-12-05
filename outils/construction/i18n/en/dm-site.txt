@@ -132,9 +132,9 @@ The previous subsection set out the principle: a model is trained on a training 
 \subsubsection{The bias-variance trade-off}
 @@ 22a3eb2a36
 \subsubsection{The bias-variance trade-off}
-@@ 1177d366f7
+@@ 031c517ebe
 Assume that the variable to be predicted can be written ⟨1⟩, where ⟨2⟩ is an unknown function and ⟨3⟩ a noise independent of ⟨4⟩, with zero expectation and variance ⟨5⟩. From a training set ⟨6⟩, itself random, a predictor ⟨7⟩ is built: it depends on the training set, and would change if another sample were available. Its quality at a point ⟨8⟩ is measured by the squared prediction error of a new observation ⟨9⟩ taken at that point, independent of ⟨10⟩, the expectation bearing on both ⟨11⟩ and ⟨12⟩.
-@@ 2adf681fe6
+@@ 911608a163
 Assume that the variable to be predicted can be written ⟨1⟩, where ⟨2⟩ is an unknown function and ⟨3⟩ a noise independent of ⟨4⟩, with zero expectation and variance ⟨5⟩. From a training set ⟨6⟩, itself random, a predictor ⟨7⟩ is built: it depends on the training set, and would change if another sample were available. Its quality at a point ⟨8⟩ is measured by the squared prediction error of a new observation ⟨9⟩ taken at that point, independent of ⟨10⟩, the expectation bearing on both ⟨11⟩ and ⟨12⟩.
 @@ c99f55442f
 ⟨1⟩[Bias-variance decomposition]
@@ -142,14 +142,14 @@ At every point ⟨2⟩, the squared prediction error breaks down into three non-
 @@ 716930b5fa
 ⟨1⟩[Bias-variance decomposition]
 At every point ⟨2⟩, the squared prediction error breaks down into three non-negative terms:
-@@ 809678b634
+@@ b747064c29
 ⟨1⟩
 ⟨2⟩
 \item \textsc{Separating the noise.} Write ⟨3⟩. The noise ⟨4⟩ of the new observation is independent of ⟨5⟩, hence of ⟨6⟩, and has zero expectation: the cross product has zero expectation, and ⟨7⟩.
 \item \textsc{Separating bias and variance.} Set ⟨8⟩ and write ⟨9⟩. The first term is deterministic and the second has zero expectation: the cross product again has zero expectation, and ⟨10⟩.
 ⟨11⟩
 ⟨12⟩
-@@ 57efb7ef7e
+@@ a0a3e677bf
 ⟨1⟩
 ⟨2⟩
 \item \textsc{Separating the noise.} Write ⟨3⟩. The noise ⟨4⟩ of the new observation is independent of ⟨5⟩, hence of ⟨6⟩, and has zero expectation: the cross product has zero expectation, and ⟨7⟩.
@@ -325,39 +325,43 @@ The naive Bayes classifier assumes the variables independent within each class, 
 \subsubsection{Choosing a model}
 @@ f032cec9bc
 \subsubsection{Choosing a model}
-@@ 09afce6a33
+@@ 3b4b16aa91
 ⟨1⟩
 \item Start with a simple reference model: the majority class, then a logistic or linear regression.
 \item Scale the variables for the models that use distances or scalar products: ⟨2⟩ nearest neighbours, SVMs, neural networks.
 \item Choose the hyperparameters of each candidate model by cross-validation on the training set: ⟨3⟩, depth of a tree, number of trees, kernel and cost of an SVM, number of neurons.
 \item Compare the candidate models by their cross-validation error, then evaluate only the selected model on the test set.
 \item Prefer, for similar performance, the simplest and most readable model.
-⟨4⟩
-@@ e39283b3c8
+\item Interpret the selected model: permutation variable importance on the test set, partial dependence and individual curves for the direction of the effects, Shapley values to explain a prediction (⟨4⟩).
+⟨5⟩
+@@ a087d7b52c
 ⟨1⟩
 \item Start with a simple reference model: the majority class, then a logistic or linear regression.
 \item Scale the variables for the models that use distances or scalar products: ⟨2⟩ nearest neighbours, SVMs, neural networks.
 \item Choose the hyperparameters of each candidate model by cross-validation on the training set: ⟨3⟩, depth of a tree, number of trees, kernel and cost of an SVM, number of neurons.
 \item Compare the candidate models by their cross-validation error, then evaluate only the selected model on the test set.
 \item Prefer, for similar performance, the simplest and most readable model.
-⟨4⟩
-@@ ecd0f57cc4
+\item Interpret the selected model: permutation variable importance on the test set, partial dependence and individual curves for the direction of the effects, Shapley values to explain a prediction (⟨4⟩).
+⟨5⟩
+@@ 6d09706f3f
 ⟨1⟩[Common mistakes]
 ⟨2⟩
 \item Applying ⟨3⟩ nearest neighbours, an SVM or a neural network to unscaled variables.
 \item Using nearest neighbours with a large number of variables, where distances lose their meaning.
 \item Interpreting a single tree as a stable description of the data, whereas a slight change in the sample can transform it.
-\item Reading the variable importance of a random forest as a causal effect.
+\item Reading the variable importance of a random forest, a partial dependence or a Shapley value as a causal effect.
+\item Computing permutation importance on the training set rather than on the test set.
 \item Concluding that a complex model is superior without having compared it with a simple reference model.
 ⟨4⟩
 ⟨5⟩
-@@ 635a52b216
+@@ 52bd5f18db
 ⟨1⟩[Common mistakes]
 ⟨2⟩
 \item Applying ⟨3⟩ nearest neighbours, an SVM or a neural network to unscaled variables.
 \item Using nearest neighbours with a large number of variables, where distances lose their meaning.
 \item Interpreting a single tree as a stable description of the data, whereas a slight change in the sample can transform it.
-\item Reading the variable importance of a random forest as a causal effect.
+\item Reading the variable importance of a random forest, a partial dependence or a Shapley value as a causal effect.
+\item Computing permutation importance on the training set rather than on the test set.
 \item Concluding that a complex model is superior without having compared it with a simple reference model.
 ⟨4⟩
 ⟨5⟩
@@ -1725,3 +1729,198 @@ The distances to the fourth nearest neighbour remain below 0.13 for 90~\% of the
 @@ 29d0987fa6
 The distances to the fourth nearest neighbour remain below 0.13 for 90~\% of the points, then soar beyond 0.2 for the isolated points: ⟨1⟩ is kept with ⟨2⟩. DBSCAN then recovers the two half-moons exactly and classifies five of the six isolated points as noise; the sixth, close to the first half-moon, is attached to it as a border point. The result is the same for any value of ⟨3⟩ between 0.15 and 0.3, whereas ⟨4⟩ fragments the data into 18 clusters and ⟨5⟩ merges the two half-moons. The two-cluster ⟨6⟩-\emph{means}, for their part, cut each half-moon in two: each of their clusters gathers 75 points of one half-moon and 25 of the other.
 ⟨7⟩
+### interpretabilite.tex : Interpréter un modèle d'apprentissage
+@@ T718cfa09b0
+Interpreting a machine learning model
+@@ 59c082cebf
+A random forest of 500 trees, a boosting model or a neural network often predict better than a logistic regression, but their decision rule can no longer be read: they are black boxes. This page presents the methods that make it possible to interpret them nonetheless: permutation variable importance, partial dependence and individual curves, then Shapley values, which explain a particular prediction. All apply to any model, since they use only its predictions.
+@@ 4117c3fa31
+A random forest of 500 trees, a boosting model or a neural network often predict better than a logistic regression, but their decision rule can no longer be read: they are black boxes. This page presents the methods that make it possible to interpret them nonetheless: permutation variable importance, partial dependence and individual curves, then Shapley values, which explain a particular prediction. All apply to any model, since they use only its predictions.
+@@ 06e9066881
+\subsubsection{Why and how to interpret a model}
+@@ 2b2aab1b08
+\subsubsection{Why and how to interpret a model}
+@@ 931713a7bc
+A prediction often has to be justified: to a customer whose loan is refused, a doctor deciding on a test, a regulator. The General Data Protection Regulation governs fully automated decisions, and the European regulation on artificial intelligence imposes transparency and human oversight on high-risk systems. Interpreting also serves to check the model itself: one may thus discover that it relies on a variable that should not count, on a \emph{data leakage}, that is, a variable known only after the event to be predicted, or that it treats two groups of the population differently.
+@@ 88bc86d9f3
+A prediction often has to be justified: to a customer whose loan is refused, a doctor deciding on a test, a regulator. The General Data Protection Regulation governs fully automated decisions, and the European regulation on artificial intelligence imposes transparency and human oversight on high-risk systems. Interpreting also serves to check the model itself: one may thus discover that it relies on a variable that should not count, on a \emph{data leakage}, that is, a variable known only after the event to be predicted, or that it treats two groups of the population differently.
+@@ 446a6e8e6d
+Two forms of interpretability are distinguished. A model is \emph{interpretable by design} when its rule can be read directly: the coefficients of a linear or logistic regression, the branches of a shallow tree. \emph{Post hoc} methods, by contrast, apply to a model already estimated, whatever it is, by observing how its predictions react when the variables are modified: they are called model-agnostic. One also distinguishes \emph{global} interpretation, which describes the average behaviour of the model, from \emph{local} interpretation, which explains a given prediction.
+@@ 99d6876a94
+Two forms of interpretability are distinguished. A model is \emph{interpretable by design} when its rule can be read directly: the coefficients of a linear or logistic regression, the branches of a shallow tree. \emph{Post hoc} methods, by contrast, apply to a model already estimated, whatever it is, by observing how its predictions react when the variables are modified: they are called model-agnostic. One also distinguishes \emph{global} interpretation, which describes the average behaviour of the model, from \emph{local} interpretation, which explains a given prediction.
+@@ 2d99d90248
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Method & Scope & Question addressed\\
+⟨4⟩
+Permutation importance & global & which variables does the model use?\\
+Partial dependence & global & how does the prediction vary with a variable?\\
+Individual curves & individual & is this variation the same for everyone?\\
+Shapley values & local & why this particular prediction?\\
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ 7e8c456c5a
+⟨1⟩
+⟨2⟩
+⟨3⟩
+Method & Scope & Question addressed\\
+⟨4⟩
+Permutation importance & global & which variables does the model use?\\
+Partial dependence & global & how does the prediction vary with a variable?\\
+Individual curves & individual & is this variation the same for everyone?\\
+Shapley values & local & why this particular prediction?\\
+⟨5⟩
+⟨6⟩
+⟨7⟩
+@@ c9ed5d7cb2
+\subsubsection{Permutation variable importance}
+@@ 34f7f83005
+\subsubsection{Permutation variable importance}
+@@ 0d22a56a61
+⟨1⟩[Permutation importance]
+Let ⟨2⟩ be an estimated model and ⟨3⟩ its error on a test set, measured by a loss function. The values of the ⟨4⟩-th variable are randomly permuted among the individuals of the test set, the other variables remaining unchanged, and ⟨5⟩ denotes the error of the model on these permuted data. The \emph{permutation importance} of variable ⟨6⟩ is ⟨7⟩, averaged over several permutations.
+⟨8⟩
+@@ eba0e53a5e
+⟨1⟩[Permutation importance]
+Let ⟨2⟩ be an estimated model and ⟨3⟩ its error on a test set, measured by a loss function. The values of the ⟨4⟩-th variable are randomly permuted among the individuals of the test set, the other variables remaining unchanged, and ⟨5⟩ denotes the error of the model on these permuted data. The \emph{permutation importance} of variable ⟨6⟩ is ⟨7⟩, averaged over several permutations.
+⟨8⟩
+@@ 65656a78d2
+Permutation preserves the distribution of the variable, but breaks its link with the variable to be predicted and with the other variables. If the model does not use the variable, its predictions do not change, and the importance is zero up to fluctuations; if it relies heavily on it, its predictions deteriorate. The method requires no new training: it only queries the model.
+@@ 8e8c2ced16
+Permutation preserves the distribution of the variable, but breaks its link with the variable to be predicted and with the other variables. If the model does not use the variable, its predictions do not change, and the importance is zero up to fluctuations; if it relies heavily on it, its predictions deteriorate. The method requires no new training: it only queries the model.
+@@ bf8fb93665
+⟨1⟩
+Five individuals have variables ⟨2⟩ equal to 1, 2, 3, 4 and 5, ⟨3⟩ equal to 3, 1, 4, 1 and 5, and responses 2, 4, 6, 8 and 10. The model ⟨4⟩ predicts perfectly: its mean squared error is ⟨5⟩. If ⟨6⟩ is permuted, for example into 3, 1, 5, 2 and 4, the predictions become 6, 2, 10, 4 and 8, and the mean squared error equals ⟨7⟩: the importance of ⟨8⟩ is 11.2. Permuting ⟨9⟩ changes no prediction, since the model does not use it: its importance is zero.
+⟨10⟩
+@@ 8a8f45c8f9
+⟨1⟩
+Five individuals have variables ⟨2⟩ equal to 1, 2, 3, 4 and 5, ⟨3⟩ equal to 3, 1, 4, 1 and 5, and responses 2, 4, 6, 8 and 10. The model ⟨4⟩ predicts perfectly: its mean squared error is ⟨5⟩. If ⟨6⟩ is permuted, for example into 3, 1, 5, 2 and 4, the predictions become 6, 2, 10, 4 and 8, and the mean squared error equals ⟨7⟩: the importance of ⟨8⟩ is 11.2. Permuting ⟨9⟩ changes no prediction, since the model does not use it: its importance is zero.
+⟨10⟩
+@@ 04ef2cbd9a
+Three precautions are needed. Importance is computed on a test set: on the training set, it would reward the variables the model used to learn noise. When two variables are strongly correlated, permuting one creates unrealistic individuals, for example a 22-year-old woman who has had ten pregnancies, and the importance can be overestimated; conversely, if the two variables carry the same information, the model can fall back on the other one, and each seems unimportant. Finally, importance describes the model and not the phenomenon: a variable useless to the model may be linked to the variable to be predicted, and an important variable does not thereby have a causal effect. Impurity-based importance, provided by the random forests of \citet{Breiman2001}, measures the share of the impurity reduction due to each variable in the trees: computed on the training set, it favours continuous variables, which offer many split points.
+@@ c3ff613014
+Three precautions are needed. Importance is computed on a test set: on the training set, it would reward the variables the model used to learn noise. When two variables are strongly correlated, permuting one creates unrealistic individuals, for example a 22-year-old woman who has had ten pregnancies, and the importance can be overestimated; conversely, if the two variables carry the same information, the model can fall back on the other one, and each seems unimportant. Finally, importance describes the model and not the phenomenon: a variable useless to the model may be linked to the variable to be predicted, and an important variable does not thereby have a causal effect. Impurity-based importance, provided by the random forests of \citet{Breiman2001}, measures the share of the impurity reduction due to each variable in the trees: computed on the training set, it favours continuous variables, which offer many split points.
+@@ bcac32fee2
+\subsubsection{Partial dependence and individual curves}
+@@ 69c60c84ec
+\subsubsection{Partial dependence and individual curves}
+@@ f223dc3905
+⟨1⟩[Partial dependence]
+Write ⟨2⟩ for the vector of the variables of individual ⟨3⟩ other than the ⟨4⟩-th. The \emph{individual curve} of individual ⟨5⟩ is the function ⟨6⟩, which gives the prediction obtained by replacing their ⟨7⟩-th variable by ⟨8⟩. The \emph{partial dependence function} of variable ⟨9⟩ is their mean:
+@@ be3f7fd526
+⟨1⟩[Partial dependence]
+Write ⟨2⟩ for the vector of the variables of individual ⟨3⟩ other than the ⟨4⟩-th. The \emph{individual curve} of individual ⟨5⟩ is the function ⟨6⟩, which gives the prediction obtained by replacing their ⟨7⟩-th variable by ⟨8⟩. The \emph{partial dependence function} of variable ⟨9⟩ is their mean:
+@@ 67942bc891
+Partial dependence, introduced by \citet{Friedman2001}, shows how the average prediction varies with a variable, the others keeping their observed values: it is the analogue, for a black box, of reading a regression coefficient. Individual curves, proposed by \citet{Goldstein2015}, detail its composition.
+@@ d682d16019
+Partial dependence, introduced by \citet{Friedman2001}, shows how the average prediction varies with a variable, the others keeping their observed values: it is the analogue, for a black box, of reading a regression coefficient. Individual curves, proposed by \citet{Goldstein2015}, detail its composition.
+@@ 44ae89fef7
+⟨1⟩[Additive model]
+If the model is additive in variable ⟨2⟩, that is, if ⟨3⟩ for two functions ⟨4⟩ and ⟨5⟩, then all the individual curves are parallel, and the partial dependence function equals ⟨6⟩ up to a constant.
+⟨7⟩
+@@ 8ced9d791e
+⟨1⟩[Additive model]
+If the model is additive in variable ⟨2⟩, that is, if ⟨3⟩ for two functions ⟨4⟩ and ⟨5⟩, then all the individual curves are parallel, and the partial dependence function equals ⟨6⟩ up to a constant.
+⟨7⟩
+@@ 4f336b913a
+⟨1⟩
+⟨2⟩
+\item \textsc{Individual curves.} The curve of individual ⟨3⟩ is ⟨4⟩: it is obtained from ⟨5⟩ by a vertical translation of ⟨6⟩, which does not depend on ⟨7⟩.
+\item \textsc{Partial dependence.} Averaging over the individuals, we obtain ⟨8⟩, with ⟨9⟩.
+⟨10⟩
+⟨11⟩
+@@ d117611e3f
+⟨1⟩
+⟨2⟩
+\item \textsc{Individual curves.} The curve of individual ⟨3⟩ is ⟨4⟩: it is obtained from ⟨5⟩ by a vertical translation of ⟨6⟩, which does not depend on ⟨7⟩.
+\item \textsc{Partial dependence.} Averaging over the individuals, we obtain ⟨8⟩, with ⟨9⟩.
+⟨10⟩
+⟨11⟩
+@@ 0e9e149848
+When the variable interacts with others, the individual curves are no longer parallel, and their mean can hide opposite behaviours: if a variable increases the prediction for half of the individuals and decreases it by as much for the other half, the partial dependence is flat, whereas the variable matters a great deal. Partial dependence is therefore shown together with a sample of individual curves. The following figure shows this on a simulated model. Like permutation importance, partial dependence evaluates the model at points that are sometimes unrealistic when the variables are correlated.
+@@ 3885b10728
+When the variable interacts with others, the individual curves are no longer parallel, and their mean can hide opposite behaviours: if a variable increases the prediction for half of the individuals and decreases it by as much for the other half, the partial dependence is flat, whereas the variable matters a great deal. Partial dependence is therefore shown together with a sample of individual curves. The following figure shows this on a simulated model. Like permutation importance, partial dependence evaluates the model at points that are sometimes unrealistic when the variables are correlated.
+@@ 8141bbab5b
+\subsubsection{Explaining a prediction: Shapley values}
+@@ 4e3057f858
+\subsubsection{Explaining a prediction: Shapley values}
+@@ eeaf9652c3
+To explain why the model predicts ⟨1⟩ for an individual ⟨2⟩, one seeks to share the gap between this prediction and the average prediction among the variables. \citet{Shapley1953} solved an analogous problem in cooperative game theory: fairly sharing the gain of a coalition among its members. Write ⟨3⟩ for the set of the ⟨4⟩ variables and, for every subset ⟨5⟩ of ⟨6⟩, ⟨7⟩ for the average prediction obtained when the variables of ⟨8⟩ take the values of individual ⟨9⟩ and the others those of the reference individuals ⟨10⟩:
+@@ c7790f9d25
+To explain why the model predicts ⟨1⟩ for an individual ⟨2⟩, one seeks to share the gap between this prediction and the average prediction among the variables. \citet{Shapley1953} solved an analogous problem in cooperative game theory: fairly sharing the gain of a coalition among its members. Write ⟨3⟩ for the set of the ⟨4⟩ variables and, for every subset ⟨5⟩ of ⟨6⟩, ⟨7⟩ for the average prediction obtained when the variables of ⟨8⟩ take the values of individual ⟨9⟩ and the others those of the reference individuals ⟨10⟩:
+@@ ec89897d14
+Thus, ⟨1⟩ is the average prediction and ⟨2⟩.
+@@ a831c3c2fe
+Thus, ⟨1⟩ is the average prediction and ⟨2⟩.
+@@ 0be27ce0fa
+Thus, ⟨1⟩ is the average prediction and ⟨2⟩.
+@@ a1bb288877
+⟨1⟩[Shapley values]
+The Shapley value of variable ⟨2⟩ for individual ⟨3⟩ is:
+@@ 6cb6919e26
+⟨1⟩[Shapley values]
+The Shapley value of variable ⟨2⟩ for individual ⟨3⟩ is:
+@@ a4e43819c4
+The difference ⟨1⟩ is the marginal contribution of variable ⟨2⟩ when it is revealed after those of ⟨3⟩. The weight ⟨4⟩ is the proportion of the ⟨5⟩ orders of revelation of the variables in which variable ⟨6⟩ comes just after those of ⟨7⟩: the Shapley value is the average marginal contribution of the variable, over all possible orders.
+@@ 11884745cf
+The difference ⟨1⟩ is the marginal contribution of variable ⟨2⟩ when it is revealed after those of ⟨3⟩. The weight ⟨4⟩ is the proportion of the ⟨5⟩ orders of revelation of the variables in which variable ⟨6⟩ comes just after those of ⟨7⟩: the Shapley value is the average marginal contribution of the variable, over all possible orders.
+@@ 73e291c95f
+⟨1⟩[Properties of Shapley values]
+Shapley values have the following properties:
+⟨2⟩
+\item Their sum is the gap between the prediction and the average prediction: ⟨3⟩.
+\item A variable whose marginal contribution is zero whatever the subset ⟨4⟩ has a zero Shapley value.
+\item For a linear model ⟨5⟩, we have ⟨6⟩, where ⟨7⟩ is the mean of the ⟨8⟩-th variable over the reference individuals.
+⟨9⟩
+⟨10⟩
+@@ e4103f8bc2
+⟨1⟩[Properties of Shapley values]
+Shapley values have the following properties:
+⟨2⟩
+\item Their sum is the gap between the prediction and the average prediction: ⟨3⟩.
+\item A variable whose marginal contribution is zero whatever the subset ⟨4⟩ has a zero Shapley value.
+\item For a linear model ⟨5⟩, we have ⟨6⟩, where ⟨7⟩ is the mean of the ⟨8⟩-th variable over the reference individuals.
+⟨9⟩
+⟨10⟩
+@@ f97c2a2953
+⟨1⟩
+⟨2⟩
+\item \textsc{Sum.} For a given order of the variables, the sum of the successive marginal contributions telescopes: it equals ⟨3⟩. Since the Shapley value of each variable is its average contribution over all orders, the sum of the Shapley values is the mean of these sums, that is ⟨4⟩.
+\item \textsc{Variable without effect.} All the differences in the definition are zero.
+\item \textsc{Linear model.} We have ⟨5⟩. For every subset ⟨6⟩ not containing ⟨7⟩, the marginal contribution ⟨8⟩ therefore equals ⟨9⟩. Since the weights of the definition are proportions of orders, their sum equals 1, hence the result.
+⟨10⟩
+⟨11⟩
+@@ 2bfecececb
+⟨1⟩
+⟨2⟩
+\item \textsc{Sum.} For a given order of the variables, the sum of the successive marginal contributions telescopes: it equals ⟨3⟩. Since the Shapley value of each variable is its average contribution over all orders, the sum of the Shapley values is the mean of these sums, that is ⟨4⟩.
+\item \textsc{Variable without effect.} All the differences in the definition are zero.
+\item \textsc{Linear model.} We have ⟨5⟩. For every subset ⟨6⟩ not containing ⟨7⟩, the marginal contribution ⟨8⟩ therefore equals ⟨9⟩. Since the weights of the definition are proportions of orders, their sum equals 1, hence the result.
+⟨10⟩
+⟨11⟩
+@@ 863ebe61fb
+⟨1⟩
+A model uses two variables, glucose and age. The average prediction is ⟨2⟩. Fixing only glucose at the value of a patient gives ⟨3⟩; fixing only age, ⟨4⟩; fixing both, the prediction for the patient, ⟨5⟩. With two variables, each order of revelation has weight ⟨6⟩. Glucose contributes 0.20 if it is revealed first and ⟨7⟩ if it is revealed second: ⟨8⟩. Likewise, ⟨9⟩. The sum, 0.40, is indeed the gap between 0.70 and 0.30; the interaction between the two variables, which equals ⟨10⟩, is shared equally.
+⟨11⟩
+@@ 907f08b9de
+⟨1⟩
+A model uses two variables, glucose and age. The average prediction is ⟨2⟩. Fixing only glucose at the value of a patient gives ⟨3⟩; fixing only age, ⟨4⟩; fixing both, the prediction for the patient, ⟨5⟩. With two variables, each order of revelation has weight ⟨6⟩. Glucose contributes 0.20 if it is revealed first and ⟨7⟩ if it is revealed second: ⟨8⟩. Likewise, ⟨9⟩. The sum, 0.40, is indeed the gap between 0.70 and 0.30; the interaction between the two variables, which equals ⟨10⟩, is shared equally.
+⟨11⟩
+@@ 959b54165a
+Exact computation requires evaluating ⟨1⟩ on the ⟨2⟩ subsets of ⟨3⟩, which becomes impossible beyond about twenty variables. The SHAP method of \citet{LundbergLee2017} approximates it by sampling, or computes it exactly for trees. The LIME method of \citet{Ribeiro2016} takes another route: it fits, around the individual, a simple linear model to the predictions of the black box. These explanations describe the model, not the world: a large contribution of glucose says that the model relies on it for this patient, not that lowering glucose would reduce her risk. They also depend on the choice of the reference individuals and are fragile when the variables are correlated.
+@@ fa21a12ae4
+Exact computation requires evaluating ⟨1⟩ on the ⟨2⟩ subsets of ⟨3⟩, which becomes impossible beyond about twenty variables. The SHAP method of \citet{LundbergLee2017} approximates it by sampling, or computes it exactly for trees. The LIME method of \citet{Ribeiro2016} takes another route: it fits, around the individual, a simple linear model to the predictions of the black box. These explanations describe the model, not the world: a large contribution of glucose says that the model relies on it for this patient, not that lowering glucose would reduce her risk. They also depend on the choice of the reference individuals and are fragile when the variables are correlated.
+@@ a2503ec76b
+⟨1⟩
+We return to the \texttt{Pima.tr} and \texttt{Pima.te} data of the \texttt{MASS} package, already used for boosting: a random forest is trained on the 200 women of the training set, variable importance is measured by permutation on the 332 women of the test set, with the Brier score, the mean squared error of the predicted probabilities, then partial dependence and the exact Shapley values of the first woman of the test set are computed:
+@@ a1dc9f0721
+⟨1⟩
+We return to the \texttt{Pima.tr} and \texttt{Pima.te} data of the \texttt{MASS} package, already used for boosting: a random forest is trained on the 200 women of the training set, variable importance is measured by permutation on the 332 women of the test set, with the Brier score, the mean squared error of the predicted probabilities, then partial dependence and the exact Shapley values of the first woman of the test set are computed:
+@@ 744f2ae6cc
+The Brier score of the forest is 0.157 on the test set. Permuting glucose worsens it by 0.046, age by 0.011, body mass index by 0.007 and family history by 0.005; the other variables have only a negligible, or even slightly negative, effect, which reflects zero importance up to fluctuations. Impurity-based importance also puts glucose first, but it gives skinfold thickness or blood pressure a weight comparable to that of the number of pregnancies, whereas their permutation importance is zero. Partial dependence shows that the average predicted probability of diabetes goes from 0.20 for a glucose level of 80 to 0.60 for a glucose level of 180, with a marked rise between 120 and 140, and from 0.28 at age 25 to 0.49 at age 55. The first woman of the test set, aged 50, with a glucose level of 148 and a body mass index of 33.6, has a predicted probability of 0.76, against 0.34 on average. Age contributes 0.15, glucose 0.12, family history 0.10 and body mass index 0.05; blood pressure lowers the prediction by 0.03. The sum of the seven Shapley values, 0.42, is indeed the gap between 0.76 and 0.34.
+⟨1⟩
+@@ 9f5d1d08f3
+The Brier score of the forest is 0.157 on the test set. Permuting glucose worsens it by 0.046, age by 0.011, body mass index by 0.007 and family history by 0.005; the other variables have only a negligible, or even slightly negative, effect, which reflects zero importance up to fluctuations. Impurity-based importance also puts glucose first, but it gives skinfold thickness or blood pressure a weight comparable to that of the number of pregnancies, whereas their permutation importance is zero. Partial dependence shows that the average predicted probability of diabetes goes from 0.20 for a glucose level of 80 to 0.60 for a glucose level of 180, with a marked rise between 120 and 140, and from 0.28 at age 25 to 0.49 at age 55. The first woman of the test set, aged 50, with a glucose level of 148 and a body mass index of 33.6, has a predicted probability of 0.76, against 0.34 on average. Age contributes 0.15, glucose 0.12, family history 0.10 and body mass index 0.05; blood pressure lowers the prediction by 0.03. The sum of the seven Shapley values, 0.42, is indeed the gap between 0.76 and 0.34.
+⟨1⟩

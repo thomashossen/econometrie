@@ -8,9 +8,13 @@ The linear model implicitly assumes that the dependent variable can take any rea
 
 \subsection{Count data: Poisson regression}
 
-\subsubsection{The Poisson model}
+\subsubsection{Why a specific model for counts}
 
-A count variable counts events: visits to the doctor, patents filed by a firm, claims reported to an insurer, goals scored in a match. It takes non-negative integer values, often small, with many zeros. A linear model can predict negative values and assumes a constant variance, whereas the dispersion of a count generally increases with its level. The Poisson model, studied in econometrics by \citet{CameronTrivedi1986}, respects both constraints.
+A count variable counts events: visits to the doctor, patents filed by a firm, claims reported to an insurer, goals scored in a match. It takes non-negative integer values, often small, with many zeros. A linear model can predict negative values and assumes a constant variance, whereas the dispersion of a count generally increases with its level.
+
+Three simple solutions come to mind, and none is suitable. Regressing $Y_i$ on $\textbf{x}_i$ by least squares can predict negative numbers, and assumes that an explanatory variable has the same effect, in number of events, on an individual who rarely visits the doctor and on one who visits often. Regressing $\ln Y_i$ on $\textbf{x}_i$, as is done for a wage, is impossible as soon as an observation is zero, and counts often contain a majority of zeros: in the Australian survey studied below, 79.8\% of adults did not visit any doctor during the previous two weeks. Replacing $\ln Y_i$ by $\ln(1+Y_i)$ gets round the difficulty at the cost of an arbitrary transformation, whose coefficients have no simple interpretation. The Poisson model, studied in econometrics by \citet{CameronTrivedi1986}, starts instead from a probability distribution designed for counts, and models the logarithm of the expectation of the variable rather than that of the variable itself.
+
+\subsubsection{The Poisson model}
 
 \begin{defi}[Poisson model]
 We observe $n$ pairs $(Y_i,\textbf{x}_i)$, where $Y_i$ takes values in $\N$ and $\textbf{x}_i$ is a column vector of $k+1$ explanatory variables, the first of which equals 1. The Poisson model assumes that the observations are independent and that, conditionally on $\textbf{x}_i$, $Y_i$ follows a Poisson distribution with parameter $\lambda_i:=\exp\left(\textbf{x}_i^T\textbf{b}\right)$:
@@ -18,6 +22,8 @@ $$\P\left(Y_i=y\,|\,\textbf{x}_i\right)=\dfrac{\ee^{-\lambda_i}\lambda_i^y}{y!}\
 \end{defi}
 
 The exponential function ensures that the parameter is strictly positive, whatever the value of $\textbf{b}$.
+
+The model is therefore linear, not for $Y_i$, but for the logarithm of its conditional expectation: it is called a \emph{log-linear} model. The Poisson distribution is that of the number of events occurring during a given period when these events happen independently of one another, at a constant rate; the parameter $\lambda_i$, specific to each individual, is this rate, called the \emph{incidence rate}.
 
 \begin{prop}[Moments and interpretation of the coefficients]
 In the Poisson model, $\E{Y_i\,|\,\textbf{x}_i}=\Var{Y_i\,|\,\textbf{x}_i}=\lambda_i$. If the $j$-th explanatory variable is continuous, $b_j$ is the derivative of $\ln\E{Y_i\,|\,\textbf{x}_i}$ with respect to $x_{i,j}$; a one-unit increase in $x_{i,j}$, the other variables being held fixed, multiplies the conditional expectation of $Y_i$ by $\exp(b_j)$.
@@ -33,6 +39,12 @@ $$\E{Y}=\dsum{y=1}{+\infty}y\,\dfrac{\ee^{-\lambda}\lambda^y}{y!}=\lambda\dsum{z
 \end{proof}
 
 The coefficient $b_j$ is therefore interpreted as a semi-elasticity: $100\,b_j$ is approximately the percentage change in the mean number of events when $x_{i,j}$ increases by one unit, and $\exp(b_j)$ is called the \emph{incidence rate ratio}. The effect on the mean number itself, $b_j\lambda_i$, depends on the individual; it is generally summarised by its mean over the sample.
+
+\begin{appli}
+Suppose that a single variable explains the number of visits, the number of illnesses $x_i$, with $b_0=-1{,}6$ and $b_1=0{,}2$. For an adult with no illness, $\lambda_i=\exp(-1{,}6)\approx 0{,}202$: this adult visits the doctor 0.2 times on average in two weeks, the probability of making no visit is $\ee^{-0{,}202}\approx 0{,}817$, and the probability of one visit is $0{,}202\times 0{,}817\approx 0{,}165$. For an adult with three illnesses, $\lambda_i=\exp(-1{,}6+3\times 0{,}2)=\exp(-1)\approx 0{,}368$, and the probability of making no visit falls to $\ee^{-0{,}368}\approx 0{,}692$.
+
+Each additional illness multiplies the mean number of visits by $\exp(0{,}2)\approx 1{,}221$, an increase of 22\%, whatever the number of illnesses already present. In number of visits, the effect is not constant: going from zero to one illness adds $0{,}247-0{,}202=0{,}045$ visit, going from three to four illnesses adds $0{,}449-0{,}368=0{,}081$. The same coefficient thus produces absolute effects that are larger the more often the individual already visits the doctor.
+\end{appli}
 
 \subsubsection{Maximum likelihood estimation}
 
@@ -53,7 +65,13 @@ In particular, the mean of the fitted values $\widehat{\lambda}_i:=\exp\left(\te
 \end{itemize}
 \end{proof}
 
-The system has no explicit solution: it is solved numerically, by the Newton-Raphson algorithm. The likelihood equations involve only the conditional expectation of $Y_i$, and not the rest of the Poisson distribution. This remark, developed by \citet{Gourieroux1984}, has an important consequence.
+The system has no explicit solution: it is solved numerically, by the Newton-Raphson algorithm. Starting from an initial value $\textbf{b}^{(0)}$, for example that of the model reduced to the constant, the algorithm replaces at each step the log-likelihood by its second-order approximation at the current point, and moves to the top of this parabola. Writing $\textbf{g}^{(m)}$ and $\textbf{H}^{(m)}$ for the gradient and the Hessian of $\ell$ at $\textbf{b}^{(m)}$, it computes:
+$$\textbf{b}^{(m+1)}=\textbf{b}^{(m)}-\left(\textbf{H}^{(m)}\right)^{-1}\textbf{g}^{(m)}$$
+As the log-likelihood is strictly concave, the iterations converge in practice to the maximum within a few steps.
+
+The property of the mean of the fitted values has two convenient consequences. When the model contains only the constant, the system reduces to $n\exp\left(\widehat{b}_0\right)=\sum_{i=1}^nY_i$, hence $\widehat{b}_0=\ln\overline{Y}$: in the Australian survey, where the mean number of visits is 0.30, we obtain $\widehat{b}_0=\ln 0{,}30\approx -1{,}20$. In the general case, the average marginal effect of the $j$-th variable, the mean of the $\widehat{b}_j\widehat{\lambda}_i$, is simply $\widehat{b}_j\overline{Y}$.
+
+The likelihood equations involve only the conditional expectation of $Y_i$, and not the rest of the Poisson distribution. This remark, developed by \citet{Gourieroux1984}, has an important consequence.
 
 \begin{prop}[Moment condition]
 Assume only that $\E{Y_i\,|\,\textbf{x}_i}=\exp\left(\textbf{x}_i^T\textbf{b}_0\right)$, without any assumption on the distribution of $Y_i$. Then:
@@ -66,9 +84,19 @@ By the law of total expectation, the expectation in question is that of $\left(\
 
 The Poisson estimator solves the empirical counterpart of this condition: it remains consistent as soon as the conditional expectation is correctly specified, even if the data do not follow a Poisson distribution. It is then called a \emph{pseudo-maximum likelihood} estimator. On the other hand, the usual standard errors, which rely on the equality of the expectation and the variance, are no longer valid: they must be replaced by robust standard errors, built on the same principle as White's.
 
+More precisely, when the Poisson model is true, the asymptotic variance of $\widehat{\textbf{b}}$ is the inverse of the Fisher information, $\left(\sum_{i=1}^n\lambda_i\textbf{x}_i\textbf{x}_i^T\right)^{-1}$, whose computation uses the equality of the variance and the expectation. Without this assumption, it takes the so-called sandwich form:
+$$\Var{\widehat{\textbf{b}}}\approx\left(\dsum{i=1}{n}\lambda_i\textbf{x}_i\textbf{x}_i^T\right)^{-1}\left(\dsum{i=1}{n}\Var{Y_i\,|\,\textbf{x}_i}\textbf{x}_i\textbf{x}_i^T\right)\left(\dsum{i=1}{n}\lambda_i\textbf{x}_i\textbf{x}_i^T\right)^{-1}$$
+It is estimated by replacing $\lambda_i$ by $\widehat{\lambda}_i$ and $\Var{Y_i\,|\,\textbf{x}_i}$ by $\left(Y_i-\widehat{\lambda}_i\right)^2$. If the conditional variance equals $\lambda_i$, the central term equals the matrix that surrounds it, and the usual formula is recovered; if it exceeds $\lambda_i$, the usual formula underestimates the variance, and the tests that use it reject the null hypothesis too often.
+
 \subsubsection{Overdispersion and the negative binomial distribution}
 
-In practice, the variance of a count often exceeds its expectation: this is \emph{overdispersion}. It arises in particular when unobserved factors make the intensity of events vary from one individual to another. \citet{CameronTrivedi1990} propose to test it by assuming $\Var{Y_i\,|\,\textbf{x}_i}=(1+\alpha)\lambda_i$, or $\lambda_i+\alpha\lambda_i^2$, and testing $(H_0):\alpha=0$ against $(H_1):\alpha>0$ with an auxiliary regression. The negative binomial distribution models this heterogeneity directly.
+In practice, the variance of a count often exceeds its expectation: this is \emph{overdispersion}. It arises in particular when unobserved factors make the intensity of events vary from one individual to another, for given explanatory variables.
+
+\begin{appli}
+A population contains, with identical observed characteristics, two types of adults in equal proportions: some visit the doctor at the rate $\lambda=0{,}1$, the others at the rate $\lambda=0{,}5$, without anyone knowing who is of which type. The mean number of visits is 0.3. Its variance is the mean of the variances of the two types, 0.3, plus the variance of the rates, $\frac{1}{2}(0{,}1-0{,}3)^2+\frac{1}{2}(0{,}5-0{,}3)^2=0{,}04$: it equals 0.34 and exceeds the expectation. The mixture also produces more zeros: the proportion of adults who make no visit is $\frac{1}{2}\ee^{-0{,}1}+\frac{1}{2}\ee^{-0{,}5}\approx 0{,}756$, against $\ee^{-0{,}3}\approx 0{,}741$ for a Poisson distribution with the same expectation.
+\end{appli}
+
+\citet{CameronTrivedi1990} propose to test for overdispersion by assuming $\Var{Y_i\,|\,\textbf{x}_i}=(1+\alpha)\lambda_i$, or $\lambda_i+\alpha\lambda_i^2$, and testing $(H_0):\alpha=0$ against $(H_1):\alpha>0$ with an auxiliary regression. Under the second form, for example, $\E{\left(Y_i-\lambda_i\right)^2-Y_i\,|\,\textbf{x}_i}=\alpha\lambda_i^2$: one regresses, without a constant, $\left(\left(Y_i-\widehat{\lambda}_i\right)^2-Y_i\right)/\widehat{\lambda}_i$ on $\widehat{\lambda}_i$, and carries out a one-sided Student test on the coefficient obtained, which estimates $\alpha$. The negative binomial distribution directly models the heterogeneity that produces overdispersion.
 
 \begin{prop}[Mixture of Poisson distributions]
 Let $\nu$ be a strictly positive random variable, with expectation 1 and variance $1/\theta$, where $\theta>0$, and $Y$ a variable which, conditionally on $\nu$, follows a Poisson distribution with parameter $\lambda\nu$. Then $\E{Y}=\lambda$ and:
@@ -79,7 +107,9 @@ $$\Var{Y}=\lambda+\dfrac{\lambda^2}{\theta}$$
 By the proposition on the moments of the Poisson distribution, $\E{Y\,|\,\nu}=\Var{Y\,|\,\nu}=\lambda\nu$. The law of total expectation gives $\E{Y}=\E{\lambda\nu}=\lambda$, and the variance decomposition formula gives $\Var{Y}=\E{\Var{Y\,|\,\nu}}+\Var{\E{Y\,|\,\nu}}=\lambda+\lambda^2\Var{\nu}$, hence the result.
 \end{proof}
 
-When $\nu$ follows a gamma distribution, $Y$ follows a negative binomial distribution. The parameter $\theta$ measures heterogeneity: the Poisson distribution is the limiting case where $\theta$ tends to infinity. The coefficients are interpreted as in the Poisson model.
+When $\nu$ follows a gamma distribution, $Y$ follows a negative binomial distribution, whose probabilities are:
+$$\P(Y=y)=\dfrac{\Gamma(y+\theta)}{\Gamma(\theta)\,y!}\left(\dfrac{\theta}{\theta+\lambda}\right)^\theta\left(\dfrac{\lambda}{\theta+\lambda}\right)^y\qquad y\in\N$$
+The parameter $\theta$ measures heterogeneity: the Poisson distribution is the limiting case where $\theta$ tends to infinity. In the negative binomial regression model, $\lambda$ is replaced by $\lambda_i=\exp\left(\textbf{x}_i^T\textbf{b}\right)$, the coefficients are interpreted as in the Poisson model, and $\textbf{b}$ and $\theta$ are estimated together by maximum likelihood. For the same expectation, the smaller $\theta$, the more weight the negative binomial distribution puts on zero and on large values, at the expense of intermediate values.
 
 \begin{code}
 The \texttt{DoctorVisits} dataset, studied by \citet{CameronTrivedi1986}, comes from the 1977-1978 Australian Health Survey: for 5~190 adults, it gives the number of doctor visits during the previous two weeks, sex, age (in hundreds of years), annual income (in tens of thousands of dollars), the number of illnesses and of days of reduced activity during the two weeks, and a health score, which is higher the worse the health:
@@ -108,10 +138,14 @@ The mean number of visits is 0.30, for a variance of 0.64: the data are overdisp
 
 Many variables are zero for a large part of the population and strictly positive for the rest: hours worked, spending on durable goods, the amount given to charities. \citet{Tobin1958} proposes to represent them as the positive part of a latent variable, which follows a classical linear model.
 
+The idea is the following. For the spending on durable goods studied by Tobin, the latent variable $Y_i^\star$ represents the spending the household would like to make, which may be negative: a low-income household would, so to speak, like to sell durable goods rather than buy them. Since spending cannot be negative, zero is observed for all these households, whatever the strength of their reluctance. Zeros are therefore not values like the others: they gather all the situations in which the latent variable is negative or zero, and one speaks of a \emph{corner solution}.
+
 \begin{defi}[Tobit model]
 Assume that $Y_i^\star=\textbf{x}_i^T\textbf{b}+u_i$, where the $u_i$ are independent of the $\textbf{x}_i$, independent of each other and distributed as $\mathcal N(0,\sigma^2)$. We do not observe $Y_i^\star$, but only:
 $$Y_i=\max\left(0,Y_i^\star\right)$$
 \end{defi}
+
+Censoring must be distinguished from \emph{truncation}. A variable is censored when all individuals are observed, but its value is brought back to zero for some of them: their characteristics $\textbf{x}_i$ are then known. It is truncated when the individuals whose latent variable is negative do not appear in the sample at all, as in a survey that only questions the buyers of a good. Censoring leaves more information: one knows at least how many individuals have a negative latent variable, and what their characteristics are.
 
 We write $\Phi$ and $\varphi$ for the distribution function and the density of the standard normal distribution, and $z_i:=\textbf{x}_i^T\textbf{b}/\sigma$.
 
@@ -131,6 +165,8 @@ $$\E{Y_i\,|\,\textbf{x}_i,Y_i>0}=\textbf{x}_i^T\textbf{b}+\sigma\,\dfrac{\varphi
 
 Neither expectation is linear in $\textbf{x}_i$: regressing $Y_i$ on $\textbf{x}_i$ by least squares, on the whole sample or on the positive observations only, gives biased estimators of $\textbf{b}$. On the positive observations, the term $\sigma\varphi(z_i)/\Phi(z_i)$ plays the role of an omitted variable, correlated with $\textbf{x}_i$. The ratio $\varphi/\Phi$ is called the \emph{inverse Mills ratio}.
 
+This bias can be understood intuitively. For an individual whose index $\textbf{x}_i^T\textbf{b}$ is high, the variable is positive almost whatever the disturbance, and the positive observations of this type are representative. For an individual whose index is low, only strongly positive disturbances make the variable positive: among the positive observations, individuals of this type therefore have, on average, a high disturbance. The positive observations are raised on the side of low values of the index, and the least squares line is flattened, as the following figure shows on simulated data.
+
 \subsubsection{Likelihood and marginal effects}
 
 A zero observation contributes to the likelihood through its probability, a positive observation through its density. The logarithm of the likelihood is therefore:
@@ -148,6 +184,14 @@ $$\dfrac{\partial\E{Y_i\,|\,\textbf{x}_i}}{\partial x_{i,j}}=\varphi(z_i)\,\dfra
 \end{proof}
 
 The marginal effect is therefore the coefficient multiplied by the probability of being uncensored, which lies between 0 and 1: it is summarised by the average marginal effect, $b_j$ multiplied by the mean of the $\Phi(\widehat{z}_i)$. The Tobit model relies on strong assumptions: if the disturbances are not normal or are heteroscedastic, the maximum likelihood estimator is no longer consistent. It also imposes that the same variables, with the same coefficients, determine whether the variable is positive and the level reached, a restriction that the Heckman model makes it possible to relax.
+
+\begin{appli}
+Suppose $\textbf{x}_i^T\textbf{b}=1$ and $\sigma=2$, hence $z_i=0{,}5$, $\Phi(z_i)\approx 0{,}691$ and $\varphi(z_i)\approx 0{,}352$. The probability of a zero observation is $1-0{,}691=0{,}309$. The expectation of the variable over the positive observations is $1+2\times 0{,}352/0{,}691\approx 2{,}02$, and its expectation over the whole population $0{,}691\times 1+2\times 0{,}352\approx 1{,}40$, which is also $0{,}691\times 2{,}02$. If an explanatory variable has a coefficient $b_j=0{,}5$, an increase of one unit raises the latent variable by 0.5, but the expectation of the observed variable by only $0{,}691\times 0{,}5\approx 0{,}35$.
+\end{appli}
+
+This marginal effect splits into two parts, as \citet{McDonaldMoffitt1980} showed. Differentiating the product $\E{Y_i\,|\,\textbf{x}_i}=\P\left(Y_i>0\,|\,\textbf{x}_i\right)\E{Y_i\,|\,\textbf{x}_i,Y_i>0}$, we obtain:
+$$\dfrac{\partial\E{Y_i\,|\,\textbf{x}_i}}{\partial x_{i,j}}=\P\left(Y_i>0\,|\,\textbf{x}_i\right)\dfrac{\partial\E{Y_i\,|\,\textbf{x}_i,Y_i>0}}{\partial x_{i,j}}+\E{Y_i\,|\,\textbf{x}_i,Y_i>0}\dfrac{\partial\P\left(Y_i>0\,|\,\textbf{x}_i\right)}{\partial x_{i,j}}$$
+The first part, the \emph{intensive margin}, measures the effect on the level of the individuals whose variable is already positive; the second, the \emph{extensive margin}, the effect that works through the entry of new individuals among the positive observations. In the previous example, $\partial\P\left(Y_i>0\,|\,\textbf{x}_i\right)/\partial x_{i,j}=\varphi(z_i)\,b_j/\sigma\approx 0{,}088$: the extensive margin equals $2{,}02\times 0{,}088\approx 0{,}18$, and the intensive margin the rest of the total effect, $0{,}35-0{,}18=0{,}17$.
 
 \begin{code}
 The \texttt{Affairs} dataset, compiled by \citet{Fair1978} from a 1969 survey, gives for 601 married people the number of extramarital affairs during the past year, zero for 75\% of them, as well as age, the length of the marriage, religiousness and the rating of the marriage (from 1 to 5), and occupational category:
@@ -174,6 +218,8 @@ The Tobit model estimates $\widehat{\sigma}=8{,}25$ and, for the rating of the m
 
 We want to estimate the wage equation of married women. The wage is observed only for those who work, and the decision to work is not random: it depends in particular on the wage they could obtain. Working women are therefore not representative, and the regression of the wage on the sample of working women may be biased. \citet{Heckman1979} shows that this selection bias can be analysed as an omitted variable problem.
 
+A simple argument gives the direction of the bias. Suppose that women whose potential wage is high for unobserved reasons, such as drive or a professional network, work more often than the others. Among women with few qualifications, for whom work pays little on average, only those who benefit from these unobserved assets work: their observed mean wage overstates that of all women with few qualifications. Among highly qualified women, almost all work, and selection plays little role. The observed wage gap between the two groups is therefore smaller than the true gap: the return to education is underestimated.
+
 \begin{defi}[Selection model]
 The model comprises a selection equation and an equation of interest:
 $$D_i=\Ind_{\left\{\textbf{z}_i^T\textbf{g}+v_i>0\right\}}\qquad Y_i=\textbf{x}_i^T\textbf{b}+u_i$$
@@ -197,6 +243,12 @@ $$\E{Y_i\,|\,\textbf{x}_i,\textbf{z}_i,D_i=1}=\textbf{x}_i^T\textbf{b}+\rho\sigm
 
 Regressing $Y_i$ on $\textbf{x}_i$ in the selected sample therefore amounts to omitting the variable $\lambda\left(\textbf{z}_i^T\textbf{g}\right)$. The estimators are biased only if $\rho\neq 0$, that is, if the unobservables that push towards participation are correlated with those that determine $Y_i$, and if this omitted variable is correlated with $\textbf{x}_i$.
 
+\begin{appli}
+The inverse Mills ratio decreases with the participation index. For $\textbf{z}_i^T\textbf{g}=-1$, that is, for a person with about a 16\% chance of participating, $\lambda(-1)=\varphi(-1)/\Phi(-1)\approx 0{,}242/0{,}159\approx 1{,}53$; for a zero index, which corresponds to an even chance, $\lambda(0)=0{,}399/0{,}5\approx 0{,}80$; for an index of 1, an 84\% chance, $\lambda(1)\approx 0{,}242/0{,}841\approx 0{,}29$; for an index of 2, a 98\% chance, $\lambda(2)\approx 0{,}054/0{,}977\approx 0{,}06$. With $\rho\sigma=0{,}5$, the expectation of the disturbance among the selected persons is therefore 0.76 for the first and only 0.03 for the last: selection mainly biases the observations of the persons who had little chance of being selected.
+\end{appli}
+
+The following figure simulates this mechanism. Potential wages depend on education, but are observed only for the persons who work; when the disturbances of the two equations are correlated, the least squares line fitted on the observed persons alone moves away from the true line, and the Heckman correction brings it back towards it.
+
 \subsubsection{Heckman's two-step correction}
 
 The previous proposition suggests a two-step estimation method:
@@ -207,6 +259,8 @@ The previous proposition suggests a two-step estimation method:
 The Student test of nullity of the coefficient of $\widehat{\lambda}_i$ is a test of the absence of selection bias. When this coefficient is not zero, the standard errors of the second step must be corrected, because $\widehat{\lambda}_i$ is estimated: one uses the formulas of \citet{Heckman1979} or the bootstrap. The two equations can also be estimated simultaneously by maximum likelihood.
 
 Identification requires a precaution. If $\textbf{z}_i=\textbf{x}_i$, the variable $\widehat{\lambda}_i$ is merely a non-linear function of the variables of the equation of interest, often almost linear over the range of the data: it is then highly correlated with $\textbf{x}_i$, and the estimates are imprecise. An \emph{exclusion restriction} is therefore imposed: at least one variable of the selection equation influences participation without directly influencing $Y_i$.
+
+The previous figure makes this visible: without an exclusion variable, the Heckman correction varies a lot from one sample to another, whereas with a variable that only influences participation, such as the presence of young children in the participation equation of married women, it recovers the true slope.
 
 \begin{code}
 The \texttt{PSID1976} dataset, studied by \citet{Mroz1987}, describes 753 married women in 1975, 428 of whom work. The selection equation involves age, household income, the presence of children and education; the wage equation, experience, education and living in a city. Age, household income and the presence of children are excluded from the wage equation:
@@ -249,20 +303,35 @@ The normalisation is necessary, because adding the same vector to all the $\text
 $$\ln\dfrac{\P\left(Y_i=j\,|\,\textbf{x}_i\right)}{\P\left(Y_i=0\,|\,\textbf{x}_i\right)}=\textbf{x}_i^T\textbf{b}_j$$
 A one-unit increase in the $m$-th explanatory variable therefore multiplies the ratio of the probabilities of categories $j$ and 0 by $\exp(b_{j,m})$, called the \emph{relative risk ratio}. The sign of $b_{j,m}$ alone does not give the direction of the effect on $\P(Y_i=j\,|\,\textbf{x}_i)$, which also depends on the coefficients of the other categories. The model is estimated by maximum likelihood, whose objective function is concave.
 
+\begin{prop}[Marginal effects in the multinomial logit]
+Write $P_{i,j}:=\P\left(Y_i=j\,|\,\textbf{x}_i\right)$. If the $m$-th explanatory variable is continuous, then, for every $j$ in $\{0,\ldots,J\}$:
+$$\dfrac{\partial P_{i,j}}{\partial x_{i,m}}=P_{i,j}\left(b_{j,m}-\dsum{l=0}{J}P_{i,l}\,b_{l,m}\right)$$
+\end{prop}
+
+\begin{proof}
+We have $\ln P_{i,j}=\textbf{x}_i^T\textbf{b}_j-\ln\sum_{l=0}^J\exp\left(\textbf{x}_i^T\textbf{b}_l\right)$. The derivative of the first term with respect to $x_{i,m}$ is $b_{j,m}$, that of the second $\sum_{l=0}^J\exp\left(\textbf{x}_i^T\textbf{b}_l\right)b_{l,m}/\sum_{l=0}^J\exp\left(\textbf{x}_i^T\textbf{b}_l\right)=\sum_{l=0}^JP_{i,l}\,b_{l,m}$. Finally, we multiply by $P_{i,j}$, since the derivative of $\ln P_{i,j}$ is that of $P_{i,j}$ divided by $P_{i,j}$.
+\end{proof}
+
+The effect on category $j$ therefore has the sign of the gap between $b_{j,m}$ and the mean of the coefficients of all the categories, weighted by their probabilities: a negative coefficient can go together with a positive effect.
+
+\begin{appli}
+Workers choose between the car (category 0, the reference), the bus (category 1) and the bicycle (category 2) according to the distance $d$ between their home and their work, in kilometres. Suppose $\textbf{x}_i^T\textbf{b}_1=0{,}5-0{,}1\,d$ and $\textbf{x}_i^T\textbf{b}_2=1{,}5-0{,}4\,d$. For $d=2$, the exponentials equal 1, $\ee^{0{,}3}\approx 1{,}350$ and $\ee^{0{,}7}\approx 2{,}014$, with sum 4.364: the probabilities are 0.229 for the car, 0.309 for the bus and 0.461 for the bicycle. For $d=8$, they become 0.520, 0.385 and 0.095. The coefficient of distance is negative for the bus, and yet the probability of taking the bus increases with distance: the bicycle loses much more ground. The proposition confirms this for $d=2$: the weighted mean of the coefficients is $0\times 0{,}229-0{,}1\times 0{,}309-0{,}4\times 0{,}461\approx -0{,}216$, and the marginal effect of distance on the probability of the bus is $0{,}309\times(-0{,}1+0{,}216)\approx 0{,}036$ per kilometre.
+\end{appli}
+
 \begin{prop}[Random utility foundation]
-Assume that individual $i$ chooses the category that gives the highest utility, with $U_{i,j}=\textbf{x}_i^T\textbf{b}_j+\varepsilon_{i,j}$, where the $\varepsilon_{i,j}$ are independent and follow the Gumbel distribution, with distribution function $F(t)=\exp\left(-\ee^{-t}\right)$. Then the choice probabilities are those of the multinomial logit.
+Assume that individual $i$ chooses the category that gives the highest utility, with $U_{i,j}=\textbf{x}_i^T\textbf{b}_j+u_{i,j}$, where the $u_{i,j}$ are independent and follow the Gumbel distribution, with distribution function $F(t)=\exp\left(-\ee^{-t}\right)$. Then the choice probabilities are those of the multinomial logit.
 \end{prop}
 
 \begin{proof}
 \begin{itemize}[leftmargin=*]
-\item \textsc{Choice probability.} Let $v_l:=\textbf{x}_i^T\textbf{b}_l$. Category $j$ is chosen if, and only if, $\varepsilon_{i,l}<\varepsilon_{i,j}+v_j-v_l$ for every $l\neq j$. Conditioning on $\varepsilon_{i,j}=t$, with density $f(t)=\ee^{-t}\exp\left(-\ee^{-t}\right)$, independence gives:
+\item \textsc{Choice probability.} Let $v_l:=\textbf{x}_i^T\textbf{b}_l$. Category $j$ is chosen if, and only if, $u_{i,l}<u_{i,j}+v_j-v_l$ for every $l\neq j$. Conditioning on $u_{i,j}=t$, with density $f(t)=\ee^{-t}\exp\left(-\ee^{-t}\right)$, independence gives:
 $$\P\left(Y_i=j\right)=\int_{-\infty}^{+\infty}f(t)\prod_{l\neq j}\exp\left(-\ee^{-(t+v_j-v_l)}\right)\mathrm{d}t$$
 \item \textsc{Computing the integral.} The factor $\exp\left(-\ee^{-t}\right)$ of $f(t)$ and the product of the other exponentials combine into $\exp\left(-A\,\ee^{-t}\right)$, with $A:=\sum_{l=0}^J\ee^{v_l-v_j}$. The change of variable $s=\ee^{-t}$ then turns the integral into $\int_0^{+\infty}\ee^{-As}\,\mathrm{d}s=1/A$.
 \item \textsc{Conclusion.} We obtain $\P(Y_i=j)=1/A=\ee^{v_j}/\sum_{l=0}^J\ee^{v_l}$, which is the formula of the multinomial logit.
 \end{itemize}
 \end{proof}
 
-This interpretation, due to \citet{McFadden1974}, has a restrictive consequence. The ratio of the probabilities of two categories, $\exp\left(\textbf{x}_i^T(\textbf{b}_j-\textbf{b}_l)\right)$, does not depend on the other categories: this is the property of \emph{independence of irrelevant alternatives}. Suppose a traveller chooses between the car and a red bus with probabilities equal to 1/2. If a blue bus identical in every respect to the red one is added, one expects the car to keep probability 1/2 and the two buses to share the other half. The multinomial logit, which preserves the ratio between the car and the red bus, gives instead 1/3 to each mode. When some categories are close substitutes, models that allow correlations between the $\varepsilon_{i,j}$, such as the nested logit or the multinomial probit, are preferred.
+This interpretation, due to \citet{McFadden1974}, has a restrictive consequence. The ratio of the probabilities of two categories, $\exp\left(\textbf{x}_i^T(\textbf{b}_j-\textbf{b}_l)\right)$, does not depend on the other categories: this is the property of \emph{independence of irrelevant alternatives}. Suppose a traveller chooses between the car and a red bus with probabilities equal to 1/2. If a blue bus identical in every respect to the red one is added, one expects the car to keep probability 1/2 and the two buses to share the other half. The multinomial logit, which preserves the ratio between the car and the red bus, gives instead 1/3 to each mode. When some categories are close substitutes, models that allow correlations between the $u_{i,j}$, such as the nested logit or the multinomial probit, are preferred.
 
 \subsubsection{The ordered logit}
 
@@ -286,6 +355,12 @@ The logarithm of the odds $\P(Y_i>j\,|\,\textbf{x}_i)/\P(Y_i\leq j\,|\,\textbf{x
 \end{proof}
 
 The model has $k+J$ parameters, against $J(k+1)$ for the multinomial logit. A positive coefficient shifts the distribution of $Y_i$ towards the high categories: it increases the probability of the last category and decreases that of the first, but its effect on an intermediate category may have either sign. Predicted probabilities are therefore presented. The proportional odds assumption, according to which the same coefficients apply to all thresholds, is open to discussion: the more flexible multinomial logit serves as a benchmark.
+
+\begin{appli}
+We take values close to those of the example treated below: three levels of satisfaction, thresholds $c_1=-0{,}5$ and $c_2=0{,}7$, and a single explanatory variable, which equals 0 or 1, with coefficient $b=1{,}29$. For $x_i=0$, the probability of low satisfaction is $\Lambda(-0{,}5)\approx 0{,}378$, that of a satisfaction at most medium $\Lambda(0{,}7)\approx 0{,}668$: the three categories have probabilities 0.378, 0.291 and 0.332. For $x_i=1$, the latent variable is shifted upwards by 1.29: the probabilities become $\Lambda(-1{,}79)\approx 0{,}143$, $\Lambda(-0{,}59)-\Lambda(-1{,}79)\approx 0{,}214$ and $1-\Lambda(-0{,}59)\approx 0{,}643$. The odds of exceeding the first threshold go from $0{,}622/0{,}378\approx 1{,}65$ to $0{,}857/0{,}143\approx 5{,}99$, those of exceeding the second from $0{,}332/0{,}668\approx 0{,}50$ to $0{,}643/0{,}357\approx 1{,}80$: both are multiplied by $\exp(1{,}29)\approx 3{,}63$.
+\end{appli}
+
+The following figure shows the distribution of the latent variable and the thresholds: the probability of each category is the area between two consecutive thresholds. Moving the index $\textbf{x}_i^T\textbf{b}$ to the right increases the probability of the last category, decreases that of the first, and makes that of the intermediate category first rise and then fall.
 
 \subsubsection{In practice}
 
@@ -340,6 +415,12 @@ $$\E{\rho_\tau(Y-q)}=\tau\E{(Y-q)\Ind_{\{Y>q\}}}+(1-\tau)\E{(q-Y)\Ind_{\{Y<q\}}}
 \end{itemize}
 \end{proof}
 
+\begin{appli}
+Consider the five observations 1, 2, 3, 4 and 10. Their mean, 4, is pulled upwards by the last one; their median, 3, is not: replacing 10 by 100 changes the mean but not the median. For $\tau=0{,}75$, the empirical loss $L(q):=\sum_{i=1}^5\rho_{0{,}75}(y_i-q)$ equals, at $q=4$, $0{,}75\times(10-4)+0{,}25\times\left((4-1)+(4-2)+(4-3)\right)=6$, against 6.75 at $q=3$ and 7.5 at $q=10$. Between two observations, the slope of $L$ is $1-\tau$ times the number of observations below $q$, minus $\tau$ times the number of observations above: it equals $-0{,}75$ between 3 and 4 and $0{,}25$ between 4 and 10. The minimum is therefore reached at 4, the value below which three of the four other observations lie. This is the empirical version of the proposition: the derivative $F(q)-\tau$ vanishes at the quantile.
+\end{appli}
+
+The following figure shows the function $\rho_\tau$ and the empirical loss $L$ on a small sample: when $\tau$ increases, positive deviations cost more, and the minimum moves towards large values.
+
 \subsubsection{Estimation and interpretation}
 
 \begin{defi}[Quantile regression]
@@ -350,15 +431,17 @@ $$\widehat{\textbf{b}}(\tau)\in\underset{\textbf{b}\in\R^{k+1}}{\text{argmin}}\d
 The criterion is not differentiable everywhere: it is minimised by linear programming, and the solution has no explicit expression. Median regression, for $\tau=1/2$, minimises the sum of the absolute values of the residuals; it is much less sensitive than least squares to extreme values of $Y_i$. The coefficient $b_j(\tau)$ measures the effect of a variable on the quantile of order $\tau$ of the conditional distribution: it does not say how the variable of a given individual changes, but how the distribution is distorted. Since quantiles are preserved by increasing transformations, the conditional quantile of $\ln Y_i$ is the logarithm of that of $Y_i$, which is not true of the expectation. The following proposition explains when the coefficients vary with $\tau$.
 
 \begin{prop}[Location-scale model]
-Assume that $Y_i=\textbf{x}_i^T\textbf{b}+\left(\textbf{x}_i^T\textbf{g}\right)\varepsilon_i$, where $\textbf{x}_i^T\textbf{g}>0$ and where $\varepsilon_i$ is independent of $\textbf{x}_i$, with a continuous and strictly increasing distribution function $F_\varepsilon$. Then the conditional quantile of order $\tau$ of $Y_i$ is:
-$$q_\tau\left(Y_i\,|\,\textbf{x}_i\right)=\textbf{x}_i^T\left(\textbf{b}+F_\varepsilon^{-1}(\tau)\,\textbf{g}\right)$$
+Assume that $Y_i=\textbf{x}_i^T\textbf{b}+\left(\textbf{x}_i^T\textbf{g}\right)u_i$, where $\textbf{x}_i^T\textbf{g}>0$ and where $u_i$ is independent of $\textbf{x}_i$, with a continuous and strictly increasing distribution function $F_u$. Then the conditional quantile of order $\tau$ of $Y_i$ is:
+$$q_\tau\left(Y_i\,|\,\textbf{x}_i\right)=\textbf{x}_i^T\left(\textbf{b}+F_u^{-1}(\tau)\,\textbf{g}\right)$$
 \end{prop}
 
 \begin{proof}
-Since $\textbf{x}_i^T\textbf{g}>0$ and $\varepsilon_i$ is independent of $\textbf{x}_i$, we have, for every real $q$, $\P\left(Y_i\leq\textbf{x}_i^T\textbf{b}+\left(\textbf{x}_i^T\textbf{g}\right)q\,|\,\textbf{x}_i\right)=\P\left(\varepsilon_i\leq q\right)=F_\varepsilon(q)$. This probability equals $\tau$ for $q=F_\varepsilon^{-1}(\tau)$, hence the result.
+Since $\textbf{x}_i^T\textbf{g}>0$ and $u_i$ is independent of $\textbf{x}_i$, we have, for every real $q$, $\P\left(Y_i\leq\textbf{x}_i^T\textbf{b}+\left(\textbf{x}_i^T\textbf{g}\right)q\,|\,\textbf{x}_i\right)=\P\left(u_i\leq q\right)=F_u(q)$. This probability equals $\tau$ for $q=F_u^{-1}(\tau)$, hence the result.
 \end{proof}
 
 If the disturbances are homoscedastic, $\textbf{x}_i^T\textbf{g}$ is a constant: only the intercept of the model depends on $\tau$, and all the quantile regression lines are parallel. Slopes that vary with $\tau$ therefore signal that the dispersion of $Y_i$ depends on the explanatory variables; \citet{KoenkerBassett1982} derive a heteroscedasticity test from this.
+
+A note of caution on interpretation is needed. Saying that the slope of the last decile is 0.69 in the example below does not mean that the households that spend the most on food react more to their income: quantile regression compares the conditional distributions of spending at different income levels, and a household located in the last decile for a given income would not necessarily stay there if its income changed. It describes the way income distorts the distribution of spending, not the behaviour of a particular household.
 
 \begin{code}
 The \texttt{engel} dataset contains Ernst Engel's data on the annual income and food expenditure of 235 Belgian working-class households in the nineteenth century, in Belgian francs:
@@ -392,6 +475,21 @@ The empirical distribution $F_n$ of the sample $(x_1,\ldots,x_n)$ assigns probab
 
 The percentile confidence interval, at level $1-\alpha$, has as bounds the quantiles of orders $\alpha/2$ and $1-\alpha/2$ of the $\widehat{\theta}^\star_b$. $B$ is generally taken between 1~000 and 2~000: the simulation error then becomes negligible compared with the sampling uncertainty.
 
+The procedure comes down to four steps:
+\begin{enumerate}[leftmargin=*]
+\item Compute the estimator $\widehat{\theta}$ on the observed sample.
+\item Draw with replacement $n$ observations among the $n$ observations of the sample, and compute the estimator on this bootstrap sample.
+\item Repeat the previous step $B$ times, keeping the $B$ estimates $\widehat{\theta}^\star_1,\ldots,\widehat{\theta}^\star_B$.
+\item Use the dispersion of these estimates as an approximation of the dispersion of $\widehat{\theta}$ around the true value: their standard deviation estimates the standard error of $\widehat{\theta}$, and their quantiles provide a confidence interval.
+\end{enumerate}
+The central idea is an analogy: the bootstrap sample is to the sample what the sample is to the population. New samples cannot be drawn from the population, but as many as desired can be drawn from the sample, whose empirical distribution is the best available approximation of the unknown distribution $F$.
+
+\begin{appli}
+We observe the five values 3, 5, 6, 8 and 13, with mean 7. A bootstrap sample is obtained by drawing five times, with replacement, one value among the five: one may obtain for example 5, 5, 8, 13 and 3, with mean 6.8, or 6, 3, 3, 8 and 6, with mean 5.2. Some values are drawn several times, others never. By computing in this way the mean of 1~000 bootstrap samples, one obtains means whose standard deviation is close to the theoretical value established below, $\sqrt{\widehat{\sigma^2}/n}$, where $\widehat{\sigma^2}=\frac{1}{5}(16+4+1+1+36)=11{,}6$, that is $\sqrt{11{,}6/5}\approx 1{,}52$.
+\end{appli}
+
+The following figure reproduces the experiment on a sample of twelve incomes: each draw shows the observations retained and their number of repetitions, and the histogram of the bootstrap estimates builds up as the draws proceed.
+
 \begin{prop}[Composition of a bootstrap sample]
 The probability that a given observation does not appear in a bootstrap sample is $\left(1-1/n\right)^n$, which tends to $\ee^{-1}\approx 0{,}368$ as $n$ tends to infinity.
 \end{prop}
@@ -403,13 +501,13 @@ Each of the $n$ independent draws misses the observation with probability $1-1/n
 A bootstrap sample therefore contains on average about 63\% of the distinct observations, some of them several times. The case of the mean shows that the method recovers the known formulas.
 
 \begin{prop}[Bootstrap of the mean]
-Conditionally on the observed sample, the bootstrap mean $\overline{X}^\star$ has expectation $\overline{x}$ and variance $\widehat{\sigma}^2/n$, where $\widehat{\sigma}^2:=\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2$.
+Conditionally on the observed sample, the bootstrap mean $\overline{X}^\star$ has expectation $\overline{x}$ and variance $\widehat{\sigma^2}/n$, where $\widehat{\sigma^2}:=\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2$.
 \end{prop}
 
 \begin{proof}
 \begin{itemize}[leftmargin=*]
-\item \textsc{One draw.} Each $X_j^\star$ takes the value $x_i$ with probability $1/n$: its expectation is $\overline{x}$, and its variance $\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2=\widehat{\sigma}^2$.
-\item \textsc{The mean.} By linearity, $\overline{X}^\star$ has expectation $\overline{x}$, and since the draws are independent, its variance is $n\widehat{\sigma}^2/n^2=\widehat{\sigma}^2/n$.
+\item \textsc{One draw.} Each $X_j^\star$ takes the value $x_i$ with probability $1/n$: its expectation is $\overline{x}$, and its variance $\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2=\widehat{\sigma^2}$.
+\item \textsc{The mean.} By linearity, $\overline{X}^\star$ has expectation $\overline{x}$, and since the draws are independent, its variance is $n\widehat{\sigma^2}/n^2=\widehat{\sigma^2}/n$.
 \end{itemize}
 \end{proof}
 
@@ -419,8 +517,8 @@ The bootstrap variance of the mean is therefore the usual estimator $s^2/n$ of t
 
 In a regression, one can resample in two ways:
 \begin{itemize}[leftmargin=*]
-\item The \emph{pairs bootstrap} draws with replacement $n$ pairs $(Y_i,\textbf{x}_i)$ and re-estimates the model on each sample. It does not assume that the disturbances have the same variance: it is robust to heteroscedasticity.
-\item The \emph{residual bootstrap} keeps the $\textbf{x}_i$, draws with replacement $n$ residuals $\widehat{u}_i^\star$ and builds $Y_i^\star:=\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{u}_i^\star$. It assumes independent and identically distributed disturbances, hence homoscedastic ones.
+\item The \emph{pairs bootstrap} draws with replacement $n$ pairs $(Y_i,\textbf{x}_i)$ and re-estimates the model on each sample. Each observation keeps its own disturbance: the method does not assume that the disturbances have the same variance, and it is robust to heteroscedasticity.
+\item The \emph{residual bootstrap} keeps the $\textbf{x}_i$, draws with replacement $n$ residuals $\widehat{u}_i^\star$ and builds $Y_i^\star:=\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{u}_i^\star$. It reproduces exactly the values of the explanatory variables, but gives each observation a residual drawn among those of all the observations: it therefore assumes independent and identically distributed disturbances, in particular homoscedastic ones.
 \end{itemize}
 
 \begin{code}
@@ -456,6 +554,26 @@ The median income is 884 francs, with a bootstrap standard error of 25 and a 95\
 \section{Conclusion: choosing a model according to the dependent variable}
 
 The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model; a qualitative variable with more than two categories, a multinomial logit or, if the categories are ordered, an ordered logit. All these models are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable.
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.3cm and 0.7cm, every node/.style={draw, rounded corners, align=center, font=\small\hyphenpenalty=10000\exhyphenpenalty=10000, inner sep=5pt, minimum height=1cm}, q/.style={text width=6.6cm}, m/.style={text width=4.2cm, fill=chapa!8}, fleche/.style={->, >=stealth, thick}]
+\node[q] (a) {La variable compte des événements~: 0, 1, 2, etc.};
+\node[m, right=of a] (a2) {Régression de Poisson~; binomiale négative en cas de surdispersion};
+\node[q, below=of a] (b) {La variable est nulle pour une partie de la population et positive ailleurs};
+\node[m, right=of b] (b2) {Modèle Tobit};
+\node[q, below=of b] (c) {La variable n'est observée que pour un sous-échantillon qui s'est sélectionné};
+\node[m, right=of c] (c2) {Modèle de Heckman};
+\node[q, below=of c] (d) {La variable est qualitative, à plus de deux modalités non ordonnées};
+\node[m, right=of d] (d2) {Logit multinomial};
+\node[q, below=of d] (e) {La variable est qualitative, à modalités ordonnées};
+\node[m, right=of e] (e2) {Logit ordonné};
+\node[q, below=of e] (f) {On s'intéresse à toute la distribution conditionnelle, et non à sa seule moyenne};
+\node[m, right=of f] (f2) {Régression quantile};
+\node[q, below=of f] (g) {Aucune formule fiable ne donne la précision de l'estimateur};
+\node[m, right=of g] (g2) {Bootstrap};
+\foreach \x in {a,b,c,d,e,f,g} \draw[fleche] (\x) -- (\x2);
+\end{tikzpicture}
+\end{center}
 
 Quantile regression describes the effect of the explanatory variables on the whole conditional distribution. The bootstrap estimates the precision of an estimator by resampling the data, without a formula.
 

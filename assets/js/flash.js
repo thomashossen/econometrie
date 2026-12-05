@@ -445,7 +445,7 @@
     var mu = R.int(-5, 10), th = coefs(R, 1, 9), s2 = R.pick([1, 2, 4, 9]);
     var g0 = s2 * (1 + th * th), g1 = s2 * th, r1 = th / (1 + th * th);
     return {
-      enonce: p('Soit le processus \\(X_t=' + mu + '+\\varepsilon_t' + sgn(th) + '\\,\\varepsilon_{t-1}\\), où \\((\\varepsilon_t)\\) est un bruit blanc de variance \\(\\sigma^2=' + s2 + '\\). Calculer sa variance, son autocovariance d’ordre 1 et ses autocorrélations d’ordres 1 et 2.'),
+      enonce: p('Soit le processus \\(X_t=' + mu + '+v_t' + sgn(th) + '\\,v_{t-1}\\), où \\((v_t)\\) est un bruit blanc de variance \\(\\sigma^2=' + s2 + '\\). Calculer sa variance, son autocovariance d’ordre 1 et ses autocorrélations d’ordres 1 et 2.'),
       champs: [num(g0, '\\gamma(0)', 0.005), num(g1, '\\gamma(1)', 0.005), num(r1, '\\rho(1)', 0.002), num(0, '\\rho(2)', 0.002)],
       corrige: '\\[\\gamma(0)=\\sigma^2(1+\\theta^2)=' + s2 + '\\times(1+' + par(th) + '^2)=' + tx(g0) + '\\qquad\\gamma(1)=\\sigma^2\\theta=' + tx(g1) + '\\]' +
         '\\[\\rho(1)=\\frac{\\theta}{1+\\theta^2}=\\frac{' + tx(th) + '}{' + tx(1 + th * th) + '}=' + tx(r1) + '\\]' +
@@ -457,7 +457,7 @@
     var c = R.nz(-4, 6), phi = coefs(R, 2, 9), s2 = R.pick([1, 2, 4, 9]), h = R.int(2, 4);
     var mu = c / (1 - phi), g0 = s2 / (1 - phi * phi), rh = Math.pow(phi, h);
     return {
-      enonce: p('Soit le processus stationnaire \\(X_t=' + c + sgn(phi) + '\\,X_{t-1}+\\varepsilon_t\\), où \\((\\varepsilon_t)\\) est un bruit blanc de variance \\(\\sigma^2=' + s2 + '\\). Calculer son espérance, sa variance et son autocorrélation d’ordre ' + h + '.'),
+      enonce: p('Soit le processus stationnaire \\(X_t=' + c + sgn(phi) + '\\,X_{t-1}+v_t\\), où \\((v_t)\\) est un bruit blanc de variance \\(\\sigma^2=' + s2 + '\\). Calculer son espérance, sa variance et son autocorrélation d’ordre ' + h + '.'),
       champs: [num(mu, '\\mu', 0.005), num(g0, '\\gamma(0)', 0.005), num(rh, '\\rho(' + h + ')', 0.002)],
       corrige: p('Comme \\(|\\phi|=' + tx(Math.abs(phi)) + '<1\\), le processus admet une solution stationnaire, et :') +
         '\\[\\mu=\\frac{c}{1-\\phi}=\\frac{' + c + '}{' + tx(1 - phi) + '}=' + tx(mu) + '\\qquad\\gamma(0)=\\frac{\\sigma^2}{1-\\phi^2}=\\frac{' + s2 + '}{' + tx(1 - phi * phi) + '}=' + tx(g0) + '\\qquad\\rho(' + h + ')=\\phi^{' + h + '}=' + tx(rh) + '\\]' +
@@ -470,7 +470,7 @@
     do { f1 = coefs(R, 1, 12); f2 = coefs(R, 1, 8); } while (!(f1 + f2 < 0.95 && f2 - f1 < 0.95 && Math.abs(f2) < 0.95));
     var r1 = f1 / (1 - f2), r2 = f1 * r1 + f2, cplx = f1 * f1 + 4 * f2 < 0;
     return {
-      enonce: p('Soit le processus \\(X_t=' + tx(f1) + '\\,X_{t-1}' + sgn(f2) + '\\,X_{t-2}+\\varepsilon_t\\), où \\((\\varepsilon_t)\\) est un bruit blanc. Vérifier qu’il est stationnaire, puis calculer ses autocorrélations d’ordres 1 et 2.'),
+      enonce: p('Soit le processus \\(X_t=' + tx(f1) + '\\,X_{t-1}' + sgn(f2) + '\\,X_{t-2}+v_t\\), où \\((v_t)\\) est un bruit blanc. Vérifier qu’il est stationnaire, puis calculer ses autocorrélations d’ordres 1 et 2.'),
       champs: [num(r1, '\\rho(1)', 0.002), num(r2, '\\rho(2)', 0.002)],
       corrige: p('Les trois conditions sont satisfaites : \\(\\phi_1+\\phi_2=' + tx(f1 + f2) + '<1\\), \\(\\phi_2-\\phi_1=' + tx(f2 - f1) + '<1\\) et \\(|\\phi_2|=' + tx(Math.abs(f2)) + '<1\\). Les équations de Yule-Walker pour \\(h=1\\) et \\(h=2\\), avec \\(\\rho(0)=1\\) et \\(\\rho(-1)=\\rho(1)\\), donnent :') +
         '\\[\\rho(1)=\\phi_1+\\phi_2\\rho(1)\\quad\\text{donc}\\quad\\rho(1)=\\frac{\\phi_1}{1-\\phi_2}=\\frac{' + tx(f1) + '}{' + tx(1 - f2) + '}=' + tx(r1) + '\\]' +
@@ -484,7 +484,7 @@
     do { phi = coefs(R, 2, 8); th = coefs(R, 2, 8); } while (Math.abs(phi + th) < 0.05);
     var psi1 = phi + th, psi2 = psi1 * phi, r1 = (phi + th) * (1 + phi * th) / (1 + 2 * phi * th + th * th), r2 = phi * r1;
     return {
-      enonce: p('Soit le processus \\(X_t=' + tx(phi) + '\\,X_{t-1}+\\varepsilon_t' + sgn(th) + '\\,\\varepsilon_{t-1}\\), où \\((\\varepsilon_t)\\) est un bruit blanc. Calculer les coefficients \\(\\psi_1\\) et \\(\\psi_2\\) de sa représentation moyenne mobile infinie, puis ses autocorrélations d’ordres 1 et 2.'),
+      enonce: p('Soit le processus \\(X_t=' + tx(phi) + '\\,X_{t-1}+v_t' + sgn(th) + '\\,v_{t-1}\\), où \\((v_t)\\) est un bruit blanc. Calculer les coefficients \\(\\psi_1\\) et \\(\\psi_2\\) de sa représentation moyenne mobile infinie, puis ses autocorrélations d’ordres 1 et 2.'),
       champs: [num(psi1, '\\psi_1', 0.002), num(psi2, '\\psi_2', 0.002), num(r1, '\\rho(1)', 0.002), num(r2, '\\rho(2)', 0.002)],
       corrige: '\\[\\psi_1=\\phi+\\theta=' + tx(psi1) + '\\qquad\\psi_2=(\\phi+\\theta)\\phi=' + tx(psi2) + '\\]' +
         '\\[\\rho(1)=\\frac{(\\phi+\\theta)(1+\\phi\\theta)}{1+2\\phi\\theta+\\theta^2}=\\frac{' + tx(psi1) + '\\times' + tx(1 + phi * th) + '}{' + tx(1 + 2 * phi * th + th * th) + '}=' + tx(r1) + '\\qquad\\rho(2)=\\phi\\,\\rho(1)=' + tx(r2) + '\\]' +
@@ -497,7 +497,7 @@
     var c = mu * (1 - phi), xT = mu + R.pick([-1, 1]) * R.int(2, 8) * s;
     var f = mu + Math.pow(phi, h) * (xT - mu), v = s * s * (1 - Math.pow(phi, 2 * h)) / (1 - phi * phi), e = 1.96 * Math.sqrt(v);
     return {
-      enonce: p('On a estimé le modèle \\(X_t=' + tx(c) + sgn(phi) + '\\,X_{t-1}+\\varepsilon_t\\), avec \\(\\sigma=' + tx(s) + '\\), et la dernière observation est \\(X_T=' + tx(xT) + '\\). Calculer la prévision à l’horizon \\(h=' + h + '\\) et l’intervalle de prévision à 95 %, sous l’hypothèse de normalité.'),
+      enonce: p('On a estimé le modèle \\(X_t=' + tx(c) + sgn(phi) + '\\,X_{t-1}+v_t\\), avec \\(\\sigma=' + tx(s) + '\\), et la dernière observation est \\(X_T=' + tx(xT) + '\\). Calculer la prévision à l’horizon \\(h=' + h + '\\) et l’intervalle de prévision à 95 %, sous l’hypothèse de normalité.'),
       champs: [num(f, '\\widehat{X}_T(' + h + ')', 0.01), num(f - e, '\\text{borne inf.}', 0.02), num(f + e, '\\text{borne sup.}', 0.02)],
       corrige: p('L’espérance du processus est \\(\\mu=c/(1-\\phi)=' + tx(mu) + '\\). La prévision revient vers la moyenne au taux \\(\\phi^h\\) :') +
         '\\[\\widehat{X}_T(' + h + ')=\\mu+\\phi^{' + h + '}(X_T-\\mu)=' + tx(mu) + '+' + par(Math.pow(phi, h)) + '\\times' + par(xT - mu) + '=' + tx(f, 3) + '\\]' +
@@ -509,7 +509,7 @@
   T['dickey-fuller'] = { titre: 'Test de Dickey-Fuller augmenté', gen: function (R) {
     var sp = R.int(0, 2), cv = [-1.94, -2.86, -3.41][sp];
     var se = R.real(0.02, 0.07, 3), t = R.real(-5, -0.5, 2), g = S.round(t * se, 4), tt = g / se, rej = tt < cv ? 0 : 1;
-    var reg = ['\\Delta X_t=\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+\\varepsilon_t', '\\Delta X_t=\\alpha+\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+\\varepsilon_t', '\\Delta X_t=\\alpha+\\beta t+\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+\\varepsilon_t'][sp];
+    var reg = ['\\Delta X_t=\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+v_t', '\\Delta X_t=\\alpha+\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+v_t', '\\Delta X_t=\\alpha+\\beta t+\\gamma X_{t-1}+\\delta_1\\Delta X_{t-1}+v_t'][sp];
     var nom = ['sans constante', 'avec constante', 'avec constante et tendance'][sp];
     return {
       enonce: p('On estime par les moindres carrés la régression \\(' + reg + '\\) sur 200 observations, et l’on obtient \\(\\widehat{\\gamma}=' + tx(g) + '\\) avec une erreur-type de \\(' + tx(se) + '\\). Calculer la statistique du test et conclure au niveau 5 %. On donne les valeurs critiques asymptotiques à 5 % : \\(-1{,}94\\) sans constante, \\(-2{,}86\\) avec constante, \\(-3{,}41\\) avec constante et tendance.'),
@@ -523,7 +523,7 @@
     var b = R.pick([-1, 1, 1]) * R.int(1, 8) / 10, s = R.pick([0.5, 1, 1.5, 2, 3]), xT = R.int(50, 150), h = R.pick([4, 9, 16, 25]);
     var f = xT + h * b, e = 1.96 * s * Math.sqrt(h);
     return {
-      enonce: p('Une série suit le modèle \\(X_t=' + tx(b) + '+X_{t-1}+\\varepsilon_t\\), où \\((\\varepsilon_t)\\) est un bruit blanc gaussien d’écart-type \\(\\sigma=' + tx(s) + '\\). La dernière observation est \\(X_T=' + xT + '\\). Calculer la prévision à l’horizon \\(h=' + h + '\\) et les bornes de l’intervalle de prévision à 95 %.'),
+      enonce: p('Une série suit le modèle \\(X_t=' + tx(b) + '+X_{t-1}+v_t\\), où \\((v_t)\\) est un bruit blanc gaussien d’écart-type \\(\\sigma=' + tx(s) + '\\). La dernière observation est \\(X_T=' + xT + '\\). Calculer la prévision à l’horizon \\(h=' + h + '\\) et les bornes de l’intervalle de prévision à 95 %.'),
       champs: [num(f, '\\widehat{X}_T(' + h + ')', 0.01), num(f - e, '\\text{borne inf.}', 0.02), num(f + e, '\\text{borne sup.}', 0.02)],
       corrige: '\\[\\widehat{X}_T(' + h + ')=X_T+hb=' + xT + '+' + h + '\\times' + par(b) + '=' + tx(f) + '\\qquad\\text{\\textbf{Var}}\\left(X_{T+' + h + '}-\\widehat{X}_T(' + h + ')\\right)=h\\sigma^2=' + tx(h * s * s) + '\\]' +
         p('L’intervalle de prévision à 95 % est \\(' + tx(f) + '\\pm 1{,}96\\times ' + tx(s) + '\\times\\sqrt{' + h + '}\\), soit \\([' + tx(f - e, 3) + '\\,;\\,' + tx(f + e, 3) + ']\\). Sa largeur croît comme \\(\\sqrt{h}\\), sans limite : il n’y a pas de force de rappel.')
@@ -546,11 +546,11 @@
     var w = R.pick([0.1, 0.2, 0.4, 0.5, 1]), a = R.int(1, 5) / 10;
     var v = w / (1 - a), k = 3 * (1 - a * a) / (1 - 3 * a * a);
     return {
-      enonce: p('Les rendements journaliers d’un actif, en pourcentage, suivent le modèle \\(\\varepsilon_t=\\sigma_t\\eta_t\\), avec \\(\\sigma_t^2=' + tx(w) + '+' + tx(a) + '\\,\\varepsilon_{t-1}^2\\) et \\((\\eta_t)\\) indépendants de loi \\(\\mathcal N(0,1)\\). Calculer la variance non conditionnelle des rendements et leur coefficient de kurtosis.'),
-      champs: [num(v, '\\text{\\textbf{Var}}(\\varepsilon_t)', 0.005), num(k, '\\text{kurtosis}', 0.01)],
-      corrige: '\\[\\text{\\textbf{Var}}(\\varepsilon_t)=\\frac{\\omega}{1-\\alpha}=\\frac{' + tx(w) + '}{' + tx(1 - a) + '}=' + tx(v) + '\\]' +
+      enonce: p('Les rendements journaliers d’un actif, en pourcentage, suivent le modèle \\(v_t=\\sigma_t\\eta_t\\), avec \\(\\sigma_t^2=' + tx(w) + '+' + tx(a) + '\\,v_{t-1}^2\\) et \\((\\eta_t)\\) indépendants de loi \\(\\mathcal N(0,1)\\). Calculer la variance non conditionnelle des rendements et leur coefficient de kurtosis.'),
+      champs: [num(v, '\\text{\\textbf{Var}}(v_t)', 0.005), num(k, '\\text{kurtosis}', 0.01)],
+      corrige: '\\[\\text{\\textbf{Var}}(v_t)=\\frac{\\omega}{1-\\alpha}=\\frac{' + tx(w) + '}{' + tx(1 - a) + '}=' + tx(v) + '\\]' +
         p('Comme \\(3\\alpha^2=' + tx(3 * a * a) + '<1\\), le moment d’ordre 4 est fini et :') +
-        '\\[\\frac{\\mathbb{E}(\\varepsilon_t^4)}{\\mathbb{E}(\\varepsilon_t^2)^2}=3\\,\\frac{1-\\alpha^2}{1-3\\alpha^2}=3\\times\\frac{' + tx(1 - a * a) + '}{' + tx(1 - 3 * a * a) + '}=' + tx(k, 3) + '\\]' +
+        '\\[\\frac{\\mathbb{E}(v_t^4)}{\\mathbb{E}(v_t^2)^2}=3\\,\\frac{1-\\alpha^2}{1-3\\alpha^2}=3\\times\\frac{' + tx(1 - a * a) + '}{' + tx(1 - 3 * a * a) + '}=' + tx(k, 3) + '\\]' +
         p('Le coefficient dépasse 3 : la loi non conditionnelle des rendements a des queues plus épaisses que la loi normale, alors que leur loi conditionnelle est normale.')
     };
   } };
@@ -561,7 +561,7 @@
     var s2T = R.real(0.5, 3, 2), eT = R.pick([-1, 1]) * R.real(0.5, 4, 1), h = R.int(5, 20);
     var sbar = w / (1 - a - b), s21 = w + a * eT * eT + b * s2T, fh = sbar + Math.pow(a + b, h - 1) * (s21 - sbar), VaR = 2.33 * Math.sqrt(s21) / 100 * 1e6;
     return {
-      enonce: p('Les rendements journaliers d’un portefeuille, en pourcentage, suivent un GARCH(1,1) : \\(\\sigma_t^2=' + tx(w) + '+' + tx(a) + '\\,\\varepsilon_{t-1}^2+' + tx(b) + '\\,\\sigma_{t-1}^2\\). Au jour \\(T\\), on a observé \\(\\varepsilon_T=' + tx(eT) + '\\) et l’on connaît \\(\\sigma_T^2=' + tx(s2T) + '\\). Calculer la variance non conditionnelle, la variance conditionnelle de demain, sa prévision à l’horizon \\(h=' + h + '\\), puis la valeur en risque à 99 % sur un jour, en euros, d’une position de 1 million d’euros.'),
+      enonce: p('Les rendements journaliers d’un portefeuille, en pourcentage, suivent un GARCH(1,1) : \\(\\sigma_t^2=' + tx(w) + '+' + tx(a) + '\\,v_{t-1}^2+' + tx(b) + '\\,\\sigma_{t-1}^2\\). Au jour \\(T\\), on a observé \\(v_T=' + tx(eT) + '\\) et l’on connaît \\(\\sigma_T^2=' + tx(s2T) + '\\). Calculer la variance non conditionnelle, la variance conditionnelle de demain, sa prévision à l’horizon \\(h=' + h + '\\), puis la valeur en risque à 99 % sur un jour, en euros, d’une position de 1 million d’euros.'),
       champs: [num(sbar, '\\overline{\\sigma}^2', 0.005), num(s21, '\\sigma_{T+1}^2', 0.005), num(fh, '\\mathbb{E}(\\sigma_{T+' + h + '}^2|\\mathcal F_T)', 0.005), num(VaR, '\\text{VaR}', 50)],
       corrige: '\\[\\overline{\\sigma}^2=\\frac{\\omega}{1-\\alpha-\\beta}=\\frac{' + tx(w) + '}{' + tx(1 - a - b) + '}=' + tx(sbar) + '\\qquad\\sigma_{T+1}^2=' + tx(w) + '+' + tx(a) + '\\times' + par(eT) + '^2+' + tx(b) + '\\times' + tx(s2T) + '=' + tx(s21) + '\\]' +
         '\\[\\mathbb{E}(\\sigma_{T+' + h + '}^2|\\mathcal F_T)=\\overline{\\sigma}^2+(\\alpha+\\beta)^{' + (h - 1) + '}\\left(\\sigma_{T+1}^2-\\overline{\\sigma}^2\\right)=' + tx(fh) + '\\]' +
@@ -865,6 +865,41 @@
       champs: [num(nc, '\\text{points centraux}', 0), num(nb, '\\text{bruit}', 0)],
       corrige: p('Effectifs des \\(\\varepsilon\\)-voisinages, point compris : ' + x.map(function (a, i) { return '\\(' + tx(a) + '\\) (' + vois[i] + ')'; }).join(SEPD) + '.') +
         p('Les points dont le voisinage compte au moins ' + m + ' points sont centraux (' + nc + ') ; les autres sont des points de bord s’ils sont voisins d’un point central, du bruit sinon (' + nb + ').')
+    };
+  } };
+
+  /* ---------------- Intelligence artificielle, chapitre 2 : les fondements ---------------- */
+  T['attention-poids'] = { titre: 'Poids d’attention d’un token', gen: function (R) {
+    var sc = [R.int(-2, 3), R.int(-2, 3), R.int(-2, 3)];
+    var e = sc.map(function (x) { return Math.exp(x); }), tot = e[0] + e[1] + e[2];
+    var a = e.map(function (x) { return x / tot; });
+    return {
+      enonce: p('Les scores d’attention d’un token pour les trois tokens du texte valent \\(s_1=' + tx(sc[0]) + '\\), \\(s_2=' + tx(sc[1]) + '\\) et \\(s_3=' + tx(sc[2]) + '\\). Calculer les poids d’attention obtenus par la fonction softmax.'),
+      champs: [num(a[0], 'a_1', 0.003), num(a[1], 'a_2', 0.003), num(a[2], 'a_3', 0.003)],
+      corrige: '\\[a_j=\\frac{\\mathrm{e}^{s_j}}{\\mathrm{e}^{' + tx(sc[0]) + '}+\\mathrm{e}^{' + tx(sc[1]) + '}+\\mathrm{e}^{' + tx(sc[2]) + '}}\\qquad\\mathrm{e}^{s_1}+\\mathrm{e}^{s_2}+\\mathrm{e}^{s_3}\\approx ' + tx(tot, 3) + '\\]' +
+        p('D’où \\(a_1\\approx ' + tx(a[0], 3) + '\\), \\(a_2\\approx ' + tx(a[1], 3) + '\\) et \\(a_3\\approx ' + tx(a[2], 3) + '\\) : les poids sont positifs et de somme 1.')
+    };
+  } };
+
+  T['perplexite'] = { titre: 'Perte d’entropie croisée et perplexité', gen: function (R) {
+    var pr = [R.pick([0.5, 0.25, 0.125, 0.8, 0.4, 0.2, 0.1]), R.pick([0.5, 0.25, 0.8, 0.4, 0.2]), R.pick([0.5, 0.25, 0.125, 0.8, 0.4])];
+    var L = -(Math.log(pr[0]) + Math.log(pr[1]) + Math.log(pr[2])) / 3, ppl = Math.exp(L);
+    return {
+      enonce: p('Sur un texte de trois tokens, un modèle attribue aux bons tokens les probabilités \\(' + tx(pr[0]) + '\\), \\(' + tx(pr[1]) + '\\) et \\(' + tx(pr[2]) + '\\). Calculer la perte d’entropie croisée et la perplexité.'),
+      champs: [num(L, '\\mathcal L', 0.005), num(ppl, '\\text{perplexité}', 0.01)],
+      corrige: '\\[\\mathcal L=-\\frac{1}{3}\\left(\\ln ' + tx(pr[0]) + '+\\ln ' + tx(pr[1]) + '+\\ln ' + tx(pr[2]) + '\\right)\\approx ' + tx(L, 4) + '\\qquad\\exp(\\mathcal L)\\approx ' + tx(ppl, 3) + '\\]' +
+        p('La perplexité est l’inverse de la moyenne géométrique des probabilités des bons tokens : le modèle hésite comme entre ' + tx(ppl, 2) + ' tokens équiprobables.')
+    };
+  } };
+
+  T['parametres-transformer'] = { titre: 'Nombre de paramètres d’un Transformer', gen: function (R) {
+    var L = R.pick([24, 32, 40, 48, 60, 80]), d = R.pick([2048, 3072, 4096, 5120, 6144, 8192]);
+    var N = 12 * L * d * d / 1e9;
+    return {
+      enonce: p('Un Transformer empile \\(L=' + L + '\\) blocs de dimension \\(d=' + tx(d) + '\\). Estimer son nombre de paramètres, en milliards, sans compter les plongements, puis la mémoire nécessaire, en gigaoctets, pour les stocker sur 16 bits.'),
+      champs: [num(N, 'N\\ (\\text{milliards})', Math.max(0.05, 0.01 * N)), num(2 * N, '\\text{mémoire (Go)}', Math.max(0.1, 0.02 * N))],
+      corrige: '\\[N\\approx 12\\,L\\,d^2=12\\times ' + L + '\\times ' + tx(d) + '^2\\approx ' + tx(N, 2) + '\\times 10^9\\]' +
+        p('Chaque bloc compte environ \\(4d^2\\) paramètres d’attention et \\(8d^2\\) de réseau à propagation directe. Sur 16 bits, soit 2 octets par paramètre, il faut environ ' + tx(2 * N, 1) + ' Go.')
     };
   } };
 

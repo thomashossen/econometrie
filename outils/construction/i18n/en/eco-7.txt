@@ -16,14 +16,22 @@ The linear model implicitly assumes that the dependent variable can take any rea
 ### page Données de comptage : la régression de Poisson
 @@ T342ae1e163
 Count data: Poisson regression
+@@ 680c891683
+\subsubsection{Why a specific model for counts}
+@@ b224bc1806
+\subsubsection{Why a specific model for counts}
+@@ 07aaffd9d4
+A count variable counts events: visits to the doctor, patents filed by a firm, claims reported to an insurer, goals scored in a match. It takes non-negative integer values, often small, with many zeros. A linear model can predict negative values and assumes a constant variance, whereas the dispersion of a count generally increases with its level.
+@@ f043663d14
+A count variable counts events: visits to the doctor, patents filed by a firm, claims reported to an insurer, goals scored in a match. It takes non-negative integer values, often small, with many zeros. A linear model can predict negative values and assumes a constant variance, whereas the dispersion of a count generally increases with its level.
+@@ 05a4e1a1b4
+Three simple solutions come to mind, and none is suitable. Regressing ⟨1⟩ on ⟨2⟩ by least squares can predict negative numbers, and assumes that an explanatory variable has the same effect, in number of events, on an individual who rarely visits the doctor and on one who visits often. Regressing ⟨3⟩ on ⟨4⟩, as is done for a wage, is impossible as soon as an observation is zero, and counts often contain a majority of zeros: in the Australian survey studied below, 79.8\% of adults did not visit any doctor during the previous two weeks. Replacing ⟨5⟩ by ⟨6⟩ gets round the difficulty at the cost of an arbitrary transformation, whose coefficients have no simple interpretation. The Poisson model, studied in econometrics by \citet{CameronTrivedi1986}, starts instead from a probability distribution designed for counts, and models the logarithm of the expectation of the variable rather than that of the variable itself.
+@@ f3fd05c56a
+Three simple solutions come to mind, and none is suitable. Regressing ⟨1⟩ on ⟨2⟩ by least squares can predict negative numbers, and assumes that an explanatory variable has the same effect, in number of events, on an individual who rarely visits the doctor and on one who visits often. Regressing ⟨3⟩ on ⟨4⟩, as is done for a wage, is impossible as soon as an observation is zero, and counts often contain a majority of zeros: in the Australian survey studied below, 79.8\% of adults did not visit any doctor during the previous two weeks. Replacing ⟨5⟩ by ⟨6⟩ gets round the difficulty at the cost of an arbitrary transformation, whose coefficients have no simple interpretation. The Poisson model, studied in econometrics by \citet{CameronTrivedi1986}, starts instead from a probability distribution designed for counts, and models the logarithm of the expectation of the variable rather than that of the variable itself.
 @@ 29f9c24ecf
 \subsubsection{The Poisson model}
 @@ 1c82243424
 \subsubsection{The Poisson model}
-@@ d7167bff15
-A count variable counts events: visits to the doctor, patents filed by a firm, claims reported to an insurer, goals scored in a match. It takes non-negative integer values, often small, with many zeros. A linear model can predict negative values and assumes a constant variance, whereas the dispersion of a count generally increases with its level. The Poisson model, studied in econometrics by \citet{CameronTrivedi1986}, respects both constraints.
-@@ 8f0842fe0a
-A count variable counts events: visits to the doctor, patents filed by a firm, claims reported to an insurer, goals scored in a match. It takes non-negative integer values, often small, with many zeros. A linear model can predict negative values and assumes a constant variance, whereas the dispersion of a count generally increases with its level. The Poisson model, studied in econometrics by \citet{CameronTrivedi1986}, respects both constraints.
 @@ e3009701ed
 ⟨1⟩[Poisson model]
 We observe ⟨2⟩ pairs ⟨3⟩, where ⟨4⟩ takes values in ⟨5⟩ and ⟨6⟩ is a column vector of ⟨7⟩ explanatory variables, the first of which equals 1. The Poisson model assumes that the observations are independent and that, conditionally on ⟨8⟩, ⟨9⟩ follows a Poisson distribution with parameter ⟨10⟩:
@@ -34,6 +42,10 @@ We observe ⟨2⟩ pairs ⟨3⟩, where ⟨4⟩ takes values in ⟨5⟩ and ⟨6
 The exponential function ensures that the parameter is strictly positive, whatever the value of ⟨1⟩.
 @@ bfa03ac896
 The exponential function ensures that the parameter is strictly positive, whatever the value of ⟨1⟩.
+@@ 4308abbe90
+The model is therefore linear, not for ⟨1⟩, but for the logarithm of its conditional expectation: it is called a \emph{log-linear} model. The Poisson distribution is that of the number of events occurring during a given period when these events happen independently of one another, at a constant rate; the parameter ⟨2⟩, specific to each individual, is this rate, called the \emph{incidence rate}.
+@@ b454fcdf24
+The model is therefore linear, not for ⟨1⟩, but for the logarithm of its conditional expectation: it is called a \emph{log-linear} model. The Poisson distribution is that of the number of events occurring during a given period when these events happen independently of one another, at a constant rate; the parameter ⟨2⟩, specific to each individual, is this rate, called the \emph{incidence rate}.
 @@ 848b3e8175
 ⟨1⟩[Moments and interpretation of the coefficients]
 In the Poisson model, ⟨2⟩. If the ⟨3⟩-th explanatory variable is continuous, ⟨4⟩ is the derivative of ⟨5⟩ with respect to ⟨6⟩; a one-unit increase in ⟨7⟩, the other variables being held fixed, multiplies the conditional expectation of ⟨8⟩ by ⟨9⟩.
@@ -69,6 +81,18 @@ In the Poisson model, ⟨2⟩. If the ⟨3⟩-th explanatory variable is continu
 The coefficient ⟨1⟩ is therefore interpreted as a semi-elasticity: ⟨2⟩ is approximately the percentage change in the mean number of events when ⟨3⟩ increases by one unit, and ⟨4⟩ is called the \emph{incidence rate ratio}. The effect on the mean number itself, ⟨5⟩, depends on the individual; it is generally summarised by its mean over the sample.
 @@ bc8b0adde7
 The coefficient ⟨1⟩ is therefore interpreted as a semi-elasticity: ⟨2⟩ is approximately the percentage change in the mean number of events when ⟨3⟩ increases by one unit, and ⟨4⟩ is called the \emph{incidence rate ratio}. The effect on the mean number itself, ⟨5⟩, depends on the individual; it is generally summarised by its mean over the sample.
+@@ 852140955b
+⟨1⟩
+Suppose that a single variable explains the number of visits, the number of illnesses ⟨2⟩, with ⟨3⟩ and ⟨4⟩. For an adult with no illness, ⟨5⟩: this adult visits the doctor 0.2 times on average in two weeks, the probability of making no visit is ⟨6⟩, and the probability of one visit is ⟨7⟩. For an adult with three illnesses, ⟨8⟩, and the probability of making no visit falls to ⟨9⟩.
+@@ e4def4254e
+⟨1⟩
+Suppose that a single variable explains the number of visits, the number of illnesses ⟨2⟩, with ⟨3⟩ and ⟨4⟩. For an adult with no illness, ⟨5⟩: this adult visits the doctor 0.2 times on average in two weeks, the probability of making no visit is ⟨6⟩, and the probability of one visit is ⟨7⟩. For an adult with three illnesses, ⟨8⟩, and the probability of making no visit falls to ⟨9⟩.
+@@ 5199d37e73
+Each additional illness multiplies the mean number of visits by ⟨1⟩, an increase of 22\%, whatever the number of illnesses already present. In number of visits, the effect is not constant: going from zero to one illness adds ⟨2⟩ visit, going from three to four illnesses adds ⟨3⟩. The same coefficient thus produces absolute effects that are larger the more often the individual already visits the doctor.
+⟨4⟩
+@@ 97c8dedab1
+Each additional illness multiplies the mean number of visits by ⟨1⟩, an increase of 22\%, whatever the number of illnesses already present. In number of visits, the effect is not constant: going from zero to one illness adds ⟨2⟩ visit, going from three to four illnesses adds ⟨3⟩. The same coefficient thus produces absolute effects that are larger the more often the individual already visits the doctor.
+⟨4⟩
 @@ 01e0f5ea54
 \subsubsection{Maximum likelihood estimation}
 @@ 6792debfaa
@@ -108,10 +132,24 @@ In particular, the mean of the fitted values ⟨1⟩ equals the mean of the ⟨2
 \item \textsc{Mean of the fitted values.} The first component of ⟨12⟩ equals 1: the first equation of the system reads ⟨13⟩.
 ⟨14⟩
 ⟨15⟩
-@@ c5b278fbb3
-The system has no explicit solution: it is solved numerically, by the Newton-Raphson algorithm. The likelihood equations involve only the conditional expectation of ⟨1⟩, and not the rest of the Poisson distribution. This remark, developed by \citet{Gourieroux1984}, has an important consequence.
-@@ b238082f08
-The system has no explicit solution: it is solved numerically, by the Newton-Raphson algorithm. The likelihood equations involve only the conditional expectation of ⟨1⟩, and not the rest of the Poisson distribution. This remark, developed by \citet{Gourieroux1984}, has an important consequence.
+@@ 0c3d2c911d
+The system has no explicit solution: it is solved numerically, by the Newton-Raphson algorithm. Starting from an initial value ⟨1⟩, for example that of the model reduced to the constant, the algorithm replaces at each step the log-likelihood by its second-order approximation at the current point, and moves to the top of this parabola. Writing ⟨2⟩ and ⟨3⟩ for the gradient and the Hessian of ⟨4⟩ at ⟨5⟩, it computes:
+@@ 8767c702c9
+The system has no explicit solution: it is solved numerically, by the Newton-Raphson algorithm. Starting from an initial value ⟨1⟩, for example that of the model reduced to the constant, the algorithm replaces at each step the log-likelihood by its second-order approximation at the current point, and moves to the top of this parabola. Writing ⟨2⟩ and ⟨3⟩ for the gradient and the Hessian of ⟨4⟩ at ⟨5⟩, it computes:
+@@ a186f3759f
+As the log-likelihood is strictly concave, the iterations converge in practice to the maximum within a few steps.
+@@ 0c71d2312f
+As the log-likelihood is strictly concave, the iterations converge in practice to the maximum within a few steps.
+@@ 77774e7ac2
+As the log-likelihood is strictly concave, the iterations converge in practice to the maximum within a few steps.
+@@ af35a7f0db
+The property of the mean of the fitted values has two convenient consequences. When the model contains only the constant, the system reduces to ⟨1⟩, hence ⟨2⟩: in the Australian survey, where the mean number of visits is 0.30, we obtain ⟨3⟩. In the general case, the average marginal effect of the ⟨4⟩-th variable, the mean of the ⟨5⟩, is simply ⟨6⟩.
+@@ ed45754706
+The property of the mean of the fitted values has two convenient consequences. When the model contains only the constant, the system reduces to ⟨1⟩, hence ⟨2⟩: in the Australian survey, where the mean number of visits is 0.30, we obtain ⟨3⟩. In the general case, the average marginal effect of the ⟨4⟩-th variable, the mean of the ⟨5⟩, is simply ⟨6⟩.
+@@ 0b76de418c
+The likelihood equations involve only the conditional expectation of ⟨1⟩, and not the rest of the Poisson distribution. This remark, developed by \citet{Gourieroux1984}, has an important consequence.
+@@ e11865852d
+The likelihood equations involve only the conditional expectation of ⟨1⟩, and not the rest of the Poisson distribution. This remark, developed by \citet{Gourieroux1984}, has an important consequence.
 @@ a2833d4e21
 ⟨1⟩[Moment condition]
 Assume only that ⟨2⟩, without any assumption on the distribution of ⟨3⟩. Then:
@@ -130,14 +168,36 @@ By the law of total expectation, the expectation in question is that of ⟨2⟩,
 The Poisson estimator solves the empirical counterpart of this condition: it remains consistent as soon as the conditional expectation is correctly specified, even if the data do not follow a Poisson distribution. It is then called a \emph{pseudo-maximum likelihood} estimator. On the other hand, the usual standard errors, which rely on the equality of the expectation and the variance, are no longer valid: they must be replaced by robust standard errors, built on the same principle as White's.
 @@ d81f4428b2
 The Poisson estimator solves the empirical counterpart of this condition: it remains consistent as soon as the conditional expectation is correctly specified, even if the data do not follow a Poisson distribution. It is then called a \emph{pseudo-maximum likelihood} estimator. On the other hand, the usual standard errors, which rely on the equality of the expectation and the variance, are no longer valid: they must be replaced by robust standard errors, built on the same principle as White's.
+@@ ae2de71cf1
+More precisely, when the Poisson model is true, the asymptotic variance of ⟨1⟩ is the inverse of the Fisher information, ⟨2⟩, whose computation uses the equality of the variance and the expectation. Without this assumption, it takes the so-called sandwich form:
+@@ 81a99a4255
+More precisely, when the Poisson model is true, the asymptotic variance of ⟨1⟩ is the inverse of the Fisher information, ⟨2⟩, whose computation uses the equality of the variance and the expectation. Without this assumption, it takes the so-called sandwich form:
+@@ d9773564aa
+It is estimated by replacing ⟨1⟩ by ⟨2⟩ and ⟨3⟩ by ⟨4⟩. If the conditional variance equals ⟨5⟩, the central term equals the matrix that surrounds it, and the usual formula is recovered; if it exceeds ⟨6⟩, the usual formula underestimates the variance, and the tests that use it reject the null hypothesis too often.
+@@ 5d6ed4757c
+It is estimated by replacing ⟨1⟩ by ⟨2⟩ and ⟨3⟩ by ⟨4⟩. If the conditional variance equals ⟨5⟩, the central term equals the matrix that surrounds it, and the usual formula is recovered; if it exceeds ⟨6⟩, the usual formula underestimates the variance, and the tests that use it reject the null hypothesis too often.
+@@ 14daccc138
+It is estimated by replacing ⟨1⟩ by ⟨2⟩ and ⟨3⟩ by ⟨4⟩. If the conditional variance equals ⟨5⟩, the central term equals the matrix that surrounds it, and the usual formula is recovered; if it exceeds ⟨6⟩, the usual formula underestimates the variance, and the tests that use it reject the null hypothesis too often.
 @@ 541ca49c04
 \subsubsection{Overdispersion and the negative binomial distribution}
 @@ 359117185f
 \subsubsection{Overdispersion and the negative binomial distribution}
-@@ 7a21232a43
-In practice, the variance of a count often exceeds its expectation: this is \emph{overdispersion}. It arises in particular when unobserved factors make the intensity of events vary from one individual to another. \citet{CameronTrivedi1990} propose to test it by assuming ⟨1⟩, or ⟨2⟩, and testing ⟨3⟩ against ⟨4⟩ with an auxiliary regression. The negative binomial distribution models this heterogeneity directly.
-@@ 54ac07e749
-In practice, the variance of a count often exceeds its expectation: this is \emph{overdispersion}. It arises in particular when unobserved factors make the intensity of events vary from one individual to another. \citet{CameronTrivedi1990} propose to test it by assuming ⟨1⟩, or ⟨2⟩, and testing ⟨3⟩ against ⟨4⟩ with an auxiliary regression. The negative binomial distribution models this heterogeneity directly.
+@@ 24bd721cd3
+In practice, the variance of a count often exceeds its expectation: this is \emph{overdispersion}. It arises in particular when unobserved factors make the intensity of events vary from one individual to another, for given explanatory variables.
+@@ 20ac9a3e04
+In practice, the variance of a count often exceeds its expectation: this is \emph{overdispersion}. It arises in particular when unobserved factors make the intensity of events vary from one individual to another, for given explanatory variables.
+@@ 5eb749787c
+⟨1⟩
+A population contains, with identical observed characteristics, two types of adults in equal proportions: some visit the doctor at the rate ⟨2⟩, the others at the rate ⟨3⟩, without anyone knowing who is of which type. The mean number of visits is 0.3. Its variance is the mean of the variances of the two types, 0.3, plus the variance of the rates, ⟨4⟩: it equals 0.34 and exceeds the expectation. The mixture also produces more zeros: the proportion of adults who make no visit is ⟨5⟩, against ⟨6⟩ for a Poisson distribution with the same expectation.
+⟨7⟩
+@@ c69be05b55
+⟨1⟩
+A population contains, with identical observed characteristics, two types of adults in equal proportions: some visit the doctor at the rate ⟨2⟩, the others at the rate ⟨3⟩, without anyone knowing who is of which type. The mean number of visits is 0.3. Its variance is the mean of the variances of the two types, 0.3, plus the variance of the rates, ⟨4⟩: it equals 0.34 and exceeds the expectation. The mixture also produces more zeros: the proportion of adults who make no visit is ⟨5⟩, against ⟨6⟩ for a Poisson distribution with the same expectation.
+⟨7⟩
+@@ 947d2fd40c
+\citet{CameronTrivedi1990} propose to test for overdispersion by assuming ⟨1⟩, or ⟨2⟩, and testing ⟨3⟩ against ⟨4⟩ with an auxiliary regression. Under the second form, for example, ⟨5⟩: one regresses, without a constant, ⟨6⟩ on ⟨7⟩, and carries out a one-sided Student test on the coefficient obtained, which estimates ⟨8⟩. The negative binomial distribution directly models the heterogeneity that produces overdispersion.
+@@ d607516575
+\citet{CameronTrivedi1990} propose to test for overdispersion by assuming ⟨1⟩, or ⟨2⟩, and testing ⟨3⟩ against ⟨4⟩ with an auxiliary regression. Under the second form, for example, ⟨5⟩: one regresses, without a constant, ⟨6⟩ on ⟨7⟩, and carries out a one-sided Student test on the coefficient obtained, which estimates ⟨8⟩. The negative binomial distribution directly models the heterogeneity that produces overdispersion.
 @@ 5f1b034c53
 ⟨1⟩[Mixture of Poisson distributions]
 Let ⟨2⟩ be a strictly positive random variable, with expectation 1 and variance ⟨3⟩, where ⟨4⟩, and ⟨5⟩ a variable which, conditionally on ⟨6⟩, follows a Poisson distribution with parameter ⟨7⟩. Then ⟨8⟩ and:
@@ -152,10 +212,16 @@ By the proposition on the moments of the Poisson distribution, ⟨2⟩. The law 
 ⟨1⟩
 By the proposition on the moments of the Poisson distribution, ⟨2⟩. The law of total expectation gives ⟨3⟩, and the variance decomposition formula gives ⟨4⟩, hence the result.
 ⟨5⟩
-@@ f1f1737b38
-When ⟨1⟩ follows a gamma distribution, ⟨2⟩ follows a negative binomial distribution. The parameter ⟨3⟩ measures heterogeneity: the Poisson distribution is the limiting case where ⟨4⟩ tends to infinity. The coefficients are interpreted as in the Poisson model.
-@@ a7435a97ef
-When ⟨1⟩ follows a gamma distribution, ⟨2⟩ follows a negative binomial distribution. The parameter ⟨3⟩ measures heterogeneity: the Poisson distribution is the limiting case where ⟨4⟩ tends to infinity. The coefficients are interpreted as in the Poisson model.
+@@ cbddb9fbca
+When ⟨1⟩ follows a gamma distribution, ⟨2⟩ follows a negative binomial distribution, whose probabilities are:
+@@ 2fca73cf7f
+When ⟨1⟩ follows a gamma distribution, ⟨2⟩ follows a negative binomial distribution, whose probabilities are:
+@@ 1183d8c4c6
+The parameter ⟨1⟩ measures heterogeneity: the Poisson distribution is the limiting case where ⟨2⟩ tends to infinity. In the negative binomial regression model, ⟨3⟩ is replaced by ⟨4⟩, the coefficients are interpreted as in the Poisson model, and ⟨5⟩ and ⟨6⟩ are estimated together by maximum likelihood. For the same expectation, the smaller ⟨7⟩, the more weight the negative binomial distribution puts on zero and on large values, at the expense of intermediate values.
+@@ d5c8440307
+The parameter ⟨1⟩ measures heterogeneity: the Poisson distribution is the limiting case where ⟨2⟩ tends to infinity. In the negative binomial regression model, ⟨3⟩ is replaced by ⟨4⟩, the coefficients are interpreted as in the Poisson model, and ⟨5⟩ and ⟨6⟩ are estimated together by maximum likelihood. For the same expectation, the smaller ⟨7⟩, the more weight the negative binomial distribution puts on zero and on large values, at the expense of intermediate values.
+@@ e786c70575
+The parameter ⟨1⟩ measures heterogeneity: the Poisson distribution is the limiting case where ⟨2⟩ tends to infinity. In the negative binomial regression model, ⟨3⟩ is replaced by ⟨4⟩, the coefficients are interpreted as in the Poisson model, and ⟨5⟩ and ⟨6⟩ are estimated together by maximum likelihood. For the same expectation, the smaller ⟨7⟩, the more weight the negative binomial distribution puts on zero and on large values, at the expense of intermediate values.
 @@ e81fe21520
 ⟨1⟩
 The \texttt{DoctorVisits} dataset, studied by \citet{CameronTrivedi1986}, comes from the 1977-1978 Australian Health Survey: for 5~190 adults, it gives the number of doctor visits during the previous two weeks, sex, age (in hundreds of years), annual income (in tens of thousands of dollars), the number of illnesses and of days of reduced activity during the two weeks, and a health score, which is higher the worse the health:
@@ -179,12 +245,20 @@ Censored data: the Tobit model
 Many variables are zero for a large part of the population and strictly positive for the rest: hours worked, spending on durable goods, the amount given to charities. \citet{Tobin1958} proposes to represent them as the positive part of a latent variable, which follows a classical linear model.
 @@ 80ec543277
 Many variables are zero for a large part of the population and strictly positive for the rest: hours worked, spending on durable goods, the amount given to charities. \citet{Tobin1958} proposes to represent them as the positive part of a latent variable, which follows a classical linear model.
+@@ 543e59d1dd
+The idea is the following. For the spending on durable goods studied by Tobin, the latent variable ⟨1⟩ represents the spending the household would like to make, which may be negative: a low-income household would, so to speak, like to sell durable goods rather than buy them. Since spending cannot be negative, zero is observed for all these households, whatever the strength of their reluctance. Zeros are therefore not values like the others: they gather all the situations in which the latent variable is negative or zero, and one speaks of a \emph{corner solution}.
+@@ 8256f9bc74
+The idea is the following. For the spending on durable goods studied by Tobin, the latent variable ⟨1⟩ represents the spending the household would like to make, which may be negative: a low-income household would, so to speak, like to sell durable goods rather than buy them. Since spending cannot be negative, zero is observed for all these households, whatever the strength of their reluctance. Zeros are therefore not values like the others: they gather all the situations in which the latent variable is negative or zero, and one speaks of a \emph{corner solution}.
 @@ 471cb0c23c
 ⟨1⟩[Tobit model]
 Assume that ⟨2⟩, where the ⟨3⟩ are independent of the ⟨4⟩, independent of each other and distributed as ⟨5⟩. We do not observe ⟨6⟩, but only:
 @@ ea6e5fa7a4
 ⟨1⟩[Tobit model]
 Assume that ⟨2⟩, where the ⟨3⟩ are independent of the ⟨4⟩, independent of each other and distributed as ⟨5⟩. We do not observe ⟨6⟩, but only:
+@@ 5acfed4ca3
+Censoring must be distinguished from \emph{truncation}. A variable is censored when all individuals are observed, but its value is brought back to zero for some of them: their characteristics ⟨1⟩ are then known. It is truncated when the individuals whose latent variable is negative do not appear in the sample at all, as in a survey that only questions the buyers of a good. Censoring leaves more information: one knows at least how many individuals have a negative latent variable, and what their characteristics are.
+@@ 2215109741
+Censoring must be distinguished from \emph{truncation}. A variable is censored when all individuals are observed, but its value is brought back to zero for some of them: their characteristics ⟨1⟩ are then known. It is truncated when the individuals whose latent variable is negative do not appear in the sample at all, as in a survey that only questions the buyers of a good. Censoring leaves more information: one knows at least how many individuals have a negative latent variable, and what their characteristics are.
 @@ 220b5d0fa6
 We write ⟨1⟩ and ⟨2⟩ for the distribution function and the density of the standard normal distribution, and ⟨3⟩.
 @@ 7ab6bf3162
@@ -217,6 +291,10 @@ In the Tobit model, ⟨2⟩ as well as:
 Neither expectation is linear in ⟨1⟩: regressing ⟨2⟩ on ⟨3⟩ by least squares, on the whole sample or on the positive observations only, gives biased estimators of ⟨4⟩. On the positive observations, the term ⟨5⟩ plays the role of an omitted variable, correlated with ⟨6⟩. The ratio ⟨7⟩ is called the \emph{inverse Mills ratio}.
 @@ 27b5acdfea
 Neither expectation is linear in ⟨1⟩: regressing ⟨2⟩ on ⟨3⟩ by least squares, on the whole sample or on the positive observations only, gives biased estimators of ⟨4⟩. On the positive observations, the term ⟨5⟩ plays the role of an omitted variable, correlated with ⟨6⟩. The ratio ⟨7⟩ is called the \emph{inverse Mills ratio}.
+@@ f748f05676
+This bias can be understood intuitively. For an individual whose index ⟨1⟩ is high, the variable is positive almost whatever the disturbance, and the positive observations of this type are representative. For an individual whose index is low, only strongly positive disturbances make the variable positive: among the positive observations, individuals of this type therefore have, on average, a high disturbance. The positive observations are raised on the side of low values of the index, and the least squares line is flattened, as the following figure shows on simulated data.
+@@ 2023eb7670
+This bias can be understood intuitively. For an individual whose index ⟨1⟩ is high, the variable is positive almost whatever the disturbance, and the positive observations of this type are representative. For an individual whose index is low, only strongly positive disturbances make the variable positive: among the positive observations, individuals of this type therefore have, on average, a high disturbance. The positive observations are raised on the side of low values of the index, and the least squares line is flattened, as the following figure shows on simulated data.
 @@ ee278b29bb
 \subsubsection{Likelihood and marginal effects}
 @@ 06656138a8
@@ -247,6 +325,24 @@ We differentiate the expression of ⟨2⟩, using ⟨3⟩, ⟨4⟩, ⟨5⟩ and 
 The marginal effect is therefore the coefficient multiplied by the probability of being uncensored, which lies between 0 and 1: it is summarised by the average marginal effect, ⟨1⟩ multiplied by the mean of the ⟨2⟩. The Tobit model relies on strong assumptions: if the disturbances are not normal or are heteroscedastic, the maximum likelihood estimator is no longer consistent. It also imposes that the same variables, with the same coefficients, determine whether the variable is positive and the level reached, a restriction that the Heckman model makes it possible to relax.
 @@ 3003a2d50a
 The marginal effect is therefore the coefficient multiplied by the probability of being uncensored, which lies between 0 and 1: it is summarised by the average marginal effect, ⟨1⟩ multiplied by the mean of the ⟨2⟩. The Tobit model relies on strong assumptions: if the disturbances are not normal or are heteroscedastic, the maximum likelihood estimator is no longer consistent. It also imposes that the same variables, with the same coefficients, determine whether the variable is positive and the level reached, a restriction that the Heckman model makes it possible to relax.
+@@ a35f2f4c24
+⟨1⟩
+Suppose ⟨2⟩ and ⟨3⟩, hence ⟨4⟩, ⟨5⟩ and ⟨6⟩. The probability of a zero observation is ⟨7⟩. The expectation of the variable over the positive observations is ⟨8⟩, and its expectation over the whole population ⟨9⟩, which is also ⟨10⟩. If an explanatory variable has a coefficient ⟨11⟩, an increase of one unit raises the latent variable by 0.5, but the expectation of the observed variable by only ⟨12⟩.
+⟨13⟩
+@@ f23cf11c71
+⟨1⟩
+Suppose ⟨2⟩ and ⟨3⟩, hence ⟨4⟩, ⟨5⟩ and ⟨6⟩. The probability of a zero observation is ⟨7⟩. The expectation of the variable over the positive observations is ⟨8⟩, and its expectation over the whole population ⟨9⟩, which is also ⟨10⟩. If an explanatory variable has a coefficient ⟨11⟩, an increase of one unit raises the latent variable by 0.5, but the expectation of the observed variable by only ⟨12⟩.
+⟨13⟩
+@@ 6def544a4f
+This marginal effect splits into two parts, as \citet{McDonaldMoffitt1980} showed. Differentiating the product ⟨1⟩, we obtain:
+@@ 5fefdb4ad5
+This marginal effect splits into two parts, as \citet{McDonaldMoffitt1980} showed. Differentiating the product ⟨1⟩, we obtain:
+@@ 6611665e68
+The first part, the \emph{intensive margin}, measures the effect on the level of the individuals whose variable is already positive; the second, the \emph{extensive margin}, the effect that works through the entry of new individuals among the positive observations. In the previous example, ⟨1⟩: the extensive margin equals ⟨2⟩, and the intensive margin the rest of the total effect, ⟨3⟩.
+@@ 733dc65046
+The first part, the \emph{intensive margin}, measures the effect on the level of the individuals whose variable is already positive; the second, the \emph{extensive margin}, the effect that works through the entry of new individuals among the positive observations. In the previous example, ⟨1⟩: the extensive margin equals ⟨2⟩, and the intensive margin the rest of the total effect, ⟨3⟩.
+@@ d91143e466
+The first part, the \emph{intensive margin}, measures the effect on the level of the individuals whose variable is already positive; the second, the \emph{extensive margin}, the effect that works through the entry of new individuals among the positive observations. In the previous example, ⟨1⟩: the extensive margin equals ⟨2⟩, and the intensive margin the rest of the total effect, ⟨3⟩.
 @@ 8260f49aab
 ⟨1⟩
 The \texttt{Affairs} dataset, compiled by \citet{Fair1978} from a 1969 survey, gives for 601 married people the number of extramarital affairs during the past year, zero for 75\% of them, as well as age, the length of the marriage, religiousness and the rating of the marriage (from 1 to 5), and occupational category:
@@ -270,6 +366,10 @@ Selection bias: the Heckman model
 We want to estimate the wage equation of married women. The wage is observed only for those who work, and the decision to work is not random: it depends in particular on the wage they could obtain. Working women are therefore not representative, and the regression of the wage on the sample of working women may be biased. \citet{Heckman1979} shows that this selection bias can be analysed as an omitted variable problem.
 @@ 124dc8a31c
 We want to estimate the wage equation of married women. The wage is observed only for those who work, and the decision to work is not random: it depends in particular on the wage they could obtain. Working women are therefore not representative, and the regression of the wage on the sample of working women may be biased. \citet{Heckman1979} shows that this selection bias can be analysed as an omitted variable problem.
+@@ 94d4c3dca2
+A simple argument gives the direction of the bias. Suppose that women whose potential wage is high for unobserved reasons, such as drive or a professional network, work more often than the others. Among women with few qualifications, for whom work pays little on average, only those who benefit from these unobserved assets work: their observed mean wage overstates that of all women with few qualifications. Among highly qualified women, almost all work, and selection plays little role. The observed wage gap between the two groups is therefore smaller than the true gap: the return to education is underestimated.
+@@ 8957af8153
+A simple argument gives the direction of the bias. Suppose that women whose potential wage is high for unobserved reasons, such as drive or a professional network, work more often than the others. Among women with few qualifications, for whom work pays little on average, only those who benefit from these unobserved assets work: their observed mean wage overstates that of all women with few qualifications. Among highly qualified women, almost all work, and selection plays little role. The observed wage gap between the two groups is therefore smaller than the true gap: the return to education is underestimated.
 @@ c0247bf9c6
 ⟨1⟩[Selection model]
 The model comprises a selection equation and an equation of interest:
@@ -315,6 +415,18 @@ In the selection model, writing ⟨2⟩ for the inverse Mills ratio:
 Regressing ⟨1⟩ on ⟨2⟩ in the selected sample therefore amounts to omitting the variable ⟨3⟩. The estimators are biased only if ⟨4⟩, that is, if the unobservables that push towards participation are correlated with those that determine ⟨5⟩, and if this omitted variable is correlated with ⟨6⟩.
 @@ e7ed45dc36
 Regressing ⟨1⟩ on ⟨2⟩ in the selected sample therefore amounts to omitting the variable ⟨3⟩. The estimators are biased only if ⟨4⟩, that is, if the unobservables that push towards participation are correlated with those that determine ⟨5⟩, and if this omitted variable is correlated with ⟨6⟩.
+@@ ddff991304
+⟨1⟩
+The inverse Mills ratio decreases with the participation index. For ⟨2⟩, that is, for a person with about a 16\% chance of participating, ⟨3⟩; for a zero index, which corresponds to an even chance, ⟨4⟩; for an index of 1, an 84\% chance, ⟨5⟩; for an index of 2, a 98\% chance, ⟨6⟩. With ⟨7⟩, the expectation of the disturbance among the selected persons is therefore 0.76 for the first and only 0.03 for the last: selection mainly biases the observations of the persons who had little chance of being selected.
+⟨8⟩
+@@ 1d76e72038
+⟨1⟩
+The inverse Mills ratio decreases with the participation index. For ⟨2⟩, that is, for a person with about a 16\% chance of participating, ⟨3⟩; for a zero index, which corresponds to an even chance, ⟨4⟩; for an index of 1, an 84\% chance, ⟨5⟩; for an index of 2, a 98\% chance, ⟨6⟩. With ⟨7⟩, the expectation of the disturbance among the selected persons is therefore 0.76 for the first and only 0.03 for the last: selection mainly biases the observations of the persons who had little chance of being selected.
+⟨8⟩
+@@ 10ac839f9f
+The following figure simulates this mechanism. Potential wages depend on education, but are observed only for the persons who work; when the disturbances of the two equations are correlated, the least squares line fitted on the observed persons alone moves away from the true line, and the Heckman correction brings it back towards it.
+@@ 5a7840f850
+The following figure simulates this mechanism. Potential wages depend on education, but are observed only for the persons who work; when the disturbances of the two equations are correlated, the least squares line fitted on the observed persons alone moves away from the true line, and the Heckman correction brings it back towards it.
 @@ b899a247d9
 \subsubsection{Heckman's two-step correction}
 @@ 1a9aaebfd1
@@ -337,6 +449,10 @@ The Student test of nullity of the coefficient of ⟨13⟩ is a test of the abse
 Identification requires a precaution. If ⟨1⟩, the variable ⟨2⟩ is merely a non-linear function of the variables of the equation of interest, often almost linear over the range of the data: it is then highly correlated with ⟨3⟩, and the estimates are imprecise. An \emph{exclusion restriction} is therefore imposed: at least one variable of the selection equation influences participation without directly influencing ⟨4⟩.
 @@ 48bb9d6059
 Identification requires a precaution. If ⟨1⟩, the variable ⟨2⟩ is merely a non-linear function of the variables of the equation of interest, often almost linear over the range of the data: it is then highly correlated with ⟨3⟩, and the estimates are imprecise. An \emph{exclusion restriction} is therefore imposed: at least one variable of the selection equation influences participation without directly influencing ⟨4⟩.
+@@ dfdbfe47db
+The previous figure makes this visible: without an exclusion variable, the Heckman correction varies a lot from one sample to another, whereas with a variable that only influences participation, such as the presence of young children in the participation equation of married women, it recovers the true slope.
+@@ 37000694a8
+The previous figure makes this visible: without an exclusion variable, the Heckman correction varies a lot from one sample to another, whereas with a variable that only influences participation, such as the presence of young children in the participation equation of married women, it recovers the true slope.
 @@ 27faef5445
 ⟨1⟩
 The \texttt{PSID1976} dataset, studied by \citet{Mroz1987}, describes 753 married women in 1975, 428 of whom work. The selection equation involves age, household income, the presence of children and education; the wage equation, experience, education and living in a city. Age, household income and the presence of children are excluded from the wage equation:
@@ -385,19 +501,45 @@ A one-unit increase in the ⟨1⟩-th explanatory variable therefore multiplies 
 A one-unit increase in the ⟨1⟩-th explanatory variable therefore multiplies the ratio of the probabilities of categories ⟨2⟩ and 0 by ⟨3⟩, called the \emph{relative risk ratio}. The sign of ⟨4⟩ alone does not give the direction of the effect on ⟨5⟩, which also depends on the coefficients of the other categories. The model is estimated by maximum likelihood, whose objective function is concave.
 @@ 719f8af6ed
 A one-unit increase in the ⟨1⟩-th explanatory variable therefore multiplies the ratio of the probabilities of categories ⟨2⟩ and 0 by ⟨3⟩, called the \emph{relative risk ratio}. The sign of ⟨4⟩ alone does not give the direction of the effect on ⟨5⟩, which also depends on the coefficients of the other categories. The model is estimated by maximum likelihood, whose objective function is concave.
-@@ 4de909d364
+@@ e3a290c018
+⟨1⟩[Marginal effects in the multinomial logit]
+Write ⟨2⟩. If the ⟨3⟩-th explanatory variable is continuous, then, for every ⟨4⟩ in ⟨5⟩:
+@@ 6b0648f2a3
+⟨1⟩[Marginal effects in the multinomial logit]
+Write ⟨2⟩. If the ⟨3⟩-th explanatory variable is continuous, then, for every ⟨4⟩ in ⟨5⟩:
+@@ 2c2c45b6c9
+⟨1⟩
+We have ⟨2⟩. The derivative of the first term with respect to ⟨3⟩ is ⟨4⟩, that of the second ⟨5⟩. Finally, we multiply by ⟨6⟩, since the derivative of ⟨7⟩ is that of ⟨8⟩ divided by ⟨9⟩.
+⟨10⟩
+@@ 36b5e79d87
+⟨1⟩
+We have ⟨2⟩. The derivative of the first term with respect to ⟨3⟩ is ⟨4⟩, that of the second ⟨5⟩. Finally, we multiply by ⟨6⟩, since the derivative of ⟨7⟩ is that of ⟨8⟩ divided by ⟨9⟩.
+⟨10⟩
+@@ 4856e053ea
+The effect on category ⟨1⟩ therefore has the sign of the gap between ⟨2⟩ and the mean of the coefficients of all the categories, weighted by their probabilities: a negative coefficient can go together with a positive effect.
+@@ f8e356e244
+The effect on category ⟨1⟩ therefore has the sign of the gap between ⟨2⟩ and the mean of the coefficients of all the categories, weighted by their probabilities: a negative coefficient can go together with a positive effect.
+@@ b943e3d4c7
+⟨1⟩
+Workers choose between the car (category 0, the reference), the bus (category 1) and the bicycle (category 2) according to the distance ⟨2⟩ between their home and their work, in kilometres. Suppose ⟨3⟩ and ⟨4⟩. For ⟨5⟩, the exponentials equal 1, ⟨6⟩ and ⟨7⟩, with sum 4.364: the probabilities are 0.229 for the car, 0.309 for the bus and 0.461 for the bicycle. For ⟨8⟩, they become 0.520, 0.385 and 0.095. The coefficient of distance is negative for the bus, and yet the probability of taking the bus increases with distance: the bicycle loses much more ground. The proposition confirms this for ⟨9⟩: the weighted mean of the coefficients is ⟨10⟩, and the marginal effect of distance on the probability of the bus is ⟨11⟩ per kilometre.
+⟨12⟩
+@@ 83a9082225
+⟨1⟩
+Workers choose between the car (category 0, the reference), the bus (category 1) and the bicycle (category 2) according to the distance ⟨2⟩ between their home and their work, in kilometres. Suppose ⟨3⟩ and ⟨4⟩. For ⟨5⟩, the exponentials equal 1, ⟨6⟩ and ⟨7⟩, with sum 4.364: the probabilities are 0.229 for the car, 0.309 for the bus and 0.461 for the bicycle. For ⟨8⟩, they become 0.520, 0.385 and 0.095. The coefficient of distance is negative for the bus, and yet the probability of taking the bus increases with distance: the bicycle loses much more ground. The proposition confirms this for ⟨9⟩: the weighted mean of the coefficients is ⟨10⟩, and the marginal effect of distance on the probability of the bus is ⟨11⟩ per kilometre.
+⟨12⟩
+@@ 076a07537d
 ⟨1⟩[Random utility foundation]
 Assume that individual ⟨2⟩ chooses the category that gives the highest utility, with ⟨3⟩, where the ⟨4⟩ are independent and follow the Gumbel distribution, with distribution function ⟨5⟩. Then the choice probabilities are those of the multinomial logit.
 ⟨6⟩
-@@ 4463903027
+@@ 8bbdd1be30
 ⟨1⟩[Random utility foundation]
 Assume that individual ⟨2⟩ chooses the category that gives the highest utility, with ⟨3⟩, where the ⟨4⟩ are independent and follow the Gumbel distribution, with distribution function ⟨5⟩. Then the choice probabilities are those of the multinomial logit.
 ⟨6⟩
-@@ b2de278a2f
+@@ 78ce461d66
 ⟨1⟩
 ⟨2⟩
 \item \textsc{Choice probability.} Let ⟨3⟩. Category ⟨4⟩ is chosen if, and only if, ⟨5⟩ for every ⟨6⟩. Conditioning on ⟨7⟩, with density ⟨8⟩, independence gives:
-@@ 78b22d1921
+@@ 7403f8a9eb
 ⟨1⟩
 ⟨2⟩
 \item \textsc{Choice probability.} Let ⟨3⟩. Category ⟨4⟩ is chosen if, and only if, ⟨5⟩ for every ⟨6⟩. Conditioning on ⟨7⟩, with density ⟨8⟩, independence gives:
@@ -416,9 +558,9 @@ Assume that individual ⟨2⟩ chooses the category that gives the highest utili
 \item \textsc{Conclusion.} We obtain ⟨7⟩, which is the formula of the multinomial logit.
 ⟨8⟩
 ⟨9⟩
-@@ de00989bd9
+@@ ffe592a6cc
 This interpretation, due to \citet{McFadden1974}, has a restrictive consequence. The ratio of the probabilities of two categories, ⟨1⟩, does not depend on the other categories: this is the property of \emph{independence of irrelevant alternatives}. Suppose a traveller chooses between the car and a red bus with probabilities equal to 1/2. If a blue bus identical in every respect to the red one is added, one expects the car to keep probability 1/2 and the two buses to share the other half. The multinomial logit, which preserves the ratio between the car and the red bus, gives instead 1/3 to each mode. When some categories are close substitutes, models that allow correlations between the ⟨2⟩, such as the nested logit or the multinomial probit, are preferred.
-@@ e4b90e6491
+@@ 012420980f
 This interpretation, due to \citet{McFadden1974}, has a restrictive consequence. The ratio of the probabilities of two categories, ⟨1⟩, does not depend on the other categories: this is the property of \emph{independence of irrelevant alternatives}. Suppose a traveller chooses between the car and a red bus with probabilities equal to 1/2. If a blue bus identical in every respect to the red one is added, one expects the car to keep probability 1/2 and the two buses to share the other half. The multinomial logit, which preserves the ratio between the car and the red bus, gives instead 1/3 to each mode. When some categories are close substitutes, models that allow correlations between the ⟨2⟩, such as the nested logit or the multinomial probit, are preferred.
 @@ e957c327d0
 \subsubsection{The ordered logit}
@@ -469,6 +611,18 @@ The logarithm of the odds ⟨1⟩ is therefore ⟨2⟩: a one-unit increase in t
 The model has ⟨1⟩ parameters, against ⟨2⟩ for the multinomial logit. A positive coefficient shifts the distribution of ⟨3⟩ towards the high categories: it increases the probability of the last category and decreases that of the first, but its effect on an intermediate category may have either sign. Predicted probabilities are therefore presented. The proportional odds assumption, according to which the same coefficients apply to all thresholds, is open to discussion: the more flexible multinomial logit serves as a benchmark.
 @@ f78b12a96a
 The model has ⟨1⟩ parameters, against ⟨2⟩ for the multinomial logit. A positive coefficient shifts the distribution of ⟨3⟩ towards the high categories: it increases the probability of the last category and decreases that of the first, but its effect on an intermediate category may have either sign. Predicted probabilities are therefore presented. The proportional odds assumption, according to which the same coefficients apply to all thresholds, is open to discussion: the more flexible multinomial logit serves as a benchmark.
+@@ f10fe33467
+⟨1⟩
+We take values close to those of the example treated below: three levels of satisfaction, thresholds ⟨2⟩ and ⟨3⟩, and a single explanatory variable, which equals 0 or 1, with coefficient ⟨4⟩. For ⟨5⟩, the probability of low satisfaction is ⟨6⟩, that of a satisfaction at most medium ⟨7⟩: the three categories have probabilities 0.378, 0.291 and 0.332. For ⟨8⟩, the latent variable is shifted upwards by 1.29: the probabilities become ⟨9⟩, ⟨10⟩ and ⟨11⟩. The odds of exceeding the first threshold go from ⟨12⟩ to ⟨13⟩, those of exceeding the second from ⟨14⟩ to ⟨15⟩: both are multiplied by ⟨16⟩.
+⟨17⟩
+@@ b445b0ba82
+⟨1⟩
+We take values close to those of the example treated below: three levels of satisfaction, thresholds ⟨2⟩ and ⟨3⟩, and a single explanatory variable, which equals 0 or 1, with coefficient ⟨4⟩. For ⟨5⟩, the probability of low satisfaction is ⟨6⟩, that of a satisfaction at most medium ⟨7⟩: the three categories have probabilities 0.378, 0.291 and 0.332. For ⟨8⟩, the latent variable is shifted upwards by 1.29: the probabilities become ⟨9⟩, ⟨10⟩ and ⟨11⟩. The odds of exceeding the first threshold go from ⟨12⟩ to ⟨13⟩, those of exceeding the second from ⟨14⟩ to ⟨15⟩: both are multiplied by ⟨16⟩.
+⟨17⟩
+@@ e04b3a134b
+The following figure shows the distribution of the latent variable and the thresholds: the probability of each category is the area between two consecutive thresholds. Moving the index ⟨1⟩ to the right increases the probability of the last category, decreases that of the first, and makes that of the intermediate category first rise and then fall.
+@@ fe51bb6c30
+The following figure shows the distribution of the latent variable and the thresholds: the probability of each category is the area between two consecutive thresholds. Moving the index ⟨1⟩ to the right increases the probability of the last category, decreases that of the first, and makes that of the intermediate category first rise and then fall.
 @@ b1ce1be8ad
 \subsubsection{In practice}
 @@ 516920e359
@@ -544,6 +698,18 @@ Let ⟨2⟩ be a random variable with an expectation, whose distribution functio
 \item \textsc{Minimum.} This derivative is strictly increasing in ⟨11⟩, negative for ⟨12⟩ and positive for ⟨13⟩: the loss is strictly decreasing then strictly increasing, and its minimum is reached at ⟨14⟩ only.
 ⟨15⟩
 ⟨16⟩
+@@ 99f90151e3
+⟨1⟩
+Consider the five observations 1, 2, 3, 4 and 10. Their mean, 4, is pulled upwards by the last one; their median, 3, is not: replacing 10 by 100 changes the mean but not the median. For ⟨2⟩, the empirical loss ⟨3⟩ equals, at ⟨4⟩, ⟨5⟩, against 6.75 at ⟨6⟩ and 7.5 at ⟨7⟩. Between two observations, the slope of ⟨8⟩ is ⟨9⟩ times the number of observations below ⟨10⟩, minus ⟨11⟩ times the number of observations above: it equals ⟨12⟩ between 3 and 4 and ⟨13⟩ between 4 and 10. The minimum is therefore reached at 4, the value below which three of the four other observations lie. This is the empirical version of the proposition: the derivative ⟨14⟩ vanishes at the quantile.
+⟨15⟩
+@@ d59387d5dd
+⟨1⟩
+Consider the five observations 1, 2, 3, 4 and 10. Their mean, 4, is pulled upwards by the last one; their median, 3, is not: replacing 10 by 100 changes the mean but not the median. For ⟨2⟩, the empirical loss ⟨3⟩ equals, at ⟨4⟩, ⟨5⟩, against 6.75 at ⟨6⟩ and 7.5 at ⟨7⟩. Between two observations, the slope of ⟨8⟩ is ⟨9⟩ times the number of observations below ⟨10⟩, minus ⟨11⟩ times the number of observations above: it equals ⟨12⟩ between 3 and 4 and ⟨13⟩ between 4 and 10. The minimum is therefore reached at 4, the value below which three of the four other observations lie. This is the empirical version of the proposition: the derivative ⟨14⟩ vanishes at the quantile.
+⟨15⟩
+@@ 812e33dcb9
+The following figure shows the function ⟨1⟩ and the empirical loss ⟨2⟩ on a small sample: when ⟨3⟩ increases, positive deviations cost more, and the minimum moves towards large values.
+@@ 9421937e73
+The following figure shows the function ⟨1⟩ and the empirical loss ⟨2⟩ on a small sample: when ⟨3⟩ increases, positive deviations cost more, and the minimum moves towards large values.
 @@ 45146943b9
 \subsubsection{Estimation and interpretation}
 @@ 198e880ceb
@@ -558,17 +724,17 @@ The quantile regression model of order ⟨2⟩ assumes that the quantile of orde
 The criterion is not differentiable everywhere: it is minimised by linear programming, and the solution has no explicit expression. Median regression, for ⟨1⟩, minimises the sum of the absolute values of the residuals; it is much less sensitive than least squares to extreme values of ⟨2⟩. The coefficient ⟨3⟩ measures the effect of a variable on the quantile of order ⟨4⟩ of the conditional distribution: it does not say how the variable of a given individual changes, but how the distribution is distorted. Since quantiles are preserved by increasing transformations, the conditional quantile of ⟨5⟩ is the logarithm of that of ⟨6⟩, which is not true of the expectation. The following proposition explains when the coefficients vary with ⟨7⟩.
 @@ 5c0006acef
 The criterion is not differentiable everywhere: it is minimised by linear programming, and the solution has no explicit expression. Median regression, for ⟨1⟩, minimises the sum of the absolute values of the residuals; it is much less sensitive than least squares to extreme values of ⟨2⟩. The coefficient ⟨3⟩ measures the effect of a variable on the quantile of order ⟨4⟩ of the conditional distribution: it does not say how the variable of a given individual changes, but how the distribution is distorted. Since quantiles are preserved by increasing transformations, the conditional quantile of ⟨5⟩ is the logarithm of that of ⟨6⟩, which is not true of the expectation. The following proposition explains when the coefficients vary with ⟨7⟩.
-@@ d4e15e88fc
+@@ 546d63068b
 ⟨1⟩[Location-scale model]
 Assume that ⟨2⟩, where ⟨3⟩ and where ⟨4⟩ is independent of ⟨5⟩, with a continuous and strictly increasing distribution function ⟨6⟩. Then the conditional quantile of order ⟨7⟩ of ⟨8⟩ is:
-@@ 1dc4719008
+@@ 0445cede18
 ⟨1⟩[Location-scale model]
 Assume that ⟨2⟩, where ⟨3⟩ and where ⟨4⟩ is independent of ⟨5⟩, with a continuous and strictly increasing distribution function ⟨6⟩. Then the conditional quantile of order ⟨7⟩ of ⟨8⟩ is:
-@@ 63295a4512
+@@ 8c86115741
 ⟨1⟩
 Since ⟨2⟩ and ⟨3⟩ is independent of ⟨4⟩, we have, for every real ⟨5⟩, ⟨6⟩. This probability equals ⟨7⟩ for ⟨8⟩, hence the result.
 ⟨9⟩
-@@ f179863966
+@@ a23e4d09c7
 ⟨1⟩
 Since ⟨2⟩ and ⟨3⟩ is independent of ⟨4⟩, we have, for every real ⟨5⟩, ⟨6⟩. This probability equals ⟨7⟩ for ⟨8⟩, hence the result.
 ⟨9⟩
@@ -576,6 +742,10 @@ Since ⟨2⟩ and ⟨3⟩ is independent of ⟨4⟩, we have, for every real ⟨
 If the disturbances are homoscedastic, ⟨1⟩ is a constant: only the intercept of the model depends on ⟨2⟩, and all the quantile regression lines are parallel. Slopes that vary with ⟨3⟩ therefore signal that the dispersion of ⟨4⟩ depends on the explanatory variables; \citet{KoenkerBassett1982} derive a heteroscedasticity test from this.
 @@ d24aca460f
 If the disturbances are homoscedastic, ⟨1⟩ is a constant: only the intercept of the model depends on ⟨2⟩, and all the quantile regression lines are parallel. Slopes that vary with ⟨3⟩ therefore signal that the dispersion of ⟨4⟩ depends on the explanatory variables; \citet{KoenkerBassett1982} derive a heteroscedasticity test from this.
+@@ ce0dbcfab9
+A note of caution on interpretation is needed. Saying that the slope of the last decile is 0.69 in the example below does not mean that the households that spend the most on food react more to their income: quantile regression compares the conditional distributions of spending at different income levels, and a household located in the last decile for a given income would not necessarily stay there if its income changed. It describes the way income distorts the distribution of spending, not the behaviour of a particular household.
+@@ 3beb33bed7
+A note of caution on interpretation is needed. Saying that the slope of the last decile is 0.69 in the example below does not mean that the households that spend the most on food react more to their income: quantile regression compares the conditional distributions of spending at different income levels, and a household located in the last decile for a given income would not necessarily stay there if its income changed. It describes the way income distorts the distribution of spending, not the behaviour of a particular household.
 @@ a00bea945b
 ⟨1⟩
 The \texttt{engel} dataset contains Ernst Engel's data on the annual income and food expenditure of 235 Belgian working-class households in the nineteenth century, in Belgian francs:
@@ -611,6 +781,36 @@ The empirical distribution ⟨2⟩ of the sample ⟨3⟩ assigns probability ⟨
 The percentile confidence interval, at level ⟨1⟩, has as bounds the quantiles of orders ⟨2⟩ and ⟨3⟩ of the ⟨4⟩. ⟨5⟩ is generally taken between 1~000 and 2~000: the simulation error then becomes negligible compared with the sampling uncertainty.
 @@ 257dd3192d
 The percentile confidence interval, at level ⟨1⟩, has as bounds the quantiles of orders ⟨2⟩ and ⟨3⟩ of the ⟨4⟩. ⟨5⟩ is generally taken between 1~000 and 2~000: the simulation error then becomes negligible compared with the sampling uncertainty.
+@@ c572e7b49f
+The procedure comes down to four steps:
+⟨1⟩
+\item Compute the estimator ⟨2⟩ on the observed sample.
+\item Draw with replacement ⟨3⟩ observations among the ⟨4⟩ observations of the sample, and compute the estimator on this bootstrap sample.
+\item Repeat the previous step ⟨5⟩ times, keeping the ⟨6⟩ estimates ⟨7⟩.
+\item Use the dispersion of these estimates as an approximation of the dispersion of ⟨8⟩ around the true value: their standard deviation estimates the standard error of ⟨9⟩, and their quantiles provide a confidence interval.
+⟨10⟩
+The central idea is an analogy: the bootstrap sample is to the sample what the sample is to the population. New samples cannot be drawn from the population, but as many as desired can be drawn from the sample, whose empirical distribution is the best available approximation of the unknown distribution ⟨11⟩.
+@@ 3b0bf22954
+The procedure comes down to four steps:
+⟨1⟩
+\item Compute the estimator ⟨2⟩ on the observed sample.
+\item Draw with replacement ⟨3⟩ observations among the ⟨4⟩ observations of the sample, and compute the estimator on this bootstrap sample.
+\item Repeat the previous step ⟨5⟩ times, keeping the ⟨6⟩ estimates ⟨7⟩.
+\item Use the dispersion of these estimates as an approximation of the dispersion of ⟨8⟩ around the true value: their standard deviation estimates the standard error of ⟨9⟩, and their quantiles provide a confidence interval.
+⟨10⟩
+The central idea is an analogy: the bootstrap sample is to the sample what the sample is to the population. New samples cannot be drawn from the population, but as many as desired can be drawn from the sample, whose empirical distribution is the best available approximation of the unknown distribution ⟨11⟩.
+@@ c2192f51b6
+⟨1⟩
+We observe the five values 3, 5, 6, 8 and 13, with mean 7. A bootstrap sample is obtained by drawing five times, with replacement, one value among the five: one may obtain for example 5, 5, 8, 13 and 3, with mean 6.8, or 6, 3, 3, 8 and 6, with mean 5.2. Some values are drawn several times, others never. By computing in this way the mean of 1~000 bootstrap samples, one obtains means whose standard deviation is close to the theoretical value established below, ⟨2⟩, where ⟨3⟩, that is ⟨4⟩.
+⟨5⟩
+@@ fd5b25c5fb
+⟨1⟩
+We observe the five values 3, 5, 6, 8 and 13, with mean 7. A bootstrap sample is obtained by drawing five times, with replacement, one value among the five: one may obtain for example 5, 5, 8, 13 and 3, with mean 6.8, or 6, 3, 3, 8 and 6, with mean 5.2. Some values are drawn several times, others never. By computing in this way the mean of 1~000 bootstrap samples, one obtains means whose standard deviation is close to the theoretical value established below, ⟨2⟩, where ⟨3⟩, that is ⟨4⟩.
+⟨5⟩
+@@ cee08c58fe
+The following figure reproduces the experiment on a sample of twelve incomes: each draw shows the observations retained and their number of repetitions, and the histogram of the bootstrap estimates builds up as the draws proceed.
+@@ ce2ccf22ce
+The following figure reproduces the experiment on a sample of twelve incomes: each draw shows the observations retained and their number of repetitions, and the histogram of the bootstrap estimates builds up as the draws proceed.
 @@ ef497dfa1a
 ⟨1⟩[Composition of a bootstrap sample]
 The probability that a given observation does not appear in a bootstrap sample is ⟨2⟩, which tends to ⟨3⟩ as ⟨4⟩ tends to infinity.
@@ -631,22 +831,22 @@ Each of the ⟨2⟩ independent draws misses the observation with probability �
 A bootstrap sample therefore contains on average about 63\% of the distinct observations, some of them several times. The case of the mean shows that the method recovers the known formulas.
 @@ 9274fe2dbe
 A bootstrap sample therefore contains on average about 63\% of the distinct observations, some of them several times. The case of the mean shows that the method recovers the known formulas.
-@@ 86cf9446b1
+@@ 0ae7b527e1
 ⟨1⟩[Bootstrap of the mean]
 Conditionally on the observed sample, the bootstrap mean ⟨2⟩ has expectation ⟨3⟩ and variance ⟨4⟩, where ⟨5⟩.
 ⟨6⟩
-@@ ae8818e5ee
+@@ 9cb57f8b94
 ⟨1⟩[Bootstrap of the mean]
 Conditionally on the observed sample, the bootstrap mean ⟨2⟩ has expectation ⟨3⟩ and variance ⟨4⟩, where ⟨5⟩.
 ⟨6⟩
-@@ 9f28e18cab
+@@ dd3530d8af
 ⟨1⟩
 ⟨2⟩
 \item \textsc{One draw.} Each ⟨3⟩ takes the value ⟨4⟩ with probability ⟨5⟩: its expectation is ⟨6⟩, and its variance ⟨7⟩.
 \item \textsc{The mean.} By linearity, ⟨8⟩ has expectation ⟨9⟩, and since the draws are independent, its variance is ⟨10⟩.
 ⟨11⟩
 ⟨12⟩
-@@ 0c6a6933cb
+@@ 696f8d9761
 ⟨1⟩
 ⟨2⟩
 \item \textsc{One draw.} Each ⟨3⟩ takes the value ⟨4⟩ with probability ⟨5⟩: its expectation is ⟨6⟩, and its variance ⟨7⟩.
@@ -661,17 +861,17 @@ The bootstrap variance of the mean is therefore the usual estimator ⟨1⟩ of t
 \subsubsection{Bootstrapping a regression}
 @@ e185629386
 \subsubsection{Bootstrapping a regression}
-@@ 7affef3d4b
+@@ 64d0b16566
 In a regression, one can resample in two ways:
 ⟨1⟩
-\item The \emph{pairs bootstrap} draws with replacement ⟨2⟩ pairs ⟨3⟩ and re-estimates the model on each sample. It does not assume that the disturbances have the same variance: it is robust to heteroscedasticity.
-\item The \emph{residual bootstrap} keeps the ⟨4⟩, draws with replacement ⟨5⟩ residuals ⟨6⟩ and builds ⟨7⟩. It assumes independent and identically distributed disturbances, hence homoscedastic ones.
+\item The \emph{pairs bootstrap} draws with replacement ⟨2⟩ pairs ⟨3⟩ and re-estimates the model on each sample. Each observation keeps its own disturbance: the method does not assume that the disturbances have the same variance, and it is robust to heteroscedasticity.
+\item The \emph{residual bootstrap} keeps the ⟨4⟩, draws with replacement ⟨5⟩ residuals ⟨6⟩ and builds ⟨7⟩. It reproduces exactly the values of the explanatory variables, but gives each observation a residual drawn among those of all the observations: it therefore assumes independent and identically distributed disturbances, in particular homoscedastic ones.
 ⟨8⟩
-@@ 04a6181b30
+@@ cb51270193
 In a regression, one can resample in two ways:
 ⟨1⟩
-\item The \emph{pairs bootstrap} draws with replacement ⟨2⟩ pairs ⟨3⟩ and re-estimates the model on each sample. It does not assume that the disturbances have the same variance: it is robust to heteroscedasticity.
-\item The \emph{residual bootstrap} keeps the ⟨4⟩, draws with replacement ⟨5⟩ residuals ⟨6⟩ and builds ⟨7⟩. It assumes independent and identically distributed disturbances, hence homoscedastic ones.
+\item The \emph{pairs bootstrap} draws with replacement ⟨2⟩ pairs ⟨3⟩ and re-estimates the model on each sample. Each observation keeps its own disturbance: the method does not assume that the disturbances have the same variance, and it is robust to heteroscedasticity.
+\item The \emph{residual bootstrap} keeps the ⟨4⟩, draws with replacement ⟨5⟩ residuals ⟨6⟩ and builds ⟨7⟩. It reproduces exactly the values of the explanatory variables, but gives each observation a residual drawn among those of all the observations: it therefore assumes independent and identically distributed disturbances, in particular homoscedastic ones.
 ⟨8⟩
 @@ fd2fbab91d
 ⟨1⟩

@@ -111,7 +111,7 @@ def corps(texte, page=''):
                 brut, jetons = D.masquer_brut(t)
                 out.append(D.demasquer(nombres(brut), [jeton(j) for j in jetons]))
                 continue
-            k = D.cle(t)
+            k = next((x for x in D.variantes(t) if x in TR), D.cle(t))
             if k not in TR:
                 MANQUANTS.append((page, k))
                 out.append(t)

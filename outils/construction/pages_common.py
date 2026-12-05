@@ -9,6 +9,7 @@ import subprocess
 
 import curriculum as C
 import glossaire as GL
+from bs4 import BeautifulSoup
 
 from config import WORK as W, OUT, HERE, GEN, LANG
 from i18n.ui import _
@@ -25,9 +26,11 @@ def page_url(num):
         return None
     if p['e']:
         return p['u']
-    # section sans page : première sous-section
+    # section sans page : première sous-section, ou première page issue de son éclatement
+    vu = False
     for k, q in LITE.items():
-        if k.startswith(num + '.') and q['e']:
+        vu = vu or k == num
+        if vu and q['e'] and (k.startswith(num + '.') or re.match(re.escape(num) + r'[a-z]\d*$', k)):
             return q['u']
     return p['u']
 
@@ -64,10 +67,17 @@ for gid, terme, en, formes, page, df in GL.G:
     if LANG == 'en':
         # en anglais : le terme anglais, et son équivalent français à côté
         terme, en = en[0].upper() + en[1:], GL.FR[gid]
+        if GL.FR[gid].startswith('\\('):
+            # terme commençant par une formule (« k plus proches voisins ») : pas de majuscule, lettre en italique
+            terme = '\\(%s\\)%s' % (terme[0].lower(), terme[1:])
     GLOSS.append(dict(id=gid, terme=terme, en=en, formes=formes, page=page_url(page) or '', c=GL.cours(page),
                       def_=tex_html(df), texte=re.sub(r'\s+', ' ', plain_tex(df)),
                       ex=tex_html(GL.EXEMPLES[gid]) if gid in GL.EXEMPLES else '', voir=GL.VOIR.get(gid, [])))
-GT = {g['id']: g['terme'] for g in GLOSS}
+for g in GLOSS:
+    g['th'] = GL.terme_html(g['terme'])
+    g['terme'] = GL.terme_nu(g['terme'])
+    g['en'] = GL.terme_nu(g['en'])
+GT = {g['id']: g['th'] for g in GLOSS}
 GLOSS.sort(key=lambda g: g['terme'].lower().replace('é', 'e').replace('œ', 'oe'))
 js = 'window.GLOSSAIRE=' + json.dumps([dict(id=g['id'], terme=g['terme'], en=g['en'], formes=g['formes'], def_=g['def_'], texte=g['texte'], page=g['page'], c=g['c']) for g in GLOSS], ensure_ascii=False, separators=(',', ':')).replace('"def_"', '"def"') + ';\n'
 open(f'{OUT}/assets/js/glossaire-donnees.js', 'w', encoding='utf-8').write(js)
@@ -239,6 +249,7 @@ common_page('index.html', _('Accueil'), None, '''
 <a href="exercices.html"><strong>%s</strong><span>%s</span></a>
 <a href="revisions.html"><strong>%s</strong><span>%s</span></a>
 <a href="glossaire.html"><strong>%s</strong><span>%s</span></a>
+<a href="formulaire.html"><strong>%s</strong><span>%s</span></a>
 </div>
 ''' % (_('Licence 3 · Master 1'), _('Économétrie, intelligence artificielle, data mining et économétrie appliquée'),
        _('De la théorie à la pratique : modéliser, tester et prévoir à partir des données.'),
@@ -246,7 +257,8 @@ common_page('index.html', _('Accueil'), None, '''
        _('Les cours'), ''.join(cartes), _('Pour s’entraîner'),
        _('Exercices'), _('Problèmes, exercices, questions de compréhension et entraînements, filtrés par épreuve.'),
        _('Révisions'), _('Le programme de chaque épreuve et les démonstrations à savoir refaire.'),
-       _('Glossaire'), _('Les définitions du cours, en français et en anglais.')))
+       _('Glossaire'), _('Les définitions du cours, en français et en anglais.'),
+       _('Formulaire'), _('Les formules essentielles de chaque cours, à imprimer.')))
 
 # Glossaire
 lettres = {}
@@ -265,12 +277,15 @@ for l in sorted(lettres):
         gl_html.append('<div class="gterme" id="%s" data-q="%s" style="padding:16px 0;border-bottom:1px solid var(--line-2)">'
                        '<dt style="font-family:var(--sans);font-weight:600;font-size:17px">%s <span style="font-weight:400;color:var(--muted);font-size:15px">· %s</span></dt>'
                        '<dd style="margin:6px 0 0;font-size:17px;line-height:30px;max-width:720px">%s%s%s%s</dd></div>' % (
-                           g['id'], H.escape((g['terme'] + ' ' + g['en'] + ' ' + ' '.join(g['formes'])).lower()), H.escape(g['terme']), H.escape(g['en']), g['def_'],
+                           g['id'], H.escape((g['terme'] + ' ' + g['en'] + ' ' + ' '.join(g['formes'])).lower()), g['th'], H.escape(GL.terme_nu(g['en'])), g['def_'],
                            (' <a href="%s" style="font-family:var(--sans);font-size:14px;white-space:nowrap">%s →</a>' % (g['page'], _('Voir dans le cours'))) if g['page'] else '',
                            ('<div class="g-ex"><span>%s</span> %s</div>' % (_('Exemple'), g['ex'])) if g['ex'] else '',
-                           ('<div class="g-voir">' + _('Voir aussi') + ' : %s</div>' % ', '.join('<a href="#%s">%s</a>' % (v, H.escape(GT[v])) for v in g['voir'])) if g['voir'] else ''))
+                           ('<div class="g-voir">' + _('Voir aussi') + ' : %s</div>' % ', '.join('<a href="#%s">%s</a>' % (v, GT[v]) for v in g['voir'])) if g['voir'] else ''))
 gl_html.append('</dl><script>document.getElementById("filtre-glossaire").addEventListener("input",function(e){var q=e.target.value.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");document.querySelectorAll(".gterme").forEach(function(d){d.style.display=d.getAttribute("data-q").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").indexOf(q)>=0?"":"none"})})</script>')
-common_page('glossaire.html', _('Glossaire'), 'glossaire', '\n'.join(gl_html))
+_gl = BeautifulSoup('\n'.join(gl_html), 'html.parser')
+R.typo_soup(_gl)
+R.colle_ponctuation(_gl)  # ni ponctuation ni parenthèse ouvrante séparée de sa formule
+common_page('glossaire.html', _('Glossaire'), 'glossaire', str(_gl))
 
 # Exercices et Révisions : pages dynamiques
 common_page('exercices.html', _('Exercices'), 'exercices', '''
@@ -282,6 +297,45 @@ common_page('revisions.html', _('Révisions'), 'revisions', '''
 <h1 class="titre" style="margin-bottom:20px">%s</h1>
 <div id="revisions-app"></div>
 ''' % _('Révisions'), scripts=('page-revisions.js',))
+
+# Formulaire imprimable (formulaire.py) : formules rendues par KaTeX, filtre par cours, impression
+import formulaire as FO  # noqa: E402
+_fo_tex = []
+for _c, _chs in FO.FORMULES.items():
+    for _ch, _items in _chs:
+        for _it in _items:
+            _f = _it[2]
+            _fo_tex.append([(_f[1] if LANG == 'en' else _f[0]) if isinstance(_f, tuple) else _f, True])
+_fo_html = katex_batch(_fo_tex)
+for _o, _t in zip(_fo_html, _fo_tex):
+    if 'error' in _o:
+        raise SystemExit('formulaire : formule invalide %r (%s)' % (_t[0][:80], _o['error']))
+_k = 0
+fo = ['<h1 class="titre" style="margin-bottom:12px">%s</h1>' % _('Formulaire'),
+      '<p class="fo-intro">%s</p>' % _('Les formules essentielles de chaque cours, chapitre par chapitre. Choisissez un cours, puis imprimez-le ou enregistrez-le en PDF : chaque cours tient en quelques pages A4.'),
+      '<div class="fo-barre" role="group" aria-label="%s"><button type="button" class="fo-filtre" data-c="" aria-pressed="true">%s</button>' % (_('Choix du cours'), _('Tous les cours')) +
+      ''.join('<button type="button" class="fo-filtre" data-c="%s" aria-pressed="false">%s</button>' % (c, H.escape(C.COURSES[c]['titre'])) for c in FO.FORMULES) +
+      '<button type="button" class="bouton bleu fo-imprimer" onclick="window.print()">%s</button></div>' % _('Imprimer'),
+      '<div class="formulaire">']
+for _c, _chs in FO.FORMULES.items():
+    fo.append('<section class="fo-cours" data-c="%s"><h2>%s</h2>' % (_c, H.escape(C.COURSES[_c]['titre'])))
+    for _ch, _items in _chs:
+        _p = LITE[_ch]
+        fo.append('<div class="fo-chap"><h3><a href="%s">%s %s · %s</a></h3>' % (page_url(_ch), _('Chapitre'), _p['n'], H.escape(_p['t'])))
+        for _it in _items:
+            lib, note = (_it[1], _it[4]) if LANG == 'en' else (_it[0], _it[3])
+            fo.append('<div class="fo-item"><div><p class="fo-lib">%s</p>%s</div><div class="fo-f">%s</div></div>' % (
+                H.escape(lib), ('<p class="fo-note">%s</p>' % H.escape(note)) if note else '', _fo_html[_k]['html']))
+            _k += 1
+        fo.append('</div>')
+    fo.append('</section>')
+fo.append('</div>')
+fo.append('<script>(function(){var b=document.querySelectorAll(".fo-filtre"),s=document.querySelectorAll(".fo-cours");'
+          'function choisir(c){b.forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-c")===c));});'
+          's.forEach(function(x){x.classList.toggle("masque",!!c&&x.getAttribute("data-c")!==c);});}'
+          'b.forEach(function(x){x.addEventListener("click",function(){choisir(x.getAttribute("data-c"));history.replaceState(null,"",x.getAttribute("data-c")?"#"+x.getAttribute("data-c"):location.pathname);});});'
+          'var h=location.hash.slice(1);if(h&&document.querySelector(\'.fo-cours[data-c="\'+h+\'"]\'))choisir(h);})();</script>')
+common_page('formulaire.html', _('Formulaire'), 'formulaire', '\n'.join(fo))
 
 # ---------------------------------------------------------------------------
 # Générateurs copiés, favicon, fichiers GitHub Pages

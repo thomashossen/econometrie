@@ -154,8 +154,8 @@ Par exemple, la moyenne empirique $\overline{X}_n$ est un estimateur sans biais 
 $$L(\theta):=\dprod{i=1}{n}f(x_i;\theta)$$
 Pour une variable discrète, c'est la probabilité d'observer les données effectivement recueillies lorsque le paramètre vaut $\theta$. L'\emph{estimateur du maximum de vraisemblance} est la valeur de $\theta$ qui maximise $L$, ou, de manière équivalente, la log-vraisemblance $\ln L(\theta)=\dsum{i=1}{n}\ln f(x_i;\theta)$, plus simple à dériver. Par exemple, pour un échantillon de loi de Bernoulli de paramètre $p$ comportant $s$ succès, on a $\ln L(p)=s\ln(p)+(n-s)\ln(1-p)$, qui est maximale en $\widehat{p}=s/n$, la fréquence observée des succès. Sous des conditions de régularité, l'estimateur du maximum de vraisemblance est convergent et asymptotiquement normal ; c'est la méthode d'estimation des modèles logit et probit (section \lien{3.9}).
 
-\paragraph{Intervalle de confiance.} Une estimation ne dit rien de sa propre précision. Un \emph{intervalle de confiance} au niveau $1-\alpha$ (par exemple 95~\%) pour $\theta$ est un intervalle aléatoire, calculé à partir de l'échantillon, qui contient $\theta$ avec une probabilité égale à $1-\alpha$, exactement ou asymptotiquement. Si $X_1,\ldots,X_n$ sont indépendantes de loi $\mathcal N(\mu,\sigma^2)$ avec $\sigma$ connu, la variable $\sqrt{n}\,(\overline{X}_n-\mu)/\sigma$ suit la loi $\mathcal N(0,1)$. En notant $z_{1-\alpha/2}$ le quantile d'ordre $1-\alpha/2$ de cette loi (1,96 pour $\alpha=5$~\%), on obtient l'intervalle de confiance suivant pour $\mu$, de centre $\overline{X}_n$ :
-$$\overline{X}_n\pm z_{1-\alpha/2}\,\dfrac{\sigma}{\sqrt{n}}$$
+\paragraph{Intervalle de confiance.} Une estimation ne dit rien de sa propre précision. Un \emph{intervalle de confiance} au niveau $1-\alpha$ (par exemple 95~\%) pour $\theta$ est un intervalle aléatoire, calculé à partir de l'échantillon, qui contient $\theta$ avec une probabilité égale à $1-\alpha$, exactement ou asymptotiquement. Si $X_1,\ldots,X_n$ sont indépendantes de loi $\mathcal N(\mu,\sigma^2)$ avec $\sigma$ connu, la variable $\sqrt{n}\,(\overline{X}_n-\mu)/\sigma$ suit la loi $\mathcal N(0,1)$. En notant $z_{\alpha/2}$ le quantile d'ordre $1-\alpha/2$ de cette loi (1,96 pour $\alpha=5$~\%), on obtient l'intervalle de confiance suivant pour $\mu$, de centre $\overline{X}_n$ :
+$$\overline{X}_n\pm z_{\alpha/2}\,\dfrac{\sigma}{\sqrt{n}}$$
 Lorsque $\sigma$ est inconnu, on le remplace par son estimation $\widehat{\sigma}_n$, racine de l'estimateur sans biais de la variance, et le quantile de la loi normale par celui de la loi de Student à $n-1$ degrés de liberté. Les intervalles de confiance des coefficients d'une régression (chapitre 4) suivent la même logique, avec $n-K$ degrés de liberté. Plus l'échantillon est grand, plus l'intervalle est étroit : sa largeur décroît comme $1/\sqrt{n}$.
 
 \paragraph{Tests statistiques.} Un \emph{test} confronte deux hypothèses sur le paramètre : l'\emph{hypothèse nulle} $(H_0)$, par exemple $\theta=\theta_0$, et l'\emph{hypothèse alternative} $(H_1)$, par exemple $\theta\neq\theta_0$. On calcule une \emph{statistique de test} dont on connaît la loi lorsque $(H_0)$ est vraie, et l'on rejette $(H_0)$ si sa valeur tombe dans une \emph{région critique}, choisie pour que la probabilité de rejeter $(H_0)$ à tort, appelée \emph{risque de première espèce}, soit égale au \emph{niveau} $\alpha$ fixé à l'avance, souvent 5~\%. Le \emph{risque de seconde espèce} est la probabilité de ne pas rejeter $(H_0)$ alors qu'elle est fausse, et la \emph{puissance} du test est la probabilité complémentaire. La \emph{p-valeur} est la probabilité, sous $(H_0)$, d'obtenir une statistique au moins aussi extrême que celle qui a été observée : on rejette $(H_0)$ au niveau $\alpha$ si et seulement si la p-valeur est inférieure à $\alpha$. Ne pas rejeter $(H_0)$ ne prouve pas qu'elle est vraie : cela signifie seulement que les données ne permettent pas de la rejeter. Le chapitre 4 applique cette démarche aux tests de Student et de Fisher sur les coefficients d'une régression.
@@ -234,13 +234,25 @@ $$\P(Y_i=1)=F(\textbf{x}_i^T\textbf{b})\qquad\text{et}\qquad\P(Y_i=0)=1-F(\textb
 Le modèle est dit \emph{logit} lorsque $F$ est la fonction de répartition $\Lambda$ de la loi logistique, définie par $\Lambda(z)=1/(1+\ee^{-z})$, et \emph{probit} lorsque $F$ est la fonction de répartition $\Phi$ de la loi normale centrée réduite.
 \end{defi}
 
-Ces modèles ont une interprétation naturelle en termes de variable latente. Supposons qu'il existe une variable non observée $Y_i^*=\textbf{x}_i^T\textbf{b}+\varepsilon_i$ (une propension à acheter, une utilité, une fragilité financière) et que l'on observe seulement $Y_i=1$ si $Y_i^*>0$ et $Y_i=0$ sinon. Si $\varepsilon_i$ a une loi symétrique de fonction de répartition $F$, alors :
-$$\P(Y_i=1)=\P(\varepsilon_i>-\textbf{x}_i^T\textbf{b})=1-F(-\textbf{x}_i^T\textbf{b})=F(\textbf{x}_i^T\textbf{b})$$
-Le modèle logit correspond à des erreurs de loi logistique, le modèle probit à des erreurs gaussiennes. Comme seul le signe de $Y_i^*$ est observé, l'échelle de $\varepsilon_i$ n'est pas identifiable : on la fixe par convention (variance égale à 1 pour le probit, à $\pi^2/3$ pour le logit), ce qui explique que les coefficients des deux modèles n'aient pas la même échelle.
+Ces modèles ont une interprétation naturelle en termes de variable latente. Supposons qu'il existe une variable non observée $Y_i^*=\textbf{x}_i^T\textbf{b}+u_i$ (une propension à acheter, une utilité, une fragilité financière) et que l'on observe seulement $Y_i=1$ si $Y_i^*>0$ et $Y_i=0$ sinon. Si $u_i$ a une loi symétrique de fonction de répartition $F$, alors :
+$$\P(Y_i=1)=\P(u_i>-\textbf{x}_i^T\textbf{b})=1-F(-\textbf{x}_i^T\textbf{b})=F(\textbf{x}_i^T\textbf{b})$$
+Le modèle logit correspond à des erreurs de loi logistique, le modèle probit à des erreurs gaussiennes. Comme seul le signe de $Y_i^*$ est observé, l'échelle de $u_i$ n'est pas identifiable : on la fixe par convention (variance égale à 1 pour le probit, à $\pi^2/3$ pour le logit), ce qui explique que les coefficients des deux modèles n'aient pas la même échelle.
 
 \apres{3.9.0}
 
 \subsection{Le modèle logit}
+
+Le modèle logit répond à une question simple : comment faire dépendre une probabilité de plusieurs variables explicatives sans jamais sortir de l'intervalle $[0,1]$ ? On calcule d'abord, comme en régression linéaire, un score $z_i=\textbf{x}_i^T\textbf{b}=b_0+b_1X_{1,i}+\cdots+b_kX_{k,i}$, qui peut prendre n'importe quelle valeur réelle, puis on le transforme en probabilité par la fonction logistique $\Lambda$. Plus le score est élevé, plus l'événement est probable, et un score nul correspond à une chance sur deux. Le tableau suivant donne quelques valeurs de $\Lambda$.
+
+\begin{center}
+\begin{tabular}{c|ccccccc}
+$z$ & $-4$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $4$\\
+\hline
+$\Lambda(z)$ & 0,018 & 0,119 & 0,269 & 0,5 & 0,731 & 0,881 & 0,982
+\end{tabular}
+\end{center}
+
+La courbe de $\Lambda$ a une forme en S : elle est presque plate pour les scores très négatifs ou très positifs, et pentue autour de 0. Une même hausse du score d'une unité fait passer la probabilité de 0,5 à 0,731 au centre de la courbe, mais seulement de 0,018 à 0,047 tout en bas : l'effet d'une variable sur la probabilité dépend du point de départ, ce que l'on retrouvera avec les effets marginaux. Les propriétés suivantes de $\Lambda$ servent dans toute la suite.
 
 \begin{prop}[Propriétés de la fonction logistique]
 La fonction $\Lambda$ est dérivable sur $\R$, strictement croissante, à valeurs dans $]0,1[$, et vérifie pour tout réel $z$ les trois égalités suivantes :
@@ -257,6 +269,10 @@ La dernière égalité donne la lecture la plus utile du modèle logit. Notons $
 $$\ln\left(\dfrac{p_i}{1-p_i}\right)=b_0+b_1X_{1,i}+\cdots+b_kX_{k,i}$$
 Le logarithme de la cote est une fonction affine des régresseurs : le logit est un modèle linéaire, non pas pour la probabilité, mais pour le logarithme de la cote. On retrouve la transformation qui linéarise le modèle logistique (sous-section \lien{2.6.4}).
 
+\begin{appli}
+Une probabilité de 0,2 correspond à une cote de $0{,}2/0{,}8=0{,}25$ : l'événement est quatre fois moins probable que son contraire. Une probabilité de 0,5 donne une cote de 1, une probabilité de 0,8 une cote de 4. Les logarithmes de ces cotes valent $-1{,}39$, 0 et $1{,}39$ : le passage à la cote, puis à son logarithme, transforme une grandeur comprise entre 0 et 1 en une grandeur qui peut prendre toutes les valeurs réelles, positive quand l'événement est plus probable que son contraire et négative sinon. C'est cette grandeur que le modèle logit écrit comme une fonction affine des régresseurs.
+\end{appli}
+
 \begin{prop}[Interprétation des coefficients d'un logit]
 Dans un modèle logit, si la variable $X_j$ augmente d'une unité, les autres régresseurs étant fixés, la cote $p_i/(1-p_i)$ est multipliée par $\ee^{b_j}$. Le nombre $\ee^{b_j}$ est appelé \emph{rapport des cotes} (\emph{odds ratio}).
 \end{prop}
@@ -267,15 +283,50 @@ Notons $z=\textbf{x}_i^T\textbf{b}$ l'indice avant la variation et $z'=z+b_j$ l'
 
 Ainsi, un coefficient de $0{,}4$ sur une variable indicatrice « client ayant déjà contacté le service après-vente » signifie que, toutes choses égales par ailleurs, la cote de résiliation de ces clients est $\ee^{0{,}4}\approx 1{,}49$ fois celle des autres, soit environ 49~\% de plus. Le signe de $b_j$ donne le sens de l'effet sur la probabilité, mais l'ampleur de cet effet sur la probabilité elle-même dépend du point où l'on se trouve : c'est l'objet des effets marginaux.
 
+\begin{appli}
+Un opérateur estime le modèle suivant pour la probabilité $p_i$ qu'un client résilie son abonnement dans l'année, où $S_i$ vaut 1 si le client a contacté le service après-vente et $N_i$ est le nombre de pannes qu'il a subies :
+$$\ln\left(\dfrac{p_i}{1-p_i}\right)=-2+0{,}4\,S_i+0{,}5\,N_i$$
+Pour un client sans contact avec le service après-vente et une seule panne, le score vaut $-2+0{,}5=-1{,}5$, d'où $p_i=\Lambda(-1{,}5)\approx 0{,}182$. S'il a contacté le service, le score passe à $-1{,}1$ et la probabilité à $\Lambda(-1{,}1)\approx 0{,}250$ : la cote passe de $\ee^{-1{,}5}\approx 0{,}223$ à $\ee^{-1{,}1}\approx 0{,}333$, soit une multiplication par $\ee^{0{,}4}\approx 1{,}49$, et la probabilité augmente de 6,7 points. Pour un client qui a subi quatre pannes, le score vaut 0 sans contact et 0,4 avec : la probabilité passe de 0,5 à $\Lambda(0{,}4)\approx 0{,}599$, soit 9,9 points de plus, alors que la cote est multipliée par le même facteur 1,49. Le rapport des cotes est le même pour tous les clients ; l'effet sur la probabilité, lui, dépend du client.
+\end{appli}
+
 \subsection{Le modèle probit}
 
 Dans le modèle probit, la probabilité de l'événement s'écrit, pour tout entier $i$ compris entre 1 et $n$ :
 $$\P(Y_i=1)=\Phi(\textbf{x}_i^T\textbf{b})=\dint{-\infty}{\textbf{x}_i^T\textbf{b}}\dfrac{1}{\sqrt{2\pi}}\ee^{-t^2/2}\,\dd t$$
 La fonction $\Phi$ n'a pas d'expression explicite, et la cote n'a plus de forme simple : les coefficients d'un probit ne s'interprètent qu'à travers leur signe et les effets marginaux.
 
+Le modèle de variable latente de la sous-section \lien{3.8.4} donne au probit une lecture concrète. Pour un individu donné, la variable non observée $Y_i^*=\textbf{x}_i^T\textbf{b}+u_i$ suit une loi normale de moyenne $\textbf{x}_i^T\textbf{b}$ et de variance 1, et l'on observe $Y_i=1$ lorsqu'elle est positive. La probabilité de l'événement est donc l'aire située à droite de 0 sous la courbe de cette loi normale, comme le montre le schéma suivant.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm, y=1cm]
+\fill[chapa!20, domain=0:4.6, samples=80] (0,0) -- plot (\x, {2.4*exp(-((\x-1.2)^2)/2)}) -- (4.6,0) -- cycle;
+\draw[->, >=stealth] (-2.6,0) -- (5,0) node[right] {$Y_i^*$};
+\draw[thick, chapa, domain=-2.4:4.6, samples=100] plot (\x, {2.4*exp(-((\x-1.2)^2)/2)});
+\draw[dashed] (1.2,0) -- (1.2,2.4);
+\draw[thick, chapc] (0,0) -- (0,2.9);
+\node[below] at (0,-0.05) {$0$};
+\node[below] at (1.3,-0.05) {$\textbf{x}_i^T\textbf{b}$};
+\node at (-1.5,0.9) {$Y_i=0$};
+\node at (3.4,1.3) {$Y_i=1$};
+\node[font=\small, align=center] at (2.9,3.1) {aire colorée~: $\mathbb{P}(Y_i=1)=\Phi(\textbf{x}_i^T\textbf{b})$};
+\end{tikzpicture}
+\end{center}
+
+Lorsque $X_j$ augmente d'une unité, la courbe se déplace de $b_j$ vers la droite et l'aire colorée augmente si $b_j>0$. Comme la variable latente a un écart-type égal à 1, un coefficient de probit se lit en écarts-types de la variable latente : $b_j=0{,}25$ signifie qu'une unité de plus de $X_j$ déplace la propension d'un quart d'écart-type.
+
+\begin{appli}
+Dans un modèle probit, un individu dont l'indice vaut $\textbf{x}_i^T\textbf{b}=0{,}5$ a une probabilité $\Phi(0{,}5)\approx 0{,}691$ de connaître l'événement. Si le coefficient de $X_j$ vaut $b_j=0{,}25$, une unité de plus de $X_j$ porte l'indice à 0,75 et la probabilité à $\Phi(0{,}75)\approx 0{,}773$, soit 8,2 points de plus. Pour un individu d'indice $-2$, la même hausse porte la probabilité de $\Phi(-2)\approx 0{,}023$ à $\Phi(-1{,}75)\approx 0{,}040$, soit 1,7 point seulement : comme pour le logit, l'effet sur la probabilité est faible dans les queues de la distribution.
+\end{appli}
+
 En pratique, logit et probit donnent des probabilités prédites très proches, sauf dans les queues de distribution, la loi logistique ayant des queues un peu plus épaisses que la loi normale. Comme l'écart-type de la loi logistique vaut $\pi/\sqrt{3}\approx 1{,}81$, les coefficients d'un logit sont environ $1{,}6$ à $1{,}8$ fois plus grands que ceux d'un probit estimé sur les mêmes données. Le choix entre les deux relève surtout de l'usage : le logit est préféré quand on veut interpréter des rapports de cotes (scores de crédit, épidémiologie, marketing), le probit quand le modèle de variable latente gaussienne a un sens théorique ou s'insère dans un modèle plus large.
 
+\begin{appli}
+Sur les mêmes données, un logit et un probit donnent par exemple des coefficients de 0,40 et de 0,24 pour une même variable : le rapport, environ 1,6, ne traduit aucune différence de fond entre les deux modèles, seulement la différence d'échelle de la variable latente. Les probabilités prédites sont presque identiques : $\Lambda(0{,}8)\approx 0{,}690$ pour un indice de logit égal à 0,8, et $\Phi(0{,}5)\approx 0{,}691$ pour l'indice de probit correspondant, égal à $0{,}8/1{,}6=0{,}5$. On ne compare donc jamais directement les coefficients de deux modèles différents : on compare leurs probabilités prédites ou leurs effets marginaux.
+\end{appli}
+
 \subsection{Effets marginaux dans les modèles logit et probit}
+
+En régression linéaire, le coefficient $b_j$ mesure directement l'effet d'une hausse d'une unité de $X_j$ sur l'espérance de $Y$, quel que soit l'individu. Dans un modèle à indice, la variable $X_j$ agit d'abord sur l'indice, puis l'indice agit sur la probabilité à travers la fonction de lien : l'effet de $X_j$ sur la probabilité s'obtient donc en dérivant la fonction composée $F(\textbf{x}_i^T\textbf{b})$.
 
 \begin{prop}[Effet marginal dans un modèle à indice]
 Soit $F$ dérivable de dérivée $f$. Dans un modèle à indice de fonction de lien $F$, pour tout régresseur continu $X_j$ :
@@ -289,10 +340,22 @@ La fonction $X_{j,i}\mapsto \textbf{x}_i^T\textbf{b}=b_0+b_1X_{1,i}+\cdots+b_kX_
 
 Trois conséquences pratiques en découlent. D'abord, comme $f>0$, l'effet marginal a toujours le signe de $b_j$. Ensuite, il n'est pas constant : il dépend de l'individu, est maximal lorsque la probabilité vaut $1/2$ (pour le logit, $p(1-p)$ est alors égal à $1/4$, d'où la règle d'approximation « effet marginal maximal égal à $b_j/4$ ») et devient faible lorsque la probabilité est proche de 0 ou de 1 : une remise convainc peu un client déjà décidé ou complètement réfractaire. Enfin, il faut résumer cet effet par un seul nombre : on calcule soit l'effet marginal \emph{au point moyen}, en remplaçant $\textbf{x}_i$ par le vecteur des moyennes des régresseurs, soit l'\emph{effet marginal moyen}, moyenne sur l'échantillon des effets individuels $f(\textbf{x}_i^T\widehat{\textbf{b}})\,\widehat{b}_j$. Le second est aujourd'hui le plus utilisé. Pour une variable indicatrice, on calcule plutôt la différence des probabilités prédites lorsque l'indicatrice vaut 1 et lorsqu'elle vaut 0.
 
+\begin{appli}
+On reprend le modèle de résiliation de la sous-section \lien{3.9.1}, où le coefficient du nombre de pannes vaut 0,5. Pour le client sans contact avec le service après-vente et une seule panne, $p_i\approx 0{,}182$ et l'effet marginal d'une panne supplémentaire vaut $0{,}182\times 0{,}818\times 0{,}5\approx 0{,}075$, soit 7,5 points ; pour le client sans contact qui a subi quatre pannes, $p_i=0{,}5$ et l'effet vaut $0{,}5\times 0{,}5\times 0{,}5=0{,}125$, soit 12,5 points, le maximum $b_j/4$. Pour la variable indicatrice $S_i$, on calcule la différence des probabilités prédites, 6,7 points pour le premier client : l'approximation par la dérivée, $0{,}182\times 0{,}818\times 0{,}4\approx 0{,}060$, sous-estime un peu cet écart, car une variation d'une unité n'est pas petite à l'échelle de la courbe. Si l'échantillon se réduit à ces deux clients et à un troisième, de probabilité 0,9, l'effet marginal moyen d'une panne vaut $\big(0{,}075+0{,}125+0{,}9\times 0{,}1\times 0{,}5\big)/3\approx 0{,}082$.
+\end{appli}
+
+Les effets marginaux ont un second avantage : ils sont comparables d'un modèle à l'autre. Au centre de la distribution, l'effet marginal d'un logit vaut le quart de son coefficient, et celui d'un probit vaut $\varphi(0)\approx 0{,}40$ fois son coefficient ; comme les coefficients du logit sont environ 1,6 fois plus grands, ces deux effets sont presque égaux. Les logiciels donnent les effets marginaux moyens et leurs erreurs-types : en \texttt{R}, la fonction \texttt{avg\_slopes} du \emph{package} \texttt{marginaleffects} ; en \texttt{Python}, la méthode \texttt{get\_margeff} du résultat d'une estimation par \texttt{smf.logit} ou \texttt{smf.probit} de \texttt{statsmodels}.
+
 \subsection{Estimation des modèles logit et probit et qualité de l'ajustement}
 
 Les modèles logit et probit ne sont pas linéaires en $\textbf{b}$ : on les estime par maximum de vraisemblance (voir sous-section \lien{5.3.1}). Comme $Y_i$ vaut 0 ou 1, la probabilité d'observer $Y_i$ s'écrit de façon compacte $F(\textbf{x}_i^T\textbf{b})^{Y_i}\big(1-F(\textbf{x}_i^T\textbf{b})\big)^{1-Y_i}$, et par indépendance la log-vraisemblance de l'échantillon vaut :
 $$\ln L(\textbf{b})=\dsum{i=1}{n}\Big[Y_i\ln F(\textbf{x}_i^T\textbf{b})+(1-Y_i)\ln\big(1-F(\textbf{x}_i^T\textbf{b})\big)\Big]$$
+Le principe est de retenir la valeur de $\textbf{b}$ qui rend les observations les plus probables. Chaque individu pour lequel $Y_i=1$ contribue par le logarithme de la probabilité prédite de l'événement, chaque individu pour lequel $Y_i=0$ par le logarithme de la probabilité prédite de son contraire : la log-vraisemblance est d'autant plus proche de 0 que le modèle attribue de fortes probabilités à ce qui s'est réellement produit.
+
+\begin{appli}
+Dans le modèle réduit à la constante, la probabilité $p$ est la même pour tous les individus. Si l'événement s'est produit pour 3 individus sur 10, la log-vraisemblance vaut $3\ln p+7\ln(1-p)$. Sa dérivée, $3/p-7/(1-p)$, s'annule pour $p=0{,}3$ : l'estimateur du maximum de vraisemblance est la fréquence observée. La log-vraisemblance maximale vaut alors $3\ln 0{,}3+7\ln 0{,}7\approx-6{,}11$, alors qu'elle vaudrait $10\ln 0{,}5\approx-6{,}93$ avec $p=0{,}5$ : la valeur 0,3 décrit mieux les observations.
+\end{appli}
+
 
 \begin{prop}[Équations de vraisemblance du logit]
 Dans le modèle logit, le gradient de la log-vraisemblance vaut :
@@ -310,6 +373,19 @@ Cette somme est strictement positive, car les poids $\Lambda(z_i)(1-\Lambda(z_i)
 
 Ces équations ne se résolvent pas explicitement : les logiciels utilisent un algorithme itératif (méthode de Newton-Raphson), qui converge rapidement grâce à la concavité. Le maximum peut ne pas exister lorsqu'une combinaison des régresseurs sépare parfaitement les 0 et les 1 de l'échantillon : les coefficients divergent alors, et le logiciel signale un problème de convergence. On remarquera l'analogie avec les équations normales des moindres carrés, $\textbf{X}^T(\textbf{Y}-\textbf{X}\widehat{\textbf{b}})=\textbf{0}$ : dans les deux cas, les « résidus » sont orthogonaux aux régresseurs.
 
+L'algorithme de Newton-Raphson remplace, à chaque étape, la log-vraisemblance par son approximation du second ordre autour de la valeur courante, et se place directement au maximum de cette approximation. Pour le logit, il procède ainsi :
+\begin{enumerate}
+\item Partir d'une valeur initiale, par exemple $\textbf{b}^{(0)}=\textbf{0}$, qui donne la probabilité $1/2$ à tous les individus.
+\item Calculer les probabilités $p_i^{(m)}=\Lambda(\textbf{x}_i^T\textbf{b}^{(m)})$, le gradient $\textbf{g}^{(m)}=\dsum{i=1}{n}\big(Y_i-p_i^{(m)}\big)\textbf{x}_i$ et la hessienne $\textbf{H}^{(m)}=-\dsum{i=1}{n}p_i^{(m)}\big(1-p_i^{(m)}\big)\textbf{x}_i\textbf{x}_i^T$.
+\item Mettre à jour l'estimation en posant $\textbf{b}^{(m+1)}=\textbf{b}^{(m)}-\big(\textbf{H}^{(m)}\big)^{-1}\textbf{g}^{(m)}$.
+\item Recommencer jusqu'à ce que $\textbf{b}$ ne varie plus, ce qui demande en général moins de dix itérations.
+\end{enumerate}
+Chaque mise à jour revient à une régression par moindres carrés pondérés, de poids $p_i^{(m)}\big(1-p_i^{(m)}\big)$ : la méthode est aussi appelée méthode des moindres carrés repondérés itérativement. En \texttt{R}, la fonction \texttt{glm}, avec l'option \texttt{family = binomial(link = "logit")} ou \texttt{binomial(link = "probit")}, estime ces modèles ; en \texttt{Python}, ce sont les fonctions \texttt{smf.logit} et \texttt{smf.probit} de \texttt{statsmodels}.
+
+Sous les hypothèses du modèle, l'estimateur du maximum de vraisemblance est convergent et asymptotiquement normal, et sa matrice de variance-covariance s'estime par l'inverse de l'opposé de la hessienne au point $\widehat{\textbf{b}}$ :
+$$\widehat{\Var{\widehat{\textbf{b}}}}=\left(\dsum{i=1}{n}\widehat{p}_i(1-\widehat{p}_i)\,\textbf{x}_i\textbf{x}_i^T\right)^{-1}$$
+où $\widehat{p}_i=\Lambda(\textbf{x}_i^T\widehat{\textbf{b}})$. Les racines carrées de ses termes diagonaux sont les erreurs-types des coefficients. Pour tester $(H_0):b_j=0$, on calcule $\widehat{z}=\widehat{b}_j/\widehat{\sigma}_{\widehat{b}_j}$, que l'on compare au quantile $z_{\alpha/2}$ de la loi normale centrée réduite (1,96 au niveau de 5~\%) : c'est le test de Wald, analogue asymptotique du test de Student, que les logiciels présentent dans la colonne \texttt{z value}.
+
 Le coefficient de détermination n'a plus de sens dans ces modèles. On lui substitue des mesures fondées sur la vraisemblance. Notons $\ln L_0$ la log-vraisemblance maximale du modèle réduit à la constante, dans lequel la probabilité estimée est la même pour tous et vaut $\overline{\textbf{Y}}$, et $\ln L(\widehat{\textbf{b}})$ celle du modèle complet.
 
 \begin{defi}[Pseudo-$R^2$ et test du rapport de vraisemblance]
@@ -317,6 +393,22 @@ Le pseudo-$R^2$ de McFadden est défini par $R^2_{\text{McF}}:=1-\ln L(\widehat{
 \end{defi}
 
 Comme les probabilités sont inférieures à 1, les log-vraisemblances sont négatives, et $\ln L_0\leq\ln L(\widehat{\textbf{b}})\leq 0$ puisque le modèle complet contient le modèle réduit : le pseudo-$R^2$ est donc compris entre 0 et 1. Il est en général bien plus faible qu'un $R^2$ de régression linéaire, et des valeurs de 0,2 à 0,4 traduisent déjà un bon ajustement. Sous l'hypothèse nulle que les $q$ contraintes sont vraies, la statistique $LR$ suit asymptotiquement une loi du $\chi^2$ à $q$ degrés de liberté : c'est l'équivalent, pour les modèles estimés par maximum de vraisemblance, du test de Fisher du chapitre 4. En particulier, le test de significativité globale compare le modèle complet au modèle réduit à la constante, avec $q=K-1$, où $K$ est le nombre de coefficients du modèle. Pour juger la capacité prédictive, on peut enfin classer chaque individu dans la catégorie 1 si sa probabilité prédite dépasse un seuil (souvent $1/2$, ou la fréquence observée $\overline{\textbf{Y}}$ lorsque l'événement est rare) et calculer le taux de bonnes prédictions, de préférence sur un échantillon de test. L'exercice \lien{A.2.5} met en œuvre un modèle logit.
+
+\begin{appli}
+Sur 500 clients, l'estimation du modèle de résiliation donne $\widehat{b}_0=-2{,}05$, $\widehat{b}_S=0{,}42$ et $\widehat{b}_N=0{,}48$, avec des erreurs-types de 0,25, 0,20 et 0,09. Les statistiques de Wald valent $0{,}42/0{,}20=2{,}1$ et $0{,}48/0{,}09\approx 5{,}3$ : les deux variables sont significatives au niveau de 5~\%. Le rapport des cotes associé au contact avec le service après-vente vaut $\ee^{0{,}42}\approx 1{,}52$, et son intervalle de confiance à 95~\% s'obtient en passant à l'exponentielle les bornes de l'intervalle $0{,}42\pm 1{,}96\times 0{,}20$, ce qui donne $[1{,}03\,;\,2{,}25]$. La log-vraisemblance maximale vaut $-260{,}4$, contre $-290{,}1$ pour le modèle réduit à la constante : le pseudo-$R^2$ vaut $1-260{,}4/290{,}1\approx 0{,}10$ et la statistique du rapport de vraisemblance $2\times(290{,}1-260{,}4)=59{,}4$, très supérieure à 5,99, quantile d'ordre 0,95 de la loi du $\chi^2$ à 2 degrés de liberté : les deux variables sont conjointement significatives.
+\end{appli}
+
+\begin{appli}
+Parmi ces 500 clients, 120 ont résilié. Avec le seuil de 1/2, le modèle prédit la résiliation de 60 clients, dont 40 ont effectivement résilié, et 360 des 380 clients restés fidèles sont bien classés : le taux de bonnes prédictions vaut $(40+360)/500=80$~\%. Ce taux paraît élevé, mais la règle qui prédit qu'aucun client ne résilie obtient déjà $380/500=76$~\%, et le modèle ne repère qu'un tiers des clients qui résilient, 40 sur 120. Avec le seuil de 0,24, fréquence observée de la résiliation, il en repère davantage, au prix de fausses alertes plus nombreuses : le choix du seuil dépend du coût de chaque type d'erreur, et la courbe ROC du cours de data mining résume ce compromis pour tous les seuils.
+\end{appli}
+
+En pratique, l'étude d'une variable binaire suit les étapes suivantes :
+\begin{enumerate}
+\item Estimer un logit ou un probit, et vérifier que l'algorithme a convergé.
+\item Lire le signe et la significativité de chaque coefficient par le test de Wald, et la significativité globale par le test du rapport de vraisemblance.
+\item Mesurer l'ampleur des effets par les rapports des cotes pour un logit, et par les effets marginaux moyens pour les deux modèles.
+\item Juger l'ajustement par le pseudo-$R^2$, et la capacité prédictive par le taux de bonnes prédictions sur un échantillon de test, en choisissant le seuil selon le coût des erreurs.
+\end{enumerate}
 
 \apres{4.2.3}
 
@@ -337,15 +429,15 @@ Au niveau $\alpha$, on rejette la stabilité des coefficients si $F$ dépasse le
 \end{theo}
 
 \begin{proof}
-Écrivons les deux équations sous la forme d'un seul modèle à $2K$ coefficients, noté $\textbf{Y}=\textbf{Z}\boldsymbol{\beta}+\textbf{u}$ :
+Écrivons les deux équations sous la forme d'un seul modèle à $2K$ coefficients, noté $\textbf{Y}=\textbf{Z}\textbf{c}+\textbf{u}$ :
 $$\begin{pmatrix}\textbf{Y}_1\\ \textbf{Y}_2\end{pmatrix}=\begin{pmatrix}\textbf{X}_1&\textbf{0}\\ \textbf{0}&\textbf{X}_2\end{pmatrix}\begin{pmatrix}\textbf{b}_1\\ \textbf{b}_2\end{pmatrix}+\begin{pmatrix}\textbf{u}_1\\ \textbf{u}_2\end{pmatrix}$$
 La matrice $\textbf{Z}$ est de plein rang colonne $2K$, puisque ses deux blocs de colonnes ont des supports disjoints et que $\textbf{X}_1$ et $\textbf{X}_2$ sont de plein rang. Ce modèle vérifie les hypothèses de Gauss-Markov avec perturbations gaussiennes ; c'est le modèle non contraint. Les produits matriciels qui interviennent dans son estimateur des moindres carrés ordinaires sont diagonaux par blocs :
 $$\textbf{Z}^T\textbf{Z}=\begin{pmatrix}\textbf{X}_1^T\textbf{X}_1&\textbf{0}\\ \textbf{0}&\textbf{X}_2^T\textbf{X}_2\end{pmatrix}\qquad\text{et}\qquad\textbf{Z}^T\textbf{Y}=\begin{pmatrix}\textbf{X}_1^T\textbf{Y}_1\\ \textbf{X}_2^T\textbf{Y}_2\end{pmatrix}$$
 L'estimateur des moindres carrés ordinaires de ce modèle vaut donc :
-$$\widehat{\boldsymbol{\beta}}=(\textbf{Z}^T\textbf{Z})^{-1}\textbf{Z}^T\textbf{Y}=\begin{pmatrix}(\textbf{X}_1^T\textbf{X}_1)^{-1}\textbf{X}_1^T\textbf{Y}_1\\ (\textbf{X}_2^T\textbf{X}_2)^{-1}\textbf{X}_2^T\textbf{Y}_2\end{pmatrix}$$
+$$\widehat{\textbf{c}}=(\textbf{Z}^T\textbf{Z})^{-1}\textbf{Z}^T\textbf{Y}=\begin{pmatrix}(\textbf{X}_1^T\textbf{X}_1)^{-1}\textbf{X}_1^T\textbf{Y}_1\\ (\textbf{X}_2^T\textbf{X}_2)^{-1}\textbf{X}_2^T\textbf{Y}_2\end{pmatrix}$$
 Ce sont exactement les estimateurs obtenus séparément sur chaque sous-échantillon. Les résidus du modèle non contraint sont donc ceux des deux régressions séparées, et sa somme des carrés des résidus vaut $\text{SCR}_{\text{nc}}=\text{SCR}_1+\text{SCR}_2$, avec $n-2K$ degrés de liberté.
 
-L'hypothèse nulle $\textbf{b}_1=\textbf{b}_2$ s'écrit $\textbf{R}\boldsymbol{\beta}=\textbf{0}$, où $\textbf{R}$ est la matrice de taille $K\times 2K$ formée de la matrice identité $\textbf{I}_K$ suivie de $-\textbf{I}_K$. Elle est de rang $K$ : il s'agit d'un ensemble de $q=K$ contraintes linéaires. Sous ces contraintes, les deux sous-échantillons partagent le même vecteur de coefficients $\textbf{b}$, et le modèle devient la régression sur l'échantillon complet :
+L'hypothèse nulle $\textbf{b}_1=\textbf{b}_2$ s'écrit $\textbf{R}\textbf{c}=\textbf{0}$, où $\textbf{R}$ est la matrice de taille $K\times 2K$ formée de la matrice identité $\textbf{I}_K$ suivie de $-\textbf{I}_K$. Elle est de rang $K$ : il s'agit d'un ensemble de $q=K$ contraintes linéaires. Sous ces contraintes, les deux sous-échantillons partagent le même vecteur de coefficients $\textbf{b}$, et le modèle devient la régression sur l'échantillon complet :
 $$\begin{pmatrix}\textbf{Y}_1\\ \textbf{Y}_2\end{pmatrix}=\begin{pmatrix}\textbf{X}_1\\ \textbf{X}_2\end{pmatrix}\textbf{b}+\textbf{u}$$
 Sa somme des carrés des résidus est $\text{SCR}_{\text{c}}$. D'après le test de Fisher d'un ensemble de contraintes linéaires (sous-section précédente), sous l'hypothèse nulle, la statistique suivante suit une loi de Fisher à $(q,n-2K)$ degrés de liberté :
 $$\dfrac{(\text{SCR}_{\text{c}}-\text{SCR}_{\text{nc}})/q}{\text{SCR}_{\text{nc}}/(n-2K)}$$
@@ -361,6 +453,40 @@ $$Y_i=b_0+b_1X_{1,i}+\cdots+b_kX_{k,i}+\delta_0D_i+\delta_1D_iX_{1,i}+\cdots+\de
 Pour le premier sous-échantillon, les coefficients sont $b_0,\ldots,b_k$ ; pour le second, ils valent $b_0+\delta_0,\ldots,b_k+\delta_k$. Ce modèle est exactement le modèle non contraint de la démonstration précédente, écrit dans une autre base, et l'hypothèse de stabilité s'écrit $\delta_0=\delta_1=\cdots=\delta_k=0$ : le test de Fisher de nullité jointe des $K$ coefficients $\delta_j$ fournit la même statistique que le test de Chow.
 
 Cette écriture a deux avantages. Elle permet de lire directement, avec leur test de Student, les coefficients qui changent. Elle permet aussi de tester la stabilité d'une partie seulement des coefficients, par exemple de la seule pente de $X_1$, en ne testant que la nullité de $\delta_1$. On retrouve ici les variables d'interaction de la sous-section \lien{3.8.1}.
+
+\subsubsection{Le test CUSUM de stabilité}
+
+Le test de Chow suppose connue la date de la rupture. Lorsqu'on l'ignore, ou que l'on soupçonne une évolution progressive des coefficients, on peut suivre au fil du temps les erreurs de prévision du modèle : c'est l'idée du test CUSUM (pour \emph{cumulative sum}, somme cumulée) de Brown, Durbin et Evans (1975). Les observations sont rangées dans l'ordre chronologique. Pour chaque date $t$, on estime le modèle sur les $t-1$ premières observations, on prévoit la $t$-ième, et l'on rapporte l'erreur de prévision à son écart-type. Si les coefficients sont stables, ces erreurs se compensent ; s'ils changent, les prévisions fondées sur les anciens coefficients se trompent ensuite toujours dans le même sens.
+
+\begin{defi}[Résidus récursifs]
+Pour tout entier $t$, on note $\textbf{X}_{(t)}$ la matrice formée des $t$ premières lignes de $\textbf{X}$, supposée de plein rang colonne pour $t\geq K$, $\textbf{x}_t^T$ la $t$-ième ligne de $\textbf{X}$ et $\widehat{\textbf{b}}_{(t)}$ l'estimateur des moindres carrés ordinaires calculé sur les $t$ premières observations. Le \emph{résidu récursif} de la date $t$, pour $t$ allant de $K+1$ à $n$, est :
+$$w_t:=\dfrac{Y_t-\textbf{x}_t^T\widehat{\textbf{b}}_{(t-1)}}{c_t}\qquad c_t:=\sqrt{1+\textbf{x}_t^T\left(\textbf{X}_{(t-1)}^T\textbf{X}_{(t-1)}\right)^{-1}\textbf{x}_t}$$
+\end{defi}
+
+\begin{prop}[Loi des résidus récursifs]
+Sous les hypothèses du modèle linéaire gaussien, si les coefficients sont les mêmes à toutes les dates, les résidus récursifs $w_{K+1},\ldots,w_n$ sont indépendants et suivent tous la loi normale $\mathcal N(0,\sigma^2)$.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Écriture linéaire.} On note $\textbf{u}_{(t)}$ le vecteur des $t$ premières perturbations et $\textbf{M}_{t-1}:=\left(\textbf{X}_{(t-1)}^T\textbf{X}_{(t-1)}\right)^{-1}$. Comme $Y_t=\textbf{x}_t^T\textbf{b}+u_t$ et $\widehat{\textbf{b}}_{(t-1)}=\textbf{b}+\textbf{M}_{t-1}\textbf{X}_{(t-1)}^T\textbf{u}_{(t-1)}$, on a $w_t=\textbf{a}_t^T\textbf{u}_{(t)}$, où $\textbf{a}_t$ est le vecteur de taille $t$ formé des composantes de $-\textbf{X}_{(t-1)}\textbf{M}_{t-1}\textbf{x}_t/c_t$, suivies de $1/c_t$. Le résidu récursif est donc une combinaison linéaire de perturbations gaussiennes centrées : il est gaussien et centré.
+\item \textsc{Variance.} On a $\Var{w_t}=\sigma^2\textbf{a}_t^T\textbf{a}_t=\sigma^2\left(\textbf{x}_t^T\textbf{M}_{t-1}\textbf{X}_{(t-1)}^T\textbf{X}_{(t-1)}\textbf{M}_{t-1}\textbf{x}_t+1\right)/c_t^2=\sigma^2\left(\textbf{x}_t^T\textbf{M}_{t-1}\textbf{x}_t+1\right)/c_t^2=\sigma^2$.
+\item \textsc{Orthogonalité.} Le produit $\textbf{X}_{(t)}^T\textbf{a}_t$ vaut $\left(-\textbf{X}_{(t-1)}^T\textbf{X}_{(t-1)}\textbf{M}_{t-1}\textbf{x}_t+\textbf{x}_t\right)/c_t=\textbf{0}$ : le vecteur $\textbf{a}_t$ est orthogonal aux colonnes de $\textbf{X}_{(t)}$.
+\item \textsc{Indépendance.} Soit $s<t$. On complète $\textbf{a}_s$ par des zéros pour obtenir un vecteur $\tilde{\textbf{a}}_s$ de taille $t-1$, de sorte que $\textbf{X}_{(t-1)}^T\tilde{\textbf{a}}_s=\textbf{X}_{(s)}^T\textbf{a}_s=\textbf{0}$. Comme la dernière composante de $\tilde{\textbf{a}}_s$ complété à la taille $t$ est nulle, $\Cov{w_s,w_t}=-\sigma^2\,\tilde{\textbf{a}}_s^T\textbf{X}_{(t-1)}\textbf{M}_{t-1}\textbf{x}_t/c_t=0$. Des variables conjointement gaussiennes et non corrélées sont indépendantes.
+\end{itemize}
+\end{proof}
+
+On estime $\sigma$ par l'écart-type empirique $\widehat{\sigma}$ des résidus récursifs, et l'on cumule les résidus récursifs normalisés :
+$$W_t:=\dsum{s=K+1}{t}\dfrac{w_s}{\widehat{\sigma}}\qquad t=K+1,\ldots,n$$
+Sous l'hypothèse de stabilité, $W_t$ est une somme de termes à peu près indépendants, centrés et de variance 1 : elle fluctue autour de zéro comme une marche aléatoire, sans direction privilégiée. Si les coefficients changent à une certaine date, les résidus récursifs qui suivent sont systématiquement de même signe, et $W_t$ dérive. Brown, Durbin et Evans (1975) montrent que, sous l'hypothèse nulle, la probabilité que la trajectoire de $W_t$ franchisse l'une des deux droites suivantes vaut approximativement $\alpha$ :
+$$\pm a\left(\sqrt{n-K}+\dfrac{2(t-K)}{\sqrt{n-K}}\right)$$
+avec $a=0{,}948$ au niveau de 5~\% et $a=1{,}143$ au niveau de 1~\%. On rejette la stabilité dès que la trajectoire sort de la bande délimitée par ces droites ; la date de sortie situe, avec un certain retard, la période de la rupture.
+
+\begin{appli}
+Avec $n=40$ observations et $K=2$ coefficients, on a $\sqrt{n-K}=\sqrt{38}\approx 6{,}16$. Au niveau de 5~\%, la bande part de $\pm 0{,}948\times 6{,}16\approx\pm 5{,}84$ à la date $t=2$ et atteint $\pm 3\times 5{,}84\approx\pm 17{,}5$ à la date $t=40$. Elle s'élargit avec $t$, car la dispersion d'une marche aléatoire croît avec le nombre de termes qu'elle cumule. Une trajectoire qui atteint 12 à la date 20 sort de la bande, dont la borne vaut alors $0{,}948\times(6{,}16+2\times 18/6{,}16)\approx 11{,}4$ : la stabilité est rejetée.
+\end{appli}
+
+La figure suivante simule une rupture de la pente à une date que l'on peut choisir, et montre la trajectoire de la somme cumulée et la bande de confiance. Le test CUSUM complète le test de Chow : il ne demande pas de fixer la date de la rupture et révèle aussi les changements progressifs, mais il est moins puissant que le test de Chow lorsque cette date est connue, et il détecte mal les ruptures tardives ou celles qui ne déplacent pas la moyenne des erreurs de prévision. Une variante, le test CUSUM des carrés, cumule les carrés des résidus récursifs et vise les changements de variance. Ces tests supposent les observations ordonnées : ils s'appliquent naturellement aux séries temporelles, ou à des données en coupe classées selon une variable dont on soupçonne qu'elle modifie les coefficients. Sous \texttt{R}, la fonction \texttt{efp} du package \texttt{strucchange}, avec l'option \texttt{type = "Rec-CUSUM"}, calcule la trajectoire, que \texttt{plot} représente avec sa bande, et \texttt{sctest} en donne la probabilité critique ; sous \texttt{Python}, la classe \texttt{RecursiveLS} de \texttt{statsmodels} fournit la méthode \texttt{plot\_cusum}.
 
 \subsection{Prévision et intervalle de prévision}
 
@@ -381,14 +507,14 @@ $$\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0=\dfrac{1}{n}+\dfrac{(x
 La prévision est donc d'autant moins précise que $x_0$ est éloigné de la moyenne des observations, et l'extrapolation loin des données observées est particulièrement risquée.
 
 \begin{prop}[Intervalle de prévision]
-On suppose en outre que $(\textbf{u},u_0)$ est un vecteur gaussien, et l'on pose $v_0:=1+\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0$. Alors $(Y_0-\widehat{Y}_0)/(\widehat{\sigma}\sqrt{v_0})$ suit une loi de Student à $n-K$ degrés de liberté. En notant $t_{1-\alpha/2}$ le quantile d'ordre $1-\alpha/2$ de cette loi, l'intervalle suivant contient $Y_0$ avec une probabilité $1-\alpha$ :
-$$\left[\widehat{Y}_0-t_{1-\alpha/2}\,\widehat{\sigma}\sqrt{v_0}\ ;\ \widehat{Y}_0+t_{1-\alpha/2}\,\widehat{\sigma}\sqrt{v_0}\right]$$
+On suppose en outre que $(\textbf{u},u_0)$ est un vecteur gaussien, et l'on pose $v_0:=1+\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0$. Alors $(Y_0-\widehat{Y}_0)/(\widehat{\sigma}\sqrt{v_0})$ suit une loi de Student à $n-K$ degrés de liberté. En notant $t_{\alpha/2}$ le quantile d'ordre $1-\alpha/2$ de cette loi, l'intervalle suivant contient $Y_0$ avec une probabilité $1-\alpha$ :
+$$\left[\widehat{Y}_0-t_{\alpha/2}\,\widehat{\sigma}\sqrt{v_0}\ ;\ \widehat{Y}_0+t_{\alpha/2}\,\widehat{\sigma}\sqrt{v_0}\right]$$
 \end{prop}
 
 \begin{proof}
-L'erreur $e_0=u_0-\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{u}$ est une combinaison linéaire des composantes du vecteur gaussien $(\textbf{u},u_0)$ : elle est gaussienne, centrée et de variance $\sigma^2 v_0$, de sorte que $e_0/(\sigma\sqrt{v_0})$ suit une loi normale centrée réduite. Par ailleurs, on a vu à la sous-section \lien{4.1.2} que $(n-K)\widehat{\sigma}^2/\sigma^2$ suit une loi du $\chi^2$ à $n-K$ degrés de liberté et que le vecteur des résidus, dont $\widehat{\sigma}^2$ est fonction, est indépendant de $\widehat{\textbf{b}}$. Comme $u_0$ est en outre indépendant de $\textbf{u}$ (des variables gaussiennes non corrélées sont indépendantes), $e_0$, qui ne dépend que de $u_0$ et de $\widehat{\textbf{b}}$, est indépendante de $\widehat{\sigma}^2$. Le quotient suivant suit donc, par définition, une loi de Student à $n-K$ degrés de liberté :
-$$\dfrac{e_0/(\sigma\sqrt{v_0})}{\sqrt{\widehat{\sigma}^2/\sigma^2}}=\dfrac{e_0}{\widehat{\sigma}\sqrt{v_0}}$$
-L'intervalle s'en déduit en écrivant que $|e_0|\leq t_{1-\alpha/2}\,\widehat{\sigma}\sqrt{v_0}$ avec une probabilité $1-\alpha$.
+L'erreur $e_0=u_0-\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{u}$ est une combinaison linéaire des composantes du vecteur gaussien $(\textbf{u},u_0)$ : elle est gaussienne, centrée et de variance $\sigma^2 v_0$, de sorte que $e_0/(\sigma\sqrt{v_0})$ suit une loi normale centrée réduite. Par ailleurs, on a vu à la sous-section \lien{4.1.2} que $(n-K)\widehat{\sigma^2}/\sigma^2$ suit une loi du $\chi^2$ à $n-K$ degrés de liberté et que le vecteur des résidus, dont $\widehat{\sigma^2}$ est fonction, est indépendant de $\widehat{\textbf{b}}$. Comme $u_0$ est en outre indépendant de $\textbf{u}$ (des variables gaussiennes non corrélées sont indépendantes), $e_0$, qui ne dépend que de $u_0$ et de $\widehat{\textbf{b}}$, est indépendante de $\widehat{\sigma^2}$. Le quotient suivant suit donc, par définition, une loi de Student à $n-K$ degrés de liberté :
+$$\dfrac{e_0/(\sigma\sqrt{v_0})}{\sqrt{\widehat{\sigma^2}/\sigma^2}}=\dfrac{e_0}{\widehat{\sigma}\sqrt{v_0}}$$
+L'intervalle s'en déduit en écrivant que $|e_0|\leq t_{\alpha/2}\,\widehat{\sigma}\sqrt{v_0}$ avec une probabilité $1-\alpha$.
 \end{proof}
 
 Il ne faut pas confondre cet intervalle avec l'intervalle de confiance de la valeur moyenne $\E{Y_0}=\textbf{x}_0^T\textbf{b}$, qui ne tient compte que de l'erreur d'estimation des coefficients et s'obtient en remplaçant $v_0$ par $\textbf{x}_0^T(\textbf{X}^T\textbf{X})^{-1}\textbf{x}_0$. Le premier répond à la question « quelles seront les ventes de ce magasin le mois prochain ? », le second à la question « quelles sont en moyenne les ventes des magasins qui ont ces caractéristiques ? ». Le second rétrécit vers 0 quand $n$ augmente ; le premier ne descend jamais sous la largeur due à $u_0$. Sous \texttt{R}, la fonction \texttt{predict} renvoie l'un ou l'autre selon que l'on précise \texttt{interval = "prediction"} ou \texttt{interval = "confidence"}.
@@ -397,24 +523,24 @@ Il ne faut pas confondre cet intervalle avec l'intervalle de confiance de la val
 
 \subsection{Erreurs-types robustes à l'hétéroscédasticité et à l'autocorrélation}
 
-En présence d'hétéroscédasticité, les estimateurs des moindres carrés ordinaires restent sans biais, mais la formule $\widehat{\sigma}^2(\textbf{X}^T\textbf{X})^{-1}$ de leur matrice de variance-covariance devient fausse, et avec elle les erreurs-types, les tests de Student et de Fisher et les intervalles de confiance. Lorsque la forme de l'hétéroscédasticité est connue, les moindres carrés généralisés (section \lien{3.5}) donnent des estimateurs plus précis. Lorsqu'elle ne l'est pas, on conserve souvent les moindres carrés ordinaires en corrigeant seulement leurs erreurs-types.
+En présence d'hétéroscédasticité, les estimateurs des moindres carrés ordinaires restent sans biais, mais la formule $\widehat{\sigma^2}(\textbf{X}^T\textbf{X})^{-1}$ de leur matrice de variance-covariance devient fausse, et avec elle les erreurs-types, les tests de Student et de Fisher et les intervalles de confiance. Lorsque la forme de l'hétéroscédasticité est connue, les moindres carrés généralisés (section \lien{3.5}) donnent des estimateurs plus précis. Lorsqu'elle ne l'est pas, on conserve souvent les moindres carrés ordinaires en corrigeant seulement leurs erreurs-types.
 
 \begin{prop}[Variance des MCO sous hétéroscédasticité]
-On suppose que $\textbf{X}$ est non stochastique, que $\E{\textbf{u}}=\textbf{0}$ et que $\E{\textbf{u}\textbf{u}^T}=\boldsymbol{\Sigma}$, où $\boldsymbol{\Sigma}$ est une matrice symétrique définie positive quelconque. Alors :
-$$\Var{\widehat{\textbf{b}}}=(\textbf{X}^T\textbf{X})^{-1}\,\textbf{X}^T\boldsymbol{\Sigma}\textbf{X}\,(\textbf{X}^T\textbf{X})^{-1}$$
-Si $\boldsymbol{\Sigma}=\sigma^2\textbf{I}_n$, on retrouve $\sigma^2(\textbf{X}^T\textbf{X})^{-1}$.
+On suppose que $\textbf{X}$ est non stochastique, que $\E{\textbf{u}}=\textbf{0}$ et que $\Var{\textbf{u}}=\sigma_{\textbf{u}}^2{\bm{\Omega}}_{\textbf{u}}$, où ${\bm{\Omega}}_{\textbf{u}}$ est une matrice symétrique définie positive quelconque (section \lien{3.5}). Alors :
+$$\Var{\widehat{\textbf{b}}}=\sigma_{\textbf{u}}^2(\textbf{X}^T\textbf{X})^{-1}\,\textbf{X}^T{\bm{\Omega}}_{\textbf{u}}\textbf{X}\,(\textbf{X}^T\textbf{X})^{-1}$$
+Si ${\bm{\Omega}}_{\textbf{u}}=\textbf{I}_n$, on retrouve $\sigma_{\textbf{u}}^2(\textbf{X}^T\textbf{X})^{-1}$.
 \end{prop}
 
 \begin{proof}
 Comme $\textbf{Y}=\textbf{X}\textbf{b}+\textbf{u}$, on a $\widehat{\textbf{b}}=\textbf{b}+(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{u}$, donc $\E{\widehat{\textbf{b}}}=\textbf{b}$ et $\widehat{\textbf{b}}-\textbf{b}=\textbf{A}\textbf{u}$ avec $\textbf{A}=(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T$ non stochastique. Par suite, puisque $(\textbf{X}^T\textbf{X})^{-1}$ est symétrique :
-$$\Var{\widehat{\textbf{b}}}=\E{\textbf{A}\textbf{u}\textbf{u}^T\textbf{A}^T}=\textbf{A}\,\E{\textbf{u}\textbf{u}^T}\textbf{A}^T=(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\boldsymbol{\Sigma}\textbf{X}(\textbf{X}^T\textbf{X})^{-1}$$
-Si $\boldsymbol{\Sigma}=\sigma^2\textbf{I}_n$, l'expression se simplifie en $\sigma^2(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{X}(\textbf{X}^T\textbf{X})^{-1}=\sigma^2(\textbf{X}^T\textbf{X})^{-1}$.
+$$\Var{\widehat{\textbf{b}}}=\E{\textbf{A}\textbf{u}\textbf{u}^T\textbf{A}^T}=\textbf{A}\,\E{\textbf{u}\textbf{u}^T}\textbf{A}^T=\sigma_{\textbf{u}}^2(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T{\bm{\Omega}}_{\textbf{u}}\textbf{X}(\textbf{X}^T\textbf{X})^{-1}$$
+Si ${\bm{\Omega}}_{\textbf{u}}=\textbf{I}_n$, l'expression se simplifie en $\sigma_{\textbf{u}}^2(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{X}(\textbf{X}^T\textbf{X})^{-1}=\sigma_{\textbf{u}}^2(\textbf{X}^T\textbf{X})^{-1}$.
 \end{proof}
 
 \subsubsection{L'estimateur de White}
 
-La formule de la proposition précédente est dite « en sandwich » : la matrice $\textbf{X}^T\boldsymbol{\Sigma}\textbf{X}$, qui contient toute l'information sur la forme des perturbations, est prise en étau entre deux matrices $(\textbf{X}^T\textbf{X})^{-1}$. Lorsque les perturbations sont indépendantes mais hétéroscédastiques, $\boldsymbol{\Sigma}$ est diagonale, de termes diagonaux $\sigma_1^2,\ldots,\sigma_n^2$. En notant $\textbf{x}_i^T$ la $i$-ème ligne de $\textbf{X}$, on a $\textbf{X}^T\boldsymbol{\Sigma}\textbf{X}=\dsum{i=1}{n}\dsum{j=1}{n}\Sigma_{i,j}\,\textbf{x}_i\textbf{x}_j^T$, et seuls les termes diagonaux subsistent :
-$$\textbf{X}^T\boldsymbol{\Sigma}\textbf{X}=\dsum{i=1}{n}\sigma_i^2\,\textbf{x}_i\textbf{x}_i^T$$
+La formule de la proposition précédente est dite « en sandwich » : la matrice $\sigma_{\textbf{u}}^2\textbf{X}^T{\bm{\Omega}}_{\textbf{u}}\textbf{X}$, qui contient toute l'information sur la forme des perturbations, est prise en étau entre deux matrices $(\textbf{X}^T\textbf{X})^{-1}$. Lorsque les perturbations sont indépendantes mais hétéroscédastiques, ${\bm{\Omega}}_{\textbf{u}}$ est diagonale, et la matrice $\Var{\textbf{u}}=\sigma_{\textbf{u}}^2{\bm{\Omega}}_{\textbf{u}}$ a pour termes diagonaux les variances $\sigma_1^2,\ldots,\sigma_n^2$ des perturbations. En notant $\textbf{x}_i^T$ la $i$-ème ligne de $\textbf{X}$, on a $\sigma_{\textbf{u}}^2\textbf{X}^T{\bm{\Omega}}_{\textbf{u}}\textbf{X}=\dsum{i=1}{n}\dsum{j=1}{n}\Cov{u_i,u_j}\,\textbf{x}_i\textbf{x}_j^T$, et seuls les termes diagonaux subsistent :
+$$\sigma_{\textbf{u}}^2\textbf{X}^T{\bm{\Omega}}_{\textbf{u}}\textbf{X}=\dsum{i=1}{n}\sigma_i^2\,\textbf{x}_i\textbf{x}_i^T$$
 On ne peut pas estimer chaque variance $\sigma_i^2$ à partir d'une seule observation. Mais on n'en a pas besoin : il suffit d'estimer la matrice carrée d'ordre $K$ définie par la moyenne $\frac{1}{n}\dsum{i=1}{n}\sigma_i^2\,\textbf{x}_i\textbf{x}_i^T$, dont la taille ne dépend pas de $n$. White (1980) a montré qu'il suffit pour cela de remplacer chaque $\sigma_i^2$ par le carré du résidu correspondant, ce qui conduit à l'estimateur suivant :
 $$\widehat{\Var{\widehat{\textbf{b}}}}_{\text{White}}:=(\textbf{X}^T\textbf{X})^{-1}\left(\dsum{i=1}{n}\widehat{u}_i^2\,\textbf{x}_i\textbf{x}_i^T\right)(\textbf{X}^T\textbf{X})^{-1}$$
 Les racines carrées de ses termes diagonaux sont les \emph{erreurs-types robustes à l'hétéroscédasticité}.
@@ -430,7 +556,7 @@ Le résidu s'écrit $\widehat{u}_i=Y_i-\textbf{x}_i^T\widehat{\textbf{b}}=u_i-\t
 $$\dfrac{1}{n}\dsum{i=1}{n}\widehat{u}_i^2\,\textbf{x}_i\textbf{x}_i^T=\dfrac{1}{n}\dsum{i=1}{n}u_i^2\,\textbf{x}_i\textbf{x}_i^T-\dfrac{2}{n}\dsum{i=1}{n}u_i\,\textbf{x}_i^T(\widehat{\textbf{b}}-\textbf{b})\,\textbf{x}_i\textbf{x}_i^T+\dfrac{1}{n}\dsum{i=1}{n}\big(\textbf{x}_i^T(\widehat{\textbf{b}}-\textbf{b})\big)^2\,\textbf{x}_i\textbf{x}_i^T$$
 L'estimateur $\widehat{\textbf{b}}$ est convergent sous ces hypothèses, si bien que $\widehat{\textbf{b}}-\textbf{b}$ tend vers $\textbf{0}$ en probabilité. Les deuxième et troisième termes sont des produits de $\widehat{\textbf{b}}-\textbf{b}$ par des moyennes de termes dont les moments sont bornés, qui restent bornées en probabilité : ils tendent donc vers $\textbf{0}$. Quant au premier terme, on a :
 $$\dfrac{1}{n}\dsum{i=1}{n}u_i^2\,\textbf{x}_i\textbf{x}_i^T-\dfrac{1}{n}\dsum{i=1}{n}\sigma_i^2\,\textbf{x}_i\textbf{x}_i^T=\dfrac{1}{n}\dsum{i=1}{n}\big(u_i^2-\sigma_i^2\big)\,\textbf{x}_i\textbf{x}_i^T$$
-Les termes de cette moyenne sont indépendants, centrés (puisque $\E{u_i^2-\sigma_i^2|\textbf{x}_i}=0$) et de variances bornées : d'après la loi faible des grands nombres, leur moyenne tend vers $\textbf{0}$ en probabilité. Enfin, on a $\sqrt{n}\,(\widehat{\textbf{b}}-\textbf{b})=\left(\frac{1}{n}\textbf{X}^T\textbf{X}\right)^{-1}\frac{1}{\sqrt{n}}\dsum{i=1}{n}\textbf{x}_iu_i$, et le théorème central limite appliqué aux vecteurs indépendants et centrés $\textbf{x}_iu_i$ montre que $\sqrt{n}\,(\widehat{\textbf{b}}-\textbf{b})$ est asymptotiquement normal, de matrice de variance-covariance asymptotique $\textbf{Q}^{-1}\boldsymbol{\Omega}\textbf{Q}^{-1}$, où $\boldsymbol{\Omega}$ est la limite de $\frac{1}{n}\dsum{i=1}{n}\sigma_i^2\,\textbf{x}_i\textbf{x}_i^T$. Comme $n$ fois l'estimateur de White converge vers cette matrice, les statistiques de Student robustes sont asymptotiquement normales centrées réduites.
+Les termes de cette moyenne sont indépendants, centrés (puisque $\E{u_i^2-\sigma_i^2|\textbf{x}_i}=0$) et de variances bornées : d'après la loi faible des grands nombres, leur moyenne tend vers $\textbf{0}$ en probabilité. Enfin, on a $\sqrt{n}\,(\widehat{\textbf{b}}-\textbf{b})=\left(\frac{1}{n}\textbf{X}^T\textbf{X}\right)^{-1}\frac{1}{\sqrt{n}}\dsum{i=1}{n}\textbf{x}_iu_i$, et le théorème central limite appliqué aux vecteurs indépendants et centrés $\textbf{x}_iu_i$ montre que $\sqrt{n}\,(\widehat{\textbf{b}}-\textbf{b})$ est asymptotiquement normal, de matrice de variance-covariance asymptotique $\textbf{Q}^{-1}\textbf{S}\textbf{Q}^{-1}$, où $\textbf{S}$ est la limite de $\frac{1}{n}\dsum{i=1}{n}\sigma_i^2\,\textbf{x}_i\textbf{x}_i^T$. Comme $n$ fois l'estimateur de White converge vers cette matrice, les statistiques de Student robustes sont asymptotiquement normales centrées réduites.
 \end{proof}
 
 Dans le modèle linéaire simple $Y_i=a+bX_i+u_i$, la formule prend une forme explicite. On a $\widehat{b}-b=\dsum{i=1}{n}w_iu_i$, avec $w_i:=(X_i-\overline{\textbf{X}})\Big/\dsum{j=1}{n}(X_j-\overline{\textbf{X}})^2$, d'où, par indépendance des perturbations, $\Var{\widehat{b}}=\dsum{i=1}{n}w_i^2\sigma_i^2$. L'erreur-type de White de $\widehat{b}$ est donc la racine carrée de la quantité suivante :
@@ -441,7 +567,7 @@ En petit échantillon, les carrés des résidus sous-estiment en moyenne les var
 
 \subsubsection{L'estimateur de Newey-West}
 
-Lorsque les perturbations d'une série temporelle sont, en plus, autocorrélées (section \lien{4.3}), $\boldsymbol{\Sigma}$ n'est plus diagonale et les termes croisés ne disparaissent plus. Supposons le processus $(\textbf{x}_tu_t)$ stationnaire et notons, pour tout entier $\ell\geq 0$, $\boldsymbol{\Gamma}_\ell:=\E{u_tu_{t-\ell}\,\textbf{x}_t\textbf{x}_{t-\ell}^T}$ son autocovariance d'ordre $\ell$. En regroupant les couples de dates $(t,s)$ selon leur écart $\ell=|t-s|$, et en remarquant que l'écart $\ell\geq 1$ est atteint par $n-\ell$ couples tels que $t>s$, on obtient :
+Lorsque les perturbations d'une série temporelle sont, en plus, autocorrélées (section \lien{4.3}), ${\bm{\Omega}}_{\textbf{u}}$ n'est plus diagonale et les termes croisés ne disparaissent plus. Supposons le processus $(\textbf{x}_tu_t)$ stationnaire et notons, pour tout entier $\ell\geq 0$, $\boldsymbol{\Gamma}_\ell:=\E{u_tu_{t-\ell}\,\textbf{x}_t\textbf{x}_{t-\ell}^T}$ son autocovariance d'ordre $\ell$. En regroupant les couples de dates $(t,s)$ selon leur écart $\ell=|t-s|$, et en remarquant que l'écart $\ell\geq 1$ est atteint par $n-\ell$ couples tels que $t>s$, on obtient :
 $$\dfrac{1}{n}\Var{\dsum{t=1}{n}\textbf{x}_tu_t}=\boldsymbol{\Gamma}_0+\dsum{\ell=1}{n-1}\left(1-\dfrac{\ell}{n}\right)\left(\boldsymbol{\Gamma}_\ell+\boldsymbol{\Gamma}_\ell^T\right)$$
 C'est cette matrice, et non plus $\boldsymbol{\Gamma}_0$ seule, qui doit figurer au centre du sandwich. On pourrait estimer chaque $\boldsymbol{\Gamma}_\ell$ par sa contrepartie empirique $\widehat{\boldsymbol{\Gamma}}_\ell:=\frac{1}{n}\dsum{t=\ell+1}{n}\widehat{u}_t\widehat{u}_{t-\ell}\,\textbf{x}_t\textbf{x}_{t-\ell}^T$, mais la somme de toutes ces estimations ne converge pas : les autocovariances d'ordre élevé sont estimées avec très peu d'observations, et leurs erreurs s'accumulent. Newey et West (1987) proposent de ne retenir que les $L$ premiers retards et de les pondérer par des poids décroissants $w_\ell:=1-\ell/(L+1)$, ce qui donne la matrice centrale suivante :
 $$\widehat{\textbf{S}}:=\dsum{t=1}{n}\widehat{u}_t^2\,\textbf{x}_t\textbf{x}_t^T+\dsum{\ell=1}{L}w_\ell\dsum{t=\ell+1}{n}\widehat{u}_t\widehat{u}_{t-\ell}\left(\textbf{x}_t\textbf{x}_{t-\ell}^T+\textbf{x}_{t-\ell}\textbf{x}_t^T\right)$$

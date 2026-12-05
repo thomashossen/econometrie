@@ -71,8 +71,8 @@ RETOUCHES = [
     ("\\noindent Comme on l'a déjà expliqué dans la section précédente,", "\\noindent Comme on l'a déjà expliqué au chapitre précédent,"),
     ("que l'on propage de la sortie vers l'entrée: $\\frac{\\partial \\mathcal{L}}{\\partial W^{[l]}}=\\frac{\\partial \\mathcal{L}}{\\partial a^{[l]}}\\cdot\\frac{\\partial a^{[l]}}{\\partial z^{[l]}}\\cdot\\frac{\\partial z^{[l]}}{\\partial W^{[l]}}$,  où",
      "que l'on propage de la sortie vers l'entrée:\n\\[\\frac{\\partial \\mathcal{L}}{\\partial W^{[l]}}=\\frac{\\partial \\mathcal{L}}{\\partial a^{[l]}}\\cdot\\frac{\\partial a^{[l]}}{\\partial z^{[l]}}\\cdot\\frac{\\partial z^{[l]}}{\\partial W^{[l]}}\\]\noù"),
-    ("soit $m_t=\\beta_1 m_{t-1}+(1-\\beta_1)\\,g_t$ et $v_t=\\beta_2 v_{t-1}+(1-\\beta_2)\\,g_t^{2}$,  puis, après correction du biais d'initialisation ($\\hat{m}_t=m_t/(1-\\beta_1^{t})$ et $\\hat{v}_t=v_t/(1-\\beta_2^{t})$), met à jour le paramètre selon la dynamique $\\theta_{t+1}=\\theta_t-\\frac{\\eta}{\\sqrt{\\hat{v}_t}+\\epsilon}\\,\\hat{m}_t-\\eta\\lambda\\theta_t.$ Le premier terme",
-     "soit, en notant $g_t$ le gradient à l'itération $t$:\n\\[\\begin{cases} m_t=\\beta_1 m_{t-1}+(1-\\beta_1)\\,g_t\\\\ v_t=\\beta_2 v_{t-1}+(1-\\beta_2)\\,g_t^{2}\\end{cases}\\]\npuis corrige le biais d'initialisation:\n\\[\\hat{m}_t=\\frac{m_t}{1-\\beta_1^{t}}\\qquad \\hat{v}_t=\\frac{v_t}{1-\\beta_2^{t}}\\]\net met à jour le paramètre selon la dynamique:\n\\[\\theta_{t+1}=\\theta_t-\\frac{\\eta}{\\sqrt{\\hat{v}_t}+\\epsilon}\\,\\hat{m}_t-\\eta\\lambda\\theta_t\\]\nLe premier terme"),
+    ("soit $m_t=\\beta_1 m_{t-1}+(1-\\beta_1)\\,g_t$ et $v_t=\\beta_2 v_{t-1}+(1-\\beta_2)\\,g_t^{2}$,  puis, après correction du biais d'initialisation ($\\widehat{m}_t=m_t/(1-\\beta_1^{t})$ et $\\widehat{v}_t=v_t/(1-\\beta_2^{t})$), met à jour le paramètre selon la dynamique $\\theta_{t+1}=\\theta_t-\\frac{\\eta}{\\sqrt{\\widehat{v}_t}+\\epsilon}\\,\\widehat{m}_t-\\eta\\lambda\\theta_t.$ Le premier terme",
+     "soit, en notant $g_t$ le gradient à l'itération $t$:\n\\[\\begin{cases} m_t=\\beta_1 m_{t-1}+(1-\\beta_1)\\,g_t\\\\ v_t=\\beta_2 v_{t-1}+(1-\\beta_2)\\,g_t^{2}\\end{cases}\\]\npuis corrige le biais d'initialisation:\n\\[\\widehat{m}_t=\\frac{m_t}{1-\\beta_1^{t}}\\qquad \\widehat{v}_t=\\frac{v_t}{1-\\beta_2^{t}}\\]\net met à jour le paramètre selon la dynamique:\n\\[\\theta_{t+1}=\\theta_t-\\frac{\\eta}{\\sqrt{\\widehat{v}_t}+\\epsilon}\\,\\widehat{m}_t-\\eta\\lambda\\theta_t\\]\nLe premier terme"),
     ("longuement étudiée à la section~2,", "longuement étudiée au chapitre~\\lien{IA3},"),
     ("Le moteur d'inférence ne manipule pas les poids dans n'importe quel format.",
      "\n\n\\begin{focus}[le format GGUF et l'accélération matérielle]\nLe moteur d'inférence ne manipule pas les poids dans n'importe quel format."),
@@ -567,6 +567,9 @@ def _chapitres():
     ch5 = T.strip_comments(open(os.path.join(ICI, 'ia5', 'ch5.tex'), encoding='utf-8').read())
     concl = _decaler(conclusion.replace('\\section{', '\\subsection{', 1))
     chapitres['IA5'] = ch5.rstrip() + '\n\n' + concl.replace('\\section{Conclusion}', '\\section{Conclusion du cours}', 1)
+    # chapitre des fondements (tokens, plongements, Transformer, entraînement, génération), rédigé pour le site
+    # (iaf/chF.tex) : chapitre 2 du cours, avant le choix des modèles
+    chapitres['IAF'] = T.strip_comments(open(os.path.join(ICI, 'iaf', 'chF.tex'), encoding='utf-8').read())
     _CACHE['chapitres'], _CACHE['qcm'], _CACHE['avant'] = chapitres, qcm, av
     return chapitres, qcm
 
@@ -627,6 +630,18 @@ BIBLIO = {
                           'Dettmers, T., Pagnoni, A., Holtzman, A. et Zettlemoyer, L. (2023). QLoRA: efficient finetuning of quantized LLMs. NeurIPS.'),
     'Gerganov2023Llamacpp': ('Gerganov', '2023', 'https://github.com/ggml-org/llama.cpp',
                              'Gerganov, G. (2023). llama.cpp: LLM inference in C/C++.'),
+    'Sennrich2016': ('Sennrich et al.', '2016', 'https://doi.org/10.18653/v1/P16-1162',
+                     'Sennrich, R., Haddow, B. et Birch, A. (2016). Neural machine translation of rare words with subword units. Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (p. 1715-1725).'),
+    'Mikolov2013': ('Mikolov et al.', '2013', 'https://arxiv.org/abs/1301.3781',
+                    'Mikolov, T., Chen, K., Corrado, G. et Dean, J. (2013). Efficient estimation of word representations in vector space. arXiv:1301.3781.'),
+    'Kaplan2020': ('Kaplan et al.', '2020', 'https://arxiv.org/abs/2001.08361',
+                   'Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J. et Amodei, D. (2020). Scaling laws for neural language models. arXiv:2001.08361.'),
+    'Hoffmann2022': ('Hoffmann et al.', '2022', 'https://arxiv.org/abs/2203.15556',
+                     'Hoffmann, J., Borgeaud, S., Mensch, A. et al. (2022). Training compute-optimal large language models. Advances in Neural Information Processing Systems (NeurIPS).'),
+    'Ouyang2022': ('Ouyang et al.', '2022', 'https://arxiv.org/abs/2203.02155',
+                   'Ouyang, L., Wu, J., Jiang, X. et al. (2022). Training language models to follow instructions with human feedback. Advances in Neural Information Processing Systems (NeurIPS).'),
+    'Rafailov2023': ('Rafailov et al.', '2023', 'https://arxiv.org/abs/2305.18290',
+                     'Rafailov, R., Sharma, A., Mitchell, E., Ermon, S., Manning, C. D. et Finn, C. (2023). Direct preference optimization: your language model is secretly a reward model. Advances in Neural Information Processing Systems (NeurIPS).'),
     'Holtzman2020': ('Holtzman et al.', '2020', 'https://openreview.net/pdf?id=rygGQyrFvH',
                      'Holtzman, A., Buys, J., Du, L., Forbes, M. et Choi, Y. (2020). The curious case of neural text degeneration. ICLR.'),
     'Hu2021LoRA': ('Hu et al.', '2021', 'https://arxiv.org/pdf/2106.09685',

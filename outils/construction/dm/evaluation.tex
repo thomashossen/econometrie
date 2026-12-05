@@ -4,7 +4,7 @@ La sous-section précédente a posé le principe : on entraîne un modèle sur u
 
 \subsubsection{Le compromis biais-variance}
 
-On suppose que la variable à prédire s'écrit $Y=g(X)+\varepsilon$, où $g$ est une fonction inconnue et $\varepsilon$ un bruit indépendant de $X$, d'espérance nulle et de variance $\sigma^2$. À partir d'un jeu d'entraînement $\mathcal S$, lui-même aléatoire, on construit un prédicteur $\widehat g$ : celui-ci dépend du jeu d'entraînement, et changerait si l'on disposait d'un autre échantillon. On mesure sa qualité en un point $x$ par l'erreur quadratique de prédiction d'une nouvelle observation $Y$ prise en ce point, indépendante de $\mathcal S$, l'espérance portant à la fois sur $\mathcal S$ et sur $Y$.
+On suppose que la variable à prédire s'écrit $Y=g(X)+u$, où $g$ est une fonction inconnue et $u$ un bruit indépendant de $X$, d'espérance nulle et de variance $\sigma^2$. À partir d'un jeu d'entraînement $\mathcal S$, lui-même aléatoire, on construit un prédicteur $\widehat g$ : celui-ci dépend du jeu d'entraînement, et changerait si l'on disposait d'un autre échantillon. On mesure sa qualité en un point $x$ par l'erreur quadratique de prédiction d'une nouvelle observation $Y$ prise en ce point, indépendante de $\mathcal S$, l'espérance portant à la fois sur $\mathcal S$ et sur $Y$.
 
 \begin{prop}[Décomposition biais-variance]
 En tout point $x$, l'erreur quadratique de prédiction se décompose en trois termes positifs :
@@ -13,7 +13,7 @@ $$\E{\left(Y-\widehat g(x)\right)^2}=\sigma^2+\left(g(x)-\E{\widehat g(x)}\right
 
 \begin{proof}
 \begin{itemize}[leftmargin=*]
-\item \textsc{Séparer le bruit.} On écrit $Y-\widehat g(x)=\varepsilon+\left(g(x)-\widehat g(x)\right)$. Le bruit $\varepsilon$ de la nouvelle observation est indépendant de $\mathcal S$, donc de $\widehat g(x)$, et d'espérance nulle : le double produit a une espérance nulle, et $\E{\left(Y-\widehat g(x)\right)^2}=\sigma^2+\E{\left(g(x)-\widehat g(x)\right)^2}$.
+\item \textsc{Séparer le bruit.} On écrit $Y-\widehat g(x)=u+\left(g(x)-\widehat g(x)\right)$. Le bruit $u$ de la nouvelle observation est indépendant de $\mathcal S$, donc de $\widehat g(x)$, et d'espérance nulle : le double produit a une espérance nulle, et $\E{\left(Y-\widehat g(x)\right)^2}=\sigma^2+\E{\left(g(x)-\widehat g(x)\right)^2}$.
 \item \textsc{Séparer le biais et la variance.} On pose $m:=\E{\widehat g(x)}$ et l'on écrit $g(x)-\widehat g(x)=\left(g(x)-m\right)+\left(m-\widehat g(x)\right)$. Le premier terme est déterministe et le second est d'espérance nulle : le double produit a encore une espérance nulle, et $\E{\left(g(x)-\widehat g(x)\right)^2}=\left(g(x)-m\right)^2+\Var{\widehat g(x)}$.
 \end{itemize}
 \end{proof}

@@ -8,9 +8,13 @@ Le modèle linéaire suppose implicitement que la variable expliquée peut prend
 
 \subsection{Données de comptage : la régression de Poisson}
 
-\subsubsection{Le modèle de Poisson}
+\subsubsection{Pourquoi un modèle propre aux comptages}
 
-Une variable de comptage dénombre des événements : visites chez le médecin, brevets déposés par une entreprise, sinistres déclarés à un assureur, buts marqués lors d'un match. Elle prend des valeurs entières positives, souvent petites, avec beaucoup de zéros. Un modèle linéaire peut prévoir des valeurs négatives et suppose une variance constante, alors que la dispersion d'un comptage augmente en général avec son niveau. Le modèle de Poisson, étudié par \citet{CameronTrivedi1986} en économétrie, respecte ces deux contraintes.
+Une variable de comptage dénombre des événements : visites chez le médecin, brevets déposés par une entreprise, sinistres déclarés à un assureur, buts marqués lors d'un match. Elle prend des valeurs entières positives, souvent petites, avec beaucoup de zéros. Un modèle linéaire peut prévoir des valeurs négatives et suppose une variance constante, alors que la dispersion d'un comptage augmente en général avec son niveau.
+
+Trois solutions simples viennent à l'esprit, et aucune ne convient. Régresser $Y_i$ sur $\textbf{x}_i$ par les moindres carrés peut prévoir des nombres négatifs, et suppose qu'une variable explicative a le même effet, en nombre d'événements, sur un individu qui consulte rarement et sur un individu qui consulte souvent. Régresser $\ln Y_i$ sur $\textbf{x}_i$, comme on le fait pour un salaire, est impossible dès qu'une observation est nulle, et les comptages comptent souvent une majorité de zéros : dans l'enquête australienne étudiée plus bas, 79,8~\% des adultes n'ont consulté aucun médecin au cours des deux semaines précédentes. Remplacer $\ln Y_i$ par $\ln(1+Y_i)$ contourne la difficulté au prix d'une transformation arbitraire, dont les coefficients ne s'interprètent pas simplement. Le modèle de Poisson, étudié par \citet{CameronTrivedi1986} en économétrie, part au contraire d'une loi de probabilité conçue pour les comptages, et modélise le logarithme de l'espérance de la variable plutôt que celui de la variable elle-même.
+
+\subsubsection{Le modèle de Poisson}
 
 \begin{defi}[Modèle de Poisson]
 On observe $n$ couples $(Y_i,\textbf{x}_i)$, où $Y_i$ est à valeurs dans $\N$ et $\textbf{x}_i$ est un vecteur colonne de $k+1$ variables explicatives dont la première vaut 1. Le modèle de Poisson suppose que les observations sont indépendantes et que, conditionnellement à $\textbf{x}_i$, $Y_i$ suit une loi de Poisson de paramètre $\lambda_i:=\exp\left(\textbf{x}_i^T\textbf{b}\right)$ :
@@ -18,6 +22,8 @@ $$\P\left(Y_i=y\,|\,\textbf{x}_i\right)=\dfrac{\ee^{-\lambda_i}\lambda_i^y}{y!}\
 \end{defi}
 
 La fonction exponentielle garantit que le paramètre est strictement positif, quelle que soit la valeur de $\textbf{b}$.
+
+Le modèle est donc linéaire, non pas pour $Y_i$, mais pour le logarithme de son espérance conditionnelle : on parle de modèle \emph{log-linéaire}. La loi de Poisson est celle du nombre d'événements survenus pendant une durée donnée lorsque ces événements se produisent indépendamment les uns des autres, à un rythme constant ; le paramètre $\lambda_i$, propre à chaque individu, est ce rythme, appelé \emph{taux d'incidence}.
 
 \begin{prop}[Moments et interprétation des coefficients]
 Dans le modèle de Poisson, on a $\E{Y_i\,|\,\textbf{x}_i}=\Var{Y_i\,|\,\textbf{x}_i}=\lambda_i$. Si la $j$-ème variable explicative est continue, $b_j$ est la dérivée de $\ln\E{Y_i\,|\,\textbf{x}_i}$ par rapport à $x_{i,j}$ ; une hausse d'une unité de $x_{i,j}$, les autres variables étant fixées, multiplie l'espérance conditionnelle de $Y_i$ par $\exp(b_j)$.
@@ -33,6 +39,12 @@ $$\E{Y}=\dsum{y=1}{+\infty}y\,\dfrac{\ee^{-\lambda}\lambda^y}{y!}=\lambda\dsum{z
 \end{proof}
 
 Le coefficient $b_j$ s'interprète donc comme une semi-élasticité : $100\,b_j$ est approximativement la variation, en pourcentage, du nombre moyen d'événements lorsque $x_{i,j}$ augmente d'une unité, et $\exp(b_j)$ est appelé le \emph{rapport des taux d'incidence}. L'effet sur le nombre moyen lui-même, $b_j\lambda_i$, dépend de l'individu ; on le résume en général par sa moyenne sur l'échantillon.
+
+\begin{appli}
+On suppose qu'une seule variable explique le nombre de consultations, le nombre de maladies $x_i$, avec $b_0=-1{,}6$ et $b_1=0{,}2$. Pour un adulte sans maladie, $\lambda_i=\exp(-1{,}6)\approx 0{,}202$ : il consulte en moyenne 0,2 fois en deux semaines, la probabilité qu'il ne consulte pas vaut $\ee^{-0{,}202}\approx 0{,}817$, et celle qu'il consulte une fois $0{,}202\times 0{,}817\approx 0{,}165$. Pour un adulte qui a trois maladies, $\lambda_i=\exp(-1{,}6+3\times 0{,}2)=\exp(-1)\approx 0{,}368$, et la probabilité de ne pas consulter tombe à $\ee^{-0{,}368}\approx 0{,}692$.
+
+Chaque maladie supplémentaire multiplie le nombre moyen de consultations par $\exp(0{,}2)\approx 1{,}221$, soit une hausse de 22~\%, quel que soit le nombre de maladies déjà présentes. En nombre de consultations, l'effet n'est pas constant : passer de zéro à une maladie ajoute $0{,}247-0{,}202=0{,}045$ consultation, passer de trois à quatre maladies en ajoute $0{,}449-0{,}368=0{,}081$. Un même coefficient produit donc des effets absolus d'autant plus grands que l'individu consulte déjà souvent.
+\end{appli}
 
 \subsubsection{Estimation par le maximum de vraisemblance}
 
@@ -53,7 +65,13 @@ En particulier, la moyenne des valeurs ajustées $\widehat{\lambda}_i:=\exp\left
 \end{itemize}
 \end{proof}
 
-Le système n'a pas de solution explicite : on le résout numériquement, par l'algorithme de Newton-Raphson. Les équations de vraisemblance ne font intervenir que l'espérance conditionnelle de $Y_i$, et non le reste de la loi de Poisson. Cette remarque, développée par \citet{Gourieroux1984}, a une conséquence importante.
+Le système n'a pas de solution explicite : on le résout numériquement, par l'algorithme de Newton-Raphson. Partant d'une valeur initiale $\textbf{b}^{(0)}$, par exemple celle du modèle réduit à la constante, l'algorithme remplace à chaque étape la log-vraisemblance par son approximation du second ordre au point courant, et se place au sommet de cette parabole. En notant $\textbf{g}^{(m)}$ et $\textbf{H}^{(m)}$ le gradient et la hessienne de $\ell$ en $\textbf{b}^{(m)}$, il calcule :
+$$\textbf{b}^{(m+1)}=\textbf{b}^{(m)}-\left(\textbf{H}^{(m)}\right)^{-1}\textbf{g}^{(m)}$$
+La log-vraisemblance étant strictement concave, les itérations convergent en pratique vers le maximum en quelques étapes.
+
+La propriété de la moyenne des valeurs ajustées a deux conséquences commodes. Lorsque le modèle ne comprend que la constante, le système se réduit à $n\exp\left(\widehat{b}_0\right)=\sum_{i=1}^nY_i$, d'où $\widehat{b}_0=\ln\overline{Y}$ : dans l'enquête australienne, où le nombre moyen de consultations vaut 0,30, on obtient $\widehat{b}_0=\ln 0{,}30\approx -1{,}20$. Dans le cas général, l'effet marginal moyen de la $j$-ème variable, moyenne des $\widehat{b}_j\widehat{\lambda}_i$, vaut simplement $\widehat{b}_j\overline{Y}$.
+
+Les équations de vraisemblance ne font intervenir que l'espérance conditionnelle de $Y_i$, et non le reste de la loi de Poisson. Cette remarque, développée par \citet{Gourieroux1984}, a une conséquence importante.
 
 \begin{prop}[Condition de moments]
 On suppose seulement que $\E{Y_i\,|\,\textbf{x}_i}=\exp\left(\textbf{x}_i^T\textbf{b}_0\right)$, sans faire d'hypothèse sur la loi de $Y_i$. Alors :
@@ -66,9 +84,19 @@ D'après le théorème de l'espérance totale, l'espérance cherchée est celle 
 
 L'estimateur de Poisson résout la contrepartie empirique de cette condition : il reste convergent dès que l'espérance conditionnelle est bien spécifiée, même si les données ne suivent pas une loi de Poisson. On parle alors d'estimateur du \emph{pseudo-maximum de vraisemblance}. En revanche, les écarts-types usuels, qui reposent sur l'égalité de l'espérance et de la variance, ne sont plus valables : il faut les remplacer par des écarts-types robustes, construits sur le même principe que ceux de White.
 
+Plus précisément, lorsque le modèle de Poisson est vrai, la variance asymptotique de $\widehat{\textbf{b}}$ est l'inverse de l'information de Fisher, $\left(\sum_{i=1}^n\lambda_i\textbf{x}_i\textbf{x}_i^T\right)^{-1}$, dont le calcul utilise l'égalité de la variance et de l'espérance. Sans cette hypothèse, elle prend la forme dite en sandwich :
+$$\Var{\widehat{\textbf{b}}}\approx\left(\dsum{i=1}{n}\lambda_i\textbf{x}_i\textbf{x}_i^T\right)^{-1}\left(\dsum{i=1}{n}\Var{Y_i\,|\,\textbf{x}_i}\textbf{x}_i\textbf{x}_i^T\right)\left(\dsum{i=1}{n}\lambda_i\textbf{x}_i\textbf{x}_i^T\right)^{-1}$$
+On l'estime en remplaçant $\lambda_i$ par $\widehat{\lambda}_i$ et $\Var{Y_i\,|\,\textbf{x}_i}$ par $\left(Y_i-\widehat{\lambda}_i\right)^2$. Si la variance conditionnelle vaut $\lambda_i$, le terme central est égal à la matrice qui l'encadre, et l'on retrouve la formule usuelle ; si elle dépasse $\lambda_i$, la formule usuelle sous-estime la variance, et les tests qui s'en servent rejettent trop souvent l'hypothèse nulle.
+
 \subsubsection{Surdispersion et loi binomiale négative}
 
-En pratique, la variance d'un comptage dépasse souvent son espérance : c'est la \emph{surdispersion}. Elle apparaît notamment lorsque des facteurs inobservés font varier l'intensité des événements d'un individu à l'autre. \citet{CameronTrivedi1990} proposent de la tester en supposant $\Var{Y_i\,|\,\textbf{x}_i}=(1+\alpha)\lambda_i$, ou $\lambda_i+\alpha\lambda_i^2$, et en testant $(H_0):\alpha=0$ contre $(H_1):\alpha>0$ par une régression auxiliaire. La loi binomiale négative modélise directement cette hétérogénéité.
+En pratique, la variance d'un comptage dépasse souvent son espérance : c'est la \emph{surdispersion}. Elle apparaît notamment lorsque des facteurs inobservés font varier l'intensité des événements d'un individu à l'autre, à variables explicatives données.
+
+\begin{appli}
+Une population compte, à caractéristiques observées identiques, deux types d'adultes en proportions égales : les uns consultent au rythme $\lambda=0{,}1$, les autres au rythme $\lambda=0{,}5$, sans que l'on sache qui est de quel type. Le nombre moyen de consultations vaut 0,3. Sa variance est la moyenne des variances des deux types, 0,3, augmentée de la variance des rythmes, $\frac{1}{2}(0{,}1-0{,}3)^2+\frac{1}{2}(0{,}5-0{,}3)^2=0{,}04$ : elle vaut 0,34 et dépasse l'espérance. Le mélange produit aussi davantage de zéros : la proportion d'adultes qui ne consultent pas vaut $\frac{1}{2}\ee^{-0{,}1}+\frac{1}{2}\ee^{-0{,}5}\approx 0{,}756$, contre $\ee^{-0{,}3}\approx 0{,}741$ pour une loi de Poisson de même espérance.
+\end{appli}
+
+\citet{CameronTrivedi1990} proposent de tester la surdispersion en supposant $\Var{Y_i\,|\,\textbf{x}_i}=(1+\alpha)\lambda_i$, ou $\lambda_i+\alpha\lambda_i^2$, et en testant $(H_0):\alpha=0$ contre $(H_1):\alpha>0$ par une régression auxiliaire. Sous la seconde forme, par exemple, $\E{\left(Y_i-\lambda_i\right)^2-Y_i\,|\,\textbf{x}_i}=\alpha\lambda_i^2$ : on régresse, sans constante, $\left(\left(Y_i-\widehat{\lambda}_i\right)^2-Y_i\right)/\widehat{\lambda}_i$ sur $\widehat{\lambda}_i$, et l'on mène un test de Student unilatéral sur le coefficient obtenu, qui estime $\alpha$. La loi binomiale négative modélise directement l'hétérogénéité qui produit la surdispersion.
 
 \begin{prop}[Mélange de lois de Poisson]
 Soit $\nu$ une variable aléatoire strictement positive, d'espérance 1 et de variance $1/\theta$, avec $\theta>0$, et $Y$ une variable qui, conditionnellement à $\nu$, suit une loi de Poisson de paramètre $\lambda\nu$. Alors $\E{Y}=\lambda$ et :
@@ -79,7 +107,9 @@ $$\Var{Y}=\lambda+\dfrac{\lambda^2}{\theta}$$
 D'après la proposition sur les moments de la loi de Poisson, $\E{Y\,|\,\nu}=\Var{Y\,|\,\nu}=\lambda\nu$. Le théorème de l'espérance totale donne $\E{Y}=\E{\lambda\nu}=\lambda$, et la formule de décomposition de la variance donne $\Var{Y}=\E{\Var{Y\,|\,\nu}}+\Var{\E{Y\,|\,\nu}}=\lambda+\lambda^2\Var{\nu}$, d'où le résultat.
 \end{proof}
 
-Lorsque $\nu$ suit une loi gamma, $Y$ suit une loi binomiale négative. Le paramètre $\theta$ mesure l'hétérogénéité : la loi de Poisson est le cas limite où $\theta$ tend vers l'infini. Les coefficients s'interprètent comme dans le modèle de Poisson.
+Lorsque $\nu$ suit une loi gamma, $Y$ suit une loi binomiale négative, dont les probabilités s'écrivent :
+$$\P(Y=y)=\dfrac{\Gamma(y+\theta)}{\Gamma(\theta)\,y!}\left(\dfrac{\theta}{\theta+\lambda}\right)^\theta\left(\dfrac{\lambda}{\theta+\lambda}\right)^y\qquad y\in\N$$
+Le paramètre $\theta$ mesure l'hétérogénéité : la loi de Poisson est le cas limite où $\theta$ tend vers l'infini. Dans le modèle de régression binomial négatif, $\lambda$ est remplacé par $\lambda_i=\exp\left(\textbf{x}_i^T\textbf{b}\right)$, les coefficients s'interprètent comme dans le modèle de Poisson, et $\textbf{b}$ et $\theta$ s'estiment ensemble par le maximum de vraisemblance. À espérance égale, plus $\theta$ est petit, plus la loi binomiale négative met de poids sur zéro et sur les grandes valeurs, au détriment des valeurs intermédiaires.
 
 \begin{code}
 La base \texttt{DoctorVisits}, étudiée par \citet{CameronTrivedi1986}, provient de l'enquête australienne sur la santé de 1977-1978 : pour 5 190 adultes, elle donne le nombre de consultations médicales au cours des deux semaines précédentes, le sexe, l'âge (en centaines d'années), le revenu annuel (en dizaines de milliers de dollars), le nombre de maladies et de jours d'activité réduite au cours des deux semaines, et un score de santé, d'autant plus élevé que la santé est mauvaise :
@@ -108,10 +138,14 @@ Le nombre moyen de consultations est de 0,30, pour une variance de 0,64 : les do
 
 De nombreuses variables sont nulles pour une partie importante de la population et strictement positives pour l'autre : les heures travaillées, les dépenses en biens durables, le montant donné à des associations. \citet{Tobin1958} propose de les représenter comme la partie positive d'une variable latente, qui suit un modèle linéaire classique.
 
+L'idée est la suivante. Pour les dépenses en biens durables étudiées par Tobin, la variable latente $Y_i^\star$ représente la dépense que le ménage souhaiterait engager, qui peut être négative : un ménage au revenu faible voudrait, en quelque sorte, vendre des biens durables plutôt qu'en acheter. Comme une dépense ne peut pas être négative, on observe zéro pour tous ces ménages, quelle que soit l'intensité de leur réticence. Les zéros ne sont donc pas des valeurs comme les autres : ils regroupent toutes les situations où la variable latente est négative ou nulle, et l'on parle de \emph{solution en coin}.
+
 \begin{defi}[Modèle Tobit]
 On suppose que $Y_i^\star=\textbf{x}_i^T\textbf{b}+u_i$, où les $u_i$ sont indépendants des $\textbf{x}_i$, indépendants entre eux et de loi $\mathcal N(0,\sigma^2)$. On n'observe pas $Y_i^\star$, mais seulement :
 $$Y_i=\max\left(0,Y_i^\star\right)$$
 \end{defi}
+
+Il faut distinguer la censure de la \emph{troncature}. Une variable est censurée lorsque tous les individus sont observés, mais que sa valeur est ramenée à zéro pour une partie d'entre eux : on connaît alors leurs caractéristiques $\textbf{x}_i$. Elle est tronquée lorsque les individus dont la variable latente est négative ne figurent pas du tout dans l'échantillon, comme dans une enquête qui n'interroge que les acheteurs d'un bien. La censure laisse davantage d'information : on sait au moins combien d'individus ont une variable latente négative, et quelles sont leurs caractéristiques.
 
 On note $\Phi$ et $\varphi$ la fonction de répartition et la densité de la loi normale centrée réduite, et $z_i:=\textbf{x}_i^T\textbf{b}/\sigma$.
 
@@ -131,6 +165,8 @@ $$\E{Y_i\,|\,\textbf{x}_i,Y_i>0}=\textbf{x}_i^T\textbf{b}+\sigma\,\dfrac{\varphi
 
 Aucune des deux espérances n'est linéaire en $\textbf{x}_i$ : régresser $Y_i$ sur $\textbf{x}_i$ par les moindres carrés, sur tout l'échantillon ou sur les seules observations positives, donne des estimateurs biaisés de $\textbf{b}$. Sur les observations positives, le terme $\sigma\varphi(z_i)/\Phi(z_i)$ joue le rôle d'une variable omise, corrélée avec $\textbf{x}_i$. Le rapport $\varphi/\Phi$ est appelé \emph{inverse du ratio de Mills}.
 
+Ce biais se comprend intuitivement. Pour un individu dont l'indice $\textbf{x}_i^T\textbf{b}$ est élevé, la variable est positive presque quelle que soit la perturbation, et les observations positives de ce type sont représentatives. Pour un individu dont l'indice est faible, seules des perturbations fortement positives rendent la variable positive : parmi les observations positives, les individus de ce type ont donc, en moyenne, une perturbation élevée. Les observations positives sont relevées du côté des faibles valeurs de l'indice, et la droite des moindres carrés est aplatie, comme le montre la figure suivante sur des données simulées.
+
 \subsubsection{Vraisemblance et effets marginaux}
 
 Une observation nulle contribue à la vraisemblance par sa probabilité, une observation positive par sa densité. Le logarithme de la vraisemblance vaut donc :
@@ -148,6 +184,14 @@ $$\dfrac{\partial\E{Y_i\,|\,\textbf{x}_i}}{\partial x_{i,j}}=\varphi(z_i)\,\dfra
 \end{proof}
 
 L'effet marginal est donc le coefficient multiplié par la probabilité d'être non censuré, comprise entre 0 et 1 : on le résume par l'effet marginal moyen, $b_j$ multiplié par la moyenne des $\Phi(\widehat{z}_i)$. Le modèle Tobit repose sur des hypothèses fortes : si les perturbations ne sont pas normales ou sont hétéroscédastiques, l'estimateur du maximum de vraisemblance n'est plus convergent. Il impose aussi que les mêmes variables, avec les mêmes coefficients, déterminent le fait d'être positif et le niveau atteint, ce que le modèle de Heckman permet de relâcher.
+
+\begin{appli}
+On suppose $\textbf{x}_i^T\textbf{b}=1$ et $\sigma=2$, d'où $z_i=0{,}5$, $\Phi(z_i)\approx 0{,}691$ et $\varphi(z_i)\approx 0{,}352$. La probabilité d'une observation nulle vaut $1-0{,}691=0{,}309$. L'espérance de la variable sur les observations positives vaut $1+2\times 0{,}352/0{,}691\approx 2{,}02$, et son espérance sur toute la population $0{,}691\times 1+2\times 0{,}352\approx 1{,}40$, soit aussi $0{,}691\times 2{,}02$. Si une variable explicative a un coefficient $b_j=0{,}5$, une hausse d'une unité accroît la variable latente de 0,5, mais l'espérance de la variable observée de $0{,}691\times 0{,}5\approx 0{,}35$ seulement.
+\end{appli}
+
+Cet effet marginal se décompose en deux parts, comme l'ont montré \citet{McDonaldMoffitt1980}. En dérivant le produit $\E{Y_i\,|\,\textbf{x}_i}=\P\left(Y_i>0\,|\,\textbf{x}_i\right)\E{Y_i\,|\,\textbf{x}_i,Y_i>0}$, on obtient :
+$$\dfrac{\partial\E{Y_i\,|\,\textbf{x}_i}}{\partial x_{i,j}}=\P\left(Y_i>0\,|\,\textbf{x}_i\right)\dfrac{\partial\E{Y_i\,|\,\textbf{x}_i,Y_i>0}}{\partial x_{i,j}}+\E{Y_i\,|\,\textbf{x}_i,Y_i>0}\dfrac{\partial\P\left(Y_i>0\,|\,\textbf{x}_i\right)}{\partial x_{i,j}}$$
+La première part, la \emph{marge intensive}, mesure l'effet sur le niveau des individus dont la variable est déjà positive ; la seconde, la \emph{marge extensive}, l'effet qui passe par l'entrée de nouveaux individus parmi les observations positives. Dans l'exemple précédent, $\partial\P\left(Y_i>0\,|\,\textbf{x}_i\right)/\partial x_{i,j}=\varphi(z_i)\,b_j/\sigma\approx 0{,}088$ : la marge extensive vaut $2{,}02\times 0{,}088\approx 0{,}18$, et la marge intensive le reste de l'effet total, $0{,}35-0{,}18=0{,}17$.
 
 \begin{code}
 La base \texttt{Affairs}, constituée par \citet{Fair1978} à partir d'une enquête de 1969, donne pour 601 personnes mariées le nombre de relations extraconjugales au cours de l'année passée, nul pour 75~\% d'entre elles, ainsi que l'âge, la durée du mariage, la religiosité et l'évaluation du mariage (de 1 à 5), et la catégorie professionnelle :
@@ -174,6 +218,8 @@ Le modèle Tobit estime $\widehat{\sigma}=8{,}25$ et, pour l'évaluation du mari
 
 On cherche à estimer l'équation de salaire des femmes mariées. Le salaire n'est observé que pour celles qui travaillent, et la décision de travailler n'est pas aléatoire : elle dépend notamment du salaire qu'elles pourraient obtenir. Les femmes actives ne sont donc pas représentatives, et la régression du salaire sur l'échantillon des actives peut être biaisée. \citet{Heckman1979} montre que ce biais de sélection s'analyse comme un problème de variable omise.
 
+Un raisonnement simple indique le sens du biais. Supposons que les femmes dont le salaire potentiel est élevé pour des raisons inobservées, comme le dynamisme ou le réseau professionnel, travaillent plus souvent que les autres. Parmi les femmes peu diplômées, pour qui le travail est en moyenne peu rémunérateur, seules celles qui bénéficient de ces atouts inobservés travaillent : leur salaire moyen observé surestime celui de l'ensemble des femmes peu diplômées. Parmi les femmes très diplômées, presque toutes travaillent, et la sélection joue peu. L'écart de salaire observé entre les deux groupes est donc plus faible que l'écart réel : le rendement de l'éducation est sous-estimé.
+
 \begin{defi}[Modèle de sélection]
 Le modèle comprend une équation de sélection et une équation d'intérêt :
 $$D_i=\Ind_{\left\{\textbf{z}_i^T\textbf{g}+v_i>0\right\}}\qquad Y_i=\textbf{x}_i^T\textbf{b}+u_i$$
@@ -197,6 +243,12 @@ $$\E{Y_i\,|\,\textbf{x}_i,\textbf{z}_i,D_i=1}=\textbf{x}_i^T\textbf{b}+\rho\sigm
 
 Régresser $Y_i$ sur $\textbf{x}_i$ dans l'échantillon sélectionné revient donc à omettre la variable $\lambda\left(\textbf{z}_i^T\textbf{g}\right)$. Les estimateurs ne sont biaisés que si $\rho\neq 0$, c'est-à-dire si les inobservables qui poussent à participer sont corrélés avec ceux qui déterminent $Y_i$, et si cette variable omise est corrélée avec $\textbf{x}_i$.
 
+\begin{appli}
+L'inverse du ratio de Mills décroît avec l'indice de participation. Pour $\textbf{z}_i^T\textbf{g}=-1$, c'est-à-dire pour une personne qui a environ 16~\% de chances de participer, $\lambda(-1)=\varphi(-1)/\Phi(-1)\approx 0{,}242/0{,}159\approx 1{,}53$ ; pour un indice nul, qui correspond à une chance sur deux, $\lambda(0)=0{,}399/0{,}5\approx 0{,}80$ ; pour un indice de 1, soit 84~\% de chances, $\lambda(1)\approx 0{,}242/0{,}841\approx 0{,}29$ ; pour un indice de 2, soit 98~\% de chances, $\lambda(2)\approx 0{,}054/0{,}977\approx 0{,}06$. Avec $\rho\sigma=0{,}5$, l'espérance de la perturbation parmi les personnes sélectionnées vaut donc 0,76 pour la première et 0,03 seulement pour la dernière : la sélection biaise surtout les observations des personnes qui avaient peu de chances d'être sélectionnées.
+\end{appli}
+
+La figure suivante simule ce mécanisme. Les salaires potentiels dépendent de l'éducation, mais ne sont observés que pour les personnes qui travaillent ; lorsque les perturbations des deux équations sont corrélées, la droite des moindres carrés ajustée sur les seules personnes observées s'écarte de la vraie droite, et la correction de Heckman la ramène vers elle.
+
 \subsubsection{La correction de Heckman en deux étapes}
 
 La proposition précédente suggère une méthode d'estimation en deux étapes :
@@ -207,6 +259,8 @@ La proposition précédente suggère une méthode d'estimation en deux étapes :
 Le test de Student de nullité du coefficient de $\widehat{\lambda}_i$ est un test de l'absence de biais de sélection. Lorsque ce coefficient n'est pas nul, les écarts-types de la seconde étape doivent être corrigés, car $\widehat{\lambda}_i$ est estimée : on utilise les formules de \citet{Heckman1979} ou le bootstrap. On peut aussi estimer les deux équations simultanément par le maximum de vraisemblance.
 
 L'identification demande une précaution. Si $\textbf{z}_i=\textbf{x}_i$, la variable $\widehat{\lambda}_i$ n'est qu'une fonction non linéaire des variables de l'équation d'intérêt, souvent presque linéaire sur l'étendue des données : elle est alors très corrélée avec $\textbf{x}_i$, et les estimations sont imprécises. On impose donc une \emph{restriction d'exclusion} : au moins une variable de l'équation de sélection influence la participation sans influencer directement $Y_i$.
+
+La figure précédente permet de le constater : sans variable d'exclusion, la correction de Heckman varie beaucoup d'un échantillon à l'autre, alors qu'avec une variable qui n'influence que la participation, comme la présence de jeunes enfants dans l'équation de participation des femmes mariées, elle retrouve la vraie pente.
 
 \begin{code}
 La base \texttt{PSID1976}, étudiée par \citet{Mroz1987}, décrit 753 femmes mariées en 1975, dont 428 travaillent. L'équation de sélection fait intervenir l'âge, le revenu du ménage, la présence d'enfants et l'éducation ; l'équation de salaire, l'expérience, l'éducation et le fait d'habiter en ville. L'âge, le revenu du ménage et la présence d'enfants sont exclus de l'équation de salaire :
@@ -249,20 +303,35 @@ La normalisation est nécessaire, car ajouter un même vecteur à tous les $\tex
 $$\ln\dfrac{\P\left(Y_i=j\,|\,\textbf{x}_i\right)}{\P\left(Y_i=0\,|\,\textbf{x}_i\right)}=\textbf{x}_i^T\textbf{b}_j$$
 Une hausse d'une unité de la $m$-ème variable explicative multiplie donc le rapport des probabilités des modalités $j$ et 0 par $\exp(b_{j,m})$, appelé \emph{rapport des risques relatifs}. Le signe de $b_{j,m}$ ne donne pas, à lui seul, le sens de l'effet sur $\P(Y_i=j\,|\,\textbf{x}_i)$, qui dépend aussi des coefficients des autres modalités. Le modèle s'estime par le maximum de vraisemblance, dont la fonction objectif est concave.
 
+\begin{prop}[Effets marginaux du logit multinomial]
+On note $P_{i,j}:=\P\left(Y_i=j\,|\,\textbf{x}_i\right)$. Si la $m$-ème variable explicative est continue, on a, pour tout $j$ de $\{0,\ldots,J\}$ :
+$$\dfrac{\partial P_{i,j}}{\partial x_{i,m}}=P_{i,j}\left(b_{j,m}-\dsum{l=0}{J}P_{i,l}\,b_{l,m}\right)$$
+\end{prop}
+
+\begin{proof}
+On a $\ln P_{i,j}=\textbf{x}_i^T\textbf{b}_j-\ln\sum_{l=0}^J\exp\left(\textbf{x}_i^T\textbf{b}_l\right)$. La dérivée du premier terme par rapport à $x_{i,m}$ vaut $b_{j,m}$, celle du second $\sum_{l=0}^J\exp\left(\textbf{x}_i^T\textbf{b}_l\right)b_{l,m}/\sum_{l=0}^J\exp\left(\textbf{x}_i^T\textbf{b}_l\right)=\sum_{l=0}^JP_{i,l}\,b_{l,m}$. On multiplie enfin par $P_{i,j}$, car la dérivée de $\ln P_{i,j}$ est celle de $P_{i,j}$ divisée par $P_{i,j}$.
+\end{proof}
+
+L'effet sur la modalité $j$ a donc le signe de l'écart entre $b_{j,m}$ et la moyenne des coefficients de toutes les modalités, pondérée par leurs probabilités : un coefficient négatif peut aller de pair avec un effet positif.
+
+\begin{appli}
+Des actifs choisissent entre la voiture (modalité 0, de référence), le bus (modalité 1) et le vélo (modalité 2) selon la distance $d$ qui les sépare de leur travail, en kilomètres. On suppose $\textbf{x}_i^T\textbf{b}_1=0{,}5-0{,}1\,d$ et $\textbf{x}_i^T\textbf{b}_2=1{,}5-0{,}4\,d$. Pour $d=2$, les exponentielles valent 1, $\ee^{0{,}3}\approx 1{,}350$ et $\ee^{0{,}7}\approx 2{,}014$, de somme 4,364 : les probabilités sont 0,229 pour la voiture, 0,309 pour le bus et 0,461 pour le vélo. Pour $d=8$, elles deviennent 0,520, 0,385 et 0,095. Le coefficient de la distance est négatif pour le bus, et pourtant la probabilité de prendre le bus augmente avec la distance : le vélo perd bien davantage de terrain. La proposition le confirme pour $d=2$ : la moyenne pondérée des coefficients vaut $0\times 0{,}229-0{,}1\times 0{,}309-0{,}4\times 0{,}461\approx -0{,}216$, et l'effet marginal de la distance sur la probabilité du bus vaut $0{,}309\times(-0{,}1+0{,}216)\approx 0{,}036$ par kilomètre.
+\end{appli}
+
 \begin{prop}[Fondement par l'utilité aléatoire]
-On suppose que l'individu $i$ choisit la modalité qui lui procure l'utilité la plus élevée, avec $U_{i,j}=\textbf{x}_i^T\textbf{b}_j+\varepsilon_{i,j}$, où les $\varepsilon_{i,j}$ sont indépendants et suivent la loi de Gumbel, de fonction de répartition $F(t)=\exp\left(-\ee^{-t}\right)$. Alors les probabilités de choix sont celles du logit multinomial.
+On suppose que l'individu $i$ choisit la modalité qui lui procure l'utilité la plus élevée, avec $U_{i,j}=\textbf{x}_i^T\textbf{b}_j+u_{i,j}$, où les $u_{i,j}$ sont indépendants et suivent la loi de Gumbel, de fonction de répartition $F(t)=\exp\left(-\ee^{-t}\right)$. Alors les probabilités de choix sont celles du logit multinomial.
 \end{prop}
 
 \begin{proof}
 \begin{itemize}[leftmargin=*]
-\item \textsc{Probabilité de choix.} On note $v_l:=\textbf{x}_i^T\textbf{b}_l$. La modalité $j$ est choisie si, et seulement si, $\varepsilon_{i,l}<\varepsilon_{i,j}+v_j-v_l$ pour tout $l\neq j$. En conditionnant par $\varepsilon_{i,j}=t$, de densité $f(t)=\ee^{-t}\exp\left(-\ee^{-t}\right)$, l'indépendance donne :
+\item \textsc{Probabilité de choix.} On note $v_l:=\textbf{x}_i^T\textbf{b}_l$. La modalité $j$ est choisie si, et seulement si, $u_{i,l}<u_{i,j}+v_j-v_l$ pour tout $l\neq j$. En conditionnant par $u_{i,j}=t$, de densité $f(t)=\ee^{-t}\exp\left(-\ee^{-t}\right)$, l'indépendance donne :
 $$\P\left(Y_i=j\right)=\int_{-\infty}^{+\infty}f(t)\prod_{l\neq j}\exp\left(-\ee^{-(t+v_j-v_l)}\right)\mathrm{d}t$$
 \item \textsc{Calcul de l'intégrale.} Le facteur $\exp\left(-\ee^{-t}\right)$ de $f(t)$ et le produit des autres exponentielles se regroupent en $\exp\left(-A\,\ee^{-t}\right)$, avec $A:=\sum_{l=0}^J\ee^{v_l-v_j}$. Le changement de variable $s=\ee^{-t}$ transforme alors l'intégrale en $\int_0^{+\infty}\ee^{-As}\,\mathrm{d}s=1/A$.
 \item \textsc{Conclusion.} On obtient $\P(Y_i=j)=1/A=\ee^{v_j}/\sum_{l=0}^J\ee^{v_l}$, qui est la formule du logit multinomial.
 \end{itemize}
 \end{proof}
 
-Cette interprétation, due à \citet{McFadden1974}, a une conséquence restrictive. Le rapport des probabilités de deux modalités, $\exp\left(\textbf{x}_i^T(\textbf{b}_j-\textbf{b}_l)\right)$, ne dépend pas des autres modalités : c'est la propriété d'\emph{indépendance des alternatives non pertinentes}. Supposons qu'un voyageur choisisse entre la voiture et un bus rouge avec des probabilités égales à 1/2. Si l'on ajoute un bus bleu en tout point identique au rouge, on s'attend à ce que la voiture garde la probabilité 1/2 et que les deux bus se partagent l'autre moitié. Le logit multinomial, qui conserve le rapport entre la voiture et le bus rouge, donne au contraire 1/3 à chaque mode. Lorsque des modalités sont proches, on lui préfère des modèles qui autorisent des corrélations entre les $\varepsilon_{i,j}$, comme le logit emboîté ou le probit multinomial.
+Cette interprétation, due à \citet{McFadden1974}, a une conséquence restrictive. Le rapport des probabilités de deux modalités, $\exp\left(\textbf{x}_i^T(\textbf{b}_j-\textbf{b}_l)\right)$, ne dépend pas des autres modalités : c'est la propriété d'\emph{indépendance des alternatives non pertinentes}. Supposons qu'un voyageur choisisse entre la voiture et un bus rouge avec des probabilités égales à 1/2. Si l'on ajoute un bus bleu en tout point identique au rouge, on s'attend à ce que la voiture garde la probabilité 1/2 et que les deux bus se partagent l'autre moitié. Le logit multinomial, qui conserve le rapport entre la voiture et le bus rouge, donne au contraire 1/3 à chaque mode. Lorsque des modalités sont proches, on lui préfère des modèles qui autorisent des corrélations entre les $u_{i,j}$, comme le logit emboîté ou le probit multinomial.
 
 \subsubsection{Le logit ordonné}
 
@@ -286,6 +355,12 @@ Le logarithme de la cote $\P(Y_i>j\,|\,\textbf{x}_i)/\P(Y_i\leq j\,|\,\textbf{x}
 \end{proof}
 
 Le modèle compte $k+J$ paramètres, contre $J(k+1)$ pour le logit multinomial. Un coefficient positif déplace la distribution de $Y_i$ vers les modalités élevées : il augmente la probabilité de la dernière modalité et diminue celle de la première, mais son effet sur une modalité intermédiaire peut être de signe quelconque. On présente donc des probabilités prédites. L'hypothèse de cotes proportionnelles, selon laquelle les mêmes coefficients valent pour tous les seuils, se discute : le logit multinomial, plus souple, sert de point de comparaison.
+
+\begin{appli}
+On retient des valeurs proches de celles de l'exemple traité plus bas : trois niveaux de satisfaction, des seuils $c_1=-0{,}5$ et $c_2=0{,}7$, et une seule variable explicative, qui vaut 0 ou 1, de coefficient $b=1{,}29$. Pour $x_i=0$, la probabilité d'une satisfaction faible vaut $\Lambda(-0{,}5)\approx 0{,}378$, celle d'une satisfaction au plus moyenne $\Lambda(0{,}7)\approx 0{,}668$ : les trois modalités ont des probabilités 0,378, 0,291 et 0,332. Pour $x_i=1$, la variable latente est décalée de 1,29 vers le haut : les probabilités deviennent $\Lambda(-1{,}79)\approx 0{,}143$, $\Lambda(-0{,}59)-\Lambda(-1{,}79)\approx 0{,}214$ et $1-\Lambda(-0{,}59)\approx 0{,}643$. La cote de dépasser le premier seuil passe de $0{,}622/0{,}378\approx 1{,}65$ à $0{,}857/0{,}143\approx 5{,}99$, celle de dépasser le second de $0{,}332/0{,}668\approx 0{,}50$ à $0{,}643/0{,}357\approx 1{,}80$ : les deux sont multipliées par $\exp(1{,}29)\approx 3{,}63$.
+\end{appli}
+
+La figure suivante représente la loi de la variable latente et les seuils : la probabilité de chaque modalité est l'aire comprise entre deux seuils consécutifs. Déplacer l'indice $\textbf{x}_i^T\textbf{b}$ vers la droite augmente la probabilité de la dernière modalité, diminue celle de la première, et fait d'abord croître puis décroître celle de la modalité intermédiaire.
 
 \subsubsection{Mise en pratique}
 
@@ -340,6 +415,12 @@ $$\E{\rho_\tau(Y-q)}=\tau\E{(Y-q)\Ind_{\{Y>q\}}}+(1-\tau)\E{(q-Y)\Ind_{\{Y<q\}}}
 \end{itemize}
 \end{proof}
 
+\begin{appli}
+On considère les cinq observations 1, 2, 3, 4 et 10. Leur moyenne, 4, est tirée vers le haut par la dernière ; leur médiane, 3, ne l'est pas : remplacer 10 par 100 change la moyenne mais pas la médiane. Pour $\tau=0{,}75$, la perte empirique $L(q):=\sum_{i=1}^5\rho_{0{,}75}(y_i-q)$ vaut, en $q=4$, $0{,}75\times(10-4)+0{,}25\times\left((4-1)+(4-2)+(4-3)\right)=6$, contre 6,75 en $q=3$ et 7,5 en $q=10$. Entre deux observations, la pente de $L$ vaut $1-\tau$ fois le nombre d'observations situées au-dessous de $q$, moins $\tau$ fois le nombre d'observations situées au-dessus : elle vaut $-0{,}75$ entre 3 et 4 et $0{,}25$ entre 4 et 10. Le minimum est donc atteint en 4, valeur au-dessous de laquelle se trouvent trois des quatre autres observations. C'est la version empirique de la proposition : la dérivée $F(q)-\tau$ s'annule au quantile.
+\end{appli}
+
+La figure suivante représente la fonction $\rho_\tau$ et la perte empirique $L$ sur un petit échantillon : quand $\tau$ augmente, les écarts positifs coûtent davantage, et le minimum se déplace vers les grandes valeurs.
+
 \subsubsection{Estimation et interprétation}
 
 \begin{defi}[Régression quantile]
@@ -350,15 +431,17 @@ $$\widehat{\textbf{b}}(\tau)\in\underset{\textbf{b}\in\R^{k+1}}{\text{argmin}}\d
 Le critère n'est pas dérivable partout : on le minimise par programmation linéaire, et la solution n'a pas d'expression explicite. La régression médiane, pour $\tau=1/2$, minimise la somme des valeurs absolues des résidus ; elle est beaucoup moins sensible que les moindres carrés aux valeurs extrêmes de $Y_i$. Le coefficient $b_j(\tau)$ mesure l'effet d'une variable sur le quantile d'ordre $\tau$ de la distribution conditionnelle : il ne dit pas comment évolue la variable d'un individu donné, mais comment se déforme la distribution. Comme les quantiles sont conservés par les transformations croissantes, le quantile conditionnel de $\ln Y_i$ est le logarithme de celui de $Y_i$, ce qui n'est pas vrai de l'espérance. La proposition suivante explique quand les coefficients varient avec $\tau$.
 
 \begin{prop}[Modèle de localisation-échelle]
-On suppose que $Y_i=\textbf{x}_i^T\textbf{b}+\left(\textbf{x}_i^T\textbf{g}\right)\varepsilon_i$, où $\textbf{x}_i^T\textbf{g}>0$ et où $\varepsilon_i$ est indépendante de $\textbf{x}_i$, de fonction de répartition $F_\varepsilon$ continue et strictement croissante. Alors le quantile conditionnel d'ordre $\tau$ de $Y_i$ vaut :
-$$q_\tau\left(Y_i\,|\,\textbf{x}_i\right)=\textbf{x}_i^T\left(\textbf{b}+F_\varepsilon^{-1}(\tau)\,\textbf{g}\right)$$
+On suppose que $Y_i=\textbf{x}_i^T\textbf{b}+\left(\textbf{x}_i^T\textbf{g}\right)u_i$, où $\textbf{x}_i^T\textbf{g}>0$ et où $u_i$ est indépendante de $\textbf{x}_i$, de fonction de répartition $F_u$ continue et strictement croissante. Alors le quantile conditionnel d'ordre $\tau$ de $Y_i$ vaut :
+$$q_\tau\left(Y_i\,|\,\textbf{x}_i\right)=\textbf{x}_i^T\left(\textbf{b}+F_u^{-1}(\tau)\,\textbf{g}\right)$$
 \end{prop}
 
 \begin{proof}
-Comme $\textbf{x}_i^T\textbf{g}>0$ et que $\varepsilon_i$ est indépendante de $\textbf{x}_i$, on a, pour tout réel $q$, $\P\left(Y_i\leq\textbf{x}_i^T\textbf{b}+\left(\textbf{x}_i^T\textbf{g}\right)q\,|\,\textbf{x}_i\right)=\P\left(\varepsilon_i\leq q\right)=F_\varepsilon(q)$. Cette probabilité vaut $\tau$ pour $q=F_\varepsilon^{-1}(\tau)$, d'où le résultat.
+Comme $\textbf{x}_i^T\textbf{g}>0$ et que $u_i$ est indépendante de $\textbf{x}_i$, on a, pour tout réel $q$, $\P\left(Y_i\leq\textbf{x}_i^T\textbf{b}+\left(\textbf{x}_i^T\textbf{g}\right)q\,|\,\textbf{x}_i\right)=\P\left(u_i\leq q\right)=F_u(q)$. Cette probabilité vaut $\tau$ pour $q=F_u^{-1}(\tau)$, d'où le résultat.
 \end{proof}
 
 Si les perturbations sont homoscédastiques, $\textbf{x}_i^T\textbf{g}$ est une constante : seule la constante du modèle dépend de $\tau$, et toutes les droites de régression quantile sont parallèles. Des pentes qui varient avec $\tau$ signalent donc que la dispersion de $Y_i$ dépend des variables explicatives ; \citet{KoenkerBassett1982} en tirent un test d'hétéroscédasticité.
+
+Une précaution d'interprétation s'impose. Dire que la pente du dernier décile vaut 0,69 dans l'exemple ci-dessous ne signifie pas que les ménages qui dépensent le plus pour se nourrir réagissent davantage à leur revenu : la régression quantile compare les distributions conditionnelles de la dépense à différents niveaux de revenu, et un ménage situé au dernier décile pour un revenu donné n'y resterait pas forcément si son revenu changeait. Elle décrit la façon dont le revenu déforme la distribution des dépenses, non le comportement d'un ménage particulier.
 
 \begin{code}
 La base \texttt{engel} reprend les données d'Ernst Engel sur les revenus et les dépenses alimentaires annuels de 235 ménages ouvriers belges au dix-neuvième siècle, en francs belges :
@@ -392,6 +475,21 @@ La loi empirique $F_n$ de l'échantillon $(x_1,\ldots,x_n)$ attribue la probabil
 
 L'intervalle de confiance des percentiles, au niveau $1-\alpha$, a pour bornes les quantiles d'ordres $\alpha/2$ et $1-\alpha/2$ des $\widehat{\theta}^\star_b$. On prend en général $B$ entre 1 000 et 2 000 : l'erreur de simulation devient alors négligeable devant l'incertitude d'échantillonnage.
 
+La démarche se résume en quatre étapes :
+\begin{enumerate}[leftmargin=*]
+\item Calculer l'estimateur $\widehat{\theta}$ sur l'échantillon observé.
+\item Tirer avec remise $n$ observations parmi les $n$ observations de l'échantillon, et calculer l'estimateur sur cet échantillon bootstrap.
+\item Répéter $B$ fois l'étape précédente, en conservant les $B$ estimations $\widehat{\theta}^\star_1,\ldots,\widehat{\theta}^\star_B$.
+\item Utiliser la dispersion de ces estimations comme approximation de la dispersion de $\widehat{\theta}$ autour de la vraie valeur : leur écart-type estime l'écart-type de $\widehat{\theta}$, et leurs quantiles fournissent un intervalle de confiance.
+\end{enumerate}
+L'idée centrale est une analogie : l'échantillon bootstrap est à l'échantillon ce que l'échantillon est à la population. On ne peut pas tirer de nouveaux échantillons dans la population, mais on peut en tirer autant qu'on le souhaite dans l'échantillon, dont la loi empirique est la meilleure approximation disponible de la loi inconnue $F$.
+
+\begin{appli}
+On observe les cinq valeurs 3, 5, 6, 8 et 13, de moyenne 7. Un échantillon bootstrap s'obtient en tirant cinq fois, avec remise, une valeur parmi les cinq : on peut obtenir par exemple 5, 5, 8, 13 et 3, de moyenne 6,8, ou 6, 3, 3, 8 et 6, de moyenne 5,2. Certaines valeurs sont tirées plusieurs fois, d'autres jamais. En calculant ainsi la moyenne de 1~000 échantillons bootstrap, on obtient des moyennes dont l'écart-type est proche de la valeur théorique établie plus bas, $\sqrt{\widehat{\sigma^2}/n}$, où $\widehat{\sigma^2}=\frac{1}{5}(16+4+1+1+36)=11{,}6$, soit $\sqrt{11{,}6/5}\approx 1{,}52$.
+\end{appli}
+
+La figure suivante reproduit l'expérience sur un échantillon de douze revenus : chaque tirage montre les observations retenues et leur nombre de répétitions, et l'histogramme des estimations bootstrap se construit au fil des tirages.
+
 \begin{prop}[Composition d'un échantillon bootstrap]
 La probabilité qu'une observation donnée ne figure pas dans un échantillon bootstrap vaut $\left(1-1/n\right)^n$, qui tend vers $\ee^{-1}\approx 0{,}368$ lorsque $n$ tend vers l'infini.
 \end{prop}
@@ -403,13 +501,13 @@ Chacun des $n$ tirages indépendants manque l'observation avec la probabilité $
 Un échantillon bootstrap contient donc en moyenne environ 63~\% des observations distinctes, certaines plusieurs fois. Le cas de la moyenne montre que la méthode retrouve les formules connues.
 
 \begin{prop}[Bootstrap de la moyenne]
-Conditionnellement à l'échantillon observé, la moyenne bootstrap $\overline{X}^\star$ a pour espérance $\overline{x}$ et pour variance $\widehat{\sigma}^2/n$, où $\widehat{\sigma}^2:=\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2$.
+Conditionnellement à l'échantillon observé, la moyenne bootstrap $\overline{X}^\star$ a pour espérance $\overline{x}$ et pour variance $\widehat{\sigma^2}/n$, où $\widehat{\sigma^2}:=\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2$.
 \end{prop}
 
 \begin{proof}
 \begin{itemize}[leftmargin=*]
-\item \textsc{Un tirage.} Chaque $X_j^\star$ prend la valeur $x_i$ avec la probabilité $1/n$ : son espérance vaut $\overline{x}$, et sa variance $\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2=\widehat{\sigma}^2$.
-\item \textsc{La moyenne.} Par linéarité, $\overline{X}^\star$ a pour espérance $\overline{x}$, et comme les tirages sont indépendants, sa variance vaut $n\widehat{\sigma}^2/n^2=\widehat{\sigma}^2/n$.
+\item \textsc{Un tirage.} Chaque $X_j^\star$ prend la valeur $x_i$ avec la probabilité $1/n$ : son espérance vaut $\overline{x}$, et sa variance $\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2=\widehat{\sigma^2}$.
+\item \textsc{La moyenne.} Par linéarité, $\overline{X}^\star$ a pour espérance $\overline{x}$, et comme les tirages sont indépendants, sa variance vaut $n\widehat{\sigma^2}/n^2=\widehat{\sigma^2}/n$.
 \end{itemize}
 \end{proof}
 
@@ -419,8 +517,8 @@ La variance bootstrap de la moyenne est donc l'estimateur usuel $s^2/n$ de la va
 
 Dans une régression, on peut rééchantillonner de deux façons :
 \begin{itemize}[leftmargin=*]
-\item Le \emph{bootstrap des couples} tire avec remise $n$ couples $(Y_i,\textbf{x}_i)$ et réestime le modèle sur chaque échantillon. Il ne suppose pas que les perturbations ont la même variance : il est robuste à l'hétéroscédasticité.
-\item Le \emph{bootstrap des résidus} conserve les $\textbf{x}_i$, tire avec remise $n$ résidus $\widehat{u}_i^\star$ et construit $Y_i^\star:=\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{u}_i^\star$. Il suppose les perturbations indépendantes et de même loi, donc homoscédastiques.
+\item Le \emph{bootstrap des couples} tire avec remise $n$ couples $(Y_i,\textbf{x}_i)$ et réestime le modèle sur chaque échantillon. Chaque observation y garde sa propre perturbation : la méthode ne suppose pas que les perturbations ont la même variance, et elle est robuste à l'hétéroscédasticité.
+\item Le \emph{bootstrap des résidus} conserve les $\textbf{x}_i$, tire avec remise $n$ résidus $\widehat{u}_i^\star$ et construit $Y_i^\star:=\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{u}_i^\star$. Il reproduit exactement les valeurs des variables explicatives, mais attribue à chaque observation un résidu tiré parmi ceux de toutes les observations : il suppose donc les perturbations indépendantes et de même loi, en particulier homoscédastiques.
 \end{itemize}
 
 \begin{code}
@@ -456,6 +554,26 @@ La médiane du revenu vaut 884 francs, avec un écart-type bootstrap de 25 et un
 \section{Conclusion : choisir un modèle selon la variable expliquée}
 
 La nature de la variable expliquée guide le choix du modèle. Un comptage appelle un modèle de Poisson, ou binomial négatif en cas de surdispersion ; une variable nulle pour une partie de la population, un modèle Tobit ; une variable observée seulement pour un sous-échantillon qui s'est sélectionné lui-même, un modèle de Heckman ; une variable qualitative à plus de deux modalités, un logit multinomial ou, si les modalités sont ordonnées, un logit ordonné. Tous ces modèles s'estiment par le maximum de vraisemblance, et leurs coefficients ne s'interprètent pas comme des effets marginaux sur la variable observée.
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.3cm and 0.7cm, every node/.style={draw, rounded corners, align=center, font=\small\hyphenpenalty=10000\exhyphenpenalty=10000, inner sep=5pt, minimum height=1cm}, q/.style={text width=6.6cm}, m/.style={text width=4.2cm, fill=chapa!8}, fleche/.style={->, >=stealth, thick}]
+\node[q] (a) {La variable compte des événements~: 0, 1, 2, etc.};
+\node[m, right=of a] (a2) {Régression de Poisson~; binomiale négative en cas de surdispersion};
+\node[q, below=of a] (b) {La variable est nulle pour une partie de la population et positive ailleurs};
+\node[m, right=of b] (b2) {Modèle Tobit};
+\node[q, below=of b] (c) {La variable n'est observée que pour un sous-échantillon qui s'est sélectionné};
+\node[m, right=of c] (c2) {Modèle de Heckman};
+\node[q, below=of c] (d) {La variable est qualitative, à plus de deux modalités non ordonnées};
+\node[m, right=of d] (d2) {Logit multinomial};
+\node[q, below=of d] (e) {La variable est qualitative, à modalités ordonnées};
+\node[m, right=of e] (e2) {Logit ordonné};
+\node[q, below=of e] (f) {On s'intéresse à toute la distribution conditionnelle, et non à sa seule moyenne};
+\node[m, right=of f] (f2) {Régression quantile};
+\node[q, below=of f] (g) {Aucune formule fiable ne donne la précision de l'estimateur};
+\node[m, right=of g] (g2) {Bootstrap};
+\foreach \x in {a,b,c,d,e,f,g} \draw[fleche] (\x) -- (\x2);
+\end{tikzpicture}
+\end{center}
 
 La régression quantile décrit l'effet des variables explicatives sur toute la distribution conditionnelle. Le bootstrap estime la précision d'un estimateur en rééchantillonnant les données, sans formule.
 

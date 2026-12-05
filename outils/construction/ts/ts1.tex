@@ -10,6 +10,8 @@ Une série temporelle est une suite d'observations d'une même grandeur à des d
 
 On observe une série $x_1,\ldots,x_n$ sur $n$ dates. Pour pouvoir faire de l'inférence, on la considère comme la réalisation de variables aléatoires $X_1,\ldots,X_n$, elles-mêmes extraites d'une suite infinie de variables indexée par le temps.
 
+Une image aide à comprendre ce point de vue. Si l'on pouvait rejouer l'histoire un grand nombre de fois à partir des mêmes conditions, on obtiendrait à chaque fois une trajectoire différente du taux de chômage, car les chocs qui le frappent, une crise, une réforme, une innovation, seraient différents. L'espérance $\E{X_t}$ est la moyenne, à la date $t$, de toutes ces histoires possibles ; la série observée n'en est qu'une. Toute la difficulté de l'analyse des séries temporelles vient de là : on ne voit qu'une seule histoire, et il faut pourtant en déduire les propriétés de toutes les autres.
+
 \begin{defi}[Processus stochastique]
 Soit $(\Omega,\mathcal A,\P)$ un espace probabilisé. On appelle \emph{processus stochastique} (à temps discret) toute suite $(X_t)_{t\in\Z}$ de variables aléatoires réelles définies sur cet espace. Pour tout élément $\omega$ de $\Omega$, la suite de réels $(X_t(\omega))_{t\in\Z}$ est appelée une \emph{trajectoire} du processus. Lorsque toutes les variables $X_t$ admettent un moment d'ordre deux, on dit que le processus est \emph{du second ordre}, et l'on définit, pour tous entiers relatifs $t$ et $s$, sa fonction moyenne $m(t):=\E{X_t}$ et sa fonction d'autocovariance $\gamma(t,s):=\Cov{X_t,X_s}$.
 \end{defi}
@@ -28,6 +30,10 @@ Soit $(X_t)_{t\in\Z}$ un processus stochastique.
 
 Dans la suite du chapitre, le mot \emph{stationnaire} employé seul désigne la stationnarité faible. Cette hypothèse est plus facile à vérifier et suffit pour toute la théorie fondée sur les moments d'ordre un et deux, c'est-à-dire pour les estimateurs des moindres carrés et pour la prévision linéaire.
 
+\begin{appli}
+Soit $(v_t)$ un bruit blanc de variance 1, et $X_t:=2+v_t+0{,}5\,v_{t-1}$. Par linéarité, $\E{X_t}=2$ à toute date. Comme les $v_t$ ne sont pas corrélés entre eux, $\Var{X_t}=1+0{,}5^2=1{,}25$, $\Cov{X_t,X_{t+1}}=\Cov{0{,}5\,v_t,v_t}=0{,}5$, et $\Cov{X_t,X_{t+h}}=0$ pour $h\geq 2$, puisque $X_t$ et $X_{t+h}$ ne font alors intervenir aucun choc commun. Aucune de ces quantités ne dépend de $t$ : le processus est stationnaire. À l'inverse, le processus $Y_t:=0{,}1\,t+v_t$ a une espérance qui augmente de 0,1 à chaque date, et les ventes mensuelles d'un glacier ont une espérance plus élevée en été qu'en hiver : ni l'un ni l'autre n'est stationnaire, car leur espérance dépend de la date.
+\end{appli}
+
 \begin{prop}[Lien entre les deux notions]
 Un processus strictement stationnaire du second ordre est faiblement stationnaire. La réciproque est fausse en général, mais elle est vraie pour les processus gaussiens, c'est-à-dire ceux dont tous les vecteurs $(X_{t_1},\ldots,X_{t_k})$ sont gaussiens.
 \end{prop}
@@ -39,22 +45,26 @@ Supposons $(X_t)_{t\in\Z}$ strictement stationnaire et du second ordre. Pour tou
 \subsubsection{Bruit blanc, marche aléatoire et tendance déterministe}
 
 \begin{defi}[Bruit blanc]
-Soit $\sigma$ un réel strictement positif. Un processus $(\varepsilon_t)_{t\in\Z}$ est un \emph{bruit blanc} de variance $\sigma^2$ si, pour tous entiers relatifs $t$ et $s$ distincts, on a $\E{\varepsilon_t}=0$, $\Var{\varepsilon_t}=\sigma^2$ et $\Cov{\varepsilon_t,\varepsilon_s}=0$. On parle de \emph{bruit blanc fort} lorsque les variables $\varepsilon_t$ sont de plus indépendantes et de même loi, et de \emph{bruit blanc gaussien} lorsqu'elles suivent en outre la loi $\mathcal N(0,\sigma^2)$.
+Soit $\sigma$ un réel strictement positif. Un processus $(v_t)_{t\in\Z}$ est un \emph{bruit blanc} de variance $\sigma^2$ si, pour tous entiers relatifs $t$ et $s$ distincts, on a $\E{v_t}=0$, $\Var{v_t}=\sigma^2$ et $\Cov{v_t,v_s}=0$. On parle de \emph{bruit blanc fort} lorsque les variables $v_t$ sont de plus indépendantes et de même loi, et de \emph{bruit blanc gaussien} lorsqu'elles suivent en outre la loi $\mathcal N(0,\sigma^2)$.
 \end{defi}
 
 Un bruit blanc est stationnaire, avec $\mu=0$, $\gamma(0)=\sigma^2$ et $\gamma(h)=0$ pour tout entier $h$ non nul. Il ne contient aucune dynamique : connaître le passé n'aide pas à prévoir linéairement le présent. C'est la brique élémentaire à partir de laquelle on construira tous les modèles de ce chapitre. Les perturbations du modèle linéaire sous les hypothèses de Gauss-Markov (section \lien{2.4}) forment justement un bruit blanc.
 
 \begin{prop}[La marche aléatoire n'est pas stationnaire]
-Soit $(\varepsilon_t)_{t\geq 1}$ un bruit blanc de variance $\sigma^2$. On définit la \emph{marche aléatoire} $(X_t)_{t\geq 0}$ par $X_0:=0$ et $X_t:=X_{t-1}+\varepsilon_t$ pour tout entier naturel non nul $t$. Alors, pour tous entiers naturels $t$ et $h$, on a :
+Soit $(v_t)_{t\geq 1}$ un bruit blanc de variance $\sigma^2$. On définit la \emph{marche aléatoire} $(X_t)_{t\geq 0}$ par $X_0:=0$ et $X_t:=X_{t-1}+v_t$ pour tout entier naturel non nul $t$. Alors, pour tous entiers naturels $t$ et $h$, on a :
 $$\E{X_t}=0\qquad\Var{X_t}=t\sigma^2\qquad\Cov{X_t,X_{t+h}}=t\sigma^2$$
 La variance dépend de la date : la marche aléatoire n'est pas stationnaire.
 \end{prop}
 
 \begin{proof}
-Par une récurrence immédiate, $X_t=\varepsilon_1+\cdots+\varepsilon_t$ pour tout entier naturel non nul $t$. Par linéarité de l'espérance, $\E{X_t}=0$. Les $\varepsilon_j$ étant deux à deux non corrélés, la variance de leur somme est la somme de leurs variances, soit $t\sigma^2$. Enfin, $X_{t+h}=X_t+\varepsilon_{t+1}+\cdots+\varepsilon_{t+h}$, et les variables $\varepsilon_{t+1},\ldots,\varepsilon_{t+h}$ ne sont pas corrélées avec $X_t$, qui ne dépend que de $\varepsilon_1,\ldots,\varepsilon_t$ : on a donc $\Cov{X_t,X_{t+h}}=\Var{X_t}=t\sigma^2$.
+Par une récurrence immédiate, $X_t=v_1+\cdots+v_t$ pour tout entier naturel non nul $t$. Par linéarité de l'espérance, $\E{X_t}=0$. Les $v_j$ étant deux à deux non corrélés, la variance de leur somme est la somme de leurs variances, soit $t\sigma^2$. Enfin, $X_{t+h}=X_t+v_{t+1}+\cdots+v_{t+h}$, et les variables $v_{t+1},\ldots,v_{t+h}$ ne sont pas corrélées avec $X_t$, qui ne dépend que de $v_1,\ldots,v_t$ : on a donc $\Cov{X_t,X_{t+h}}=\Var{X_t}=t\sigma^2$.
 \end{proof}
 
-La marche aléatoire est le modèle de référence des cours boursiers et des taux de change : chaque choc $\varepsilon_t$ s'ajoute définitivement au niveau de la série, si bien que la dispersion des trajectoires possibles grandit avec le temps. Un autre exemple de non-stationnarité est la \emph{tendance déterministe} $X_t:=a+bt+\varepsilon_t$, avec $b$ non nul : sa variance est constante, égale à $\sigma^2$, mais son espérance $a+bt$ dépend de la date. Les deux situations n'appellent pas le même traitement, comme on le verra à la sous-section \lien{6.3.1}.
+La marche aléatoire est le modèle de référence des cours boursiers et des taux de change : chaque choc $v_t$ s'ajoute définitivement au niveau de la série, si bien que la dispersion des trajectoires possibles grandit avec le temps. Un autre exemple de non-stationnarité est la \emph{tendance déterministe} $X_t:=a+bt+v_t$, avec $b$ non nul : sa variance est constante, égale à $\sigma^2$, mais son espérance $a+bt$ dépend de la date. Les deux situations n'appellent pas le même traitement, comme on le verra à la sous-section \lien{6.3.1}.
+
+\begin{appli}
+Avec des chocs de variance $\sigma^2=1$, l'écart-type d'une marche aléatoire partie de 0 vaut $\sqrt{t}$ : 2 après 4 dates, 10 après 100 dates. Si les chocs sont gaussiens, 95~\% des trajectoires se trouvent, à la date 4, entre $-3{,}9$ et $3{,}9$, et, à la date 100, entre $-19{,}6$ et $19{,}6$. La dispersion ne croît pas proportionnellement au temps, mais comme sa racine carrée : multiplier l'horizon par 25 multiplie l'incertitude par 5. Pour la tendance déterministe $X_t=a+bt+v_t$, au contraire, l'écart à la tendance garde le même écart-type $\sigma$ à toutes les dates.
+\end{appli}
 
 \begin{vigilance}[Une série qui « oscille autour d'une valeur » n'est pas forcément stationnaire]
 La stationnarité est une propriété du processus, pas de la trajectoire observée. Une marche aléatoire peut rester plusieurs années dans un même intervalle, et un processus stationnaire très persistant peut s'en éloigner longtemps. Le graphique de la série donne des indices (tendance, variance qui augmente, saisonnalité), mais seuls des tests, comme ceux de la section \lien{6.3}, permettent de conclure.
@@ -110,6 +120,10 @@ $$\begin{pmatrix}1&\rho(1)\\\rho(1)&1\end{pmatrix}\begin{pmatrix}\alpha_{2,1}\\\
 Lorsque $|\rho(1)|<1$, ce système a pour déterminant $1-\rho(1)^2\neq 0$, et la formule de Cramer donne $\alpha_{2,2}=(\rho(2)-\rho(1)^2)/(1-\rho(1)^2)$.
 \end{proof}
 
+\begin{appli}
+Pour le processus $X_t=2+v_t+0{,}5\,v_{t-1}$ de la sous-section \lien{6.1.1}, on a $\rho(1)=0{,}5/1{,}25=0{,}4$ et $\rho(h)=0$ pour $h\geq 2$ : l'autocorrélogramme n'a qu'une barre. L'autocorrélation partielle d'ordre 2 vaut $r(2)=(0-0{,}4^2)/(1-0{,}4^2)=-0{,}16/0{,}84\approx-0{,}19$ : elle n'est pas nulle, car prévoir $X_t$ à partir de $X_{t-1}$ seulement laisse une information utile dans $X_{t-2}$. Pour une marche aléatoire, au contraire, les autocorrélations empiriques restent proches de 1 sur de nombreux retards, alors que l'autocorrélation partielle d'ordre 2 est presque nulle : toute la mémoire passe par la dernière valeur.
+\end{appli}
+
 Le couple formé par l'autocorrélogramme et l'autocorrélogramme partiel est l'outil d'identification des modèles de la section \lien{6.2} : on verra que l'autocorrélation d'un processus moyenne mobile d'ordre $q$ s'annule après $q$ retards, et que son autocorrélation partielle s'annule après $p$ retards pour un processus autorégressif d'ordre $p$.
 
 \subsection{Opérateur retard et filtres linéaires}
@@ -120,7 +134,11 @@ Le couple formé par l'autocorrélogramme et l'autocorrélogramme partiel est l'
 L'\emph{opérateur retard} $L$ (\emph{lag operator}) associe à un processus $(X_t)_{t\in\Z}$ le processus décalé d'une date : $LX_t:=X_{t-1}$. Pour tout entier naturel $k$, on note $L^kX_t:=X_{t-k}$, avec $L^0X_t=X_t$. Pour tout polynôme $P(z)=a_0+a_1z+\cdots+a_pz^p$ à coefficients réels, on pose $P(L)X_t:=a_0X_t+a_1X_{t-1}+\cdots+a_pX_{t-p}$. L'\emph{opérateur de différence} est $\Delta:=1-L$, de sorte que $\Delta X_t=X_t-X_{t-1}$.
 \end{defi}
 
-Cette notation transforme les relations entre dates en calculs sur des polynômes. Ainsi, la marche aléatoire de la sous-section \lien{6.1.1} s'écrit $\Delta X_t=\varepsilon_t$, et la relation $X_t=\phi X_{t-1}+\varepsilon_t$ s'écrit $(1-\phi L)X_t=\varepsilon_t$. Les opérateurs polynomiaux se composent comme les polynômes se multiplient : $P(L)Q(L)X_t=(PQ)(L)X_t$, ce qui permet de factoriser une relation de récurrence.
+Cette notation transforme les relations entre dates en calculs sur des polynômes. Ainsi, la marche aléatoire de la sous-section \lien{6.1.1} s'écrit $\Delta X_t=v_t$, et la relation $X_t=\phi X_{t-1}+v_t$ s'écrit $(1-\phi L)X_t=v_t$. Les opérateurs polynomiaux se composent comme les polynômes se multiplient : $P(L)Q(L)X_t=(PQ)(L)X_t$, ce qui permet de factoriser une relation de récurrence.
+
+\begin{appli}
+Avec l'opérateur retard, la relation $X_t=0{,}5X_{t-1}+v_t$ s'écrit $(1-0{,}5L)X_t=v_t$. Comme $|0{,}5|<1$, on peut inverser $1-0{,}5L$, comme on le verra plus bas : $X_t=v_t+0{,}5\,v_{t-1}+0{,}25\,v_{t-2}+0{,}125\,v_{t-3}+\cdots$ Un choc survenu il y a trois périodes pèse donc encore pour 12,5~\% de sa taille dans la valeur d'aujourd'hui : c'est la \emph{réponse à un choc}, dont la figure de cette page montre la forme. De même, $\Delta^2X_t=(1-L)^2X_t=X_t-2X_{t-1}+X_{t-2}$ : on développe $(1-L)^2$ comme le polynôme $(1-z)^2=1-2z+z^2$.
+\end{appli}
 
 \subsubsection{Filtres linéaires}
 
@@ -137,6 +155,10 @@ Cette quantité ne dépend que de $h$ : le processus $(Y_t)_{t\in\Z}$ est statio
 
 Appliquée à un bruit blanc de variance $\sigma^2$, pour lequel $\gamma_X(h+j-k)$ est nul sauf si $k=j+h$, la formule se simplifie en $\gamma_Y(h)=\sigma^2\dsum{j\in\Z}{}\psi_j\psi_{j+h}$. Toutes les autocovariances des processus de la section \lien{6.2} se calculeront ainsi.
 
+\begin{appli}
+La moyenne mobile sur trois dates d'un bruit blanc, $Y_t:=\frac{1}{3}\left(v_{t-1}+v_t+v_{t+1}\right)$, correspond à $\psi_{-1}=\psi_0=\psi_1=1/3$. La formule donne $\gamma_Y(0)=\sigma^2(1/9+1/9+1/9)=\sigma^2/3$, $\gamma_Y(1)=\sigma^2(1/9+1/9)=2\sigma^2/9$, $\gamma_Y(2)=\sigma^2/9$ et $\gamma_Y(h)=0$ au-delà. Lisser un bruit blanc crée donc des autocorrélations, $\rho(1)=2/3$ et $\rho(2)=1/3$, qui n'existaient pas dans la série d'origine : c'est l'effet de Slutsky, qui met en garde contre l'interprétation des cycles d'une série lissée.
+\end{appli}
+
 \subsubsection{Inverser un polynôme en $L$}
 
 Soit $\phi$ un réel vérifiant $|\phi|<1$. Pour tout entier naturel $k$, on a l'identité $(1-\phi L)(1+\phi L+\cdots+\phi^kL^k)=1-\phi^{k+1}L^{k+1}$. Lorsque $k$ tend vers $+\infty$, le terme $\phi^{k+1}L^{k+1}X_t=\phi^{k+1}X_{t-k-1}$ tend vers 0 en moyenne quadratique pour tout processus stationnaire, puisque son moment d'ordre deux est borné par $\phi^{2(k+1)}\E{X_0^2}$. On peut donc écrire :
@@ -147,8 +169,8 @@ Plus généralement, un polynôme $P(L)$ dont toutes les racines complexes sont 
 
 \begin{theo}[Décomposition de Wold]
 Soit $(X_t)_{t\in\Z}$ un processus stationnaire centré et non déterministe, c'est-à-dire tel que la meilleure prévision linéaire de $X_t$ à partir de tout son passé ait une erreur de variance strictement positive. Alors $X_t$ s'écrit de façon unique :
-$$X_t=\dsum{j=0}{+\infty}\psi_j\varepsilon_{t-j}+V_t$$
-où $\psi_0=1$, $\dsum{j=0}{+\infty}\psi_j^2<+\infty$, $(\varepsilon_t)_{t\in\Z}$ est le bruit blanc des erreurs de prévision à un pas, appelé \emph{processus des innovations}, et $(V_t)_{t\in\Z}$ est un processus déterministe (parfaitement prévisible linéairement à partir de son passé), non corrélé avec les innovations.
+$$X_t=\dsum{j=0}{+\infty}\psi_jv_{t-j}+V_t$$
+où $\psi_0=1$, $\dsum{j=0}{+\infty}\psi_j^2<+\infty$, $(v_t)_{t\in\Z}$ est le bruit blanc des erreurs de prévision à un pas, appelé \emph{processus des innovations}, et $(V_t)_{t\in\Z}$ est un processus déterministe (parfaitement prévisible linéairement à partir de son passé), non corrélé avec les innovations.
 \end{theo}
 
 Ce théorème, dû à \citet{Wold1938}, est admis. Il justifie toute l'approche de ce chapitre : à une composante déterministe près (une saisonnalité parfaitement régulière, par exemple), tout processus stationnaire est une moyenne mobile infinie de ses innovations. Les modèles ARMA de la section suivante sont des approximations parcimonieuses de cette moyenne mobile infinie, qui la décrivent avec un petit nombre de paramètres.
@@ -170,6 +192,10 @@ Si $\dsum{h\in\Z}{}|\gamma(h)|$ est fini, chaque terme $(1-|h|/n)\gamma(h)\mathd
 \end{proof}
 
 La quantité $\dsum{h\in\Z}{}\gamma(h)$ est appelée \emph{variance de long terme}. Avec des autocorrélations positives, elle dépasse $\gamma(0)$ : la moyenne empirique est moins précise que si les observations étaient indépendantes, car chaque nouvelle observation répète en partie l'information de la précédente. C'est exactement le phénomène que corrige l'estimateur de Newey-West de la sous-section \lien{4.4.4}, qui estime cette variance de long terme.
+
+\begin{appli}
+Pour un processus AR(1) de paramètre $\phi=0{,}5$, on verra à la section suivante que $\gamma(h)=0{,}5^{|h|}\gamma(0)$. La variance de long terme vaut alors $\gamma(0)\left(1+2(0{,}5+0{,}25+0{,}125+\cdots)\right)=3\gamma(0)$ : avec $n=100$ observations, la moyenne empirique a la même précision que la moyenne de $100/3\approx 33$ observations indépendantes. Ignorer l'autocorrélation reviendrait à sous-estimer l'écart-type de la moyenne d'un facteur $\sqrt{3}\approx 1{,}7$.
+\end{appli}
 
 \subsubsection{Autocovariances et autocorrélations empiriques}
 
@@ -193,6 +219,10 @@ Ce résultat est admis. Il signifie que, pour un bruit blanc, chaque autocorrél
 Regarder vingt barres une à une conduit mécaniquement à en trouver une hors des bandes une fois sur vingt, même pour un bruit blanc. Les tests \emph{portmanteau} testent globalement la nullité des $H$ premières autocorrélations. D'après le théorème précédent, sous l'hypothèse de bruit blanc fort, $n\left(\widehat{\rho}(1)^2+\cdots+\widehat{\rho}(H)^2\right)$ est la somme des carrés de $H$ variables asymptotiquement normales centrées réduites indépendantes : c'est la statistique de \citet{BoxPierce1970}, qui suit asymptotiquement une loi du $\chi^2$ à $H$ degrés de liberté. \citet{LjungBox1978} en proposent une version mieux calibrée en petit échantillon :
 $$Q_{\text{LB}}:=n(n+2)\dsum{h=1}{H}\dfrac{\widehat{\rho}(h)^2}{n-h}$$
 On rejette l'hypothèse de bruit blanc au niveau $\alpha$ lorsque $Q_{\text{LB}}$ dépasse le quantile d'ordre $1-\alpha$ de la loi du $\chi^2$ à $H$ degrés de liberté. Lorsqu'on applique le test aux résidus d'un modèle ARMA$(p,q)$ estimé, on retire au nombre de degrés de liberté le nombre $p+q$ de paramètres estimés. Ces tests ont déjà été présentés, pour les résidus d'une régression, à la sous-section \lien{4.3.2}.
+
+\begin{appli}
+Sur $n=100$ résidus, les trois premières autocorrélations empiriques valent 0,25, 0,10 et $-0{,}05$. Seule la première sort des bandes $\pm 0{,}196$. La statistique de Ljung-Box avec $H=3$ vaut $100\times 102\times\left(0{,}25^2/99+0{,}10^2/98+0{,}05^2/97\right)\approx 7{,}74$, à comparer au quantile d'ordre 0,95 de la loi du $\chi^2$ à 3 degrés de liberté, 7,81 : on ne rejette pas, de justesse, l'hypothèse de bruit blanc au niveau de 5~\%. Une barre isolée hors des bandes ne suffit donc pas à rejeter le bruit blanc, et le test global est plus fiable que la lecture barre par barre.
+\end{appli}
 
 \begin{code}
 On simule un bruit blanc gaussien et une marche aléatoire, puis on trace leurs autocorrélogrammes et l'on applique le test de Ljung-Box :

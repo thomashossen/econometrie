@@ -8,28 +8,32 @@ Les séries économiques évoluent rarement seules : le taux d'intérêt, l'infl
 
 \begin{defi}[Modèle VAR]
 Soit $k$ et $p$ deux entiers naturels non nuls. Un processus $(\textbf{X}_t)_{t\in\Z}$ à valeurs dans $\R^k$ suit un modèle \emph{vectoriel autorégressif} d'ordre $p$, noté VAR$(p)$, s'il vérifie, pour tout entier relatif $t$ :
-$$\textbf{X}_t=\textbf{c}+\textbf{A}_1\textbf{X}_{t-1}+\cdots+\textbf{A}_p\textbf{X}_{t-p}+\boldsymbol{\varepsilon}_t$$
-où $\textbf{c}$ est un vecteur de $\R^k$, $\textbf{A}_1,\ldots,\textbf{A}_p$ sont des matrices carrées d'ordre $k$, et $(\boldsymbol{\varepsilon}_t)_{t\in\Z}$ est un bruit blanc vectoriel : des vecteurs centrés, de même matrice de variance-covariance $\boldsymbol{\Sigma}$ symétrique définie positive, et non corrélés entre deux dates distinctes.
+$$\textbf{X}_t=\textbf{c}+\textbf{A}_1\textbf{X}_{t-1}+\cdots+\textbf{A}_p\textbf{X}_{t-p}+\textbf{v}_t$$
+où $\textbf{c}$ est un vecteur de $\R^k$, $\textbf{A}_1,\ldots,\textbf{A}_p$ sont des matrices carrées d'ordre $k$, et $(\textbf{v}_t)_{t\in\Z}$ est un bruit blanc vectoriel : des vecteurs centrés, de même matrice de variance-covariance ${\bm{\Omega}}$ symétrique définie positive, et non corrélés entre deux dates distinctes.
 \end{defi}
 
 Chaque variable est expliquée par les valeurs passées de toutes les variables du système. Avec deux variables et un retard, un VAR(1) s'écrit ainsi :
-$$\begin{cases}X_{1,t}=c_1+a_{11}X_{1,t-1}+a_{12}X_{2,t-1}+\varepsilon_{1,t}\\X_{2,t}=c_2+a_{21}X_{1,t-1}+a_{22}X_{2,t-1}+\varepsilon_{2,t}\end{cases}$$
-Les chocs $\varepsilon_{1,t}$ et $\varepsilon_{2,t}$ d'une même date peuvent être corrélés : c'est par cette corrélation contemporaine que passent les interactions instantanées entre les variables. \citet{Sims1980} a fait de ce modèle, qui n'impose aucune restriction a priori issue de la théorie économique, l'outil standard de la macroéconomie empirique.
+$$\begin{cases}X_{1,t}=c_1+a_{11}X_{1,t-1}+a_{12}X_{2,t-1}+v_{1,t}\\X_{2,t}=c_2+a_{21}X_{1,t-1}+a_{22}X_{2,t-1}+v_{2,t}\end{cases}$$
+Les chocs $v_{1,t}$ et $v_{2,t}$ d'une même date peuvent être corrélés : c'est par cette corrélation contemporaine que passent les interactions instantanées entre les variables. \citet{Sims1980} a fait de ce modèle, qui n'impose aucune restriction a priori issue de la théorie économique, l'outil standard de la macroéconomie empirique.
+
+\begin{appli}
+On considère le VAR(1) sans constante de matrice $\textbf{A}$ de lignes $(0{,}5\ \ 0{,}3)$ et $(0\ \ 0{,}6)$ : $X_1$ dépend de son passé et de celui de $X_2$, mais $X_2$ ne dépend que de son propre passé. La matrice est triangulaire, ses valeurs propres sont ses termes diagonaux, 0,5 et 0,6, de module inférieur à 1 : le processus est stationnaire. Un choc unitaire sur $X_2$ à la date 0 donne à $X_2$ les valeurs 1, 0,6, 0,36 et 0,216 aux dates 0 à 3, et à $X_1$ les valeurs 0, 0,3, $0{,}5\times 0{,}3+0{,}3\times 0{,}6=0{,}33$ et $0{,}5\times 0{,}33+0{,}3\times 0{,}36\approx 0{,}27$ : la réponse de $X_1$ est nulle à la date du choc, culmine au bout de deux périodes, puis s'éteint.
+\end{appli}
 
 \begin{prop}[Stationnarité d'un VAR(1)]
-On considère le VAR(1) $\textbf{X}_t=\textbf{c}+\textbf{A}\textbf{X}_{t-1}+\boldsymbol{\varepsilon}_t$, et l'on suppose $\textbf{A}$ diagonalisable. Si toutes les valeurs propres de $\textbf{A}$ sont de module strictement inférieur à 1, alors $\textbf{I}_k-\textbf{A}$ est inversible et le processus admet l'unique solution stationnaire suivante :
-$$\textbf{X}_t=\boldsymbol{\mu}+\dsum{j=0}{+\infty}\textbf{A}^j\boldsymbol{\varepsilon}_{t-j}\qquad\text{avec}\qquad\boldsymbol{\mu}:=(\textbf{I}_k-\textbf{A})^{-1}\textbf{c}$$
+On considère le VAR(1) $\textbf{X}_t=\textbf{c}+\textbf{A}\textbf{X}_{t-1}+\textbf{v}_t$, et l'on suppose $\textbf{A}$ diagonalisable. Si toutes les valeurs propres de $\textbf{A}$ sont de module strictement inférieur à 1, alors $\textbf{I}_k-\textbf{A}$ est inversible et le processus admet l'unique solution stationnaire suivante :
+$$\textbf{X}_t=\boldsymbol{\mu}+\dsum{j=0}{+\infty}\textbf{A}^j\textbf{v}_{t-j}\qquad\text{avec}\qquad\boldsymbol{\mu}:=(\textbf{I}_k-\textbf{A})^{-1}\textbf{c}$$
 \end{prop}
 
 \begin{proof}
-Le réel 1 n'est pas valeur propre de $\textbf{A}$, donc $\textbf{I}_k-\textbf{A}$ est inversible, et $\boldsymbol{\mu}$ vérifie $\boldsymbol{\mu}=\textbf{c}+\textbf{A}\boldsymbol{\mu}$ ; le processus centré $\textbf{Y}_t:=\textbf{X}_t-\boldsymbol{\mu}$ vérifie donc $\textbf{Y}_t=\textbf{A}\textbf{Y}_{t-1}+\boldsymbol{\varepsilon}_t$. Écrivons $\textbf{A}=\textbf{P}\textbf{D}\textbf{P}^{-1}$, avec $\textbf{D}$ diagonale de termes diagonaux $\lambda_1,\ldots,\lambda_k$. Alors $\textbf{A}^j=\textbf{P}\textbf{D}^j\textbf{P}^{-1}$, et chaque coefficient de $\textbf{A}^j$ est une combinaison linéaire fixe des $\lambda_i^j$, donc majoré en valeur absolue par $C\lambda^j$, où $C$ est une constante et $\lambda<1$ le plus grand module des valeurs propres. Les séries de coefficients sont donc absolument sommables, et la série $\dsum{j\geq 0}{}\textbf{A}^j\boldsymbol{\varepsilon}_{t-j}$ définit, coordonnée par coordonnée, un processus stationnaire qui vérifie l'équation. Pour l'unicité, on itère comme pour l'AR(1) : $\textbf{Y}_t=\textbf{A}^m\textbf{Y}_{t-m}+\dsum{j=0}{m-1}\textbf{A}^j\boldsymbol{\varepsilon}_{t-j}$, et le premier terme tend vers $\textbf{0}$ en moyenne quadratique puisque $\textbf{A}^m$ tend vers la matrice nulle.
+Le réel 1 n'est pas valeur propre de $\textbf{A}$, donc $\textbf{I}_k-\textbf{A}$ est inversible, et $\boldsymbol{\mu}$ vérifie $\boldsymbol{\mu}=\textbf{c}+\textbf{A}\boldsymbol{\mu}$ ; le processus centré $\textbf{Y}_t:=\textbf{X}_t-\boldsymbol{\mu}$ vérifie donc $\textbf{Y}_t=\textbf{A}\textbf{Y}_{t-1}+\textbf{v}_t$. Écrivons $\textbf{A}=\textbf{P}\textbf{D}\textbf{P}^{-1}$, avec $\textbf{D}$ diagonale de termes diagonaux $\lambda_1,\ldots,\lambda_k$. Alors $\textbf{A}^j=\textbf{P}\textbf{D}^j\textbf{P}^{-1}$, et chaque coefficient de $\textbf{A}^j$ est une combinaison linéaire fixe des $\lambda_i^j$, donc majoré en valeur absolue par $C\lambda^j$, où $C$ est une constante et $\lambda<1$ le plus grand module des valeurs propres. Les séries de coefficients sont donc absolument sommables, et la série $\dsum{j\geq 0}{}\textbf{A}^j\textbf{v}_{t-j}$ définit, coordonnée par coordonnée, un processus stationnaire qui vérifie l'équation. Pour l'unicité, on itère comme pour l'AR(1) : $\textbf{Y}_t=\textbf{A}^m\textbf{Y}_{t-m}+\dsum{j=0}{m-1}\textbf{A}^j\textbf{v}_{t-j}$, et le premier terme tend vers $\textbf{0}$ en moyenne quadratique puisque $\textbf{A}^m$ tend vers la matrice nulle.
 \end{proof}
 
 Le résultat reste vrai sans hypothèse de diagonalisabilité, et il s'étend au VAR$(p)$ : on l'écrit comme un VAR(1) de dimension $kp$ en empilant $\textbf{X}_t,\ldots,\textbf{X}_{t-p+1}$, et la condition porte sur les valeurs propres de la matrice ainsi formée, dite matrice compagnon.
 
 \subsubsection{Estimation}
 
-Toutes les équations d'un VAR ont les mêmes régresseurs : une constante et les $p$ premiers retards de toutes les variables. Dans ce cas, l'estimateur des moindres carrés généralisés du système complet, qui tient compte de la corrélation entre les chocs des différentes équations, coïncide avec les moindres carrés ordinaires appliqués équation par équation (c'est un cas particulier du modèle SUR, sous-section \lien{3.5.1}). On estime donc chaque équation séparément par les moindres carrés ordinaires, puis la matrice $\boldsymbol{\Sigma}$ par la matrice de variance-covariance empirique des résidus. Le nombre de coefficients, $k(1+kp)$, croît vite : avec 5 variables et 4 retards, il y en a 105. On choisit $p$ par un critère d'information, et l'on se limite en pratique à quelques variables.
+Toutes les équations d'un VAR ont les mêmes régresseurs : une constante et les $p$ premiers retards de toutes les variables. Dans ce cas, l'estimateur des moindres carrés généralisés du système complet, qui tient compte de la corrélation entre les chocs des différentes équations, coïncide avec les moindres carrés ordinaires appliqués équation par équation (c'est un cas particulier du modèle SUR, sous-section \lien{3.5.1}). On estime donc chaque équation séparément par les moindres carrés ordinaires, puis la matrice ${\bm{\Omega}}$ par la matrice de variance-covariance empirique des résidus. Le nombre de coefficients, $k(1+kp)$, croît vite : avec 5 variables et 4 retards, il y en a 105. On choisit $p$ par un critère d'information, et l'on se limite en pratique à quelques variables.
 
 \subsubsection{Causalité au sens de Granger}
 
@@ -45,7 +49,7 @@ Les commandes de cartes de vœux précèdent Noël et causent Noël au sens de G
 
 \subsubsection{Fonctions de réponse impulsionnelle}
 
-La représentation moyenne mobile du VAR(1), $\textbf{X}_t=\boldsymbol{\mu}+\dsum{j\geq 0}{}\textbf{A}^j\boldsymbol{\varepsilon}_{t-j}$, montre qu'un choc $\boldsymbol{\varepsilon}_t$ modifie $\textbf{X}_{t+j}$ de $\textbf{A}^j\boldsymbol{\varepsilon}_t$. Le terme $(i,l)$ de $\textbf{A}^j$ mesure donc l'effet, au bout de $j$ périodes, d'un choc unitaire sur la variable $l$ sur la variable $i$ : c'est la \emph{fonction de réponse impulsionnelle}. Comme les chocs de deux équations sont généralement corrélés, il n'est pas réaliste de faire varier l'un sans l'autre. On les orthogonalise à l'aide de la décomposition de Cholesky $\boldsymbol{\Sigma}=\textbf{P}\textbf{P}^T$, avec $\textbf{P}$ triangulaire inférieure : les chocs $\textbf{u}_t:=\textbf{P}^{-1}\boldsymbol{\varepsilon}_t$ sont non corrélés et de variance 1, et les réponses à ces chocs sont les colonnes de $\textbf{A}^j\textbf{P}$. Le résultat dépend de l'ordre des variables : la première variable peut affecter toutes les autres instantanément, la dernière n'affecte les autres qu'avec retard. Cet ordre est une hypothèse d'identification, qui doit être justifiée économiquement.
+La représentation moyenne mobile du VAR(1), $\textbf{X}_t=\boldsymbol{\mu}+\dsum{j\geq 0}{}\textbf{A}^j\textbf{v}_{t-j}$, montre qu'un choc $\textbf{v}_t$ modifie $\textbf{X}_{t+j}$ de $\textbf{A}^j\textbf{v}_t$. Le terme $(i,l)$ de $\textbf{A}^j$ mesure donc l'effet, au bout de $j$ périodes, d'un choc unitaire sur la variable $l$ sur la variable $i$ : c'est la \emph{fonction de réponse impulsionnelle}. Comme les chocs de deux équations sont généralement corrélés, il n'est pas réaliste de faire varier l'un sans l'autre. On les orthogonalise à l'aide de la décomposition de Cholesky ${\bm{\Omega}}=\textbf{P}\textbf{P}^T$, avec $\textbf{P}$ triangulaire inférieure : les chocs $\textbf{u}_t:=\textbf{P}^{-1}\textbf{v}_t$ sont non corrélés et de variance 1, et les réponses à ces chocs sont les colonnes de $\textbf{A}^j\textbf{P}$. Le résultat dépend de l'ordre des variables : la première variable peut affecter toutes les autres instantanément, la dernière n'affecte les autres qu'avec retard. Cet ordre est une hypothèse d'identification, qui doit être justifiée économiquement.
 
 \begin{code}
 On estime un VAR sur deux séries simulées, on teste la causalité au sens de Granger et l'on trace les réponses impulsionnelles :
@@ -74,6 +78,8 @@ plot(irf(modele, impulse = "x2", response = "x1", n.ahead = 10))
 \subsubsection{Définition}
 
 La régression fallacieuse (sous-section \lien{6.3.1}) montre qu'on ne peut pas régresser en niveau deux séries I(1) quelconques. Il existe pourtant des séries I(1) qui sont véritablement liées : la consommation et le revenu des ménages, les prix d'un même bien sur deux marchés, le cours au comptant d'une matière première et son cours à terme. Chacune dérive au gré de ses chocs, mais leur écart reste stationnaire, parce qu'une force économique, l'arbitrage, le comportement d'épargne, ramène les deux séries l'une vers l'autre.
+
+Une image classique illustre cette idée : une promeneuse et son chien errent chacun au hasard dans un parc, mais le chien ne s'éloigne jamais beaucoup de sa maîtresse, et celle-ci l'attend quand il s'écarte trop. Pris séparément, les deux trajets sont imprévisibles et ne reviennent vers aucun point fixe ; la distance qui les sépare, elle, reste bornée et fluctue autour d'une valeur typique. Les deux trajets sont cointégrés.
 
 \begin{defi}[Cointégration]
 Deux processus $(X_t)$ et $(Y_t)$ intégrés d'ordre 1 sont dits \emph{cointégrés} s'il existe un réel $\beta$ tel que le processus $(Y_t-\beta X_t)$ soit stationnaire. Le vecteur $(1,-\beta)$ est alors appelé \emph{vecteur de cointégration}, et la relation $Y=\beta X$ s'interprète comme une relation d'équilibre de long terme.
@@ -106,6 +112,10 @@ Si $X$ reste constant, $\Delta X_t=0$ et $\Delta z_t=\Delta Y_t$. En l'absence d
 
 Avec $\lambda=-0{,}2$ sur des données trimestrielles, la moitié d'un écart à l'équilibre est corrigée en $\ln(0{,}5)/\ln(0{,}8)\approx 3{,}1$ trimestres.
 
+\begin{appli}
+On suppose $\beta=0{,}8$, $\gamma_0=0{,}5$ et $\lambda=-0{,}2$, et l'on part de l'équilibre. Si $X$ augmente durablement d'une unité, $Y$ augmente immédiatement de $\gamma_0=0{,}5$, et l'écart à l'équilibre devient $0{,}5-0{,}8=-0{,}3$. À la période suivante, la correction d'erreur ajoute $-0{,}2\times(-0{,}3)=0{,}06$ : $Y$ atteint 0,56 et l'écart $-0{,}24$. Puis $Y$ gagne 0,048 et atteint 0,608, et ainsi de suite : $Y$ converge vers sa nouvelle valeur d'équilibre, 0,8, en comblant chaque période 20~\% de l'écart restant.
+\end{appli}
+
 \begin{code}
 On simule deux séries cointégrées, on applique la méthode d'Engle et Granger, puis on estime le modèle à correction d'erreur :
 
@@ -137,32 +147,36 @@ Les rendements quotidiens $r_t$ d'un actif financier présentent trois régulari
 \subsubsection{Le modèle ARCH(1)}
 
 \begin{defi}[Processus ARCH(1)]
-Soit $\omega$ et $\alpha$ deux réels avec $\omega>0$ et $0\leq\alpha<1$, et $(\eta_t)_{t\in\Z}$ une suite de variables indépendantes de même loi $\mathcal N(0,1)$. Le processus $(\varepsilon_t)_{t\in\Z}$ suit un modèle ARCH(1) (\emph{autoregressive conditional heteroskedasticity}) s'il vérifie, pour tout entier relatif $t$ :
-$$\varepsilon_t=\sigma_t\eta_t\qquad\text{avec}\qquad\sigma_t^2=\omega+\alpha\varepsilon_{t-1}^2$$
-où $\eta_t$ est indépendant de $\varepsilon_{t-1},\varepsilon_{t-2},\ldots$
+Soit $\omega$ et $\alpha$ deux réels avec $\omega>0$ et $0\leq\alpha<1$, et $(\eta_t)_{t\in\Z}$ une suite de variables indépendantes de même loi $\mathcal N(0,1)$. Le processus $(v_t)_{t\in\Z}$ suit un modèle ARCH(1) (\emph{autoregressive conditional heteroskedasticity}) s'il vérifie, pour tout entier relatif $t$ :
+$$v_t=\sigma_t\eta_t\qquad\text{avec}\qquad\sigma_t^2=\omega+\alpha v_{t-1}^2$$
+où $\eta_t$ est indépendant de $v_{t-1},v_{t-2},\ldots$
 \end{defi}
 
-Conditionnellement au passé, $\varepsilon_t$ suit donc la loi $\mathcal N(0,\sigma_t^2)$ : sa variance conditionnelle $\sigma_t^2$ est d'autant plus grande que le choc précédent était important.
+Conditionnellement au passé, $v_t$ suit donc la loi $\mathcal N(0,\sigma_t^2)$ : sa variance conditionnelle $\sigma_t^2$ est d'autant plus grande que le choc précédent était important.
+
+\begin{appli}
+Soit un ARCH(1) de paramètres $\omega=0{,}2$ et $\alpha=0{,}5$, dont la variance non conditionnelle vaut $0{,}2/0{,}5=0{,}4$, soit un écart-type de 0,63. Après un choc important, $v_{t-1}=2$, la variance conditionnelle du lendemain vaut $0{,}2+0{,}5\times 4=2{,}2$, soit un écart-type de 1,48 ; après un choc faible, $v_{t-1}=0{,}1$, elle vaut 0,205, soit un écart-type de 0,45. Le risque du lendemain dépend donc fortement de l'ampleur du dernier choc. Comme $3\alpha^2=0{,}75<1$, le coefficient d'aplatissement vaut $3\times 0{,}75/0{,}25=9$ : les valeurs extrêmes sont bien plus fréquentes que pour une loi normale.
+\end{appli}
 
 \begin{prop}[Propriétés du processus ARCH(1)]
-Soit $(\varepsilon_t)_{t\in\Z}$ un processus ARCH(1) stationnaire. Alors :
+Soit $(v_t)_{t\in\Z}$ un processus ARCH(1) stationnaire. Alors :
 \begin{enumerate}
-\item Le processus $(\varepsilon_t)$ est un bruit blanc, de variance $\Var{\varepsilon_t}=\omega/(1-\alpha)$.
-\item Le processus des carrés $(\varepsilon_t^2)$ vérifie la relation d'un AR(1) : $\varepsilon_t^2=\omega+\alpha\varepsilon_{t-1}^2+\nu_t$, où $\nu_t:=\varepsilon_t^2-\sigma_t^2$ est d'espérance nulle et non corrélé avec le passé.
+\item Le processus $(v_t)$ est un bruit blanc, de variance $\Var{v_t}=\omega/(1-\alpha)$.
+\item Le processus des carrés $(v_t^2)$ vérifie la relation d'un AR(1) : $v_t^2=\omega+\alpha v_{t-1}^2+w_t$, où $w_t:=v_t^2-\sigma_t^2$ est d'espérance nulle et non corrélé avec le passé.
 \item Si de plus $3\alpha^2<1$, le moment d'ordre quatre est fini et le coefficient d'aplatissement vaut :
-$$\dfrac{\E{\varepsilon_t^4}}{\E{\varepsilon_t^2}^2}=3\,\dfrac{1-\alpha^2}{1-3\alpha^2}$$
+$$\dfrac{\E{v_t^4}}{\E{v_t^2}^2}=3\,\dfrac{1-\alpha^2}{1-3\alpha^2}$$
 qui est strictement supérieur à 3 dès que $\alpha>0$.
 \end{enumerate}
 \end{prop}
 
 \begin{proof}
-On note $\mathcal F_{t-1}$ l'information contenue dans $\varepsilon_{t-1},\varepsilon_{t-2},\ldots$ ; la variable $\sigma_t$ est connue en $t-1$, et $\eta_t$ est indépendant de $\mathcal F_{t-1}$.
+On note $\mathcal F_{t-1}$ l'information contenue dans $v_{t-1},v_{t-2},\ldots$ ; la variable $\sigma_t$ est connue en $t-1$, et $\eta_t$ est indépendant de $\mathcal F_{t-1}$.
 \begin{itemize}
-\item \textsc{Bruit blanc.} On a $\E{\varepsilon_t|\mathcal F_{t-1}}=\sigma_t\E{\eta_t}=0$, donc $\E{\varepsilon_t}=0$ par le théorème de l'espérance totale. Pour $h\geq 1$, $\E{\varepsilon_t\varepsilon_{t-h}}=\E{\varepsilon_{t-h}\E{\varepsilon_t|\mathcal F_{t-1}}}=0$ : les $\varepsilon_t$ ne sont pas corrélés. Enfin, $\E{\varepsilon_t^2}=\E{\sigma_t^2\eta_t^2}=\E{\sigma_t^2}=\omega+\alpha\E{\varepsilon_{t-1}^2}$ ; par stationnarité, $\E{\varepsilon_t^2}=\E{\varepsilon_{t-1}^2}=:m_2$, d'où $m_2=\omega/(1-\alpha)$.
+\item \textsc{Bruit blanc.} On a $\E{v_t|\mathcal F_{t-1}}=\sigma_t\E{\eta_t}=0$, donc $\E{v_t}=0$ par le théorème de l'espérance totale. Pour $h\geq 1$, $\E{v_tv_{t-h}}=\E{v_{t-h}\E{v_t|\mathcal F_{t-1}}}=0$ : les $v_t$ ne sont pas corrélés. Enfin, $\E{v_t^2}=\E{\sigma_t^2\eta_t^2}=\E{\sigma_t^2}=\omega+\alpha\E{v_{t-1}^2}$ ; par stationnarité, $\E{v_t^2}=\E{v_{t-1}^2}=:m_2$, d'où $m_2=\omega/(1-\alpha)$.
 
-\item \textsc{Relation des carrés.} Par définition de $\nu_t$, on a $\varepsilon_t^2=\sigma_t^2+\nu_t=\omega+\alpha\varepsilon_{t-1}^2+\nu_t$, et $\E{\nu_t|\mathcal F_{t-1}}=\sigma_t^2\E{\eta_t^2-1}=0$ : $\nu_t$ est d'espérance nulle et non corrélé avec toute fonction du passé.
+\item \textsc{Relation des carrés.} Par définition de $w_t$, on a $v_t^2=\sigma_t^2+w_t=\omega+\alpha v_{t-1}^2+w_t$, et $\E{w_t|\mathcal F_{t-1}}=\sigma_t^2\E{\eta_t^2-1}=0$ : $w_t$ est d'espérance nulle et non corrélé avec toute fonction du passé.
 
-\item \textsc{Coefficient d'aplatissement.} Comme $\E{\eta_t^4}=3$ pour une loi normale centrée réduite, $\E{\varepsilon_t^4}=3\E{\sigma_t^4}=3\E{(\omega+\alpha\varepsilon_{t-1}^2)^2}=3\left(\omega^2+2\omega\alpha m_2+\alpha^2\E{\varepsilon_{t-1}^4}\right)$. Par stationnarité, en notant $m_4$ le moment d'ordre quatre, on a $m_4(1-3\alpha^2)=3\omega^2\left(1+\dfrac{2\alpha}{1-\alpha}\right)=3\omega^2\,\dfrac{1+\alpha}{1-\alpha}$. D'où :
+\item \textsc{Coefficient d'aplatissement.} Comme $\E{\eta_t^4}=3$ pour une loi normale centrée réduite, $\E{v_t^4}=3\E{\sigma_t^4}=3\E{(\omega+\alpha v_{t-1}^2)^2}=3\left(\omega^2+2\omega\alpha m_2+\alpha^2\E{v_{t-1}^4}\right)$. Par stationnarité, en notant $m_4$ le moment d'ordre quatre, on a $m_4(1-3\alpha^2)=3\omega^2\left(1+\dfrac{2\alpha}{1-\alpha}\right)=3\omega^2\,\dfrac{1+\alpha}{1-\alpha}$. D'où :
 $$\dfrac{m_4}{m_2^2}=\dfrac{3\omega^2(1+\alpha)}{(1-\alpha)(1-3\alpha^2)}\times\dfrac{(1-\alpha)^2}{\omega^2}=3\,\dfrac{(1+\alpha)(1-\alpha)}{1-3\alpha^2}=3\,\dfrac{1-\alpha^2}{1-3\alpha^2}$$
 Comme $1-\alpha^2>1-3\alpha^2>0$ dès que $\alpha>0$, ce rapport est strictement supérieur à 3.
 \end{itemize}
@@ -172,7 +186,7 @@ Le modèle reproduit donc les trois faits stylisés : pas d'autocorrélation des
 
 \subsubsection{Tester la présence d'effets ARCH}
 
-D'après la proposition précédente, en présence d'un effet ARCH, le carré des résidus est autocorrélé. Le test du multiplicateur de Lagrange d'\citet{Engle1982} consiste à régresser $\widehat{\varepsilon}_t^2$ sur une constante et $\widehat{\varepsilon}_{t-1}^2,\ldots,\widehat{\varepsilon}_{t-q}^2$, où les $\widehat{\varepsilon}_t$ sont les résidus du modèle de la moyenne. Sous l'hypothèse nulle d'absence d'effet ARCH, la statistique $nR^2$ de cette régression auxiliaire suit asymptotiquement une loi du $\chi^2$ à $q$ degrés de liberté. Le principe est celui du test de Breusch-Pagan (sous-section \lien{4.4.2}), mais les variables explicatives de la variance sont ici les carrés des chocs passés. On peut aussi appliquer le test de Ljung-Box aux carrés des résidus.
+D'après la proposition précédente, en présence d'un effet ARCH, le carré des résidus est autocorrélé. Le test du multiplicateur de Lagrange d'\citet{Engle1982} consiste à régresser $\widehat{v}_t^2$ sur une constante et $\widehat{v}_{t-1}^2,\ldots,\widehat{v}_{t-q}^2$, où les $\widehat{v}_t$ sont les résidus du modèle de la moyenne. Sous l'hypothèse nulle d'absence d'effet ARCH, la statistique $nR^2$ de cette régression auxiliaire suit asymptotiquement une loi du $\chi^2$ à $q$ degrés de liberté. Le principe est celui du test de Breusch-Pagan (sous-section \lien{4.4.2}), mais les variables explicatives de la variance sont ici les carrés des chocs passés. On peut aussi appliquer le test de Ljung-Box aux carrés des résidus.
 
 \subsection{Le modèle GARCH et la prévision de la volatilité}
 
@@ -181,33 +195,37 @@ D'après la proposition précédente, en présence d'un effet ARCH, le carré de
 Pour reproduire la forte persistance de la volatilité, un ARCH a besoin de nombreux retards. \citet{Bollerslev1986} a proposé d'ajouter à l'équation de la variance sa propre valeur passée.
 
 \begin{defi}[Processus GARCH(1,1)]
-Soit $\omega>0$, $\alpha\geq 0$ et $\beta\geq 0$. Le processus $(\varepsilon_t)_{t\in\Z}$ suit un modèle GARCH(1,1) (\emph{generalized} ARCH) s'il vérifie $\varepsilon_t=\sigma_t\eta_t$, avec $(\eta_t)$ indépendants de loi $\mathcal N(0,1)$ et, pour tout entier relatif $t$ :
-$$\sigma_t^2=\omega+\alpha\varepsilon_{t-1}^2+\beta\sigma_{t-1}^2$$
+Soit $\omega>0$, $\alpha\geq 0$ et $\beta\geq 0$. Le processus $(v_t)_{t\in\Z}$ suit un modèle GARCH(1,1) (\emph{generalized} ARCH) s'il vérifie $v_t=\sigma_t\eta_t$, avec $(\eta_t)$ indépendants de loi $\mathcal N(0,1)$ et, pour tout entier relatif $t$ :
+$$\sigma_t^2=\omega+\alpha v_{t-1}^2+\beta\sigma_{t-1}^2$$
 \end{defi}
 
 \begin{prop}[Propriétés du GARCH(1,1)]
 Si $\alpha+\beta<1$, le processus GARCH(1,1) stationnaire est un bruit blanc de variance $\overline{\sigma}^2:=\omega/(1-\alpha-\beta)$, et le processus des carrés vérifie la relation d'un ARMA(1,1) :
-$$\varepsilon_t^2=\omega+(\alpha+\beta)\varepsilon_{t-1}^2+\nu_t-\beta\nu_{t-1}$$
-où $\nu_t:=\varepsilon_t^2-\sigma_t^2$ est d'espérance nulle et non corrélé avec le passé. La prévision de la variance conditionnelle à l'horizon $h\geq 1$ vaut :
+$$v_t^2=\omega+(\alpha+\beta)v_{t-1}^2+w_t-\beta w_{t-1}$$
+où $w_t:=v_t^2-\sigma_t^2$ est d'espérance nulle et non corrélé avec le passé. La prévision de la variance conditionnelle à l'horizon $h\geq 1$ vaut :
 $$\E{\sigma_{T+h}^2|\mathcal F_T}=\overline{\sigma}^2+(\alpha+\beta)^{h-1}\left(\sigma_{T+1}^2-\overline{\sigma}^2\right)$$
 \end{prop}
 
 \begin{proof}
 \begin{itemize}
-\item \textsc{Bruit blanc et variance.} Comme pour l'ARCH(1), $\E{\varepsilon_t|\mathcal F_{t-1}}=0$, d'où l'absence d'autocorrélation, et $\E{\varepsilon_t^2}=\E{\sigma_t^2}=\omega+\alpha\E{\varepsilon_{t-1}^2}+\beta\E{\sigma_{t-1}^2}$. Par stationnarité, $\E{\varepsilon_t^2}=\E{\sigma_t^2}=\overline{\sigma}^2$ vérifie $\overline{\sigma}^2=\omega+(\alpha+\beta)\overline{\sigma}^2$, d'où $\overline{\sigma}^2=\omega/(1-\alpha-\beta)$.
+\item \textsc{Bruit blanc et variance.} Comme pour l'ARCH(1), $\E{v_t|\mathcal F_{t-1}}=0$, d'où l'absence d'autocorrélation, et $\E{v_t^2}=\E{\sigma_t^2}=\omega+\alpha\E{v_{t-1}^2}+\beta\E{\sigma_{t-1}^2}$. Par stationnarité, $\E{v_t^2}=\E{\sigma_t^2}=\overline{\sigma}^2$ vérifie $\overline{\sigma}^2=\omega+(\alpha+\beta)\overline{\sigma}^2$, d'où $\overline{\sigma}^2=\omega/(1-\alpha-\beta)$.
 
-\item \textsc{Représentation ARMA(1,1).} En remplaçant $\sigma_t^2$ par $\varepsilon_t^2-\nu_t$ et $\sigma_{t-1}^2$ par $\varepsilon_{t-1}^2-\nu_{t-1}$ dans l'équation de la variance, on obtient $\varepsilon_t^2-\nu_t=\omega+\alpha\varepsilon_{t-1}^2+\beta\varepsilon_{t-1}^2-\beta\nu_{t-1}$, qui est la relation annoncée.
+\item \textsc{Représentation ARMA(1,1).} En remplaçant $\sigma_t^2$ par $v_t^2-w_t$ et $\sigma_{t-1}^2$ par $v_{t-1}^2-w_{t-1}$ dans l'équation de la variance, on obtient $v_t^2-w_t=\omega+\alpha v_{t-1}^2+\beta v_{t-1}^2-\beta w_{t-1}$, qui est la relation annoncée.
 
-\item \textsc{Prévision de la variance.} Pour $h\geq 2$, $\E{\sigma_{T+h}^2|\mathcal F_T}=\omega+(\alpha+\beta)\E{\sigma_{T+h-1}^2|\mathcal F_T}$, puisque $\E{\varepsilon_{T+h-1}^2|\mathcal F_T}=\E{\sigma_{T+h-1}^2|\mathcal F_T}$. L'écart $d_h:=\E{\sigma_{T+h}^2|\mathcal F_T}-\overline{\sigma}^2$ vérifie donc $d_h=(\alpha+\beta)d_{h-1}$, d'où $d_h=(\alpha+\beta)^{h-1}d_1$, avec $d_1=\sigma_{T+1}^2-\overline{\sigma}^2$, la variance $\sigma_{T+1}^2$ étant connue à la date $T$.
+\item \textsc{Prévision de la variance.} Pour $h\geq 2$, $\E{\sigma_{T+h}^2|\mathcal F_T}=\omega+(\alpha+\beta)\E{\sigma_{T+h-1}^2|\mathcal F_T}$, puisque $\E{v_{T+h-1}^2|\mathcal F_T}=\E{\sigma_{T+h-1}^2|\mathcal F_T}$. L'écart $d_h:=\E{\sigma_{T+h}^2|\mathcal F_T}-\overline{\sigma}^2$ vérifie donc $d_h=(\alpha+\beta)d_{h-1}$, d'où $d_h=(\alpha+\beta)^{h-1}d_1$, avec $d_1=\sigma_{T+1}^2-\overline{\sigma}^2$, la variance $\sigma_{T+1}^2$ étant connue à la date $T$.
 \end{itemize}
 \end{proof}
 
 La somme $\alpha+\beta$ mesure la \emph{persistance} de la volatilité. Sur les rendements quotidiens d'actions, on estime typiquement $\alpha$ autour de $0{,}05$ à $0{,}10$ et $\beta$ autour de $0{,}85$ à $0{,}93$, avec une persistance proche de 1 : un choc de volatilité s'amortit lentement, avec une demi-vie de $\ln(1/2)/\ln(\alpha+\beta)$ jours, soit environ 69 jours pour $\alpha+\beta=0{,}99$. Lorsque $\alpha+\beta=1$ (modèle IGARCH), la variance non conditionnelle n'existe plus, et les chocs de volatilité sont permanents ; la méthode RiskMetrics, qui estime la volatilité par une moyenne mobile exponentielle des carrés des rendements, en est le cas particulier $\omega=0$, $\alpha=0{,}06$, $\beta=0{,}94$.
 
+\begin{appli}
+Avec les paramètres de la simulation ci-dessous, $\omega=0{,}05$, $\alpha=0{,}08$ et $\beta=0{,}9$, pour des rendements quotidiens exprimés en pour cent, la variance de long terme vaut $0{,}05/0{,}02=2{,}5$, soit une volatilité de 1,58~\% par jour. Après une période agitée, la variance prévue pour le lendemain vaut 5, soit une volatilité de 2,24~\%. La prévision à dix jours vaut $2{,}5+0{,}98^9\times 2{,}5\approx 4{,}58$, à cinquante jours $2{,}5+0{,}98^{49}\times 2{,}5\approx 3{,}43$ : la variance revient lentement vers son niveau de long terme, avec une demi-vie de $\ln(0{,}5)/\ln(0{,}98)\approx 34$ jours. Pour une position d'un million d'euros, la valeur en risque à 99~\% pour le lendemain vaut $2{,}33\times 0{,}0224\times 10^6\approx 52~100$ euros, contre environ 36~800 euros avec la volatilité de long terme.
+\end{appli}
+
 \subsubsection{Estimation et usage pour la mesure du risque}
 
 Les paramètres $\omega$, $\alpha$ et $\beta$ s'estiment par le maximum de vraisemblance. Conditionnellement à $\sigma_1^2$, la log-vraisemblance gaussienne des observations s'écrit :
-$$\ln L(\omega,\alpha,\beta)=-\dfrac{1}{2}\dsum{t=1}{n}\left(\ln(2\pi)+\ln\sigma_t^2+\dfrac{\varepsilon_t^2}{\sigma_t^2}\right)$$
+$$\ln L(\omega,\alpha,\beta)=-\dfrac{1}{2}\dsum{t=1}{n}\left(\ln(2\pi)+\ln\sigma_t^2+\dfrac{v_t^2}{\sigma_t^2}\right)$$
 où les $\sigma_t^2$ se calculent récursivement à partir des observations. On la maximise numériquement. Même si la loi conditionnelle n'est pas normale, cette méthode, dite du quasi-maximum de vraisemblance, donne des estimateurs convergents ; on utilise alors des erreurs-types robustes, ou une loi de Student pour $\eta_t$ afin de mieux rendre compte des queues épaisses.
 
 La variance conditionnelle prévue sert directement à mesurer le risque. Si le rendement de demain suit, conditionnellement au passé, la loi $\mathcal N(0,\sigma_{T+1}^2)$, la valeur en risque (\emph{value at risk}) à 99~\% d'une position de montant $V$ vaut $2{,}33\,\sigma_{T+1}V$ : c'est la perte qui n'est dépassée qu'une fois sur cent. Contrairement à une volatilité historique calculée sur une longue période, la volatilité GARCH réagit immédiatement à une période de turbulences, ce qui augmente l'exigence de fonds propres au moment où le risque s'accroît. Les indicateurs de risque d'un algorithme de trading (sous-section \lien{B.9.3}) peuvent ainsi être conditionnés à la volatilité prévue.
@@ -260,8 +278,8 @@ Sur un corrélogramme empirique, les bandes $\pm1{,}96/\sqrt{n}$ délimitent les
 \hline
 Processus & Condition & Résultat clef\\
 \hline
-MA(1) : $X_t=\mu+\varepsilon_t+\theta\varepsilon_{t-1}$ & toujours stationnaire, inversible si $|\theta|<1$ & $\rho(1)=\theta/(1+\theta^2)$, $\rho(h)=0$ pour $h\geq 2$ (\lien{6.2.1})\\
-AR(1) : $X_t=c+\phi X_{t-1}+\varepsilon_t$ & stationnaire si $|\phi|<1$ & $\mu=c/(1-\phi)$ et $\rho(h)=\phi^h$ (\lien{6.2.2})\\
+MA(1) : $X_t=\mu+v_t+\theta v_{t-1}$ & toujours stationnaire, inversible si $|\theta|<1$ & $\rho(1)=\theta/(1+\theta^2)$, $\rho(h)=0$ pour $h\geq 2$ (\lien{6.2.1})\\
+AR(1) : $X_t=c+\phi X_{t-1}+v_t$ & stationnaire si $|\phi|<1$ & $\mu=c/(1-\phi)$ et $\rho(h)=\phi^h$ (\lien{6.2.2})\\
 AR$(p)$ & racines de $\Phi$ de module $>1$ & équations de Yule-Walker (\lien{6.2.2})\\
 ARMA$(p,q)$ & racines de $\Phi$ de module $>1$ & autocorrélations amorties (\lien{6.2.3})\\
 \hline
@@ -269,7 +287,7 @@ ARMA$(p,q)$ & racines de $\Phi$ de module $>1$ & autocorrélations amorties (\li
 \end{center}
 
 Les deux autocorrélogrammes guident le choix des ordres : l'autocorrélation d'un MA$(q)$ est nulle au-delà de $q$ retards, l'autocorrélation partielle d'un AR$(p)$ est nulle au-delà de $p$ retards, et celles d'un ARMA décroissent toutes deux de façon amortie (sous-section \lien{6.2.3}). Les modèles candidats se comparent par les critères d'information, à minimiser (sous-section \lien{6.2.4}) :
-$$\text{AIC}=n\ln\widehat{\sigma}^2+2(p+q+1)\qquad\text{BIC}=n\ln\widehat{\sigma}^2+(p+q+1)\ln(n)$$
+$$\text{AIC}=n\ln\widehat{\sigma^2}+2(p+q+1)\qquad\text{BIC}=n\ln\widehat{\sigma^2}+(p+q+1)\ln(n)$$
 La meilleure prévision est l'espérance conditionnelle. Pour un AR(1), elle revient vers la moyenne à la vitesse $\phi^h$, et la variance de l'erreur de prévision tend vers la variance du processus (sous-section \lien{6.2.5}) :
 $$\widehat{X}_T(h)=\mu+\phi^h\left(X_T-\mu\right)\qquad\Var{X_{T+h}-\widehat{X}_T(h)}=\sigma^2\,\dfrac{1-\phi^{2h}}{1-\phi^2}$$
 
@@ -283,13 +301,13 @@ Une série à tendance peut être stationnaire autour d'une tendance déterminis
 Modèle & Effet d'un choc & Traitement\\
 \hline
 TS : $X_t=a+bt+u_t$, avec $u_t$ stationnaire & temporaire, retour vers la tendance & régression sur le temps\\
-DS : $\Delta X_t=b+\varepsilon_t$ & permanent, variance $t\sigma^2$ croissante & différenciation\\
+DS : $\Delta X_t=b+v_t$ & permanent, variance $t\sigma^2$ croissante & différenciation\\
 \hline
 \end{tabular}
 \end{center}
 
 Le test de Dickey-Fuller augmenté estime la régression suivante et teste $(H_0):\gamma=0$, la racine unitaire, contre $(H_1):\gamma<0$ (sous-section \lien{6.3.2}) :
-$$\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+\delta_1\Delta X_{t-1}+\cdots+\delta_k\Delta X_{t-k}+\varepsilon_t$$
+$$\Delta X_t=\alpha+\beta t+\gamma X_{t-1}+\delta_1\Delta X_{t-1}+\cdots+\delta_k\Delta X_{t-k}+v_t$$
 La statistique de Student $t_{\widehat{\gamma}}$ se compare aux valeurs critiques de Dickey-Fuller, et non à celles de la loi de Student : au niveau de 5~\%, elles valent asymptotiquement $-1{,}94$ sans constante, $-2{,}86$ avec constante et $-3{,}41$ avec constante et tendance. Le test KPSS inverse les hypothèses : son hypothèse nulle est la stationnarité.
 
 Régresser l'une sur l'autre deux séries I(1) indépendantes donne une régression fallacieuse, avec un $R^2$ élevé et des $t$ de Student trompeurs. Deux séries I(1) sont cointégrées si une combinaison linéaire $z_t=Y_t-\beta X_t$ est stationnaire. La méthode d'Engle et Granger estime $\beta$ par les MCO, puis teste la racine unitaire des résidus avec des valeurs critiques plus négatives ($-3{,}34$ à 5~\% pour deux variables et une constante) ; la dynamique s'écrit alors sous forme de modèle à correction d'erreur, avec $\lambda<0$ (sous-section \lien{6.4.2}) :
@@ -300,7 +318,7 @@ $$\Delta Y_t=\delta+\lambda\,\widehat{z}_{t-1}+\gamma_0\Delta X_t+\gamma_1\Delta
 Un VAR$(p)$ décrit la dynamique jointe de $k$ séries stationnaires, chaque variable dépendant des retards de toutes les autres ; on l'estime équation par équation par les MCO (sous-section \lien{6.4.1}). $(X_{2,t})$ ne cause pas $(X_{1,t})$ au sens de Granger lorsque tous les coefficients des retards de $X_2$ sont nuls dans l'équation de $X_1$, ce qui se teste par un test de Fisher ; cette causalité porte sur la capacité à prévoir. Les fonctions de réponse impulsionnelle décrivent l'effet d'un choc sur chaque variable au fil des périodes.
 
 Les rendements financiers sont peu autocorrélés, mais leurs carrés le sont : la volatilité forme des grappes. Le modèle GARCH(1,1) fait dépendre la variance conditionnelle du dernier choc et de la variance passée (sous-sections \lien{6.5.1} et \lien{6.5.2}) :
-$$\varepsilon_t=\sigma_t\eta_t\qquad\sigma_t^2=\omega+\alpha\varepsilon_{t-1}^2+\beta\sigma_{t-1}^2\qquad\overline{\sigma}^2=\dfrac{\omega}{1-\alpha-\beta}$$
+$$v_t=\sigma_t\eta_t\qquad\sigma_t^2=\omega+\alpha v_{t-1}^2+\beta\sigma_{t-1}^2\qquad\overline{\sigma}^2=\dfrac{\omega}{1-\alpha-\beta}$$
 Si $\alpha+\beta<1$, le processus est un bruit blanc de variance $\overline{\sigma}^2$ ; la somme $\alpha+\beta$ mesure la persistance de la volatilité, et la prévision de la variance revient vers $\overline{\sigma}^2$ à la vitesse $(\alpha+\beta)^{h-1}$. Un effet ARCH se détecte par un test de Ljung-Box sur les carrés des résidus ou par le test du multiplicateur de Lagrange d'Engle.
 
 \subsubsection{La démarche d'analyse}
