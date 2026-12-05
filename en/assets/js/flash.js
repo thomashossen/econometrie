@@ -23,7 +23,7 @@
     var B = [[R.int(-3, 4), R.int(-3, 4)], [R.int(-3, 4), R.int(-3, 4)], [R.int(-3, 4), R.int(-3, 4)]];
     var C = [[0, 0], [0, 0]];
     for (var i = 0; i < 2; i++) for (var j = 0; j < 2; j++) for (var k = 0; k < 3; k++) C[i][j] += A[i][k] * B[k][j];
-    var det = function (i, j) { return A[i].map(function (a, k) { return tx(a) + '\\times' + (B[k][j] < 0 ? '(' + tx(B[k][j]) + ')' : tx(B[k][j])); }).join('+'); };
+    var det = function (i, j) { return A[i].map(function (a, k) { return par(a) + '\\times' + par(B[k][j]); }).join('+'); };
     return {
       enonce: p('Consider the matrices \\(\\textbf{A}=' + mat(A) + '\\) and \\(\\textbf{B}=' + mat(B) + '\\). Compute the entries of \\(\\textbf{C}=\\textbf{AB}\\).'),
       champs: [num(C[0][0], 'c_{1,1}'), num(C[0][1], 'c_{1,2}'), num(C[1][0], 'c_{2,1}'), num(C[1][1], 'c_{2,2}')],
@@ -175,7 +175,7 @@
       champs: [num(M.mx, '\\overline{\\textbf{X}}'), num(M.my, '\\overline{\\textbf{Y}}'), num(M.vx, '\\widetilde{\\textbf{Var}}(\\textbf{X})'), num(M.c, '\\widetilde{\\textbf{Cov}}(\\textbf{X},\\textbf{Y})')],
       corrige: p('\\(\\overline{\\textbf{X}}=' + tx(M.mx) + '\\) and \\(\\overline{\\textbf{Y}}=' + tx(M.my) + '\\). By König-Huygens:') +
         '\\[\\widetilde{\\textbf{Var}}(\\textbf{X})=\\overline{\\textbf{X}^2}-\\overline{\\textbf{X}}^2=' + tx(M.vx + M.mx * M.mx) + '-' + tx(M.mx * M.mx) + '=' + tx(M.vx) + '\\]' +
-        '\\[\\widetilde{\\textbf{Cov}}(\\textbf{X},\\textbf{Y})=\\overline{\\textbf{XY}}-\\overline{\\textbf{X}}\\,\\overline{\\textbf{Y}}=' + tx(M.c + M.mx * M.my) + '-' + tx(M.mx * M.my) + '=' + tx(M.c) + '\\]'
+        '\\[\\widetilde{\\textbf{Cov}}(\\textbf{X},\\textbf{Y})=\\overline{\\textbf{XY}}-\\overline{\\textbf{X}}\\,\\overline{\\textbf{Y}}=' + tx(M.c + M.mx * M.my) + '-' + par(M.mx * M.my) + '=' + tx(M.c) + '\\]'
     };
   } };
 
@@ -199,8 +199,8 @@
       enonce: p('On \\(n=' + n + '\\) observations, we have \\(\\sum X_i=' + sx + '\\), \\(\\sum Y_i=' + sy + '\\), \\(\\sum X_i^2=' + sxx + '\\) and \\(\\sum X_iY_i=' + sxy + '\\). Compute \\(\\widehat{b}\\) and \\(\\widehat{a}\\) (to within 0.01).'),
       champs: [num(b, '\\widehat{b}', 0.01), num(a, '\\widehat{a}', 0.02)],
       corrige: p('The normal equations give:') +
-        '\\[\\widehat{b}=\\frac{n\\sum X_iY_i-\\sum X_i\\sum Y_i}{n\\sum X_i^2-\\left(\\sum X_i\\right)^2}=\\frac{' + n + '\\times' + sxy + '-' + sx + '\\times' + (sy < 0 ? '(' + sy + ')' : sy) + '}{' + n + '\\times' + sxx + '-' + sx + '^2}=' + tx(b, 4) + '\\]' +
-        '\\[\\widehat{a}=\\overline{\\textbf{Y}}-\\widehat{b}\\,\\overline{\\textbf{X}}=' + tx(sy / n) + '-' + tx(b, 4) + '\\times' + tx(sx / n) + '=' + tx(a, 4) + '\\]'
+        '\\[\\widehat{b}=\\frac{n\\sum X_iY_i-\\sum X_i\\sum Y_i}{n\\sum X_i^2-\\left(\\sum X_i\\right)^2}=\\frac{' + n + '\\times' + par(sxy) + '-' + par(sx) + '\\times' + par(sy) + '}{' + n + '\\times' + sxx + '-' + par(sx) + '^2}=' + tx(b, 4) + '\\]' +
+        '\\[\\widehat{a}=\\overline{\\textbf{Y}}-\\widehat{b}\\,\\overline{\\textbf{X}}=' + tx(sy / n) + '-' + par(b, 4) + '\\times' + par(sx / n) + '=' + tx(a, 4) + '\\]'
     };
   } };
 
@@ -267,8 +267,8 @@
     var b = R.real(-1.8, 1.6, 2), pc = R.pick([1, 2, 5, 10]);
     if (Math.abs(b) < 0.1) b = 0.45;
     return {
-      enonce: p('We estimate \\(\\ln(Y_i)=\\widehat{a}+' + tx(b) + '\\ln(X_i)\\). By approximately what percentage does \\(Y\\) change when \\(X\\) increases by ' + pc + '%?'),
-      champs: [num(b * pc, 'Change in Y (in %)', 0.05)],
+      enonce: p('We estimate \\(\\ln(Y_i)=\\widehat{a}' + sgn(b) + '\\ln(X_i)\\). By approximately what percentage does \\(Y\\) change when \\(X\\) increases by ' + pc + '%?'),
+      champs: [num(b * pc, '\\text{change in }Y\\text{ (in \\%)}', 0.05)],
       corrige: p('In a log-log model, the coefficient is an elasticity: \\(\\frac{\\Delta Y/Y}{\\Delta X/X}\\approx ' + tx(b) + '\\). An increase of ' + pc + '% in \\(X\\) therefore leads to a change of about \\(' + tx(b) + '\\times ' + pc + '=' + tx(b * pc) + '\\) % in \\(Y\\).') +
         p('The exact calculation gives \\((1+' + tx(pc / 100) + ')^{' + tx(b) + '}-1\\approx ' + tx(100 * (Math.pow(1 + pc / 100, b) - 1), 2) + '\\) %.')
     };
@@ -278,8 +278,8 @@
     var b = R.real(-0.12, 0.12, 3);
     if (Math.abs(b) < 0.01) b = 0.045;
     return {
-      enonce: p('We estimate \\(\\ln(Y_i)=\\widehat{a}+' + tx(b) + 'X_i\\). By approximately what percentage does \\(Y\\) change when \\(X\\) increases by one unit?'),
-      champs: [num(100 * b, 'Change in Y (in %)', 0.05)],
+      enonce: p('We estimate \\(\\ln(Y_i)=\\widehat{a}' + sgn(b) + 'X_i\\). By approximately what percentage does \\(Y\\) change when \\(X\\) increases by one unit?'),
+      champs: [num(100 * b, '\\text{change in }Y\\text{ (in \\%)}', 0.05)],
       corrige: p('In a log-level model, \\(\\frac{\\Delta Y}{Y}\\approx \\widehat{b}\\,\\Delta X\\): one more unit changes \\(Y\\) by about \\(100\\times' + tx(b) + '=' + tx(100 * b) + '\\) %. The exact calculation gives \\(\\mathrm{e}^{' + tx(b) + '}-1\\approx ' + tx(100 * (Math.exp(b) - 1), 2) + '\\) %.')
     };
   } };
@@ -340,7 +340,7 @@
     var q = S.studentQ(1 - (1 - lv) / 2, df);
     return {
       enonce: p('We have \\(\\widehat{b}_2=' + tx(b) + '\\), with standard error \\(' + tx(se) + '\\), with ' + df + ' degrees of freedom. We are given \\(t_{' + tx(1 - (1 - lv) / 2, 3) + '}(' + df + ')=' + tx(q, 3) + '\\). Give the ' + fr(100 * lv) + '% confidence interval for \\(b_2\\).'),
-      champs: [num(b - q * se, 'Lower bound', 0.005), num(b + q * se, 'Upper bound', 0.005)],
+      champs: [num(b - q * se, '\\text{lower bound}', 0.005), num(b + q * se, '\\text{upper bound}', 0.005)],
       corrige: '\\[\\left[\\widehat{b}_2-t\\,\\widehat{\\sigma}_{\\widehat{b}_2}\\,;\\,\\widehat{b}_2+t\\,\\widehat{\\sigma}_{\\widehat{b}_2}\\right]=\\left[' + tx(b) + '-' + tx(q, 3) + '\\times' + tx(se) + '\\,;\\,' + tx(b) + '+' + tx(q, 3) + '\\times' + tx(se) + '\\right]=\\left[' + tx(b - q * se, 3) + '\\,;\\,' + tx(b + q * se, 3) + '\\right]\\]' +
         p((b - q * se) * (b + q * se) > 0 ? 'The interval does not contain 0: the coefficient is significant at this level.' : 'The interval contains 0: the coefficient is not significant at this level.')
     };
@@ -501,7 +501,7 @@
       champs: [num(f, '\\widehat{X}_T(' + h + ')', 0.01), num(f - e, '\\text{lower bound}', 0.02), num(f + e, '\\text{upper bound}', 0.02)],
       corrige: p('The expectation of the process is \\(\\mu=c/(1-\\phi)=' + tx(mu) + '\\). The forecast reverts to the mean at rate \\(\\phi^h\\):') +
         '\\[\\widehat{X}_T(' + h + ')=\\mu+\\phi^{' + h + '}(X_T-\\mu)=' + tx(mu) + '+' + par(Math.pow(phi, h)) + '\\times' + par(xT - mu) + '=' + tx(f, 3) + '\\]' +
-        '\\[\\operatorname{V}\\left(X_{T+' + h + '}-\\widehat{X}_T(' + h + ')\\right)=\\sigma^2\\,\\frac{1-\\phi^{' + (2 * h) + '}}{1-\\phi^2}=' + tx(v, 4) + '\\]' +
+        '\\[\\text{\\textbf{Var}}\\left(X_{T+' + h + '}-\\widehat{X}_T(' + h + ')\\right)=\\sigma^2\\,\\frac{1-\\phi^{' + (2 * h) + '}}{1-\\phi^2}=' + tx(v, 4) + '\\]' +
         p('The 95% forecast interval is therefore \\(' + tx(f, 3) + '\\pm 1{,}96\\times\\sqrt{' + tx(v, 4) + '}\\), that is \\([' + tx(f - e, 3) + '\\,;\\,' + tx(f + e, 3) + ']\\).')
     };
   } };
@@ -525,7 +525,7 @@
     return {
       enonce: p('A series follows the model \\(X_t=' + tx(b) + '+X_{t-1}+\\varepsilon_t\\), where \\((\\varepsilon_t)\\) is a Gaussian white noise with standard deviation \\(\\sigma=' + tx(s) + '\\). The last observation is \\(X_T=' + xT + '\\). Compute the forecast at horizon \\(h=' + h + '\\) and the bounds of the 95% forecast interval.'),
       champs: [num(f, '\\widehat{X}_T(' + h + ')', 0.01), num(f - e, '\\text{lower bound}', 0.02), num(f + e, '\\text{upper bound}', 0.02)],
-      corrige: '\\[\\widehat{X}_T(' + h + ')=X_T+hb=' + xT + '+' + h + '\\times' + par(b) + '=' + tx(f) + '\\qquad\\operatorname{V}\\left(X_{T+' + h + '}-\\widehat{X}_T(' + h + ')\\right)=h\\sigma^2=' + tx(h * s * s) + '\\]' +
+      corrige: '\\[\\widehat{X}_T(' + h + ')=X_T+hb=' + xT + '+' + h + '\\times' + par(b) + '=' + tx(f) + '\\qquad\\text{\\textbf{Var}}\\left(X_{T+' + h + '}-\\widehat{X}_T(' + h + ')\\right)=h\\sigma^2=' + tx(h * s * s) + '\\]' +
         p('The 95% forecast interval is \\(' + tx(f) + '\\pm 1{,}96\\times ' + tx(s) + '\\times\\sqrt{' + h + '}\\), that is \\([' + tx(f - e, 3) + '\\,;\\,' + tx(f + e, 3) + ']\\). Its width grows like \\(\\sqrt{h}\\), without limit: there is no restoring force.')
     };
   } };
@@ -547,10 +547,10 @@
     var v = w / (1 - a), k = 3 * (1 - a * a) / (1 - 3 * a * a);
     return {
       enonce: p('The daily returns of an asset, in percent, follow the model \\(\\varepsilon_t=\\sigma_t\\eta_t\\), with \\(\\sigma_t^2=' + tx(w) + '+' + tx(a) + '\\,\\varepsilon_{t-1}^2\\) and \\((\\eta_t)\\) independent with distribution \\(\\mathcal N(0,1)\\). Compute the unconditional variance of the returns and their kurtosis coefficient.'),
-      champs: [num(v, '\\operatorname{V}(\\varepsilon_t)', 0.005), num(k, '\\text{kurtosis}', 0.01)],
-      corrige: '\\[\\operatorname{V}(\\varepsilon_t)=\\frac{\\omega}{1-\\alpha}=\\frac{' + tx(w) + '}{' + tx(1 - a) + '}=' + tx(v) + '\\]' +
+      champs: [num(v, '\\text{\\textbf{Var}}(\\varepsilon_t)', 0.005), num(k, '\\text{kurtosis}', 0.01)],
+      corrige: '\\[\\text{\\textbf{Var}}(\\varepsilon_t)=\\frac{\\omega}{1-\\alpha}=\\frac{' + tx(w) + '}{' + tx(1 - a) + '}=' + tx(v) + '\\]' +
         p('Comme \\(3\\alpha^2=' + tx(3 * a * a) + '<1\\), the fourth moment is finite and:') +
-        '\\[\\frac{\\operatorname{E}(\\varepsilon_t^4)}{\\operatorname{E}(\\varepsilon_t^2)^2}=3\\,\\frac{1-\\alpha^2}{1-3\\alpha^2}=3\\times\\frac{' + tx(1 - a * a) + '}{' + tx(1 - 3 * a * a) + '}=' + tx(k, 3) + '\\]' +
+        '\\[\\frac{\\mathbb{E}(\\varepsilon_t^4)}{\\mathbb{E}(\\varepsilon_t^2)^2}=3\\,\\frac{1-\\alpha^2}{1-3\\alpha^2}=3\\times\\frac{' + tx(1 - a * a) + '}{' + tx(1 - 3 * a * a) + '}=' + tx(k, 3) + '\\]' +
         p('The coefficient exceeds 3: the unconditional distribution of the returns has heavier tails than the normal distribution, although their conditional distribution is normal.')
     };
   } };
@@ -562,9 +562,9 @@
     var sbar = w / (1 - a - b), s21 = w + a * eT * eT + b * s2T, fh = sbar + Math.pow(a + b, h - 1) * (s21 - sbar), VaR = 2.33 * Math.sqrt(s21) / 100 * 1e6;
     return {
       enonce: p('The daily returns of a portfolio, in percent, follow a GARCH(1,1): \\(\\sigma_t^2=' + tx(w) + '+' + tx(a) + '\\,\\varepsilon_{t-1}^2+' + tx(b) + '\\,\\sigma_{t-1}^2\\). On day \\(T\\), \\(\\varepsilon_T=' + tx(eT) + '\\) was observed and \\(\\sigma_T^2=' + tx(s2T) + '\\) is known. Compute the unconditional variance, tomorrow’s conditional variance, its forecast at horizon \\(h=' + h + '\\), then the one-day 99% value at risk, in euros, of a position of 1 million euros.'),
-      champs: [num(sbar, '\\overline{\\sigma}^2', 0.005), num(s21, '\\sigma_{T+1}^2', 0.005), num(fh, '\\operatorname{E}(\\sigma_{T+' + h + '}^2|\\mathcal F_T)', 0.005), num(VaR, '\\text{VaR}', 50)],
+      champs: [num(sbar, '\\overline{\\sigma}^2', 0.005), num(s21, '\\sigma_{T+1}^2', 0.005), num(fh, '\\mathbb{E}(\\sigma_{T+' + h + '}^2|\\mathcal F_T)', 0.005), num(VaR, '\\text{VaR}', 50)],
       corrige: '\\[\\overline{\\sigma}^2=\\frac{\\omega}{1-\\alpha-\\beta}=\\frac{' + tx(w) + '}{' + tx(1 - a - b) + '}=' + tx(sbar) + '\\qquad\\sigma_{T+1}^2=' + tx(w) + '+' + tx(a) + '\\times' + par(eT) + '^2+' + tx(b) + '\\times' + tx(s2T) + '=' + tx(s21) + '\\]' +
-        '\\[\\operatorname{E}(\\sigma_{T+' + h + '}^2|\\mathcal F_T)=\\overline{\\sigma}^2+(\\alpha+\\beta)^{' + (h - 1) + '}\\left(\\sigma_{T+1}^2-\\overline{\\sigma}^2\\right)=' + tx(fh) + '\\]' +
+        '\\[\\mathbb{E}(\\sigma_{T+' + h + '}^2|\\mathcal F_T)=\\overline{\\sigma}^2+(\\alpha+\\beta)^{' + (h - 1) + '}\\left(\\sigma_{T+1}^2-\\overline{\\sigma}^2\\right)=' + tx(fh) + '\\]' +
         p('Tomorrow’s volatility is \\(\\sigma_{T+1}=\\sqrt{' + tx(s21) + '}=' + tx(Math.sqrt(s21)) + '\\)%, and the 99% value at risk is \\(2.33\\times' + tx(Math.sqrt(s21)) + '\\,\\%\\times 1\\,000\\,000=' + tx(VaR, 0) + '\\) euros. The persistence \\(\\alpha+\\beta=' + tx(a + b) + '\\) measures the speed at which the forecast reverts to \\(\\overline{\\sigma}^2\\).')
     };
   } };
@@ -734,7 +734,7 @@
     return {
       enonce: p('The fixed effects estimator of a coefficient is ' + tx(bfe) + ', with variance ' + tx(vfe, 4) + '; the random effects estimator is ' + tx(bre) + ', with variance ' + tx(vre, 4) + '. Compute the Hausman statistic and conclude at the 5% level (the quantile of the \\(\\chi^2(1)\\) distribution is 3.84).'),
       champs: [num(H, 'H', Math.max(0.01, H * 0.005)), choix(H > 3.841 ? 0 : 1, '\\text{decision}', ['fixed effects', 'random effects'])],
-      corrige: '\\[H=\\frac{(\\widehat{b}_{\\text{FE}}-\\widehat{b}_{\\text{RE}})^2}{\\text{Var}(\\widehat{b}_{\\text{FE}})-\\text{Var}(\\widehat{b}_{\\text{RE}})}=\\frac{(' + tx(bfe - bre, 2) + ')^2}{' + tx(vfe - vre, 4) + '}=' + tx(H, 3) + '\\]' +
+      corrige: '\\[H=\\frac{(\\widehat{b}_{\\text{FE}}-\\widehat{b}_{\\text{RE}})^2}{\\text{\\textbf{Var}}(\\widehat{b}_{\\text{FE}})-\\text{\\textbf{Var}}(\\widehat{b}_{\\text{RE}})}=\\frac{(' + tx(bfe - bre, 2) + ')^2}{' + tx(vfe - vre, 4) + '}=' + tx(H, 3) + '\\]' +
         p(H > 3.841 ? 'The null hypothesis is rejected: the individual effects are correlated with the regressors, and fixed effects are retained.' : 'The null hypothesis is not rejected: random effects, which are more precise, can be retained.')
     };
   } };
@@ -884,7 +884,7 @@
     var champs = ex.champs.map(function (f, i) {
       var lab = window.katex ? katex.renderToString(f.label, { throwOnError: false }) : f.label;
       if (f.type === 'choix') {
-        return '<label>' + ECO.esc(f.label) + ' <select data-i="' + i + '"><option value="">—</option>' + f.options.map(function (o, k) { return '<option value="' + k + '">' + ECO.esc(o) + '</option>'; }).join('') + '</select></label>';
+        return '<label>' + (/\\/.test(f.label) && window.katex ? katex.renderToString(f.label, { throwOnError: false }) : ECO.esc(f.label)) + ' <select data-i="' + i + '"><option value="">—</option>' + f.options.map(function (o, k) { return '<option value="' + k + '">' + ECO.esc(o) + '</option>'; }).join('') + '</select></label>';
       }
       return '<label>' + lab + ' =<input type="text" inputmode="decimal" autocomplete="off" data-i="' + i + '"></label>';
     }).join('');

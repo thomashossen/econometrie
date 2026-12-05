@@ -1322,8 +1322,8 @@ FIG_PLACE = {
     ('2.4.3', 'gauss-markov'): ('details', 1),
     ('2.6.4', 'logistique'): ('p', 2),
     ('3.1.1', 'biais-omission'): ('p', 3),
-    ('3.5.2', 'hetero-3d'): ('p', 1),
-    ('3.5.2', 'mcp'): ('p', 3),
+    ('3.5.2', 'hetero-3d'): ('p', 2, 'apres-formule'),
+    ('3.5.2', 'mcp'): ('p', 4),
     ('3.5.3', 'autocorrelation'): ('p', 2),
     ('3.5.3', 'formes-series'): ('ul', 2),
     ('B.7.4', 'kmeans'): ('p', 3),
@@ -1382,13 +1382,23 @@ def figures_dans_le_texte(soup, p):
         regle = FIG_PLACE.get((p['num'], fid))
         cible = None
         if regle:
-            balise, rang = regle
+            balise, rang = regle[:2]
             nom, _p, classe = balise.partition('.')
             vus = [k for k in enfants if k.name == nom and (not classe or classe in (k.get('class') or []))]
             if len(vus) >= rang:
                 cible = vus[rang - 1]
             else:
                 print('FIGURE SANS ANCRE', p['num'], fid, regle)
+        if cible is not None and len(regle) > 2 and regle[2] == 'apres-formule':
+            # la figure vient juste après la formule centrée du paragraphe, qui est coupé en deux
+            disp = cible.find(class_='katex-display', recursive=False)
+            if disp is not None and disp.next_sibling is not None:
+                suite = soup.new_tag('p')
+                for x in list(disp.next_siblings):
+                    suite.append(x.extract())
+                if isinstance(suite.contents[0], NavigableString):
+                    suite.contents[0].replace_with(NavigableString(str(suite.contents[0]).lstrip()))
+                cible.insert_after(suite)
         if cible is not None:
             # plusieurs figures au même endroit : dans l'ordre de C.FIGURES
             dernier = places.get(id(cible), cible)
@@ -1655,8 +1665,8 @@ def colle_ponctuation(soup):
         m = re.match(r'[\u00a0\u202f]?[%,.;:!?)»\]]+', str(nxt))
         if not m:
             continue
-        if len(k.select('.base')) <= 3:
-            # formule courte : la formule et sa ponctuation forment un bloc insécable
+        if len(k.select('.base')) <= 3 or 'math-tasse' in (k.get('class') or []):
+            # formule courte, ou formule tassée (bloc déjà insécable) : la formule et sa ponctuation forment un bloc insécable
             # (le gluon seul ne suffit pas toujours à Chromium après une boîte en ligne)
             bloc = soup.new_tag('span', attrs={'class': 'colle'})
             k.replace_with(bloc)
@@ -1686,6 +1696,39 @@ def colle_ponctuation(soup):
                 nxt.extract()
         else:
             nxt.replace_with(NavigableString('\u2060' + str(nxt)))
+    # parenthèse ou crochet ouvrant juste avant une formule : il ne reste jamais seul en fin de ligne
+    for t in list(soup.find_all(string=re.compile(r'[(\[]$'))):
+        if t.find_parent(class_='katex') or t.find_parent(['pre', 'code']):
+            continue
+        k = t.next_sibling
+        if getattr(k, 'name', None) != 'span':
+            continue
+        cl = k.get('class') or []
+        if not ('colle' in cl or 'math-tasse' in cl or 'katex' in cl):
+            continue
+        ouvrant = str(t)[-1]
+        if 'colle' in cl:
+            k.insert(0, NavigableString(ouvrant))
+        elif 'katex' in cl and len(k.select('.katex-html > .base')) > 3:
+            premier = k.select('.katex-html > .base')[0]
+            enveloppe = soup.new_tag('span', attrs={'class': 'katex'})
+            corps = soup.new_tag('span', attrs={'class': 'katex-html', 'aria-hidden': 'true'})
+            enveloppe.append(corps)
+            corps.append(premier.extract())
+            bloc = soup.new_tag('span', attrs={'class': 'colle'})
+            bloc.append(NavigableString(ouvrant))
+            bloc.append(enveloppe)
+            k.insert_before(bloc)
+        else:
+            bloc = soup.new_tag('span', attrs={'class': 'colle'})
+            k.replace_with(bloc)
+            bloc.append(NavigableString(ouvrant))
+            bloc.append(k)
+        reste = str(t)[:-1]
+        if reste:
+            t.replace_with(NavigableString(reste))
+        else:
+            t.extract()
 
 
 def ep_html(num):

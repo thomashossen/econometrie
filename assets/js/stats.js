@@ -109,11 +109,16 @@
 
   /* rendu des formules \( … \) et \[ … \] dans une chaîne HTML */
   ECO.tex = function (html) {
+    // une virgule décimale écrite pour une formule ({,}) mais placée dans le texte s'affiche normalement
+    html = String(html).replace(/(\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\))|\{,\}/g, function (m, maths) { return maths || ','; });
     if (!window.katex) return html;
     return String(html).replace(/\\\[([\s\S]+?)\\\]/g, function (m, t) {
       try { return katex.renderToString(t, { displayMode: true, throwOnError: false }); } catch (e) { return t; }
-    }).replace(/\\\(([\s\S]+?)\\\)/g, function (m, t) {
-      try { return katex.renderToString(t, { throwOnError: false }); } catch (e) { return t; }
+    }).replace(/\\\(([\s\S]+?)\\\)([\u00a0\u202f ]?[%,.;:!?)\]»]+)?/g, function (m, t, ponct) {
+      var r;
+      try { r = katex.renderToString(t, { throwOnError: false }); } catch (e) { r = t; }
+      // la ponctuation qui suit une formule ne commence jamais une ligne
+      return ponct ? '<span class="colle">' + r + ponct + '</span>' : r;
     });
   };
 })();

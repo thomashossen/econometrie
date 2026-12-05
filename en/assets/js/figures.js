@@ -2490,7 +2490,7 @@
     lien([rho.inp, force.inp], update);
     nouveau.addEventListener('click', function () { seed = graine(); update(); });
     update();
-    caption(fig, '200 observations of Y = X + u are simulated, where X is correlated with the disturbance u. The least squares line (in red) moves away from the true line (in dashed black) all the more as this correlation is strong, whatever the sample size. The instrument Z, correlated with X but not with u, gives the instrumental variables slope (in blue), Cov(Z, Y)/Cov(Z, X), close to the true one. With a weak instrument, this slope becomes very unstable from one sample to another.');
+    caption(fig, '200 observations of Y = X + u are simulated, where X is correlated with the disturbance u. The least squares line (in red) moves away from the true line (in dashed black) all the more as this correlation is strong, whatever the sample size. The instrument Z, correlated with X but not with u, gives the instrumental variables slope (in blue), <b>Cov</b>(Z, Y)/<b>Cov</b>(Z, X), close to the true one. With a weak instrument, this slope becomes very unstable from one sample to another.');
   };
 
   /* ---- Économétrie : convergence de l'estimateur des MCO ---- */

@@ -340,3 +340,4 @@ R += [
     (C3, "alors on privilégiera la régression \\emph{ridge}.\n", "alors on privilégiera la régression \\emph{ridge}." + _LASSO + "\n"),
 ]
 R.append((C3, "\\subsection{La régression \\emph{ridge}}", "\\subsection{Les régressions \\emph{ridge} et \\emph{lasso}}"))
+

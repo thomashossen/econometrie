@@ -2490,7 +2490,7 @@
     lien([rho.inp, force.inp], update);
     nouveau.addEventListener('click', function () { seed = graine(); update(); });
     update();
-    caption(fig, 'On simule 200 observations de Y = X + u, où X est corrélée avec la perturbation u. La droite des moindres carrés (en rouge) s’écarte de la vraie droite (en pointillés noirs) d’autant plus que cette corrélation est forte, quelle que soit la taille de l’échantillon. L’instrument Z, corrélé avec X mais pas avec u, donne la pente des variables instrumentales (en bleu), Cov(Z, Y)/Cov(Z, X), proche de la vraie. Avec un instrument faible, cette pente devient très instable d’un échantillon à l’autre.');
+    caption(fig, 'On simule 200 observations de Y = X + u, où X est corrélée avec la perturbation u. La droite des moindres carrés (en rouge) s’écarte de la vraie droite (en pointillés noirs) d’autant plus que cette corrélation est forte, quelle que soit la taille de l’échantillon. L’instrument Z, corrélé avec X mais pas avec u, donne la pente des variables instrumentales (en bleu), <b>Cov</b>(Z, Y)/<b>Cov</b>(Z, X), proche de la vraie. Avec un instrument faible, cette pente devient très instable d’un échantillon à l’autre.');
   };
 
   /* ---- Économétrie : convergence de l'estimateur des MCO ---- */

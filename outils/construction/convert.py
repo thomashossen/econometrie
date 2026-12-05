@@ -311,6 +311,17 @@ def _table_fisher(niveau):
 
 # Tables de Fisher : une seule table par niveau de risque ; intertitres sans lettre
 # (les \\input sont déjà inclus : on reconnaît les tables à leur contenu)
+# Économétrie 5.1.3 : la remarque signalée par un astérisque dans l'application à l'assurance devient une note de bas de page
+def _note_assurance(m):
+    note = re.sub(r'\\vspace\{-?\d+pt\}', '', m.group(3))
+    note = re.sub(r'\s*\$\$(.*?)\$\$\s*', lambda x: ' $' + x.group(1).replace('[X=k]', '[N=k]') + '$. ', note, flags=re.S)
+    note = re.sub(r'\s+', ' ', note).strip()
+    return m.group(1) + '\\footnote{' + note + '})' + m.group(2).rstrip() + '\n\\end{appli}'
+
+
+RETOUCHES.append(('chap05_master.tex', r'(\$Y\$ continue)\*\)(.*?)\\rule\{2in\}\{0\.5pt\}\s*\\setstretch\{1\.0\}\s*\\footnotesize\{\* (.*?)\}\s*\\end\{appli\}', _note_assurance))
+# Économétrie 3.6.2 : deux retours à la ligne manquants dans les calculs de MP et de PM
+RETOUCHES.append(('chap03_modele_lineaire_multiple.tex', r'(\\textbf\{X\}\^T)\n(&=)', r'\1\\\\\n\2'))
 # Économétrie appliquée 1.3 : l'encadré « Ce qu'il faut retenir du chapitre » est repris dans la page de conclusion 1.4 (plus/fiche_ea1.tex)
 RETOUCHES.append(('chap97_exercices.tex', r'\\bigskip\s*\\begin\{retenir\}\s*Pour réaliser une \\og bonne\\fg\{\} étude économétrique.*?\\end\{retenir\}', ''))
 RETOUCHES.append(('chap99_annexes.tex', r'\\newpage\s*\\paragraph\{[abc]\) Niveau de risque [^\n]*?\(suite\)\.\}.*?\\end\{table\}', ''))
@@ -766,6 +777,11 @@ def main():
     for p in pages:
         if p.get('course') == 'data-mining' and p.get('body') and p.get('num') in set(DMP.TITRES) | set(DMP.RENOMMER):
             p['body'] = DMP.restructurer(p['num'], p['body'])
+    # cours d'économétrie : parties numérotées dans les pages longues (eco_parties.py)
+    import eco_parties as ECP
+    for p in pages:
+        if p.get('course') == 'econometrie' and p.get('body') and p.get('num') in ECP.TITRES:
+            p['body'] = ECP.restructurer(p['num'], p['body'])
     if LANG == 'en':
         from i18n import traduire as TRAD
         TRAD.traduire_pages(pages)
