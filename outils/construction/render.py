@@ -373,7 +373,7 @@ def questions_corrige(soup):
         for k in kids[kids.index(debut):]:
             n = numero(k)
             if n:
-                li = soup.new_tag('li', attrs={'data-l': n})
+                li = soup.new_tag('li', attrs={'data-l': chr(96 + int(n))})  # questions d'exercice : (a), (b), (c)…
                 ol.append(li)
                 k.find('span', class_='smallcaps').extract()
                 if k.contents and isinstance(k.contents[0], NavigableString):
@@ -861,7 +861,7 @@ def paras(s):
 
     def fermer(liste):
         return '<ol class="sousq">%s</ol>' % ''.join(
-            '<li data-l="%s">%s</li>' % (lab, ''.join(bloc(x) for x in corps)) for lab, corps in liste[1])
+            '<li data-l="%s">%s</li>' % (chr(96 + int(lab)) if lab.isdigit() else lab, ''.join(bloc(x) for x in corps)) for lab, corps in liste[1])
     for x in re.split(r'\n\s*\n', s):
         x = x.strip()
         if not x:
@@ -1319,7 +1319,7 @@ FIG_TITRES = {k: _(v) for k, v in FIG_TITRES.items()}
 # la figure se place à la fin du texte du cours.
 FIG_PLACE = {
     ('1.2.1', 'matrice-aire'): ('p', 8),
-    ('1.3.1c', 'derivee-tangente'): ('p', 1),
+    ('1.3.1b', 'derivee-tangente'): ('apres-texte', 'admet une limite réelle lorsque'),
     ('1.4.2a', 'lois-usuelles'): ('ul', 2),
     ('5.2.1', 'mco-convergence'): ('p', 3),
     ('5.2.2', 'vi-biais'): ('p', 4),
@@ -1359,7 +1359,7 @@ FIG_PLACE = {
     ('2.4.3', 'gauss-markov'): ('details', 1),
     ('2.6.4', 'logistique'): ('p', 2),
     ('3.1.1', 'biais-omission'): ('p', 3),
-    ('3.5.2', 'hetero-3d'): ('p', 2, 'apres-formule'),
+    ('2.1.3', 'hetero-3d'): ('apres-texte', 'est homogène sur tout le spectre'),
     ('3.5.2', 'mcp'): ('p', 4),
     ('3.5.3', 'autocorrelation'): ('p', 2),
     ('3.5.3', 'formes-series'): ('ul', 2),
@@ -1383,8 +1383,8 @@ FIG_PLACE = {
     ('B.2.4i', 'dependance-partielle'): ('apres-texte', 'La figure suivante le montre sur un modèle simulé'),
     ('4.2.4', 'cusum'): ('apres-texte', 'montre la trajectoire de la somme cumulée et la bande de confiance'),
     ('4.2.5', 'prevision'): ('p', 3),
-    ('4.3.1', 'ar1'): ('p', 1),
-    ('4.3.1', 'dw-zones'): ('p', 6),
+    ('4.3.1', 'ar1'): ('apres-texte', 'Il vient donc bien'),
+    ('4.3.1', 'dw-zones'): ('apres-texte', 'est donc inconclusive'),
     ('4.4.2', 'heteroscedasticite'): ('p', 2),
     ('B.3.1', 'anova'): ('div.tableau', 1),
     ('B.4.2', 'acp-rotation'): ('figure', 1),
@@ -1620,6 +1620,11 @@ def sommaire_html(p, soup, extra_toc):
         if h.find_parent(class_='footnotes'):
             continue
         hc = BeautifulSoup(str(h), 'html.parser')
+        for k in hc.select('.katex'):
+            # formule d'un titre : écrite en texte simple (R², comme pour les titres des énoncés), et non par le
+            # texte des boîtes KaTeX, qui sépare les exposants (« R 2 »)
+            if not k.find_parent(class_='katex'):
+                k.replace_with(NavigableString(plain(str(k))))
         for k in hc.select('.katex-mathml, annotation'):
             k.decompose()   # formules : seul le rendu visible compte (pas le code LaTeX ni le MathML)
         txt = re.sub(r'\s+', ' ', hc.get_text(' ', strip=True)).strip()

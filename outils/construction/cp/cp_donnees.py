@@ -44,9 +44,9 @@ FIN['7.1.1'] = [(r"""Un assureur modélise le nombre annuel de sinistres \(Y_i\)
 (d) Dans l'échantillon, la moyenne de \(Y_i\) vaut 0,25 et sa variance 0,40. Qu'en conclure, et que faire ?""",
                  r"""(a) On a \(A_i=3\) et \(U_i=1\), donc \(\widehat{\lambda}=\exp(-1{,}2-0{,}15\times 3+0{,}4)=\exp(-1{,}25)\approx 0{,}287\) sinistre par an.
 
-(b) \(\exp(0{,}4)\approx 1{,}49\) : à âge égal, conduire en ville multiplie le nombre moyen de sinistres par 1,49, soit une hausse de 49 %. \(\exp(-0{,}15)\approx 0{,}86\) : dix ans de plus réduisent le nombre moyen de sinistres de 14 %.
+(b) On a \(\exp(0{,}4)\approx 1{,}49\) : à âge égal, conduire en ville multiplie le nombre moyen de sinistres par 1,49, soit une hausse de 49 %. On a \(\exp(-0{,}15)\approx 0{,}86\) : dix ans de plus réduisent le nombre moyen de sinistres de 14 %.
 
-(c) \(\P(Y=0)=\mathrm{e}^{-\widehat{\lambda}}=\mathrm{e}^{-0{,}287}\approx 0{,}75\).
+(c) On a \(\P(Y=0)=\mathrm{e}^{-\widehat{\lambda}}=\mathrm{e}^{-0{,}287}\approx 0{,}75\).
 
 (d) La variance dépasse nettement la moyenne, alors que le modèle de Poisson les suppose égales (une fois les variables explicatives prises en compte) : les données semblent surdispersées. On le vérifie par le test de Cameron et Trivedi ; si la surdispersion est confirmée, on garde les coefficients mais on utilise des écarts-types robustes, ou l'on estime un modèle binomial négatif.""")]
 FIN_EN['7.1.1'] = [(r"""An insurer models the annual number of claims \(Y_i\) of a policyholder with a Poisson model, with an intercept, the driver's age in decades \(A_i\) and an indicator \(U_i\) of urban driving. The estimation gives \(\widehat{b}_0=-1.2\), \(\widehat{b}_A=-0.15\) and \(\widehat{b}_U=0.4\).
@@ -60,9 +60,9 @@ FIN_EN['7.1.1'] = [(r"""An insurer models the annual number of claims \(Y_i\) of
 (d) In the sample, the mean of \(Y_i\) is 0.25 and its variance 0.40. What can be concluded, and what should be done?""",
                     r"""(a) We have \(A_i=3\) and \(U_i=1\), so \(\widehat{\lambda}=\exp(-1.2-0.15\times 3+0.4)=\exp(-1.25)\approx 0.287\) claims per year.
 
-(b) \(\exp(0.4)\approx 1.49\): at equal age, driving in town multiplies the mean number of claims by 1.49, an increase of 49%. \(\exp(-0.15)\approx 0.86\): ten more years reduce the mean number of claims by 14%.
+(b) We have \(\exp(0.4)\approx 1.49\): at equal age, driving in town multiplies the mean number of claims by 1.49, an increase of 49%. We have \(\exp(-0.15)\approx 0.86\): ten more years reduce the mean number of claims by 14%.
 
-(c) \(\P(Y=0)=\mathrm{e}^{-\widehat{\lambda}}=\mathrm{e}^{-0.287}\approx 0.75\).
+(c) We have \(\P(Y=0)=\mathrm{e}^{-\widehat{\lambda}}=\mathrm{e}^{-0.287}\approx 0.75\).
 
 (d) The variance clearly exceeds the mean, whereas the Poisson model assumes they are equal (once the explanatory variables are taken into account): the data seem overdispersed. This is checked with the Cameron and Trivedi test; if overdispersion is confirmed, the coefficients are kept but robust standard errors are used, or a negative binomial model is estimated.""")]
 TITRES['7.1.1'] = ['nombre de sinistres et modèle de Poisson']
@@ -102,7 +102,7 @@ FIN['7.1.2'] = [(r"""On estime un modèle Tobit des heures hebdomadaires de bén
 (c) Calculer l'effet marginal d'une année d'âge supplémentaire sur l'espérance de ses heures de bénévolat, et le comparer au coefficient.""",
                  r"""(a) On a \(z_i=-1/4=-0{,}25\) et \(\P(Y_i>0)=\Phi(z_i)\approx 0{,}401\).
 
-(b) \(\mathbb{E}[Y_i]=\Phi(z_i)\,\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{\sigma}\varphi(z_i)\approx 0{,}401\times(-1)+4\times 0{,}387\approx 1{,}147\) heure. Sachant qu'il fait du bénévolat, \(\mathbb{E}[Y_i\,|\,Y_i>0]=\mathbb{E}[Y_i]/\P(Y_i>0)\approx 1{,}147/0{,}401\approx 2{,}86\) heures, ce que l'on retrouve par la formule \(-1+4\times 0{,}387/0{,}401\).
+(b) On a \(\mathbb{E}[Y_i]=\Phi(z_i)\,\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{\sigma}\varphi(z_i)\approx 0{,}401\times(-1)+4\times 0{,}387\approx 1{,}147\) heure. Sachant qu'il fait du bénévolat, \(\mathbb{E}[Y_i\,|\,Y_i>0]=\mathbb{E}[Y_i]/\P(Y_i>0)\approx 1{,}147/0{,}401\approx 2{,}86\) heures, ce que l'on retrouve par la formule \(-1+4\times 0{,}387/0{,}401\).
 
 (c) L'effet marginal vaut \(\Phi(z_i)\,\widehat{b}_{\text{âge}}\approx 0{,}401\times 0{,}2\approx 0{,}080\) heure par année d'âge, soit environ 40 % du coefficient : le coefficient mesure l'effet sur la variable latente, dont seule la partie positive est observée.""")]
 FIN_EN['7.1.2'] = [(r"""A Tobit model of weekly volunteering hours \(Y_i\), zero for 70% of individuals, is estimated. For a given individual, the estimated index is \(\textbf{x}_i^T\widehat{\textbf{b}}=-1\), with \(\widehat{\sigma}=4\). The coefficient of age, in years, is \(\widehat{b}_{\text{age}}=0.2\). We give \(\Phi(-0.25)\approx 0.401\) and \(\varphi(0.25)\approx 0.387\).
@@ -114,7 +114,7 @@ FIN_EN['7.1.2'] = [(r"""A Tobit model of weekly volunteering hours \(Y_i\), zero
 (c) Compute the marginal effect of one more year of age on the expectation of his volunteering hours, and compare it with the coefficient.""",
                     r"""(a) We have \(z_i=-1/4=-0.25\) and \(\P(Y_i>0)=\Phi(z_i)\approx 0.401\).
 
-(b) \(\mathbb{E}[Y_i]=\Phi(z_i)\,\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{\sigma}\varphi(z_i)\approx 0.401\times(-1)+4\times 0.387\approx 1.147\) hours. Given that he volunteers, \(\mathbb{E}[Y_i\,|\,Y_i>0]=\mathbb{E}[Y_i]/\P(Y_i>0)\approx 1.147/0.401\approx 2.86\) hours, which is also obtained by the formula \(-1+4\times 0.387/0.401\).
+(b) We have \(\mathbb{E}[Y_i]=\Phi(z_i)\,\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{\sigma}\varphi(z_i)\approx 0.401\times(-1)+4\times 0.387\approx 1.147\) hours. Given that he volunteers, \(\mathbb{E}[Y_i\,|\,Y_i>0]=\mathbb{E}[Y_i]/\P(Y_i>0)\approx 1.147/0.401\approx 2.86\) hours, which is also obtained by the formula \(-1+4\times 0.387/0.401\).
 
 (c) The marginal effect is \(\Phi(z_i)\,\widehat{b}_{\text{age}}\approx 0.401\times 0.2\approx 0.080\) hours per year of age, about 40% of the coefficient: the coefficient measures the effect on the latent variable, only the positive part of which is observed.""")]
 TITRES['7.1.2'] = ['probabilité, espérance et effet marginal dans un modèle Tobit']
@@ -125,26 +125,26 @@ P['7.1.3'] = dict(
     retenir=['Lorsque \\(Y_i\\) n’est observée que pour un sous-échantillon qui s’est sélectionné lui-même, l’espérance sur ce sous-échantillon contient le terme \\(\\rho\\sigma\\lambda(\\textbf{z}_i^T\\textbf{g})\\), où \\(\\lambda=\\varphi/\\Phi\\) est l’inverse du ratio de Mills.',
              'La correction de Heckman estime un probit de sélection, puis ajoute \\(\\widehat{\\lambda}_i\\) à la régression de \\(Y_i\\) sur l’échantillon sélectionné ; le test de nullité de son coefficient teste l’absence de biais de sélection.',
              'Une identification solide demande une restriction d’exclusion : une variable qui influence la sélection sans influencer directement \\(Y_i\\).'],
-    qcm=[('Les moindres carrés sur l’échantillon sélectionné sont biaisés lorsque :', ['\\(\\rho=0\\)', '\\(\\rho\\neq 0\\) et l’inverse du ratio de Mills est corrélé aux variables explicatives', 'l’échantillon est grand', 'l’équation de sélection est un probit'], 1,
+    qcm=[('Les moindres carrés sur l’échantillon sélectionné sont biaisés lorsque :', ['\\(\\rho=0\\)', r"""\(\rho\neq 0\) et l’inverse du ratio de Mills est corrélé aux variables explicatives""", 'l’échantillon est grand', 'l’équation de sélection est un probit'], 1,
           'Le terme omis est \\(\\rho\\sigma\\lambda(\\textbf{z}_i^T\\textbf{g})\\) : il est nul si \\(\\rho=0\\), et ne biaise les coefficients que s’il est corrélé à \\(\\textbf{x}_i\\).'),
          ('Dans la seconde étape de la méthode de Heckman, le coefficient de \\(\\widehat{\\lambda}_i\\) estime :', ['\\(\\rho\\)', '\\(\\sigma\\)', '\\(\\rho\\sigma\\)', '\\(\\textbf{g}\\)'], 2,
           'D’après l’espérance sur l’échantillon sélectionné, \\(\\lambda\\) est multipliée par \\(\\rho\\sigma\\).'),
          ('Pourquoi la variance de la perturbation de l’équation de sélection est-elle fixée à 1 ?', ['Par commodité de calcul seulement', 'Parce que seul le signe de la variable latente de sélection est observé', 'Parce que la sélection est aléatoire', 'Parce que \\(\\rho=1\\)'], 1,
           'Multiplier \\(\\textbf{g}\\) et \\(v_i\\) par la même constante positive ne change pas \\(D_i\\) : l’échelle n’est pas identifiée.'),
          ('Sans restriction d’exclusion, le modèle de Heckman n’est identifié que par la non-linéarité de \\(\\lambda\\), et les estimations sont souvent très imprécises.', VF, 0,
-          '\\(\\widehat{\\lambda}_i\\) est alors une fonction presque linéaire de \\(\\textbf{x}_i\\) sur l’étendue des données, donc très corrélée avec elles.')])
+          r"""On remarque que \(\widehat{\lambda}_i\) est alors une fonction presque linéaire de \(\textbf{x}_i\) sur l’étendue des données, donc très corrélée avec elles.""")])
 P_EN['7.1.3'] = dict(
     retenir=['When \\(Y_i\\) is observed only for a self-selected subsample, the expectation on this subsample contains the term \\(\\rho\\sigma\\lambda(\\textbf{z}_i^T\\textbf{g})\\), where \\(\\lambda=\\varphi/\\Phi\\) is the inverse Mills ratio.',
              'Heckman’s correction estimates a selection probit, then adds \\(\\widehat{\\lambda}_i\\) to the regression of \\(Y_i\\) on the selected sample; the test of nullity of its coefficient tests the absence of selection bias.',
              'Solid identification requires an exclusion restriction: a variable that influences selection without directly influencing \\(Y_i\\).'],
-    qcm=[('Least squares on the selected sample are biased when:', ['\\(\\rho=0\\)', '\\(\\rho\\neq 0\\) and the inverse Mills ratio is correlated with the explanatory variables', 'the sample is large', 'the selection equation is a probit'], 1,
+    qcm=[('Least squares on the selected sample are biased when:', ['\\(\\rho=0\\)', r"""\(\rho\neq 0\) and the inverse Mills ratio is correlated with the explanatory variables""", 'the sample is large', 'the selection equation is a probit'], 1,
           'The omitted term is \\(\\rho\\sigma\\lambda(\\textbf{z}_i^T\\textbf{g})\\): it is zero if \\(\\rho=0\\), and biases the coefficients only if it is correlated with \\(\\textbf{x}_i\\).'),
          ('In the second step of Heckman’s method, the coefficient of \\(\\widehat{\\lambda}_i\\) estimates:', ['\\(\\rho\\)', '\\(\\sigma\\)', '\\(\\rho\\sigma\\)', '\\(\\textbf{g}\\)'], 2,
           'From the expectation on the selected sample, \\(\\lambda\\) is multiplied by \\(\\rho\\sigma\\).'),
          ('Why is the variance of the disturbance of the selection equation set to 1?', ['For computational convenience only', 'Because only the sign of the latent selection variable is observed', 'Because selection is random', 'Because \\(\\rho=1\\)'], 1,
           'Multiplying \\(\\textbf{g}\\) and \\(v_i\\) by the same positive constant does not change \\(D_i\\): the scale is not identified.'),
          ('Without an exclusion restriction, the Heckman model is identified only by the non-linearity of \\(\\lambda\\), and the estimates are often very imprecise.', VF_EN, 0,
-          '\\(\\widehat{\\lambda}_i\\) is then an almost linear function of \\(\\textbf{x}_i\\) over the range of the data, hence highly correlated with them.')])
+          r"""Note that \(\widehat{\lambda}_i\) is then an almost linear function of \(\textbf{x}_i\) over the range of the data, hence highly correlated with them.""")])
 FIN['7.1.3'] = [(r"""Un chercheur estime l'effet d'une formation sur le salaire horaire, en logarithme, à partir des seules personnes en emploi. La participation à l'emploi est modélisée par un probit qui contient, outre les variables de l'équation de salaire, le nombre d'enfants de moins de six ans. La seconde étape de la méthode de Heckman donne un coefficient de 0,12 pour la formation, contre 0,18 par les moindres carrés sans correction, et un coefficient de 0,30 pour l'inverse du ratio de Mills, avec une statistique de Student de 2,5.
 
 (a) Expliquer pourquoi l'échantillon des personnes en emploi peut conduire à un biais de sélection.
@@ -214,7 +214,7 @@ FIN['7.2.1'] = [(r"""On observe les cinq valeurs \(2\), \(3\), \(5\), \(8\) et \
 (c) Pour \(\tau=0{,}8\), on pose \(S_\tau(q)=\sum_{i=1}^5\rho_\tau(y_i-q)\). Montrer que la pente de \(S_\tau\) sur un intervalle où \(m\) observations sont inférieures à \(q\) vaut \(m-5\tau\). Où \(S_\tau\) est-elle minimale ?""",
                  r"""(a) La moyenne vaut \(38/5=7{,}6\) et la médiane 5. Si la dernière valeur passait de 20 à 200, la moyenne passerait à 43,6 alors que la médiane resterait égale à 5 : la moyenne est bien plus sensible aux valeurs extrêmes.
 
-(b) Sur chaque intervalle qui ne contient aucune observation, chaque terme \(|y_i-q|\) est affine en \(q\), de pente \(+1\) si \(y_i<q\) et \(-1\) si \(y_i>q\). La pente de \(S\) vaut donc le nombre d'observations inférieures à \(q\) moins le nombre d'observations supérieures : \(-5\), \(-3\), \(-1\), \(+1\), \(+3\) et \(+5\) sur les six intervalles. \(S\) décroît jusqu'à 5 puis croît : elle est minimale en \(q=5\), la médiane.
+(b) Sur chaque intervalle qui ne contient aucune observation, chaque terme \(|y_i-q|\) est affine en \(q\), de pente \(+1\) si \(y_i<q\) et \(-1\) si \(y_i>q\). La pente de \(S\) vaut donc le nombre d'observations inférieures à \(q\) moins le nombre d'observations supérieures : \(-5\), \(-3\), \(-1\), \(+1\), \(+3\) et \(+5\) sur les six intervalles. On remarque que \(S\) décroît jusqu'à 5 puis croît : elle est minimale en \(q=5\), la médiane.
 
 (c) Un terme \(\rho_\tau(y_i-q)\) vaut \(\tau(y_i-q)\), de pente \(-\tau\), si \(y_i>q\), et \((1-\tau)(q-y_i)\), de pente \(1-\tau\), si \(y_i<q\). Avec \(m\) observations inférieures à \(q\), la pente vaut \(m(1-\tau)-(5-m)\tau=m-5\tau=m-4\). Elle est négative tant que \(m\leq 3\) et positive dès que \(m=5\), et nulle pour \(m=4\), c'est-à-dire sur \(]8,20[\) : tout point de \([8,20]\) minimise \(S_\tau\). Le quantile empirique d'ordre 0,8 n'est pas unique ici ; la convention usuelle retient la plus petite valeur, 8.""")]
 FIN_EN['7.2.1'] = [(r"""We observe the five values \(2\), \(3\), \(5\), \(8\) and \(20\).
@@ -226,7 +226,7 @@ FIN_EN['7.2.1'] = [(r"""We observe the five values \(2\), \(3\), \(5\), \(8\) an
 (c) For \(\tau=0.8\), let \(S_\tau(q)=\sum_{i=1}^5\rho_\tau(y_i-q)\). Show that the slope of \(S_\tau\) on an interval where \(m\) observations are below \(q\) is \(m-5\tau\). Where is \(S_\tau\) minimal?""",
                     r"""(a) The mean is \(38/5=7.6\) and the median 5. If the last value went from 20 to 200, the mean would become 43.6 while the median would remain equal to 5: the mean is much more sensitive to extreme values.
 
-(b) On each interval that contains no observation, each term \(|y_i-q|\) is affine in \(q\), with slope \(+1\) if \(y_i<q\) and \(-1\) if \(y_i>q\). The slope of \(S\) is therefore the number of observations below \(q\) minus the number of observations above: \(-5\), \(-3\), \(-1\), \(+1\), \(+3\) and \(+5\) on the six intervals. \(S\) decreases up to 5 then increases: it is minimal at \(q=5\), the median.
+(b) On each interval that contains no observation, each term \(|y_i-q|\) is affine in \(q\), with slope \(+1\) if \(y_i<q\) and \(-1\) if \(y_i>q\). The slope of \(S\) is therefore the number of observations below \(q\) minus the number of observations above: \(-5\), \(-3\), \(-1\), \(+1\), \(+3\) and \(+5\) on the six intervals. Note that \(S\) decreases up to 5 then increases: it is minimal at \(q=5\), the median.
 
 (c) A term \(\rho_\tau(y_i-q)\) equals \(\tau(y_i-q)\), with slope \(-\tau\), if \(y_i>q\), and \((1-\tau)(q-y_i)\), with slope \(1-\tau\), if \(y_i<q\). With \(m\) observations below \(q\), the slope is \(m(1-\tau)-(5-m)\tau=m-5\tau=m-4\). It is negative as long as \(m\leq 3\), positive when \(m=5\), and zero for \(m=4\), that is on \(]8,20[\): every point of \([8,20]\) minimises \(S_\tau\). The empirical quantile of order 0.8 is not unique here; the usual convention keeps the smallest value, 8.""")]
 TITRES['7.2.1'] = ['médiane, quantile et perte asymétrique']
@@ -261,34 +261,34 @@ FIN['7.2.2'] = [(r"""On dispose de l'échantillon \((1, 4, 7)\).
 
 (a) Combien existe-t-il d'échantillons bootstrap, en tenant compte de l'ordre des tirages ? Quelle est la probabilité de chacun ?
 
-(b) Calculer l'espérance et la variance de la moyenne bootstrap \(\overline{X}^\star\), puis comparer cette variance à l'estimateur usuel \(s^2/n\) de la variance de la moyenne.
+(b) Calculer l'espérance et la variance de la moyenne bootstrap \(\overline{\textbf{X}}^\star\), puis comparer cette variance à l'estimateur usuel \(s^2/n\) de la variance de la moyenne.
 
 (c) Calculer la probabilité que la médiane bootstrap soit égale à 4.
 
 (d) Calculer la probabilité que l'échantillon bootstrap ne contienne pas l'observation 7, et la comparer à la limite \(\mathrm{e}^{-1}\).""",
                  r"""(a) Chacun des trois tirages a trois issues équiprobables : il y a \(3^3=27\) échantillons ordonnés, de probabilité \(1/27\) chacun.
 
-(b) Chaque tirage a pour espérance \(\overline{x}=4\) et pour variance \(\widehat{\sigma}^2=\frac{1}{3}(9+0+9)=6\). Donc \(\mathbb{E}^\star[\overline{X}^\star]=4\) et \(\text{\textbf{Var}}^\star(\overline{X}^\star)=6/3=2\). L'estimateur usuel vaut \(s^2/n=9/3=3\), avec \(s^2=18/2=9\) : le rapport est \((n-1)/n=2/3\).
+(b) Chaque tirage a pour espérance \(\overline{\textbf{x}}=4\) et pour variance \(\widehat{\sigma}^2=\frac{1}{3}(9+0+9)=6\). Donc \(\mathbb{E}^\star[\overline{\textbf{X}}^\star]=4\) et \(\text{\textbf{Var}}^\star(\overline{\textbf{X}}^\star)=6/3=2\). L'estimateur usuel vaut \(s^2/n=9/3=3\), avec \(s^2=18/2=9\) : le rapport est \((n-1)/n=2/3\).
 
 (c) La médiane de trois tirages vaut 4 si au moins deux tirages valent 4, ou si les trois valeurs sont distinctes. Au moins deux fois 4 : \(3\times 2+1=7\) échantillons ; les trois valeurs distinctes : \(3!=6\) échantillons. La probabilité vaut \(13/27\approx 0{,}48\).
 
-(d) \((2/3)^3=8/27\approx 0{,}30\), déjà proche de \(\mathrm{e}^{-1}\approx 0{,}37\) ; l'écart se réduit quand \(n\) augmente.""")]
+(d) On a \((2/3)^3=8/27\approx 0{,}30\), déjà proche de \(\mathrm{e}^{-1}\approx 0{,}37\) ; l'écart se réduit quand \(n\) augmente.""")]
 FIN_EN['7.2.2'] = [(r"""We have the sample \((1, 4, 7)\).
 
 (a) How many bootstrap samples are there, taking the order of the draws into account? What is the probability of each?
 
-(b) Compute the expectation and the variance of the bootstrap mean \(\overline{X}^\star\), then compare this variance with the usual estimator \(s^2/n\) of the variance of the mean.
+(b) Compute the expectation and the variance of the bootstrap mean \(\overline{\textbf{X}}^\star\), then compare this variance with the usual estimator \(s^2/n\) of the variance of the mean.
 
 (c) Compute the probability that the bootstrap median equals 4.
 
 (d) Compute the probability that the bootstrap sample does not contain the observation 7, and compare it with the limit \(\mathrm{e}^{-1}\).""",
                     r"""(a) Each of the three draws has three equally likely outcomes: there are \(3^3=27\) ordered samples, each with probability \(1/27\).
 
-(b) Each draw has expectation \(\overline{x}=4\) and variance \(\widehat{\sigma}^2=\frac{1}{3}(9+0+9)=6\). Hence \(\mathbb{E}^\star[\overline{X}^\star]=4\) and \(\text{\textbf{Var}}^\star(\overline{X}^\star)=6/3=2\). The usual estimator is \(s^2/n=9/3=3\), with \(s^2=18/2=9\): the ratio is \((n-1)/n=2/3\).
+(b) Each draw has expectation \(\overline{\textbf{x}}=4\) and variance \(\widehat{\sigma}^2=\frac{1}{3}(9+0+9)=6\). Hence \(\mathbb{E}^\star[\overline{\textbf{X}}^\star]=4\) and \(\text{\textbf{Var}}^\star(\overline{\textbf{X}}^\star)=6/3=2\). The usual estimator is \(s^2/n=9/3=3\), with \(s^2=18/2=9\): the ratio is \((n-1)/n=2/3\).
 
 (c) The median of three draws equals 4 if at least two draws equal 4, or if the three values are distinct. At least twice 4: \(3\times 2+1=7\) samples; three distinct values: \(3!=6\) samples. The probability is \(13/27\approx 0.48\).
 
-(d) \((2/3)^3=8/27\approx 0.30\), already close to \(\mathrm{e}^{-1}\approx 0.37\); the gap narrows as \(n\) increases.""")]
+(d) We have \((2/3)^3=8/27\approx 0.30\), already close to \(\mathrm{e}^{-1}\approx 0.37\); the gap narrows as \(n\) increases.""")]
 TITRES['7.2.2'] = ['bootstrap d’un échantillon de trois valeurs']
 TITRES_EN['7.2.2'] = ['bootstrap of a sample of three values']
 
@@ -346,7 +346,7 @@ TITRES_EN['7.1.4'] = ['probabilities predicted by an ordered logit']
 
 GL = [
     ('regression-poisson', 'Régression de Poisson', 'Poisson regression', ['régression de Poisson', 'modèle de Poisson'], '7.1.1',
-     'Modèle d’une variable de comptage dans lequel, conditionnellement aux variables explicatives, \\(Y_i\\) suit une loi de Poisson de paramètre \\(\\exp(\\textbf{x}_i^T\\textbf{b})\\). \\(\\exp(b_j)\\) est le rapport des taux d’incidence.'),
+     r"""Modèle d’une variable de comptage dans lequel, conditionnellement aux variables explicatives, \(Y_i\) suit une loi de Poisson de paramètre \(\exp(\textbf{x}_i^T\textbf{b})\). Ici, \(\exp(b_j)\) est le rapport des taux d’incidence."""),
     ('surdispersion', 'Surdispersion', 'overdispersion', ['surdispersion', 'surdispersées', 'surdispersé'], '7.1.1',
      'Situation où la variance conditionnelle d’un comptage dépasse son espérance conditionnelle, contrairement à l’hypothèse du modèle de Poisson. On utilise alors des écarts-types robustes ou la loi binomiale négative.'),
     ('modele-tobit', 'Modèle Tobit', 'Tobit model', ['modèle Tobit'], '7.1.2',
@@ -370,7 +370,7 @@ GL = [
 ]
 GL_EN = [
     ('regression-poisson', 'Poisson regression', 'Poisson regression', ['Poisson regression', 'Poisson model'], '7.1.1',
-     'Model of a count variable in which, conditionally on the explanatory variables, \\(Y_i\\) follows a Poisson distribution with parameter \\(\\exp(\\textbf{x}_i^T\\textbf{b})\\). \\(\\exp(b_j)\\) is the incidence rate ratio.'),
+     r"""Model of a count variable in which, conditionally on the explanatory variables, \(Y_i\) follows a Poisson distribution with parameter \(\exp(\textbf{x}_i^T\textbf{b})\). Here, \(\exp(b_j)\) is the incidence rate ratio."""),
     ('surdispersion', 'Overdispersion', 'overdispersion', ['overdispersion', 'overdispersed', 'overdispersed'], '7.1.1',
      'Situation in which the conditional variance of a count exceeds its conditional expectation, contrary to the assumption of the Poisson model. Robust standard errors or the negative binomial distribution are then used.'),
     ('modele-tobit', 'Tobit model', 'Tobit model', ['Tobit model'], '7.1.2',

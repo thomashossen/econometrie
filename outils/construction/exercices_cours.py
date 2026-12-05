@@ -19,18 +19,18 @@ RAPPELS = {
 (b) Écrire la transposée \(\textbf{A}^T\).
 
 (c) Calculer la trace de \(\textbf{B}\). Peut-on parler de la trace de \(\textbf{A}\) ?""",
-         r"""(a) \(\textbf{A}\) a 2 lignes et 3 colonnes : sa dimension est \((2,3)\). Le terme \(a_{2,3}\) est celui de la deuxième ligne et de la troisième colonne, soit \(a_{2,3}=5\).
+         r"""(a) On remarque que \(\textbf{A}\) a 2 lignes et 3 colonnes : sa dimension est \((2,3)\). Le terme \(a_{2,3}\) est celui de la deuxième ligne et de la troisième colonne, soit \(a_{2,3}=5\).
 
 (b) Les lignes de \(\textbf{A}\) deviennent les colonnes de \(\textbf{A}^T\), qui est de dimension \((3,2)\) :
 \[\textbf{A}^T=\begin{pmatrix}2&3\\-1&4\\0&5\end{pmatrix}\]
-(c) \(\text{Tr}(\textbf{B})=1+(-3)=-2\). La trace n'est définie que pour une matrice carrée : \(\textbf{A}\), qui a deux lignes et trois colonnes, n'a pas de trace."""),
+(c) On a \(\text{Tr}(\textbf{B})=1+(-3)=-2\). La trace n'est définie que pour une matrice carrée : \(\textbf{A}\), qui a deux lignes et trois colonnes, n'a pas de trace."""),
         (r"""Pour chacune des matrices suivantes, dire si elle est diagonale, triangulaire supérieure, triangulaire inférieure, et si elle est symétrique :
 \[\textbf{M}_1:=\begin{pmatrix}3&0&0\\0&-1&0\\0&0&2\end{pmatrix}\qquad\textbf{M}_2:=\begin{pmatrix}1&4&7\\0&2&5\\0&0&3\end{pmatrix}\qquad\textbf{M}_3:=\begin{pmatrix}1&0&0\\2&1&0\\0&6&1\end{pmatrix}\]""",
-         r"""\(\textbf{M}_1\) est diagonale : tous ses termes hors de la diagonale sont nuls. Elle est donc à la fois triangulaire supérieure et triangulaire inférieure, et elle est symétrique, comme toute matrice diagonale.
+         r"""On remarque que \(\textbf{M}_1\) est diagonale : tous ses termes hors de la diagonale sont nuls. Elle est donc à la fois triangulaire supérieure et triangulaire inférieure, et elle est symétrique, comme toute matrice diagonale.
 
-\(\textbf{M}_2\) est triangulaire supérieure : les termes situés sous la diagonale sont nuls. Elle n'est pas symétrique, puisque par exemple \(m_{1,2}=4\) alors que \(m_{2,1}=0\).
+On remarque que \(\textbf{M}_2\) est triangulaire supérieure : les termes situés sous la diagonale sont nuls. Elle n'est pas symétrique, puisque par exemple \(m_{1,2}=4\) alors que \(m_{2,1}=0\).
 
-\(\textbf{M}_3\) est triangulaire inférieure, et non symétrique. On remarque que \(\textbf{M}_3^T\) est triangulaire supérieure : la transposée d'une matrice triangulaire inférieure est triangulaire supérieure."""),
+On remarque que \(\textbf{M}_3\) est triangulaire inférieure, et non symétrique. On remarque que \(\textbf{M}_3^T\) est triangulaire supérieure : la transposée d'une matrice triangulaire inférieure est triangulaire supérieure."""),
         (r"""On pose :
 \[\textbf{A}:=\begin{pmatrix}1&-2\\0&3\end{pmatrix}\qquad\textbf{B}:=\begin{pmatrix}4&1\\-1&2\end{pmatrix}\]
 (a) Calculer \(\textbf{A}+\textbf{B}\), \(3\textbf{A}\) et \(2\textbf{A}-\textbf{B}\).
@@ -46,7 +46,7 @@ On retrouve bien \((\textbf{A}+\textbf{B})^T\)."""),
 (a) Quelles sont les dimensions des produits \(\textbf{AB}\) et \(\textbf{BA}\) ?
 
 (b) Calculer ces deux produits. Le produit matriciel est-il commutatif ?""",
-         r"""(a) \(\textbf{A}\) est de dimension \((3,2)\) et \(\textbf{B}\) de dimension \((2,3)\) : \(\textbf{AB}\) est de dimension \((3,3)\) et \(\textbf{BA}\) de dimension \((2,2)\).
+         r"""(a) On remarque que \(\textbf{A}\) est de dimension \((3,2)\) et \(\textbf{B}\) de dimension \((2,3)\) : \(\textbf{AB}\) est de dimension \((3,3)\) et \(\textbf{BA}\) de dimension \((2,2)\).
 
 (b) Le terme \((i,j)\) du produit est le produit scalaire de la \(i\)-ème ligne du premier facteur par la \(j\)-ème colonne du second :
 \[\textbf{AB}=\begin{pmatrix}4&-2&1\\1&-1&0\\5&1&3\end{pmatrix}\qquad\textbf{BA}=\begin{pmatrix}5&3\\1&1\end{pmatrix}\]
@@ -114,7 +114,7 @@ Pour \(\textbf{B}\), la seconde équation donne \(y=0\), puis la première \(x=0
 (b) Quelle est la dimension de \(\text{Vect}(\textbf{X}_1,\textbf{X}_2)\) ?""",
          r"""(a) Un vecteur de \(\text{Vect}(\textbf{X}_1,\textbf{X}_2)\) s'écrit \(\lambda_1\textbf{X}_1+\lambda_2\textbf{X}_2=(\lambda_1,\lambda_2,\lambda_1+\lambda_2)^T\) : sa troisième coordonnée est la somme des deux premières. C'est le cas de \((2,3,5)^T\), obtenu avec \(\lambda_1=2\) et \(\lambda_2=3\), mais pas de \((1,1,1)^T\), puisque \(1+1\neq 1\).
 
-(b) \(\textbf{X}_1\) et \(\textbf{X}_2\) ne sont pas colinéaires, donc linéairement indépendants : l'espace engendré est de dimension 2. C'est un plan de \(\mathbb{R}^3\)."""),
+(b) On remarque que \(\textbf{X}_1\) et \(\textbf{X}_2\) ne sont pas colinéaires, donc linéairement indépendants : l'espace engendré est de dimension 2. C'est un plan de \(\mathbb{R}^3\)."""),
         (r"""On pose :
 \[\textbf{M}:=\begin{pmatrix}1&2&3\\2&4&6\\1&0&1\end{pmatrix}\]
 (a) Montrer que la troisième colonne de \(\textbf{M}\) est la somme des deux premières. En déduire le rang de \(\textbf{M}\).
@@ -122,15 +122,15 @@ Pour \(\textbf{B}\), la seconde équation donne \(y=0\), puis la première \(x=0
 (b) À l'aide du théorème du rang, donner la dimension du noyau de \(\textbf{M}\) et un vecteur qui l'engendre.""",
          r"""(a) On a bien \((3,6,1)^T=(1,2,1)^T+(2,4,0)^T\). Les deux premières colonnes ne sont pas colinéaires : elles sont linéairement indépendantes. Le nombre maximal de colonnes linéairement indépendantes vaut donc 2 : \(\text{rg}(\textbf{M})=2\).
 
-(b) \(\textbf{M}\) a trois colonnes, donc \(\text{dim}(\text{Ker}(\textbf{M}))=3-2=1\). La relation entre colonnes s'écrit \(\textbf{M}(1,1,-1)^T=\textbf{0}\) : le noyau est engendré par \((1,1,-1)^T\). En particulier, \(\textbf{M}\) n'est pas inversible. En économétrie, c'est exactement la situation de multicolinéarité parfaite : une variable explicative est combinaison linéaire des autres."""),
+(b) On remarque que \(\textbf{M}\) a trois colonnes, donc \(\text{dim}(\text{Ker}(\textbf{M}))=3-2=1\). La relation entre colonnes s'écrit \(\textbf{M}(1,1,-1)^T=\textbf{0}\) : le noyau est engendré par \((1,1,-1)^T\). En particulier, \(\textbf{M}\) n'est pas inversible. En économétrie, c'est exactement la situation de multicolinéarité parfaite : une variable explicative est combinaison linéaire des autres."""),
         (r"""On pose \(\textbf{X}_1:=(1,2,2)^T\) et \(\textbf{X}_2:=(2,-1,0)^T\).
 
 (a) Calculer \(\left<\textbf{X}_1,\textbf{X}_2\right>\). Que peut-on en conclure ?
 
 (b) Calculer \(||\textbf{X}_1||\) et \(||\textbf{X}_2||\), puis donner un vecteur normé colinéaire à \(\textbf{X}_1\).""",
-         r"""(a) \(\left<\textbf{X}_1,\textbf{X}_2\right>=1\times 2+2\times(-1)+2\times 0=0\) : les deux vecteurs sont orthogonaux.
+         r"""(a) On a \(\left<\textbf{X}_1,\textbf{X}_2\right>=1\times 2+2\times(-1)+2\times 0=0\) : les deux vecteurs sont orthogonaux.
 
-(b) \(||\textbf{X}_1||=\sqrt{1+4+4}=3\) et \(||\textbf{X}_2||=\sqrt{4+1+0}=\sqrt{5}\). Le vecteur \(\frac{1}{3}\textbf{X}_1=\left(\frac{1}{3},\frac{2}{3},\frac{2}{3}\right)^T\) est de norme 1."""),
+(b) On a \(||\textbf{X}_1||=\sqrt{1+4+4}=3\) et \(||\textbf{X}_2||=\sqrt{4+1+0}=\sqrt{5}\). Le vecteur \(\frac{1}{3}\textbf{X}_1=\left(\frac{1}{3},\frac{2}{3},\frac{2}{3}\right)^T\) est de norme 1."""),
         (r"""On pose \(\textbf{1}:=(1,1,1)^T\) et \(\textbf{X}:=(1,2,3)^T\).
 
 (a) Déterminer le projeté orthogonal \(\widetilde{\textbf{X}}\) de \(\textbf{X}\) sur \(\text{Vect}(\textbf{1})\).
@@ -138,13 +138,13 @@ Pour \(\textbf{B}\), la seconde équation donne \(y=0\), puis la première \(x=0
 (b) Vérifier que \(\textbf{X}-\widetilde{\textbf{X}}\) est orthogonal à \(\textbf{1}\). Quel lien avec la moyenne empirique ?""",
          r"""(a) Le projeté s'écrit \(\widetilde{\textbf{X}}=c\,\textbf{1}\), où \(c\) est tel que \(\left<\textbf{X}-c\textbf{1},\textbf{1}\right>=0\), soit \((1+2+3)-3c=0\), d'où \(c=2\) et \(\widetilde{\textbf{X}}=(2,2,2)^T\).
 
-(b) \(\textbf{X}-\widetilde{\textbf{X}}=(-1,0,1)^T\) et \(\left<(-1,0,1)^T,\textbf{1}\right>=0\). Le coefficient \(c=2\) est la moyenne empirique de la série \((1,2,3)\) : projeter sur les vecteurs constants, c'est remplacer chaque observation par la moyenne. C'est ce que fait la régression d'une variable sur la seule constante."""),
+(b) On a \(\textbf{X}-\widetilde{\textbf{X}}=(-1,0,1)^T\) et \(\left<(-1,0,1)^T,\textbf{1}\right>=0\). Le coefficient \(c=2\) est la moyenne empirique de la série \((1,2,3)\) : projeter sur les vecteurs constants, c'est remplacer chaque observation par la moyenne. C'est ce que fait la régression d'une variable sur la seule constante."""),
         (r"""On pose :
 \[\textbf{A}:=\begin{pmatrix}2&1\\1&2\end{pmatrix}\]
 (a) Déterminer les valeurs propres de \(\textbf{A}\) et une base orthonormée de vecteurs propres.
 
 (b) Écrire \(\textbf{A}=\textbf{PDP}^T\) avec \(\textbf{P}\) orthogonale, et vérifier que \(\textbf{P}^T\textbf{P}=\textbf{I}_2\).""",
-         r"""(a) \(\chi(\lambda)=(2-\lambda)^2-1=(\lambda-1)(\lambda-3)\) : les valeurs propres sont 1 et 3. Les vecteurs \((1,-1)^T\) et \((1,1)^T\) sont propres, associés respectivement à 1 et à 3, et orthogonaux ; en les divisant par leur norme \(\sqrt{2}\), on obtient une base orthonormée.
+         r"""(a) On a \(\chi(\lambda)=(2-\lambda)^2-1=(\lambda-1)(\lambda-3)\) : les valeurs propres sont 1 et 3. Les vecteurs \((1,-1)^T\) et \((1,1)^T\) sont propres, associés respectivement à 1 et à 3, et orthogonaux ; en les divisant par leur norme \(\sqrt{2}\), on obtient une base orthonormée.
 
 (b) On pose :
 \[\textbf{P}=\dfrac{1}{\sqrt{2}}\begin{pmatrix}1&1\\-1&1\end{pmatrix}\qquad\textbf{D}=\begin{pmatrix}1&0\\0&3\end{pmatrix}\]
@@ -157,15 +157,15 @@ Alors \(\textbf{P}^T\textbf{P}=\frac{1}{2}\begin{pmatrix}2&0\\0&2\end{pmatrix}=\
 (a) Sur quel ensemble \(f\) est-elle définie ? Quelle est l'image de 0 ?
 
 (b) Quel est l'antécédent de 1 ? Le réel 0 admet-il un antécédent ?""",
-         r"""(a) \(f\) est définie sur \(\mathbb{R}\setminus\{2\}\), puisqu'on ne peut pas diviser par zéro. L'image de 0 est \(f(0)=-\frac{1}{2}\).
+         r"""(a) On remarque que \(f\) est définie sur \(\mathbb{R}\setminus\{2\}\), puisqu'on ne peut pas diviser par zéro. L'image de 0 est \(f(0)=-\frac{1}{2}\).
 
-(b) \(f(x)=1\) équivaut à \(x-2=1\), soit \(x=3\) : l'antécédent de 1 est 3. En revanche, une fraction de numérateur 1 ne s'annule jamais : 0 n'a pas d'antécédent."""),
+(b) L'équation \(f(x)=1\) équivaut à \(x-2=1\), soit \(x=3\) : l'antécédent de 1 est 3. En revanche, une fraction de numérateur 1 ne s'annule jamais : 0 n'a pas d'antécédent."""),
         (r"""On considère la fonction \(g:x\mapsto x^2\).
 
-(a) \(g\), vue comme fonction de \(\mathbb{R}\) dans \(\mathbb{R}\), est-elle injective ? surjective ?
+(a) La fonction \(g\), vue comme fonction de \(\mathbb{R}\) dans \(\mathbb{R}\), est-elle injective ? surjective ?
 
 (b) Et vue comme fonction de \(\mathbb{R}_+\) dans \(\mathbb{R}_+\) ? Quelle est alors sa réciproque ?""",
-         r"""(a) \(g(-1)=g(1)=1\) : le réel 1 a deux antécédents, donc \(g\) n'est pas injective. Le réel \(-1\) n'a aucun antécédent, donc \(g\) n'est pas surjective.
+         r"""(a) On a \(g(-1)=g(1)=1\) : le réel 1 a deux antécédents, donc \(g\) n'est pas injective. Le réel \(-1\) n'a aucun antécédent, donc \(g\) n'est pas surjective.
 
 (b) Sur \(\mathbb{R}_+\), tout réel positif \(y\) a exactement un antécédent positif, \(\sqrt{y}\) : \(g\) est bijective de \(\mathbb{R}_+\) dans \(\mathbb{R}_+\), et sa réciproque est la fonction racine carrée."""),
         (r"""La fonction affine \(f:x\mapsto a+bx\) vérifie \(f(1)=5\) et \(f(3)=9\).
@@ -181,7 +181,7 @@ Alors \(\textbf{P}^T\textbf{P}=\frac{1}{2}\begin{pmatrix}2&0\\0&2\end{pmatrix}=\
 (a) Calculer le discriminant de \(P\), ses racines et sa forme factorisée.
 
 (b) Donner le signe de \(P\) et la valeur de son minimum.""",
-         r"""(a) \(\Delta=(-4)^2-4\times 2\times(-6)=64\), donc \(P\) a deux racines : \(x_1=\frac{4+8}{4}=3\) et \(x_2=\frac{4-8}{4}=-1\). D'où \(P(x)=2(x-3)(x+1)\).
+         r"""(a) On a \(\Delta=(-4)^2-4\times 2\times(-6)=64\), donc \(P\) a deux racines : \(x_1=\frac{4+8}{4}=3\) et \(x_2=\frac{4-8}{4}=-1\). D'où \(P(x)=2(x-3)(x+1)\).
 
 (b) Le coefficient dominant est positif : \(P\) est positif sur \(]-\infty,-1]\cup[3,+\infty[\) et négatif entre les racines. Son minimum est atteint en \(x=-\frac{b}{2a}=1\) et vaut \(P(1)=-8\)."""),
         (r"""(a) Simplifier \(\ln(\mathrm{e}^3\times\mathrm{e}^{-1})\) et résoudre \(\mathrm{e}^{2x}=5\).
@@ -189,11 +189,11 @@ Alors \(\textbf{P}^T\textbf{P}=\frac{1}{2}\begin{pmatrix}2&0\\0&2\end{pmatrix}=\
 (b) Calculer la dérivée de \(h:x\mapsto\ln(1+x^2)\).
 
 (c) Comparer \(\ln(1{,}03)\) à 0,03. Quel usage en fait-on dans les modèles en logarithme ?""",
-         r"""(a) \(\ln(\mathrm{e}^3\times\mathrm{e}^{-1})=\ln(\mathrm{e}^2)=2\). L'équation \(\mathrm{e}^{2x}=5\) équivaut à \(2x=\ln 5\), soit \(x=\frac{\ln 5}{2}\approx 0{,}805\).
+         r"""(a) On a \(\ln(\mathrm{e}^3\times\mathrm{e}^{-1})=\ln(\mathrm{e}^2)=2\). L'équation \(\mathrm{e}^{2x}=5\) équivaut à \(2x=\ln 5\), soit \(x=\frac{\ln 5}{2}\approx 0{,}805\).
 
 (b) En dérivant une composée : \(h'(x)=\dfrac{2x}{1+x^2}\).
 
-(c) \(\ln(1{,}03)\approx 0{,}0296\), très proche de 0,03 : pour \(t\) petit, \(\ln(1+t)\approx t\). C'est ce qui permet de lire une variation de \(\ln(Y)\) comme une variation relative de \(Y\), en pourcentage."""),
+(c) On a \(\ln(1{,}03)\approx 0{,}0296\), très proche de 0,03 : pour \(t\) petit, \(\ln(1+t)\approx t\). C'est ce qui permet de lire une variation de \(\ln(Y)\) comme une variation relative de \(Y\), en pourcentage."""),
     ],
     # ------------------------------------------------------------------ 1.3.2
     '1.3.2': [
@@ -202,9 +202,9 @@ Alors \(\textbf{P}^T\textbf{P}=\frac{1}{2}\begin{pmatrix}2&0\\0&2\end{pmatrix}=\
 (a) Pour \(\alpha=\frac{1}{2}\), calculer \(f(4,9)\).
 
 (b) Montrer que, pour tout réel \(\lambda>0\), on a \(f(\lambda K,\lambda L)=\lambda f(K,L)\). Interpréter.""",
-         r"""(a) \(f(4,9)=\sqrt{4}\times\sqrt{9}=6\).
+         r"""(a) On a \(f(4,9)=\sqrt{4}\times\sqrt{9}=6\).
 
-(b) \(f(\lambda K,\lambda L)=\lambda^{\alpha}K^{\alpha}\lambda^{1-\alpha}L^{1-\alpha}=\lambda f(K,L)\). Doubler à la fois le capital et le travail double la production : les rendements d'échelle sont constants."""),
+(b) On a \(f(\lambda K,\lambda L)=\lambda^{\alpha}K^{\alpha}\lambda^{1-\alpha}L^{1-\alpha}=\lambda f(K,L)\). Doubler à la fois le capital et le travail double la production : les rendements d'échelle sont constants."""),
         (r"""On pose \(f(x,y):=x^2y+3xy^2-y\).
 
 (a) Calculer les dérivées partielles premières de \(f\).
@@ -224,20 +224,20 @@ Les deux dérivées croisées sont égales : la hessienne est symétrique, comme
 \[\lambda x^2+(1-\lambda)x'^2-\big(\lambda x+(1-\lambda)x'\big)^2=\lambda(1-\lambda)(x-x')^2\]
 Cette quantité est positive : \(f(\lambda x+(1-\lambda)x')\leq\lambda f(x)+(1-\lambda)f(x')\), et \(f\) est convexe.
 
-(b) \(\ln''(x)=-\frac{1}{x^2}<0\) : la fonction logarithme est concave. C'est pourquoi on l'utilise pour représenter des rendements décroissants (une utilité, une production)."""),
+(b) On a \(\ln''(x)=-\frac{1}{x^2}<0\) : la fonction logarithme est concave. C'est pourquoi on l'utilise pour représenter des rendements décroissants (une utilité, une production)."""),
     ],
     # ------------------------------------------------------------------ 1.3.3
     '1.3.3': [
         (r"""Dans \(\mathbb{R}^2\), on note \(B_F\) la boule fermée et \(B_O\) la boule ouverte de centre \((0,0)\) et de rayon \(\sqrt{2}\). Les points \((1,1)\) et \((0{,}5\,;0{,}5)\) appartiennent-ils à \(B_F\) ? à \(B_O\) ?""",
          r"""La distance de \((1,1)\) à l'origine vaut \(\sqrt{1+1}=\sqrt{2}\) : ce point est sur le bord, donc dans la boule fermée mais pas dans la boule ouverte. La distance de \((0{,}5\,;0{,}5)\) à l'origine vaut \(\sqrt{0{,}5}\approx 0{,}71<\sqrt{2}\) : ce point appartient aux deux boules."""),
         (r"""Étudier les extrema sur \(\mathbb{R}\) des fonctions \(f:x\mapsto(x-1)^2+3\), \(g:x\mapsto 4-x^2\) et \(h:x\mapsto x^3\).""",
-         r"""\(f\) atteint en \(x=1\) un minimum global strict, égal à 3, puisque \((x-1)^2>0\) dès que \(x\neq 1\). \(g\) atteint en \(x=0\) un maximum global strict, égal à 4. \(h\) est strictement croissante : elle n'a aucun extremum, bien que sa dérivée s'annule en 0. Une dérivée nulle est une condition nécessaire, mais pas suffisante, d'extremum."""),
+         r"""On remarque que \(f\) atteint en \(x=1\) un minimum global strict, égal à 3, puisque \((x-1)^2>0\) dès que \(x\neq 1\). On remarque que \(g\) atteint en \(x=0\) un maximum global strict, égal à 4. On remarque que \(h\) est strictement croissante : elle n'a aucun extremum, bien que sa dérivée s'annule en 0. Une dérivée nulle est une condition nécessaire, mais pas suffisante, d'extremum."""),
         (r"""On pose :
 \[\textbf{A}:=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}\qquad\textbf{B}:=\begin{pmatrix}1&2\\2&1\end{pmatrix}\]
 Écrire les formes quadratiques \(q_{\textbf{A}}\) et \(q_{\textbf{B}}\). Ces matrices sont-elles définies-positives ?""",
          r"""On a \(q_{\textbf{A}}(x_1,x_2)=2x_1^2-2x_1x_2+2x_2^2=x_1^2+x_2^2+(x_1-x_2)^2\), strictement positif dès que \((x_1,x_2)\neq(0,0)\) : \(\textbf{A}\) est définie-positive.
 
-\(q_{\textbf{B}}(x_1,x_2)=x_1^2+4x_1x_2+x_2^2\) vaut 1 en \((1,0)\) et \(-2\) en \((1,-1)\) : elle change de signe, donc \(\textbf{B}\) n'est ni définie-positive ni définie-négative. On retrouve ces résultats avec les valeurs propres : 1 et 3 pour \(\textbf{A}\), \(-1\) et 3 pour \(\textbf{B}\)."""),
+On remarque que \(q_{\textbf{B}}(x_1,x_2)=x_1^2+4x_1x_2+x_2^2\) vaut 1 en \((1,0)\) et \(-2\) en \((1,-1)\) : elle change de signe, donc \(\textbf{B}\) n'est ni définie-positive ni définie-négative. On retrouve ces résultats avec les valeurs propres : 1 et 3 pour \(\textbf{A}\), \(-1\) et 3 pour \(\textbf{B}\)."""),
         (r"""On pose \(f(x,y,z):=x^2+y^2+z^2-2x+4z\). Déterminer le point critique de \(f\), puis sa nature.""",
          r"""Le gradient \((2x-2,\,2y,\,2z+4)\) s'annule en un seul point, \((1,0,-2)\). La matrice hessienne vaut \(2\textbf{I}_3\) en tout point : elle est définie-positive, donc ce point critique est un minimum local, qui vaut \(f(1,0,-2)=-5\). En écrivant \(f(x,y,z)=(x-1)^2+y^2+(z+2)^2-5\), on voit même que c'est un minimum global."""),
         (r"""On pose \(f(x,y):=x^3-3x+y^2\). Déterminer les points critiques de \(f\) et leur nature.""",
@@ -267,17 +267,17 @@ En \((1,0)\), son déterminant vaut \(12>0\) et \(\frac{\partial^2 f}{\partial x
 
 (b) L'événement contraire de \(A\) est \(\{PP\}\), de probabilité \(\frac{1}{4}\) puisque les quatre issues sont équiprobables. Donc \(\mathbb{P}(A)=1-\frac{1}{4}=\frac{3}{4}\)."""),
         (r"""Dans l'expérience précédente, on note \(X\) le nombre de « face » obtenus. Expliquer en quoi \(X\) est une variable aléatoire, et donner son support.""",
-         r"""\(X\) associe un nombre réel à chaque issue : \(X(PP)=0\), \(X(PF)=X(FP)=1\) et \(X(FF)=2\). C'est donc une fonction de \(\Omega\) dans \(\mathbb{R}\), c'est-à-dire une variable aléatoire réelle, de support \(X(\Omega)=\{0,1,2\}\). Elle est discrète, puisque son support est fini."""),
+         r"""On remarque que \(X\) associe un nombre réel à chaque issue : \(X(PP)=0\), \(X(PF)=X(FP)=1\) et \(X(FF)=2\). C'est donc une fonction de \(\Omega\) dans \(\mathbb{R}\), c'est-à-dire une variable aléatoire réelle, de support \(X(\Omega)=\{0,1,2\}\). Elle est discrète, puisque son support est fini."""),
         (r"""(a) Donner la loi de la variable \(X\) de l'exercice précédent et vérifier que les probabilités somment à 1.
 
 (b) On considère une variable \(Y\) de densité \(f:y\mapsto 2y\) sur \([0,1]\) (nulle ailleurs). Vérifier que \(f\) est bien une densité et calculer \(\mathbb{P}([Y\leq\frac{1}{2}])\).""",
-         r"""(a) \(\mathbb{P}([X=0])=\frac{1}{4}\), \(\mathbb{P}([X=1])=\frac{2}{4}=\frac{1}{2}\) et \(\mathbb{P}([X=2])=\frac{1}{4}\), dont la somme vaut bien 1.
+         r"""(a) On a \(\mathbb{P}([X=0])=\frac{1}{4}\), \(\mathbb{P}([X=1])=\frac{2}{4}=\frac{1}{2}\) et \(\mathbb{P}([X=2])=\frac{1}{4}\), dont la somme vaut bien 1.
 
-(b) \(f\) est positive et \(\int_0^1 2y\,\mathrm{d}y=\big[y^2\big]_0^1=1\) : c'est bien une densité. Puis \(\mathbb{P}([Y\leq\frac{1}{2}])=\int_0^{1/2}2y\,\mathrm{d}y=\frac{1}{4}\). Pour une variable à densité, \(\mathbb{P}([Y=\frac{1}{2}])=0\) : seules les probabilités d'intervalles ont un sens."""),
+(b) On remarque que \(f\) est positive et \(\int_0^1 2y\,\mathrm{d}y=\big[y^2\big]_0^1=1\) : c'est bien une densité. Puis \(\mathbb{P}([Y\leq\frac{1}{2}])=\int_0^{1/2}2y\,\mathrm{d}y=\frac{1}{4}\). Pour une variable à densité, \(\mathbb{P}([Y=\frac{1}{2}])=0\) : seules les probabilités d'intervalles ont un sens."""),
         (r"""On lance un dé équilibré à six faces. On note \(A\) : « le résultat est pair », \(B\) : « le résultat est au plus 2 » et \(C\) : « le résultat est au plus 3 ». Les événements \(A\) et \(B\) sont-ils indépendants ? Et \(A\) et \(C\) ?""",
-         r"""\(\mathbb{P}(A)=\frac{1}{2}\), \(\mathbb{P}(B)=\frac{1}{3}\) et \(A\cap B=\{2\}\), donc \(\mathbb{P}(A\cap B)=\frac{1}{6}=\mathbb{P}(A)\mathbb{P}(B)\) : \(A\) et \(B\) sont indépendants.
+         r"""On a \(\mathbb{P}(A)=\frac{1}{2}\), \(\mathbb{P}(B)=\frac{1}{3}\) et \(A\cap B=\{2\}\), donc \(\mathbb{P}(A\cap B)=\frac{1}{6}=\mathbb{P}(A)\mathbb{P}(B)\) : \(A\) et \(B\) sont indépendants.
 
-\(\mathbb{P}(C)=\frac{1}{2}\) et \(A\cap C=\{2\}\), donc \(\mathbb{P}(A\cap C)=\frac{1}{6}\neq\frac{1}{4}=\mathbb{P}(A)\mathbb{P}(C)\) : \(A\) et \(C\) ne sont pas indépendants."""),
+On a \(\mathbb{P}(C)=\frac{1}{2}\) et \(A\cap C=\{2\}\), donc \(\mathbb{P}(A\cap C)=\frac{1}{6}\neq\frac{1}{4}=\mathbb{P}(A)\mathbb{P}(C)\) : \(A\) et \(C\) ne sont pas indépendants."""),
         (r"""Une usine produit 60 % de ses pièces sur une machine \(M_1\) et 40 % sur une machine \(M_2\). Une pièce de \(M_1\) est défectueuse avec probabilité 0,02, une pièce de \(M_2\) avec probabilité 0,05. Quelle est la probabilité qu'une pièce prise au hasard soit défectueuse ?""",
          r"""Les événements « la pièce vient de \(M_1\) » et « la pièce vient de \(M_2\) » forment un système complet d'événements. En notant \(D\) l'événement « la pièce est défectueuse », la formule des probabilités totales donne :
 \[\mathbb{P}(D)=\mathbb{P}(D\cap M_1)+\mathbb{P}(D\cap M_2)=0{,}6\times 0{,}02+0{,}4\times 0{,}05=0{,}032\]"""),
@@ -287,15 +287,15 @@ En \((1,0)\), son déterminant vaut \(12>0\) et \(\frac{\partial^2 f}{\partial x
         (r"""Une variable aléatoire \(X\) prend les valeurs 0, 1 et 4 avec les probabilités respectives 0,2, 0,5 et 0,3. Calculer \(\mathbb{E}[X]\) puis \(\mathbb{E}[3X-2]\).""",
          r"""\(\mathbb{E}[X]=0\times 0{,}2+1\times 0{,}5+4\times 0{,}3=1{,}7\). Par linéarité de l'espérance, \(\mathbb{E}[3X-2]=3\,\mathbb{E}[X]-2=3{,}1\)."""),
         (r"""On reprend la variable \(X\) de l'exercice précédent. Calculer \(\textbf{Var}(X)\), puis \(\textbf{Var}(3X-2)\).""",
-         r"""\(\mathbb{E}[X^2]=0\times 0{,}2+1\times 0{,}5+16\times 0{,}3=5{,}3\). Par la formule de Kœnig-Huygens, \(\textbf{Var}(X)=\mathbb{E}[X^2]-\mathbb{E}[X]^2=5{,}3-2{,}89=2{,}41\). Enfin \(\textbf{Var}(3X-2)=9\,\textbf{Var}(X)=21{,}69\) : une translation ne change pas la dispersion, une dilatation la multiplie par le carré du facteur."""),
+         r"""On a \(\mathbb{E}[X^2]=0\times 0{,}2+1\times 0{,}5+16\times 0{,}3=5{,}3\). Par la formule de Kœnig-Huygens, \(\textbf{Var}(X)=\mathbb{E}[X^2]-\mathbb{E}[X]^2=5{,}3-2{,}89=2{,}41\). Enfin \(\textbf{Var}(3X-2)=9\,\textbf{Var}(X)=21{,}69\) : une translation ne change pas la dispersion, une dilatation la multiplie par le carré du facteur."""),
         (r"""On lance un dé équilibré à six faces et on note \(X\) le résultat. Calculer \(\mathbb{P}([X=6]\,|\,[X\text{ pair}])\) et \(\mathbb{P}([X\geq 5]\,|\,[X\geq 3])\).""",
          r"""\(\mathbb{P}([X=6]\,|\,[X\text{ pair}])=\dfrac{\mathbb{P}([X=6])}{\mathbb{P}([X\text{ pair}])}=\dfrac{1/6}{1/2}=\dfrac{1}{3}\), car l'événement \([X=6]\) est inclus dans \([X\text{ pair}]\). De même, \(\mathbb{P}([X\geq 5]\,|\,[X\geq 3])=\dfrac{2/6}{4/6}=\dfrac{1}{2}\)."""),
         (r"""Une variable \(X\) prend les valeurs \(-1\), 0 et 1 avec probabilité \(\frac{1}{3}\) chacune, et l'on pose \(Y:=X^2\).
 
 (a) Calculer \(\textbf{Cov}(X,Y)\).
 
-(b) \(X\) et \(Y\) sont-elles indépendantes ? Que retenir ?""",
-         r"""(a) \(\mathbb{E}[X]=0\) et \(XY=X^3\), d'espérance nulle par symétrie. Donc \(\textbf{Cov}(X,Y)=\mathbb{E}[XY]-\mathbb{E}[X]\mathbb{E}[Y]=0\) : les variables sont non corrélées.
+(b) Les variables \(X\) et \(Y\) sont-elles indépendantes ? Que retenir ?""",
+         r"""(a) On a \(\mathbb{E}[X]=0\) et \(XY=X^3\), d'espérance nulle par symétrie. Donc \(\textbf{Cov}(X,Y)=\mathbb{E}[XY]-\mathbb{E}[X]\mathbb{E}[Y]=0\) : les variables sont non corrélées.
 
 (b) Elles ne sont pas indépendantes : \(\mathbb{P}([X=0]\cap[Y=1])=0\), alors que \(\mathbb{P}([X=0])\mathbb{P}([Y=1])=\frac{1}{3}\times\frac{2}{3}\neq 0\). Une covariance nulle n'implique pas l'indépendance : la covariance ne mesure que le lien linéaire."""),
         (r"""Un vecteur aléatoire \(\textbf{X}:=(X_1,X_2)^T\) vérifie \(\textbf{Var}(X_1)=4\), \(\textbf{Var}(X_2)=9\) et \(\textbf{Cov}(X_1,X_2)=3\).
@@ -305,12 +305,12 @@ En \((1,0)\), son déterminant vaut \(12>0\) et \(\frac{\partial^2 f}{\partial x
 (b) Calculer \(\textbf{Var}(X_1+X_2)\).""",
          r"""(a) On a :
 \[\textbf{Var}(\textbf{X})=\begin{pmatrix}4&3\\3&9\end{pmatrix}\qquad\rho=\dfrac{3}{\sqrt{4}\sqrt{9}}=0{,}5\]
-(b) \(\textbf{Var}(X_1+X_2)=\textbf{Var}(X_1)+\textbf{Var}(X_2)+2\,\textbf{Cov}(X_1,X_2)=19\). C'est aussi \(\textbf{a}^T\textbf{Var}(\textbf{X})\textbf{a}\) avec \(\textbf{a}=(1,1)^T\), la formule qui donnera la variance d'une combinaison linéaire d'estimateurs."""),
+(b) On a \(\textbf{Var}(X_1+X_2)=\textbf{Var}(X_1)+\textbf{Var}(X_2)+2\,\textbf{Cov}(X_1,X_2)=19\). C'est aussi \(\textbf{a}^T\textbf{Var}(\textbf{X})\textbf{a}\) avec \(\textbf{a}=(1,1)^T\), la formule qui donnera la variance d'une combinaison linéaire d'estimateurs."""),
     ],
     # ------------------------------------------------------------------ 1.4.3
     '1.4.3': [
-        (r"""Soit \((X_n)_{n\in\mathbb{N}^*}\) une suite de variables aléatoires indépendantes, de même espérance \(\mu\) et de même variance \(\sigma^2\), et \(\overline{X}_n:=\frac{1}{n}(X_1+\cdots+X_n)\). En admettant l'inégalité de Bienaymé-Tchebychev \(\mathbb{P}\big([|Z-\mathbb{E}[Z]|\geq\varepsilon]\big)\leq\frac{\textbf{Var}(Z)}{\varepsilon^2}\), montrer que \(\overline{X}_n\) converge en probabilité vers \(\mu\).""",
-         r"""Par linéarité, \(\mathbb{E}[\overline{X}_n]=\mu\), et par indépendance, \(\textbf{Var}(\overline{X}_n)=\frac{1}{n^2}\times n\sigma^2=\frac{\sigma^2}{n}\). Pour tout \(\varepsilon>0\), l'inégalité donne \(\mathbb{P}\big([|\overline{X}_n-\mu|\geq\varepsilon]\big)\leq\frac{\sigma^2}{n\varepsilon^2}\), qui tend vers 0 : \(\overline{X}_n\) converge en probabilité vers \(\mu\). C'est la loi faible des grands nombres."""),
+        (r"""Soit \((X_n)_{n\in\mathbb{N}^*}\) une suite de variables aléatoires indépendantes, de même espérance \(\mu\) et de même variance \(\sigma^2\), et \(\overline{\textbf{X}}_n:=\frac{1}{n}(X_1+\cdots+X_n)\). En admettant l'inégalité de Bienaymé-Tchebychev \(\mathbb{P}\big([|Z-\mathbb{E}[Z]|\geq\varepsilon]\big)\leq\frac{\textbf{Var}(Z)}{\varepsilon^2}\), montrer que \(\overline{\textbf{X}}_n\) converge en probabilité vers \(\mu\).""",
+         r"""Par linéarité, \(\mathbb{E}[\overline{\textbf{X}}_n]=\mu\), et par indépendance, \(\textbf{Var}(\overline{\textbf{X}}_n)=\frac{1}{n^2}\times n\sigma^2=\frac{\sigma^2}{n}\). Pour tout \(\varepsilon>0\), l'inégalité donne \(\mathbb{P}\big([|\overline{\textbf{X}}_n-\mu|\geq\varepsilon]\big)\leq\frac{\sigma^2}{n\varepsilon^2}\), qui tend vers 0 : \(\overline{\textbf{X}}_n\) converge en probabilité vers \(\mu\). C'est la loi faible des grands nombres."""),
         (r"""Pour tout entier \(n\geq 1\), \(X_n\) suit la loi uniforme sur \(\{\frac{1}{n},\frac{2}{n},\ldots,\frac{n}{n}\}\). Montrer que \((X_n)\) converge en loi vers une variable \(U\) de loi uniforme sur \([0,1]\).""",
          r"""Pour \(x\) dans \([0,1]\), \(\mathbb{P}([X_n\leq x])\) est la proportion des \(n\) valeurs \(\frac{k}{n}\) inférieures ou égales à \(x\), soit \(\frac{\lfloor nx\rfloor}{n}\). Comme \(nx-1<\lfloor nx\rfloor\leq nx\), cette quantité est comprise entre \(x-\frac{1}{n}\) et \(x\), donc tend vers \(x=\mathbb{P}([U\leq x])\). Pour \(x<0\) ou \(x>1\), les deux fonctions de répartition valent 0 ou 1. D'où la convergence en loi."""),
     ],

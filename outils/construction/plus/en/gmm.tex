@@ -74,14 +74,14 @@ y <- log(c95$packs)
 X <- cbind(1, log(c95$rprice), log(c95$rincome)) # Constante, prix (endogène), revenu
 Z <- cbind(1, log(c95$rincome), c95$salestax, c95$cigtax) # L = 4 conditions pour K = 3 paramètres
 n <- length(y)
-gmm <- function(W) solve(t(X) %*% Z %*% W %*% t(Z) %*% X, t(X) %*% Z %*% W %*% t(Z) %*% y)
+gmm <- function(W) solve(t(X) 0
 b1 <- gmm(solve(crossprod(Z) / n)) # Première étape : doubles moindres carrés
-u1 <- as.vector(y - X %*% b1)
+u1 <- as.vector(y - X 1
 S <- crossprod(Z * u1) / n # Variance estimée des conditions de moments
 b2 <- gmm(solve(S)) # Seconde étape : matrice de pondération optimale
-gbar <- t(Z) %*% (y - X %*% b2) / n
-J <- as.numeric(n * t(gbar) %*% solve(S) %*% gbar) # Statistique J de Hansen
-V <- n * solve(t(X) %*% Z %*% solve(S) %*% t(Z) %*% X) # Variance estimée de l'estimateur
+gbar <- t(Z) 2
+J <- as.numeric(n * t(gbar) 3
+V <- n * solve(t(X) 4
 round(cbind(dmc = b1, gmm = b2, et = sqrt(diag(V))), 3)
 c(J = round(J, 3), p = round(1 - pchisq(J, 1), 3))
 \end{lstlisting}

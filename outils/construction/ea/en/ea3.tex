@@ -6,7 +6,7 @@ The previous chapters dealt with cross-section data, which observe many individu
 
 \subsubsection{Structure and notation}
 
-$N$ individuals, indexed by $i$, are observed at $T$ dates, indexed by $t$. The dependent variable $Y_{it}$ and the vector of the $k$ regressors $\textbf{x}_{it}$ therefore carry two indices. When each individual is observed at every date, the panel is said to be \emph{balanced} and has $NT$ observations; otherwise, it is said to be \emph{unbalanced}. Software most often expects the \emph{long} format, one row per pair $(i,t)$, with one column for the individual and one column for the date.
+We observe $N$ individuals, indexed by $i$, at $T$ dates, indexed by $t$. The dependent variable $Y_{it}$ and the vector of the $k$ regressors $\textbf{x}_{it}$ therefore carry two indices. When each individual is observed at every date, the panel is said to be \emph{balanced} and has $NT$ observations; otherwise, it is said to be \emph{unbalanced}. Software most often expects the \emph{long} format, one row per pair $(i,t)$, with one column for the individual and one column for the date.
 
 The following table shows this format for two fictitious firms observed over three years; each row is an observation, identified by the pair formed by the firm and the year:
 \begin{center}
@@ -24,8 +24,8 @@ B & 2023 & 50 & 9\\
 \end{tabular}
 \end{center}
 
-Usual panels have many individuals and few dates: the asymptotic results of this chapter let $N$ tend to infinity, $T$ being fixed. Writing $\overline{Y}_i:=\frac{1}{T}\dsum{t=1}{T}Y_{it}$ for the mean of individual $i$ and $\overline{Y}$ for the overall mean, total variability splits into \emph{between-individual} variability, between the means of the individuals, and \emph{within-individual} variability, around the mean of each individual:
-$$\dsum{i=1}{N}\dsum{t=1}{T}\left(Y_{it}-\overline{Y}\right)^2=T\dsum{i=1}{N}\left(\overline{Y}_i-\overline{Y}\right)^2+\dsum{i=1}{N}\dsum{t=1}{T}\left(Y_{it}-\overline{Y}_i\right)^2$$
+Usual panels have many individuals and few dates: the asymptotic results of this chapter let $N$ tend to infinity, $T$ being fixed. Writing $\overline{\textbf{Y}}_i:=\frac{1}{T}\dsum{t=1}{T}Y_{it}$ for the mean of individual $i$ and $\overline{\textbf{Y}}$ for the overall mean, total variability splits into \emph{between-individual} variability, between the means of the individuals, and \emph{within-individual} variability, around the mean of each individual:
+$$\dsum{i=1}{N}\dsum{t=1}{T}\left(Y_{it}-\overline{\textbf{Y}}\right)^2=T\dsum{i=1}{N}\left(\overline{\textbf{Y}}_i-\overline{\textbf{Y}}\right)^2+\dsum{i=1}{N}\dsum{t=1}{T}\left(Y_{it}-\overline{\textbf{Y}}_i\right)^2$$
 This decomposition is that of one-way analysis of variance, the factor being the individual. It shows where the information comes from: a variable that is almost constant over time for each individual has little within-individual variability, and the methods that rely on it alone will estimate its effect poorly.
 
 \begin{appli}
@@ -92,7 +92,7 @@ Rather than differencing between two dates, one can subtract from each observati
 
 \begin{defi}[Fixed effects estimator]
 The fixed effects estimator, or \emph{within} estimator, is the ordinary least squares estimator of the equation centred on the individual means:
-$$Y_{it}-\overline{Y}_i=\left(\textbf{x}_{it}-\overline{\textbf{x}}_i\right)^T\textbf{b}+u_{it}-\overline{u}_i$$
+$$Y_{it}-\overline{\textbf{Y}}_i=\left(\textbf{x}_{it}-\overline{\textbf{x}}_i\right)^T\textbf{b}+u_{it}-\overline{\textbf{u}}_i$$
 \end{defi}
 
 \begin{prop}[Fixed effects and indicator variables]
@@ -101,15 +101,15 @@ The fixed effects estimator coincides with the ordinary least squares estimator 
 
 \begin{proof}
 \begin{itemize}[leftmargin=*]
-\item \textsc{The coefficients of the indicators.} For a given $\textbf{b}$, the residual sum of squares splits into $N$ independent sums, one per individual. Each is minimal when $\alpha_i=\overline{Y}_i-\overline{\textbf{x}}_i^T\textbf{b}$, the mean of $Y_{it}-\textbf{x}_{it}^T\textbf{b}$ over the dates.
-\item \textsc{The coefficient of the regressors.} Substituting this value, the residual of observation $(i,t)$ becomes $Y_{it}-\overline{Y}_i-\left(\textbf{x}_{it}-\overline{\textbf{x}}_i\right)^T\textbf{b}$. It remains to minimise the sum of their squares: this is exactly the programme of the fixed effects estimator.
+\item \textsc{The coefficients of the indicators.} For a given $\textbf{b}$, the residual sum of squares splits into $N$ independent sums, one per individual. Each is minimal when $\alpha_i=\overline{\textbf{Y}}_i-\overline{\textbf{x}}_i^T\textbf{b}$, the mean of $Y_{it}-\textbf{x}_{it}^T\textbf{b}$ over the dates.
+\item \textsc{The coefficient of the regressors.} Substituting this value, the residual of observation $(i,t)$ becomes $Y_{it}-\overline{\textbf{Y}}_i-\left(\textbf{x}_{it}-\overline{\textbf{x}}_i\right)^T\textbf{b}$. It remains to minimise the sum of their squares: this is exactly the programme of the fixed effects estimator.
 \end{itemize}
 \end{proof}
 
 This result, a special case of the Frisch-Waugh theorem, gives the right number of degrees of freedom: estimation uses up $N$ individual effect parameters in addition to the $k$ coefficients, and the unbiased estimator of the variance of $u_{it}$ divides the residual sum of squares by $NT-N-k$. One can likewise add \emph{time effects} $\lambda_t$, common to all individuals, which capture the shocks of each date, such as the business cycle or a national reform: this is the two-way fixed effects model, $Y_{it}=\alpha_i+\lambda_t+\textbf{x}_{it}^T\textbf{b}+u_{it}$.
 
 \begin{appli}
-Two individuals are observed at three dates. For the first, $x$ equals 1, 2 and 3 and $Y$ equals 5, 4 and 3; for the second, $x$ equals 4, 5 and 6 and $Y$ equals 9, 8 and 7. For each of them, $Y$ falls by one unit when $x$ increases by one unit, but the second has higher values of both variables. Pooled least squares, which also compare the two individuals, give a positive slope: around the overall means, 3.5 for $x$ and 6 for $Y$, the sum of the products of the deviations equals 14 and the sum of the squared deviations of $x$ equals 17.5, hence a slope of $14/17{,}5=0{,}8$. The data centred on the individual means equal $-1$, 0 and 1 for $x$ and 1, 0 and $-1$ for $Y$, for both individuals: the fixed effects slope is $-4/4=-1$, the true relationship within each individual. The estimated individual effects are $\overline{Y}_i-\widehat{b}\,\overline{x}_i$, that is $4+2=6$ and $8+5=13$.
+Two individuals are observed at three dates. For the first, $x$ equals 1, 2 and 3 and $Y$ equals 5, 4 and 3; for the second, $x$ equals 4, 5 and 6 and $Y$ equals 9, 8 and 7. For each of them, $Y$ falls by one unit when $x$ increases by one unit, but the second has higher values of both variables. Pooled least squares, which also compare the two individuals, give a positive slope: around the overall means, 3.5 for $x$ and 6 for $Y$, the sum of the products of the deviations equals 14 and the sum of the squared deviations of $x$ equals 17.5, hence a slope of $14/17{,}5=0{,}8$. The data centred on the individual means equal $-1$, 0 and 1 for $x$ and 1, 0 and $-1$ for $Y$, for both individuals: the fixed effects slope is $-4/4=-1$, the true relationship within each individual. The estimated individual effects are $\overline{\textbf{Y}}_i-\widehat{b}\,\overline{\textbf{x}}_i$, that is $4+2=6$ and $8+5=13$.
 \end{appli}
 
 On the road fatalities data, with 48 states, 7 years and one regressor, the unbiased estimator of the variance of the disturbance divides the sum of squared residuals by $336-48-1=287$: these are the degrees of freedom of the Fisher test presented below.
@@ -119,7 +119,7 @@ On the road fatalities data, with 48 states, 7 years and one regressor, the unbi
 The random effects model writes $Y_{it}=b_0+\textbf{x}_{it}^T\textbf{b}+w_{it}$, with a composite disturbance $w_{it}:=\alpha_i+u_{it}$, and assumes the individual effects $\alpha_i$ centred, with variance $\sigma^2_\alpha$ and independent of the regressors, the $u_{it}$ having variance $\sigma^2_u$. Pooled least squares are then consistent, but they are not efficient, because the composite disturbance is correlated across the dates of the same individual. For two distinct dates $t$ and $s$, we indeed have:
 $$\Cov{w_{it},w_{is}}=\sigma^2_\alpha\qquad\Var{w_{it}}=\sigma^2_\alpha+\sigma^2_u$$
 Generalised least squares take this structure into account. They amount to applying ordinary least squares to \emph{quasi-demeaned} data, from which only a fraction $\theta$ of the individual mean is removed:
-$$Y_{it}-\theta\,\overline{Y}_i=(1-\theta)\,b_0+\left(\textbf{x}_{it}-\theta\,\overline{\textbf{x}}_i\right)^T\textbf{b}+w_{it}-\theta\,\overline{w}_i\qquad\theta=1-\sqrt{\dfrac{\sigma^2_u}{\sigma^2_u+T\sigma^2_\alpha}}$$
+$$Y_{it}-\theta\,\overline{\textbf{Y}}_i=(1-\theta)\,b_0+\left(\textbf{x}_{it}-\theta\,\overline{\textbf{x}}_i\right)^T\textbf{b}+w_{it}-\theta\,\overline{\textbf{w}}_i\qquad\theta=1-\sqrt{\dfrac{\sigma^2_u}{\sigma^2_u+T\sigma^2_\alpha}}$$
 The random effects estimator therefore lies between pooled least squares, obtained for $\theta=0$, and fixed effects, towards which it tends as $\theta$ tends to 1, that is, when $T$ is large or individual heterogeneity dominates. It makes it possible to estimate the effect of time-invariant variables. But if the individual effect is correlated with the regressors, it is biased, like pooled least squares.
 
 The parameter $\theta$ is easy to read. If the variance of the individual effects is zero, $\theta=0$, and random effects coincide with pooled least squares. If it dominates that of the idiosyncratic disturbance, or if $T$ is large, $\theta$ approaches 1. On the road fatalities data, where the individual effects account for 88\% of the variance of the disturbance and where $T=7$, we obtain:
@@ -186,7 +186,7 @@ An employment subsidy is offered first to the least qualified unemployed. Withou
 \subsubsection{The difference-in-differences estimator}
 
 Subsection \lien{3.8.2} of the econometrics course presented its principle; it is formalised here. A treated group and a control group are available, observed before and after the policy comes into force. The before-after difference of the treated group mixes the effect of the policy and the change it would have experienced anyway; the difference between groups after the reform mixes the effect and the permanent gap between groups. The \emph{difference-in-differences} estimator subtracts the change of the control group from that of the treated group:
-$$\widehat{\delta}=\left(\overline{Y}_{T,\text{après}}-\overline{Y}_{T,\text{avant}}\right)-\left(\overline{Y}_{C,\text{après}}-\overline{Y}_{C,\text{avant}}\right)$$
+$$\widehat{\delta}=\left(\overline{\textbf{Y}}_{T,\text{après}}-\overline{\textbf{Y}}_{T,\text{avant}}\right)-\left(\overline{\textbf{Y}}_{C,\text{après}}-\overline{\textbf{Y}}_{C,\text{avant}}\right)$$
 
 \begin{prop}[Identification by parallel trends]
 Assume that, in the absence of the policy, the mean outcome of the treated group would have changed like that of the control group:
@@ -336,7 +336,7 @@ Fixed effects remove any time-invariant characteristic, but also the effect of t
 \subsubsection{Difference-in-differences}
 
 The difference-in-differences estimator subtracts from the change in the treated group that of the control group (section \lien{EA.3.3}):
-$$\widehat{\delta}=\left(\overline{Y}_{T,\text{après}}-\overline{Y}_{T,\text{avant}}\right)-\left(\overline{Y}_{C,\text{après}}-\overline{Y}_{C,\text{avant}}\right)$$
+$$\widehat{\delta}=\left(\overline{\textbf{Y}}_{T,\text{après}}-\overline{\textbf{Y}}_{T,\text{avant}}\right)-\left(\overline{\textbf{Y}}_{C,\text{après}}-\overline{\textbf{Y}}_{C,\text{avant}}\right)$$
 It is the coefficient of the product of the treatment indicator and the period indicator in a regression. With several groups and several dates, the two-way fixed effects model generalises it; an event study estimates one effect per date relative to the reform, and its earlier coefficients, which must be zero, test the parallel trends. With staggered adoptions and heterogeneous effects, recent estimators that avoid inappropriate comparisons are preferred (section \lien{EA.3.4}).
 
 \subsubsection{Standard method}

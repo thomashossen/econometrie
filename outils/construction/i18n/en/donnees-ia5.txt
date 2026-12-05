@@ -1257,10 +1257,10 @@ An agent receives each invoice sent by email, extracts the amount and the suppli
 (b) Each of the four steps succeeds with probability 0.97, independently of the others. What is the probability that an invoice is processed without error? Out of 500 invoices per month, how many errors should be expected?
 
 (c) Propose two ways of making the agent more reliable.
-@@ D69d0648a65
+@@ Df0d8a20558
 (a) It chains steps and triggers actions, reading, extracting, writing, alerting, without being asked; it is triggered by an event, the arrival of an email.
 
-(b) \(0.97^4\approx 0.885\): about 11.5% of invoices contain at least one error, that is nearly 58 invoices out of 500.
+(b) We have \(0.97^4\approx 0.885\): about 11.5% of invoices contain at least one error, that is nearly 58 invoices out of 500.
 
 (c) Adding a verification step, for example a consistency check between the amount before tax, the VAT and the total, which catches part of the errors; having the accountant validate invoices above an amount or those whose extraction is uncertain.
 @@ Db7c3d06965
@@ -1299,8 +1299,8 @@ A workflow collects data every fifteen minutes; each run lasts two minutes. The 
 (b) Propose two solutions.
 
 (c) Why is the runner described as an ephemeral computer, and what consequence does this have for the files produced?
-@@ D08b0714d2d
-(a) \(4\times 24\times 30=2,880\) runs of two minutes, that is 5,760 minutes: the quota is far exceeded.
+@@ Db4ee911cc7
+(a) We have \(4\times 24\times 30=2,880\) runs of two minutes, that is 5,760 minutes: the quota is far exceeded.
 
 (b) Making the repository public, if the code contains no secret or personal data, since minutes are free and unlimited there; or reducing the frequency, for example to one collection per hour (1,440 minutes per month), or shortening each run.
 

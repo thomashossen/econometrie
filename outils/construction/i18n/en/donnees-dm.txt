@@ -4,7 +4,7 @@ The prediction error breaks down into irreducible error, squared bias and varian
 @@ Da96d0cdbba
 As complexity increases, the training error always falls, while the test error decreases then rises again: one chooses the complexity that minimises it.
 @@ Db3c0ad294d
-\(K\)-fold cross-validation estimates the generalisation error on the training set alone; the test set is used only once, at the end.
+Cross-validation with \(K\) folds estimates the generalisation error on the training set alone; the test set is used only once, at the end.
 @@ D093e57ff0c
 The ROC curve plots the true positive rate against the false positive rate as the threshold varies; the AUC is the probability that an individual of class 1 has a higher score than an individual of class 0.
 @@ D8e1e054f55
@@ -277,8 +277,8 @@ the classes have the same variance matrix
 the classes have the same mean
 @@ Dd2691baad1
 the prior probabilities are equal
-@@ D449ab98716
-With a common variance matrix, the quadratic term \(\textbf{x}^T\bm{\Sigma}^{-1}\textbf{x}\) is the same for all classes and cancels out.
+@@ D4fd39077a2
+With a common variance matrix, the quadratic term \(\textbf{x}^T\bm{\Omega}^{-1}\textbf{x}\) is the same for all classes and cancels out.
 @@ D179e10a80d
 In a naive Bayes classifier, a word never observed in a class makes the probability of this class zero, unless one applies:
 @@ D233d2e3bab
@@ -300,7 +300,7 @@ For DBSCAN, a point is a core point if its \(\varepsilon\)-neighbourhood contain
 @@ Dab81661ab2
 The points that are neither core points nor in the neighbourhood of a core point form the noise; the number of clusters is not fixed in advance.
 @@ D55e0a60236
-\(\varepsilon\) is chosen at the elbow of the sorted curve of the distances to the \((m-1)\)-th nearest neighbour; a single pair \((\varepsilon,m)\) does not suit clusters of very different densities.
+Note that \(\varepsilon\) is chosen at the elbow of the sorted curve of the distances to the \((m-1)\)-th nearest neighbour; a single pair \((\varepsilon,m)\) does not suit clusters of very different densities.
 @@ Dad895bc6a0
 A point whose \(\varepsilon\)-neighbourhood contains fewer than \(m\) points but which belongs to the neighbourhood of a core point is:
 @@ Da3adc3fc7f
@@ -377,12 +377,12 @@ For a linear model \(b_0+\sum_kb_kx_k\), the Shapley value of variable \(j\) for
 \(b_j\)
 @@ Df6dcf895eb
 \(b_jx_j\)
-@@ Dfeaf16941b
-\(b_j(x_j-\overline{x}_j)\)
-@@ D8e155d316b
-\(x_j-\overline{x}_j\)
-@@ D5956ce5037
-The marginal contribution of the variable is the same for every subset \(S\), and equals \(b_j(x_j-\overline{x}_j)\).
+@@ D90bd946973
+\(b_j(x_j-\overline{\textbf{x}}_j)\)
+@@ Dde20c68eda
+\(x_j-\overline{\textbf{x}}_j\)
+@@ Dd51075a5e3
+The marginal contribution of the variable is the same for every subset \(S\), and equals \(b_j(x_j-\overline{\textbf{x}}_j)\).
 @@ D66c51e7f95
 A large Shapley value of glucose for a patient shows that lowering her glucose would reduce her risk.
 @@ D844234dfb6
@@ -447,8 +447,8 @@ We have the following ten values of a variable, two of which are missing: \(4\),
 (c) Compute the quartiles of the eight observed values (take for \(Q_1\) the mean of the second and third ordered values, and for \(Q_3\) that of the sixth and seventh), then apply Tukey's rule. What should be done with the flagged value?
 
 (d) Redo question (b) with imputation by the median of the observed values. Why is the median preferable here?
-@@ D1102b3b643
-(a) The sum is \(4+7+5+6+8+5+30+6=71\), hence \(\overline{x}=71/8=8.875\). The sum of squares is \(16+49+25+36+64+25+900+36=1,151\), hence \(s_1^2=1,151/8-8.875^2\approx 143.875-78.77=65.11\).
+@@ Db28dff8408
+(a) The sum is \(4+7+5+6+8+5+30+6=71\), hence \(\overline{\textbf{x}}=71/8=8.875\). The sum of squares is \(16+49+25+36+64+25+900+36=1,151\), hence \(s_1^2=1,151/8-8.875^2\approx 143.875-78.77=65.11\).
 
 (b) The mean remains \(8.875\). The imputed values add nothing to the sum of squared deviations: \(s^2=8\times 65.11/10\approx 52.09=(8/10)\,s_1^2\).
 
@@ -465,14 +465,14 @@ AdaBoost is applied to five observations, with labels \(y=(1, 1, -1, -1, 1)\) an
 (c) Check that the weighted error of \(h_1\) with the new weights is 1/2.
 
 (d) The second learner predicts \(h_2=(1, 1, -1, -1, -1)\). Compute its weighted error with the new weights and its weight \(\alpha_2\). What is the prediction of the classifier \(\text{sign}(\alpha_1h_1+\alpha_2h_2)\) for each observation?
-@@ Df5b42e3657
-(a) \(h_1\) is wrong on observations 4 and 5: \(\varepsilon_1=2/5=0.4\), and \(\alpha_1=\frac{1}{2}\ln(0.6/0.4)=\frac{1}{2}\ln 1.5\approx 0.203\).
+@@ Da6721388ae
+(a) Note that \(h_1\) is wrong on observations 4 and 5: \(\varepsilon_1=2/5=0.4\), and \(\alpha_1=\frac{1}{2}\ln(0.6/0.4)=\frac{1}{2}\ln 1.5\approx 0.203\).
 
 (b) The weights of the correctly classified observations are multiplied by \(\mathrm{e}^{-\alpha_1}=\sqrt{0.4/0.6}\approx 0.816\), those of the misclassified ones by \(\mathrm{e}^{\alpha_1}\approx 1.225\): we obtain \(0.163\) for observations 1 to 3 and \(0.245\) for observations 4 and 5. Their sum is \(3\times 0.163+2\times 0.245\approx 0.980\); after normalisation: \(1/6\approx 0.167\) for the first three, \(1/4=0.25\) for the last two.
 
 (c) The weighted error of \(h_1\) is the weight of observations 4 and 5: \(0.25+0.25=0.5\).
 
-(d) \(h_2\) is wrong only on observation 5: \(\varepsilon_2=0.25\), and \(\alpha_2=\frac{1}{2}\ln 3\approx 0.549\). We have \(F=\alpha_1h_1+\alpha_2h_2=(0.752\,;\,0.752\,;\,-0.752\,;\,-0.346\,;\,-0.752)\), hence the predictions \((1, 1, -1, -1, -1)\): only observation 5 remains misclassified.
+(d) Note that \(h_2\) is wrong only on observation 5: \(\varepsilon_2=0.25\), and \(\alpha_2=\frac{1}{2}\ln 3\approx 0.549\). We have \(F=\alpha_1h_1+\alpha_2h_2=(0.752\,;\,0.752\,;\,-0.752\,;\,-0.346\,;\,-0.752)\), hence the predictions \((1, 1, -1, -1, -1)\): only observation 5 remains misclassified.
 @@ D179dad1ebb
 The training set contains six points of the plane, with their class: \(A=(1,1)\) and \(B=(2,1)\) of class 0, \(C=(1,3)\) of class 1, \(D=(4,4)\) and \(E=(5,3)\) of class 1, \(F=(3,1)\) of class 0. The point \(\textbf{x}=(3,3)\) is classified with the Euclidean distance.
 
@@ -481,8 +481,8 @@ The training set contains six points of the plane, with their class: \(A=(1,1)\)
 (b) Classify \(\textbf{x}\) with the \(k\) nearest neighbours rule for \(k=1\), \(k=3\) and \(k=5\).
 
 (c) The second coordinate of all the points is multiplied by 10, as if it were expressed in a unit ten times smaller. What is then the nearest neighbour of \(\textbf{x}=(3,30)\)? What should be concluded?
-@@ D2e89c66656
-(a) \(d(\textbf{x},C)=2\), \(d(\textbf{x},D)=\sqrt{2}\approx 1.41\), \(d(\textbf{x},E)=2\), \(d(\textbf{x},F)=2\), \(d(\textbf{x},B)=\sqrt{5}\approx 2.24\), \(d(\textbf{x},A)=\sqrt{8}\approx 2.83\). In increasing order: \(D\), then \(C\), \(E\) and \(F\) tied, then \(B\) and \(A\).
+@@ D138bc1f861
+(a) We have \(d(\textbf{x},C)=2\), \(d(\textbf{x},D)=\sqrt{2}\approx 1.41\), \(d(\textbf{x},E)=2\), \(d(\textbf{x},F)=2\), \(d(\textbf{x},B)=\sqrt{5}\approx 2.24\), \(d(\textbf{x},A)=\sqrt{8}\approx 2.83\). In increasing order: \(D\), then \(C\), \(E\) and \(F\) tied, then \(B\) and \(A\).
 
 (b) For \(k=1\), the nearest neighbour is \(D\), of class 1. For \(k=3\), three points at distance 2 must be separated; whichever two are kept with \(D\), at least one is of class 1 (\(C\) or \(E\)), so at least two neighbours out of three are of class 1: \(\textbf{x}\) is classified 1. For \(k=5\), the neighbours are \(D, C, E, F, B\): three of class 1, two of class 0, and \(\textbf{x}\) is classified 1.
 
@@ -497,8 +497,8 @@ We have three centred, scaled and orthonormal explanatory variables, and a centr
 (c) Give the ridge regression coefficients for \(\lambda=2\). What essential difference is observed?
 
 (d) How would \(\lambda\) be chosen in practice?
-@@ D1f5442617d
-(a) \(\lambda_{\max}=2\max_j|\textbf{X}_j^T\textbf{Y}|=2\times 4=8\).
+@@ D121ab4f9f4
+(a) We have \(\lambda_{\max}=2\max_j|\textbf{X}_j^T\textbf{Y}|=2\times 4=8\).
 
 (b) The lasso subtracts \(\lambda/2\) from the absolute values and replaces negative results by 0. For \(\lambda=2\) (threshold 1): \((3,\,-0.5,\,0)\). For \(\lambda=4\) (threshold 2): \((2,\,0,\,0)\).
 
@@ -527,10 +527,10 @@ DBSCAN is applied with \(\varepsilon=1.5\) and \(m=3\) (the point itself include
 (b) Deduce the clusters, the border points and the noise.
 
 (c) What would two-cluster \(k\)-means give? Comment.
-@@ D1737c0ca86
+@@ Db1bf372884
 (a) Neighbourhoods (point included): \(A:\{A,B\}\); \(B:\{A,B,C\}\); \(C:\{B,C,D\}\); \(D:\{C,D,E\}\), since \(d(D,E)=1.2\); \(E:\{D,E\}\); and, since \(d(F,G)=d(G,H)=1\) and \(d(F,H)=\sqrt{2}\approx 1.41\leq 1.5\), \(F\), \(G\) and \(H\) each have the neighbourhood \(\{F,G,H\}\). The core points are those whose neighbourhood contains at least 3 points: \(B\), \(C\), \(D\), \(F\), \(G\) and \(H\).
 
-(b) \(B\), \(C\) and \(D\) are linked step by step: they form a cluster, to which the border points \(A\) (neighbour of \(B\)) and \(E\) (neighbour of \(D\)) are added. \(F\), \(G\) and \(H\), core points and pairwise neighbours, form a second cluster. No point is noise.
+(b) Note that \(B\), \(C\) and \(D\) are linked step by step: they form a cluster, to which the border points \(A\) (neighbour of \(B\)) and \(E\) (neighbour of \(D\)) are added. The points \(F\), \(G\) and \(H\), core points and pairwise neighbours, form a second cluster. No point is noise.
 
 (c) Two-cluster \(k\)-means also separate \(\{A,B,C,D,E\}\) and \(\{F,G,H\}\), because the two groups are compact and well separated. The two methods agree here; they diverge when the clusters have elongated or curved shapes, or in the presence of isolated points, which DBSCAN classifies as noise.
 @@ Dc091ae42c5
@@ -737,5 +737,5 @@ Shapley values
 Shapley value
 @@ D56d939fc7b
 SHAP
-@@ Ddafe6b0a32
-Sharing of the gap between a prediction and the average prediction among the variables of a model, taken from cooperative game theory: the value of each variable is its average marginal contribution over all the orders in which the variables can be revealed. Their sum is exactly this gap; for a linear model, the value of variable \(j\) equals \(b_j(x_j-\overline{x}_j)\). They explain the model, not the phenomenon.
+@@ Df58a352dc2
+Sharing of the gap between a prediction and the average prediction among the variables of a model, taken from cooperative game theory: the value of each variable is its average marginal contribution over all the orders in which the variables can be revealed. Their sum is exactly this gap; for a linear model, the value of variable \(j\) equals \(b_j(x_j-\overline{\textbf{x}}_j)\). They explain the model, not the phenomenon.

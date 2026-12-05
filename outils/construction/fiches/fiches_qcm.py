@@ -61,7 +61,7 @@ Q['B.3.3'] = [
 Q_EN['B.3.3'] = [
     ('In a one-way ANOVA with \\(k\\) groups and \\(n\\) observations, the Fisher statistic has degrees of freedom:',
      ['\\(k\\) and \\(n\\)', '\\(k-1\\) and \\(n-k\\)', '\\(n-1\\) and \\(k-1\\)', '\\(1\\) and \\(n-2\\)'], 1,
-     '\\(k-1\\) restrictions are tested in a model with \\(k\\) parameters.'),
+     r"""In a model with \(k\) parameters, \(k-1\) restrictions are tested."""),
     ('In a two-way ANOVA, the interaction is significant. One:',
      ['interprets each main effect on its own', 'reads the effect of one factor level by level of the other', 'removes one of the two factors', 'runs a one-way ANOVA again'], 1,
      'The effect of one factor then depends on the level of the other.'),
@@ -122,7 +122,7 @@ Q['B.6.5'] = [
      'Son inertie vaut \\((1-f_k)/s\\), d’autant plus grande que \\(f_k\\) est petite.'),
     ('La correction de Benzécri ne retient que les valeurs propres :',
      ['supérieures à 1', 'supérieures à \\(1/s\\)', 'inférieures à \\(1/s\\)', 'non nulles'], 1,
-     '\\(1/s\\) est la valeur propre moyenne de l’ACM.'),
+     r"""Ici, \(1/s\) est la valeur propre moyenne de l’ACM."""),
 ]
 Q_EN['B.6.5'] = [
     ('An MCA covers 5 variables with 17 categories in all. The total inertia equals:',
@@ -133,7 +133,7 @@ Q_EN['B.6.5'] = [
      'Its inertia equals \\((1-f_k)/s\\), which is larger the smaller \\(f_k\\) is.'),
     ('Benzécri’s correction keeps only the eigenvalues:',
      ['greater than 1', 'greater than \\(1/s\\)', 'smaller than \\(1/s\\)', 'that are non-zero'], 1,
-     '\\(1/s\\) is the average eigenvalue of the MCA.'),
+     r"""Here, \(1/s\) is the average eigenvalue of the MCA."""),
 ]
 
 Q['B.7.5'] = [

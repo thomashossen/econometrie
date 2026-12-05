@@ -127,7 +127,7 @@ x <- cumsum(rnorm(n))                         # Série I(1)
 y <- 2 + 0.8 * x + arima.sim(list(ar = 0.5), n)   # Cointégrée avec x
 etape1 <- lm(y ~ x)
 z <- residuals(etape1)
-summary(ur.df(z, type = "none", lags = 1))    # Comparer tau1 à -3,34 (5 %), et non à -1,95
+summary(ur.df(z, type = "none", lags = 1))    # Comparer tau1 à -3,34 (5 0
 dy <- diff(y); dx <- diff(x); z1 <- z[-n]
 mce <- lm(dy ~ z1 + dx)
 summary(mce)                                  # Le coefficient de z1 doit être négatif
@@ -315,7 +315,7 @@ $$\Delta Y_t=\delta+\lambda\,\widehat{z}_{t-1}+\gamma_0\Delta X_t+\gamma_1\Delta
 
 \subsubsection{Several series and volatility}
 
-A VAR$(p)$ describes the joint dynamics of $k$ stationary series, each variable depending on the lags of all the others; it is estimated equation by equation by OLS (subsection \lien{6.4.1}). $(X_{2,t})$ does not Granger-cause $(X_{1,t})$ when all the coefficients of the lags of $X_2$ are zero in the equation of $X_1$, which is tested with a Fisher test; this causality concerns predictive ability. Impulse response functions describe the effect of a shock on each variable over the periods.
+A VAR$(p)$ describes the joint dynamics of $k$ stationary series, each variable depending on the lags of all the others; it is estimated equation by equation by OLS (subsection \lien{6.4.1}). Note that $(X_{2,t})$ does not Granger-cause $(X_{1,t})$ when all the coefficients of the lags of $X_2$ are zero in the equation of $X_1$, which is tested with a Fisher test; this causality concerns predictive ability. Impulse response functions describe the effect of a shock on each variable over the periods.
 
 Financial returns are weakly autocorrelated, but their squares are autocorrelated: volatility comes in clusters. The GARCH(1,1) model makes the conditional variance depend on the last shock and on the past variance (subsections \lien{6.5.1} and \lien{6.5.2}):
 $$v_t=\sigma_t\eta_t\qquad\sigma_t^2=\omega+\alpha v_{t-1}^2+\beta\sigma_{t-1}^2\qquad\overline{\sigma}^2=\dfrac{\omega}{1-\alpha-\beta}$$

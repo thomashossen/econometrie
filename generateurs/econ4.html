@@ -608,11 +608,11 @@ const I18N = {
       tau: "\\(\\tau_t\\)",
       x: "\\(x_t=t-" ,
       Y: "\\(Y_t\\)",
-      devx: "\\(x_t-\\overline{x}\\)",
-      devY: "\\(Y_t-\\overline{Y}\\)",
-      prod: "\\((x_t-\\overline{x})(Y_t-\\overline{Y})\\)",
-      sqx: "\\((x_t-\\overline{x})^2\\)",
-      sqY: "\\((Y_t-\\overline{Y})^2\\)",
+      devx: "\\(x_t-\\overline{\\textbf{x}}\\)",
+      devY: "\\(Y_t-\\overline{\\textbf{Y}}\\)",
+      prod: "\\((x_t-\\overline{\\textbf{x}})(Y_t-\\overline{\\textbf{Y}})\\)",
+      sqx: "\\((x_t-\\overline{\\textbf{x}})^2\\)",
+      sqY: "\\((Y_t-\\overline{\\textbf{Y}})^2\\)",
       Yhat: "\\(\\widehat{Y}_t\\)",
       uhat: "\\(\\widehat{u}_t=Y_t-\\widehat{Y}_t\\)",
       tauhat: "\\(\\widehat{\\tau}_t\\)",
@@ -679,14 +679,14 @@ const I18N = {
       </div></li>
 
       <li><div>
-        On régresse la série \\(\\textbf{Y}=(Y_{${D.t0}},\\ldots,Y_{${D.t1}})\\) sur la série de temps recentrée \\(\\textbf{x}=(0,1,\\ldots,${D.n - 1})\\). Ce recentrage ne change rien à la pente estimée (il s'agit d'une simple translation de l'origine des temps), mais il allège considérablement les calculs. On a immédiatement \\(\\overline{x}=${nb(D.xbar, 0)}\\), et la moyenne empirique de la série \\(\\textbf{Y}\\) vaut
-        \\[\\overline{Y}=\\frac{1}{${D.n}}\\sum_{t=${D.t0}}^{${D.t1}}Y_t=\\frac{${nb(D.sumY, 3)}}{${D.n}}\\approx ${nb(D.Ybar, 3)}\\]
+        On régresse la série \\(\\textbf{Y}=(Y_{${D.t0}},\\ldots,Y_{${D.t1}})\\) sur la série de temps recentrée \\(\\textbf{x}=(0,1,\\ldots,${D.n - 1})\\). Ce recentrage ne change rien à la pente estimée (il s'agit d'une simple translation de l'origine des temps), mais il allège considérablement les calculs. On a immédiatement \\(\\overline{\\textbf{x}}=${nb(D.xbar, 0)}\\), et la moyenne empirique de la série \\(\\textbf{Y}\\) vaut
+        \\[\\overline{\\textbf{Y}}=\\frac{1}{${D.n}}\\sum_{t=${D.t0}}^{${D.t1}}Y_t=\\frac{${nb(D.sumY, 3)}}{${D.n}}\\approx ${nb(D.Ybar, 3)}\\]
         On dresse alors le tableau de calcul suivant :
         ${tblCalc(D)}
         L'estimateur des moindres carrés ordinaires de la pente est le rapport de la covariance empirique de \\(\\textbf{x}\\) et \\(\\textbf{Y}\\) sur la variance empirique de \\(\\textbf{x}\\), c'est-à-dire le rapport des deux dernières sommes du tableau :
-        \\[\\widehat{b}=\\frac{\\sum_{t}(x_t-\\overline{x})(Y_t-\\overline{Y})}{\\sum_{t}(x_t-\\overline{x})^2}=\\frac{${nb(D.Sxy, 3)}}{${nb(D.Sxx, 0)}}\\approx ${nb(D.bhat, 3)}\\]
-        L'estimateur de la constante s'en déduit par la relation \\(\\widehat{a}=\\overline{Y}-\\widehat{b}\\,\\overline{x}\\), qui traduit le fait que la droite des moindres carrés passe toujours par le point moyen \\((\\overline{x},\\overline{Y})\\) :
-        \\[\\widehat{a}=\\overline{Y}-\\widehat{b}\\,\\overline{x}\\approx ${nb(D.Ybar, 3)}-(${nb(D.bhat, 3)})\\times ${nb(D.xbar, 0)}\\approx ${nb(D.ahat, 3)}\\]
+        \\[\\widehat{b}=\\frac{\\sum_{t}(x_t-\\overline{\\textbf{x}})(Y_t-\\overline{\\textbf{Y}})}{\\sum_{t}(x_t-\\overline{\\textbf{x}})^2}=\\frac{${nb(D.Sxy, 3)}}{${nb(D.Sxx, 0)}}\\approx ${nb(D.bhat, 3)}\\]
+        L'estimateur de la constante s'en déduit par la relation \\(\\widehat{a}=\\overline{\\textbf{Y}}-\\widehat{b}\\,\\overline{\\textbf{x}}\\), qui traduit le fait que la droite des moindres carrés passe toujours par le point moyen \\((\\overline{\\textbf{x}},\\overline{\\textbf{Y}})\\) :
+        \\[\\widehat{a}=\\overline{\\textbf{Y}}-\\widehat{b}\\,\\overline{\\textbf{x}}\\approx ${nb(D.Ybar, 3)}-(${nb(D.bhat, 3)})\\times ${nb(D.xbar, 0)}\\approx ${nb(D.ahat, 3)}\\]
         Le modèle linéarisé estimé s'écrit donc \\(\\widehat{Y}_t=${nb(D.ahat, 3)}${sgn(D.bhat, 3)}\\,x_t\\), soit, en revenant au temps calendaire \\(t=x_t+${D.t0}\\), \\(\\widehat{Y}_t=${nb(D.ahat, 3)}${sgn(D.bhat, 3)}(t-${D.t0})\\), c'est-à-dire \\(\\widehat{Y}_t\\approx ${nb(D.Ahat, 3)}${sgn(D.bhat, 3)}\\,t\\). C'est cette dernière écriture, aux constantes gigantesques, qu'aurait directement produite un tableur : elle montre l'intérêt du recentrage, la constante \\(\\widehat{a}\\) n'ayant d'interprétation que relativement à l'origine des temps retenue.
         ${figLin(D)}
         <strong>Interprétation.</strong> On a \\(\\widehat{b}\\approx ${nb(D.bhat, 3)}&lt;0\\) : conformément à l'intuition, la part du marché restant à conquérir décroît au fil du temps relativement à la part déjà conquise. Plus précisément, comme \\(Y_t\\) est le logarithme du rapport \\(\\frac{\\tau_{\\max}-\\tau_t}{\\tau_t}\\), ce rapport est multiplié chaque année par \\(e^{\\widehat{b}}\\approx ${nb(Math.exp(D.bhat), 3)}\\) : le « potentiel de marché résiduel », rapporté au marché déjà équipé, diminue donc d'environ ${nb((1 - Math.exp(D.bhat)) * 100, 1)}${D.pct} par an. La constante \\(\\widehat{a}\\approx ${nb(D.ahat, 3)}\\), quant à elle, donne la valeur ajustée de \\(Y\\) en ${D.t0} : elle correspond à un taux d'équipement ajusté de \\(\\frac{${D.taumaxNum}}{1+e^{${nb(D.ahat, 3)}}}\\approx ${pctT(D.tauhat[0], 2)}\\) pour la première année.
@@ -702,9 +702,9 @@ const I18N = {
       </div></li>
 
       <li><div>
-        La somme des carrés expliquée (SCE) est la somme des carrés des écarts des valeurs ajustées à la moyenne, c'est-à-dire la somme des éléments de la série \\(\\left((\\widehat{Y}_{${D.t0}}-\\overline{Y})^2,\\ldots,(\\widehat{Y}_{${D.t1}}-\\overline{Y})^2\\right)\\) ; la somme des carrés totale (SCT) est quant à elle la somme des éléments de la série \\(\\left((Y_{${D.t0}}-\\overline{Y})^2,\\ldots,(Y_{${D.t1}}-\\overline{Y})^2\\right)\\). Comme la droite de régression passe par le point moyen, on a \\(\\widehat{Y}_t-\\overline{Y}=\\widehat{b}(x_t-\\overline{x})\\), d'où l'on tire directement, sans nouveau tableau :
-        \\[\\text{SCE}=\\sum_{t}\\left(\\widehat{Y}_t-\\overline{Y}\\right)^2=\\widehat{b}^{\\,2}\\sum_{t}(x_t-\\overline{x})^2\\approx (${nb(D.bhat, 3)})^2\\times ${nb(D.Sxx, 0)}\\approx ${nb(D.SCE, 3)}\\]
-        La somme des carrés totale a déjà été calculée dans le tableau de la question 3, en sommant la colonne \\((Y_t-\\overline{Y})^2\\) : on a \\(\\text{SCT}\\approx ${nb(D.SCT, 3)}\\). Le coefficient de détermination du modèle est alors le quotient de la première sur la seconde :
+        La somme des carrés expliquée (SCE) est la somme des carrés des écarts des valeurs ajustées à la moyenne, c'est-à-dire la somme des éléments de la série \\(\\left((\\widehat{Y}_{${D.t0}}-\\overline{\\textbf{Y}})^2,\\ldots,(\\widehat{Y}_{${D.t1}}-\\overline{\\textbf{Y}})^2\\right)\\) ; la somme des carrés totale (SCT) est quant à elle la somme des éléments de la série \\(\\left((Y_{${D.t0}}-\\overline{\\textbf{Y}})^2,\\ldots,(Y_{${D.t1}}-\\overline{\\textbf{Y}})^2\\right)\\). Comme la droite de régression passe par le point moyen, on a \\(\\widehat{Y}_t-\\overline{\\textbf{Y}}=\\widehat{b}(x_t-\\overline{\\textbf{x}})\\), d'où l'on tire directement, sans nouveau tableau :
+        \\[\\text{SCE}=\\sum_{t}\\left(\\widehat{Y}_t-\\overline{\\textbf{Y}}\\right)^2=\\widehat{b}^{\\,2}\\sum_{t}(x_t-\\overline{\\textbf{x}})^2\\approx (${nb(D.bhat, 3)})^2\\times ${nb(D.Sxx, 0)}\\approx ${nb(D.SCE, 3)}\\]
+        La somme des carrés totale a déjà été calculée dans le tableau de la question 3, en sommant la colonne \\((Y_t-\\overline{\\textbf{Y}})^2\\) : on a \\(\\text{SCT}\\approx ${nb(D.SCT, 3)}\\). Le coefficient de détermination du modèle est alors le quotient de la première sur la seconde :
         <div class="res">\\(R^2=\\frac{\\text{SCE}}{\\text{SCT}}\\approx\\frac{${nb(D.SCE, 3)}}{${nb(D.SCT, 3)}}\\approx ${nb(D.R2, 3)}\\)</div>
         Cela signifie que ${nb(D.R2 * 100, 1)}${D.pct} de la variation observée de la série statistique \\(\\textbf{Y}\\) est expliquée par la variation de la série \\(\\textbf{x}\\). On a donc mis en évidence — de façon indirecte, certes, puisque le \\(R^2\\) s'interprète ici comme un pourcentage de variation expliquée de \\(\\textbf{Y}\\) et non de la série des taux d'équipement \\((\\tau_{${D.t0}},\\ldots,\\tau_{${D.t1}})\\) — une très forte corrélation entre le temps et le taux d'équipement en ${D.prodFull}. On prendra garde toutefois à ne pas rechercher systématiquement le modèle au \\(R^2\\) le plus élevé : un modèle qui « colle » trop aux données passées peut n'avoir aucune capacité prédictive dès que survient une légère déviation par rapport à celles-ci. C'est le phénomène de <em>surapprentissage</em> (<em>overfitting</em>), redouté de tous les concepteurs de modèles d'apprentissage statistique.
       </div></li>
@@ -767,11 +767,11 @@ const I18N = {
       tau: "\\(\\tau_t\\)",
       x: "\\(x_t=t-",
       Y: "\\(Y_t\\)",
-      devx: "\\(x_t-\\overline{x}\\)",
-      devY: "\\(Y_t-\\overline{Y}\\)",
-      prod: "\\((x_t-\\overline{x})(Y_t-\\overline{Y})\\)",
-      sqx: "\\((x_t-\\overline{x})^2\\)",
-      sqY: "\\((Y_t-\\overline{Y})^2\\)",
+      devx: "\\(x_t-\\overline{\\textbf{x}}\\)",
+      devY: "\\(Y_t-\\overline{\\textbf{Y}}\\)",
+      prod: "\\((x_t-\\overline{\\textbf{x}})(Y_t-\\overline{\\textbf{Y}})\\)",
+      sqx: "\\((x_t-\\overline{\\textbf{x}})^2\\)",
+      sqY: "\\((Y_t-\\overline{\\textbf{Y}})^2\\)",
       Yhat: "\\(\\widehat{Y}_t\\)",
       uhat: "\\(\\widehat{u}_t=Y_t-\\widehat{Y}_t\\)",
       tauhat: "\\(\\widehat{\\tau}_t\\)",
@@ -838,14 +838,14 @@ const I18N = {
       </div></li>
 
       <li><div>
-        We regress the series \\(\\textbf{Y}=(Y_{${D.t0}},\\ldots,Y_{${D.t1}})\\) on the recentred time series \\(\\textbf{x}=(0,1,\\ldots,${D.n - 1})\\). This recentring changes nothing to the estimated slope (it is a mere translation of the time origin), but it considerably lightens the computations. We immediately have \\(\\overline{x}=${nb(D.xbar, 0)}\\), and the empirical mean of the series \\(\\textbf{Y}\\) is
-        \\[\\overline{Y}=\\frac{1}{${D.n}}\\sum_{t=${D.t0}}^{${D.t1}}Y_t=\\frac{${nb(D.sumY, 3)}}{${D.n}}\\approx ${nb(D.Ybar, 3)}\\]
+        We regress the series \\(\\textbf{Y}=(Y_{${D.t0}},\\ldots,Y_{${D.t1}})\\) on the recentred time series \\(\\textbf{x}=(0,1,\\ldots,${D.n - 1})\\). This recentring changes nothing to the estimated slope (it is a mere translation of the time origin), but it considerably lightens the computations. We immediately have \\(\\overline{\\textbf{x}}=${nb(D.xbar, 0)}\\), and the empirical mean of the series \\(\\textbf{Y}\\) is
+        \\[\\overline{\\textbf{Y}}=\\frac{1}{${D.n}}\\sum_{t=${D.t0}}^{${D.t1}}Y_t=\\frac{${nb(D.sumY, 3)}}{${D.n}}\\approx ${nb(D.Ybar, 3)}\\]
         We then draw up the following computation table:
         ${tblCalc(D)}
         The ordinary least squares estimator of the slope is the ratio of the empirical covariance of \\(\\textbf{x}\\) and \\(\\textbf{Y}\\) to the empirical variance of \\(\\textbf{x}\\), that is the ratio of the last two sums of the table:
-        \\[\\widehat{b}=\\frac{\\sum_{t}(x_t-\\overline{x})(Y_t-\\overline{Y})}{\\sum_{t}(x_t-\\overline{x})^2}=\\frac{${nb(D.Sxy, 3)}}{${nb(D.Sxx, 0)}}\\approx ${nb(D.bhat, 3)}\\]
-        The estimator of the constant follows from the relation \\(\\widehat{a}=\\overline{Y}-\\widehat{b}\\,\\overline{x}\\), which expresses the fact that the least squares line always passes through the mean point \\((\\overline{x},\\overline{Y})\\):
-        \\[\\widehat{a}=\\overline{Y}-\\widehat{b}\\,\\overline{x}\\approx ${nb(D.Ybar, 3)}-(${nb(D.bhat, 3)})\\times ${nb(D.xbar, 0)}\\approx ${nb(D.ahat, 3)}\\]
+        \\[\\widehat{b}=\\frac{\\sum_{t}(x_t-\\overline{\\textbf{x}})(Y_t-\\overline{\\textbf{Y}})}{\\sum_{t}(x_t-\\overline{\\textbf{x}})^2}=\\frac{${nb(D.Sxy, 3)}}{${nb(D.Sxx, 0)}}\\approx ${nb(D.bhat, 3)}\\]
+        The estimator of the constant follows from the relation \\(\\widehat{a}=\\overline{\\textbf{Y}}-\\widehat{b}\\,\\overline{\\textbf{x}}\\), which expresses the fact that the least squares line always passes through the mean point \\((\\overline{\\textbf{x}},\\overline{\\textbf{Y}})\\):
+        \\[\\widehat{a}=\\overline{\\textbf{Y}}-\\widehat{b}\\,\\overline{\\textbf{x}}\\approx ${nb(D.Ybar, 3)}-(${nb(D.bhat, 3)})\\times ${nb(D.xbar, 0)}\\approx ${nb(D.ahat, 3)}\\]
         The estimated linearised model is therefore \\(\\widehat{Y}_t=${nb(D.ahat, 3)}${sgn(D.bhat, 3)}\\,x_t\\), that is, going back to calendar time \\(t=x_t+${D.t0}\\), \\(\\widehat{Y}_t=${nb(D.ahat, 3)}${sgn(D.bhat, 3)}(t-${D.t0})\\), namely \\(\\widehat{Y}_t\\approx ${nb(D.Ahat, 3)}${sgn(D.bhat, 3)}\\,t\\). It is this last expression, with its gigantic constants, that a spreadsheet would have produced directly: it shows the value of recentring, the constant \\(\\widehat{a}\\) having an interpretation only relative to the chosen time origin.
         ${figLin(D)}
         <strong>Interpretation.</strong> We have \\(\\widehat{b}\\approx ${nb(D.bhat, 3)}&lt;0\\): in line with intuition, the share of the market still to be conquered decreases over time relative to the share already conquered. More precisely, since \\(Y_t\\) is the logarithm of the ratio \\(\\frac{\\tau_{\\max}-\\tau_t}{\\tau_t}\\), that ratio is multiplied each year by \\(e^{\\widehat{b}}\\approx ${nb(Math.exp(D.bhat), 3)}\\): the "residual market potential", relative to the already equipped market, therefore falls by about ${nb((1 - Math.exp(D.bhat)) * 100, 1)}${D.pct} per year. The constant \\(\\widehat{a}\\approx ${nb(D.ahat, 3)}\\), for its part, gives the fitted value of \\(Y\\) in ${D.t0}: it corresponds to a fitted ownership rate of \\(\\frac{${D.taumaxNum}}{1+e^{${nb(D.ahat, 3)}}}\\approx ${pctT(D.tauhat[0], 2)}\\) for the first year.
@@ -861,9 +861,9 @@ const I18N = {
       </div></li>
 
       <li><div>
-        The explained sum of squares (ESS) is the sum of the squared deviations of the fitted values from the mean, that is the sum of the elements of the series \\(\\left((\\widehat{Y}_{${D.t0}}-\\overline{Y})^2,\\ldots,(\\widehat{Y}_{${D.t1}}-\\overline{Y})^2\\right)\\); the total sum of squares (TSS) is the sum of the elements of the series \\(\\left((Y_{${D.t0}}-\\overline{Y})^2,\\ldots,(Y_{${D.t1}}-\\overline{Y})^2\\right)\\). Since the regression line passes through the mean point, we have \\(\\widehat{Y}_t-\\overline{Y}=\\widehat{b}(x_t-\\overline{x})\\), from which we obtain directly, without any new table:
-        \\[\\text{ESS}=\\sum_{t}\\left(\\widehat{Y}_t-\\overline{Y}\\right)^2=\\widehat{b}^{\\,2}\\sum_{t}(x_t-\\overline{x})^2\\approx (${nb(D.bhat, 3)})^2\\times ${nb(D.Sxx, 0)}\\approx ${nb(D.SCE, 3)}\\]
-        The total sum of squares has already been computed in the table of question 3, by summing the column \\((Y_t-\\overline{Y})^2\\): we have \\(\\text{TSS}\\approx ${nb(D.SCT, 3)}\\). The coefficient of determination of the model is then the ratio of the former to the latter:
+        The explained sum of squares (ESS) is the sum of the squared deviations of the fitted values from the mean, that is the sum of the elements of the series \\(\\left((\\widehat{Y}_{${D.t0}}-\\overline{\\textbf{Y}})^2,\\ldots,(\\widehat{Y}_{${D.t1}}-\\overline{\\textbf{Y}})^2\\right)\\); the total sum of squares (TSS) is the sum of the elements of the series \\(\\left((Y_{${D.t0}}-\\overline{\\textbf{Y}})^2,\\ldots,(Y_{${D.t1}}-\\overline{\\textbf{Y}})^2\\right)\\). Since the regression line passes through the mean point, we have \\(\\widehat{Y}_t-\\overline{\\textbf{Y}}=\\widehat{b}(x_t-\\overline{\\textbf{x}})\\), from which we obtain directly, without any new table:
+        \\[\\text{ESS}=\\sum_{t}\\left(\\widehat{Y}_t-\\overline{\\textbf{Y}}\\right)^2=\\widehat{b}^{\\,2}\\sum_{t}(x_t-\\overline{\\textbf{x}})^2\\approx (${nb(D.bhat, 3)})^2\\times ${nb(D.Sxx, 0)}\\approx ${nb(D.SCE, 3)}\\]
+        The total sum of squares has already been computed in the table of question 3, by summing the column \\((Y_t-\\overline{\\textbf{Y}})^2\\): we have \\(\\text{TSS}\\approx ${nb(D.SCT, 3)}\\). The coefficient of determination of the model is then the ratio of the former to the latter:
         <div class="res">\\(R^2=\\frac{\\text{ESS}}{\\text{TSS}}\\approx\\frac{${nb(D.SCE, 3)}}{${nb(D.SCT, 3)}}\\approx ${nb(D.R2, 3)}\\)</div>
         This means that ${nb(D.R2 * 100, 1)}${D.pct} of the observed variation of the statistical series \\(\\textbf{Y}\\) is explained by the variation of the series \\(\\textbf{x}\\). We have therefore established — indirectly, admittedly, since \\(R^2\\) is interpreted here as a percentage of explained variation of \\(\\textbf{Y}\\) and not of the series of ownership rates \\((\\tau_{${D.t0}},\\ldots,\\tau_{${D.t1}})\\) — a very strong correlation between time and the ownership rate for ${D.prodFull}. Care should be taken, however, not to systematically seek the model with the highest \\(R^2\\): a model that fits past data too closely may have no predictive ability whatsoever as soon as a slight deviation from those data occurs. This is the phenomenon of <em>overfitting</em>, feared by all designers of statistical learning models.
       </div></li>

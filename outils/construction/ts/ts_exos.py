@@ -8,16 +8,16 @@ FR, EN, TFR, TEN = {}, {}, {}, {}
 FR['6.1.1'] = [
     (r"""Soit \((v_t)_{t\in\mathbb Z}\) un bruit blanc de variance \(\sigma^2\) et \(a\), \(b\) deux réels. Dire si chacun des processus suivants est faiblement stationnaire, en calculant son espérance et sa fonction d'autocovariance.
 
-(a) \(X_t=a+v_t\)
+(a) Processus \(X_t=a+v_t\)
 
-(b) \(Y_t=a+bt+v_t\), avec \(b\neq 0\)
+(b) Processus \(Y_t=a+bt+v_t\), avec \(b\neq 0\)
 
-(c) \(Z_t=v_tv_{t-1}\), en supposant le bruit blanc fort""",
-     r"""(a) \(\mathbb E[X_t]=a\) et \(\textbf{Cov}(X_t,X_{t+h})=\textbf{Cov}(v_t,v_{t+h})\), qui vaut \(\sigma^2\) si \(h=0\) et 0 sinon : le processus est stationnaire.
+(c) Processus \(Z_t=v_tv_{t-1}\), en supposant le bruit blanc fort""",
+     r"""(a) On a \(\mathbb E[X_t]=a\) et \(\textbf{Cov}(X_t,X_{t+h})=\textbf{Cov}(v_t,v_{t+h})\), qui vaut \(\sigma^2\) si \(h=0\) et 0 sinon : le processus est stationnaire.
 
-(b) \(\mathbb E[Y_t]=a+bt\) dépend de \(t\) : le processus n'est pas stationnaire, bien que sa fonction d'autocovariance soit celle d'un bruit blanc.
+(b) On remarque que \(\mathbb E[Y_t]=a+bt\) dépend de \(t\) : le processus n'est pas stationnaire, bien que sa fonction d'autocovariance soit celle d'un bruit blanc.
 
-(c) Par indépendance, \(\mathbb E[Z_t]=\mathbb E[v_t]\mathbb E[v_{t-1}]=0\) et \(\mathbb E[Z_t^2]=\mathbb E[v_t^2]\mathbb E[v_{t-1}^2]=\sigma^4\). Pour \(h\geq 1\), \(\mathbb E[Z_tZ_{t+h}]=\mathbb E[v_tv_{t-1}v_{t+h}v_{t+h-1}]\) contient le facteur \(v_{t+h}\), indépendant des trois autres et centré : il est nul. \((Z_t)\) est donc un bruit blanc de variance \(\sigma^4\), alors que ses valeurs successives ne sont pas indépendantes (elles partagent \(v_{t}\))."""),
+(c) Par indépendance, \(\mathbb E[Z_t]=\mathbb E[v_t]\mathbb E[v_{t-1}]=0\) et \(\mathbb E[Z_t^2]=\mathbb E[v_t^2]\mathbb E[v_{t-1}^2]=\sigma^4\). Pour \(h\geq 1\), \(\mathbb E[Z_tZ_{t+h}]=\mathbb E[v_tv_{t-1}v_{t+h}v_{t+h-1}]\) contient le facteur \(v_{t+h}\), indépendant des trois autres et centré : il est nul. On remarque que \((Z_t)\) est donc un bruit blanc de variance \(\sigma^4\), alors que ses valeurs successives ne sont pas indépendantes (elles partagent \(v_{t}\))."""),
     (r"""Soit \((X_t)_{t\geq 0}\) la marche aléatoire \(X_0=0\), \(X_t=X_{t-1}+v_t\), où \((v_t)\) est un bruit blanc de variance \(\sigma^2\).
 
 (a) Calculer le coefficient de corrélation entre \(X_t\) et \(X_{t+h}\) pour \(t\geq 1\) et \(h\geq 0\).
@@ -25,21 +25,21 @@ FR['6.1.1'] = [
 (b) Que vaut-il pour \(t=100\) et \(h=10\) ? Commenter.""",
      r"""(a) D'après le cours, \(\textbf{Cov}(X_t,X_{t+h})=t\sigma^2\), \(\textbf{Var}(X_t)=t\sigma^2\) et \(\textbf{Var}(X_{t+h})=(t+h)\sigma^2\). La corrélation vaut donc :
 \[\dfrac{t\sigma^2}{\sqrt{t\sigma^2(t+h)\sigma^2}}=\sqrt{\dfrac{t}{t+h}}\]
-(b) \(\sqrt{100/110}\approx 0{,}95\). La corrélation dépend de la date \(t\), et non seulement de l'écart \(h\), ce qui confirme la non-stationnarité ; elle tend vers 1 quand \(t\) augmente, \(h\) étant fixé. C'est pourquoi l'autocorrélogramme empirique d'une marche aléatoire décroît très lentement."""),
+(b) On a \(\sqrt{100/110}\approx 0{,}95\). La corrélation dépend de la date \(t\), et non seulement de l'écart \(h\), ce qui confirme la non-stationnarité ; elle tend vers 1 quand \(t\) augmente, \(h\) étant fixé. C'est pourquoi l'autocorrélogramme empirique d'une marche aléatoire décroît très lentement."""),
 ]
 EN['6.1.1'] = [
     (r"""Let \((v_t)_{t\in\mathbb Z}\) be a white noise with variance \(\sigma^2\) and \(a\), \(b\) two real numbers. Say whether each of the following processes is weakly stationary, by computing its expectation and its autocovariance function.
 
-(a) \(X_t=a+v_t\)
+(a) Process \(X_t=a+v_t\)
 
-(b) \(Y_t=a+bt+v_t\), with \(b\neq 0\)
+(b) Process \(Y_t=a+bt+v_t\), with \(b\neq 0\)
 
-(c) \(Z_t=v_tv_{t-1}\), assuming the white noise is strong""",
-     r"""(a) \(\mathbb E[X_t]=a\) and \(\textbf{Cov}(X_t,X_{t+h})=\textbf{Cov}(v_t,v_{t+h})\), which equals \(\sigma^2\) if \(h=0\) and 0 otherwise: the process is stationary.
+(c) Process \(Z_t=v_tv_{t-1}\), assuming the white noise is strong""",
+     r"""(a) We have \(\mathbb E[X_t]=a\) and \(\textbf{Cov}(X_t,X_{t+h})=\textbf{Cov}(v_t,v_{t+h})\), which equals \(\sigma^2\) if \(h=0\) and 0 otherwise: the process is stationary.
 
-(b) \(\mathbb E[Y_t]=a+bt\) depends on \(t\): the process is not stationary, although its autocovariance function is that of a white noise.
+(b) Note that \(\mathbb E[Y_t]=a+bt\) depends on \(t\): the process is not stationary, although its autocovariance function is that of a white noise.
 
-(c) By independence, \(\mathbb E[Z_t]=\mathbb E[v_t]\mathbb E[v_{t-1}]=0\) and \(\mathbb E[Z_t^2]=\mathbb E[v_t^2]\mathbb E[v_{t-1}^2]=\sigma^4\). For \(h\geq 1\), \(\mathbb E[Z_tZ_{t+h}]=\mathbb E[v_tv_{t-1}v_{t+h}v_{t+h-1}]\) contains the factor \(v_{t+h}\), which is independent of the other three and centred: it is zero. \((Z_t)\) is therefore a white noise with variance \(\sigma^4\), although its successive values are not independent (they share \(v_{t}\))."""),
+(c) By independence, \(\mathbb E[Z_t]=\mathbb E[v_t]\mathbb E[v_{t-1}]=0\) and \(\mathbb E[Z_t^2]=\mathbb E[v_t^2]\mathbb E[v_{t-1}^2]=\sigma^4\). For \(h\geq 1\), \(\mathbb E[Z_tZ_{t+h}]=\mathbb E[v_tv_{t-1}v_{t+h}v_{t+h-1}]\) contains the factor \(v_{t+h}\), which is independent of the other three and centred: it is zero. Note that \((Z_t)\) is therefore a white noise with variance \(\sigma^4\), although its successive values are not independent (they share \(v_{t}\))."""),
     (r"""Let \((X_t)_{t\geq 0}\) be the random walk \(X_0=0\), \(X_t=X_{t-1}+v_t\), where \((v_t)\) is a white noise with variance \(\sigma^2\).
 
 (a) Compute the correlation coefficient between \(X_t\) and \(X_{t+h}\) for \(t\geq 1\) and \(h\geq 0\).
@@ -47,7 +47,7 @@ EN['6.1.1'] = [
 (b) What is its value for \(t=100\) and \(h=10\)? Comment.""",
      r"""(a) From the course, \(\textbf{Cov}(X_t,X_{t+h})=t\sigma^2\), \(\textbf{Var}(X_t)=t\sigma^2\) and \(\textbf{Var}(X_{t+h})=(t+h)\sigma^2\). The correlation is therefore:
 \[\dfrac{t\sigma^2}{\sqrt{t\sigma^2(t+h)\sigma^2}}=\sqrt{\dfrac{t}{t+h}}\]
-(b) \(\sqrt{100/110}\approx 0.95\). The correlation depends on the date \(t\), not only on the gap \(h\), which confirms non-stationarity; it tends to 1 as \(t\) grows, \(h\) being fixed. This is why the sample correlogram of a random walk decays very slowly."""),
+(b) We have \(\sqrt{100/110}\approx 0.95\). The correlation depends on the date \(t\), not only on the gap \(h\), which confirms non-stationarity; it tends to 1 as \(t\) grows, \(h\) being fixed. This is why the sample correlogram of a random walk decays very slowly."""),
 ]
 TFR['6.1.1'] = ['stationnarité de trois processus', 'corrélation dans une marche aléatoire']
 TEN['6.1.1'] = ['stationarity of three processes', 'correlation in a random walk']
@@ -71,7 +71,7 @@ FR['6.1.2'] = [
 \[\textbf{R}_3=\begin{pmatrix}1&\rho&\rho\\\rho&1&\rho\\\rho&\rho&1\end{pmatrix}\]
 En développant, \(\det(\textbf{R}_3)=1-3\rho^2+2\rho^3=(1-\rho)^2(1+2\rho)\).
 
-(b) \(\textbf{R}_3\) est une matrice de variance-covariance (à un facteur \(\gamma(0)\) près) : elle est semi-définie positive, donc son déterminant, produit de ses valeurs propres, est positif ou nul. Comme \((1-\rho)^2\geq 0\), il faut \(1+2\rho\geq 0\) lorsque \(\rho\neq 1\), soit \(\rho\geq -1/2\). Des autocorrélations d'ordre 1 et 2 égales et très négatives sont donc impossibles."""),
+(b) Ici, \(\textbf{R}_3\) est une matrice de variance-covariance (à un facteur \(\gamma(0)\) près) : elle est semi-définie positive, donc son déterminant, produit de ses valeurs propres, est positif ou nul. Comme \((1-\rho)^2\geq 0\), il faut \(1+2\rho\geq 0\) lorsque \(\rho\neq 1\), soit \(\rho\geq -1/2\). Des autocorrélations d'ordre 1 et 2 égales et très négatives sont donc impossibles."""),
 ]
 EN['6.1.2'] = [
     (r"""A stationary process has autocorrelations \(\rho(1)=0.6\) and \(\rho(2)=0.2\).
@@ -91,7 +91,7 @@ EN['6.1.2'] = [
 \[\textbf{R}_3=\begin{pmatrix}1&\rho&\rho\\\rho&1&\rho\\\rho&\rho&1\end{pmatrix}\]
 Expanding, \(\det(\textbf{R}_3)=1-3\rho^2+2\rho^3=(1-\rho)^2(1+2\rho)\).
 
-(b) \(\textbf{R}_3\) is a variance-covariance matrix (up to the factor \(\gamma(0)\)): it is positive semi-definite, so its determinant, the product of its eigenvalues, is non-negative. Since \((1-\rho)^2\geq 0\), we need \(1+2\rho\geq 0\) when \(\rho\neq 1\), that is \(\rho\geq -1/2\). Equal and strongly negative autocorrelations of orders 1 and 2 are therefore impossible."""),
+(b) Here, \(\textbf{R}_3\) is a variance-covariance matrix (up to the factor \(\gamma(0)\)): it is positive semi-definite, so its determinant, the product of its eigenvalues, is non-negative. Since \((1-\rho)^2\geq 0\), we need \(1+2\rho\geq 0\) when \(\rho\neq 1\), that is \(\rho\geq -1/2\). Equal and strongly negative autocorrelations of orders 1 and 2 are therefore impossible."""),
 ]
 TFR['6.1.2'] = ["autocorrélation partielle d'ordre 2", 'autocorrélations admissibles']
 TEN['6.1.2'] = ['partial autocorrelation of order 2', 'admissible autocorrelations']
@@ -100,16 +100,16 @@ TEN['6.1.2'] = ['partial autocorrelation of order 2', 'admissible autocorrelatio
 FR['6.1.3'] = [
     (r"""Écrire à l'aide de l'opérateur retard, puis développer, les relations suivantes.
 
-(a) \((1-0{,}5L)(1+0{,}3L)X_t=v_t\)
+(a) Relation \((1-0{,}5L)(1+0{,}3L)X_t=v_t\).
 
-(b) \(\Delta^2X_t=v_t\)
+(b) Relation \(\Delta^2X_t=v_t\).
 
-(c) \((1-L^{4})X_t=v_t\) : que représente cette relation pour une série trimestrielle ?""",
-     r"""(a) \((1-0{,}5L)(1+0{,}3L)=1-0{,}2L-0{,}15L^2\), d'où \(X_t=0{,}2X_{t-1}+0{,}15X_{t-2}+v_t\) : c'est un AR(2), stationnaire puisque les racines \(2\) et \(-10/3\) du polynôme sont de module supérieur à 1.
+(c) Que représente la relation \((1-L^{4})X_t=v_t\) pour une série trimestrielle ?""",
+     r"""(a) On a \((1-0{,}5L)(1+0{,}3L)=1-0{,}2L-0{,}15L^2\), d'où \(X_t=0{,}2X_{t-1}+0{,}15X_{t-2}+v_t\) : c'est un AR(2), stationnaire puisque les racines \(2\) et \(-10/3\) du polynôme sont de module supérieur à 1.
 
-(b) \(\Delta^2=(1-L)^2=1-2L+L^2\), d'où \(X_t=2X_{t-1}-X_{t-2}+v_t\) : la variation \(\Delta X_t\) est elle-même une marche aléatoire, et \(X_t\) est intégré d'ordre 2.
+(b) On a \(\Delta^2=(1-L)^2=1-2L+L^2\), d'où \(X_t=2X_{t-1}-X_{t-2}+v_t\) : la variation \(\Delta X_t\) est elle-même une marche aléatoire, et \(X_t\) est intégré d'ordre 2.
 
-(c) \(X_t=X_{t-4}+v_t\) : la valeur d'un trimestre est celle du même trimestre de l'année précédente, plus un choc. C'est une marche aléatoire saisonnière, que l'on stationnarise par la différence saisonnière \(X_t-X_{t-4}\)."""),
+(c) On a \(X_t=X_{t-4}+v_t\) : la valeur d'un trimestre est celle du même trimestre de l'année précédente, plus un choc. C'est une marche aléatoire saisonnière, que l'on stationnarise par la différence saisonnière \(X_t-X_{t-4}\)."""),
     (r"""Soit \((v_t)\) un bruit blanc de variance \(\sigma^2\) et \(Y_t:=\frac{1}{3}(v_{t-1}+v_t+v_{t+1})\) une moyenne mobile centrée.
 
 (a) Calculer la fonction d'autocovariance de \((Y_t)\).
@@ -124,16 +124,16 @@ et \(\gamma_Y(h)=0\) pour \(|h|\geq 3\).
 EN['6.1.3'] = [
     (r"""Write with the lag operator, then expand, the following relations.
 
-(a) \((1-0.5L)(1+0.3L)X_t=v_t\)
+(a) Relation \((1-0.5L)(1+0.3L)X_t=v_t\).
 
-(b) \(\Delta^2X_t=v_t\)
+(b) Relation \(\Delta^2X_t=v_t\).
 
-(c) \((1-L^{4})X_t=v_t\): what does this relation represent for a quarterly series?""",
-     r"""(a) \((1-0.5L)(1+0.3L)=1-0.2L-0.15L^2\), hence \(X_t=0.2X_{t-1}+0.15X_{t-2}+v_t\): this is an AR(2), stationary since the roots \(2\) and \(-10/3\) of the polynomial have modulus greater than 1.
+(c) What does the relation \((1-L^{4})X_t=v_t\) represent for a quarterly series?""",
+     r"""(a) We have \((1-0.5L)(1+0.3L)=1-0.2L-0.15L^2\), hence \(X_t=0.2X_{t-1}+0.15X_{t-2}+v_t\): this is an AR(2), stationary since the roots \(2\) and \(-10/3\) of the polynomial have modulus greater than 1.
 
-(b) \(\Delta^2=(1-L)^2=1-2L+L^2\), hence \(X_t=2X_{t-1}-X_{t-2}+v_t\): the change \(\Delta X_t\) is itself a random walk, and \(X_t\) is integrated of order 2.
+(b) We have \(\Delta^2=(1-L)^2=1-2L+L^2\), hence \(X_t=2X_{t-1}-X_{t-2}+v_t\): the change \(\Delta X_t\) is itself a random walk, and \(X_t\) is integrated of order 2.
 
-(c) \(X_t=X_{t-4}+v_t\): the value of a quarter is that of the same quarter of the previous year, plus a shock. This is a seasonal random walk, made stationary by the seasonal difference \(X_t-X_{t-4}\)."""),
+(c) We have \(X_t=X_{t-4}+v_t\): the value of a quarter is that of the same quarter of the previous year, plus a shock. This is a seasonal random walk, made stationary by the seasonal difference \(X_t-X_{t-4}\)."""),
     (r"""Let \((v_t)\) be a white noise with variance \(\sigma^2\) and \(Y_t:=\frac{1}{3}(v_{t-1}+v_t+v_{t+1})\) a centred moving average.
 
 (a) Compute the autocovariance function of \((Y_t)\).
@@ -165,9 +165,9 @@ Comme \(8{,}92<11{,}07\), on ne rejette pas l'hypothèse de bruit blanc au nivea
 (a) Calculer la variance de long terme \(\sum_{h\in\mathbb Z}\gamma(h)\).
 
 (b) En déduire, pour \(n=400\), l'écart-type approché de la moyenne empirique, et le comparer à celui que l'on obtiendrait avec 400 observations indépendantes.""",
-     r"""(a) \(\gamma(h)=0{,}8^{|h|}\), d'où :
+     r"""(a) On a \(\gamma(h)=0{,}8^{|h|}\), d'où :
 \[\sum_{h\in\mathbb Z}\gamma(h)=1+2\sum_{h=1}^{+\infty}0{,}8^h=1+2\times\dfrac{0{,}8}{0{,}2}=9\]
-(b) \(\textbf{Var}(\overline{X}_n)\approx 9/400\), soit un écart-type de \(3/20=0{,}15\), contre \(1/20=0{,}05\) pour des observations indépendantes. Tout se passe comme si l'on ne disposait que de \(400/9\approx 44\) observations indépendantes : la forte autocorrélation réduit d'autant l'information."""),
+(b) On a \(\textbf{Var}(\overline{\textbf{X}}_n)\approx 9/400\), soit un écart-type de \(3/20=0{,}15\), contre \(1/20=0{,}05\) pour des observations indépendantes. Tout se passe comme si l'on ne disposait que de \(400/9\approx 44\) observations indépendantes : la forte autocorrélation réduit d'autant l'information."""),
 ]
 EN['6.1.4'] = [
     (r"""We have \(n=100\) observations. The first five sample autocorrelations are \(0.25\), \(0.12\), \(-0.05\), \(0.08\) and \(0.02\).
@@ -185,9 +185,9 @@ Since \(8.92<11.07\), the white noise hypothesis is not rejected at the 5% level
 (a) Compute the long-run variance \(\sum_{h\in\mathbb Z}\gamma(h)\).
 
 (b) Deduce, for \(n=400\), the approximate standard deviation of the sample mean, and compare it with the one obtained with 400 independent observations.""",
-     r"""(a) \(\gamma(h)=0.8^{|h|}\), hence:
+     r"""(a) We have \(\gamma(h)=0.8^{|h|}\), hence:
 \[\sum_{h\in\mathbb Z}\gamma(h)=1+2\sum_{h=1}^{+\infty}0.8^h=1+2\times\dfrac{0.8}{0.2}=9\]
-(b) \(\textbf{Var}(\overline{X}_n)\approx 9/400\), a standard deviation of \(3/20=0.15\), against \(1/20=0.05\) for independent observations. Everything happens as if only \(400/9\approx 44\) independent observations were available: strong autocorrelation reduces the information accordingly."""),
+(b) We have \(\textbf{Var}(\overline{\textbf{X}}_n)\approx 9/400\), a standard deviation of \(3/20=0.15\), against \(1/20=0.05\) for independent observations. Everything happens as if only \(400/9\approx 44\) independent observations were available: strong autocorrelation reduces the information accordingly."""),
 ]
 TFR['6.1.4'] = ['bandes de confiance et test de Ljung-Box', 'variance de long terme et précision de la moyenne']
 TEN['6.1.4'] = ['confidence bands and Ljung-Box test', 'long-run variance and precision of the mean']
@@ -199,11 +199,11 @@ FR['6.2.1'] = [
 (a) Calculer \(\mathbb E[X_t]\), \(\gamma(0)\), \(\gamma(1)\), \(\gamma(2)\) et \(\gamma(3)\).
 
 (b) En déduire \(\rho(1)\) et \(\rho(2)\).""",
-     r"""(a) \(\mathbb E[X_t]=10\). Avec \(\theta_0=1\), \(\theta_1=0{,}4\) et \(\theta_2=-0{,}3\) :
+     r"""(a) On a \(\mathbb E[X_t]=10\). Avec \(\theta_0=1\), \(\theta_1=0{,}4\) et \(\theta_2=-0{,}3\) :
 \[\gamma(0)=4(1+0{,}16+0{,}09)=5\qquad\gamma(1)=4(0{,}4-0{,}12)=1{,}12\qquad\gamma(2)=4\times(-0{,}3)=-1{,}2\]
 et \(\gamma(3)=0\), puisque \(3>q=2\).
 
-(b) \(\rho(1)=1{,}12/5=0{,}224\) et \(\rho(2)=-1{,}2/5=-0{,}24\)."""),
+(b) On a \(\rho(1)=1{,}12/5=0{,}224\) et \(\rho(2)=-1{,}2/5=-0{,}24\)."""),
     (r"""Un corrélogramme empirique, calculé sur un grand nombre d'observations, ne présente qu'une seule autocorrélation significative : \(\widehat{\rho}(1)=-0{,}4\).
 
 (a) Quel modèle proposer ? Estimer son paramètre en retenant la solution inversible.
@@ -219,11 +219,11 @@ EN['6.2.1'] = [
 (a) Compute \(\mathbb E[X_t]\), \(\gamma(0)\), \(\gamma(1)\), \(\gamma(2)\) and \(\gamma(3)\).
 
 (b) Deduce \(\rho(1)\) and \(\rho(2)\).""",
-     r"""(a) \(\mathbb E[X_t]=10\). With \(\theta_0=1\), \(\theta_1=0.4\) and \(\theta_2=-0.3\):
+     r"""(a) We have \(\mathbb E[X_t]=10\). With \(\theta_0=1\), \(\theta_1=0.4\) and \(\theta_2=-0.3\):
 \[\gamma(0)=4(1+0.16+0.09)=5\qquad\gamma(1)=4(0.4-0.12)=1.12\qquad\gamma(2)=4\times(-0.3)=-1.2\]
 and \(\gamma(3)=0\), since \(3>q=2\).
 
-(b) \(\rho(1)=1.12/5=0.224\) and \(\rho(2)=-1.2/5=-0.24\)."""),
+(b) We have \(\rho(1)=1.12/5=0.224\) and \(\rho(2)=-1.2/5=-0.24\)."""),
     (r"""A sample correlogram, computed on a large number of observations, shows a single significant autocorrelation: \(\widehat{\rho}(1)=-0.4\).
 
 (a) Which model should be proposed? Estimate its parameter, keeping the invertible solution.
@@ -245,7 +245,7 @@ FR['6.2.2'] = [
 (b) Calculer \(\rho(1)\), \(\rho(2)\) et \(\rho(3)\) à l'aide des équations de Yule-Walker.
 
 (c) Calculer \(\gamma(0)\) et les autocorrélations partielles \(r(1)\), \(r(2)\) et \(r(3)\).""",
-     r"""(a) \(\phi_1+\phi_2=0{,}8<1\), \(\phi_2-\phi_1=-0{,}2<1\) et \(|\phi_2|=0{,}3<1\) : les trois conditions sont vérifiées.
+     r"""(a) On a \(\phi_1+\phi_2=0{,}8<1\), \(\phi_2-\phi_1=-0{,}2<1\) et \(|\phi_2|=0{,}3<1\) : les trois conditions sont vérifiées.
 
 (b) Pour \(h=1\), \(\rho(1)=\phi_1+\phi_2\rho(1)\), d'où \(\rho(1)=0{,}5/0{,}7\approx 0{,}714\). Puis :
 \[\rho(2)=0{,}5\rho(1)+0{,}3\approx 0{,}657\qquad\rho(3)=0{,}5\rho(2)+0{,}3\rho(1)\approx 0{,}543\]
@@ -267,7 +267,7 @@ EN['6.2.2'] = [
 (b) Compute \(\rho(1)\), \(\rho(2)\) and \(\rho(3)\) with the Yule-Walker equations.
 
 (c) Compute \(\gamma(0)\) and the partial autocorrelations \(r(1)\), \(r(2)\) and \(r(3)\).""",
-     r"""(a) \(\phi_1+\phi_2=0.8<1\), \(\phi_2-\phi_1=-0.2<1\) and \(|\phi_2|=0.3<1\): the three conditions hold.
+     r"""(a) We have \(\phi_1+\phi_2=0.8<1\), \(\phi_2-\phi_1=-0.2<1\) and \(|\phi_2|=0.3<1\): the three conditions hold.
 
 (b) For \(h=1\), \(\rho(1)=\phi_1+\phi_2\rho(1)\), hence \(\rho(1)=0.5/0.7\approx 0.714\). Then:
 \[\rho(2)=0.5\rho(1)+0.3\approx 0.657\qquad\rho(3)=0.5\rho(2)+0.3\rho(1)\approx 0.543\]
@@ -293,7 +293,7 @@ FR['6.2.3'] = [
 (b) Calculer \(\psi_1\), \(\psi_2\) et \(\psi_3\), puis \(\gamma(0)\), \(\rho(1)\) et \(\rho(2)\).""",
      r"""(a) Oui pour les deux : \(|\phi|=0{,}8<1\) et \(|\theta|=0{,}3<1\), et il n'y a pas de racine commune puisque \(\phi\neq-\theta\).
 
-(b) \(\psi_j=(\phi+\theta)\phi^{j-1}\) avec \(\phi+\theta=0{,}5\) : \(\psi_1=0{,}5\), \(\psi_2=0{,}4\) et \(\psi_3=0{,}32\). Ensuite :
+(b) On a \(\psi_j=(\phi+\theta)\phi^{j-1}\) avec \(\phi+\theta=0{,}5\) : \(\psi_1=0{,}5\), \(\psi_2=0{,}4\) et \(\psi_3=0{,}32\). Ensuite :
 \[\gamma(0)=\dfrac{1+2\times 0{,}8\times(-0{,}3)+0{,}09}{1-0{,}64}=\dfrac{0{,}61}{0{,}36}\approx 1{,}694\]
 \[\rho(1)=\dfrac{0{,}5\times(1-0{,}24)}{0{,}61}=\dfrac{0{,}38}{0{,}61}\approx 0{,}623\qquad\rho(2)=0{,}8\rho(1)\approx 0{,}498\]"""),
     (r"""Pour chacun des cas suivants, observés sur un grand échantillon, proposer un modèle.
@@ -317,7 +317,7 @@ EN['6.2.3'] = [
 (b) Compute \(\psi_1\), \(\psi_2\) and \(\psi_3\), then \(\gamma(0)\), \(\rho(1)\) and \(\rho(2)\).""",
      r"""(a) Yes to both: \(|\phi|=0.8<1\) and \(|\theta|=0.3<1\), and there is no common root since \(\phi\neq-\theta\).
 
-(b) \(\psi_j=(\phi+\theta)\phi^{j-1}\) with \(\phi+\theta=0.5\): \(\psi_1=0.5\), \(\psi_2=0.4\) and \(\psi_3=0.32\). Then:
+(b) We have \(\psi_j=(\phi+\theta)\phi^{j-1}\) with \(\phi+\theta=0.5\): \(\psi_1=0.5\), \(\psi_2=0.4\) and \(\psi_3=0.32\). Then:
 \[\gamma(0)=\dfrac{1+2\times 0.8\times(-0.3)+0.09}{1-0.64}=\dfrac{0.61}{0.36}\approx 1.694\]
 \[\rho(1)=\dfrac{0.5\times(1-0.24)}{0.61}=\dfrac{0.38}{0.61}\approx 0.623\qquad\rho(2)=0.8\rho(1)\approx 0.498\]"""),
     (r"""For each of the following cases, observed on a large sample, propose a model.
@@ -343,7 +343,7 @@ FR['6.2.4'] = [
 (a) Calculer l'estimateur des moindres carrés de \(\phi\) dans un AR(1) et le comparer à l'estimateur de Yule-Walker.
 
 (b) Construire un intervalle de confiance asymptotique à 95 % pour \(\phi\).""",
-     r"""(a) \(\widehat{\phi}=144/240=0{,}6\). L'estimateur de Yule-Walker d'un AR(1) est \(\widehat{\rho}(1)=0{,}6\) : les deux estimateurs ne diffèrent que par des termes de bord, négligeables quand \(n\) est grand.
+     r"""(a) On a \(\widehat{\phi}=144/240=0{,}6\). L'estimateur de Yule-Walker d'un AR(1) est \(\widehat{\rho}(1)=0{,}6\) : les deux estimateurs ne diffèrent que par des termes de bord, négligeables quand \(n\) est grand.
 
 (b) L'écart-type asymptotique vaut \(\sqrt{(1-\widehat{\phi}^2)/n}=\sqrt{0{,}64/200}\approx 0{,}0566\), d'où l'intervalle :
 \[\left[0{,}6-1{,}96\times 0{,}0566\,;\,0{,}6+1{,}96\times 0{,}0566\right]\approx[0{,}489\,;\,0{,}711]\]"""),
@@ -362,7 +362,7 @@ EN['6.2.4'] = [
 (a) Compute the least squares estimator of \(\phi\) in an AR(1) and compare it with the Yule-Walker estimator.
 
 (b) Build an asymptotic 95% confidence interval for \(\phi\).""",
-     r"""(a) \(\widehat{\phi}=144/240=0.6\). The Yule-Walker estimator of an AR(1) is \(\widehat{\rho}(1)=0.6\): the two estimators differ only by boundary terms, negligible when \(n\) is large.
+     r"""(a) We have \(\widehat{\phi}=144/240=0.6\). The Yule-Walker estimator of an AR(1) is \(\widehat{\rho}(1)=0.6\): the two estimators differ only by boundary terms, negligible when \(n\) is large.
 
 (b) The asymptotic standard error is \(\sqrt{(1-\widehat{\phi}^2)/n}=\sqrt{0.64/200}\approx 0.0566\), hence the interval:
 \[\left[0.6-1.96\times 0.0566\,;\,0.6+1.96\times 0.0566\right]\approx[0.489\,;\,0.711]\]"""),
@@ -387,9 +387,9 @@ FR['6.2.5'] = [
 (b) Prévoir le taux aux horizons de 1, 4 et 8 trimestres.
 
 (c) Donner l'intervalle de prévision à 95 % à l'horizon d'un trimestre, puis l'écart-type de l'erreur à l'horizon de 4 trimestres.""",
-     r"""(a) \(\mu=1/(1-0{,}875)=8\) %.
+     r"""(a) On a \(\mu=1/(1-0{,}875)=8\) %.
 
-(b) \(\widehat{X}_T(h)=8+0{,}875^h\times(9-8)\) : \(8{,}875\) % à un trimestre, \(8+0{,}586=8{,}586\) % à quatre trimestres et \(8+0{,}344=8{,}344\) % à huit trimestres. La prévision revient progressivement vers 8 %.
+(b) On a \(\widehat{X}_T(h)=8+0{,}875^h\times(9-8)\) : \(8{,}875\) % à un trimestre, \(8+0{,}586=8{,}586\) % à quatre trimestres et \(8+0{,}344=8{,}344\) % à huit trimestres. La prévision revient progressivement vers 8 %.
 
 (c) À l'horizon 1, l'erreur a pour écart-type \(\sigma=0{,}2\), d'où l'intervalle \([8{,}875-0{,}392\,;\,8{,}875+0{,}392]=[8{,}48\,;\,9{,}27]\). À l'horizon 4, la variance de l'erreur vaut :
 \[0{,}04\times\dfrac{1-0{,}875^8}{1-0{,}875^2}\approx 0{,}04\times\dfrac{0{,}656}{0{,}234}\approx 0{,}112\]
@@ -399,7 +399,7 @@ soit un écart-type d'environ \(0{,}335\) point."""),
 (a) Calculer \(\widehat{X}_T(1)\) et \(\widehat{X}_T(2)\).
 
 (b) Calculer les variances des erreurs de prévision correspondantes.""",
-     r"""(a) \(X_{T+1}=\mu+v_{T+1}+\theta v_T\), où \(v_T\) est connu : \(\widehat{X}_T(1)=\mu+\theta v_T\). \(X_{T+2}=\mu+v_{T+2}+\theta v_{T+1}\) ne dépend que de chocs futurs : \(\widehat{X}_T(2)=\mu\).
+     r"""(a) On a \(X_{T+1}=\mu+v_{T+1}+\theta v_T\), où \(v_T\) est connu : \(\widehat{X}_T(1)=\mu+\theta v_T\). On remarque que \(X_{T+2}=\mu+v_{T+2}+\theta v_{T+1}\) ne dépend que de chocs futurs : \(\widehat{X}_T(2)=\mu\).
 
 (b) L'erreur à un pas est \(v_{T+1}\), de variance \(\sigma^2\) ; l'erreur à deux pas est \(v_{T+2}+\theta v_{T+1}\), de variance \(\sigma^2(1+\theta^2)=\gamma(0)\). Au-delà d'un pas, la prévision est la moyenne et l'incertitude est celle de la série elle-même."""),
 ]
@@ -411,9 +411,9 @@ EN['6.2.5'] = [
 (b) Forecast the rate at horizons of 1, 4 and 8 quarters.
 
 (c) Give the 95% forecast interval at a one-quarter horizon, then the standard deviation of the error at a four-quarter horizon.""",
-     r"""(a) \(\mu=1/(1-0.875)=8\)%.
+     r"""(a) We have \(\mu=1/(1-0.875)=8\)%.
 
-(b) \(\widehat{X}_T(h)=8+0.875^h\times(9-8)\): \(8.875\)% at one quarter, \(8+0.586=8.586\)% at four quarters and \(8+0.344=8.344\)% at eight quarters. The forecast gradually reverts to 8%.
+(b) We have \(\widehat{X}_T(h)=8+0.875^h\times(9-8)\): \(8.875\)% at one quarter, \(8+0.586=8.586\)% at four quarters and \(8+0.344=8.344\)% at eight quarters. The forecast gradually reverts to 8%.
 
 (c) At horizon 1, the error has standard deviation \(\sigma=0.2\), hence the interval \([8.875-0.392\,;\,8.875+0.392]=[8.48\,;\,9.27]\). At horizon 4, the error variance is:
 \[0.04\times\dfrac{1-0.875^8}{1-0.875^2}\approx 0.04\times\dfrac{0.656}{0.234}\approx 0.112\]
@@ -423,7 +423,7 @@ a standard deviation of about \(0.335\) point."""),
 (a) Compute \(\widehat{X}_T(1)\) and \(\widehat{X}_T(2)\).
 
 (b) Compute the variances of the corresponding forecast errors.""",
-     r"""(a) \(X_{T+1}=\mu+v_{T+1}+\theta v_T\), where \(v_T\) is known: \(\widehat{X}_T(1)=\mu+\theta v_T\). \(X_{T+2}=\mu+v_{T+2}+\theta v_{T+1}\) depends only on future shocks: \(\widehat{X}_T(2)=\mu\).
+     r"""(a) We have \(X_{T+1}=\mu+v_{T+1}+\theta v_T\), where \(v_T\) is known: \(\widehat{X}_T(1)=\mu+\theta v_T\). Note that \(X_{T+2}=\mu+v_{T+2}+\theta v_{T+1}\) depends only on future shocks: \(\widehat{X}_T(2)=\mu\).
 
 (b) The one-step error is \(v_{T+1}\), with variance \(\sigma^2\); the two-step error is \(v_{T+2}+\theta v_{T+1}\), with variance \(\sigma^2(1+\theta^2)=\gamma(0)\). Beyond one step, the forecast is the mean and the uncertainty is that of the series itself."""),
 ]
@@ -454,7 +454,7 @@ EN['6.3.1'] = [
 
 (a) A shock \(v_s=1\) occurs at date \(s\). What is its effect on \(X_{s+h}\) and on \(Y_{s+h}\), for \(h\geq 1\)?
 
-(b) \(X_t\) is regressed on a constant and \(t\) by least squares. Are the residuals stationary?""",
+(b) Note that \(X_t\) is regressed on a constant and \(t\) by least squares. Are the residuals stationary?""",
      r"""(a) The shock \(v_s\) appears in every \(X_{s+h}\): its effect is permanent, equal to 1 at all horizons. It appears in \(Y_{s+h}\) only for \(h=0\): its effect is zero from the next date onwards.
 
 (b) No: the regression removes the trend \(bt\), but not the sum \(v_1+\cdots+v_t\), whose variance grows with \(t\). The residuals remain a random walk (up to an adjustment): removing a trend is not enough to make a DS process stationary."""),
@@ -477,7 +477,7 @@ FR['6.3.2'] = [
 (a) Calculer la statistique de test et conclure au niveau de 5 %.
 
 (b) Pourquoi ne pas comparer la statistique au quantile de la loi de Student ?""",
-     r"""(a) \(t_{\widehat{\gamma}}=-0{,}0518/0{,}0185=-2{,}80\). Dans la régression avec constante et tendance, la valeur critique à 5 % vaut environ \(-3{,}41\) (un peu moins en petit échantillon). Comme \(-2{,}80>-3{,}41\), on ne rejette pas la racine unitaire : le logarithme du PIB est compatible avec un processus I(1), et les chocs y ont un effet durable.
+     r"""(a) On a \(t_{\widehat{\gamma}}=-0{,}0518/0{,}0185=-2{,}80\). Dans la régression avec constante et tendance, la valeur critique à 5 % vaut environ \(-3{,}41\) (un peu moins en petit échantillon). Comme \(-2{,}80>-3{,}41\), on ne rejette pas la racine unitaire : le logarithme du PIB est compatible avec un processus I(1), et les chocs y ont un effet durable.
 
 (b) Sous l'hypothèse nulle, la statistique ne suit pas une loi de Student, même asymptotiquement : sa loi, tabulée par Dickey et Fuller, est décalée vers la gauche. Avec le quantile \(-1{,}64\), on aurait rejeté à tort la racine unitaire."""),
     (r"""Sous l'hypothèse \(\rho=1\), avec \(X_0=0\) et un bruit blanc fort de variance \(\sigma^2\), on a montré que \(\sum_{t=1}^nX_{t-1}v_t=\frac{1}{2}\left(X_n^2-\sum_{t=1}^nv_t^2\right)\).
@@ -495,7 +495,7 @@ EN['6.3.2'] = [
 (a) Compute the test statistic and conclude at the 5% level.
 
 (b) Why not compare the statistic with the quantile of the Student distribution?""",
-     r"""(a) \(t_{\widehat{\gamma}}=-0.0518/0.0185=-2.80\). In the regression with constant and trend, the 5% critical value is about \(-3.41\) (slightly lower in small samples). Since \(-2.80>-3.41\), the unit root is not rejected: log GDP is compatible with an I(1) process, and shocks have a lasting effect on it.
+     r"""(a) We have \(t_{\widehat{\gamma}}=-0.0518/0.0185=-2.80\). In the regression with constant and trend, the 5% critical value is about \(-3.41\) (slightly lower in small samples). Since \(-2.80>-3.41\), the unit root is not rejected: log GDP is compatible with an I(1) process, and shocks have a lasting effect on it.
 
 (b) Under the null hypothesis, the statistic does not follow a Student distribution, even asymptotically: its distribution, tabulated by Dickey and Fuller, is shifted to the left. With the quantile \(-1.64\), the unit root would have been wrongly rejected."""),
     (r"""Under the hypothesis \(\rho=1\), with \(X_0=0\) and a strong white noise with variance \(\sigma^2\), we showed that \(\sum_{t=1}^nX_{t-1}v_t=\frac{1}{2}\left(X_n^2-\sum_{t=1}^nv_t^2\right)\).
@@ -517,7 +517,7 @@ FR['6.3.3'] = [
 (a) Prévoir le logarithme de l'indice dans 250 jours de bourse, sachant \(X_T=8\).
 
 (b) Calculer l'écart-type de l'erreur de prévision et l'intervalle de prévision à 95 % pour le logarithme de l'indice, puis pour l'indice lui-même.""",
-     r"""(a) \(\widehat{X}_T(250)=8+250\times 0{,}0004=8{,}1\).
+     r"""(a) On a \(\widehat{X}_T(250)=8+250\times 0{,}0004=8{,}1\).
 
 (b) L'écart-type vaut \(0{,}012\sqrt{250}\approx 0{,}190\), d'où l'intervalle \([8{,}1-0{,}372\,;\,8{,}1+0{,}372]=[7{,}728\,;\,8{,}472]\) pour le logarithme. En passant à l'exponentielle, fonction croissante, l'intervalle pour l'indice est \([\mathrm{e}^{7{,}728}\,;\,\mathrm{e}^{8{,}472}]\approx[2\,270\,;\,4\,780]\), autour d'une valeur centrale \(\mathrm{e}^{8{,}1}\approx 3\,290\) : à un an, l'incertitude est considérable."""),
     (r"""Une série mensuelle \(X_t\) vérifie \((1-L)(1-L^{12})X_t=(1-0{,}4L)(1-0{,}6L^{12})v_t\).
@@ -529,9 +529,9 @@ FR['6.3.3'] = [
 (c) Pour quels retards l'autocorrélation de \(W_t\) est-elle non nulle ?""",
      r"""(a) Une différence première et une différence saisonnière d'ordre 12 : c'est le modèle du transport aérien de Box et Jenkins.
 
-(b) \((1-0{,}4L)(1-0{,}6L^{12})=1-0{,}4L-0{,}6L^{12}+0{,}24L^{13}\), d'où :
+(b) On a \((1-0{,}4L)(1-0{,}6L^{12})=1-0{,}4L-0{,}6L^{12}+0{,}24L^{13}\), d'où :
 \[W_t=v_t-0{,}4v_{t-1}-0{,}6v_{t-12}+0{,}24v_{t-13}\]
-(c) \(W_t\) est un MA(13) dont seuls les coefficients d'ordres 0, 1, 12 et 13 sont non nuls. Les autocovariances non nulles sont celles des retards \(h\) pour lesquels deux de ces ordres diffèrent de \(h\) : \(h=1\), 11, 12 et 13."""),
+(c) Ici, \(W_t\) est un MA(13) dont seuls les coefficients d'ordres 0, 1, 12 et 13 sont non nuls. Les autocovariances non nulles sont celles des retards \(h\) pour lesquels deux de ces ordres diffèrent de \(h\) : \(h=1\), 11, 12 et 13."""),
 ]
 EN['6.3.3'] = [
     (r"""The logarithm of a stock index follows a random walk with drift: \(\Delta X_t=0.0004+v_t\) (daily data), with \(\sigma=0.012\).
@@ -539,7 +539,7 @@ EN['6.3.3'] = [
 (a) Forecast the log of the index in 250 trading days, given \(X_T=8\).
 
 (b) Compute the standard deviation of the forecast error and the 95% forecast interval for the log of the index, then for the index itself.""",
-     r"""(a) \(\widehat{X}_T(250)=8+250\times 0.0004=8.1\).
+     r"""(a) We have \(\widehat{X}_T(250)=8+250\times 0.0004=8.1\).
 
 (b) The standard deviation is \(0.012\sqrt{250}\approx 0.190\), hence the interval \([8.1-0.372\,;\,8.1+0.372]=[7.728\,;\,8.472]\) for the log. Taking the exponential, an increasing function, the interval for the index is \([\mathrm{e}^{7.728}\,;\,\mathrm{e}^{8.472}]\approx[2\,270\,;\,4\,780]\), around a central value \(\mathrm{e}^{8.1}\approx 3\,290\): one year ahead, the uncertainty is considerable."""),
     (r"""A monthly series \(X_t\) satisfies \((1-L)(1-L^{12})X_t=(1-0.4L)(1-0.6L^{12})v_t\).
@@ -551,9 +551,9 @@ EN['6.3.3'] = [
 (c) At which lags is the autocorrelation of \(W_t\) non-zero?""",
      r"""(a) A first difference and a seasonal difference of order 12: this is the Box-Jenkins airline model.
 
-(b) \((1-0.4L)(1-0.6L^{12})=1-0.4L-0.6L^{12}+0.24L^{13}\), hence:
+(b) We have \((1-0.4L)(1-0.6L^{12})=1-0.4L-0.6L^{12}+0.24L^{13}\), hence:
 \[W_t=v_t-0.4v_{t-1}-0.6v_{t-12}+0.24v_{t-13}\]
-(c) \(W_t\) is an MA(13) whose only non-zero coefficients are those of orders 0, 1, 12 and 13. The non-zero autocovariances are those of the lags \(h\) at which two of these orders differ by \(h\): \(h=1\), 11, 12 and 13."""),
+(c) Here, \(W_t\) is an MA(13) whose only non-zero coefficients are those of orders 0, 1, 12 and 13. The non-zero autocovariances are those of the lags \(h\) at which two of these orders differ by \(h\): \(h=1\), 11, 12 and 13."""),
 ]
 TFR['6.3.3'] = ['prévoir un indice boursier à un an', 'le modèle du transport aérien']
 TEN['6.3.3'] = ['forecasting a stock index one year ahead', 'the airline model']
@@ -567,7 +567,7 @@ FR['6.4.1'] = [
 (b) La variable \(X_1\) cause-t-elle \(X_2\) au sens de Granger ? Et \(X_2\), \(X_1\) ?
 
 (c) Calculer la réponse de \(X_1\), une et deux périodes plus tard, à un choc unitaire sur \(v_2\) (sans orthogonalisation).""",
-     r"""(a) \(\textbf{A}\) est triangulaire : ses valeurs propres sont ses termes diagonaux, \(0{,}5\) et \(0{,}8\), de module inférieur à 1 ; le processus est stationnaire.
+     r"""(a) On remarque que \(\textbf{A}\) est triangulaire : ses valeurs propres sont ses termes diagonaux, \(0{,}5\) et \(0{,}8\), de module inférieur à 1 ; le processus est stationnaire.
 
 (b) Dans l'équation de \(X_2\), le coefficient de \(X_{1,t-1}\) est nul : \(X_1\) ne cause pas \(X_2\) au sens de Granger. Dans l'équation de \(X_1\), le coefficient de \(X_{2,t-1}\) vaut \(0{,}2\) : \(X_2\) cause \(X_1\).
 
@@ -591,7 +591,7 @@ EN['6.4.1'] = [
 (b) Does \(X_1\) Granger-cause \(X_2\)? And \(X_2\), \(X_1\)?
 
 (c) Compute the response of \(X_1\), one and two periods later, to a unit shock on \(v_2\) (without orthogonalisation).""",
-     r"""(a) \(\textbf{A}\) is triangular: its eigenvalues are its diagonal terms, \(0.5\) and \(0.8\), with modulus less than 1; the process is stationary.
+     r"""(a) Note that \(\textbf{A}\) is triangular: its eigenvalues are its diagonal terms, \(0.5\) and \(0.8\), with modulus less than 1; the process is stationary.
 
 (b) In the equation of \(X_2\), the coefficient of \(X_{1,t-1}\) is zero: \(X_1\) does not Granger-cause \(X_2\). In the equation of \(X_1\), the coefficient of \(X_{2,t-1}\) is \(0.2\): \(X_2\) Granger-causes \(X_1\).
 
@@ -625,9 +625,9 @@ FR['6.4.2'] = [
 (a) Interpréter les coefficients 0,35, \(-0{,}15\) et 0,9.
 
 (b) Calculer la demi-vie d'un écart à l'équilibre.""",
-     r"""(a) 0,9 est l'élasticité de long terme de la consommation au revenu. 0,35 est l'élasticité de court terme : une hausse de 1 % du revenu augmente la consommation de 0,35 % dans le trimestre. \(-0{,}15\) est la vitesse d'ajustement : chaque trimestre, 15 % de l'écart à l'équilibre est corrigé ; si la consommation est au-dessus de son niveau d'équilibre, elle ralentit.
+     r"""(a) 0,9 est l'élasticité de long terme de la consommation au revenu. 0,35 est l'élasticité de court terme : une hausse de 1 % du revenu augmente la consommation de 0,35 % dans le trimestre. Ici, \(-0{,}15\) est la vitesse d'ajustement : chaque trimestre, 15 % de l'écart à l'équilibre est corrigé ; si la consommation est au-dessus de son niveau d'équilibre, elle ralentit.
 
-(b) \(\ln(0{,}5)/\ln(0{,}85)\approx 4{,}3\) trimestres, soit un peu plus d'un an."""),
+(b) On a \(\ln(0{,}5)/\ln(0{,}85)\approx 4{,}3\) trimestres, soit un peu plus d'un an."""),
 ]
 EN['6.4.2'] = [
     (r"""We study the price of the same product on two markets, \(P_{1,t}\) and \(P_{2,t}\), both I(1). Regressing \(P_1\) on \(P_2\) gives \(\widehat{P}_{1,t}=0.4+0.97P_{2,t}\), and the augmented Dickey-Fuller test without constant on the residuals gives a statistic of \(-4.2\).
@@ -643,9 +643,9 @@ EN['6.4.2'] = [
 (a) Interpret the coefficients 0.35, \(-0.15\) and 0.9.
 
 (b) Compute the half-life of a deviation from equilibrium.""",
-     r"""(a) 0.9 is the long-run elasticity of consumption with respect to income. 0.35 is the short-run elasticity: a 1% rise in income raises consumption by 0.35% within the quarter. \(-0.15\) is the speed of adjustment: each quarter, 15% of the deviation from equilibrium is corrected; if consumption is above its equilibrium level, it slows down.
+     r"""(a) 0.9 is the long-run elasticity of consumption with respect to income. 0.35 is the short-run elasticity: a 1% rise in income raises consumption by 0.35% within the quarter. Here, \(-0.15\) is the speed of adjustment: each quarter, 15% of the deviation from equilibrium is corrected; if consumption is above its equilibrium level, it slows down.
 
-(b) \(\ln(0.5)/\ln(0.85)\approx 4.3\) quarters, a little over a year."""),
+(b) We have \(\ln(0.5)/\ln(0.85)\approx 4.3\) quarters, a little over a year."""),
 ]
 TFR['6.4.2'] = ['cointégration de deux prix', "lire un modèle à correction d'erreur"]
 TEN['6.4.2'] = ['cointegration of two prices', 'reading an error correction model']
@@ -657,17 +657,17 @@ FR['6.5.1'] = [
 (a) Calculer la variance non conditionnelle et le coefficient d'aplatissement.
 
 (b) Le choc de la veille vaut \(v_{t-1}=3\). Calculer la variance conditionnelle de \(v_t\) et un intervalle à 95 % pour \(v_t\) conditionnellement au passé.""",
-     r"""(a) \(\textbf{Var}(v_t)=0{,}4/0{,}5=0{,}8\). Comme \(3\alpha^2=0{,}75<1\), le moment d'ordre quatre est fini, et :
+     r"""(a) On a \(\textbf{Var}(v_t)=0{,}4/0{,}5=0{,}8\). Comme \(3\alpha^2=0{,}75<1\), le moment d'ordre quatre est fini, et :
 \[3\,\dfrac{1-0{,}25}{1-0{,}75}=3\times\dfrac{0{,}75}{0{,}25}=9\]
 les queues sont beaucoup plus épaisses que celles d'une loi normale.
 
-(b) \(\sigma_t^2=0{,}4+0{,}5\times 9=4{,}9\), soit \(\sigma_t\approx 2{,}21\). Conditionnellement au passé, \(v_t\) suit la loi \(\mathcal N(0\,;4{,}9)\), d'où l'intervalle \([-4{,}34\,;\,4{,}34]\), plus de deux fois plus large qu'en période calme, où \(\sigma_t^2\) est proche de \(\omega=0{,}4\)."""),
+(b) On a \(\sigma_t^2=0{,}4+0{,}5\times 9=4{,}9\), soit \(\sigma_t\approx 2{,}21\). Conditionnellement au passé, \(v_t\) suit la loi \(\mathcal N(0\,;4{,}9)\), d'où l'intervalle \([-4{,}34\,;\,4{,}34]\), plus de deux fois plus large qu'en période calme, où \(\sigma_t^2\) est proche de \(\omega=0{,}4\)."""),
     (r"""Sur 1 000 rendements quotidiens, on régresse le carré des résidus sur ses trois premiers retards et l'on obtient \(R^2=0{,}024\).
 
 (a) Mener le test d'Engle au niveau de 5 %, sachant que le quantile à 95 % de la loi du \(\chi^2\) à 3 degrés de liberté vaut 7,81.
 
 (b) Les rendements peuvent-ils être non autocorrélés et pourtant dépendants ?""",
-     r"""(a) \(nR^2=1\,000\times 0{,}024=24>7{,}81\) : on rejette l'absence d'effet ARCH.
+     r"""(a) On a \(nR^2=1\,000\times 0{,}024=24>7{,}81\) : on rejette l'absence d'effet ARCH.
 
 (b) Oui : dans un modèle ARCH, les rendements forment un bruit blanc (aucune autocorrélation), mais leur variance dépend du passé, si bien que leurs carrés sont autocorrélés. L'absence de corrélation n'implique pas l'indépendance."""),
 ]
@@ -677,17 +677,17 @@ EN['6.5.1'] = [
 (a) Compute the unconditional variance and the kurtosis.
 
 (b) Yesterday's shock is \(v_{t-1}=3\). Compute the conditional variance of \(v_t\) and a 95% interval for \(v_t\) conditional on the past.""",
-     r"""(a) \(\textbf{Var}(v_t)=0.4/0.5=0.8\). Since \(3\alpha^2=0.75<1\), the fourth moment is finite, and:
+     r"""(a) We have \(\textbf{Var}(v_t)=0.4/0.5=0.8\). Since \(3\alpha^2=0.75<1\), the fourth moment is finite, and:
 \[3\,\dfrac{1-0.25}{1-0.75}=3\times\dfrac{0.75}{0.25}=9\]
 the tails are much heavier than those of a normal distribution.
 
-(b) \(\sigma_t^2=0.4+0.5\times 9=4.9\), so \(\sigma_t\approx 2.21\). Conditional on the past, \(v_t\) follows \(\mathcal N(0\,;4.9)\), hence the interval \([-4.34\,;\,4.34]\), more than twice as wide as in a calm period, when \(\sigma_t^2\) is close to \(\omega=0.4\)."""),
+(b) We have \(\sigma_t^2=0.4+0.5\times 9=4.9\), so \(\sigma_t\approx 2.21\). Conditional on the past, \(v_t\) follows \(\mathcal N(0\,;4.9)\), hence the interval \([-4.34\,;\,4.34]\), more than twice as wide as in a calm period, when \(\sigma_t^2\) is close to \(\omega=0.4\)."""),
     (r"""On 1,000 daily returns, the squared residuals are regressed on their first three lags, giving \(R^2=0.024\).
 
 (a) Carry out Engle's test at the 5% level, given that the 95% quantile of the \(\chi^2\) distribution with 3 degrees of freedom is 7.81.
 
 (b) Can returns be uncorrelated and yet dependent?""",
-     r"""(a) \(nR^2=1\,000\times 0.024=24>7.81\): the absence of ARCH effects is rejected.
+     r"""(a) We have \(nR^2=1\,000\times 0.024=24>7.81\): the absence of ARCH effects is rejected.
 
 (b) Yes: in an ARCH model, returns form a white noise (no autocorrelation), but their variance depends on the past, so their squares are autocorrelated. Absence of correlation does not imply independence."""),
 ]
@@ -703,11 +703,11 @@ FR['6.5.2'] = [
 (b) Calculer la demi-vie d'un choc de volatilité.
 
 (c) La variance prévue pour demain vaut \(\sigma_{T+1}^2=3\). Prévoir la variance dans 10 jours.""",
-     r"""(a) \(\overline{\sigma}^2=0{,}02/(1-0{,}98)=1\), soit une volatilité quotidienne de 1 % et une volatilité annuelle de \(\sqrt{250}\approx 15{,}8\) %.
+     r"""(a) On a \(\overline{\sigma}^2=0{,}02/(1-0{,}98)=1\), soit une volatilité quotidienne de 1 % et une volatilité annuelle de \(\sqrt{250}\approx 15{,}8\) %.
 
-(b) \(\ln(0{,}5)/\ln(0{,}98)\approx 34{,}3\) jours.
+(b) On a \(\ln(0{,}5)/\ln(0{,}98)\approx 34{,}3\) jours.
 
-(c) \(\mathbb E[\sigma_{T+10}^2|\mathcal F_T]=1+0{,}98^9\times(3-1)\approx 1+0{,}834\times 2\approx 2{,}67\) : la variance revient lentement vers 1."""),
+(c) On a \(\mathbb E[\sigma_{T+10}^2|\mathcal F_T]=1+0{,}98^9\times(3-1)\approx 1+0{,}834\times 2\approx 2{,}67\) : la variance revient lentement vers 1."""),
     (r"""On reprend le GARCH précédent. Un portefeuille de 10 millions d'euros a, conditionnellement au passé, un rendement quotidien de loi \(\mathcal N(0,\sigma_{T+1}^2)\), en %.
 
 (a) Calculer la valeur en risque à 99 % à un jour lorsque \(\sigma_{T+1}^2=3\), puis lorsque \(\sigma_{T+1}^2=1\).
@@ -725,11 +725,11 @@ EN['6.5.2'] = [
 (b) Compute the half-life of a volatility shock.
 
 (c) The forecast variance for tomorrow is \(\sigma_{T+1}^2=3\). Forecast the variance in 10 days.""",
-     r"""(a) \(\overline{\sigma}^2=0.02/(1-0.98)=1\), a daily volatility of 1% and an annual volatility of \(\sqrt{250}\approx 15.8\)%.
+     r"""(a) We have \(\overline{\sigma}^2=0.02/(1-0.98)=1\), a daily volatility of 1% and an annual volatility of \(\sqrt{250}\approx 15.8\)%.
 
-(b) \(\ln(0.5)/\ln(0.98)\approx 34.3\) days.
+(b) We have \(\ln(0.5)/\ln(0.98)\approx 34.3\) days.
 
-(c) \(\mathbb E[\sigma_{T+10}^2|\mathcal F_T]=1+0.98^9\times(3-1)\approx 1+0.834\times 2\approx 2.67\): the variance slowly reverts to 1."""),
+(c) We have \(\mathbb E[\sigma_{T+10}^2|\mathcal F_T]=1+0.98^9\times(3-1)\approx 1+0.834\times 2\approx 2.67\): the variance slowly reverts to 1."""),
     (r"""Take the previous GARCH again. A 10-million-euro portfolio has, conditional on the past, a daily return with distribution \(\mathcal N(0,\sigma_{T+1}^2)\), in %.
 
 (a) Compute the one-day 99% value at risk when \(\sigma_{T+1}^2=3\), then when \(\sigma_{T+1}^2=1\).

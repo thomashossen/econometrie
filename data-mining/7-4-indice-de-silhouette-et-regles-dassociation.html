@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indice de silhouette et règles d’association | Data mining</title>
 <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
-<link rel="stylesheet" href="../assets/css/site.css?v=68305cec">
+<link rel="stylesheet" href="../assets/css/site.css?v=e4f50fe4">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="../" data-shared="../" data-page="B.7.4a" data-course="data-mining">
@@ -199,7 +199,7 @@ for k in range(2, 7):  # Silhouette moyenne pour k = 2, ..., 6
 <div class="enonce prop" id="proposition-45"><p class="etiquette"><b>Proposition 45</b> <span>(Principe d’Apriori)</span></p>
 <p>Si <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⊂</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\subset B</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⊂</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span></span></span></span>,</span> alors <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>s</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s(B)\leq s(A)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span></span></span></span>.</span> Par conséquent, si un ensemble d’articles n’est pas fréquent, c’est-à-dire si son support est inférieur au seuil, aucun ensemble qui le contient ne l’est.</p>
 </div>
-<details class="repli demo" id="demo-467"><summary><svg aria-hidden="true" fill="none" height="14" stroke="#2448c7" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M9 6l6 6-6 6"></path></svg>Démonstration</summary><div class="contenu">
+<details class="repli demo" id="demo-465"><summary><svg aria-hidden="true" fill="none" height="14" stroke="#2448c7" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M9 6l6 6-6 6"></path></svg>Démonstration</summary><div class="contenu">
 <p>Toute transaction qui contient tous les articles de <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span></span></span></span> contient en particulier ceux de <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> :</span> les transactions comptées dans <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s(B)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span></span></span></span> le sont aussi dans <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s(A)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span></span></span></span>,</span> d’où l’inégalité.</p>
 </div></details>
 <p>L’algorithme cherche donc d’abord les articles fréquents, puis ne forme des paires qu’à partir de ceux-ci, des triplets qu’à partir des paires fréquentes, et ainsi de suite : à chaque étape, les candidats qui contiennent un ensemble non fréquent sont écartés sans calcul. Il construit enfin les règles à partir des ensembles fréquents.</p>
@@ -210,7 +210,7 @@ for k in range(2, 7):  # Silhouette moyenne pour k = 2, ..., 6
                 c("pain", "beurre", "confiture", "café"), c("croissant", "café"),
                 c("pain", "confiture"), c("pain", "beurre", "café"))
 produits &lt;- sort(unique(unlist(paniers)))
-X &lt;- t(sapply(paniers, function(p) as.integer(produits %in% p))) # Un ticket par ligne, un produit par colonne
+X &lt;- t(sapply(paniers, function(p) as.integer(produits 0
 colnames(X) &lt;- produits
 support &lt;- colMeans(X) # Support de chaque produit
 regles &lt;- expand.grid(A = produits, B = produits, stringsAsFactors = FALSE)
@@ -241,10 +241,10 @@ print(retenues.sort_values("lift", ascending=False))</code></pre>
 </div>
 <footer class="pied">© Thomas Hossen · Tous droits réservés</footer>
 <script src="../assets/vendor/katex/katex.min.js?v=4881bfc9"></script>
-<script src="../assets/js/donnees.js?v=de937cb2"></script>
-<script src="../assets/js/glossaire-donnees.js?v=b560a88f"></script>
+<script src="../assets/js/donnees.js?v=e781b14a"></script>
+<script src="../assets/js/glossaire-donnees.js?v=3255e856"></script>
 <script src="../assets/js/site.js?v=226d5d47"></script>
 <script src="../assets/js/stats.js?v=252143a1"></script>
-<script src="../assets/js/flash.js?v=cb69e270"></script>
+<script src="../assets/js/flash.js?v=e899b3be"></script>
 </body>
 </html>

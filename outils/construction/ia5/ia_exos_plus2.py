@@ -460,7 +460,7 @@ r"""Un agent reçoit chaque facture envoyée par courriel, en extrait le montant
 (c) Proposer deux moyens de rendre l'agent plus fiable.""",
 r"""(a) Il enchaîne des étapes et déclenche des actions, lire, extraire, écrire, prévenir, sans qu'on l'interroge ; il est déclenché par un événement, l'arrivée d'un courriel.
 
-(b) \(0{,}97^4\approx 0{,}885\) : environ 11,5 % des factures comportent au moins une erreur, soit près de 58 factures sur 500.
+(b) On a \(0{,}97^4\approx 0{,}885\) : environ 11,5 % des factures comportent au moins une erreur, soit près de 58 factures sur 500.
 
 (c) Ajouter une étape de vérification, par exemple un contrôle de cohérence entre le montant hors taxe, la TVA et le total, qui rattrape une partie des erreurs ; faire valider par le comptable les factures au-dessus d'un montant ou celles dont l'extraction est incertaine.""",
 r"""An agent receives each invoice sent by email, extracts the amount and the supplier, records it in a spreadsheet and alerts the accountant in case of an anomaly.
@@ -472,7 +472,7 @@ r"""An agent receives each invoice sent by email, extracts the amount and the su
 (c) Propose two ways of making the agent more reliable.""",
 r"""(a) It chains steps and triggers actions, reading, extracting, writing, alerting, without being asked; it is triggered by an event, the arrival of an email.
 
-(b) \(0.97^4\approx 0.885\): about 11.5% of invoices contain at least one error, that is nearly 58 invoices out of 500.
+(b) We have \(0.97^4\approx 0.885\): about 11.5% of invoices contain at least one error, that is nearly 58 invoices out of 500.
 
 (c) Adding a verification step, for example a consistency check between the amount before tax, the VAT and the total, which catches part of the errors; having the accountant validate invoices above an amount or those whose extraction is uncertain.""")
 
@@ -536,7 +536,7 @@ r"""Un workflow collecte des données toutes les quinze minutes ; chaque exécut
 (b) Proposer deux solutions.
 
 (c) Pourquoi le runner est-il qualifié d'ordinateur éphémère, et quelle conséquence cela a-t-il pour les fichiers produits ?""",
-r"""(a) \(4\times 24\times 30=2\,880\) exécutions de deux minutes, soit 5 760 minutes : le quota est largement dépassé.
+r"""(a) On a \(4\times 24\times 30=2\,880\) exécutions de deux minutes, soit 5 760 minutes : le quota est largement dépassé.
 
 (b) Rendre le dépôt public, si le code ne contient ni secret ni donnée personnelle, puisque les minutes y sont gratuites et illimitées ; ou réduire la fréquence, par exemple à une collecte par heure (1 440 minutes par mois), ou raccourcir chaque exécution.
 
@@ -548,7 +548,7 @@ r"""A workflow collects data every fifteen minutes; each run lasts two minutes. 
 (b) Propose two solutions.
 
 (c) Why is the runner described as an ephemeral computer, and what consequence does this have for the files produced?""",
-r"""(a) \(4\times 24\times 30=2,880\) runs of two minutes, that is 5,760 minutes: the quota is far exceeded.
+r"""(a) We have \(4\times 24\times 30=2,880\) runs of two minutes, that is 5,760 minutes: the quota is far exceeded.
 
 (b) Making the repository public, if the code contains no secret or personal data, since minutes are free and unlimited there; or reducing the frequency, for example to one collection per hour (1,440 minutes per month), or shortening each run.
 

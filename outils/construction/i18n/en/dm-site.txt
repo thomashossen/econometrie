@@ -90,9 +90,9 @@ The partition obtained is not, however, the optimal partition of programme ⟨1�
 @@ 73ef1ec611
 \subsubsection{Hierarchical clustering and ⟨1⟩-means: two complementary methods}
 @@ c552d5b635
-The two methods pursue the same objective, a low within-cluster inertia, but their strengths are opposite. Hierarchical clustering does not require the number of clusters to be set in advance, and its dendrogram helps to choose it; but it is costly and never reconsiders a merger. ⟨1⟩-means is fast and corrects the partition until convergence; but the number of clusters must be set in advance and the result depends on the initialisation. Since Ward's distance and ⟨2⟩-means both minimise the within-cluster inertia, they favour compact clusters, roughly spherical in shape and with comparable dispersions: an elongated or irregularly shaped cluster may be cut into several pieces.
+The two methods pursue the same objective, a low within-cluster inertia, but their strengths are opposite. Hierarchical clustering does not require the number of clusters to be set in advance, and its dendrogram helps to choose it; but it is costly and never reconsiders a merger. The ⟨1⟩-means algorithm is fast and corrects the partition until convergence; but the number of clusters must be set in advance and the result depends on the initialisation. Since Ward's distance and ⟨2⟩-means both minimise the within-cluster inertia, they favour compact clusters, roughly spherical in shape and with comparable dispersions: an elongated or irregularly shaped cluster may be cut into several pieces.
 @@ be40bb5155
-The two methods pursue the same objective, a low within-cluster inertia, but their strengths are opposite. Hierarchical clustering does not require the number of clusters to be set in advance, and its dendrogram helps to choose it; but it is costly and never reconsiders a merger. ⟨1⟩-means is fast and corrects the partition until convergence; but the number of clusters must be set in advance and the result depends on the initialisation. Since Ward's distance and ⟨2⟩-means both minimise the within-cluster inertia, they favour compact clusters, roughly spherical in shape and with comparable dispersions: an elongated or irregularly shaped cluster may be cut into several pieces.
+The two methods pursue the same objective, a low within-cluster inertia, but their strengths are opposite. Hierarchical clustering does not require the number of clusters to be set in advance, and its dendrogram helps to choose it; but it is costly and never reconsiders a merger. The ⟨1⟩-means algorithm is fast and corrects the partition until convergence; but the number of clusters must be set in advance and the result depends on the initialisation. Since Ward's distance and ⟨2⟩-means both minimise the within-cluster inertia, they favour compact clusters, roughly spherical in shape and with comparable dispersions: an elongated or irregularly shaped cluster may be cut into several pieces.
 @@ dd86df70a4
 Hence the practice of combining them, known as \emph{mixed clustering}. One first performs a hierarchical clustering, whose dendrogram sets the number ⟨1⟩ of clusters, then runs ⟨2⟩-means taking as starting centres the barycentres of the ⟨3⟩ clusters of the hierarchical clustering: by the previous proposition, the algorithm can then only decrease the within-cluster inertia of the partition produced by the hierarchical clustering, by reassigning misplaced individuals. This is exactly what the \texttt{HCPC} command used in the previous subsection does: its \texttt{consol = TRUE} option, active by default, consolidates the partition of the hierarchical clustering by ⟨4⟩-means. On very large files, one proceeds in the reverse order: ⟨5⟩-means first groups the individuals into a few hundred clusters, then a hierarchical clustering is carried out on the barycentres of these clusters, weighted by their sizes (\texttt{kk} option of \texttt{HCPC}).
 @@ 996d67b8cd
@@ -108,9 +108,9 @@ Let us return to the decathlon example. We apply ⟨2⟩-means to the coordinate
 ⟨1⟩
 Let us return to the decathlon example. We apply ⟨2⟩-means to the coordinates of the eleven athletes on the first five axes of the PCA, the very ones on which \texttt{HCPC} carried out the hierarchical clustering, asking for three clusters and twenty-five initialisations:
 @@ 67252a66cf
-⟨1⟩-means finds exactly the three clusters of the hierarchical clustering: Sebrle, Clay and Bernard; Yurkov, Martineau, Hernu and Bourguignon; Zsivoczky, McMullen, Barras and Nool. The within-cluster inertia accounts for 54.4\% of the total inertia: the partition therefore explains 45.6\% of the inertia of the cloud. The agreement is not surprising, since \texttt{HCPC} has already consolidated its partition by ⟨2⟩-means. Let us now rerun the algorithm twenty times, with a single initialisation each time:
+The ⟨1⟩-means algorithm finds exactly the three clusters of the hierarchical clustering: Sebrle, Clay and Bernard; Yurkov, Martineau, Hernu and Bourguignon; Zsivoczky, McMullen, Barras and Nool. The within-cluster inertia accounts for 54.4\% of the total inertia: the partition therefore explains 45.6\% of the inertia of the cloud. The agreement is not surprising, since \texttt{HCPC} has already consolidated its partition by ⟨2⟩-means. Let us now rerun the algorithm twenty times, with a single initialisation each time:
 @@ 614297713f
-⟨1⟩-means finds exactly the three clusters of the hierarchical clustering: Sebrle, Clay and Bernard; Yurkov, Martineau, Hernu and Bourguignon; Zsivoczky, McMullen, Barras and Nool. The within-cluster inertia accounts for 54.4\% of the total inertia: the partition therefore explains 45.6\% of the inertia of the cloud. The agreement is not surprising, since \texttt{HCPC} has already consolidated its partition by ⟨2⟩-means. Let us now rerun the algorithm twenty times, with a single initialisation each time:
+The ⟨1⟩-means algorithm finds exactly the three clusters of the hierarchical clustering: Sebrle, Clay and Bernard; Yurkov, Martineau, Hernu and Bourguignon; Zsivoczky, McMullen, Barras and Nool. The within-cluster inertia accounts for 54.4\% of the total inertia: the partition therefore explains 45.6\% of the inertia of the cloud. The agreement is not surprising, since \texttt{HCPC} has already consolidated its partition by ⟨2⟩-means. Let us now rerun the algorithm twenty times, with a single initialisation each time:
 @@ b004b766ad
 Fourteen of the twenty initialisations lead to the previous partition, but three stop at a partition whose within-cluster inertia accounts for 57.5\% of the total inertia, and three others at a partition at 61.7\%: these are local minima, hence the value of multiplying initialisations. With Lloyd's algorithm and randomly drawn centres, used by the Python code, the differences are even more marked. It remains to examine the number of clusters:
 @@ 0341027904
@@ -311,9 +311,9 @@ Neural network (⟨13⟩) & layers of linear combinations and activation functio
 The ⟨1⟩ nearest neighbours assign to a point the majority class of its ⟨2⟩ neighbours, after scaling the variables; ⟨3⟩ is chosen by cross-validation, and the method loses its meaning in high dimension, because a hypercube containing a proportion ⟨4⟩ of the observations has side ⟨5⟩. At each node, a tree chooses the variable ⟨6⟩ and the threshold ⟨7⟩ that minimise the Gini index of the child nodes, ⟨8⟩, where ⟨9⟩ is the proportion of observations in category ⟨10⟩. A forest aggregates ⟨11⟩ trees, each trained on about two thirds of the observations (\emph{bagging}); the error made by each tree on the observations it has not seen gives the OOB error. An SVM looks for the hyperplane ⟨12⟩ that maximises the distance to the nearest point, while tolerating errors charged by a loss function. A neuron computes ⟨13⟩, where ⟨14⟩ is an activation function (sigmoid, ReLU); the weights are adjusted by gradient descent.
 @@ eb91a9ab7d
 The ⟨1⟩ nearest neighbours assign to a point the majority class of its ⟨2⟩ neighbours, after scaling the variables; ⟨3⟩ is chosen by cross-validation, and the method loses its meaning in high dimension, because a hypercube containing a proportion ⟨4⟩ of the observations has side ⟨5⟩. At each node, a tree chooses the variable ⟨6⟩ and the threshold ⟨7⟩ that minimise the Gini index of the child nodes, ⟨8⟩, where ⟨9⟩ is the proportion of observations in category ⟨10⟩. A forest aggregates ⟨11⟩ trees, each trained on about two thirds of the observations (\emph{bagging}); the error made by each tree on the observations it has not seen gives the OOB error. An SVM looks for the hyperplane ⟨12⟩ that maximises the distance to the nearest point, while tolerating errors charged by a loss function. A neuron computes ⟨13⟩, where ⟨14⟩ is an activation function (sigmoid, ReLU); the weights are adjusted by gradient descent.
-@@ e823459a69
+@@ 5788ba5da7
 Bayes' rule assigns an individual to the class that maximises ⟨1⟩, the product of the prior probability of the class and of the density of the variables in this class; it minimises the probability of error (section ⟨2⟩). If the variables follow in each class a normal distribution with a common variance matrix ⟨3⟩, it amounts to maximising an affine function of ⟨4⟩, hence linear boundaries:
-@@ 842a2156a1
+@@ f6d1665c93
 Bayes' rule assigns an individual to the class that maximises ⟨1⟩, the product of the prior probability of the class and of the density of the variables in this class; it minimises the probability of error (section ⟨2⟩). If the variables follow in each class a normal distribution with a common variance matrix ⟨3⟩, it amounts to maximising an affine function of ⟨4⟩, hence linear boundaries:
 @@ 03132fe7d1
 The naive Bayes classifier assumes the variables independent within each class, which reduces the estimation of ⟨1⟩ to that of one-dimensional distributions; smoothing avoids zero probabilities.
@@ -712,9 +712,9 @@ MCA extends CA to any number of qualitative variables, typically the answers to 
 @@ 92c27a0988
 \subsubsection{Coding the data}
 @@ af1651ed7d
-⟨1⟩ individuals are described by ⟨2⟩ qualitative variables ⟨3⟩, variable ⟨4⟩ having ⟨5⟩ categories, that is ⟨6⟩ categories in all; ⟨7⟩ is the count of category ⟨8⟩ and ⟨9⟩ its frequency (section ⟨10⟩). The complete disjunctive table ⟨11⟩, of size ⟨12⟩, contains a 1 in the column of each category held and 0s elsewhere: each row contains the digit 1 exactly ⟨13⟩ times, and all individuals have the same mass ⟨14⟩. The Burt table ⟨15⟩ juxtaposes the contingency tables of the variables taken two by two; its diagonal blocks contain the counts of the categories. MCA is the CA of the complete disjunctive table; for ⟨16⟩, it recovers the axes of the CA of the contingency table (section ⟨17⟩).
+The ⟨1⟩ individuals are described by ⟨2⟩ qualitative variables ⟨3⟩, variable ⟨4⟩ having ⟨5⟩ categories, that is ⟨6⟩ categories in all; ⟨7⟩ is the count of category ⟨8⟩ and ⟨9⟩ its frequency (section ⟨10⟩). The complete disjunctive table ⟨11⟩, of size ⟨12⟩, contains a 1 in the column of each category held and 0s elsewhere: each row contains the digit 1 exactly ⟨13⟩ times, and all individuals have the same mass ⟨14⟩. The Burt table ⟨15⟩ juxtaposes the contingency tables of the variables taken two by two; its diagonal blocks contain the counts of the categories. MCA is the CA of the complete disjunctive table; for ⟨16⟩, it recovers the axes of the CA of the contingency table (section ⟨17⟩).
 @@ 436a5c4e93
-⟨1⟩ individuals are described by ⟨2⟩ qualitative variables ⟨3⟩, variable ⟨4⟩ having ⟨5⟩ categories, that is ⟨6⟩ categories in all; ⟨7⟩ is the count of category ⟨8⟩ and ⟨9⟩ its frequency (section ⟨10⟩). The complete disjunctive table ⟨11⟩, of size ⟨12⟩, contains a 1 in the column of each category held and 0s elsewhere: each row contains the digit 1 exactly ⟨13⟩ times, and all individuals have the same mass ⟨14⟩. The Burt table ⟨15⟩ juxtaposes the contingency tables of the variables taken two by two; its diagonal blocks contain the counts of the categories. MCA is the CA of the complete disjunctive table; for ⟨16⟩, it recovers the axes of the CA of the contingency table (section ⟨17⟩).
+The ⟨1⟩ individuals are described by ⟨2⟩ qualitative variables ⟨3⟩, variable ⟨4⟩ having ⟨5⟩ categories, that is ⟨6⟩ categories in all; ⟨7⟩ is the count of category ⟨8⟩ and ⟨9⟩ its frequency (section ⟨10⟩). The complete disjunctive table ⟨11⟩, of size ⟨12⟩, contains a 1 in the column of each category held and 0s elsewhere: each row contains the digit 1 exactly ⟨13⟩ times, and all individuals have the same mass ⟨14⟩. The Burt table ⟨15⟩ juxtaposes the contingency tables of the variables taken two by two; its diagonal blocks contain the counts of the categories. MCA is the CA of the complete disjunctive table; for ⟨16⟩, it recovers the axes of the CA of the contingency table (section ⟨17⟩).
 @@ 5a36e83de1
 \subsubsection{Inertia and eigenvalues}
 @@ 3a179b6187
@@ -777,9 +777,9 @@ Finally, each eigenvalue is the mean, over the variables, of the correlation rat
 @@ Tf33128ab83
 Conclusion on unsupervised clustering
 @@ bef5834eaf
-Unsupervised clustering groups similar individuals without any variable to predict. A good partition has homogeneous clusters, hence a low within-cluster inertia, and well-separated clusters, hence a high between-cluster inertia; Huygens' theorem shows that these two objectives are one and the same. HAC merges step by step the two closest clusters and produces a dendrogram, which is cut where the height of the merges jumps. ⟨1⟩-means fix the number of clusters and alternate assignment and computation of the barycentres; they converge to a local minimum, hence the interest of initialising them with a HAC, which gives mixed clustering. The silhouette index helps to choose the number of clusters. DBSCAN defines clusters as dense regions and isolates the noise points. Association rules, finally, look for the items that are often present together in transactions.
+Unsupervised clustering groups similar individuals without any variable to predict. A good partition has homogeneous clusters, hence a low within-cluster inertia, and well-separated clusters, hence a high between-cluster inertia; Huygens' theorem shows that these two objectives are one and the same. HAC merges step by step the two closest clusters and produces a dendrogram, which is cut where the height of the merges jumps. The ⟨1⟩-means methods fix the number of clusters and alternate assignment and computation of the barycentres; they converge to a local minimum, hence the interest of initialising them with a HAC, which gives mixed clustering. The silhouette index helps to choose the number of clusters. DBSCAN defines clusters as dense regions and isolates the noise points. Association rules, finally, look for the items that are often present together in transactions.
 @@ 109c40dc04
-Unsupervised clustering groups similar individuals without any variable to predict. A good partition has homogeneous clusters, hence a low within-cluster inertia, and well-separated clusters, hence a high between-cluster inertia; Huygens' theorem shows that these two objectives are one and the same. HAC merges step by step the two closest clusters and produces a dendrogram, which is cut where the height of the merges jumps. ⟨1⟩-means fix the number of clusters and alternate assignment and computation of the barycentres; they converge to a local minimum, hence the interest of initialising them with a HAC, which gives mixed clustering. The silhouette index helps to choose the number of clusters. DBSCAN defines clusters as dense regions and isolates the noise points. Association rules, finally, look for the items that are often present together in transactions.
+Unsupervised clustering groups similar individuals without any variable to predict. A good partition has homogeneous clusters, hence a low within-cluster inertia, and well-separated clusters, hence a high between-cluster inertia; Huygens' theorem shows that these two objectives are one and the same. HAC merges step by step the two closest clusters and produces a dendrogram, which is cut where the height of the merges jumps. The ⟨1⟩-means methods fix the number of clusters and alternate assignment and computation of the barycentres; they converge to a local minimum, hence the interest of initialising them with a HAC, which gives mixed clustering. The silhouette index helps to choose the number of clusters. DBSCAN defines clusters as dense regions and isolates the noise points. Association rules, finally, look for the items that are often present together in transactions.
 @@ c37e35955c
 \subsubsection{Inertia and Ward's criterion}
 @@ 7d2c005afb
@@ -833,9 +833,9 @@ Limit & a merge is never called into question & local minimum, depends on the st
 ⟨13⟩
 ⟨14⟩
 @@ 7e6bb7611d
-The dendrogram represents each merge by a branch whose height is the distance between the merged clusters; it is cut just before a large jump in height, because beyond it very different clusters would be grouped together (section ⟨1⟩). ⟨2⟩-means decrease the within-cluster inertia at each iteration that changes the partition and stop after a finite number of steps, but the partition obtained depends on the starting centres: several initialisations are run and the best one is kept. To choose ⟨3⟩, ⟨4⟩ is plotted as a function of ⟨5⟩, and the value beyond which this share hardly decreases any more is kept (section ⟨6⟩). One can also keep the number of clusters that maximises the mean silhouette, the mean over the individuals of:
+The dendrogram represents each merge by a branch whose height is the distance between the merged clusters; it is cut just before a large jump in height, because beyond it very different clusters would be grouped together (section ⟨1⟩). The ⟨2⟩-means methods decrease the within-cluster inertia at each iteration that changes the partition and stop after a finite number of steps, but the partition obtained depends on the starting centres: several initialisations are run and the best one is kept. To choose ⟨3⟩, ⟨4⟩ is plotted as a function of ⟨5⟩, and the value beyond which this share hardly decreases any more is kept (section ⟨6⟩). One can also keep the number of clusters that maximises the mean silhouette, the mean over the individuals of:
 @@ bd8006927c
-The dendrogram represents each merge by a branch whose height is the distance between the merged clusters; it is cut just before a large jump in height, because beyond it very different clusters would be grouped together (section ⟨1⟩). ⟨2⟩-means decrease the within-cluster inertia at each iteration that changes the partition and stop after a finite number of steps, but the partition obtained depends on the starting centres: several initialisations are run and the best one is kept. To choose ⟨3⟩, ⟨4⟩ is plotted as a function of ⟨5⟩, and the value beyond which this share hardly decreases any more is kept (section ⟨6⟩). One can also keep the number of clusters that maximises the mean silhouette, the mean over the individuals of:
+The dendrogram represents each merge by a branch whose height is the distance between the merged clusters; it is cut just before a large jump in height, because beyond it very different clusters would be grouped together (section ⟨1⟩). The ⟨2⟩-means methods decrease the within-cluster inertia at each iteration that changes the partition and stop after a finite number of steps, but the partition obtained depends on the starting centres: several initialisations are run and the best one is kept. To choose ⟨3⟩, ⟨4⟩ is plotted as a function of ⟨5⟩, and the value beyond which this share hardly decreases any more is kept (section ⟨6⟩). One can also keep the number of clusters that maximises the mean silhouette, the mean over the individuals of:
 @@ a18eeda767
 where ⟨1⟩ is the mean distance from ⟨2⟩ to the other members of its cluster and ⟨3⟩ the smallest mean distance from ⟨4⟩ to the members of another cluster. A mean silhouette below 0.25 signals poorly separated clusters (section ⟨5⟩).
 @@ c72152c246
@@ -1031,20 +1031,20 @@ A sensor that breaks down at random produces MCAR data; a survey in which young 
 \item Predicting each missing value from the other variables, by a regression or by nearest neighbours, possibly several times to reflect the uncertainty of the prediction: this is multiple imputation.
 ⟨2⟩
 In the MNAR case, none of these methods is enough: the mechanism that produces the missing values must be modelled.
-@@ 61e7687c2f
+@@ eaf5a60311
 ⟨1⟩[Mean imputation]
 We observe ⟨2⟩ values ⟨3⟩ of a variable on ⟨4⟩ individuals, with mean ⟨5⟩ and empirical variance ⟨6⟩. If the ⟨7⟩ missing values are replaced by ⟨8⟩, the completed series has mean ⟨9⟩ and empirical variance:
-@@ c824337c6b
+@@ 3ffbb927fd
 ⟨1⟩[Mean imputation]
 We observe ⟨2⟩ values ⟨3⟩ of a variable on ⟨4⟩ individuals, with mean ⟨5⟩ and empirical variance ⟨6⟩. If the ⟨7⟩ missing values are replaced by ⟨8⟩, the completed series has mean ⟨9⟩ and empirical variance:
-@@ c92b998339
+@@ 4acb6fa433
 ⟨1⟩
 ⟨2⟩
 \item \textsc{Mean.} The sum of the completed values is ⟨3⟩.
 \item \textsc{Variance.} The imputed values are equal to the mean: they add zero terms to the sum of squared deviations, which remains equal to ⟨4⟩, but is now divided by ⟨5⟩.
 ⟨6⟩
 ⟨7⟩
-@@ 034e188743
+@@ 62d410c217
 ⟨1⟩
 ⟨2⟩
 \item \textsc{Mean.} The sum of the completed values is ⟨3⟩.
@@ -1589,10 +1589,10 @@ The distributions ⟨1⟩ being unknown, they must be estimated. The two methods
 \subsubsection{Linear discriminant analysis}
 @@ bf613f8785
 \subsubsection{Linear discriminant analysis}
-@@ e2099827e4
+@@ 275af72510
 ⟨1⟩[Linear discriminant functions]
 Assume that, in each class ⟨2⟩, the vector ⟨3⟩ follows a normal distribution with mean ⟨4⟩ and variance matrix ⟨5⟩, the same for all classes. Bayes' rule then assigns ⟨6⟩ to the class that maximises the discriminant function:
-@@ 23d058fe41
+@@ 77017b382f
 ⟨1⟩[Linear discriminant functions]
 Assume that, in each class ⟨2⟩, the vector ⟨3⟩ follows a normal distribution with mean ⟨4⟩ and variance matrix ⟨5⟩, the same for all classes. Bayes' rule then assigns ⟨6⟩ to the class that maximises the discriminant function:
 @@ 5d37d43976
@@ -1604,7 +1604,7 @@ The boundaries between two classes, where ⟨1⟩, are hyperplanes.
 @@ b5c3f53e09
 The boundaries between two classes, where ⟨1⟩, are hyperplanes.
 ⟨2⟩
-@@ fee9308f63
+@@ e94f001720
 ⟨1⟩
 ⟨2⟩
 \item \textsc{Logarithm.} The density of the normal distribution gives ⟨3⟩, where the constant ⟨4⟩ depends neither on ⟨5⟩ nor on ⟨6⟩, since ⟨7⟩ is common to all classes.
@@ -1612,7 +1612,7 @@ The boundaries between two classes, where ⟨1⟩, are hyperplanes.
 \item \textsc{Boundaries.} The difference ⟨13⟩ is an affine function of ⟨14⟩: the set where it vanishes is a hyperplane.
 ⟨15⟩
 ⟨16⟩
-@@ 569009418b
+@@ 8441fcef6c
 ⟨1⟩
 ⟨2⟩
 \item \textsc{Logarithm.} The density of the normal distribution gives ⟨3⟩, where the constant ⟨4⟩ depends neither on ⟨5⟩ nor on ⟨6⟩, since ⟨7⟩ is common to all classes.
@@ -1620,9 +1620,9 @@ The boundaries between two classes, where ⟨1⟩, are hyperplanes.
 \item \textsc{Boundaries.} The difference ⟨13⟩ is an affine function of ⟨14⟩: the set where it vanishes is a hyperplane.
 ⟨15⟩
 ⟨16⟩
-@@ e63ee4aec6
+@@ ddda0ebf23
 In practice, ⟨1⟩ is estimated by the frequency of class ⟨2⟩ in the training sample, ⟨3⟩ by the vector of the means of the class, and ⟨4⟩ by the within-class variance matrix, a weighted average of the variance matrices of the classes. This method goes back to \citet{Fisher1936}, who introduced it precisely on the iris data; he presented it as the search for the linear combinations of the variables that best separate the classes, that is, that maximise the ratio of the between-class variance to the within-class variance. With ⟨5⟩ classes, there are at most ⟨6⟩ such combinations, called discriminant axes: like principal component analysis (chapter~⟨7⟩), discriminant analysis provides a planar representation of the individuals, but it chooses the axes that separate the classes, and not those that spread the individuals the most. If a different variance matrix is allowed in each class, the quadratic term no longer cancels out: this is quadratic discriminant analysis, more flexible, but with many more parameters.
-@@ c03cf1d17a
+@@ 6d1facc50f
 In practice, ⟨1⟩ is estimated by the frequency of class ⟨2⟩ in the training sample, ⟨3⟩ by the vector of the means of the class, and ⟨4⟩ by the within-class variance matrix, a weighted average of the variance matrices of the classes. This method goes back to \citet{Fisher1936}, who introduced it precisely on the iris data; he presented it as the search for the linear combinations of the variables that best separate the classes, that is, that maximise the ratio of the between-class variance to the within-class variance. With ⟨5⟩ classes, there are at most ⟨6⟩ such combinations, called discriminant axes: like principal component analysis (chapter~⟨7⟩), discriminant analysis provides a planar representation of the individuals, but it chooses the axes that separate the classes, and not those that spread the individuals the most. If a different variance matrix is allowed in each class, the quadratic term no longer cancels out: this is quadratic discriminant analysis, more flexible, but with many more parameters.
 @@ ba4b816693
 \subsubsection{The naive Bayes classifier}
@@ -1866,7 +1866,7 @@ The Shapley value of variable ⟨2⟩ for individual ⟨3⟩ is:
 The difference ⟨1⟩ is the marginal contribution of variable ⟨2⟩ when it is revealed after those of ⟨3⟩. The weight ⟨4⟩ is the proportion of the ⟨5⟩ orders of revelation of the variables in which variable ⟨6⟩ comes just after those of ⟨7⟩: the Shapley value is the average marginal contribution of the variable, over all possible orders.
 @@ 11884745cf
 The difference ⟨1⟩ is the marginal contribution of variable ⟨2⟩ when it is revealed after those of ⟨3⟩. The weight ⟨4⟩ is the proportion of the ⟨5⟩ orders of revelation of the variables in which variable ⟨6⟩ comes just after those of ⟨7⟩: the Shapley value is the average marginal contribution of the variable, over all possible orders.
-@@ 73e291c95f
+@@ d841774523
 ⟨1⟩[Properties of Shapley values]
 Shapley values have the following properties:
 ⟨2⟩
@@ -1875,7 +1875,7 @@ Shapley values have the following properties:
 \item For a linear model ⟨5⟩, we have ⟨6⟩, where ⟨7⟩ is the mean of the ⟨8⟩-th variable over the reference individuals.
 ⟨9⟩
 ⟨10⟩
-@@ e4103f8bc2
+@@ 112a5669fe
 ⟨1⟩[Properties of Shapley values]
 Shapley values have the following properties:
 ⟨2⟩
@@ -1884,7 +1884,7 @@ Shapley values have the following properties:
 \item For a linear model ⟨5⟩, we have ⟨6⟩, where ⟨7⟩ is the mean of the ⟨8⟩-th variable over the reference individuals.
 ⟨9⟩
 ⟨10⟩
-@@ f97c2a2953
+@@ f2254d119c
 ⟨1⟩
 ⟨2⟩
 \item \textsc{Sum.} For a given order of the variables, the sum of the successive marginal contributions telescopes: it equals ⟨3⟩. Since the Shapley value of each variable is its average contribution over all orders, the sum of the Shapley values is the mean of these sums, that is ⟨4⟩.
@@ -1892,7 +1892,7 @@ Shapley values have the following properties:
 \item \textsc{Linear model.} We have ⟨5⟩. For every subset ⟨6⟩ not containing ⟨7⟩, the marginal contribution ⟨8⟩ therefore equals ⟨9⟩. Since the weights of the definition are proportions of orders, their sum equals 1, hence the result.
 ⟨10⟩
 ⟨11⟩
-@@ 2bfecececb
+@@ 094479c211
 ⟨1⟩
 ⟨2⟩
 \item \textsc{Sum.} For a given order of the variables, the sum of the successive marginal contributions telescopes: it equals ⟨3⟩. Since the Shapley value of each variable is its average contribution over all orders, the sum of the Shapley values is the mean of these sums, that is ⟨4⟩.

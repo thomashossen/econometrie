@@ -17,13 +17,13 @@ Un capteur qui tombe en panne au hasard produit des données MCAR ; une enquête
 Dans le cas MNAR, aucune de ces méthodes ne suffit : il faut modéliser le mécanisme qui produit les valeurs manquantes.
 
 \begin{prop}[Imputation par la moyenne]
-On observe $n_1$ valeurs $x_1,\ldots,x_{n_1}$ d'une variable sur $n>n_1$ individus, de moyenne $\overline{x}$ et de variance empirique $s_1^2:=\frac{1}{n_1}\sum_{i=1}^{n_1}\left(x_i-\overline{x}\right)^2$. Si l'on remplace les $n-n_1$ valeurs manquantes par $\overline{x}$, la série complétée a pour moyenne $\overline{x}$ et pour variance empirique :
+On observe $n_1$ valeurs $x_1,\ldots,x_{n_1}$ d'une variable sur $n>n_1$ individus, de moyenne $\overline{\textbf{x}}$ et de variance empirique $s_1^2:=\frac{1}{n_1}\sum_{i=1}^{n_1}\left(x_i-\overline{\textbf{x}}\right)^2$. Si l'on remplace les $n-n_1$ valeurs manquantes par $\overline{\textbf{x}}$, la série complétée a pour moyenne $\overline{\textbf{x}}$ et pour variance empirique :
 $$s^2=\dfrac{n_1}{n}\,s_1^2$$
 \end{prop}
 
 \begin{proof}
 \begin{itemize}[leftmargin=*]
-\item \textsc{Moyenne.} La somme des valeurs complétées vaut $n_1\overline{x}+(n-n_1)\overline{x}=n\overline{x}$.
+\item \textsc{Moyenne.} La somme des valeurs complétées vaut $n_1\overline{\textbf{x}}+(n-n_1)\overline{\textbf{x}}=n\overline{\textbf{x}}$.
 \item \textsc{Variance.} Les valeurs imputées sont égales à la moyenne : elles ajoutent des termes nuls à la somme des carrés des écarts, qui reste égale à $n_1s_1^2$, mais que l'on divise désormais par $n$.
 \end{itemize}
 \end{proof}
@@ -62,7 +62,7 @@ data("airquality") # Qualité de l'air à New York, de mai à septembre 1973 (15
 colSums(is.na(airquality)) # Nombre de valeurs manquantes par variable
 mean(complete.cases(airquality)) # Part des jours sans valeur manquante
 set.seed(1)
-train <- sample(nrow(airquality), 115) # Jeu d'entraînement : 75 % des jours
+train <- sample(nrow(airquality), 115) # Jeu d'entraînement : 75 0
 oz <- airquality$Ozone
 med <- median(oz[train], na.rm = TRUE) # Médiane calculée sur le seul jeu d'entraînement
 oz_imp <- ifelse(is.na(oz), med, oz) # Imputation par la médiane

@@ -23,20 +23,20 @@ The distributions $f_k$ being unknown, they must be estimated. The two methods t
 \subsubsection{Linear discriminant analysis}
 
 \begin{prop}[Linear discriminant functions]
-Assume that, in each class $k$, the vector $\textbf{x}$ follows a normal distribution with mean $\bm{\mu}_k$ and variance matrix $\bm{\Sigma}$, the same for all classes. Bayes' rule then assigns $\textbf{x}$ to the class that maximises the discriminant function:
-$$\delta_k(\textbf{x}):=\textbf{x}^T\bm{\Sigma}^{-1}\bm{\mu}_k-\dfrac{1}{2}\bm{\mu}_k^T\bm{\Sigma}^{-1}\bm{\mu}_k+\ln\pi_k$$
+Assume that, in each class $k$, the vector $\textbf{x}$ follows a normal distribution with mean $\bm{\mu}_k$ and variance matrix $\bm{\Omega}$, the same for all classes. Bayes' rule then assigns $\textbf{x}$ to the class that maximises the discriminant function:
+$$\delta_k(\textbf{x}):=\textbf{x}^T\bm{\Omega}^{-1}\bm{\mu}_k-\dfrac{1}{2}\bm{\mu}_k^T\bm{\Omega}^{-1}\bm{\mu}_k+\ln\pi_k$$
 The boundaries between two classes, where $\delta_k(\textbf{x})=\delta_l(\textbf{x})$, are hyperplanes.
 \end{prop}
 
 \begin{proof}
 \begin{itemize}[leftmargin=*]
-\item \textsc{Logarithm.} The density of the normal distribution gives $\ln\left(\pi_kf_k(\textbf{x})\right)=\ln\pi_k-\dfrac{1}{2}\left(\textbf{x}-\bm{\mu}_k\right)^T\bm{\Sigma}^{-1}\left(\textbf{x}-\bm{\mu}_k\right)+c$, where the constant $c$ depends neither on $k$ nor on $\textbf{x}$, since $\bm{\Sigma}$ is common to all classes.
-\item \textsc{Expansion.} The quadratic form equals $\textbf{x}^T\bm{\Sigma}^{-1}\textbf{x}-2\textbf{x}^T\bm{\Sigma}^{-1}\bm{\mu}_k+\bm{\mu}_k^T\bm{\Sigma}^{-1}\bm{\mu}_k$, because $\bm{\Sigma}^{-1}$ is symmetric. The term $\textbf{x}^T\bm{\Sigma}^{-1}\textbf{x}$ is the same for all classes: maximising $\pi_kf_k(\textbf{x})$ amounts to maximising $\delta_k(\textbf{x})$.
+\item \textsc{Logarithm.} The density of the normal distribution gives $\ln\left(\pi_kf_k(\textbf{x})\right)=\ln\pi_k-\dfrac{1}{2}\left(\textbf{x}-\bm{\mu}_k\right)^T\bm{\Omega}^{-1}\left(\textbf{x}-\bm{\mu}_k\right)+c$, where the constant $c$ depends neither on $k$ nor on $\textbf{x}$, since $\bm{\Omega}$ is common to all classes.
+\item \textsc{Expansion.} The quadratic form equals $\textbf{x}^T\bm{\Omega}^{-1}\textbf{x}-2\textbf{x}^T\bm{\Omega}^{-1}\bm{\mu}_k+\bm{\mu}_k^T\bm{\Omega}^{-1}\bm{\mu}_k$, because $\bm{\Omega}^{-1}$ is symmetric. The term $\textbf{x}^T\bm{\Omega}^{-1}\textbf{x}$ is the same for all classes: maximising $\pi_kf_k(\textbf{x})$ amounts to maximising $\delta_k(\textbf{x})$.
 \item \textsc{Boundaries.} The difference $\delta_k(\textbf{x})-\delta_l(\textbf{x})$ is an affine function of $\textbf{x}$: the set where it vanishes is a hyperplane.
 \end{itemize}
 \end{proof}
 
-In practice, $\pi_k$ is estimated by the frequency of class $k$ in the training sample, $\bm{\mu}_k$ by the vector of the means of the class, and $\bm{\Sigma}$ by the within-class variance matrix, a weighted average of the variance matrices of the classes. This method goes back to \citet{Fisher1936}, who introduced it precisely on the iris data; he presented it as the search for the linear combinations of the variables that best separate the classes, that is, that maximise the ratio of the between-class variance to the within-class variance. With $K$ classes, there are at most $K-1$ such combinations, called discriminant axes: like principal component analysis (chapter~\lien{B.4}), discriminant analysis provides a planar representation of the individuals, but it chooses the axes that separate the classes, and not those that spread the individuals the most. If a different variance matrix is allowed in each class, the quadratic term no longer cancels out: this is quadratic discriminant analysis, more flexible, but with many more parameters.
+In practice, $\pi_k$ is estimated by the frequency of class $k$ in the training sample, $\bm{\mu}_k$ by the vector of the means of the class, and $\bm{\Omega}$ by the within-class variance matrix, a weighted average of the variance matrices of the classes. This method goes back to \citet{Fisher1936}, who introduced it precisely on the iris data; he presented it as the search for the linear combinations of the variables that best separate the classes, that is, that maximise the ratio of the between-class variance to the within-class variance. With $K$ classes, there are at most $K-1$ such combinations, called discriminant axes: like principal component analysis (chapter~\lien{B.4}), discriminant analysis provides a planar representation of the individuals, but it chooses the axes that separate the classes, and not those that spread the individuals the most. If a different variance matrix is allowed in each class, the quadratic term no longer cancels out: this is quadratic discriminant analysis, more flexible, but with many more parameters.
 
 \subsubsection{The naive Bayes classifier}
 

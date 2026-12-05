@@ -127,7 +127,7 @@ x <- cumsum(rnorm(n))                         # Série I(1)
 y <- 2 + 0.8 * x + arima.sim(list(ar = 0.5), n)   # Cointégrée avec x
 etape1 <- lm(y ~ x)
 z <- residuals(etape1)
-summary(ur.df(z, type = "none", lags = 1))    # Comparer tau1 à -3,34 (5 %), et non à -1,95
+summary(ur.df(z, type = "none", lags = 1))    # Comparer tau1 à -3,34 (5 0
 dy <- diff(y); dx <- diff(x); z1 <- z[-n]
 mce <- lm(dy ~ z1 + dx)
 summary(mce)                                  # Le coefficient de z1 doit être négatif
@@ -315,7 +315,7 @@ $$\Delta Y_t=\delta+\lambda\,\widehat{z}_{t-1}+\gamma_0\Delta X_t+\gamma_1\Delta
 
 \subsubsection{Plusieurs séries et volatilité}
 
-Un VAR$(p)$ décrit la dynamique jointe de $k$ séries stationnaires, chaque variable dépendant des retards de toutes les autres ; on l'estime équation par équation par les MCO (sous-section \lien{6.4.1}). $(X_{2,t})$ ne cause pas $(X_{1,t})$ au sens de Granger lorsque tous les coefficients des retards de $X_2$ sont nuls dans l'équation de $X_1$, ce qui se teste par un test de Fisher ; cette causalité porte sur la capacité à prévoir. Les fonctions de réponse impulsionnelle décrivent l'effet d'un choc sur chaque variable au fil des périodes.
+Un VAR$(p)$ décrit la dynamique jointe de $k$ séries stationnaires, chaque variable dépendant des retards de toutes les autres ; on l'estime équation par équation par les MCO (sous-section \lien{6.4.1}). On remarque que $(X_{2,t})$ ne cause pas $(X_{1,t})$ au sens de Granger lorsque tous les coefficients des retards de $X_2$ sont nuls dans l'équation de $X_1$, ce qui se teste par un test de Fisher ; cette causalité porte sur la capacité à prévoir. Les fonctions de réponse impulsionnelle décrivent l'effet d'un choc sur chaque variable au fil des périodes.
 
 Les rendements financiers sont peu autocorrélés, mais leurs carrés le sont : la volatilité forme des grappes. Le modèle GARCH(1,1) fait dépendre la variance conditionnelle du dernier choc et de la variance passée (sous-sections \lien{6.5.1} et \lien{6.5.2}) :
 $$v_t=\sigma_t\eta_t\qquad\sigma_t^2=\omega+\alpha v_{t-1}^2+\beta\sigma_{t-1}^2\qquad\overline{\sigma}^2=\dfrac{\omega}{1-\alpha-\beta}$$

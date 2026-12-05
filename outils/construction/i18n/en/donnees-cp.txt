@@ -123,8 +123,8 @@ Because \(\rho=1\)
 Multiplying \(\textbf{g}\) and \(v_i\) by the same positive constant does not change \(D_i\): the scale is not identified.
 @@ D979a2a2590
 Without an exclusion restriction, the Heckman model is identified only by the non-linearity of \(\lambda\), and the estimates are often very imprecise.
-@@ D2568653a94
-\(\widehat{\lambda}_i\) is then an almost linear function of \(\textbf{x}_i\) over the range of the data, hence highly correlated with them.
+@@ D6fe31f1775
+Note that \(\widehat{\lambda}_i\) is then an almost linear function of \(\textbf{x}_i\) over the range of the data, hence highly correlated with them.
 @@ Dcb502d8300
 The quantile of order \(\tau\) minimises the expectation of the asymmetric loss \(\rho_\tau(u)=u(\tau-\mathbb{1}_{\{u<0\}})\); the median minimises the expectation of the absolute value.
 @@ Dabb3fab922
@@ -253,12 +253,12 @@ An insurer models the annual number of claims \(Y_i\) of a policyholder with a P
 (c) Compute, for this driver, the probability of having no claim in the year.
 
 (d) In the sample, the mean of \(Y_i\) is 0.25 and its variance 0.40. What can be concluded, and what should be done?
-@@ D8034628d72
+@@ D012d26ce14
 (a) We have \(A_i=3\) and \(U_i=1\), so \(\widehat{\lambda}=\exp(-1.2-0.15\times 3+0.4)=\exp(-1.25)\approx 0.287\) claims per year.
 
-(b) \(\exp(0.4)\approx 1.49\): at equal age, driving in town multiplies the mean number of claims by 1.49, an increase of 49%. \(\exp(-0.15)\approx 0.86\): ten more years reduce the mean number of claims by 14%.
+(b) We have \(\exp(0.4)\approx 1.49\): at equal age, driving in town multiplies the mean number of claims by 1.49, an increase of 49%. We have \(\exp(-0.15)\approx 0.86\): ten more years reduce the mean number of claims by 14%.
 
-(c) \(\P(Y=0)=\mathrm{e}^{-\widehat{\lambda}}=\mathrm{e}^{-0.287}\approx 0.75\).
+(c) We have \(\P(Y=0)=\mathrm{e}^{-\widehat{\lambda}}=\mathrm{e}^{-0.287}\approx 0.75\).
 
 (d) The variance clearly exceeds the mean, whereas the Poisson model assumes they are equal (once the explanatory variables are taken into account): the data seem overdispersed. This is checked with the Cameron and Trivedi test; if overdispersion is confirmed, the coefficients are kept but robust standard errors are used, or a negative binomial model is estimated.
 @@ D52aa0a7134
@@ -269,10 +269,10 @@ A Tobit model of weekly volunteering hours \(Y_i\), zero for 70% of individuals,
 (b) Compute the expectation of his volunteering hours, then this expectation given that he volunteers.
 
 (c) Compute the marginal effect of one more year of age on the expectation of his volunteering hours, and compare it with the coefficient.
-@@ D6d5507882c
+@@ Df14d2914bd
 (a) We have \(z_i=-1/4=-0.25\) and \(\P(Y_i>0)=\Phi(z_i)\approx 0.401\).
 
-(b) \(\mathbb{E}[Y_i]=\Phi(z_i)\,\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{\sigma}\varphi(z_i)\approx 0.401\times(-1)+4\times 0.387\approx 1.147\) hours. Given that he volunteers, \(\mathbb{E}[Y_i\,|\,Y_i>0]=\mathbb{E}[Y_i]/\P(Y_i>0)\approx 1.147/0.401\approx 2.86\) hours, which is also obtained by the formula \(-1+4\times 0.387/0.401\).
+(b) We have \(\mathbb{E}[Y_i]=\Phi(z_i)\,\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{\sigma}\varphi(z_i)\approx 0.401\times(-1)+4\times 0.387\approx 1.147\) hours. Given that he volunteers, \(\mathbb{E}[Y_i\,|\,Y_i>0]=\mathbb{E}[Y_i]/\P(Y_i>0)\approx 1.147/0.401\approx 2.86\) hours, which is also obtained by the formula \(-1+4\times 0.387/0.401\).
 
 (c) The marginal effect is \(\Phi(z_i)\,\widehat{b}_{\text{age}}\approx 0.401\times 0.2\approx 0.080\) hours per year of age, about 40% of the coefficient: the coefficient measures the effect on the latent variable, only the positive part of which is observed.
 @@ Db7290f5fb1
@@ -301,30 +301,30 @@ We observe the five values \(2\), \(3\), \(5\), \(8\) and \(20\).
 (b) Let \(S(q)=\sum_{i=1}^5|y_i-q|\). Show that \(S\) is piecewise affine, and determine its slope on each of the intervals \(]-\infty,2[\), \(]2,3[\), \(]3,5[\), \(]5,8[\), \(]8,20[\) and \(]20,+\infty[\). Deduce the point where \(S\) is minimal.
 
 (c) For \(\tau=0.8\), let \(S_\tau(q)=\sum_{i=1}^5\rho_\tau(y_i-q)\). Show that the slope of \(S_\tau\) on an interval where \(m\) observations are below \(q\) is \(m-5\tau\). Where is \(S_\tau\) minimal?
-@@ D3a470f7fc5
+@@ Df0ac634a14
 (a) The mean is \(38/5=7.6\) and the median 5. If the last value went from 20 to 200, the mean would become 43.6 while the median would remain equal to 5: the mean is much more sensitive to extreme values.
 
-(b) On each interval that contains no observation, each term \(|y_i-q|\) is affine in \(q\), with slope \(+1\) if \(y_i<q\) and \(-1\) if \(y_i>q\). The slope of \(S\) is therefore the number of observations below \(q\) minus the number of observations above: \(-5\), \(-3\), \(-1\), \(+1\), \(+3\) and \(+5\) on the six intervals. \(S\) decreases up to 5 then increases: it is minimal at \(q=5\), the median.
+(b) On each interval that contains no observation, each term \(|y_i-q|\) is affine in \(q\), with slope \(+1\) if \(y_i<q\) and \(-1\) if \(y_i>q\). The slope of \(S\) is therefore the number of observations below \(q\) minus the number of observations above: \(-5\), \(-3\), \(-1\), \(+1\), \(+3\) and \(+5\) on the six intervals. Note that \(S\) decreases up to 5 then increases: it is minimal at \(q=5\), the median.
 
 (c) A term \(\rho_\tau(y_i-q)\) equals \(\tau(y_i-q)\), with slope \(-\tau\), if \(y_i>q\), and \((1-\tau)(q-y_i)\), with slope \(1-\tau\), if \(y_i<q\). With \(m\) observations below \(q\), the slope is \(m(1-\tau)-(5-m)\tau=m-5\tau=m-4\). It is negative as long as \(m\leq 3\), positive when \(m=5\), and zero for \(m=4\), that is on \(]8,20[\): every point of \([8,20]\) minimises \(S_\tau\). The empirical quantile of order 0.8 is not unique here; the usual convention keeps the smallest value, 8.
-@@ Df07274881a
+@@ Dd7b96a9436
 We have the sample \((1, 4, 7)\).
 
 (a) How many bootstrap samples are there, taking the order of the draws into account? What is the probability of each?
 
-(b) Compute the expectation and the variance of the bootstrap mean \(\overline{X}^\star\), then compare this variance with the usual estimator \(s^2/n\) of the variance of the mean.
+(b) Compute the expectation and the variance of the bootstrap mean \(\overline{\textbf{X}}^\star\), then compare this variance with the usual estimator \(s^2/n\) of the variance of the mean.
 
 (c) Compute the probability that the bootstrap median equals 4.
 
 (d) Compute the probability that the bootstrap sample does not contain the observation 7, and compare it with the limit \(\mathrm{e}^{-1}\).
-@@ D4244470c78
+@@ Db50e727074
 (a) Each of the three draws has three equally likely outcomes: there are \(3^3=27\) ordered samples, each with probability \(1/27\).
 
-(b) Each draw has expectation \(\overline{x}=4\) and variance \(\widehat{\sigma}^2=\frac{1}{3}(9+0+9)=6\). Hence \(\mathbb{E}^\star[\overline{X}^\star]=4\) and \(\text{\textbf{Var}}^\star(\overline{X}^\star)=6/3=2\). The usual estimator is \(s^2/n=9/3=3\), with \(s^2=18/2=9\): the ratio is \((n-1)/n=2/3\).
+(b) Each draw has expectation \(\overline{\textbf{x}}=4\) and variance \(\widehat{\sigma}^2=\frac{1}{3}(9+0+9)=6\). Hence \(\mathbb{E}^\star[\overline{\textbf{X}}^\star]=4\) and \(\text{\textbf{Var}}^\star(\overline{\textbf{X}}^\star)=6/3=2\). The usual estimator is \(s^2/n=9/3=3\), with \(s^2=18/2=9\): the ratio is \((n-1)/n=2/3\).
 
 (c) The median of three draws equals 4 if at least two draws equal 4, or if the three values are distinct. At least twice 4: \(3\times 2+1=7\) samples; three distinct values: \(3!=6\) samples. The probability is \(13/27\approx 0.48\).
 
-(d) \((2/3)^3=8/27\approx 0.30\), already close to \(\mathrm{e}^{-1}\approx 0.37\); the gap narrows as \(n\) increases.
+(d) We have \((2/3)^3=8/27\approx 0.30\), already close to \(\mathrm{e}^{-1}\approx 0.37\); the gap narrows as \(n\) increases.
 @@ D196b24b1c4
 We study customer satisfaction, coded 0 (dissatisfied), 1 (neutral) and 2 (satisfied), as a function of an indicator \(D_i\) of late delivery. An ordered logit gives \(\widehat{b}_D=-1.2\) and the thresholds \(\widehat{c}_1=-1\) and \(\widehat{c}_2=1\). Recall that \(\Lambda(t)=1/(1+\mathrm{e}^{-t})\), and we give \(\Lambda(-1)\approx 0.269\), \(\Lambda(1)\approx 0.731\), \(\Lambda(0.2)\approx 0.550\) and \(\Lambda(2.2)\approx 0.900\).
 
@@ -359,8 +359,8 @@ Poisson regression
 Poisson regression
 @@ Da1798e345b
 Poisson model
-@@ D94211c1d8e
-Model of a count variable in which, conditionally on the explanatory variables, \(Y_i\) follows a Poisson distribution with parameter \(\exp(\textbf{x}_i^T\textbf{b})\). \(\exp(b_j)\) is the incidence rate ratio.
+@@ D0e993358f3
+Model of a count variable in which, conditionally on the explanatory variables, \(Y_i\) follows a Poisson distribution with parameter \(\exp(\textbf{x}_i^T\textbf{b})\). Here, \(\exp(b_j)\) is the incidence rate ratio.
 @@ D06472c0815
 Overdispersion
 @@ Dacefae15f1

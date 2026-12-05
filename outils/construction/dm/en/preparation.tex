@@ -17,13 +17,13 @@ A sensor that breaks down at random produces MCAR data; a survey in which young 
 In the MNAR case, none of these methods is enough: the mechanism that produces the missing values must be modelled.
 
 \begin{prop}[Mean imputation]
-We observe $n_1$ values $x_1,\ldots,x_{n_1}$ of a variable on $n>n_1$ individuals, with mean $\overline{x}$ and empirical variance $s_1^2:=\frac{1}{n_1}\sum_{i=1}^{n_1}\left(x_i-\overline{x}\right)^2$. If the $n-n_1$ missing values are replaced by $\overline{x}$, the completed series has mean $\overline{x}$ and empirical variance:
+We observe $n_1$ values $x_1,\ldots,x_{n_1}$ of a variable on $n>n_1$ individuals, with mean $\overline{\textbf{x}}$ and empirical variance $s_1^2:=\frac{1}{n_1}\sum_{i=1}^{n_1}\left(x_i-\overline{\textbf{x}}\right)^2$. If the $n-n_1$ missing values are replaced by $\overline{\textbf{x}}$, the completed series has mean $\overline{\textbf{x}}$ and empirical variance:
 $$s^2=\dfrac{n_1}{n}\,s_1^2$$
 \end{prop}
 
 \begin{proof}
 \begin{itemize}[leftmargin=*]
-\item \textsc{Mean.} The sum of the completed values is $n_1\overline{x}+(n-n_1)\overline{x}=n\overline{x}$.
+\item \textsc{Mean.} The sum of the completed values is $n_1\overline{\textbf{x}}+(n-n_1)\overline{\textbf{x}}=n\overline{\textbf{x}}$.
 \item \textsc{Variance.} The imputed values are equal to the mean: they add zero terms to the sum of squared deviations, which remains equal to $n_1s_1^2$, but is now divided by $n$.
 \end{itemize}
 \end{proof}
@@ -62,7 +62,7 @@ data("airquality") # Qualité de l'air à New York, de mai à septembre 1973 (15
 colSums(is.na(airquality)) # Nombre de valeurs manquantes par variable
 mean(complete.cases(airquality)) # Part des jours sans valeur manquante
 set.seed(1)
-train <- sample(nrow(airquality), 115) # Jeu d'entraînement : 75 % des jours
+train <- sample(nrow(airquality), 115) # Jeu d'entraînement : 75 0
 oz <- airquality$Ozone
 med <- median(oz[train], na.rm = TRUE) # Médiane calculée sur le seul jeu d'entraînement
 oz_imp <- ifelse(is.na(oz), med, oz) # Imputation par la médiane

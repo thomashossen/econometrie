@@ -253,8 +253,8 @@ A 14-billion-parameter model quantised to 4 bits takes, with a 20% margin, about
 28 GB
 @@ D7b487f0b53
 56 GB
-@@ D1873787d98
-\(14\times 10^9\times 0.5\) byte makes 7 GB; with a 20% margin, 8.4 GB.
+@@ D3fe1787d62
+The weights take \(14\times 10^9\times 0.5\) bytes, that is 7 GB; with a 20% margin, 8.4 GB.
 @@ D39cb2e2e0a
 For a local model to answer from a company’s internal documents, one first uses:
 @@ D22afc0ccd4
@@ -273,8 +273,8 @@ Secrets stay out of the code, in an unversioned .env file, and the model is call
 If each step succeeds with probability \(p\), a chain of \(k\) independent steps succeeds with probability \(p^k\): an agent requires caps and supervision.
 @@ D638878d20e
 An agent chains 10 independent steps, each succeeding with probability 0.95. It completes the task with a probability of about:
-@@ D0a2e34abbd
-\(0.95^{10}\approx 0.60\): reliability falls quickly with the number of steps.
+@@ D3e39aa6616
+We have \(0.95^{10}\approx 0.60\): reliability falls quickly with the number of steps.
 @@ D20fab1ffda
 The .env file that contains an API key must be:
 @@ Ddb064c7abc
@@ -626,12 +626,12 @@ A firm sells a quantity \(q\geq 0\) at price \(p(q)=20-q\), and its total cost i
 (b) Deduce the quantity that maximises profit, the corresponding price and the maximum profit.
 
 (c) Is the function \(\pi\) concave? What does this property guarantee?
-@@ D529feaede9
-(a) \(\pi(q)=q(20-q)-q^2/2-2q-10=-\frac{3}{2}q^2+18q-10\). Its derivative \(\pi'(q)=-3q+18\) is positive for \(q<6\) and negative for \(q>6\): \(\pi\) is increasing on \([0,6]\) then decreasing.
+@@ D81302f3883
+(a) We have \(\pi(q)=q(20-q)-q^2/2-2q-10=-\frac{3}{2}q^2+18q-10\). Its derivative \(\pi'(q)=-3q+18\) is positive for \(q<6\) and negative for \(q>6\): \(\pi\) is increasing on \([0,6]\) then decreasing.
 
 (b) Profit is maximal at \(q^\star=6\), at price \(p(6)=14\), and equals \(\pi(6)=-54+108-10=44\).
 
-(c) \(\pi''(q)=-3<0\): the function is strictly concave. A point where the derivative vanishes is then the unique global maximum: the first-order condition is sufficient.
+(c) We have \(\pi''(q)=-3<0\): the function is strictly concave. A point where the derivative vanishes is then the unique global maximum: the first-order condition is sufficient.
 @@ D773d55ef09
 The demand for a good is \(q(p)=100\,\mathrm{e}^{-0.2p}\), for a price \(p\geq 0\).
 
@@ -641,8 +641,8 @@ The demand for a good is \(q(p)=100\,\mathrm{e}^{-0.2p}\), for a price \(p\geq 0
 \[S=\displaystyle\int_5^{+\infty}q(p)\,\mathrm{d}p\]
 
 (c) How does this surplus change if the price rises from 5 to 6?
-@@ De868da92ea
-(a) \(q'(p)=-20\,\mathrm{e}^{-0.2p}\), so \(\varepsilon(p)=-0.2p\). Demand is elastic, \(|\varepsilon|>1\), for \(p>5\).
+@@ D85d6e4139f
+(a) We have \(q'(p)=-20\,\mathrm{e}^{-0.2p}\), so \(\varepsilon(p)=-0.2p\). Demand is elastic, \(|\varepsilon|>1\), for \(p>5\).
 
 (b) An antiderivative of \(q\) is \(-500\,\mathrm{e}^{-0.2p}\), which tends to 0 at infinity: \(S=500\,\mathrm{e}^{-1}\approx 183.9\).
 
@@ -655,8 +655,8 @@ A firm's output is \(Y=F(K,L)=K^{0.3}L^{0.7}\), with \(K=100\) and \(L=50\).
 (b) Write the total differential of \(F\), and deduce an approximation of the change in output if \(K\) increases by 2 and \(L\) decreases by 1.
 
 (c) By how much must \(K\) increase to offset exactly, to first order, a one-unit fall in \(L\)? Interpret this ratio.
-@@ Db251dd4cab
-(a) \(Y=100^{0.3}\times 50^{0.7}\approx 3.981\times 15.46\approx 61.56\). For a Cobb-Douglas function, \(\partial F/\partial K=0.3\,Y/K\approx 0.185\) and \(\partial F/\partial L=0.7\,Y/L\approx 0.862\).
+@@ Defb972d576
+(a) We have \(Y=100^{0.3}\times 50^{0.7}\approx 3.981\times 15.46\approx 61.56\). For a Cobb-Douglas function, \(\partial F/\partial K=0.3\,Y/K\approx 0.185\) and \(\partial F/\partial L=0.7\,Y/L\approx 0.862\).
 
 (b) The total differential is:
 \[\mathrm{d}Y=\dfrac{\partial F}{\partial K}\,\mathrm{d}K+\dfrac{\partial F}{\partial L}\,\mathrm{d}L\]
@@ -685,12 +685,12 @@ A quality control draws 50 parts from a production in which 2% of parts are defe
 (b) Compute \(\P(X=0)\) and \(\P(X\leq 1)\) exactly, then with the Poisson approximation.
 
 (c) The weight \(W\) of a part follows a normal distribution with expectation 200 g and standard deviation 4 g. What is the probability that a part weighs more than 208 g? We give \(\Phi(2)\approx 0.977\).
-@@ Dc033654d2b
-(a) \(X\) follows a binomial distribution \(\mathcal B(50\,;\,0.02)\), with expectation \(50\times 0.02=1\) and variance \(50\times 0.02\times 0.98=0.98\).
+@@ D5fa5a6c2f2
+(a) Note that \(X\) follows a binomial distribution \(\mathcal B(50\,;\,0.02)\), with expectation \(50\times 0.02=1\) and variance \(50\times 0.02\times 0.98=0.98\).
 
-(b) \(\P(X=0)=0.98^{50}\approx 0.364\) and \(\P(X=1)=50\times 0.02\times 0.98^{49}\approx 0.372\), hence \(\P(X\leq 1)\approx 0.736\). With the Poisson distribution of parameter 1: \(\mathrm{e}^{-1}\approx 0.368\) and \(2\,\mathrm{e}^{-1}\approx 0.736\). The approximation is excellent, because \(n\) is large and \(p\) small.
+(b) We have \(\P(X=0)=0.98^{50}\approx 0.364\) and \(\P(X=1)=50\times 0.02\times 0.98^{49}\approx 0.372\), hence \(\P(X\leq 1)\approx 0.736\). With the Poisson distribution of parameter 1: \(\mathrm{e}^{-1}\approx 0.368\) and \(2\,\mathrm{e}^{-1}\approx 0.736\). The approximation is excellent, because \(n\) is large and \(p\) small.
 
-(c) \(\P(W>208)=\P\left(Z>(208-200)/4\right)=1-\Phi(2)\approx 0.023\), where \(Z\) follows the standard normal distribution.
+(c) We have \(\P(W>208)=\P\left(Z>(208-200)/4\right)=1-\Phi(2)\approx 0.023\), where \(Z\) follows the standard normal distribution.
 @@ Dd3738f2c89
 In a sample of 100 households, the mean monthly food expenditure is 520 euros, with a corrected standard deviation of 150 euros.
 
@@ -713,10 +713,10 @@ A regression has been estimated on \(n=120\) observations. The residuals have a 
 (b) Conclude at the 5% level, given that the 0.95 quantile of the \(\chi^2\) distribution with two degrees of freedom is 5.99.
 
 (c) What do these two coefficients describe, and what consequences does a rejection have for the Student and Fisher tests?
-@@ D23d8d3ac8e
-(a) \(\text{JB}=\dfrac{120}{6}\left(0.25+\dfrac{1.2^2}{4}\right)=20\times(0.25+0.36)=12.2\).
+@@ D21b4e0ab7d
+(a) We have \(\text{JB}=\dfrac{120}{6}\left(0.25+\dfrac{1.2^2}{4}\right)=20\times(0.25+0.36)=12.2\).
 
-(b) \(12.2>5.99\): the normality assumption for the disturbances is rejected at the 5% level.
+(b) We have \(12.2>5.99\): the normality assumption for the disturbances is rejected at the 5% level.
 
 (c) The negative skewness indicates a distribution tail stretched to the left (a few very negative residuals); a kurtosis above 3 indicates tails thicker than those of the normal distribution, hence more frequent extreme values. Without normality, the Student and Fisher distributions are no longer exact; with 120 observations, they remain approximately valid thanks to the central limit theorem (chapter 5), but it is prudent to examine the extreme residuals and to use robust standard errors.
 @@ Dd05b5c497e
@@ -727,12 +727,12 @@ An hourly wage model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+b_3X_{3,i}+u_i\) is estimat
 (b) Compute the test statistic and give its degrees of freedom.
 
 (c) Conclude at the 5% level, given that the 0.95 quantile of the corresponding Fisher distribution is about 3.12, and suggest a change to the model.
-@@ Dffd3ea13b6
+@@ D0f050ae4c7
 (a) In the augmented model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+b_3X_{3,i}+\gamma_2\widehat{Y}_i^2+\gamma_3\widehat{Y}_i^3+v_i\), we test \((H_0):\gamma_2=\gamma_3=0\) (correct linear form) against \((H_1)\): at least one of the two coefficients is non-zero.
 
 (b) With \(p=2\) constraints and \(n-(k+1)-(q-1)=80-4-2=74\) degrees of freedom in the denominator: \(\widehat{F}=\dfrac{2\,400-2\,100}{2\,100}\times\dfrac{74}{2}\approx 0.1429\times 37\approx 5.29\), to be compared with a Fisher distribution with 2 and 74 degrees of freedom.
 
-(c) \(5.29>3.12\): the linear form is rejected at the 5% level. Wages often increase concavely with age: the square of age can be added, or the logarithm of the wage modelled, and the test run again.
+(c) We have \(5.29>3.12\): the linear form is rejected at the 5% level. Wages often increase concavely with age: the square of age can be added, or the logarithm of the wage modelled, and the test run again.
 @@ D3e9e790aef
 Consider a model without intercept, with centred and orthonormal regressors (\(\textbf{X}^T\textbf{X}=\textbf{I}_4\)). The OLS estimates are \(\widehat{\textbf{b}}=(3,\,-1.2,\,0.4,\,-0.1)\).
 
@@ -757,14 +757,14 @@ We estimate \(Y_i=b\,X_i+u_i\) (a single variable, without intercept) with two i
 (c) Same question with \(\textbf{W}=\begin{pmatrix}1&0\\0&4\end{pmatrix}\). Why do the two estimates differ?
 
 (d) How many degrees of freedom would Hansen’s \(J\) test have?
-@@ Deeec5af6a2
-(a) \(\overline{\textbf{g}}_n(b)=\frac{1}{n}\textbf{Z}^T(\textbf{Y}-\textbf{X}b)=(4-2b,\,3-b)\). The first vanishes at \(b=2\), the second at \(b=3\): they cannot both be set to zero, the model is overidentified.
+@@ D6a67de5368
+(a) We have \(\overline{\textbf{g}}_n(b)=\frac{1}{n}\textbf{Z}^T(\textbf{Y}-\textbf{X}b)=(4-2b,\,3-b)\). The first vanishes at \(b=2\), the second at \(b=3\): they cannot both be set to zero, the model is overidentified.
 
 (b) We minimise \((4-2b)^2+(3-b)^2\): the derivative \(-4(4-2b)-2(3-b)=10b-22\) vanishes at \(b=2.2\). The formula \(\widehat{b}=(\textbf{X}^T\textbf{Z}\textbf{W}\textbf{Z}^T\textbf{X})^{-1}\textbf{X}^T\textbf{Z}\textbf{W}\textbf{Z}^T\textbf{Y}\) likewise gives \((2\times 4+1\times 3)/(2^2+1^2)=11/5=2.2\).
 
 (c) We minimise \((4-2b)^2+4(3-b)^2\): the derivative \(-4(4-2b)-8(3-b)=16b-40\) vanishes at \(b=2.5\). The second condition, more heavily weighted, pulls the estimate towards 3. In an overidentified model, the weighting changes the estimate; the optimal weighting gives the most weight to the most precise conditions.
 
-(d) \(L-K=2-1=1\) degree of freedom.
+(d) We have \(L-K=2-1=1\) degree of freedom.
 @@ D20557c79c9
 A corpus contains the words “lent” (5 times), “lente” (3 times) and “ent” (2 times).
 
@@ -787,8 +787,8 @@ Three tokens have embeddings, in dimension 3, \(\textbf{u}=(2,1,0)\), \(\textbf{
 (b) Which tokens are used in similar contexts?
 
 (c) What becomes of \(\cos(\textbf{u},\textbf{v})\) if \(\textbf{v}\) is multiplied by 10?
-@@ Df10f1a5020
-(a) \(\textbf{u}^T\textbf{v}=2+2=4\) and \(\Vert\textbf{u}\Vert=\Vert\textbf{v}\Vert=\sqrt{5}\), so \(\cos(\textbf{u},\textbf{v})=4/5=0.8\). \(\textbf{u}^T\textbf{w}=0\), so \(\cos(\textbf{u},\textbf{w})=0\).
+@@ D63b81ef0c4
+(a) We have \(\textbf{u}^T\textbf{v}=2+2=4\) and \(\Vert\textbf{u}\Vert=\Vert\textbf{v}\Vert=\sqrt{5}\), so \(\cos(\textbf{u},\textbf{v})=4/5=0.8\). We have \(\textbf{u}^T\textbf{w}=0\), so \(\cos(\textbf{u},\textbf{w})=0\).
 
 (b) The tokens with embeddings \(\textbf{u}\) and \(\textbf{v}\), close in the cosine sense; \(\textbf{w}\) is orthogonal to both.
 
@@ -801,8 +801,8 @@ Two tokens have queries, keys and values, in dimension \(d_k=4\): \(\textbf{q}_1
 (b) Deduce the attention weights \(a_{1,1}\) and \(a_{1,2}\), then the output \(\textbf{z}_1\).
 
 (c) With a causal mask, what is \(\textbf{z}_1\)?
-@@ D47a1c9ff3a
-(a) \(\textbf{q}_1^T\textbf{k}_1=2\) and \(\textbf{q}_1^T\textbf{k}_2=2\); divided by \(\sqrt{4}=2\), the scores are \(s_{1,1}=s_{1,2}=1\).
+@@ D262168e09d
+(a) We have \(\textbf{q}_1^T\textbf{k}_1=2\) and \(\textbf{q}_1^T\textbf{k}_2=2\); divided by \(\sqrt{4}=2\), the scores are \(s_{1,1}=s_{1,2}=1\).
 
 (b) The scores being equal, the weights are \(a_{1,1}=a_{1,2}=0.5\), and \(\textbf{z}_1=0.5\,\textbf{v}_1+0.5\,\textbf{v}_2=(0.5,\,0.5)\).
 
@@ -829,12 +829,12 @@ On a text of four tokens, a model assigns the right tokens the probabilities 0.5
 (b) A model with \(N=8\times 10^9\) parameters is trained on \(D=1.5\times 10^{13}\) tokens. Estimate the computation required.
 
 (c) How many tokens per parameter has this model seen? Compare with the optimum of Hoffmann et al. (2022).
-@@ D6bba039551
+@@ D7756698f98
 (a) The loss is \(-\frac{1}{4}(\ln 0.5+\ln 0.25+\ln 0.5+\ln 0.125)=\frac{1}{4}(1+2+1+3)\ln 2=\frac{7}{4}\ln 2\approx 1.213\). The perplexity is \(\exp(1.213)=2^{7/4}\approx 3.36\): the model hesitates as if between slightly more than three equally likely tokens.
 
-(b) \(C\approx 6ND=6\times 8\times 10^9\times 1.5\times 10^{13}=7.2\times 10^{23}\) operations.
+(b) We have \(C\approx 6ND=6\times 8\times 10^9\times 1.5\times 10^{13}=7.2\times 10^{23}\) operations.
 
-(c) \(D/N=1{,}875\) tokens per parameter, nearly a hundred times the optimum of about twenty: for the same computation, a smaller model, cheaper to use, was preferred.
+(c) We have \(D/N=1{,}875\) tokens per parameter, nearly a hundred times the optimum of about twenty: for the same computation, a smaller model, cheaper to use, was preferred.
 @@ D6fa759a064
 A reward model gives the score \(r(a)=1.5\) to an answer \(a\) and \(r(b)=0.5\) to an answer \(b\).
 
@@ -843,8 +843,8 @@ A reward model gives the score \(r(a)=1.5\) to an answer \(a\) and \(r(b)=0.5\) 
 (b) What becomes of this probability if 3 is added to both scores?
 
 (c) Why is the fine-tuned model penalised if it moves too far from the starting model?
-@@ D8018d51c67
-(a) \(\sigma(1.5-0.5)=\sigma(1)=1/(1+\mathrm{e}^{-1})\approx 0.731\).
+@@ Df403e8eaf9
+(a) We have \(\sigma(1.5-0.5)=\sigma(1)=1/(1+\mathrm{e}^{-1})\approx 0.731\).
 
 (b) It does not change: only the difference of the scores matters.
 
@@ -857,8 +857,8 @@ Three tokens have logits 3, 1 and 0.
 (b) Same question at temperature 0.5.
 
 (c) With top-p sampling with threshold 0.9 at temperature 1, among which tokens is the draw made?
-@@ Df1af2173ea
-(a) \(\mathrm{e}^3\approx 20.09\), \(\mathrm{e}^1\approx 2.72\) and \(\mathrm{e}^0=1\), with sum \(23.80\): the probabilities are about 0.844, 0.114 and 0.042.
+@@ D60e0052dc7
+(a) We have \(\mathrm{e}^3\approx 20.09\), \(\mathrm{e}^1\approx 2.72\) and \(\mathrm{e}^0=1\), with sum \(23.80\): the probabilities are about 0.844, 0.114 and 0.042.
 
 (b) The logits divided by 0.5 are 6, 2 and 0; \(\mathrm{e}^6\approx 403.4\), \(\mathrm{e}^2\approx 7.39\), with sum \(411.8\) together with 1: the probabilities are about 0.980, 0.018 and 0.002.
 

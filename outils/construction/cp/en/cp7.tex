@@ -69,7 +69,7 @@ The system has no explicit solution: it is solved numerically, by the Newton-Rap
 $$\textbf{b}^{(m+1)}=\textbf{b}^{(m)}-\left(\textbf{H}^{(m)}\right)^{-1}\textbf{g}^{(m)}$$
 As the log-likelihood is strictly concave, the iterations converge in practice to the maximum within a few steps.
 
-The property of the mean of the fitted values has two convenient consequences. When the model contains only the constant, the system reduces to $n\exp\left(\widehat{b}_0\right)=\sum_{i=1}^nY_i$, hence $\widehat{b}_0=\ln\overline{Y}$: in the Australian survey, where the mean number of visits is 0.30, we obtain $\widehat{b}_0=\ln 0{,}30\approx -1{,}20$. In the general case, the average marginal effect of the $j$-th variable, the mean of the $\widehat{b}_j\widehat{\lambda}_i$, is simply $\widehat{b}_j\overline{Y}$.
+The property of the mean of the fitted values has two convenient consequences. When the model contains only the constant, the system reduces to $n\exp\left(\widehat{b}_0\right)=\sum_{i=1}^nY_i$, hence $\widehat{b}_0=\ln\overline{\textbf{Y}}$: in the Australian survey, where the mean number of visits is 0.30, we obtain $\widehat{b}_0=\ln 0{,}30\approx -1{,}20$. In the general case, the average marginal effect of the $j$-th variable, the mean of the $\widehat{b}_j\widehat{\lambda}_i$, is simply $\widehat{b}_j\overline{\textbf{Y}}$.
 
 The likelihood equations involve only the conditional expectation of $Y_i$, and not the rest of the Poisson distribution. This remark, developed by \citet{Gourieroux1984}, has an important consequence.
 
@@ -473,7 +473,7 @@ To judge the precision of an estimator $\widehat{\theta}=T(X_1,\ldots,X_n)$, one
 The empirical distribution $F_n$ of the sample $(x_1,\ldots,x_n)$ assigns probability $1/n$ to each observation. A bootstrap sample $(X_1^\star,\ldots,X_n^\star)$ consists of $n$ independent draws from $F_n$, that is, of $n$ draws with replacement among the observations. The draw is repeated $B$ times, the estimator $\widehat{\theta}^\star_b:=T(X_{1}^\star,\ldots,X_{n}^\star)$ is computed each time, and the standard error of $\widehat{\theta}$ is estimated by the empirical standard deviation of the $\widehat{\theta}^\star_b$.
 \end{defi}
 
-The percentile confidence interval, at level $1-\alpha$, has as bounds the quantiles of orders $\alpha/2$ and $1-\alpha/2$ of the $\widehat{\theta}^\star_b$. $B$ is generally taken between 1~000 and 2~000: the simulation error then becomes negligible compared with the sampling uncertainty.
+The percentile confidence interval, at level $1-\alpha$, has as bounds the quantiles of orders $\alpha/2$ and $1-\alpha/2$ of the $\widehat{\theta}^\star_b$. Note that $B$ is generally taken between 1~000 and 2~000: the simulation error then becomes negligible compared with the sampling uncertainty.
 
 The procedure comes down to four steps:
 \begin{enumerate}[leftmargin=*]
@@ -501,17 +501,17 @@ Each of the $n$ independent draws misses the observation with probability $1-1/n
 A bootstrap sample therefore contains on average about 63\% of the distinct observations, some of them several times. The case of the mean shows that the method recovers the known formulas.
 
 \begin{prop}[Bootstrap of the mean]
-Conditionally on the observed sample, the bootstrap mean $\overline{X}^\star$ has expectation $\overline{x}$ and variance $\widehat{\sigma^2}/n$, where $\widehat{\sigma^2}:=\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2$.
+Conditionally on the observed sample, the bootstrap mean $\overline{\textbf{X}}^\star$ has expectation $\overline{\textbf{x}}$ and variance $\widehat{\sigma^2}/n$, where $\widehat{\sigma^2}:=\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{\textbf{x}}\right)^2$.
 \end{prop}
 
 \begin{proof}
 \begin{itemize}[leftmargin=*]
-\item \textsc{One draw.} Each $X_j^\star$ takes the value $x_i$ with probability $1/n$: its expectation is $\overline{x}$, and its variance $\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2=\widehat{\sigma^2}$.
-\item \textsc{The mean.} By linearity, $\overline{X}^\star$ has expectation $\overline{x}$, and since the draws are independent, its variance is $n\widehat{\sigma^2}/n^2=\widehat{\sigma^2}/n$.
+\item \textsc{One draw.} Each $X_j^\star$ takes the value $x_i$ with probability $1/n$: its expectation is $\overline{\textbf{x}}$, and its variance $\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{\textbf{x}}\right)^2=\widehat{\sigma^2}$.
+\item \textsc{The mean.} By linearity, $\overline{\textbf{X}}^\star$ has expectation $\overline{\textbf{x}}$, and since the draws are independent, its variance is $n\widehat{\sigma^2}/n^2=\widehat{\sigma^2}/n$.
 \end{itemize}
 \end{proof}
 
-The bootstrap variance of the mean is therefore the usual estimator $s^2/n$ of the variance of $\overline{X}$, up to the factor $(n-1)/n$: the bootstrap reproduces the known formula, and applies in the same way where no formula exists. It nevertheless has limits: it fails for extreme statistics such as the maximum, requires precautions for dependent data, which are then resampled in blocks, and remains an asymptotic approximation.
+The bootstrap variance of the mean is therefore the usual estimator $s^2/n$ of the variance of $\overline{\textbf{X}}$, up to the factor $(n-1)/n$: the bootstrap reproduces the known formula, and applies in the same way where no formula exists. It nevertheless has limits: it fails for extreme statistics such as the maximum, requires precautions for dependent data, which are then resampled in blocks, and remains an asymptotic approximation.
 
 \subsubsection{Bootstrapping a regression}
 
@@ -556,7 +556,7 @@ The median income is 884 francs, with a bootstrap standard error of 25 and a 95\
 The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model; a qualitative variable with more than two categories, a multinomial logit or, if the categories are ordered, an ordered logit. All these models are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable.
 
 \begin{center}
-\begin{tikzpicture}[node distance=0.3cm and 0.7cm, every node/.style={draw, rounded corners, align=center, font=\small\hyphenpenalty=10000\exhyphenpenalty=10000, inner sep=5pt, minimum height=1cm}, q/.style={text width=6.6cm}, m/.style={text width=4.2cm, fill=chapa!8}, fleche/.style={->, >=stealth, thick}]
+\begin{tikzpicture}[node distance=0.3cm and 0.7cm, every node/.style={draw, rounded corners, align=center, font=\small, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}, inner sep=5pt, minimum height=1cm}, q/.style={text width=6.6cm}, m/.style={text width=4.2cm, fill=chapa!8}, fleche/.style={->, >=stealth, thick}]
 \node[q] (a) {La variable compte des événements~: 0, 1, 2, etc.};
 \node[m, right=of a] (a2) {Régression de Poisson~; binomiale négative en cas de surdispersion};
 \node[q, below=of a] (b) {La variable est nulle pour une partie de la population et positive ailleurs};

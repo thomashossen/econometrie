@@ -23,20 +23,20 @@ Les lois $f_k$ étant inconnues, il faut les estimer. Les deux méthodes qui sui
 \subsubsection{L'analyse discriminante linéaire}
 
 \begin{prop}[Fonctions discriminantes linéaires]
-On suppose que, dans chaque classe $k$, le vecteur $\textbf{x}$ suit une loi normale de moyenne $\bm{\mu}_k$ et de matrice de variance $\bm{\Sigma}$, la même pour toutes les classes. La règle de Bayes affecte alors $\textbf{x}$ à la classe qui maximise la fonction discriminante :
-$$\delta_k(\textbf{x}):=\textbf{x}^T\bm{\Sigma}^{-1}\bm{\mu}_k-\dfrac{1}{2}\bm{\mu}_k^T\bm{\Sigma}^{-1}\bm{\mu}_k+\ln\pi_k$$
+On suppose que, dans chaque classe $k$, le vecteur $\textbf{x}$ suit une loi normale de moyenne $\bm{\mu}_k$ et de matrice de variance $\bm{\Omega}$, la même pour toutes les classes. La règle de Bayes affecte alors $\textbf{x}$ à la classe qui maximise la fonction discriminante :
+$$\delta_k(\textbf{x}):=\textbf{x}^T\bm{\Omega}^{-1}\bm{\mu}_k-\dfrac{1}{2}\bm{\mu}_k^T\bm{\Omega}^{-1}\bm{\mu}_k+\ln\pi_k$$
 Les frontières entre deux classes, où $\delta_k(\textbf{x})=\delta_l(\textbf{x})$, sont des hyperplans.
 \end{prop}
 
 \begin{proof}
 \begin{itemize}[leftmargin=*]
-\item \textsc{Logarithme.} La densité de la loi normale donne $\ln\left(\pi_kf_k(\textbf{x})\right)=\ln\pi_k-\dfrac{1}{2}\left(\textbf{x}-\bm{\mu}_k\right)^T\bm{\Sigma}^{-1}\left(\textbf{x}-\bm{\mu}_k\right)+c$, où la constante $c$ ne dépend ni de $k$ ni de $\textbf{x}$, puisque $\bm{\Sigma}$ est commune à toutes les classes.
-\item \textsc{Développement.} La forme quadratique vaut $\textbf{x}^T\bm{\Sigma}^{-1}\textbf{x}-2\textbf{x}^T\bm{\Sigma}^{-1}\bm{\mu}_k+\bm{\mu}_k^T\bm{\Sigma}^{-1}\bm{\mu}_k$, car $\bm{\Sigma}^{-1}$ est symétrique. Le terme $\textbf{x}^T\bm{\Sigma}^{-1}\textbf{x}$ est le même pour toutes les classes : maximiser $\pi_kf_k(\textbf{x})$ revient à maximiser $\delta_k(\textbf{x})$.
+\item \textsc{Logarithme.} La densité de la loi normale donne $\ln\left(\pi_kf_k(\textbf{x})\right)=\ln\pi_k-\dfrac{1}{2}\left(\textbf{x}-\bm{\mu}_k\right)^T\bm{\Omega}^{-1}\left(\textbf{x}-\bm{\mu}_k\right)+c$, où la constante $c$ ne dépend ni de $k$ ni de $\textbf{x}$, puisque $\bm{\Omega}$ est commune à toutes les classes.
+\item \textsc{Développement.} La forme quadratique vaut $\textbf{x}^T\bm{\Omega}^{-1}\textbf{x}-2\textbf{x}^T\bm{\Omega}^{-1}\bm{\mu}_k+\bm{\mu}_k^T\bm{\Omega}^{-1}\bm{\mu}_k$, car $\bm{\Omega}^{-1}$ est symétrique. Le terme $\textbf{x}^T\bm{\Omega}^{-1}\textbf{x}$ est le même pour toutes les classes : maximiser $\pi_kf_k(\textbf{x})$ revient à maximiser $\delta_k(\textbf{x})$.
 \item \textsc{Frontières.} La différence $\delta_k(\textbf{x})-\delta_l(\textbf{x})$ est une fonction affine de $\textbf{x}$ : l'ensemble où elle s'annule est un hyperplan.
 \end{itemize}
 \end{proof}
 
-En pratique, on estime $\pi_k$ par la fréquence de la classe $k$ dans l'échantillon d'apprentissage, $\bm{\mu}_k$ par le vecteur des moyennes de la classe, et $\bm{\Sigma}$ par la matrice de variance intra-classe, moyenne pondérée des matrices de variance des classes. Cette méthode remonte à \citet{Fisher1936}, qui l'a introduite précisément sur les données des iris ; il la présentait comme la recherche des combinaisons linéaires des variables qui séparent le mieux les classes, c'est-à-dire qui maximisent le rapport de la variance inter-classe à la variance intra-classe. Avec $K$ classes, il y a au plus $K-1$ telles combinaisons, appelées axes discriminants : comme l'analyse en composantes principales (chapitre~\lien{B.4}), l'analyse discriminante fournit une représentation plane des individus, mais elle choisit les axes qui séparent les classes, et non ceux qui dispersent le plus les individus. Si l'on autorise une matrice de variance différente dans chaque classe, le terme quadratique ne s'élimine plus : c'est l'analyse discriminante quadratique, plus souple, mais qui compte beaucoup plus de paramètres.
+En pratique, on estime $\pi_k$ par la fréquence de la classe $k$ dans l'échantillon d'apprentissage, $\bm{\mu}_k$ par le vecteur des moyennes de la classe, et $\bm{\Omega}$ par la matrice de variance intra-classe, moyenne pondérée des matrices de variance des classes. Cette méthode remonte à \citet{Fisher1936}, qui l'a introduite précisément sur les données des iris ; il la présentait comme la recherche des combinaisons linéaires des variables qui séparent le mieux les classes, c'est-à-dire qui maximisent le rapport de la variance inter-classe à la variance intra-classe. Avec $K$ classes, il y a au plus $K-1$ telles combinaisons, appelées axes discriminants : comme l'analyse en composantes principales (chapitre~\lien{B.4}), l'analyse discriminante fournit une représentation plane des individus, mais elle choisit les axes qui séparent les classes, et non ceux qui dispersent le plus les individus. Si l'on autorise une matrice de variance différente dans chaque classe, le terme quadratique ne s'élimine plus : c'est l'analyse discriminante quadratique, plus souple, mais qui compte beaucoup plus de paramètres.
 
 \subsubsection{Le classifieur bayésien naïf}
 

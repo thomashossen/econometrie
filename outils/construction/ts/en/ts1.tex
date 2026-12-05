@@ -180,15 +180,15 @@ This theorem, due to \citet{Wold1938}, is admitted. It justifies the whole appro
 \subsubsection{The sample mean}
 
 \begin{prop}[Variance of the sample mean]
-Let $(X_t)_{t\in\Z}$ be a stationary process with mean $\mu$ and autocovariance function $\gamma$, and $\overline{X}_n:=\frac{1}{n}\dsum{t=1}{n}X_t$. Then $\E{\overline{X}_n}=\mu$ and:
-$$\Var{\overline{X}_n}=\dfrac{1}{n}\dsum{h=-(n-1)}{n-1}\left(1-\dfrac{|h|}{n}\right)\gamma(h)$$
-If moreover $\dsum{h\in\Z}{}|\gamma(h)|<+\infty$, then $n\Var{\overline{X}_n}$ tends to $\dsum{h\in\Z}{}\gamma(h)$ as $n$ tends to $+\infty$, and $\overline{X}_n$ converges in mean square, hence in probability, to $\mu$.
+Let $(X_t)_{t\in\Z}$ be a stationary process with mean $\mu$ and autocovariance function $\gamma$, and $\overline{\textbf{X}}_n:=\frac{1}{n}\dsum{t=1}{n}X_t$. Then $\E{\overline{\textbf{X}}_n}=\mu$ and:
+$$\Var{\overline{\textbf{X}}_n}=\dfrac{1}{n}\dsum{h=-(n-1)}{n-1}\left(1-\dfrac{|h|}{n}\right)\gamma(h)$$
+If moreover $\dsum{h\in\Z}{}|\gamma(h)|<+\infty$, then $n\Var{\overline{\textbf{X}}_n}$ tends to $\dsum{h\in\Z}{}\gamma(h)$ as $n$ tends to $+\infty$, and $\overline{\textbf{X}}_n$ converges in mean square, hence in probability, to $\mu$.
 \end{prop}
 
 \begin{proof}
-Unbiasedness follows from linearity of expectation. By bilinearity of the covariance, $\Var{\overline{X}_n}=\frac{1}{n^2}\dsum{t=1}{n}\dsum{s=1}{n}\gamma(s-t)$. Group the pairs $(t,s)$ by their gap $h=s-t$, between $-(n-1)$ and $n-1$: the gap $h$ is reached by exactly $n-|h|$ pairs. Hence:
-$$\Var{\overline{X}_n}=\dfrac{1}{n^2}\dsum{h=-(n-1)}{n-1}(n-|h|)\gamma(h)=\dfrac{1}{n}\dsum{h=-(n-1)}{n-1}\left(1-\dfrac{|h|}{n}\right)\gamma(h)$$
-If $\dsum{h\in\Z}{}|\gamma(h)|$ is finite, each term $(1-|h|/n)\gamma(h)\mathds{1}_{|h|<n}$ tends to $\gamma(h)$ and is bounded in absolute value by $|\gamma(h)|$: by dominated convergence for series, $n\Var{\overline{X}_n}$ tends to $\dsum{h\in\Z}{}\gamma(h)$. The variance of $\overline{X}_n$ therefore tends to 0, which is convergence in mean square; the Bienaymé-Chebyshev inequality gives convergence in probability.
+Unbiasedness follows from linearity of expectation. By bilinearity of the covariance, $\Var{\overline{\textbf{X}}_n}=\frac{1}{n^2}\dsum{t=1}{n}\dsum{s=1}{n}\gamma(s-t)$. Group the pairs $(t,s)$ by their gap $h=s-t$, between $-(n-1)$ and $n-1$: the gap $h$ is reached by exactly $n-|h|$ pairs. Hence:
+$$\Var{\overline{\textbf{X}}_n}=\dfrac{1}{n^2}\dsum{h=-(n-1)}{n-1}(n-|h|)\gamma(h)=\dfrac{1}{n}\dsum{h=-(n-1)}{n-1}\left(1-\dfrac{|h|}{n}\right)\gamma(h)$$
+If $\dsum{h\in\Z}{}|\gamma(h)|$ is finite, each term $(1-|h|/n)\gamma(h)\mathds{1}_{|h|<n}$ tends to $\gamma(h)$ and is bounded in absolute value by $|\gamma(h)|$: by dominated convergence for series, $n\Var{\overline{\textbf{X}}_n}$ tends to $\dsum{h\in\Z}{}\gamma(h)$. The variance of $\overline{\textbf{X}}_n$ therefore tends to 0, which is convergence in mean square; the Bienaymé-Chebyshev inequality gives convergence in probability.
 \end{proof}
 
 The quantity $\dsum{h\in\Z}{}\gamma(h)$ is called the \emph{long-run variance}. With positive autocorrelations, it exceeds $\gamma(0)$: the sample mean is less precise than if the observations were independent, because each new observation partly repeats the information of the previous one. This is exactly the phenomenon corrected by the Newey-West estimator of subsection \lien{4.4.4}, which estimates this long-run variance.
@@ -201,7 +201,7 @@ For an AR(1) process with parameter $\phi=0{,}5$, it will be seen in the next se
 
 \begin{defi}[Sample autocorrelations]
 From the observations $X_1,\ldots,X_n$, we define, for every integer $h$ between 0 and $n-1$, the sample autocovariance and the sample autocorrelation of order $h$ by:
-$$\widehat{\gamma}(h):=\dfrac{1}{n}\dsum{t=1}{n-h}\left(X_t-\overline{X}_n\right)\left(X_{t+h}-\overline{X}_n\right)\qquad\widehat{\rho}(h):=\dfrac{\widehat{\gamma}(h)}{\widehat{\gamma}(0)}$$
+$$\widehat{\gamma}(h):=\dfrac{1}{n}\dsum{t=1}{n-h}\left(X_t-\overline{\textbf{X}}_n\right)\left(X_{t+h}-\overline{\textbf{X}}_n\right)\qquad\widehat{\rho}(h):=\dfrac{\widehat{\gamma}(h)}{\widehat{\gamma}(0)}$$
 \end{defi}
 
 We divide by $n$, and not by the number $n-h$ of terms in the sum: the estimator is slightly biased, but this convention guarantees that the matrix of the $\widehat{\gamma}(j-i)$ remains positive semi-definite, like that of the true autocovariances. The sample partial autocorrelations $\widehat{r}(h)$ are obtained by replacing the $\gamma(h)$ by the $\widehat{\gamma}(h)$ in the system of subsection \lien{6.1.2}, or, in an asymptotically equivalent way, as the last coefficient of the least squares regression of $X_t$ on a constant and $X_{t-1},\ldots,X_{t-h}$.

@@ -69,7 +69,7 @@ Le système n'a pas de solution explicite : on le résout numériquement, par l'
 $$\textbf{b}^{(m+1)}=\textbf{b}^{(m)}-\left(\textbf{H}^{(m)}\right)^{-1}\textbf{g}^{(m)}$$
 La log-vraisemblance étant strictement concave, les itérations convergent en pratique vers le maximum en quelques étapes.
 
-La propriété de la moyenne des valeurs ajustées a deux conséquences commodes. Lorsque le modèle ne comprend que la constante, le système se réduit à $n\exp\left(\widehat{b}_0\right)=\sum_{i=1}^nY_i$, d'où $\widehat{b}_0=\ln\overline{Y}$ : dans l'enquête australienne, où le nombre moyen de consultations vaut 0,30, on obtient $\widehat{b}_0=\ln 0{,}30\approx -1{,}20$. Dans le cas général, l'effet marginal moyen de la $j$-ème variable, moyenne des $\widehat{b}_j\widehat{\lambda}_i$, vaut simplement $\widehat{b}_j\overline{Y}$.
+La propriété de la moyenne des valeurs ajustées a deux conséquences commodes. Lorsque le modèle ne comprend que la constante, le système se réduit à $n\exp\left(\widehat{b}_0\right)=\sum_{i=1}^nY_i$, d'où $\widehat{b}_0=\ln\overline{\textbf{Y}}$ : dans l'enquête australienne, où le nombre moyen de consultations vaut 0,30, on obtient $\widehat{b}_0=\ln 0{,}30\approx -1{,}20$. Dans le cas général, l'effet marginal moyen de la $j$-ème variable, moyenne des $\widehat{b}_j\widehat{\lambda}_i$, vaut simplement $\widehat{b}_j\overline{\textbf{Y}}$.
 
 Les équations de vraisemblance ne font intervenir que l'espérance conditionnelle de $Y_i$, et non le reste de la loi de Poisson. Cette remarque, développée par \citet{Gourieroux1984}, a une conséquence importante.
 
@@ -501,17 +501,17 @@ Chacun des $n$ tirages indépendants manque l'observation avec la probabilité $
 Un échantillon bootstrap contient donc en moyenne environ 63~\% des observations distinctes, certaines plusieurs fois. Le cas de la moyenne montre que la méthode retrouve les formules connues.
 
 \begin{prop}[Bootstrap de la moyenne]
-Conditionnellement à l'échantillon observé, la moyenne bootstrap $\overline{X}^\star$ a pour espérance $\overline{x}$ et pour variance $\widehat{\sigma^2}/n$, où $\widehat{\sigma^2}:=\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2$.
+Conditionnellement à l'échantillon observé, la moyenne bootstrap $\overline{\textbf{X}}^\star$ a pour espérance $\overline{\textbf{x}}$ et pour variance $\widehat{\sigma^2}/n$, où $\widehat{\sigma^2}:=\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{\textbf{x}}\right)^2$.
 \end{prop}
 
 \begin{proof}
 \begin{itemize}[leftmargin=*]
-\item \textsc{Un tirage.} Chaque $X_j^\star$ prend la valeur $x_i$ avec la probabilité $1/n$ : son espérance vaut $\overline{x}$, et sa variance $\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{x}\right)^2=\widehat{\sigma^2}$.
-\item \textsc{La moyenne.} Par linéarité, $\overline{X}^\star$ a pour espérance $\overline{x}$, et comme les tirages sont indépendants, sa variance vaut $n\widehat{\sigma^2}/n^2=\widehat{\sigma^2}/n$.
+\item \textsc{Un tirage.} Chaque $X_j^\star$ prend la valeur $x_i$ avec la probabilité $1/n$ : son espérance vaut $\overline{\textbf{x}}$, et sa variance $\frac{1}{n}\sum_{i=1}^n\left(x_i-\overline{\textbf{x}}\right)^2=\widehat{\sigma^2}$.
+\item \textsc{La moyenne.} Par linéarité, $\overline{\textbf{X}}^\star$ a pour espérance $\overline{\textbf{x}}$, et comme les tirages sont indépendants, sa variance vaut $n\widehat{\sigma^2}/n^2=\widehat{\sigma^2}/n$.
 \end{itemize}
 \end{proof}
 
-La variance bootstrap de la moyenne est donc l'estimateur usuel $s^2/n$ de la variance de $\overline{X}$, au facteur $(n-1)/n$ près : le bootstrap reproduit la formule connue, et s'applique de la même façon là où aucune formule n'existe. Il a cependant des limites : il échoue pour les statistiques extrêmes comme le maximum, demande des précautions pour les données dépendantes, que l'on rééchantillonne alors par blocs, et reste une approximation asymptotique.
+La variance bootstrap de la moyenne est donc l'estimateur usuel $s^2/n$ de la variance de $\overline{\textbf{X}}$, au facteur $(n-1)/n$ près : le bootstrap reproduit la formule connue, et s'applique de la même façon là où aucune formule n'existe. Il a cependant des limites : il échoue pour les statistiques extrêmes comme le maximum, demande des précautions pour les données dépendantes, que l'on rééchantillonne alors par blocs, et reste une approximation asymptotique.
 
 \subsubsection{Bootstrap d'une régression}
 
@@ -556,7 +556,7 @@ La médiane du revenu vaut 884 francs, avec un écart-type bootstrap de 25 et un
 La nature de la variable expliquée guide le choix du modèle. Un comptage appelle un modèle de Poisson, ou binomial négatif en cas de surdispersion ; une variable nulle pour une partie de la population, un modèle Tobit ; une variable observée seulement pour un sous-échantillon qui s'est sélectionné lui-même, un modèle de Heckman ; une variable qualitative à plus de deux modalités, un logit multinomial ou, si les modalités sont ordonnées, un logit ordonné. Tous ces modèles s'estiment par le maximum de vraisemblance, et leurs coefficients ne s'interprètent pas comme des effets marginaux sur la variable observée.
 
 \begin{center}
-\begin{tikzpicture}[node distance=0.3cm and 0.7cm, every node/.style={draw, rounded corners, align=center, font=\small\hyphenpenalty=10000\exhyphenpenalty=10000, inner sep=5pt, minimum height=1cm}, q/.style={text width=6.6cm}, m/.style={text width=4.2cm, fill=chapa!8}, fleche/.style={->, >=stealth, thick}]
+\begin{tikzpicture}[node distance=0.3cm and 0.7cm, every node/.style={draw, rounded corners, align=center, font=\small, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}, inner sep=5pt, minimum height=1cm}, q/.style={text width=6.6cm}, m/.style={text width=4.2cm, fill=chapa!8}, fleche/.style={->, >=stealth, thick}]
 \node[q] (a) {La variable compte des événements~: 0, 1, 2, etc.};
 \node[m, right=of a] (a2) {Régression de Poisson~; binomiale négative en cas de surdispersion};
 \node[q, below=of a] (b) {La variable est nulle pour une partie de la population et positive ailleurs};

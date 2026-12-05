@@ -180,15 +180,15 @@ Ce théorème, dû à \citet{Wold1938}, est admis. Il justifie toute l'approche 
 \subsubsection{La moyenne empirique}
 
 \begin{prop}[Variance de la moyenne empirique]
-Soit $(X_t)_{t\in\Z}$ un processus stationnaire de moyenne $\mu$ et de fonction d'autocovariance $\gamma$, et $\overline{X}_n:=\frac{1}{n}\dsum{t=1}{n}X_t$. Alors $\E{\overline{X}_n}=\mu$ et :
-$$\Var{\overline{X}_n}=\dfrac{1}{n}\dsum{h=-(n-1)}{n-1}\left(1-\dfrac{|h|}{n}\right)\gamma(h)$$
-Si de plus $\dsum{h\in\Z}{}|\gamma(h)|<+\infty$, alors $n\Var{\overline{X}_n}$ tend vers $\dsum{h\in\Z}{}\gamma(h)$ lorsque $n$ tend vers $+\infty$, et $\overline{X}_n$ converge en moyenne quadratique, donc en probabilité, vers $\mu$.
+Soit $(X_t)_{t\in\Z}$ un processus stationnaire de moyenne $\mu$ et de fonction d'autocovariance $\gamma$, et $\overline{\textbf{X}}_n:=\frac{1}{n}\dsum{t=1}{n}X_t$. Alors $\E{\overline{\textbf{X}}_n}=\mu$ et :
+$$\Var{\overline{\textbf{X}}_n}=\dfrac{1}{n}\dsum{h=-(n-1)}{n-1}\left(1-\dfrac{|h|}{n}\right)\gamma(h)$$
+Si de plus $\dsum{h\in\Z}{}|\gamma(h)|<+\infty$, alors $n\Var{\overline{\textbf{X}}_n}$ tend vers $\dsum{h\in\Z}{}\gamma(h)$ lorsque $n$ tend vers $+\infty$, et $\overline{\textbf{X}}_n$ converge en moyenne quadratique, donc en probabilité, vers $\mu$.
 \end{prop}
 
 \begin{proof}
-L'absence de biais découle de la linéarité de l'espérance. Par bilinéarité de la covariance, $\Var{\overline{X}_n}=\frac{1}{n^2}\dsum{t=1}{n}\dsum{s=1}{n}\gamma(s-t)$. Regroupons les couples $(t,s)$ selon leur écart $h=s-t$, compris entre $-(n-1)$ et $n-1$ : l'écart $h$ est atteint par exactement $n-|h|$ couples. D'où :
-$$\Var{\overline{X}_n}=\dfrac{1}{n^2}\dsum{h=-(n-1)}{n-1}(n-|h|)\gamma(h)=\dfrac{1}{n}\dsum{h=-(n-1)}{n-1}\left(1-\dfrac{|h|}{n}\right)\gamma(h)$$
-Si $\dsum{h\in\Z}{}|\gamma(h)|$ est fini, chaque terme $(1-|h|/n)\gamma(h)\mathds{1}_{|h|<n}$ tend vers $\gamma(h)$ et est majoré en valeur absolue par $|\gamma(h)|$ : par convergence dominée pour les séries, $n\Var{\overline{X}_n}$ tend vers $\dsum{h\in\Z}{}\gamma(h)$. La variance de $\overline{X}_n$ tend donc vers 0, ce qui est la convergence en moyenne quadratique ; l'inégalité de Bienaymé-Tchebychev donne la convergence en probabilité.
+L'absence de biais découle de la linéarité de l'espérance. Par bilinéarité de la covariance, $\Var{\overline{\textbf{X}}_n}=\frac{1}{n^2}\dsum{t=1}{n}\dsum{s=1}{n}\gamma(s-t)$. Regroupons les couples $(t,s)$ selon leur écart $h=s-t$, compris entre $-(n-1)$ et $n-1$ : l'écart $h$ est atteint par exactement $n-|h|$ couples. D'où :
+$$\Var{\overline{\textbf{X}}_n}=\dfrac{1}{n^2}\dsum{h=-(n-1)}{n-1}(n-|h|)\gamma(h)=\dfrac{1}{n}\dsum{h=-(n-1)}{n-1}\left(1-\dfrac{|h|}{n}\right)\gamma(h)$$
+Si $\dsum{h\in\Z}{}|\gamma(h)|$ est fini, chaque terme $(1-|h|/n)\gamma(h)\mathds{1}_{|h|<n}$ tend vers $\gamma(h)$ et est majoré en valeur absolue par $|\gamma(h)|$ : par convergence dominée pour les séries, $n\Var{\overline{\textbf{X}}_n}$ tend vers $\dsum{h\in\Z}{}\gamma(h)$. La variance de $\overline{\textbf{X}}_n$ tend donc vers 0, ce qui est la convergence en moyenne quadratique ; l'inégalité de Bienaymé-Tchebychev donne la convergence en probabilité.
 \end{proof}
 
 La quantité $\dsum{h\in\Z}{}\gamma(h)$ est appelée \emph{variance de long terme}. Avec des autocorrélations positives, elle dépasse $\gamma(0)$ : la moyenne empirique est moins précise que si les observations étaient indépendantes, car chaque nouvelle observation répète en partie l'information de la précédente. C'est exactement le phénomène que corrige l'estimateur de Newey-West de la sous-section \lien{4.4.4}, qui estime cette variance de long terme.
@@ -201,7 +201,7 @@ Pour un processus AR(1) de paramètre $\phi=0{,}5$, on verra à la section suiva
 
 \begin{defi}[Autocorrélations empiriques]
 À partir des observations $X_1,\ldots,X_n$, on définit, pour tout entier $h$ compris entre 0 et $n-1$, l'autocovariance empirique et l'autocorrélation empirique d'ordre $h$ par :
-$$\widehat{\gamma}(h):=\dfrac{1}{n}\dsum{t=1}{n-h}\left(X_t-\overline{X}_n\right)\left(X_{t+h}-\overline{X}_n\right)\qquad\widehat{\rho}(h):=\dfrac{\widehat{\gamma}(h)}{\widehat{\gamma}(0)}$$
+$$\widehat{\gamma}(h):=\dfrac{1}{n}\dsum{t=1}{n-h}\left(X_t-\overline{\textbf{X}}_n\right)\left(X_{t+h}-\overline{\textbf{X}}_n\right)\qquad\widehat{\rho}(h):=\dfrac{\widehat{\gamma}(h)}{\widehat{\gamma}(0)}$$
 \end{defi}
 
 On divise par $n$, et non par le nombre $n-h$ de termes de la somme : l'estimateur est légèrement biaisé, mais cette convention garantit que la matrice des $\widehat{\gamma}(j-i)$ reste semi-définie positive, comme celle des vraies autocovariances. Les autocorrélations partielles empiriques $\widehat{r}(h)$ s'obtiennent en remplaçant les $\gamma(h)$ par les $\widehat{\gamma}(h)$ dans le système de la sous-section \lien{6.1.2}, ou, de façon équivalente asymptotiquement, comme le dernier coefficient de la régression par les moindres carrés de $X_t$ sur une constante et $X_{t-1},\ldots,X_{t-h}$.

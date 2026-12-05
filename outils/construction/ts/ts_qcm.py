@@ -31,9 +31,9 @@ FR['6.1.2'] = dict(
              'La fonction d’autocovariance est de type positif : les matrices \\(\\boldsymbol{\\Gamma}_k\\) sont semi-définies positives.',
              'L’autocorrélation partielle \\(r(h)\\) mesure le lien entre \\(X_t\\) et \\(X_{t-h}\\) une fois retiré l’effet des dates intermédiaires ; \\(r(2)=\\frac{\\rho(2)-\\rho(1)^2}{1-\\rho(1)^2}\\).'],
     qcm=[('Pour un processus stationnaire, on a toujours :', ['\\(\\gamma(-h)=-\\gamma(h)\\)', '\\(\\gamma(-h)=\\gamma(h)\\)', '\\(\\gamma(h)\\geq 0\\)', '\\(\\gamma(h)\\) décroissante'], 1,
-          '\\(\\gamma(-h)=\\textbf{Cov}(X_{t+h},X_t)=\\textbf{Cov}(X_t,X_{t+h})=\\gamma(h)\\) : la fonction est paire. Elle peut être négative.'),
+          r"""On a \(\gamma(-h)=\textbf{Cov}(X_{t+h},X_t)=\textbf{Cov}(X_t,X_{t+h})=\gamma(h)\) : la fonction est paire. Elle peut être négative."""),
          ('Si \\(\\rho(1)=0{,}5\\) et \\(\\rho(2)=0{,}25\\), l’autocorrélation partielle d’ordre 2 vaut :', ['0,25', '0', '0,5', '0,125'], 1,
-          '\\(r(2)=\\frac{0{,}25-0{,}25}{1-0{,}25}=0\\) : c’est la signature d’un AR(1), pour lequel \\(X_{t-2}\\) n’apporte rien une fois \\(X_{t-1}\\) connu.'),
+          r"""On a \(r(2)=\frac{0{,}25-0{,}25}{1-0{,}25}=0\) : c’est la signature d’un AR(1), pour lequel \(X_{t-2}\) n’apporte rien une fois \(X_{t-1}\) connu."""),
          ('Il existe un processus stationnaire vérifiant \\(\\rho(1)=\\rho(2)=-0{,}9\\).', VF, 1,
           'La matrice des autocorrélations d’ordre 3 aurait un déterminant négatif : elle ne serait pas semi-définie positive.')])
 EN['6.1.2'] = dict(
@@ -41,9 +41,9 @@ EN['6.1.2'] = dict(
              'The autocovariance function is positive semi-definite: the matrices \\(\\boldsymbol{\\Gamma}_k\\) are positive semi-definite.',
              'The partial autocorrelation \\(r(h)\\) measures the link between \\(X_t\\) and \\(X_{t-h}\\) once the effect of the intermediate dates is removed; \\(r(2)=\\frac{\\rho(2)-\\rho(1)^2}{1-\\rho(1)^2}\\).'],
     qcm=[('For a stationary process, we always have:', ['\\(\\gamma(-h)=-\\gamma(h)\\)', '\\(\\gamma(-h)=\\gamma(h)\\)', '\\(\\gamma(h)\\geq 0\\)', '\\(\\gamma(h)\\) decreasing'], 1,
-          '\\(\\gamma(-h)=\\textbf{Cov}(X_{t+h},X_t)=\\textbf{Cov}(X_t,X_{t+h})=\\gamma(h)\\): the function is even. It can be negative.'),
+          r"""We have \(\gamma(-h)=\textbf{Cov}(X_{t+h},X_t)=\textbf{Cov}(X_t,X_{t+h})=\gamma(h)\): the function is even. It can be negative."""),
          ('If \\(\\rho(1)=0{,}5\\) and \\(\\rho(2)=0{,}25\\), the partial autocorrelation of order 2 equals:', ['0,25', '0', '0,5', '0,125'], 1,
-          '\\(r(2)=\\frac{0{,}25-0{,}25}{1-0{,}25}=0\\): this is the signature of an AR(1), for which \\(X_{t-2}\\) adds nothing once \\(X_{t-1}\\) is known.'),
+          r"""We have \(r(2)=\frac{0{,}25-0{,}25}{1-0{,}25}=0\): this is the signature of an AR(1), for which \(X_{t-2}\) adds nothing once \(X_{t-1}\) is known."""),
          ('There exists a stationary process with \\(\\rho(1)=\\rho(2)=-0{,}9\\).', TF, 1,
           'The autocorrelation matrix of order 3 would have a negative determinant: it would not be positive semi-definite.')])
 
@@ -69,7 +69,7 @@ EN['6.1.3'] = dict(
           'It states an infinite moving average representation; ARMA models are parsimonious approximations of it.')])
 
 FR['6.1.4'] = dict(
-    retenir=['\\(n\\,\\textbf{Var}(\\overline{X}_n)\\) tend vers la variance de long terme \\(\\sum_h\\gamma(h)\\), plus grande que \\(\\gamma(0)\\) quand les autocorrélations sont positives.',
+    retenir=[r"""On remarque que \(n\,\textbf{Var}(\overline{\textbf{X}}_n)\) tend vers la variance de long terme \(\sum_h\gamma(h)\), plus grande que \(\gamma(0)\) quand les autocorrélations sont positives.""",
              'Pour un bruit blanc fort, \\(\\widehat{\\rho}(h)\\) suit approximativement la loi \\(\\mathcal N(0,1/n)\\) : bandes \\(\\pm 1{,}96/\\sqrt{n}\\).',
              'Le test de Ljung-Box teste globalement la nullité des \\(H\\) premières autocorrélations ; sur des résidus d’ARMA\\((p,q)\\), on utilise \\(H-p-q\\) degrés de liberté.'],
     qcm=[('Sur \\(n=400\\) observations d’un bruit blanc, les bandes de confiance à 95 % du corrélogramme valent environ :', ['\\(\\pm 0{,}05\\)', '\\(\\pm 0{,}098\\)', '\\(\\pm 0{,}196\\)', '\\(\\pm 1{,}96\\)'], 1,
@@ -79,7 +79,7 @@ FR['6.1.4'] = dict(
          ('Avec 20 autocorrélations empiriques d’un bruit blanc, il est normal qu’environ une sorte des bandes à 95 %.', VF, 0,
           'Chacune sort des bandes avec une probabilité d’environ 5 % : sur 20, on en attend une. C’est pourquoi on utilise un test global.')])
 EN['6.1.4'] = dict(
-    retenir=['\\(n\\,\\textbf{Var}(\\overline{X}_n)\\) tends to the long-run variance \\(\\sum_h\\gamma(h)\\), larger than \\(\\gamma(0)\\) when autocorrelations are positive.',
+    retenir=[r"""Note that \(n\,\textbf{Var}(\overline{\textbf{X}}_n)\) tends to the long-run variance \(\sum_h\gamma(h)\), larger than \(\gamma(0)\) when autocorrelations are positive.""",
              'For strong white noise, \\(\\widehat{\\rho}(h)\\) is approximately \\(\\mathcal N(0,1/n)\\): bands \\(\\pm 1{,}96/\\sqrt{n}\\).',
              'The Ljung-Box test jointly tests that the first \\(H\\) autocorrelations are zero; on the residuals of an ARMA\\((p,q)\\), use \\(H-p-q\\) degrees of freedom.'],
     qcm=[('With \\(n=400\\) observations of a white noise, the 95% confidence bands of the correlogram are about:', ['\\(\\pm 0{,}05\\)', '\\(\\pm 0{,}098\\)', '\\(\\pm 0{,}196\\)', '\\(\\pm 1{,}96\\)'], 1,
@@ -96,9 +96,9 @@ FR['6.2.1'] = dict(
     qcm=[('Pour \\(X_t=v_t+0{,}5v_{t-1}\\), \\(\\rho(1)\\) vaut :', ['0,5', '0,4', '0,25', '0,2'], 1,
           '\\(\\rho(1)=0{,}5/(1+0{,}25)=0{,}4\\).'),
          ('L’autocorrélation d’un MA(2) est nulle :', ['à partir de l’ordre 1', 'à partir de l’ordre 2', 'à partir de l’ordre 3', 'jamais'], 2,
-          '\\(\\gamma(h)=0\\) pour \\(h>q=2\\) : \\(X_t\\) et \\(X_{t+3}\\) ne partagent aucun choc.'),
+          r"""On a \(\gamma(h)=0\) pour \(h>q=2\) : \(X_t\) et \(X_{t+3}\) ne partagent aucun choc."""),
          ('Les MA(1) de paramètres \\(\\theta=2\\) et \\(\\theta=0{,}5\\) ont la même autocorrélation.', VF, 0,
-          '\\(\\theta/(1+\\theta^2)\\) prend la même valeur en \\(\\theta\\) et en \\(1/\\theta\\) : \\(2/5=0{,}5/1{,}25=0{,}4\\). On retient \\(\\theta=0{,}5\\), inversible.')])
+          r"""On remarque que \(\theta/(1+\theta^2)\) prend la même valeur en \(\theta\) et en \(1/\theta\) : \(2/5=0{,}5/1{,}25=0{,}4\). On retient \(\theta=0{,}5\), inversible.""")])
 EN['6.2.1'] = dict(
     retenir=['An MA\\((q)\\) is always stationary; \\(\\gamma(h)=\\sigma^2\\sum_{j=0}^{q-h}\\theta_j\\theta_{j+h}\\) for \\(h\\leq q\\), and 0 beyond.',
              'For an MA(1), \\(\\rho(1)=\\theta/(1+\\theta^2)\\), always between \\(-1/2\\) and \\(1/2\\).',
@@ -106,9 +106,9 @@ EN['6.2.1'] = dict(
     qcm=[('For \\(X_t=v_t+0{,}5v_{t-1}\\), \\(\\rho(1)\\) equals:', ['0,5', '0,4', '0,25', '0,2'], 1,
           '\\(\\rho(1)=0{,}5/(1+0{,}25)=0{,}4\\).'),
          ('The autocorrelation of an MA(2) is zero:', ['from order 1 onwards', 'from order 2 onwards', 'from order 3 onwards', 'never'], 2,
-          '\\(\\gamma(h)=0\\) for \\(h>q=2\\): \\(X_t\\) and \\(X_{t+3}\\) share no shock.'),
+          r"""We have \(\gamma(h)=0\) for \(h>q=2\): \(X_t\) and \(X_{t+3}\) share no shock."""),
          ('The MA(1) processes with \\(\\theta=2\\) and \\(\\theta=0{,}5\\) have the same autocorrelation.', TF, 0,
-          '\\(\\theta/(1+\\theta^2)\\) takes the same value at \\(\\theta\\) and at \\(1/\\theta\\): \\(2/5=0{,}5/1{,}25=0{,}4\\). The invertible \\(\\theta=0{,}5\\) is retained.')])
+          r"""Note that \(\theta/(1+\theta^2)\) takes the same value at \(\theta\) and at \(1/\theta\): \(2/5=0{,}5/1{,}25=0{,}4\). The invertible \(\theta=0{,}5\) is retained.""")])
 
 FR['6.2.2'] = dict(
     retenir=['AR(1) avec \\(|\\phi|<1\\) : \\(\\mu=c/(1-\\phi)\\), \\(\\gamma(0)=\\sigma^2/(1-\\phi^2)\\) et \\(\\rho(h)=\\phi^h\\).',
@@ -285,7 +285,7 @@ FR['6.4.2'] = dict(
     qcm=[('Dans la méthode d’Engle et Granger, l’hypothèse nulle du test sur les résidus est :', ['la cointégration', 'l’absence de cointégration', 'la stationnarité de \\(X\\)', 'la normalité'], 1,
           'On teste une racine unitaire dans les résidus, c’est-à-dire l’absence de relation stationnaire entre les séries.'),
          ('Avec \\(\\lambda=-0{,}5\\), la demi-vie d’un écart à l’équilibre est :', ['0,5 période', '1 période', '2 périodes', '5 périodes'], 1,
-          '\\(\\ln(0{,}5)/\\ln(1-0{,}5)=1\\) : la moitié de l’écart est corrigée en une période.'),
+          r"""On a \(\ln(0{,}5)/\ln(1-0{,}5)=1\) : la moitié de l’écart est corrigée en une période."""),
          ('Les valeurs critiques du test sur les résidus sont plus négatives que celles du test de Dickey-Fuller usuel.', VF, 0,
           'Les MCO choisissent \\(\\widehat{\\beta}\\) pour rendre les résidus aussi petits que possible : ils paraissent plus stationnaires qu’ils ne le sont.')])
 EN['6.4.2'] = dict(
@@ -295,7 +295,7 @@ EN['6.4.2'] = dict(
     qcm=[('In the Engle-Granger method, the null hypothesis of the test on the residuals is:', ['cointegration', 'no cointegration', 'stationarity of \\(X\\)', 'normality'], 1,
           'A unit root is tested in the residuals, that is, the absence of a stationary relationship between the series.'),
          ('With \\(\\lambda=-0{,}5\\), the half-life of a deviation from equilibrium is:', ['0.5 period', '1 period', '2 periods', '5 periods'], 1,
-          '\\(\\ln(0{,}5)/\\ln(1-0{,}5)=1\\): half of the deviation is corrected in one period.'),
+          r"""We have \(\ln(0{,}5)/\ln(1-0{,}5)=1\): half of the deviation is corrected in one period."""),
          ('The critical values of the test on the residuals are more negative than those of the usual Dickey-Fuller test.', TF, 0,
           'OLS chooses \\(\\widehat{\\beta}\\) to make the residuals as small as possible: they look more stationary than they are.')])
 
@@ -308,7 +308,7 @@ FR['6.5.1'] = dict(
          ('Un processus ARCH(1) stationnaire est :', ['autocorrélé', 'un bruit blanc fort', 'un bruit blanc faible mais pas fort', 'non stationnaire'], 2,
           'Ses valeurs ne sont pas corrélées, mais elles ne sont pas indépendantes : la variance dépend du choc précédent.'),
          ('Le test d’Engle de 5 retards sur 500 résidus donne \\(R^2=0{,}03\\). La statistique vaut 15, supérieure à 11,07 : on rejette l’absence d’effet ARCH.', VF, 0,
-          '\\(nR^2=500\\times 0{,}03=15>11{,}07\\), quantile à 95 % de la loi du \\(\\chi^2\\) à 5 degrés de liberté.')])
+          r"""On a \(nR^2=500\times 0{,}03=15>11{,}07\), quantile à 95 % de la loi du \(\chi^2\) à 5 degrés de liberté.""")])
 EN['6.5.1'] = dict(
     retenir=['Stylised facts of returns: no autocorrelation, strong autocorrelation of squares, heavy tails.',
              'ARCH(1): \\(v_t=\\sigma_t\\eta_t\\), \\(\\sigma_t^2=\\omega+\\alpha v_{t-1}^2\\); it is a white noise with variance \\(\\omega/(1-\\alpha)\\), and \\(v_t^2\\) follows an AR(1).',
@@ -318,7 +318,7 @@ EN['6.5.1'] = dict(
          ('A stationary ARCH(1) process is:', ['autocorrelated', 'a strong white noise', 'a weak but not strong white noise', 'non-stationary'], 2,
           'Its values are uncorrelated but not independent: the variance depends on the previous shock.'),
          ('Engle’s test with 5 lags on 500 residuals gives \\(R^2=0{,}03\\). The statistic is 15, above 11,07: the absence of ARCH effects is rejected.', TF, 0,
-          '\\(nR^2=500\\times 0{,}03=15>11{,}07\\), the 95% quantile of the \\(\\chi^2\\) distribution with 5 degrees of freedom.')])
+          r"""We have \(nR^2=500\times 0{,}03=15>11{,}07\), the 95% quantile of the \(\chi^2\) distribution with 5 degrees of freedom.""")])
 
 FR['6.5.2'] = dict(
     retenir=['GARCH(1,1) : \\(\\sigma_t^2=\\omega+\\alpha v_{t-1}^2+\\beta\\sigma_{t-1}^2\\) ; si \\(\\alpha+\\beta<1\\), variance \\(\\omega/(1-\\alpha-\\beta)\\).',

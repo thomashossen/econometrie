@@ -27,7 +27,7 @@ P['B.2.1a'] = dict(
 P_EN['B.2.1a'] = dict(
     retenir=['The prediction error breaks down into irreducible error, squared bias and variance: a model that is too simple is biased, a model that is too flexible is variable.',
              'As complexity increases, the training error always falls, while the test error decreases then rises again: one chooses the complexity that minimises it.',
-             '\\(K\\)-fold cross-validation estimates the generalisation error on the training set alone; the test set is used only once, at the end.',
+             r"""Cross-validation with \(K\) folds estimates the generalisation error on the training set alone; the test set is used only once, at the end.""",
              'The ROC curve plots the true positive rate against the false positive rate as the threshold varies; the AUC is the probability that an individual of class 1 has a higher score than an individual of class 0.'],
     qcm=[('A very deep decision tree achieves zero error on the training set and a high error on the test set. It suffers from:', ['high bias', 'high variance', 'high irreducible error', 'a test set that is too large'], 1,
           'It fits the noise of the training set: this is overfitting, which shows up as high variance.'),
@@ -246,7 +246,7 @@ FIN['B.2.0'] = [(r"""On dispose des dix valeurs suivantes d'une variable, dont d
 (c) Calculer les quartiles des huit valeurs observées (on prendra pour \(Q_1\) la moyenne des deuxième et troisième valeurs ordonnées, et pour \(Q_3\) celle des sixième et septième), puis appliquer la règle de Tukey. Que faire de la valeur signalée ?
 
 (d) Reprendre la question (b) avec une imputation par la médiane des valeurs observées. Pourquoi la médiane est-elle ici préférable ?""",
-                 r"""(a) La somme vaut \(4+7+5+6+8+5+30+6=71\), d'où \(\overline{x}=71/8=8{,}875\). La somme des carrés vaut \(16+49+25+36+64+25+900+36=1\,151\), d'où \(s_1^2=1\,151/8-8{,}875^2\approx 143{,}875-78{,}77=65{,}11\).
+                 r"""(a) La somme vaut \(4+7+5+6+8+5+30+6=71\), d'où \(\overline{\textbf{x}}=71/8=8{,}875\). La somme des carrés vaut \(16+49+25+36+64+25+900+36=1\,151\), d'où \(s_1^2=1\,151/8-8{,}875^2\approx 143{,}875-78{,}77=65{,}11\).
 
 (b) La moyenne reste \(8{,}875\). Les valeurs imputées n'ajoutent rien à la somme des carrés des écarts : \(s^2=8\times 65{,}11/10\approx 52{,}09=(8/10)\,s_1^2\).
 
@@ -262,7 +262,7 @@ FIN_EN['B.2.0'] = [(r"""We have the following ten values of a variable, two of w
 (c) Compute the quartiles of the eight observed values (take for \(Q_1\) the mean of the second and third ordered values, and for \(Q_3\) that of the sixth and seventh), then apply Tukey's rule. What should be done with the flagged value?
 
 (d) Redo question (b) with imputation by the median of the observed values. Why is the median preferable here?""",
-                    r"""(a) The sum is \(4+7+5+6+8+5+30+6=71\), hence \(\overline{x}=71/8=8.875\). The sum of squares is \(16+49+25+36+64+25+900+36=1,151\), hence \(s_1^2=1,151/8-8.875^2\approx 143.875-78.77=65.11\).
+                    r"""(a) The sum is \(4+7+5+6+8+5+30+6=71\), hence \(\overline{\textbf{x}}=71/8=8.875\). The sum of squares is \(16+49+25+36+64+25+900+36=1,151\), hence \(s_1^2=1,151/8-8.875^2\approx 143.875-78.77=65.11\).
 
 (b) The mean remains \(8.875\). The imputed values add nothing to the sum of squared deviations: \(s^2=8\times 65.11/10\approx 52.09=(8/10)\,s_1^2\).
 
@@ -308,13 +308,13 @@ FIN['B.2.1b'] = [(r"""On applique AdaBoost à cinq observations, d'étiquettes \
 (c) Vérifier que l'erreur pondérée de \(h_1\) avec les nouveaux poids vaut 1/2.
 
 (d) Le second apprenant prédit \(h_2=(1, 1, -1, -1, -1)\). Calculer son erreur pondérée avec les nouveaux poids et son poids \(\alpha_2\). Quelle est la prédiction du classifieur \(\text{signe}(\alpha_1h_1+\alpha_2h_2)\) pour chaque observation ?""",
-                 r"""(a) \(h_1\) se trompe sur les observations 4 et 5 : \(\varepsilon_1=2/5=0{,}4\), et \(\alpha_1=\frac{1}{2}\ln(0{,}6/0{,}4)=\frac{1}{2}\ln 1{,}5\approx 0{,}203\).
+                 r"""(a) On remarque que \(h_1\) se trompe sur les observations 4 et 5 : \(\varepsilon_1=2/5=0{,}4\), et \(\alpha_1=\frac{1}{2}\ln(0{,}6/0{,}4)=\frac{1}{2}\ln 1{,}5\approx 0{,}203\).
 
 (b) Les poids des observations bien classées sont multipliés par \(\mathrm{e}^{-\alpha_1}=\sqrt{0{,}4/0{,}6}\approx 0{,}816\), ceux des mal classées par \(\mathrm{e}^{\alpha_1}\approx 1{,}225\) : on obtient \(0{,}163\) pour les observations 1 à 3 et \(0{,}245\) pour les observations 4 et 5. Leur somme vaut \(3\times 0{,}163+2\times 0{,}245\approx 0{,}980\) ; après normalisation : \(1/6\approx 0{,}167\) pour les trois premières, \(1/4=0{,}25\) pour les deux dernières.
 
 (c) L'erreur pondérée de \(h_1\) est le poids des observations 4 et 5 : \(0{,}25+0{,}25=0{,}5\).
 
-(d) \(h_2\) ne se trompe que sur l'observation 5 : \(\varepsilon_2=0{,}25\), et \(\alpha_2=\frac{1}{2}\ln 3\approx 0{,}549\). On a \(F=\alpha_1h_1+\alpha_2h_2=(0{,}752\,;\,0{,}752\,;\,-0{,}752\,;\,-0{,}346\,;\,-0{,}752)\), d'où les prédictions \((1, 1, -1, -1, -1)\) : seule l'observation 5 reste mal classée.""")]
+(d) On remarque que \(h_2\) ne se trompe que sur l'observation 5 : \(\varepsilon_2=0{,}25\), et \(\alpha_2=\frac{1}{2}\ln 3\approx 0{,}549\). On a \(F=\alpha_1h_1+\alpha_2h_2=(0{,}752\,;\,0{,}752\,;\,-0{,}752\,;\,-0{,}346\,;\,-0{,}752)\), d'où les prédictions \((1, 1, -1, -1, -1)\) : seule l'observation 5 reste mal classée.""")]
 FIN_EN['B.2.1b'] = [(r"""AdaBoost is applied to five observations, with labels \(y=(1, 1, -1, -1, 1)\) and initial weights equal to \(1/5\). The first weak learner predicts \(h_1=(1, 1, -1, 1, -1)\).
 
 (a) Compute the weighted error \(\varepsilon_1\) and the weight \(\alpha_1\) of this learner.
@@ -324,13 +324,13 @@ FIN_EN['B.2.1b'] = [(r"""AdaBoost is applied to five observations, with labels \
 (c) Check that the weighted error of \(h_1\) with the new weights is 1/2.
 
 (d) The second learner predicts \(h_2=(1, 1, -1, -1, -1)\). Compute its weighted error with the new weights and its weight \(\alpha_2\). What is the prediction of the classifier \(\text{sign}(\alpha_1h_1+\alpha_2h_2)\) for each observation?""",
-                    r"""(a) \(h_1\) is wrong on observations 4 and 5: \(\varepsilon_1=2/5=0.4\), and \(\alpha_1=\frac{1}{2}\ln(0.6/0.4)=\frac{1}{2}\ln 1.5\approx 0.203\).
+                    r"""(a) Note that \(h_1\) is wrong on observations 4 and 5: \(\varepsilon_1=2/5=0.4\), and \(\alpha_1=\frac{1}{2}\ln(0.6/0.4)=\frac{1}{2}\ln 1.5\approx 0.203\).
 
 (b) The weights of the correctly classified observations are multiplied by \(\mathrm{e}^{-\alpha_1}=\sqrt{0.4/0.6}\approx 0.816\), those of the misclassified ones by \(\mathrm{e}^{\alpha_1}\approx 1.225\): we obtain \(0.163\) for observations 1 to 3 and \(0.245\) for observations 4 and 5. Their sum is \(3\times 0.163+2\times 0.245\approx 0.980\); after normalisation: \(1/6\approx 0.167\) for the first three, \(1/4=0.25\) for the last two.
 
 (c) The weighted error of \(h_1\) is the weight of observations 4 and 5: \(0.25+0.25=0.5\).
 
-(d) \(h_2\) is wrong only on observation 5: \(\varepsilon_2=0.25\), and \(\alpha_2=\frac{1}{2}\ln 3\approx 0.549\). We have \(F=\alpha_1h_1+\alpha_2h_2=(0.752\,;\,0.752\,;\,-0.752\,;\,-0.346\,;\,-0.752)\), hence the predictions \((1, 1, -1, -1, -1)\): only observation 5 remains misclassified.""")]
+(d) Note that \(h_2\) is wrong only on observation 5: \(\varepsilon_2=0.25\), and \(\alpha_2=\frac{1}{2}\ln 3\approx 0.549\). We have \(F=\alpha_1h_1+\alpha_2h_2=(0.752\,;\,0.752\,;\,-0.752\,;\,-0.346\,;\,-0.752)\), hence the predictions \((1, 1, -1, -1, -1)\): only observation 5 remains misclassified.""")]
 TITRES['B.2.1b'] = ['deux étapes d’AdaBoost à la main']
 TITRES_EN['B.2.1b'] = ['two steps of AdaBoost by hand']
 
@@ -368,7 +368,7 @@ FIN['B.2.1k'] = [(r"""Le jeu d'entraînement contient six points du plan, avec l
 (b) Classer \(\textbf{x}\) par la règle des \(k\) plus proches voisins pour \(k=1\), \(k=3\) et \(k=5\).
 
 (c) On multiplie la seconde coordonnée de tous les points par 10, comme si elle était exprimée dans une unité dix fois plus petite. Quel est alors le plus proche voisin de \(\textbf{x}=(3,30)\) ? Que faut-il en conclure ?""",
-                 r"""(a) \(d(\textbf{x},C)=2\), \(d(\textbf{x},D)=\sqrt{2}\approx 1{,}41\), \(d(\textbf{x},E)=2\), \(d(\textbf{x},F)=2\), \(d(\textbf{x},B)=\sqrt{5}\approx 2{,}24\), \(d(\textbf{x},A)=\sqrt{8}\approx 2{,}83\). Par ordre croissant : \(D\), puis \(C\), \(E\) et \(F\) à égalité, puis \(B\) et \(A\).
+                 r"""(a) On a \(d(\textbf{x},C)=2\), \(d(\textbf{x},D)=\sqrt{2}\approx 1{,}41\), \(d(\textbf{x},E)=2\), \(d(\textbf{x},F)=2\), \(d(\textbf{x},B)=\sqrt{5}\approx 2{,}24\), \(d(\textbf{x},A)=\sqrt{8}\approx 2{,}83\). Par ordre croissant : \(D\), puis \(C\), \(E\) et \(F\) à égalité, puis \(B\) et \(A\).
 
 (b) Pour \(k=1\), le plus proche voisin est \(D\), de classe 1. Pour \(k=3\), il faut départager trois points à la distance 2 ; quels que soient les deux retenus avec \(D\), au moins un est de classe 1 (\(C\) ou \(E\)), donc au moins deux voisins sur trois sont de classe 1 : \(\textbf{x}\) est classé 1. Pour \(k=5\), les voisins sont \(D, C, E, F, B\) : trois de classe 1, deux de classe 0, et \(\textbf{x}\) est classé 1.
 
@@ -380,7 +380,7 @@ FIN_EN['B.2.1k'] = [(r"""The training set contains six points of the plane, with
 (b) Classify \(\textbf{x}\) with the \(k\) nearest neighbours rule for \(k=1\), \(k=3\) and \(k=5\).
 
 (c) The second coordinate of all the points is multiplied by 10, as if it were expressed in a unit ten times smaller. What is then the nearest neighbour of \(\textbf{x}=(3,30)\)? What should be concluded?""",
-                    r"""(a) \(d(\textbf{x},C)=2\), \(d(\textbf{x},D)=\sqrt{2}\approx 1.41\), \(d(\textbf{x},E)=2\), \(d(\textbf{x},F)=2\), \(d(\textbf{x},B)=\sqrt{5}\approx 2.24\), \(d(\textbf{x},A)=\sqrt{8}\approx 2.83\). In increasing order: \(D\), then \(C\), \(E\) and \(F\) tied, then \(B\) and \(A\).
+                    r"""(a) We have \(d(\textbf{x},C)=2\), \(d(\textbf{x},D)=\sqrt{2}\approx 1.41\), \(d(\textbf{x},E)=2\), \(d(\textbf{x},F)=2\), \(d(\textbf{x},B)=\sqrt{5}\approx 2.24\), \(d(\textbf{x},A)=\sqrt{8}\approx 2.83\). In increasing order: \(D\), then \(C\), \(E\) and \(F\) tied, then \(B\) and \(A\).
 
 (b) For \(k=1\), the nearest neighbour is \(D\), of class 1. For \(k=3\), three points at distance 2 must be separated; whichever two are kept with \(D\), at least one is of class 1 (\(C\) or \(E\)), so at least two neighbours out of three are of class 1: \(\textbf{x}\) is classified 1. For \(k=5\), the neighbours are \(D, C, E, F, B\): three of class 1, two of class 0, and \(\textbf{x}\) is classified 1.
 
@@ -457,7 +457,7 @@ FIN['B.2.1r'] = [(r"""On dispose de trois variables explicatives centrées et r�
 (c) Donner les coefficients de la régression ridge pour \(\lambda=2\). Quelle différence essentielle observe-t-on ?
 
 (d) Comment choisirait-on \(\lambda\) en pratique ?""",
-r"""(a) \(\lambda_{\max}=2\max_j|\textbf{X}_j^T\textbf{Y}|=2\times 4=8\).
+r"""(a) On a \(\lambda_{\max}=2\max_j|\textbf{X}_j^T\textbf{Y}|=2\times 4=8\).
 
 (b) Le lasso retranche \(\lambda/2\) aux valeurs absolues et remplace les résultats négatifs par 0. Pour \(\lambda=2\) (seuil 1) : \((3\,;\,-0{,}5\,;\,0)\). Pour \(\lambda=4\) (seuil 2) : \((2\,;\,0\,;\,0)\).
 
@@ -473,7 +473,7 @@ FIN_EN['B.2.1r'] = [(r"""We have three centred, scaled and orthonormal explanato
 (c) Give the ridge regression coefficients for \(\lambda=2\). What essential difference is observed?
 
 (d) How would \(\lambda\) be chosen in practice?""",
-r"""(a) \(\lambda_{\max}=2\max_j|\textbf{X}_j^T\textbf{Y}|=2\times 4=8\).
+r"""(a) We have \(\lambda_{\max}=2\max_j|\textbf{X}_j^T\textbf{Y}|=2\times 4=8\).
 
 (b) The lasso subtracts \(\lambda/2\) from the absolute values and replaces negative results by 0. For \(\lambda=2\) (threshold 1): \((3,\,-0.5,\,0)\). For \(\lambda=4\) (threshold 2): \((2,\,0,\,0)\).
 
@@ -490,7 +490,7 @@ P['B.2.1l'] = dict(
     qcm=[('La règle de Bayes affecte \\(\\textbf{x}\\) à la classe qui maximise :', ['\\(f_k(\\textbf{x})\\) seulement', '\\(\\pi_kf_k(\\textbf{x})\\)', '\\(\\pi_k\\) seulement', 'la distance à la moyenne de la classe'], 1,
           'La probabilité a posteriori est proportionnelle à \\(\\pi_kf_k(\\textbf{x})\\), le dénominateur de la formule de Bayes ne dépendant pas de \\(k\\).'),
          ('Dans l’analyse discriminante linéaire, les frontières entre classes sont linéaires parce que :', ['les variables sont indépendantes', 'les classes ont la même matrice de variance', 'les classes ont la même moyenne', 'les probabilités a priori sont égales'], 1,
-          'Avec une matrice de variance commune, le terme quadratique \\(\\textbf{x}^T\\bm{\\Sigma}^{-1}\\textbf{x}\\) est le même pour toutes les classes et s’élimine.'),
+          'Avec une matrice de variance commune, le terme quadratique \\(\\textbf{x}^T\\bm{\\Omega}^{-1}\\textbf{x}\\) est le même pour toutes les classes et s’élimine.'),
          ('Dans un classifieur bayésien naïf, un mot jamais observé dans une classe rend nulle la probabilité de cette classe, sauf si l’on applique :', ['une réduction des variables', 'un lissage de Laplace', 'une validation croisée', 'une analyse discriminante'], 1,
           'Le lissage ajoute une petite quantité à tous les effectifs, ce qui évite les fréquences estimées nulles.'),
          ('Avec \\(K\\) classes, l’analyse discriminante fournit au plus \\(K-1\\) axes discriminants.', VF, 0,
@@ -502,7 +502,7 @@ P_EN['B.2.1l'] = dict(
     qcm=[('Bayes’ rule assigns \\(\\textbf{x}\\) to the class that maximises:', ['\\(f_k(\\textbf{x})\\) only', '\\(\\pi_kf_k(\\textbf{x})\\)', '\\(\\pi_k\\) only', 'the distance to the mean of the class'], 1,
           'The posterior probability is proportional to \\(\\pi_kf_k(\\textbf{x})\\), the denominator of Bayes’ formula not depending on \\(k\\).'),
          ('In linear discriminant analysis, the boundaries between classes are linear because:', ['the variables are independent', 'the classes have the same variance matrix', 'the classes have the same mean', 'the prior probabilities are equal'], 1,
-          'With a common variance matrix, the quadratic term \\(\\textbf{x}^T\\bm{\\Sigma}^{-1}\\textbf{x}\\) is the same for all classes and cancels out.'),
+          'With a common variance matrix, the quadratic term \\(\\textbf{x}^T\\bm{\\Omega}^{-1}\\textbf{x}\\) is the same for all classes and cancels out.'),
          ('In a naive Bayes classifier, a word never observed in a class makes the probability of this class zero, unless one applies:', ['a scaling of the variables', 'Laplace smoothing', 'cross-validation', 'a discriminant analysis'], 1,
           'Smoothing adds a small quantity to all counts, which avoids zero estimated frequencies.'),
          ('With \\(K\\) classes, discriminant analysis provides at most \\(K-1\\) discriminant axes.', VF_EN, 0,
@@ -549,7 +549,7 @@ P['B.7.4b'] = dict(
 P_EN['B.7.4b'] = dict(
     retenir=['For DBSCAN, a point is a core point if its \\(\\varepsilon\\)-neighbourhood contains at least \\(m\\) points; a cluster gathers core points linked step by step and their border points.',
              'The points that are neither core points nor in the neighbourhood of a core point form the noise; the number of clusters is not fixed in advance.',
-             '\\(\\varepsilon\\) is chosen at the elbow of the sorted curve of the distances to the \\((m-1)\\)-th nearest neighbour; a single pair \\((\\varepsilon,m)\\) does not suit clusters of very different densities.'],
+             r"""Note that \(\varepsilon\) is chosen at the elbow of the sorted curve of the distances to the \((m-1)\)-th nearest neighbour; a single pair \((\varepsilon,m)\) does not suit clusters of very different densities."""],
     qcm=[('A point whose \\(\\varepsilon\\)-neighbourhood contains fewer than \\(m\\) points but which belongs to the neighbourhood of a core point is:', ['a core point', 'a border point', 'noise', 'the centre of a new cluster'], 1,
           'It is not surrounded enough to be a core point, but it is reached by a cluster: it is a border point.'),
          ('Unlike \\(k\\)-means, DBSCAN:', ['requires the number of clusters to be fixed', 'can find curved clusters and isolate noise points', 'always gives spherical clusters', 'depends on no parameter'], 1,
@@ -567,7 +567,7 @@ FIN['B.7.4b'] = [(r"""On applique DBSCAN avec \(\varepsilon=1{,}5\) et \(m=3\) (
 (c) Que donneraient les \(k\)-means avec deux classes ? Commenter.""",
 r"""(a) Voisinages (point compris) : \(A:\{A,B\}\) ; \(B:\{A,B,C\}\) ; \(C:\{B,C,D\}\) ; \(D:\{C,D,E\}\), car \(d(D,E)=1{,}2\) ; \(E:\{D,E\}\) ; et, comme \(d(F,G)=d(G,H)=1\) et \(d(F,H)=\sqrt{2}\approx 1{,}41\leq 1{,}5\), \(F\), \(G\) et \(H\) ont chacun pour voisinage \(\{F,G,H\}\). Les points centraux sont ceux dont le voisinage compte au moins 3 points : \(B\), \(C\), \(D\), \(F\), \(G\) et \(H\).
 
-(b) \(B\), \(C\) et \(D\) sont reliés de proche en proche : ils forment une classe, à laquelle s'ajoutent les points de bord \(A\) (voisin de \(B\)) et \(E\) (voisin de \(D\)). \(F\), \(G\) et \(H\), centraux et voisins deux à deux, forment une seconde classe. Aucun point n'est du bruit.
+(b) On remarque que \(B\), \(C\) et \(D\) sont reliés de proche en proche : ils forment une classe, à laquelle s'ajoutent les points de bord \(A\) (voisin de \(B\)) et \(E\) (voisin de \(D\)). Les points \(F\), \(G\) et \(H\), centraux et voisins deux à deux, forment une seconde classe. Aucun point n'est du bruit.
 
 (c) Les \(k\)-means à deux classes séparent aussi \(\{A,B,C,D,E\}\) et \(\{F,G,H\}\), car les deux groupes sont compacts et bien séparés. Les deux méthodes s'accordent ici ; elles divergent lorsque les classes ont des formes allongées ou courbes, ou en présence de points isolés, que DBSCAN classe comme bruit.""")]
 FIN_EN['B.7.4b'] = [(r"""DBSCAN is applied with \(\varepsilon=1.5\) and \(m=3\) (the point itself included), and the Euclidean distance, to the following eight points of the plane: \(A=(0,0)\), \(B=(1,0)\), \(C=(2,0)\), \(D=(3,0)\), \(E=(4.2,\,0)\), \(F=(8,0)\), \(G=(9,0)\) and \(H=(9,1)\).
@@ -579,7 +579,7 @@ FIN_EN['B.7.4b'] = [(r"""DBSCAN is applied with \(\varepsilon=1.5\) and \(m=3\) 
 (c) What would two-cluster \(k\)-means give? Comment.""",
 r"""(a) Neighbourhoods (point included): \(A:\{A,B\}\); \(B:\{A,B,C\}\); \(C:\{B,C,D\}\); \(D:\{C,D,E\}\), since \(d(D,E)=1.2\); \(E:\{D,E\}\); and, since \(d(F,G)=d(G,H)=1\) and \(d(F,H)=\sqrt{2}\approx 1.41\leq 1.5\), \(F\), \(G\) and \(H\) each have the neighbourhood \(\{F,G,H\}\). The core points are those whose neighbourhood contains at least 3 points: \(B\), \(C\), \(D\), \(F\), \(G\) and \(H\).
 
-(b) \(B\), \(C\) and \(D\) are linked step by step: they form a cluster, to which the border points \(A\) (neighbour of \(B\)) and \(E\) (neighbour of \(D\)) are added. \(F\), \(G\) and \(H\), core points and pairwise neighbours, form a second cluster. No point is noise.
+(b) Note that \(B\), \(C\) and \(D\) are linked step by step: they form a cluster, to which the border points \(A\) (neighbour of \(B\)) and \(E\) (neighbour of \(D\)) are added. The points \(F\), \(G\) and \(H\), core points and pairwise neighbours, form a second cluster. No point is noise.
 
 (c) Two-cluster \(k\)-means also separate \(\{A,B,C,D,E\}\) and \(\{F,G,H\}\), because the two groups are compact and well separated. The two methods agree here; they diverge when the clusters have elongated or curved shapes, or in the presence of isolated points, which DBSCAN classifies as noise.""")]
 TITRES['B.7.4b'] = ['DBSCAN à la main sur huit points']
@@ -623,8 +623,8 @@ P['B.2.4i'] = dict(
           'Sur le jeu d’entraînement, elle récompenserait les variables dont le modèle s’est servi pour apprendre le bruit.'),
          ('Si les courbes individuelles d’une variable sont toutes parallèles :', ['la variable n’a aucun effet', 'le modèle est additif en cette variable, sans interaction avec les autres', 'la dépendance partielle est plate', 'la variable est corrélée avec les autres'], 1,
           'Les courbes ne diffèrent alors que par une constante, qui dépend des autres variables de l’individu.'),
-         ('Pour un modèle linéaire \\(b_0+\\sum_kb_kx_k\\), la valeur de Shapley de la variable \\(j\\) pour l’individu \\(\\textbf{x}\\) vaut :', ['\\(b_j\\)', '\\(b_jx_j\\)', '\\(b_j(x_j-\\overline{x}_j)\\)', '\\(x_j-\\overline{x}_j\\)'], 2,
-          'La contribution marginale de la variable est la même pour toute partie \\(S\\), et vaut \\(b_j(x_j-\\overline{x}_j)\\).'),
+         ('Pour un modèle linéaire \\(b_0+\\sum_kb_kx_k\\), la valeur de Shapley de la variable \\(j\\) pour l’individu \\(\\textbf{x}\\) vaut :', ['\\(b_j\\)', '\\(b_jx_j\\)', '\\(b_j(x_j-\\overline{\\textbf{x}}_j)\\)', '\\(x_j-\\overline{\\textbf{x}}_j\\)'], 2,
+          'La contribution marginale de la variable est la même pour toute partie \\(S\\), et vaut \\(b_j(x_j-\\overline{\\textbf{x}}_j)\\).'),
          ('Une forte valeur de Shapley de la glycémie pour une patiente montre qu’une baisse de sa glycémie réduirait son risque.', VF, 1,
           'Elle montre seulement que le modèle s’appuie sur la glycémie pour prédire le risque de cette patiente : c’est une explication du modèle, non un effet causal.')])
 P_EN['B.2.4i'] = dict(
@@ -635,8 +635,8 @@ P_EN['B.2.4i'] = dict(
           'On the training set, it would reward the variables the model used to learn noise.'),
          ('If the individual curves of a variable are all parallel:', ['the variable has no effect', 'the model is additive in this variable, with no interaction with the others', 'the partial dependence is flat', 'the variable is correlated with the others'], 1,
           'The curves then differ only by a constant, which depends on the other variables of the individual.'),
-         ('For a linear model \\(b_0+\\sum_kb_kx_k\\), the Shapley value of variable \\(j\\) for individual \\(\\textbf{x}\\) equals:', ['\\(b_j\\)', '\\(b_jx_j\\)', '\\(b_j(x_j-\\overline{x}_j)\\)', '\\(x_j-\\overline{x}_j\\)'], 2,
-          'The marginal contribution of the variable is the same for every subset \\(S\\), and equals \\(b_j(x_j-\\overline{x}_j)\\).'),
+         ('For a linear model \\(b_0+\\sum_kb_kx_k\\), the Shapley value of variable \\(j\\) for individual \\(\\textbf{x}\\) equals:', ['\\(b_j\\)', '\\(b_jx_j\\)', '\\(b_j(x_j-\\overline{\\textbf{x}}_j)\\)', '\\(x_j-\\overline{\\textbf{x}}_j\\)'], 2,
+          'The marginal contribution of the variable is the same for every subset \\(S\\), and equals \\(b_j(x_j-\\overline{\\textbf{x}}_j)\\).'),
          ('A large Shapley value of glucose for a patient shows that lowering her glucose would reduce her risk.', VF_EN, 1,
           'It only shows that the model relies on glucose to predict this patient’s risk: it is an explanation of the model, not a causal effect.')])
 FIN['B.2.4i'] = [(r"""Un modèle de scoring prédit la probabilité de défaut d'un emprunteur à partir de deux variables, le revenu et l'endettement. La prédiction moyenne sur les individus de référence vaut 0,10. Pour un emprunteur donné, on obtient 0,16 en fixant son seul revenu, 0,22 en fixant son seul endettement, et sa prédiction, en fixant les deux, vaut 0,34.
@@ -671,7 +671,7 @@ GL += [
     ('dependance-partielle', 'Dépendance partielle', 'partial dependence', ['dépendance partielle'], 'B.2.4i',
      'Fonction qui donne la prédiction moyenne d’un modèle lorsque l’on fixe une variable à une valeur \\(z\\), les autres gardant leurs valeurs observées : c’est la moyenne des courbes individuelles \\(z\\mapsto\\widehat{f}(z,\\textbf{x}_{i,-j})\\). Elle montre le sens et la forme de l’effet d’une variable dans une boîte noire ; des courbes individuelles non parallèles révèlent des interactions qu’elle masque.'),
     ('valeurs-shapley', 'Valeurs de Shapley', 'Shapley values', ['valeurs de Shapley', 'valeur de Shapley', 'SHAP'], 'B.2.4i',
-     'Répartition de l’écart entre une prédiction et la prédiction moyenne entre les variables d’un modèle, issue de la théorie des jeux coopératifs : la valeur de chaque variable est sa contribution marginale moyenne sur tous les ordres dans lesquels on peut révéler les variables. Leur somme est exactement cet écart ; pour un modèle linéaire, la valeur de la variable \\(j\\) vaut \\(b_j(x_j-\\overline{x}_j)\\). Elles expliquent le modèle, non le phénomène.'),
+     'Répartition de l’écart entre une prédiction et la prédiction moyenne entre les variables d’un modèle, issue de la théorie des jeux coopératifs : la valeur de chaque variable est sa contribution marginale moyenne sur tous les ordres dans lesquels on peut révéler les variables. Leur somme est exactement cet écart ; pour un modèle linéaire, la valeur de la variable \\(j\\) vaut \\(b_j(x_j-\\overline{\\textbf{x}}_j)\\). Elles expliquent le modèle, non le phénomène.'),
 ]
 GL_EN += [
     ('importance-permutation', 'Permutation importance', 'permutation importance', ['permutation importance'], 'B.2.4i',
@@ -679,6 +679,6 @@ GL_EN += [
     ('dependance-partielle', 'Partial dependence', 'partial dependence', ['partial dependence'], 'B.2.4i',
      'Function giving the average prediction of a model when a variable is fixed at a value \\(z\\), the others keeping their observed values: it is the mean of the individual curves \\(z\\mapsto\\widehat{f}(z,\\textbf{x}_{i,-j})\\). It shows the direction and shape of the effect of a variable in a black box; non-parallel individual curves reveal interactions that it hides.'),
     ('valeurs-shapley', 'Shapley values', 'Shapley values', ['Shapley values', 'Shapley value', 'SHAP'], 'B.2.4i',
-     'Sharing of the gap between a prediction and the average prediction among the variables of a model, taken from cooperative game theory: the value of each variable is its average marginal contribution over all the orders in which the variables can be revealed. Their sum is exactly this gap; for a linear model, the value of variable \\(j\\) equals \\(b_j(x_j-\\overline{x}_j)\\). They explain the model, not the phenomenon.'),
+     'Sharing of the gap between a prediction and the average prediction among the variables of a model, taken from cooperative game theory: the value of each variable is its average marginal contribution over all the orders in which the variables can be revealed. Their sum is exactly this gap; for a linear model, the value of variable \\(j\\) equals \\(b_j(x_j-\\overline{\\textbf{x}}_j)\\). They explain the model, not the phenomenon.'),
 ]
 PY['B.2.4i'] = ['import itertools, math\nimport numpy as np\nimport statsmodels.api as sm\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.inspection import permutation_importance\ntrain = sm.datasets.get_rdataset("Pima.tr", "MASS").data\ntest = sm.datasets.get_rdataset("Pima.te", "MASS").data\nx = ["npreg", "glu", "bp", "skin", "bmi", "ped", "age"]\ny_train, y_test = (train["type"] == "Yes").astype(int), (test["type"] == "Yes").astype(int)\nrf = RandomForestClassifier(n_estimators=500, random_state=1).fit(train[x], y_train)  # Modèle de forêt aléatoire, comme en R (résultats différents)\nimp = permutation_importance(rf, test[x], y_test, scoring="neg_brier_score", n_repeats=20, random_state=2)\nprint(dict(zip(x, imp.importances_mean.round(4))))  # Importance par permutation (moyenne de 20 permutations)\nprint(dict(zip(x, rf.feature_importances_.round(3))))  # Importance fondée sur l\'impureté (indice de Gini)\ndef dp(v, z):\n    return [rf.predict_proba(train[x].assign(**{v: a}))[:, 1].mean() for a in z]\nprint(np.round(dp("glu", [80, 100, 120, 140, 160, 180]), 3))  # Dépendance partielle à la glycémie\nprint(np.round(dp("age", [25, 35, 45, 55]), 3))  # Dépendance partielle à l\'âge\nx1 = test[x].iloc[0]  # Femme dont on explique la prédiction\ndef v(S):\n    d = train[x].copy()\n    for j in S:\n        d[j] = x1[j]\n    return rf.predict_proba(d)[:, 1].mean()\np = len(x); phi = dict.fromkeys(x, 0.0)\nfor m in range(p):\n    for S in itertools.combinations(x, m):  # Toutes les parties S de taille m\n        w = math.factorial(m) * math.factorial(p - m - 1) / math.factorial(p); vS = v(S)\n        for j in set(x) - set(S):\n            phi[j] += w * (v(S + (j,)) - vS)\nprint({j: round(f, 3) for j, f in phi.items()})  # Valeurs de Shapley\nprint(v(()), rf.predict_proba(test[x].iloc[[0]])[0, 1], sum(phi.values()))']

@@ -173,7 +173,7 @@
     return {
       enonce: p('We observe \\(\\textbf{X}=(' + D.X.join(',') + ')\\) and \\(\\textbf{Y}=(' + D.Y.join(',') + ')\\). Compute \\(\\overline{\\textbf{X}}\\), \\(\\overline{\\textbf{Y}}\\), \\(\\widetilde{\\textbf{Var}}(\\textbf{X})\\) and \\(\\widetilde{\\textbf{Cov}}(\\textbf{X},\\textbf{Y})\\) (\\(1/n\\) convention).'),
       champs: [num(M.mx, '\\overline{\\textbf{X}}'), num(M.my, '\\overline{\\textbf{Y}}'), num(M.vx, '\\widetilde{\\textbf{Var}}(\\textbf{X})'), num(M.c, '\\widetilde{\\textbf{Cov}}(\\textbf{X},\\textbf{Y})')],
-      corrige: p('\\(\\overline{\\textbf{X}}=' + tx(M.mx) + '\\) and \\(\\overline{\\textbf{Y}}=' + tx(M.my) + '\\). By König-Huygens:') +
+      corrige: p('We have \\(\\overline{\\textbf{X}}=' + tx(M.mx) + '\\) and \\(\\overline{\\textbf{Y}}=' + tx(M.my) + '\\). By König-Huygens:') +
         '\\[\\widetilde{\\textbf{Var}}(\\textbf{X})=\\overline{\\textbf{X}^2}-\\overline{\\textbf{X}}^2=' + tx(M.vx + M.mx * M.mx) + '-' + tx(M.mx * M.mx) + '=' + tx(M.vx) + '\\]' +
         '\\[\\widetilde{\\textbf{Cov}}(\\textbf{X},\\textbf{Y})=\\overline{\\textbf{XY}}-\\overline{\\textbf{X}}\\,\\overline{\\textbf{Y}}=' + tx(M.c + M.mx * M.my) + '-' + par(M.mx * M.my) + '=' + tx(M.c) + '\\]'
     };
@@ -391,9 +391,9 @@
     var i = R.int(0, 3);
     return {
       enonce: p('A variable takes the values \\(' + x.join(',\\ ') + '\\) for four individuals. Compute its mean, its standard deviation (\\(1/n\\) convention), then the standardized value of individual ' + (i + 1) + '.'),
-      champs: [num(m, '\\overline{x}'), num(sd, 's', 0.005), num((x[i] - m) / sd, 'z_' + (i + 1), 0.005)],
-      corrige: p('\\(\\overline{x}=' + tx(m) + '\\), \\(s^2=\\frac{1}{4}\\sum(x_j-\\overline{x})^2=' + tx(v) + '\\), so \\(s=' + tx(sd, 4) + '\\).') +
-        '\\[z_' + (i + 1) + '=\\frac{x_' + (i + 1) + '-\\overline{x}}{s}=\\frac{' + x[i] + '-' + tx(m) + '}{' + tx(sd, 4) + '}=' + tx((x[i] - m) / sd, 4) + '\\]'
+      champs: [num(m, '\\overline{\\textbf{x}}'), num(sd, 's', 0.005), num((x[i] - m) / sd, 'z_' + (i + 1), 0.005)],
+      corrige: p('We have \\(\\overline{\\textbf{x}}=' + tx(m) + '\\), \\(s^2=\\frac{1}{4}\\sum(x_j-\\overline{\\textbf{x}})^2=' + tx(v) + '\\), so \\(s=' + tx(sd, 4) + '\\).') +
+        '\\[z_' + (i + 1) + '=\\frac{x_' + (i + 1) + '-\\overline{\\textbf{x}}}{s}=\\frac{' + x[i] + '-' + tx(m) + '}{' + tx(sd, 4) + '}=' + tx((x[i] - m) / sd, 4) + '\\]'
     };
   } };
 

@@ -3233,7 +3233,7 @@
       var bf = sxy / sxx, se2 = 0; D.forEach(function (o) { var r = (o.y - M.y[o.i]) - bf * (o.x - M.x[o.i]); se2 += r * r; }); se2 /= (D.length - 6 - 1);
       var al = M.x.map(function (mx, i) { return M.y[i] - bf * mx; }), sa2 = Math.max(0, varEmp(al) - se2 / 7);
       thEA = 1 - Math.sqrt(se2 / (se2 + 7 * sa2));
-      var R = repere(z, { x: [-1.5, 4.5], y: [-1.5, 4.5], xt: [-1, 0, 1, 2, 3, 4], yt: [-1, 0, 1, 2, 3, 4], xf: function (x) { return fr(x, 0); }, yf: function (y) { return fr(y, 0); }, xl: 'x − θ x̄ᵢ', label: 'Quasi-demeaned data' });
+      var R = repere(z, { x: [-1.5, 4.5], y: [-1.5, 4.5], xt: [-1, 0, 1, 2, 3, 4], yt: [-1, 0, 1, 2, 3, 4], xf: function (x) { return fr(x, 0); }, yf: function (y) { return fr(y, 0); }, xl: 'x − θ 𝐱̄ᵢ', label: 'Quasi-demeaned data' });
       R.svg.style.width = '100%';
       D.forEach(function (o, k) { el('circle', { cx: R.X(X[k]), cy: R.Y(Y[k]), r: 3.4, fill: PALETTE[o.i], opacity: 0.8 }, R.g); });
       el('path', { d: chemin([[-1.5, m.a - 1.5 * m.b], [4.5, m.a + 4.5 * m.b]], R.X, R.Y), stroke: NOIR, 'stroke-width': 2.5, fill: 'none' }, R.g);

@@ -78,11 +78,11 @@ r"""Une entreprise vend une quantité \(q\geq 0\) au prix \(p(q)=20-q\), et son 
 (b) En déduire la quantité qui maximise le profit, le prix correspondant et le profit maximal.
 
 (c) La fonction \(\pi\) est-elle concave ? Que garantit cette propriété ?""",
-r"""(a) \(\pi(q)=q(20-q)-q^2/2-2q-10=-\frac{3}{2}q^2+18q-10\). Sa dérivée \(\pi'(q)=-3q+18\) est positive pour \(q<6\) et négative pour \(q>6\) : \(\pi\) est croissante sur \([0,6]\) puis décroissante.
+r"""(a) On a \(\pi(q)=q(20-q)-q^2/2-2q-10=-\frac{3}{2}q^2+18q-10\). Sa dérivée \(\pi'(q)=-3q+18\) est positive pour \(q<6\) et négative pour \(q>6\) : \(\pi\) est croissante sur \([0,6]\) puis décroissante.
 
 (b) Le profit est maximal en \(q^\star=6\), au prix \(p(6)=14\), et vaut \(\pi(6)=-54+108-10=44\).
 
-(c) \(\pi''(q)=-3<0\) : la fonction est strictement concave. Un point où la dérivée s'annule est alors l'unique maximum global : la condition du premier ordre suffit.""",
+(c) On a \(\pi''(q)=-3<0\) : la fonction est strictement concave. Un point où la dérivée s'annule est alors l'unique maximum global : la condition du premier ordre suffit.""",
 r"""A firm sells a quantity \(q\geq 0\) at price \(p(q)=20-q\), and its total cost is \(C(q)=q^2/2+2q+10\).
 
 (a) Write the profit \(\pi(q)\) and study its variations on \([0,+\infty[\).
@@ -90,11 +90,11 @@ r"""A firm sells a quantity \(q\geq 0\) at price \(p(q)=20-q\), and its total co
 (b) Deduce the quantity that maximises profit, the corresponding price and the maximum profit.
 
 (c) Is the function \(\pi\) concave? What does this property guarantee?""",
-r"""(a) \(\pi(q)=q(20-q)-q^2/2-2q-10=-\frac{3}{2}q^2+18q-10\). Its derivative \(\pi'(q)=-3q+18\) is positive for \(q<6\) and negative for \(q>6\): \(\pi\) is increasing on \([0,6]\) then decreasing.
+r"""(a) We have \(\pi(q)=q(20-q)-q^2/2-2q-10=-\frac{3}{2}q^2+18q-10\). Its derivative \(\pi'(q)=-3q+18\) is positive for \(q<6\) and negative for \(q>6\): \(\pi\) is increasing on \([0,6]\) then decreasing.
 
 (b) Profit is maximal at \(q^\star=6\), at price \(p(6)=14\), and equals \(\pi(6)=-54+108-10=44\).
 
-(c) \(\pi''(q)=-3<0\): the function is strictly concave. A point where the derivative vanishes is then the unique global maximum: the first-order condition is sufficient.""")
+(c) We have \(\pi''(q)=-3<0\): the function is strictly concave. A point where the derivative vanishes is then the unique global maximum: the first-order condition is sufficient.""")
 
 _ajoute('1.3.1c', 'élasticité et surplus du consommateur', 'elasticity and consumer surplus',
 r"""La demande d'un bien est \(q(p)=100\,\mathrm{e}^{-0{,}2p}\), pour un prix \(p\geq 0\).
@@ -105,7 +105,7 @@ r"""La demande d'un bien est \(q(p)=100\,\mathrm{e}^{-0{,}2p}\), pour un prix \(
 \[S=\displaystyle\int_5^{+\infty}q(p)\,\mathrm{d}p\]
 
 (c) Comment ce surplus varie-t-il si le prix passe de 5 à 6 ?""",
-r"""(a) \(q'(p)=-20\,\mathrm{e}^{-0{,}2p}\), donc \(\varepsilon(p)=-0{,}2p\). La demande est élastique, \(|\varepsilon|>1\), pour \(p>5\).
+r"""(a) On a \(q'(p)=-20\,\mathrm{e}^{-0{,}2p}\), donc \(\varepsilon(p)=-0{,}2p\). La demande est élastique, \(|\varepsilon|>1\), pour \(p>5\).
 
 (b) Une primitive de \(q\) est \(-500\,\mathrm{e}^{-0{,}2p}\), qui tend vers 0 en l'infini : \(S=500\,\mathrm{e}^{-1}\approx 183{,}9\).
 
@@ -118,7 +118,7 @@ r"""The demand for a good is \(q(p)=100\,\mathrm{e}^{-0.2p}\), for a price \(p\g
 \[S=\displaystyle\int_5^{+\infty}q(p)\,\mathrm{d}p\]
 
 (c) How does this surplus change if the price rises from 5 to 6?""",
-r"""(a) \(q'(p)=-20\,\mathrm{e}^{-0.2p}\), so \(\varepsilon(p)=-0.2p\). Demand is elastic, \(|\varepsilon|>1\), for \(p>5\).
+r"""(a) We have \(q'(p)=-20\,\mathrm{e}^{-0.2p}\), so \(\varepsilon(p)=-0.2p\). Demand is elastic, \(|\varepsilon|>1\), for \(p>5\).
 
 (b) An antiderivative of \(q\) is \(-500\,\mathrm{e}^{-0.2p}\), which tends to 0 at infinity: \(S=500\,\mathrm{e}^{-1}\approx 183.9\).
 
@@ -132,7 +132,7 @@ r"""La production d'une entreprise est \(Y=F(K,L)=K^{0{,}3}L^{0{,}7}\), avec \(K
 (b) Écrire la différentielle totale de \(F\), et en déduire une approximation de la variation de la production si \(K\) augmente de 2 et \(L\) diminue de 1.
 
 (c) De combien \(K\) doit-il augmenter pour compenser exactement, au premier ordre, une baisse de \(L\) d'une unité ? Interpréter ce rapport.""",
-r"""(a) \(Y=100^{0{,}3}\times 50^{0{,}7}\approx 3{,}981\times 15{,}46\approx 61{,}56\). Pour une fonction de Cobb-Douglas, \(\partial F/\partial K=0{,}3\,Y/K\approx 0{,}185\) et \(\partial F/\partial L=0{,}7\,Y/L\approx 0{,}862\).
+r"""(a) On a \(Y=100^{0{,}3}\times 50^{0{,}7}\approx 3{,}981\times 15{,}46\approx 61{,}56\). Pour une fonction de Cobb-Douglas, \(\partial F/\partial K=0{,}3\,Y/K\approx 0{,}185\) et \(\partial F/\partial L=0{,}7\,Y/L\approx 0{,}862\).
 
 (b) La différentielle totale s'écrit :
 \[\mathrm{d}Y=\dfrac{\partial F}{\partial K}\,\mathrm{d}K+\dfrac{\partial F}{\partial L}\,\mathrm{d}L\]
@@ -146,7 +146,7 @@ r"""A firm's output is \(Y=F(K,L)=K^{0.3}L^{0.7}\), with \(K=100\) and \(L=50\).
 (b) Write the total differential of \(F\), and deduce an approximation of the change in output if \(K\) increases by 2 and \(L\) decreases by 1.
 
 (c) By how much must \(K\) increase to offset exactly, to first order, a one-unit fall in \(L\)? Interpret this ratio.""",
-r"""(a) \(Y=100^{0.3}\times 50^{0.7}\approx 3.981\times 15.46\approx 61.56\). For a Cobb-Douglas function, \(\partial F/\partial K=0.3\,Y/K\approx 0.185\) and \(\partial F/\partial L=0.7\,Y/L\approx 0.862\).
+r"""(a) We have \(Y=100^{0.3}\times 50^{0.7}\approx 3.981\times 15.46\approx 61.56\). For a Cobb-Douglas function, \(\partial F/\partial K=0.3\,Y/K\approx 0.185\) and \(\partial F/\partial L=0.7\,Y/L\approx 0.862\).
 
 (b) The total differential is:
 \[\mathrm{d}Y=\dfrac{\partial F}{\partial K}\,\mathrm{d}K+\dfrac{\partial F}{\partial L}\,\mathrm{d}L\]
@@ -188,11 +188,11 @@ r"""Un contrôle qualité prélève 50 pièces dans une production où 2 % des p
 (b) Calculer \(\P(X=0)\) et \(\P(X\leq 1)\) exactement, puis avec l'approximation par une loi de Poisson.
 
 (c) Le poids \(W\) d'une pièce suit une loi normale d'espérance 200 g et d'écart-type 4 g. Quelle est la probabilité qu'une pièce pèse plus de 208 g ? On donne \(\Phi(2)\approx 0{,}977\).""",
-r"""(a) \(X\) suit une loi binomiale \(\mathcal B(50\,;\,0{,}02)\), d'espérance \(50\times 0{,}02=1\) et de variance \(50\times 0{,}02\times 0{,}98=0{,}98\).
+r"""(a) On remarque que \(X\) suit une loi binomiale \(\mathcal B(50\,;\,0{,}02)\), d'espérance \(50\times 0{,}02=1\) et de variance \(50\times 0{,}02\times 0{,}98=0{,}98\).
 
-(b) \(\P(X=0)=0{,}98^{50}\approx 0{,}364\) et \(\P(X=1)=50\times 0{,}02\times 0{,}98^{49}\approx 0{,}372\), d'où \(\P(X\leq 1)\approx 0{,}736\). Avec la loi de Poisson de paramètre 1 : \(\mathrm{e}^{-1}\approx 0{,}368\) et \(2\,\mathrm{e}^{-1}\approx 0{,}736\). L'approximation est excellente, car \(n\) est grand et \(p\) petit.
+(b) On a \(\P(X=0)=0{,}98^{50}\approx 0{,}364\) et \(\P(X=1)=50\times 0{,}02\times 0{,}98^{49}\approx 0{,}372\), d'où \(\P(X\leq 1)\approx 0{,}736\). Avec la loi de Poisson de paramètre 1 : \(\mathrm{e}^{-1}\approx 0{,}368\) et \(2\,\mathrm{e}^{-1}\approx 0{,}736\). L'approximation est excellente, car \(n\) est grand et \(p\) petit.
 
-(c) \(\P(W>208)=\P\left(Z>(208-200)/4\right)=1-\Phi(2)\approx 0{,}023\), où \(Z\) suit la loi normale centrée réduite.""",
+(c) On a \(\P(W>208)=\P\left(Z>(208-200)/4\right)=1-\Phi(2)\approx 0{,}023\), où \(Z\) suit la loi normale centrée réduite.""",
 r"""A quality control draws 50 parts from a production in which 2% of parts are defective. Let \(X\) be the number of defective parts.
 
 (a) What is the distribution of \(X\)? Give its expectation and variance.
@@ -200,11 +200,11 @@ r"""A quality control draws 50 parts from a production in which 2% of parts are 
 (b) Compute \(\P(X=0)\) and \(\P(X\leq 1)\) exactly, then with the Poisson approximation.
 
 (c) The weight \(W\) of a part follows a normal distribution with expectation 200 g and standard deviation 4 g. What is the probability that a part weighs more than 208 g? We give \(\Phi(2)\approx 0.977\).""",
-r"""(a) \(X\) follows a binomial distribution \(\mathcal B(50\,;\,0.02)\), with expectation \(50\times 0.02=1\) and variance \(50\times 0.02\times 0.98=0.98\).
+r"""(a) Note that \(X\) follows a binomial distribution \(\mathcal B(50\,;\,0.02)\), with expectation \(50\times 0.02=1\) and variance \(50\times 0.02\times 0.98=0.98\).
 
-(b) \(\P(X=0)=0.98^{50}\approx 0.364\) and \(\P(X=1)=50\times 0.02\times 0.98^{49}\approx 0.372\), hence \(\P(X\leq 1)\approx 0.736\). With the Poisson distribution of parameter 1: \(\mathrm{e}^{-1}\approx 0.368\) and \(2\,\mathrm{e}^{-1}\approx 0.736\). The approximation is excellent, because \(n\) is large and \(p\) small.
+(b) We have \(\P(X=0)=0.98^{50}\approx 0.364\) and \(\P(X=1)=50\times 0.02\times 0.98^{49}\approx 0.372\), hence \(\P(X\leq 1)\approx 0.736\). With the Poisson distribution of parameter 1: \(\mathrm{e}^{-1}\approx 0.368\) and \(2\,\mathrm{e}^{-1}\approx 0.736\). The approximation is excellent, because \(n\) is large and \(p\) small.
 
-(c) \(\P(W>208)=\P\left(Z>(208-200)/4\right)=1-\Phi(2)\approx 0.023\), where \(Z\) follows the standard normal distribution.""")
+(c) We have \(\P(W>208)=\P\left(Z>(208-200)/4\right)=1-\Phi(2)\approx 0.023\), where \(Z\) follows the standard normal distribution.""")
 
 _ajoute('1.4.4', 'intervalle de confiance et test sur une moyenne', 'confidence interval and test on a mean',
 r"""Sur un échantillon de 100 ménages, la dépense alimentaire mensuelle moyenne vaut 520 euros, avec un écart-type corrigé de 150 euros.
@@ -265,9 +265,9 @@ FIN['4.1.3'] = [(r"""On a estimé une régression sur \(n=120\) observations. Le
 (b) Conclure au niveau de 5 %, sachant que le quantile d'ordre 0,95 de la loi du \(\chi^2\) à deux degrés de liberté vaut 5,99.
 
 (c) Que décrivent ces deux coefficients, et quelles conséquences un rejet a-t-il sur les tests de Student et de Fisher ?""",
-r"""(a) \(\text{JB}=\dfrac{120}{6}\left(0{,}25+\dfrac{1{,}2^2}{4}\right)=20\times(0{,}25+0{,}36)=12{,}2\).
+r"""(a) On a \(\text{JB}=\dfrac{120}{6}\left(0{,}25+\dfrac{1{,}2^2}{4}\right)=20\times(0{,}25+0{,}36)=12{,}2\).
 
-(b) \(12{,}2>5{,}99\) : on rejette l'hypothèse de normalité des perturbations au niveau de 5 %.
+(b) On a \(12{,}2>5{,}99\) : on rejette l'hypothèse de normalité des perturbations au niveau de 5 %.
 
 (c) L'asymétrie négative indique une queue de distribution étirée vers la gauche (quelques résidus très négatifs) ; un aplatissement supérieur à 3 indique des queues plus épaisses que celles de la loi normale, donc des valeurs extrêmes plus fréquentes. Sans normalité, les lois de Student et de Fisher ne sont plus exactes ; avec 120 observations, elles restent valables approximativement grâce au théorème central limite (chapitre 5), mais il est prudent d'examiner les résidus extrêmes et d'utiliser des écarts-types robustes.""")]
 FIN_EN['4.1.3'] = [(r"""A regression has been estimated on \(n=120\) observations. The residuals have a skewness \(S=-0.5\) and a kurtosis \(K=4.2\).
@@ -277,9 +277,9 @@ FIN_EN['4.1.3'] = [(r"""A regression has been estimated on \(n=120\) observation
 (b) Conclude at the 5% level, given that the 0.95 quantile of the \(\chi^2\) distribution with two degrees of freedom is 5.99.
 
 (c) What do these two coefficients describe, and what consequences does a rejection have for the Student and Fisher tests?""",
-r"""(a) \(\text{JB}=\dfrac{120}{6}\left(0.25+\dfrac{1.2^2}{4}\right)=20\times(0.25+0.36)=12.2\).
+r"""(a) We have \(\text{JB}=\dfrac{120}{6}\left(0.25+\dfrac{1.2^2}{4}\right)=20\times(0.25+0.36)=12.2\).
 
-(b) \(12.2>5.99\): the normality assumption for the disturbances is rejected at the 5% level.
+(b) We have \(12.2>5.99\): the normality assumption for the disturbances is rejected at the 5% level.
 
 (c) The negative skewness indicates a distribution tail stretched to the left (a few very negative residuals); a kurtosis above 3 indicates tails thicker than those of the normal distribution, hence more frequent extreme values. Without normality, the Student and Fisher distributions are no longer exact; with 120 observations, they remain approximately valid thanks to the central limit theorem (chapter 5), but it is prudent to examine the extreme residuals and to use robust standard errors.""")]
 TITRES['4.1.3'] = ['statistique de Jarque-Bera']
@@ -333,7 +333,7 @@ r"""(a) Dans le modèle augmenté \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+b_3X_{3,i}+\ga
 
 (b) Avec \(p=2\) contraintes et \(n-(k+1)-(q-1)=80-4-2=74\) degrés de liberté au dénominateur : \(\widehat{F}=\dfrac{2\,400-2\,100}{2\,100}\times\dfrac{74}{2}\approx 0{,}1429\times 37\approx 5{,}29\), à comparer à une loi de Fisher à 2 et 74 degrés de liberté.
 
-(c) \(5{,}29>3{,}12\) : on rejette la forme linéaire au niveau de 5 %. Le salaire croît souvent de façon concave avec l'âge : on peut ajouter le carré de l'âge, ou modéliser le logarithme du salaire, puis refaire le test.""")]
+(c) On a \(5{,}29>3{,}12\) : on rejette la forme linéaire au niveau de 5 %. Le salaire croît souvent de façon concave avec l'âge : on peut ajouter le carré de l'âge, ou modéliser le logarithme du salaire, puis refaire le test.""")]
 FIN_EN['4.2.3'] = [(r"""An hourly wage model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+b_3X_{3,i}+u_i\) is estimated by OLS on \(n=80\) individuals, where \(X_1\) is age, \(X_2\) tenure and \(X_3\) years of schooling. The residual sum of squares is 2,400. Then \(\widehat{Y}_i^2\) and \(\widehat{Y}_i^3\) are added as regressors: the residual sum of squares becomes 2,100.
 
 (a) Write the hypotheses of the RESET test.
@@ -345,7 +345,7 @@ r"""(a) In the augmented model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+b_3X_{3,i}+\gamma
 
 (b) With \(p=2\) constraints and \(n-(k+1)-(q-1)=80-4-2=74\) degrees of freedom in the denominator: \(\widehat{F}=\dfrac{2\,400-2\,100}{2\,100}\times\dfrac{74}{2}\approx 0.1429\times 37\approx 5.29\), to be compared with a Fisher distribution with 2 and 74 degrees of freedom.
 
-(c) \(5.29>3.12\): the linear form is rejected at the 5% level. Wages often increase concavely with age: the square of age can be added, or the logarithm of the wage modelled, and the test run again.""")]
+(c) We have \(5.29>3.12\): the linear form is rejected at the 5% level. Wages often increase concavely with age: the square of age can be added, or the logarithm of the wage modelled, and the test run again.""")]
 TITRES['4.2.3'] = ['test RESET d’un modèle de salaire']
 TITRES_EN['4.2.3'] = ['RESET test of a wage model']
 
@@ -427,13 +427,13 @@ FIN['5.2.4'] = [(r"""On estime \(Y_i=b\,X_i+u_i\) (une seule variable, sans cons
 (c) Même question avec \(\textbf{W}=\begin{pmatrix}1&0\\0&4\end{pmatrix}\). Pourquoi les deux estimations diffèrent-elles ?
 
 (d) Combien de degrés de liberté aurait le test \(J\) de Hansen ?""",
-r"""(a) \(\overline{\textbf{g}}_n(b)=\frac{1}{n}\textbf{Z}^T(\textbf{Y}-\textbf{X}b)=(4-2b\,;\,3-b)\). La première s'annule en \(b=2\), la seconde en \(b=3\) : on ne peut pas les annuler simultanément, le modèle est suridentifié.
+r"""(a) On a \(\overline{\textbf{g}}_n(b)=\frac{1}{n}\textbf{Z}^T(\textbf{Y}-\textbf{X}b)=(4-2b\,;\,3-b)\). La première s'annule en \(b=2\), la seconde en \(b=3\) : on ne peut pas les annuler simultanément, le modèle est suridentifié.
 
 (b) On minimise \((4-2b)^2+(3-b)^2\) : la dérivée \(-4(4-2b)-2(3-b)=10b-22\) s'annule en \(b=2{,}2\). La formule \(\widehat{b}=(\textbf{X}^T\textbf{Z}\textbf{W}\textbf{Z}^T\textbf{X})^{-1}\textbf{X}^T\textbf{Z}\textbf{W}\textbf{Z}^T\textbf{Y}\) donne de même \((2\times 4+1\times 3)/(2^2+1^2)=11/5=2{,}2\).
 
 (c) On minimise \((4-2b)^2+4(3-b)^2\) : la dérivée \(-4(4-2b)-8(3-b)=16b-40\) s'annule en \(b=2{,}5\). La seconde condition, plus pondérée, tire l'estimation vers 3. Dans un modèle suridentifié, la pondération change l'estimation ; la pondération optimale donne le plus de poids aux conditions les plus précises.
 
-(d) \(L-K=2-1=1\) degré de liberté.""")]
+(d) On a \(L-K=2-1=1\) degré de liberté.""")]
 FIN_EN['5.2.4'] = [(r"""We estimate \(Y_i=b\,X_i+u_i\) (a single variable, without intercept) with two instruments \(Z_{1,i}\) and \(Z_{2,i}\). On \(n\) observations, we have computed \(\frac{1}{n}\textbf{Z}^T\textbf{X}=(2,\,1)\) and \(\frac{1}{n}\textbf{Z}^T\textbf{Y}=(4,\,3)\), written as columns.
 
 (a) Write the empirical moment conditions \(\overline{\textbf{g}}_n(b)\). Can both be set to zero?
@@ -443,13 +443,13 @@ FIN_EN['5.2.4'] = [(r"""We estimate \(Y_i=b\,X_i+u_i\) (a single variable, witho
 (c) Same question with \(\textbf{W}=\begin{pmatrix}1&0\\0&4\end{pmatrix}\). Why do the two estimates differ?
 
 (d) How many degrees of freedom would Hansen’s \(J\) test have?""",
-r"""(a) \(\overline{\textbf{g}}_n(b)=\frac{1}{n}\textbf{Z}^T(\textbf{Y}-\textbf{X}b)=(4-2b,\,3-b)\). The first vanishes at \(b=2\), the second at \(b=3\): they cannot both be set to zero, the model is overidentified.
+r"""(a) We have \(\overline{\textbf{g}}_n(b)=\frac{1}{n}\textbf{Z}^T(\textbf{Y}-\textbf{X}b)=(4-2b,\,3-b)\). The first vanishes at \(b=2\), the second at \(b=3\): they cannot both be set to zero, the model is overidentified.
 
 (b) We minimise \((4-2b)^2+(3-b)^2\): the derivative \(-4(4-2b)-2(3-b)=10b-22\) vanishes at \(b=2.2\). The formula \(\widehat{b}=(\textbf{X}^T\textbf{Z}\textbf{W}\textbf{Z}^T\textbf{X})^{-1}\textbf{X}^T\textbf{Z}\textbf{W}\textbf{Z}^T\textbf{Y}\) likewise gives \((2\times 4+1\times 3)/(2^2+1^2)=11/5=2.2\).
 
 (c) We minimise \((4-2b)^2+4(3-b)^2\): the derivative \(-4(4-2b)-8(3-b)=16b-40\) vanishes at \(b=2.5\). The second condition, more heavily weighted, pulls the estimate towards 3. In an overidentified model, the weighting changes the estimate; the optimal weighting gives the most weight to the most precise conditions.
 
-(d) \(L-K=2-1=1\) degree of freedom.""")]
+(d) We have \(L-K=2-1=1\) degree of freedom.""")]
 TITRES['5.2.4'] = ['moments généralisés avec deux instruments']
 TITRES_EN['5.2.4'] = ['generalized method of moments with two instruments']
 
@@ -525,14 +525,14 @@ _fiche('IA3.4',
         'Un modèle doit tenir en mémoire : environ \\(1{,}2\\times N\\times b/8\\) octets pour \\(N\\) paramètres codés sur \\(b\\) bits.',
         'Le RAG apporte des faits, l’ajustement fin un comportement, l’appel d’outils la capacité d’agir ; l’exécution locale ne dispense pas du RGPD.'],
        [('Un modèle de 14 milliards de paramètres quantifié sur 4 bits occupe, avec 20 % de marge, environ :', ['3,5 Go', '8,4 Go', '28 Go', '56 Go'], 1,
-         '\\(14\\times 10^9\\times 0{,}5\\) octet font 7 Go ; avec 20 % de marge, 8,4 Go.'),
+         r"""Il faut \(14\times 10^9\times 0{,}5\) octets, soit 7 Go ; avec 20 % de marge, 8,4 Go."""),
         ('Pour qu’un modèle local réponde à partir des documents internes d’une entreprise, on utilise d’abord :', ['l’ajustement fin', 'le RAG', 'une température élevée', 'un modèle plus petit'], 1,
          'Le RAG fournit au modèle les passages pertinents des documents ; l’ajustement fin apprend un comportement, non des faits.')],
        ['Local AI keeps data within the organisation and replaces a usage-based cost with a fixed cost; its quality is capped by the hardware.',
         'A model must fit in memory: about \\(1.2\\times N\\times b/8\\) bytes for \\(N\\) parameters coded on \\(b\\) bits.',
         'RAG brings facts, fine-tuning a behaviour, tool calling the ability to act; running locally does not exempt from the GDPR.'],
        [('A 14-billion-parameter model quantised to 4 bits takes, with a 20% margin, about:', ['3.5 GB', '8.4 GB', '28 GB', '56 GB'], 1,
-         '\\(14\\times 10^9\\times 0.5\\) byte makes 7 GB; with a 20% margin, 8.4 GB.'),
+         r"""The weights take \(14\times 10^9\times 0.5\) bytes, that is 7 GB; with a 20% margin, 8.4 GB."""),
         ('For a local model to answer from a company’s internal documents, one first uses:', ['fine-tuning', 'RAG', 'a high temperature', 'a smaller model'], 1,
          'RAG provides the model with the relevant passages of the documents; fine-tuning teaches a behaviour, not facts.')])
 
@@ -541,14 +541,14 @@ _fiche('IA4.4',
         'Les secrets restent hors du code, dans un fichier .env non versionné, et l’appel au modèle se fait depuis la dorsale.',
         'Si chaque étape réussit avec la probabilité \\(p\\), une chaîne de \\(k\\) étapes indépendantes réussit avec la probabilité \\(p^k\\) : un agent exige des plafonds et une supervision.'],
        [('Un agent enchaîne 10 étapes indépendantes, réussies chacune avec la probabilité 0,95. Il mène la tâche à bien avec une probabilité d’environ :', ['0,95', '0,77', '0,60', '0,50'], 2,
-         '\\(0{,}95^{10}\\approx 0{,}60\\) : la fiabilité baisse vite avec le nombre d’étapes.'),
+         r"""On a \(0{,}95^{10}\approx 0{,}60\) : la fiabilité baisse vite avec le nombre d’étapes."""),
         ('Le fichier .env qui contient une clef API doit être :', ['versionné avec le code', 'inscrit dans .gitignore', 'placé dans la façade', 'envoyé avec chaque requête'], 1,
          'Il ne doit jamais être versionné ; son modèle .env.example, sans valeurs réelles, documente sa structure.')],
        ['An effective prompt specifies the role, the task, the context, the format and examples; a prompt chain breaks a complex task down.',
         'Secrets stay out of the code, in an unversioned .env file, and the model is called from the back end.',
         'If each step succeeds with probability \\(p\\), a chain of \\(k\\) independent steps succeeds with probability \\(p^k\\): an agent requires caps and supervision.'],
        [('An agent chains 10 independent steps, each succeeding with probability 0.95. It completes the task with a probability of about:', ['0.95', '0.77', '0.60', '0.50'], 2,
-         '\\(0.95^{10}\\approx 0.60\\): reliability falls quickly with the number of steps.'),
+         r"""We have \(0.95^{10}\approx 0.60\): reliability falls quickly with the number of steps."""),
         ('The .env file that contains an API key must be:', ['versioned with the code', 'listed in .gitignore', 'placed in the front end', 'sent with each request'], 1,
          'It must never be versioned; its template .env.example, without real values, documents its structure.')])
 
@@ -762,7 +762,7 @@ _exo('IAF.1.2', 'similarité cosinus de plongements', 'cosine similarity of embe
 (b) Quels tokens sont employés dans des contextes semblables ?
 
 (c) Que devient \(\cos(\textbf{u},\textbf{v})\) si l'on multiplie \(\textbf{v}\) par 10 ?""",
-     r"""(a) \(\textbf{u}^T\textbf{v}=2+2=4\) et \(\Vert\textbf{u}\Vert=\Vert\textbf{v}\Vert=\sqrt{5}\), donc \(\cos(\textbf{u},\textbf{v})=4/5=0{,}8\). \(\textbf{u}^T\textbf{w}=0\), donc \(\cos(\textbf{u},\textbf{w})=0\).
+     r"""(a) On a \(\textbf{u}^T\textbf{v}=2+2=4\) et \(\Vert\textbf{u}\Vert=\Vert\textbf{v}\Vert=\sqrt{5}\), donc \(\cos(\textbf{u},\textbf{v})=4/5=0{,}8\). On a \(\textbf{u}^T\textbf{w}=0\), donc \(\cos(\textbf{u},\textbf{w})=0\).
 
 (b) Les tokens de plongements \(\textbf{u}\) et \(\textbf{v}\), proches au sens du cosinus ; \(\textbf{w}\) est orthogonal aux deux.
 
@@ -774,7 +774,7 @@ _exo('IAF.1.2', 'similarité cosinus de plongements', 'cosine similarity of embe
 (b) Which tokens are used in similar contexts?
 
 (c) What becomes of \(\cos(\textbf{u},\textbf{v})\) if \(\textbf{v}\) is multiplied by 10?""",
-     r"""(a) \(\textbf{u}^T\textbf{v}=2+2=4\) and \(\Vert\textbf{u}\Vert=\Vert\textbf{v}\Vert=\sqrt{5}\), so \(\cos(\textbf{u},\textbf{v})=4/5=0.8\). \(\textbf{u}^T\textbf{w}=0\), so \(\cos(\textbf{u},\textbf{w})=0\).
+     r"""(a) We have \(\textbf{u}^T\textbf{v}=2+2=4\) and \(\Vert\textbf{u}\Vert=\Vert\textbf{v}\Vert=\sqrt{5}\), so \(\cos(\textbf{u},\textbf{v})=4/5=0.8\). We have \(\textbf{u}^T\textbf{w}=0\), so \(\cos(\textbf{u},\textbf{w})=0\).
 
 (b) The tokens with embeddings \(\textbf{u}\) and \(\textbf{v}\), close in the cosine sense; \(\textbf{w}\) is orthogonal to both.
 
@@ -788,7 +788,7 @@ _exo('IAF.2.1', "calculer une sortie d'attention", 'computing an attention outpu
 (b) En déduire les poids d'attention \(a_{1,1}\) et \(a_{1,2}\), puis la sortie \(\textbf{z}_1\).
 
 (c) Avec un masque causal, que vaut \(\textbf{z}_1\) ?""",
-     r"""(a) \(\textbf{q}_1^T\textbf{k}_1=2\) et \(\textbf{q}_1^T\textbf{k}_2=2\) ; divisés par \(\sqrt{4}=2\), les scores valent \(s_{1,1}=s_{1,2}=1\).
+     r"""(a) On a \(\textbf{q}_1^T\textbf{k}_1=2\) et \(\textbf{q}_1^T\textbf{k}_2=2\) ; divisés par \(\sqrt{4}=2\), les scores valent \(s_{1,1}=s_{1,2}=1\).
 
 (b) Les scores étant égaux, les poids valent \(a_{1,1}=a_{1,2}=0{,}5\), et \(\textbf{z}_1=0{,}5\,\textbf{v}_1+0{,}5\,\textbf{v}_2=(0{,}5\,;\,0{,}5)\).
 
@@ -800,7 +800,7 @@ _exo('IAF.2.1', "calculer une sortie d'attention", 'computing an attention outpu
 (b) Deduce the attention weights \(a_{1,1}\) and \(a_{1,2}\), then the output \(\textbf{z}_1\).
 
 (c) With a causal mask, what is \(\textbf{z}_1\)?""",
-     r"""(a) \(\textbf{q}_1^T\textbf{k}_1=2\) and \(\textbf{q}_1^T\textbf{k}_2=2\); divided by \(\sqrt{4}=2\), the scores are \(s_{1,1}=s_{1,2}=1\).
+     r"""(a) We have \(\textbf{q}_1^T\textbf{k}_1=2\) and \(\textbf{q}_1^T\textbf{k}_2=2\); divided by \(\sqrt{4}=2\), the scores are \(s_{1,1}=s_{1,2}=1\).
 
 (b) The scores being equal, the weights are \(a_{1,1}=a_{1,2}=0.5\), and \(\textbf{z}_1=0.5\,\textbf{v}_1+0.5\,\textbf{v}_2=(0.5,\,0.5)\).
 
@@ -842,9 +842,9 @@ _exo('IAF.3.1', 'perte, perplexité et coût du pré-entraînement', 'loss, perp
 (c) Combien de tokens par paramètre ce modèle a-t-il vus ? Comparer à l'optimum de Hoffmann et al. (2022).""",
      r"""(a) La perte vaut \(-\frac{1}{4}(\ln 0{,}5+\ln 0{,}25+\ln 0{,}5+\ln 0{,}125)=\frac{1}{4}(1+2+1+3)\ln 2=\frac{7}{4}\ln 2\approx 1{,}213\). La perplexité vaut \(\exp(1{,}213)=2^{7/4}\approx 3{,}36\) : le modèle hésite comme entre un peu plus de trois tokens équiprobables.
 
-(b) \(C\approx 6ND=6\times 8\times 10^9\times 1{,}5\times 10^{13}=7{,}2\times 10^{23}\) opérations.
+(b) On a \(C\approx 6ND=6\times 8\times 10^9\times 1{,}5\times 10^{13}=7{,}2\times 10^{23}\) opérations.
 
-(c) \(D/N=1\,875\) tokens par paramètre, près de cent fois plus que l'optimum d'une vingtaine : à calcul égal, on a préféré un modèle plus petit, moins coûteux à utiliser.""",
+(c) On a \(D/N=1\,875\) tokens par paramètre, près de cent fois plus que l'optimum d'une vingtaine : à calcul égal, on a préféré un modèle plus petit, moins coûteux à utiliser.""",
      r"""On a text of four tokens, a model assigns the right tokens the probabilities 0.5, 0.25, 0.5 and 0.125.
 
 (a) Compute the cross-entropy loss and the perplexity.
@@ -854,9 +854,9 @@ _exo('IAF.3.1', 'perte, perplexité et coût du pré-entraînement', 'loss, perp
 (c) How many tokens per parameter has this model seen? Compare with the optimum of Hoffmann et al. (2022).""",
      r"""(a) The loss is \(-\frac{1}{4}(\ln 0.5+\ln 0.25+\ln 0.5+\ln 0.125)=\frac{1}{4}(1+2+1+3)\ln 2=\frac{7}{4}\ln 2\approx 1.213\). The perplexity is \(\exp(1.213)=2^{7/4}\approx 3.36\): the model hesitates as if between slightly more than three equally likely tokens.
 
-(b) \(C\approx 6ND=6\times 8\times 10^9\times 1.5\times 10^{13}=7.2\times 10^{23}\) operations.
+(b) We have \(C\approx 6ND=6\times 8\times 10^9\times 1.5\times 10^{13}=7.2\times 10^{23}\) operations.
 
-(c) \(D/N=1{,}875\) tokens per parameter, nearly a hundred times the optimum of about twenty: for the same computation, a smaller model, cheaper to use, was preferred.""")
+(c) We have \(D/N=1{,}875\) tokens per parameter, nearly a hundred times the optimum of about twenty: for the same computation, a smaller model, cheaper to use, was preferred.""")
 
 _exo('IAF.3.2', 'modèle de récompense et préférences', 'reward model and preferences',
      r"""Un modèle de récompense attribue la note \(r(a)=1{,}5\) à une réponse \(a\) et \(r(b)=0{,}5\) à une réponse \(b\).
@@ -866,7 +866,7 @@ _exo('IAF.3.2', 'modèle de récompense et préférences', 'reward model and pre
 (b) Que devient cette probabilité si l'on ajoute 3 aux deux notes ?
 
 (c) Pourquoi pénalise-t-on le modèle ajusté s'il s'éloigne trop du modèle de départ ?""",
-     r"""(a) \(\sigma(1{,}5-0{,}5)=\sigma(1)=1/(1+\mathrm{e}^{-1})\approx 0{,}731\).
+     r"""(a) On a \(\sigma(1{,}5-0{,}5)=\sigma(1)=1/(1+\mathrm{e}^{-1})\approx 0{,}731\).
 
 (b) Elle ne change pas : seule compte la différence des notes.
 
@@ -878,7 +878,7 @@ _exo('IAF.3.2', 'modèle de récompense et préférences', 'reward model and pre
 (b) What becomes of this probability if 3 is added to both scores?
 
 (c) Why is the fine-tuned model penalised if it moves too far from the starting model?""",
-     r"""(a) \(\sigma(1.5-0.5)=\sigma(1)=1/(1+\mathrm{e}^{-1})\approx 0.731\).
+     r"""(a) We have \(\sigma(1.5-0.5)=\sigma(1)=1/(1+\mathrm{e}^{-1})\approx 0.731\).
 
 (b) It does not change: only the difference of the scores matters.
 
@@ -892,7 +892,7 @@ _exo('IAF.3.3', 'température et tirage du token suivant', 'temperature and draw
 (b) Même question à la température 0,5.
 
 (c) Avec l'échantillonnage top-p de seuil 0,9 à la température 1, parmi quels tokens tire-t-on ?""",
-     r"""(a) \(\mathrm{e}^3\approx 20{,}09\), \(\mathrm{e}^1\approx 2{,}72\) et \(\mathrm{e}^0=1\), de somme \(23{,}80\) : les probabilités valent environ 0,844 ; 0,114 et 0,042.
+     r"""(a) On a \(\mathrm{e}^3\approx 20{,}09\), \(\mathrm{e}^1\approx 2{,}72\) et \(\mathrm{e}^0=1\), de somme \(23{,}80\) : les probabilités valent environ 0,844 ; 0,114 et 0,042.
 
 (b) Les logits divisés par 0,5 valent 6, 2 et 0 ; \(\mathrm{e}^6\approx 403{,}4\), \(\mathrm{e}^2\approx 7{,}39\), de somme \(411{,}8\) avec 1 : les probabilités valent environ 0,980 ; 0,018 et 0,002.
 
@@ -904,7 +904,7 @@ _exo('IAF.3.3', 'température et tirage du token suivant', 'temperature and draw
 (b) Same question at temperature 0.5.
 
 (c) With top-p sampling with threshold 0.9 at temperature 1, among which tokens is the draw made?""",
-     r"""(a) \(\mathrm{e}^3\approx 20.09\), \(\mathrm{e}^1\approx 2.72\) and \(\mathrm{e}^0=1\), with sum \(23.80\): the probabilities are about 0.844, 0.114 and 0.042.
+     r"""(a) We have \(\mathrm{e}^3\approx 20.09\), \(\mathrm{e}^1\approx 2.72\) and \(\mathrm{e}^0=1\), with sum \(23.80\): the probabilities are about 0.844, 0.114 and 0.042.
 
 (b) The logits divided by 0.5 are 6, 2 and 0; \(\mathrm{e}^6\approx 403.4\), \(\mathrm{e}^2\approx 7.39\), with sum \(411.8\) together with 1: the probabilities are about 0.980, 0.018 and 0.002.
 

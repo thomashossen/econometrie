@@ -45,7 +45,7 @@ P['1.1.4'] = dict(
           'Le chapitre 1 est supposé acquis : il n’est pas interrogé, mais tout le cours s’appuie dessus.')])
 P['1.2.1'] = dict(
     retenir=['Le produit \\(\\textbf{AB}\\) existe si le nombre de colonnes de \\(\\textbf{A}\\) est égal au nombre de lignes de \\(\\textbf{B}\\) ; il n’est pas commutatif en général.',
-             '\\((\\textbf{AB})^T=\\textbf{B}^T\\textbf{A}^T\\) et \\((\\textbf{AB})^{-1}=\\textbf{B}^{-1}\\textbf{A}^{-1}\\) (l’ordre s’inverse).',
+             r"""On a \((\textbf{AB})^T=\textbf{B}^T\textbf{A}^T\) et \((\textbf{AB})^{-1}=\textbf{B}^{-1}\textbf{A}^{-1}\) (l’ordre s’inverse).""",
              'Une matrice carrée est inversible si, et seulement si, son déterminant est non nul.'],
     qcm=[('Si \\(\\textbf{A}\\) est de taille \\(2\\times 3\\) et \\(\\textbf{B}\\) de taille \\(3\\times 4\\), la taille de \\(\\textbf{AB}\\) est :', ['\\(3\\times 3\\)', '\\(2\\times 4\\)', '\\(4\\times 2\\)', 'le produit n’existe pas'], 1,
           'On garde le nombre de lignes de \\(\\textbf{A}\\) et le nombre de colonnes de \\(\\textbf{B}\\).'),
@@ -54,7 +54,7 @@ P['1.2.1'] = dict(
          ('Pour deux matrices carrées de même taille, on a toujours \\(\\textbf{AB}=\\textbf{BA}\\).', VF, 1,
           'Le produit matriciel n’est pas commutatif en général.'),
          ('La matrice \\(\\textbf{X}^T\\textbf{X}\\) est toujours :', ['diagonale', 'symétrique', 'inversible', 'triangulaire'], 1,
-          '\\((\\textbf{X}^T\\textbf{X})^T=\\textbf{X}^T\\textbf{X}\\). Elle n’est inversible que si \\(\\textbf{X}\\) est de plein rang colonne.')])
+          r"""On a \((\textbf{X}^T\textbf{X})^T=\textbf{X}^T\textbf{X}\). Elle n’est inversible que si \(\textbf{X}\) est de plein rang colonne.""")])
 P['1.2.2'] = dict(
     retenir=['\\(\\lambda\\) est valeur propre de \\(\\textbf{A}\\) si \\(\\det(\\textbf{A}-\\lambda\\textbf{I})=0\\) ; les vecteurs propres associés sont les solutions non nulles de \\((\\textbf{A}-\\lambda\\textbf{I})\\textbf{u}=\\textbf{0}\\).',
              'Le déterminant est le produit des valeurs propres, la trace en est la somme (avec multiplicités).',
@@ -79,7 +79,7 @@ P['1.3.1'] = dict(
              'Au voisinage de 0, \\(\\ln(1+x)\\approx x\\) et \\(\\mathrm{e}^x\\approx 1+x\\) : c’est ce qui permet de lire les coefficients des modèles en logarithme comme des pourcentages.'],
     qcm=[('Pour \\(x\\) proche de 0, \\(\\ln(1+x)\\) est proche de :', ['\\(1\\)', '\\(x\\)', '\\(x^2\\)', '\\(\\mathrm{e}^x\\)'], 1,
           'C’est le développement limité à l’ordre 1 : \\(\\ln(1+x)=x+o(x)\\).'),
-         ('\\(\\ln(a\\,b^c)\\) vaut :', ['\\(\\ln a+c\\ln b\\)', '\\(c\\ln(ab)\\)', '\\(\\ln a\\times c\\ln b\\)', '\\(\\ln a-c\\ln b\\)'], 0,
+         (r"""La quantité \(\ln(a\,b^c)\) vaut :""", ['\\(\\ln a+c\\ln b\\)', '\\(c\\ln(ab)\\)', '\\(\\ln a\\times c\\ln b\\)', '\\(\\ln a-c\\ln b\\)'], 0,
           'Le logarithme transforme produits en sommes et puissances en facteurs.')])
 P['1.3.2'] = dict(
     retenir=['La dérivée partielle par rapport à une variable se calcule en tenant les autres fixes.',
@@ -140,11 +140,11 @@ P['1.4.3'] = dict(
 P['2.1.1'] = dict(
     retenir=['On commence toujours par représenter le nuage de points : il suggère la forme de la relation.',
              'Le modèle \\(Y_i=a+bX_i+u_i\\) est un choix du modélisateur, justifié par la théorie et l’allure des données.',
-             '\\(a\\) est la valeur moyenne de \\(Y\\) quand \\(X=0\\) ; \\(b\\) est la variation moyenne de \\(Y\\) pour une unité de \\(X\\) en plus.'],
+             r"""Ici, \(a\) est la valeur moyenne de \(Y\) quand \(X=0\) ; \(b\) est la variation moyenne de \(Y\) pour une unité de \(X\) en plus."""],
     qcm=[('Dans \\(Y_i=a+bX_i+u_i\\) (salaire et années d’études), \\(b\\) s’interprète comme :', ['le salaire moyen sans scolarité', 'le gain moyen de salaire pour une année d’études de plus', 'le salaire minimum', 'la corrélation entre salaire et études'], 1,
           '\\(b=\\mathbb E[Y_i|X_i=k+1]-\\mathbb E[Y_i|X_i=k]\\).'),
          ('Une estimation négative de \\(a\\) dans le modèle salaire-études doit faire douter du modèle.', VF, 0,
-          '\\(a\\) est le salaire moyen d’une personne sans scolarité : une valeur négative n’a pas de sens économique.')])
+          r"""Ici, \(a\) est le salaire moyen d’une personne sans scolarité : une valeur négative n’a pas de sens économique.""")])
 P['2.1.2'] = dict(
     retenir=['Le modèle théorique \\(Y=a+bX+u\\) est inobservable ; on estime \\(\\widehat{Y}=\\widehat a+\\widehat bX\\).',
              'On minimise la somme des carrés des erreurs, plutôt que leur somme (compensations) ou la somme des valeurs absolues (non dérivable).',
@@ -172,7 +172,7 @@ P['2.2.1'] = dict(
     qcm=[('Si \\(\\overline{\\textbf{X}^2}=20\\) et \\(\\overline{\\textbf{X}}=4\\), la variance empirique vaut :', ['16', '4', '20', '24'], 1,
           'Kœnig-Huygens : \\(20-4^2=4\\).'),
          ('Que vaut \\(\\sum_{i=1}^n(X_i-\\overline{\\textbf{X}})\\) ?', ['\\(n\\overline{\\textbf{X}}\\)', '0', '\\(\\widetilde{\\textbf{Var}}(\\textbf{X})\\)', 'cela dépend des données'], 1,
-          '\\(\\sum X_i-n\\overline{\\textbf{X}}=0\\) par définition de la moyenne.')])
+          r"""On a \(\sum X_i-n\overline{\textbf{X}}=0\) par définition de la moyenne.""")])
 P['2.2.2'] = dict(
     retenir=['\\(\\widehat b=\\widetilde{\\textbf{Cov}}(\\textbf{X},\\textbf{Y})/\\widetilde{\\textbf{Var}}(\\textbf{X})\\) et \\(\\widehat a=\\overline{\\textbf{Y}}-\\widehat b\\,\\overline{\\textbf{X}}\\).',
              'On les obtient en annulant les deux dérivées partielles de la somme des carrés (équations normales), puis en vérifiant que le hessien est positif.',
@@ -183,7 +183,7 @@ P['2.2.2'] = dict(
           'La variance au dénominateur est strictement positive.'),
          ('Pourquoi calcule-t-on le hessien dans la démonstration ?', ['Pour trouver \\(\\widehat a\\)', 'Pour vérifier que le point critique est bien un minimum', 'Pour montrer que les estimateurs sont sans biais', 'Pour calculer le R²'], 1,
           'La condition du premier ordre donne un point critique ; le hessien positif (et \\(2n>0\\)) assure que c’est un minimum.'),
-         ('Que se passe-t-il si toutes les observations ont le même \\(X_i\\) ?', ['\\(\\widehat b=0\\)', '\\(\\widehat b\\) n’est pas défini', '\\(\\widehat a=0\\)', 'rien de particulier'], 1,
+         ('Que se passe-t-il si toutes les observations ont le même \\(X_i\\) ?', ['\\(\\widehat b=0\\)', r"""\(\widehat b\) n’est pas défini""", '\\(\\widehat a=0\\)', 'rien de particulier'], 1,
           'La variance empirique de \\(\\textbf{X}\\) est nulle : on ne peut pas diviser.')])
 P['2.2.3'] = dict(
     retenir=['\\(\\widehat a\\) et \\(\\widehat b\\) sont des estimateurs linéaires : combinaisons linéaires des \\(Y_i\\).',
@@ -206,7 +206,7 @@ P['2.3.1'] = dict(
 P['2.3.2'] = dict(
     retenir=['Les résidus sont orthogonaux à \\(\\textbf{1}\\) et à \\(\\textbf{X}\\) : \\(\\sum\\widehat u_i=0\\) et \\(\\sum X_i\\widehat u_i=0\\).',
              'Équation d’analyse de la variance (avec constante) : \\(\\text{SCT}=\\text{SCE}+\\text{SCR}\\).',
-             '\\(R^2=\\text{SCE}/\\text{SCT}=1-\\text{SCR}/\\text{SCT}\\), compris entre 0 et 1.'],
+             r"""On a \(R^2=\text{SCE}/\text{SCT}=1-\text{SCR}/\text{SCT}\), compris entre 0 et 1."""],
     qcm=[('Dans un modèle avec constante, la somme des résidus des MCO vaut :', ['1', '0', '\\(\\text{SCR}\\)', 'cela dépend de l’échantillon'], 1,
           'Le résidu est orthogonal au vecteur \\(\\textbf{1}\\).'),
          ('Si \\(\\text{SCT}=200\\) et \\(\\text{SCR}=50\\), le \\(R^2\\) vaut :', ['0,25', '0,75', '4', '150'], 1,
@@ -252,10 +252,10 @@ P['2.4.3'] = dict(
          ('Si l’homoscédasticité est violée, les MCO :', ['deviennent biaisés', 'restent sans biais mais ne sont plus de variance minimale', 'ne sont plus définis', 'restent BLUE'], 1,
           'L’absence de biais ne dépend que de \\(\\mathbb E[u_i]=0\\) ; c’est l’optimalité qui est perdue.')])
 P['2.5.1'] = dict(
-    retenir=['\\(\\widehat{\\sigma^2}=\\text{SCR}/(n-2)\\) est l’estimateur sans biais de \\(\\sigma^2\\) dans le modèle simple.',
+    retenir=[r"""Ici, \(\widehat{\sigma^2}=\text{SCR}/(n-2)\) est l’estimateur sans biais de \(\sigma^2\) dans le modèle simple.""",
              'On divise par \\(n-2\\) car deux paramètres ont été estimés (deux degrés de liberté perdus).',
              'Diviser par \\(n\\) donnerait un estimateur biaisé vers le bas.'],
-    qcm=[('Modèle simple, \\(n=22\\), \\(\\text{SCR}=40\\). \\(\\widehat{\\sigma^2}\\) vaut :', ['\\(40/22\\)', '2', '\\(40/21\\)', '20'], 1,
+    qcm=[(r"""Modèle simple, \(n=22\), \(\text{SCR}=40\). La quantité \(\widehat{\sigma^2}\) vaut :""", ['\\(40/22\\)', '2', '\\(40/21\\)', '20'], 1,
           '\\(40/(22-2)=2\\).'),
          ('Pourquoi diviser par \\(n-2\\) ?', ['Par convention', 'Pour obtenir un estimateur sans biais, deux paramètres ayant été estimés', 'Pour que \\(R^2\\) soit entre 0 et 1', 'Parce que les deux premiers résidus sont nuls'], 1,
           '\\(\\mathbb E[\\text{SCR}]=(n-2)\\sigma^2\\).')])
@@ -268,8 +268,8 @@ P['2.5.2'] = dict(
          ('L’erreur-type mesure la précision de l’estimation du coefficient.', VF, 0,
           'C’est l’estimation de l’écart-type de l’estimateur.')])
 P['2.5.3'] = dict(
-    retenir=['\\(\\mathbb E[\\widehat u_i]=0\\), mais les résidus n’ont pas tous la même variance et sont corrélés entre eux, même si les erreurs ne le sont pas.',
-             '\\(\\textbf{Var}(\\widehat u_i)=\\sigma^2(1-h_i)\\), où \\(h_i=1/n+(X_i-\\overline{\\textbf{X}})^2/\\sum_j(X_j-\\overline{\\textbf{X}})^2\\) : elle est plus faible pour les points influents.'],
+    retenir=[r"""On a \(\mathbb E[\widehat u_i]=0\), mais les résidus n’ont pas tous la même variance et sont corrélés entre eux, même si les erreurs ne le sont pas.""",
+             r"""On a \(\textbf{Var}(\widehat u_i)=\sigma^2(1-h_i)\), où \(h_i=1/n+(X_i-\overline{\textbf{X}})^2/\sum_j(X_j-\overline{\textbf{X}})^2\) : elle est plus faible pour les points influents."""],
     qcm=[('Les résidus héritent exactement des propriétés des erreurs (même variance, non corrélés).', VF, 1,
           'Les résidus sont liés par les contraintes d’orthogonalité : ils sont corrélés et de variances inégales.'),
          ('Pour un point très influent, la variance du résidu est :', ['plus grande', 'plus petite', 'la même', 'nulle'], 1,
@@ -351,7 +351,7 @@ P['3.2.2'] = dict(
 P['3.2.3'] = dict(
     retenir=['\\(\\textbf{P}=\\textbf{X}(\\textbf{X}^T\\textbf{X})^{-1}\\textbf{X}^T\\) projette sur l’espace des colonnes : \\(\\widehat{\\textbf{Y}}=\\textbf{PY}\\).',
              '\\(\\textbf{M}=\\textbf{I}-\\textbf{P}\\) donne les résidus : \\(\\widehat{\\textbf{u}}=\\textbf{MY}=\\textbf{Mu}\\).',
-             '\\(\\textbf{P}\\) et \\(\\textbf{M}\\) sont symétriques et idempotentes ; les termes diagonaux de \\(\\textbf{P}\\) mesurent l’influence des points.'],
+             r"""On remarque que \(\textbf{P}\) et \(\textbf{M}\) sont symétriques et idempotentes ; les termes diagonaux de \(\textbf{P}\) mesurent l’influence des points."""],
     qcm=[('Une matrice idempotente vérifie :', ['\\(\\textbf{A}^T=\\textbf{A}\\)', '\\(\\textbf{A}^2=\\textbf{A}\\)', '\\(\\textbf{A}^{-1}=\\textbf{A}\\)', '\\(\\textbf{A}=\\textbf{I}\\)'], 1,
           'Projeter deux fois revient à projeter une fois.'),
          ('Que vaut \\(\\textbf{MX}\\) ?', ['\\(\\textbf{X}\\)', '\\(\\textbf{0}\\)', '\\(\\textbf{P}\\)', '\\(\\textbf{I}\\)'], 1,
@@ -364,22 +364,22 @@ P['3.3.1'] = dict(
          ('L’absence de biais des MCO requiert l’homoscédasticité.', VF, 1,
           'Seule \\(\\mathbb E[\\textbf{u}]=\\textbf{0}\\) intervient.')])
 P['3.3.2'] = dict(
-    retenir=['\\(\\textbf{Var}(\\widehat{\\textbf{b}})=\\sigma^2(\\textbf{X}^T\\textbf{X})^{-1}\\) sous homoscédasticité et absence de corrélation.',
+    retenir=[r"""On a \(\textbf{Var}(\widehat{\textbf{b}})=\sigma^2(\textbf{X}^T\textbf{X})^{-1}\) sous homoscédasticité et absence de corrélation.""",
              'La variance de \\(\\widehat b_j\\) est le \\(j\\)-ième terme diagonal ; les covariances sont hors diagonale.',
              'Elle sert à la variance de combinaisons, par exemple \\(\\textbf{Var}(\\widehat b_1+\\widehat b_2)=\\textbf{Var}(\\widehat b_1)+\\textbf{Var}(\\widehat b_2)+2\\textbf{Cov}(\\widehat b_1,\\widehat b_2)\\).'],
-    qcm=[('\\(\\textbf{Var}(\\widehat{\\textbf{b}})\\) vaut :', ['\\(\\sigma^2\\textbf{X}^T\\textbf{X}\\)', '\\(\\sigma^2(\\textbf{X}^T\\textbf{X})^{-1}\\)', '\\(\\sigma^2\\textbf{I}\\)', '\\((\\textbf{X}^T\\textbf{X})^{-1}/\\sigma^2\\)'], 1,
+    qcm=[(r"""La quantité \(\textbf{Var}(\widehat{\textbf{b}})\) vaut :""", ['\\(\\sigma^2\\textbf{X}^T\\textbf{X}\\)', '\\(\\sigma^2(\\textbf{X}^T\\textbf{X})^{-1}\\)', '\\(\\sigma^2\\textbf{I}\\)', '\\((\\textbf{X}^T\\textbf{X})^{-1}/\\sigma^2\\)'], 1,
           'On applique \\(\\textbf{Var}(\\textbf{Au})=\\textbf{A}\\,\\textbf{Var}(\\textbf{u})\\,\\textbf{A}^T\\) avec \\(\\textbf{A}=(\\textbf{X}^T\\textbf{X})^{-1}\\textbf{X}^T\\).'),
          ('Pour tester \\(b_1+b_2=0\\), il suffit de connaître les variances de \\(\\widehat b_1\\) et \\(\\widehat b_2\\).', VF, 1,
           'Il faut aussi leur covariance, lue hors diagonale de la matrice de variance-covariance.')])
 P['3.3.3'] = dict(
     retenir=['Théorème de Gauss-Markov (modèle multiple) : \\(\\widehat{\\textbf{b}}\\) est BLUE.',
              'Pour tout autre estimateur linéaire sans biais \\(\\widetilde{\\textbf{b}}\\), \\(\\textbf{Var}(\\widetilde{\\textbf{b}})-\\textbf{Var}(\\widehat{\\textbf{b}})\\) est semi-définie positive.'],
-    qcm=[('Comparer deux matrices de variance-covariance : « \\(\\textbf{V}_1\\leq\\textbf{V}_2\\) » signifie :', ['chaque coefficient de \\(\\textbf{V}_1\\) est plus petit', '\\(\\textbf{V}_2-\\textbf{V}_1\\) est semi-définie positive', '\\(\\det\\textbf{V}_1\\leq\\det\\textbf{V}_2\\)', 'les traces sont égales'], 1,
+    qcm=[('Comparer deux matrices de variance-covariance : « \\(\\textbf{V}_1\\leq\\textbf{V}_2\\) » signifie :', ['chaque coefficient de \\(\\textbf{V}_1\\) est plus petit', r"""\(\textbf{V}_2-\textbf{V}_1\) est semi-définie positive""", '\\(\\det\\textbf{V}_1\\leq\\det\\textbf{V}_2\\)', 'les traces sont égales'], 1,
           'C’est l’ordre de Loewner ; en particulier, chaque variance de \\(\\textbf{V}_1\\) est plus petite.')])
 P['3.4.1'] = dict(
-    retenir=['\\(\\widehat{\\sigma^2}=\\text{SCR}/(n-k-1)\\) est sans biais.',
+    retenir=[r"""On remarque que \(\widehat{\sigma^2}=\text{SCR}/(n-k-1)\) est sans biais.""",
              'On perd autant de degrés de liberté que de paramètres estimés (\\(k+1\\)).'],
-    qcm=[('\\(n=40\\), \\(k=3\\) régresseurs plus une constante, \\(\\text{SCR}=72\\). \\(\\widehat{\\sigma^2}\\) vaut :', ['1,8', '2', '1,95', '2,4'], 1,
+    qcm=[(r"""On a \(n=40\), \(k=3\) régresseurs plus une constante, \(\text{SCR}=72\). La quantité \(\widehat{\sigma^2}\) vaut :""", ['1,8', '2', '1,95', '2,4'], 1,
           '\\(72/(40-3-1)=72/36=2\\).'),
          ('Le dénominateur de \\(\\widehat{\\sigma^2}\\) est \\(n-k\\).', VF, 1,
           'C’est \\(n-k-1\\) : il y a \\(k+1\\) paramètres, constante comprise.')])
@@ -391,8 +391,8 @@ P['3.4.2'] = dict(
 P['3.4.3'] = dict(
     retenir=['\\(\\mathbb E[\\widehat{\\textbf{u}}]=\\textbf{0}\\) et \\(\\textbf{Var}(\\widehat{\\textbf{u}})=\\sigma^2\\textbf{M}\\).',
              'Les résidus sont corrélés et hétéroscédastiques même quand les erreurs ne le sont pas.'],
-    qcm=[('\\(\\textbf{Var}(\\widehat{\\textbf{u}})\\) vaut :', ['\\(\\sigma^2\\textbf{I}\\)', '\\(\\sigma^2\\textbf{M}\\)', '\\(\\sigma^2\\textbf{P}\\)', '\\(\\textbf{0}\\)'], 1,
-          '\\(\\widehat{\\textbf{u}}=\\textbf{Mu}\\) et \\(\\textbf{M}\\) est symétrique idempotente.')])
+    qcm=[(r"""La quantité \(\textbf{Var}(\widehat{\textbf{u}})\) vaut :""", ['\\(\\sigma^2\\textbf{I}\\)', '\\(\\sigma^2\\textbf{M}\\)', '\\(\\sigma^2\\textbf{P}\\)', '\\(\\textbf{0}\\)'], 1,
+          r"""On remarque que \(\widehat{\textbf{u}}=\textbf{Mu}\) et \(\textbf{M}\) est symétrique idempotente.""")])
 P['3.5.1'] = dict(
     retenir=['Si \\(\\textbf{Var}(\\textbf{u})=\\sigma^2\\boldsymbol\\Omega\\), les MCO restent sans biais mais ne sont plus BLUE.',
              'MCG : \\(\\widehat{\\textbf{b}}_{\\text{MCG}}=(\\textbf{X}^T\\boldsymbol\\Omega^{-1}\\textbf{X})^{-1}\\textbf{X}^T\\boldsymbol\\Omega^{-1}\\textbf{Y}\\), BLUE.',
@@ -466,13 +466,13 @@ P['3.7.2'] = dict(
           '\\(2\\times 50/200=0{,}5\\).')])
 P['3.7.3'] = dict(
     retenir=['Ajouter un régresseur ne fait jamais baisser le \\(R^2\\) (inflation du \\(R^2\\)).',
-             '\\(\\overline R^2=1-(1-R^2)\\frac{n-1}{n-k-1}\\) pénalise le nombre de régresseurs et peut baisser.',
+             r"""Le coefficient \(\overline R^2=1-(1-R^2)\frac{n-1}{n-k-1}\) pénalise le nombre de régresseurs et peut baisser.""",
              'On compare des modèles de même variable expliquée avec \\(\\overline R^2\\), pas avec \\(R^2\\).'],
     qcm=[('On ajoute une variable sans aucun rapport avec \\(Y\\). Le \\(R^2\\) :', ['baisse', 'ne baisse pas', 'devient nul', 'devient négatif'], 1,
           'Le \\(R^2\\) ne peut que rester stable ou augmenter quand on ajoute un régresseur.'),
          ('Le \\(R^2\\) ajusté peut baisser quand on ajoute une variable.', VF, 0,
           'Il pénalise la perte d’un degré de liberté.'),
-         ('\\(n=21\\), \\(k=4\\), \\(R^2=0{,}6\\). \\(\\overline R^2\\) vaut :', ['0,6', '0,5', '0,55', '0,4'], 1,
+         (r"""On a \(n=21\), \(k=4\) et \(R^2=0{,}6\). Le coefficient \(\overline R^2\) vaut :""", ['0,6', '0,5', '0,55', '0,4'], 1,
           '\\(1-0{,}4\\times 20/16=0{,}5\\).')])
 P['3.8.1'] = dict(
     retenir=['Une indicatrice décale la constante : son coefficient est l’écart moyen entre les deux groupes, toutes choses égales par ailleurs.',
@@ -510,7 +510,7 @@ P['4.1.1'] = dict(
     retenir=['Si \\(X\\sim\\mathcal N(\\mu,\\sigma^2)\\), alors \\((X-\\mu)/\\sigma\\sim\\mathcal N(0,1)\\).',
              'Une combinaison linéaire de variables normales indépendantes est normale (stabilité).',
              'Pour un vecteur gaussien, covariance nulle équivaut à indépendance.'],
-    qcm=[('\\(\\mathbb P(U\\leq 1{,}96)\\) pour \\(U\\sim\\mathcal N(0,1)\\) vaut environ :', ['0,90', '0,95', '0,975', '0,99'], 2,
+    qcm=[(r"""Pour \(U\sim\mathcal N(0,1)\), la probabilité \(\mathbb P(U\leq 1{,}96)\) vaut environ :""", ['0,90', '0,95', '0,975', '0,99'], 2,
           '1,96 est le quantile d’ordre 0,975 : c’est la valeur critique du test bilatéral à 5 %.'),
          ('Pour un vecteur gaussien, deux composantes non corrélées sont indépendantes.', VF, 0,
           'C’est une propriété propre aux vecteurs gaussiens.'),
@@ -537,16 +537,16 @@ P['4.1.3'] = dict(
 P['4.2.1'] = dict(
     retenir=['La somme des carrés de \\(p\\) normales centrées réduites indépendantes suit un \\(\\chi^2(p)\\).',
              'Sous Gauss-Markov étendu, \\((n-k-1)\\widehat{\\sigma^2}/\\sigma^2\\sim\\chi^2(n-k-1)\\).'],
-    qcm=[('Si \\(Z_1,\\ldots,Z_5\\) sont i.i.d. \\(\\mathcal N(0,1)\\), \\(\\sum Z_i^2\\) suit :', ['\\(\\mathcal N(0,5)\\)', '\\(\\chi^2(5)\\)', '\\(t(5)\\)', '\\(\\mathcal F(1,5)\\)'], 1,
+    qcm=[(r"""Si \(Z_1,\ldots,Z_5\) sont i.i.d. de loi \(\mathcal N(0,1)\), la somme \(\sum Z_i^2\) suit :""", ['\\(\\mathcal N(0,5)\\)', '\\(\\chi^2(5)\\)', '\\(t(5)\\)', '\\(\\mathcal F(1,5)\\)'], 1,
           'C’est la définition du \\(\\chi^2\\) à 5 degrés de liberté.'),
          ('L’espérance d’un \\(\\chi^2(p)\\) vaut :', ['1', '\\(p\\)', '\\(2p\\)', '\\(p^2\\)'], 1,
           'Chaque \\(Z_i^2\\) est d’espérance 1.')])
 P['4.2.2'] = dict(
-    retenir=['\\(\\widehat t=(\\widehat b_j-b_j)/\\widehat\\sigma_{\\widehat b_j}\\) suit une loi de Student à \\(n-k-1\\) degrés de liberté.',
+    retenir=[r"""On remarque que \(\widehat t=(\widehat b_j-b_j)/\widehat\sigma_{\widehat b_j}\) suit une loi de Student à \(n-k-1\) degrés de liberté.""",
              'Significativité : on teste \\(b_j=0\\) ; bilatéral à 5 %, on rejette si \\(|\\widehat t|>t_{0{,}975}(n-k-1)\\).',
              'Intervalle de confiance : \\(\\widehat b_j\\pm t_{\\alpha/2}\\,\\widehat\\sigma_{\\widehat b_j}\\) ; il contient \\(b_j^0\\) si et seulement si on ne rejette pas \\(b_j=b_j^0\\).'],
-    qcm=[('\\(\\widehat b_1=0{,}6\\), erreur-type 0,2, 60 degrés de liberté. La statistique de significativité vaut :', ['0,12', '3', '0,6', '1,96'], 1,
-          '\\(0{,}6/0{,}2=3\\), supérieur à 2 environ : \\(b_1\\) est significatif à 5 %.'),
+    qcm=[(r"""On a \(\widehat b_1=0{,}6\), erreur-type 0,2, 60 degrés de liberté. La statistique de significativité vaut :""", ['0,12', '3', '0,6', '1,96'], 1,
+          r"""On a \(0{,}6/0{,}2=3\), supérieur à 2 environ : \(b_1\) est significatif à 5 %."""),
          ('Pour \\((H_1):b_1>0\\), la région de rejet est :', ['\\(|\\widehat t|>t_{0{,}975}\\)', '\\(\\widehat t>t_{0{,}95}\\)', '\\(\\widehat t<t_{0{,}05}\\)', '\\(\\widehat t>t_{0{,}975}\\)'], 1,
           'Test unilatéral à droite : tout le risque \\(\\alpha\\) est à droite.'),
          ('L’intervalle de confiance à 95 % de \\(b_1\\) est \\([0{,}1;0{,}9]\\). Au niveau 5 % (bilatéral) :', ['on rejette \\(b_1=0\\)', 'on ne rejette pas \\(b_1=0\\)', 'on rejette \\(b_1=0{,}5\\)', 'on ne peut pas conclure'], 0,
@@ -559,7 +559,7 @@ P['4.2.3'] = dict(
              'On rejette si \\(F\\) dépasse le quantile de Fisher ; le test de Chow en est une application.'],
     qcm=[('Pour une seule contrainte, le test de Fisher équivaut :', ['au test de Durbin-Watson', 'au test de Student bilatéral (\\(F=t^2\\))', 'au test de White', 'à rien'], 1,
           'Un \\(\\mathcal F(1,m)\\) est le carré d’un \\(t(m)\\).'),
-         ('\\(R^2=0{,}5\\), \\(k=2\\), \\(n=43\\). La statistique de significativité globale vaut :', ['20', '10', '0,5', '40'], 0,
+         (r"""On a \(R^2=0{,}5\), \(k=2\), \(n=43\). La statistique de significativité globale vaut :""", ['20', '10', '0,5', '40'], 0,
           '\\(F=(0{,}5/2)/(0{,}5/40)=20\\).'),
          ('Dans le test de Fisher, \\(\\text{SCR}_c\\) est toujours :', ['inférieure à \\(\\text{SCR}\\)', 'supérieure ou égale à \\(\\text{SCR}\\)', 'égale à \\(\\text{SCR}\\)', 'nulle'], 1,
           'Imposer des contraintes ne peut pas améliorer l’ajustement.'),
@@ -567,7 +567,7 @@ P['4.2.3'] = dict(
           'Modèle contraint : un seul jeu de coefficients ; non contraint : un jeu par sous-échantillon.')])
 P['4.3.1'] = dict(
     retenir=['Durbin-Watson teste l’autocorrélation d’ordre 1 ; \\(DW\\approx 2(1-\\widehat\\rho)\\), compris entre 0 et 4.',
-             '\\(DW\\) proche de 2 : pas d’autocorrélation ; proche de 0 : autocorrélation positive ; proche de 4 : négative.',
+             r"""Statistique \(DW\) proche de 2 : pas d’autocorrélation ; proche de 0 : autocorrélation positive ; proche de 4 : négative.""",
              'Il existe une zone d’incertitude entre \\(d_L\\) et \\(d_U\\) ; le test n’est pas valable avec la variable expliquée retardée (on utilise alors le test de Durbin).'],
     qcm=[('\\(DW=0{,}6\\) suggère :', ['une autocorrélation positive', 'une autocorrélation négative', 'l’absence d’autocorrélation', 'de l’hétéroscédasticité'], 0,
           '\\(\\widehat\\rho\\approx 1-0{,}6/2=0{,}7\\).'),
@@ -675,7 +675,7 @@ P['B.3.1'] = dict(
              'Décomposition : variance totale = variance inter-groupes + variance intra-groupes ; \\(F=\\frac{\\text{SCE}_{\\text{inter}}/(k-1)}{\\text{SCR}_{\\text{intra}}/(n-k)}\\).',
              'Préalables : normalité (Shapiro-Wilk) et égalité des variances (Levene) ; après un rejet, comparaisons deux à deux (Tukey).'],
     qcm=[('L’ANOVA à un facteur teste :', ['l’égalité des variances', 'l’égalité des moyennes entre groupes', 'l’indépendance de deux variables qualitatives', 'la normalité'], 1,
-          '\\((H_0)\\) : toutes les moyennes de groupe sont égales.'),
+          r"""Hypothèse nulle \((H_0)\) : toutes les moyennes de groupe sont égales."""),
          ('À quoi sert le test de Levene ?', ['Tester l’égalité des variances entre groupes', 'Tester la normalité', 'Comparer les moyennes deux à deux', 'Tester l’interaction'], 0,
           'L’homoscédasticité entre groupes est une hypothèse de l’ANOVA.'),
          ('Avec 4 groupes et 40 observations, la statistique \\(F\\) a pour degrés de liberté :', ['(4, 40)', '(3, 36)', '(3, 39)', '(4, 36)'], 1,

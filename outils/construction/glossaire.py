@@ -237,7 +237,7 @@ G += [
     ('loi-grands-nombres', 'Loi des grands nombres', 'law of large numbers', ['loi des grands nombres'], '1.4.3',
      'La moyenne empirique d’observations indépendantes et de même loi converge vers leur espérance.'),
     ('tcl', 'Théorème central limite', 'central limit theorem', ['théorème central limite', 'théorème de la limite centrée'], '4.1.1',
-     'Pour \\(n\\) grand, la moyenne empirique standardisée \\(\\sqrt n(\\overline{X}-\\mu)/\\sigma\\) suit approximativement une loi \\(\\mathcal N(0,1)\\).'),
+     'Pour \\(n\\) grand, la moyenne empirique standardisée \\(\\sqrt n(\\overline{\\textbf{X}}-\\mu)/\\sigma\\) suit approximativement une loi \\(\\mathcal N(0,1)\\).'),
     ('vecteur-gaussien', 'Vecteur gaussien', 'Gaussian vector', ['vecteur gaussien', 'vecteurs gaussiens'], '4.1.1',
      'Vecteur aléatoire dont toute combinaison linéaire des composantes suit une loi normale ; ses composantes non corrélées sont indépendantes.'),
     ('matrice-variance-covariance', 'Matrice de variance-covariance', 'variance-covariance matrix', ['matrice de variance-covariance', 'matrice de variances-covariances'], '1.4.2',

@@ -75,7 +75,7 @@ Les valeurs de Shapley vérifient les propriétés suivantes :
 \begin{itemize}[leftmargin=*]
 \item Leur somme est l'écart entre la prédiction et la prédiction moyenne : $\sum_{j=1}^p\varphi_j=\widehat{f}(\textbf{x})-v(\emptyset)$.
 \item Une variable dont la contribution marginale est nulle quelle que soit la partie $S$ a une valeur de Shapley nulle.
-\item Pour un modèle linéaire $\widehat{f}(\textbf{x})=b_0+\sum_{k=1}^pb_kx_k$, on a $\varphi_j=b_j\left(x_j-\overline{x}_j\right)$, où $\overline{x}_j$ est la moyenne de la $j$-ème variable sur les individus de référence.
+\item Pour un modèle linéaire $\widehat{f}(\textbf{x})=b_0+\sum_{k=1}^pb_kx_k$, on a $\varphi_j=b_j\left(x_j-\overline{\textbf{x}}_j\right)$, où $\overline{\textbf{x}}_j$ est la moyenne de la $j$-ème variable sur les individus de référence.
 \end{itemize}
 \end{prop}
 
@@ -83,7 +83,7 @@ Les valeurs de Shapley vérifient les propriétés suivantes :
 \begin{itemize}[leftmargin=*]
 \item \textsc{Somme.} Pour un ordre donné des variables, la somme des contributions marginales successives est télescopique : elle vaut $v(N)-v(\emptyset)$. La valeur de Shapley de chaque variable étant sa contribution moyenne sur tous les ordres, la somme des valeurs de Shapley est la moyenne de ces sommes, soit $v(N)-v(\emptyset)$.
 \item \textsc{Variable sans effet.} Toutes les différences de la définition sont nulles.
-\item \textsc{Modèle linéaire.} On a $v(S)=b_0+\sum_{k\in S}b_kx_k+\sum_{k\notin S}b_k\overline{x}_k$. Pour toute partie $S$ ne contenant pas $j$, la contribution marginale $v(S\cup\{j\})-v(S)$ vaut donc $b_j\left(x_j-\overline{x}_j\right)$. Comme les poids de la définition sont des proportions d'ordres, leur somme vaut 1, d'où le résultat.
+\item \textsc{Modèle linéaire.} On a $v(S)=b_0+\sum_{k\in S}b_kx_k+\sum_{k\notin S}b_k\overline{\textbf{x}}_k$. Pour toute partie $S$ ne contenant pas $j$, la contribution marginale $v(S\cup\{j\})-v(S)$ vaut donc $b_j\left(x_j-\overline{\textbf{x}}_j\right)$. Comme les poids de la définition sont des proportions d'ordres, leur somme vaut 1, d'où le résultat.
 \end{itemize}
 \end{proof}
 

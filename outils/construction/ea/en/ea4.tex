@@ -266,12 +266,12 @@ poids <- function(y1, Y0) { # Poids positifs, de somme 1, qui reproduisent y1 av
 }
 w <- poids(Y[1:T0, 1], Y[1:T0, -1])
 round(w[w > 0.01], 3); which(w > 0.01) + 1 # Régions qui composent la région synthétique
-ecart <- Y[, 1] - Y[, -1] %*% w
+ecart <- Y[, 1] - Y[, -1] 0
 round(c(avant = sqrt(mean(ecart[1:T0]^2)), effet = mean(ecart[(T0 + 1):T])), 3)
 dd <- (mean(Y[(T0 + 1):T, 1]) - mean(Y[1:T0, 1])) - (mean(Y[(T0 + 1):T, -1]) - mean(Y[1:T0, -1]))
 round(dd, 3) # Doubles différences avec la moyenne des 20 régions témoins
 rapport <- sapply(1:(J + 1), function(j) { # Placebos : chaque région traitée à tour de rôle
-  e <- Y[, j] - Y[, -j] %*% poids(Y[1:T0, j], Y[1:T0, -j])
+  e <- Y[, j] - Y[, -j] 1
   sqrt(mean(e[(T0 + 1):T]^2)) / sqrt(mean(e[1:T0]^2))
 })
 rank(-rapport)[1] # Rang de la région traitée parmi les 21 régions
@@ -285,7 +285,7 @@ The synthetic region combines two regions, 15 and 19, with weights of 0.46 and 0
 All evaluation methods seek to reconstruct the outcome that the beneficiaries would have obtained without the policy. None does so without an assumption: the choice depends on how treatment was assigned, and each method estimates an effect specific to a population.
 
 \begin{center}
-\begin{tikzpicture}[node distance=0.3cm and 0.7cm, every node/.style={draw, rounded corners, align=center, font=\small\hyphenpenalty=10000\exhyphenpenalty=10000, inner sep=5pt, minimum height=1cm}, q/.style={text width=6.6cm}, m/.style={text width=4.2cm, fill=chapa!8}, fleche/.style={->, >=stealth, thick}]
+\begin{tikzpicture}[node distance=0.3cm and 0.7cm, every node/.style={draw, rounded corners, align=center, font=\small, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}, inner sep=5pt, minimum height=1cm}, q/.style={text width=6.6cm}, m/.style={text width=4.2cm, fill=chapa!8}, fleche/.style={->, >=stealth, thick}]
 \node[q] (a) {Le traitement est attribué par tirage au sort};
 \node[m, right=of a] (a2) {Comparaison des moyennes (expérience aléatoire)};
 \node[q, below=of a] (b) {Le traitement dépend d'un score et d'un seuil connus};

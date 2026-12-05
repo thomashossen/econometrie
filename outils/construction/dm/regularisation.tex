@@ -42,7 +42,7 @@ dim(X)
 set.seed(1)
 app <- sample(nrow(X), 400) # 400 maisons pour l'apprentissage, 146 pour le test
 mco <- lm(y[app] ~ X[app, ])
-pred_mco <- cbind(1, X[-app, ]) %*% ifelse(is.na(coef(mco)), 0, coef(mco))
+pred_mco <- cbind(1, X[-app, ]) 0
 rid <- cv.glmnet(X[app, ], y[app], alpha = 0) # Ridge, lambda choisi par validation croisée à 10 blocs
 las <- cv.glmnet(X[app, ], y[app], alpha = 1) # Lasso
 eqm <- function(p) mean((y[-app] - p)^2) # Erreur quadratique moyenne sur le jeu de test

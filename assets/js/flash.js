@@ -173,7 +173,7 @@
     return {
       enonce: p('On observe \\(\\textbf{X}=(' + D.X.join(',') + ')\\) et \\(\\textbf{Y}=(' + D.Y.join(',') + ')\\). Calculer \\(\\overline{\\textbf{X}}\\), \\(\\overline{\\textbf{Y}}\\), \\(\\widetilde{\\textbf{Var}}(\\textbf{X})\\) et \\(\\widetilde{\\textbf{Cov}}(\\textbf{X},\\textbf{Y})\\) (convention en \\(1/n\\)).'),
       champs: [num(M.mx, '\\overline{\\textbf{X}}'), num(M.my, '\\overline{\\textbf{Y}}'), num(M.vx, '\\widetilde{\\textbf{Var}}(\\textbf{X})'), num(M.c, '\\widetilde{\\textbf{Cov}}(\\textbf{X},\\textbf{Y})')],
-      corrige: p('\\(\\overline{\\textbf{X}}=' + tx(M.mx) + '\\) et \\(\\overline{\\textbf{Y}}=' + tx(M.my) + '\\). Par Kœnig-Huygens :') +
+      corrige: p('On a \\(\\overline{\\textbf{X}}=' + tx(M.mx) + '\\) et \\(\\overline{\\textbf{Y}}=' + tx(M.my) + '\\). Par Kœnig-Huygens :') +
         '\\[\\widetilde{\\textbf{Var}}(\\textbf{X})=\\overline{\\textbf{X}^2}-\\overline{\\textbf{X}}^2=' + tx(M.vx + M.mx * M.mx) + '-' + tx(M.mx * M.mx) + '=' + tx(M.vx) + '\\]' +
         '\\[\\widetilde{\\textbf{Cov}}(\\textbf{X},\\textbf{Y})=\\overline{\\textbf{XY}}-\\overline{\\textbf{X}}\\,\\overline{\\textbf{Y}}=' + tx(M.c + M.mx * M.my) + '-' + par(M.mx * M.my) + '=' + tx(M.c) + '\\]'
     };
@@ -391,9 +391,9 @@
     var i = R.int(0, 3);
     return {
       enonce: p('Une variable prend les valeurs \\(' + x.join(',\\ ') + '\\) sur quatre individus. Calculer sa moyenne, son écart-type (convention en \\(1/n\\)), puis la valeur centrée réduite de l’individu ' + (i + 1) + '.'),
-      champs: [num(m, '\\overline{x}'), num(sd, 's', 0.005), num((x[i] - m) / sd, 'z_' + (i + 1), 0.005)],
-      corrige: p('\\(\\overline{x}=' + tx(m) + '\\), \\(s^2=\\frac{1}{4}\\sum(x_j-\\overline{x})^2=' + tx(v) + '\\), donc \\(s=' + tx(sd, 4) + '\\).') +
-        '\\[z_' + (i + 1) + '=\\frac{x_' + (i + 1) + '-\\overline{x}}{s}=\\frac{' + x[i] + '-' + tx(m) + '}{' + tx(sd, 4) + '}=' + tx((x[i] - m) / sd, 4) + '\\]'
+      champs: [num(m, '\\overline{\\textbf{x}}'), num(sd, 's', 0.005), num((x[i] - m) / sd, 'z_' + (i + 1), 0.005)],
+      corrige: p('On a \\(\\overline{\\textbf{x}}=' + tx(m) + '\\), \\(s^2=\\frac{1}{4}\\sum(x_j-\\overline{\\textbf{x}})^2=' + tx(v) + '\\), donc \\(s=' + tx(sd, 4) + '\\).') +
+        '\\[z_' + (i + 1) + '=\\frac{x_' + (i + 1) + '-\\overline{\\textbf{x}}}{s}=\\frac{' + x[i] + '-' + tx(m) + '}{' + tx(sd, 4) + '}=' + tx((x[i] - m) / sd, 4) + '\\]'
     };
   } };
 

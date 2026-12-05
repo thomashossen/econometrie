@@ -75,7 +75,7 @@ Shapley values have the following properties:
 \begin{itemize}[leftmargin=*]
 \item Their sum is the gap between the prediction and the average prediction: $\sum_{j=1}^p\varphi_j=\widehat{f}(\textbf{x})-v(\emptyset)$.
 \item A variable whose marginal contribution is zero whatever the subset $S$ has a zero Shapley value.
-\item For a linear model $\widehat{f}(\textbf{x})=b_0+\sum_{k=1}^pb_kx_k$, we have $\varphi_j=b_j\left(x_j-\overline{x}_j\right)$, where $\overline{x}_j$ is the mean of the $j$-th variable over the reference individuals.
+\item For a linear model $\widehat{f}(\textbf{x})=b_0+\sum_{k=1}^pb_kx_k$, we have $\varphi_j=b_j\left(x_j-\overline{\textbf{x}}_j\right)$, where $\overline{\textbf{x}}_j$ is the mean of the $j$-th variable over the reference individuals.
 \end{itemize}
 \end{prop}
 
@@ -83,7 +83,7 @@ Shapley values have the following properties:
 \begin{itemize}[leftmargin=*]
 \item \textsc{Sum.} For a given order of the variables, the sum of the successive marginal contributions telescopes: it equals $v(N)-v(\emptyset)$. Since the Shapley value of each variable is its average contribution over all orders, the sum of the Shapley values is the mean of these sums, that is $v(N)-v(\emptyset)$.
 \item \textsc{Variable without effect.} All the differences in the definition are zero.
-\item \textsc{Linear model.} We have $v(S)=b_0+\sum_{k\in S}b_kx_k+\sum_{k\notin S}b_k\overline{x}_k$. For every subset $S$ not containing $j$, the marginal contribution $v(S\cup\{j\})-v(S)$ therefore equals $b_j\left(x_j-\overline{x}_j\right)$. Since the weights of the definition are proportions of orders, their sum equals 1, hence the result.
+\item \textsc{Linear model.} We have $v(S)=b_0+\sum_{k\in S}b_kx_k+\sum_{k\notin S}b_k\overline{\textbf{x}}_k$. For every subset $S$ not containing $j$, the marginal contribution $v(S\cup\{j\})-v(S)$ therefore equals $b_j\left(x_j-\overline{\textbf{x}}_j\right)$. Since the weights of the definition are proportions of orders, their sum equals 1, hence the result.
 \end{itemize}
 \end{proof}
 

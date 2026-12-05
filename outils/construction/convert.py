@@ -321,6 +321,10 @@ def _note_assurance(m):
 
 
 RETOUCHES.append(('chap05_master.tex', r'(\$Y\$ continue)\*\)(.*?)\\rule\{2in\}\{0\.5pt\}\s*\\setstretch\{1\.0\}\s*\\footnotesize\{\* (.*?)\}\s*\\end\{appli\}', _note_assurance))
+# 5.1.3 : l'application à l'assurance forme une partie à elle seule (« Une application à l'assurance ») : sans étiquette « Exemple d'application »
+RETOUCHES.append(('chap05_master.tex', r'\\begin\{appli\}\s*(Les résultats liés aux espérances conditionnelles.*?)\\end\{appli\}', r'\1'))
+# 5.3.1 : de même pour « Une application au modèle logit »
+RETOUCHES.append(('chap05_master.tex', r"\\begin\{appli\}\s*(Dans l'exercice \\ref\{chap24\}.*?)\\end\{appli\}", r'\1'))
 # Économétrie 3.6.2 : deux retours à la ligne manquants dans les calculs de MP et de PM
 RETOUCHES.append(('chap03_modele_lineaire_multiple.tex', r'(\\textbf\{X\}\^T)\n(&=)', r'\1\\\\\n\2'))
 # Économétrie appliquée 1.3 : l'encadré « Ce qu'il faut retenir du chapitre » est repris dans la page de conclusion 1.4 (plus/fiche_ea1.tex)
@@ -716,6 +720,10 @@ def main():
                 if ancien not in src:
                     print('RETOUCHE SANS EFFET', fname, ancien[:60])
                 src = src.replace(ancien, nouveau)
+        # notations communes à tous les cours (après les retouches, qui citent le LaTeX d'origine)
+        for f_, pat, rep in RS.NOTATIONS:
+            if f_ in (fname, '*'):
+                src = re.sub(pat, rep, src)
         if fname == 'chap98_intro_ia.tex':
             src = IA._B1.traiter(src)
         # chemins de travail personnels dans les codes : remplacés par un dossier neutre

@@ -17,7 +17,7 @@ Q['1.1.4'] = [('Quel outil mathématique est indispensable pour écrire le modè
                'Le modèle multiple s’écrit \\(\\textbf{Y}=\\textbf{Xb}+\\textbf{u}\\) : tout repose sur le calcul matriciel.'),
               ('Pour minimiser une somme de carrés par rapport à deux paramètres, on utilise :', ['des dérivées partielles', 'des intégrales doubles', 'des suites récurrentes', 'des nombres premiers'], 0,
                'On annule les dérivées partielles (conditions du premier ordre), puis on vérifie la convexité.')]
-Q['1.2.3'] = [('Une matrice de projection orthogonale \\(\\textbf{P}\\) vérifie :', ['\\(\\textbf{P}^2=\\textbf{P}\\) et \\(\\textbf{P}^T=\\textbf{P}\\)', '\\(\\textbf{P}^2=\\textbf{I}\\)', '\\(\\textbf{P}^T=\\textbf{P}^{-1}\\) seulement', '\\(\\det\\textbf{P}=1\\)'], 0,
+Q['1.2.3'] = [('Une matrice de projection orthogonale \\(\\textbf{P}\\) vérifie :', ['\\(\\textbf{P}^2=\\textbf{P}\\) et \\(\\textbf{P}^T=\\textbf{P}\\)', '\\(\\textbf{P}^2=\\textbf{I}\\)', r"""\(\textbf{P}^T=\textbf{P}^{-1}\) seulement""", '\\(\\det\\textbf{P}=1\\)'], 0,
                'Elle est idempotente (projeter deux fois revient à projeter une fois) et symétrique.'),
               ('Deux vecteurs orthogonaux ont un produit scalaire :', ['égal à 1', 'nul', 'négatif', 'égal au produit de leurs normes'], 1,
                'C’est la définition de l’orthogonalité.')]
@@ -33,7 +33,7 @@ Q['1.4.1'] = [('Deux variables aléatoires indépendantes ont une covariance :',
                'L’indépendance implique la covariance nulle ; la réciproque est fausse en général.'),
               ('Une covariance nulle entre deux variables implique leur indépendance.', VF, 1,
                'Faux en général : la covariance ne mesure que la dépendance linéaire. C’est vrai pour un vecteur gaussien.')]
-Q['1.4.2'] = [('\\(\\mathbf{Var}(aX+b)\\) vaut :', ['\\(a\\mathbf{Var}(X)+b\\)', '\\(a^2\\mathbf{Var}(X)\\)', '\\(a^2\\mathbf{Var}(X)+b\\)', '\\(\\mathbf{Var}(X)\\)'], 1,
+Q['1.4.2'] = [(r"""La quantité \(\mathbf{Var}(aX+b)\) vaut :""", ['\\(a\\mathbf{Var}(X)+b\\)', '\\(a^2\\mathbf{Var}(X)\\)', '\\(a^2\\mathbf{Var}(X)+b\\)', '\\(\\mathbf{Var}(X)\\)'], 1,
                'Une constante ajoutée ne change pas la dispersion ; le facteur sort au carré.')]
 Q['1.4.3'] = [('La loi des grands nombres dit que la moyenne empirique de variables i.i.d. :', ['suit exactement une loi normale', 'converge vers l’espérance commune', 'est toujours sans biais', 'diverge'], 1,
                'C’est la convergence (en probabilité) de la moyenne empirique vers l’espérance.'),
@@ -81,7 +81,7 @@ Q['2.5.2'] = [('Si l’on quadruple la taille de l’échantillon, toutes choses
                'La variance est en \\(1/n\\), l’erreur-type en \\(1/\\sqrt{n}\\).')]
 Q['2.5.3'] = [('Les résidus des MCO sont, en général :', ['indépendants et de même variance', 'corrélés entre eux et de variances différentes', 'tous nuls', 'égaux aux perturbations'], 1,
                'Même sous homoscédasticité des perturbations, la variance d’un résidu dépend de l’effet de levier du point.'),
-              ('Un point très éloigné de \\(\\overline{X}\\) a un résidu de variance :', ['plus grande', 'plus petite', 'identique', 'nulle'], 1,
+              ('Un point très éloigné de \\(\\overline{\\textbf{X}}\\) a un résidu de variance :', ['plus grande', 'plus petite', 'identique', 'nulle'], 1,
                'La droite passe près des points à fort levier : leur résidu varie moins.')]
 Q['2.6.1'] = [('Dans un modèle sans constante, le \\(R^2\\) usuel :', ['peut sortir de \\([0,1]\\)', 'vaut toujours 1', 'est toujours plus grand', 'vaut \\(r^2\\)'], 0,
                'L’équation d’analyse de la variance n’est plus vérifiée sans constante.'),
@@ -110,8 +110,8 @@ Q['3.1.3'] = [('La multicolinéarité stricte rend :', ['\\(\\textbf{X}^T\\textb
 Q['3.2.1'] = [('L’estimateur des MCO du modèle multiple s’écrit :', ['\\(\\textbf{X}^T\\textbf{Y}\\)', '\\((\\textbf{X}^T\\textbf{X})^{-1}\\textbf{X}^T\\textbf{Y}\\)', '\\(\\textbf{X}^{-1}\\textbf{Y}\\)', '\\((\\textbf{X}\\textbf{X}^T)^{-1}\\textbf{Y}\\)'], 1,
                'On résout les équations normales \\(\\textbf{X}^T\\textbf{X}\\widehat{\\textbf{b}}=\\textbf{X}^T\\textbf{Y}\\).')]
 Q['3.2.2'] = [('Dans le modèle multiple avec constante, le point moyen vérifie l’équation estimée.', VF, 0,
-               'La première équation normale garantit que \\(\\overline{Y}=\\widehat{b}_0+\\widehat{b}_1\\overline{X}_1+\\dots+\\widehat{b}_k\\overline{X}_k\\).'),
-              ('\\(\\textbf{X}^T\\widehat{\\textbf{u}}\\) vaut :', ['\\(\\textbf{0}\\)', '\\(\\textbf{Y}\\)', '\\(\\widehat{\\textbf{b}}\\)', '\\(\\textbf{I}\\)'], 0,
+               'La première équation normale garantit que \\(\\overline{\\textbf{Y}}=\\widehat{b}_0+\\widehat{b}_1\\overline{\\textbf{X}}_1+\\dots+\\widehat{b}_k\\overline{\\textbf{X}}_k\\).'),
+              (r"""La quantité \(\textbf{X}^T\widehat{\textbf{u}}\) vaut :""", ['\\(\\textbf{0}\\)', '\\(\\textbf{Y}\\)', '\\(\\widehat{\\textbf{b}}\\)', '\\(\\textbf{I}\\)'], 0,
                'Les résidus sont orthogonaux à toutes les colonnes de \\(\\textbf{X}\\).')]
 Q['3.2.3'] = [('La matrice \\(\\textbf{P}_X=\\textbf{X}(\\textbf{X}^T\\textbf{X})^{-1}\\textbf{X}^T\\) transforme \\(\\textbf{Y}\\) en :', ['\\(\\widehat{\\textbf{u}}\\)', '\\(\\widehat{\\textbf{Y}}\\)', '\\(\\widehat{\\textbf{b}}\\)', '\\(\\textbf{X}\\)'], 1,
                'C’est la matrice de projection sur l’espace engendré par les colonnes de \\(\\textbf{X}\\).'),
@@ -243,12 +243,12 @@ R['5.1.2'] = ['La loi d’un vecteur aléatoire est décrite par sa loi jointe ;
               'Deux variables sont indépendantes si, et seulement si, leur loi jointe est le produit de leurs lois marginales.']
 Q['5.1.2'] = [('Connaître les lois marginales de \\(X\\) et de \\(Y\\) suffit à connaître leur loi jointe.', VF, 1,
                'Il faut en plus connaître leur dépendance ; c’est suffisant seulement si elles sont indépendantes.')]
-R['5.1.3'] = ['\\(\\mathbb{E}[X\\mid Y]\\) est une variable aléatoire, fonction de \\(Y\\), et non un nombre.',
+R['5.1.3'] = [r"""Ici, \(\mathbb{E}[X\mid Y]\) est une variable aléatoire, fonction de \(Y\), et non un nombre.""",
               'Théorème de l’espérance totale : \\(\\mathbb{E}\\big[\\mathbb{E}[X\\mid Y]\\big]=\\mathbb{E}[X]\\).',
               'L’espérance conditionnelle est la meilleure prévision de \\(X\\) par une fonction de \\(Y\\), au sens de l’erreur quadratique.']
-Q['5.1.3'] = [('\\(\\mathbb{E}\\big[\\mathbb{E}[X\\mid Y]\\big]\\) vaut :', ['\\(\\mathbb{E}[Y]\\)', '\\(\\mathbb{E}[X]\\)', '\\(X\\)', '0'], 1,
+Q['5.1.3'] = [(r"""La quantité \(\mathbb{E}\big[\mathbb{E}[X\mid Y]\big]\) vaut :""", ['\\(\\mathbb{E}[Y]\\)', '\\(\\mathbb{E}[X]\\)', '\\(X\\)', '0'], 1,
                'C’est le théorème de l’espérance totale.'),
-              ('\\(\\mathbb{E}[X\\mid Y]\\) est :', ['un nombre réel', 'une variable aléatoire fonction de \\(Y\\)', 'une variable aléatoire fonction de \\(X\\) seule', 'une probabilité'], 1,
+              (r"""La quantité \(\mathbb{E}[X\mid Y]\) est :""", ['un nombre réel', 'une variable aléatoire fonction de \\(Y\\)', 'une variable aléatoire fonction de \\(X\\) seule', 'une probabilité'], 1,
                'Elle vaut \\(g(Y)\\), où \\(g(y)=\\mathbb{E}[X\\mid Y=y]\\).')]
 R['5.1.4'] = ['Un régresseur est exogène s’il n’est pas corrélé aux perturbations ; sinon il est endogène et les MCO sont biaisés et non convergents.',
               'L’endogénéité a trois sources classiques : erreurs de mesure, variables omises et simultanéité.']
@@ -405,7 +405,7 @@ R['D.1.2'] = ['Logit : \\(\\ln\\big(p_i/(1-p_i)\\big)=\\textbf{x}_i^T\\textbf{b}
               'Une hausse d’une unité de \\(X_j\\) multiplie la cote par \\(\\mathrm{e}^{b_j}\\), le rapport des cotes (odds ratio).',
               'La fonction logistique vérifie \\(\\Lambda^{\\prime}=\\Lambda(1-\\Lambda)\\).']
 Q['D.1.2'] = [('Dans un logit, \\(b_j=0{,}7\\). Une hausse d’une unité de \\(X_j\\) multiplie la cote par environ :', ['0,7', '1,7', '2,0', '7'], 2,
-               '\\(\\mathrm{e}^{0{,}7}\\approx 2{,}01\\) : la cote double.'),
+               r"""On a \(\mathrm{e}^{0{,}7}\approx 2{,}01\) : la cote double."""),
               ('Un coefficient négatif dans un logit signifie que la probabilité de l’événement diminue quand la variable augmente.', VF, 0,
                'L’effet marginal \\(p(1-p)b_j\\) a le signe de \\(b_j\\).'),
               ('Une cote de 3 correspond à une probabilité de :', ['0,25', '0,33', '0,75', '3'], 2,
@@ -421,7 +421,7 @@ R['D.1.4'] = ['Effet marginal : \\(\\partial\\mathbb{P}(Y_i=1)/\\partial X_j=f(\
 Q['D.1.4'] = [('Dans un logit, pour quel individu l’effet marginal de \\(X_j\\) est-il le plus fort ?', ['celui dont la probabilité prédite vaut \\(1/2\\)', 'celui dont la probabilité vaut 0,99', 'celui dont la probabilité vaut 0,01', 'il est le même pour tous'], 0,
                '\\(p(1-p)\\) est maximal en \\(p=1/2\\).'),
               ('Avec \\(b_j=0{,}8\\) dans un logit, l’effet marginal maximal de \\(X_j\\) sur la probabilité vaut :', ['0,8', '0,4', '0,2', '0,08'], 2,
-               '\\(b_j/4=0{,}2\\), soit 20 points de probabilité par unité de \\(X_j\\) au maximum.')]
+               r"""On a \(b_j/4=0{,}2\), soit 20 points de probabilité par unité de \(X_j\) au maximum.""")]
 R['D.1.5'] = ['Logit et probit s’estiment par maximum de vraisemblance ; pour le logit, les équations s’écrivent \\(\\sum_i(Y_i-\\widehat{p}_i)\\textbf{x}_i=\\textbf{0}\\).',
               'Avec une constante, la moyenne des probabilités prédites est égale à la fréquence observée.',
               'Le pseudo-\\(R^2\\) de McFadden et le test du rapport de vraisemblance, de loi asymptotique \\(\\chi^2(q)\\), remplacent le \\(R^2\\) et le test de Fisher.']
@@ -444,12 +444,12 @@ Q['D.2.2'] = [('Pour linéariser une courbe logistique de saturation \\(a\\) con
 R['D.3.1'] = ['Le test de Chow teste l’égalité de tous les coefficients entre deux sous-échantillons (deux périodes, deux groupes).',
               'Il suppose la même variance des perturbations dans les deux sous-échantillons et une date de rupture choisie a priori.']
 Q['D.3.1'] = [('L’hypothèse nulle du test de Chow est :', ['les deux sous-échantillons ont la même taille', 'les coefficients sont les mêmes dans les deux sous-échantillons', 'les perturbations sont normales', 'il y a une rupture'], 1,
-               '\\((H_0):\\textbf{b}_1=\\textbf{b}_2\\), c’est-à-dire la stabilité.')]
+               r"""On teste \((H_0):\textbf{b}_1=\textbf{b}_2\), c’est-à-dire la stabilité.""")]
 R['D.3.2'] = ['La statistique \\(F=[(\\text{SCR}_{\\text{c}}-\\text{SCR}_1-\\text{SCR}_2)/K]\\,/\\,[(\\text{SCR}_1+\\text{SCR}_2)/(n-2K)]\\) suit une loi \\(\\mathcal{F}(K,n-2K)\\) sous l’hypothèse de stabilité.',
               'C’est un test de Fisher : le modèle contraint est la régression sur tout l’échantillon, le modèle non contraint les deux régressions séparées.']
 Q['D.3.2'] = [('Avec \\(n=60\\) et \\(K=3\\), la statistique de Chow suit sous \\((H_0)\\) une loi de Fisher à :', ['\\((3,57)\\) degrés de liberté', '\\((3,54)\\) degrés de liberté', '\\((6,54)\\) degrés de liberté', '\\((2,57)\\) degrés de liberté'], 1,
-               '\\(K=3\\) contraintes et \\(n-2K=54\\) degrés de liberté au dénominateur.'),
-              ('\\(\\text{SCR}_{\\text{c}}=120\\), \\(\\text{SCR}_1=40\\), \\(\\text{SCR}_2=50\\), \\(n=60\\), \\(K=3\\). La statistique de Chow vaut :', ['3', '6', '10', '30'], 1,
+               r"""On a \(K=3\) contraintes et \(n-2K=54\) degrés de liberté au dénominateur."""),
+              (r"""On a \(\text{SCR}_{\text{c}}=120\), \(\text{SCR}_1=40\), \(\text{SCR}_2=50\), \(n=60\), \(K=3\). La statistique de Chow vaut :""", ['3', '6', '10', '30'], 1,
                '\\(\\dfrac{(120-90)/3}{90/54}=\\dfrac{10}{5/3}=6\\).')]
 R['D.3.3'] = ['Le test de Chow équivaut au test de Fisher de nullité des coefficients de l’indicatrice de groupe et de ses interactions avec chaque régresseur.',
               'Cette écriture permet de voir quels coefficients changent et de tester la stabilité d’une partie seulement d’entre eux.']
@@ -481,7 +481,7 @@ R['D.6.1'] = ['Modèles emboîtés : test de Fisher ou du rapport de vraisemblan
               'On ne compare que des modèles qui expliquent la même variable sur les mêmes observations.']
 Q['D.6.1'] = [('Un modèle en niveau et un modèle où un régresseur est remplacé par son logarithme sont :', ['emboîtés', 'non emboîtés', 'identiques', 'incomparables'], 1,
                'Aucun des deux n’est un cas particulier de l’autre : le test de Fisher ne s’applique pas.')]
-R['D.6.2'] = ['\\(\\text{AIC}=n\\ln(\\text{SCR}/n)+2K\\) et \\(\\text{BIC}=n\\ln(\\text{SCR}/n)+K\\ln n\\) : on retient le modèle au critère le plus faible.',
+R['D.6.2'] = [r"""On a \(\text{AIC}=n\ln(\text{SCR}/n)+2K\) et \(\text{BIC}=n\ln(\text{SCR}/n)+K\ln n\) : on retient le modèle au critère le plus faible.""",
               'Le BIC pénalise davantage les coefficients dès que \\(n\\geq 8\\) et choisit des modèles plus parcimonieux.']
 Q['D.6.2'] = [('Entre deux modèles, on retient celui dont l’AIC est :', ['le plus élevé', 'le plus faible', 'le plus proche de 0', 'positif'], 1,
                'Un critère faible traduit un bon compromis entre ajustement et parcimonie.'),
@@ -509,7 +509,7 @@ R['1.3.1c'] = ['Développement limité à l’ordre 1 : \\(f(a+h)=f(a)+f^{\\prim
                'Les solutions de \\(y^{\\prime}=ay\\) sont les fonctions \\(t\\mapsto C\\mathrm{e}^{at}\\), où \\(C\\) est un réel.',
                'Intégrale : \\(\\int_a^b f(x)\\,\\mathrm{d}x=F(b)-F(a)\\) pour toute primitive \\(F\\) de \\(f\\) ; \\(\\int_1^{+\\infty}\\mathrm{d}x/x^\\alpha\\) converge si et seulement si \\(\\alpha>1\\).']
 Q['1.3.1c'] = [('Un prix passe de 100 à 103. La variation de son logarithme vaut environ :', ['0,03', '0,3', '3', '1,03'], 0,
-                '\\(\\ln(1{,}03)\\approx 0{,}03\\) : une variation de logarithme se lit comme un taux de croissance.'),
+                r"""On a \(\ln(1{,}03)\approx 0{,}03\) : une variation de logarithme se lit comme un taux de croissance."""),
                ('Une primitive de \\(x\\mapsto 2x\\,\\mathrm{e}^{x^2}\\) est :', ['\\(x\\mapsto\\mathrm{e}^{x^2}\\)', '\\(x\\mapsto x^2\\mathrm{e}^{x^2}\\)', '\\(x\\mapsto 2\\mathrm{e}^{x^2}\\)', '\\(x\\mapsto\\mathrm{e}^{2x}\\)'], 0,
                 'La fonction est de la forme \\(u^{\\prime}\\mathrm{e}^{u}\\), avec \\(u(x)=x^2\\).')]
 R['1.3.2a'] = ['Différentielle totale : \\(\\mathrm{d}f=\\sum_i\\frac{\\partial f}{\\partial x_i}\\,\\mathrm{d}x_i\\) ; une dérivée partielle mesure un effet toutes choses égales par ailleurs.',
@@ -520,7 +520,7 @@ Q['1.3.2a'] = [('La fonction de production \\(F(K,L)=K^{0{,}3}L^{0{,}6}\\) a des
                ('Le long de la courbe d’indifférence \\(xy=10\\), la pente \\(\\mathrm{d}y/\\mathrm{d}x\\) au point \\((2,5)\\) vaut :', ['\\(-2{,}5\\)', '\\(-0{,}4\\)', '\\(2{,}5\\)', '\\(-5\\)'], 0,
                 'Avec \\(U(x,y)=xy\\), la pente vaut \\(-\\frac{\\partial U/\\partial x}{\\partial U/\\partial y}=-\\frac{y}{x}=-\\frac{5}{2}\\).')]
 R['1.4.0a'] = ['Position : moyenne, médiane (robuste aux valeurs extrêmes), quantiles et mode.',
-               'Dispersion : variance \\(\\overline{x^2}-\\overline{x}^{\\,2}\\), écart-type, écart interquartile \\(Q_3-Q_1\\) et coefficient de variation.',
+               'Dispersion : variance \\(\\overline{\\textbf{x}^2}-\\overline{\\textbf{x}}^{\\,2}\\), écart-type, écart interquartile \\(Q_3-Q_1\\) et coefficient de variation.',
                'Histogramme et boîte à moustaches pour une variable quantitative ; diagramme en barres pour une variable qualitative.']
 Q['1.4.0a'] = [('On multiplie par dix le revenu le plus élevé d’un échantillon. Quel indicateur ne change pas ?', ['la moyenne', 'la médiane', 'la variance', 'l’étendue'], 1,
                 'La médiane ne dépend que des observations centrales de l’échantillon ordonné.'),
@@ -536,13 +536,13 @@ Q['1.4.2a'] = [('Si \\(X\\) suit la loi \\(\\mathcal N(2,9)\\), la variable \\((
 R['1.4.4'] = ['Un estimateur est sans biais si son espérance est égale au paramètre ; son erreur quadratique moyenne est la somme de sa variance et du carré de son biais.',
               'Le maximum de vraisemblance retient la valeur du paramètre qui rend les données observées les plus vraisemblables.',
               'On rejette \\((H_0)\\) au niveau \\(\\alpha\\) si et seulement si la p-valeur est inférieure à \\(\\alpha\\) ; ne pas rejeter \\((H_0)\\) ne prouve pas qu’elle est vraie.']
-Q['1.4.4'] = [('Un test a une p-valeur de 0,03. Au niveau de 5 % :', ['on rejette \\((H_0)\\)', 'on ne rejette pas \\((H_0)\\)', '\\((H_1)\\) est vraie avec certitude', 'on ne peut pas conclure'], 0,
+Q['1.4.4'] = [('Un test a une p-valeur de 0,03. Au niveau de 5 % :', ['on rejette \\((H_0)\\)', 'on ne rejette pas \\((H_0)\\)', r"""\((H_1)\) est vraie avec certitude""", 'on ne peut pas conclure'], 0,
                'Comme \\(0{,}03<0{,}05\\), la statistique observée est trop extrême pour être compatible avec \\((H_0)\\) à ce niveau.'),
               ('Pour diviser par deux la largeur d’un intervalle de confiance sur une moyenne, il faut multiplier la taille de l’échantillon par :', ['2', '4', '\\(\\sqrt{2}\\)', '8'], 1,
                'La largeur de l’intervalle décroît comme \\(1/\\sqrt{n}\\).')]
 Q.setdefault('1.3.1', []).append(('Quelle est la limite de \\(x^{10}\\mathrm{e}^{-x}\\) lorsque \\(x\\) tend vers \\(+\\infty\\) ?', ['0', '1', '\\(+\\infty\\)', 'elle n’existe pas'], 0,
                                   'Par croissances comparées, l’exponentielle l’emporte sur toute puissance.'))
-Q.setdefault('1.4.2', []).append(('Si \\(\\mathbb{E}[u|X]=0\\), alors :', ['\\(u\\) et \\(X\\) sont indépendantes', '\\(\\mathbb{E}[u]=0\\) et \\(\\mathbf{Cov}(X,u)=0\\)', '\\(\\mathbf{Var}(u)=0\\)', '\\(X\\) est constante'], 1,
+Q.setdefault('1.4.2', []).append(('Si \\(\\mathbb{E}[u|X]=0\\), alors :', [r"""\(u\) et \(X\) sont indépendantes""", '\\(\\mathbb{E}[u]=0\\) et \\(\\mathbf{Cov}(X,u)=0\\)', '\\(\\mathbf{Var}(u)=0\\)', r"""\(X\) est constante"""], 1,
                                   'Cela découle de la loi des espérances itérées ; la réciproque est fausse.'))
 Q.setdefault('1.4.3', []).append(('D’après le théorème central limite, pour \\(n\\) grand, la moyenne empirique de \\(n\\) variables indépendantes de même loi, d’espérance \\(\\mu\\) et de variance \\(\\sigma^2\\), suit approximativement la loi :', ['\\(\\mathcal N(\\mu,\\sigma^2)\\)', '\\(\\mathcal N(\\mu,\\sigma^2/n)\\)', '\\(\\mathcal N(0,1)\\)', 'la loi commune des \\(X_i\\)'], 1,
                                   'Sa variance vaut \\(\\sigma^2/n\\), quelle que soit la loi des \\(X_i\\).'))

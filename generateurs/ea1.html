@@ -1145,7 +1145,7 @@ const I18N = {
 
       <li><div class="q-content">
         <ol>
-        <li><p>Sur les six observations, \\(\\overline{X}=${f(xs.reduce((a, b) => a + b) / 6, 3)}\\), et la pente des moindres carrés vaut \\(\\widehat{b}_{\\text{MCO}}=\\sum(X-\\overline{X})(Y-\\overline{Y})/\\sum(X-\\overline{X})^2\\approx ${f(D.bp, 3)}\\).</p></li>
+        <li><p>Sur les six observations, \\(\\overline{\\textbf{X}}=${f(xs.reduce((a, b) => a + b) / 6, 3)}\\), et la pente des moindres carrés vaut \\(\\widehat{b}_{\\text{MCO}}=\\sum(X-\\overline{\\textbf{X}})(Y-\\overline{\\textbf{Y}})/\\sum(X-\\overline{\\textbf{X}})^2\\approx ${f(D.bp, 3)}\\).</p></li>
         <li><p>Les différences premières valent \\(\\Delta X=(${D.dX.join(';')})\\) et \\(\\Delta Y=(${D.dY.map(v => f(v, 1)).join(';')})\\). D'où :</p>
         \\[\\widehat{b}_{\\Delta}=\\frac{\\sum_i\\Delta X_i\\,\\Delta Y_i}{\\sum_i\\Delta X_i^2}=\\frac{${f(D.dX.reduce((s, v, i) => s + v * D.dY[i], 0), 1)}}{${D.dX.reduce((s, v) => s + v * v, 0)}}\\approx ${f(D.bw, 3)}\\]
         <p>Avec deux périodes, retirer la moyenne de chaque unité revient à travailler sur les différences premières : l'estimateur à effets fixes est le même.</p></li>
@@ -1260,7 +1260,7 @@ const I18N = {
 
       <li><div class="q-content">
         <ol>
-        <li><p>On the six observations, \\(\\overline{X}=${f(xs.reduce((a, b) => a + b) / 6, 3)}\\), and the least squares slope is \\(\\widehat{b}_{\\text{OLS}}=\\sum(X-\\overline{X})(Y-\\overline{Y})/\\sum(X-\\overline{X})^2\\approx ${f(D.bp, 3)}\\).</p></li>
+        <li><p>On the six observations, \\(\\overline{\\textbf{X}}=${f(xs.reduce((a, b) => a + b) / 6, 3)}\\), and the least squares slope is \\(\\widehat{b}_{\\text{OLS}}=\\sum(X-\\overline{\\textbf{X}})(Y-\\overline{\\textbf{Y}})/\\sum(X-\\overline{\\textbf{X}})^2\\approx ${f(D.bp, 3)}\\).</p></li>
         <li><p>The first differences are \\(\\Delta X=(${D.dX.join(',')})\\) and \\(\\Delta Y=(${D.dY.map(v => f(v, 1)).join(',')})\\). Hence:</p>
         \\[\\widehat{b}_{\\Delta}=\\frac{\\sum_i\\Delta X_i\\,\\Delta Y_i}{\\sum_i\\Delta X_i^2}=\\frac{${f(D.dX.reduce((s, v, i) => s + v * D.dY[i], 0), 1)}}{${D.dX.reduce((s, v) => s + v * v, 0)}}\\approx ${f(D.bw, 3)}\\]
         <p>With two periods, removing the mean of each unit amounts to working on first differences: the fixed effects estimator is the same.</p></li>

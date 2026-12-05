@@ -38,10 +38,10 @@ FIN['EA.3.1'] = [(r"""On considère le modèle \(Y_{it}=\alpha_i+bX_{it}+u_{it}\
 (b) En déduire que l'estimateur à effets fixes de \(b\) coïncide avec l'estimateur des moindres carrés de la régression de \(\Delta Y_i\) sur \(\Delta X_i\), sans constante.
 
 (c) Dans les données de mortalité routière, la régression en différences entre 1982 et 1988 donne \(-1{,}04\), et l'estimateur à effets fixes sur les sept années \(-0{,}66\). Pourquoi ces deux estimations peuvent-elles différer ?""",
-                 r"""(a) La moyenne individuelle vaut \(\overline{Y}_i=(Y_{i1}+Y_{i2})/2\), d'où \(Y_{i1}-\overline{Y}_i=-\Delta Y_i/2\) et \(Y_{i2}-\overline{Y}_i=\Delta Y_i/2\). De même pour \(X\).
+                 r"""(a) La moyenne individuelle vaut \(\overline{\textbf{Y}}_i=(Y_{i1}+Y_{i2})/2\), d'où \(Y_{i1}-\overline{\textbf{Y}}_i=-\Delta Y_i/2\) et \(Y_{i2}-\overline{\textbf{Y}}_i=\Delta Y_i/2\). De même pour \(X\).
 
 (b) L'estimateur à effets fixes vaut :
-\[\widehat{b}_{\text{EF}}=\dfrac{\sum_{i=1}^{N}\sum_{t=1}^{2}\left(X_{it}-\overline{X}_i\right)\left(Y_{it}-\overline{Y}_i\right)}{\sum_{i=1}^{N}\sum_{t=1}^{2}\left(X_{it}-\overline{X}_i\right)^2}=\dfrac{\sum_{i=1}^{N}2\times\dfrac{\Delta X_i\Delta Y_i}{4}}{\sum_{i=1}^{N}2\times\dfrac{\Delta X_i^2}{4}}=\dfrac{\sum_{i=1}^{N}\Delta X_i\Delta Y_i}{\sum_{i=1}^{N}\Delta X_i^2}\]
+\[\widehat{b}_{\text{EF}}=\dfrac{\sum_{i=1}^{N}\sum_{t=1}^{2}\left(X_{it}-\overline{\textbf{X}}_i\right)\left(Y_{it}-\overline{\textbf{Y}}_i\right)}{\sum_{i=1}^{N}\sum_{t=1}^{2}\left(X_{it}-\overline{\textbf{X}}_i\right)^2}=\dfrac{\sum_{i=1}^{N}2\times\dfrac{\Delta X_i\Delta Y_i}{4}}{\sum_{i=1}^{N}2\times\dfrac{\Delta X_i^2}{4}}=\dfrac{\sum_{i=1}^{N}\Delta X_i\Delta Y_i}{\sum_{i=1}^{N}\Delta X_i^2}\]
 C'est l'estimateur des moindres carrés de la régression de \(\Delta Y_i\) sur \(\Delta X_i\) sans constante.
 
 (c) Avec plus de deux dates, les deux estimateurs diffèrent : les différences premières n'utilisent ici que deux années, l'estimateur à effets fixes les écarts de chaque année à la moyenne de l'État sur les sept années. Ils estiment le même coefficient si le modèle est bien spécifié, mais pondèrent différemment les observations ; un écart important peut aussi signaler un effet qui varie dans le temps ou des erreurs de mesure, auxquelles les différences entre dates éloignées sont moins sensibles.""")]
@@ -53,10 +53,10 @@ FIN_EN['EA.3.1'] = [(r"""Consider the model \(Y_{it}=\alpha_i+bX_{it}+u_{it}\), 
 (b) Deduce that the fixed effects estimator of \(b\) coincides with the least squares estimator of the regression of \(\Delta Y_i\) on \(\Delta X_i\), without a constant.
 
 (c) In the road mortality data, the regression in differences between 1982 and 1988 gives \(-1.04\), and the fixed effects estimator over the seven years \(-0.66\). Why can these two estimates differ?""",
-                    r"""(a) The individual mean is \(\overline{Y}_i=(Y_{i1}+Y_{i2})/2\), hence \(Y_{i1}-\overline{Y}_i=-\Delta Y_i/2\) and \(Y_{i2}-\overline{Y}_i=\Delta Y_i/2\). Likewise for \(X\).
+                    r"""(a) The individual mean is \(\overline{\textbf{Y}}_i=(Y_{i1}+Y_{i2})/2\), hence \(Y_{i1}-\overline{\textbf{Y}}_i=-\Delta Y_i/2\) and \(Y_{i2}-\overline{\textbf{Y}}_i=\Delta Y_i/2\). Likewise for \(X\).
 
 (b) The fixed effects estimator is:
-\[\widehat{b}_{\text{FE}}=\dfrac{\sum_{i=1}^{N}\sum_{t=1}^{2}\left(X_{it}-\overline{X}_i\right)\left(Y_{it}-\overline{Y}_i\right)}{\sum_{i=1}^{N}\sum_{t=1}^{2}\left(X_{it}-\overline{X}_i\right)^2}=\dfrac{\sum_{i=1}^{N}2\times\dfrac{\Delta X_i\Delta Y_i}{4}}{\sum_{i=1}^{N}2\times\dfrac{\Delta X_i^2}{4}}=\dfrac{\sum_{i=1}^{N}\Delta X_i\Delta Y_i}{\sum_{i=1}^{N}\Delta X_i^2}\]
+\[\widehat{b}_{\text{FE}}=\dfrac{\sum_{i=1}^{N}\sum_{t=1}^{2}\left(X_{it}-\overline{\textbf{X}}_i\right)\left(Y_{it}-\overline{\textbf{Y}}_i\right)}{\sum_{i=1}^{N}\sum_{t=1}^{2}\left(X_{it}-\overline{\textbf{X}}_i\right)^2}=\dfrac{\sum_{i=1}^{N}2\times\dfrac{\Delta X_i\Delta Y_i}{4}}{\sum_{i=1}^{N}2\times\dfrac{\Delta X_i^2}{4}}=\dfrac{\sum_{i=1}^{N}\Delta X_i\Delta Y_i}{\sum_{i=1}^{N}\Delta X_i^2}\]
 This is the least squares estimator of the regression of \(\Delta Y_i\) on \(\Delta X_i\) without a constant.
 
 (c) With more than two dates, the two estimators differ: here the first differences use only two years, the fixed effects estimator the deviations of each year from the state's mean over the seven years. They estimate the same coefficient if the model is correctly specified, but weight the observations differently; a large gap may also signal an effect that varies over time or measurement errors, to which differences between distant dates are less sensitive.""")]
@@ -130,7 +130,7 @@ P['EA.3.3'] = dict(
     qcm=[('L’hypothèse des tendances parallèles impose que les deux groupes :', ['aient le même niveau moyen avant la réforme', 'auraient évolué de la même façon en l’absence de la réforme', 'aient le même nombre d’individus', 'soient tirés au hasard'], 1,
           'Les niveaux peuvent différer d’un montant constant ; seule l’évolution contrefactuelle doit être commune.'),
          ('Dans la régression \\(Y_{it}=b_0+b_1D_i+b_2P_t+\\delta D_iP_t+u_{it}\\), le coefficient \\(b_1\\) mesure :', ['l’effet de la politique', 'l’écart entre groupes avant la réforme', 'l’évolution du groupe de contrôle', 'le biais de sélection après la réforme'], 1,
-          '\\(b_2\\) mesure l’évolution du groupe de contrôle et \\(\\delta\\) l’effet de la politique.'),
+          r"""On remarque que \(b_2\) mesure l’évolution du groupe de contrôle et \(\delta\) l’effet de la politique."""),
          ('Dans la simulation du cours, la comparaison avant-après du groupe traité surestime l’effet de l’aide parce que :', ['l’aide est mal mesurée', 'elle inclut la tendance commune à toutes les entreprises', 'le groupe de contrôle est trop petit', 'les entreprises traitées sont plus productives au départ'], 1,
           'La productivité progresse d’un point par an pour toutes les entreprises : cette tendance s’ajoute à l’effet de l’aide.')])
 P_EN['EA.3.3'] = dict(
@@ -141,7 +141,7 @@ P_EN['EA.3.3'] = dict(
     qcm=[('The parallel trends assumption requires the two groups to:', ['have the same mean level before the reform', 'have changed in the same way in the absence of the reform', 'have the same number of individuals', 'be drawn at random'], 1,
           'The levels may differ by a constant amount; only the counterfactual change must be common.'),
          ('In the regression \\(Y_{it}=b_0+b_1D_i+b_2P_t+\\delta D_iP_t+u_{it}\\), the coefficient \\(b_1\\) measures:', ['the effect of the policy', 'the gap between groups before the reform', 'the change of the control group', 'the selection bias after the reform'], 1,
-          '\\(b_2\\) measures the change of the control group and \\(\\delta\\) the effect of the policy.'),
+          r"""Note that \(b_2\) measures the change of the control group and \(\delta\) the effect of the policy."""),
          ('In the course simulation, the before-after comparison of the treated group overestimates the effect of the subsidy because:', ['the subsidy is poorly measured', 'it includes the trend common to all firms', 'the control group is too small', 'the treated firms are more productive at the start'], 1,
           'Productivity rises by one point a year for all firms: this trend adds to the effect of the subsidy.')])
 
@@ -294,7 +294,7 @@ FIN['EA.4.1'] = [(r"""Pour estimer l'effet d'une année d'études sur le salaire
 (c) Donner une raison pour laquelle l'exogénéité de l'instrument peut être mise en doute.
 
 (d) À quels individus s'applique l'effet estimé ?""",
-                  r"""(a) \(\widehat{b}=0{,}072/(13{,}5-12{,}9)=0{,}072/0{,}6=0{,}12\) : une année d'études supplémentaire augmente le salaire d'environ 12 %.
+                  r"""(a) On a \(\widehat{b}=0{,}072/(13{,}5-12{,}9)=0{,}072/0{,}6=0{,}12\) : une année d'études supplémentaire augmente le salaire d'environ 12 %.
 
 (b) La statistique dépasse 10 : l'instrument n'est pas faible selon la règle de Staiger et Stock, même si la différence de 0,6 année est modeste.
 
@@ -310,7 +310,7 @@ FIN_EN['EA.4.1'] = [(r"""To estimate the effect of one year of schooling on wage
 (c) Give a reason why the exogeneity of the instrument can be questioned.
 
 (d) To which individuals does the estimated effect apply?""",
-                     r"""(a) \(\widehat{b}=0.072/(13.5-12.9)=0.072/0.6=0.12\): one more year of schooling increases the wage by about 12%.
+                     r"""(a) We have \(\widehat{b}=0.072/(13.5-12.9)=0.072/0.6=0.12\): one more year of schooling increases the wage by about 12%.
 
 (b) The statistic exceeds 10: the instrument is not weak according to Staiger and Stock's rule, even if the difference of 0.6 year is modest.
 

@@ -51,17 +51,17 @@ D'une part, tout vecteur de l'image de \(\textbf{X}^T\textbf{X}\) s'écrit \(\te
 
 D'autre part, si un vecteur \(\textbf{v}\) de \(\R^k\) vérifie \(\textbf{X}\textbf{v}=\textbf{0}\), alors \(\textbf{X}^T\textbf{X}\textbf{v}=\textbf{X}^T\textbf{0}=\textbf{0}\) : on a donc \(\text{Ker}(\textbf{X})\subset\text{Ker}(\textbf{X}^T\textbf{X})\), d'où \(\dim\text{Ker}(\textbf{X})\leq\dim\text{Ker}(\textbf{X}^T\textbf{X})\). Les matrices \(\textbf{X}\) et \(\textbf{X}^T\textbf{X}\) ayant toutes deux \(k\) colonnes, le théorème du rang donne :
 \[\text{rg}(\textbf{X}^T\textbf{X})=k-\dim\text{Ker}(\textbf{X}^T\textbf{X})\leq k-\dim\text{Ker}(\textbf{X})=\text{rg}(\textbf{X})\]
-En réunissant les deux inégalités, on obtient \(\text{rg}(\textbf{X}^T\textbf{X})\leq\min\big(\text{rg}(\textbf{X}^T),\text{rg}(\textbf{X})\big)\). Le raisonnement de la question 3 montre d'ailleurs que \(\text{Ker}(\textbf{X}^T\textbf{X})\subset\text{Ker}(\textbf{X})\), si bien que les deux noyaux sont égaux et que \(\text{rg}(\textbf{X}^T\textbf{X})=\text{rg}(\textbf{X})\).
+En réunissant les deux inégalités, on obtient \(\text{rg}(\textbf{X}^T\textbf{X})\leq\min\big(\text{rg}(\textbf{X}^T),\text{rg}(\textbf{X})\big)\). Le raisonnement de la question (c) montre d'ailleurs que \(\text{Ker}(\textbf{X}^T\textbf{X})\subset\text{Ker}(\textbf{X})\), si bien que les deux noyaux sont égaux et que \(\text{rg}(\textbf{X}^T\textbf{X})=\text{rg}(\textbf{X})\).
 
-5. Supposons \(\textbf{X}^T\textbf{X}\) inversible. Étant carrée d'ordre \(k\), elle est alors de rang \(k\). D'après la question 4, on a donc \(k=\text{rg}(\textbf{X}^T\textbf{X})\leq\text{rg}(\textbf{X})\). Par ailleurs, le rang de \(\textbf{X}\) est au plus égal à son nombre de colonnes, à savoir \(k\). On a donc \(\text{rg}(\textbf{X})=k\).
+5. Supposons \(\textbf{X}^T\textbf{X}\) inversible. Étant carrée d'ordre \(k\), elle est alors de rang \(k\). D'après la question (d), on a donc \(k=\text{rg}(\textbf{X}^T\textbf{X})\leq\text{rg}(\textbf{X})\). Par ailleurs, le rang de \(\textbf{X}\) est au plus égal à son nombre de colonnes, à savoir \(k\). On a donc \(\text{rg}(\textbf{X})=k\).
 
 6. Notons \(r_{j,l}\) le coefficient de \(\textbf{R}\) situé à la ligne \(j\) et à la colonne \(l\), c'est-à-dire le coefficient de corrélation linéaire empirique entre les vecteurs \(\textbf{X}_j\) et \(\textbf{X}_l\). Par définition, c'est le rapport de leur covariance empirique au produit de leurs écarts-types empiriques. Pour tous entiers \(j\) et \(l\) compris entre 1 et \(k\), on a donc :
 \[r_{j,l}=\dfrac{\dfrac{1}{n}\sum_{i=1}^{n}(x_{i,j}-m_j)(x_{i,l}-m_l)}{s_js_l}=\dfrac{1}{n}\sum_{i=1}^{n}\dfrac{x_{i,j}-m_j}{s_j}\times\dfrac{x_{i,l}-m_l}{s_l}=\dfrac{1}{n}\sum_{i=1}^{n}x^*_{i,j}\,x^*_{i,l}\]
-D'après le calcul de la question 2, appliqué à la matrice \(\textbf{X}^*\), la dernière somme est le coefficient de \((\textbf{X}^*)^T\textbf{X}^*\) situé à la ligne \(j\) et à la colonne \(l\). On a donc :
+D'après le calcul de la question (b), appliqué à la matrice \(\textbf{X}^*\), la dernière somme est le coefficient de \((\textbf{X}^*)^T\textbf{X}^*\) situé à la ligne \(j\) et à la colonne \(l\). On a donc :
 \[\textbf{R}=\dfrac{1}{n}(\textbf{X}^*)^T\textbf{X}^*\]
 La matrice des corrélations est donc proportionnelle à \((\textbf{X}^*)^T\textbf{X}^*\), avec un coefficient de proportionnalité égal à \(1/n\). On vérifie que ses termes diagonaux valent bien 1 : on a \(r_{j,j}=\frac{1}{n}\sum_{i=1}^{n}(x^*_{i,j})^2\), qui est la variance empirique du vecteur centré réduit \(\textbf{X}_j^*\), égale à 1.
 
-7. D'après la question 6, on a \(\textbf{R}=\frac{1}{n}(\textbf{X}^*)^T\textbf{X}^*\), donc \(\det(\textbf{R})=n^{-k}\det\big((\textbf{X}^*)^T\textbf{X}^*\big)\) : la matrice \(\textbf{R}\) est inversible si et seulement si \((\textbf{X}^*)^T\textbf{X}^*\) l'est. Les questions 3 et 5 n'utilisent que le fait que \(\textbf{X}\) est une matrice à \(n\) lignes et \(k\) colonnes : on peut donc les appliquer à la matrice \(\textbf{X}^*\), ce qui montre que \((\textbf{X}^*)^T\textbf{X}^*\) est inversible si et seulement si \(\textbf{X}^*\) est de rang \(k\). Enfin, d'après la question 1, \(\textbf{X}^*\) est de rang \(k\) si et seulement si \(\textbf{X}\) est de rang \(k\). En enchaînant ces trois équivalences, on obtient que \(\textbf{X}\) est de rang \(k\) si et seulement si \(\textbf{R}\) est inversible.
+7. D'après la question (f), on a \(\textbf{R}=\frac{1}{n}(\textbf{X}^*)^T\textbf{X}^*\), donc \(\det(\textbf{R})=n^{-k}\det\big((\textbf{X}^*)^T\textbf{X}^*\big)\) : la matrice \(\textbf{R}\) est inversible si et seulement si \((\textbf{X}^*)^T\textbf{X}^*\) l'est. Les questions (c) et (e) n'utilisent que le fait que \(\textbf{X}\) est une matrice à \(n\) lignes et \(k\) colonnes : on peut donc les appliquer à la matrice \(\textbf{X}^*\), ce qui montre que \((\textbf{X}^*)^T\textbf{X}^*\) est inversible si et seulement si \(\textbf{X}^*\) est de rang \(k\). Enfin, d'après la question (a), \(\textbf{X}^*\) est de rang \(k\) si et seulement si \(\textbf{X}\) est de rang \(k\). En enchaînant ces trois équivalences, on obtient que \(\textbf{X}\) est de rang \(k\) si et seulement si \(\textbf{R}\) est inversible.
 
 Ce résultat éclaire l'hypothèse d'absence de multicolinéarité : lorsque le modèle comporte une constante, l'absence de relation linéaire exacte entre la constante et les régresseurs équivaut à l'inversibilité de la matrice des corrélations des régresseurs. C'est pourquoi l'on examine cette matrice, et en particulier son déterminant, pour détecter une quasi-multicolinéarité : un déterminant proche de 0 signale des régresseurs presque liés.""")
 
@@ -87,7 +87,7 @@ FIN = {
 (b) Pourquoi ajoute-t-on une perturbation \(u\) ? Citer deux de ses sources possibles.
 
 (c) Pourquoi ne régresse-t-on pas plutôt le revenu sur la consommation ? En quoi cette démarche se distingue-t-elle du data mining ?""",
-         r"""(a) \(C\) est la variable dépendante (expliquée, endogène) et \(R\) la variable explicative (régresseur, exogène). \(a\) est la consommation incompressible, \(b\) la propension marginale à consommer.
+         r"""(a) Ici, \(C\) est la variable dépendante (expliquée, endogène) et \(R\) la variable explicative (régresseur, exogène). Ici, \(a\) est la consommation incompressible, \(b\) la propension marginale à consommer.
 
 (b) La relation entre consommation et revenu n'est pas exacte : \(u\) résume les erreurs de mesure et l'effet des variables non mesurables ou omises par le modèle.
 
@@ -158,7 +158,7 @@ FIN = {
 (b) Calculer la variance empirique de \(\textbf{X}\) par la définition, puis par la formule de Kœnig-Huygens.
 
 (c) Calculer de même la covariance empirique de \(\textbf{X}\) et \(\textbf{Y}\).""",
-         r"""(a) \(\overline{\textbf{X}}=\frac{15}{5}=3\) et \(\overline{\textbf{Y}}=\frac{25}{5}=5\).
+         r"""(a) On a \(\overline{\textbf{X}}=\frac{15}{5}=3\) et \(\overline{\textbf{Y}}=\frac{25}{5}=5\).
 
 (b) Par la définition : \(\widetilde{\textbf{Var}}(\textbf{X})=\frac{1}{5}(4+1+0+1+4)=2\). Par Kœnig-Huygens : \(\overline{\textbf{X}^2}=\frac{1+4+9+16+25}{5}=11\), et \(11-3^2=2\).
 
@@ -180,7 +180,7 @@ FIN = {
 (a) Vérifier que la droite de régression passe par le point moyen du nuage.
 
 (b) Montrer que \(\widehat{b}\) s'écrit \(\widehat{b}=\sum_{i=1}^5 w_iY_i\) avec des poids \(w_i\) ne dépendant que de \(\textbf{X}\), et les calculer. Vérifier que \(\sum w_i=0\) et \(\sum w_iX_i=1\).""",
-         r"""(a) \(\widehat{a}+\widehat{b}\,\overline{\textbf{X}}=2{,}6+0{,}8\times 3=5=\overline{\textbf{Y}}\) : le point \((3,5)\) est bien sur la droite.
+         r"""(a) On a \(\widehat{a}+\widehat{b}\,\overline{\textbf{X}}=2{,}6+0{,}8\times 3=5=\overline{\textbf{Y}}\) : le point \((3,5)\) est bien sur la droite.
 
 (b) On a, pour tout \(i\) : \[w_i=\frac{X_i-\overline{\textbf{X}}}{\sum_j(X_j-\overline{\textbf{X}})^2}=\frac{X_i-3}{10}\] soit \(w=(-0{,}2\,;-0{,}1\,;0\,;0{,}1\,;0{,}2)\). Alors \(\sum w_iY_i=-0{,}6-0{,}5+0+0{,}7+1{,}2=0{,}8\), \(\sum w_i=0\) et \(\sum w_iX_i=-0{,}2-0{,}2+0+0{,}4+1=1\). Ces deux propriétés des poids sont celles qui servent à montrer que \(\widehat{b}\) est sans biais."""),
     ],
@@ -190,9 +190,9 @@ FIN = {
 (a) Calculer \(\widehat{\textbf{Y}}\) et le vecteur des résidus \(\widehat{\textbf{u}}:=\textbf{Y}-\widehat{\textbf{Y}}\).
 
 (b) Vérifier que \(\widehat{\textbf{u}}\) est orthogonal à \(\textbf{1}\) et à \(\textbf{X}\). Interpréter géométriquement.""",
-         r"""(a) \(\widehat{\textbf{Y}}=(3{,}4\,;4{,}2\,;5\,;5{,}8\,;6{,}6)\) et \(\widehat{\textbf{u}}=(-0{,}4\,;0{,}8\,;-1\,;1{,}2\,;-0{,}6)\).
+         r"""(a) On a \(\widehat{\textbf{Y}}=(3{,}4\,;4{,}2\,;5\,;5{,}8\,;6{,}6)\) et \(\widehat{\textbf{u}}=(-0{,}4\,;0{,}8\,;-1\,;1{,}2\,;-0{,}6)\).
 
-(b) \(\left<\widehat{\textbf{u}},\textbf{1}\right>=-0{,}4+0{,}8-1+1{,}2-0{,}6=0\) et \(\left<\widehat{\textbf{u}},\textbf{X}\right>=-0{,}4+1{,}6-3+4{,}8-3=0\). Le vecteur \(\widehat{\textbf{Y}}\) est donc le projeté orthogonal de \(\textbf{Y}\) sur le plan \(\text{Vect}(\textbf{1},\textbf{X})\) : minimiser la somme des carrés des résidus, c'est chercher le point de ce plan le plus proche de \(\textbf{Y}\)."""),
+(b) On a \(\left<\widehat{\textbf{u}},\textbf{1}\right>=-0{,}4+0{,}8-1+1{,}2-0{,}6=0\) et \(\left<\widehat{\textbf{u}},\textbf{X}\right>=-0{,}4+1{,}6-3+4{,}8-3=0\). Le vecteur \(\widehat{\textbf{Y}}\) est donc le projeté orthogonal de \(\textbf{Y}\) sur le plan \(\text{Vect}(\textbf{1},\textbf{X})\) : minimiser la somme des carrés des résidus, c'est chercher le point de ce plan le plus proche de \(\textbf{Y}\)."""),
     ],
     '2.3.2': [
         (D + r""" On rappelle que \(\widehat{a}=2{,}6\) et \(\widehat{b}=0{,}8\).
@@ -200,9 +200,9 @@ FIN = {
 (a) Calculer la somme des carrés totale, la somme des carrés expliquée et la somme des carrés des résidus. Vérifier l'équation d'analyse de la variance.
 
 (b) En déduire le coefficient de détermination \(R^2\) et l'interpréter.""",
-         r"""(a) \(\text{SCT}=\sum(Y_i-5)^2=4+0+1+4+1=10\). Les valeurs ajustées étant \(3{,}4\), \(4{,}2\), 5, \(5{,}8\) et \(6{,}6\), \(\text{SCE}=2{,}56+0{,}64+0+0{,}64+2{,}56=6{,}4\). Les résidus donnent \(\text{SCR}=0{,}16+0{,}64+1+1{,}44+0{,}36=3{,}6\). On a bien \(10=6{,}4+3{,}6\).
+         r"""(a) On a \(\text{SCT}=\sum(Y_i-5)^2=4+0+1+4+1=10\). Les valeurs ajustées étant \(3{,}4\), \(4{,}2\), 5, \(5{,}8\) et \(6{,}6\), \(\text{SCE}=2{,}56+0{,}64+0+0{,}64+2{,}56=6{,}4\). Les résidus donnent \(\text{SCR}=0{,}16+0{,}64+1+1{,}44+0{,}36=3{,}6\). On a bien \(10=6{,}4+3{,}6\).
 
-(b) \(R^2=\frac{\text{SCE}}{\text{SCT}}=0{,}64\) : 64 % de la variabilité de \(Y\) dans l'échantillon est expliquée par celle de \(X\)."""),
+(b) On a \(R^2=\frac{\text{SCE}}{\text{SCT}}=0{,}64\) : 64 % de la variabilité de \(Y\) dans l'échantillon est expliquée par celle de \(X\)."""),
     ],
     '2.3.3': [
         (D + r"""
@@ -214,7 +214,7 @@ FIN = {
 (c) Ce lien vaut-il encore dans un modèle à plusieurs variables explicatives ?""",
          r"""(a) Avec \(\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})=1{,}6\), \(\widetilde{\textbf{Var}}(\textbf{X})=2\) et \(\widetilde{\textbf{Var}}(\textbf{Y})=\frac{10}{5}=2\) : \(r=\frac{1{,}6}{\sqrt{2\times 2}}=0{,}8\).
 
-(b) \(r^2=0{,}64\), qui est bien le \(R^2\) trouvé à la page précédente.
+(b) On a \(r^2=0{,}64\), qui est bien le \(R^2\) trouvé à la page précédente.
 
 (c) Non : dans le modèle multiple, le \(R^2\) est le carré du coefficient de corrélation entre \(Y\) et ses valeurs ajustées, et non entre \(Y\) et l'un des régresseurs."""),
     ],
@@ -224,9 +224,9 @@ FIN = {
 (a) Vérifier que \(\sum w_i=0\) et \(\sum w_iX_i=1\).
 
 (b) En remplaçant \(Y_i\) par \(a+bX_i+u_i\), montrer que \(\mathbb{E}[\widehat{b}]=b\). Quelle hypothèse de Gauss-Markov a-t-on utilisée ?""",
-         r"""(a) \(\sum(X_i-\overline{\textbf{X}})=0\) donne \(\sum w_i=0\). Puis \(\sum(X_i-\overline{\textbf{X}})X_i=\sum(X_i-\overline{\textbf{X}})^2\), car \(\sum(X_i-\overline{\textbf{X}})\overline{\textbf{X}}=0\) ; d'où \(\sum w_iX_i=1\).
+         r"""(a) On remarque que \(\sum(X_i-\overline{\textbf{X}})=0\) donne \(\sum w_i=0\). Puis \(\sum(X_i-\overline{\textbf{X}})X_i=\sum(X_i-\overline{\textbf{X}})^2\), car \(\sum(X_i-\overline{\textbf{X}})\overline{\textbf{X}}=0\) ; d'où \(\sum w_iX_i=1\).
 
-(b) \(\widehat{b}=a\sum w_i+b\sum w_iX_i+\sum w_iu_i=b+\sum w_iu_i\). Par linéarité de l'espérance, \(\mathbb{E}[\widehat{b}]=b+\sum w_i\,\mathbb{E}[u_i]=b\). On a seulement utilisé l'hypothèse d'absence d'erreur en moyenne, \(\mathbb{E}[u_i]=0\)."""),
+(b) On a \(\widehat{b}=a\sum w_i+b\sum w_iX_i+\sum w_iu_i=b+\sum w_iu_i\). Par linéarité de l'espérance, \(\mathbb{E}[\widehat{b}]=b+\sum w_i\,\mathbb{E}[u_i]=b\). On a seulement utilisé l'hypothèse d'absence d'erreur en moyenne, \(\mathbb{E}[u_i]=0\)."""),
     ],
     '2.4.2': [
         (D + r""" On note \(\sigma^2\) la variance commune des perturbations.
@@ -234,7 +234,7 @@ FIN = {
 (a) Exprimer \(\textbf{Var}(\widehat{b})\) et \(\textbf{Var}(\widehat{a})\) en fonction de \(\sigma^2\).
 
 (b) On ajoute aux données les points \(X=0\) et \(X=6\) (avec des \(Y\) quelconques). Comment évolue la variance de \(\widehat{b}\) ? Que retenir pour le choix des observations ?""",
-         r"""(a) \(n\,\widetilde{\textbf{Var}}(\textbf{X})=\sum(X_i-3)^2=10\) et \(\overline{\textbf{X}^2}=11\), d'où :
+         r"""(a) On a \(n\,\widetilde{\textbf{Var}}(\textbf{X})=\sum(X_i-3)^2=10\) et \(\overline{\textbf{X}^2}=11\), d'où :
 \[\textbf{Var}(\widehat{b})=\dfrac{\sigma^2}{10}=0{,}1\,\sigma^2\qquad\textbf{Var}(\widehat{a})=\dfrac{\sigma^2\times 11}{10}=1{,}1\,\sigma^2\]
 (b) Avec les sept valeurs \(0,1,\ldots,6\), la moyenne reste 3 et \(\sum(X_i-3)^2=28\) : la variance de \(\widehat{b}\) tombe à \(\frac{\sigma^2}{28}\). Plus le régresseur est dispersé (et plus on a d'observations), plus la pente est estimée précisément."""),
     ],
@@ -244,7 +244,7 @@ FIN = {
 (a) Montrer que \(\widetilde{b}\) est linéaire en \(Y\) et sans biais.
 
 (b) Calculer sa variance et la comparer à celle de \(\widehat{b}\). Était-ce prévisible ?""",
-         r"""(a) \(\widetilde{b}=\frac{1}{4}Y_5-\frac{1}{4}Y_1\) est une combinaison linéaire des \(Y_i\). En remplaçant, \(\widetilde{b}=\frac{b(X_5-X_1)+u_5-u_1}{4}=b+\frac{u_5-u_1}{4}\), d'espérance \(b\).
+         r"""(a) Ici, \(\widetilde{b}=\frac{1}{4}Y_5-\frac{1}{4}Y_1\) est une combinaison linéaire des \(Y_i\). En remplaçant, \(\widetilde{b}=\frac{b(X_5-X_1)+u_5-u_1}{4}=b+\frac{u_5-u_1}{4}\), d'espérance \(b\).
 
 (b) Les perturbations étant non corrélées et de même variance, \(\textbf{Var}(\widetilde{b})=\frac{2\sigma^2}{16}=0{,}125\,\sigma^2\), plus grande que \(\textbf{Var}(\widehat{b})=0{,}1\,\sigma^2\). C'était prévisible : d'après le théorème de Gauss-Markov, \(\widehat{b}\) a la plus petite variance parmi les estimateurs linéaires sans biais. Sur cet échantillon, \(\widetilde{b}\) vaut d'ailleurs \(\frac{6-3}{4}=0{,}75\)."""),
     ],
@@ -254,7 +254,7 @@ FIN = {
 (a) Calculer l'estimateur sans biais \(\widehat{\sigma^2}\) de la variance des perturbations.
 
 (b) Pourquoi divise-t-on par \(n-2\) et non par \(n\) ?""",
-         r"""(a) \(\text{SCR}=3{,}6\), donc \(\widehat{\sigma^2}=\frac{3{,}6}{5-2}=1{,}2\).
+         r"""(a) On a \(\text{SCR}=3{,}6\), donc \(\widehat{\sigma^2}=\frac{3{,}6}{5-2}=1{,}2\).
 
 (b) On a estimé deux paramètres, \(a\) et \(b\), à partir des mêmes données : les résidus vérifient deux relations (leur somme est nulle et ils sont orthogonaux à \(\textbf{X}\)), si bien qu'il ne reste que \(n-2\) « degrés de liberté ». Diviser par \(n\) sous-estimerait \(\sigma^2\) en moyenne : on aurait \(\mathbb{E}\big[\frac{\text{SCR}}{n}\big]=\frac{n-2}{n}\sigma^2\)."""),
     ],
@@ -264,9 +264,9 @@ FIN = {
 (a) Calculer les erreurs-types de \(\widehat{b}\) et de \(\widehat{a}\).
 
 (b) Comparer \(\widehat{b}\) à son erreur-type : l'effet de \(X\) semble-t-il nettement distinct de zéro ?""",
-         r"""(a) \(\widehat{\textbf{Var}}(\widehat{b})=\frac{1{,}2}{10}=0{,}12\), d'où une erreur-type de \(\sqrt{0{,}12}\approx 0{,}346\). Puis \(\widehat{\textbf{Var}}(\widehat{a})=\frac{1{,}2\times 11}{10}=1{,}32\), d'où une erreur-type d'environ 1,149.
+         r"""(a) On a \(\widehat{\textbf{Var}}(\widehat{b})=\frac{1{,}2}{10}=0{,}12\), d'où une erreur-type de \(\sqrt{0{,}12}\approx 0{,}346\). Puis \(\widehat{\textbf{Var}}(\widehat{a})=\frac{1{,}2\times 11}{10}=1{,}32\), d'où une erreur-type d'environ 1,149.
 
-(b) \(\widehat{b}=0{,}8\) ne vaut que 2,3 fois son erreur-type : avec seulement cinq observations, l'effet est imprécis. Le chapitre 4 dira s'il est significatif, avec un test de Student."""),
+(b) On remarque que \(\widehat{b}=0{,}8\) ne vaut que 2,3 fois son erreur-type : avec seulement cinq observations, l'effet est imprécis. Le chapitre 4 dira s'il est significatif, avec un test de Student."""),
     ],
     '2.5.3': [
         (D + r""" On note \(\sigma^2\) la variance commune des perturbations.
@@ -284,7 +284,7 @@ FIN = {
 (a) Calculer l'estimateur \(\widehat{b}_c\) des moindres carrés de ce modèle et sa variance.
 
 (b) Comparer à la pente \(\widehat{b}=0{,}8\) et à sa variance \(0{,}1\,\sigma^2\) dans le modèle avec constante. Quand peut-on supprimer la constante ?""",
-         r"""(a) \(\widehat{b}_c=\dfrac{\sum X_iY_i}{\sum X_i^2}=\dfrac{83}{55}\approx 1{,}509\), et \(\textbf{Var}(\widehat{b}_c)=\dfrac{\sigma^2}{55}\approx 0{,}018\,\sigma^2\).
+         r"""(a) On a \(\widehat{b}_c=\dfrac{\sum X_iY_i}{\sum X_i^2}=\dfrac{83}{55}\approx 1{,}509\), et \(\textbf{Var}(\widehat{b}_c)=\dfrac{\sigma^2}{55}\approx 0{,}018\,\sigma^2\).
 
 (b) La droite forcée à passer par l'origine est beaucoup plus pentue : la constante absorbait le niveau de \(Y\) en \(X=0\). La variance est plus faible, mais l'estimateur est biaisé si la vraie constante n'est pas nulle. On ne supprime la constante que si la théorie impose \(a=0\) (par exemple, une production nulle sans facteur de production)."""),
     ],
@@ -305,11 +305,11 @@ FIN = {
     '2.6.3': [
         (r"""Interpréter la pente dans chacun des modèles estimés suivants.
 
-(a) \(\ln(Y)=2+0{,}05X\), où \(Y\) est un salaire et \(X\) le nombre d'années d'études.
+(a) Modèle \(\ln(Y)=2+0{,}05X\), où \(Y\) est un salaire et \(X\) le nombre d'années d'études.
 
-(b) \(Y=3+4\ln(X)\), où \(Y\) est un score de satisfaction et \(X\) un revenu.
+(b) Modèle \(Y=3+4\ln(X)\), où \(Y\) est un score de satisfaction et \(X\) un revenu.
 
-(c) \(\ln(Y)=1+0{,}8\ln(X)\), où \(Y\) est une quantité produite et \(X\) un nombre d'heures de travail.""",
+(c) Modèle \(\ln(Y)=1+0{,}8\ln(X)\), où \(Y\) est une quantité produite et \(X\) un nombre d'heures de travail.""",
          r"""(a) Modèle log-niveau : une année d'études supplémentaire augmente le salaire d'environ \(100\times 0{,}05=5\) %.
 
 (b) Modèle niveau-log : une hausse de 1 % du revenu augmente le score d'environ \(0{,}01\times 4=0{,}04\) point.
@@ -322,7 +322,7 @@ FIN = {
 (a) Vers quelle valeur tend \(y(t)\) lorsque \(t\) tend vers \(+\infty\) ? Interpréter.
 
 (b) À quelle date la diffusion est-elle la plus rapide ? Quel est alors le taux d'équipement ?""",
-         r"""(a) \(\mathrm{e}^{-(b+ct)}\) tend vers 0, donc \(y(t)\) tend vers \(a=100\) : à long terme, tous les ménages sont équipés (niveau de saturation).
+         r"""(a) On remarque que \(\mathrm{e}^{-(b+ct)}\) tend vers 0, donc \(y(t)\) tend vers \(a=100\) : à long terme, tous les ménages sont équipés (niveau de saturation).
 
 (b) La croissance est la plus rapide au point d'inflexion, où \(b+ct=0\), soit \(t=-\frac{b}{c}=8\) ans. Le taux d'équipement vaut alors \(\frac{a}{2}=50\) %."""),
         (r"""Le taux d'équipement \(y(t)\), en %, suit une courbe logistique de niveau de saturation \(a=100\). On observe \(y(0)=10\) et \(y(10)=50\).
@@ -332,7 +332,7 @@ FIN = {
 (b) En déduire \(b\) et \(c\), puis prévoir le taux d'équipement en \(t=20\).""",
          r"""(a) On a \(z(t)=b+ct\) : on peut estimer \(b\) et \(c\) par les moindres carrés ordinaires en régressant \(z\) sur \(t\).
 
-(b) \(z(0)=\ln\frac{10}{90}=-\ln 9\approx -2{,}197\), donc \(b\approx -2{,}197\). Puis \(z(10)=\ln 1=0\), donc \(c=\frac{\ln 9}{10}\approx 0{,}220\). En \(t=20\), \(z(20)=\ln 9\), d'où :
+(b) On a \(z(0)=\ln\frac{10}{90}=-\ln 9\approx -2{,}197\), donc \(b\approx -2{,}197\). Puis \(z(10)=\ln 1=0\), donc \(c=\frac{\ln 9}{10}\approx 0{,}220\). En \(t=20\), \(z(20)=\ln 9\), d'où :
 \[y(20)=\dfrac{100}{1+\mathrm{e}^{-\ln 9}}=\dfrac{100}{1+1/9}=90\]"""),
     ],
 }
@@ -379,7 +379,7 @@ FIN.update({
 (b) En déduire \(\widehat{\textbf{b}}=(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{Y}\).""",
          r"""(a) Les colonnes de \(\textbf{X}\) sont deux à deux orthogonales et de norme au carré 4 :
 \[\textbf{X}^T\textbf{X}=\begin{pmatrix}4&0&0\\0&4&0\\0&0&4\end{pmatrix}\qquad\textbf{X}^T\textbf{Y}=\begin{pmatrix}16\\6\\8\end{pmatrix}\]
-(b) \((\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3\), donc \(\widehat{\textbf{b}}=(4\,;1{,}5\,;2)^T\). Quand les régresseurs sont orthogonaux, chaque coefficient s'obtient comme dans une régression simple."""),
+(b) On a \((\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3\), donc \(\widehat{\textbf{b}}=(4\,;1{,}5\,;2)^T\). Quand les régresseurs sont orthogonaux, chaque coefficient s'obtient comme dans une régression simple."""),
     ],
     '3.2.2': [
         (M + r""" On a obtenu \(\widehat{\textbf{b}}=(4\,;1{,}5\,;2)^T\).
@@ -387,19 +387,19 @@ FIN.update({
 (a) Calculer les valeurs ajustées et les résidus, puis vérifier que \(\textbf{X}^T\widehat{\textbf{u}}=\textbf{0}\).
 
 (b) Calculer le coefficient de détermination.""",
-         r"""(a) \(\widehat{\textbf{Y}}=(0{,}5\,;3{,}5\,;4{,}5\,;7{,}5)^T\) et \(\widehat{\textbf{u}}=(0{,}5\,;-0{,}5\,;-0{,}5\,;0{,}5)^T\). La somme des résidus est nulle, et \(\left<\widehat{\textbf{u}},\textbf{X}_1\right>=\left<\widehat{\textbf{u}},\textbf{X}_2\right>=0\) : les résidus sont orthogonaux à chaque colonne de \(\textbf{X}\).
+         r"""(a) On a \(\widehat{\textbf{Y}}=(0{,}5\,;3{,}5\,;4{,}5\,;7{,}5)^T\) et \(\widehat{\textbf{u}}=(0{,}5\,;-0{,}5\,;-0{,}5\,;0{,}5)^T\). La somme des résidus est nulle, et \(\left<\widehat{\textbf{u}},\textbf{X}_1\right>=\left<\widehat{\textbf{u}},\textbf{X}_2\right>=0\) : les résidus sont orthogonaux à chaque colonne de \(\textbf{X}\).
 
-(b) \(\text{SCR}=4\times 0{,}25=1\) et \(\text{SCT}=\sum(Y_i-4)^2=9+1+0+16=26\), d'où \(R^2=1-\frac{1}{26}\approx 0{,}962\)."""),
+(b) On a \(\text{SCR}=4\times 0{,}25=1\) et \(\text{SCT}=\sum(Y_i-4)^2=9+1+0+16=26\), d'où \(R^2=1-\frac{1}{26}\approx 0{,}962\)."""),
     ],
     '3.2.3': [
         (M + r"""
 
 (a) Calculer la matrice de projection \(\textbf{H}:=\textbf{X}(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\) et ses termes diagonaux (les leviers).
 
-(b) Vérifier que leur somme vaut \(k+1\). Un point est-il influent selon la règle \(h_{i,i}>2\overline{h}\) ?""",
+(b) Vérifier que leur somme vaut \(k+1\). Un point est-il influent selon la règle \(h_{i,i}>2\overline{\textbf{h}}\) ?""",
          r"""(a) Comme \((\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3\), on a \(\textbf{H}=\frac{1}{4}\textbf{X}\textbf{X}^T\). Chaque ligne de \(\textbf{X}\) a trois termes égaux à \(\pm 1\), donc \(h_{i,i}=\frac{3}{4}\) pour tout \(i\).
 
-(b) \(\text{Tr}(\textbf{H})=4\times\frac{3}{4}=3=k+1\). Le levier moyen vaut \(\frac{3}{4}\) et aucun levier ne dépasse \(2\times\frac{3}{4}=1{,}5\) : aucun point n'est influent selon cette règle (un levier ne peut d'ailleurs pas dépasser 1)."""),
+(b) On a \(\text{Tr}(\textbf{H})=4\times\frac{3}{4}=3=k+1\). Le levier moyen vaut \(\frac{3}{4}\) et aucun levier ne dépasse \(2\times\frac{3}{4}=1{,}5\) : aucun point n'est influent selon cette règle (un levier ne peut d'ailleurs pas dépasser 1)."""),
     ],
     '3.3.1': [
         (r"""On rappelle que \(\widehat{\textbf{b}}=\textbf{b}+(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{u}\) dans le modèle \(\textbf{Y}=\textbf{Xb}+\textbf{u}\) avec constante.
@@ -417,9 +417,9 @@ FIN.update({
 (a) Donner la matrice de variances-covariances de \(\widehat{\textbf{b}}\).
 
 (b) En déduire \(\textbf{Var}(\widehat{b}_1+\widehat{b}_2)\). Pourquoi les covariances sont-elles nulles ici ?""",
-         r"""(a) \(\textbf{Var}(\widehat{\textbf{b}})=\sigma^2(\textbf{X}^T\textbf{X})^{-1}=\frac{\sigma^2}{4}\textbf{I}_3\).
+         r"""(a) On a \(\textbf{Var}(\widehat{\textbf{b}})=\sigma^2(\textbf{X}^T\textbf{X})^{-1}=\frac{\sigma^2}{4}\textbf{I}_3\).
 
-(b) \(\textbf{Var}(\widehat{b}_1+\widehat{b}_2)=\frac{\sigma^2}{4}+\frac{\sigma^2}{4}+2\times 0=\frac{\sigma^2}{2}\). Les covariances sont nulles parce que les colonnes de \(\textbf{X}\) sont orthogonales : \(\textbf{X}^T\textbf{X}\) est diagonale. Avec des régresseurs corrélés, les estimateurs le seraient aussi."""),
+(b) On a \(\textbf{Var}(\widehat{b}_1+\widehat{b}_2)=\frac{\sigma^2}{4}+\frac{\sigma^2}{4}+2\times 0=\frac{\sigma^2}{2}\). Les covariances sont nulles parce que les colonnes de \(\textbf{X}\) sont orthogonales : \(\textbf{X}^T\textbf{X}\) est diagonale. Avec des régresseurs corrélés, les estimateurs le seraient aussi."""),
     ],
     '3.3.3': [
         (M + r""" On considère l'estimateur \(\widetilde{b}_1:=\frac{1}{2}(Y_2-Y_1)\), qui n'utilise que les deux premières observations.
@@ -427,9 +427,9 @@ FIN.update({
 (a) Montrer qu'il est linéaire et sans biais.
 
 (b) Comparer sa variance à celle de \(\widehat{b}_1\), qui vaut \(\frac{\sigma^2}{4}\).""",
-         r"""(a) \(\widetilde{b}_1\) est une combinaison linéaire des \(Y_i\). Les observations 1 et 2 ont la même valeur de \(X_2\) (\(-1\)) et des valeurs de \(X_1\) qui diffèrent de 2 : \(Y_2-Y_1=2b_1+u_2-u_1\), d'où \(\widetilde{b}_1=b_1+\frac{u_2-u_1}{2}\), d'espérance \(b_1\).
+         r"""(a) Ici, \(\widetilde{b}_1\) est une combinaison linéaire des \(Y_i\). Les observations 1 et 2 ont la même valeur de \(X_2\) (\(-1\)) et des valeurs de \(X_1\) qui diffèrent de 2 : \(Y_2-Y_1=2b_1+u_2-u_1\), d'où \(\widetilde{b}_1=b_1+\frac{u_2-u_1}{2}\), d'espérance \(b_1\).
 
-(b) \(\textbf{Var}(\widetilde{b}_1)=\frac{2\sigma^2}{4}=\frac{\sigma^2}{2}\), le double de celle de \(\widehat{b}_1\). C'est conforme au théorème de Gauss-Markov : l'estimateur des moindres carrés ordinaires est le meilleur des estimateurs linéaires sans biais (il utilise toute l'information de l'échantillon)."""),
+(b) On a \(\textbf{Var}(\widetilde{b}_1)=\frac{2\sigma^2}{4}=\frac{\sigma^2}{2}\), le double de celle de \(\widehat{b}_1\). C'est conforme au théorème de Gauss-Markov : l'estimateur des moindres carrés ordinaires est le meilleur des estimateurs linéaires sans biais (il utilise toute l'information de l'échantillon)."""),
     ],
     '3.4.1': [
         (M + r""" Les résidus valent \((0{,}5\,;-0{,}5\,;-0{,}5\,;0{,}5)\).
@@ -437,7 +437,7 @@ FIN.update({
 (a) Calculer l'estimateur sans biais \(\widehat{\sigma^2}\).
 
 (b) Combien de degrés de liberté reste-t-il ? Que se passerait-il avec seulement trois observations ?""",
-         r"""(a) \(\text{SCR}=1\) et \(n-(k+1)=4-3=1\), donc \(\widehat{\sigma^2}=1\).
+         r"""(a) On a \(\text{SCR}=1\) et \(n-(k+1)=4-3=1\), donc \(\widehat{\sigma^2}=1\).
 
 (b) Il reste un seul degré de liberté. Avec trois observations, on aurait autant de paramètres que d'observations : le plan passerait exactement par les trois points, tous les résidus seraient nuls et \(\sigma^2\) ne pourrait pas être estimé (division par 0)."""),
     ],
@@ -447,7 +447,7 @@ FIN.update({
 (a) Calculer l'estimateur de la matrice de variances-covariances de \(\widehat{\textbf{b}}\).
 
 (b) En déduire les erreurs-types des trois coefficients.""",
-         r"""(a) \(\widehat{\textbf{Var}}(\widehat{\textbf{b}})=\widehat{\sigma^2}(\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3\).
+         r"""(a) On a \(\widehat{\textbf{Var}}(\widehat{\textbf{b}})=\widehat{\sigma^2}(\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3\).
 
 (b) Chaque erreur-type vaut \(\sqrt{0{,}25}=0{,}5\). On rapprochera ces valeurs des estimations \(4\), \(1{,}5\) et \(2\) au chapitre 4, pour tester leur significativité."""),
     ],
@@ -457,7 +457,7 @@ FIN.update({
 (a) Calculer la variance de chaque résidu.
 
 (b) Les résidus sont-ils non corrélés entre eux ?""",
-         r"""(a) \(\textbf{Var}(\widehat{\textbf{u}})=\sigma^2(\textbf{I}_4-\textbf{H})\), donc \(\textbf{Var}(\widehat{u}_i)=\sigma^2\left(1-\frac{3}{4}\right)=\frac{\sigma^2}{4}\) : les résidus sont bien moins variables que les perturbations.
+         r"""(a) On a \(\textbf{Var}(\widehat{\textbf{u}})=\sigma^2(\textbf{I}_4-\textbf{H})\), donc \(\textbf{Var}(\widehat{u}_i)=\sigma^2\left(1-\frac{3}{4}\right)=\frac{\sigma^2}{4}\) : les résidus sont bien moins variables que les perturbations.
 
 (b) Non : les termes hors diagonale de \(\textbf{I}_4-\textbf{H}\) ne sont pas nuls. Par exemple \(h_{1,2}=\frac{1}{4}(1-1+1)=\frac{1}{4}\), d'où \(\textbf{Cov}(\widehat{u}_1,\widehat{u}_2)=-\frac{\sigma^2}{4}\). Les résidus sont liés, puisqu'ils vérifient \(\textbf{X}^T\widehat{\textbf{u}}=\textbf{0}\)."""),
     ],
@@ -467,9 +467,9 @@ FIN.update({
 (a) Écrire la matrice \(\boldsymbol{\Omega}\) telle que \(\textbf{Var}(\textbf{u})=\sigma^2\boldsymbol{\Omega}\).
 
 (b) En divisant l'équation par \(X_i\), obtenir un modèle homoscédastique, et en déduire l'estimateur des moindres carrés généralisés de \(b\).""",
-         r"""(a) \(\boldsymbol{\Omega}=\text{diag}(X_1^2,\ldots,X_n^2)\).
+         r"""(a) On a \(\boldsymbol{\Omega}=\text{diag}(X_1^2,\ldots,X_n^2)\).
 
-(b) \(\dfrac{Y_i}{X_i}=b+\dfrac{u_i}{X_i}\), et \(\textbf{Var}\left(\frac{u_i}{X_i}\right)=\sigma^2\) : le modèle transformé est homoscédastique, avec pour seul paramètre une constante. Son estimateur des moindres carrés est la moyenne de la variable expliquée :
+(b) On a \(\dfrac{Y_i}{X_i}=b+\dfrac{u_i}{X_i}\), et \(\textbf{Var}\left(\frac{u_i}{X_i}\right)=\sigma^2\) : le modèle transformé est homoscédastique, avec pour seul paramètre une constante. Son estimateur des moindres carrés est la moyenne de la variable expliquée :
 \[\widehat{b}_{\text{MCG}}=\dfrac{1}{n}\sum_{i=1}^{n}\dfrac{Y_i}{X_i}\]
 C'est l'estimateur des moindres carrés généralisés : on donne moins de poids aux observations les plus bruitées."""),
     ],
@@ -483,7 +483,7 @@ C'est l'estimateur des moindres carrés généralisés : on donne moins de poids
 (a) Calculer \(\textbf{Var}(u_t)\), \(\textbf{Cov}(u_t,u_{t-1})\) et \(\textbf{Cov}(u_t,u_{t-2})\).
 
 (b) Écrire la matrice de variances-covariances de \((u_1,u_2,u_3)\). Quelles hypothèses de Gauss-Markov sont violées ?""",
-         r"""(a) \(\textbf{Var}(u_t)=\frac{0{,}75}{1-0{,}5^2}=1\), puis \(\textbf{Cov}(u_t,u_{t-j})=0{,}5^j\) : 0,5 pour \(j=1\) et 0,25 pour \(j=2\).
+         r"""(a) On a \(\textbf{Var}(u_t)=\frac{0{,}75}{1-0{,}5^2}=1\), puis \(\textbf{Cov}(u_t,u_{t-j})=0{,}5^j\) : 0,5 pour \(j=1\) et 0,25 pour \(j=2\).
 
 (b) On obtient :
 \[\textbf{Var}\begin{pmatrix}u_1\\u_2\\u_3\end{pmatrix}=\begin{pmatrix}1&0{,}5&0{,}25\\0{,}5&1&0{,}5\\0{,}25&0{,}5&1\end{pmatrix}\]
@@ -525,21 +525,21 @@ Les perturbations restent homoscédastiques, mais elles sont corrélées : l'hyp
 (a) Calculer la somme des résidus de ce modèle. Est-elle nulle ?
 
 (b) Pourquoi le \(R^2\) affiché par les logiciels pour un modèle sans constante est-il trompeur ?""",
-         r"""(a) \(\sum\widehat{u}_i=\sum Y_i-\widehat{b}_c\sum X_i=25-\frac{83}{55}\times 15\approx 2{,}36\neq 0\). Sans constante, la colonne \(\textbf{1}\) n'est pas dans l'espace sur lequel on projette : les résidus n'ont aucune raison d'avoir une somme nulle.
+         r"""(a) On a \(\sum\widehat{u}_i=\sum Y_i-\widehat{b}_c\sum X_i=25-\frac{83}{55}\times 15\approx 2{,}36\neq 0\). Sans constante, la colonne \(\textbf{1}\) n'est pas dans l'espace sur lequel on projette : les résidus n'ont aucune raison d'avoir une somme nulle.
 
 (b) L'équation d'analyse de la variance \(\text{SCT}=\text{SCE}+\text{SCR}\) n'est plus vraie. Les logiciels calculent alors un \(R^2\) « non centré », qui compare la variabilité autour de 0 et non autour de la moyenne : il est en général très élevé et ne peut pas être comparé au \(R^2\) d'un modèle avec constante."""),
     ],
     '3.7.2': [
         (r"""Interpréter les effets marginaux dans les modèles estimés suivants.
 
-(a) \(\widehat{Y}=10+2X_1+0{,}5X_2-0{,}1X_2^2\) : effet de \(X_2\) ? Pour quelle valeur de \(X_2\) devient-il négatif ?
+(a) Modèle \(\widehat{Y}=10+2X_1+0{,}5X_2-0{,}1X_2^2\) : effet de \(X_2\) ? Pour quelle valeur de \(X_2\) devient-il négatif ?
 
-(b) \(\widehat{Y}=1+2X_1+3X_2+0{,}5X_1X_2\) : effet de \(X_1\) lorsque \(X_2=4\) ?
+(b) Modèle \(\widehat{Y}=1+2X_1+3X_2+0{,}5X_1X_2\) : effet de \(X_1\) lorsque \(X_2=4\) ?
 
-(c) \(\widehat{\ln(Y)}=3+0{,}4\ln(X_1)+0{,}02X_2\) : effets de \(X_1\) et de \(X_2\) ?""",
+(c) Modèle \(\widehat{\ln(Y)}=3+0{,}4\ln(X_1)+0{,}02X_2\) : effets de \(X_1\) et de \(X_2\) ?""",
          r"""(a) L'effet marginal vaut \(\frac{\partial Y}{\partial X_2}=0{,}5-0{,}2X_2\) : positif tant que \(X_2<2{,}5\), négatif au-delà. L'effet est d'abord croissant puis décroissant : c'est un effet-seuil.
 
-(b) \(\frac{\partial Y}{\partial X_1}=2+0{,}5X_2\), soit 4 lorsque \(X_2=4\) : avec une interaction, l'effet de \(X_1\) dépend du niveau de \(X_2\).
+(b) On a \(\frac{\partial Y}{\partial X_1}=2+0{,}5X_2\), soit 4 lorsque \(X_2=4\) : avec une interaction, l'effet de \(X_1\) dépend du niveau de \(X_2\).
 
 (c) Une hausse de 1 % de \(X_1\) augmente \(Y\) d'environ 0,4 % (élasticité) ; une hausse d'une unité de \(X_2\) augmente \(Y\) d'environ 2 %, toutes choses égales par ailleurs."""),
     ],
@@ -580,9 +580,9 @@ Les perturbations restent homoscédastiques, mais elles sont corrélées : l'hyp
 (a) Calculer l'estimateur en double différence de l'effet de la politique.
 
 (b) Écrire la régression qui fournit cet estimateur. Quelle hypothèse identifiante fait-on ?""",
-         r"""(a) \((66-60)-(61-58)=6-3=3\) points de pourcentage.
+         r"""(a) On a \((66-60)-(61-58)=6-3=3\) points de pourcentage.
 
-(b) \(Y_{i,t}=b_0+b_1T_i+b_2P_t+b_3T_iP_t+u_{i,t}\), où \(T_i\) indique le groupe traité et \(P_t\) la période d'après la réforme : \(\widehat{b}_3\) est l'estimateur en double différence. On suppose des « tendances parallèles » : sans la politique, l'emploi aurait évolué de la même façon dans les deux régions."""),
+(b) On a \(Y_{i,t}=b_0+b_1T_i+b_2P_t+b_3T_iP_t+u_{i,t}\), où \(T_i\) indique le groupe traité et \(P_t\) la période d'après la réforme : \(\widehat{b}_3\) est l'estimateur en double différence. On suppose des « tendances parallèles » : sans la politique, l'emploi aurait évolué de la même façon dans les deux régions."""),
     ],
     '3.8.3': [
         (r"""On estime par les moindres carrés ordinaires le modèle de probabilité linéaire \(\mathbb{P}(Y_i=1)=b_0+b_1X_i\), où \(Y_i\) vaut 1 si le client \(i\) achète et \(X_i\) est son revenu en milliers d'euros. On obtient \(\widehat{b}_0=0{,}2\) et \(\widehat{b}_1=0{,}05\).
@@ -600,7 +600,7 @@ Les perturbations restent homoscédastiques, mais elles sont corrélées : l'hyp
 (a) Montrer que \(\mathbb{P}(Y_i=1)=F(\textbf{x}_i^T\textbf{b})\).
 
 (b) Pourquoi ce modèle règle-t-il le principal défaut du modèle de probabilité linéaire ?""",
-         r"""(a) \(\mathbb{P}(Y_i=1)=\mathbb{P}(u_i>-\textbf{x}_i^T\textbf{b})=1-F(-\textbf{x}_i^T\textbf{b})=F(\textbf{x}_i^T\textbf{b})\), la dernière égalité venant de la symétrie de la loi.
+         r"""(a) On a \(\mathbb{P}(Y_i=1)=\mathbb{P}(u_i>-\textbf{x}_i^T\textbf{b})=1-F(-\textbf{x}_i^T\textbf{b})=F(\textbf{x}_i^T\textbf{b})\), la dernière égalité venant de la symétrie de la loi.
 
 (b) Une fonction de répartition prend ses valeurs dans \([0,1]\) : les probabilités prédites sont toujours comprises entre 0 et 1, quel que soit \(\textbf{x}_i\). Avec \(F=\Lambda\) on obtient le logit, avec \(F=\Phi\) le probit."""),
     ],
@@ -640,7 +640,7 @@ Les perturbations restent homoscédastiques, mais elles sont corrélées : l'hyp
 (a) Calculer le pseudo-\(R^2\) de McFadden.
 
 (b) Tester la nullité jointe des trois coefficients des régresseurs au seuil de 5 % (le quantile à 95 % d'une loi du \(\chi^2\) à 3 degrés de liberté vaut 7,81).""",
-         r"""(a) \(R^2_{\text{McF}}=1-\frac{-40}{-60}=\frac{1}{3}\approx 0{,}33\).
+         r"""(a) On a \(R^2_{\text{McF}}=1-\frac{-40}{-60}=\frac{1}{3}\approx 0{,}33\).
 
 (b) La statistique du rapport de vraisemblance vaut \(LR=2\big(-40-(-60)\big)=40\), à comparer à 7,81. On rejette l'hypothèse nulle : les régresseurs sont conjointement significatifs."""),
     ],
@@ -654,11 +654,11 @@ FIN.update({
 (b) Soit \(Y\sim\mathcal N(5,9)\), indépendante de \(X\). Quelle est la loi de \(X+Y\) ? de \(2X-3\) ?
 
 (c) On tire 100 observations indépendantes d'une loi d'espérance 2 et de variance 9. Que dit le théorème central limite de leur moyenne ? Estimer la probabilité qu'elle dépasse 2,6.""",
-         r"""(a) \(\frac{X-10}{2}\) suit une loi normale centrée réduite : \(\mathbb{P}([X\leq 12])=\Phi(1)\approx 0{,}841\) et \(\mathbb{P}([8\leq X\leq 12])=\Phi(1)-\Phi(-1)=2\Phi(1)-1\approx 0{,}683\).
+         r"""(a) On remarque que \(\frac{X-10}{2}\) suit une loi normale centrée réduite : \(\mathbb{P}([X\leq 12])=\Phi(1)\approx 0{,}841\) et \(\mathbb{P}([8\leq X\leq 12])=\Phi(1)-\Phi(-1)=2\Phi(1)-1\approx 0{,}683\).
 
 (b) Par stabilité de la loi normale : \(X+Y\sim\mathcal N(15,13)\) (les variances s'ajoutent grâce à l'indépendance) et \(2X-3\sim\mathcal N(17,16)\).
 
-(c) La moyenne \(\overline{X}_{100}\) suit approximativement la loi \(\mathcal N\left(2,\frac{9}{100}\right)\), d'écart-type 0,3. Donc \(\mathbb{P}([\overline{X}_{100}>2{,}6])\approx 1-\Phi(2)\approx 0{,}023\)."""),
+(c) La moyenne \(\overline{\textbf{X}}_{100}\) suit approximativement la loi \(\mathcal N\left(2,\frac{9}{100}\right)\), d'écart-type 0,3. Donc \(\mathbb{P}([\overline{\textbf{X}}_{100}>2{,}6])\approx 1-\Phi(2)\approx 0{,}023\)."""),
     ],
     '4.1.2': [
         (D + r""" On ajoute l'hypothèse de normalité des perturbations, de variance \(\sigma^2\).
@@ -666,7 +666,7 @@ FIN.update({
 (a) Quelle est la loi de \(\widehat{b}\) ?
 
 (b) Quelle est la loi de \(\dfrac{3\,\widehat{\sigma^2}}{\sigma^2}\) ? Pourquoi l'indépendance entre \(\widehat{b}\) et \(\widehat{\sigma^2}\) est-elle importante ?""",
-         r"""(a) \(\widehat{b}\) est une combinaison linéaire des \(Y_i\), donc des perturbations gaussiennes : \(\widehat{b}\sim\mathcal N\left(b,\frac{\sigma^2}{10}\right)\).
+         r"""(a) Ici, \(\widehat{b}\) est une combinaison linéaire des \(Y_i\), donc des perturbations gaussiennes : \(\widehat{b}\sim\mathcal N\left(b,\frac{\sigma^2}{10}\right)\).
 
 (b) Avec \(n-2=3\) degrés de liberté, \(\frac{3\,\widehat{\sigma^2}}{\sigma^2}\) suit une loi du \(\chi^2\) à 3 degrés de liberté. L'indépendance de \(\widehat{b}\) et de \(\widehat{\sigma^2}\) est ce qui permet de construire la statistique de Student, rapport d'une variable normale et de la racine d'un \(\chi^2\) indépendant."""),
     ],
@@ -678,7 +678,7 @@ FIN.update({
 (b) Conclure au niveau de confiance 95 %, puis au niveau de confiance 99 %.
 
 (c) Que représentent l'erreur de première espèce et l'erreur de seconde espèce dans ce contexte ?""",
-         r"""(a) \((H_0)\) : les perturbations suivent une loi normale ; \((H_1)\) : elles ne suivent pas une loi normale.
+         r"""(a) Hypothèse nulle \((H_0)\) : les perturbations suivent une loi normale ; hypothèse alternative \((H_1)\) : elles ne suivent pas une loi normale.
 
 (b) Au niveau de confiance 95 % (\(\alpha=0{,}05\)), on rejette \((H_0)\) puisque \(0{,}03<0{,}05\). Au niveau de confiance 99 % (\(\alpha=0{,}01\)), on ne la rejette pas puisque \(0{,}03>0{,}01\).
 
@@ -708,15 +708,15 @@ L'intervalle est très large : avec trois degrés de liberté, la variance est t
 
 (b) Pour le test unilatéral à droite, on compare \(\widehat{t}\) à 2,353 : \(2{,}31<2{,}353\), on ne rejette toujours pas \((H_0)\), de justesse.
 
-(c) \(0{,}8\pm 3{,}182\times 0{,}346\), soit environ \([-0{,}30\,;1{,}90]\). L'intervalle contient 0, ce qui est cohérent avec le test bilatéral."""),
+(c) On a \(0{,}8\pm 3{,}182\times 0{,}346\), soit environ \([-0{,}30\,;1{,}90]\). L'intervalle contient 0, ce qui est cohérent avec le test bilatéral."""),
     ],
     '4.2.3': [
         (r"""(a) Dans le jeu de données (D) (\(n=5\), un régresseur, \(R^2=0{,}64\)), calculer la statistique de Fisher du test de significativité globale. Comparer au carré de la statistique de Student de la page précédente (2,31), et conclure sachant que le quantile à 95 % de la loi de Fisher à 1 et 3 degrés de liberté vaut 10,13.
 
 (b) Dans un autre modèle estimé sur \(n=30\) observations avec \(K=4\) paramètres, la somme des carrés des résidus vaut 50 ; en imposant \(p=2\) contraintes, elle passe à 62. Tester ces contraintes au niveau de confiance 95 % (le quantile à 95 % de la loi de Fisher à 2 et 26 degrés de liberté vaut 3,37).""",
-         r"""(a) \(\widehat{F}=\frac{R^2}{1-R^2}\times\frac{n-(k+1)}{k}=\frac{0{,}64}{0{,}36}\times 3\approx 5{,}33\), qui est bien \(2{,}31^2\) : avec un seul régresseur, le test de Fisher global et le test de Student bilatéral coïncident. Comme \(5{,}33<10{,}13\), on ne rejette pas l'hypothèse de nullité de la pente.
+         r"""(a) On a \(\widehat{F}=\frac{R^2}{1-R^2}\times\frac{n-(k+1)}{k}=\frac{0{,}64}{0{,}36}\times 3\approx 5{,}33\), qui est bien \(2{,}31^2\) : avec un seul régresseur, le test de Fisher global et le test de Student bilatéral coïncident. Comme \(5{,}33<10{,}13\), on ne rejette pas l'hypothèse de nullité de la pente.
 
-(b) \(\widehat{F}=\frac{(62-50)/2}{50/26}\approx 3{,}12<3{,}37\) : on ne rejette pas les contraintes, que l'on peut donc imposer au modèle."""),
+(b) On a \(\widehat{F}=\frac{(62-50)/2}{50/26}\approx 3{,}12<3{,}37\) : on ne rejette pas les contraintes, que l'on peut donc imposer au modèle."""),
     ],
     '4.2.4': [
         (r"""On estime une fonction de consommation \(C_t=b_0+b_1R_t+u_t\) sur 45 années, et l'on soupçonne une rupture après une crise : 20 années avant, 25 après. Les sommes des carrés des résidus valent 120 sur l'ensemble de la période, 40 avant la crise et 50 après.
@@ -724,7 +724,7 @@ L'intervalle est très large : avec trois degrés de liberté, la variance est t
 (a) Écrire l'hypothèse nulle du test de Chow.
 
 (b) Calculer la statistique et conclure au niveau de confiance 95 % (le quantile à 95 % de la loi de Fisher à 2 et 41 degrés de liberté vaut 3,23).""",
-         r"""(a) \((H_0)\) : les coefficients sont les mêmes avant et après la crise (\(b_0\) et \(b_1\) inchangés).
+         r"""(a) Hypothèse nulle \((H_0)\) : les coefficients sont les mêmes avant et après la crise (\(b_0\) et \(b_1\) inchangés).
 
 (b) Le modèle non contraint (deux régressions séparées) a une somme des carrés des résidus de \(40+50=90\) et \(n-2K=45-4=41\) degrés de liberté ; les contraintes sont au nombre de \(K=2\). D'où \(\widehat{F}=\frac{(120-90)/2}{90/41}\approx 6{,}83>3{,}23\) : on rejette la stabilité des coefficients, la crise a modifié le comportement de consommation."""),
         (r"""On reprend l'exemple de la page précédente avec une indicatrice \(D_t\) valant 1 après la crise : \(C_t=b_0+b_1R_t+\delta_0D_t+\delta_1D_tR_t+u_t\).
@@ -734,7 +734,7 @@ L'intervalle est très large : avec trois degrés de liberté, la variance est t
 (b) Quelle hypothèse faut-il tester pour retrouver le test de Chow ? Avec quelle loi ?
 
 (c) Comment tester seulement un changement de la propension marginale à consommer ?""",
-         r"""(a) Avant la crise, la constante est \(b_0\) et la pente \(b_1\) ; après la crise, elles deviennent \(b_0+\delta_0\) et \(b_1+\delta_1\). \(\delta_0\) et \(\delta_1\) mesurent donc les changements de constante et de pente.
+         r"""(a) Avant la crise, la constante est \(b_0\) et la pente \(b_1\) ; après la crise, elles deviennent \(b_0+\delta_0\) et \(b_1+\delta_1\). On remarque que \(\delta_0\) et \(\delta_1\) mesurent donc les changements de constante et de pente.
 
 (b) On teste \((H_0):\delta_0=\delta_1=0\) par un test de Fisher à 2 et \(n-4=41\) degrés de liberté : c'est exactement le test de Chow, et l'on retrouve \(\widehat{F}\approx 6{,}83\).
 
@@ -746,7 +746,7 @@ L'intervalle est très large : avec trois degrés de liberté, la variance est t
 (a) Calculer la prévision ponctuelle.
 
 (b) Calculer la variance estimée de l'erreur de prévision, puis un intervalle de prévision à 95 % (le quantile à 97,5 % d'une loi de Student à 3 degrés de liberté vaut 3,182).""",
-         r"""(a) \(\widehat{Y}_0=2{,}6+0{,}8\times 6=7{,}4\).
+         r"""(a) On a \(\widehat{Y}_0=2{,}6+0{,}8\times 6=7{,}4\).
 
 (b) La variance de l'erreur de prévision vaut \(\sigma^2\left(1+\frac{1}{n}+\frac{(X_0-\overline{\textbf{X}})^2}{\sum(X_i-\overline{\textbf{X}})^2}\right)=\sigma^2\left(1+0{,}2+\frac{9}{10}\right)=2{,}1\,\sigma^2\), estimée par \(2{,}52\) ; l'erreur-type vaut environ 1,59. L'intervalle de prévision est \(7{,}4\pm 3{,}182\times 1{,}59\), soit environ \([2{,}35\,;12{,}45]\). Il est large : on extrapole hors de l'intervalle des \(X\) observés, et l'aléa de la nouvelle observation s'ajoute à l'incertitude sur les coefficients."""),
     ],
@@ -758,9 +758,9 @@ L'intervalle est très large : avec trois degrés de liberté, la variance est t
 (b) En déduire une estimation approximative du coefficient d'autocorrélation \(\rho\).
 
 (c) Pourquoi ce test ne convient-il pas si l'un des régresseurs est la variable expliquée retardée ?""",
-         r"""(a) \(\text{DW}=1{,}072<d_L\) : on rejette l'hypothèse d'absence d'autocorrélation et l'on conclut à une autocorrélation positive d'ordre 1.
+         r"""(a) On a \(\text{DW}=1{,}072<d_L\) : on rejette l'hypothèse d'absence d'autocorrélation et l'on conclut à une autocorrélation positive d'ordre 1.
 
-(b) \(\text{DW}\approx 2(1-\widehat{\rho})\), d'où \(\widehat{\rho}\approx 1-\frac{1{,}072}{2}\approx 0{,}46\).
+(b) On a \(\text{DW}\approx 2(1-\widehat{\rho})\), d'où \(\widehat{\rho}\approx 1-\frac{1{,}072}{2}\approx 0{,}46\).
 
 (c) La statistique est alors biaisée vers 2 : le test conclut trop souvent à l'absence d'autocorrélation. On utilise dans ce cas le test de Durbin (1970) ou celui de Breusch-Godfrey."""),
     ],
@@ -770,7 +770,7 @@ L'intervalle est très large : avec trois degrés de liberté, la variance est t
 (a) Calculer les statistiques de Box-Pierce et de Ljung-Box jusqu'à l'ordre 2.
 
 (b) Conclure au niveau de confiance 95 %, sachant que le quantile à 95 % d'une loi du \(\chi^2\) à 2 degrés de liberté vaut 5,99. Quel est l'avantage du test de Breusch-Godfrey ?""",
-         r"""(a) \(\widehat{Q}=100\,(0{,}25^2+0{,}10^2)=7{,}25\) et \(\text{LB}=100\times 102\times\left(\frac{0{,}0625}{99}+\frac{0{,}01}{98}\right)\approx 7{,}48\).
+         r"""(a) On a \(\widehat{Q}=100\,(0{,}25^2+0{,}10^2)=7{,}25\) et \(\text{LB}=100\times 102\times\left(\frac{0{,}0625}{99}+\frac{0{,}01}{98}\right)\approx 7{,}48\).
 
 (b) Les deux statistiques dépassent 5,99 : on rejette l'absence d'autocorrélation jusqu'à l'ordre 2. Le test de Breusch-Godfrey, fondé sur une régression auxiliaire des résidus sur les régresseurs et les résidus retardés, reste valable lorsque la variable expliquée retardée figure parmi les régresseurs."""),
     ],
@@ -780,9 +780,9 @@ L'intervalle est très large : avec trois degrés de liberté, la variance est t
 (a) Écrire l'hypothèse nulle et la statistique de Fisher correspondante, sachant que les résidus sont orthogonaux aux régresseurs du modèle initial.
 
 (b) Conclure au niveau de confiance 95 % (le quantile à 95 % de la loi de Fisher à 2 et 55 degrés de liberté vaut 3,16).""",
-         r"""(a) \((H_0)\) : les coefficients de \(\widehat{u}_{t-1}\) et \(\widehat{u}_{t-2}\) sont nuls. Les résidus étant orthogonaux aux régresseurs, le modèle contraint a un \(R^2\) nul, et la statistique s'écrit \(\widehat{F}=\frac{R^2/2}{(1-R^2)/(60-5)}=\frac{0{,}06}{0{,}016}=3{,}75\).
+         r"""(a) Hypothèse nulle \((H_0)\) : les coefficients de \(\widehat{u}_{t-1}\) et \(\widehat{u}_{t-2}\) sont nuls. Les résidus étant orthogonaux aux régresseurs, le modèle contraint a un \(R^2\) nul, et la statistique s'écrit \(\widehat{F}=\frac{R^2/2}{(1-R^2)/(60-5)}=\frac{0{,}06}{0{,}016}=3{,}75\).
 
-(b) \(3{,}75>3{,}16\) : on rejette l'absence d'autocorrélation."""),
+(b) On a \(3{,}75>3{,}16\) : on rejette l'absence d'autocorrélation."""),
     ],
     '4.4.1': [
         (r"""Pour tester si la variance des perturbations croît avec un régresseur \(X\), on classe les 40 observations par valeurs croissantes de \(X\), on retire les 8 observations centrales et l'on estime le modèle (une constante et une pente) sur chacun des deux sous-échantillons de 16 observations. Les sommes des carrés des résidus valent 20 pour les petites valeurs de \(X\) et 60 pour les grandes.
@@ -792,7 +792,7 @@ L'intervalle est très large : avec trois degrés de liberté, la variance est t
 (b) Conclure au niveau de confiance 95 % (le quantile à 95 % de la loi de Fisher à 14 et 14 degrés de liberté vaut 2,48). Pourquoi retire-t-on des observations centrales ?""",
          r"""(a) Chaque sous-échantillon a \(16-2=14\) degrés de liberté : \(\text{GQ}=\frac{60/14}{20/14}=3\).
 
-(b) \(3>2{,}48\) : on rejette l'homoscédasticité, la variance des perturbations augmente avec \(X\). Retirer les observations centrales sépare davantage les deux groupes et rend le test plus puissant."""),
+(b) On a \(3>2{,}48\) : on rejette l'homoscédasticité, la variance des perturbations augmente avec \(X\). Retirer les observations centrales sépare davantage les deux groupes et rend le test plus puissant."""),
     ],
     '4.4.2': [
         (r"""Pour un modèle à trois régresseurs estimé sur 80 observations, la régression des carrés des résidus sur une constante et les trois régresseurs a un \(R^2\) de 0,12.
@@ -800,7 +800,7 @@ L'intervalle est très large : avec trois degrés de liberté, la variance est t
 (a) Calculer la statistique de Breusch-Pagan et conclure au niveau de confiance 95 % (le quantile à 95 % d'une loi du \(\chi^2\) à 3 degrés de liberté vaut 7,81).
 
 (b) Quel est l'avantage de ce test sur celui de Goldfeld-Quandt ?""",
-         r"""(a) \(\text{BP}=nR^2_{\text{aux.}}=80\times 0{,}12=9{,}6>7{,}81\) : on rejette l'homoscédasticité.
+         r"""(a) On a \(\text{BP}=nR^2_{\text{aux.}}=80\times 0{,}12=9{,}6>7{,}81\) : on rejette l'homoscédasticité.
 
 (b) Il envisage que plusieurs régresseurs, et non un seul, influent sur la variance des perturbations, sans exiger de classer les observations ni de supposer une variance monotone."""),
     ],
@@ -812,7 +812,7 @@ L'intervalle est très large : avec trois degrés de liberté, la variance est t
 (b) Conclure au niveau de confiance 95 % (le quantile à 95 % d'une loi du \(\chi^2\) à 5 degrés de liberté vaut 11,07).""",
          r"""(a) On régresse \(\widehat{u}_i^2\) sur une constante, \(X_1\), \(X_2\), \(X_1^2\), \(X_2^2\) et \(X_1X_2\), soit \(2k+\frac{k(k-1)}{2}=5\) variables hors constante : la statistique a 5 degrés de liberté.
 
-(b) \(\text{W}=60\times 0{,}23=13{,}8>11{,}07\) : on rejette l'homoscédasticité. Le modèle souffre d'hétéroscédasticité, et l'on utilisera des erreurs-types robustes ou les moindres carrés pondérés."""),
+(b) On a \(\text{W}=60\times 0{,}23=13{,}8>11{,}07\) : on rejette l'homoscédasticité. Le modèle souffre d'hétéroscédasticité, et l'on utilisera des erreurs-types robustes ou les moindres carrés pondérés."""),
     ],
     '4.4.4': [
         (r"""On estime le modèle sans constante \(Y_i=bX_i+u_i\) sur trois observations, avec \(\textbf{X}=(1,2,3)^T\). Les résidus valent \((1,1,-1)\).
@@ -822,7 +822,7 @@ L'intervalle est très large : avec trois degrés de liberté, la variance est t
 (b) Calculer l'estimateur de White de cette variance.
 
 (c) Les estimateurs des moindres carrés ordinaires sont-ils biaisés en présence d'hétéroscédasticité ?""",
-         r"""(a) \(1+2-3=0\). Avec \(\text{SCR}=3\) et \(n-1=2\) degrés de liberté, \(\widehat{\sigma^2}=1{,}5\) ; comme \(\textbf{X}^T\textbf{X}=14\), la variance usuelle vaut \(\frac{1{,}5}{14}\approx 0{,}107\).
+         r"""(a) On a \(1+2-3=0\). Avec \(\text{SCR}=3\) et \(n-1=2\) degrés de liberté, \(\widehat{\sigma^2}=1{,}5\) ; comme \(\textbf{X}^T\textbf{X}=14\), la variance usuelle vaut \(\frac{1{,}5}{14}\approx 0{,}107\).
 
 (b) La formule « en sandwich » donne :
 \[\widehat{\textbf{Var}}_{\text{W}}(\widehat{b})=\dfrac{\sum X_i^2\widehat{u}_i^2}{\left(\sum X_i^2\right)^2}=\dfrac{1+4+9}{196}\approx 0{,}071\]
@@ -832,7 +832,7 @@ L'intervalle est très large : avec trois degrés de liberté, la variance est t
         (r"""La matrice des corrélations entre trois régresseurs est la suivante :
 \[\textbf{R}=\begin{pmatrix}1&0{,}85&0{,}20\\0{,}85&1&0{,}40\\0{,}20&0{,}40&1\end{pmatrix}\]
 Qualifier chaque corrélation selon les seuils de Cohen. Quel couple pose problème ? Pourquoi l'examen de \(\textbf{R}\) ne suffit-il pas à exclure toute quasi-multicolinéarité ?""",
-         r"""\(r_{1,2}=0{,}85\) est forte, \(r_{2,3}=0{,}40\) moyenne et \(r_{1,3}=0{,}20\) faible. Le couple \((X_1,X_2)\) pose problème : sa corrélation dépasse 0,7. Mais la matrice des corrélations ne détecte que les liens entre deux variables : une variable peut être presque combinaison linéaire de plusieurs autres sans qu'aucune corrélation deux à deux soit forte. D'où les tests globaux (Farrar-Glauber, indice de conditionnement)."""),
+         r"""On remarque que \(r_{1,2}=0{,}85\) est forte, \(r_{2,3}=0{,}40\) moyenne et \(r_{1,3}=0{,}20\) faible. Le couple \((X_1,X_2)\) pose problème : sa corrélation dépasse 0,7. Mais la matrice des corrélations ne détecte que les liens entre deux variables : une variable peut être presque combinaison linéaire de plusieurs autres sans qu'aucune corrélation deux à deux soit forte. D'où les tests globaux (Farrar-Glauber, indice de conditionnement)."""),
     ],
     '4.5.2': [
         (r"""Un modèle à deux régresseurs est estimé sur \(n=50\) observations ; la corrélation empirique entre les régresseurs vaut 0,6.
@@ -840,7 +840,7 @@ Qualifier chaque corrélation selon les seuils de Cohen. Quel couple pose probl�
 (a) Calculer le déterminant \(D\) de la matrice des corrélations.
 
 (b) Calculer la statistique de Farrar-Glauber \(-\left(n-1-\frac{2k+5}{6}\right)\ln D\) et conclure au niveau de confiance 95 % (le quantile à 95 % d'une loi du \(\chi^2\) à 1 degré de liberté vaut 3,84).""",
-         r"""(a) \(D=1-0{,}6^2=0{,}64\).
+         r"""(a) On a \(D=1-0{,}6^2=0{,}64\).
 
 (b) Avec \(k=2\) : \(-\left(49-\frac{9}{6}\right)\ln 0{,}64\approx 47{,}5\times 0{,}446\approx 21{,}2\), pour \(\frac{k(k-1)}{2}=1\) degré de liberté. Comme \(21{,}2>3{,}84\), on rejette l'orthogonalité des régresseurs : leur corrélation est significative. Reste à juger si elle est assez forte pour gêner l'estimation."""),
     ],
@@ -850,7 +850,7 @@ Qualifier chaque corrélation selon les seuils de Cohen. Quel couple pose probl�
 (a) Calculer l'indice de conditionnement et l'interpréter avec les seuils de Belsley, Kuh et Welsch.
 
 (b) Que vaudrait-il si les régresseurs étaient orthogonaux ?""",
-         r"""(a) \(\eta=\sqrt{\frac{2{,}5}{0{,}01}}=\sqrt{250}\approx 15{,}8\), compris entre 10 et 30 : multicolinéarité moyenne.
+         r"""(a) On a \(\eta=\sqrt{\frac{2{,}5}{0{,}01}}=\sqrt{250}\approx 15{,}8\), compris entre 10 et 30 : multicolinéarité moyenne.
 
 (b) Si les régresseurs étaient orthogonaux, la matrice des corrélations serait l'identité et toutes ses valeurs propres seraient égales (à 1 pour la matrice des corrélations, à une constante commune pour \(\left(\textbf{X}^*\right)^T\textbf{X}^*\)) : l'indice vaudrait 1, sa valeur minimale."""),
     ],
@@ -870,10 +870,10 @@ Qualifier chaque corrélation selon les seuils de Cohen. Quel couple pose probl�
 
 (a) Calculer les lois marginales de \(X\) et de \(Y\).
 
-(b) \(X\) et \(Y\) sont-elles indépendantes ? Calculer \(\textbf{Cov}(X,Y)\).""",
-         r"""(a) \(\mathbb{P}([X=1])=0{,}1+0{,}4=0{,}5\) et \(\mathbb{P}([Y=1])=0{,}2+0{,}4=0{,}6\).
+(b) Les variables \(X\) et \(Y\) sont-elles indépendantes ? Calculer \(\textbf{Cov}(X,Y)\).""",
+         r"""(a) On a \(\mathbb{P}([X=1])=0{,}1+0{,}4=0{,}5\) et \(\mathbb{P}([Y=1])=0{,}2+0{,}4=0{,}6\).
 
-(b) \(\mathbb{P}([X=1]\cap[Y=1])=0{,}4\neq 0{,}5\times 0{,}6=0{,}3\) : elles ne sont pas indépendantes. \(\textbf{Cov}(X,Y)=\mathbb{E}[XY]-\mathbb{E}[X]\mathbb{E}[Y]=0{,}4-0{,}3=0{,}1\)."""),
+(b) On a \(\mathbb{P}([X=1]\cap[Y=1])=0{,}4\neq 0{,}5\times 0{,}6=0{,}3\) : elles ne sont pas indépendantes. On a \(\textbf{Cov}(X,Y)=\mathbb{E}[XY]-\mathbb{E}[X]\mathbb{E}[Y]=0{,}4-0{,}3=0{,}1\)."""),
     ],
     '5.1.3': [
         (r"""Dans une population, la moitié des individus appartient au groupe \(G=0\) et l'autre moitié au groupe \(G=1\). Le revenu \(X\) a pour espérance 10 et pour variance 4 dans le groupe 0, pour espérance 14 et pour variance 9 dans le groupe 1.
@@ -881,9 +881,9 @@ Qualifier chaque corrélation selon les seuils de Cohen. Quel couple pose probl�
 (a) Calculer \(\mathbb{E}[X]\) avec la loi de l'espérance totale.
 
 (b) Calculer \(\textbf{Var}(X)\) avec la loi de la variance totale, et interpréter ses deux termes.""",
-         r"""(a) \(\mathbb{E}[X]=\mathbb{E}\big[\mathbb{E}[X|G]\big]=0{,}5\times 10+0{,}5\times 14=12\).
+         r"""(a) On a \(\mathbb{E}[X]=\mathbb{E}\big[\mathbb{E}[X|G]\big]=0{,}5\times 10+0{,}5\times 14=12\).
 
-(b) \(\mathbb{E}\big[\textbf{Var}(X|G)\big]=0{,}5\times 4+0{,}5\times 9=6{,}5\) (variance intra-groupe) et \(\textbf{Var}\big(\mathbb{E}[X|G]\big)=0{,}5\times(10-12)^2+0{,}5\times(14-12)^2=4\) (variance inter-groupes). D'où \(\textbf{Var}(X)=6{,}5+4=10{,}5\). C'est la même décomposition que celle de l'analyse de la variance."""),
+(b) On a \(\mathbb{E}\big[\textbf{Var}(X|G)\big]=0{,}5\times 4+0{,}5\times 9=6{,}5\) (variance intra-groupe) et \(\textbf{Var}\big(\mathbb{E}[X|G]\big)=0{,}5\times(10-12)^2+0{,}5\times(14-12)^2=4\) (variance inter-groupes). D'où \(\textbf{Var}(X)=6{,}5+4=10{,}5\). C'est la même décomposition que celle de l'analyse de la variance."""),
     ],
     '5.1.4': [
         (r"""Pour chacune des situations suivantes, expliquer pourquoi l'hypothèse \(\mathbb{E}[u_i|\textbf{X}]=0\) est douteuse.
@@ -902,16 +902,16 @@ Qualifier chaque corrélation selon les seuils de Cohen. Quel couple pose probl�
     '5.2.1': [
         (r"""Soit \(X_1,\ldots,X_n\) des variables indépendantes de même loi, d'espérance \(\mu\) et de variance \(\sigma^2\).
 
-(a) Montrer que \(\overline{X}_n\) est un estimateur sans biais et convergent de \(\mu\).
+(a) Montrer que \(\overline{\textbf{X}}_n\) est un estimateur sans biais et convergent de \(\mu\).
 
 (b) L'estimateur \(X_1\) est-il sans biais ? convergent ?
 
 (c) Donner un estimateur biaisé mais convergent de \(\sigma^2\).""",
-         r"""(a) \(\mathbb{E}[\overline{X}_n]=\mu\) et \(\textbf{Var}(\overline{X}_n)=\frac{\sigma^2}{n}\to 0\) : par l'inégalité de Bienaymé-Tchebychev, \(\overline{X}_n\) converge en probabilité vers \(\mu\).
+         r"""(a) On a \(\mathbb{E}[\overline{\textbf{X}}_n]=\mu\) et \(\textbf{Var}(\overline{\textbf{X}}_n)=\frac{\sigma^2}{n}\to 0\) : par l'inégalité de Bienaymé-Tchebychev, \(\overline{\textbf{X}}_n\) converge en probabilité vers \(\mu\).
 
-(b) \(X_1\) est sans biais mais pas convergent : sa loi ne dépend pas de \(n\), et il ne se rapproche pas de \(\mu\) quand l'échantillon grandit.
+(b) On remarque que \(X_1\) est sans biais mais pas convergent : sa loi ne dépend pas de \(n\), et il ne se rapproche pas de \(\mu\) quand l'échantillon grandit.
 
-(c) La variance empirique \(\frac{1}{n}\sum(X_i-\overline{X}_n)^2\) a pour espérance \(\frac{n-1}{n}\sigma^2\) : elle est biaisée, mais converge vers \(\sigma^2\). L'absence de biais et la convergence sont deux propriétés distinctes."""),
+(c) La variance empirique \(\frac{1}{n}\sum(X_i-\overline{\textbf{X}}_n)^2\) a pour espérance \(\frac{n-1}{n}\sigma^2\) : elle est biaisée, mais converge vers \(\sigma^2\). L'absence de biais et la convergence sont deux propriétés distinctes."""),
     ],
     '5.2.2': [
         (r"""Dans le modèle \(Y_i=a+bX_i+u_i\), le régresseur \(X\) est endogène. On dispose d'un instrument \(Z\), avec \(\widetilde{\textbf{Cov}}(Z,Y)=3\) et \(\widetilde{\textbf{Cov}}(Z,X)=1{,}5\).
@@ -919,7 +919,7 @@ Qualifier chaque corrélation selon les seuils de Cohen. Quel couple pose probl�
 (a) Calculer l'estimateur des variables instrumentales de \(b\).
 
 (b) Quelles conditions l'instrument doit-il remplir ? Que se passe-t-il si \(\widetilde{\textbf{Cov}}(Z,X)\) est proche de 0 ?""",
-         r"""(a) \(\widehat{b}_{\text{IV}}=\frac{\widetilde{\textbf{Cov}}(Z,Y)}{\widetilde{\textbf{Cov}}(Z,X)}=2\).
+         r"""(a) On a \(\widehat{b}_{\text{IV}}=\frac{\widetilde{\textbf{Cov}}(Z,Y)}{\widetilde{\textbf{Cov}}(Z,X)}=2\).
 
 (b) L'instrument doit être exogène (non corrélé à la perturbation) et pertinent (corrélé au régresseur endogène). Si \(\widetilde{\textbf{Cov}}(Z,X)\) est proche de 0, l'instrument est faible : l'estimateur devient très imprécis, le dénominateur amplifiant la moindre variation de \(\widetilde{\textbf{Cov}}(Z,Y)\)."""),
     ],
@@ -929,15 +929,15 @@ Qualifier chaque corrélation selon les seuils de Cohen. Quel couple pose probl�
 (a) Pourquoi ne peut-on pas estimer l'équation de demande par les moindres carrés ordinaires ?
 
 (b) Quelle variable peut servir d'instrument pour estimer la demande ? Peut-on estimer de même l'équation d'offre ?""",
-         r"""(a) Le prix et la quantité sont déterminés simultanément : un choc de demande \(u_t\) modifie l'équilibre, donc le prix. \(P_t\) est corrélé à \(u_t\) et l'estimateur des moindres carrés ordinaires n'est pas convergent.
+         r"""(a) Le prix et la quantité sont déterminés simultanément : un choc de demande \(u_t\) modifie l'équilibre, donc le prix. On remarque que \(P_t\) est corrélé à \(u_t\) et l'estimateur des moindres carrés ordinaires n'est pas convergent.
 
-(b) \(W_t\) déplace l'offre sans affecter directement la demande : elle fait varier le prix le long de la courbe de demande, et peut servir d'instrument (estimation par doubles moindres carrés). L'équation d'offre, elle, n'est pas identifiée : aucune variable exclue de l'offre ne déplace la demande."""),
+(b) On remarque que \(W_t\) déplace l'offre sans affecter directement la demande : elle fait varier le prix le long de la courbe de demande, et peut servir d'instrument (estimation par doubles moindres carrés). L'équation d'offre, elle, n'est pas identifiée : aucune variable exclue de l'offre ne déplace la demande."""),
     ],
     '5.3.1': [
         (r"""(a) On observe \(n=20\) variables de Bernoulli indépendantes de paramètre \(p\), dont la somme vaut 8. Écrire la vraisemblance et calculer l'estimateur du maximum de vraisemblance de \(p\).
 
 (b) Dans le modèle linéaire gaussien, l'estimateur du maximum de vraisemblance de \(\textbf{b}\) coïncide avec celui des moindres carrés. Est-ce aussi le cas pour \(\sigma^2\) ?""",
-         r"""(a) \(L(p)=p^8(1-p)^{12}\), donc \(\ln L(p)=8\ln p+12\ln(1-p)\). La dérivée \(\frac{8}{p}-\frac{12}{1-p}\) s'annule en \(p=\frac{8}{20}=0{,}4\), et la fonction est concave : \(\widehat{p}_{\text{MV}}=0{,}4\), la fréquence observée.
+         r"""(a) On a \(L(p)=p^8(1-p)^{12}\), donc \(\ln L(p)=8\ln p+12\ln(1-p)\). La dérivée \(\frac{8}{p}-\frac{12}{1-p}\) s'annule en \(p=\frac{8}{20}=0{,}4\), et la fonction est concave : \(\widehat{p}_{\text{MV}}=0{,}4\), la fréquence observée.
 
 (b) Non : le maximum de vraisemblance donne \(\frac{\text{SCR}}{n}\), biaisé, alors que l'estimateur sans biais divise par \(n-(k+1)\). Les deux sont convergents."""),
     ],
@@ -947,7 +947,7 @@ Qualifier chaque corrélation selon les seuils de Cohen. Quel couple pose probl�
 (a) Estimer \(\theta\) et, par la méthode delta, son erreur-type.
 
 (b) Tester \((H_0):\theta=0{,}5\) contre \((H_1):\theta\neq 0{,}5\) au niveau de confiance 95 %. Quel lien entre la statistique de Wald et celle de Student pour une seule contrainte ?""",
-         r"""(a) \(\widehat{\theta}=0{,}5\). Le gradient de \((b_1,b_2)\mapsto\frac{b_1}{b_2}\) vaut \(\left(\frac{1}{b_2},-\frac{b_1}{b_2^2}\right)=(0{,}25\,;-0{,}125)\) au point estimé, d'où :
+         r"""(a) On a \(\widehat{\theta}=0{,}5\). Le gradient de \((b_1,b_2)\mapsto\frac{b_1}{b_2}\) vaut \(\left(\frac{1}{b_2},-\frac{b_1}{b_2^2}\right)=(0{,}25\,;-0{,}125)\) au point estimé, d'où :
 \[\widehat{\textbf{Var}}(\widehat{\theta})\approx 0{,}25^2\times 0{,}04+0{,}125^2\times 0{,}09-2\times 0{,}25\times 0{,}125\times 0{,}01\approx 0{,}00328\]
 L'erreur-type vaut environ 0,057.
 
@@ -991,7 +991,7 @@ FIN.update({
 (b) Une coupure produit deux nœuds fils, l'un avec 5 « restent » et 1 « part », l'autre avec 1 « reste » et 3 « partent ». Calculer l'indice de Gini moyen des fils, pondéré par leurs effectifs. La coupure est-elle utile ?
 
 (c) Qu'apporte une forêt aléatoire par rapport à un arbre unique ?""",
-         r"""(a) \(G=1-0{,}6^2-0{,}4^2=0{,}48\).
+         r"""(a) On a \(G=1-0{,}6^2-0{,}4^2=0{,}48\).
 
 (b) Premier fils : \(1-\left(\frac{5}{6}\right)^2-\left(\frac{1}{6}\right)^2\approx 0{,}278\) ; second fils : \(1-0{,}25^2-0{,}75^2=0{,}375\). La moyenne pondérée vaut \(0{,}6\times 0{,}278+0{,}4\times 0{,}375\approx 0{,}317<0{,}48\) : la coupure rend les nœuds plus homogènes, elle est utile.
 
@@ -1025,7 +1025,7 @@ FIN.update({
 (b) Tester l'égalité des trois moyennes au niveau de confiance 95 % (le quantile à 95 % de la loi de Fisher à 2 et 9 degrés de liberté vaut 4,26).
 
 (c) Quelles hypothèses faut-il vérifier au préalable ?""",
-         r"""(a) \(\text{SC}_{\text{inter}}=4\big((10-13)^2+(12-13)^2+(17-13)^2\big)=104\).
+         r"""(a) On a \(\text{SC}_{\text{inter}}=4\big((10-13)^2+(12-13)^2+(17-13)^2\big)=104\).
 
 (b) Avec \(k=3\) groupes et \(n=12\) observations : \(\widehat{F}=\frac{104/2}{60/9}=7{,}8>4{,}26\). On rejette l'égalité des moyennes : le groupe influe sur le panier moyen.
 
@@ -1037,7 +1037,7 @@ FIN.update({
 (a) Calculer la statistique de Fisher de l'effet principal du sexe et conclure au niveau de confiance 95 % (le quantile à 95 % de la loi de Fisher à 1 et 18 degrés de liberté vaut 4,41).
 
 (b) Qu'appelle-t-on un effet d'interaction ? Donner un exemple.""",
-         r"""(a) \(\widehat{F}^{(1)}=\frac{30/(2-1)}{90/(2\times 3\times 3)}=\frac{30}{5}=6>4{,}41\) : il existe un effet principal du sexe.
+         r"""(a) On a \(\widehat{F}^{(1)}=\frac{30/(2-1)}{90/(2\times 3\times 3)}=\frac{30}{5}=6>4{,}41\) : il existe un effet principal du sexe.
 
 (b) Il y a interaction lorsque l'effet d'un facteur dépend de la modalité de l'autre : par exemple, l'écart de fréquentation des cinémas entre hommes et femmes peut être fort chez les jeunes et nul chez les plus âgés."""),
     ],
@@ -1069,9 +1069,9 @@ FIN.update({
 (b) Quelle part de l'inertie le premier plan factoriel représente-t-il ?
 
 (c) Combien d'axes retenir selon le critère de Kaiser ?""",
-         r"""(a) \(2{,}2+1{,}1+0{,}5+0{,}2=4\) : c'est l'inertie totale d'une ACP normée, égale au nombre de variables.
+         r"""(a) On a \(2{,}2+1{,}1+0{,}5+0{,}2=4\) : c'est l'inertie totale d'une ACP normée, égale au nombre de variables.
 
-(b) \(\frac{2{,}2+1{,}1}{4}=82{,}5\) % : le premier plan donne une image fidèle du nuage.
+(b) On a \(\frac{2{,}2+1{,}1}{4}=82{,}5\) % : le premier plan donne une image fidèle du nuage.
 
 (c) On retient les axes dont la valeur propre dépasse la moyenne, 1 : deux axes."""),
     ],
@@ -1105,7 +1105,7 @@ les lignes correspondant au canal et les colonnes à l'âge.
 (b) Calculer la statistique \(D^2\) du \(\chi^2\) et conclure au niveau de confiance 95 % (le quantile à 95 % d'une loi du \(\chi^2\) à 1 degré de liberté vaut 3,84).""",
          r"""(a) Les marges valent 50 et 50 en ligne, 40 et 60 en colonne. Les effectifs théoriques \(\frac{n_{i,\bullet}n_{\bullet,j}}{n}\) valent 20 et 30 sur chaque ligne.
 
-(b) \(D^2=\frac{10^2}{20}+\frac{10^2}{30}+\frac{10^2}{20}+\frac{10^2}{30}\approx 16{,}7\), pour \((2-1)(2-1)=1\) degré de liberté. Comme \(16{,}7>3{,}84\), on rejette l'indépendance : le canal d'achat dépend de l'âge."""),
+(b) On a \(D^2=\frac{10^2}{20}+\frac{10^2}{30}+\frac{10^2}{20}+\frac{10^2}{30}\approx 16{,}7\), pour \((2-1)(2-1)=1\) degré de liberté. Comme \(16{,}7>3{,}84\), on rejette l'indépendance : le canal d'achat dépend de l'âge."""),
     ],
     'B.5.2': [
         (r"""On reprend le tableau \(\textbf{N}\) de la page précédente (lignes : en ligne, en magasin ; colonnes : moins de 35 ans, 35 ans et plus).
@@ -1115,7 +1115,7 @@ les lignes correspondant au canal et les colonnes à l'âge.
 (b) Calculer la distance du \(\chi^2\) entre les deux profils-lignes, puis l'inertie du nuage des profils-lignes. Vérifier qu'elle vaut \(\frac{D^2}{n}\).""",
          r"""(a) Profils-lignes : \((0{,}6\,;0{,}4)\) pour les achats en ligne et \((0{,}2\,;0{,}8)\) pour les achats en magasin. Le profil moyen est la marge en colonne, \(\textbf{c}=(0{,}4\,;0{,}6)\).
 
-(b) \(d^2_{\chi^2}=\frac{(0{,}6-0{,}2)^2}{0{,}4}+\frac{(0{,}4-0{,}8)^2}{0{,}6}=0{,}4+0{,}267\approx 0{,}667\). Chaque profil est à la distance au carré \(\frac{0{,}2^2}{0{,}4}+\frac{0{,}2^2}{0{,}6}\approx 0{,}167\) du profil moyen et pèse 0,5, d'où une inertie de \(0{,}167=\frac{16{,}7}{100}\)."""),
+(b) On a \(d^2_{\chi^2}=\frac{(0{,}6-0{,}2)^2}{0{,}4}+\frac{(0{,}4-0{,}8)^2}{0{,}6}=0{,}4+0{,}267\approx 0{,}667\). Chaque profil est à la distance au carré \(\frac{0{,}2^2}{0{,}4}+\frac{0{,}2^2}{0{,}6}\approx 0{,}167\) du profil moyen et pèse 0,5, d'où une inertie de \(0{,}167=\frac{16{,}7}{100}\)."""),
     ],
     'B.5.3': [
         (r"""(a) Combien d'axes factoriels non triviaux une AFC d'un tableau de contingence à 4 lignes et 6 colonnes comporte-t-elle au plus ?
@@ -1135,7 +1135,7 @@ les lignes correspondant au canal et les colonnes à l'âge.
 (a) Calculer sa contribution à l'axe 1 et son cosinus carré.
 
 (b) Comment interpréter ces deux indicateurs ?""",
-         r"""(a) \(\text{CTR}_1(i)=\frac{0{,}1\times 0{,}64}{0{,}2}=0{,}32\) et \(\cos^2_1(i)=\frac{0{,}64}{0{,}8}=0{,}8\).
+         r"""(a) On a \(\text{CTR}_1(i)=\frac{0{,}1\times 0{,}64}{0{,}2}=0{,}32\) et \(\cos^2_1(i)=\frac{0{,}64}{0{,}8}=0{,}8\).
 
 (b) La modalité contribue pour 32 % à l'inertie de l'axe 1 : elle participe fortement à sa construction et sert à l'interpréter. Son cosinus carré de 0,8 indique qu'elle est bien représentée sur cet axe : sa position sur le graphique reflète fidèlement son profil."""),
     ],
@@ -1169,7 +1169,7 @@ Chaque ligne somme à \(s=2\), le tableau entier à \(ns=8\).
 (b) Calculer les valeurs propres corrigées et la part d'inertie corrigée du premier axe, en supposant qu'aucun autre axe ne dépasse le seuil.""",
          r"""(a) Ceux dont la valeur propre dépasse la moyenne \(\frac{1}{s}=0{,}25\) : les deux axes.
 
-(b) \(\mu_1^{\text{Benz}}=\left(\frac{4}{3}\right)^2(0{,}5-0{,}25)^2\approx 0{,}111\) et \(\mu_2^{\text{Benz}}=\left(\frac{4}{3}\right)^2(0{,}05)^2\approx 0{,}0044\). La part corrigée du premier axe vaut environ \(\frac{0{,}111}{0{,}1155}\approx 96\) %, bien plus que la part brute, qui sous-estime fortement l'importance des premiers axes."""),
+(b) On a \(\mu_1^{\text{Benz}}=\left(\frac{4}{3}\right)^2(0{,}5-0{,}25)^2\approx 0{,}111\) et \(\mu_2^{\text{Benz}}=\left(\frac{4}{3}\right)^2(0{,}05)^2\approx 0{,}0044\). La part corrigée du premier axe vaut environ \(\frac{0{,}111}{0{,}1155}\approx 96\) %, bien plus que la part brute, qui sous-estime fortement l'importance des premiers axes."""),
     ],
     'B.6.4': [
         (r"""Dans une ACM sur trois variables, les rapports de corrélation entre chaque variable et la première composante valent 0,6, 0,3 et 0,3.
@@ -1203,7 +1203,7 @@ Chaque ligne somme à \(s=2\), le tableau entier à \(ns=8\).
 
 (b) Chaque classe a pour centre 0,5 ou 5,5 : \(I_W=\frac{1}{4}(4\times 0{,}25)=0{,}25\). Chaque classe pèse 0,5 et son centre est à 2,5 de la moyenne : \(I_B=2\times 0{,}5\times 2{,}5^2=6{,}25\). On a bien \(I_T=I_B+I_W\).
 
-(c) \(d_W=\frac{0{,}5\times 0{,}5}{0{,}5+0{,}5}\times 5^2=6{,}25\) : c'est exactement l'augmentation de l'inertie intra-classe provoquée par la fusion des deux classes, que la CAH de Ward cherche à rendre minimale à chaque étape."""),
+(c) On a \(d_W=\frac{0{,}5\times 0{,}5}{0{,}5+0{,}5}\times 5^2=6{,}25\) : c'est exactement l'augmentation de l'inertie intra-classe provoquée par la fusion des deux classes, que la CAH de Ward cherche à rendre minimale à chaque étape."""),
     ],
     'B.7.3': [
         (r"""Dans un dendrogramme construit avec la distance de Ward, les hauteurs des cinq dernières agrégations sont 0,8, 1,1, 1,4, 6,2 et 9,5.
