@@ -1,0 +1,14 @@
+% page 4.2.5
+\subsubsection{Two sources of uncertainty in figures}
+
+\begin{appli}
+A simple linear model estimated on $n=20$ observations gives $\widehat{Y}=5+2X$ and $\widehat{\sigma}=2$, with $\overline{\textbf{X}}=10$ and $\dsum{i=1}{20}(X_i-\overline{\textbf{X}})^2=200$. The quantile $t_{0{,}025}$ of the Student distribution with 18 degrees of freedom is about $2{,}101$. At the centre of the data, at $x_0=10$, the forecast is 25 and we have:
+$$v_0=1+\dfrac{1}{20}+\dfrac{(10-10)^2}{200}=1{,}05$$
+The half-width of the 95~\% prediction interval is therefore $2{,}101\times 2\times\sqrt{1{,}05}\approx 4{,}31$, and the interval is $[20{,}69\,;29{,}31]$. At $x_0=20$, far from the mean, the forecast is 45, $v_0=1+0{,}05+100/200=1{,}55$ and the half-width is $4{,}202\times\sqrt{1{,}55}\approx 5{,}23$, hence the interval $[39{,}77\,;50{,}23]$. The confidence intervals of the mean value, which remove the term 1 from $v_0$, have half-widths $4{,}202\times\sqrt{0{,}05}\approx 0{,}94$ and $4{,}202\times\sqrt{0{,}55}\approx 3{,}12$: most of the uncertainty of an individual forecast comes from the shock $u_0$.
+\end{appli}
+
+\subsubsection{Assessing forecast quality}
+
+A good fit on the estimation data does not guarantee good forecasts. To judge a forecasting model, part of the observations is set aside, the last dates for a time series, the model is estimated on the others, then the forecasts are compared with the observed values. The errors $e_j$ are summarised by the mean absolute error and by the root mean squared error:
+$$\text{EAM}=\dfrac{1}{m}\dsum{j=1}{m}|e_j|\qquad\text{REQM}=\sqrt{\dfrac{1}{m}\dsum{j=1}{m}e_j^2}$$
+where $m$ is the number of forecasts assessed. The second penalises large errors more. For four forecast errors equal to $1$, $-2$, $0{,}5$ and $-1{,}5$, we obtain $\text{EAM}=5/4=1{,}25$ and $\text{REQM}=\sqrt{7{,}5/4}\approx 1{,}37$. These values are compared with those of a naive forecast, for instance the last observed value: a model that does no better brings nothing to forecasting.

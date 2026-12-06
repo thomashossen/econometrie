@@ -1,0 +1,16 @@
+% page 3.2.1
+\subsubsection{Pourquoi passer à l'écriture matricielle}
+
+La formule $\widehat{\textbf{b}}=(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{Y}$ résume en une ligne les $k+1$ équations normales, quel que soit le nombre de régresseurs. Le terme de la ligne $j$ et de la colonne $\ell$ de $\textbf{X}^T\textbf{X}$ est le produit scalaire des colonnes $j$ et $\ell$ de $\textbf{X}$ ; celui de la ligne $j$ de $\textbf{X}^T\textbf{Y}$ est le produit scalaire de la colonne $j$ et de $\textbf{Y}$. Cette écriture est aussi celle qu'utilisent les logiciels, qui inversent la matrice $\textbf{X}^T\textbf{X}$ par des méthodes numériques adaptées.
+
+La condition d'inversibilité de $\textbf{X}^T\textbf{X}$ traduit l'absence de multicolinéarité : si une colonne de $\textbf{X}$ est combinaison linéaire des autres, plusieurs vecteurs de coefficients donnent les mêmes valeurs ajustées, et les MCO ne peuvent pas choisir entre eux.
+
+\subsubsection{Retrouver le modèle simple}
+
+\begin{appli}
+Avec une constante et un seul régresseur, la matrice $\textbf{X}$ a pour colonnes $\textbf{1}$ et $\textbf{X}$. Sur le jeu de données (D), avec $X=(1,2,3,4,5)$ et $Y=(3,5,4,7,6)$, on a $\dsum{i=1}{5}X_i=15$, $\dsum{i=1}{5}X_i^2=55$, $\dsum{i=1}{5}Y_i=25$ et $\dsum{i=1}{5}X_iY_i=3+10+12+28+30=83$, d'où :
+$$\textbf{X}^T\textbf{X}=\begin{pmatrix}5&15\\15&55\end{pmatrix}\qquad\textbf{X}^T\textbf{Y}=\begin{pmatrix}25\\83\end{pmatrix}$$
+Le déterminant de $\textbf{X}^T\textbf{X}$ vaut $5\times 55-15^2=50$, et son inverse s'obtient en échangeant les termes diagonaux et en changeant le signe des autres :
+$$(\textbf{X}^T\textbf{X})^{-1}=\dfrac{1}{50}\begin{pmatrix}55&-15\\-15&5\end{pmatrix}$$
+On en déduit $\widehat{a}=(55\times 25-15\times 83)/50=130/50=2{,}6$ et $\widehat{b}=(-15\times 25+5\times 83)/50=40/50=0{,}8$ : ce sont les estimations obtenues au chapitre 2 par les formules de la régression simple.
+\end{appli}

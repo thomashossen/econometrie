@@ -1,0 +1,14 @@
+% page 4.3.3
+\subsubsection{A numerical example}
+
+\begin{appli}
+A model estimated on $n=80$ quarterly data gives a residual sum of squares equal to 200. To test the absence of autocorrelation up to order $p=4$, the residuals are regressed on their four past values; the residual sum of squares of this auxiliary regression is 170. The statistic is:
+$$\widehat{F}=\dfrac{200-170}{170}\times\dfrac{80-8}{4}\approx 0{,}176\times 18\approx 3{,}18$$
+The 95~\% quantile of the Fisher distribution with 4 and 72 degrees of freedom is about $2{,}50$. As $\widehat{F}>2{,}50$, the null hypothesis is rejected at the 95~\% confidence level: the disturbances are autocorrelated at an order at most equal to 4, and the usual standard errors of the model are not reliable.
+\end{appli}
+
+\subsubsection{Choosing the order and reading the result}
+
+The choice of $p$ depends on the frequency of the data: $p=4$ is generally retained for quarterly data and $p=12$ for monthly data, in order to capture any residual seasonality, and a few lags for annual data. Too low an order misses a seasonal autocorrelation; too high an order consumes observations and degrees of freedom, and reduces the power of the test.
+
+Rejecting the null hypothesis does not indicate at which order the autocorrelation lies: the Student statistics of the coefficients $\widehat{\rho}_1,\ldots,\widehat{\rho}_p$ of the auxiliary regression give a first indication. The Breusch-Godfrey test (page~\lien{4.3.2}) relies on the same auxiliary regression, but compares $(n-p)R^2$ with a chi-squared distribution; in small samples, the Fisher version is often preferred.

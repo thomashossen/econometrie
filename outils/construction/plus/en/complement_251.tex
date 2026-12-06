@@ -1,0 +1,13 @@
+\subsubsection{Why divide by $n-2$}
+
+The proof establishes that the expectation of the residual sum of squares is $(n-2)\sigma^2$, whereas the sum of squared disturbances has expectation $n\sigma^2$. The residuals are indeed computed from the line that best fits the observed data: by construction, it goes closer to the points than the true line, which is unknown. Dividing by $n$ would therefore systematically underestimate $\sigma^2$, by a factor $(n-2)/n$.
+
+The extreme case $n=2$ sheds light on this result: the least squares line then goes exactly through the two points, both residuals are zero, and they say nothing about the spread of the disturbances. Each observation beyond the second brings one degree of freedom, that is, one piece of information on $\sigma^2$. The larger the sample, the closer the factor $(n-2)/n$ is to 1 and the less the correction matters.
+
+\subsubsection{A computation on data set (D)}
+
+\begin{appli}
+On data set (D), with $X=(1,2,3,4,5)$ and $Y=(3,5,4,7,6)$, the least squares line is $\widehat{Y}=2{,}6+0{,}8X$. The fitted values are $3{,}4$, $4{,}2$, $5$, $5{,}8$ and $6{,}6$, and the residuals $-0{,}4$, $0{,}8$, $-1$, $1{,}2$ and $-0{,}6$. The sum of their squares is $0{,}16+0{,}64+1+1{,}44+0{,}36=3{,}6$, hence:
+$$\widehat{\sigma^2}=\dfrac{3{,}6}{5-2}=1{,}2\qquad\text{et}\qquad\widehat{\sigma}=\sqrt{1{,}2}\approx 1{,}095$$
+Dividing by $n=5$ would have given $0{,}72$, only 60\% of the unbiased value. The estimated standard deviation is read in the unit of $Y$: the typical gap between an observed value and the line is about $1{,}1$ unit.
+\end{appli}

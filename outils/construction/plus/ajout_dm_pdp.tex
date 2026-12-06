@@ -1,0 +1,14 @@
+% page B.2.4ip2
+\subsubsection{Une moyenne qui peut tromper}
+
+\begin{appli}
+Un arbre de décision prédit le montant d'achat d'un client, en euros, à partir de son âge $x_1$ et d'une variable $x_2$ qui vaut 1 s'il est abonné et 0 sinon : la prédiction vaut 10 si $x_1<30$ ; si $x_1\geq 30$, elle vaut 16 pour un abonné et 10 pour un non-abonné. Quatre clients servent au calcul, deux non-abonnés et deux abonnés. Les courbes individuelles des non-abonnés sont constantes, égales à 10 ; celles des abonnés valent 10 avant 30 ans et 16 ensuite. La fonction de dépendance partielle de l'âge en est la moyenne :
+$$\overline{f}_1(z)=\dfrac{10+10+10+10}{4}=10\quad\text{si}\quad z<30\qquad\overline{f}_1(z)=\dfrac{10+10+16+16}{4}=13\quad\text{si}\quad z\geq 30$$
+Lue seule, elle suggère que passer 30 ans augmente les achats de 3 euros pour tout le monde ; les courbes individuelles montrent que la hausse est de 6 euros pour les abonnés et nulle pour les autres. L'écart entre les courbes individuelles révèle l'interaction entre l'âge et l'abonnement.
+\end{appli}
+
+\subsubsection{Le cas des variables corrélées}
+
+Pour calculer la dépendance partielle, on remplace la $j$-ème variable de chaque individu par chacune des valeurs d'une grille, par exemple ses déciles, sans toucher aux autres variables. Lorsque la $j$-ème variable est corrélée aux autres, on crée ainsi des individus qui n'existent pas : en immobilier, un appartement de 20 m² à six pièces. Le modèle n'a jamais vu de tels points, et ses prédictions y sont arbitraires.
+
+Les \emph{effets locaux accumulés}, proposés par Apley et Zhu (2020), contournent cette difficulté. On découpe le domaine de la variable en intervalles ; dans chaque intervalle, on ne retient que les individus dont la variable y appartient, et l'on mesure la variation moyenne de leur prédiction lorsque la variable passe de la borne inférieure à la borne supérieure de l'intervalle. On cumule ensuite ces variations d'un intervalle à l'autre. Chaque prédiction est ainsi calculée près de points réellement observés.

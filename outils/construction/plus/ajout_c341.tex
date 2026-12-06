@@ -1,0 +1,14 @@
+% page 3.4.1
+\subsubsection{Le rôle des degrés de liberté}
+
+Le cas extrême $n=k+1$ éclaire le dénominateur. Avec autant d'observations que de paramètres, l'hyperplan des moindres carrés passe exactement par tous les points : les résidus sont tous nuls, et la somme de leurs carrés ne contient plus aucune information sur $\sigma^2$. Chaque observation supplémentaire apporte un degré de liberté, c'est-à-dire une possibilité d'écart entre le modèle et les données. Plus généralement, l'espérance de la somme des carrés des résidus vaut $(n-k-1)\,\sigma^2$ : diviser par $n$ conduirait à sous-estimer $\sigma^2$ d'un facteur $(n-k-1)/n$.
+
+Cette sous-estimation se répercuterait sur toute l'inférence : erreurs-types trop petites, intervalles de confiance trop étroits, statistiques de Student trop grandes et donc rejets trop fréquents de la nullité des coefficients. C'est aussi pourquoi ajouter des régresseurs n'améliore pas mécaniquement la précision : la somme des carrés des résidus diminue, mais le nombre de degrés de liberté aussi.
+
+\subsubsection{L'ampleur de la correction}
+
+\begin{appli}
+Une régression à $k=4$ régresseurs donne une somme des carrés des résidus égale à 50. Avec $n=30$ observations, l'estimateur sans biais vaut $\widehat{\sigma^2}=50/(30-5)=2$, alors que la division par $n$ donnerait $50/30\approx 1{,}67$, soit 17~\% de moins. Le facteur $(n-k-1)/n$ vaut :
+$$\dfrac{10-5}{10}=0{,}5\qquad\dfrac{30-5}{30}\approx 0{,}83\qquad\dfrac{200-5}{200}=0{,}975$$
+pour $n=10$, $n=30$ et $n=200$. La correction est négligeable dans un grand échantillon, mais essentielle dans un petit : avec dix observations et cinq paramètres, la division par $n$ diviserait par deux l'estimation de la variance.
+\end{appli}

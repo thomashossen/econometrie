@@ -317,3 +317,6 @@ On a \(\mathbb{P}(C)=\frac{1}{2}\) et \(A\cap C=\{2\}\), donc \(\mathbb{P}(A\cap
 }
 
 from exercices_fin import FIN  # noqa: E402  (exercices de fin de page)
+
+from corriges_detailles import appliquer_rappels as _detailler_rappels  # noqa: E402
+_detailler_rappels(RAPPELS)  # corrigés détaillés (audit de décembre 2026)

@@ -1,0 +1,13 @@
+\subsubsection{The scope of the theorem}
+
+This result is the Gauss-Markov theorem in the multiple model. It can be shown more generally that it holds for any linear combination of the coefficients: for any vector $\textbf{c}$ and any linear unbiased estimator $\bm{\beta}$ of $\textbf{b}$, we have $\Var{\textbf{c}^T\bm{\beta}}\geq\Var{\textbf{c}^T\widehat{\textbf{b}}}$. Thus the forecast $\textbf{x}_0^T\widehat{\textbf{b}}$ or the sum $\widehat{b}_1+\widehat{b}_2$, which measures for instance the effect of raising two variables together, are also estimated with the smallest possible variance among linear unbiased estimators.
+
+As in the simple model, this result relies on homoskedasticity and uncorrelated disturbances. When $\Var{\textbf{u}}=\sigma^2\bm{\Omega}$, with a matrix $\bm{\Omega}$ different from $\textbf{I}_n$, generalised least squares become the linear unbiased estimator with minimum variance (page~\lien{3.5.1}). Finally, the theorem does not compare ordinary least squares with biased estimators: under near-multicollinearity, ridge regression may have a smaller mean squared error (page~\lien{3.6.3}).
+
+\subsubsection{A competing estimator on data set (M)}
+
+\begin{appli}
+In data set (M), the first two observations have the same value of $X_2$, equal to $-1$, and opposite values of $X_1$. Their difference therefore removes the constant and $X_2$: $Y_2-Y_1=2b_1+u_2-u_1$. The estimator $\beta_1:=(Y_2-Y_1)/2$ is linear, and it is unbiased, since $\E{\beta_1}=b_1$. Its variance is $\frac{1}{4}\left(\sigma^2+\sigma^2\right)=\frac{\sigma^2}{2}$, whereas that of $\widehat{b}_1$ is $\frac{\sigma^2}{4}$ (page~\lien{3.3.2}). The competing estimator is twice as variable: it only uses two observations out of four. On the data, it gives $\beta_1=(3-1)/2=1$, against $\widehat{b}_1=1{,}5$ for least squares.
+\end{appli}
+
+The two estimates differ, and nothing tells which is closer to the true value in this sample: the theorem only guarantees that, from one sample to another, the least squares estimate fluctuates less.

@@ -1041,7 +1041,7 @@ _ajouter('EA.4.2p2',
          qcm_en=[('Local lines are preferred to simple means computed on each side of the threshold because:',
                   ['lines use more observations', 'means are biased when the outcome varies with the score', 'means provide no standard error', 'lines remove manipulation'], 1,
                   'If the outcome increases with the score, the difference between the means on each side of the threshold overestimates the jump.')],
-         fin=(r"""Le résultat moyen dépend du score \(X\), réparti uniformément, selon la relation \(\mathbb{E}(Y\,|\,X)=2+0{,}5X+D\), où le traitement \(D\) vaut 1 lorsque \(X\geq 0\). L'effet du traitement vaut donc 1.
+         fin=(r"""Le résultat moyen dépend du score \(X\), réparti uniformément, selon la relation \(\mathbb{E}[Y\,|\,X]=2+0{,}5X+D\), où le traitement \(D\) vaut 1 lorsque \(X\geq 0\). L'effet du traitement vaut donc 1.
 
 (a) On compare les moyennes du résultat sur les intervalles \([-h,0[\) et \([0,h]\). Calculer leur différence en fonction de \(h\).
 
@@ -1053,7 +1053,7 @@ _ajouter('EA.4.2p2',
 (b) La relation est exactement linéaire de chaque côté : les deux droites ont pour valeurs au seuil 2 et 3, et l'estimation vaut 1, quelle que soit la fenêtre.
 
 (c) Le biais de la comparaison des moyennes, \(0{,}5h\), est proportionnel à la fenêtre : il disparaît quand \(h\) tend vers 0. Mais une fenêtre très petite ne contient que peu d'observations, et l'estimation devient très imprécise ; les droites locales permettent d'utiliser une fenêtre plus large pour un biais donné."""),
-         fin_en=(r"""The average outcome depends on the score \(X\), uniformly distributed, through the relation \(\mathbb{E}(Y\,|\,X)=2+0{,}5X+D\), where treatment \(D\) equals 1 when \(X\geq 0\). The effect of treatment is therefore 1.
+         fin_en=(r"""The average outcome depends on the score \(X\), uniformly distributed, through the relation \(\mathbb{E}[Y\,|\,X]=2+0{,}5X+D\), where treatment \(D\) equals 1 when \(X\geq 0\). The effect of treatment is therefore 1.
 
 (a) The means of the outcome on the intervals \([-h,0[\) and \([0,h]\) are compared. Compute their difference as a function of \(h\).
 

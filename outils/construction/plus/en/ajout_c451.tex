@@ -1,0 +1,14 @@
+% page 4.5.1
+\subsubsection{Where the hidden relation comes from}
+
+In the previous example, the relation between the three regressors is recovered by computing the variance of the sum of the standardised variables $Z_1$, $Z_2$ and $Z_3$ associated with $X_1$, $X_2$ and $X_3$. Each has a variance equal to 1, and the covariance of two of them is their correlation coefficient, hence:
+$$\Var{Z_1+Z_2+Z_3}=1+1+1+2\left(r_{1,2}+r_{1,3}+r_{2,3}\right)=3+2\times(-1{,}5)=0$$
+A variable with zero variance is constant: the sum $Z_1+Z_2+Z_3$ equals its mean, 0, for all observations. Each regressor is therefore an exact linear combination of the other two and of the constant, although no correlation exceeds $0{,}5$ in absolute value. A relation between more than two variables can thus remain invisible in the pairwise correlations.
+
+\subsubsection{The determinant of the correlation matrix}
+
+The determinant of $\textbf{R}$ sums up in a single number the redundancy between all the regressors: it equals 1 when the regressors are pairwise uncorrelated, and 0 when there is an exact linear relation between them. With two regressors, it equals $1-r_{1,2}^2$. It is the starting point of the Farrar-Glauber test (page~\lien{4.5.2}).
+
+\begin{appli}
+Let us take the previous matrix again, replacing the correlations $-0{,}5$ with a common value $r$. The same computation as above gives $\text{det}(\textbf{R})=1+2r^3-3r^2$. For $r=-0{,}45$, we obtain $1-0{,}18225-0{,}6075\approx 0{,}210$; for $r=-0{,}49$, $1-0{,}2353-0{,}7203\approx 0{,}044$. Barely moderate correlations go with a determinant close to 0, a sign of quasi-multicollinearity that reading the correlations alone would not have revealed.
+\end{appli}

@@ -1,0 +1,14 @@
+% page B.2.1lp1
+\subsubsection{Estimer la règle sur un petit échantillon}
+
+\begin{appli}
+Une variable $x$ est observée sur six individus : $(2,4,6)$ dans la classe A et $(8,10,12)$ dans la classe B. Les probabilités \emph{a priori} sont estimées par les fréquences, $\widehat{\pi}_{\text{A}}=\widehat{\pi}_{\text{B}}=0{,}5$, et les moyennes valent $\widehat{\mu}_{\text{A}}=4$ et $\widehat{\mu}_{\text{B}}=10$. La variance de chaque classe vaut $(4+0+4)/3=8/3$, et la variance intra-classe, moyenne pondérée des deux, vaut aussi $\widehat{\sigma}^2=8/3$. Avec une seule variable, les fonctions discriminantes s'écrivent $\delta_k(x)=x\mu_k/\sigma^2-\mu_k^2/(2\sigma^2)+\ln\pi_k$, d'où :
+$$\delta_{\text{A}}(x)-\delta_{\text{B}}(x)=\dfrac{4-10}{8/3}\,x-\dfrac{16-100}{16/3}=-2{,}25\,x+15{,}75$$
+Cette différence s'annule en $x=7$, milieu des deux moyennes : on classe en A les individus pour lesquels $x<7$. Pour $x=6$, elle vaut $2{,}25$, et la probabilité \emph{a posteriori} de la classe A vaut $1/(1+\ee^{-2{,}25})\approx 0{,}90$.
+\end{appli}
+
+\subsubsection{Analyse discriminante et régression logistique}
+
+L'exemple précédent montre que, dans l'analyse discriminante linéaire, le logarithme du rapport des probabilités \emph{a posteriori} de deux classes est une fonction affine de $\textbf{x}$. C'est exactement la forme que postule la régression logistique. Les deux méthodes produisent donc des frontières de même nature, des hyperplans, mais les estiment différemment : l'analyse discriminante modélise la loi complète de $\textbf{x}$ dans chaque classe, alors que la régression logistique modélise seulement la probabilité de la classe sachant $\textbf{x}$.
+
+Lorsque les variables sont effectivement gaussiennes, de même matrice de variance dans chaque classe, l'analyse discriminante exploite cette information et donne des estimations plus précises, surtout sur de petits échantillons. Lorsque cette hypothèse est fausse, par exemple avec des variables indicatrices ou des distributions très asymétriques, la régression logistique, qui en fait moins, est plus robuste.

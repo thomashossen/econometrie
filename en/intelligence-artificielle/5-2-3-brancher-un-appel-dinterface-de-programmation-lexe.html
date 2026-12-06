@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plugging in a call to a programming interface: the example of a RAG | Artificial intelligence</title>
 <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=3f94e1b7">
-<link rel="stylesheet" href="../../assets/css/site.css?v=e4f50fe4">
+<link rel="stylesheet" href="../../assets/css/site.css?v=cd2a802a">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="../" data-shared="../../" data-page="IA4.2.3" data-course="intelligence-artificielle">
@@ -20,11 +20,15 @@
 <div class="secs">
 <div class="sec"><a href="../intelligence-artificielle/1-1-du-langage-a-linteraction-homme-machine.html">From language to human–machine interaction</a>
 </div>
-<div class="sec"><a href="../intelligence-artificielle/1-2-intelligence-artificielle-faible-versus-intelligen.html">Weak versus strong artificial intelligence: the challenge of emotions</a>
+<div class="sec"><a href="../intelligence-artificielle/1-2-la-conversation-un-defi-pour-la-machine.html">Conversation, a challenge for machines</a>
 </div>
-<div class="sec"><a href="../intelligence-artificielle/1-3-de-lintelligence-artificielle-a-lia-generative.html">From artificial intelligence to generative AI</a>
+<div class="sec"><a href="../intelligence-artificielle/1-3-intelligence-artificielle-faible-versus-intelligen.html">Weak versus strong artificial intelligence: the challenge of emotions</a>
 </div>
-<div class="sec"><a href="../intelligence-artificielle/1-4-conclusion-sur-ce-que-recouvre-lintelligence-artif.html">Conclusion on what artificial intelligence covers</a>
+<div class="sec"><a href="../intelligence-artificielle/1-4-conscience-phenomenale-et-emotions-artificielles.html">Phenomenal consciousness and artificial emotions</a>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/1-5-de-lintelligence-artificielle-a-lia-generative.html">From artificial intelligence to generative AI</a>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/1-6-conclusion-sur-ce-que-recouvre-lintelligence-artif.html">Conclusion on what artificial intelligence covers</a>
 </div>
 </div></div>
 <div class="chap"><a href="../intelligence-artificielle/chapitre-2.html"><span class="n">2</span><span>The foundations of generative AI</span></a>
@@ -56,8 +60,9 @@
 <div class="sec"><a href="../intelligence-artificielle/3-1-panorama-des-grands-modeles-generatifs-et-de-leurs.html">Overview of large generative models and their uses</a>
 <div class="subs">
 <a href="../intelligence-artificielle/3-1-1-cartographie-des-modeles-et-des-fournisseurs.html">Mapping models and providers</a>
-<a href="../intelligence-artificielle/3-1-2-forces-et-faiblesses-comparees-selon-la-tache.html">Compared strengths and weaknesses by task</a>
-<a href="../intelligence-artificielle/3-1-3-le-code-et-le-developpement-assiste.html">Code and assisted development</a>
+<a href="../intelligence-artificielle/3-1-2-redaction-raisonnement-et-recherche-dinformation.html">Writing, reasoning and information retrieval</a>
+<a href="../intelligence-artificielle/3-1-3-le-traitement-de-limage-et-les-tokens.html">Image processing and tokens</a>
+<a href="../intelligence-artificielle/3-1-4-le-code-et-le-developpement-assiste.html">Code and assisted development</a>
 </div>
 </div>
 <div class="sec"><a href="../intelligence-artificielle/3-2-economie-de-lusage-gouvernance-et-choix-du-compte.html">The economics of use, governance and choice of account</a>
@@ -65,13 +70,16 @@
 <a href="../intelligence-artificielle/3-2-1-les-modeles-de-tarification-des-principaux-acteurs.html">The pricing models of the main players</a>
 <a href="../intelligence-artificielle/3-2-2-compte-individuel-et-compte-dentreprise.html">Individual and enterprise accounts</a>
 <a href="../intelligence-artificielle/3-2-3-choisir-le-modele-selon-la-requete.html">Choosing the model for the request</a>
+<a href="../intelligence-artificielle/3-2-4-une-grille-de-decision-pour-choisir-un-modele.html">A decision grid for choosing a model</a>
 </div>
 </div>
 <div class="sec"><a href="../intelligence-artificielle/3-3-maitrise-technique-parametres-api-et-integration.html">Technical mastery: parameters, API and integration</a>
 <div class="subs">
-<a href="../intelligence-artificielle/3-3-1-les-parametres-de-generation.html">Generation parameters</a>
-<a href="../intelligence-artificielle/3-3-2-de-linterface-en-ligne-a-lacces-programmatique.html">From the online interface to programmatic access</a>
-<a href="../intelligence-artificielle/3-3-3-automatisation-et-integration-avancee.html">Automation and advanced integration</a>
+<a href="../intelligence-artificielle/3-3-1-la-temperature-et-le-top-p.html">Temperature and top-p</a>
+<a href="../intelligence-artificielle/3-3-2-le-calcul-des-probabilites-softmax-et-logits.html">Computing the probabilities: softmax and logits</a>
+<a href="../intelligence-artificielle/3-3-3-les-autres-parametres-de-generation.html">Other generation parameters</a>
+<a href="../intelligence-artificielle/3-3-4-de-linterface-en-ligne-a-lacces-programmatique.html">From the online interface to programmatic access</a>
+<a href="../intelligence-artificielle/3-3-5-automatisation-et-integration-avancee.html">Automation and advanced integration</a>
 </div>
 </div>
 <div class="sec"><a href="../intelligence-artificielle/3-4-conclusion-choisir-et-exploiter-un-modele-dia-gene.html">Conclusion: choosing and using a generative AI model</a>
@@ -169,7 +177,7 @@
 <div class="prose">
 <h2 id="calling-a-model-from-the-backend"><span class="hn">5.2.3.1</span> Calling a model from the backend</h2>
 <p>It remains to bring the application to life by plugging in a real call to the model. Calling a model from a program always follows the same pattern, whatever the provider. The program builds a <strong>request</strong> containing the prompt and a few parameters, sends it to an address provided by the service, together with the <span>API key</span> that authenticates it, then receives in return a structured <strong>response</strong> from which it extracts the text produced. The key, in line with the principles of section <a href="../intelligence-artificielle/5-1-savoir-prompter-structurer-adapter-le-contenu-et-s.html">5.1</a>, is read from the environment file and never appears in the code; the call takes place, as we have seen, in the <strong>backend</strong>, never in the frontend, so that the key is not exposed. Many providers offer a <strong>free tier</strong> or initial credits sufficient to develop and experiment at no cost, which makes it possible to build a first application without spending anything.</p>
-<p>Among the parameters of the request are those that govern <strong>generation</strong>, the two main ones of which were studied in <a href="../intelligence-artificielle/3-3-1-les-parametres-de-generation.html">3.3.1</a> and are only recalled here. <span>Temperature</span> sets the degree of randomness of the answers: a low value (close to zero) produces regular and reproducible answers, recommended for factual or structured tasks; a high value introduces variety, useful for creation. <em>Top-p</em> (<span>nucleus sampling</span>) restricts the choice of words to the most likely ones, by a similar mechanism, as recalled by <a href="https://openreview.net/pdf?id=rygGQyrFvH">Holtzman et al. (2020)</a>. For a documentary application, where answers faithful to the sources and reproducible are wanted, a low temperature is set. These settings, decisive for the application’s behaviour, are specified in the call itself.</p>
+<p>Among the parameters of the request are those that govern <strong>generation</strong>, the two main ones of which were studied in <a href="../intelligence-artificielle/3-3-1-la-temperature-et-le-top-p.html">3.3.1</a> and are only recalled here. <span>Temperature</span> sets the degree of randomness of the answers: a low value (close to zero) produces regular and reproducible answers, recommended for factual or structured tasks; a high value introduces variety, useful for creation. <em>Top-p</em> (<span>nucleus sampling</span>) restricts the choice of words to the most likely ones, by a similar mechanism, as recalled by <a href="https://openreview.net/pdf?id=rygGQyrFvH">Holtzman et al. (2020)</a>. For a documentary application, where answers faithful to the sources and reproducible are wanted, a low temperature is set. These settings, decisive for the application’s behaviour, are specified in the call itself.</p>
 <p>The box below presents a typical Python function that calls a model using a client library compatible with the market’s de facto standard. This function – which will replace the dummy answer of the backend built above – reads the key from the environment, builds the request with a system prompt and the user’s question, sets a low temperature, makes the call and returns the text produced. Since many providers expose a compatible interface, the same code skeleton works, apart from the address and the model name, with different services – including free offers or open-weight models served locally. This portability is an asset: one develops against a standard interface, and changes provider without rewriting one’s application.</p>
 <div class="bloc codeia"><p class="etiquette">Calling a model from the backend (src/rag.py)</p>
 <pre><code>import os
@@ -217,7 +225,7 @@ if __name__ == "__main__":
 </div>
 <h2 id="rate-limits-and-structured-responses"><span class="hn">5.2.3.3</span> Rate limits and structured responses</h2>
 <p>However, a program that issues many requests – to split, embed and query – sooner or later comes up against the <strong>rate limits</strong> imposed by providers, which cap the number of requests accepted per minute, particularly on free tiers. Exceeding this limit causes the excess requests to be rejected, with an error message. The remedy consists in <strong>spacing out</strong> the requests: inserting a short wait (<em>waiting between answers</em>) between two calls is often enough to stay below the threshold. This wait, from a fraction of a second to a few seconds, slows down processing but guarantees that it completes, where a burst of requests would fail. On a free tier, this constrained pace is the price of free use, and it must be planned for in the design.</p>
-<p>Beyond the rate, some free tiers provide that the data submitted may be used by the provider: for any sensitive data, one will check the terms of use and, where appropriate, turn to a suitable account or to a local solution, as chapter <a href="../intelligence-artificielle/chapitre-4.html">4</a> develops. Moreover, robustness is not limited to spacing: a serious program must <strong>anticipate failures</strong>. A request may fail for transient reasons – rate limit reached, momentary unavailability of the service, network outage –, and good practice is then to <span>retry</span> it after a wait, rather than give up. The “exponential backoff” technique (<em>exponential backoff</em>) consists in doubling the waiting time after each successive failure, so as to give the service time to recover without hammering it with attempts. To this is added progressive saving of results, which avoids losing everything if a long process is interrupted. These precautions distinguish a throwaway script from a reliable application, and apply to any programmatic use of a model, as subsection <a href="../intelligence-artificielle/3-3-3-automatisation-et-integration-avancee.html">3.3.3</a> recalls regarding bulk processing.</p>
+<p>Beyond the rate, some free tiers provide that the data submitted may be used by the provider: for any sensitive data, one will check the terms of use and, where appropriate, turn to a suitable account or to a local solution, as chapter <a href="../intelligence-artificielle/chapitre-4.html">4</a> develops. Moreover, robustness is not limited to spacing: a serious program must <strong>anticipate failures</strong>. A request may fail for transient reasons – rate limit reached, momentary unavailability of the service, network outage –, and good practice is then to <span>retry</span> it after a wait, rather than give up. The “exponential backoff” technique (<em>exponential backoff</em>) consists in doubling the waiting time after each successive failure, so as to give the service time to recover without hammering it with attempts. To this is added progressive saving of results, which avoids losing everything if a long process is interrupted. These precautions distinguish a throwaway script from a reliable application, and apply to any programmatic use of a model, as subsection <a href="../intelligence-artificielle/3-3-5-automatisation-et-integration-avancee.html">3.3.5</a> recalls regarding bulk processing.</p>
 <p>Finally, <strong>cost</strong> requires constant vigilance, even – and especially – when developing on a free tier whose limits can be exceeded. The guiding principle, as already mentioned, is <strong>adequacy</strong>: choosing the least powerful model that is sufficient for the task, limiting the length of the answers, and supplying the model only with the necessary fragments rather than entire documents. The distinction between individual and enterprise accounts, developed <em>supra</em>, has concrete consequences here: the terms of use of data, caps and prices differ, and professional use requires checking that the data submitted to the model will not be reused for its training. The box below illustrates spacing and retrying, which make repeated processing both respectful of limits and resilient to failures.</p>
 <div class="bloc codeia"><p class="etiquette">Spacing out requests and retrying on failure</p>
 <pre><code>import time
@@ -283,8 +291,8 @@ __pycache__/</code></pre><p>By replacing the echo with the model call written in
 <aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#calling-a-model-from-the-backend">5.2.3.1 Calling a model from the backend</a></li><li><a href="#splitting-a-document-into-chunks">5.2.3.2 Splitting a document into chunks</a></li><li><a href="#rate-limits-and-structured-responses">5.2.3.3 Rate limits and structured responses</a></li><li><a href="#a-retenir">Key points</a></li><li><a href="#comprehension">Comprehension questions</a></li><li><a href="#exercices">Exercises</a></li></ol></aside></main>
 </div>
 <footer class="pied">© Thomas Hossen · All rights reserved</footer>
-<script src="../assets/js/donnees.js?v=866bd318"></script>
-<script src="../assets/js/glossaire-donnees.js?v=b1fda5c4"></script>
+<script src="../assets/js/donnees.js?v=1136bcac"></script>
+<script src="../assets/js/glossaire-donnees.js?v=e6e5195f"></script>
 <script src="../../assets/js/site.js?v=226d5d47"></script>
 </body>
 </html>

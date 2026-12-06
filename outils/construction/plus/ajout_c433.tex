@@ -1,0 +1,14 @@
+% page 4.3.3
+\subsubsection{Un exemple chiffré}
+
+\begin{appli}
+Un modèle estimé sur $n=80$ données trimestrielles donne une somme des carrés des résidus égale à 200. Pour tester l'absence d'autocorrélation jusqu'à l'ordre $p=4$, on régresse les résidus sur leurs quatre valeurs passées ; la somme des carrés des résidus de cette régression auxiliaire vaut 170. La statistique vaut :
+$$\widehat{F}=\dfrac{200-170}{170}\times\dfrac{80-8}{4}\approx 0{,}176\times 18\approx 3{,}18$$
+Le quantile d'ordre 95~\% de la loi de Fisher à 4 et 72 degrés de liberté vaut environ $2{,}50$. Comme $\widehat{F}>2{,}50$, on rejette l'hypothèse nulle au niveau de confiance 95~\% : les perturbations sont autocorrélées à un ordre au plus égal à 4, et les erreurs-types usuelles du modèle ne sont pas fiables.
+\end{appli}
+
+\subsubsection{Choisir l'ordre et lire le résultat}
+
+Le choix de $p$ dépend de la fréquence des données : on retient en général $p=4$ pour des données trimestrielles et $p=12$ pour des données mensuelles, afin de capter une éventuelle saisonnalité résiduelle, et quelques retards pour des données annuelles. Un ordre trop faible laisse échapper une autocorrélation saisonnière ; un ordre trop élevé consomme des observations et des degrés de liberté, et réduit la puissance du test.
+
+Le rejet de l'hypothèse nulle n'indique pas à quel ordre se situe l'autocorrélation : les statistiques de Student des coefficients $\widehat{\rho}_1,\ldots,\widehat{\rho}_p$ de la régression auxiliaire donnent une première indication. Le test de Breusch-Godfrey (page~\lien{4.3.2}) repose sur la même régression auxiliaire, mais compare $(n-p)R^2$ à une loi du khi-deux ; en petit échantillon, la version de Fisher est souvent préférée.

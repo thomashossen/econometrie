@@ -1,0 +1,14 @@
+% page 4.5.1
+\subsubsection{D'où vient la relation cachée}
+
+Dans l'exemple précédent, la relation entre les trois régresseurs se retrouve en calculant la variance de la somme des variables centrées réduites $Z_1$, $Z_2$ et $Z_3$ associées à $X_1$, $X_2$ et $X_3$. Chacune a une variance égale à 1, et la covariance de deux d'entre elles est leur coefficient de corrélation, d'où :
+$$\Var{Z_1+Z_2+Z_3}=1+1+1+2\left(r_{1,2}+r_{1,3}+r_{2,3}\right)=3+2\times(-1{,}5)=0$$
+Une variable de variance nulle est constante : la somme $Z_1+Z_2+Z_3$ est égale à sa moyenne, 0, pour toutes les observations. Chaque régresseur est donc une combinaison linéaire exacte des deux autres et de la constante, alors qu'aucune corrélation ne dépasse $0{,}5$ en valeur absolue. Une relation entre plus de deux variables peut ainsi rester invisible dans les corrélations deux à deux.
+
+\subsubsection{Le déterminant de la matrice des corrélations}
+
+Le déterminant de $\textbf{R}$ résume en un seul nombre la redondance entre tous les régresseurs : il vaut 1 lorsque les régresseurs sont deux à deux non corrélés, et 0 lorsqu'il existe une relation linéaire exacte entre eux. Avec deux régresseurs, il vaut $1-r_{1,2}^2$. C'est de lui que part le test de Farrar-Glauber (page~\lien{4.5.2}).
+
+\begin{appli}
+Reprenons la matrice précédente en remplaçant les corrélations $-0{,}5$ par une valeur commune $r$. Le même calcul que ci-dessus donne $\text{det}(\textbf{R})=1+2r^3-3r^2$. Pour $r=-0{,}45$, on obtient $1-0{,}18225-0{,}6075\approx 0{,}210$ ; pour $r=-0{,}49$, $1-0{,}2353-0{,}7203\approx 0{,}044$. Des corrélations à peine modérées s'accompagnent d'un déterminant proche de 0, signe d'une quasi-multicolinéarité que la lecture des seules corrélations n'aurait pas révélée.
+\end{appli}

@@ -1,0 +1,14 @@
+% page 2.5.3
+\subsubsection{Why residuals vary less than disturbances}
+
+The variance of a residual reads $\sigma^2(1-h_i)$, where the leverage $h_i:=\dfrac{1}{n}+\dfrac{\left(f(X_i)-\overline{f(\textbf{X})}\right)^2}{n\,\widetilde{\textbf{Var}}(f(\textbf{X}))}$ lies between 0 and 1. Residuals are therefore always less variable than disturbances: the estimated line fits the data and absorbs part of each disturbance.
+
+This absorption is all the stronger as the observation is far from the mean of the regressor: an extreme point pulls the line towards it, and its residual remains small even if its disturbance is large. This is why atypical points are not detected by looking only at the size of the residuals: the leverage must be taken into account, as will be done with the projection matrix in chapter 3 (page~\lien{3.2.3}).
+
+\subsubsection{An extreme point and its leverage}
+
+\begin{appli}
+Consider five observations whose regressor takes the values $(1,2,3,4,10)$. We have $n=5$, $\overline{\textbf{X}}=4$ and $n\,\widetilde{\textbf{Var}}(\textbf{X})=9+4+1+0+36=50$. The leverages are $\frac{1}{5}+\frac{(X_i-4)^2}{50}$, that is $0{,}38$, $0{,}28$, $0{,}22$, $0{,}2$ and $0{,}92$. The variances of the residuals are therefore:
+$$0{,}62\,\sigma^2\qquad 0{,}72\,\sigma^2\qquad 0{,}78\,\sigma^2\qquad 0{,}8\,\sigma^2\qquad 0{,}08\,\sigma^2$$
+The last point, isolated far from the others, pulls the line towards it: its residual is ten times less variable than that of the most central point, and it remains small even if the disturbance of this point is strong. The leverages add up to 2, the number of parameters, and the variances to $3\,\sigma^2=(n-2)\,\sigma^2$: this is the expectation of the residual sum of squares, which justifies dividing by $n-2$ to estimate $\sigma^2$ (page~\lien{2.5.1}).
+\end{appli}

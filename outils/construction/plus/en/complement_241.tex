@@ -1,0 +1,15 @@
+\subsubsection{What unbiasedness means}
+
+Unbiasedness is a property of the estimation method, not of a particular estimate. If one could draw a large number of samples of the same size, with the same values of $X$ and new disturbances each time, the mean of the estimated slopes would equal the true slope $b$. In a given sample, on the other hand, $\widehat{b}$ differs from $b$, sometimes markedly: unbiasedness says nothing about the size of the gap, which is measured by the variance of the estimator (page~\lien{2.4.2}).
+
+The proof shows where this result comes from. The estimated slope is written as the true slope plus a weighted sum of the disturbances:
+$$\widehat{b}=b+\dsum{i=1}{n}w_iu_i\qquad\text{avec}\qquad w_i:=\dfrac{X_i-\overline{\textbf{X}}}{\dsum{j=1}{n}\left(X_j-\overline{\textbf{X}}\right)^2}$$
+The weights $w_i$ only depend on the values of $X$, assumed non-random. Since each disturbance has zero expectation, so does the error $\widehat{b}-b$. The reasoning fails as soon as the disturbances are related to $X$: if an omitted variable acts on both $X$ and $Y$, the disturbances are on average larger where $X$ is large, and the estimated slope absorbs this effect (page~\lien{3.1.1}).
+
+\subsubsection{A numerical illustration}
+
+\begin{appli}
+We take again the values $X=(1,2,3,4,5)$ of data set (D), for which $\overline{\textbf{X}}=3$ and $\dsum{i=1}{5}\left(X_i-\overline{\textbf{X}}\right)^2=10$. The weights are therefore $w=(-0{,}2\,;-0{,}1\,;0\,;0{,}1\,;0{,}2)$. Suppose that the true slope is $b=0{,}8$ and that, in a first sample, the disturbances are $u=(0{,}5\,;-0{,}3\,;0{,}2\,;-0{,}4\,;0{,}1)$. The error is then $\dsum{i=1}{5}w_iu_i=-0{,}1+0{,}03+0-0{,}04+0{,}02=-0{,}09$, and the estimated slope $\widehat{b}=0{,}71$. In a second sample where the disturbances are exactly opposite, the error is $+0{,}09$, and one estimates $\widehat{b}=0{,}89$. Neither estimate is exact, but their mean is $0{,}8$: the errors offset each other on average, which is what the equality $\E{\widehat{b}}=b$ expresses. Note also that the disturbance of the central observation, with zero weight, does not affect the slope: the points far from the mean of $X$ weigh the most.
+\end{appli}
+
+The constant inherits this property. Since $\widehat{a}=\overline{\textbf{Y}}-\widehat{b}\,\overline{\textbf{X}}$, a slope estimated too low goes with a constant estimated too high, and conversely; but, on average over samples, the error made on each is zero.

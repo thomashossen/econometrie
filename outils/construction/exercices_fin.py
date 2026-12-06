@@ -1351,3 +1351,7 @@ for _k, _v in _FIN_PL.items():
 # Pages fusionnées (pages_site.FUSIONS) : les données de la page absorbée rejoignent la page conservée
 from pages_site import fusionner as _fusionner  # noqa: E402
 _fusionner(FIN)
+
+# corrigés détaillés pas à pas (audit de décembre 2026)
+from corriges_detailles import appliquer as _detailler  # noqa: E402
+_detailler(FIN)

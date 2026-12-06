@@ -1,0 +1,750 @@
+### Audit de décembre 2026 : corrigés détaillés (généré par gen_trad_audit.py)
+@@ D5299775593
+(a) The entry in row \(j\) and column \(k\) of \(\textbf{X}^T\textbf{X}\) is the dot product of columns \(j\) and \(k\) of \(\textbf{X}\), which are \(\textbf{1}=(1,1,1,1)^T\), \(\textbf{X}_1\) and \(\textbf{X}_2\). On the diagonal, we find the squared norms, all equal to 4: for instance, \(\left<\textbf{X}_1,\textbf{X}_1\right>=1+1+1+1=4\). Off the diagonal, the dot products are zero:
+\[\begin{aligned}\left<\textbf{1},\textbf{X}_1\right>&=-1+1-1+1=0\\\left<\textbf{1},\textbf{X}_2\right>&=-1-1+1+1=0\\\left<\textbf{X}_1,\textbf{X}_2\right>&=1-1-1+1=0\end{aligned}\]
+The columns are therefore pairwise orthogonal. Likewise, the dot products of the columns with \(\textbf{Y}\) are:
+\[\begin{aligned}\left<\textbf{1},\textbf{Y}\right>&=1+3+4+8=16\\\left<\textbf{X}_1,\textbf{Y}\right>&=-1+3-4+8=6\\\left<\textbf{X}_2,\textbf{Y}\right>&=-1-3+4+8=8\end{aligned}\]
+We get:
+\[\textbf{X}^T\textbf{X}=\begin{pmatrix}4&0&0\\0&4&0\\0&0&4\end{pmatrix}\qquad\textbf{X}^T\textbf{Y}=\begin{pmatrix}16\\6\\8\end{pmatrix}\]
+
+(b) The matrix \(\textbf{X}^T\textbf{X}\) is diagonal: it is inverted by inverting each of its diagonal entries, hence \((\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3\). It remains to multiply \(\textbf{X}^T\textbf{Y}\) by \(\frac{1}{4}\): \(\widehat{b}_0=16/4=4\), \(\widehat{b}_1=6/4=1.5\) and \(\widehat{b}_2=8/4=2\), that is \(\widehat{\textbf{b}}=(4\,;1.5\,;2)^T\). The constant is the mean of \(Y\), since the regressors are centred. When the regressors are orthogonal, each coefficient is obtained as in a simple regression: \(\widehat{b}_j=\left<\textbf{X}_j,\textbf{Y}\right>/\left<\textbf{X}_j,\textbf{X}_j\right>\).
+@@ D103d0de5e2
+(a) The fitted values are \(\widehat{Y}_i=4+1.5\,X_{1,i}+2\,X_{2,i}\). For the first observation, \(X_{1,1}=-1\) and \(X_{2,1}=-1\), hence \(\widehat{Y}_1=4-1.5-2=0.5\). Likewise, \(\widehat{Y}_2=4+1.5-2=3.5\), \(\widehat{Y}_3=4-1.5+2=4.5\) and \(\widehat{Y}_4=4+1.5+2=7.5\). The residuals \(\widehat{u}_i=Y_i-\widehat{Y}_i\) are \(1-0.5=0.5\), \(3-3.5=-0.5\), \(4-4.5=-0.5\) and \(8-7.5=0.5\). Orthogonality is checked column by column: \(\left<\widehat{\textbf{u}},\textbf{1}\right>=0.5-0.5-0.5+0.5=0\), \(\left<\widehat{\textbf{u}},\textbf{X}_1\right>=-0.5-0.5+0.5+0.5=0\) and \(\left<\widehat{\textbf{u}},\textbf{X}_2\right>=-0.5+0.5-0.5+0.5=0\). These three equalities make up \(\textbf{X}^T\widehat{\textbf{u}}=\textbf{0}\): they are the normal equations.
+
+(b) The residual sum of squares is \(\text{RSS}=0.25+0.25+0.25+0.25=1\). The mean of \(Y\) is \(16/4=4\); the deviations from the mean are \(-3\), \(-1\), 0 and 4, hence \(\text{TSS}=9+1+0+16=26\). The coefficient of determination is \(R^2=1-\frac{\text{RSS}}{\text{TSS}}=1-\frac{1}{26}=\frac{25}{26}\approx 0.962\): the model explains 96.2% of the variability of \(Y\) in the sample. This can be checked with the explained sum of squares, which indeed equals \(\text{TSS}-\text{RSS}\):
+\[\begin{aligned}\text{ESS}&=(0.5-4)^2+(3.5-4)^2+(4.5-4)^2+(7.5-4)^2\\&=12.25+0.25+0.25+12.25=25\end{aligned}\]
+@@ D2af58b17ba
+(a) The exercise on computing the estimators showed that \((\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3\), hence \(\textbf{H}=\frac{1}{4}\textbf{X}\textbf{X}^T\). The entry \((i,j)\) of \(\textbf{X}\textbf{X}^T\) is the dot product of rows \(i\) and \(j\) of \(\textbf{X}\), which are \((1,-1,-1)\), \((1,1,-1)\), \((1,-1,1)\) and \((1,1,1)\). Each row has squared norm \(1+1+1=3\). For rows 1 and 2: \(1\times 1+(-1)\times 1+(-1)\times(-1)=1\); for rows 1 and 4: \(1-1-1=-1\); the other products are computed in the same way. We get:
+\[\textbf{H}=\frac{1}{4}\begin{pmatrix}3&1&1&-1\\1&3&-1&1\\1&-1&3&1\\-1&1&1&3\end{pmatrix}\]
+The leverages are the diagonal entries: \(h_{i,i}=\frac{3}{4}\) for each of the four observations.
+
+(b) The trace is \(\text{Tr}(\textbf{H})=4\times\frac{3}{4}=3\), the number of coefficients \(k+1\): this holds for any projection matrix onto the space spanned by the columns of \(\textbf{X}\). The average leverage is \(\overline{\textbf{h}}=3/4\) and the threshold \(2\times\frac{3}{4}=1.5\). Since a leverage never exceeds 1, no point is flagged. The rule is however not very informative here: with four observations for three coefficients, each observation weighs heavily on the fit.
+@@ D3d54b6d9ba
+(a) Under the Gauss-Markov assumptions, \(\textbf{Var}(\widehat{\textbf{b}})=\sigma^2(\textbf{X}^T\textbf{X})^{-1}\). The columns of \(\textbf{X}\) are orthogonal with squared norm 4, so \(\textbf{X}^T\textbf{X}=4\,\textbf{I}_3\) and \((\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3\). We get:
+\[\textbf{Var}(\widehat{\textbf{b}})=\frac{\sigma^2}{4}\textbf{I}_3=\begin{pmatrix}\sigma^2/4&0&0\\0&\sigma^2/4&0\\0&0&\sigma^2/4\end{pmatrix}\]
+Each estimator has variance \(\sigma^2/4\), and the covariances between estimators are zero.
+
+(b) The variance of a sum is the sum of the variances plus twice the covariance:
+\[\begin{aligned}\textbf{Var}(\widehat{b}_1+\widehat{b}_2)&=\textbf{Var}(\widehat{b}_1)+\textbf{Var}(\widehat{b}_2)+2\,\textbf{Cov}(\widehat{b}_1,\widehat{b}_2)\\&=\frac{\sigma^2}{4}+\frac{\sigma^2}{4}+2\times 0=\frac{\sigma^2}{2}\end{aligned}\]
+The covariances are the off-diagonal entries of \(\sigma^2(\textbf{X}^T\textbf{X})^{-1}\); they are zero because \(\textbf{X}^T\textbf{X}\) is diagonal, that is, because the columns of \(\textbf{X}\) are orthogonal. With correlated regressors, \((\textbf{X}^T\textbf{X})^{-1}\) would have non-zero off-diagonal entries, and the estimators would be correlated too.
+@@ D40049d91de
+(a) The residual sum of squares is \(\text{RSS}=0.5^2+(-0.5)^2+(-0.5)^2+0.5^2=4\times 0.25=1\). The model has \(k+1=3\) coefficients (the constant and two slopes), so \(n-(k+1)=4-3=1\). The unbiased estimator is \(\widehat{\sigma^2}=\frac{\text{RSS}}{n-(k+1)}=\frac{1}{1}=1\). We divide by \(n-(k+1)\) and not by \(n\): the residuals satisfy the three relations \(\textbf{X}^T\widehat{\textbf{u}}=\textbf{0}\), and they are on average smaller than the disturbances. Dividing by \(n=4\) would give 0.25, a systematically too small value.
+
+(b) Only \(n-(k+1)=1\) degree of freedom remains: knowing a single residual, the other three are recovered from the three normal equations. With three observations, there would be three equations for three unknowns: the plane would go exactly through the three points, all residuals would be zero, and \(\widehat{\sigma^2}\) would read \(0/0\). The variance of the disturbances could not be estimated.
+@@ D75b8ef3dfc
+(a) The unknown variance \(\sigma^2\) is replaced by its unbiased estimator in \(\textbf{Var}(\widehat{\textbf{b}})=\sigma^2(\textbf{X}^T\textbf{X})^{-1}\). The columns of \(\textbf{X}\) being orthogonal with squared norm 4, \((\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3\), and we have \(\widehat{\sigma^2}=1\). We get:
+\[\widehat{\textbf{Var}}(\widehat{\textbf{b}})=1\times\frac{1}{4}\textbf{I}_3=\begin{pmatrix}0.25&0&0\\0&0.25&0\\0&0&0.25\end{pmatrix}\]
+
+(b) The standard error of a coefficient is the square root of the corresponding diagonal entry: \(\sqrt{0.25}=0.5\) for each of the three coefficients. They are estimated with the same precision because the three columns of \(\textbf{X}\) have the same norm. The ratios of the estimates \(4\), \(1.5\) and \(2\) to their standard errors are \(4/0.5=8\), \(1.5/0.5=3\) and \(2/0.5=4\): these are the Student statistics that will be used, in chapter 4, to test the significance of the coefficients.
+@@ Dc91f186fde
+(a) The residuals read \(\widehat{\textbf{u}}=(\textbf{I}_4-\textbf{H})\textbf{Y}\). Since \((\textbf{I}_4-\textbf{H})\textbf{X}=\textbf{0}\), we also have \(\widehat{\textbf{u}}=(\textbf{I}_4-\textbf{H})\textbf{u}\). The matrix \(\textbf{I}_4-\textbf{H}\) is symmetric and idempotent, hence:
+\[\textbf{Var}(\widehat{\textbf{u}})=(\textbf{I}_4-\textbf{H})\,\sigma^2\textbf{I}_4\,(\textbf{I}_4-\textbf{H})^T=\sigma^2(\textbf{I}_4-\textbf{H})\]
+The diagonal entry gives \(\textbf{Var}(\widehat{u}_i)=\sigma^2(1-h_{i,i})=\sigma^2\left(1-\frac{3}{4}\right)=\frac{\sigma^2}{4}\): each residual is four times less variable than the corresponding disturbance, because the fit absorbs a large part of the disturbances.
+
+(b) No. The off-diagonal entries of \(\textbf{Var}(\widehat{\textbf{u}})\) are \(-\sigma^2h_{i,j}\). Rows 1 and 2 of \(\textbf{X}\), \((1,-1,-1)\) and \((1,1,-1)\), have dot product \(1-1+1=1\), hence \(h_{1,2}=\frac{1}{4}\) and \(\textbf{Cov}(\widehat{u}_1,\widehat{u}_2)=-\frac{\sigma^2}{4}\). The correlation is even \(\left(-\frac{\sigma^2}{4}\right)/\frac{\sigma^2}{4}=-1\): with a single degree of freedom, the four residuals are always proportional to the same vector \((1,-1,-1,1)\). The residuals are linked because they satisfy \(\textbf{X}^T\widehat{\textbf{u}}=\textbf{0}\), even when the disturbances are independent.
+@@ D58387546e4
+(a) The regressors being centred, the constant equals the mean of \(Y\), 4, and the ridge regression concerns the slopes: \(\widehat{\textbf{b}}_{\text{ridge}}=(\textbf{Z}^T\textbf{Z}+\lambda\textbf{I}_2)^{-1}\textbf{Z}^T\textbf{Y}\), where \(\textbf{Z}\) has columns \(\textbf{X}_1\) and \(\textbf{X}_2\). These columns are orthogonal with squared norm 4, so \(\textbf{Z}^T\textbf{Z}+\lambda\textbf{I}_2=(4+\lambda)\textbf{I}_2\), whose inverse is \(\frac{1}{4+\lambda}\textbf{I}_2\). With \(\textbf{Z}^T\textbf{Y}=(6,8)^T\), we get \(\widehat{b}_{1,\text{ridge}}=\frac{6}{4+\lambda}\) and \(\widehat{b}_{2,\text{ridge}}=\frac{8}{4+\lambda}\). Since \(\widehat{b}_1=\frac{6}{4}\), we indeed have \(\frac{6}{4+\lambda}=\frac{4}{4+\lambda}\times\frac{6}{4}=\frac{4}{4+\lambda}\widehat{b}_1\), and likewise for \(\widehat{b}_2\). For \(\lambda=4\), the factor is \(\frac{4}{8}=\frac{1}{2}\): the slopes go from 1.5 and 2 to 0.75 and 1.
+
+(b) Write \(c=\frac{4}{4+\lambda}\), between 0 and 1. We have \(\textbf{Var}(\widehat{b}_{j,\text{ridge}})=c^2\,\textbf{Var}(\widehat{b}_j)=c^2\frac{\sigma^2}{4}\): for \(\lambda=4\), the variance is divided by 4. On the other hand, \(\mathbb{E}[\widehat{b}_{j,\text{ridge}}]=c\,b_j\): the bias is \((c-1)b_j=-\frac{\lambda}{4+\lambda}b_j\), that is \(-b_j/2\) for \(\lambda=4\). The ridge estimator is biased towards 0, but much less variable. This trade-off pays off under near-multicollinearity, when the OLS variance is very large; here, the regressors being orthogonal, there is no multicollinearity to correct.
+@@ D28a3332b4f
+(a) McFadden's pseudo-\(R^2\) compares the log-likelihood of the model, \(\ln L=-40\), with that of the constant-only model, \(\ln L_0=-60\):
+\[R^2_{\text{McF}}=1-\frac{\ln L}{\ln L_0}=1-\frac{-40}{-60}=1-\frac{2}{3}=\frac{1}{3}\approx 0.33\]
+It equals 0 if the regressors do not improve the likelihood at all, and gets close to 1 when the model predicts almost perfectly. It is not interpreted as a share of explained variance, and values between 0.2 and 0.4 already indicate a good fit.
+
+(b) The null hypothesis is \((H_0) : b_1=b_2=b_3=0\), that is three restrictions. The likelihood ratio statistic is \(LR=2(\ln L-\ln L_0)=2\big(-40-(-60)\big)=2\times 20=40\). Under the null hypothesis, it asymptotically follows a \(\chi^2\) distribution with 3 degrees of freedom, the number of restrictions. Since \(40>7.81\), the null hypothesis is rejected at the 5% level: the three regressors are jointly significant.
+@@ Df7a51e7313
+(a) With \(n=5\) observations and \(k=1\) regressor, the overall significance test has \(k=1\) and \(n-(k+1)=3\) degrees of freedom. The statistic is:
+\[\widehat{F}=\frac{R^2}{1-R^2}\times\frac{n-(k+1)}{k}=\frac{0.64}{0.36}\times\frac{3}{1}\approx 1.778\times 3\approx 5.33\]
+The square of the Student statistic is \(2.31^2\approx 5.34\): up to rounding, it is the same value. With a single regressor, the overall Fisher test and the two-sided Student test of the slope are one and the same test, and the quantile 10.13 is the square of the Student quantile \(t_{0.025}(3)\approx 3.18\). Since \(5.33<10.13\), the nullity of the slope is not rejected at the 5% level.
+
+(b) The restrictions raise the residual sum of squares from 50 to 62; the increase, \(62-50=12\), is divided by the number of restrictions, \(p=2\), giving 6. The denominator is the estimated variance of the unrestricted model, \(50/(n-K)=50/26\approx 1.923\). The statistic is \(\widehat{F}=6/1.923\approx 3.12\). Since \(3.12<3.37\), the restrictions are not rejected: imposing them does not significantly worsen the fit, and the restricted model, simpler, can be retained.
+@@ Dcbb6f17004
+(a) The null hypothesis of no autocorrelation up to order 2 reads \((H_0)\): the coefficients of \(\widehat{u}_{t-1}\) and \(\widehat{u}_{t-2}\) are zero, that is \(p=2\) restrictions. The auxiliary regression has 5 coefficients (the constant, the two regressors and the two lags), hence \(n-5=55\) degrees of freedom. The restricted model is the regression of the residuals on the constant and the two regressors; the residuals being orthogonal to these variables, its \(R^2\) is zero. The Fisher statistic, written with the \(R^2\), is:
+\[\widehat{F}=\frac{(R^2-0)/2}{(1-R^2)/(n-5)}=\frac{0.12/2}{0.88/55}=\frac{0.06}{0.016}=3.75\]
+
+(b) Under the null hypothesis, \(\widehat{F}\) follows a Fisher distribution with 2 and 55 degrees of freedom. Since \(3.75>3.16\), the absence of autocorrelation is rejected at the 5% level: past residuals help predict the present residual. The usual OLS standard errors are then no longer valid, and feasible generalised least squares or Newey-West standard errors are used.
+@@ D143b436ec9
+(a) Each subsample has 16 observations and 2 coefficients (a constant and a slope), hence \(16-2=14\) degrees of freedom. The disturbance variance is estimated in each group: \(\widehat{\sigma^2}_1=20/14\approx 1.43\) for small values of \(X\), \(\widehat{\sigma^2}_2=60/14\approx 4.29\) for large ones. The Goldfeld-Quandt statistic is their ratio, the larger one in the numerator; the degrees of freedom being equal, they cancel out:
+\[\text{GQ}=\frac{60/14}{20/14}=\frac{60}{20}=3\]
+
+(b) Under homoskedasticity, GQ follows a Fisher distribution with 14 and 14 degrees of freedom. Since \(3>2.48\), homoskedasticity is rejected at the 5% level: the disturbance variance is about three times larger for large values of \(X\). The central observations are removed because their variances are intermediate: they would bring the two estimates closer and hide the gap. Removing them separates the two groups further and makes the test more powerful, at the cost of a few observations.
+@@ D61b7625b9f
+(a) The auxiliary regression explains the squared residuals by the three regressors; if the disturbances are homoskedastic, these should explain nothing. The statistic is \(\text{BP}=nR^2_{\text{aux.}}=80\times 0.12=9.6\). Under homoskedasticity, it asymptotically follows a \(\chi^2\) distribution whose number of degrees of freedom is the number of regressors of the auxiliary regression, excluding the constant, that is 3. Since \(9.6>7.81\), homoskedasticity is rejected at the 5% level.
+
+(b) The Goldfeld-Quandt test only considers one variable, by which the observations must be sorted, and assumes that the variance changes monotonically with it. The Breusch-Pagan test allows several regressors to act together on the variance, without sorting the observations or assuming monotonicity. It also shows, through the coefficients of the auxiliary regression, which variables seem to explain the variance.
+@@ D22151ac544
+(a) The marginal distribution of \(X\) is obtained by summing the joint probabilities over the values of \(Y\): \(\mathbb{P}([X=1])=\mathbb{P}([X=1]\cap[Y=0])+\mathbb{P}([X=1]\cap[Y=1])=0.1+0.4=0.5\), and \(\mathbb{P}([X=0])=0.3+0.2=0.5\). Likewise, \(\mathbb{P}([Y=1])=0.2+0.4=0.6\) and \(\mathbb{P}([Y=0])=0.3+0.1=0.4\). Each distribution indeed sums to 1.
+
+(b) Independence requires \(\mathbb{P}([X=x]\cap[Y=y])=\mathbb{P}([X=x])\,\mathbb{P}([Y=y])\) for the four pairs of values. For \(x=1\) and \(y=1\), we have \(0.4\neq 0.5\times 0.6=0.3\): a single pair is enough, \(X\) and \(Y\) are not independent. For the covariance, \(X\) and \(Y\) taking the values 0 or 1, we have \(\mathbb{E}[X]=\mathbb{P}([X=1])=0.5\), \(\mathbb{E}[Y]=0.6\), and \(XY\) equals 1 only if \(X=1\) and \(Y=1\), hence \(\mathbb{E}[XY]=0.4\). Therefore \(\textbf{Cov}(X,Y)=\mathbb{E}[XY]-\mathbb{E}[X]\mathbb{E}[Y]=0.4-0.3=0.1\). With \(\textbf{Var}(X)=0.5\times 0.5=0.25\) and \(\textbf{Var}(Y)=0.6\times 0.4=0.24\), the correlation is \(0.1/\sqrt{0.25\times 0.24}\approx 0.41\): a moderate positive association.
+@@ D69cde53c5a
+(a) The full equation of \(X_1\) has 9 coefficients: the constant, 4 lags of \(X_1\) and 4 lags of \(X_2\). The restricted equation removes the 4 lags of \(X_2\): there are \(q=9-5=4\) restrictions. The denominator uses the degrees of freedom of the full equation, \(n-k=200-9=191\). The increase in the residual sum of squares is \(520-490=30\), that is \(30/4=7.5\) per restriction; the estimated variance of the full equation is \(490/191\approx 2.565\). We get:
+\[F=\dfrac{(520-490)/4}{490/191}=\dfrac{7.5}{2.565}\approx 2.92\]
+
+(b) Under the non-causality hypothesis, \(F\) follows a Fisher distribution with 4 and 191 degrees of freedom. Since \(2.92>2.42\), the non-causality hypothesis is rejected at the 5% level: the past of \(X_2\) significantly improves the forecast of \(X_1\), once the past of \(X_1\) is known. That is all Granger causality says: it does not prove that \(X_2\) has a causal effect on \(X_1\), because a third variable may move \(X_2\) before \(X_1\).
+@@ D4175a8b7cc
+(a) The first factor has \(k_1-1=2-1=1\) degree of freedom. The residual sum of squares has \(k_1k_2(m-1)=2\times 3\times 3=18\): each of the 6 cells contains 4 individuals, and one degree of freedom per cell is lost in estimating its mean. The mean squares are \(30/1=30\) for sex and \(90/18=5\) for the residuals. The statistic is their ratio:
+\[\widehat{F}^{(1)}=\frac{30/(2-1)}{90/(2\times 3\times 3)}=\frac{30}{5}=6\]
+Under the hypothesis of no effect of sex, it follows a Fisher distribution with 1 and 18 degrees of freedom. Since \(6>4.41\), this hypothesis is rejected at the 5% level: there is a main effect of sex.
+
+(b) There is interaction when the effect of one factor depends on the category of the other. For instance, if women under 25 go to the cinema 4 more times a year than men of the same age, while the gap is zero after 50, the effect of sex depends on age. In this case, the main effect of sex, the average of the gaps over the age groups, summarises the situation poorly, and the means of each cell are interpreted instead.
+@@ D8f577fe197
+(a) The row margins are \(30+20=50\) online purchases and \(10+40=50\) in-store; the column margins, \(30+10=40\) customers under 35 and \(20+40=60\) aged 35 and over. The expected count of a cell is \(\frac{n_{i,\bullet}n_{\bullet,j}}{n}\): \(\frac{50\times 40}{100}=20\) for the under-35s and \(\frac{50\times 60}{100}=30\) for the older ones, on each of the two rows. The table expected under independence is therefore:
+\[\textbf{N}^\star=\begin{pmatrix}20&30\\20&30\end{pmatrix}\]
+
+(b) The gaps between observed and expected counts are \(30-20=10\), \(20-30=-10\), \(10-20=-10\) and \(40-30=10\). The squared gaps divided by the expected counts are summed:
+\[D^2=\frac{10^2}{20}+\frac{10^2}{30}+\frac{10^2}{20}+\frac{10^2}{30}=5+3.33+5+3.33\approx 16.7\]
+The number of degrees of freedom is \((2-1)(2-1)=1\). Since \(16.7>3.84\), independence is rejected at the 5% level: the purchase channel depends on age. The profiles show it: 30 of the 40 customers under 35 buy online, that is 75%, against 20 of the 60 older ones, that is 33%.
+@@ De1fd5eeae5
+(a) Each \(Z_i\) is centred with variance 1, so \(\mathbb{E}[Z_i^2]=\textbf{Var}(Z_i)+\mathbb{E}[Z_i]^2=1\). For a standard normal distribution, \(\mathbb{E}[Z_i^4]=3\), hence \(\textbf{Var}(Z_i^2)=\mathbb{E}[Z_i^4]-\mathbb{E}[Z_i^2]^2=3-1=2\). The sum \(Z_1^2+Z_2^2+Z_3^2\) follows a \(\chi^2\) distribution with 3 degrees of freedom; its expectation is \(1+1+1=3\) and, the terms being independent, its variance is \(2+2+2=6\). In general, a \(\chi^2\) distribution with \(p\) degrees of freedom has expectation \(p\) and variance \(2p\).
+
+(b) With \(n=5\) observations and 2 coefficients, \(\frac{(n-2)\widehat{\sigma^2}}{\sigma^2}=\frac{3\,\widehat{\sigma^2}}{\sigma^2}\) follows a \(\chi^2\) distribution with 3 degrees of freedom. We have \(3\times 1.2=3.6\), and, with probability 0.95:
+\[0.216\leq\dfrac{3.6}{\sigma^2}\leq 9.348\]
+Each inequality is inverted, which reverses it: \(\sigma^2\leq 3.6/0.216\approx 16.7\) and \(\sigma^2\geq 3.6/9.348\approx 0.385\). The 95% confidence interval is \([0.385\,;16.7]\). It is very wide: with three degrees of freedom, the disturbance variance is very poorly known.
+@@ Db32c079d2c
+(a) The mean of \(Y\) is \((3+5+4+7+6)/5=25/5=5\). The deviations from the mean are \(-2\), 0, \(-1\), 2 and 1, hence \(\text{TSS}=4+0+1+4+1=10\). The fitted values \(\widehat{Y}_i=2.6+0.8X_i\) are \(3.4\), \(4.2\), 5, \(5.8\) and \(6.6\); their deviations from the mean are \(-1.6\), \(-0.8\), 0, \(0.8\) and \(1.6\), hence \(\text{ESS}=2.56+0.64+0+0.64+2.56=6.4\). The residuals \(Y_i-\widehat{Y}_i\) are \(-0.4\), \(0.8\), \(-1\), \(1.2\) and \(-0.6\), hence \(\text{RSS}=0.16+0.64+1+1.44+0.36=3.6\). We do have \(\text{TSS}=\text{ESS}+\text{RSS}\), that is \(10=6.4+3.6\).
+
+(b) The coefficient of determination is \(R^2=\frac{\text{ESS}}{\text{TSS}}=\frac{6.4}{10}=0.64\), or, equivalently, \(1-\frac{\text{RSS}}{\text{TSS}}=1-0.36\): 64% of the variability of \(Y\) in the sample is explained by that of \(X\). In simple regression, \(R^2\) is also the square of the linear correlation coefficient between \(X\) and \(Y\), here \(0.8\).
+@@ D11826f6cc9
+(a) Since \(c=0.5>0\), the exponent \(b+ct\) tends to \(+\infty\) as \(t\) tends to \(+\infty\), so \(\mathrm{e}^{-(b+ct)}\) tends to 0 and the denominator tends to 1. It follows that \(y(t)\) tends to \(a=100\): in the long run, all households are equipped. The parameter \(a\) is the saturation level.
+
+(b) Writing \(E=\mathrm{e}^{-(b+ct)}\), whose derivative is \(-cE\), we get \(y'(t)=\frac{a\,c\,E}{(1+E)^2}\), which can be written \(y'(t)=c\,y(t)\left(1-\frac{y(t)}{a}\right)\). The diffusion speed is a second-degree polynomial in \(y\), zero at 0 and at \(a\), maximal in the middle: at \(y=\frac{a}{2}=50\)%. The corresponding date is sought: \(y(t)=\frac{a}{2}\) is equivalent to \(1+E=2\), that is \(E=1\), that is \(b+ct=0\), hence \(t=-\frac{b}{c}=\frac{4}{0.5}=8\) years. This is the inflection point of the curve. Diffusion then progresses by \(y'(8)=0.5\times 50\times\left(1-\frac{50}{100}\right)=12.5\) percentage points per year.
+@@ D3f358ddfee
+(a) One first asks how many individuals are observed, then at how many dates. Here, a single “individual”, France, is observed every month for 25 years, that is about 300 dates: this is a time series. The order of the observations matters, since unemployment in one month depends on that of the previous month.
+
+(b) Here, 2,000 different individuals are observed at a single date, in 2023: these are cross-sectional data. The order of the rows of the file then does not matter at all.
+
+(c) Here, the same 27 individuals, the countries, are observed every year from 2010 to 2023, that is 14 dates: these are panel data, with \(27\times 14=378\) observations. They allow both comparing countries with each other and following each one over time.
+@@ D48da28234f
+(a) The sum of two matrices of the same dimension and the multiplication by a real number are done entry by entry. The entry in row 1 and column 2 of \(\textbf{A}+\textbf{B}\) is thus \(-2+1=-1\), and that in row 2 and column 2 is \(3+2=5\). For \(2\textbf{A}-\textbf{B}\), each entry of \(\textbf{A}\) is doubled before subtracting the corresponding entry of \(\textbf{B}\): in row 1 and column 1, \(2\times 1-4=-2\). We obtain:
+\[\textbf{A}+\textbf{B}=\begin{pmatrix}5&-1\\-1&5\end{pmatrix}\qquad 3\textbf{A}=\begin{pmatrix}3&-6\\0&9\end{pmatrix}\qquad 2\textbf{A}-\textbf{B}=\begin{pmatrix}-2&-5\\1&4\end{pmatrix}\]
+(b) The transpose is obtained by swapping rows and columns. The matrix \(\textbf{A}+\textbf{B}\) has both off-diagonal entries equal to \(-1\): it is symmetric, hence equal to its transpose. Moreover, by transposing \(\textbf{A}\) and \(\textbf{B}\) separately, then adding:
+\[\textbf{A}^T+\textbf{B}^T=\begin{pmatrix}1&0\\-2&3\end{pmatrix}+\begin{pmatrix}4&-1\\1&2\end{pmatrix}=\begin{pmatrix}5&-1\\-1&5\end{pmatrix}\]
+We do recover \((\textbf{A}+\textbf{B})^T\): transposing then adding, or adding then transposing, gives the same result.
+@@ Dc57ebd2f89
+(a) The entry in row \(i\) and column \(j\) of \(\textbf{A}\textbf{I}_2\) is the product of row \(i\) of \(\textbf{A}\) by column \(j\) of \(\textbf{I}_2\). This column contains a single 1, in position \(j\): the product is therefore \(a_{i,j}\). For instance, the entry in row 1 and column 1 is \(2\times 1+1\times 0=2\), and that in row 2 and column 1 is \((-1)\times 1+3\times 0=-1\). Hence \(\textbf{A}\textbf{I}_2=\textbf{A}\), and the same reasoning on the rows of \(\textbf{I}_2\) gives \(\textbf{I}_2\textbf{A}=\textbf{A}\).
+
+(b) Each entry of \(\textbf{A}^2=\textbf{A}\times\textbf{A}\) is the product of a row of \(\textbf{A}\) by a column of \(\textbf{A}\). The entry in row 1 and column 1 is \(2\times 2+1\times(-1)=3\), that in row 1 and column 2 is \(2\times 1+1\times 3=5\), that in row 2 and column 1 is \((-1)\times 2+3\times(-1)=-5\) and that in row 2 and column 2 is \((-1)\times 1+3\times 3=8\). Then \(5\textbf{A}\) and \(7\textbf{I}_2\) are computed entry by entry, and the combination:
+\[\textbf{A}^2-5\textbf{A}+7\textbf{I}_2=\begin{pmatrix}3-10+7&5-5+0\\-5+5+0&8-15+7\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix}\]
+The matrix \(\textbf{A}\) therefore cancels the polynomial \(x^2-5x+7\), which the next exercise uses to invert it.
+@@ D8113167195
+(a) To check that \(\textbf{B}\) is the inverse of \(\textbf{A}\), it is enough to compute the product \(\textbf{AB}\) and to see that it equals \(\textbf{I}_2\). The factor \(\frac{1}{7}\) is taken out, and each entry is the product of a row of \(\textbf{A}\) by a column of the matrix in brackets:
+\[\textbf{AB}=\dfrac{1}{7}\begin{pmatrix}2\times 3+1\times 1&2\times(-1)+1\times 2\\-1\times 3+3\times 1&(-1)\times(-1)+3\times 2\end{pmatrix}=\dfrac{1}{7}\begin{pmatrix}7&0\\0&7\end{pmatrix}=\textbf{I}_2\]
+Computing \(\textbf{BA}\) likewise gives \(\textbf{I}_2\); for a square matrix, either equality is in fact enough to guarantee the other. Hence \(\textbf{A}\) is invertible and \(\textbf{A}^{-1}=\textbf{B}\).
+
+(b) The equality \(\textbf{A}^2-5\textbf{A}+7\textbf{I}_2=\textbf{0}\) reads \(7\textbf{I}_2=5\textbf{A}-\textbf{A}^2\). Factoring \(\textbf{A}\) out on the left, we get \(7\textbf{I}_2=\textbf{A}(5\textbf{I}_2-\textbf{A})\), then, dividing by 7:
+\[\textbf{A}\times\dfrac{1}{7}\left(5\textbf{I}_2-\textbf{A}\right)=\textbf{I}_2\]
+Factoring out on the right gives the same equality in the other order. Hence \(\textbf{A}^{-1}=\frac{1}{7}(5\textbf{I}_2-\textbf{A})\). It remains to compute this matrix entry by entry:
+\[5\textbf{I}_2-\textbf{A}=\begin{pmatrix}5-2&0-1\\0+1&5-3\end{pmatrix}=\begin{pmatrix}3&-1\\1&2\end{pmatrix}\]
+We do recover \(\textbf{B}\).
+@@ D401e489178
+(a) The product of \(\textbf{P}\) by the proposed matrix is computed row by column: the entry in row 1 and column 1 is \(1\times 1+1\times 0=1\), that in row 1 and column 2 is \(1\times(-1)+1\times 1=0\), that in row 2 and column 1 is 0 and that in row 2 and column 2 is \(0\times(-1)+1\times 1=1\). The product equals \(\textbf{I}_2\): the proposed matrix is indeed \(\textbf{P}^{-1}\). Then \(\textbf{A}\) is computed in two steps. Multiplying \(\textbf{P}\) on the right by the diagonal matrix \(\textbf{D}\) multiplies its first column by 2 and its second by 3, hence \(\textbf{PD}=\begin{pmatrix}2&3\\0&3\end{pmatrix}\). We then get:
+\[\textbf{A}=\textbf{PD}\,\textbf{P}^{-1}=\begin{pmatrix}2&3\\0&3\end{pmatrix}\begin{pmatrix}1&-1\\0&1\end{pmatrix}=\begin{pmatrix}2&1\\0&3\end{pmatrix}\]
+(b) In the product \(\textbf{A}^k=(\textbf{PDP}^{-1})(\textbf{PDP}^{-1})\cdots(\textbf{PDP}^{-1})\), each intermediate product \(\textbf{P}^{-1}\textbf{P}\) equals \(\textbf{I}_2\) and disappears: what remains is \(\textbf{A}^k=\textbf{PD}^k\textbf{P}^{-1}\). A power of a diagonal matrix is obtained by raising each diagonal entry to the power \(k\), hence \(\textbf{D}^k=\text{diag}(2^k,3^k)\). The same computation as in (a), with \(2^k\) and \(3^k\) instead of 2 and 3, gives:
+\[\textbf{A}^k=\begin{pmatrix}2^k&3^k-2^k\\0&3^k\end{pmatrix}\]
+For \(k=2\), the formula gives \(\begin{pmatrix}4&5\\0&9\end{pmatrix}\). Computing \(\textbf{A}\times\textbf{A}\) directly gives the same result: the entry in row 1 and column 2, for instance, is \(2\times 1+1\times 3=5\).
+@@ Db4f3458c40
+(a) The characteristic polynomial is the determinant of \(\textbf{A}-\lambda\textbf{I}_2\), the matrix obtained by subtracting \(\lambda\) from the diagonal entries of \(\textbf{A}\). The determinant of a matrix of order 2 is the product of the diagonal entries minus the product of the other two entries:
+\[\chi(\lambda)=(4-\lambda)(3-\lambda)-1\times 2=12-7\lambda+\lambda^2-2=\lambda^2-7\lambda+10\]
+The two roots have sum 7 and product 10: they are 2 and 5, and \(\chi(\lambda)=(\lambda-2)(\lambda-5)\). The eigenvalues of \(\textbf{A}\) are therefore 2 and 5. One can check that their sum equals the trace, \(4+3=7\), and their product the determinant, \(4\times 3-1\times 2=10\).
+
+(b) An eigenvector associated with \(\lambda\) is a nonzero solution \(\textbf{X}=(x,y)^T\) of the system \((\textbf{A}-\lambda\textbf{I}_2)\textbf{X}=\textbf{0}\). For \(\lambda=5\), the matrix \(\textbf{A}-5\textbf{I}_2\) has rows \((-1,1)\) and \((2,-2)\): both equations reduce to \(-x+y=0\), that is \(y=x\), and the vector \((1,1)^T\) works. One checks that \(\textbf{A}(1,1)^T=(5,5)^T\). For \(\lambda=2\), the matrix \(\textbf{A}-2\textbf{I}_2\) has two rows equal to \((2,1)\): we get \(2x+y=0\), that is \(y=-2x\), and the vector \((1,-2)^T\) works, since \(\textbf{A}(1,-2)^T=(2,-4)^T\). A matrix of order 2 with two distinct eigenvalues is diagonalisable. Placing the eigenvectors as columns of \(\textbf{P}\), in the same order as the eigenvalues in \(\textbf{D}\), we get:
+\[\textbf{A}=\textbf{PDP}^{-1}\qquad\text{with}\qquad\textbf{P}=\begin{pmatrix}1&1\\1&-2\end{pmatrix}\quad\text{and}\quad\textbf{D}=\begin{pmatrix}5&0\\0&2\end{pmatrix}\]
+@@ Da5b9b5840b
+The matrix \(\textbf{B}\) is lower triangular: all its entries above the diagonal are zero. So is the matrix \(\textbf{B}-\lambda\textbf{I}_3\), and the determinant of a triangular matrix is the product of its diagonal entries:
+\[\chi(\lambda)=(2-\lambda)(3-\lambda)(1-\lambda)\]
+The eigenvalues are therefore 2, 3 and 1. They are distinct, and a matrix of order 3 with three distinct eigenvalues is diagonalisable.
+
+Next, for each eigenvalue, a nonzero solution \(\textbf{X}=(x,y,z)^T\) of the system \((\textbf{B}-\lambda\textbf{I}_3)\textbf{X}=\textbf{0}\) is sought. For \(\lambda=2\), the matrix \(\textbf{B}-2\textbf{I}_3\) has rows \((0,0,0)\), \((1,1,0)\) and \((0,0,-1)\): the system reduces to \(x+y=0\) and \(z=0\), and the vector \((1,-1,0)^T\) works. For \(\lambda=3\), the rows are \((-1,0,0)\), \((1,0,0)\) and \((0,0,-2)\): we get \(x=0\) and \(z=0\), \(y\) remaining free, and the vector \((0,1,0)^T\) works. For \(\lambda=1\), the rows are \((1,0,0)\), \((1,2,0)\) and \((0,0,0)\): we get \(x=0\), then \(y=0\), \(z\) remaining free, and the vector \((0,0,1)^T\) works. Placing these vectors as columns, in the order of the eigenvalues:
+\[\textbf{B}=\textbf{PDP}^{-1}\qquad\text{with}\qquad\textbf{P}=\begin{pmatrix}1&0&0\\-1&1&0\\0&0&1\end{pmatrix}\quad\text{and}\quad\textbf{D}=\begin{pmatrix}2&0&0\\0&3&0\\0&0&1\end{pmatrix}\]
+One checks for instance that \(\textbf{B}(1,-1,0)^T=(2,1-3,0)^T=(2,-2,0)^T=2\,(1,-1,0)^T\).
+@@ Df7ee56a4a1
+(a) The dot product of two vectors is the sum of the products of their coordinates of the same rank:
+\[\left<\textbf{X}_1,\textbf{X}_2\right>=1\times 2+2\times(-1)+2\times 0=2-2+0=0\]
+A zero dot product means that the two vectors are orthogonal. This is the property that will characterise least squares residuals, orthogonal to the regressors.
+
+(b) The norm of a vector is the square root of its dot product with itself, that is, of the sum of the squares of its coordinates:
+\[||\textbf{X}_1||=\sqrt{1^2+2^2+2^2}=\sqrt{9}=3\qquad||\textbf{X}_2||=\sqrt{2^2+(-1)^2+0^2}=\sqrt{5}\]
+To obtain a normalised vector, that is, with norm 1, collinear with \(\textbf{X}_1\), \(\textbf{X}_1\) is divided by its norm: the vector \(\frac{1}{3}\textbf{X}_1=\left(\frac{1}{3},\frac{2}{3},\frac{2}{3}\right)^T\) works. One checks that the sum of the squares of its coordinates is \(\frac{1+4+4}{9}=1\).
+@@ D2cc1a5861b
+(a) The matrix \(\textbf{A}-\lambda\textbf{I}_2\) has diagonal entries \(2-\lambda\) and other entries 1. Using the identity \(a^2-b^2=(a-b)(a+b)\), we get:
+\[\chi(\lambda)=(2-\lambda)^2-1=(2-\lambda-1)(2-\lambda+1)=(1-\lambda)(3-\lambda)\]
+The eigenvalues are therefore 1 and 3. For \(\lambda=1\), the system \((\textbf{A}-\textbf{I}_2)\textbf{X}=\textbf{0}\) reduces to \(x+y=0\): the vector \((1,-1)^T\) works. For \(\lambda=3\), it reduces to \(-x+y=0\): the vector \((1,1)^T\) works. Their dot product is \(1\times 1+(-1)\times 1=0\): they are orthogonal, as are always the eigenvectors of a symmetric matrix associated with distinct eigenvalues. Each has norm \(\sqrt{1+1}=\sqrt{2}\); dividing them by \(\sqrt{2}\) gives an orthonormal basis of eigenvectors.
+
+(b) The normalised eigenvectors are placed as columns of \(\textbf{P}\), in the order of the eigenvalues of \(\textbf{D}\):
+\[\textbf{P}=\dfrac{1}{\sqrt{2}}\begin{pmatrix}1&1\\-1&1\end{pmatrix}\qquad\textbf{D}=\begin{pmatrix}1&0\\0&3\end{pmatrix}\]
+The entries of \(\textbf{P}^T\textbf{P}\) are the dot products of the columns of \(\textbf{P}\): 1 on the diagonal, since each column has norm 1, and 0 elsewhere, since the columns are orthogonal. Hence \(\textbf{P}^T\textbf{P}=\textbf{I}_2\), that is \(\textbf{P}^{-1}=\textbf{P}^T\), and \(\textbf{A}=\textbf{PDP}^{-1}=\textbf{PDP}^T\). Every real symmetric matrix is diagonalised in this way in an orthonormal basis: this is the case of the matrix \(\textbf{X}^T\textbf{X}\) used in regression.
+@@ D4f16f8f693
+(a) A fraction only makes sense if its denominator is nonzero. Here, \(x-2=0\) is equivalent to \(x=2\): the function \(f\) is defined on \(\mathbb{R}\setminus\{2\}\), that is, for every real number other than 2. The image of 0 is obtained by replacing \(x\) with 0: \(f(0)=\frac{1}{0-2}=-\frac{1}{2}\).
+
+(b) Looking for a preimage of 1 means solving the equation \(f(x)=1\), that is \(\frac{1}{x-2}=1\). Multiplying both sides by \(x-2\), which is nonzero, gives \(1=x-2\), that is \(x=3\). One checks that \(f(3)=\frac{1}{1}=1\): the preimage of 1 is 3. On the other hand, the equation \(f(x)=0\) has no solution, since a fraction with numerator 1 never vanishes. The real number 0 therefore has no preimage, and \(f\) is not surjective from \(\mathbb{R}\setminus\{2\}\) to \(\mathbb{R}\).
+@@ D2c95cb972b
+(a) A function is injective if two distinct real numbers always have distinct images. Now \(g(-1)=(-1)^2=1\) and \(g(1)=1^2=1\): the distinct real numbers \(-1\) and 1 have the same image, so \(g\) is not injective. A function is surjective if every real number of the codomain has at least one preimage. A square is always nonnegative: the equation \(x^2=-1\) has no real solution, so the real number \(-1\) has no preimage, and \(g\) is not surjective.
+
+(b) By restricting the domain and the codomain, both obstacles disappear. Let \(y\) be a nonnegative real number: the equation \(x^2=y\) has two real solutions, \(\sqrt{y}\) and \(-\sqrt{y}\), but only one is nonnegative, \(\sqrt{y}\). Every nonnegative real number therefore has exactly one preimage in \(\mathbb{R}_+\): \(g\) is bijective from \(\mathbb{R}_+\) to \(\mathbb{R}_+\). Its inverse maps \(y\) to this unique preimage: it is the square root function, \(y\mapsto\sqrt{y}\).
+@@ Da6ea61cd21
+(a) The two conditions read \(a+b=5\) and \(a+3b=9\). Subtracting the first equation from the second, the constant \(a\) disappears: \(2b=4\), that is \(b=2\). This is the slope of the line, the ratio of the change in \(f\) to the change in \(x\): \(\frac{9-5}{3-1}=2\). Substituting into the first equation, \(a=5-2=3\). Hence \(f(x)=3+2x\), and one checks that \(f(3)=3+6=9\).
+
+(b) When \(x\) increases by one unit, \(f(x)\) increases by \(b=2\) units, whatever the starting point: for instance, \(f(1)=5\) and \(f(2)=7\). This is exactly how the slope of a regression line will be read. Finally, \(f(x)=0\) is equivalent to \(3+2x=0\), that is \(2x=-3\), hence \(x=-\frac{3}{2}\).
+@@ D421cd8bfa7
+(a) For a quadratic \(ax^2+bx+c\), the discriminant is \(\Delta=b^2-4ac\). Here, \(a=2\), \(b=-4\) and \(c=-6\), hence \(\Delta=16+48=64\). It is strictly positive, and \(\sqrt{\Delta}=8\): the quadratic has two roots, given by the formula \(\frac{-b\pm\sqrt{\Delta}}{2a}\):
+\[x_1=\dfrac{4+8}{4}=3\qquad x_2=\dfrac{4-8}{4}=-1\]
+One checks that \(P(3)=18-12-6=0\). The factored form reads \(a(x-x_1)(x-x_2)\), that is \(P(x)=2(x-3)(x+1)\).
+
+(b) A quadratic has the sign of its leading coefficient \(a\) outside its roots, and the opposite sign between them. Here, \(a=2>0\): \(P\) is nonnegative on \(]-\infty,-1]\cup[3,+\infty[\) and nonpositive on \([-1,3]\). Since \(a>0\), the parabola opens upwards, and its minimum is reached midway between the roots, at \(x=-\frac{b}{2a}=\frac{4}{4}=1\). It equals \(P(1)=2-4-6=-8\).
+@@ De372d3bcfe
+(a) The rules \(\mathrm{e}^a\times\mathrm{e}^b=\mathrm{e}^{a+b}\) and \(\ln(\mathrm{e}^c)=c\) are used: \(\mathrm{e}^3\times\mathrm{e}^{-1}=\mathrm{e}^{3-1}=\mathrm{e}^2\), hence \(\ln(\mathrm{e}^3\times\mathrm{e}^{-1})=2\). To solve \(\mathrm{e}^{2x}=5\), the logarithm is applied to both sides, which is allowed since they are strictly positive: \(2x=\ln 5\), that is \(x=\frac{\ln 5}{2}\approx\frac{1.609}{2}\approx 0.805\).
+
+(b) The function \(h\) is the composition of \(u:x\mapsto 1+x^2\), followed by the logarithm. The derivative of \(\ln(u)\) is \(\frac{u'}{u}\), with here \(u'(x)=2x\):
+\[h'(x)=\dfrac{2x}{1+x^2}\]
+It is negative for \(x<0\) and positive for \(x>0\): \(h\) reaches its minimum, \(\ln(1)=0\), at \(x=0\).
+
+(c) We have \(\ln(1.03)\approx 0.0296\), very close to \(0.03\). This is a case of the approximation \(\ln(1+t)\approx t\) for small \(t\), which comes from the fact that the tangent to the logarithm curve at the point with abscissa 1 has equation \(y=x-1\). The error remains small as long as \(t\) does not exceed a few hundredths: for \(t=0.3\), \(\ln(1.3)\approx 0.262\), clearly below \(0.3\). In a log model, a rise of \(0.03\) in \(\ln(Y)\) is therefore read as a rise of about 3% in \(Y\).
+@@ De0f61184f4
+(a) With \(\alpha=\frac{1}{2}\), we have \(f(K,L)=K^{1/2}L^{1/2}=\sqrt{K}\sqrt{L}\), since raising to the power \(\frac{1}{2}\) amounts to taking the square root. Hence \(f(4,9)=\sqrt{4}\times\sqrt{9}=2\times 3=6\).
+
+(b) We replace \(K\) with \(\lambda K\) and \(L\) with \(\lambda L\), then use the rules \((ab)^c=a^cb^c\) and \(a^ca^d=a^{c+d}\):
+\[f(\lambda K,\lambda L)=(\lambda K)^{\alpha}(\lambda L)^{1-\alpha}=\lambda^{\alpha}\lambda^{1-\alpha}K^{\alpha}L^{1-\alpha}=\lambda^{\alpha+1-\alpha}f(K,L)=\lambda f(K,L)\]
+Multiplying both production factors by \(\lambda\) multiplies production by \(\lambda\): for instance, with \(\alpha=\frac{1}{2}\), \(f(8,18)=\sqrt{144}=12=2\times f(4,9)\). Returns to scale are said to be constant, which is due to the two exponents adding up to 1; if their sum exceeded 1, returns would be increasing.
+@@ D82c33c868e
+(a) To compute \(\frac{\partial f}{\partial x}\), we differentiate with respect to \(x\) treating \(y\) as a constant. The term \(x^2y\) has derivative \(2x\times y\), the term \(3xy^2\) has derivative \(3y^2\), and the term \(-y\), which does not depend on \(x\), has zero derivative. Likewise, for \(\frac{\partial f}{\partial y}\), \(x\) is treated as a constant: \(x^2y\) has derivative \(x^2\), \(3xy^2\) has derivative \(3x\times 2y=6xy\), and \(-y\) has derivative \(-1\). We get:
+\[\dfrac{\partial f}{\partial x}(x,y)=2xy+3y^2\qquad\dfrac{\partial f}{\partial y}(x,y)=x^2+6xy-1\]
+(b) We replace \(x\) with 1 and \(y\) with 2: \(\frac{\partial f}{\partial x}(1,2)=2\times 1\times 2+3\times 2^2=4+12=16\) and \(\frac{\partial f}{\partial y}(1,2)=1^2+6\times 1\times 2-1=1+12-1=12\). Near \((1,2)\), a small rise \(h\) in \(x\) therefore increases \(f\) by about \(16h\), and a small rise \(h\) in \(y\) increases it by about \(12h\).
+@@ D1ecd0aa773
+The second-order partial derivatives are obtained by differentiating again the first-order derivatives of the previous exercise, \(\frac{\partial f}{\partial x}=2xy+3y^2\) and \(\frac{\partial f}{\partial y}=x^2+6xy-1\). Differentiating \(\frac{\partial f}{\partial x}\) with respect to \(x\) gives \(\frac{\partial^2 f}{\partial x^2}=2y\); differentiating it with respect to \(y\) gives the cross derivative \(\frac{\partial^2 f}{\partial y\,\partial x}=2x+6y\). Differentiating \(\frac{\partial f}{\partial y}\) with respect to \(y\) gives \(\frac{\partial^2 f}{\partial y^2}=6x\); differentiating it with respect to \(x\) gives \(\frac{\partial^2 f}{\partial x\,\partial y}=2x+6y\). The two cross derivatives are equal, as guaranteed by Schwarz's theorem for a sufficiently smooth function.
+
+The Hessian matrix arranges these second derivatives: the derivatives with respect to the same variable on the diagonal, the cross derivatives elsewhere. At the point \((1,2)\), we have \(2y=4\), \(6x=6\) and \(2x+6y=2+12=14\), hence:
+\[\textbf{H}_f(1,2)=\begin{pmatrix}4&14\\14&6\end{pmatrix}\]
+This matrix is symmetric. It describes the curvature of \(f\) near the point, and will be used to determine the nature of critical points.
+@@ D9ed96e7ccf
+(a) A function is convex if, for all real numbers \(x\) and \(x'\) and every \(\lambda\) in \([0,1]\), \(f(\lambda x+(1-\lambda)x')\leq\lambda f(x)+(1-\lambda)f(x')\): the curve stays below its chords. We therefore study the difference between the right-hand side and the left-hand side. Expanding \(\big(\lambda x+(1-\lambda)x'\big)^2=\lambda^2x^2+2\lambda(1-\lambda)xx'+(1-\lambda)^2x'^2\), then using \(\lambda-\lambda^2=\lambda(1-\lambda)\) and \((1-\lambda)-(1-\lambda)^2=\lambda(1-\lambda)\), we get:
+\[\lambda x^2+(1-\lambda)x'^2-\big(\lambda x+(1-\lambda)x'\big)^2=\lambda(1-\lambda)\left(x^2-2xx'+x'^2\right)=\lambda(1-\lambda)(x-x')^2\]
+This quantity is nonnegative, as the product of \(\lambda\geq 0\), of \(1-\lambda\geq 0\) and of a square: the convexity inequality holds, and \(f\) is convex.
+
+(b) A twice differentiable function is convex if its second derivative is nonnegative, concave if it is nonpositive. We have \(\ln'(x)=\frac{1}{x}\), then \(\ln''(x)=-\frac{1}{x^2}\), strictly negative on \(]0,+\infty[\): the logarithm is concave. Its slope \(\frac{1}{x}\) decreases as \(x\) increases: each additional unit brings in less than the previous one. This is why it is used to represent diminishing returns, such as a utility or a production.
+@@ D7b757be697
+(a) Production is computed first. With logarithms, \(\ln Y=0.3\ln 100+0.7\ln 50\approx 0.3\times 4.605+0.7\times 3.912\approx 4.120\), hence \(Y\approx\mathrm{e}^{4.120}\approx 61.56\). To differentiate with respect to \(K\), \(L\) is treated as a constant: \(\partial F/\partial K=0.3\,K^{-0.7}L^{0.7}=0.3\,K^{0.3}L^{0.7}/K=0.3\,Y/K\). Likewise, \(\partial F/\partial L=0.7\,Y/L\). At the point considered:
+\[\dfrac{\partial F}{\partial K}\approx\dfrac{0.3\times 61.56}{100}\approx 0.185\qquad\dfrac{\partial F}{\partial L}\approx\dfrac{0.7\times 61.56}{50}\approx 0.862\]
+One more unit of capital increases production by about \(0.185\); one more unit of labour, by about \(0.862\).
+
+(b) The total differential adds up the effects of the changes in each factor, each weighted by its marginal productivity:
+\[\mathrm{d}Y=\dfrac{\partial F}{\partial K}\,\mathrm{d}K+\dfrac{\partial F}{\partial L}\,\mathrm{d}L\]
+With \(\mathrm{d}K=2\) and \(\mathrm{d}L=-1\), we get \(\mathrm{d}Y\approx 0.185\times 2+0.862\times(-1)=0.370-0.862\approx -0.49\): production falls by about \(0.49\) unit. The gain due to capital does not make up for the loss due to labour.
+
+(c) For production not to change to first order, we need \(\mathrm{d}Y=0\), that is \(\frac{\partial F}{\partial K}\,\mathrm{d}K=-\frac{\partial F}{\partial L}\,\mathrm{d}L\). With \(\mathrm{d}L=-1\), we get \(\mathrm{d}K=0.862/0.185\approx 4.67\). This ratio of marginal productivities is the marginal rate of technical substitution: about \(4.67\) units of capital are needed to replace one unit of labour. For a Cobb-Douglas function, it equals \(\frac{0.7\,Y/L}{0.3\,Y/K}=\frac{0.7}{0.3}\times\frac{K}{L}=\frac{7}{3}\times 2\approx 4.67\).
+@@ D2203e409ba
+The closed ball with centre \((0,0)\) and radius \(\sqrt{2}\) contains the points whose distance to the centre is less than or equal to \(\sqrt{2}\); the open ball, those whose distance is strictly less. It is therefore enough to compute the Euclidean distance of each point to the origin, the square root of the sum of the squares of the coordinates.
+
+For \((1,1)\), it is \(\sqrt{1^2+1^2}=\sqrt{2}\): the point lies exactly on the boundary. It belongs to the closed ball, since \(\sqrt{2}\leq\sqrt{2}\), but not to the open ball, since the strict inequality \(\sqrt{2}<\sqrt{2}\) is false. For \((0.5\,;0.5)\), it is \(\sqrt{0.25+0.25}=\sqrt{0.5}\approx 0.71\), strictly less than \(\sqrt{2}\approx 1.41\): the point belongs to both balls. The open ball is the closed ball without its boundary, the circle of radius \(\sqrt{2}\).
+@@ D4e7a35cdee
+The quadratic form associated with a symmetric matrix \(\textbf{M}\) of order 2 reads \(q_{\textbf{M}}(x_1,x_2)=m_{1,1}x_1^2+2m_{1,2}x_1x_2+m_{2,2}x_2^2\): the cross term appears twice, once for each off-diagonal entry. For \(\textbf{A}\), we get \(q_{\textbf{A}}(x_1,x_2)=2x_1^2-2x_1x_2+2x_2^2\). To see its sign, a square is brought out: since \((x_1-x_2)^2=x_1^2-2x_1x_2+x_2^2\), we have:
+\[q_{\textbf{A}}(x_1,x_2)=x_1^2+x_2^2+(x_1-x_2)^2\]
+A sum of three squares is nonnegative, and it is zero only if \(x_1=0\) and \(x_2=0\): the matrix \(\textbf{A}\) is positive definite.
+
+For \(\textbf{B}\), we get \(q_{\textbf{B}}(x_1,x_2)=x_1^2+4x_1x_2+x_2^2\). Trying a few points is enough: \(q_{\textbf{B}}(1,0)=1>0\), but \(q_{\textbf{B}}(1,-1)=1-4+1=-2<0\). The form changes sign: \(\textbf{B}\) is neither positive definite nor negative definite. These results are recovered with the eigenvalues: those of \(\textbf{A}\), roots of \((2-\lambda)^2-1\), are 1 and 3, both positive; those of \(\textbf{B}\), roots of \((1-\lambda)^2-4\), are \(-1\) and 3, of opposite signs.
+@@ Db701f45b9e
+A critical point is a point where all first-order partial derivatives vanish. We have \(\frac{\partial f}{\partial x}=2x-2\), \(\frac{\partial f}{\partial y}=2y\) and \(\frac{\partial f}{\partial z}=2z+4\). The system made of \(2x-2=0\), \(2y=0\) and \(2z+4=0\) has a single solution, \((1,0,-2)\): it is the unique critical point.
+
+To determine its nature, the second derivatives are computed: \(\frac{\partial^2 f}{\partial x^2}=\frac{\partial^2 f}{\partial y^2}=\frac{\partial^2 f}{\partial z^2}=2\), and all cross derivatives are zero, since each first derivative depends on only one variable. The Hessian matrix therefore equals \(2\textbf{I}_3\) at every point; its eigenvalues all equal 2: it is positive definite, and the critical point is a local minimum. It equals \(f(1,0,-2)=1+0+4-2-8=-5\).
+
+Completing the squares, \(x^2-2x=(x-1)^2-1\) and \(z^2+4z=(z+2)^2-4\), we get:
+\[f(x,y,z)=(x-1)^2+y^2+(z+2)^2-5\]
+A sum of squares being nonnegative, \(f\) is everywhere greater than or equal to \(-5\): the minimum is even global.
+@@ Df253d6de1d
+We have \(\frac{\partial f}{\partial x}=3x^2-3\) and \(\frac{\partial f}{\partial y}=2y\). The second vanishes for \(y=0\); the first for \(x^2=1\), that is \(x=1\) or \(x=-1\). The critical points are therefore \((1,0)\) and \((-1,0)\). The second derivatives are \(\frac{\partial^2 f}{\partial x^2}=6x\), \(\frac{\partial^2 f}{\partial y^2}=2\) and \(\frac{\partial^2 f}{\partial x\,\partial y}=0\), hence the Hessian matrix:
+\[\textbf{H}_f(x,y)=\begin{pmatrix}6x&0\\0&2\end{pmatrix}\]
+For a function of two variables, the determinant of the Hessian is examined at each critical point: if it is strictly positive, the point is a local extremum, a minimum if \(\frac{\partial^2 f}{\partial x^2}>0\) and a maximum otherwise; if it is strictly negative, it is a saddle point.
+
+At \((1,0)\), the determinant is \(6\times 2-0=12>0\) and \(\frac{\partial^2 f}{\partial x^2}=6>0\): it is a local minimum, equal to \(f(1,0)=1-3+0=-2\). At \((-1,0)\), the determinant is \(-6\times 2=-12<0\): it is a saddle point. Indeed, moving along \(y\), \(f(-1,y)=2+y^2\) increases, whereas moving along \(x\), the function \(x\mapsto f(x,0)=x^3-3x\) reaches at \(x=-1\) a local maximum, equal to 2.
+@@ Db96523c148
+A multiplier \(\lambda\) associated with the constraint is introduced, and we set \(\mathcal L(x,y,\lambda):=xy-\lambda(x+y-10)\). The first-order conditions set the three partial derivatives of the Lagrangian to zero:
+\[\dfrac{\partial\mathcal L}{\partial x}=y-\lambda=0\qquad\dfrac{\partial\mathcal L}{\partial y}=x-\lambda=0\qquad\dfrac{\partial\mathcal L}{\partial\lambda}=-(x+y-10)=0\]
+The first two give \(x=y=\lambda\); substituting into the constraint, \(2\lambda=10\), hence \(x=y=\lambda=5\).
+
+To check that this is a maximum, \(y\) is replaced with \(10-x\): the function \(x\mapsto f(x,10-x)=10x-x^2\) is a quadratic with negative leading coefficient, hence concave, whose maximum is reached at \(x=5\). The maximum is \(f(5,5)=25\). The multiplier \(\lambda=5\) measures the marginal gain from relaxing the constraint: with \(x+y=10.1\), the maximum would be \(5.05^2\approx 25.50\), that is about \(25+5\times 0.1\).
+@@ Dfaaefb19f4
+We set \(\mathcal L:=x^2+y^2+z^2-\lambda(x+2y+2z-9)\). The first-order conditions read \(\frac{\partial\mathcal L}{\partial x}=2x-\lambda=0\), \(\frac{\partial\mathcal L}{\partial y}=2y-2\lambda=0\) and \(\frac{\partial\mathcal L}{\partial z}=2z-2\lambda=0\), that is \(x=\frac{\lambda}{2}\) and \(y=z=\lambda\). Substituting into the constraint:
+\[\dfrac{\lambda}{2}+2\lambda+2\lambda=\dfrac{9\lambda}{2}=9\]
+We deduce \(\lambda=2\), then the point \((1,2,2)\), which does satisfy the constraint, \(1+4+4=9\). The function equals \(f(1,2,2)=1+4+4=9\) there. It is indeed a minimum, since \(f\), a sum of squares, is convex and the constraint is linear.
+
+Geometrically, \(f\) is the squared distance to the origin: the minimum 9 is the square of the distance from the origin to the plane with equation \(x+2y+2z=9\), which is therefore 3. The point \((1,2,2)\) is the orthogonal projection of the origin onto this plane: it is collinear with the vector \((1,2,2)\), normal to the plane.
+@@ D52ba04f0ab
+A multiplier is associated with each constraint: \(\mathcal L:=x^2+y^2+z^2-\lambda_1(x+y+z-3)-\lambda_2(x-y-1)\). Setting the derivatives with respect to \(x\), \(y\) and \(z\) to zero, we get:
+\[2x=\lambda_1+\lambda_2\qquad 2y=\lambda_1-\lambda_2\qquad 2z=\lambda_1\]
+The constraints are then expressed in terms of the multipliers. Adding the three equalities, \(2(x+y+z)=3\lambda_1\), and the first constraint gives \(6=3\lambda_1\), hence \(\lambda_1=2\). Subtracting the second equality from the first, \(2(x-y)=2\lambda_2\), and the second constraint gives \(\lambda_2=1\). We deduce \(x=\frac{3}{2}\), \(y=\frac{1}{2}\) and \(z=1\).
+
+Both constraints are checked: \(1.5+0.5+1=3\) and \(1.5-0.5=1\). The function equals \(f(1.5\,;0.5\,;1)=2.25+0.25+1=3.5\). As in the previous exercise, a convex function minimised under linear constraints reaches its minimum at the critical point of the Lagrangian.
+@@ D1602174c9e
+(a) An outcome of the experiment is the pair of results of the two tosses. Writing P for heads and F for tails, the four outcomes are \(\Omega=\{PP,PF,FP,FF\}\), where PF means heads on the first toss and tails on the second. The event \(A\) gathers the outcomes that contain at least one F: \(A=\{PF,FP,FF\}\).
+
+(b) It is simpler to count the complementary event, “never getting tails”, which contains only one outcome: \(\overline{A}=\{PP\}\). The coin being fair and the tosses independent, the four outcomes are equally likely, with probability \(\frac{1}{2}\times\frac{1}{2}=\frac{1}{4}\). Hence \(\mathbb{P}(A)=1-\mathbb{P}(\overline{A})=1-\frac{1}{4}=\frac{3}{4}\). This result is recovered by directly counting the three favourable outcomes out of four.
+@@ D0937371c3b
+A real random variable is a function that associates a real number with each outcome of the sample space. Here, the number of F in each outcome is counted: \(X(PP)=0\), \(X(PF)=1\), \(X(FP)=1\) and \(X(FF)=2\). The variable \(X\) is therefore a function from \(\Omega\) to \(\mathbb{R}\): it is a real random variable. Its support is the set of values it can take, \(X(\Omega)=\{0,1,2\}\). It is finite: \(X\) is a discrete variable. Two different outcomes, PF and FP, give the same value: a random variable summarises the outcome, and may lose part of the information it contains.
+@@ D7b5964464e
+(a) For each value of the support, the probabilities of the outcomes giving it are added up, each equal to \(\frac{1}{4}\): \([X=0]=\{PP\}\), \([X=1]=\{PF,FP\}\) and \([X=2]=\{FF\}\). Hence:
+\[\mathbb{P}([X=0])=\dfrac{1}{4}\qquad\mathbb{P}([X=1])=\dfrac{2}{4}=\dfrac{1}{2}\qquad\mathbb{P}([X=2])=\dfrac{1}{4}\]
+The sum is \(\frac{1}{4}+\frac{1}{2}+\frac{1}{4}=1\): this is indeed a probability distribution. It is the binomial distribution with parameters 2 and \(\frac{1}{2}\).
+
+(b) A density is a nonnegative function whose integral over \(\mathbb{R}\) equals 1. The function \(f\) is nonnegative on \([0,1]\) and zero elsewhere; an antiderivative of \(2y\) is \(y^2\), hence \(\int_0^1 2y\,\mathrm{d}y=1^2-0^2=1\): \(f\) is indeed a density. The probability of an interval is the integral of the density over this interval:
+\[\mathbb{P}\left(\left[Y\leq\dfrac{1}{2}\right]\right)=\int_0^{1/2}2y\,\mathrm{d}y=\left(\dfrac{1}{2}\right)^2-0^2=\dfrac{1}{4}\]
+The density being increasing, values close to 1 are more likely: the lower half of the interval receives only a quarter of the probability. For a continuous variable, \(\mathbb{P}([Y=\frac{1}{2}])=0\): only probabilities of intervals make sense.
+@@ Dd0daf9bc94
+Two events are independent if the probability of their intersection equals the product of their probabilities. The die being fair, the probability of an event is its number of outcomes divided by 6. We have \(A=\{2,4,6\}\), \(B=\{1,2\}\) and \(C=\{1,2,3\}\), hence \(\mathbb{P}(A)=\frac{3}{6}=\frac{1}{2}\), \(\mathbb{P}(B)=\frac{2}{6}=\frac{1}{3}\) and \(\mathbb{P}(C)=\frac{3}{6}=\frac{1}{2}\).
+
+For \(A\) and \(B\), the intersection contains only 2: \(\mathbb{P}(A\cap B)=\frac{1}{6}\), and \(\mathbb{P}(A)\,\mathbb{P}(B)=\frac{1}{2}\times\frac{1}{3}=\frac{1}{6}\). The two values are equal: \(A\) and \(B\) are independent. In other words, knowing that the result is at most 2 does not change the probability that it is even: among the outcomes 1 and 2, one in two is even, as among the six outcomes.
+
+For \(A\) and \(C\), the intersection again contains only 2: \(\mathbb{P}(A\cap C)=\frac{1}{6}\), whereas \(\mathbb{P}(A)\,\mathbb{P}(C)=\frac{1}{2}\times\frac{1}{2}=\frac{1}{4}\). The two values differ: \(A\) and \(C\) are not independent. Among the outcomes 1, 2 and 3, only one in three is even: knowing that the result is at most 3 makes an even result less likely.
+@@ D71b48f125a
+Let \(D\) be the event “the part is defective”. The events “the part comes from \(M_1\)” and “the part comes from \(M_2\)” form a complete system of events: every part comes from one and only one of the two machines. The law of total probability splits \(D\) according to the machine of origin, then expresses each intersection with a conditional probability, \(\mathbb{P}(D\cap M_i)=\mathbb{P}(M_i)\,\mathbb{P}(D\,|\,M_i)\):
+\[\begin{aligned}\mathbb{P}(D)&=\mathbb{P}(M_1)\,\mathbb{P}(D\,|\,M_1)+\mathbb{P}(M_2)\,\mathbb{P}(D\,|\,M_2)\\&=0.6\times 0.02+0.4\times 0.05=0.012+0.020=0.032\end{aligned}\]
+A part taken at random is defective with a probability of \(3.2\)%. This rate is the average of the rates of the two machines, weighted by their shares of production: it is closer to 2% than to 5%, since \(M_1\) produces more. Bayes' formula would deduce that, among defective parts, the proportion coming from \(M_2\) is \(0.020/0.032=62.5\)%.
+@@ Ddac7a77503
+One first checks that the probabilities add up to 1: \(0.2+0.5+0.3=1\). The expectation of a discrete variable is the mean of its values, weighted by their probabilities:
+\[\mathbb{E}[X]=0\times 0.2+1\times 0.5+4\times 0.3=0+0.5+1.2=1.7\]
+For \(\mathbb{E}[3X-2]\), one can write the distribution of \(3X-2\), which takes the values \(-2\), 1 and 10 with the same probabilities: \(-2\times 0.2+1\times 0.5+10\times 0.3=-0.4+0.5+3=3.1\). The linearity of expectation gives the same result without this computation: \(\mathbb{E}[3X-2]=3\,\mathbb{E}[X]-2=5.1-2=3.1\).
+@@ Dac0d61e9dd
+The second moment is computed first, by weighting the squares of the values, 0, 1 and 16, by their probabilities: \(\mathbb{E}[X^2]=0\times 0.2+1\times 0.5+16\times 0.3=0.5+4.8=5.3\). The König-Huygens formula then gives:
+\[\textbf{Var}(X)=\mathbb{E}[X^2]-\mathbb{E}[X]^2=5.3-1.7^2=5.3-2.89=2.41\]
+This can be checked with the definition, the weighted mean of the squared deviations from the expectation: \((0-1.7)^2\times 0.2+(1-1.7)^2\times 0.5+(4-1.7)^2\times 0.3=0.578+0.245+1.587=2.41\).
+
+For an affine transformation, \(\textbf{Var}(aX+b)=a^2\,\textbf{Var}(X)\): the constant \(b\) shifts all values without changing their gaps, and the factor \(a\) multiplies each gap by \(a\), hence each squared gap by \(a^2\). Hence \(\textbf{Var}(3X-2)=9\times 2.41=21.69\).
+@@ Dd4e13ca040
+The probability of \(A\) given \(B\) is \(\mathbb{P}(A\cap B)/\mathbb{P}(B)\): one restricts attention to the outcomes of \(B\), and measures the share of \(A\) among them. For the first, the event \([X=6]\) is included in \([X\text{ pair}]\), so that their intersection is \([X=6]\):
+\[\mathbb{P}([X=6]\,|\,[X\text{ pair}])=\dfrac{\mathbb{P}([X=6])}{\mathbb{P}([X\text{ pair}])}=\dfrac{1/6}{3/6}=\dfrac{1}{3}\]
+Knowing that the result is even leaves three equally likely outcomes, 2, 4 and 6, of which only one is 6. For the second, \([X\geq 5]=\{5,6\}\) is included in \([X\geq 3]=\{3,4,5,6\}\):
+\[\mathbb{P}([X\geq 5]\,|\,[X\geq 3])=\dfrac{2/6}{4/6}=\dfrac{2}{4}=\dfrac{1}{2}\]
+The information “at least 3” raises the probability of getting at least 5 from \(\frac{1}{3}\) to \(\frac{1}{2}\).
+@@ Dc28ab039c4
+(a) The required expectations are computed. By symmetry of the values \(-1\), 0 and 1, \(\mathbb{E}[X]=\frac{-1+0+1}{3}=0\). The variable \(Y=X^2\) equals 1 if \(X=\pm 1\) and 0 if \(X=0\), hence \(\mathbb{E}[Y]=\frac{2}{3}\). Finally \(XY=X^3\), which takes the values \(-1\), 0 and 1 with probability \(\frac{1}{3}\) each: \(\mathbb{E}[XY]=0\). We get:
+\[\textbf{Cov}(X,Y)=\mathbb{E}[XY]-\mathbb{E}[X]\,\mathbb{E}[Y]=0-0\times\dfrac{2}{3}=0\]
+The variables are therefore uncorrelated.
+
+(b) To show that they are not independent, it is enough to find a pair of values for which the joint probability differs from the product of the probabilities. If \(X=0\), then \(Y=0\): the event \([X=0]\cap[Y=1]\) is impossible, with probability 0, whereas \(\mathbb{P}([X=0])\,\mathbb{P}([Y=1])=\frac{1}{3}\times\frac{2}{3}=\frac{2}{9}\neq 0\). The variables are therefore not independent: \(Y\) is even entirely determined by \(X\). A zero covariance does not imply independence, because covariance only measures the linear link, and the link between \(X\) and \(X^2\) is not linear.
+@@ D57b74275fe
+(a) The variance-covariance matrix carries the variances on the diagonal and the covariances elsewhere; it is symmetric, since \(\textbf{Cov}(X_1,X_2)=\textbf{Cov}(X_2,X_1)\). The correlation coefficient divides the covariance by the product of the standard deviations, \(\sqrt{4}=2\) and \(\sqrt{9}=3\):
+\[\textbf{Var}(\textbf{X})=\begin{pmatrix}4&3\\3&9\end{pmatrix}\qquad\rho=\dfrac{3}{2\times 3}=0.5\]
+The correlation is positive and moderate: \(X_1\) and \(X_2\) tend to move in the same direction.
+
+(b) The variance of a sum is the sum of the variances, plus twice the covariance, since the square \((X_1+X_2)^2\) contains the cross product twice:
+\[\textbf{Var}(X_1+X_2)=\textbf{Var}(X_1)+\textbf{Var}(X_2)+2\,\textbf{Cov}(X_1,X_2)=4+9+2\times 3=19\]
+It is also \(\textbf{a}^T\textbf{Var}(\textbf{X})\textbf{a}\) with \(\textbf{a}=(1,1)^T\), that is, the sum of all entries of the matrix, \(4+3+3+9=19\). This matrix notation will give the variance of a linear combination of estimators.
+@@ D321a647b7a
+(a) Each sampled part is defective or not, with the same probability \(p=0.02\), independently of the others: \(X\) counts the successes of \(n=50\) independent Bernoulli trials, and therefore follows the binomial distribution \(\mathcal B(50\,;\,0.02)\). Its expectation is \(np=50\times 0.02=1\) and its variance \(np(1-p)=50\times 0.02\times 0.98=0.98\).
+
+(b) The binomial distribution gives \(\P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}\). For \(k=0\), \(\P(X=0)=0.98^{50}\approx 0.364\); for \(k=1\), \(\binom{50}{1}=50\) and \(\P(X=1)=50\times 0.02\times 0.98^{49}\approx 0.372\). Hence \(\P(X\leq 1)\approx 0.364+0.372=0.736\). The approximating Poisson distribution has the expectation as parameter, \(\lambda=np=1\), and gives \(\P(X=k)\approx\mathrm{e}^{-\lambda}\lambda^k/k!\): \(\P(X=0)\approx\mathrm{e}^{-1}\approx 0.368\) and \(\P(X=1)\approx\mathrm{e}^{-1}\approx 0.368\), hence \(\P(X\leq 1)\approx 2\,\mathrm{e}^{-1}\approx 0.736\). The approximation is excellent, because \(n\) is large and \(p\) small.
+
+(c) We reduce to the standard normal distribution by subtracting the expectation and dividing by the standard deviation: \(Z:=(W-200)/4\) follows the \(\mathcal N(0,1)\) distribution. The event \([W>208]\) is equivalent to \([Z>(208-200)/4]=[Z>2]\), hence:
+\[\P(W>208)=\P(Z>2)=1-\Phi(2)\approx 1-0.977=0.023\]
+About \(2.3\)% of the parts weigh more than 208 g, that is, more than two standard deviations above the mean.
+@@ Df41b6f5435
+The expectation and variance of the sample mean are computed first. By linearity of expectation:
+\[\mathbb{E}[\overline{\textbf{X}}_n]=\dfrac{1}{n}\left(\mathbb{E}[X_1]+\cdots+\mathbb{E}[X_n]\right)=\dfrac{1}{n}\times n\mu=\mu\]
+For the variance, \(\textbf{Var}(aZ)=a^2\,\textbf{Var}(Z)\) is used with \(a=\frac{1}{n}\), then the fact that the variance of a sum of independent variables is the sum of their variances:
+\[\textbf{Var}(\overline{\textbf{X}}_n)=\dfrac{1}{n^2}\left(\textbf{Var}(X_1)+\cdots+\textbf{Var}(X_n)\right)=\dfrac{n\sigma^2}{n^2}=\dfrac{\sigma^2}{n}\]
+Let \(\varepsilon>0\). The Bienaymé-Chebyshev inequality, applied to \(Z=\overline{\textbf{X}}_n\), gives:
+\[\mathbb{P}\big([|\overline{\textbf{X}}_n-\mu|\geq\varepsilon]\big)\leq\dfrac{\sigma^2}{n\varepsilon^2}\]
+The right-hand side tends to 0 as \(n\) tends to infinity, and a probability is nonnegative: the probability on the left therefore tends to 0. This is the definition of convergence in probability of \(\overline{\textbf{X}}_n\) to \(\mu\), and this result is the weak law of large numbers. With \(\sigma=1\) and \(\varepsilon=0.1\), for instance, the bound is \(100/n\): it guarantees a gap below \(0.1\) with a probability of at least 99% as soon as \(n\geq 10\,000\).
+@@ Dabbd1f50af
+We must show that the distribution function of \(X_n\) converges to that of \(U\) at every point. That of \(U\) equals 0 for \(x<0\), \(x\) for \(x\) in \([0,1]\) and 1 for \(x>1\).
+
+Let \(x\) be in \([0,1]\). The variable \(X_n\) takes each of the \(n\) values \(\frac{k}{n}\) with probability \(\frac{1}{n}\): \(\mathbb{P}([X_n\leq x])\) is therefore the proportion of these values less than or equal to \(x\). Now \(\frac{k}{n}\leq x\) is equivalent to \(k\leq nx\): there are \(\lfloor nx\rfloor\) of them, the integer part of \(nx\). Hence \(\mathbb{P}([X_n\leq x])=\frac{\lfloor nx\rfloor}{n}\). By definition of the integer part, \(nx-1<\lfloor nx\rfloor\leq nx\); dividing by \(n\), we get:
+\[x-\dfrac{1}{n}<\mathbb{P}([X_n\leq x])\leq x\]
+Both bounds tend to \(x\): by squeezing, \(\mathbb{P}([X_n\leq x])\) tends to \(x=\mathbb{P}([U\leq x])\). For instance, for \(x=0.5\) and \(n=3\), we get \(\lfloor 1.5\rfloor/3=\frac{1}{3}\); for \(n=100\), we get exactly \(0.5\).
+
+For \(x<0\), no value of \(X_n\) is less than or equal to \(x\), and both distribution functions equal 0; for \(x>1\), all are, and they equal 1. Convergence therefore holds at every point: \((X_n)\) converges in distribution to \(U\).
+@@ Df2877c4cd6
+(a) The sample mean is the sum of the observations divided by their number: \(\sum X_i=1+2+3+4+5=15\) and \(\sum Y_i=3+5+4+7+6=25\), hence \(\overline{\textbf{X}}=15/5=3\) and \(\overline{\textbf{Y}}=25/5=5\).
+
+(b) By the definition, the deviations from the mean are computed, \(X_i-3=(-2,-1,0,1,2)\), then the mean of their squares:
+\[\widetilde{\textbf{Var}}(\textbf{X})=\dfrac{(-2)^2+(-1)^2+0^2+1^2+2^2}{5}=\dfrac{4+1+0+1+4}{5}=2\]
+By the König-Huygens formula, the variance is the mean of the squares minus the square of the mean: \(\overline{\textbf{X}^2}=\frac{1+4+9+16+25}{5}=11\), and \(11-3^2=2\). Both methods give the same result; the second avoids computing the deviations.
+
+(c) By the definition, the covariance is the mean of the products of the deviations from the mean. The deviations of \(\textbf{Y}\) are \(Y_i-5=(-2,0,-1,2,1)\), hence:
+\[\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})=\dfrac{(-2)(-2)+(-1)\times 0+0\times(-1)+1\times 2+2\times 1}{5}=\dfrac{4+0+0+2+2}{5}=1.6\]
+By König-Huygens, it is the mean of the products minus the product of the means: \(\overline{\textbf{XY}}=\frac{3+10+12+28+30}{5}=\frac{83}{5}=16.6\), and \(16.6-3\times 5=1.6\). The covariance is positive: \(X\) and \(Y\) tend to be together above, or together below, their means.
+@@ D61fcf1e958
+(a) The ordinary least squares estimators are expressed with the sample means, variance and covariance computed on the previous page: \(\overline{\textbf{X}}=3\), \(\overline{\textbf{Y}}=5\), \(\widetilde{\textbf{Var}}(\textbf{X})=2\) and \(\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})=1.6\). The slope is the ratio of the covariance to the variance, then the constant is obtained by writing that the line goes through the mean point:
+\[\widehat{b}=\dfrac{\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})}{\widetilde{\textbf{Var}}(\textbf{X})}=\dfrac{1.6}{2}=0.8\qquad\widehat{a}=\overline{\textbf{Y}}-\widehat{b}\,\overline{\textbf{X}}=5-0.8\times 3=2.6\]
+(b) The slope reads as an average effect: when \(X\) increases by one unit, \(Y\) increases on average by \(0.8\) unit. The constant \(2.6\) is the predicted value of \(Y\) for \(X=0\), outside the observed data: it is interpreted with caution. For \(X=6\), \(X\) is replaced with 6 in the estimated equation: \(\widehat{Y}=2.6+0.8\times 6=2.6+4.8=7.4\). This forecast extrapolates slightly beyond the observed values of \(X\), which range from 1 to 5.
+@@ D2ff1a43099
+(a) The regression line has equation \(Y=2.6+0.8X\), and the mean point of the scatter plot is \((\overline{\textbf{X}},\overline{\textbf{Y}})=(3,5)\). At \(X=3\), the line gives \(2.6+0.8\times 3=2.6+2.4=5=\overline{\textbf{Y}}\): the mean point is indeed on the line. This is no coincidence: the formula \(\widehat{a}=\overline{\textbf{Y}}-\widehat{b}\,\overline{\textbf{X}}\) imposes it.
+
+(b) We start from \(\widehat{b}=\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})/\widetilde{\textbf{Var}}(\textbf{X})\), multiplying the numerator and the denominator by \(n\): \(\widehat{b}=\sum(X_i-\overline{\textbf{X}})(Y_i-\overline{\textbf{Y}})/\sum(X_j-\overline{\textbf{X}})^2\). Since \(\sum(X_i-\overline{\textbf{X}})\,\overline{\textbf{Y}}=\overline{\textbf{Y}}\sum(X_i-\overline{\textbf{X}})=0\), \(Y_i-\overline{\textbf{Y}}\) can be replaced with \(Y_i\) in the numerator, which gives \(\widehat{b}=\sum w_iY_i\) with, for every \(i\):
+\[w_i=\dfrac{X_i-\overline{\textbf{X}}}{\sum_j(X_j-\overline{\textbf{X}})^2}=\dfrac{X_i-3}{10}\]
+The weights depend only on \(\textbf{X}\): \(w=(-0.2\,;-0.1\,;0\,;0.1\,;0.2)\). One checks that \(\sum w_iY_i=-0.2\times 3-0.1\times 5+0\times 4+0.1\times 7+0.2\times 6=-0.6-0.5+0+0.7+1.2=0.8\), then that \(\sum w_i=-0.2-0.1+0+0.1+0.2=0\) and \(\sum w_iX_i=-0.2-0.2+0+0.4+1=1\). The extreme points receive the largest weights, and the central point a zero weight: it plays no role in the slope. These two properties of the weights are the ones that will be used to show that \(\widehat{b}\) is unbiased.
+@@ D0ad4004284
+(a) The fitted values are read on the estimated line: \(\widehat{Y}_i=2.6+0.8X_i\). For \(X_1=1\), \(\widehat{Y}_1=2.6+0.8=3.4\); each additional unit of \(X\) adds \(0.8\), hence \(\widehat{\textbf{Y}}=(3.4\,;4.2\,;5\,;5.8\,;6.6)\). The residuals are the gaps between the observed values and the fitted values: \(3-3.4=-0.4\), \(5-4.2=0.8\), \(4-5=-1\), \(7-5.8=1.2\) and \(6-6.6=-0.6\). Hence \(\widehat{\textbf{u}}=(-0.4\,;0.8\,;-1\,;1.2\,;-0.6)\).
+
+(b) The dot product with \(\textbf{1}\) is the sum of the residuals, and the dot product with \(\textbf{X}\) the sum of the residuals multiplied by the \(X_i\):
+\[\begin{aligned}\left<\widehat{\textbf{u}},\textbf{1}\right>&=-0.4+0.8-1+1.2-0.6=0\\\left<\widehat{\textbf{u}},\textbf{X}\right>&=-0.4\times 1+0.8\times 2-1\times 3+1.2\times 4-0.6\times 5=-0.4+1.6-3+4.8-3=0\end{aligned}\]
+Both dot products are zero: \(\widehat{\textbf{u}}\) is orthogonal to \(\textbf{1}\) and to \(\textbf{X}\), hence to the whole plane \(\text{Vect}(\textbf{1},\textbf{X})\) they span. Now \(\widehat{\textbf{Y}}\) belongs to this plane, and \(\textbf{Y}=\widehat{\textbf{Y}}+\widehat{\textbf{u}}\): \(\widehat{\textbf{Y}}\) is the orthogonal projection of \(\textbf{Y}\) onto this plane. Minimising the sum of squared residuals means looking for the point of the plane closest to \(\textbf{Y}\), and this point is the orthogonal projection.
+@@ D06411abd71
+(a) The linear correlation coefficient is the covariance divided by the product of the standard deviations. We know \(\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})=1.6\) and \(\widetilde{\textbf{Var}}(\textbf{X})=2\). For \(\textbf{Y}\), the deviations from the mean are \((-2,0,-1,2,1)\), hence \(\widetilde{\textbf{Var}}(\textbf{Y})=\frac{4+0+1+4+1}{5}=2\). We get:
+\[r=\dfrac{\widetilde{\textbf{Cov}}(\textbf{X},\textbf{Y})}{\sqrt{\widetilde{\textbf{Var}}(\textbf{X})\,\widetilde{\textbf{Var}}(\textbf{Y})}}=\dfrac{1.6}{\sqrt{2\times 2}}=\dfrac{1.6}{2}=0.8\]
+The correlation is positive and strong.
+
+(b) We have \(r^2=0.8^2=0.64\). The \(R^2\) of the regression is \(1-\text{RSS}/\text{TSS}=1-3.6/10=0.64\): the same value is recovered. In the simple model with a constant, the coefficient of determination is the square of the correlation coefficient between the explained variable and the regressor.
+
+(c) Not in this form: with several regressors, there is no single correlation coefficient between \(Y\) and “the” regressor. The link generalises differently: the \(R^2\) is the square of the correlation coefficient between \(Y\) and its fitted values \(\widehat{Y}\), which sum up all the regressors. In the simple model, \(\widehat{Y}\) is an affine function of \(X\), so that the two correlations have the same square.
+@@ D2ea8702b50
+(a) Both properties come from the fact that the deviations from the mean add up to zero: \(\sum(X_i-\overline{\textbf{X}})=\sum X_i-n\overline{\textbf{X}}=0\). The denominator of the \(w_i\) being the same for all, we therefore have \(\sum w_i=0\). For the second, we write \(X_i=(X_i-\overline{\textbf{X}})+\overline{\textbf{X}}\):
+\[\sum_{i=1}^n(X_i-\overline{\textbf{X}})X_i=\sum_{i=1}^n(X_i-\overline{\textbf{X}})^2+\overline{\textbf{X}}\sum_{i=1}^n(X_i-\overline{\textbf{X}})=\sum_{i=1}^n(X_i-\overline{\textbf{X}})^2\]
+Dividing by \(\sum_j(X_j-\overline{\textbf{X}})^2\), we get \(\sum w_iX_i=1\).
+
+(b) Replacing \(Y_i\) with \(a+bX_i+u_i\) in \(\widehat{b}=\sum w_iY_i\), then using the two previous properties, we get:
+\[\widehat{b}=a\sum_{i=1}^nw_i+b\sum_{i=1}^nw_iX_i+\sum_{i=1}^nw_iu_i=a\times 0+b\times 1+\sum_{i=1}^nw_iu_i=b+\sum_{i=1}^nw_iu_i\]
+The estimator equals the true slope plus a combination of the disturbances. The \(w_i\) depend only on the \(X_i\), which are non-random: by linearity of expectation, \(\mathbb{E}[\widehat{b}]=b+\sum w_i\,\mathbb{E}[u_i]=b\). Only the first Gauss-Markov assumption has been used, zero mean error, \(\mathbb{E}[u_i]=0\); the absence of correlation between errors and homoscedasticity are only needed for the variance.
+@@ D7416354a08
+(a) The variances of the estimators depend on \(\sigma^2\) and on the dispersion of the regressor. The deviations \(X_i-3\) are \((-2,-1,0,1,2)\), hence \(n\,\widetilde{\textbf{Var}}(\textbf{X})=\sum(X_i-3)^2=4+1+0+1+4=10\); the mean of the squares is \(\overline{\textbf{X}^2}=\frac{1+4+9+16+25}{5}=11\). The formulas of the course then give:
+\[\textbf{Var}(\widehat{b})=\dfrac{\sigma^2}{10}=0.1\,\sigma^2\qquad\textbf{Var}(\widehat{a})=\dfrac{\sigma^2\times 11}{10}=1.1\,\sigma^2\]
+The constant is eleven times more variable than the slope: it corresponds to the predicted value at \(X=0\), far from the centre of the data.
+
+(b) With the seven values \(0,1,\ldots,6\), the mean remains \(21/7=3\), and the deviations are \((-3,-2,-1,0,1,2,3)\), hence \(\sum(X_i-3)^2=9+4+1+0+1+4+9=28\). The variance of \(\widehat{b}\) falls to \(\sigma^2/28\approx 0.036\,\sigma^2\), almost three times less than with the five initial points. The two added points, located at the extremes, count a lot: on their own, they bring 18 of the 28 units of the sum of squared deviations. To estimate a slope precisely, numerous and spread-out observations are needed.
+@@ D71e20b34d0
+(a) With \(X_5-X_1=5-1=4\), we have \(\widetilde{b}=\frac{1}{4}Y_5-\frac{1}{4}Y_1\): it is a linear combination of the \(Y_i\), with weight \(-\frac{1}{4}\) for \(Y_1\), \(\frac{1}{4}\) for \(Y_5\) and 0 for the others. The estimator is therefore linear in \(Y\). Replacing \(Y_5\) with \(a+5b+u_5\) and \(Y_1\) with \(a+b+u_1\), the constant disappears:
+\[\widetilde{b}=\dfrac{(a+5b+u_5)-(a+b+u_1)}{4}=\dfrac{4b+u_5-u_1}{4}=b+\dfrac{u_5-u_1}{4}\]
+By linearity of expectation, and since \(\mathbb{E}[u_1]=\mathbb{E}[u_5]=0\), we get \(\mathbb{E}[\widetilde{b}]=b\): the estimator is unbiased.
+
+(b) The disturbances being uncorrelated and with the same variance \(\sigma^2\), the variance of a difference is the sum of the variances:
+\[\textbf{Var}(\widetilde{b})=\dfrac{\textbf{Var}(u_5)+\textbf{Var}(u_1)}{16}=\dfrac{2\sigma^2}{16}=0.125\,\sigma^2\]
+It exceeds that of \(\widehat{b}\), \(\textbf{Var}(\widehat{b})=0.1\,\sigma^2\), by 25%. This was predictable: according to the Gauss-Markov theorem, \(\widehat{b}\) has the smallest variance among all linear unbiased estimators, of which \(\widetilde{b}\) is one. The naive estimator wastes the information of the three central points. On this sample, it equals \(\frac{6-3}{4}=0.75\), against \(0.8\) for \(\widehat{b}\).
+@@ D3cd30b4d14
+(a) The residual sum of squares is \(\text{RSS}=(-0.4)^2+0.8^2+(-1)^2+1.2^2+(-0.6)^2=0.16+0.64+1+1.44+0.36=3.6\). The unbiased estimator divides this sum by the number of degrees of freedom, \(n-2=3\):
+\[\widehat{\sigma^2}=\dfrac{\text{RSS}}{n-2}=\dfrac{3.6}{3}=1.2\]
+(b) Two parameters, \(a\) and \(b\), have been estimated from the same data. The residuals therefore satisfy two relations: their sum is zero, and they are orthogonal to \(\textbf{X}\). Knowing three residuals, the other two could be recovered: only \(n-2\) “free” residuals, or degrees of freedom, remain. Residuals are on average smaller than disturbances, since the estimated line fits the data, and one shows that \(\mathbb{E}[\text{RSS}]=(n-2)\,\sigma^2\). Dividing by \(n\) would therefore underestimate \(\sigma^2\) on average, by a factor \(\frac{n-2}{n}=\frac{3}{5}\) here: we would get \(3.6/5=0.72\) instead of \(1.2\).
+@@ D9b1521d70b
+(a) The variance \(\sigma^2\) is replaced with its estimate \(\widehat{\sigma^2}=1.2\) in the variance formulas of the estimators, with \(\sum(X_i-3)^2=10\) and \(\overline{\textbf{X}^2}=11\):
+\[\widehat{\textbf{Var}}(\widehat{b})=\dfrac{1.2}{10}=0.12\qquad\widehat{\textbf{Var}}(\widehat{a})=\dfrac{1.2\times 11}{10}=1.32\]
+The standard error is the square root of the estimated variance: \(\sqrt{0.12}\approx 0.346\) for the slope and \(\sqrt{1.32}\approx 1.149\) for the constant.
+
+(b) The ratio of the estimate to its standard error is \(0.8/0.346\approx 2.31\): the estimated slope represents only a little more than two standard errors. With only five observations, the effect of \(X\) is estimated imprecisely, and a zero slope is not very far from the estimate, on the scale of the standard error. Chapter 4 will say whether it is significantly different from 0, by comparing this ratio with a quantile of the Student distribution.
+@@ Dbd3979fe3c
+(a) In a log-level model, a one-unit rise in \(X\) changes \(\ln(Y)\) by \(0.05\). Since \(\ln(Y')-\ln(Y)=\ln(Y'/Y)\) and \(\ln(1+t)\approx t\) for small \(t\), the relative change in \(Y\) is about \(0.05\), that is 5%. One more year of education therefore goes with a wage about 5% higher. The exact computation gives \(\mathrm{e}^{0.05}-1\approx 5.1\)%.
+
+(b) In a level-log model, a 1% rise in \(X\) changes \(\ln(X)\) by about \(0.01\), hence \(Y\) by about \(4\times 0.01=0.04\) point. A doubling of income, which increases \(\ln(X)\) by \(\ln 2\approx 0.69\), would increase the score by about \(4\times 0.69\approx 2.8\) points: the effect of the same income gain in euros is all the smaller as income is high.
+
+(c) In a log-log model, the slope is an elasticity: it relates a relative change in \(Y\) to a relative change in \(X\). A 1% rise in hours worked goes with a rise of about \(0.8\)% in production. The elasticity being below 1, output per hour decreases as hours increase: returns to labour are diminishing.
+@@ D923bc58025
+(a) The logistic curve reads \(y(t)=\dfrac{a}{1+\mathrm{e}^{-(b+ct)}}\). Isolating the exponential, \(1+\mathrm{e}^{-(b+ct)}=\frac{a}{y(t)}\), hence \(\mathrm{e}^{-(b+ct)}=\frac{a-y(t)}{y(t)}\), then, taking logarithms and changing sign:
+\[z(t)=\ln\left(\dfrac{y(t)}{a-y(t)}\right)=b+ct\]
+The transformed variable \(z\) is an affine function of time: \(b\) and \(c\) can be estimated by ordinary least squares by regressing \(z\) on \(t\).
+
+(b) With two observations, the line goes exactly through both points. At \(t=0\), \(z(0)=\ln\frac{10}{90}=-\ln 9\approx -2.197\), and \(z(0)=b\), hence \(b\approx -2.197\). At \(t=10\), \(z(10)=\ln\frac{50}{50}=\ln 1=0\), and \(z(10)=b+10c\), hence \(c=-\frac{b}{10}=\frac{\ln 9}{10}\approx 0.220\). At \(t=20\), \(z(20)=b+20c=-\ln 9+2\ln 9=\ln 9\). We return to the equipment rate by inverting the transformation, \(y=\frac{a}{1+\mathrm{e}^{-z}}\):
+\[y(20)=\dfrac{100}{1+\mathrm{e}^{-\ln 9}}=\dfrac{100}{1+1/9}=\dfrac{100}{10/9}=90\]
+The equipment rate would reach 90%. The curve is symmetric around \(t=10\), where the rate is half the saturation level: 10% ten years before this point corresponds to 90% ten years after.
+@@ Dff8e77d7b5
+(a) The four equations \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\) are stacked one under the other. Each row of \(\textbf{X}\) contains the regressors of one observation, preceded by a 1 that multiplies the constant:
+\[\begin{pmatrix}1\\3\\4\\8\end{pmatrix}=\begin{pmatrix}1&-1&-1\\1&1&-1\\1&-1&1\\1&1&1\end{pmatrix}\begin{pmatrix}b_0\\b_1\\b_2\end{pmatrix}+\begin{pmatrix}u_1\\u_2\\u_3\\u_4\end{pmatrix}\]
+The model therefore reads \(\textbf{Y}=\textbf{Xb}+\textbf{u}\), with \(\textbf{X}\) of dimension \((4,3)\), four observations and three coefficients, \(\textbf{b}=(b_0,b_1,b_2)^T\) of dimension \((3,1)\) and \(\textbf{u}\) of dimension \((4,1)\). The product \(\textbf{Xb}\) is indeed of dimension \((4,1)\), like \(\textbf{Y}\).
+
+(b) The expectation of a random vector is the vector of expectations: zero mean error, \(\mathbb{E}[u_i]=0\) for every \(i\), reads \(\mathbb{E}[\textbf{u}]=\textbf{0}\). The matrix \(\textbf{Var}(\textbf{u})\) carries the variances \(\textbf{Var}(u_i)\) on its diagonal and the covariances \(\textbf{Cov}(u_i,u_j)\) elsewhere. Homoscedasticity requires all diagonal entries to equal \(\sigma^2\); the absence of correlation between errors requires all off-diagonal entries to be zero. The two assumptions therefore sum up in a single equality:
+\[\textbf{Var}(\textbf{u})=\sigma^2\textbf{I}_4=\begin{pmatrix}\sigma^2&0&0&0\\0&\sigma^2&0&0\\0&0&\sigma^2&0\\0&0&0&\sigma^2\end{pmatrix}\]
+@@ Dd8e0542cff
+(a) The matrix \(\textbf{X}\) being non-random, so is the matrix \((\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\): it comes out of the expectation, like a constant. By linearity of expectation:
+\[\mathbb{E}[\widehat{\textbf{b}}]=\textbf{b}+(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\,\mathbb{E}[\textbf{u}]=\textbf{b}+(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{0}=\textbf{b}\]
+The estimator is unbiased: each of its coefficients has the corresponding true coefficient as expectation.
+
+(b) If \(\mathbb{E}[u_i]=c\) for every \(i\), then \(\mathbb{E}[\textbf{u}]=c\,\textbf{1}\). The model having a constant, \(\textbf{1}\) is the first column of \(\textbf{X}\): \(\textbf{1}=\textbf{X}\textbf{e}_1\), with \(\textbf{e}_1=(1,0,\ldots,0)^T\), since multiplying a matrix by \(\textbf{e}_1\) extracts its first column. We get:
+\[\mathbb{E}[\widehat{\textbf{b}}]=\textbf{b}+c\,(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{X}\textbf{e}_1=\textbf{b}+c\,\textbf{e}_1\]
+Only the first coordinate is changed: \(\mathbb{E}[\widehat{b}_0]=b_0+c\), and the slopes remain unbiased. A constant mean error is absorbed by the constant, which becomes \(b_0+c\): this is why the assumption \(\mathbb{E}[u_i]=0\) is not restrictive in a model with a constant, as long as the latter is not interpreted.
+@@ D6a33e4b245
+(a) The disturbances being uncorrelated, the matrix \(\textbf{Var}(\textbf{u})\) is diagonal, and its \(i\)-th diagonal entry is \(\textbf{Var}(u_i)=\sigma^2X_i^2\). Factoring out \(\sigma^2\), we get \(\boldsymbol{\Omega}=\text{diag}(X_1^2,\ldots,X_n^2)\), the diagonal matrix whose diagonal entries are the squares of the \(X_i\).
+
+(b) The \(X_i\) being strictly positive, the equation can be divided by \(X_i\):
+\[\dfrac{Y_i}{X_i}=b+\dfrac{u_i}{X_i}\]
+The new disturbance \(u_i/X_i\) has zero mean, and its variance is \(\textbf{Var}(u_i)/X_i^2=\sigma^2X_i^2/X_i^2=\sigma^2\), the same for all observations; the new disturbances remain uncorrelated. The transformed model therefore satisfies the Gauss-Markov assumptions, with \(Y_i/X_i\) as explained variable and the constant \(b\) as only parameter. Now the least squares estimator of a constant alone is the mean of the explained variable, which minimises the sum of squared deviations:
+\[\widehat{b}_{\text{GLS}}=\dfrac{1}{n}\sum_{i=1}^{n}\dfrac{Y_i}{X_i}\]
+This is the generalised least squares estimator. Dividing by \(X_i\) amounts to weighting each observation by \(1/X_i^2\) in the sum of squares: the noisiest observations, those where \(X_i\) is large, receive the least weight.
+@@ Dc90d70f92c
+(a) The process being stationary, \(u_t\) and \(u_{t-1}\) have the same variance, denoted \(\gamma_0\). Since \(v_t\) is uncorrelated with \(u_{t-1}\), which depends only on past shocks, the variance of \(u_t=0.5\,u_{t-1}+v_t\) is the sum of the variances of the two terms:
+\[\gamma_0=0.5^2\,\gamma_0+0.75\qquad\text{hence}\qquad\gamma_0=\dfrac{0.75}{1-0.25}=1\]
+For the first-order covariance, \(u_t\) is replaced with its expression: \(\textbf{Cov}(u_t,u_{t-1})=\textbf{Cov}(0.5\,u_{t-1}+v_t,u_{t-1})=0.5\,\textbf{Var}(u_{t-1})+0=0.5\). Likewise, \(\textbf{Cov}(u_t,u_{t-2})=0.5\,\textbf{Cov}(u_{t-1},u_{t-2})=0.5\times 0.5=0.25\). More generally, \(\textbf{Cov}(u_t,u_{t-j})=0.5^j\): dependence decreases geometrically with the gap between dates.
+
+(b) The entry in row \(i\) and column \(j\) is \(\textbf{Cov}(u_i,u_j)=0.5^{|i-j|}\), hence:
+\[\textbf{Var}\begin{pmatrix}u_1\\u_2\\u_3\end{pmatrix}=\begin{pmatrix}1&0.5&0.25\\0.5&1&0.5\\0.25&0.5&1\end{pmatrix}\]
+The diagonal entries all equal 1: the disturbances remain homoscedastic. But the off-diagonal entries are nonzero: the assumption of no correlation between errors is violated. OLS remain unbiased, but their usual standard errors are wrong, and generalised least squares are more efficient.
+@@ D7f887b6951
+(a) Returns to scale are constant when multiplying \(K\) and \(L\) by \(\lambda\) multiplies \(Y\) by \(\lambda\). In the log model, multiplying \(K\) and \(L\) by \(\lambda\) adds \((b_1+b_2)\ln\lambda\) to \(\ln(Y)\), which must increase by \(\ln\lambda\): the condition is \(b_1+b_2=1\). With \(\textbf{b}=(b_0,b_1,b_2)^T\), the restriction reads \(0\times b_0+1\times b_1+1\times b_2=1\), that is \(\textbf{R}=(0,1,1)\) and \(\textbf{r}=1\): there is a single restriction, \(p=1\).
+
+(b) The restriction is used to eliminate one parameter, \(b_2=1-b_1\). Substituting into the model:
+\[\ln(Y_i)=b_0+b_1\ln(K_i)+(1-b_1)\ln(L_i)+u_i\]
+The term \(\ln(L_i)\) is moved to the left-hand side, and the terms in \(b_1\) are grouped:
+\[\ln\left(\dfrac{Y_i}{L_i}\right)=b_0+b_1\ln\left(\dfrac{K_i}{L_i}\right)+u_i\]
+This is a simple linear model, without restriction, estimated by OLS: the log of labour productivity is regressed on that of capital intensity. We deduce \(\widehat{b}_2=1-\widehat{b}_1\), and the restriction holds by construction. The result coincides with the restricted least squares estimator: minimising the residual sum of squares under the restriction, or minimising the same sum after eliminating \(b_2\), is the same problem.
+@@ D7f0208ccbc
+(a) Both criteria start from the same fit term, \(n\ln(\text{RSS}/n)\), to which they add a penalty that grows with the number of parameters. For model A, \(\text{RSS}/n=200/50=4\) and \(50\ln 4\approx 50\times 1.386=69.3\); for model B, \(\text{RSS}/n=190/50=3.8\) and \(50\ln 3.8\approx 50\times 1.335=66.8\). The AIC adds \(2K\), the BIC adds \(K\ln(n)\), with \(\ln 50\approx 3.91\):
+\[\begin{aligned}\text{AIC}_A&\approx 69.3+6=75.3&\qquad\text{AIC}_B&\approx 66.8+10=76.8\\\text{BIC}_A&\approx 69.3+3\times 3.91=81.1&\qquad\text{BIC}_B&\approx 66.8+5\times 3.91=86.3\end{aligned}\]
+(b) The model with the lowest criterion is retained: both criteria point to model A. The two additional parameters of B reduce the fit term by about \(2.6\), but cost 4 points of penalty for the AIC and about \(7.8\) for the BIC. The BIC, which penalises each parameter more as soon as \(\ln(n)>2\), that is as soon as \(n\geq 8\), favours the simplest model even more clearly.
+@@ Db7d9c56078
+(a) The indicator is replaced by its two possible values. For women, \(H=0\): the terms \(200H\) and \(20E\times H\) vanish, hence \(\widehat{Y}=1\,200+50E\). For men, \(H=1\): 200 is added to the constant and 20 to the slope, hence \(\widehat{Y}=(1\,200+200)+(50+20)E=1\,400+70E\). The indicator shifts the constant, and the interaction term changes the slope: each year of experience brings 50 euros to women and 70 euros to men, that is 20 euros more.
+
+(b) With \(E=10\), the estimated wage is \(1\,200+50\times 10=1\,700\) euros for a woman and \(1\,400+70\times 10=2\,100\) euros for a man. The gap is \(2\,100-1\,700=400\) euros per month, that is \(200+20\times 10\): a 200-euro gap at the start, and 20 euros more per year of experience. The gap is therefore not constant: it is 200 euros for a beginner and 600 euros after twenty years of experience.
+@@ D2cc68c241d
+(a) The change in the employment rate is computed in each region: \(66-60=6\) points in the treated region, \(61-58=3\) points in the control region. The control region indicates the change the treated region would have experienced without the policy; the effect of the policy is the gap between the two changes, \((66-60)-(61-58)=6-3=3\) percentage points. A simple before-after comparison in the treated region, 6 points, would attribute to the policy the general improvement in economic conditions, measured by the 3 points of the control region.
+
+(b) The employment rate is regressed on the indicator \(T_i\) of the treated group, the indicator \(P_t\) of the post-reform period and their product:
+\[Y_{i,t}=b_0+b_1T_i+b_2P_t+b_3T_iP_t+u_{i,t}\]
+The four means are read from the coefficients: \(b_0=58\) for the control before, \(b_0+b_2=61\) for the control after, \(b_0+b_1=60\) for the treated before, and \(b_0+b_1+b_2+b_3=66\) for the treated after. We deduce \(b_2=3\), \(b_1=2\) and \(b_3=66-58-2-3=3\): the coefficient of the interaction is the difference-in-differences estimator. The identifying assumption is that of parallel trends: without the policy, employment would have evolved in the same way in both regions.
+@@ D2091b12fb9
+(a) The event \([Y_i=1]\) is the event \([Y_i^*>0]\), that is \([\textbf{x}_i^T\textbf{b}+u_i>0]=[u_i>-\textbf{x}_i^T\textbf{b}]\). The probability that a variable exceeds a threshold is one minus its distribution function at this threshold:
+\[\mathbb{P}(Y_i=1)=\mathbb{P}(u_i>-\textbf{x}_i^T\textbf{b})=1-F(-\textbf{x}_i^T\textbf{b})\]
+The distribution of \(u_i\) being symmetric, \(\mathbb{P}(u_i>-z)=\mathbb{P}(u_i<z)\) for every real \(z\), that is \(1-F(-z)=F(z)\). With \(z=\textbf{x}_i^T\textbf{b}\), we get \(\mathbb{P}(Y_i=1)=F(\textbf{x}_i^T\textbf{b})\).
+
+(b) The main flaw of the linear probability model is to predict probabilities \(\textbf{x}_i^T\widehat{\textbf{b}}\) that can fall outside \([0,1]\). Here, the predicted probability is \(F(\textbf{x}_i^T\widehat{\textbf{b}})\), and a distribution function takes its values in \([0,1]\): predicted probabilities always lie between 0 and 1, whatever \(\textbf{x}_i\). With \(F=\Lambda\), the distribution function of the logistic distribution, we get the logit; with \(F=\Phi\), that of the standard normal distribution, the probit.
+@@ D982d5d4be5
+(a) The index is computed first, then the logistic function is applied to it. For \(X=2\), the index is \(-1+0.5\times 2=0\), and \(\Lambda(0)=\frac{1}{1+\mathrm{e}^{0}}=\frac{1}{2}=0.5\). For \(X=4\), the index is \(-1+0.5\times 4=1\), and \(\Lambda(1)=\frac{1}{1+\mathrm{e}^{-1}}\approx\frac{1}{1+0.368}\approx 0.731\). Moving from \(X=2\) to \(X=4\) increases the probability by about 23 points.
+
+(b) The odds are the ratio \(\frac{p}{1-p}\) of the probability of the event to that of its complement. In a logit, \(p=\frac{1}{1+\mathrm{e}^{-z}}\) and \(1-p=\frac{\mathrm{e}^{-z}}{1+\mathrm{e}^{-z}}\), hence \(\frac{p}{1-p}=\mathrm{e}^{z}\) and \(\ln\frac{p}{1-p}=z=-1+0.5X\). One more unit of \(X\) adds \(0.5\) to the log-odds, hence multiplies the odds by \(\mathrm{e}^{0.5}\approx 1.65\): this is the odds ratio, which corresponds to a 65% rise in the odds. This is checked on question (a): the odds are \(0.5/0.5=1\) for \(X=2\) and \(0.731/0.269\approx 2.72=\mathrm{e}^{1}\) for \(X=4\), that is two multiplications by \(1.65\). The coefficient does not read directly as an effect on the probability, which depends on the starting point.
+@@ D404acbc26d
+(a) As for the logit, the index is computed, then the distribution function \(\Phi\) is applied to it. For \(X=2\), the index is \(-1+0.5\times 2=0\), and \(\Phi(0)=0.5\) by symmetry of the normal distribution. For \(X=4\), the index is \(-1+0.5\times 4=1\), and \(\Phi(1)\approx 0.841\).
+
+(b) The two models transform the index with different distribution functions. For them to predict the same probabilities, the indices must be on different scales. Around the probability \(0.5\), where most observations lie, the two curves have different slopes: the logistic density is \(\Lambda'(0)=\frac{1}{4}=0.25\) at 0, and the normal density \(\frac{1}{\sqrt{2\pi}}\approx 0.399\). For the same change in \(X\) to produce the same change in probability, the logit index must change \(0.399/0.25\approx 1.6\) times more than the probit index: its coefficients are about \(1.6\) times larger. The probabilities predicted by the two models, for their part, are very close.
+@@ D46d85a5428
+(a) The variable \(X\) has expectation 10 and variance 4, hence standard deviation 2. The standardised variable \(Z:=\frac{X-10}{2}\) follows the standard normal distribution, and each event on \(X\) translates into an event on \(Z\): \(X\leq 12\) is equivalent to \(Z\leq\frac{12-10}{2}=1\), hence \(\mathbb{P}([X\leq 12])=\Phi(1)\approx 0.841\). Likewise, \(8\leq X\leq 12\) is equivalent to \(-1\leq Z\leq 1\). By symmetry, \(\Phi(-1)=1-\Phi(1)\), hence:
+\[\mathbb{P}([8\leq X\leq 12])=\Phi(1)-\Phi(-1)=2\Phi(1)-1\approx 2\times 0.841-1\approx 0.68\]
+About 68% of the values lie within one standard deviation of the expectation.
+
+(b) A sum of independent normal variables follows a normal distribution: the expectations add up, \(10+5=15\), and, thanks to independence, so do the variances, \(4+9=13\). Hence \(X+Y\sim\mathcal N(15,13)\). An affine transformation of a normal variable follows a normal distribution, with \(\mathbb{E}[2X-3]=2\times 10-3=17\) and \(\textbf{Var}(2X-3)=2^2\times 4=16\): \(2X-3\sim\mathcal N(17,16)\).
+
+(c) The central limit theorem says that the mean of \(n\) independent variables with the same distribution, with expectation \(\mu\) and variance \(\sigma^2\), approximately follows the \(\mathcal N(\mu,\sigma^2/n)\) distribution when \(n\) is large, whatever the initial distribution. Here, \(\overline{\textbf{X}}_{100}\) approximately follows the \(\mathcal N\left(2,\frac{9}{100}\right)\) distribution, with standard deviation \(\sqrt{0.09}=0.3\). The event \(\overline{\textbf{X}}_{100}>2.6\) is equivalent to \(Z>\frac{2.6-2}{0.3}=2\), hence \(\mathbb{P}([\overline{\textbf{X}}_{100}>2.6])\approx 1-\Phi(2)\approx 1-0.977=0.023\).
+@@ Deb25ffb89e
+(a) The point forecast is obtained by replacing \(X\) with \(X_0=6\) in the estimated equation: \(\widehat{Y}_0=\widehat{a}+\widehat{b}X_0=2.6+0.8\times 6=7.4\).
+
+(b) The forecast error \(Y_0-\widehat{Y}_0\) has two sources: the shock \(u_0\) of the new observation, with variance \(\sigma^2\), and the estimation error of the line, all the larger as \(X_0\) is far from the mean. With \(n=5\), \(\overline{\textbf{X}}=3\) and \(\sum(X_i-3)^2=10\), we get:
+\[\textbf{Var}(Y_0-\widehat{Y}_0)=\sigma^2\left(1+\dfrac{1}{n}+\dfrac{(X_0-\overline{\textbf{X}})^2}{\sum(X_i-\overline{\textbf{X}})^2}\right)=\sigma^2\left(1+0.2+\dfrac{9}{10}\right)=2.1\,\sigma^2\]
+Replacing \(\sigma^2\) with \(\widehat{\sigma^2}=1.2\), the estimated variance is \(2.1\times 1.2=2.52\), and the standard error \(\sqrt{2.52}\approx 1.587\). The 95% prediction interval is the forecast plus or minus the Student quantile with \(n-2=3\) degrees of freedom multiplied by this standard error: \(7.4\pm 3.182\times 1.587\approx 7.4\pm 5.05\), that is about \([2.35\,;12.45]\). It is very wide, for three reasons: the shock of the new observation, which counts for 1 in the factor \(2.1\); the extrapolation outside the range of observed \(X\), which counts for \(0.9\); and the small number of degrees of freedom, which gives a quantile of \(3.182\) instead of \(1.96\).
+@@ D5597f76ff1
+(a) The decision rule compares the statistic with the two bounds of the table. If \(\text{DW}<d_L\), the absence of autocorrelation is rejected in favour of positive autocorrelation; if \(d_U<\text{DW}<4-d_U\), it is not rejected; between \(d_L\) and \(d_U\), the test is inconclusive. Here, \(\text{DW}=1.072<d_L=1.162\): the hypothesis of no autocorrelation is rejected, and we conclude to a positive first-order autocorrelation of the disturbances.
+
+(b) The statistic reads \(\text{DW}=\sum(\widehat{u}_t-\widehat{u}_{t-1})^2/\sum\widehat{u}_t^2\). Expanding the square, the numerator is close to \(2\sum\widehat{u}_t^2-2\sum\widehat{u}_t\widehat{u}_{t-1}\), hence \(\text{DW}\approx 2(1-\widehat{\rho})\), where \(\widehat{\rho}\) is the first-order autocorrelation of the residuals. We deduce \(\widehat{\rho}\approx 1-\frac{\text{DW}}{2}=1-0.536\approx 0.46\): the disturbance of one year carries almost half of its value over to the next year.
+
+(c) When \(Y_{t-1}\) is among the regressors, it is correlated with \(u_{t-1}\), hence with \(u_t\) if the disturbances are autocorrelated. OLS then attribute part of the autocorrelation to \(Y_{t-1}\), and the residuals look less autocorrelated than the disturbances: the statistic is biased towards 2, and the test too often concludes that there is no autocorrelation. In this case, Durbin's test (1970) or the Breusch-Godfrey test is used.
+@@ D555f628d04
+(a) The Box-Pierce statistic up to order \(K\) is \(n\) times the sum of the squared sample autocorrelations; the Ljung-Box statistic weights each term by \(\frac{n+2}{n-k}\), which corrects its tendency to be too small in a small sample:
+\[\begin{aligned}\widehat{Q}&=n\left(\widehat{\rho}_1^2+\widehat{\rho}_2^2\right)=100\times(0.0625+0.01)=7.25\\\text{LB}&=n(n+2)\left(\dfrac{\widehat{\rho}_1^2}{n-1}+\dfrac{\widehat{\rho}_2^2}{n-2}\right)=100\times 102\times\left(\dfrac{0.0625}{99}+\dfrac{0.01}{98}\right)\approx 7.48\end{aligned}\]
+(b) Under the null hypothesis of no autocorrelation up to order 2, both statistics approximately follow a \(\chi^2\) distribution with 2 degrees of freedom, whose 95% quantile is \(5.99\). Both statistics exceed it: the absence of autocorrelation up to order 2 is rejected. Like the Durbin-Watson test, these two tests are not valid when the lagged explained variable is among the regressors. The Breusch-Godfrey test, based on an auxiliary regression of the residuals on the regressors and on the lagged residuals, remains valid in this case, since the auxiliary regression takes the presence of \(Y_{t-1}\) into account.
+@@ D5189eb8e21
+(a) White's test regresses the squared residuals on all the regressors, their squares and their cross products, in order to detect a variance linked to any of these functions. With two regressors, the auxiliary regression reads:
+\[\widehat{u}_i^2=c_0+c_1X_{1,i}+c_2X_{2,i}+c_3X_{1,i}^2+c_4X_{2,i}^2+c_5X_{1,i}X_{2,i}+e_i\]
+It has 5 variables besides the constant: \(k=2\) regressors, \(k=2\) squares and \(\frac{k(k-1)}{2}=1\) cross product. The statistic therefore has 5 degrees of freedom, as many as coefficients equal to zero under the homoscedasticity hypothesis, \(c_1=\cdots=c_5=0\).
+
+(b) The statistic is \(n\) times the \(R^2\) of the auxiliary regression: \(\text{W}=60\times 0.23=13.8\). Under the homoscedasticity hypothesis, it approximately follows a \(\chi^2\) distribution with 5 degrees of freedom. As \(13.8>11.07\), homoscedasticity is rejected at the 95% confidence level: the variance of the disturbances depends on the regressors. The OLS estimators remain unbiased, but their usual standard errors are wrong: robust standard errors will be used, or weighted least squares if the form of the heteroscedasticity is known.
+@@ De669faaea9
+(a) With two regressors, the correlation matrix reads \(\begin{pmatrix}1&0.6\\0.6&1\end{pmatrix}\), and its determinant is \(D=1\times 1-0.6\times 0.6=1-0.36=0.64\). It would equal 1 for uncorrelated regressors, and 0 for perfectly correlated regressors.
+
+(b) With \(k=2\) and \(n=50\), the factor is \(n-1-\frac{2k+5}{6}=49-\frac{9}{6}=47.5\), and \(\ln 0.64\approx -0.446\). The statistic is therefore \(-47.5\times(-0.446)\approx 21.2\). Under the null hypothesis of orthogonal regressors, it follows a \(\chi^2\) distribution with \(\frac{k(k-1)}{2}=1\) degree of freedom, as many as distinct correlations to test. As \(21.2>3.84\), orthogonality is rejected: the correlation between the regressors is significant. This result is expected with 50 observations, and it is not enough to conclude to a troublesome multicollinearity: a correlation of \(0.6\) multiplies the variance of each coefficient by \(1/(1-0.36)\approx 1.56\), which remains moderate.
+@@ Df8b292a425
+(a) The condition index is the square root of the ratio of the largest to the smallest eigenvalue:
+\[\eta=\sqrt{\dfrac{\lambda_{\max}}{\lambda_{\min}}}=\sqrt{\dfrac{2.5}{0.01}}=\sqrt{250}\approx 15.8\]
+According to Belsley, Kuh and Welsch, an index below 10 signals weak multicollinearity, an index between 10 and 30 moderate multicollinearity, and an index above 30 strong multicollinearity. Here, the index lies between 10 and 30: multicollinearity is moderate. An eigenvalue close to 0 signals an almost zero linear combination of the regressors, that is, an almost exact relation between them.
+
+(b) If the regressors were orthogonal, the correlation matrix would be the identity, and \(\left(\textbf{X}^*\right)^T\textbf{X}^*\), which is proportional to it, would have all its eigenvalues equal. The ratio of the largest to the smallest would be 1, and so would the index: this is its minimum value, which corresponds to the total absence of multicollinearity.
+@@ D366ac2a53d
+(a) In the true model, \(X_i^*\) is replaced with \(X_i-e_i\): \(Y_i=bX_i+(u_i-be_i)\). The slope of the regression of \(Y\) on \(X\) converges to \(\textbf{Cov}(X,Y)/\textbf{Var}(X)\). The error \(e_i\) being independent of \(X_i^*\) and of \(u_i\), we have \(\textbf{Var}(X)=\textbf{Var}(X^*)+\textbf{Var}(e)=4+1=5\) and \(\textbf{Cov}(X,Y)=\textbf{Cov}(X^*+e,bX^*+u)=b\,\textbf{Var}(X^*)=2\times 4=8\). The estimator therefore converges to:
+\[\dfrac{\textbf{Cov}(X,Y)}{\textbf{Var}(X)}=b\,\dfrac{\textbf{Var}(X^*)}{\textbf{Var}(X^*)+\textbf{Var}(e)}=2\times\dfrac{4}{5}=1.6\]
+and not to the true value 2.
+
+(b) The factor \(\frac{4}{5}\), between 0 and 1, brings the estimate closer to 0: this is why one speaks of attenuation. This factor is the share of the variance of the observed regressor that corresponds to a true signal; it is all the smaller as the variance of the measurement error is large relative to that of the true regressor. In the rewritten model, the disturbance \(u_i-be_i\) contains the measurement error, which is also part of \(X_i\): \(\textbf{Cov}(X_i,u_i-be_i)=-b\,\textbf{Var}(e)=-2\neq 0\). The observed regressor is correlated with the disturbance: the exogeneity assumption is violated, and OLS are not consistent.
+@@ D504556ffbe
+(a) The law of total expectation says that the expectation of \(X\) is the mean of the conditional expectations, weighted by the probabilities of the groups:
+\[\mathbb{E}[X]=\mathbb{E}\big[\mathbb{E}[X|G]\big]=0.5\times 10+0.5\times 14=12\]
+(b) The law of total variance splits the variance into two terms, \(\textbf{Var}(X)=\mathbb{E}\big[\textbf{Var}(X|G)\big]+\textbf{Var}\big(\mathbb{E}[X|G]\big)\). The first is the mean of the variances within the groups, or within-group variance: \(0.5\times 4+0.5\times 9=6.5\). The second is the variance of the group means around the overall mean, or between-group variance: the means 10 and 14 lie 2 away from the overall mean 12, hence \(0.5\times(10-12)^2+0.5\times(14-12)^2=4\). We get \(\textbf{Var}(X)=6.5+4=10.5\). The total dispersion of incomes comes for \(6.5/10.5\approx 62\)% from gaps within the groups, and for 38% from gaps between the groups. This is the same decomposition as in the analysis of variance, and the ratio \(4/10.5\) is the analogue of a coefficient of determination: the share of the variance explained by the group.
+@@ D147fc15490
+(a) The instrument \(Z\) being uncorrelated with the disturbance, \(\textbf{Cov}(Z,Y)=\textbf{Cov}(Z,a+bX+u)=b\,\textbf{Cov}(Z,X)\). The slope \(b\) is therefore estimated by the ratio of the sample covariances:
+\[\widehat{b}_{\text{IV}}=\dfrac{\widetilde{\textbf{Cov}}(Z,Y)}{\widetilde{\textbf{Cov}}(Z,X)}=\dfrac{3}{1.5}=2\]
+The instrument acts on \(Y\) only through \(X\): its covariance with \(Y\) is twice its covariance with \(X\), and the effect of \(X\) on \(Y\) is estimated at 2.
+
+(b) The instrument must be exogenous, that is, uncorrelated with the disturbance, which allowed writing \(\textbf{Cov}(Z,u)=0\); and relevant, that is, correlated with the endogenous regressor, so that the denominator is not zero. If \(\widetilde{\textbf{Cov}}(Z,X)\) is close to 0, the instrument is weak: the denominator amplifies the slightest change in the numerator. For instance, with \(\widetilde{\textbf{Cov}}(Z,X)=0.1\), an error of \(0.1\) on \(\widetilde{\textbf{Cov}}(Z,Y)\) would shift the estimate by a whole unit. The estimator becomes very imprecise, and a slight lack of exogeneity of the instrument is enough to produce a large bias.
+@@ Db92a51ba12
+(a) Each observation \(Y_i\) equals 1 with probability \(p\) and 0 with probability \(1-p\), that is \(\mathbb{P}(Y_i=y)=p^y(1-p)^{1-y}\). The observations being independent, the likelihood is the product of these probabilities; with 8 successes and 12 failures, \(L(p)=p^8(1-p)^{12}\). The log-likelihood is maximised instead, which reaches its maximum at the same point:
+\[\ln L(p)=8\ln p+12\ln(1-p)\qquad\dfrac{\mathrm{d}\ln L}{\mathrm{d}p}(p)=\dfrac{8}{p}-\dfrac{12}{1-p}\]
+The derivative vanishes when \(8(1-p)=12p\), that is \(8=20p\), hence \(p=\frac{8}{20}=0.4\). The second derivative, \(-\frac{8}{p^2}-\frac{12}{(1-p)^2}\), is negative: the log-likelihood is concave, and this point is indeed a maximum. Hence \(\widehat{p}_{\text{ML}}=0.4\): it is the observed frequency of successes, an intuitive result.
+
+(b) No. In the Gaussian linear model, maximising the likelihood with respect to \(\textbf{b}\) amounts to minimising the residual sum of squares, hence the coincidence with OLS. On the other hand, the maximum likelihood estimator of \(\sigma^2\) is \(\text{RSS}/n\): it divides by \(n\), whereas the unbiased estimator divides by \(n-(k+1)\). It is therefore biased downwards, by a factor \(\frac{n-k-1}{n}\); but this factor tends to 1, so that both estimators are consistent, and very close in a large sample.
+@@ D1bbcdf9ed2
+(a) The random walk reads \(X_t=v_1+v_2+\cdots+v_t\), the sum of past shocks. The shocks being uncorrelated with variance \(\sigma^2\), \(\textbf{Var}(X_t)=t\sigma^2\). For the covariance, we write \(X_{t+h}=X_t+(v_{t+1}+\cdots+v_{t+h})\); the shocks after \(t\) are uncorrelated with \(X_t\), hence \(\textbf{Cov}(X_t,X_{t+h})=\textbf{Var}(X_t)=t\sigma^2\). The correlation is therefore:
+\[\dfrac{\textbf{Cov}(X_t,X_{t+h})}{\sqrt{\textbf{Var}(X_t)\,\textbf{Var}(X_{t+h})}}=\dfrac{t\sigma^2}{\sqrt{t\sigma^2\times(t+h)\sigma^2}}=\sqrt{\dfrac{t}{t+h}}\]
+(b) For \(t=100\) and \(h=10\), it equals \(\sqrt{100/110}\approx 0.95\); for \(t=10\) and the same gap \(h=10\), it would equal \(\sqrt{10/20}\approx 0.71\). The correlation depends on the date \(t\), and not only on the gap \(h\), which confirms that the random walk is not stationary. It tends to 1 as \(t\) increases, \(h\) being fixed: two values close in time share almost all their shocks. This is why the sample autocorrelogram of a random walk decreases very slowly.
+@@ Db5e366b0a0
+(a) The partial autocorrelation of order 2 measures the link between \(X_t\) and \(X_{t-2}\) once the effect of \(X_{t-1}\) has been removed. It is the last coefficient of the regression of \(X_t\) on \(X_{t-1}\) and \(X_{t-2}\), whose formula is given by the Yule-Walker equations:
+\[r(2)=\dfrac{\rho(2)-\rho(1)^2}{1-\rho(1)^2}=\dfrac{0.2-0.36}{1-0.36}=\dfrac{-0.16}{0.64}=-0.25\]
+The numerator compares \(\rho(2)\) with the correlation \(\rho(1)^2\) that transmission through \(X_{t-1}\) alone would induce: here, \(X_t\) and \(X_{t-2}\) are less correlated than this transmission would imply.
+
+(b) In an AR(1) with parameter \(\phi\), we would have \(\rho(h)=\phi^h\): here \(\phi=\rho(1)=0.6\), then \(\rho(2)=0.36\) and \(r(2)=0\), since the whole link between \(X_t\) and \(X_{t-2}\) would go through \(X_{t-1}\). Now \(\rho(2)=0.2\neq 0.36\), and \(r(2)=-0.25\neq 0\): the autocorrelation decreases faster than a geometric sequence, and the values are not those of an AR(1). An AR(2), or a model with a moving average part, would fit better.
+@@ Da468f56d18
+(a) The series \(Y_t\) is a linear filter of the white noise, with coefficients \(\psi_{-1}=\psi_0=\psi_1=\frac{1}{3}\). To compute \(\gamma_Y(h)=\textbf{Cov}(Y_t,Y_{t+h})\), the shocks common to \(Y_t\) and \(Y_{t+h}\) are counted: distinct shocks being uncorrelated, each common shock brings \(\frac{1}{3}\times\frac{1}{3}\times\sigma^2=\frac{\sigma^2}{9}\). For \(h=0\), the three shocks \(v_{t-1}\), \(v_t\) and \(v_{t+1}\) are common; for \(h=1\), \(Y_{t+1}\) contains \(v_t\), \(v_{t+1}\) and \(v_{t+2}\), that is two common shocks; for \(h=2\), only one remains, \(v_{t+1}\). Hence:
+\[\gamma_Y(0)=\dfrac{3\sigma^2}{9}=\dfrac{\sigma^2}{3}\qquad\gamma_Y(1)=\dfrac{2\sigma^2}{9}\qquad\gamma_Y(2)=\dfrac{\sigma^2}{9}\]
+For \(|h|\geq 3\), the two averages no longer have any common shock, and \(\gamma_Y(h)=0\).
+
+(b) Yes: dividing by \(\gamma_Y(0)\), we get \(\rho_Y(1)=\frac{2/9}{1/3}=\frac{2}{3}\) and \(\rho_Y(2)=\frac{1/9}{1/3}=\frac{1}{3}\), whereas the white noise was not autocorrelated. Two neighbouring values of the smoothed series share shocks, and therefore resemble each other. Smoothing a series mechanically creates regular oscillations, the Slutsky effect: this must be remembered before interpreting the cycles of a smoothed series.
+@@ D6ddb69093d
+(a) For an AR(1) with variance \(\gamma(0)=1\), the autocovariance is \(\gamma(h)=\phi^{|h|}\gamma(0)=0.8^{|h|}\). The sum over all integers includes the term \(h=0\) and, by symmetry, twice the sum over positive \(h\), which is a geometric series with ratio \(0.8\):
+\[\sum_{h\in\mathbb Z}\gamma(h)=1+2\sum_{h=1}^{+\infty}0.8^h=1+2\times\dfrac{0.8}{1-0.8}=1+2\times 4=9\]
+(b) For large \(n\), \(\textbf{Var}(\overline{\textbf{X}}_n)\approx\frac{1}{n}\sum_{h}\gamma(h)\), hence \(\textbf{Var}(\overline{\textbf{X}}_{400})\approx\frac{9}{400}\) and a standard deviation of \(\frac{3}{20}=0.15\). With 400 independent observations with the same variance, we would have \(\textbf{Var}(\overline{\textbf{X}}_{400})=\frac{1}{400}\) and a standard deviation of \(\frac{1}{20}=0.05\), three times smaller. Everything happens as if only \(400/9\approx 44\) independent observations were available: each new observation, strongly correlated with the previous one, brings little new information. Ignoring autocorrelation would lead to confidence intervals three times too narrow.
+@@ D921858c1a6
+(a) The shocks having zero mean, \(\mathbb E[X_t]=10\). For the autocovariances, we write \(X_t-10=\theta_0v_t+\theta_1v_{t-1}+\theta_2v_{t-2}\), with \(\theta_0=1\), \(\theta_1=0.4\) and \(\theta_2=-0.3\). The shocks being uncorrelated with variance \(\sigma^2=4\), the covariance of two combinations of shocks only involves the common shocks, each contributing the product of its two coefficients multiplied by \(\sigma^2\). We deduce the formula \(\gamma(h)=\sigma^2\sum_j\theta_j\theta_{j+h}\).
+
+For \(h=0\), all shocks are common:
+\[\gamma(0)=\sigma^2\left(\theta_0^2+\theta_1^2+\theta_2^2\right)=4\,(1+0.16+0.09)=4\times 1.25=5\]
+For \(h=1\), \(X_t\) and \(X_{t+1}=10+v_{t+1}+0.4v_t-0.3v_{t-1}\) have in common \(v_t\), with coefficients 1 and \(0.4\), and \(v_{t-1}\), with coefficients \(0.4\) and \(-0.3\):
+\[\gamma(1)=\sigma^2\left(\theta_0\theta_1+\theta_1\theta_2\right)=4\,(0.4-0.12)=1.12\]
+For \(h=2\), only \(v_t\) is common, with coefficients 1 in \(X_t\) and \(-0.3\) in \(X_{t+2}\): \(\gamma(2)=\sigma^2\theta_0\theta_2=4\times(-0.3)=-1.2\). For \(h=3\), \(X_{t+3}\) only contains \(v_{t+3}\), \(v_{t+2}\) and \(v_{t+1}\), all later than the shocks of \(X_t\): there is no common shock left, and \(\gamma(3)=0\). More generally, the autocovariance of an MA(\(q\)) is zero beyond order \(q\).
+
+(b) The autocorrelations are obtained by dividing by the variance: \(\rho(1)=\frac{1.12}{5}=0.224\) and \(\rho(2)=\frac{-1.2}{5}=-0.24\). The autocorrelogram is zero beyond order 2: this is the signature of an MA(2).
+@@ Dd4a5e4eb60
+(a) An AR(2) \(X_t=\phi_1X_{t-1}+\phi_2X_{t-2}+v_t\) is stationary when its coefficients lie in the stationarity triangle, defined by three conditions: \(\phi_1+\phi_2<1\), \(\phi_2-\phi_1<1\) and \(|\phi_2|<1\). Here, \(\phi_1+\phi_2=0.8<1\), \(\phi_2-\phi_1=-0.2<1\) and \(|\phi_2|=0.3<1\): the three conditions hold, and the process is stationary.
+
+(b) The equation is multiplied by \(X_{t-h}\), for \(h\geq 1\), and the expectation is taken. The shock \(v_t\) being uncorrelated with past values, it disappears, and what remains is \(\gamma(h)=\phi_1\gamma(h-1)+\phi_2\gamma(h-2)\); dividing by \(\gamma(0)\), \(\rho(h)=\phi_1\rho(h-1)+\phi_2\rho(h-2)\). These are the Yule-Walker equations. For \(h=1\), with \(\rho(0)=1\) and \(\rho(-1)=\rho(1)\), we get:
+\[\rho(1)=\phi_1+\phi_2\rho(1)\qquad\text{hence}\qquad\rho(1)=\dfrac{\phi_1}{1-\phi_2}=\dfrac{0.5}{0.7}\approx 0.714\]
+The following orders are computed step by step:
+\[\rho(2)=0.5\times 0.714+0.3\times 1\approx 0.657\qquad\rho(3)=0.5\times 0.657+0.3\times 0.714\approx 0.543\]
+The autocorrelations decrease slowly, without vanishing.
+
+(c) For \(h=0\), the equation is multiplied by \(X_t\) itself: the shock \(v_t\) now contributes \(\textbf{Cov}(v_t,X_t)=\sigma^2\), hence \(\gamma(0)=\phi_1\gamma(1)+\phi_2\gamma(2)+\sigma^2\). Writing \(\gamma(1)=\rho(1)\gamma(0)\) and \(\gamma(2)=\rho(2)\gamma(0)\), we get:
+\[\gamma(0)=\dfrac{\sigma^2}{1-\phi_1\rho(1)-\phi_2\rho(2)}\approx\dfrac{1}{1-0.357-0.197}=\dfrac{1}{0.446}\approx 2.24\]
+The partial autocorrelation of order \(h\) is the last coefficient of the regression of \(X_t\) on its last \(h\) values. At order 1, it equals the autocorrelation: \(r(1)=\rho(1)\approx 0.714\). At order 2, the regression of \(X_t\) on \(X_{t-1}\) and \(X_{t-2}\) is the model itself, hence \(r(2)=\phi_2=0.3\). At order 3, the regression on \(X_{t-1}\), \(X_{t-2}\) and \(X_{t-3}\) gives a zero coefficient to \(X_{t-3}\), which brings nothing once the two previous values are known: \(r(3)=0\). The partial autocorrelogram vanishes beyond order 2: this is the signature of an AR(2).
+@@ D76183540db
+(a) Expanding the product, \((1-\lambda_1z)(1-\lambda_2z)=1-(\lambda_1+\lambda_2)z+\lambda_1\lambda_2z^2\). Identifying with \(1-\phi_1z-\phi_2z^2\), coefficient by coefficient, we get \(\phi_1=\lambda_1+\lambda_2\) and \(-\phi_2=\lambda_1\lambda_2\), that is \(\phi_2=-\lambda_1\lambda_2\).
+
+(b) The polynomial is evaluated at \(z=1\) and at \(z=-1\), using both its expressions. At \(z=1\), we get:
+\[1-\phi_1-\phi_2=\Phi(1)=(1-\lambda_1)(1-\lambda_2)\]
+If \(|\lambda_1|<1\) and \(|\lambda_2|<1\), the two factors \(1-\lambda_1\) and \(1-\lambda_2\) are strictly positive, and so is their product: \(1-\phi_1-\phi_2>0\), that is \(\phi_1+\phi_2<1\). At \(z=-1\), we get:
+\[1+\phi_1-\phi_2=\Phi(-1)=(1+\lambda_1)(1+\lambda_2)\]
+Both factors are again strictly positive, hence \(1+\phi_1-\phi_2>0\), that is \(\phi_2-\phi_1<1\). Finally, \(|\phi_2|=|\lambda_1|\,|\lambda_2|<1\): the three conditions of the stationarity triangle are recovered.
+@@ D617b7caf13
+(a) An ARMA(1,1) \(X_t=\phi X_{t-1}+v_t+\theta v_{t-1}\) is stationary if \(|\phi|<1\), and invertible if \(|\theta|<1\). Here \(\phi=0.8\) and \(\theta=-0.3\): \(|\phi|=0.8<1\) and \(|\theta|=0.3<1\). The two parts have no common root, since \(\phi\neq-\theta\): the model does not simplify, and the process is stationary and invertible.
+
+(b) The coefficients \(\psi_j\) of the representation \(X_t=\sum_j\psi_jv_{t-j}\) are obtained by replacing \(X_{t-1}\) with its own representation: we find \(\psi_0=1\), \(\psi_1=\phi+\theta\) and \(\psi_j=\phi\,\psi_{j-1}\) for \(j\geq 2\), that is \(\psi_j=(\phi+\theta)\phi^{j-1}\). Here \(\phi+\theta=0.5\), hence \(\psi_1=0.5\), \(\psi_2=0.5\times 0.8=0.4\) and \(\psi_3=0.4\times 0.8=0.32\).
+
+The variance is \(\gamma(0)=\sigma^2\sum_j\psi_j^2\). The \(\psi_j^2\) for \(j\geq 1\) form a geometric series with first term \((\phi+\theta)^2\) and ratio \(\phi^2\), hence:
+\[\gamma(0)=1+\dfrac{(\phi+\theta)^2}{1-\phi^2}=1+\dfrac{0.25}{0.36}\approx 1.694\]
+This matches the formula of the course, \(\frac{1+2\phi\theta+\theta^2}{1-\phi^2}=\frac{1-0.48+0.09}{0.36}=\frac{0.61}{0.36}\). For the first-order autocovariance, the equation is multiplied by \(X_{t-1}\) and the expectation taken: \(\gamma(1)=\phi\gamma(0)+\theta\sigma^2\), since \(\textbf{Cov}(v_{t-1},X_{t-1})=\sigma^2\) and \(v_t\) is uncorrelated with \(X_{t-1}\). Hence \(\gamma(1)\approx 0.8\times 1.694-0.3\approx 1.056\), and \(\rho(1)=\gamma(1)/\gamma(0)\approx 0.623\). Beyond that, the moving average part no longer plays, and \(\rho(h)=\phi\,\rho(h-1)\): \(\rho(2)=0.8\times 0.623\approx 0.498\).
+@@ D1abac7e199
+(a) Recall the signatures of the two families. The autocorrelogram of an MA(\(q\)) vanishes beyond order \(q\), and its partial autocorrelogram decreases gradually; it is the opposite for an AR(\(p\)), whose autocorrelogram decreases gradually and whose partial autocorrelogram vanishes beyond order \(p\). Here, the autocorrelation vanishes after 2 lags, and the partial autocorrelation decreases: it is an MA(2).
+
+(b) The partial autocorrelation vanishes after 2 lags, and the autocorrelation decreases slowly and regularly: it is an AR(2).
+
+(c) Neither autocorrelogram shows a clear cut-off: the process has both an autoregressive part and a moving average part. An ARMA\((p,q)\) is proposed, starting with the simplest, the ARMA(1,1). In practice, several candidate models are estimated, their information criteria, AIC or BIC, are compared, and one checks that their residuals form a white noise, for instance with the Ljung-Box test.
+@@ De32fa086e0
+(a) In a centred AR(1), \(X_t=\phi X_{t-1}+v_t\), the least squares estimator of \(\phi\) is the slope of the regression without constant of \(X_t\) on \(X_{t-1}\):
+\[\widehat{\phi}=\dfrac{\sum_{t=2}^{200}X_tX_{t-1}}{\sum_{t=2}^{200}X_{t-1}^2}=\dfrac{144}{240}=0.6\]
+The Yule-Walker estimator replaces \(\phi\) with the first-order sample autocorrelation, since \(\rho(1)=\phi\) in an AR(1): it equals \(\widehat{\rho}(1)=0.6\). Both estimators have the same numerator; their denominators only differ by one extreme term of the sum of squares, negligible when \(n\) is large.
+
+(b) In a stationary AR(1), \(\widehat{\phi}\) is asymptotically normal, with variance \(\frac{1-\phi^2}{n}\). The standard deviation is estimated by replacing \(\phi\) with \(\widehat{\phi}\): \(\sqrt{(1-0.36)/200}=\sqrt{0.0032}\approx 0.0566\). The 95% asymptotic confidence interval is the estimate plus or minus \(1.96\) standard deviations:
+\[\left[0.6-1.96\times 0.0566\,;\,0.6+1.96\times 0.0566\right]\approx[0.489\,;\,0.711]\]
+It clearly excludes 0: the autocorrelation is significant.
+@@ Ddf4b9c25d5
+(a) A stationary AR(1) \(X_t=c+\phi X_{t-1}+v_t\) fluctuates around its mean \(\mu\), which satisfies \(\mu=c+\phi\mu\) by taking the expectation of both sides. Hence \(\mu=\frac{c}{1-\phi}=\frac{1}{1-0.875}=\frac{1}{0.125}=8\)%.
+
+(b) Writing the model in deviation from the mean, \(X_t-8=0.875\,(X_{t-1}-8)+v_t\), we see that the forecast of the deviation is multiplied by \(0.875\) each quarter, future shocks being forecast as zero:
+\[\widehat{X}_T(h)=8+0.875^h\times(X_T-8)=8+0.875^h\]
+We get \(8.875\)% at one quarter, \(8+0.875^4\approx 8+0.586=8.586\)% at four quarters and \(8+0.875^8\approx 8+0.344=8.344\)% at eight quarters. The forecast gradually returns to the long-run mean, 8%.
+
+(c) At horizon 1, the forecast error is the single shock \(v_{T+1}\), with standard deviation \(\sigma=0.2\). The 95% interval is \(8.875\pm 1.96\times 0.2=8.875\pm 0.392\), that is \([8.48\,;\,9.27]\). At horizon \(h\), the error accumulates the shocks \(v_{T+1},\ldots,v_{T+h}\), the shock \(v_{T+j}\) being multiplied by \(\phi^{h-j}\); its variance is therefore \(\sigma^2(1+\phi^2+\cdots+\phi^{2(h-1)})\), a geometric sum with ratio \(\phi^2\). For \(h=4\), we get:
+\[\sigma^2\,\dfrac{1-\phi^8}{1-\phi^2}=0.04\times\dfrac{1-0.875^8}{1-0.875^2}\approx 0.04\times\dfrac{0.656}{0.234}\approx 0.112\]
+that is a standard deviation of about \(0.335\) point. Uncertainty grows with the horizon, and tends to the standard deviation of the series itself, \(\sigma/\sqrt{1-\phi^2}\approx 0.41\) point.
+@@ D9148669c26
+(a) The optimal forecast is the expectation of the future value given the past, future shocks being forecast as zero. At horizon 1, \(X_{T+1}=\mu+v_{T+1}+\theta v_T\): the shock \(v_{T+1}\) is future, with zero forecast, whereas \(v_T\) is known. Hence \(\widehat{X}_T(1)=\mu+\theta v_T\). At horizon 2, \(X_{T+2}=\mu+v_{T+2}+\theta v_{T+1}\) depends only on future shocks, both forecast as zero: \(\widehat{X}_T(2)=\mu\). An MA(1) has a memory of a single period: beyond that, the best forecast is the mean.
+
+(b) The forecast error is the difference between the future value and its forecast. At one step, it equals \(X_{T+1}-\widehat{X}_T(1)=v_{T+1}\), with variance \(\sigma^2\). At two steps, it equals \(X_{T+2}-\mu=v_{T+2}+\theta v_{T+1}\); the two shocks being uncorrelated, its variance is \(\sigma^2+\theta^2\sigma^2=\sigma^2(1+\theta^2)\), which is the variance \(\gamma(0)\) of the process. Beyond one step, the forecast brings nothing more than the mean, and the uncertainty is that of the series itself.
+@@ D020180dce1
+(a) Cumulating the changes, \(X_{T+h}=X_T+0.0004\,h+(v_{T+1}+\cdots+v_{T+h})\). Future shocks being forecast as zero, the forecast adds \(h\) times the drift to the last value: \(\widehat{X}_T(250)=8+250\times 0.0004=8+0.1=8.1\). The drift of \(0.0004\) per day corresponds to a rise of about 10% per year, since \(\mathrm{e}^{0.1}\approx 1.105\).
+
+(b) The forecast error is the sum of the 250 future shocks, which are uncorrelated: its variance is \(250\,\sigma^2\), and its standard deviation \(0.012\sqrt{250}\approx 0.012\times 15.81\approx 0.190\). The standard deviation grows like the square root of the horizon, without limit: this is typical of a random walk. With Gaussian shocks, the 95% interval for the logarithm is \(8.1\pm 1.96\times 0.190\approx 8.1\pm 0.372\), that is \([7.728\,;\,8.472]\). The exponential being increasing, the interval for the index is obtained by taking the exponential of the bounds:
+\[\left[\mathrm{e}^{7.728}\,;\,\mathrm{e}^{8.472}\right]\approx[2\,270\,;\,4\,780]\]
+It surrounds the central value \(\mathrm{e}^{8.1}\approx 3\,290\) asymmetrically, from a 31% fall to a 45% rise: at one year, uncertainty is considerable.
+@@ D42669fbc24
+(a) In an ARCH(1), \(v_t=\sigma_t\varepsilon_t\) with \(\sigma_t^2=\omega+\alpha v_{t-1}^2\) and \(\varepsilon_t\) standard normal. Taking the expectation of \(v_t^2=\sigma_t^2\varepsilon_t^2\), and since \(\mathbb{E}[\varepsilon_t^2]=1\), we get \(\mathbb{E}[v_t^2]=\omega+\alpha\,\mathbb{E}[v_{t-1}^2]\). In the stationary regime, both expectations are equal, hence:
+\[\textbf{Var}(v_t)=\dfrac{\omega}{1-\alpha}=\dfrac{0.4}{1-0.5}=0.8\]
+The fourth moment is obtained in the same way from \(\mathbb{E}[\varepsilon_t^4]=3\); it is finite when \(3\alpha^2<1\), which is the case here, since \(3\alpha^2=0.75\). The kurtosis, the ratio of the fourth moment to the squared variance, then equals:
+\[3\,\dfrac{1-\alpha^2}{1-3\alpha^2}=3\times\dfrac{1-0.25}{1-0.75}=3\times\dfrac{0.75}{0.25}=9\]
+It is three times that of a normal distribution, equal to 3: the tails of the distribution are much thicker, and extreme values much more frequent.
+
+(b) The conditional variance is computed with the previous day's shock: \(\sigma_t^2=0.4+0.5\times 3^2=0.4+4.5=4.9\), that is \(\sigma_t\approx 2.21\). Conditionally on the past, \(v_t\) follows the normal distribution \(\mathcal N(0\,;4.9)\), hence the 95% interval \([-1.96\times 2.21\,;\,1.96\times 2.21]\approx[-4.34\,;\,4.34]\). It is more than three times wider than in a calm period, where \(\sigma_t^2\) is close to \(\omega=0.4\) and the interval close to \([-1.24\,;\,1.24]\): a large shock heralds high volatility the next day.
+@@ Dbe75db244d
+(a) Engle's test regresses the squared residuals on their first \(q\) lags. Under the null hypothesis of no ARCH effect, the coefficients of the lags are zero, and the statistic \(nR^2\) approximately follows a \(\chi^2\) distribution with \(q\) degrees of freedom. Here, \(nR^2=1\,000\times 0.024=24\), to be compared with the quantile \(7.81\) of the \(\chi^2\) distribution with 3 degrees of freedom. As \(24>7.81\), the absence of ARCH effect is rejected at the 5% level: the variance of returns depends on their past values. An \(R^2\) of \(0.024\) looks small, but, on 1,000 observations, it is enough to reject the null hypothesis clearly.
+
+(b) Yes. In an ARCH model, \(\mathbb{E}[v_t\,|\,\mathcal F_{t-1}]=0\), so that returns are not autocorrelated: they form a white noise, and no autocorrelation allows predicting their sign. But their conditional variance, \(\sigma_t^2=\omega+\alpha v_{t-1}^2\), depends on the past: a large return, positive or negative, heralds high variability. The squared returns are therefore autocorrelated, and returns are not independent. Absence of correlation does not imply independence.
+@@ D15213478c5
+(a) In a GARCH(1,1), \(\sigma_t^2=\omega+\alpha v_{t-1}^2+\beta\sigma_{t-1}^2\). Taking expectations, and since \(\mathbb{E}[v_{t-1}^2]=\mathbb{E}[\sigma_{t-1}^2]\), the unconditional variance \(\overline{\sigma}^2\) satisfies \(\overline{\sigma}^2=\omega+(\alpha+\beta)\,\overline{\sigma}^2\), hence:
+\[\overline{\sigma}^2=\dfrac{\omega}{1-\alpha-\beta}=\dfrac{0.02}{1-0.98}=\dfrac{0.02}{0.02}=1\]
+This formula assumes \(\alpha+\beta<1\), which is the case here. Daily volatility is \(\sqrt{1}=1\)%. Daily returns being uncorrelated, their variances add up over the year: the annual variance is \(250\times 1=250\), and annual volatility \(\sqrt{250}\approx 15.8\)%.
+
+(b) Since \(\mathbb{E}[v_t^2\,|\,\mathcal F_{t-1}]=\sigma_t^2\), the equation gives, in conditional expectation, \(\mathbb{E}[\sigma_{t+1}^2-\overline{\sigma}^2\,|\,\mathcal F_{t-1}]=(\alpha+\beta)(\sigma_t^2-\overline{\sigma}^2)\): each day, the gap between the variance and its long-run value is multiplied on average by \(\alpha+\beta=0.98\). After \(h\) days, only the fraction \(0.98^h\) of a volatility shock remains. The half-life is the number of days after which this fraction equals \(\frac{1}{2}\):
+\[0.98^h=0.5\iff h=\dfrac{\ln 0.5}{\ln 0.98}\approx\dfrac{-0.693}{-0.0202}\approx 34.3\]
+A volatility shock takes about 34 trading days, that is a month and a half, to be halved: volatility is very persistent.
+
+(c) According to the previous computation, the gap to the long-run variance is multiplied by \(0.98\) for each additional day. Between the variance forecast for tomorrow, \(\sigma_{T+1}^2\), and that of the tenth day, \(\sigma_{T+10}^2\), there are 9 days, hence:
+\[\mathbb E[\sigma_{T+10}^2\,|\,\mathcal F_T]=\overline{\sigma}^2+0.98^9\times(\sigma_{T+1}^2-\overline{\sigma}^2)\approx 1+0.834\times 2\approx 2.67\]
+The forecast variance remains well above its long-run value: it only slowly returns to 1.
+@@ De77b74713a
+(a) In a Tobit model, \(Y_i^*=\textbf{x}_i^T\textbf{b}+u_i\) with \(u_i\) following \(\mathcal N(0,\sigma^2)\), and \(Y_i=\max(0,Y_i^*)\) is observed. The individual volunteers when \(Y_i^*>0\), that is \(u_i>-\textbf{x}_i^T\textbf{b}\). Dividing by \(\sigma\) and using the symmetry of the normal distribution, \(\P(Y_i>0)=\Phi(\textbf{x}_i^T\textbf{b}/\sigma)\). We set \(z_i:=\textbf{x}_i^T\widehat{\textbf{b}}/\widehat{\sigma}=-1/4=-0.25\), hence \(\P(Y_i>0)\approx\Phi(-0.25)\approx 0.401\).
+
+(b) The expectation of \(Y_i\) combines the probability that it is positive and the mean value it then takes. For the Tobit model, the course gives:
+\[\mathbb{E}[Y_i]=\Phi(z_i)\,\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{\sigma}\,\varphi(z_i)\approx 0.401\times(-1)+4\times 0.387=-0.401+1.548\approx 1.147\]
+that is about \(1.15\) hours per week. Given that the individual volunteers, we divide by the probability of doing so: \(\mathbb{E}[Y_i\,|\,Y_i>0]=\mathbb{E}[Y_i]/\P(Y_i>0)\approx 1.147/0.401\approx 2.86\) hours. This is recovered with the expectation of a truncated normal distribution, \(\textbf{x}_i^T\widehat{\textbf{b}}+\widehat{\sigma}\,\varphi(z_i)/\Phi(z_i)\approx -1+4\times 0.387/0.401\approx -1+3.86=2.86\).
+
+(c) In a Tobit, the marginal effect of a regressor on the expectation of \(Y_i\) is its coefficient multiplied by the probability that \(Y_i\) is positive, \(\Phi(z_i)\). Here, \(0.401\times 0.2\approx 0.080\) hour per year of age, that is about 40% of the coefficient. The coefficient \(0.2\) measures the effect on the latent variable \(Y_i^*\); one more year only translates into observed hours for individuals who volunteer, or start volunteering, hence the weighting by \(\Phi(z_i)\).
+@@ D47555385f1
+(a) The cosine similarity is the dot product of the two vectors divided by the product of their norms. For \(\textbf{u}\) and \(\textbf{v}\), \(\textbf{u}^T\textbf{v}=2\times 1+1\times 2+0\times 0=4\), and the norms are \(\Vert\textbf{u}\Vert=\sqrt{4+1+0}=\sqrt{5}\) and \(\Vert\textbf{v}\Vert=\sqrt{1+4+0}=\sqrt{5}\), hence:
+\[\cos(\textbf{u},\textbf{v})=\dfrac{\textbf{u}^T\textbf{v}}{\Vert\textbf{u}\Vert\,\Vert\textbf{v}\Vert}=\dfrac{4}{\sqrt{5}\times\sqrt{5}}=\dfrac{4}{5}=0.8\]
+For \(\textbf{u}\) and \(\textbf{w}\), \(\textbf{u}^T\textbf{w}=2\times 0+1\times 0+0\times 3=0\): the cosine is zero, whatever the norm of \(\textbf{w}\).
+
+(b) A cosine close to 1 means that two vectors point almost in the same direction; a zero cosine, that they are orthogonal. Embeddings are learnt so that tokens appearing in the same contexts have close vectors: the tokens with embeddings \(\textbf{u}\) and \(\textbf{v}\), with cosine \(0.8\), are used in similar contexts. The token with embedding \(\textbf{w}\), orthogonal to the other two, is used in unrelated contexts.
+
+(c) Multiplying \(\textbf{v}\) by 10 multiplies the dot product by 10, since \(\textbf{u}^T(10\textbf{v})=40\), and the norm of \(\textbf{v}\) too, since \(\Vert 10\textbf{v}\Vert=10\sqrt{5}\). The ratio does not change: \(\cos(\textbf{u},10\textbf{v})=\frac{40}{\sqrt{5}\times 10\sqrt{5}}=0.8\). Cosine similarity only depends on the direction of the vectors, not on their norm: this is why it is preferred to the plain dot product for comparing embeddings.
+@@ D0c652f6fef
+(a) The attention score of token 1 towards token \(j\) is the dot product of its query and the key of \(j\), divided by \(\sqrt{d_k}\) so that the scores keep a stable order of magnitude as the dimension increases. The dot products are \(\textbf{q}_1^T\textbf{k}_1=1\times 2+0\times 0+1\times 0+0\times 0=2\) and \(\textbf{q}_1^T\textbf{k}_2=1\times 0+0\times 0+1\times 2+0\times 2=2\). With \(\sqrt{d_k}=\sqrt{4}=2\), the scores are \(s_{1,1}=2/2=1\) and \(s_{1,2}=2/2=1\).
+
+(b) The attention weights are obtained by applying the softmax function to the scores:
+\[a_{1,1}=\dfrac{\mathrm{e}^{s_{1,1}}}{\mathrm{e}^{s_{1,1}}+\mathrm{e}^{s_{1,2}}}=\dfrac{\mathrm{e}}{\mathrm{e}+\mathrm{e}}=0.5\qquad a_{1,2}=\dfrac{\mathrm{e}^{s_{1,2}}}{\mathrm{e}^{s_{1,1}}+\mathrm{e}^{s_{1,2}}}=0.5\]
+The two scores being equal, the weights are equal. The output is the mean of the values weighted by these weights: \(\textbf{z}_1=a_{1,1}\textbf{v}_1+a_{1,2}\textbf{v}_2=0.5\,(1,0)+0.5\,(0,1)=(0.5\,;0.5)\). Token 1 pays as much attention to itself as to token 2, and its output mixes their values in equal parts.
+
+(c) A causal mask forbids each token from consulting the tokens that follow it: the corresponding scores are set to \(-\infty\) before the softmax, which cancels their weights. The first token can therefore only consult itself: \(a_{1,1}=\mathrm{e}^{1}/\mathrm{e}^{1}=1\), \(a_{1,2}=0\) and \(\textbf{z}_1=\textbf{v}_1=(1\,;\,0)\). This mask is what allows training a language model to predict each token without seeing the following ones.
+@@ Dce9a353602
+(a) The between-group sum of squares measures the dispersion of the group means around the overall mean, each squared deviation being weighted by the size of the group, here 4:
+\[\text{SS}_{\text{between}}=4\left((10-13)^2+(12-13)^2+(17-13)^2\right)=4\times(9+1+16)=104\]
+(b) With \(k=3\) groups and \(n=12\) observations, the between-group sum has \(k-1=2\) degrees of freedom, and the within-group sum \(n-k=9\). Each sum is divided by its number of degrees of freedom to get the mean squares, then their ratio is formed:
+\[\widehat{F}=\dfrac{\text{SS}_{\text{between}}/(k-1)}{\text{SS}_{\text{within}}/(n-k)}=\dfrac{104/2}{60/9}\approx\dfrac{52}{6.67}\approx 7.8\]
+Under the hypothesis of equal means, \(\widehat{F}\) follows a Fisher distribution with 2 and 9 degrees of freedom. As \(7.8>4.26\), the equality of means is rejected at the 95% confidence level: the average basket differs across groups. The gaps between groups, measured by the between-group mean square, are almost eight times larger than what the dispersion within the groups would lead one to expect.
+
+(c) The Fisher test assumes that the variable follows a normal distribution in each group, which is checked for instance with the Shapiro-Wilk test; that the variances of the groups are equal, which is checked with Levene's test; and that the observations are independent, which depends on how the customers were chosen. With four customers per group, these checks are fragile, and the conclusion must be taken with caution.
+@@ D5fe5c02092
+(a) In standardised PCA, each variable is centred and scaled, hence has variance 1: the total inertia of the cloud, the sum of the variances, equals the number of variables, 4. The eigenvalues split this inertia between the axes: \(2.2+1.1+0.5+0.2=4\). The sum does check out.
+
+(b) The inertia projected on the first factorial plane is the sum of the first two eigenvalues, \(2.2+1.1=3.3\), that is a share of \(3.3/4=82.5\)% of the total inertia. The first axis alone represents \(2.2/4=55\)% of it, and the second \(1.1/4=27.5\)%. The first plane therefore gives a faithful picture of the cloud: the distances between individuals are little distorted.
+
+(c) Kaiser's criterion retains the axes whose eigenvalue exceeds the mean of the eigenvalues, which equals 1 in standardised PCA: such an axis sums up more information than an initial variable. Here, \(2.2\) and \(1.1\) exceed 1, but not \(0.5\) or \(0.2\): two axes are retained, which the \(82.5\)% share of the first plane confirms.
+@@ D44dba56b76
+(a) The row profile of a category is its row divided by its total. The row “online” is \((30,20)\), with total 50: its profile is \((30/50\,;20/50)=(0.6\,;0.4)\). The row “in store” is \((10,40)\), with total 50: its profile is \((0.2\,;0.8)\). The average profile is the column margin divided by the total count, \((40/100\,;60/100)\), that is \(\textbf{c}=(0.4\,;0.6)\): 40% of customers are under 35. Online buyers are younger than customers as a whole, in-store buyers older.
+
+(b) The \(\chi^2\) distance adds up the squared gaps between profiles, each divided by the frequency of the corresponding column:
+\[d^2_{\chi^2}=\dfrac{(0.6-0.2)^2}{0.4}+\dfrac{(0.4-0.8)^2}{0.6}=\dfrac{0.16}{0.4}+\dfrac{0.16}{0.6}\approx 0.4+0.267\approx 0.667\]
+The inertia of the cloud is the sum of the squared distances of each profile to the average profile, weighted by the row weights, here \(50/100=0.5\) each. Each profile lies \(0.2\) away from the average profile on each column, hence a squared distance of \(\frac{0.2^2}{0.4}+\frac{0.2^2}{0.6}\approx 0.1+0.067\approx 0.167\), and an inertia \(I\approx 0.5\times 0.167+0.5\times 0.167\approx 0.167\). Since \(D^2\approx 16.7\) and \(n=100\), one checks that \(\frac{D^2}{n}\approx 0.167\): the inertia of the cloud of profiles measures the departure from independence, independently of the total count.
+@@ Ddb5e914b97
+(a) The contribution of a category to an axis is its share in the inertia of this axis: its mass multiplied by the square of its coordinate, divided by the eigenvalue, which is the total inertia of the axis. The squared cosine is the share of its squared distance to the average profile that is rendered by its projection on the axis:
+\[\text{CTR}_1(i)=\dfrac{f_{i,\bullet}\,\psi_{i,1}^2}{\lambda_1}=\dfrac{0.1\times 0.64}{0.2}=0.32\qquad\cos^2_1(i)=\dfrac{\psi_{i,1}^2}{d^2}=\dfrac{0.64}{0.8}=0.8\]
+(b) The two indicators answer two different questions. The contribution looks at the axis: the category brings 32% of the inertia of axis 1, much more than its mass, 10%; it takes a large part in its construction, and the axis is interpreted from such categories. The squared cosine looks at the category: 80% of its gap to the average profile is visible on axis 1, so that its position on this axis faithfully reflects its profile. A category can have a large contribution and a small squared cosine, or the reverse: both are checked before interpreting.
+@@ Dacd7fe59f7
+(a) The complete disjunctive table devotes one column to each category of each variable, here H, F, yes, no and no opinion, and one row to each individual; it has a 1 in the column of the category the individual presents for each variable, and 0 elsewhere:
+\[\textbf{X}=\begin{pmatrix}1&0&1&0&0\\0&1&1&0&0\\0&1&0&1&0\\1&0&0&0&1\end{pmatrix}\]
+Each individual presents exactly one category of each of the \(s=2\) variables: each row adds up to 2, and the whole table to \(ns=4\times 2=8\). The column sums are the counts of the categories: 2 men, 2 women, 2 yes, 1 no and 1 no opinion.
+
+(b) Burt's table is \(\textbf{X}^T\textbf{X}\): its entry in row \(j\) and column \(\ell\) counts the individuals who present both categories \(j\) and \(\ell\). The diagonal blocks cross a variable with itself: two different categories of the same variable are never present together, so that these blocks are diagonal, and contain the counts of the categories, \(\text{diag}(2,2)\) for sex and \(\text{diag}(2,1,1)\) for the opinion. The off-diagonal blocks cross two different variables: they are their contingency tables. Here, the block crossing sex, in rows, and opinion, in columns, is:
+\[\begin{pmatrix}1&0&1\\1&1&0\end{pmatrix}\]
+since the men answered yes and no opinion, and the women yes and no.
+@@ De9a1e27c72
+(a) In MCA, disjunctive coding creates artificial inertia, so that the eigenvalues underestimate the importance of the first axes. Benzécri advises retaining only the axes whose eigenvalue exceeds the mean of the eigenvalues, \(\frac{1}{s}=\frac{1}{4}=0.25\). Here, \(\mu_1=0.5\) and \(\mu_2=0.3\) both exceed \(0.25\): both axes are retained.
+
+(b) Benzécri's correction replaces each eigenvalue \(\mu\) above \(\frac{1}{s}\) by \(\left(\frac{s}{s-1}\right)^2\left(\mu-\frac{1}{s}\right)^2\), with here \(\frac{s}{s-1}=\frac{4}{3}\):
+\[\mu_1^{\text{Benz}}=\dfrac{16}{9}\times(0.5-0.25)^2=\dfrac{16}{9}\times 0.0625\approx 0.111\qquad\mu_2^{\text{Benz}}=\dfrac{16}{9}\times(0.3-0.25)^2\approx 0.0044\]
+The corrected share of the first axis divides its corrected value by the sum of the corrected values, \(0.111+0.0044\approx 0.1155\): it is about \(0.111/0.1155\approx 96\)%. The raw share, computed on the total inertia of the MCA, is much smaller: it strongly underestimates the importance of the first axis, which actually sums up most of the structure.
+@@ D8c4bfabcde
+(a) In MCA, the eigenvalue of an axis is the mean of the correlation ratios between the variables and the principal component of this axis. The correlation ratio of a qualitative variable with a component is the share of the variance of the component explained by the categories of the variable, like a coefficient of determination in analysis of variance. Here:
+\[\mu_1=\dfrac{0.6+0.3+0.3}{3}=\dfrac{1.2}{3}=0.4\]
+(b) The first variable, whose correlation ratio is \(0.6\): 60% of the variance of the first component is explained by its categories, against 30% for each of the other two. It is the one that best discriminates individuals along the axis, its categories occupying very different positions on it, and it is the starting point for interpreting this axis.
+@@ Df20bd257bb
+(a) In R, x is \((2,4,6)\), and x[2] denotes its second term, since R counts from 1: it equals 4. In Python, x[1] also denotes the second term, since Python counts from 0: it equals 4. Then, 1:3 in R and np.arange(1, 4) in Python both produce \((1,2,3)\); concatenated with x, they give the vector \((2,4,6,1,2,3)\), of length 6. Both languages therefore return 4, then 6.
+
+(b) In R, seq(from = 1, to = 2, by = 0.25) starts at 1 and adds \(0.25\) until reaching 2, bound included: \((1\,;1.25\,;1.5\,;1.75\,;2)\). In Python, np.arange(1, 2.25, 0.25) starts at 1 and adds \(0.25\) as long as the value remains strictly below \(2.25\): the right bound is excluded, hence the choice of \(2.25\) to get the same sequence of five terms. With np.arange(1, 2, 0.25), only four terms would be obtained, without the 2.
+
+(c) R numbers terms from 1, and Python from 0: the second term is written x[2] in R and x[1] in Python. Likewise, Python sequences exclude the right bound, whereas R's include it. These two differences are the most frequent source of errors when moving from one language to the other.

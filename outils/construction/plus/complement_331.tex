@@ -1,0 +1,19 @@
+\subsubsection{Une écriture qui éclaire le résultat}
+
+Comme dans le modèle simple, l'absence de biais vient de ce que l'estimateur s'écrit comme la vraie valeur augmentée d'une combinaison des perturbations. En remplaçant $\textbf{Y}$ par $\textbf{X}\textbf{b}+\textbf{u}$ dans $\widehat{\textbf{b}}=(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{Y}$, il vient :
+$$\widehat{\textbf{b}}=\textbf{b}+(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{u}$$
+La matrice $(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T$ ne dépend que des régresseurs, supposés non aléatoires : l'espérance de l'erreur $\widehat{\textbf{b}}-\textbf{b}$ vaut donc $(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\E{\textbf{u}}=\textbf{0}$. Chaque coefficient estimé est la vraie valeur augmentée d'une somme pondérée des perturbations, dont les poids forment la ligne correspondante de cette matrice.
+
+Deux conditions sont donc essentielles : l'absence d'erreur en moyenne et l'absence de lien entre les perturbations et les régresseurs. Lorsqu'une variable explicative pertinente est omise, son effet passe dans la perturbation, qui devient liée aux régresseurs corrélés avec elle : c'est le biais d'omission (page~\lien{3.1.1}).
+
+\subsubsection{Une illustration sur le jeu de données (M)}
+
+\begin{appli}
+Dans le jeu de données (M), les colonnes de $\textbf{X}$ sont orthogonales et de norme au carré 4, si bien que $(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T=\frac{1}{4}\textbf{X}^T$. Les lignes de cette matrice donnent les erreurs sur les trois coefficients :
+$$\begin{aligned}
+\widehat{b}_0-b_0&=\dfrac{u_1+u_2+u_3+u_4}{4}\\
+\widehat{b}_1-b_1&=\dfrac{-u_1+u_2-u_3+u_4}{4}\\
+\widehat{b}_2-b_2&=\dfrac{-u_1-u_2+u_3+u_4}{4}
+\end{aligned}$$
+Chaque erreur est une moyenne des perturbations, affectées du signe du régresseur correspondant ; son espérance est nulle dès que chaque perturbation est d'espérance nulle. Supposons au contraire que les perturbations contiennent l'effet d'une variable omise, qui vaut $(0,2,0,2)$ pour les quatre observations : on a alors $\E{\textbf{u}}=(0,2,0,2)^T$. Les erreurs moyennes valent $(0+2+0+2)/4=1$ pour la constante, $(0+2-0+2)/4=1$ pour $\widehat{b}_1$ et $(-0-2+0+2)/4=0$ pour $\widehat{b}_2$. La variable omise, égale à $1+X_1$, biaise la constante et le coefficient de $X_1$, avec lesquels elle est liée, mais pas celui de $X_2$, avec lequel elle n'est pas corrélée.
+\end{appli}

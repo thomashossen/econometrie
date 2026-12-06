@@ -1,0 +1,19 @@
+\subsubsection{A way of writing that sheds light on the result}
+
+As in the simple model, unbiasedness comes from the fact that the estimator is written as the true value plus a combination of the disturbances. Replacing $\textbf{Y}$ by $\textbf{X}\textbf{b}+\textbf{u}$ in $\widehat{\textbf{b}}=(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{Y}$, we get:
+$$\widehat{\textbf{b}}=\textbf{b}+(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{u}$$
+The matrix $(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T$ only depends on the regressors, assumed non-random: the expectation of the error $\widehat{\textbf{b}}-\textbf{b}$ is therefore $(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\E{\textbf{u}}=\textbf{0}$. Each estimated coefficient is the true value plus a weighted sum of the disturbances, whose weights form the corresponding row of this matrix.
+
+Two conditions are therefore essential: no error on average and no link between the disturbances and the regressors. When a relevant explanatory variable is omitted, its effect goes into the disturbance, which becomes related to the regressors correlated with it: this is omitted variable bias (page~\lien{3.1.1}).
+
+\subsubsection{An illustration on data set (M)}
+
+\begin{appli}
+In data set (M), the columns of $\textbf{X}$ are orthogonal with squared norm 4, so that $(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T=\frac{1}{4}\textbf{X}^T$. The rows of this matrix give the errors on the three coefficients:
+$$\begin{aligned}
+\widehat{b}_0-b_0&=\dfrac{u_1+u_2+u_3+u_4}{4}\\
+\widehat{b}_1-b_1&=\dfrac{-u_1+u_2-u_3+u_4}{4}\\
+\widehat{b}_2-b_2&=\dfrac{-u_1-u_2+u_3+u_4}{4}
+\end{aligned}$$
+Each error is a mean of the disturbances, signed like the corresponding regressor; its expectation is zero as soon as each disturbance has zero expectation. Suppose on the contrary that the disturbances contain the effect of an omitted variable, equal to $(0,2,0,2)$ for the four observations: we then have $\E{\textbf{u}}=(0,2,0,2)^T$. The mean errors are $(0+2+0+2)/4=1$ for the constant, $(0+2-0+2)/4=1$ for $\widehat{b}_1$ and $(-0-2+0+2)/4=0$ for $\widehat{b}_2$. The omitted variable, equal to $1+X_1$, biases the constant and the coefficient of $X_1$, with which it is related, but not that of $X_2$, with which it is uncorrelated.
+\end{appli}

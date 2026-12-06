@@ -1,0 +1,14 @@
+% page 3.4.3
+\subsubsection{Residuals to compare: studentised residuals}
+
+Residuals do not all have the same variance: that of the $i$-th is $\sigma^2(1-h_{i,i})$, all the smaller as its leverage is large. Directly comparing their absolute values to detect poorly modelled observations is therefore misleading, since a high-leverage point mechanically has a small residual. Residuals are made comparable by dividing each by an estimate of its standard deviation:
+$$r_i:=\dfrac{\widehat{u}_i}{\sqrt{\widehat{\sigma^2}\left(1-h_{i,i}\right)}}$$
+These \emph{studentised residuals} all have a variance approximately equal to 1. In practice, the observations for which $|r_i|$ exceeds 2, and even more 3, are examined: these are the outliers of the typology of page~\lien{3.2.3}.
+
+\subsubsection{A leverage equal to 1}
+
+\begin{appli}
+A variable is regressed on a constant and an indicator variable equal to 1 for only one of the five observations: $\textbf{D}=(0,0,0,0,1)^T$. The fitted values are then the mean of each observation's group: the mean of the first four for these, and the observed value itself for the fifth. The leverages are therefore $1/4$ for the first four observations and 1 for the last, and the variances of the residuals:
+$$\dfrac{3}{4}\,\sigma^2\qquad\dfrac{3}{4}\,\sigma^2\qquad\dfrac{3}{4}\,\sigma^2\qquad\dfrac{3}{4}\,\sigma^2\qquad 0$$
+The residual of the fifth observation is zero whatever its value: the indicator devotes a whole parameter to it, and the model says nothing about whether it is an outlier. One checks that the variances add up to $3\,\sigma^2=(n-k-1)\,\sigma^2$, with $n=5$ and $k=1$.
+\end{appli}

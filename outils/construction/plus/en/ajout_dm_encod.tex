@@ -1,0 +1,14 @@
+% page B.2.0p3
+\subsubsection{Mean encoding, with smoothing}
+
+Replacing each category with the mean of the target variable in that category raises a problem for rare categories: computed on two or three individuals, this mean is very unstable. It is therefore smoothed by pulling it towards the overall mean $\overline{y}$, all the more as the category is rare. If category $m$ has $n_m$ individuals, with mean $\overline{y}_m$, it is coded by:
+$$\dfrac{n_m\,\overline{y}_m+\lambda\,\overline{y}}{n_m+\lambda}$$
+where $\lambda>0$ is a smoothing parameter, which plays the role of a number of fictitious individuals at the overall mean.
+
+\begin{appli}
+A bank codes the municipality of its customers to predict payment default, with an overall default rate of 10~\% and $\lambda=10$. In municipality A, two customers observed, one of whom defaulted: the raw mean is $0{,}5$, but the smoothed code is $(2\times 0{,}5+10\times 0{,}1)/12\approx 0{,}17$. In municipality B, 200 customers and a default rate of 20~\%: the code is $(200\times 0{,}2+10\times 0{,}1)/210\approx 0{,}195$, very close to the raw mean. Two observations are not enough to make municipality A the riskiest.
+\end{appli}
+
+\subsubsection{Ordinal variables}
+
+An ordinal variable, such as a level of degree or a satisfaction rated from 1 to 5, has ordered categories but gaps with no precise meaning. Coding by integers imposes equal gaps; one-hot encoding ignores the order. An intermediate coding uses cumulative indicators: for three degree levels numbered 1 (baccalauréat), 2 (bachelor) and 3 (master), one creates $D_{\geq 2}$, equal to 1 from the bachelor onwards, and $D_{\geq 3}$, equal to 1 for the master. In a linear model, the coefficient of $D_{\geq 2}$ measures the step from the baccalauréat to the bachelor, and that of $D_{\geq 3}$ the step from the bachelor to the master: the effect of each step is read directly.

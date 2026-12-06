@@ -1,0 +1,14 @@
+% page 2.5.3
+\subsubsection{Pourquoi les résidus varient moins que les perturbations}
+
+La variance d'un résidu s'écrit $\sigma^2(1-h_i)$, où le levier $h_i:=\dfrac{1}{n}+\dfrac{\left(f(X_i)-\overline{f(\textbf{X})}\right)^2}{n\,\widetilde{\textbf{Var}}(f(\textbf{X}))}$ est compris entre 0 et 1. Les résidus sont donc toujours moins variables que les perturbations : la droite estimée s'ajuste aux données et absorbe une partie de chaque perturbation.
+
+Cette absorption est d'autant plus forte que l'observation est éloignée de la moyenne du régresseur : un point extrême attire la droite vers lui, et son résidu reste petit même si sa perturbation est grande. C'est pourquoi on ne repère pas les points atypiques en regardant seulement la taille des résidus : il faut tenir compte du levier, comme on le fera avec la matrice de projection au chapitre 3 (page~\lien{3.2.3}).
+
+\subsubsection{Un point extrême et son levier}
+
+\begin{appli}
+On considère cinq observations dont le régresseur prend les valeurs $(1,2,3,4,10)$. On a $n=5$, $\overline{\textbf{X}}=4$ et $n\,\widetilde{\textbf{Var}}(\textbf{X})=9+4+1+0+36=50$. Les leviers valent $\frac{1}{5}+\frac{(X_i-4)^2}{50}$, soit $0{,}38$, $0{,}28$, $0{,}22$, $0{,}2$ et $0{,}92$. Les variances des résidus valent donc :
+$$0{,}62\,\sigma^2\qquad 0{,}72\,\sigma^2\qquad 0{,}78\,\sigma^2\qquad 0{,}8\,\sigma^2\qquad 0{,}08\,\sigma^2$$
+Le dernier point, isolé loin des autres, attire la droite à lui : son résidu est dix fois moins variable que celui du point le plus central, et il reste petit même si la perturbation de ce point est forte. La somme des leviers vaut 2, le nombre de paramètres, et celle des variances $3\,\sigma^2=(n-2)\,\sigma^2$ : c'est l'espérance de la somme des carrés des résidus, qui justifie de diviser par $n-2$ pour estimer $\sigma^2$ (page~\lien{2.5.1}).
+\end{appli}

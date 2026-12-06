@@ -1,0 +1,18 @@
+\subsubsection{What the theorem says, and what it does not say}
+
+This result is known as the Gauss-Markov theorem: under the three Gauss-Markov assumptions, the ordinary least squares estimators are the best linear unbiased estimators, summed up by the acronym BLUE (\emph{best linear unbiased estimator}). “Best” means here “with the smallest variance”: among all estimators that are both linear combinations of the $Y_i$ and unbiased, none is more precise than ordinary least squares.
+
+The scope of the theorem has three limits, which should be kept in mind:
+\begin{itemize}[leftmargin=*]
+\item \textsc{The assumptions matter.} Under heteroskedasticity or correlated errors, ordinary least squares remain unbiased, but no longer have minimum variance: generalised least squares do better (page~\lien{3.5.1}).
+\item \textsc{The comparison is limited to linear unbiased estimators.} A biased estimator may have a smaller mean squared error, like ridge regression (page~\lien{3.6.3}).
+\item \textsc{Normality is not required.} The theorem assumes nothing about the distribution of the disturbances beyond their expectation, variance and covariances.
+\end{itemize}
+
+\subsubsection{Comparing two unbiased estimators}
+
+\begin{appli}
+With $X=(1,2,3,4,5)$, a student suggests estimating the slope by that of the line joining the first and the last point: $\beta:=\dfrac{Y_5-Y_1}{X_5-X_1}=\dfrac{Y_5-Y_1}{4}$. It is a linear estimator, with weights $\delta=(-0{,}25\,;0\,;0\,;0\,;0{,}25)$, and it is unbiased, since $\dsum{i=1}{5}\delta_i=0$ and $\dsum{i=1}{5}\delta_iX_i=(5-1)/4=1$. Its variance is $\sigma^2\dsum{i=1}{5}\delta_i^2=\sigma^2(0{,}0625+0{,}0625)=0{,}125\,\sigma^2$, whereas that of the least squares slope is $\sigma^2/10=0{,}1\,\sigma^2$. The student's estimator is unbiased, but its variance is 25\% higher: it leaves aside the information of the three middle points.
+\end{appli}
+
+We recover the gap predicted by the proof. With $\widehat{d}=(-0{,}2\,;-0{,}1\,;0\,;0{,}1\,;0{,}2)$, the differences $d=\delta-\widehat{d}$ are $(-0{,}05\,;0{,}1\,;0\,;-0{,}1\,;0{,}05)$, hence $\sigma^2\dsum{i=1}{5}d_i^2=0{,}025\,\sigma^2$, and we indeed have $0{,}125\,\sigma^2=0{,}1\,\sigma^2+0{,}025\,\sigma^2$. The further a linear unbiased estimator departs from the least squares weights, the larger its variance.

@@ -1,0 +1,14 @@
+% page B.2.0p3
+\subsubsection{L'encodage par la moyenne, avec lissage}
+
+Remplacer chaque modalité par la moyenne de la variable à prédire dans cette modalité pose un problème pour les modalités rares : calculée sur deux ou trois individus, cette moyenne est très instable. On la lisse donc en la rapprochant de la moyenne générale $\overline{y}$, d'autant plus que la modalité est rare. Si la modalité $m$ compte $n_m$ individus, de moyenne $\overline{y}_m$, on la code par :
+$$\dfrac{n_m\,\overline{y}_m+\lambda\,\overline{y}}{n_m+\lambda}$$
+où $\lambda>0$ est un paramètre de lissage, qui joue le rôle d'un nombre d'individus fictifs à la moyenne générale.
+
+\begin{appli}
+Une banque code la commune de ses clients pour prédire le défaut de paiement, avec un taux de défaut général de 10~\% et $\lambda=10$. Dans la commune A, deux clients sur deux observés, dont un en défaut : la moyenne brute vaut $0{,}5$, mais le code lissé vaut $(2\times 0{,}5+10\times 0{,}1)/12\approx 0{,}17$. Dans la commune B, 200 clients et un taux de défaut de 20~\% : le code vaut $(200\times 0{,}2+10\times 0{,}1)/210\approx 0{,}195$, très proche de la moyenne brute. Deux observations ne suffisent pas à faire de la commune A la plus risquée.
+\end{appli}
+
+\subsubsection{Les variables ordinales}
+
+Une variable ordinale, comme un niveau de diplôme ou une satisfaction notée de 1 à 5, a des modalités ordonnées mais des écarts qui n'ont pas de sens précis. Le codage par des entiers impose des écarts égaux ; l'encodage disjonctif ignore l'ordre. Un codage intermédiaire utilise des indicatrices cumulatives : pour trois niveaux de diplôme numérotés 1 (baccalauréat), 2 (licence) et 3 (master), on crée $D_{\geq 2}$, qui vaut 1 à partir de la licence, et $D_{\geq 3}$, qui vaut 1 pour le master. Dans un modèle linéaire, le coefficient de $D_{\geq 2}$ mesure le passage du baccalauréat à la licence, et celui de $D_{\geq 3}$ le passage de la licence au master : on lit directement l'effet de chaque marche.

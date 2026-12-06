@@ -1,0 +1,23 @@
+\subsubsection{What determines a standard error}
+
+It can be shown that the diagonal entry of $(\textbf{X}^T\textbf{X})^{-1}$ associated with the regressor $X_j$ is expressed with the coefficient of determination $R_j^2$ of the regression of $X_j$ on the other regressors. For any integer $j$ between 1 and $k$, we get:
+$$\Var{\widehat{b}_j}=\dfrac{\sigma^2}{n\,\widetilde{\textbf{Var}}(\textbf{X}_j)\left(1-R_j^2\right)}$$
+To the three factors of the simple model, the noise, the sample size and the spread of the regressor, a fourth one is therefore added: the correlation of $X_j$ with the other regressors. The closer $R_j^2$ is to 1, the larger the variance; the factor $1/(1-R_j^2)$ is the variance inflation factor, studied with near-multicollinearity (page~\lien{3.6.1}).
+
+Two highly correlated regressors bring redundant information: the model struggles to attribute the effect to one rather than the other, and both their coefficients are estimated very imprecisely, even when the model explains $Y$ well as a whole.
+
+\subsubsection{Reading the standard errors of data set (M)}
+
+\begin{appli}
+In data set (M), we have $\widehat{\sigma^2}=1$ and $(\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3$, hence $\widehat{\textbf{Var}}(\widehat{\textbf{b}})=\frac{1}{4}\textbf{I}_3$ and a standard error of $\sqrt{0{,}25}=0{,}5$ for each of the three coefficients. The regressors being orthogonal, we have $R_1^2=R_2^2=0$: no variance is inflated by correlation between regressors. With a single degree of freedom, inference nevertheless remains very fragile: the Student quantile $t_{0{,}025}(1)$ is about $12{,}71$, so that a 95\% confidence interval for $b_1$ runs from $1{,}5-12{,}71\times 0{,}5$ to $1{,}5+12{,}71\times 0{,}5$, that is from $-4{,}86$ to $7{,}86$.
+\end{appli}
+
+A small standard error is therefore not enough to guarantee precise inference: the number of degrees of freedom matters too, as will be seen in chapter 4.
+
+\subsubsection{Standard errors in software output}
+
+Software presents the results of a multiple regression as a table in which each row corresponds to a coefficient. One reads in it, in order, the estimate $\widehat{b}_j$, its standard error $\text{se}(\widehat{b}_j)$, their ratio, called the Student statistic, and the p-value of the test that the coefficient is zero. In R, the function \texttt{summary} applied to the result of \texttt{lm} names these columns \texttt{Estimate}, \texttt{Std. Error}, \texttt{t value} and \texttt{Pr(>|t|)}; in Python, the \texttt{summary} method of statsmodels names them \texttt{coef}, \texttt{std err}, \texttt{t} and \texttt{P>|t|}.
+
+\begin{appli}
+On data set (M), the three rows of the table would give the estimates $4$, $1{,}5$ and $2$, all with standard error $0{,}5$, and therefore the Student statistics $4/0{,}5=8$, $1{,}5/0{,}5=3$ and $2/0{,}5=4$. Chapter 4 will show how to compare these statistics with the quantiles of the Student distribution with $n-k-1=1$ degree of freedom to decide whether each coefficient is significantly different from 0.
+\end{appli}

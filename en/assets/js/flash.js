@@ -550,7 +550,7 @@
       champs: [num(v, '\\text{\\textbf{Var}}(v_t)', 0.005), num(k, '\\text{kurtosis}', 0.01)],
       corrige: '\\[\\text{\\textbf{Var}}(v_t)=\\frac{\\omega}{1-\\alpha}=\\frac{' + tx(w) + '}{' + tx(1 - a) + '}=' + tx(v) + '\\]' +
         p('Comme \\(3\\alpha^2=' + tx(3 * a * a) + '<1\\), the fourth moment is finite and:') +
-        '\\[\\frac{\\mathbb{E}(v_t^4)}{\\mathbb{E}(v_t^2)^2}=3\\,\\frac{1-\\alpha^2}{1-3\\alpha^2}=3\\times\\frac{' + tx(1 - a * a) + '}{' + tx(1 - 3 * a * a) + '}=' + tx(k, 3) + '\\]' +
+        '\\[\\frac{\\mathbb{E}[v_t^4]}{\\mathbb{E}[v_t^2]^2}=3\\,\\frac{1-\\alpha^2}{1-3\\alpha^2}=3\\times\\frac{' + tx(1 - a * a) + '}{' + tx(1 - 3 * a * a) + '}=' + tx(k, 3) + '\\]' +
         p('The coefficient exceeds 3: the unconditional distribution of the returns has heavier tails than the normal distribution, although their conditional distribution is normal.')
     };
   } };
@@ -562,9 +562,9 @@
     var sbar = w / (1 - a - b), s21 = w + a * eT * eT + b * s2T, fh = sbar + Math.pow(a + b, h - 1) * (s21 - sbar), VaR = 2.33 * Math.sqrt(s21) / 100 * 1e6;
     return {
       enonce: p('The daily returns of a portfolio, in percent, follow a GARCH(1,1): \\(\\sigma_t^2=' + tx(w) + '+' + tx(a) + '\\,v_{t-1}^2+' + tx(b) + '\\,\\sigma_{t-1}^2\\). On day \\(T\\), \\(v_T=' + tx(eT) + '\\) was observed and \\(\\sigma_T^2=' + tx(s2T) + '\\) is known. Compute the unconditional variance, tomorrow’s conditional variance, its forecast at horizon \\(h=' + h + '\\), then the one-day 99% value at risk, in euros, of a position of 1 million euros.'),
-      champs: [num(sbar, '\\overline{\\sigma}^2', 0.005), num(s21, '\\sigma_{T+1}^2', 0.005), num(fh, '\\mathbb{E}(\\sigma_{T+' + h + '}^2|\\mathcal F_T)', 0.005), num(VaR, '\\text{VaR}', 50)],
+      champs: [num(sbar, '\\overline{\\sigma}^2', 0.005), num(s21, '\\sigma_{T+1}^2', 0.005), num(fh, '\\mathbb{E}[\\sigma_{T+' + h + '}^2|\\mathcal F_T]', 0.005), num(VaR, '\\text{VaR}', 50)],
       corrige: '\\[\\overline{\\sigma}^2=\\frac{\\omega}{1-\\alpha-\\beta}=\\frac{' + tx(w) + '}{' + tx(1 - a - b) + '}=' + tx(sbar) + '\\qquad\\sigma_{T+1}^2=' + tx(w) + '+' + tx(a) + '\\times' + par(eT) + '^2+' + tx(b) + '\\times' + tx(s2T) + '=' + tx(s21) + '\\]' +
-        '\\[\\mathbb{E}(\\sigma_{T+' + h + '}^2|\\mathcal F_T)=\\overline{\\sigma}^2+(\\alpha+\\beta)^{' + (h - 1) + '}\\left(\\sigma_{T+1}^2-\\overline{\\sigma}^2\\right)=' + tx(fh) + '\\]' +
+        '\\[\\mathbb{E}[\\sigma_{T+' + h + '}^2|\\mathcal F_T]=\\overline{\\sigma}^2+(\\alpha+\\beta)^{' + (h - 1) + '}\\left(\\sigma_{T+1}^2-\\overline{\\sigma}^2\\right)=' + tx(fh) + '\\]' +
         p('Tomorrow’s volatility is \\(\\sigma_{T+1}=\\sqrt{' + tx(s21) + '}=' + tx(Math.sqrt(s21)) + '\\)%, and the 99% value at risk is \\(2.33\\times' + tx(Math.sqrt(s21)) + '\\,\\%\\times 1\\,000\\,000=' + tx(VaR, 0) + '\\) euros. The persistence \\(\\alpha+\\beta=' + tx(a + b) + '\\) measures the speed at which the forecast reverts to \\(\\overline{\\sigma}^2\\).')
     };
   } };

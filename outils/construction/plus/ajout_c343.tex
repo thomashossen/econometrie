@@ -1,0 +1,14 @@
+% page 3.4.3
+\subsubsection{Des résidus à comparer : les résidus studentisés}
+
+Les résidus n'ont pas tous la même variance : celle du $i$-ème vaut $\sigma^2(1-h_{i,i})$, d'autant plus petite que son levier est grand. Comparer directement leurs valeurs absolues pour repérer les observations mal modélisées est donc trompeur, puisqu'un point à fort levier a mécaniquement un petit résidu. On rend les résidus comparables en divisant chacun par une estimation de son écart-type :
+$$r_i:=\dfrac{\widehat{u}_i}{\sqrt{\widehat{\sigma^2}\left(1-h_{i,i}\right)}}$$
+Ces \emph{résidus studentisés} ont tous approximativement une variance égale à 1. En pratique, on examine les observations pour lesquelles $|r_i|$ dépasse 2, et plus encore 3 : ce sont les points aberrants de la typologie de la page~\lien{3.2.3}.
+
+\subsubsection{Un levier égal à 1}
+
+\begin{appli}
+On régresse une variable sur une constante et une variable indicatrice qui vaut 1 pour une seule des cinq observations : $\textbf{D}=(0,0,0,0,1)^T$. Les valeurs ajustées sont alors la moyenne du groupe de chaque observation : la moyenne des quatre premières pour celles-ci, et la valeur observée elle-même pour la cinquième. Les leviers valent donc $1/4$ pour les quatre premières observations et 1 pour la dernière, et les variances des résidus :
+$$\dfrac{3}{4}\,\sigma^2\qquad\dfrac{3}{4}\,\sigma^2\qquad\dfrac{3}{4}\,\sigma^2\qquad\dfrac{3}{4}\,\sigma^2\qquad 0$$
+Le résidu de la cinquième observation est nul quelle que soit sa valeur : l'indicatrice lui consacre un paramètre entier, et le modèle ne dit rien de son éventuel caractère aberrant. On vérifie que la somme des variances vaut $3\,\sigma^2=(n-k-1)\,\sigma^2$, avec $n=5$ et $k=1$.
+\end{appli}

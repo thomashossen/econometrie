@@ -18,7 +18,7 @@ FICHIERS = sorted(os.path.basename(f) for f in __import__('glob').glob(os.path.j
 def lire(chemin):
     s = T.strip_comments(open(chemin, encoding='utf-8').read())
     # une page de niveau sous-section : on lui donne un chapitre et une section fictifs
-    if s.lstrip().startswith('\\subsubsection{'):
+    if not s.lstrip().startswith(('\\section{', '\\subsection{', '\\chapter{')):
         # texte ajouté à la fin d'une page existante (pages_site.FINS) : une page sans titre
         return [('', None, s)]
     if s.lstrip().startswith('\\subsection{'):

@@ -1,0 +1,18 @@
+\subsubsection{Ce que dit le théorème, et ce qu'il ne dit pas}
+
+Ce résultat est connu sous le nom de théorème de Gauss-Markov : sous les trois hypothèses de Gauss-Markov, les estimateurs des moindres carrés ordinaires sont les meilleurs estimateurs linéaires sans biais, ce que l'on résume en anglais par l'acronyme BLUE (\emph{best linear unbiased estimator}). « Meilleurs » signifie ici « de plus petite variance » : parmi tous les estimateurs qui sont à la fois des combinaisons linéaires des $Y_i$ et sans biais, aucun n'est plus précis que les moindres carrés ordinaires.
+
+La portée du théorème a trois limites, qu'il faut garder en tête :
+\begin{itemize}[leftmargin=*]
+\item \textsc{Les hypothèses comptent.} En présence d'hétéroscédasticité ou d'erreurs corrélées, les moindres carrés ordinaires restent sans biais, mais ne sont plus de variance minimale : les moindres carrés généralisés font mieux (page~\lien{3.5.1}).
+\item \textsc{La comparaison se limite aux estimateurs linéaires et sans biais.} Un estimateur biaisé peut avoir une erreur quadratique moyenne plus faible, comme la régression ridge (page~\lien{3.6.3}).
+\item \textsc{La normalité n'est pas requise.} Le théorème ne suppose rien de la loi des perturbations au-delà de leur espérance, de leur variance et de leurs covariances.
+\end{itemize}
+
+\subsubsection{Comparer deux estimateurs sans biais}
+
+\begin{appli}
+Avec $X=(1,2,3,4,5)$, un étudiant propose d'estimer la pente par celle de la droite qui joint le premier et le dernier point : $\beta:=\dfrac{Y_5-Y_1}{X_5-X_1}=\dfrac{Y_5-Y_1}{4}$. C'est un estimateur linéaire, de poids $\delta=(-0{,}25\,;0\,;0\,;0\,;0{,}25)$, et il est sans biais, puisque $\dsum{i=1}{5}\delta_i=0$ et $\dsum{i=1}{5}\delta_iX_i=(5-1)/4=1$. Sa variance vaut $\sigma^2\dsum{i=1}{5}\delta_i^2=\sigma^2(0{,}0625+0{,}0625)=0{,}125\,\sigma^2$, alors que celle de la pente des moindres carrés vaut $\sigma^2/10=0{,}1\,\sigma^2$. L'estimateur de l'étudiant est sans biais, mais sa variance est supérieure de 25~\% : il laisse de côté l'information des trois points du milieu.
+\end{appli}
+
+On retrouve l'écart que prévoit la démonstration. Avec $\widehat{d}=(-0{,}2\,;-0{,}1\,;0\,;0{,}1\,;0{,}2)$, les différences $d=\delta-\widehat{d}$ valent $(-0{,}05\,;0{,}1\,;0\,;-0{,}1\,;0{,}05)$, d'où $\sigma^2\dsum{i=1}{5}d_i^2=0{,}025\,\sigma^2$, et l'on a bien $0{,}125\,\sigma^2=0{,}1\,\sigma^2+0{,}025\,\sigma^2$. Plus un estimateur linéaire sans biais s'écarte des poids des moindres carrés, plus sa variance est forte.

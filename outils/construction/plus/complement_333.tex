@@ -1,0 +1,13 @@
+\subsubsection{La portée du théorème}
+
+Ce résultat est le théorème de Gauss-Markov dans le modèle multiple. On peut montrer plus généralement qu'il vaut pour toute combinaison linéaire des coefficients : pour tout vecteur $\textbf{c}$ et tout estimateur linéaire sans biais $\bm{\beta}$ de $\textbf{b}$, on a $\Var{\textbf{c}^T\bm{\beta}}\geq\Var{\textbf{c}^T\widehat{\textbf{b}}}$. Ainsi, la prévision $\textbf{x}_0^T\widehat{\textbf{b}}$ ou la somme $\widehat{b}_1+\widehat{b}_2$, qui mesure par exemple l'effet de deux variables augmentées ensemble, sont elles aussi estimées avec la plus petite variance possible parmi les estimateurs linéaires sans biais.
+
+Comme dans le modèle simple, ce résultat repose sur l'homoscédasticité et l'absence de corrélation des perturbations. Lorsque $\Var{\textbf{u}}=\sigma^2\bm{\Omega}$, avec une matrice $\bm{\Omega}$ différente de $\textbf{I}_n$, ce sont les moindres carrés généralisés qui deviennent l'estimateur linéaire sans biais de variance minimale (page~\lien{3.5.1}). Enfin, le théorème ne compare pas les moindres carrés ordinaires aux estimateurs biaisés : en cas de quasi-multicolinéarité, la régression ridge peut avoir une erreur quadratique moyenne plus faible (page~\lien{3.6.3}).
+
+\subsubsection{Un estimateur concurrent sur le jeu de données (M)}
+
+\begin{appli}
+Dans le jeu de données (M), les deux premières observations ont la même valeur de $X_2$, égale à $-1$, et des valeurs opposées de $X_1$. Leur différence élimine donc la constante et $X_2$ : $Y_2-Y_1=2b_1+u_2-u_1$. L'estimateur $\beta_1:=(Y_2-Y_1)/2$ est linéaire, et il est sans biais, puisque $\E{\beta_1}=b_1$. Sa variance vaut $\frac{1}{4}\left(\sigma^2+\sigma^2\right)=\frac{\sigma^2}{2}$, alors que celle de $\widehat{b}_1$ vaut $\frac{\sigma^2}{4}$ (page~\lien{3.3.2}). L'estimateur concurrent est deux fois plus variable : il n'utilise que deux observations sur quatre. Sur les données, il donne $\beta_1=(3-1)/2=1$, contre $\widehat{b}_1=1{,}5$ pour les moindres carrés.
+\end{appli}
+
+Les deux estimations diffèrent, et rien ne permet de dire laquelle est la plus proche de la vraie valeur sur cet échantillon : le théorème garantit seulement que, d'un échantillon à l'autre, l'estimation des moindres carrés fluctue moins.

@@ -1,0 +1,16 @@
+% page B.2.1bp1
+\subsubsection{Why the training error decreases}
+
+The previous proof shows that, after the update, the total weight of the observations is $2\sqrt{\varepsilon_t(1-\varepsilon_t)}$, a number strictly smaller than 1 as soon as $\varepsilon_t<1/2$. Now an observation misclassified by the final classifier satisfies $y_iF_T(\textbf{x}_i)\leq 0$, hence $\exp\left(-y_iF_T(\textbf{x}_i)\right)\geq 1$: the exponential loss bounds the number of errors from above. By following this loss from step to step, \citet{FreundSchapire1997} deduce that the proportion of training observations misclassified by the final classifier is at most equal to:
+$$\prod_{t=1}^T2\sqrt{\varepsilon_t\left(1-\varepsilon_t\right)}$$
+Each weak learner, however mediocre, multiplies this bound by a factor smaller than 1: the training error decreases exponentially with the number of steps.
+
+\begin{appli}
+If each learner has a weighted error $\varepsilon_t=0{,}3$, the factor is $2\sqrt{0{,}3\times 0{,}7}\approx 0{,}917$, and after 50 steps the bound is $0{,}917^{50}\approx 0{,}013$: less than $1{,}3$~\% training errors. With learners barely better than chance, $\varepsilon_t=0{,}45$, the factor is $2\sqrt{0{,}45\times 0{,}55}\approx 0{,}995$: 50 steps only bring the bound down to $0{,}78$, and about 900 are needed to go below 1~\%.
+\end{appli}
+
+\subsubsection{The limits of AdaBoost}
+
+This result only concerns the training error. On new data, adding steps eventually makes the model overfit: the number of steps $T$ is therefore chosen by cross-validation, by monitoring the error on data not used for training.
+
+The exponential loss also makes AdaBoost sensitive to mislabelled observations. An observation whose label is wrong is misclassified by most learners, and its weight is multiplied at each step by $\ee^{\alpha_t}$: the algorithm ends up devoting most of its effort to it. This is one of the reasons why gradient boosting is often preferred, as it allows choosing a loss less sensitive to errors (next page).

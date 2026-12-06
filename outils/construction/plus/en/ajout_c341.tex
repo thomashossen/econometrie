@@ -1,0 +1,14 @@
+% page 3.4.1
+\subsubsection{The role of degrees of freedom}
+
+The extreme case $n=k+1$ sheds light on the denominator. With as many observations as parameters, the least squares hyperplane goes exactly through all the points: the residuals are all zero, and their sum of squares no longer contains any information on $\sigma^2$. Each additional observation brings a degree of freedom, that is, a possibility of discrepancy between the model and the data. More generally, the expectation of the residual sum of squares is $(n-k-1)\,\sigma^2$: dividing by $n$ would underestimate $\sigma^2$ by a factor $(n-k-1)/n$.
+
+This underestimation would carry over to the whole inference: standard errors too small, confidence intervals too narrow, Student statistics too large and hence too frequent rejections of the nullity of the coefficients. This is also why adding regressors does not mechanically improve precision: the residual sum of squares decreases, but so does the number of degrees of freedom.
+
+\subsubsection{The size of the correction}
+
+\begin{appli}
+A regression with $k=4$ regressors gives a residual sum of squares equal to 50. With $n=30$ observations, the unbiased estimator is $\widehat{\sigma^2}=50/(30-5)=2$, whereas dividing by $n$ would give $50/30\approx 1{,}67$, that is 17~\% less. The factor $(n-k-1)/n$ is:
+$$\dfrac{10-5}{10}=0{,}5\qquad\dfrac{30-5}{30}\approx 0{,}83\qquad\dfrac{200-5}{200}=0{,}975$$
+for $n=10$, $n=30$ and $n=200$. The correction is negligible in a large sample, but essential in a small one: with ten observations and five parameters, dividing by $n$ would halve the estimate of the variance.
+\end{appli}

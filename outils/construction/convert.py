@@ -329,6 +329,12 @@ RETOUCHES.append(('chap05_master.tex', r"\\begin\{appli\}\s*(Dans l'exercice \\r
 RETOUCHES.append(('chap03_modele_lineaire_multiple.tex', r'(\\textbf\{X\}\^T)\n(&=)', r'\1\\\\\n\2'))
 # Économétrie appliquée 1.3 : l'encadré « Ce qu'il faut retenir du chapitre » est repris dans la page de conclusion 1.4 (plus/fiche_ea1.tex)
 RETOUCHES.append(('chap97_exercices.tex', r'\\bigskip\s*\\begin\{retenir\}\s*Pour réaliser une \\og bonne\\fg\{\} étude économétrique.*?\\end\{retenir\}', ''))
+# corrigé du coefficient de détermination ajusté (audit de décembre 2026) : un exemple chiffré
+_R2AJ = (r" Par exemple, avec $n=20$ observations et $k=5$ régresseurs, le seuil vaut $k/(n-1)=5/19\approx 0{,}26$ : "
+         r"un modèle dont le $R^2$ vaut $0{,}2$ a un coefficient de détermination ajusté égal à "
+         r"$1-0{,}8\times 19/14\approx -0{,}09$. Un coefficient de détermination ajusté négatif signale un modèle qui "
+         r"n'explique pas davantage que des régresseurs sans lien avec la variable expliquée.")
+RETOUCHES.append(('chap97_exercices.tex', r'(Ainsi, lorsque le coefficient de détermination \$R\^2\$ est compris entre 0 et \$\\dfrac\{k\}\{n-1\}<1\$, le coefficient de détermination ajusté est négatif\.)', lambda m: m.group(1) + _R2AJ))
 RETOUCHES.append(('chap99_annexes.tex', r'\\newpage\s*\\paragraph\{[abc]\) Niveau de risque [^\n]*?\(suite\)\.\}.*?\\end\{table\}', ''))
 
 

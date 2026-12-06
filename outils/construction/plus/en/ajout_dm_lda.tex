@@ -1,0 +1,14 @@
+% page B.2.1lp1
+\subsubsection{Estimating the rule on a small sample}
+
+\begin{appli}
+A variable $x$ is observed on six individuals: $(2,4,6)$ in class A and $(8,10,12)$ in class B. The prior probabilities are estimated by the frequencies, $\widehat{\pi}_{\text{A}}=\widehat{\pi}_{\text{B}}=0{,}5$, and the means are $\widehat{\mu}_{\text{A}}=4$ and $\widehat{\mu}_{\text{B}}=10$. The variance of each class is $(4+0+4)/3=8/3$, and the within-class variance, weighted mean of the two, is also $\widehat{\sigma}^2=8/3$. With a single variable, the discriminant functions read $\delta_k(x)=x\mu_k/\sigma^2-\mu_k^2/(2\sigma^2)+\ln\pi_k$, hence:
+$$\delta_{\text{A}}(x)-\delta_{\text{B}}(x)=\dfrac{4-10}{8/3}\,x-\dfrac{16-100}{16/3}=-2{,}25\,x+15{,}75$$
+This difference vanishes at $x=7$, midpoint of the two means: individuals for which $x<7$ are classified in A. For $x=6$, it equals $2{,}25$, and the posterior probability of class A is $1/(1+\ee^{-2{,}25})\approx 0{,}90$.
+\end{appli}
+
+\subsubsection{Discriminant analysis and logistic regression}
+
+The previous example shows that, in linear discriminant analysis, the logarithm of the ratio of the posterior probabilities of two classes is an affine function of $\textbf{x}$. This is exactly the form postulated by logistic regression. The two methods therefore produce boundaries of the same nature, hyperplanes, but estimate them differently: discriminant analysis models the full distribution of $\textbf{x}$ in each class, whereas logistic regression models only the probability of the class given $\textbf{x}$.
+
+When the variables are indeed Gaussian, with the same variance matrix in each class, discriminant analysis exploits this information and gives more precise estimates, especially on small samples. When this assumption is false, for instance with indicator variables or very skewed distributions, logistic regression, which assumes less, is more robust.

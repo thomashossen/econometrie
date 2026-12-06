@@ -3,7 +3,7 @@
   'use strict';
   var D = window.ECO_DONNEES, ECO = window.ECO, esc = ECO.esc, L = ECO.L, EN = ECO.EN;
   var TOUS = L('Tous', 'All'), TOUTES = L('Toutes', 'All exams');
-  var T = { gen: L('Problème', 'Problem'), flash: L('Entraînement', 'Practice'), comp: L('Compréhension', 'Comprehension'), corr: L('Exercices', 'Exercises') };
+  var T = { gen: L('Problème', 'Problem'), flash: L('Entraînement', 'Practice'), comp: L('Compréhension', 'Comprehension'), corr: L('Exercice', 'Exercise') };
   var LIBTYPE = {}; Object.keys(T).forEach(function (k) { LIBTYPE[T[k]] = k; });
   var app = document.getElementById('exercices-app');
   var P = new URLSearchParams(location.search);
@@ -122,9 +122,6 @@
     '<label style="display:flex;align-items:center;gap:10px;border:1px solid #d6d9e0;border-radius:12px;padding:0 16px;min-height:52px;font-size:14px;color:#5f6573">Seed' +
     '<input type="text" id="ex-seed" inputmode="numeric" placeholder="' + L('aléatoire', 'random') + '" aria-label="' + L('Seed imposée', 'Fixed seed') + '" style="width:100px;border:0;outline:none;font:inherit;font-size:15px;color:#16181d"></label></div>' +
     '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">' + chips('cours', [TOUS].concat(Object.keys(COURS).map(function (k) { return COURS[k]; }))) + chips('epreuve', epOptions) + chips('type', [TOUS, T.gen, T.flash, T.comp, T.corr]) + '</div>' +
-    '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-radius:14px;background:#f4f6fb;margin-bottom:28px;font-family:var(--sans)">' +
-    '<div><div style="font-weight:600;font-size:16px">' + L('CC blanc', 'Mock test') + '</div><div style="font-size:14px;color:#5f6573">' + L('Deux exercices tirés au sort parmi les quatre du programme, avec des seeds aléatoires.', 'Two exercises drawn at random from the four on the syllabus, with random seeds.') + '</div></div>' +
-    '<div style="display:flex;gap:10px"><a class="bouton bleu" href="revisions.html#cc1">' + L('CC1 blanc', 'Mock CC1') + '</a><a class="bouton bleu" href="revisions.html#cc2">' + L('CC2 blanc', 'Mock CC2') + '</a></div></div>' +
     '<div id="ex-compte" style="font-family:var(--sans);font-size:13px;color:#5f6573;margin-bottom:4px"></div><div id="ex-liste"></div>';
   var qi = document.getElementById('ex-q'); qi.value = state.q;
   qi.addEventListener('input', function () { state.q = qi.value; draw(); });

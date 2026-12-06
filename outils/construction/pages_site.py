@@ -52,6 +52,10 @@ SCISSIONS = [
 # conclusion : sa fiche de révision la complète.
 FINS = [
     ('B.3.3', 'dm/fiche2.tex'),
+    # pages courtes d'économétrie allongées (décembre 2026) : intuition et exemple d'application chiffré
+    ('1.1.4', 'plus/complement_114.tex'), ('2.4.1', 'plus/complement_241.tex'), ('2.4.3', 'plus/complement_243.tex'),
+    ('2.5.1', 'plus/complement_251.tex'), ('2.5.2', 'plus/complement_252.tex'), ('3.3.1', 'plus/complement_331.tex'),
+    ('3.3.3', 'plus/complement_333.tex'), ('3.4.2', 'plus/complement_342.tex'),
 ]
 
 # CHAPITRES : (préfixe des pages après lesquelles insérer, identifiant du chapitre, fichier source). Le fichier

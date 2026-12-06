@@ -473,6 +473,7 @@ def annonce_lignes(soup):
 # Textes ajoutés au cours : points à retenir, questions, glossaire
 # ---------------------------------------------------------------------------
 import comprehension as CP
+import retenir_pages as RTP
 import en_pratique as EPR
 import glossaire as GL
 import python_r as PYR
@@ -493,6 +494,16 @@ def _strings():
         for lst in d.values():
             for en, co in lst:
                 out += [en, co]
+    # audit de décembre 2026 : points à retenir revus et exercices ajoutés (ajoutés aux pages plus loin)
+    import exos_pages as _EXP
+    for lst in (RTP.RETENIR_EN if LANG == 'en' else RTP.RETENIR).values():
+        out += lst
+    for lst in (_EXP.FIN_EN if LANG == 'en' else _EXP.FIN).values():
+        for en, co in lst:
+            out += [en, co]
+    for lst in (_EXP.QCM_EN if LANG == 'en' else _EXP.QCM).values():
+        for q, opts, k, e in lst:
+            out += [_EXP._en(x) if LANG == 'en' else x for x in [q, e] + list(opts)]
     return out
 
 
@@ -857,6 +868,13 @@ def paras(s):
         m = re.fullmatch(r'ZZCODE(\d+)ZZ', x)
         if m:
             return '<pre><code>%s</code></pre>' % H.escape(codes[int(m.group(1))], quote=False)
+        lignes = x.split('\n')
+        k = next((i for i, l in enumerate(lignes) if l.startswith('- ')), None)
+        if k is not None and all(l.startswith('- ') for l in lignes[k:]):
+            # liste à puces : lignes « - … », éventuellement précédées d'une phrase d'introduction
+            intro = '\n'.join(lignes[:k]).strip()
+            return (('<p>%s</p>' % tx(intro) if intro else '') +
+                    '<ul>%s</ul>' % ''.join('<li><p>%s</p></li>' % tx(l[2:].strip()) for l in lignes[k:]))
         return '<p>%s</p>' % tx(x)
 
     def fermer(liste):
@@ -1408,6 +1426,9 @@ FIG_PLACE = {
 # pages découpées (eclatements.py) : leurs données suivent les pages obtenues
 import eclatements as ECL  # noqa: E402
 ECL.remapper(C, CP, EXC, ET, EPR, FIG_PLACE, W)
+# exercices ajoutés lors de l'audit (exos_pages.py) : directement sur les pages obtenues
+import exos_pages as EXP  # noqa: E402
+EXP.ajouter(EXC, ET, LANG == 'en', CP)
 
 
 _ANCRES = {}
@@ -1515,8 +1536,15 @@ def synthese_vers_retenir(soup):
 def retenir_html(num, en_plus=None):
     d = CP.P.get(num) or {}
     items = ['<li><p>%s</p></li>' % x for x in (en_plus or [])] + ['<li><p>%s</p></li>' % tx(x) for x in d.get('retenir', [])]
+    if num in RTP.RETENIR:
+        # points à retenir revus (retenir_pages.py) : ils remplacent ceux de la page et du LaTeX
+        items = ['<li><p>%s</p></li>' % tx(x) for x in (RTP.RETENIR_EN if LANG == 'en' else RTP.RETENIR)[num]]
     if not items:
         return ''
+    if len(items) == 1:
+        # un seul point : un paragraphe, sans puce
+        return ('<section class="bloc retenir" id="a-retenir" aria-labelledby="t-retenir"><h2 id="t-retenir">' + _('À retenir') + '</h2>'
+                '<div class="prose retenir-seul">' + items[0][4:-5] + '</div></section>')
     return ('<section class="bloc retenir" id="a-retenir" aria-labelledby="t-retenir"><h2 id="t-retenir">' + _('À retenir') + '</h2>'
             '<ul class="prose liste-retenir">' + ''.join(items) + '</ul></section>')
 

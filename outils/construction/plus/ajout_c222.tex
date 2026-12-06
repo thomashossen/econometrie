@@ -1,0 +1,14 @@
+% page 2.2.2
+\subsubsection{Lire les formules des estimateurs}
+
+La pente estimée est le rapport de la covariance entre le régresseur et la variable expliquée à la variance du régresseur : elle a donc le signe de la covariance. Une covariance positive, c'est-à-dire des valeurs de $f(X_i)$ et de $g(Y_i)$ qui tendent à être ensemble au-dessus ou ensemble au-dessous de leurs moyennes, donne une droite croissante ; une covariance négative, une droite décroissante.
+
+La seconde égalité s'écrit $\overline{g(\textbf{Y})}=\widehat{a}+\widehat{b}\,\overline{f(\textbf{X})}$ : la droite des moindres carrés passe par le point moyen du nuage. Il en résulte que la somme des résidus est nulle, puisque la moyenne des valeurs ajustées $\widehat{a}+\widehat{b}f(X_i)$ est égale à $\overline{g(\textbf{Y})}$. Pour calculer les estimations à la main, on commence donc par les moyennes, puis par les écarts à la moyenne, dont on déduit la covariance et la variance.
+
+\subsubsection{Un calcul pas à pas}
+
+\begin{appli}
+Un commerçant observe ses ventes quotidiennes $Y$ d'un produit pour quatre prix $X$ (en euros) : $\textbf{X}=(2,4,6,8)$ et $\textbf{Y}=(10,8,5,3)$, et l'on prend $f$ et $g$ égales à l'identité. Les moyennes valent $\overline{\textbf{X}}=5$ et $\overline{\textbf{Y}}=6{,}5$. Les écarts à la moyenne sont $(-3,-1,1,3)$ pour $X$ et $(3{,}5\,;1{,}5\,;-1{,}5\,;-3{,}5)$ pour $Y$, d'où :
+$$\dsum{i=1}{4}(X_i-5)(Y_i-6{,}5)=-10{,}5-1{,}5-1{,}5-10{,}5=-24\qquad\dsum{i=1}{4}(X_i-5)^2=9+1+1+9=20$$
+Le facteur $1/n$ se simplifiant dans le rapport de la covariance à la variance, on obtient $\widehat{b}=-24/20=-1{,}2$, puis $\widehat{a}=6{,}5-(-1{,}2)\times 5=12{,}5$. Chaque euro supplémentaire s'accompagne en moyenne de $1{,}2$ vente de moins par jour. Les valeurs ajustées valent $10{,}1$, $7{,}7$, $5{,}3$ et $2{,}9$, et les résidus $-0{,}1$, $0{,}3$, $-0{,}3$ et $0{,}1$, dont la somme est bien nulle.
+\end{appli}

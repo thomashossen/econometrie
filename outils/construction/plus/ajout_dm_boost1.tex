@@ -1,0 +1,16 @@
+% page B.2.1bp1
+\subsubsection{Pourquoi l'erreur d'apprentissage diminue}
+
+La preuve précédente montre qu'après la mise à jour, le poids total des observations vaut $2\sqrt{\varepsilon_t(1-\varepsilon_t)}$, nombre strictement inférieur à 1 dès que $\varepsilon_t<1/2$. Or une observation mal classée par le classifieur final vérifie $y_iF_T(\textbf{x}_i)\leq 0$, donc $\exp\left(-y_iF_T(\textbf{x}_i)\right)\geq 1$ : la perte exponentielle majore le nombre d'erreurs. En suivant cette perte d'étape en étape, \citet{FreundSchapire1997} en déduisent que la proportion d'observations d'apprentissage mal classées par le classifieur final est au plus égale à :
+$$\prod_{t=1}^T2\sqrt{\varepsilon_t\left(1-\varepsilon_t\right)}$$
+Chaque apprenant faible, aussi médiocre soit-il, multiplie ce majorant par un facteur inférieur à 1 : l'erreur d'apprentissage décroît exponentiellement avec le nombre d'étapes.
+
+\begin{appli}
+Si chaque apprenant a une erreur pondérée $\varepsilon_t=0{,}3$, le facteur vaut $2\sqrt{0{,}3\times 0{,}7}\approx 0{,}917$, et après 50 étapes le majorant vaut $0{,}917^{50}\approx 0{,}013$ : moins de $1{,}3$~\% d'erreurs d'apprentissage. Avec des apprenants à peine meilleurs que le hasard, $\varepsilon_t=0{,}45$, le facteur vaut $2\sqrt{0{,}45\times 0{,}55}\approx 0{,}995$ : 50 étapes ne ramènent le majorant qu'à $0{,}78$, et il en faut environ 900 pour descendre sous 1~\%.
+\end{appli}
+
+\subsubsection{Les limites d'AdaBoost}
+
+Ce résultat ne porte que sur l'erreur d'apprentissage. Sur de nouvelles données, ajouter des étapes finit par faire surapprendre le modèle : on choisit donc le nombre d'étapes $T$ par validation croisée, en suivant l'erreur sur des données non utilisées pour l'entraînement.
+
+La perte exponentielle rend en outre AdaBoost sensible aux observations mal étiquetées. Une observation dont l'étiquette est fausse est mal classée par la plupart des apprenants, et son poids est multiplié à chaque étape par $\ee^{\alpha_t}$ : l'algorithme finit par lui consacrer l'essentiel de son effort. C'est l'une des raisons pour lesquelles on lui préfère souvent le gradient boosting, qui permet de choisir une perte moins sensible aux erreurs (page suivante).

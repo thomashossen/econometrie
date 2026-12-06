@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image processing and tokens | Artificial intelligence</title>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../../assets/css/site.css?v=cd2a802a">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../../" data-page="IA2.1.2b" data-course="intelligence-artificielle">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Data analysis</span></a><nav class="cours-onglets" aria-label="Choice of course"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Econometrics</a><a href="../intelligence-artificielle/chapitre-1.html" aria-current="page">Artificial intelligence</a><a href="../data-mining/chapitre-1.html">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html">Applied econometrics</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Search the site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Search</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Tools"><a href="../exercices.html">Exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a href="../formulaire.html">Formula sheet</a><a class="langue" href="../../intelligence-artificielle/3-1-3-le-traitement-de-limage-et-les-tokens.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Course outline"><div class="titre-cours">Artificial intelligence</div>
+<div class="chap"><a href="../intelligence-artificielle/a-propos-du-cours.html"><span class="n"></span><span>Course overview</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../intelligence-artificielle/chapitre-1.html"><span class="n">1</span><span>Artificial intelligence does not exist</span></a>
+<div class="secs">
+<div class="sec"><a href="../intelligence-artificielle/1-1-du-langage-a-linteraction-homme-machine.html">From language to human–machine interaction</a>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/1-2-la-conversation-un-defi-pour-la-machine.html">Conversation, a challenge for machines</a>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/1-3-intelligence-artificielle-faible-versus-intelligen.html">Weak versus strong artificial intelligence: the challenge of emotions</a>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/1-4-conscience-phenomenale-et-emotions-artificielles.html">Phenomenal consciousness and artificial emotions</a>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/1-5-de-lintelligence-artificielle-a-lia-generative.html">From artificial intelligence to generative AI</a>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/1-6-conclusion-sur-ce-que-recouvre-lintelligence-artif.html">Conclusion on what artificial intelligence covers</a>
+</div>
+</div></div>
+<div class="chap"><a href="../intelligence-artificielle/chapitre-2.html"><span class="n">2</span><span>The foundations of generative AI</span></a>
+<div class="secs">
+<div class="sec"><a href="../intelligence-artificielle/2-1-du-texte-aux-nombres.html">From text to numbers</a>
+<div class="subs">
+<a href="../intelligence-artificielle/2-1-1-les-tokens.html">Tokens</a>
+<a href="../intelligence-artificielle/2-1-2-les-plongements.html">Embeddings</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/2-2-larchitecture-transformer.html">The Transformer architecture</a>
+<div class="subs">
+<a href="../intelligence-artificielle/2-2-1-le-mecanisme-dattention.html">The attention mechanism</a>
+<a href="../intelligence-artificielle/2-2-2-le-bloc-transformer.html">The Transformer block</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/2-3-apprendre-a-predire-le-mot-suivant.html">Learning to predict the next word</a>
+<div class="subs">
+<a href="../intelligence-artificielle/2-3-1-le-pre-entrainement.html">Pre-training</a>
+<a href="../intelligence-artificielle/2-3-2-ajustement-et-alignement.html">Fine-tuning and alignment</a>
+<a href="../intelligence-artificielle/2-3-3-generer-du-texte.html">Generating text</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/2-4-conclusion-ce-quil-faut-retenir-des-fondements.html">Conclusion: what to remember about the foundations</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../intelligence-artificielle/chapitre-3.html"><span class="n">3</span><span>Choosing and using large generative AI models</span></a>
+<div class="secs">
+<div class="sec ouvert"><a href="../intelligence-artificielle/3-1-panorama-des-grands-modeles-generatifs-et-de-leurs.html">Overview of large generative models and their uses</a>
+<div class="subs">
+<a href="../intelligence-artificielle/3-1-1-cartographie-des-modeles-et-des-fournisseurs.html">Mapping models and providers</a>
+<a href="../intelligence-artificielle/3-1-2-redaction-raisonnement-et-recherche-dinformation.html">Writing, reasoning and information retrieval</a>
+<a href="../intelligence-artificielle/3-1-3-le-traitement-de-limage-et-les-tokens.html" aria-current="page">Image processing and tokens</a>
+<a href="../intelligence-artificielle/3-1-4-le-code-et-le-developpement-assiste.html">Code and assisted development</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/3-2-economie-de-lusage-gouvernance-et-choix-du-compte.html">The economics of use, governance and choice of account</a>
+<div class="subs">
+<a href="../intelligence-artificielle/3-2-1-les-modeles-de-tarification-des-principaux-acteurs.html">The pricing models of the main players</a>
+<a href="../intelligence-artificielle/3-2-2-compte-individuel-et-compte-dentreprise.html">Individual and enterprise accounts</a>
+<a href="../intelligence-artificielle/3-2-3-choisir-le-modele-selon-la-requete.html">Choosing the model for the request</a>
+<a href="../intelligence-artificielle/3-2-4-une-grille-de-decision-pour-choisir-un-modele.html">A decision grid for choosing a model</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/3-3-maitrise-technique-parametres-api-et-integration.html">Technical mastery: parameters, API and integration</a>
+<div class="subs">
+<a href="../intelligence-artificielle/3-3-1-la-temperature-et-le-top-p.html">Temperature and top-p</a>
+<a href="../intelligence-artificielle/3-3-2-le-calcul-des-probabilites-softmax-et-logits.html">Computing the probabilities: softmax and logits</a>
+<a href="../intelligence-artificielle/3-3-3-les-autres-parametres-de-generation.html">Other generation parameters</a>
+<a href="../intelligence-artificielle/3-3-4-de-linterface-en-ligne-a-lacces-programmatique.html">From the online interface to programmatic access</a>
+<a href="../intelligence-artificielle/3-3-5-automatisation-et-integration-avancee.html">Automation and advanced integration</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/3-4-conclusion-choisir-et-exploiter-un-modele-dia-gene.html">Conclusion: choosing and using a generative AI model</a>
+</div>
+</div></div>
+<div class="chap"><a href="../intelligence-artificielle/chapitre-4.html"><span class="n">4</span><span>Introduction to local generative AI</span></a>
+<div class="secs">
+<div class="sec"><a href="../intelligence-artificielle/4-1-fondements-et-enjeux-de-lintelligence-artificielle.html">Foundations and stakes of local artificial intelligence</a>
+<div class="subs">
+<a href="../intelligence-artificielle/4-1-1-apprehender-lintelligence-artificielle-locale-et-s.html">Understanding local artificial intelligence and its main models</a>
+<a href="../intelligence-artificielle/4-1-2-pourquoi-recourir-a-lintelligence-artificielle-loc.html">Why use local artificial intelligence?</a>
+<a href="../intelligence-artificielle/4-1-3-la-contrainte-materielle-comprendre-et-dimensionne.html">The hardware constraint: understanding and sizing</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/4-2-mettre-en-uvre-une-intelligence-artificielle-local.html">Implementing local artificial intelligence</a>
+<div class="subs">
+<a href="../intelligence-artificielle/4-2-1-ollama-loutil-de-reference-pour-debuter.html">Ollama: the reference tool for getting started</a>
+<a href="../intelligence-artificielle/4-2-2-mettre-en-place-des-interfaces-web-a-la-chatgpt.html">Setting up “ChatGPT-style” web interfaces</a>
+<a href="../intelligence-artificielle/4-2-3-integration-applicative.html">Integration into applications</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/4-3-applications-avancees-et-gouvernance.html">Advanced applications and governance</a>
+<div class="subs">
+<a href="../intelligence-artificielle/4-3-1-enrichir-le-modele-la-generation-augmentee-par-rec.html">Enriching the model: retrieval-augmented generation</a>
+<a href="../intelligence-artificielle/4-3-2-adapter-le-modele-du-reglage-a-lajustement-fin.html">Adapting the model: from tuning to fine-tuning</a>
+<a href="../intelligence-artificielle/4-3-3-securite-conformite-et-supervision.html">Security, compliance and supervision</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/4-4-conclusion-sur-lia-generative-locale.html">Conclusion on local generative AI</a>
+</div>
+</div></div>
+<div class="chap"><a href="../intelligence-artificielle/chapitre-5.html"><span class="n">5</span><span>From prompt to deployment: prompting, Python projects and agentic AI</span></a>
+<div class="secs">
+<div class="sec"><a href="../intelligence-artificielle/5-1-savoir-prompter-structurer-adapter-le-contenu-et-s.html">Knowing how to prompt: structuring, adapting content and securing the dialogue with AI</a>
+<div class="subs">
+<a href="../intelligence-artificielle/5-1-1-structurer-et-enchainer-ses-prompts.html">Structuring and chaining one’s prompts</a>
+<a href="../intelligence-artificielle/5-1-2-adapter-et-rendre-inclusif-le-contenu-produit.html">Adapting the content produced and making it inclusive</a>
+<a href="../intelligence-artificielle/5-1-3-proteger-les-donnees-sensibles-et-preparer-le-pass.html">Protecting sensitive data and preparing the move to Python</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/5-2-creer-un-projet-de-lenvironnement-python-a-une-app.html">Creating a project: from the Python environment to an application that calls a model</a>
+<div class="subs">
+<a href="../intelligence-artificielle/5-2-1-mettre-en-place-son-environnement-de-developpement.html">Setting up one’s development environment</a>
+<a href="../intelligence-artificielle/5-2-2-separer-versionner-et-alimenter-une-page-web.html">Separating, versioning and serving a web page</a>
+<a href="../intelligence-artificielle/5-2-3-brancher-un-appel-dinterface-de-programmation-lexe.html">Plugging in a call to a programming interface: the example of a RAG</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/5-3-lia-agentique-orchestrer-un-assistant-automatise-l.html">Agentic AI: orchestrating an automated assistant, deploying it and assessing its cost</a>
+<div class="subs">
+<a href="../intelligence-artificielle/5-3-1-comprendre-lautomatisation-agentique.html">Understanding agentic automation</a>
+<a href="../intelligence-artificielle/5-3-2-deployer-gratuitement-et-evaluer-le-cout.html">Deploying free of charge and assessing the cost</a>
+<a href="../intelligence-artificielle/5-3-3-concevoir-des-agents-outils-boucle-daction-et-syst.html">Designing agents: tools, action loop and multi-agent systems</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/5-4-conclusion-de-linvite-au-deploiement.html">Conclusion: from the prompt to deployment</a>
+</div>
+</div></div>
+<div class="chap"><a href="../intelligence-artificielle/chapitre-6.html"><span class="n">6</span><span>Deploying a website with GitHub and Render</span></a>
+<div class="secs">
+<div class="sec"><a href="../intelligence-artificielle/6-1-comprendre-la-chaine-de-deploiement.html">Understanding the deployment chain</a>
+<div class="subs">
+<a href="../intelligence-artificielle/6-1-1-git-et-github-la-memoire-du-projet.html">Git and GitHub: the project’s memory</a>
+<a href="../intelligence-artificielle/6-1-2-github-actions-un-robot-programmable.html">GitHub Actions: a programmable robot</a>
+<a href="../intelligence-artificielle/6-1-3-render-et-larchitecture-densemble.html">Render and the overall architecture</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/6-2-preparer-le-projet.html">Preparing the project</a>
+<div class="subs">
+<a href="../intelligence-artificielle/6-2-1-organiser-le-depot.html">Organising the repository</a>
+<a href="../intelligence-artificielle/6-2-2-une-application-web-prete-pour-lhebergement.html">A web application ready for hosting</a>
+<a href="../intelligence-artificielle/6-2-3-configuration-secrets-et-tests.html">Configuration, secrets and tests</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/6-3-deployer-pas-a-pas.html">Deploying step by step</a>
+<div class="subs">
+<a href="../intelligence-artificielle/6-3-1-publier-le-code-sur-github.html">Publishing the code on GitHub</a>
+<a href="../intelligence-artificielle/6-3-2-programmer-le-robot-un-workflow-github-actions.html">Programming the robot: a GitHub Actions workflow</a>
+<a href="../intelligence-artificielle/6-3-3-creer-et-verifier-le-service-render.html">Creating and checking the Render service</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/6-4-faire-vivre-le-site.html">Keeping the site alive</a>
+<div class="subs">
+<a href="../intelligence-artificielle/6-4-1-le-cycle-de-mise-a-jour.html">The update cycle</a>
+<a href="../intelligence-artificielle/6-4-2-entretenir-et-diagnostiquer.html">Maintaining and diagnosing</a>
+<a href="../intelligence-artificielle/6-4-3-securite-couts-et-limites-de-la-gratuite.html">Security, costs and the limits of free hosting</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/6-5-conclusion-du-cours.html">Conclusion of the course</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">All exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a href="../formulaire.html">Formula sheet</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../intelligence-artificielle/chapitre-3.html">Chapter 3 · Choosing and using large generative AI models</a> · 3.1.3</div><h1 class="titre">Image processing and tokens</h1>
+<div class="prose">
+<h2 id="image-processing"><span class="hn">3.1.3.1</span> Image processing</h2>
+<p>Finally, <strong>image processing</strong> covers two radically different families of uses that must be carefully distinguished, or else the wrong tool will be chosen: the <strong>understanding</strong> of existing images and the <strong>generation</strong> of new images. Visual understanding allows a model to analyse a photograph, a chart, a screenshot or a document, in order to describe, interpret or classify it, or to extract usable information from it. A particularly valuable use case for professionals is <strong>optical character recognition</strong> (OCR), which consists in extracting the text contained in an image – a scanned document, a photograph of a page, a hand-filled form, a manuscript. In December 2026, Google’s Gemini family is frequently cited for the quality of its document understanding and OCR, especially on complex documents mixing text, columns and tables, drawing on Google’s long experience in document processing and large-scale digitisation.</p>
+<p>Image <span>generation</span> follows an entirely different logic: the point is no longer to analyse a given image, but to produce an original illustration from a textual instruction describing the desired result. This capability, long provided by specialised models distinct from the language model and available separately, is now integrated into the main consumer applications, which orchestrate the language model and the image model transparently for the user. In December 2026, ChatGPT relies on a dedicated image model, known for its ability to integrate readable, correctly spelt text into the generated images – a notorious difficulty for earlier generators – and to follow faithfully complex instructions about composition, style or the elements to be depicted.</p>
+<p>Image generation serves communication, visual prototyping, the illustration of materials, the creation of mock-ups or graphic ideation. But it raises specific questions of intellectual property and acceptable use, to which section <a href="../intelligence-artificielle/3-2-economie-de-lusage-gouvernance-et-choix-du-compte.html">3.2</a> will return, because producing an image is never neutral with regard to copyright or image rights. The choice of a model for visual uses therefore follows a fine analysis of the real need, and not the vague idea of a model that is “good at images”. To digitise and process documents in bulk – invoices, contracts, archives –, one will favour a model that excels in OCR – Mistral also stands out in this respect with its dedicated model, Mistral OCR – and in document understanding, able to render the structure of the document faithfully.</p>
+<p>To produce communication visuals or illustrations, one will turn to a high-performing image generation model, judged on faithfulness to instructions and aesthetic quality. For composite uses – analysing an image then reasoning about it, for example diagnosing a problem from a photograph –, one will choose a multimodal model able to chain visual understanding and textual reasoning seamlessly. Table <a href="../intelligence-artificielle/3-1-3-le-traitement-de-limage-et-les-tokens.html#l63">1</a> sums up, as a rough guide and for the state of the market in December 2026, the strengths commonly attributed to the main models according to the nature of the task. These assessments are by nature subject to change, specific to a moment of the market, and never replace a trial on one’s own use cases, which remains the only truly reliable judge of whether a tool fits a need.</p>
+<div class="tableau"><table data-num="1" id="l63">
+<caption><b>Table 1. </b>Indicative benchmarks of the strengths of the main GenAI models by type of task</caption>
+<thead>
+<tr class="header">
+<th style="text-align:left"><strong>Type of task</strong></th>
+<th style="text-align:left"><strong>Models often cited (December 2026)</strong></th>
+<th style="text-align:left"><strong>Discriminating criterion</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align:left">Writing, polished style</td>
+<td style="text-align:left">Claude, ChatGPT</td>
+<td style="text-align:left">Quality of the language, following instructions</td>
+</tr>
+<tr class="even">
+<td style="text-align:left">Complex reasoning</td>
+<td style="text-align:left">Reasoning variants (Claude, Gemini)</td>
+<td style="text-align:left">Correctness of multi-step deduction</td>
+</tr>
+<tr class="odd">
+<td style="text-align:left">Research, monitoring, sources</td>
+<td style="text-align:left">Perplexity, applications with web search</td>
+<td style="text-align:left">Traceability, freshness, citations</td>
+</tr>
+<tr class="even">
+<td style="text-align:left">Financial analysis</td>
+<td style="text-align:left">Perplexity (finance interface)</td>
+<td style="text-align:left">Structured, sourced data</td>
+</tr>
+<tr class="odd">
+<td style="text-align:left">OCR, document understanding</td>
+<td style="text-align:left">Gemini, Claude</td>
+<td style="text-align:left">Faithful extraction, layout</td>
+</tr>
+<tr class="even">
+<td style="text-align:left">Image generation</td>
+<td style="text-align:left">ChatGPT (dedicated image model)</td>
+<td style="text-align:left">Text in the image, faithfulness to instructions</td>
+</tr>
+<tr class="odd">
+<td style="text-align:left">Code and development</td>
+<td style="text-align:left">Claude (Claude Code), ChatGPT (Codex)</td>
+<td style="text-align:left">Code quality, agency, integration</td>
+</tr>
+<tr class="even">
+<td style="text-align:left">Integrated office tools</td>
+<td style="text-align:left">Copilot (Microsoft 365), Gemini (Workspace)</td>
+<td style="text-align:left">Interoperability with the suite</td>
+</tr>
+<tr class="odd">
+<td style="text-align:left">Strong confidentiality, offline</td>
+<td style="text-align:left">Open-weight models run locally (Llama, Mistral, Qwen, gpt-oss)</td>
+<td style="text-align:left">No data transmitted</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tokens-a-common-unit-for-text-and-images"><span class="hn">3.1.3.2</span> Tokens, a common unit for text and images</h2>
+<div class="bloc focus"><p class="etiquette">Focus on the universality of the notion of <em>token</em></p>
+<p>To grasp the foundations of a contemporary artificial intelligence model, one must go beyond an anthropocentric view of language and conceptualise the universal unit of measurement of neural network architectures: the <em>token</em>. Whether a user submits a raw text message, a structured Word document, a complex Excel spreadsheet, a scanned PDF file or even a vector or raster image, the model remains intrinsically unable to process these formats in their native state. The neural network operates exclusively within a vector space of continuous geometry, requiring every incoming piece of information to be converted, segmented and translated into a single, standardised currency.</p>
+<p>The notion of <strong>tokenization</strong> thus extends far beyond mere linguistic fragmentation to become a universal process of topological abstraction, unifying the different media in a common algebraic form. In the case of complex text documents such as Microsoft Word files (<code>.docx</code>), Excel spreadsheets (<code>.xlsx</code>) or PDF layout files (<code>.pdf</code>), the user interface or the intermediate server must carry out an upstream phase of extracting and purifying the data layer. XML style tags, the tree structure of spreadsheets, geometric positioning metadata and the binary code specific to the file format are entirely removed so as to isolate only a continuous string of text characters.</p>
+<p>If the PDF document is an image scanned with a scanner, an optical character recognition algorithm is inserted into the <em>pipeline</em> to materialise this raw text string. This cleaned stream of characters is then submitted to the linguistic tokenization algorithm, such as <em>byte-pair encoding</em>, which splits frequent words into single lexical units and breaks rare or highly technical terms down into morphological sub-units. Consequently, the memory footprint of a document within the AI’s context window depends in no way on its size in megabytes or its number of physical pages, but solely on the cardinality of the set of <em>tokens</em> resulting from this splitting of the extracted text.</p>
+</div>
+<div class="bloc focus"><p class="etiquette">Focus on representing images as <em>tokens</em>: the <em>Vision Transformer</em></p>
+<p>Extending this paradigm to purely visual data, such as photographs, charts or screenshots, is the keystone of modern vision-language models. For an image to merge with the textual context, it undergoes a strict geometric transformation within a sub-architecture generally modelled on the <strong>Vision Transformer</strong>. The image file is first resized to a standard resolution, then exhaustively partitioned along a two-dimensional grid of small contiguous squares called <em>patches</em>, typically fourteen pixels by fourteen or sixteen pixels by sixteen.</p>
+<p>Each image square is then flattened into a one-dimensional vector of pixels, then projected linearly through a trained weight matrix to produce a <em><strong>visual token</strong></em>. The model thus associates a fixed or adaptive cost in <em>tokens</em> with an image, a standard medium-resolution image mechanically resulting in the injection of several hundred visual <em>tokens</em> into the context budget, occupying working memory in the same way as a long paragraph of text. This algebraic reduction of the different media to a sequence of <em>tokens</em> ensures the mathematical homogeneity required by the model’s attention mechanism.</p>
+<p>Each <em>token</em>, whether it comes from a fragment of a word extracted from a Word report or from a square of pixels extracted from a descriptive chart, is converted into an <em>embedding</em> vector of fixed dimension, positioned as a precise point within a high-dimensional vector space. It is precisely the alignment of these vectors within the same geometric space that allows the model to establish cross-cutting semantic correlations. By computing dot products within multi-head attention, the model computes the similarity and contextual dependence between the vector representation of a textual question formulated by the user and the vector representation of a topological form identified in a corner of the attached image, thus materialising a genuinely multimodal understanding unified by the underlying concept of <em>token</em>.</p>
+</div>
+
+<h2 id="the-cost-of-an-image"><span class="hn">3.1.3.3</span> The cost of an image</h2>
+<div class="bloc appli"><p class="etiquette">Worked example</p>
+<p>Suppose a model cuts images into tiles of 32 pixels on a side, each tile becoming a token. A screenshot of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mtext> </mtext><mn>024</mn><mo>×</mo><mn>768</mn></mrow><annotation encoding="application/x-tex">1\,024\times 768</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">024</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">768</span></span></span></span> pixels gives <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>×</mo><mn>24</mn><mo>=</mo><mn>768</mn></mrow><annotation encoding="application/x-tex">32\times 24=768</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">32</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">24</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">768</span></span></span></span> tiles, that is 768 tokens, as many as a text of about 500 words. A photograph of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mtext> </mtext><mn>096</mn><mo>×</mo><mn>3</mn><mtext> </mtext><mn>072</mn></mrow><annotation encoding="application/x-tex">4\,096\times 3\,072</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">096</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">072</span></span></span></span> pixels would give sixteen times more: this is why providers reduce the size of images before processing them, and why it is useful to crop an image to the useful area before submitting it. Tiling rules vary from one provider to another, but the principle is the same: an image is paid for in tokens.</p>
+</div>
+
+</div>
+<section aria-labelledby="t-retenir" class="bloc retenir" id="a-retenir"><h2 id="t-retenir">Key points</h2><ul class="prose liste-retenir"><li><p>For images, understanding and document reading (OCR) must be distinguished from generation, which relies on dedicated models.</p></li><li><p>The token is the common unit of all content: a document is reduced to its text and then split into tokens; an image is split into squares of pixels, each of which becomes a token (Vision Transformer).</p></li><li><p>An image therefore consumes tokens, like a text: its cost and the room it takes in the context window depend on them.</p></li></ul></section><section class="comprehension" id="comprehension"><h2>Comprehension questions</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm multi" data-ok="1,2,3"><p class="qq"><span class="qn">1</span>Cross-cutting principle in choosing a model:</p><p class="qconsigne">One or more correct answers.</p><div class="qopts"><button aria-pressed="false" class="qopt" data-i="0" type="button"><span class="ql">(a)</span> There is a "best model" in absolute terms, independent of the task.</button><button aria-pressed="false" class="qopt" data-i="1" type="button"><span class="ql">(b)</span> Matching the power used to the effort actually required is the golden rule.</button><button aria-pressed="false" class="qopt" data-i="2" type="button"><span class="ql">(c)</span> Testing on one’s own cases is better than relying on general reputations.</button><button aria-pressed="false" class="qopt" data-i="3" type="button"><span class="ql">(d)</span> A slightly less powerful but well-integrated model can bring more real value.</button></div><p class="qvalider"><button class="lien-bouton" data-action="qcm-valider" type="button">Check</button></p><div class="qexp" hidden=""><p>No model is the best in absolute terms (a false); relevance is judged relative to the task, the budget and the setting.</p></div></div><div class="qcm" data-ok="0"><p class="qq"><span class="qn">2</span>How does a language model process an image submitted to it?</p><div class="qopts"><button class="qopt" data-i="0" type="button">It cuts it into pieces converted into tokens, which occupy the context window</button><button class="qopt" data-i="1" type="button">It first has it described in text by a human</button><button class="qopt" data-i="2" type="button">It never takes it into account</button><button class="qopt" data-i="3" type="button">It processes it for free, outside the context window</button></div><div class="qexp" hidden=""><p>The token is the common unit of all contents: an image consumes tokens, which weighs on the cost and on the space available in the context.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">3</span>Reading the text of a scanned document and generating an image fall under the same type of model.</p><div class="qopts"><button class="qopt" data-i="0" type="button">True</button><button class="qopt" data-i="1" type="button">False</button></div><div class="qexp" hidden=""><p>Image understanding and document reading (OCR) fall under multimodal models; image generation falls under specialised models.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Start the questions again</button></p></section><section class="exercices-fin" id="exercices"><h2>Exercises</h2><div class="prose"><div class="bloc exo" id="exercice-1"><p class="etiquette">How many tokens for an image</p><p>In a simplified Vision Transformer model, an image is split into squares of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mo>×</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">16\times 16</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">16</span></span></span></span> pixels, and each square becomes a token.</p><ol class="sousq"><li data-l="a"><p>How many tokens does a <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>224</mn><mo>×</mo><mn>224</mn></mrow><annotation encoding="application/x-tex">224\times 224</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">224</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">224</span></span></span></span> pixel image produce? Each pixel having three colour values, how many numbers does each square contain before its projection?</p></li><li data-l="b"><p>How many tokens does a <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mtext> </mtext><mn>024</mn><mo>×</mo><mn>768</mn></mrow><annotation encoding="application/x-tex">1\,024\times 768</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">024</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">768</span></span></span></span> pixel image produce? How many such images fit in a context window of 128,000 tokens?</p></li><li data-l="c"><p>Input tokens are charged 3 dollars per million. What is the cost of analysing a <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mtext> </mtext><mn>024</mn><mo>×</mo><mn>768</mn></mrow><annotation encoding="application/x-tex">1\,024\times 768</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">024</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">768</span></span></span></span> pixel image? And 10,000 images?</p></li></ol><details class="repli corrige"><summary><svg aria-hidden="true" fill="none" height="14" stroke="#2448c7" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M9 6l6 6-6 6"></path></svg>Solution</summary><div class="contenu"><ol class="sousq"><li data-l="a"><p>The image has <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>224</mn><mi mathvariant="normal">/</mi><mn>16</mn><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">224/16=14</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">224/16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">14</span></span></span></span> squares per row and 14 per column, that is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mo>×</mo><mn>14</mn><mo>=</mo><mn>196</mn></mrow><annotation encoding="application/x-tex">14\times 14=196</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">14</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">14</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">196</span></span></span></span> tokens. Each square contains <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mo>×</mo><mn>16</mn><mo>=</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">16\times 16=256</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">256</span></span></span></span> pixels with three values, that is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>768</mn></mrow><annotation encoding="application/x-tex">256\times 3=768</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">256</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">768</span></span></span></span> numbers, flattened into a vector and then projected into the embedding space.</p></li><li data-l="b"><p>We have <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mtext> </mtext><mn>024</mn><mi mathvariant="normal">/</mi><mn>16</mn><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">1\,024/16=64</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">024/16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">64</span></span></span></span> squares across and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>768</mn><mi mathvariant="normal">/</mi><mn>16</mn><mo>=</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">768/16=48</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">768/16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">48</span></span></span></span> down, that is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>48</mn><mo>=</mo><mn>3</mn><mtext> </mtext><mn>072</mn></mrow><annotation encoding="application/x-tex">64\times 48=3\,072</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">64</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">48</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">072</span></span></span></span> tokens. In 128,000 tokens fit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>128</mn><mtext> </mtext><mn>000</mn><mi mathvariant="normal">/</mi><mn>3</mn><mtext> </mtext><mn>072</mn><mo>≈</mo><mn>41.7</mn></mrow><annotation encoding="application/x-tex">128\,000/3\,072\approx 41.7</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">128</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000/3</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">072</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">41.7</span></span></span></span> images, hence 41 whole images, provided no room is left for the text of the prompt and the answer.</p></li><li data-l="c"><p>One image costs <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mtext> </mtext><mn>072</mn><mo>×</mo><mn>3</mn><mi mathvariant="normal">/</mi><mn>1</mn><mtext> </mtext><mn>000</mn><mtext> </mtext><mn>000</mn><mo>≈</mo><mn>0.0092</mn></mrow><annotation encoding="application/x-tex">3\,072\times 3/1\,000\,000\approx 0.0092</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">072</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3/1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.0092</span></span></span></span> dollar, less than one cent. For 10,000 images, one pays <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mtext> </mtext><mn>072</mn><mo>×</mo><mn>10</mn><mtext> </mtext><mn>000</mn><mo>=</mo><mn>30</mn><mtext> </mtext><mn>720</mn><mtext> </mtext><mn>000</mn></mrow><annotation encoding="application/x-tex">3\,072\times 10\,000=30\,720\,000</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">072</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">720</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span></span></span></span> tokens, that is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30.72</mn><mo>×</mo><mn>3</mn><mo>≈</mo><mn>92</mn></mrow><annotation encoding="application/x-tex">30.72\times 3\approx 92</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">30.72</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">92</span></span></span></span> dollars. In practice, providers often resize images before splitting them: lowering the resolution, when the task allows it, divides the cost.</p></li></ol></div></details></div></div></section><nav class="voisins" aria-label="Neighbouring pages"><a class="prec" href="../intelligence-artificielle/3-1-2-redaction-raisonnement-et-recherche-dinformation.html">← Writing, reasoning and information retrieval</a><a class="suiv" href="../intelligence-artificielle/3-1-4-le-code-et-le-developpement-assiste.html">Code and assisted development →</a></nav></article>
+<aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#image-processing">3.1.3.1 Image processing</a></li><li><a href="#tokens-a-common-unit-for-text-and-images">3.1.3.2 Tokens, a common unit for text and images</a></li><li><a href="#the-cost-of-an-image">3.1.3.3 The cost of an image</a></li><li><a href="#a-retenir">Key points</a></li><li><a href="#comprehension">Comprehension questions</a></li><li><a href="#exercices">Exercises</a></li></ol></aside></main>
+</div>
+<footer class="pied">© Thomas Hossen · All rights reserved</footer>
+<script src="../assets/js/donnees.js?v=1136bcac"></script>
+<script src="../assets/js/glossaire-donnees.js?v=e6e5195f"></script>
+<script src="../../assets/js/site.js?v=226d5d47"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+\subsubsection{Ce que signifie l'absence de biais}
+
+L'absence de biais est une propriété de la méthode d'estimation, et non d'une estimation particulière. Si l'on pouvait tirer un grand nombre d'échantillons de même taille, avec les mêmes valeurs de $X$ et de nouvelles perturbations à chaque fois, la moyenne des pentes estimées serait égale à la vraie pente $b$. Sur un échantillon donné, en revanche, $\widehat{b}$ diffère de $b$, parfois nettement : l'absence de biais ne dit rien de la taille de l'écart, que mesure la variance de l'estimateur (page~\lien{2.4.2}).
+
+La démonstration montre d'où vient ce résultat. La pente estimée s'écrit comme la vraie pente augmentée d'une somme pondérée des perturbations :
+$$\widehat{b}=b+\dsum{i=1}{n}w_iu_i\qquad\text{avec}\qquad w_i:=\dfrac{X_i-\overline{\textbf{X}}}{\dsum{j=1}{n}\left(X_j-\overline{\textbf{X}}\right)^2}$$
+Les poids $w_i$ ne dépendent que des valeurs de $X$, supposées non aléatoires. Comme chaque perturbation est d'espérance nulle, l'erreur $\widehat{b}-b$ l'est aussi. Le raisonnement tombe dès que les perturbations sont liées à $X$ : si une variable omise agit à la fois sur $X$ et sur $Y$, les perturbations sont en moyenne plus fortes là où $X$ est grand, et la pente estimée absorbe cet effet (page~\lien{3.1.1}).
+
+\subsubsection{Une illustration chiffrée}
+
+\begin{appli}
+On reprend les valeurs $X=(1,2,3,4,5)$ du jeu de données (D), pour lesquelles $\overline{\textbf{X}}=3$ et $\dsum{i=1}{5}\left(X_i-\overline{\textbf{X}}\right)^2=10$. Les poids valent donc $w=(-0{,}2\,;-0{,}1\,;0\,;0{,}1\,;0{,}2)$. Supposons que la vraie pente vaille $b=0{,}8$ et que, dans un premier échantillon, les perturbations soient $u=(0{,}5\,;-0{,}3\,;0{,}2\,;-0{,}4\,;0{,}1)$. L'erreur vaut alors $\dsum{i=1}{5}w_iu_i=-0{,}1+0{,}03+0-0{,}04+0{,}02=-0{,}09$, et la pente estimée $\widehat{b}=0{,}71$. Dans un second échantillon où les perturbations sont exactement opposées, l'erreur vaut $+0{,}09$, et l'on estime $\widehat{b}=0{,}89$. Aucune des deux estimations n'est exacte, mais leur moyenne vaut $0{,}8$ : les erreurs se compensent en moyenne, ce qu'exprime l'égalité $\E{\widehat{b}}=b$. On remarque aussi que la perturbation de l'observation centrale, de poids nul, n'influence pas la pente : ce sont les points éloignés de la moyenne de $X$ qui pèsent le plus.
+\end{appli}
+
+La constante hérite de cette propriété. Comme $\widehat{a}=\overline{\textbf{Y}}-\widehat{b}\,\overline{\textbf{X}}$, une pente estimée trop faible s'accompagne d'une constante estimée trop forte, et inversement ; mais, en moyenne sur les échantillons, l'erreur commise sur chacune est nulle.

@@ -1,0 +1,8 @@
+% page IAF.3.1
+\subsubsection{Loss and computation on an example}
+
+\begin{appli}
+On a text of four tokens, a model assigns the probabilities $0{,}5$, $0{,}25$, $0{,}8$ and $0{,}1$ to the correct tokens. The cross-entropy loss is:
+$$\mathcal L=-\dfrac{\ln 0{,}5+\ln 0{,}25+\ln 0{,}8+\ln 0{,}1}{4}\approx\dfrac{0{,}693+1{,}386+0{,}223+2{,}303}{4}\approx 1{,}15$$
+and the perplexity $\ee^{1{,}15}\approx 3{,}2$: the model hesitates on average as if it were choosing at random among about three tokens. For a model with $N=7\times 10^9$ parameters trained on $D=2\times 10^{12}$ tokens, the computation is about $6ND=8{,}4\times 10^{22}$ operations: with 1\,000 graphics processors each delivering $10^{15}$ operations per second, it takes almost a day.
+\end{appli}

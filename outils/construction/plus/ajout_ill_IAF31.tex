@@ -1,0 +1,8 @@
+% page IAF.3.1
+\subsubsection{La perte et le calcul sur un exemple}
+
+\begin{appli}
+Sur un texte de quatre tokens, un modèle attribue aux bons tokens les probabilités $0{,}5$, $0{,}25$, $0{,}8$ et $0{,}1$. La perte d'entropie croisée vaut :
+$$\mathcal L=-\dfrac{\ln 0{,}5+\ln 0{,}25+\ln 0{,}8+\ln 0{,}1}{4}\approx\dfrac{0{,}693+1{,}386+0{,}223+2{,}303}{4}\approx 1{,}15$$
+et la perplexité $\ee^{1{,}15}\approx 3{,}2$ : le modèle hésite en moyenne comme s'il choisissait au hasard entre trois tokens environ. Pour un modèle de $N=7\times 10^9$ paramètres entraîné sur $D=2\times 10^{12}$ tokens, le calcul vaut environ $6ND=8{,}4\times 10^{22}$ opérations : avec 1\,000 processeurs graphiques fournissant chacun $10^{15}$ opérations par seconde, il faut près d'une journée.
+\end{appli}

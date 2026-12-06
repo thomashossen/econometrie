@@ -1,0 +1,14 @@
+% page 3.8.4
+\subsubsection{Probabilities that stay between 0 and 1}
+
+\begin{appli}
+We study the probability that a customer subscribes to an offer as a function of their seniority $x$ (in years, from 0 to 30). An estimated linear probability model gives $\widehat{\P}(Y=1)=-0{,}1+0{,}05\,x$: for $x=1$, the predicted probability is $-0{,}05$, and for $x=25$, it is $1{,}15$, two meaningless values. A logit model with index $-3+0{,}2\,x$ gives instead:
+$$\begin{aligned}\Lambda(-2{,}8)&=\dfrac{1}{1+\ee^{2{,}8}}\approx 0{,}057\\\Lambda(0)&=0{,}5\\\Lambda(2)&=\dfrac{1}{1+\ee^{-2}}\approx 0{,}881\end{aligned}$$
+for $x=1$, $x=15$ and $x=25$. The logistic function compresses the extreme values of the index: whatever the seniority, the predicted probability remains strictly between 0 and 1.
+\end{appli}
+
+\subsubsection{An effect that depends on the starting point}
+
+The price of this correction is that the effect of a variable on the probability is no longer constant. In the previous example, one more year of seniority moves the index from 0 to $0{,}2$ for a customer with 15 years of seniority, and the probability from $0{,}5$ to $\Lambda(0{,}2)\approx 0{,}550$, that is five points more; for a customer with 25 years, the index moves from 2 to $2{,}2$ and the probability from $0{,}881$ to $\Lambda(2{,}2)\approx 0{,}900$, that is only two points. The effect is largest at the centre of the S-shaped curve, where the probability is $0{,}5$, and fades as the probability approaches 0 or 1.
+
+A coefficient of an index model is therefore first read through its sign: a positive coefficient increases the index, hence the probability. Its value translates into an effect on the probability through marginal effects, which depend on the point where they are computed (page~\lien{3.9.3}).

@@ -1127,7 +1127,7 @@ const I18N = {
       <div class="questions"><ol>
         <li><div class="q-text">Marche aléatoire et test de Dickey-Fuller.
         <ol>
-          <li>Soit \\(X_t=X_0+v_1+\\cdots+v_t\\), où \\(X_0\\) est fixé et \\((v_t)\\) est un bruit blanc fort de variance \\(\\sigma^2\\). Calculer \\(\\mathbb{E}(X_t)\\), \\(\\textbf{Var}(X_t)\\) et \\(\\operatorname{Cov}(X_t,X_{t+h})\\) pour \\(h\\geq 0\\). Le processus est-il stationnaire ? Et sa différence \\(\\Delta X_t\\) ? En déduire l'ordre d'intégration d'une marche aléatoire.</li>
+          <li>Soit \\(X_t=X_0+v_1+\\cdots+v_t\\), où \\(X_0\\) est fixé et \\((v_t)\\) est un bruit blanc fort de variance \\(\\sigma^2\\). Calculer \\(\\mathbb{E}[X_t]\\), \\(\\textbf{Var}(X_t)\\) et \\(\\operatorname{Cov}(X_t,X_{t+h})\\) pour \\(h\\geq 0\\). Le processus est-il stationnaire ? Et sa différence \\(\\Delta X_t\\) ? En déduire l'ordre d'intégration d'une marche aléatoire.</li>
           <li>Pourquoi le test de Dickey-Fuller n'utilise-t-il pas les valeurs critiques de la loi de Student ? Expliquer pourquoi le test est unilatéral à gauche.</li>
         </ol></div></li>
         <li><div class="q-text">Ordre d'intégration et cointégration.
@@ -1157,7 +1157,7 @@ const I18N = {
 
       <li><div class="q-content">
         <ol>
-        <li><p>Les \\(v_s\\) étant centrés, \\(\\mathbb{E}(X_t)=X_0\\). Étant non corrélés, \\(\\textbf{Var}(X_t)=t\\sigma^2\\). Pour \\(h\\geq 0\\), \\(X_{t+h}=X_t+v_{t+1}+\\cdots+v_{t+h}\\), et les chocs postérieurs à \\(t\\) ne sont pas corrélés avec \\(X_t\\) :
+        <li><p>Les \\(v_s\\) étant centrés, \\(\\mathbb{E}[X_t]=X_0\\). Étant non corrélés, \\(\\textbf{Var}(X_t)=t\\sigma^2\\). Pour \\(h\\geq 0\\), \\(X_{t+h}=X_t+v_{t+1}+\\cdots+v_{t+h}\\), et les chocs postérieurs à \\(t\\) ne sont pas corrélés avec \\(X_t\\) :
         \\[\\operatorname{Cov}(X_t,X_{t+h})=\\textbf{Var}(X_t)=t\\sigma^2\\]
         La variance dépend de \\(t\\) : le processus n'est pas stationnaire, et la corrélation \\(\\sqrt{t/(t+h)}\\) reste proche de 1 pour \\(t\\) grand, d'où un corrélogramme empirique qui décroît très lentement. En revanche, \\(\\Delta X_t=v_t\\) est un bruit blanc, donc stationnaire : une marche aléatoire est intégrée d'ordre 1.</p></li>
         <li><p>Sous l'hypothèse nulle de racine unitaire, le régresseur \\(X_{t-1}\\) est une marche aléatoire dont la variance croît avec \\(t\\) : le théorème central limite usuel ne s'applique pas. L'estimateur de \\(\\rho=1+\\gamma\\) converge à la vitesse \\(n\\) et non \\(\\sqrt{n}\\), et la statistique \\(t\\) suit asymptotiquement une loi non standard, dite de Dickey-Fuller, décalée vers la gauche par rapport à la loi normale ; ses quantiles dépendent de la présence d'une constante et d'une tendance. Utiliser la table de Student conduirait à rejeter la racine unitaire bien trop souvent. Le test est unilatéral à gauche car l'alternative est la stationnarité, \\(\\gamma<0\\), c'est-à-dire \\(|\\rho|<1\\) : une valeur \\(\\gamma>0\\) correspondrait à un processus explosif, que l'on n'envisage pas.</p></li>
@@ -1233,7 +1233,7 @@ const I18N = {
       <div class="questions"><ol>
         <li><div class="q-text">Random walk and Dickey-Fuller test.
         <ol>
-          <li>Let \\(X_t=X_0+v_1+\\cdots+v_t\\), where \\(X_0\\) is fixed and \\((v_t)\\) is a strong white noise with variance \\(\\sigma^2\\). Compute \\(\\mathbb{E}(X_t)\\), \\(\\textbf{Var}(X_t)\\) and \\(\\operatorname{Cov}(X_t,X_{t+h})\\) for \\(h\\geq 0\\). Is the process stationary? And its difference \\(\\Delta X_t\\)? Deduce the order of integration of a random walk.</li>
+          <li>Let \\(X_t=X_0+v_1+\\cdots+v_t\\), where \\(X_0\\) is fixed and \\((v_t)\\) is a strong white noise with variance \\(\\sigma^2\\). Compute \\(\\mathbb{E}[X_t]\\), \\(\\textbf{Var}(X_t)\\) and \\(\\operatorname{Cov}(X_t,X_{t+h})\\) for \\(h\\geq 0\\). Is the process stationary? And its difference \\(\\Delta X_t\\)? Deduce the order of integration of a random walk.</li>
           <li>Why does the Dickey-Fuller test not use the critical values of the Student distribution? Explain why the test is left-tailed.</li>
         </ol></div></li>
         <li><div class="q-text">Order of integration and cointegration.
@@ -1263,7 +1263,7 @@ const I18N = {
 
       <li><div class="q-content">
         <ol>
-        <li><p>Since the \\(v_s\\) have zero mean, \\(\\mathbb{E}(X_t)=X_0\\). Since they are uncorrelated, \\(\\textbf{Var}(X_t)=t\\sigma^2\\). For \\(h\\geq 0\\), \\(X_{t+h}=X_t+v_{t+1}+\\cdots+v_{t+h}\\), and the shocks after \\(t\\) are uncorrelated with \\(X_t\\):
+        <li><p>Since the \\(v_s\\) have zero mean, \\(\\mathbb{E}[X_t]=X_0\\). Since they are uncorrelated, \\(\\textbf{Var}(X_t)=t\\sigma^2\\). For \\(h\\geq 0\\), \\(X_{t+h}=X_t+v_{t+1}+\\cdots+v_{t+h}\\), and the shocks after \\(t\\) are uncorrelated with \\(X_t\\):
         \\[\\operatorname{Cov}(X_t,X_{t+h})=\\textbf{Var}(X_t)=t\\sigma^2\\]
         The variance depends on \\(t\\): the process is not stationary, and the correlation \\(\\sqrt{t/(t+h)}\\) stays close to 1 for large \\(t\\), hence a sample correlogram that decays very slowly. On the other hand, \\(\\Delta X_t=v_t\\) is a white noise, hence stationary: a random walk is integrated of order 1.</p></li>
         <li><p>Under the unit-root null hypothesis, the regressor \\(X_{t-1}\\) is a random walk whose variance grows with \\(t\\): the usual central limit theorem does not apply. The estimator of \\(\\rho=1+\\gamma\\) converges at rate \\(n\\), not \\(\\sqrt{n}\\), and the \\(t\\) statistic asymptotically follows a non-standard distribution, the Dickey-Fuller distribution, shifted to the left relative to the normal distribution; its quantiles depend on whether a constant and a trend are included. Using the Student table would lead to rejecting the unit root far too often. The test is left-tailed because the alternative is stationarity, \\(\\gamma<0\\), that is \\(|\\rho|<1\\): a value \\(\\gamma>0\\) would correspond to an explosive process, which is not considered.</p></li>

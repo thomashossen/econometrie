@@ -1,0 +1,14 @@
+% page 4.2.5
+\subsubsection{Deux sources d'incertitude chiffrées}
+
+\begin{appli}
+Un modèle linéaire simple estimé sur $n=20$ observations donne $\widehat{Y}=5+2X$ et $\widehat{\sigma}=2$, avec $\overline{\textbf{X}}=10$ et $\dsum{i=1}{20}(X_i-\overline{\textbf{X}})^2=200$. Le quantile $t_{0{,}025}$ de la loi de Student à 18 degrés de liberté vaut environ $2{,}101$. Au centre des données, en $x_0=10$, la prévision vaut 25 et l'on a :
+$$v_0=1+\dfrac{1}{20}+\dfrac{(10-10)^2}{200}=1{,}05$$
+La demi-largeur de l'intervalle de prévision à 95~\% vaut donc $2{,}101\times 2\times\sqrt{1{,}05}\approx 4{,}31$, et l'intervalle est $[20{,}69\,;29{,}31]$. En $x_0=20$, loin de la moyenne, la prévision vaut 45, $v_0=1+0{,}05+100/200=1{,}55$ et la demi-largeur vaut $4{,}202\times\sqrt{1{,}55}\approx 5{,}23$, d'où l'intervalle $[39{,}77\,;50{,}23]$. Les intervalles de confiance de la valeur moyenne, qui retirent le terme 1 de $v_0$, ont pour demi-largeurs $4{,}202\times\sqrt{0{,}05}\approx 0{,}94$ et $4{,}202\times\sqrt{0{,}55}\approx 3{,}12$ : l'essentiel de l'incertitude d'une prévision individuelle vient de l'aléa $u_0$.
+\end{appli}
+
+\subsubsection{Évaluer la qualité des prévisions}
+
+Un bon ajustement sur les données d'estimation ne garantit pas de bonnes prévisions. Pour juger un modèle de prévision, on met de côté une partie des observations, les dernières dates pour une série temporelle, on estime le modèle sur les autres, puis on compare les prévisions aux valeurs observées. On résume les erreurs $e_j$ par l'erreur absolue moyenne et par la racine de l'erreur quadratique moyenne :
+$$\text{EAM}=\dfrac{1}{m}\dsum{j=1}{m}|e_j|\qquad\text{REQM}=\sqrt{\dfrac{1}{m}\dsum{j=1}{m}e_j^2}$$
+où $m$ est le nombre de prévisions évaluées. La seconde pénalise davantage les grandes erreurs. Pour quatre erreurs de prévision égales à $1$, $-2$, $0{,}5$ et $-1{,}5$, on obtient $\text{EAM}=5/4=1{,}25$ et $\text{REQM}=\sqrt{7{,}5/4}\approx 1{,}37$. On compare ces valeurs à celles d'une prévision naïve, par exemple la dernière valeur observée : un modèle qui ne fait pas mieux n'apporte rien pour prévoir.

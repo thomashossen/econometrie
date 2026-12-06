@@ -1,0 +1,30 @@
+\subsubsection{Ce qui rend une pente précise}
+
+En notant simplement $\textbf{X}$ la série $f(\textbf{X})$, la variance de la pente fait apparaître les trois facteurs dont dépend la précision de l'estimation :
+$$\Var{\widehat{b}}=\dfrac{\sigma^2}{n\,\widetilde{\textbf{Var}}(\textbf{X})}$$
+\begin{itemize}[leftmargin=*]
+\item \textsc{Le bruit.} Plus la variance $\sigma^2$ des perturbations est forte, plus les points s'écartent de la droite et moins la pente est précise.
+\item \textsc{La taille de l'échantillon.} La variance est inversement proportionnelle à $n$ : quadrupler le nombre d'observations divise l'erreur-type par deux.
+\item \textsc{La dispersion du régresseur.} Des valeurs de $X$ très étalées donnent une pente précise ; des valeurs groupées donnent une pente mal déterminée, car la droite pivote facilement autour d'un nuage étroit.
+\end{itemize}
+
+Ce dernier point a une conséquence pratique : lorsque l'on peut choisir les valeurs de $X$, comme dans une expérience, on a intérêt à les étaler.
+
+\subsubsection{Les erreurs-types sur le jeu de données (D)}
+
+\begin{appli}
+Sur le jeu de données (D), on a $\widehat{\sigma^2}=1{,}2$, $n\,\widetilde{\textbf{Var}}(\textbf{X})=\dsum{i=1}{5}(X_i-3)^2=10$ et $\overline{\textbf{X}^2}=(1+4+9+16+25)/5=11$. On obtient :
+$$\widehat{\textbf{Var}}(\widehat{b})=\dfrac{1{,}2}{10}=0{,}12\qquad\widehat{\textbf{Var}}(\widehat{a})=\dfrac{1{,}2\times 11}{10}=1{,}32$$
+Les erreurs-types valent donc $\text{se}(\widehat{b})=\sqrt{0{,}12}\approx 0{,}346$ et $\text{se}(\widehat{a})=\sqrt{1{,}32}\approx 1{,}149$. La pente estimée, $0{,}8$, vaut environ $2{,}31$ fois son erreur-type : c'est la statistique de Student qui servira au chapitre 4 à tester sa nullité (page~\lien{4.2.2}).
+\end{appli}
+
+La constante est estimée beaucoup moins précisément que la pente, parce que les valeurs de $X$, comprises entre 1 et 5, sont loin de 0 : estimer la valeur de la droite en $X=0$ revient à extrapoler hors des données.
+
+\subsubsection{De l'erreur-type à l'intervalle de confiance}
+
+L'erreur-type sert d'abord à mesurer l'incertitude d'une estimation. Sous l'hypothèse de normalité des perturbations, on montrera au chapitre 4 que le rapport $(\widehat{b}-b)/\text{se}(\widehat{b})$ suit une loi de Student à $n-2$ degrés de liberté (page~\lien{4.2.2}). On en déduit un intervalle de confiance de $b$ au niveau $1-\alpha$ :
+$$\widehat{b}\pm t_{\alpha/2}(n-2)\,\text{se}(\widehat{b})$$
+
+\begin{appli}
+Sur le jeu de données (D), on a $n-2=3$ et $t_{0{,}025}(3)\approx 3{,}182$. L'intervalle de confiance à 95~\% de la pente vaut donc $0{,}8\pm 3{,}182\times 0{,}346$, soit $0{,}8\pm 1{,}10$, c'est-à-dire $[-0{,}30\,;1{,}90]$. Il contient 0 : avec cinq observations seulement, on ne peut pas exclure une pente nulle, bien que la pente estimée soit positive. Avec 50 observations de même dispersion, $n\,\widetilde{\textbf{Var}}(\textbf{X})$ serait dix fois plus grand et l'erreur-type divisée par $\sqrt{10}\approx 3{,}16$, soit environ $0{,}11$ ; avec $t_{0{,}025}(48)\approx 2{,}01$, l'intervalle deviendrait $0{,}8\pm 0{,}22$, qui exclut 0.
+\end{appli}

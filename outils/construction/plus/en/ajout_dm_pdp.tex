@@ -1,0 +1,14 @@
+% page B.2.4ip2
+\subsubsection{An average that can mislead}
+
+\begin{appli}
+A decision tree predicts a customer's purchase amount, in euros, from their age $x_1$ and a variable $x_2$ equal to 1 if they are a subscriber and 0 otherwise: the prediction is 10 if $x_1<30$; if $x_1\geq 30$, it is 16 for a subscriber and 10 for a non-subscriber. Four customers are used for the computation, two non-subscribers and two subscribers. The individual curves of the non-subscribers are constant, equal to 10; those of the subscribers are 10 before age 30 and 16 afterwards. The partial dependence function of age is their mean:
+$$\overline{f}_1(z)=\dfrac{10+10+10+10}{4}=10\quad\text{si}\quad z<30\qquad\overline{f}_1(z)=\dfrac{10+10+16+16}{4}=13\quad\text{si}\quad z\geq 30$$
+Read alone, it suggests that turning 30 increases purchases by 3 euros for everyone; the individual curves show that the increase is 6 euros for subscribers and zero for the others. The gap between the individual curves reveals the interaction between age and subscription.
+\end{appli}
+
+\subsubsection{The case of correlated variables}
+
+To compute partial dependence, the $j$-th variable of each individual is replaced by each value of a grid, for instance its deciles, without touching the other variables. When the $j$-th variable is correlated with the others, individuals that do not exist are thus created: in real estate, a 20 m² flat with six rooms. The model has never seen such points, and its predictions there are arbitrary.
+
+\emph{Accumulated local effects}, proposed by Apley and Zhu (2020), get around this difficulty. The domain of the variable is cut into intervals; in each interval, only the individuals whose variable belongs to it are retained, and the average change in their prediction is measured when the variable moves from the lower to the upper bound of the interval. These changes are then accumulated from one interval to the next. Each prediction is thus computed near really observed points.
