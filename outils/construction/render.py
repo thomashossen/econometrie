@@ -583,6 +583,7 @@ _TEX = _render_texts(_strings())
 # Typographie française dans les nœuds texte
 # ---------------------------------------------------------------------------
 from typo import NBSP, NNBSP, typo_text, typo_soup  # noqa: E402,F401
+import code_exos as CE  # noqa: E402
 
 
 def tx(s):
@@ -594,12 +595,17 @@ def tx(s):
         elif p.startswith('\\['):
             out.append('</p>' + _TEX.get((p[2:-2].strip(), True), H.escape(p)) + '<p>')
         else:
-            t = H.escape(typo_text(p, k > 0), quote=False)
-            # noms de fichiers, de commandes et d'arguments écrits \texttt{…} dans les données : en police de code
-            t = re.sub(r'\\texttt\{([^{}]*)\}', lambda m: '<code>%s</code>' % m.group(1).replace('\\_', '_'), t)
-            if k + 1 < len(parts) and parts[k + 1].startswith('\\(') and re.search(r'\s$', t) is None and t:
-                pass
-            out.append(t)
+            # code entre accents graves (`git push`, code_exos.py) : en police de code, à l'abri de la typographie
+            for j, q in enumerate(re.split(r'(`[^`\n]*`)', p)):
+                if q.startswith('`') and q.endswith('`') and len(q) > 1:
+                    # un fragment à plusieurs mots (commande) : classe cmd, son paragraphe est aligné à gauche (site.css)
+                    out.append('<code%s>%s</code>' % (' class="cmd"' if ' ' in q.strip('`').strip() else '',
+                                                      H.escape(q[1:-1], quote=False)))
+                    continue
+                t = H.escape(typo_text(q, k > 0 or j > 0), quote=False)
+                # noms de fichiers, de commandes et d'arguments écrits \texttt{…} dans les données : en police de code
+                t = re.sub(r'\\texttt\{([^{}]*)\}', lambda m: '<code>%s</code>' % m.group(1).replace('\\_', '_'), t)
+                out.append(t)
     return re.sub(r'<p>\s*</p>', '', ''.join(out))
 
 
@@ -900,6 +906,7 @@ def paras(s):
         codes.append(m.group(1).strip('\n'))
         return '\n\nZZCODE%dZZ\n\n' % (len(codes) - 1)
     s = re.sub(r'```\n?(.*?)```', garde, s, flags=re.S)
+    s = CE.marquer(s)
     s = re.sub(r'\n(?=\([a-h]\)\s)', '\n\n', s.strip())
     out, liste = [], None
 

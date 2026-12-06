@@ -437,8 +437,8 @@ r"""(a) For each individual, its nearest neighbour among the seven others is sou
 (c) We keep \(k=3\), whose cross-validation error is the lowest. The training error of the nearest neighbour rule is zero, since each individual, whose coordinates differ from those of the others, is its own nearest neighbour: it measures nothing of the quality of the predictions.
 
 (d) The side is \(0.01^{1/20}=10^{-0.1}\approx 0.79\). To gather only 1% of the individuals, nearly 80% of the range of each variable must be covered: the “nearest” neighbours are no longer close, and the method loses its meaning without first reducing the dimension.""")]
-TITRES['B.2.1kp2'] = ['choisir \\(k\\) par validation croisée à la main']
-TITRES_EN['B.2.1kp2'] = ['choosing \\(k\\) by cross-validation by hand']
+TITRES['B.2.1kp2'] = ['choisir le nombre de voisins par validation croisée à la main']
+TITRES_EN['B.2.1kp2'] = ['choosing the number of neighbours by cross-validation by hand']
 
 
 GL += [

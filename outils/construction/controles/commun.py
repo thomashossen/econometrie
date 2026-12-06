@@ -95,12 +95,17 @@ class _GitHubPages(_Silencieux):
         return super().send_head()
 
 
+class _Serveur(http.server.ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        pass                        # connexion coupée par le navigateur (BrokenPipeError) : sans importance
+
+
 @contextlib.contextmanager
 def serveur(github=False):
     """Serveur HTTP local sur un port libre ; renvoie l'adresse de base (avec /econometrie/ si github)."""
     port = _port_libre()
     classe = _GitHubPages if github else _Silencieux
-    srv = http.server.ThreadingHTTPServer(('127.0.0.1', port), functools.partial(classe, directory=SITE))
+    srv = _Serveur(('127.0.0.1', port), functools.partial(classe, directory=SITE))
     t = threading.Thread(target=srv.serve_forever, daemon=True)
     t.start()
     try:

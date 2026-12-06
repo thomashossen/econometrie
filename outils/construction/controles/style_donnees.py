@@ -5,7 +5,8 @@ corrigés détaillés), en français et en anglais :
 - « clef » et non « clé » ;
 - une formule centrée est annoncée par deux points et ne se termine pas par une ponctuation ;
 - virgule décimale en français, point décimal en anglais ; guillemets « » en français, “ ” en anglais ;
-- accolades équilibrées dans chaque formule.
+- accolades équilibrées dans chaque formule ;
+- aucune formule dans un titre d'exercice (les titres s'affichent sans rendu des formules).
 Usage : python3 style_donnees.py"""
 import re
 import sys
@@ -21,6 +22,10 @@ def pb(lab, langue, quoi, ctx=''):
 
 
 for lab, langue, t, genre in textes():
+    if genre == 'titre':
+        if re.search(r'\\\(|\\\[|\$', t):
+            pb(lab, langue, 'formule dans un titre d’exercice', t)
+        continue
     u = re.sub(r'```.*?```', ' CODE ', t, flags=re.S)
     u = re.sub(r'\\\[.*?\\\]', ' FORMULE ', u, flags=re.S)
     if genre == 'texte':

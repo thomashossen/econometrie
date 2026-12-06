@@ -176,6 +176,8 @@ details.repli.corrige > summary svg { stroke: var(--accent); }
 /* Encadrés éditoriaux (sans cadre) */
 .bloc { margin: 32px 0; }
 .bloc > .etiquette { font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--accent); margin: 0 0 8px; line-height: 20px; }
+/* titre d'exercice : aligné à gauche, sans césure (justifié, un titre long s'étirait sur téléphone) */
+.prose .bloc > p.etiquette { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
 .bloc.retenir { background: var(--soft); border-radius: 14px; padding: 20px 24px; }
 
 /* ---------- Code, tableaux, figures, notes ---------- */
@@ -532,6 +534,8 @@ pre[hidden], .lab-r[hidden], .lab-py[hidden] { display: none; }
 .katex { position: relative; }
 /* Code en ligne : coupure possible des adresses et appels longs */
 .prose p code, .prose li code, .prose td code { overflow-wrap: anywhere; }
+/* commande à plusieurs mots (exercices) : son paragraphe est aligné à gauche, pour que la justification n'en étire pas les espaces */
+.prose p:has(code.cmd), .prose li:has(code.cmd) { text-align: left; }
 .prose p, .prose li { overflow-wrap: break-word; }
 details.repli > summary { max-width: 100%; flex-wrap: wrap; }
 /* Formule en ligne plus large que la colonne (téléphone) : site.js la place sur une ligne qui défile */

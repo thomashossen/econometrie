@@ -30,7 +30,7 @@ Le code de sortie vaut 1 dès qu'un contrôle lancé trouve un problème.
 | francais | `francais_restant.py` | aucun texte français dans la version anglaise (hors titres d'ouvrages cités, liste `ADMIS`) |
 | traductions | `traductions.py` | textes des figures et entraînements sans entrée dans `i18n/en/js.dico` ; après une construction : unités du cours et données sans traduction, anomalies de `i18n/verifier.py`, unités non traduites des pages anglaises affichées |
 | formules | `formules_katex.py` | chaque formule des exercices, questions, points à retenir et corrigés détaillés se compile avec KaTeX |
-| style | `style_donnees.py` | règles de rédaction de ces données : pas de phrase qui commence par une formule, « clef », formule centrée annoncée par deux points et sans ponctuation, virgule décimale en français et point en anglais, guillemets, accolades équilibrées |
+| style | `style_donnees.py` | règles de rédaction de ces données : pas de phrase qui commence par une formule, « clef », formule centrée annoncée par deux points et sans ponctuation, virgule décimale en français et point en anglais, guillemets, accolades équilibrées, aucune formule dans un titre d'exercice (les titres s'affichent sans rendu des formules) |
 | entrainements | `entrainements.py` | chaque entraînement, tiré sur 200 graines en français et en anglais, ne produit ni réponse infinie ni « undefined », « NaN », « Infinity » |
 | debordements | `debordements.py` | aucune page des cours ne déborde horizontalement à 390 pixels de large |
 | ponctuation | `ponctuation.py` | après une formule, aucune ponctuation ne commence une ligne ; aucune parenthèse ouvrante ne reste seule en fin de ligne |

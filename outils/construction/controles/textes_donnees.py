@@ -1,7 +1,8 @@
 """Textes des données rédigées pour le site (exercices, questions, points à retenir, corrigés détaillés), en
 français et en anglais, pour les contrôles de formules et de style. textes() renvoie des triplets
 (étiquette, langue, texte, genre), le genre valant « option » pour une réponse
-proposée d'une question (qui peut commencer par une formule) et « texte » sinon ; les textes anglais sont pris tels que le site les affiche (audit_en.en)."""
+proposée d'une question (qui peut commencer par une formule), « titre » pour un titre d'exercice (affiché
+sans rendu des formules) et « texte » sinon ; les textes anglais sont pris tels que le site les affiche (audit_en.en)."""
 import importlib.util
 import os
 
@@ -24,8 +25,15 @@ def textes():
     CD = _module('corriges_detailles')
     DM = _module('dm_donnees_controle', os.path.join('dm', 'dm_donnees.py'))
     out = []
+    ET = _module('exercices_titres')
+    for page, L in ET.TITRES.items():               # titres des exercices rédigés pour le site
+        out += [('titre %s' % page, 'fr', t, 'titre') for t in L]
+    for langue, T in (('fr', DM.TITRES), ('en', DM.TITRES_EN)):
+        for page, L in T.items():
+            out += [('titre %s' % page, langue, t, 'titre') for t in L]
     for e in X.E:                                   # exercices de fin de page (dont exos_denses et les fiches)
         lab = 'exercice %s « %s »' % (e['page'], e['titre'][:40])
+        out += [(lab, 'fr', e['titre'], 'titre'), (lab, 'en', e.get('titre_en', ''), 'titre')]
         out += [(lab, 'fr', e['enonce'], 'texte'), (lab, 'fr', e['corrige'], 'texte'),
                 (lab, 'en', en(e['enonce_en']), 'texte'), (lab, 'en', en(e['corrige_en']), 'texte')]
     for langue, Q in (('fr', X.QCM), ('en', X.QCM_EN)):   # questions de compréhension ajoutées

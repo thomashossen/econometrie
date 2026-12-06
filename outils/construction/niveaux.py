@@ -31,6 +31,14 @@ def _explicites():
 
 EXPLICITES = _explicites()
 
+# niveaux fixés par l'auteur (6 décembre 2026) quand l'estimation se trompe : (page, titre en minuscules) -> niveau
+FORCES = {
+    ('1.1.3', 'coupe transversale, série temporelle ou panel'): 1,
+    ('1.2.1', 'somme de matrices et multiplication par un scalaire'): 1,
+    ('1.2.1', "matrice identité et puissances d'une matrice"): 2,
+    ('1.3.2', 'convexité de la fonction carré et du logarithme'): 1,
+}
+
 
 def _mots(html):
     t = re.sub(r'<[^>]+>', ' ', html or '')
@@ -73,6 +81,8 @@ def niveau(num, rang, titre, enonce, corrige):
         if n is not None:
             return n
     n = EXPLICITES.get((num, titre))
+    if n is None:
+        n = FORCES.get((num, (titre or '').strip().lower().replace('’', "'")))
     if n is None:
         n = estimer(enonce, corrige)
     if LANG == 'fr':
