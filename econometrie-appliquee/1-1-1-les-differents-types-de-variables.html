@@ -23,14 +23,16 @@
 <a href="../econometrie-appliquee/1-1-1-les-differents-types-de-variables.html" aria-current="page">Les différents types de variables</a>
 <a href="../econometrie-appliquee/1-1-2-introduction-a-la-gestion-des-bases-de-donnees.html">Introduction à la gestion des bases de données</a>
 <a href="../econometrie-appliquee/1-1-3-statistiques-elementaires-avec-r-et-python.html">Statistiques élémentaires avec R et Python</a>
+<a href="../econometrie-appliquee/1-1-4-representations-graphiques.html">Représentations graphiques</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Régressions linéaires et séries temporelles</a>
 <div class="subs">
 <a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Deux premières régressions</a>
-<a href="../econometrie-appliquee/1-2-2-modele-multiple-et-tests-statistiques-usuels.html">Modèle multiple et tests statistiques usuels</a>
-<a href="../econometrie-appliquee/1-2-3-quelques-mots-sur-les-series-temporelles.html">Quelques mots sur les séries temporelles</a>
-<a href="../econometrie-appliquee/1-2-4-stationnarite-et-application-aux-cours-du-bitcoin.html">Stationnarité et application aux cours du Bitcoin</a>
+<a href="../econometrie-appliquee/1-2-2-un-modele-multiple-donnees-et-estimation.html">Un modèle multiple : données et estimation</a>
+<a href="../econometrie-appliquee/1-2-3-tests-statistiques-et-verification-du-modele.html">Tests statistiques et vérification du modèle</a>
+<a href="../econometrie-appliquee/1-2-4-quelques-mots-sur-les-series-temporelles.html">Quelques mots sur les séries temporelles</a>
+<a href="../econometrie-appliquee/1-2-5-stationnarite-et-application-aux-cours-du-bitcoin.html">Stationnarité et application aux cours du Bitcoin</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie-appliquee/1-3-etude-des-jeux-olympiques-de-tokyo-de-2020.html">Étude des Jeux olympiques de Tokyo de 2020</a>
@@ -137,6 +139,7 @@
 <main class="page" id="contenu"><article class="article">
 <div class="fil"><a href="../econometrie-appliquee/chapitre-1.html">Chapitre 1 · Apprendre à coder en R et en Python</a> · 1.1.1</div><h1 class="titre">Les différents types de variables</h1>
 <div class="prose">
+<h2 id="opérations-arithmétiques"><span class="hn">1.1.1.1</span> Opérations arithmétiques</h2>
 <p><code>R</code> et <code>Python</code> sont des langages informatiques qui gèrent plusieurs types de données. Les données peuvent être des nombres entiers ou réels (<code>numeric</code>), du texte ou « chaînes de caractères » (<code>character</code>), systématiquement encadré par des guillemets (qu’elles soient simples ou doubles), des booléens (<code>logical</code>), c’est-à-dire des assertions ou bien vraies (valeur <code>TRUE</code>), ou bien fausses (valeur <code>FALSE</code> ; <code>True</code> et <code>False</code> en <code>Python</code>), mais aussi des structures plus complexes comme des bases de données, c’est-à-dire des tableaux de données avec un nombre fini de colonnes (« variables ») et de lignes (« individus » au sens statistique). De façon générale, le type d’une donnée <code>X</code> s’obtient par la commande <code>class(X)</code> en <code>R</code>, <code>type(X)</code> en <code>Python</code>. Attention à être rigoureux dans le code pour éviter notamment les erreurs de type : si une variable est mal spécifiée, alors le code renverra une erreur. Par exemple, si l’on écrit <code>bonjour</code> sans les guillemets, le programme comprend la variable nommée <code>bonjour</code> et non une chaîne de caractères. Ainsi, si la variable <code>bonjour</code> n’a pas été définie au préalable, le programme renverra une erreur. Noter que l’on ne peut pas nommer une variable comme on le veut : on ne commence pas par un chiffre ou un symbole spécial (<code>2020ESG</code> ou <code>@OP</code> sont des noms interdits par exemple), on n’utilise pas comme nom des mots réservés du langage (<code>if</code>, <code>while</code>, etc.). Par ailleurs, pour afficher une opération ou un résultat sur la console, lorsqu’on exécute un code, on peut utiliser la commande <code>print(X)</code>, où <code>X</code> est la variable que l’on souhaite afficher ; si deux variables <code>X</code> et <code>Y</code> (ou plus) doivent être imprimées les unes à la suite des autres, on utilise alors la commande <code>cat(X,Y)</code> en <code>R</code>, <code>print(X, Y)</code> en <code>Python</code>. Les commentaires enfin, qui ne sont donc pas lus par la console, débutent par le symbole <code>#</code> : n’oubliez pas de commenter (même à l’excès) votre code afin de le rendre lisible pour les autres, mais aussi pour vous (il est difficile de s’y retrouver dans un programme de plusieurs milliers de lignes de codes si celui-ci n’est pas convenablement structuré).</p>
 <div class="bloc code"><p class="etiquette"><span class="lab-r">Application informatique</span><span class="lab-py" hidden="">Application informatique</span><span aria-label="Langage du code" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
 <p>Tapez sur la console les commandes qui suivent. Que remarquez-vous quant à la nature des variables en présence ?</p>
@@ -150,7 +153,6 @@ type("bonjour")  # str : une chaîne de caractères
 type(2 &lt; 3)      # bool : un booléen
 type([1, 2, 3])  # list : une liste (numpy.array([1, 2, 3]) pour un vecteur numérique)</code></pre>
 </div>
-<h2 id="opérations-arithmétiques"><span class="hn">1.1.1.1</span> Opérations arithmétiques</h2>
 <p>Pour la gestion de l’arithmétique et des opérations de base, <code>R</code> comme <code>Python</code> fonctionnent comme une calculatrice ; sauf que c’est une calculatrice qui peut garder des éléments en mémoire. On peut ainsi affecter à une variable une valeur. Par exemple, si j’écris <code>M = 2.0</code> puis que je demande <code>M + 3</code>, alors le programme renverra le réel <code>5.0</code>. Par ailleurs, la commande <code>round(x, p)</code>, où <code>x</code> est un réel et <code>p</code> un entier naturel, permet d’arrondir le réel <code>x</code> à <code>p</code> chiffres après la virgule.</p>
 <div class="bloc code"><p class="etiquette"><span class="lab-r">Application informatique</span><span class="lab-py" hidden="">Application informatique</span><span aria-label="Langage du code" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
 <p>Exécutez sur la console les commandes suivantes pour comprendre comment le langage traite les opérations arithmétiques et mathématiques de base :</p>
@@ -266,8 +268,8 @@ print(w[1])                   # Deuxième terme : en Python, les indices commenc
 <aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#opérations-arithmétiques">1.1.1.1 Opérations arithmétiques</a></li><li><a href="#les-booléens">1.1.1.2 Les booléens</a></li><li><a href="#les-chaînes-de-caractères">1.1.1.3 Les chaînes de caractères</a></li><li><a href="#les-vecteurs">1.1.1.4 Les vecteurs</a></li><li><a href="#a-retenir">À retenir</a></li><li><a href="#comprehension">Questions de compréhension</a></li><li><a href="#exercices">Exercices</a></li></ol></aside></main>
 </div>
 <footer class="pied">© Thomas Hossen · Tous droits réservés</footer>
-<script src="../assets/js/donnees.js?v=f56ab158"></script>
-<script src="../assets/js/glossaire-donnees.js?v=7c595cb1"></script>
+<script src="../assets/js/donnees.js?v=5a66ab24"></script>
+<script src="../assets/js/glossaire-donnees.js?v=3205577b"></script>
 <script src="../assets/js/site.js?v=226d5d47"></script>
 </body>
 </html>

@@ -64,9 +64,34 @@ def corrige(src):
     return ''.join(out)
 
 
+_APPLI_EN_TETE = re.compile(r'(<(h[23]) id="[^"]*"><span class="hn">[^<]*</span>(?:(?!</h[23]>).)*</\2>\s*)'
+                            r'<div class="bloc appli"><p class="etiquette">[^<]*</p>\s*', re.S)
+_DIV = re.compile(r'<(/?)div\b')
+
+
+def sans_etiquette(src):
+    """Un exemple qui forme à lui seul une partie numérotée (titre « 2.2.2.2 Un calcul pas à pas » suivi
+    immédiatement d'un environnement appli) n'a pas besoin de l'étiquette « Exemple d'application » : le titre
+    de la partie l'annonce déjà. On retire l'étiquette et l'on dégage le contenu de son bloc."""
+    while True:
+        m = _APPLI_EN_TETE.search(src)
+        if not m:
+            return src
+        prof, j = 1, m.end()
+        for d in _DIV.finditer(src, m.end()):
+            prof += -1 if d.group(1) else 1
+            if prof == 0:
+                j = d.start()
+                break
+        else:
+            return src
+        fin = src.index('>', j) + 1
+        src = src[:m.start()] + m.group(1) + src[m.end():j] + src[fin:]
+
+
 def passe(f):
     src = open(f, encoding='utf-8').read()
-    neuf = corrige(src)
+    neuf = corrige(sans_etiquette(src))
     if neuf == src:
         return False
     open(f, 'w', encoding='utf-8').write(neuf)

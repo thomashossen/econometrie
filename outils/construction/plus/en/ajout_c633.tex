@@ -1,0 +1,10 @@
+% page 6.3.3
+\subsubsection{Differencing just enough and forecasting an ARIMA(1,1,0)}
+
+The order $d$ is chosen by differencing the series until a Dickey-Fuller test rejects the unit root. Differencing once too often is not without consequences. If $X_t$ is already a white noise with variance $\sigma^2$, its difference $\Delta X_t=v_t-v_{t-1}$ is a non-invertible moving average, with variance $2\sigma^2$ and first-order autocovariance equal to $-\sigma^2$: its first-order autocorrelation is $-0{,}5$. A first-order autocorrelation close to $-0{,}5$ on the differenced series is therefore the classic sign of over-differencing.
+
+\begin{appli}
+Assume that $\Delta X_t=0{,}5\,\Delta X_{t-1}+v_t$, with $X_T=100$ and $X_{T-1}=98$, hence $\Delta X_T=2$. The forecast differences decrease geometrically: $1$, then $0{,}5$, then $0{,}25$. Cumulating them from $X_T$, the forecasts are $101$ one step ahead, $101{,}5$ two steps ahead and $101{,}75$ three steps ahead; the forecast of the level settles towards $100+2\times(0{,}5+0{,}25+\cdots)=102$. The uncertainty, however, does not settle. The two-step error is $1{,}5\,v_{T+1}+v_{T+2}$, with variance:
+$$\left(1{,}5^2+1\right)\sigma^2=3{,}25\,\sigma^2$$
+and the variance keeps growing with the horizon: the forecast of an integrated process settles on a level, but its interval widens without limit.
+\end{appli}

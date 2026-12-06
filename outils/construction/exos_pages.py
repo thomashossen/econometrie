@@ -1394,7 +1394,7 @@ hence \(\text{\textbf{Var}}(\overline{u})=460/20^2=1{,}15\). Without correlation
 
 (c) The assumption of no correlation between the errors is violated. The 20 pupils bring less independent information than 20 independent observations: the usual standard errors, computed as if the errors were uncorrelated, are too small, and an effect is too often found significant. This is corrected with standard errors clustered by class.""")
 
-ex('B.1.2b', 'détecter une émotion n’est pas la ressentir',
+ex('B.1.2c', 'détecter une émotion n’est pas la ressentir',
    r"""(a) Parmi les tâches suivantes, lesquelles relèvent de l'informatique affective telle que la décrit le cours, et laquelle supposerait une intelligence artificielle forte ?
 - Reconnaître un sourire sur une vidéo.
 - Adapter le ton d'un assistant vocal à la colère détectée chez l'utilisateur.

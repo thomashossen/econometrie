@@ -226,9 +226,9 @@ for i, (k, v) in enumerate(C.COURSES.items()):
     chs = chapitres_du_cours(k)
     lis = ''.join('<li><a href="%s"><span>%s</span>%s</a></li>' % (u, H.escape(n), H.escape(t)) for n, t, u in chs)
     cartes.append('<article class="ah-carte"><div class="ah-idx">0%d</div><h3><a href="%s">%s</a></h3>'
-                  '<p>%s</p><div class="ah-meta">%d %s · %d pages</div><ol class="ah-chap">%s</ol>'
+                  '<p>%s</p><ol class="ah-chap">%s</ol>'
                   '<a class="ah-go" href="%s">%s →</a></article>' % (
-                      i + 1, R.first_url(k), v['titre'], H.escape(v['desc']), len(chs), _('chapitres'), nb_pages(k), lis, R.first_url(k), _('Commencer')))
+                      i + 1, R.first_url(k), v['titre'], H.escape(v['desc']), lis, R.first_url(k), _('Commencer')))
 n_qcm = sum(c['n'] for c in comp)
 chiffres = [(str(sum(nb_pages(k) for k in C.COURSES)), _('pages de cours')), (str(len(gens)), _('générateurs d’exercices')),
             (str(n_qcm), _('questions de compréhension')), (str(len(GLOSS)), _('définitions au glossaire'))]
@@ -238,7 +238,6 @@ common_page('index.html', _('Accueil'), None, '''
 <p class="ah-sur">%s</p>
 <h1>%s</h1>
 <p class="ah-chapeau">%s</p>
-<div class="ah-actions"><a class="bouton bleu" href="%s">%s</a><a class="bouton" href="revisions.html">%s</a></div>
 </div>
 %s
 </section>
@@ -253,7 +252,7 @@ common_page('index.html', _('Accueil'), None, '''
 </div>
 ''' % (_('Licence 3 · Master 1'), _('Économétrie, intelligence artificielle, data mining et économétrie appliquée'),
        _('De la théorie à la pratique : modéliser, tester et prévoir à partir des données.'),
-       R.first_url('econometrie'), _('Commencer l’économétrie'), _('Préparer un examen'), figure_accueil(),
+       figure_accueil(),
        _('Les cours'), ''.join(cartes), _('Pour s’entraîner'),
        _('Exercices'), _('Problèmes, exercices, questions de compréhension et entraînements, filtrés par épreuve.'),
        _('Révisions'), _('Le programme de chaque épreuve et les démonstrations à savoir refaire.'),

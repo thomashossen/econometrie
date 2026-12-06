@@ -1,0 +1,10 @@
+% page 6.3.3
+\subsubsection{Différencier juste ce qu’il faut et prévoir un ARIMA(1,1,0)}
+
+Le choix de l'ordre $d$ se fait en différenciant la série jusqu'à ce qu'un test de Dickey et Fuller rejette la racine unitaire. Différencier une fois de trop n'est pas sans conséquence. Si $X_t$ est déjà un bruit blanc de variance $\sigma^2$, sa différence $\Delta X_t=v_t-v_{t-1}$ est une moyenne mobile non inversible, de variance $2\sigma^2$ et d'autocovariance d'ordre 1 égale à $-\sigma^2$ : son autocorrélation d'ordre 1 vaut $-0{,}5$. Une autocorrélation d'ordre 1 proche de $-0{,}5$ sur la série différenciée est donc le signe classique d'une différenciation excessive.
+
+\begin{appli}
+On suppose que $\Delta X_t=0{,}5\,\Delta X_{t-1}+v_t$, avec $X_T=100$ et $X_{T-1}=98$, donc $\Delta X_T=2$. Les différences prévues décroissent géométriquement : $1$, puis $0{,}5$, puis $0{,}25$. En les cumulant à partir de $X_T$, on prévoit $101$ à un pas, $101{,}5$ à deux pas et $101{,}75$ à trois pas ; la prévision du niveau se stabilise vers $100+2\times(0{,}5+0{,}25+\cdots)=102$. L'incertitude, elle, ne se stabilise pas. L'erreur à deux pas vaut $1{,}5\,v_{T+1}+v_{T+2}$, de variance :
+$$\left(1{,}5^2+1\right)\sigma^2=3{,}25\,\sigma^2$$
+et la variance continue de croître avec l'horizon : la prévision d'un processus intégré se fixe sur un niveau, mais son intervalle s'élargit sans limite.
+\end{appli}

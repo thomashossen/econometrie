@@ -23,14 +23,16 @@
 <a href="../econometrie-appliquee/1-1-1-les-differents-types-de-variables.html" aria-current="page">The different types of variables</a>
 <a href="../econometrie-appliquee/1-1-2-introduction-a-la-gestion-des-bases-de-donnees.html">Introduction to handling databases</a>
 <a href="../econometrie-appliquee/1-1-3-statistiques-elementaires-avec-r-et-python.html">Elementary statistics with R and Python</a>
+<a href="../econometrie-appliquee/1-1-4-representations-graphiques.html">Graphical representations</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Linear regressions and time series</a>
 <div class="subs">
 <a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Two first regressions</a>
-<a href="../econometrie-appliquee/1-2-2-modele-multiple-et-tests-statistiques-usuels.html">Multiple model and usual statistical tests</a>
-<a href="../econometrie-appliquee/1-2-3-quelques-mots-sur-les-series-temporelles.html">A few words on time series</a>
-<a href="../econometrie-appliquee/1-2-4-stationnarite-et-application-aux-cours-du-bitcoin.html">Stationarity and application to Bitcoin prices</a>
+<a href="../econometrie-appliquee/1-2-2-un-modele-multiple-donnees-et-estimation.html">A multiple model: data and estimation</a>
+<a href="../econometrie-appliquee/1-2-3-tests-statistiques-et-verification-du-modele.html">Statistical tests and checking the model</a>
+<a href="../econometrie-appliquee/1-2-4-quelques-mots-sur-les-series-temporelles.html">A few words on time series</a>
+<a href="../econometrie-appliquee/1-2-5-stationnarite-et-application-aux-cours-du-bitcoin.html">Stationarity and application to Bitcoin prices</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie-appliquee/1-3-etude-des-jeux-olympiques-de-tokyo-de-2020.html">A study of the 2020 Tokyo Olympic Games</a>
@@ -137,6 +139,7 @@
 <main class="page" id="contenu"><article class="article">
 <div class="fil"><a href="../econometrie-appliquee/chapitre-1.html">Chapter 1 · Learning to code in R and Python</a> · 1.1.1</div><h1 class="titre">The different types of variables</h1>
 <div class="prose">
+<h2 id="arithmetic-operations"><span class="hn">1.1.1.1</span> Arithmetic operations</h2>
 <p><code>R</code> and <code>Python</code> are computer languages that handle several types of data. Data can be integers or real numbers (<code>numeric</code>), text or “character strings” (<code>character</code>), always enclosed in quotation marks (single or double), Booleans (<code>logical</code>), that is, assertions that are either true (value <code>TRUE</code>) or false (value <code>FALSE</code>; <code>True</code> and <code>False</code> in <code>Python</code>), but also more complex structures such as databases, that is, data tables with a finite number of columns (“variables”) and rows (“individuals” in the statistical sense). In general, the type of a datum <code>X</code> is obtained with the command <code>class(X)</code> in <code>R</code>, <code>type(X)</code> in <code>Python</code>. Be rigorous in your code, in particular to avoid type errors: if a variable is badly specified, the code will return an error. For example, if we write <code>hello</code> without quotation marks, the program understands the variable named <code>hello</code> and not a character string. Thus, if the variable <code>hello</code> has not been defined beforehand, the program will return an error. Note that a variable cannot be named any way we like: a name does not start with a digit or a special symbol (<code>2020ESG</code> or <code>@OP</code> are forbidden names, for example), and reserved words of the language (<code>if</code>, <code>while</code>, etc.) are not used as names. Moreover, to display an operation or a result in the console when running code, we can use the command <code>print(X)</code>, where <code>X</code> is the variable we want to display; if two (or more) variables <code>X</code> and <code>Y</code> must be printed one after the other, we then use the command <code>cat(X,Y)</code> in <code>R</code>, <code>print(X, Y)</code> in <code>Python</code>. Finally, comments, which are therefore not read by the console, start with the symbol <code>#</code>: do not forget to comment your code (even excessively) to make it readable for others, but also for yourself (it is hard to find one’s way in a program of several thousand lines of code if it is not properly structured).</p>
 <div class="bloc code"><p class="etiquette"><span class="lab-r">Computer application</span><span class="lab-py" hidden="">Computer application</span><span aria-label="Programming language" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
 <p>Type the following commands in the console. What do you notice about the nature of the variables involved?</p>
@@ -150,7 +153,6 @@ type("hello")  # str: a character string
 type(2 &lt; 3)      # bool: a Boolean
 type([1, 2, 3])  # list: a list (numpy.array([1, 2, 3]) for a numeric vector)</code></pre>
 </div>
-<h2 id="arithmetic-operations"><span class="hn">1.1.1.1</span> Arithmetic operations</h2>
 <p>For arithmetic and basic operations, both <code>R</code> and <code>Python</code> work like a calculator; except that it is a calculator that can keep elements in memory. We can thus assign a value to a variable. For example, if I write <code>M = 2.0</code> and then ask for <code>M + 3</code>, the program will return the real number <code>5.0</code>. Moreover, the command <code>round(x, p)</code>, where <code>x</code> is a real number and <code>p</code> a natural number, rounds the real number <code>x</code> to <code>p</code> decimal places.</p>
 <div class="bloc code"><p class="etiquette"><span class="lab-r">Computer application</span><span class="lab-py" hidden="">Computer application</span><span aria-label="Programming language" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
 <p>Run the following commands in the console to understand how the language handles basic arithmetic and mathematical operations:</p>
@@ -266,8 +268,8 @@ print(w[1])                   # Second term: in Python, indices start at 0</code
 <aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#arithmetic-operations">1.1.1.1 Arithmetic operations</a></li><li><a href="#booleans">1.1.1.2 Booleans</a></li><li><a href="#character-strings">1.1.1.3 Character strings</a></li><li><a href="#vectors">1.1.1.4 Vectors</a></li><li><a href="#a-retenir">Key points</a></li><li><a href="#comprehension">Comprehension questions</a></li><li><a href="#exercices">Exercises</a></li></ol></aside></main>
 </div>
 <footer class="pied">© Thomas Hossen · All rights reserved</footer>
-<script src="../assets/js/donnees.js?v=1136bcac"></script>
-<script src="../assets/js/glossaire-donnees.js?v=e6e5195f"></script>
+<script src="../assets/js/donnees.js?v=c025b807"></script>
+<script src="../assets/js/glossaire-donnees.js?v=db77d4c8"></script>
 <script src="../../assets/js/site.js?v=226d5d47"></script>
 </body>
 </html>

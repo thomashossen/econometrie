@@ -914,14 +914,14 @@ Qualifier chaque corrélation selon les seuils de Cohen. Quel couple pose probl�
 (c) La variance empirique \(\frac{1}{n}\sum(X_i-\overline{\textbf{X}}_n)^2\) a pour espérance \(\frac{n-1}{n}\sigma^2\) : elle est biaisée, mais converge vers \(\sigma^2\). L'absence de biais et la convergence sont deux propriétés distinctes."""),
     ],
     '5.2.2': [
-        (r"""Dans le modèle \(Y_i=a+bX_i+u_i\), le régresseur \(X\) est endogène. On dispose d'un instrument \(Z\), avec \(\widetilde{\textbf{Cov}}(Z,Y)=3\) et \(\widetilde{\textbf{Cov}}(Z,X)=1{,}5\).
+        (r"""Dans le modèle \(Y_i=a+bX_i+u_i\), le régresseur \(X\) est endogène. On dispose d'un instrument \(Z\), avec \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{Y})=3\) et \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{X})=1{,}5\).
 
 (a) Calculer l'estimateur des variables instrumentales de \(b\).
 
-(b) Quelles conditions l'instrument doit-il remplir ? Que se passe-t-il si \(\widetilde{\textbf{Cov}}(Z,X)\) est proche de 0 ?""",
-         r"""(a) On a \(\widehat{b}_{\text{IV}}=\frac{\widetilde{\textbf{Cov}}(Z,Y)}{\widetilde{\textbf{Cov}}(Z,X)}=2\).
+(b) Quelles conditions l'instrument doit-il remplir ? Que se passe-t-il si \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{X})\) est proche de 0 ?""",
+         r"""(a) On a \(\widehat{b}_{\text{IV}}=\frac{\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{Y})}{\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{X})}=2\).
 
-(b) L'instrument doit être exogène (non corrélé à la perturbation) et pertinent (corrélé au régresseur endogène). Si \(\widetilde{\textbf{Cov}}(Z,X)\) est proche de 0, l'instrument est faible : l'estimateur devient très imprécis, le dénominateur amplifiant la moindre variation de \(\widetilde{\textbf{Cov}}(Z,Y)\)."""),
+(b) L'instrument doit être exogène (non corrélé à la perturbation) et pertinent (corrélé au régresseur endogène). Si \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{X})\) est proche de 0, l'instrument est faible : l'estimateur devient très imprécis, le dénominateur amplifiant la moindre variation de \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{Y})\)."""),
     ],
     '5.2.3': [
         (r"""On considère un marché décrit par une équation de demande \(Q_t=a_1+b_1P_t+u_t\) et une équation d'offre \(Q_t=a_2+b_2P_t+c_2W_t+v_t\), où \(W_t\) est une variable météorologique exogène.

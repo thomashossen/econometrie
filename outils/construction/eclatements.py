@@ -27,6 +27,12 @@ from dm_parties import ouverts  # noqa: E402
 
 # page -> [(partie qui ouvre la page, titre français ou None, titre anglais ou None)]
 ENFANTS = {
+    # intelligence artificielle, chapitre 1 (décembre 2026) : la page « De l'intelligence artificielle à l'IA générative »
+    # devient une section de deux pages
+    'B.1.3': [("L'intelligence artificielle, un champ de recherche", 'Intelligence artificielle et apprentissage automatique',
+               'Artificial intelligence and machine learning'),
+              ('Le traitement automatique du langage', "Du traitement du langage à l'IA générative",
+               'From language processing to generative AI')],
     'B.3.1': [("Cadre axiomatique de l'ANOVA et test de Levene d'homogénéité des variances", None, None),
               ("Test d'égalité des moyennes et tableau ANOVA", None, None),
               ("Exemple d'utilisation d'une ANOVA à un facteur", None, None)],
@@ -124,8 +130,9 @@ FRERES = {
                   coupes=[('Tests de Shapiro-Wilk et de Kolmogorov-Smirnov', 'Tester la normalité des perturbations',
                            'Testing the normality of the disturbances')]),
     '4.2.3': dict(coupes=[('La significativité globale', 'Significativité globale et test RESET', 'Overall significance and the RESET test')]),
-    'B.1.2': dict(coupes=[('De la difficulté de mimer la conscience phénoménale', 'Conscience phénoménale et émotions artificielles',
-                           'Phenomenal consciousness and artificial emotions')]),
+    'B.1.2': dict(coupes=[('De la difficulté de mimer la conscience phénoménale', 'Mimer la conscience phénoménale',
+                           'Mimicking phenomenal consciousness'),
+                          ('Comment doter une machine', 'Émotions et empathie artificielles', 'Artificial emotions and empathy')]),
     'IA2.1.2': dict(titre=('Rédaction, raisonnement et recherche d’information', 'Writing, reasoning and information retrieval'),
                     coupes=[("Le traitement de l'image", "Le traitement de l'image et les tokens", 'Image processing and tokens')]),
     'B.1.1': dict(coupes=[('Des maximes de la conversation', 'La conversation, un défi pour la machine', 'Conversation, a challenge for machines')]),
@@ -283,7 +290,11 @@ def eclater(pages):
             if len(liste) == 1:
                 q['body'] = intro + liste[0][1]
     ajouter_parties(out)
+    out = scinder_apres_parties(out, resume)
+    out = regrouper(out, resume)
+    out = inserer_nouvelles(out)
     ajouter_fins(out)
+    titres_en_tete(out)
     # exercices de l'ancienne annexe placés en fin de page : à la dernière page obtenue
     for q in out:
         if q.get('hote') in resume:
@@ -295,12 +306,14 @@ def eclater(pages):
             compte[q['sec']] = compte.get(q['sec'], 0) + 1
             q['aff'] = '%s.%d' % (q['sec'], compte[q['sec']])
     # intelligence artificielle : pages d'une même section (ou du chapitre 1) renumérotées dans l'ordre
-    compte = {}
+    compte, aff_de = {}, {}
     for q in out:
         if q['course'] == 'intelligence-artificielle' and q.get('niv') in ('section', 'sub') and '.' in (q.get('aff') or ''):
             cle = ('section', q.get('achap')) if q['niv'] == 'section' else ('sub', q.get('sec'))
             compte[cle] = compte.get(cle, 0) + 1
-            q['aff'] = '%s.%d' % (q['aff'].rsplit('.', 1)[0], compte[cle])
+            base = aff_de.get(q.get('sec')) if q['niv'] == 'sub' else None
+            q['aff'] = '%s.%d' % (base or q['aff'].rsplit('.', 1)[0], compte[cle])
+            aff_de[q['num']] = q['aff']
     return out, resume
 
 
@@ -352,14 +365,14 @@ def traductions():
     lignes = ['### Titres des pages créées par eclatements.py']
     manquants = []
     info = json.load(open(os.path.join(ICI, 'work', 'eclatements.json'), encoding='utf-8'))
-    paires = [tuple(t) for d in info.values() for t in d['titres']]
+    paires = [tuple(t) for d in info.values() for t in d['titres']] + [(v[1], v[2]) for v in NOUVELLES.values()]
     for fr, en in paires:
         en = en or en_partie(fr) or MANUELS.get(fr)
         if not en:
             manquants.append(fr)
             continue
         lignes.append('@@ T%s\n%s' % (D.cle(fr), en))
-    for num, liste in list(PARTIES.items()) + list(PRE_COUPES.items()):
+    for num, liste in list(PARTIES.items()) + list(PRE_COUPES.items()) + [(k, [(None,) + v]) for k, v in TETES.items()]:
         for _debut, fr, en in liste:
             for v in ('\\subsubsection{%s}' % fr, '\\subsubsection{%s}\n' % fr, '\\subsubsection{%s}\n\n' % fr):
                 lignes.append('@@ %s\n\\subsubsection{%s}' % (D.cle(v), en))
@@ -497,9 +510,10 @@ def _fins_apres():
     FINS_APRES.clear()
     for f in sorted(glob.glob(os.path.join(ICI, 'plus', 'ajout_*.tex'))):
         tete = open(f, encoding='utf-8').readline()
-        m = re.match(r'%\s*page\s+(\S+)', tete)
+        m = re.match(r'%\s*page\s+(\S+)(\s+avant)?', tete)
         assert m, 'ÉCLATEMENT : première ligne « %% page <identifiant> » attendue dans %s' % f
-        FINS_APRES.setdefault(m.group(1), []).append(f)
+        # « % page <identifiant> avant » : texte placé en tête de page (ouverture d'une introduction de section)
+        FINS_APRES.setdefault(m.group(1), []).append((f, bool(m.group(2))))
 
 
 def ajouter_fins(pages):
@@ -507,11 +521,143 @@ def ajouter_fins(pages):
     _fins_apres()
     vus = set()
     for p in pages:
-        for f in FINS_APRES.get(p.get('num'), []):
-            p['body'] = p['body'].rstrip() + '\n\n' + T.strip_comments(open(f, encoding='utf-8').read()).strip() + '\n'
+        for f, avant in FINS_APRES.get(p.get('num'), []):
+            texte = T.strip_comments(open(f, encoding='utf-8').read()).strip()
+            if avant:
+                p['body'] = texte + '\n\n' + p['body'].lstrip()
+            else:
+                p['body'] = p['body'].rstrip() + '\n\n' + texte + '\n'
+            if p.get('has_intro') is False:
+                p['has_intro'] = True          # section dont l'introduction est un ajout
             vus.add(p.get('num'))
     manquantes = set(FINS_APRES) - vus
     assert not manquantes, 'ÉCLATEMENT : pages inconnues pour les ajouts %s' % sorted(manquantes)
+
+
+# une page découpée en parties commence par le titre de sa première partie (décembre 2026, à la demande de l'auteur) :
+# le texte qui précède la première partie la rejoint ; quand les parties sont des ajouts (plus/ajout_*.tex,
+# plus/complement_*.tex) et que le texte d'origine n'en a pas, TETES donne le titre de la partie qui le contient
+TETES = {
+    '1.1.4': ('Le niveau attendu', 'The expected level'),
+    '2.2.2': ('Les estimateurs des moindres carrés ordinaires', 'The ordinary least squares estimators'),
+    '2.4.1': ("L'absence de biais des estimateurs", 'The unbiasedness of the estimators'),
+    '2.4.2': ('La variance des estimateurs', 'The variance of the estimators'),
+    '2.4.3': ('Le théorème de minimalité', 'The minimality theorem'),
+    '2.5.1': ("Un estimateur sans biais de la variance de l'aléa", 'An unbiased estimator of the error variance'),
+    '2.5.2': ('Les erreurs-types des estimateurs', 'The standard errors of the estimators'),
+    '2.5.3': ("L'espérance et la variance des résidus", 'The expectation and variance of the residuals'),
+    '3.2.1': ('Les estimateurs sous forme matricielle', 'The estimators in matrix form'),
+    '3.3.1': ("L'absence de biais des estimateurs", 'The unbiasedness of the estimators'),
+    '3.3.3': ('Le théorème de minimalité', 'The minimality theorem'),
+    '3.4.1': ("Un estimateur sans biais de la variance de l'aléa", 'An unbiased estimator of the error variance'),
+    '3.4.2': ('Les erreurs-types des estimateurs', 'The standard errors of the estimators'),
+    '3.4.3': ("L'espérance et la variance des résidus", 'The expectation and variance of the residuals'),
+    '3.8.4': ('Les modèles à indice', 'Index models'),
+    '4.2.5': ('La prévision et son intervalle', 'The forecast and its interval'),
+    '4.3.3': ('Le principe du test', 'The principle of the test'),
+    '4.5.1': ('La matrice des corrélations', 'The correlation matrix'),
+    'B.2.0p3': ("L'encodage disjonctif", 'One-hot encoding'),
+    'B.2.1bp1': ("Le principe d'AdaBoost", 'The principle of AdaBoost'),
+    'B.2.4ip2': ('La dépendance partielle', 'Partial dependence'),
+}
+
+
+def titres_en_tete(pages):
+    for p in pages:
+        if not p.get('body') or 'conclusion' in (p.get('title') or '').lower():
+            continue
+        intro, liste = parties(p['body'])
+        if not liste or '\\paragraph{' in intro:
+            continue
+        if not re.sub(r'\\(vspace|label)\{[^}]*\}|%[^\n]*|\s', '', intro):
+            continue
+        if p.get('num') in TETES:
+            p['body'] = '\\subsubsection{%s}\n\n%s' % (TETES[p['num']][0], p['body'].lstrip())
+        else:
+            (t, c), reste = liste[0], liste[1:]
+            p['body'] = ('\\subsubsection{%s}\n\n%s%s' % (t, intro.lstrip(), c) +
+                         ''.join('\\subsubsection{%s}\n%s' % (t2, c2) for t2, c2 in reste))
+
+
+# page -> (début du titre de la partie qui ouvre la nouvelle page, identifiant de la nouvelle page, titre français et
+# anglais de la nouvelle page, nouveau titre français et anglais de la page d'origine) : coupe d'une page obtenue par
+# éclatement une fois ses parties créées (PARTIES, BOITES), pour une page devenue trop longue (décembre 2026)
+APRES_PARTIES = {
+    'A.5.2p2': ('Les tests de significativit', 'A.5.2p2b', 'Tests statistiques et vérification du modèle',
+                "Statistical tests and checking the model", ('Un modèle multiple : données et estimation',
+                                                             'A multiple model: data and estimation')),
+}
+
+
+# sections créées pour regrouper des pages existantes, qui deviennent leurs sous-sections (intelligence artificielle,
+# chapitre 1, décembre 2026 : même profondeur de titres que les autres chapitres) : [(identifiant de la section,
+# (titre français, titre anglais), pages regroupées)] ; l'introduction de la section est un ajout (plus/ajout_intro_*.tex)
+REGROUPEMENTS = [
+    ('B.1.1s', ('Le langage et la conversation', 'Language and conversation'), ['B.1.1', 'B.1.1b']),
+    ('B.1.2s', ('Intelligence, conscience et émotions', 'Intelligence, consciousness and emotions'), ['B.1.2', 'B.1.2b', 'B.1.2c']),
+]
+
+
+# pages nouvelles, rédigées pour le site et insérées après une page existante de la même section : identifiant ->
+# (page qui précède, titre français, titre anglais) ; leur contenu est un ajout (plus/ajout_*.tex, « % page <identifiant> »)
+NOUVELLES = {
+    'A.5.1p4': ('A.5.1p3', 'Représentations graphiques', 'Graphical representations'),
+}
+
+
+def inserer_nouvelles(pages):
+    for num, (apres, tfr, ten) in NOUVELLES.items():
+        idx = next(i for i, q in enumerate(pages) if q.get('num') == apres)
+        modele = pages[idx]
+        q = nouvelle(modele, num, tfr, '', py_de=num)
+        q.pop('origine', None)
+        q['aff'] = '%s.%d' % (modele['aff'].rsplit('.', 1)[0], int(modele['aff'].rsplit('.', 1)[1]) + 1)
+        pages.insert(idx + 1, q)
+    return pages
+
+
+def regrouper(pages, resume):
+    for gid, (tfr, ten), membres in REGROUPEMENTS:
+        idx = next(i for i, q in enumerate(pages) if q.get('num') == membres[0])
+        modele = pages[idx]
+        g = nouvelle(modele, gid, tfr, '', niv='section', has_subs=True, has_intro=True)
+        g.pop('origine', None)
+        g.pop('py_de', None)
+        for q in pages:
+            if q.get('num') in membres:
+                q['niv'] = 'sub'
+                q['sec'] = gid
+        pages.insert(idx, g)
+        resume[gid] = dict(pages=list(membres), premier=membres[0], dernier=membres[-1], titres=[(tfr, ten)])
+    return pages
+
+
+def scinder_apres_parties(pages, resume):
+    out = []
+    for idx, q in enumerate(pages):
+        out.append(q)
+        d = APRES_PARTIES.get(q.get('num'))
+        if not d:
+            continue
+        intro, liste = parties(q['body'])
+        k = next((i for i, (t, _c) in enumerate(liste) if normal(t).startswith(normal(d[0]))), None)
+        assert k, 'ÉCLATEMENT : partie %s introuvable dans %s' % (d[0], q['num'])
+        q['body'] = intro + ''.join('\\subsubsection{%s}\n\n%s' % (t, c) for t, c in liste[:k])
+        q['title'] = d[4][0]
+        n = nouvelle(q, d[1], d[2], ''.join('\\subsubsection{%s}\n\n%s' % (t, c) for t, c in liste[k:]))
+        out.append(n)
+        for r in resume.values():
+            if q['num'] in r['pages']:
+                r['pages'].insert(r['pages'].index(q['num']) + 1, d[1])
+                if r['dernier'] == q['num']:
+                    r['dernier'] = d[1]
+                r['titres'] = list(r['titres']) + [tuple(d[4]), (d[2], d[3])]
+        # numéros affichés de la section recalculés : la nouvelle page décale les suivantes
+        freres = [x for x in out + pages[idx + 1:] if x.get('sec') == q.get('sec') and x.get('niv') == q.get('niv')]
+        base = q['aff'].rsplit('.', 1)[0]
+        for i, x in enumerate(freres, 1):
+            x['aff'] = '%s.%d' % (base, i)
+    return out
 
 
 def ajouter_parties(pages):
@@ -580,7 +726,7 @@ def _choix(textes_items, corps, minimum):
 
 # page d'origine -> {'retenir' | 'qcm' | 'fin' : {rang de l'élément : page imposée}}
 REPARTITION_FORCEE = {
-    'A.5.2': {'retenir': {0: 'A.5.2p2'}, 'qcm': {1: 'A.5.2p2', 3: 'A.5.2p1'}},
+    'A.5.2': {'retenir': {0: 'A.5.2p2'}, 'qcm': {1: 'A.5.2p2b', 2: 'A.5.2p2b', 3: 'A.5.2p1'}, 'fin': {0: 'A.5.2p2'}},
     'IA2.3.1': {'qcm': {0: 'IA2.3.1', 1: 'IA2.3.1'}},
     '4.2.3': {'fin': {1: '4.2.3b'}},
     # exercices de fin de page rattachés à la page qu'ils traitent (la réécriture détaillée des corrigés, en

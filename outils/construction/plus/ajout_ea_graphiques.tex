@@ -1,0 +1,137 @@
+% page A.5.1p4
+\subsubsection{Représenter la distribution d'une variable}
+
+Un bon graphique répond à une question précise. La première est presque toujours la même : comment se répartissent les valeurs d'une variable ? Pour une variable quantitative, l'\emph{histogramme} découpe l'étendue des valeurs en classes et représente l'effectif de chacune par la hauteur d'une barre. Le nombre de classes est un choix : trop peu de classes masquent la forme de la distribution, trop de classes la noient dans le bruit. La règle de Sturges en propose $1+\log_2 n$, soit environ 9 classes pour les 207 pays du fichier des Jeux olympiques de Tokyo ; il est toujours utile d'en essayer plusieurs.
+
+\begin{code}
+On importe le fichier des Jeux olympiques, puis on résume et on représente le nombre de médailles par pays.
+
+\begin{lstlisting}[firstnumber = 1]
+jo <- read.csv2("jeux-olympiques-2020.csv", header = TRUE) # Import (séparateur ; et virgule décimale)
+summary(jo$Medals)                                          # Résumé numérique
+hist(jo$Medals, breaks = 30, main = "", xlab = "Medals")    # Histogramme
+hist(log(1 + jo$Medals), breaks = 15, main = "", xlab = "log(1 + Medals)") # Après transformation
+\end{lstlisting}
+\end{code}
+
+\begin{center}
+\includegraphics[width=12cm]{00_images/ea_graph_hist}
+\end{center}
+
+L'histogramme de gauche est très asymétrique : 68~\% des pays n'ont obtenu aucune médaille, la médiane vaut 0, la moyenne $4{,}5$, et quelques pays dépassent 60 médailles, jusqu'aux 113 des États-Unis. Dans un tel cas, la moyenne décrit mal le pays typique, et l'histogramme écrase tout le détail près de 0. Le passage à $\log(1+x)$, à droite, étale les petites valeurs et rapproche les grandes : la forme de la distribution devient lisible. On ajoute 1 avant de prendre le logarithme, puisque le logarithme de 0 n'existe pas.
+
+La \emph{boîte à moustaches} résume une distribution en cinq nombres : la boîte va du premier au troisième quartile, un trait marque la médiane, les moustaches s'arrêtent à la dernière valeur située à moins de $1{,}5$ fois l'écart interquartile de la boîte, et les points au-delà sont représentés un à un. Elle sert surtout à comparer des groupes. Pour une variable qualitative, on représente les effectifs des modalités par un \emph{diagramme en barres}, dont l'axe doit commencer à 0 ; on évite les diagrammes circulaires, car l'œil compare mal des angles.
+
+\begin{code}
+On compare la répartition des médailles selon le niveau de développement des pays, puis on représente l'effectif de chaque niveau.
+
+\begin{lstlisting}[firstnumber = 1]
+boxplot(log(1 + Medals) ~ Development_tier, data = jo) # Boîtes à moustaches par groupe
+barplot(table(jo$Development_tier), ylab = "Effectif") # Diagramme en barres
+\end{lstlisting}
+\end{code}
+
+\begin{center}
+\includegraphics[width=12cm]{00_images/ea_graph_groupes}
+\end{center}
+
+La médiane est nulle dans les quatre groupes, du niveau de développement le plus faible (L) au plus élevé (H) : seule la hauteur des boîtes, c'est-à-dire le troisième quartile, les distingue. Un quart des pays riches ont obtenu au moins 7 médailles, un quart des pays à revenu intermédiaire supérieur (UM) au moins 4, alors que les trois quarts des pays des deux autres groupes n'en ont obtenu aucune. Le diagramme en barres rappelle que les groupes n'ont pas la même taille : 27 pays seulement dans le groupe L, contre 69 dans le groupe H.
+
+\subsubsection{Représenter la relation entre deux variables}
+
+Le \emph{nuage de points} place chaque individu selon ses valeurs de deux variables quantitatives. C'est le graphique à tracer avant toute régression : il montre si la relation est à peu près linéaire, si elle sature, et si quelques points isolés risquent de peser sur l'estimation. On peut y superposer la droite des moindres carrés.
+
+\begin{code}
+On représente le nombre de médailles en fonction du nombre d'athlètes engagés, avec la droite de régression, puis en fonction du produit intérieur brut par habitant, après passage au logarithme.
+
+\begin{lstlisting}[firstnumber = 1]
+plot(jo$Competitors, jo$Medals, xlab = "Competitors", ylab = "Medals") # Nuage de points
+reg <- lm(Medals ~ Competitors, data = jo)                  # Régression linéaire simple
+abline(reg, col = "red")                                    # Droite des MCO
+plot(log(jo$PIB_hab), log(1 + jo$Medals))                   # Nuage après passage au logarithme
+\end{lstlisting}
+\end{code}
+
+\begin{center}
+\includegraphics[width=12cm]{00_images/ea_graph_nuages}
+\end{center}
+
+Le nombre de médailles croît avec la taille de la délégation : la pente estimée vaut environ $0{,}118$, soit une médaille pour huit à neuf athlètes, et le coefficient de détermination atteint $0{,}76$. Mais le nuage montre aussi que la droite résume mal les petites délégations, nombreuses près de l'origine, et que trois pays s'en écartent nettement vers le haut. À droite, le logarithme du produit intérieur brut par habitant fait apparaître une relation positive, mais beaucoup plus dispersée. Un nuage de points montre une association, pas une causalité : la taille d'une délégation dépend elle-même de la force sportive d'un pays.
+
+Lorsque l'on dispose de plusieurs variables quantitatives, la \emph{matrice des corrélations} et la \emph{matrice de nuages de points} les comparent deux à deux. La première résume chaque relation par un nombre, la seconde la montre ; les deux se complètent, puisqu'un coefficient de corrélation ne mesure que la part linéaire d'une relation.
+
+\begin{code}
+On calcule les corrélations entre quatre variables, sur les pays pour lesquels aucune n'est manquante, puis on trace les nuages de points correspondants.
+
+\begin{lstlisting}[firstnumber = 1]
+vars <- jo[, c("PIB_hab", "Population", "Competitors", "Medals")]
+round(cor(vars, use = "complete.obs"), 2)                   # Matrice des corrélations
+pairs(vars)                                                 # Matrice de nuages de points
+\end{lstlisting}
+\end{code}
+
+Sur les 197 pays pour lesquels les quatre variables sont renseignées, la corrélation entre le nombre de médailles et la taille de la délégation vaut $0{,}87$, contre $0{,}45$ avec la population et $0{,}18$ seulement avec le produit intérieur brut par habitant. Ces corrélations deux à deux préparent le choix des variables explicatives de la régression multiple de l'étude de la section \lien{A.5.3}, et signalent les risques de multicolinéarité.
+
+\subsubsection{Représenter une évolution dans le temps}
+
+Une série temporelle se représente par une \emph{courbe}, avec le temps en abscisse. On y ajoute souvent une \emph{moyenne mobile}, qui lisse les fluctuations de court terme et fait apparaître la tendance. Pour une série dont les variations sont proportionnelles à son niveau, comme un prix, on représente aussi ses \emph{rendements}, c'est-à-dire les différences de ses logarithmes, qui se lisent comme des variations en pourcentage.
+
+\begin{code}
+On extrait un cours de clôture par jour de la série horaire du Bitcoin, on le représente avec sa moyenne mobile sur 30 jours, puis on représente les rendements quotidiens.
+
+\begin{lstlisting}[firstnumber = 1]
+btc <- read.csv2("BTCUSDT_1h.csv", header = TRUE, sep = ",", dec = ".") # Import
+p <- btc$Close[seq(1, nrow(btc), by = 24)]                  # Un cours par jour
+plot(p, type = "l", xlab = "t", ylab = "Close")             # Courbe du cours
+lines(stats::filter(p, rep(1 / 30, 30), sides = 1), col = "red") # Moyenne mobile sur 30 jours
+r <- diff(log(p))                                           # Rendements logarithmiques quotidiens
+plot(r, type = "l", xlab = "t", ylab = "r")                 # Courbe des rendements
+\end{lstlisting}
+\end{code}
+
+\begin{center}
+\includegraphics[width=12cm]{00_images/ea_graph_temps}
+\end{center}
+
+Le cours passe d'environ 4~300 dollars en août 2017 à près de 68~000 dollars en novembre 2021, avec des chutes brutales ; la moyenne mobile, en rouge, suit la tendance avec un retard d'une quinzaine de jours. Les rendements, à droite, oscillent autour de 0, mais leur amplitude varie : les fortes variations arrivent par grappes. C'est ce que modélisent les processus GARCH du cours d'économétrie, et ce qu'exploite l'analyse technique du chapitre 2.
+
+\subsubsection{Contrôler un modèle par les graphiques}
+
+Les graphiques ne servent pas seulement à explorer les données : ils permettent aussi de vérifier les hypothèses d'un modèle estimé. Le \emph{graphique des résidus en fonction des valeurs prédites} doit former un nuage sans structure, centré sur 0 et de largeur constante ; un entonnoir signale de l'hétéroscédasticité, une courbure une forme fonctionnelle mal choisie. Le \emph{diagramme quantile-quantile} compare les quantiles des résidus à ceux d'une loi normale : si les perturbations sont normales, les points s'alignent sur la droite.
+
+\begin{code}
+On trace, pour la régression du nombre de médailles sur la taille de la délégation, les résidus en fonction des valeurs prédites, puis le diagramme quantile-quantile des résidus.
+
+\begin{lstlisting}[firstnumber = 1]
+plot(fitted(reg), resid(reg), xlab = "Valeurs prédites", ylab = "Résidus") # Résidus et valeurs prédites
+abline(h = 0, lty = 2)                                      # Droite horizontale en 0
+qqnorm(resid(reg)); qqline(resid(reg))                      # Diagramme quantile-quantile
+\end{lstlisting}
+\end{code}
+
+\begin{center}
+\includegraphics[width=12cm]{00_images/ea_graph_residus}
+\end{center}
+
+Les deux graphiques montrent que la régression simple ne convient pas. La dispersion des résidus augmente avec les valeurs prédites, signe d'hétéroscédasticité, et le diagramme quantile-quantile s'écarte nettement de la droite aux deux extrémités : les résidus ont des queues bien plus épaisses que celles d'une loi normale. Les trois résidus les plus élevés, autour de 34 à 43 médailles, sont ceux de la Chine, des États-Unis et de la Russie : la page \lien{A.5.3p3} leur consacrera des variables dichotomiques.
+
+Pour insérer un graphique dans un rapport, on l'exporte dans un fichier, plutôt que de faire une capture d'écran : le format PNG convient aux documents courants, le format PDF aux documents imprimés.
+
+\begin{code}
+On exporte l'histogramme du nombre de médailles dans un fichier PNG.
+
+\begin{lstlisting}[firstnumber = 1]
+png("histogramme.png", width = 1200, height = 900, res = 150) # Ouverture d'un fichier PNG
+hist(jo$Medals, breaks = 30, main = "", xlab = "Medals")
+dev.off()                                                   # Fermeture du fichier
+\end{lstlisting}
+\end{code}
+
+Quelques règles valent pour tous les graphiques :
+\begin{itemize}
+\item Un graphique doit porter un seul message, que son titre ou sa légende énonce.
+\item Les axes indiquent la variable représentée et son unité.
+\item L'axe d'un diagramme en barres commence à 0 ; celui d'une courbe peut ne pas y commencer, à condition de le signaler.
+\item Une échelle logarithmique convient aux grandeurs très dispersées, comme des populations, des revenus ou des prix.
+\item On évite les diagrammes circulaires, les effets de perspective et les doubles axes, qui faussent la lecture.
+\end{itemize}

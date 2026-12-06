@@ -964,7 +964,7 @@ _ajouter('EA.4.1p2',
          qcm_en=[('With a first-stage F statistic of 9, the bias of two-stage least squares is approximately, as a proportion of that of least squares:',
                   ['90%', '10%', '1%', '50%'], 1,
                   'The ratio of the biases is approximately \\(1/(F+1)=1/10\\).')],
-         fin=(r"""Dans un échantillon, on dispose des moments empiriques suivants entre un instrument \(Z\), une variable endogène \(X\) et un résultat \(Y\) : \(\widehat{\text{\textbf{Cov}}}(Z,X)=0{,}4\), \(\widehat{\text{\textbf{Cov}}}(Z,Y)=1{,}2\), \(\widehat{\text{\textbf{Var}}}(Z)=2\), \(\widehat{\text{\textbf{Var}}}(X)=1\) et \(\widehat{\text{\textbf{Cov}}}(X,Y)=2{,}5\).
+         fin=(r"""Dans un échantillon, on dispose des moments empiriques suivants entre un instrument \(Z\), une variable endogène \(X\) et un résultat \(Y\) : \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{X})=0{,}4\), \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{Y})=1{,}2\), \(\widetilde{\text{\textbf{Var}}}(\textbf{Z})=2\), \(\widetilde{\text{\textbf{Var}}}(\textbf{X})=1\) et \(\widetilde{\text{\textbf{Cov}}}(\textbf{X},\textbf{Y})=2{,}5\).
 
 (a) Calculer la pente des moindres carrés de \(Y\) sur \(X\), puis l'estimateur des variables instrumentales.
 
@@ -976,7 +976,7 @@ _ajouter('EA.4.1p2',
 (b) La pente de la première étape vaut \(0{,}4/2=0{,}2\) et celle de la forme réduite \(1{,}2/2=0{,}6\). Leur rapport, \(0{,}6/0{,}2=3\), est bien l'estimateur de Wald.
 
 (c) Une statistique de Fisher de 4, inférieure à 10, signale un instrument faible. Le biais des variables instrumentales vaut alors approximativement le cinquième de celui des moindres carrés, et l'estimation est très imprécise : il faut s'appuyer sur des intervalles de confiance robustes aux instruments faibles, comme ceux d'Anderson et Rubin, ou chercher un instrument plus fort."""),
-         fin_en=(r"""In a sample, the following empirical moments between an instrument \(Z\), an endogenous variable \(X\) and an outcome \(Y\) are available: \(\widehat{\text{\textbf{Cov}}}(Z,X)=0{,}4\), \(\widehat{\text{\textbf{Cov}}}(Z,Y)=1{,}2\), \(\widehat{\text{\textbf{Var}}}(Z)=2\), \(\widehat{\text{\textbf{Var}}}(X)=1\) and \(\widehat{\text{\textbf{Cov}}}(X,Y)=2{,}5\).
+         fin_en=(r"""In a sample, the following empirical moments between an instrument \(Z\), an endogenous variable \(X\) and an outcome \(Y\) are available: \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{X})=0{,}4\), \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{Y})=1{,}2\), \(\widetilde{\text{\textbf{Var}}}(\textbf{Z})=2\), \(\widetilde{\text{\textbf{Var}}}(\textbf{X})=1\) and \(\widetilde{\text{\textbf{Cov}}}(\textbf{X},\textbf{Y})=2{,}5\).
 
 (a) Compute the least squares slope of \(Y\) on \(X\), then the instrumental variables estimator.
 

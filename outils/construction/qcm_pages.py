@@ -136,12 +136,12 @@ Q('5.2.2', r"Quelle condition d’un instrument peut se vérifier directement su
   r"Which condition on an instrument can be checked directly on the data?",
   [r"Relevance, by regressing the endogenous regressor on the instrument", r"Exogeneity, by regressing the disturbance on the instrument", r"Both conditions", r"Neither"],
   r"The disturbance is not observed: exogeneity is justified by economic reasoning, whereas the correlation between the instrument and the regressor can be measured.")
-Q('5.2.2b', r"Avec un seul régresseur et un seul instrument, on a \(\widehat{\text{\textbf{Cov}}}(Z,Y)=6\) et \(\widehat{\text{\textbf{Cov}}}(Z,X)=3\). L’estimation de la pente par les variables instrumentales vaut :",
+Q('5.2.2b', r"Avec un seul régresseur et un seul instrument, on a \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{Y})=6\) et \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{X})=3\). L’estimation de la pente par les variables instrumentales vaut :",
   [r"2", r"0,5", r"18", r"3"], 0,
-  r"L’estimateur vaut \(\widehat{\text{\textbf{Cov}}}(Z,Y)/\widehat{\text{\textbf{Cov}}}(Z,X)=6/3=2\).",
-  r"With a single regressor and a single instrument, \(\widehat{\text{\textbf{Cov}}}(Z,Y)=6\) and \(\widehat{\text{\textbf{Cov}}}(Z,X)=3\). The instrumental variables estimate of the slope is:",
+  r"L’estimateur vaut \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{Y})/\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{X})=6/3=2\).",
+  r"With a single regressor and a single instrument, \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{Y})=6\) and \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{X})=3\). The instrumental variables estimate of the slope is:",
   [r"2", r"0.5", r"18", r"3"],
-  r"The estimator is \(\widehat{\text{\textbf{Cov}}}(Z,Y)/\widehat{\text{\textbf{Cov}}}(Z,X)=6/3=2\).")
+  r"The estimator is \(\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{Y})/\widetilde{\text{\textbf{Cov}}}(\textbf{Z},\textbf{X})=6/3=2\).")
 B('5.2.2b', r"L’estimateur des variables instrumentales est sans biais en échantillon fini.", False,
   r"Il est convergent si les instruments sont exogènes et pertinents, mais biaisé en échantillon fini, d’autant plus que les instruments sont faibles.",
   r"The instrumental variables estimator is unbiased in finite samples.",
@@ -760,3 +760,87 @@ Q('IA5.5', r"Un traitement dont le parcours est connu d’avance s’automatise 
   r"A process whose path is known in advance is preferably automated by:",
   [r"a fixed sequence", r"an agent that chooses its own steps", r"a conversation in the online interface", r"a model with a high temperature"],
   r"A fixed sequence is predictable and economical; an agent is justified when the path depends on the results obtained.")
+
+# ---------------------------------------------------------------------------- fiches d'économétrie (une question de plus)
+Q('2.7', r"Sur le jeu de données (D), la pente estimée vaut \(\widehat{b}=0{,}8\). Cela signifie que :",
+  [r"quand \(X\) augmente d’une unité, \(Y\) augmente en moyenne de \(0{,}8\) unité", r"\(80\) % de la variance de \(Y\) est expliquée par le modèle", r"la constante du modèle vaut \(0{,}8\)", r"\(Y\) vaut toujours \(0{,}8\) fois \(X\)"], 0,
+  r"La pente est un effet marginal moyen. La part de variance expliquée est le \(R^2\), qui vaut \(0{,}64\) sur ce jeu de données, et la constante estimée vaut \(\widehat{a}=2{,}6\).",
+  r"On the data set (D), the estimated slope is \(\widehat{b}=0.8\). This means that:",
+  [r"when \(X\) increases by one unit, \(Y\) increases on average by \(0.8\) unit", r"\(80\) % of the variance of \(Y\) is explained by the model", r"the intercept of the model is \(0.8\)", r"\(Y\) is always \(0.8\) times \(X\)"],
+  r"The slope is an average marginal effect. The share of explained variance is the \(R^2\), which is \(0.64\) on this data set, and the estimated intercept is \(\widehat{a}=2.6\).")
+Q('3.10', r"Le coefficient de détermination ajusté sert avant tout à :",
+  [r"comparer des modèles qui n’ont pas le même nombre de régresseurs", r"tester la significativité d’un coefficient", r"détecter l’autocorrélation des erreurs", r"corriger l’hétéroscédasticité"], 0,
+  r"Le \(R^2\) augmente mécaniquement quand on ajoute un régresseur, même inutile ; le \(R^2\) ajusté pénalise le nombre de régresseurs et permet donc de comparer des modèles de tailles différentes.",
+  r"The adjusted coefficient of determination is used above all to:",
+  [r"compare models that do not have the same number of regressors", r"test the significance of a coefficient", r"detect autocorrelation of the errors", r"correct heteroskedasticity"],
+  r"The \(R^2\) increases mechanically when a regressor is added, even a useless one; the adjusted \(R^2\) penalises the number of regressors and therefore makes it possible to compare models of different sizes.")
+Q('4.6', r"Pour tester l’homoscédasticité des perturbations, on peut utiliser :",
+  [r"le test de Breusch-Pagan", r"le test de Durbin-Watson", r"le test de Farrar-Glauber", r"le test de Jarque-Bera"], 0,
+  r"Breusch-Pagan, comme Goldfeld-Quandt et White, teste l’homoscédasticité ; Durbin-Watson teste l’absence d’autocorrélation, Farrar-Glauber détecte la quasi-multicolinéarité et Jarque-Bera teste la normalité.",
+  r"To test the homoskedasticity of the disturbances, one can use:",
+  [r"the Breusch-Pagan test", r"the Durbin-Watson test", r"the Farrar-Glauber test", r"the Jarque-Bera test"],
+  r"Breusch-Pagan, like Goldfeld-Quandt and White, tests homoskedasticity; Durbin-Watson tests the absence of autocorrelation, Farrar-Glauber detects quasi-multicollinearity and Jarque-Bera tests normality.")
+
+# ---------------------------------------------------------------------------- pages recoupées (décembre 2026)
+Q('B.1.2b', r"La conscience phénoménale désigne :",
+  [r"l’expérience subjective, l’effet que cela fait de vivre une sensation", r"la capacité à reconnaître une émotion sur un visage", r"la mémoire d’un système informatique", r"la vitesse de calcul d’un processeur"], 0,
+  r"Elle renvoie au vécu à la première personne : voir du rouge, entendre un son, éprouver une émotion. Reconnaître une émotion chez autrui est une tâche de traitement de l’information, que les machines savent accomplir.",
+  r"Phenomenal consciousness refers to:",
+  [r"subjective experience, what it is like to live a sensation", r"the ability to recognise an emotion on a face", r"the memory of a computer system", r"the computing speed of a processor"],
+  r"It refers to first-person experience: seeing red, hearing a sound, feeling an emotion. Recognising an emotion in others is an information-processing task, which machines can perform.")
+B('B.1.2b', r"Une machine qui décrit parfaitement la couleur rouge prouve par là qu’elle en a l’expérience.", False,
+  r"C’est la leçon de la chambre de Marie : une connaissance complète des faits sur le rouge ne donne pas l’expérience du rouge, et une description juste n’en est pas la preuve.",
+  r"A machine that perfectly describes the colour red thereby proves that it has the experience of it.",
+  r"This is the lesson of Mary's room: a complete knowledge of the facts about red does not give the experience of red, and an accurate description is no proof of it.")
+Q('B.1.2c', r"Selon les travaux d’Ekman, les micro-expressions du visage permettent de reconnaître universellement :",
+  [r"sept émotions de base", r"deux émotions seulement", r"toutes les émotions humaines sans exception", r"aucune émotion, car elles dépendent de la culture"], 0,
+  r"Le bonheur, la surprise, le chagrin, la peur, la colère, le dégoût et le mépris s’expriment de la même façon quelle que soit l’origine : ce sont ces signaux que les réseaux de neurones apprennent à identifier.",
+  r"According to Ekman's work, facial micro-expressions make it possible to recognise universally:",
+  [r"seven basic emotions", r"only two emotions", r"all human emotions without exception", r"no emotion, since they depend on culture"],
+  r"Happiness, surprise, sadness, fear, anger, disgust and contempt are expressed in the same way whatever one's origin: these are the signals that neural networks learn to identify.")
+Q('B.1.2c', r"L’« équation médiatique » de Reeves et Nass (1996) affirme que :",
+  [r"nous appliquons aux machines les règles sociales des échanges humains", r"une machine ressent ce qu’elle exprime", r"les médias sont plus fiables que les machines", r"une machine ne peut pas susciter d’émotion"], 0,
+  r"Nous attendons d’une machine qui nous parle la politesse ou l’attention que nous attendrions d’une personne : c’est ce qui rend une empathie simulée convaincante, et ce qui impose de la concevoir avec précaution.",
+  r"Reeves and Nass's (1996) “media equation” states that:",
+  [r"we apply to machines the social rules of human exchanges", r"a machine feels what it expresses", r"the media are more reliable than machines", r"a machine cannot arouse emotion"],
+  r"We expect from a machine that talks to us the politeness or attention we would expect from a person: this is what makes a simulated empathy convincing, and what requires it to be designed with care.")
+Q('A.5.2p2', r"Dans la commande R lm(Y ~ X1 + X2, data = db), la formule Y ~ X1 + X2 signifie :",
+  [r"que l’on régresse \(Y\) sur \(X_1\) et \(X_2\), avec une constante", r"que l’on régresse \(X_1+X_2\) sur \(Y\)", r"que l’on additionne les colonnes \(X_1\) et \(X_2\) avant la régression", r"que l’on estime un modèle sans constante"], 0,
+  r"À gauche du tilde figure la variable expliquée, à droite les régresseurs ; la constante est ajoutée par défaut, et on la retire en écrivant Y ~ X1 + X2 - 1. Python suit la même syntaxe avec smf.ols.",
+  r"In the R command lm(Y ~ X1 + X2, data = db), the formula Y ~ X1 + X2 means:",
+  [r"that \(Y\) is regressed on \(X_1\) and \(X_2\), with an intercept", r"that \(X_1+X_2\) is regressed on \(Y\)", r"that columns \(X_1\) and \(X_2\) are added before the regression", r"that a model without intercept is estimated"],
+  r"The dependent variable is on the left of the tilde, the regressors on the right; the intercept is added by default, and it is removed by writing Y ~ X1 + X2 - 1. Python follows the same syntax with smf.ols.")
+B('A.5.2p2', r"Deux régresseurs très corrélés entre eux rendent les estimations des moindres carrés biaisées.", False,
+  r"La quasi-multicolinéarité ne crée pas de biais : elle gonfle les variances des estimateurs, ce qui rend les estimations instables et les tests de Student peu concluants.",
+  r"Two highly correlated regressors make the least squares estimates biased.",
+  r"Quasi-multicollinearity does not create bias: it inflates the variances of the estimators, which makes the estimates unstable and the Student tests inconclusive.")
+
+# ---------------------------------------------------------------------------- économétrie appliquée 1.1.4 : représentations graphiques
+Q('A.5.1p4', r"Pour comparer la répartition d’une variable quantitative entre plusieurs groupes, le graphique le plus adapté est :",
+  [r"une boîte à moustaches par groupe", r"un diagramme circulaire", r"une courbe", r"un diagramme en barres des effectifs"], 0,
+  r"Les boîtes à moustaches placées côte à côte montrent la médiane, les quartiles et les valeurs atypiques de chaque groupe : on compare d’un coup d’œil des distributions entières.",
+  r"To compare the distribution of a quantitative variable across several groups, the most suitable graph is:",
+  [r"a box plot per group", r"a pie chart", r"a line chart", r"a bar chart of the frequencies"],
+  r"Box plots placed side by side show the median, the quartiles and the atypical values of each group: whole distributions are compared at a glance.")
+Q('A.5.1p4', r"Dans le graphique des résidus en fonction des valeurs prédites, un nuage en forme d’entonnoir, de plus en plus large, signale :",
+  [r"de l’hétéroscédasticité", r"de l’autocorrélation", r"une multicolinéarité parfaite", r"un modèle parfaitement spécifié"], 0,
+  r"La dispersion des résidus augmente avec les valeurs prédites : la variance des perturbations n’est pas constante. Un test de Breusch-Pagan ou de White permet de le confirmer.",
+  r"In the plot of residuals against fitted values, a funnel-shaped cloud, wider and wider, signals:",
+  [r"heteroskedasticity", r"autocorrelation", r"perfect multicollinearity", r"a perfectly specified model"],
+  r"The dispersion of the residuals increases with the fitted values: the variance of the disturbances is not constant. A Breusch-Pagan or White test makes it possible to confirm it.")
+B('A.5.1p4', r"L’axe vertical d’un diagramme en barres peut commencer à une valeur quelconque sans fausser la lecture.", False,
+  r"La hauteur d’une barre représente un effectif : si l’axe ne part pas de 0, les rapports de hauteur ne correspondent plus aux rapports d’effectifs, et les écarts paraissent plus grands qu’ils ne le sont.",
+  r"The vertical axis of a bar chart can start at any value without distorting the reading.",
+  r"The height of a bar represents a frequency: if the axis does not start at 0, the ratios of heights no longer match the ratios of frequencies, and the differences look larger than they are.")
+
+# ---------------------------------------------------------------------------- IA 1.3.1 (B.1.3p1)
+Q('B.1.3p1', r"Le paradigme symbolique de l’intelligence artificielle consiste à :",
+  [r"programmer explicitement des règles énoncées par un expert", r"faire découvrir des règles à la machine à partir d’exemples", r"générer un contenu nouveau", r"empiler des couches de neurones"], 0,
+  r"Dans l’approche symbolique, un expert formule les règles et la machine les applique : c’est l’âge des systèmes experts, efficaces dans des domaines étroits mais coûteux à maintenir.",
+  r"The symbolic paradigm of artificial intelligence consists in:",
+  [r"explicitly programming rules stated by an expert", r"letting the machine discover rules from examples", r"generating new content", r"stacking layers of neurons"],
+  r"In the symbolic approach, an expert formulates the rules and the machine applies them: this is the age of expert systems, effective in narrow fields but costly to maintain.")
+B('B.1.3p1', r"L’intelligence artificielle étudiée dans ce cours est une intelligence artificielle générale, comparable à l’humain sur tous les sujets.", False,
+  r"Le cours traite d’une IA étroite, spécialisée dans des tâches délimitées ; l’intelligence artificielle générale reste un horizon spéculatif.",
+  r"The artificial intelligence studied in this course is an artificial general intelligence, comparable to humans on all subjects.",
+  r"The course deals with narrow AI, specialised in delimited tasks; artificial general intelligence remains a speculative horizon.")

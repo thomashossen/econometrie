@@ -177,3 +177,105 @@ ex('B.3.2p3', 'lire une interaction sur les moyennes par case',
 (b) The instruction is placed on the horizontal axis and the score on the vertical axis. The curve of young people goes from 12 to 16, that of older people from 10 to 11: they are not parallel, and they move apart when moving to the mental image. The plot suggests an interaction: the instruction mainly benefits young people.
 
 (c) The main effect of the instruction is the mean of the effects in the two groups, \((4+1)/2=2{,}5\). This number describes neither group: it overestimates the effect among older people and underestimates it among young people. When the interaction is significant, the effect of the instruction is therefore described separately in each age group.""")
+
+
+# ---------------------------------------------------------------------------- pages recoupées (décembre 2026)
+ex('B.1.2b', 'ce que l’on peut savoir de l’expérience d’autrui',
+   r"""(a) Un assistant vocal répond « je suis content pour vous » lorsqu'il détecte un sourire. Cette réponse relève-t-elle de la conscience phénoménale ? Justifier.
+
+(b) Dans l'expérience de pensée de la chambre de Marie, Marie connaît tous les faits physiques sur le rouge. Que montre le fait qu'elle semble apprendre quelque chose en voyant une tomate ?
+
+(c) Un constructeur affirme que son robot « ressent » de la joie, parce qu'il en reproduit toutes les expressions. Pourquoi aucun critère fondé sur le seul comportement ne permet-il de trancher ?""",
+   r"""(a) Non. La réponse résulte d'une chaîne de traitement : détection d'un signal (le sourire), classement dans une catégorie (la joie), choix d'une réponse adaptée. Rien dans cette chaîne n'exige que la machine vive quoi que ce soit : la conscience phénoménale désigne l'expérience subjective, l'effet que cela fait d'éprouver la joie, et non la capacité à la reconnaître ou à la nommer.
+
+(b) Si Marie apprend quelque chose, c'est qu'il existe une connaissance qui ne se réduit pas aux faits physiques qu'elle maîtrisait déjà : la connaissance de ce que cela fait de voir du rouge. L'expérience ne se transmet pas par une description, aussi complète soit-elle.
+
+(c) Le comportement est observable, l'expérience ne l'est pas : deux systèmes peuvent produire exactement les mêmes expressions, l'un en éprouvant quelque chose, l'autre sans rien éprouver. Une reproduction parfaite des expressions montre que la machine imite bien, pas qu'elle ressent ; c'est pourquoi l'on parle d'émotions simulées.""",
+   'what can be known about the experience of others',
+   r"""(a) A voice assistant answers “I am happy for you” when it detects a smile. Does this answer fall under phenomenal consciousness? Justify.
+
+(b) In the thought experiment of Mary's room, Mary knows all the physical facts about red. What does the fact that she seems to learn something when she sees a tomato show?
+
+(c) A manufacturer claims that its robot “feels” joy, because it reproduces all its expressions. Why can no criterion based on behaviour alone settle the question?""",
+   r"""(a) No. The answer results from a processing chain: detection of a signal (the smile), classification into a category (joy), choice of a suitable answer. Nothing in this chain requires the machine to live anything: phenomenal consciousness refers to subjective experience, what it is like to feel joy, not to the ability to recognise or name it.
+
+(b) If Mary learns something, there is a knowledge that cannot be reduced to the physical facts she already mastered: the knowledge of what it is like to see red. Experience is not passed on by a description, however complete.
+
+(c) Behaviour is observable, experience is not: two systems can produce exactly the same expressions, one feeling something, the other feeling nothing. A perfect reproduction of the expressions shows that the machine imitates well, not that it feels; this is why one speaks of simulated emotions.""")
+
+ex('A.5.2p2b', 'tester une valeur particulière d’un coefficient',
+   r"""Une régression estimée sur \(n=43\) observations avec \(k=2\) régresseurs donne \(\widehat{b}_0=38{,}1\) avec une erreur-type de \(1{,}2\), et \(\widehat{b}_1=2{,}6\) avec une erreur-type de \(0{,}25\). Les quantiles de la loi de Student à 40 degrés de liberté valent \(1{,}684\) à 95 %, \(2{,}423\) à 99 % et \(2{,}704\) à \(99{,}5\) %.
+
+(a) Tester \((H_0):b_1=2\) contre \((H_1):b_1>2\) au niveau de 1 %, puis de 5 %.
+
+(b) Tester \((H_0):b_0=35\) contre \((H_1):b_0\ne 35\) au niveau de 1 %.
+
+(c) Le test de White donne une \(p\)-value de \(0{,}35\). Que peut-on en conclure au seuil de 5 % ?""",
+   r"""(a) Le nombre de degrés de liberté vaut \(n-k-1=43-2-1=40\). La statistique de test vaut \(t=(2{,}6-2)/0{,}25=2{,}4\). Pour un test unilatéral à droite au niveau de 1 %, on compare \(t\) au quantile d'ordre 99 %, \(2{,}423\) : comme \(2{,}4<2{,}423\), on ne rejette pas \((H_0)\), de justesse. Au niveau de 5 %, le seuil est \(1{,}684\) : comme \(2{,}4>1{,}684\), on rejette \((H_0)\). La \(p\)-value, \(1-F(2{,}4)\), vaut environ \(0{,}011\) : elle est comprise entre 1 % et 5 %, ce qui résume les deux conclusions.
+
+(b) La statistique vaut \(|t|=|38{,}1-35|/1{,}2\approx 2{,}58\). Pour un test bilatéral au niveau de 1 %, on la compare au quantile d'ordre \(99{,}5\) %, \(2{,}704\) : comme \(2{,}58<2{,}704\), on ne rejette pas \((H_0)\). La \(p\)-value, \(2(1-F(2{,}58))\), vaut environ \(0{,}014\).
+
+(c) La \(p\)-value, \(0{,}35\), dépasse largement 5 % : on ne rejette pas l'hypothèse d'homoscédasticité. Les erreurs-types usuelles peuvent donc être utilisées, sans que le test ait prouvé l'homoscédasticité : il n'a simplement pas trouvé de raison de l'écarter.""",
+   'testing a particular value of a coefficient',
+   r"""A regression estimated on \(n=43\) observations with \(k=2\) regressors gives \(\widehat{b}_0=38.1\) with a standard error of \(1.2\), and \(\widehat{b}_1=2.6\) with a standard error of \(0.25\). The quantiles of the Student distribution with 40 degrees of freedom are \(1.684\) at 95 %, \(2.423\) at 99 % and \(2.704\) at \(99.5\) %.
+
+(a) Test \((H_0):b_1=2\) against \((H_1):b_1>2\) at the 1 % level, then at the 5 % level.
+
+(b) Test \((H_0):b_0=35\) against \((H_1):b_0\ne 35\) at the 1 % level.
+
+(c) The White test gives a \(p\)-value of \(0.35\). What can be concluded at the 5 % threshold?""",
+   r"""(a) The number of degrees of freedom is \(n-k-1=43-2-1=40\). The test statistic is \(t=(2.6-2)/0.25=2.4\). For a right-tailed test at the 1 % level, \(t\) is compared with the quantile of order 99 %, \(2.423\): since \(2.4<2.423\), \((H_0)\) is not rejected, narrowly. At the 5 % level, the threshold is \(1.684\): since \(2.4>1.684\), \((H_0)\) is rejected. The \(p\)-value, \(1-F(2.4)\), is about \(0.011\): it lies between 1 % and 5 %, which sums up both conclusions.
+
+(b) The statistic is \(|t|=|38.1-35|/1.2\approx 2.58\). For a two-sided test at the 1 % level, it is compared with the quantile of order \(99.5\) %, \(2.704\): since \(2.58<2.704\), \((H_0)\) is not rejected. The \(p\)-value, \(2(1-F(2.58))\), is about \(0.014\).
+
+(c) The \(p\)-value, \(0.35\), is well above 5 %: the homoskedasticity assumption is not rejected. The usual standard errors can therefore be used, without the test having proved homoskedasticity: it simply found no reason to discard it.""")
+
+ex('A.5.1p4', 'choisir et lire un graphique',
+   r"""Une enquête porte sur 500 salariés : salaire mensuel, ancienneté en années, service (cinq services) et salaire mensuel moyen de l'entreprise de 2015 à 2025.
+
+(a) Quel graphique choisir pour chacune des questions suivantes : comment se répartissent les salaires ? Les salaires diffèrent-ils d'un service à l'autre ? Le salaire augmente-t-il avec l'ancienneté ? Comment le salaire moyen a-t-il évolué ?
+
+(b) L'histogramme des salaires est très étalé vers la droite. Quelle transformation en facilite la lecture, et pourquoi ?
+
+(c) On régresse le salaire sur l'ancienneté. Le graphique des résidus en fonction des valeurs prédites forme un entonnoir qui s'élargit vers la droite. Qu'en conclure, et que faire ?""",
+   r"""(a) La répartition des salaires se représente par un histogramme, éventuellement complété d'une boîte à moustaches. La comparaison entre services se fait avec cinq boîtes à moustaches côte à côte, une par service : elles montrent à la fois les médianes, les dispersions et les valeurs atypiques. La relation entre salaire et ancienneté, deux variables quantitatives, se représente par un nuage de points, sur lequel on peut tracer la droite des moindres carrés. L'évolution du salaire moyen de 2015 à 2025 se représente par une courbe, avec les années en abscisse.
+
+(b) On représente le logarithme du salaire. Un salaire étalé vers la droite compte quelques valeurs très élevées, qui écrasent le reste de l'histogramme ; le logarithme rapproche les grandes valeurs et étale les petites, si bien que la forme de la distribution devient lisible. Les écarts se lisent alors en pourcentage.
+
+(c) La dispersion des résidus augmente avec les valeurs prédites : la variance des perturbations n'est pas constante, c'est de l'hétéroscédasticité. Les moindres carrés restent sans biais, mais leurs erreurs-types usuelles sont fausses. On peut le confirmer par un test de Breusch-Pagan ou de White, puis utiliser des erreurs-types robustes, ou régresser le logarithme du salaire, dont la dispersion varie souvent moins.""",
+   'choosing and reading a graph',
+   r"""A survey covers 500 employees: monthly wage, seniority in years, department (five departments) and the firm's average monthly wage from 2015 to 2025.
+
+(a) Which graph should be chosen for each of the following questions: how are wages distributed? Do wages differ from one department to another? Does the wage increase with seniority? How has the average wage changed?
+
+(b) The histogram of wages is strongly skewed to the right. Which transformation makes it easier to read, and why?
+
+(c) The wage is regressed on seniority. The plot of residuals against fitted values forms a funnel that widens to the right. What can be concluded, and what should be done?""",
+   r"""(a) The distribution of wages is represented by a histogram, possibly completed by a box plot. The comparison between departments is made with five box plots side by side, one per department: they show the medians, the dispersions and the atypical values at the same time. The relationship between wage and seniority, two quantitative variables, is represented by a scatter plot, on which the least squares line can be drawn. The change in the average wage from 2015 to 2025 is represented by a line chart, with the years on the horizontal axis.
+
+(b) The logarithm of the wage is represented. A wage skewed to the right has a few very high values, which crush the rest of the histogram; the logarithm brings the large values closer and spreads out the small ones, so that the shape of the distribution becomes readable. Differences are then read in percentages.
+
+(c) The dispersion of the residuals increases with the fitted values: the variance of the disturbances is not constant, this is heteroskedasticity. Least squares remain unbiased, but their usual standard errors are wrong. This can be confirmed by a Breusch-Pagan or White test, then robust standard errors can be used, or the logarithm of the wage can be regressed, whose dispersion often varies less.""")
+
+ex('B.1.3p1', 'des règles écrites aux règles apprises',
+   r"""(a) Pour chacun des systèmes suivants, dire s'il relève du paradigme symbolique ou de l'apprentissage automatique : un système expert de diagnostic fondé sur 2 000 règles écrites par des médecins ; un filtre anti-spam entraîné sur 100 000 courriels classés ; un correcteur orthographique fondé sur un dictionnaire et des règles de grammaire ; un système de recommandation de films qui apprend des notes des utilisateurs.
+
+(b) Un réseau de neurones reçoit une image de \(28\times 28\) pixels, comporte deux couches cachées de 100 neurones, puis une couche de sortie de 10 neurones, un par chiffre. Chaque neurone est relié à tous ceux de la couche précédente et possède un biais. Combien de paramètres le réseau compte-t-il ?
+
+(c) Pourquoi ce réseau relève-t-il de l'apprentissage profond, et que gagne-t-on par rapport à des règles écrites à la main ?""",
+   r"""(a) Le système expert et le correcteur fondé sur un dictionnaire et des règles relèvent du paradigme symbolique : des humains ont écrit les connaissances que la machine applique. Le filtre anti-spam et le système de recommandation relèvent de l'apprentissage automatique : leurs règles de décision sont estimées à partir d'exemples, courriels classés ou notes des utilisateurs.
+
+(b) L'image compte \(28\times 28=784\) pixels. La première couche cachée a \(784\times 100\) poids et 100 biais, soit 78 500 paramètres ; la seconde, \(100\times 100+100=10~100\) ; la couche de sortie, \(100\times 10+10=1~010\). Le réseau compte donc \(78~500+10~100+1~010=89~610\) paramètres, tous estimés à partir des données.
+
+(c) Le réseau empile plusieurs couches cachées : c'est ce qui définit l'apprentissage profond. Chaque couche construit, à partir de la précédente, une représentation plus abstraite de l'image, des traits aux formes puis aux chiffres. Personne ne saurait écrire les règles qui reconnaissent un chiffre manuscrit, tant les écritures varient ; le réseau les apprend à partir d'exemples. La contrepartie est le besoin de nombreux exemples étiquetés et une règle de décision difficile à interpréter.""",
+   'from written rules to learned rules',
+   r"""(a) For each of the following systems, say whether it falls under the symbolic paradigm or machine learning: an expert diagnostic system based on 2,000 rules written by doctors; a spam filter trained on 100,000 classified e-mails; a spell checker based on a dictionary and grammar rules; a film recommendation system that learns from users' ratings.
+
+(b) A neural network receives a \(28\times 28\)-pixel image, has two hidden layers of 100 neurons, then an output layer of 10 neurons, one per digit. Each neuron is connected to all those of the previous layer and has a bias. How many parameters does the network have?
+
+(c) Why does this network fall under deep learning, and what is gained compared with rules written by hand?""",
+   r"""(a) The expert system and the spell checker based on a dictionary and rules fall under the symbolic paradigm: humans wrote the knowledge that the machine applies. The spam filter and the recommendation system fall under machine learning: their decision rules are estimated from examples, classified e-mails or users' ratings.
+
+(b) The image has \(28\times 28=784\) pixels. The first hidden layer has \(784\times 100\) weights and 100 biases, that is 78,500 parameters; the second, \(100\times 100+100\), that is 10,100; the output layer, \(100\times 10+10\), that is 1,010. The network thus has 78,500 + 10,100 + 1,010 = 89,610 parameters, all estimated from the data.
+
+(c) The network stacks several hidden layers: this is what defines deep learning. Each layer builds, from the previous one, a more abstract representation of the image, from strokes to shapes then to digits. No one could write the rules that recognise a handwritten digit, so much does handwriting vary; the network learns them from examples. The counterpart is the need for many labelled examples and a decision rule that is hard to interpret.""")

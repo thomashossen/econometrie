@@ -8,7 +8,7 @@ COURSES = {
     'data-mining': dict(titre='Data mining', dossier='data-mining',
                         desc='Apprentissage supervisé (préparation et évaluation, régularisation, boosting, k plus proches voisins, analyse discriminante, Bayes naïf, arbres de décision, forêts aléatoires, machines à support vectoriel, réseaux de neurones), analyse de la variance, puis méthodes d’analyse des données : ACP, AFC, ACM et classification non supervisée (CAH, k-means, DBSCAN).'),
     'econometrie-appliquee': dict(titre='Économétrie appliquée', dossier='econometrie-appliquee',
-                                  desc='Programmer en R et en Python pour l’économétrie (prise en main, régressions, étude complète), application de l’intelligence artificielle à la bourse (indicateurs techniques, algorithme de trading, évaluation des backtests), puis données de panel et évaluation des politiques : effets fixes, effets aléatoires, doubles différences, variables instrumentales, régression sur discontinuité, appariement et contrôle synthétique.'),
+                                  desc='Programmer en R et en Python pour l’économétrie (prise en main, régressions, étude complète), application de l’intelligence artificielle à la bourse, puis données de panel et évaluation des politiques : effets fixes, effets aléatoires, doubles différences, variables instrumentales, régression sur discontinuité, appariement et contrôle synthétique.'),
 }
 
 # Chapitres hors programme de L3 (affichés en gris dans le plan, avec la mention « M1 »)
