@@ -70,10 +70,10 @@ Ce cours part d'une question simple -- que recouvre au juste l'intelligence arti
 \item Choisir un modèle et un mode d'accès (abonnement, API, compte d'entreprise, exécution locale) selon la tâche, le budget, la confidentialité des données et le cadre réglementaire (RGPD, \emph{AI Act}).
 \item Estimer le coût d'un usage à partir du nombre de \emph{tokens}, et régler les paramètres de génération (température, \emph{top-p}, longueur maximale).
 \item Installer et faire tourner un modèle à poids ouverts sur sa machine avec Ollama, dimensionner le matériel et choisir un niveau de quantification.
+\item Identifier les risques d'un système d'IA, en mesurer les biais et qualifier les obligations qui s'y attachent au regard du règlement européen sur l'IA, du RGPD, du droit d'auteur et du droit de la responsabilité.
 \item Rédiger des invites structurées, les enchaîner et les améliorer, en adaptant le contenu à son public.
 \item Mettre en place un projet Python (environnement virtuel, gestion des secrets, Git), appeler un modèle par API et construire un système de génération augmentée par récupération.
 \item Concevoir un agent qui utilise des outils, en évaluer le coût et en organiser la supervision.
-\item Identifier les risques d'un système d'IA, en mesurer les biais et qualifier les obligations qui s'y attachent au regard du règlement européen sur l'IA, du RGPD, du droit d'auteur et du droit de la responsabilité.
 \item Mettre un site en ligne gratuitement avec GitHub, GitHub Actions et Render, en protéger les secrets et l'entretenir.
 \end{itemize}
 
@@ -84,8 +84,8 @@ Ce cours part d'une question simple -- que recouvre au juste l'intelligence arti
 \item \textbf{Les fondements de l'IA générative.} \emph{Tokens} et plongements, mécanisme d'attention et architecture Transformer, pré-entraînement et lois d'échelle, ajustement et alignement, génération de texte et hallucinations (chapitre \lien{IAF}).
 \item \textbf{Choisir et exploiter les grands modèles d'IA générative.} Panorama des modèles et de leurs usages, économie de l'usage et gouvernance, paramètres de génération et accès par API (chapitre \lien{IA2}).
 \item \textbf{L'IA générative locale.} Fondements et enjeux, mise en œuvre avec Ollama, génération augmentée par récupération, ajustement fin et gouvernance (chapitre \lien{IA3}).
-\item \textbf{De l'invite au déploiement.} Ingénierie de l'invite, création d'un projet Python qui appelle un modèle, IA agentique et évaluation des coûts (chapitre \lien{IA4}).
 \item \textbf{L'IA responsable : principes, droit et conformité.} Risques et principes, mesure et correction des biais, explicabilité et documentation, règlement européen sur l'IA (pratiques interdites, haut risque, transparence, modèles à usage général, sanctions), RGPD, droit d'auteur, responsabilité, normes et cadres internationaux (chapitre \lien{IAR}).
+\item \textbf{De l'invite au déploiement.} Ingénierie de l'invite, création d'un projet Python qui appelle un modèle, IA agentique et évaluation des coûts (chapitre \lien{IA4}).
 \item \textbf{Déployer un site via GitHub et Render.} Git et GitHub, automatisation par GitHub Actions, hébergement gratuit sur Render, configuration et secrets, déploiement pas à pas, entretien et diagnostic d'un site en ligne (chapitre \lien{IA5}).
 \end{enumerate}
 

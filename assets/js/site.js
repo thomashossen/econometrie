@@ -313,19 +313,23 @@
   (function () {
     var D = window.ECO_DONNEES || {}, V = D.renommages_versions || [];
     if (!V.length) return;
-    var p = progLire(), rv = p.rv || '', change = false;
-    V.forEach(function (x) {
-      var v = x[0], R = x[1] || {};
-      if (rv && v <= rv) return;
-      var neuf = function (k) { return R[k] || k; };
-      var pages = {}, qcm = {};
-      Object.keys(p.pages).forEach(function (k) { pages[neuf(k)] = Math.max(pages[neuf(k)] || 0, p.pages[k]); });
-      Object.keys(p.qcm).forEach(function (k) { var i = k.indexOf('#'); qcm[neuf(k.slice(0, i)) + k.slice(i)] = p.qcm[k]; });
-      p.pages = pages; p.qcm = qcm;
-      if (p.derniere && p.derniere.u) p.derniere.u = neuf(p.derniere.u);
-      p.rv = rv = v; change = true;
-    });
-    if (change) progEcrire(p);
+    var p = progLire(), rv = p.rv || '';
+    /* tables postérieures à la dernière migration : chacune va de l'adresse qu'avait une page à son adresse
+       actuelle ; une adresse est convertie une seule fois, par la première table qui la connaît (une adresse
+       actuelle, comme chapitre-6.html, peut être l'ancienne adresse d'une autre page dans une table suivante) */
+    var T = V.filter(function (x) { return !(rv && x[0] <= rv); });
+    if (!T.length) return;
+    var neuf = function (k) {
+      for (var i = 0; i < T.length; i++) { var R = T[i][1] || {}; if (R[k]) return R[k]; }
+      return k;
+    };
+    var pages = {}, qcm = {};
+    Object.keys(p.pages).forEach(function (k) { pages[neuf(k)] = Math.max(pages[neuf(k)] || 0, p.pages[k]); });
+    Object.keys(p.qcm).forEach(function (k) { var i = k.indexOf('#'); qcm[neuf(k.slice(0, i)) + k.slice(i)] = p.qcm[k]; });
+    p.pages = pages; p.qcm = qcm;
+    if (p.derniere && p.derniere.u) p.derniere.u = neuf(p.derniere.u);
+    p.rv = T[T.length - 1][0];
+    progEcrire(p);
   })();
   (function () {
     var art = $('main.page article.article');

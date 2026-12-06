@@ -1,4 +1,4 @@
-"""Aligne le chapitre de l'IA responsable (chapitre 6 du cours), rédigé en
+"""Aligne le chapitre de l'IA responsable (chapitre 5 du cours), rédigé en
 français (iar/chR.tex) et en anglais (iar/en/chR.tex), de même structure, et écrit les traductions des
 titres et des unités de texte dans i18n/en/ia-R.txt. Usage : python3 iar/aligner.py (depuis outils/construction)."""
 import os
@@ -52,7 +52,7 @@ def main():
                 lignes.append('@@ %s\n%s' % (k, m.strip('\n')))
             n += 1
     open(os.path.join(RACINE, 'i18n', 'en', 'ia-R.txt'), 'w', encoding='utf-8').write(
-        '### Intelligence artificielle, chapitre 6 (IA responsable), généré par iar/aligner.py à partir de iar/en/\n' + '\n'.join(lignes) + '\n')
+        '### Intelligence artificielle, chapitre 5 (IA responsable), généré par iar/aligner.py à partir de iar/en/\n' + '\n'.join(lignes) + '\n')
     print('pages', len(pf), 'unités', n, 'problèmes', pb)
 
 

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing agents: tools, action loop and multi-agent systems | Artificial intelligence</title>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../../assets/css/site.css?v=43cdc9e3">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../../" data-page="IA4.3.3" data-course="intelligence-artificielle">
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Data analysis</span></a><nav class="cours-onglets" aria-label="Choice of course"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Econometrics</a><a href="../intelligence-artificielle/chapitre-1.html" aria-current="page">Artificial intelligence</a><a href="../data-mining/chapitre-1.html">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html">Applied econometrics</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Search the site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Search</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Tools"><a href="../exercices.html">Exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a href="../formulaire.html">Formula sheet</a><a class="langue" href="../../intelligence-artificielle/6-3-3-concevoir-des-agents-outils-boucle-daction-et-syst.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Course outline"><div class="titre-cours">Artificial intelligence</div>
+<div class="chap"><a href="../intelligence-artificielle/a-propos-du-cours.html"><span class="n"></span><span>Course overview</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../intelligence-artificielle/chapitre-1.html"><span class="n">1</span><span>Artificial intelligence does not exist</span></a>
+<div class="secs">
+<div class="sec"><a href="../intelligence-artificielle/1-1-le-langage-et-la-conversation.html">Language and conversation</a>
+<div class="subs">
+<a href="../intelligence-artificielle/1-1-1-du-langage-a-linteraction-homme-machine.html">From language to human–machine interaction</a>
+<a href="../intelligence-artificielle/1-1-2-la-conversation-un-defi-pour-la-machine.html">Conversation, a challenge for machines</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/1-2-intelligence-conscience-et-emotions.html">Intelligence, consciousness and emotions</a>
+<div class="subs">
+<a href="../intelligence-artificielle/1-2-1-intelligence-artificielle-faible-versus-intelligen.html">Weak versus strong artificial intelligence: the challenge of emotions</a>
+<a href="../intelligence-artificielle/1-2-2-mimer-la-conscience-phenomenale.html">Mimicking phenomenal consciousness</a>
+<a href="../intelligence-artificielle/1-2-3-emotions-et-empathie-artificielles.html">Artificial emotions and empathy</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/1-3-de-lintelligence-artificielle-a-lia-generative.html">From artificial intelligence to generative AI</a>
+<div class="subs">
+<a href="../intelligence-artificielle/1-3-1-intelligence-artificielle-et-apprentissage-automat.html">Artificial intelligence and machine learning</a>
+<a href="../intelligence-artificielle/1-3-2-du-traitement-du-langage-a-lia-generative.html">From language processing to generative AI</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/1-4-conclusion-sur-ce-que-recouvre-lintelligence-artif.html">Conclusion on what artificial intelligence covers</a>
+</div>
+</div></div>
+<div class="chap"><a href="../intelligence-artificielle/chapitre-2.html"><span class="n">2</span><span>The foundations of generative AI</span></a>
+<div class="secs">
+<div class="sec"><a href="../intelligence-artificielle/2-1-du-texte-aux-nombres.html">From text to numbers</a>
+<div class="subs">
+<a href="../intelligence-artificielle/2-1-1-les-tokens.html">Tokens</a>
+<a href="../intelligence-artificielle/2-1-2-les-plongements.html">Embeddings</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/2-2-larchitecture-transformer.html">The Transformer architecture</a>
+<div class="subs">
+<a href="../intelligence-artificielle/2-2-1-le-mecanisme-dattention.html">The attention mechanism</a>
+<a href="../intelligence-artificielle/2-2-2-le-bloc-transformer.html">The Transformer block</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/2-3-apprendre-a-predire-le-mot-suivant.html">Learning to predict the next word</a>
+<div class="subs">
+<a href="../intelligence-artificielle/2-3-1-le-pre-entrainement.html">Pre-training</a>
+<a href="../intelligence-artificielle/2-3-2-ajustement-et-alignement.html">Fine-tuning and alignment</a>
+<a href="../intelligence-artificielle/2-3-3-generer-du-texte.html">Generating text</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/2-4-conclusion-ce-quil-faut-retenir-des-fondements-de.html">Conclusion: what to remember about the foundations of generative AI</a>
+</div>
+</div></div>
+<div class="chap"><a href="../intelligence-artificielle/chapitre-3.html"><span class="n">3</span><span>Choosing and using large generative AI models</span></a>
+<div class="secs">
+<div class="sec"><a href="../intelligence-artificielle/3-1-panorama-des-grands-modeles-generatifs-et-de-leurs.html">Overview of large generative models and their uses</a>
+<div class="subs">
+<a href="../intelligence-artificielle/3-1-1-cartographie-des-modeles-et-des-fournisseurs.html">Mapping models and providers</a>
+<a href="../intelligence-artificielle/3-1-2-redaction-raisonnement-et-recherche-dinformation.html">Writing, reasoning and information retrieval</a>
+<a href="../intelligence-artificielle/3-1-3-le-traitement-de-limage-et-les-tokens.html">Image processing and tokens</a>
+<a href="../intelligence-artificielle/3-1-4-le-code-et-le-developpement-assiste.html">Code and assisted development</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/3-2-economie-de-lusage-gouvernance-et-choix-du-compte.html">The economics of use, governance and choice of account</a>
+<div class="subs">
+<a href="../intelligence-artificielle/3-2-1-les-modeles-de-tarification-des-principaux-acteurs.html">The pricing models of the main players</a>
+<a href="../intelligence-artificielle/3-2-2-compte-individuel-et-compte-dentreprise.html">Individual and enterprise accounts</a>
+<a href="../intelligence-artificielle/3-2-3-choisir-le-modele-selon-la-requete.html">Choosing the model for the request</a>
+<a href="../intelligence-artificielle/3-2-4-une-grille-de-decision-pour-choisir-un-modele.html">A decision grid for choosing a model</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/3-3-maitrise-technique-parametres-api-et-integration.html">Technical mastery: parameters, API and integration</a>
+<div class="subs">
+<a href="../intelligence-artificielle/3-3-1-la-temperature-et-le-top-p.html">Temperature and top-p</a>
+<a href="../intelligence-artificielle/3-3-2-le-calcul-des-probabilites-softmax-et-logits.html">Computing the probabilities: softmax and logits</a>
+<a href="../intelligence-artificielle/3-3-3-les-autres-parametres-de-generation.html">Other generation parameters</a>
+<a href="../intelligence-artificielle/3-3-4-de-linterface-en-ligne-a-lacces-programmatique.html">From the online interface to programmatic access</a>
+<a href="../intelligence-artificielle/3-3-5-automatisation-et-integration-avancee.html">Automation and advanced integration</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/3-4-conclusion-choisir-et-exploiter-un-modele-dia-gene.html">Conclusion: choosing and using a generative AI model</a>
+</div>
+</div></div>
+<div class="chap"><a href="../intelligence-artificielle/chapitre-4.html"><span class="n">4</span><span>Introduction to local generative AI</span></a>
+<div class="secs">
+<div class="sec"><a href="../intelligence-artificielle/4-1-fondements-et-enjeux-de-lintelligence-artificielle.html">Foundations and stakes of local artificial intelligence</a>
+<div class="subs">
+<a href="../intelligence-artificielle/4-1-1-apprehender-lintelligence-artificielle-locale-et-s.html">Understanding local artificial intelligence and its main models</a>
+<a href="../intelligence-artificielle/4-1-2-pourquoi-recourir-a-lintelligence-artificielle-loc.html">Why use local artificial intelligence?</a>
+<a href="../intelligence-artificielle/4-1-3-la-contrainte-materielle-comprendre-et-dimensionne.html">The hardware constraint: understanding and sizing</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/4-2-mettre-en-uvre-une-intelligence-artificielle-local.html">Implementing local artificial intelligence</a>
+<div class="subs">
+<a href="../intelligence-artificielle/4-2-1-ollama-loutil-de-reference-pour-debuter.html">Ollama: the reference tool for getting started</a>
+<a href="../intelligence-artificielle/4-2-2-mettre-en-place-des-interfaces-web-a-la-chatgpt.html">Setting up “ChatGPT-style” web interfaces</a>
+<a href="../intelligence-artificielle/4-2-3-integration-applicative.html">Integration into applications</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/4-3-applications-avancees-et-gouvernance.html">Advanced applications and governance</a>
+<div class="subs">
+<a href="../intelligence-artificielle/4-3-1-enrichir-le-modele-la-generation-augmentee-par-rec.html">Enriching the model: retrieval-augmented generation</a>
+<a href="../intelligence-artificielle/4-3-2-adapter-le-modele-du-reglage-a-lajustement-fin.html">Adapting the model: from tuning to fine-tuning</a>
+<a href="../intelligence-artificielle/4-3-3-securite-conformite-et-supervision.html">Security, compliance and supervision</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/4-4-conclusion-sur-lia-generative-locale.html">Conclusion on local generative AI</a>
+</div>
+</div></div>
+<div class="chap"><a href="../intelligence-artificielle/chapitre-5.html"><span class="n">5</span><span>Responsible AI: principles, law and compliance</span></a>
+<div class="secs">
+<div class="sec"><a href="../intelligence-artificielle/5-1-les-risques-de-lia-et-les-principes-de-lia-respons.html">The risks of AI and the principles of responsible AI</a>
+<div class="subs">
+<a href="../intelligence-artificielle/5-1-1-une-typologie-des-risques-et-des-principes.html">Types of risk and principles</a>
+<a href="../intelligence-artificielle/5-1-2-mesurer-et-corriger-les-biais.html">Measuring and correcting biases</a>
+<a href="../intelligence-artificielle/5-1-3-expliquer-eprouver-documenter.html">Explaining, testing, documenting</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/5-2-le-reglement-europeen-sur-lintelligence-artificiel.html">The European regulation on artificial intelligence</a>
+<div class="subs">
+<a href="../intelligence-artificielle/5-2-1-champ-dapplication-acteurs-et-calendrier.html">Scope, actors and timetable</a>
+<a href="../intelligence-artificielle/5-2-2-pratiques-interdites-et-systemes-a-haut-risque.html">Prohibited practices and high-risk systems</a>
+<a href="../intelligence-artificielle/5-2-3-transparence-et-modeles-dia-a-usage-general.html">Transparency and general-purpose AI models</a>
+<a href="../intelligence-artificielle/5-2-4-gouvernance-sanctions-et-mise-en-conformite.html">Governance, penalties and compliance</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/5-3-donnees-creations-et-responsabilite-les-autres-cad.html">Data, creations and liability: the other frameworks</a>
+<div class="subs">
+<a href="../intelligence-artificielle/5-3-1-ia-et-protection-des-donnees-personnelles.html">AI and personal data protection</a>
+<a href="../intelligence-artificielle/5-3-2-droit-dauteur-et-donnees-dentrainement.html">Copyright and training data</a>
+<a href="../intelligence-artificielle/5-3-3-responsabilite-normes-et-cadres-internationaux.html">Liability, standards and international frameworks</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/5-4-conclusion-ce-quil-faut-retenir-de-lia-responsable.html">Conclusion: what to remember about responsible AI</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../intelligence-artificielle/chapitre-6.html"><span class="n">6</span><span>From prompt to deployment: prompting, Python projects and agentic AI</span></a>
+<div class="secs">
+<div class="sec"><a href="../intelligence-artificielle/6-1-savoir-prompter-structurer-adapter-le-contenu-et-s.html">Knowing how to prompt: structuring, adapting content and securing the dialogue with AI</a>
+<div class="subs">
+<a href="../intelligence-artificielle/6-1-1-structurer-et-enchainer-ses-prompts.html">Structuring and chaining one’s prompts</a>
+<a href="../intelligence-artificielle/6-1-2-adapter-et-rendre-inclusif-le-contenu-produit.html">Adapting the content produced and making it inclusive</a>
+<a href="../intelligence-artificielle/6-1-3-proteger-les-donnees-sensibles-et-preparer-le-pass.html">Protecting sensitive data and preparing the move to Python</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/6-2-creer-un-projet-de-lenvironnement-python-a-une-app.html">Creating a project: from the Python environment to an application that calls a model</a>
+<div class="subs">
+<a href="../intelligence-artificielle/6-2-1-mettre-en-place-son-environnement-de-developpement.html">Setting up one’s development environment</a>
+<a href="../intelligence-artificielle/6-2-2-separer-versionner-et-alimenter-une-page-web.html">Separating, versioning and serving a web page</a>
+<a href="../intelligence-artificielle/6-2-3-brancher-un-appel-dinterface-de-programmation-lexe.html">Plugging in a call to a programming interface: the example of a RAG</a>
+</div>
+</div>
+<div class="sec ouvert"><a href="../intelligence-artificielle/6-3-lia-agentique-orchestrer-un-assistant-automatise-l.html">Agentic AI: orchestrating an automated assistant, deploying it and assessing its cost</a>
+<div class="subs">
+<a href="../intelligence-artificielle/6-3-1-comprendre-lautomatisation-agentique.html">Understanding agentic automation</a>
+<a href="../intelligence-artificielle/6-3-2-deployer-gratuitement-et-evaluer-le-cout.html">Deploying free of charge and assessing the cost</a>
+<a href="../intelligence-artificielle/6-3-3-concevoir-des-agents-outils-boucle-daction-et-syst.html" aria-current="page">Designing agents: tools, action loop and multi-agent systems</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/6-4-conclusion-de-linvite-au-deploiement.html">Conclusion: from the prompt to deployment</a>
+</div>
+</div></div>
+<div class="chap"><a href="../intelligence-artificielle/chapitre-7.html"><span class="n">7</span><span>Deploying a website with GitHub and Render</span></a>
+<div class="secs">
+<div class="sec"><a href="../intelligence-artificielle/7-1-comprendre-la-chaine-de-deploiement.html">Understanding the deployment chain</a>
+<div class="subs">
+<a href="../intelligence-artificielle/7-1-1-git-et-github-la-memoire-du-projet.html">Git and GitHub: the project’s memory</a>
+<a href="../intelligence-artificielle/7-1-2-github-actions-un-robot-programmable.html">GitHub Actions: a programmable robot</a>
+<a href="../intelligence-artificielle/7-1-3-render-et-larchitecture-densemble.html">Render and the overall architecture</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/7-2-preparer-le-projet.html">Preparing the project</a>
+<div class="subs">
+<a href="../intelligence-artificielle/7-2-1-organiser-le-depot.html">Organising the repository</a>
+<a href="../intelligence-artificielle/7-2-2-une-application-web-prete-pour-lhebergement.html">A web application ready for hosting</a>
+<a href="../intelligence-artificielle/7-2-3-configuration-secrets-et-tests.html">Configuration, secrets and tests</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/7-3-deployer-pas-a-pas.html">Deploying step by step</a>
+<div class="subs">
+<a href="../intelligence-artificielle/7-3-1-publier-le-code-sur-github.html">Publishing the code on GitHub</a>
+<a href="../intelligence-artificielle/7-3-2-programmer-le-robot-un-workflow-github-actions.html">Programming the robot: a GitHub Actions workflow</a>
+<a href="../intelligence-artificielle/7-3-3-creer-et-verifier-le-service-render.html">Creating and checking the Render service</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/7-4-faire-vivre-le-site.html">Keeping the site alive</a>
+<div class="subs">
+<a href="../intelligence-artificielle/7-4-1-le-cycle-de-mise-a-jour.html">The update cycle</a>
+<a href="../intelligence-artificielle/7-4-2-entretenir-et-diagnostiquer.html">Maintaining and diagnosing</a>
+<a href="../intelligence-artificielle/7-4-3-securite-couts-et-limites-de-la-gratuite.html">Security, costs and the limits of free hosting</a>
+</div>
+</div>
+<div class="sec"><a href="../intelligence-artificielle/7-5-conclusion-du-cours.html">Conclusion of the course</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">All exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a href="../formulaire.html">Formula sheet</a><a href="../progression.html">My progress</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../intelligence-artificielle/chapitre-6.html">Chapter 6 · From prompt to deployment: prompting, Python projects and agentic AI</a> · 6.3.3</div><h1 class="titre">Designing agents: tools, action loop and multi-agent systems</h1>
+<div class="prose">
+<h2 id="the-think-act-observe-loop"><span class="hn">6.3.3.1</span> The think, act, observe loop</h2>
+<p>The documentary agent built so far basically just retrieves and then answers: it is a fixed sequence, in which the series of operations is decided in advance. An agent in the full sense goes further: it is a program entrusted with a <span>goal</span>, which decides <span>for itself</span>, at each step, which action to take to reach it. The core of an agent is therefore a <strong>loop</strong> that alternates three moments. The model <strong>thinks</strong>: from the goal and what it already knows, it decides whether it can answer directly or whether it first needs a piece of information. If it needs one, it <strong>acts</strong> by requesting the execution of a <span>tool</span> – a function the program makes available to it: querying the document base, carrying out a calculation, consulting a calendar, sending a message. The program executes the tool and returns the result to it, which the model <strong>observes</strong> before resuming its reasoning.</p>
+<p>The loop repeats – think, act, observe – until the model judges that it has everything it needs and formulates its final answer. This alternation, sometimes referred to as <strong>ReAct</strong> (<em>reason and act</em>), is what distinguishes an agent from a simple call: the model no longer merely produces text, it drives a succession of actions that it chooses according to what it discovers. Whereas the tool-calling example encountered in the previous parts used only one tool and a single round trip, a real agent has a <span>toolkit</span> of several tools and loops as long as necessary. The box below gives a skeleton: a registry associates each tool name with the corresponding Python function, and the loop executes the tools the model asks for, returns their results to it, and starts again – with a strict bound on the number of turns, an indispensable safeguard against an agent that would get caught in an endless round.</p>
+<div class="bloc codeia"><p class="etiquette">Skeleton of an agent with multiple tools (think-act-observe loop)</p>
+<pre><code>import os, json
+from openai import OpenAI
+
+client = OpenAI(api_key=os.environ["CLEF_API_MODELE"])
+modele = os.environ.get("MODELE_PAR_DEFAUT", "modele-economique")
+
+# 1. The toolkit: a name -&gt; a real Python function
+def rechercher_documents(requete):
+    """Returns the relevant fragments from the base (see RAG)"""
+    ...   # querying the vector database
+
+def calculer(expression):
+    """Evaluates a simple and safe arithmetic expression"""
+    return eval(expression, {"__builtins__": {}}, {})
+
+OUTILS = {"rechercher_documents": rechercher_documents, "calculer": calculer}
+
+# 2. The agentic loop: think -&gt; act -&gt; observe, until the final answer
+def agent(question, tours_max=5):
+    messages = [
+        {"role": "system", "content": "You answer with the help of the tools provided."},
+        {"role": "user", "content": question},
+    ]
+    for _ in range(tours_max):                 # safeguard: never an infinite loop
+        reponse = client.chat.completions.create(
+            model=modele, messages=messages, tools=DESCRIPTIONS_OUTILS,
+        )
+        message = reponse.choices[0].message
+        messages.append(message)
+
+        if not message.tool_calls:             # the model judges it can conclude
+            return message.content              # final answer
+
+        for appel in message.tool_calls:       # the model asked for one or more tools
+            fonction = OUTILS[appel.function.name]
+            arguments = json.loads(appel.function.arguments)
+            resultat = fonction(**arguments)    # ACTION: the tool is actually executed
+            messages.append({                   # OBSERVATION: the result is returned
+                "role": "tool", "tool_call_id": appel.id, "content": str(resultat),
+            })
+    return "Too many steps: the agent did not converge."</code></pre>
+</div>
+<figure data-num="7">
+<img alt="The “think, act, observe” loop of agentic AI" class="figure-latex" loading="lazy" src="../../assets/img/latex-en/latex-46.svg" style="width:393px"/>
+<figcaption><b>Figure 7. </b>The “think, act, observe” loop of agentic AI</figcaption>
+</figure>
+<h2 id="describing-tools"><span class="hn">6.3.3.2</span> Describing tools</h2>
+<p>Describing a tool for the model thus requires providing its <strong>name</strong>, a natural-language <strong>description</strong> of what it does, and the list of its <strong>parameters</strong>: it is on the strength of this description that the model decides when to call it. This mechanism, written by hand, quickly becomes repetitive as soon as an agent has many tools, and each application then reinvents its own plumbing to connect the same services – email, calendar, database, search engine. To remedy this, a standard has emerged, the <strong>model context protocol</strong> (<strong>MCP</strong>), which defines a uniform way of exposing tools and data sources to a model. A service published as an “MCP server” becomes usable by any compatible agent, without specific integration code: the tool is described once and reused everywhere.</p>
+<p>The benefit is the same as that of a common file format: <strong>interoperability</strong>. Rather than recoding access to a service for each agent, it is connected once in the form of an MCP server, and all agents access it in a uniform way; conversely, an agent can draw on a growing ecosystem of ready-to-use servers. For the designer, the choice is thus as follows: for a simple tool specific to one’s application, an in-house function like the one above is enough; to connect a widespread service or share one’s own tools between several agents, using an MCP server saves a custom integration and places the agent in a standardised framework. The same security requirements nevertheless remain in full: a tool, whether in-house or exposed through MCP, really acts on the world, and an agent is granted only the access strictly necessary for its task.</p>
+<h2 id="planning-and-multi-agent-systems"><span class="hn">6.3.3.3</span> Planning and multi-agent systems</h2>
+<p>Beyond the elementary loop, a few recurring <span>patterns</span> structure somewhat ambitious agents. The first is <strong>planning</strong>: faced with a complex task, the agent is first asked to draw up a plan – a list of steps –, which it then executes one by one, which prevents rushing into an ill-chosen action and makes the approach inspectable. The second is <strong>reflection</strong> (<em>reflection</em>): after producing a result, the agent is invited to reread and criticise it before delivering it, following the logic of self-critique already encountered in section <a href="../intelligence-artificielle/6-1-savoir-prompter-structurer-adapter-le-contenu-et-s.html">6.1</a>; separating production from evaluation significantly improves final quality. The third, the most structuring, is organisation into <strong>several</strong> specialised <strong>agents</strong> that cooperate.</p>
+<p>The most common multi-agent pattern is that of the <span>supervisor</span> and its <span>workers</span>: a “conductor” agent breaks down the task and distributes it among specialised agents – one searches, one writes, one checks –, then assembles their contributions. This division of labour brings clarity and modularity, each agent having a narrow role and restricted tools, but it has a cost that must be weighed: each additional agent multiplies the calls to the model, and hence spending and latency, and increases the possible points of failure. The guiding principle remains that of <span>adequacy</span>, already tested throughout this course: a multi-agent system is only called upon when the task really justifies it, whereas a single agent, or even a simple sequence, is most often enough.</p>
+<p>Sophistication is not an end: a simple, understood and supervised set-up is always better than an elaborate architecture whose behaviour escapes its designer – especially since, the agent acting on the world, responsibility for its acts remains entire and human. So, before designing an agent, it is worth asking whether one is needed. If the series of operations is known in advance and always the same, a simple fixed <span>sequence</span> – like the four-node documentary agent – is more predictable, less costly and easier to supervise than an agent that deliberates. An agent is justified only when the path to the goal <span>depends on the results obtained along the way</span> and cannot be mapped out in advance: exploratory research, a task whose steps vary with the data, a dialogue where the tool to use depends on the question. The rule is therefore: fixed sequence by default, agent only when the unpredictability of the path requires it.</p>
+<h2 id="power-automate"><span class="hn">6.3.3.4</span> Power Automate</h2>
+<div class="bloc focus"><p class="etiquette">Focus on Power Automate, Microsoft 365’s agentic solution for organisations</p>
+<p>In most organisations, process automation does not go through N8N but through <strong>Power Automate</strong>, the automation tool integrated into the Microsoft 365 suite: it is, in many respects, its corporate equivalent. It shares its fundamental principle – one visually assembles a <span>flow</span> (<em>workflow</em>) that reacts to an event and executes a series of actions –, but it favours a <em>low-code</em> approach and centralised governance, whereas N8N aims for the engineer’s flexibility. Understanding Power Automate means grasping two complementary facets: the <strong>visual</strong> side (how a flow is built) and the <strong>language</strong> side (how data flow and are transformed).</p>
+<ul>
+<li><p><strong>The visual side.</strong> A flow is composed in a graphical editor where <em>nodes</em> are stacked, exactly as in N8N. Every flow begins with a <strong>trigger</strong> (<em>trigger</em>) – the event that sets it off – followed by one or more <strong>actions</strong> executed in order. Power Automate distinguishes three types of flow according to the nature of the trigger, which a concrete example is enough to clarify. An <strong>automated flow</strong> reacts to an external event: “<span>when an email with an attachment arrives in Outlook, save the attachment in SharePoint, then post a message in a Teams channel</span>”. A <strong>scheduled flow</strong> follows a calendar: “<span>every Monday at 8 a.m., compile the week’s sales and email them to management</span>”. An <strong>instant flow</strong> is triggered manually: “<span>press a button in the mobile application to record an expense report</span>”. Each action comes from a vast library of prebuilt <strong>connectors</strong> (Outlook, SharePoint, Teams, but also third-party services such as a CRM or an ERP through their APIs), so that building a common flow requires, in principle, no line of code.</p></li>
+<li><p><strong>The language side.</strong> Beneath the apparent simplicity of the visual side lies a mechanism for passing data that is identical, in spirit, to that of N8N. Each node produces data that the following nodes can reuse: whereas N8N exposes a JSON object that can be queried with an explicit syntax (for example <code>{{ $json["objet"] }}</code> ou <code>$node["Courriel"].json</code>), Power Automate hides this JSON behind a list of “<strong>dynamic content</strong>” – clickable fields (<span>email subject</span>, <span>sender</span>, <span>attachment</span>…) that are inserted without writing anything. But as soon as a piece of data must be <span>transformed</span> – concatenating, formatting a date, testing a condition –, small <strong>expressions</strong> written in the <em>workflow definition language</em> (WDL) are used, strictly analogous to N8N’s expressions. The correspondence table below makes the kinship obvious.</p></li>
+</ul>
+<div class="bloc codeia"><p class="etiquette">Equivalent expressions: Power Automate (WDL) vs N8N</p>
+<pre><code># Need                           | Power Automate (WDL)              | N8N (JS)
+# ------------------------------ | --------------------------------- | -------------------------
+# Read the "objet" field       |  triggerBody()?['Subject']         | {{ $json["objet"] }}
+# Concatenate first + last name|  concat(item()?['prenom'],' ',     | {{ $json.prenom + ' ' +
+#                                |        item()?['nom'])            |    $json.nom }}
+# Today's date in ISO format   |  utcNow()                          | {{ $now.toISO() }}
+# Condition (amount &gt; 1000)    |  if(greater(...,1000),'OK','KO')   | {{ $json.montant&gt;1000
+#                                |                                   |    ? 'OK': 'KO' }}</code></pre>
+</div>
+<p>Moreover, when an old application has no programming interface (API), Power Automate Desktop still makes it possible to automate it through <strong>robotic process automation</strong> (RPA): the robot <span>drives the graphical interface in place of the human</span>, reproducing clicks, typing and navigation on screen. It is a last-resort solution, more fragile than a connector (the slightest change in the interface can break it), but valuable for <em>legacy</em> software. <em>In fine</em>, when should one choose Power Automate or N8N? The underlying difference lies in the philosophy of deployment. Power Automate is <em>cloud-native</em> and governed: each flow inherits its creator’s authorisations through Microsoft Entra ID, and data loss prevention (<strong>DLP</strong>) policies prevent a flow from exfiltrating confidential information. It integrates natively with Azure OpenAI models through <span>AI Builder</span> and <span>Copilot Studio</span>. N8N, on the contrary, can be self-hosted (via Docker), accepts the direct injection of code (JavaScript or Python) within the flow, and offers full granularity in handling data. In practice, Power Automate thus establishes itself as the secure standard for business users of a Microsoft organisation, while N8N remains the tool of choice for designing sovereign documentary agents, where control outweighs turnkey integration. The visual below sums up the anatomy common to both: a trigger, then chained actions.</p>
+<div class="centre">
+<p class="illustration"><img alt="Diagram: Trigger Email received (Outlook); Action Save the attachment (SharePoint); Action Post a message (Teams)" class="figure-latex" loading="lazy" src="../../assets/img/latex-en/latex-47.svg" style="width:459px"/></p>
+</div>
+</div>
+
+
+</div>
+<section aria-labelledby="t-retenir" class="bloc retenir" id="a-retenir"><h2 id="t-retenir">Key points</h2><ul class="prose liste-retenir"><li><p>An <span>agent</span> does not follow a fixed sequence: it alternates <span>thinking</span>, <span>acting</span> (calling a tool) and <span>observing</span> the result, in a loop, until it reaches an answer – the so-called <span>ReAct</span> pattern.</p></li><li><p>A tool is described by a <span>name</span>, a <span>description</span> and <span>parameters</span>; the <span>MCP</span> protocol standardises how they are exposed, making tools <span>interoperable</span> and reusable between agents.</p></li><li><p>A few <span>patterns</span> structure ambitious agents: <span>planning</span> (drawing up a plan before acting), <span>reflection</span> (rereading and criticising one’s output), and <span>multi-agent systems</span> (a <span>supervisor</span> distributes the task among specialised <span>workers</span>).</p></li><li><p>Each additional agent and tool nevertheless increases cost, latency and points of failure: one sticks to the simplest set-up that suffices – fixed <span>sequence</span> by default, <span>agent</span> only when the path depends on the results obtained –, and responsibility for the acts performed remains entire and human.</p></li></ul></section><section class="comprehension" id="comprehension"><h2>Comprehension questions</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm multi" data-ok="0,1,3"><p class="qq"><span class="qn">1</span>The agentic loop:</p><p class="qconsigne">One or more correct answers.</p><div class="qopts"><button aria-pressed="false" class="qopt" data-i="0" type="button"><span class="ql">(a)</span> An agent alternates thinking, acting (calling a tool) and observing, in a loop.</button><button aria-pressed="false" class="qopt" data-i="1" type="button"><span class="ql">(b)</span> This pattern is called ReAct.</button><button aria-pressed="false" class="qopt" data-i="2" type="button"><span class="ql">(c)</span> An agent follows a strictly fixed sequence, decided in advance.</button><button aria-pressed="false" class="qopt" data-i="3" type="button"><span class="ql">(d)</span> A bound (tours_max) prevents the loop from running indefinitely.</button></div><p class="qvalider"><button class="lien-bouton" data-action="qcm-valider" type="button">Check</button></p><div class="qexp" hidden=""><p>An agent precisely does not follow a fixed sequence: (c) is false.</p></div></div><div class="qcm multi" data-ok="0,1,2"><p class="qq"><span class="qn">2</span>Tools and the MCP protocol:</p><p class="qconsigne">One or more correct answers.</p><div class="qopts"><button aria-pressed="false" class="qopt" data-i="0" type="button"><span class="ql">(a)</span> A tool is described by a name, a description and parameters.</button><button aria-pressed="false" class="qopt" data-i="1" type="button"><span class="ql">(b)</span> The MCP protocol standardises how tools are exposed.</button><button aria-pressed="false" class="qopt" data-i="2" type="button"><span class="ql">(c)</span> MCP makes tools interoperable and reusable between agents.</button><button aria-pressed="false" class="qopt" data-i="3" type="button"><span class="ql">(d)</span> An agent can use only one tool.</button></div><p class="qvalider"><button class="lien-bouton" data-action="qcm-valider" type="button">Check</button></p><div class="qexp" hidden=""><p>An agent can have several tools: (d) is false.</p></div></div><div class="qcm multi" data-ok="0,1,2"><p class="qq"><span class="qn">3</span>Advanced patterns:</p><p class="qconsigne">One or more correct answers.</p><div class="qopts"><button aria-pressed="false" class="qopt" data-i="0" type="button"><span class="ql">(a)</span> Planning has a plan drawn up before acting.</button><button aria-pressed="false" class="qopt" data-i="1" type="button"><span class="ql">(b)</span> Reflection has the output reread and criticised before it is delivered.</button><button aria-pressed="false" class="qopt" data-i="2" type="button"><span class="ql">(c)</span> In a supervisor/workers system, one agent distributes the task among specialists.</button><button aria-pressed="false" class="qopt" data-i="3" type="button"><span class="ql">(d)</span> Multiplying agents reduces cost and latency.</button></div><p class="qvalider"><button class="lien-bouton" data-action="qcm-valider" type="button">Check</button></p><div class="qexp" hidden=""><p>Each additional agent increases cost and latency: (d) is false.</p></div></div><div class="qcm multi" data-ok="0,1,3"><p class="qq"><span class="qn">4</span>Fixed sequence versus agent:</p><p class="qconsigne">One or more correct answers.</p><div class="qopts"><button aria-pressed="false" class="qopt" data-i="0" type="button"><span class="ql">(a)</span> If the series of operations is known in advance, a fixed sequence is more predictable and economical.</button><button aria-pressed="false" class="qopt" data-i="1" type="button"><span class="ql">(b)</span> An agent is justified when the path depends on the results obtained along the way.</button><button aria-pressed="false" class="qopt" data-i="2" type="button"><span class="ql">(c)</span> The most sophisticated architecture should always be preferred.</button><button aria-pressed="false" class="qopt" data-i="3" type="button"><span class="ql">(d)</span> Each additional agent multiplies calls, cost, latency and points of failure.</button></div><p class="qvalider"><button class="lien-bouton" data-action="qcm-valider" type="button">Check</button></p><div class="qexp" hidden=""><p>Sophistication is not an end: one sticks to the simplest set-up that suffices; (c) is the trap.</p></div></div><div class="qcm multi" data-ok="1"><p class="qq"><span class="qn">5</span>For a documentary FAQ where the path is always the same (retrieve, then answer), the recommendation is:</p><p class="qconsigne">One or more correct answers.</p><div class="qopts"><button aria-pressed="false" class="qopt" data-i="0" type="button"><span class="ql">(a)</span> A supervisor/workers multi-agent system.</button><button aria-pressed="false" class="qopt" data-i="1" type="button"><span class="ql">(b)</span> A fixed sequence, more predictable and less costly.</button><button aria-pressed="false" class="qopt" data-i="2" type="button"><span class="ql">(c)</span> An agent deliberating at each request.</button><button aria-pressed="false" class="qopt" data-i="3" type="button"><span class="ql">(d)</span> Power Automate Desktop in RPA mode.</button></div><p class="qvalider"><button class="lien-bouton" data-action="qcm-valider" type="button">Check</button></p><div class="qexp" hidden=""><p>Since the path is fixed, a sequence is more predictable and economical than a deliberating agent; (a), (c) and (d) oversize or misuse the solution.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Start the questions again</button></p></section><section class="exercices-fin" id="exercices"><h2>Exercises</h2><div class="prose"><div class="bloc exo" data-niveau="3" id="exercice-1"><p class="etiquette">An agent that computes a leave balance<span class="niveau niveau-3" title="Level : Advanced"><span aria-hidden="true" class="niveau-pts">●●●</span>Advanced</span></p><p>We wish to give the documentary assistant the ability to act.</p><ol class="sousq"><li data-l="a"><p>Describe in three lines the think-act-observe loop applied to the question "How many days of leave do I have left, according to the rules?", which requires both consulting a document and carrying out a calculation.</p></li><li data-l="b"><p>Define, in pseudo-code, the two tools needed and the registry that associates them with their name.</p></li><li data-l="c"><p>State the safeguard that prevents the loop from running indefinitely, and estimate the effect of a second tool on the cost of a request.</p></li><li data-l="d"><p>Justify in one sentence the choice between a fixed sequence and an agent for this task.</p></li></ol><details class="repli corrige"><summary><svg aria-hidden="true" fill="none" height="14" stroke="#2448c7" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M9 6l6 6-6 6"></path></svg>Solution</summary><div class="contenu"><ol class="sousq"><li data-l="a"><p>Think: the rule for accruing leave is needed, which is in the rules, then a calculation. Act: call the rechercher_documents tool with the query "leave rules", which returns the passage of the rules. Observe: 25 days accrued and 11 days taken; call the calculer tool with "25 - 11", which returns 14, and answer "You have 14 days left".</p></li><li data-l="b"><p>The two tools are Python functions; the registry associates each tool name with the function to execute:</p><pre><code>OUTILS = {
+    "rechercher_documents": rechercher_documents,   # queries the base (RAG)
+    "calculer": calculer,                           # evaluates a simple calculation
+}</code></pre></li><li data-l="c"><p>The safeguard is the tours_max bound (for example 5): beyond it, the loop is interrupted. A second tool mainly lengthens the prompt, since its description is sent to the model with each call, and may add a round trip: at worst, one more model call per request.</p></li><li data-l="d"><p>The path varies, since the calculation is only useful if the rules set a quota: an agent is justified, whereas a simple FAQ would make do with a fixed sequence.</p></li></ol></div></details></div></div></section><nav class="voisins" aria-label="Neighbouring pages"><a class="prec" href="../intelligence-artificielle/6-3-2-deployer-gratuitement-et-evaluer-le-cout.html">← Deploying free of charge and assessing the cost</a><a class="suiv" href="../intelligence-artificielle/6-4-conclusion-de-linvite-au-deploiement.html">Conclusion: from the prompt to deployment →</a></nav></article>
+<aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#the-think-act-observe-loop">6.3.3.1 The think, act, observe loop</a></li><li><a href="#describing-tools">6.3.3.2 Describing tools</a></li><li><a href="#planning-and-multi-agent-systems">6.3.3.3 Planning and multi-agent systems</a></li><li><a href="#power-automate">6.3.3.4 Power Automate</a></li><li><a href="#a-retenir">Key points</a></li><li><a href="#comprehension">Comprehension questions</a></li><li><a href="#exercices">Exercises</a></li></ol></aside></main>
+</div>
+<footer class="pied"><span class="pied-droits">© Thomas Hossen · All rights reserved</span><span class="pied-liens"> · <a href="../plan-du-site.html">Site map</a></span></footer>
+<script src="../assets/js/donnees.js?v=8402f0c5"></script>
+<script src="../assets/js/glossaire-donnees.js?v=4ceee3f7"></script>
+<script src="../../assets/js/site.js?v=06cb9119"></script>
+</body>
+</html>

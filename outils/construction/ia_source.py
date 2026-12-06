@@ -574,7 +574,7 @@ def _chapitres():
     # (iaf/chF.tex) : chapitre 2 du cours, avant le choix des modèles
     chapitres['IAF'] = T.strip_comments(open(os.path.join(ICI, 'iaf', 'chF.tex'), encoding='utf-8').read())
     # chapitre de l'IA responsable (principes, AI Act, RGPD, droit d'auteur, responsabilité), rédigé pour le site
-    # (iar/chR.tex) : chapitre 6 du cours, avant le déploiement (décembre 2026)
+    # (iar/chR.tex) : chapitre 5 du cours, entre l'IA locale et l'invite (décembre 2026)
     chapitres['IAR'] = T.strip_comments(open(os.path.join(ICI, 'iar', 'chR.tex'), encoding='utf-8').read())
     _CACHE['chapitres'], _CACHE['qcm'], _CACHE['avant'] = chapitres, qcm, av
     return chapitres, qcm
