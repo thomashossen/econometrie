@@ -21,7 +21,7 @@ econometrie/                    une page par sous-section : chapitres 1 à 7, pu
 intelligence-artificielle/      chapitre 1 : ancienne partie B.1 du PDF ; chapitres 2 à 4 : LaTeX « Introduction à l’IA »
 data-mining/                    chapitres 1 à 7 (parties B.2 à B.7 du PDF, la partie B.2 formant les chapitres 1 et 2)
 econometrie-appliquee/          chapitre 1 : coder en R ou en Python (partie A.5 du PDF) ; chapitre 2 : trading algorithmique (partie B.9) ; chapitres 3 et 4 rédigés pour le site
-exercices.html                  catalogue filtrable de tous les exercices (générateurs, entraînements, corrigés)
+exercices.html                  catalogue filtrable de tous les exercices (générateurs, entraînements, corrigés) ; pastilles d’épreuve CC1, CC2, Examen final, DM paire (ANOVA, ACP), DM impaire (AFC, CAH), Économétrie appliquée
 revisions.html                  programme du CC1, du CC2, de l’examen final, du data mining et de l’économétrie appliquée
 progression.html                ma progression : pages lues et questions réussies, gardées dans le navigateur (localStorage)
 <cours>/feuille-exercices-chapitre-N.html  feuille d’exercices imprimable du chapitre N (énoncés, puis corrigés)

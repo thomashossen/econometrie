@@ -66,15 +66,17 @@
       html += '<h3 class="surtitre" style="margin-top:0">' + L('Démonstrations à savoir refaire', 'Proofs you should be able to reproduce') + '</h3><ol style="margin:12px 0 0;padding-left:20px;font-size:16px;line-height:24px">' +
         e.refaire.map(function (r) { return '<li style="margin-bottom:10px"><a href="' + r.url + '" style="color:#16181d;border-bottom:1px solid #d6d9e0">' + esc(r.titre) + '</a><div style="font-family:var(--sans);font-size:12.5px;line-height:18px;color:#8a8f9b;margin-top:2px">' + esc(r.page) + '</div></li>'; }).join('') + '</ol>';
     }
-    if (e.flash && e.flash.length) {
+    var fl = e.alternance && e.flash_paires ? (pair ? e.flash_paires : e.flash_impaires) : e.flash;
+    if (fl && fl.length) {
       html += '<h3 class="surtitre"' + (e.refaire && e.refaire.length ? '' : ' style="margin-top:0"') + '>' + L('Entraînement conseillé', 'Recommended practice') + '</h3><div style="margin-top:8px">' +
-        e.flash.map(function (k) { var f = D.flash[k]; return f ? '<a href="' + f.page + '?flash=' + k + '#flash-' + k + '" style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eceef2;color:#16181d;font-family:var(--sans);font-size:15px;line-height:22px"><span>' + esc(f.titre) + '</span><span style="color:#2448c7">→</span></a>' : ''; }).join('') + '</div>';
+        fl.map(function (k) { var f = D.flash[k]; return f ? '<a href="' + f.page + '?flash=' + k + '#flash-' + k + '" style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eceef2;color:#16181d;font-family:var(--sans);font-size:15px;line-height:22px"><span>' + esc(f.titre) + '</span><span style="color:#2448c7">→</span></a>' : ''; }).join('') + '</div>';
     }
     var nq = 0, np = 0;
     (D.comprehension || []).forEach(function (c) {
-      if (e.alternance ? /^B\.[1-8]/.test(c.num) : (e.sections || []).some(function (s) { return c.num === s.num || c.num.indexOf(s.num + '.') === 0; })) { nq += c.n; np++; }
+      var secs = e.alternance ? (pair ? e.chapitres_paires : e.chapitres_impaires) || [] : (e.sections || []).map(function (s) { return s.num; });
+      if (secs.some(function (s) { return c.num === s || c.num.indexOf(s + '.') === 0; })) { nq += c.n; np++; }
     });
-    if (nq) html += '<h3 class="surtitre">' + L('Questions de compréhension', 'Comprehension questions') + '</h3><a href="exercices.html?type=' + encodeURIComponent(L('Compréhension', 'Comprehension')) + '&epreuve=' + encodeURIComponent(e.alternance ? 'Data mining ' + Y : e.titre) + '" style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eceef2;color:#16181d;font-family:var(--sans);font-size:15px;line-height:22px"><span>' + (EN ? nq + ' questions on ' + np + ' syllabus pages' : nq + ' questions sur ' + np + ' pages du programme') + '</span><span style="color:#2448c7">→</span></a>';
+    if (nq) html += '<h3 class="surtitre">' + L('Questions de compréhension', 'Comprehension questions') + '</h3><a href="exercices.html?type=' + encodeURIComponent(L('Compréhension', 'Comprehension')) + '&epreuve=' + encodeURIComponent(e.alternance ? (pair ? L('DM paire', 'DM even year') : L('DM impaire', 'DM odd year')) : e.titre) + '" style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eceef2;color:#16181d;font-family:var(--sans);font-size:15px;line-height:22px"><span>' + (EN ? nq + ' questions on ' + np + ' syllabus pages' : nq + ' questions sur ' + np + ' pages du programme') + '</span><span style="color:#2448c7">→</span></a>';
     html += '</aside></div>';
     app.innerHTML = html;
   }

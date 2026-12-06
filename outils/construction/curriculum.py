@@ -318,7 +318,10 @@ EPREUVES = [
          tirage=0, exos_impaires=['dm4', 'dm3'], exos_paires=['dm1b', 'dm2'],
          sections=['B.2', 'B.2m', 'B.3', 'B.4', 'B.5', 'B.6', 'B.7'],
          refaire=[],
-         flash=['chi2-independance', 'distance-ward', 'centrer-reduire', 'valeurs-propres-sym']),
+         flash=['chi2-independance', 'distance-ward', 'centrer-reduire', 'valeurs-propres-sym'],
+         # pastilles « DM paire » (ANOVA, ACP) et « DM impaire » (AFC, CAH) de la page Exercices
+         flash_paires=['centrer-reduire', 'valeurs-propres-sym'], flash_impaires=['chi2-independance', 'distance-ward'],
+         chapitres_paires=['B.3', 'B.4'], chapitres_impaires=['B.5', 'B.7']),
     dict(id='appliquee', titre='Économétrie appliquée', cours='econometrie-appliquee', sous_titre='Programmer en R et en Python, le trading algorithmique, les données de panel, l’évaluation des politiques',
          format='Le chapitre 1 (apprendre à coder en R et en Python, étude complète), le chapitre 2 (application de l’intelligence artificielle à la bourse), le chapitre 3 (données de panel et évaluation des politiques) et le chapitre 4 (méthodes quasi expérimentales).',
          tirage=0, exos=['econ12', 'ea1'], sections=['A.5', 'B.9', 'EA.3', 'EA.4'], refaire=[], flash=[]),

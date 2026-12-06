@@ -15,14 +15,20 @@
   var state = { q: P.get('q') || '', seed: '', cours: P.get('cours') || TOUS, epreuve: P.get('epreuve') || TOUTES, type: P.get('type') || TOUS, niveau: NIV[P.get('niveau')] || TOUSN };
   var COURS = D.cours;
   var DM = 'Data mining';
+  /* data mining : l'examen porte, les années paires, sur l'ANOVA et l'ACP, les années impaires, sur l'AFC et la CAH */
+  var DMP = L('DM paire', 'DM even year'), DMI = L('DM impaire', 'DM odd year');
+  var EDM = D.epreuves.filter(function (e) { return e.id === 'dm'; })[0] || {};
 
   function examYear() { var d = new Date(); return d.getMonth() >= 7 ? d.getFullYear() + 1 : d.getFullYear(); }
   var pair = examYear() % 2 === 0;
+  /* ancienne adresse « epreuve=Data mining 2027 » : pastille de l'année correspondante */
+  var m = /^Data mining (\d{4})$/.exec(state.epreuve);
+  if (m) state.epreuve = Number(m[1]) % 2 === 0 ? DMP : DMI;
   function epreuvesOf(g) {
     return g.epreuves.map(function (e) {
-      if (e.indexOf(DM) === 0) return (/paires|even/.test(e) && !/impaires|odd/.test(e)) === pair ? DM + ' ' + examYear() : null;
+      if (e.indexOf(DM) === 0) return /impaires|odd/.test(e) ? DMI : DMP;
       return e;
-    }).filter(Boolean);
+    });
   }
   function chapLabel(c) { return /^\d$/.test(c) ? L('Chapitre ', 'Chapter ') + c : L('Annexe ', 'Appendix ') + c; }
   function gen(k, seed, q) {
@@ -44,7 +50,9 @@
     var f = D.flash[k];
     var cours = f.cours || (/^B/.test(f.chap) ? 'data-mining' : 'econometrie');
     var ep = [];
-    D.epreuves.forEach(function (e) { if ((e.flash || []).indexOf(k) >= 0 && e.id !== 'dm') ep.push(e.titre); if (e.id === 'dm' && (e.flash || []).indexOf(k) >= 0) ep.push(DM + ' ' + examYear()); });
+    D.epreuves.forEach(function (e) { if ((e.flash || []).indexOf(k) >= 0 && e.id !== 'dm') ep.push(e.titre); });
+    if ((EDM.flash_paires || []).indexOf(k) >= 0) ep.push(DMP);
+    if ((EDM.flash_impaires || []).indexOf(k) >= 0) ep.push(DMI);
     items.push({ type: 'flash', titre: f.titre, notions: L('Exercice court corrigé automatiquement, variantes illimitées.', 'Short exercise, marked automatically, unlimited variants.'), cours: cours, ep: ep, meta: f.lab || chapLabel(f.chap),
       href: function (seed) { return f.page + '?flash=' + k + (seed ? '&seed=' + seed : '') + '#flash-' + k; }, action: L('S’entraîner', 'Practise') });
   });
@@ -54,7 +62,9 @@
       if (e.alternance) return;
       if ((e.sections || []).some(function (s) { return num === s.num || num.indexOf(s.num + '.') === 0; })) out.push(e.titre);
     });
-    if (/^B\.[2-8]/.test(num)) out.push(DM + ' ' + examYear());
+    function dans(chs) { return (chs || []).some(function (c) { return num === c || num.indexOf(c + '.') === 0; }); }
+    if (dans(EDM.chapitres_paires)) out.push(DMP);
+    if (dans(EDM.chapitres_impaires)) out.push(DMI);
     return out;
   }
   (D.comprehension || []).forEach(function (c) {
@@ -83,7 +93,6 @@
   function rank(it) { var r = 9; it.ep.forEach(function (e) { r = Math.min(r, ORDER[e] !== undefined ? ORDER[e] : 3); }); return r * 10 + ({ gen: 0, flash: 1, comp: 2, corr: 3 }[it.type]); }
   items.sort(function (a, b) { return rank(a) - rank(b); });
 
-  var epOptions = [TOUTES].concat(Object.keys(ORDER), [DM + ' ' + examYear()]);
   function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function chips(key, opts) {
     return '<div role="group" aria-label="' + key + '" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">' + opts.map(function (o) {
@@ -113,8 +122,11 @@
         (it.cours_url ? '<a href="' + it.cours_url + '" style="font-size:13px;color:#5f6573">' + L('Voir dans le cours', 'See in the course') + '</a>' : '') +
         '</div></article>';
     }).join('') : '<p class="ld" style="padding:24px 0">' + L('Aucun exercice ne correspond.', 'No exercise matches.') + '</p>';
+    var fe = document.getElementById('ex-filtre-epreuve');
+    fe.innerHTML = state.epreuve !== TOUTES ? '<button type="button" class="puce" data-retirer="epreuve" aria-pressed="true">' + L('Épreuve : ', 'Exam: ') + esc(state.epreuve) + ' ✕</button>' : '';
+    fe.hidden = state.epreuve === TOUTES;
     document.getElementById('ex-compte').textContent = list.length + (list.length > 1 ? L(' exercices', ' exercises') : L(' exercice', ' exercise'));
-    app.querySelectorAll('.puce').forEach(function (b) { b.setAttribute('aria-pressed', String(state[b.getAttribute('data-k')] === b.getAttribute('data-v'))); });
+    app.querySelectorAll('.puce[data-k]').forEach(function (b) { b.setAttribute('aria-pressed', String(state[b.getAttribute('data-k')] === b.getAttribute('data-v'))); });
   }
   function blanc(id) {
     var e = D.epreuves.filter(function (x) { return x.id === id; })[0];
@@ -127,13 +139,15 @@
     '<input type="search" id="ex-q" placeholder="' + L('Durbin-Watson, élasticité, Lagrange, ACP…', 'Durbin-Watson, elasticity, Lagrange, PCA…') + '" aria-label="' + L('Rechercher un exercice', 'Search for an exercise') + '" style="flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:16px"></label>' +
     '<label style="display:flex;align-items:center;gap:10px;border:1px solid #d6d9e0;border-radius:12px;padding:0 16px;min-height:52px;font-size:14px;color:#5f6573">Seed' +
     '<input type="text" id="ex-seed" inputmode="numeric" placeholder="' + L('aléatoire', 'random') + '" aria-label="' + L('Seed imposée', 'Fixed seed') + '" style="width:100px;border:0;outline:none;font:inherit;font-size:15px;color:#16181d"></label></div>' +
-    '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">' + chips('cours', [TOUS].concat(Object.keys(COURS).map(function (k) { return COURS[k]; }))) + chips('epreuve', epOptions) + chips('type', [TOUS, T.gen, T.flash, T.comp, T.corr]) + chips('niveau', [TOUSN, NIV['1'], NIV['2'], NIV['3'], NIV['S']]) + '</div>' +
+    '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">' + chips('cours', [TOUS].concat(Object.keys(COURS).map(function (k) { return COURS[k]; }))) + '<div id="ex-filtre-epreuve"></div>' + chips('type', [TOUS, T.gen, T.flash, T.comp, T.corr]) + chips('niveau', [TOUSN, NIV['1'], NIV['2'], NIV['3'], NIV['S']]) + '</div>' +
     '<div id="ex-compte" style="font-family:var(--sans);font-size:13px;color:#5f6573;margin-bottom:4px"></div><div id="ex-liste"></div>';
   var qi = document.getElementById('ex-q'); qi.value = state.q;
   qi.addEventListener('input', function () { state.q = qi.value; draw(); });
   var si = document.getElementById('ex-seed');
   si.addEventListener('input', function () { state.seed = si.value.replace(/\D/g, ''); si.value = state.seed; draw(); });
   app.addEventListener('click', function (e) {
+    var r = e.target.closest('[data-retirer]');
+    if (r) { state.epreuve = TOUTES; draw(); return; }
     var b = e.target.closest('.puce');
     if (b) { state[b.getAttribute('data-k')] = b.getAttribute('data-v'); draw(); return; }
     var l = e.target.closest('[data-lien]');
