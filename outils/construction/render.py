@@ -1504,7 +1504,7 @@ FIG_PLACE = {
     ('B.7.4', 'kmeans'): ('p', 3),
     ('B.2.1a', 'biais-variance'): ('p', 4),
     ('B.2.1a', 'roc'): ('p', 10),
-    ('IA2.3.1', 'softmax-temperature'): ('figure', 1),
+    ('IA2.3.1', 'softmax-temperature'): ('apres-texte', 'élimine définitivement la queue résiduelle'),
     ('IA2.2.1', 'cout-api'): ('div.codeia', 1),
     ('IA3.1.3', 'memoire-quantification'): ('div.tableau', 1),
     ('IA3.3.1', 'rag-cosinus'): ('figure', 1),

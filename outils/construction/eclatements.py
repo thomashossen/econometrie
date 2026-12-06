@@ -197,7 +197,7 @@ FIGURES = {
     ('EA.4.3', 'score-propension'): ('EA.4.3p2', ('apres-texte', 'les distributions des deux groupes se superposent')),
     ('EA.4.4', 'controle-synthetique'): ('EA.4.4p2', ('apres-texte', 'l’ampleur des écarts que l’on observe sans aucune politique')),
     ('2.1.3', 'hetero-3d'): ('2.1.3c', ('apres-texte', 'est homogène sur tout le spectre')),
-    ('IA2.3.1', 'softmax-temperature'): ('IA2.3.1b', ('figure', 1)),
+    ('IA2.3.1', 'softmax-temperature'): ('IA2.3.1b', ('apres-texte', 'élimine définitivement la queue résiduelle')),
 }
 # (page d'origine, entraînement) -> page d'arrivée (par défaut : la dernière page)
 FLASH = {('B.5.1', 'chi2-independance'): 'B.5.1p2', ('3.7.2', 'effet-marginal-quadratique'): '3.7.2b',

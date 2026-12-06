@@ -4,3 +4,25 @@
 \begin{appli}
 Four candidate tokens have probabilities $0{,}50$, $0{,}30$, $0{,}15$ and $0{,}05$. With $p=0{,}9$, the most probable tokens are retained until their cumulative probability reaches $0{,}9$: $0{,}50+0{,}30=0{,}80$ is not enough, $0{,}80+0{,}15=0{,}95$ is. The first three tokens are retained, and their probabilities are divided by $0{,}95$: $0{,}526$, $0{,}316$ and $0{,}158$. The last token, too unlikely, can no longer be drawn. With $p=0{,}5$, only the first would be retained, and generation would become deterministic.
 \end{appli}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.3, >=stealth]
+    \fill[gray!15] (3.0, 0) rectangle (6.5, 4.5);
+    \node[gray, align=center, font=\small] at (4.75, 2.5) {Zone coupée\\et éliminée\\par le \emph{top-p}};
+
+    \draw[->, thick] (0,0) -- (7,0) node[right, text width=4.5cm] {Vocabulaire ordonné\\(par \emph{logit} décroissant)};
+    \draw[->, thick] (0,0) -- (0,5) node[above] {Probabilité de choix du \emph{token}};
+    
+    \draw[domain=0.05:6.5, smooth, variable=\x, blue, ultra thick] plot ({\x}, {4.6*exp(-\x*2.5)});
+    \node[blue, align=center, font=\small] at (1.25, 3.6) {Température basse: \\ pic pointu\\(kurtosis élevé)};
+    
+    \draw[domain=0.05:6.5, smooth, variable=\x, red, ultra thick] plot ({\x}, {1.8*exp(-\x*0.4)});
+    \node[red, align=center, font=\small] at (1.8, 1.75) {Température élevée: \\ courbe aplatie\\(kurtosis faible)};
+    
+    
+    \draw[black, ultra thick, dotted] (3.0, 0) -- (3.0, 4.5);
+    \node[black, above, font=\bfseries\small] at (3.0, 4.6) {Seuil \emph{top-p}};
+\end{tikzpicture}
+\caption{The impact of temperature and \emph{top-p} on the choice of \emph{tokens}}
+\end{figure}

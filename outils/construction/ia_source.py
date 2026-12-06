@@ -476,6 +476,11 @@ RETOUCHES += [
 _CACHE = {}
 
 
+# figure « L'impact de la température et du top-p » déplacée à la fin de 3.3.1.3, « Le top-p sur un exemple »
+# (plus/ajout_ill_IA231.tex), à la demande de l'auteur (6 décembre 2026)
+RETOUCHES += [("\\begin{figure}[h!]\n\\centering\n\\begin{tikzpicture}[scale=1.3, >=stealth]\n    \\fill[gray!15] (3.0, 0) rectangle (6.5, 4.5);\n    \\node[gray, align=center, font=\\small] at (4.75, 2.5) {Zone coupée\\\\et éliminée\\\\par le \\emph{top-p}};\n\n    \\draw[->, thick] (0,0) -- (7,0) node[right, text width=4.5cm] {Vocabulaire ordonné\\\\(par \\emph{logit} décroissant)};\n    \\draw[->, thick] (0,0) -- (0,5) node[above] {Probabilité de choix du \\emph{token}};\n    \n    \\draw[domain=0.05:6.5, smooth, variable=\\x, blue, ultra thick] plot ({\\x}, {4.6*exp(-\\x*2.5)});\n    \\node[blue, align=center, font=\\small] at (1.25, 3.6) {Température basse: \\\\ pic pointu\\\\(kurtosis élevé)};\n    \n    \\draw[domain=0.05:6.5, smooth, variable=\\x, red, ultra thick] plot ({\\x}, {1.8*exp(-\\x*0.4)});\n    \\node[red, align=center, font=\\small] at (1.8, 1.75) {Température élevée: \\\\ courbe aplatie\\\\(kurtosis faible)};\n    \n    \n    \\draw[black, ultra thick, dotted] (3.0, 0) -- (3.0, 4.5);\n    \\node[black, above, font=\\bfseries\\small] at (3.0, 4.6) {Seuil \\emph{top-p}};\n\\end{tikzpicture}\n\\caption{L'impact de la température et du \\emph{top-p} sur le choix des \\emph{tokens}}\n\\end{figure}", '')]
+
+
 def _preparer():
     if _CACHE:
         return _CACHE
