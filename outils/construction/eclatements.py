@@ -513,6 +513,54 @@ PARTIES = {
 }
 
 
+# parties ajoutées le 6 décembre 2026 (soir), à la demande de l'auteur : pages longues qui n'en avaient pas
+PARTIES.update({
+    '3.9.1': [('Le modèle logit répond à une question simple', 'La fonction logistique', 'The logistic function'),
+              ('La dernière égalité donne la lecture la plus utile', 'La cote et son logarithme', 'The odds and their logarithm'),
+              ("prop[Interprétation des coefficients d'un logit]", 'Interpréter les coefficients', 'Interpreting the coefficients')],
+    '3.9.4': [('Les modèles logit et probit ne sont pas linéaires', 'Le principe du maximum de vraisemblance', 'The principle of maximum likelihood'),
+              ('prop[Équations de vraisemblance du logit]', 'Équations de vraisemblance et algorithme de Newton-Raphson',
+               'Likelihood equations and the Newton-Raphson algorithm'),
+              ("Sous les hypothèses du modèle, l'estimateur du maximum de vraisemblance", "Inférence et qualité de l'ajustement", 'Inference and goodness of fit'),
+              ("En pratique, l'étude d'une variable binaire", 'Une démarche en quatre étapes', 'A four-step procedure')],
+    '3.6.2b': [("-12pt prop[Estimateur sans biais de la variance", 'Un estimateur sans biais', 'An unbiased estimator'),
+               ('proof Soit $k$ un entier naturel non nul. On considère une modélisation linéaire multiple', 'La démonstration par les matrices de projection',
+                'The proof using projection matrices')],
+    '3.7.2': [('Pour le modèle linéaire simple, nous avions déterminé', 'Les effets marginaux selon la forme du modèle',
+               'Marginal effects according to the form of the model'),
+              ('Plusieurs remarques découlent de ces premières considérations', 'Remarques et comparaison des coefficients',
+               'Remarks and comparison of coefficients')],
+    '4.2.1': [('defi[Loi du $^2$]', 'Définition et moments', 'Definition and moments'),
+              ("prop[Loi de l'estimateur de la variance homoscédastique]", "La loi de l'estimateur de la variance", 'The distribution of the variance estimator')],
+    '4.4.3': [('Le test de White', 'La régression auxiliaire et le test de Fisher', 'The auxiliary regression and the Fisher test'),
+              ("White1980, à l'instar de Breusch et Pagan", 'La statistique asymptotique', 'The asymptotic statistic')],
+    '5.1.1': [("Lorsqu'on étudie les modèles de régression linéaire, on suppose implicitement", 'Une erreur sur un régresseur', 'An error on a regressor')],
+    '5.2.2b': [('prop[Estimateur des variables instrumentales]', "L'estimateur et sa convergence", 'The estimator and its consistency')],
+    '2.3.1': [("Dans certains cours d'économétrie, on n'introduit pas", "L'équivalence des deux approches", 'The equivalence of the two approaches')],
+    '2.1.3b': [('axiome[Absence de corrélation entre les erreurs]', "L'hypothèse et son interprétation", 'The assumption and its interpretation'),
+               ("Un autre exemple où cette hypothèse n'est pas forcément pertinente", "Quand l'hypothèse est violée", 'When the assumption is violated')],
+    '3.1.3': [('-18pt axiome[Absence de multicolinéarité]', "L'hypothèse et sa forme matricielle", 'The assumption and its matrix form'),
+              ("-9pt En réalité, cette hypothèse est une façon d'éviter", 'Le piège des variables superflues', 'The pitfall of redundant variables')],
+    'B.3.1p1': [("L'objectif est plus simple et moins ambitieux", "Le modèle de l'ANOVA à un facteur", 'The one-way ANOVA model'),
+                ("Reste donc à tester l'hypothèse nulle", 'Le test de Levene', "Levene's test")],
+    'B.3.1p2': [("La vérification du cadre axiomatique de l'ANOVA étant faite", "L'hypothèse d'égalité des moyennes", 'The hypothesis of equal means'),
+                ('Essayons de réécrire la somme des carrés expliquée', 'Les sommes des carrés', 'The sums of squares'),
+                ("On appelle alors, dans le cadre de l'ANOVA", 'Le tableau ANOVA', 'The ANOVA table')],
+    'B.3.2p1': [("Le cadre axiomatique est analogue à celui de l'ANOVA à un facteur", "L'objet de l'analyse", 'The purpose of the analysis'),
+                ('On modélise alors le processus', 'Le modèle et ses contraintes', 'The model and its constraints')],
+    'B.4.3p1': [('Comment trouver la meilleure droite de projection', "L'inertie portée par un axe", 'The inertia carried by an axis'),
+                ('On a donc-9pt', "Le programme d'optimisation et sa solution", 'The optimisation problem and its solution')],
+    'B.5.2p3': [('Reste à justifier plus sérieusement le choix', 'Énoncé et démonstration', 'Statement and proof'),
+                ("Cette propriété signifie qu'une AFC est insensible", 'Ce que garantit le principe', 'What the principle guarantees')],
+    'B.5.4p1': [('Nous savons désormais produire un plan factoriel', "La double décomposition de l'inertie", 'The double decomposition of inertia'),
+                ('Ces deux indicateurs répondent à deux questions', 'Contributions et qualités de représentation', 'Contributions and qualities of representation'),
+                ("Reste à décider du nombre d'axes à retenir", "Le nombre d'axes à retenir", 'The number of axes to retain')],
+    'B.6.1p1': [('Considérons donc $n$ individus décrits par $s$', 'Des données qualitatives à coder', 'Qualitative data to encode'),
+                ('On appelle tableau disjonctif complet', 'Définition et propriétés', 'Definition and properties')],
+    'IA2.3.1b': [('focus[les notions de température et de top-p]', 'La température dans le softmax', 'Temperature in the softmax'),
+                 ('focusplus[la nature algébrique et le calcul du logit]', 'Le calcul du logit', 'Computing the logit')],
+})
+
 # pages dont tout le texte tient dans un seul encadré (« Application informatique ») : à chaque partie, l'encadré est
 # fermé avant l'intertitre et rouvert après lui
 BOITES = {'A.5.2p2': 'code', 'B.6.4p2': 'code'}
@@ -718,6 +766,21 @@ def scinder_apres_parties(pages, resume):
 
 def ajouter_parties(pages):
     import eco_parties as ECP
+    if os.environ.get('ECO_DUMP'):
+        # contrôle : unités de texte de chaque page avant ses parties (pour écrire les débuts de paragraphe de PARTIES)
+        import decoupe as D
+        from ia_parties import normaliser
+        os.makedirs(os.environ['ECO_DUMP'], exist_ok=True)
+        for p in pages:
+            if p.get('num') and p.get('body'):
+                with open(os.path.join(os.environ['ECO_DUMP'], p['num'] + '.txt'), 'w', encoding='utf-8') as fd:
+                    for genre, u in D.unites(p['body']):
+                        if genre == 'texte':
+                            fd.write('¶ ' + normaliser(u)[:150] + '\n')
+                        elif genre == 'blanc':
+                            fd.write('\n')
+                        else:
+                            fd.write('  [%s]\n' % genre)
     for p in pages:
         if p.get('num') in BOITES:
             p['body'] = restructurer_boite(p['num'], p['body'], BOITES[p['num']])
