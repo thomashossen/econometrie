@@ -167,7 +167,8 @@ exercices = [dict(t=e['t'], n=e['n'], u=e['u'], id=e['id'], num=e['num'], th=e['
 # pages de cours, pour la page « Ma progression » : adresse, numéro, titre, cours et chapitre
 pages_prog = [dict(u=q['u'], n=q['n'], t=q['t'], c=q['c'], ch=q['ch'], v=q.get('niv')) for k, q in LITE.items()
               if q.get('e') and '#' not in q['u'] and q.get('niv') in ('chapter', 'section', 'sub') and q.get('ch')]
-DATA = dict(comprehension=comp, generateurs=gens, flash=flash, corriges=corriges, exercices=exercices, pages=pages_prog, epreuves=epreuves,
+_interros = json.load(open(f'{W}/interros.json'))
+DATA = dict(comprehension=comp, generateurs=gens, flash=flash, corriges=corriges, exercices=exercices, pages=pages_prog, interros=_interros, epreuves=epreuves,
             cours={k: v['titre'] for k, v in C.COURSES.items()})
 open(f'{OUT}/assets/js/donnees.js', 'w', encoding='utf-8').write('window.ECO_DONNEES=' + json.dumps(DATA, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
@@ -181,8 +182,8 @@ def common_page(fname, title, outil, body, scripts=(), noglossaire=True):
     html = (R.head_html(title + ' | ' + _('Analyse de données'), '') +
             '<body data-root="" data-shared="%s" data-page="%s"%s>\n' % ('../' if LANG == 'en' else '', fname, ' data-noglossaire' if noglossaire else '') +
             R.header_html('', None, outil, chemin=fname) +
-            '\n<main id="contenu" class="page-commune" style="max-width:1180px;margin:0 auto;padding:56px 32px 96px">\n' + body + '\n</main>\n'
-            '<footer class="pied">© Thomas Hossen · %s</footer>\n' % _('Tous droits réservés') +
+            '\n<main id="contenu" class="page-commune" style="max-width:1180px;margin:0 auto;padding:56px 32px 96px">\n' + body + '\n</main>\n' +
+            R.pied_html('') +
             R.scripts_html('', scripts) + '\n</body>\n</html>\n')
     open(os.path.join(OUT, fname), 'w', encoding='utf-8').write(html)
 
@@ -241,6 +242,7 @@ common_page('index.html', _('Accueil'), None, '''
 <p class="ah-sur">%s</p>
 <h1>%s</h1>
 <p class="ah-chapeau">%s</p>
+<div id="accueil-reprendre" hidden></div>
 </div>
 %s
 </section>
@@ -252,17 +254,18 @@ common_page('index.html', _('Accueil'), None, '''
 <a href="revisions.html"><strong>%s</strong><span>%s</span></a>
 <a href="glossaire.html"><strong>%s</strong><span>%s</span></a>
 <a href="formulaire.html"><strong>%s</strong><span>%s</span></a>
-<a href="progression.html"><strong>%s</strong><span>%s</span></a>
 </div>
+<h2 class="ah-titre" id="ma-progression">%s</h2>
+<div id="accueil-progression" class="ah-progression"><p class="ap-vide">%s</p></div>
 ''' % (_('Licence 3 · Master 1'), _('Économétrie, intelligence artificielle, data mining et économétrie appliquée'),
        _('De la théorie à la pratique : modéliser, tester et prévoir à partir des données.'),
        figure_accueil(),
        _('Les cours'), ''.join(cartes), _('Pour s’entraîner'),
-       _('Exercices'), _('Problèmes, exercices, questions de compréhension et entraînements, filtrés par épreuve.'),
+       _('Exercices'), _('Problèmes, exercices, questions de compréhension et entraînements, feuilles à imprimer.'),
        _('Révisions'), _('Le programme de chaque épreuve et les démonstrations à savoir refaire.'),
        _('Glossaire'), _('Les définitions du cours, en français et en anglais.'),
        _('Formulaire'), _('Les formules essentielles de chaque cours, à imprimer.'),
-       _('Ma progression'), _('Les pages lues et les questions réussies, gardées dans ce navigateur.')))
+       _('Ma progression'), _('La progression s’affiche ici après la lecture d’une première page.')))
 
 # Glossaire
 lettres = {}
@@ -292,21 +295,48 @@ R.colle_ponctuation(_gl)  # ni ponctuation ni parenthèse ouvrante séparée de 
 common_page('glossaire.html', _('Glossaire'), 'glossaire', str(_gl))
 
 # Exercices et Révisions : pages dynamiques
-# feuilles d'exercices imprimables, une par chapitre (render.ecrire_feuilles)
+# feuilles d'exercices imprimables, une par chapitre (render.ecrire_feuilles) : un onglet par cours, une carte par chapitre
 _feuilles = json.load(open(f'{W}/feuilles.json'))
-_fe = []
+IMPRIMANTE = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+              'stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect>'
+              '<path d="M6 14h12v7H6z"></path></svg>')
+_onglets, _grilles = [], []
 for _c in C.COURSES:
     _l = [x for x in _feuilles if x['cours'] == _c]
-    if _l:
-        _fe.append('<div><h3>%s</h3><ul>%s</ul></div>' % (H.escape(C.COURSES[_c]['titre']), ''.join(
-            '<li><a href="%s">%s</a> <span class="feuilles-n">(%d)</span></li>' % (x['u'], H.escape(_('Chapitre %s') % x['ch'] + ' · ' + x['t']), x['n']) for x in _l)))
+    if not _l:
+        continue
+    _prem = not _onglets
+    _onglets.append('<button type="button" role="tab" id="fe-tab-%s" aria-controls="fe-%s" aria-selected="%s" data-c="%s">%s</button>' % (
+        _c, _c, 'true' if _prem else 'false', _c, H.escape(C.COURSES[_c]['titre'])))
+    _grilles.append('<div class="fe-grille" role="tabpanel" id="fe-%s" aria-labelledby="fe-tab-%s" data-c="%s"%s>%s</div>' % (
+        _c, _c, _c, '' if _prem else ' hidden', ''.join(
+            '<a class="fe-carte" href="%s"><span class="fe-n">%s</span><span class="fe-t">%s</span>'
+            '<span class="fe-pied"><span>%s</span>%s</span></a>' % (
+                x['u'], _('Chapitre %s') % x['ch'], H.escape(x['t']),
+                (_('%d exercices') % x['n']) if x['n'] > 1 else _('1 exercice'), IMPRIMANTE) for x in _l)))
 common_page('exercices.html', _('Exercices'), 'exercices', '''
 <h1 class="titre" style="margin-bottom:20px">%s</h1>
-<details class="feuilles-liste"><summary>%s</summary><p>%s</p><div class="feuilles-cours">%s</div></details>
+<section class="feuilles" aria-labelledby="feuilles-titre"><div class="fe-tete"><div><h2 id="feuilles-titre">%s</h2><p>%s</p></div>
+<div class="fe-onglets" role="tablist" aria-label="%s">%s</div></div>%s</section>
 <div id="exercices-app"></div>
-''' % (_('Exercices'), _('Feuilles d’exercices imprimables'),
-       _('Une feuille par chapitre : les énoncés des exercices du chapitre, puis leurs corrigés, à imprimer ou à enregistrer en PDF.'), ''.join(_fe)),
+''' % (_('Exercices'), _('Feuilles d’exercices à imprimer'), _('Énoncés puis corrigés, chapitre par chapitre, à imprimer ou à enregistrer en PDF.'),
+       _('Cours'), ''.join(_onglets), ''.join(_grilles)),
             scripts=('page-exercices.js',))
+_gens_plan = ''.join('<li><a href="generateurs/%s.html%s">%s</a></li>' % (k, '?lang=en' if LANG == 'en' else '', H.escape(g['titre']))
+                     for k, g in C.GENERATEURS.items())
+common_page('plan-du-site.html', _('Plan du site'), None, '''
+<h1 class="titre" style="margin-bottom:12px">%s</h1>
+<p class="ps-intro">%s</p>
+%s
+<section class="ps-cours" id="plan-outils"><h2>%s</h2><div class="ps-chapitres">
+<div class="ps-chap"><h3>%s</h3><ul>
+<li><a href="index.html">%s</a></li><li><a href="exercices.html">%s</a></li><li><a href="revisions.html">%s</a></li>
+<li><a href="glossaire.html">%s</a></li><li><a href="formulaire.html">%s</a></li><li><a href="progression.html">%s</a></li></ul></div>
+<div class="ps-chap"><h3>%s</h3><ul>%s</ul></div>
+</div></section>
+''' % (_('Plan du site'), _('Toutes les pages des quatre cours, chapitre par chapitre, avec la feuille d’exercices et l’interrogation de chaque chapitre.'),
+       R.plan_site_html(), _('Outils'), _('Pages communes'), _('Accueil'), _('Exercices'), _('Révisions'), _('Glossaire'), _('Formulaire'), _('Ma progression'),
+       _('Problèmes (générateurs d’énoncés)'), _gens_plan))
 common_page('progression.html', _('Ma progression'), 'progression', '''
 <h1 class="titre" style="margin-bottom:20px">%s</h1>
 <div id="progression-app"></div>
@@ -403,4 +433,7 @@ open(f'{OUT}/assets/img/favicon.svg', 'w').write(
     '<circle cx="5" cy="17" r="2" fill="#2448c7"/><circle cx="10" cy="12" r="2" fill="#2448c7"/><circle cx="15" cy="13" r="2" fill="#2448c7"/>'
     '<circle cx="19" cy="6" r="2" fill="#2448c7"/><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"/></svg>')
 open(f'{OUT}/.nojekyll', 'w').write('')
+if LANG == 'fr':
+    import page_404  # noqa: E402  (page 404 bilingue, à la racine)
+    page_404.ecrire()
 print('glossaire', len(GLOSS), 'flash', len(flash), 'générateurs', len(gens), 'corrigés', len(corriges))

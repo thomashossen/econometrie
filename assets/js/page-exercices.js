@@ -68,12 +68,12 @@
     return out;
   }
   (D.comprehension || []).forEach(function (c) {
-    items.push({ type: 'comp', titre: c.titre, notions: c.n + L(' questions à choix multiples, corrigées et expliquées.', ' multiple-choice questions, with answers and explanations.'), cours: c.cours, ep: epOfNum(c.num), meta: c.aff || c.num,
+    items.push({ type: 'comp', titre: c.titre, notions: c.n + L(' questions à choix multiples, corrigées et expliquées.', ' multiple-choice questions, with answers and explanations.'), cours: c.cours, ep: epOfNum(c.num), meta: L('Chapitre ', 'Chapter ') + (c.aff || c.num),
       href: function () { return c.url; }, action: L('Répondre', 'Answer') });
   });
   /* exercices corrigés des pages de cours (en bas de chaque page), y compris ceux de l'ancienne annexe A */
   (D.exercices || []).forEach(function (c) {
-    items.push({ type: 'corr', titre: c.t, notions: c.th, cours: c.cours, ep: epOfNum(c.num), meta: L('Exercice de cours · ', 'Course exercise · ') + c.n, id: c.id, niv: c.niv,
+    items.push({ type: 'corr', titre: c.t, notions: c.th, cours: c.cours, ep: epOfNum(c.num), meta: L('Chapitre ', 'Chapter ') + c.n, id: c.id, niv: c.niv,
       href: function () { return c.u; }, action: L('Lire l’énoncé', 'Read the exercise') });
   });
   D.epreuves.forEach(function (e) {
@@ -99,8 +99,30 @@
       return '<button type="button" class="puce" data-k="' + key + '" data-v="' + esc(o) + '" aria-pressed="' + (state[key] === o) + '">' + esc(o === TOUS && key === 'cours' ? L('Tous les cours', 'All courses') : o === TOUS ? L('Tous les types', 'All types') : o === TOUTES ? L('Toutes les épreuves', 'All exams') : o) + '</button>';
     }).join('') + '</div>';
   }
+  /* feuilles d'exercices à imprimer : un onglet par cours, suivi du filtre par cours du catalogue */
+  function ongletFeuilles(c) {
+    var t = document.querySelector('.fe-onglets [data-c="' + c + '"]'); if (!t) return;
+    document.querySelectorAll('.fe-onglets [role="tab"]').forEach(function (b) { b.setAttribute('aria-selected', String(b === t)); b.tabIndex = b === t ? 0 : -1; });
+    document.querySelectorAll('.fe-grille').forEach(function (g) { g.hidden = g.getAttribute('data-c') !== c; });
+  }
+  var fo = document.querySelector('.fe-onglets');
+  if (fo) {
+    fo.addEventListener('click', function (e) { var b = e.target.closest('[role="tab"]'); if (b) ongletFeuilles(b.getAttribute('data-c')); });
+    fo.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var l = Array.prototype.slice.call(fo.querySelectorAll('[role="tab"]')), i = l.indexOf(document.activeElement);
+      if (i < 0) return;
+      var n = l[(i + (e.key === 'ArrowRight' ? 1 : l.length - 1)) % l.length]; ongletFeuilles(n.getAttribute('data-c')); n.focus(); e.preventDefault();
+    });
+    fo.querySelectorAll('[role="tab"]').forEach(function (b) { b.tabIndex = b.getAttribute('aria-selected') === 'true' ? 0 : -1; });
+  }
   function draw() {
+    /* niveaux de difficulté : seulement pour les exercices corrigés (types « Tous » ou « Exercice ») */
+    var gn = app.querySelector('[role="group"][aria-label="niveau"]'), avecNiveaux = state.type === TOUS || state.type === T.corr;
+    if (gn) gn.style.display = avecNiveaux ? 'flex' : 'none';
+    if (!avecNiveaux) state.niveau = TOUSN;
     var q = norm(state.q.trim());
+    if (state.cours !== TOUS) Object.keys(COURS).forEach(function (k) { if (COURS[k] === state.cours) ongletFeuilles(k); });
     var list = items.filter(function (it) {
       if (state.cours !== TOUS && COURS[it.cours] !== state.cours) return false;
       if (state.epreuve !== TOUTES && it.ep.indexOf(state.epreuve) < 0) return false;

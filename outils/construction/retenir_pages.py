@@ -567,13 +567,13 @@ RETENIR_EN.update({
 })
 
 RETENIR.update({
-    'B.2.4p2': [r"On entraîne un réseau en minimisant une perte moyenne, l’entropie croisée pour une classification, par descente de gradient : \(\textbf{w}\leftarrow\textbf{w}-\eta\nabla L(\textbf{w})\), où \(\eta\) est le taux d’apprentissage.",
+    'B.2.4p2': [r"On entraîne un réseau en minimisant la contrepartie empirique du risque, la perte moyenne sur l’échantillon d’apprentissage (l’entropie croisée pour une classification), par descente de gradient : \(\textbf{w}\leftarrow\textbf{w}-\eta\nabla L(\textbf{w})\), où \(\eta\) est le taux d’apprentissage.",
                 r"La rétropropagation calcule le gradient par la règle de dérivation des fonctions composées, de la sortie vers l’entrée : la dérivée de la perte par rapport à un poids est le produit de l’erreur du neurone d’arrivée par l’activation du neurone de départ.",
                 r"Taux d’apprentissage, nombre d’itérations et pénalité sur les poids sont des hyperparamètres choisis par validation : un taux trop fort fait diverger l’apprentissage, trop d’itérations conduisent au surapprentissage."],
 })
 
 RETENIR_EN.update({
-    'B.2.4p2': [r"A network is trained by minimising an average loss, the cross-entropy for a classification, by gradient descent: \(\textbf{w}\leftarrow\textbf{w}-\eta\nabla L(\textbf{w})\), where \(\eta\) is the learning rate.",
+    'B.2.4p2': [r"A network is trained by minimising the empirical counterpart of the risk, the average loss on the training sample (the cross-entropy for a classification), by gradient descent: \(\textbf{w}\leftarrow\textbf{w}-\eta\nabla L(\textbf{w})\), where \(\eta\) is the learning rate.",
                 r"Backpropagation computes the gradient by the chain rule of differentiation, from the output to the input: the derivative of the loss with respect to a weight is the product of the error of the arrival neuron by the activation of the departure neuron.",
                 r"Learning rate, number of iterations and penalty on the weights are hyperparameters chosen by validation: a rate that is too high makes training diverge, too many iterations lead to overfitting."],
 })

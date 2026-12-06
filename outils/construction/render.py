@@ -1150,6 +1150,49 @@ def nav_html(page):
     return '\n'.join(out)
 
 
+def plan_site_html():
+    """Plan détaillé du site (page plan-du-site.html, écrite par pages_common) : pour chaque cours, ses chapitres,
+    leurs sections et leurs pages, avec la feuille d'exercices et l'interrogation de chaque chapitre."""
+    out = ['<nav class="ps-sommaire" aria-label="%s">' % _('Cours') + ''.join(
+        '<a href="#plan-%s">%s</a>' % (c, info['titre']) for c, info in C.COURSES.items()) + '<a href="#plan-outils">%s</a></nav>' % _('Outils')]
+    for c, info in C.COURSES.items():
+        pres = [ch['page'] for ch in NAV[c] if ch['page'].get('apropos')]
+        out.append('<section class="ps-cours" id="plan-%s"><h2>%s</h2>%s<div class="ps-chapitres">' % (c, info['titre'], ''.join(
+            '<p class="ps-presentation"><a href="../%s">%s</a></p>' % (q['target'], _('Présentation du cours')) for q in pres)))
+        for ch in NAV[c]:
+            cp = ch['page']
+            if cp.get('apropos'):
+                continue
+            label = cp['plain']
+            if cp['chap'] == 'C':
+                label = _('Tables statistiques')
+            if cp.get('apropos'):
+                label = _('Présentation du cours')
+            n = chap_label(cp)
+            out.append('<div class="ps-chap"><h3><a href="../%s">%s%s</a></h3>' % (
+                cp['target'], ('<span class="n">%s</span>' % n) if n else '', H.escape(label)))
+            if ch['secs']:
+                out.append('<ul>')
+                for sct in ch['secs']:
+                    sp = sct['page']
+                    out.append('<li><a href="../%s"><span class="n">%s</span>%s</a>' % (sp['target'], sp['aff'], H.escape(sp['plain'])))
+                    if sct['subs']:
+                        out.append('<ul>' + ''.join('<li><a href="../%s"><span class="n">%s</span>%s</a></li>' % (
+                            sb['url'], sb['aff'], H.escape(sb['plain'])) for sb in sct['subs']) + '</ul>')
+                    out.append('</li>')
+                out.append('</ul>')
+            extras = []
+            if cp.get('_interro'):
+                extras.append('<a href="../%s">%s</a>' % (cp['_interro'][0], _('Interrogation')))
+            if cp.get('_feuille'):
+                extras.append('<a href="../%s">%s</a>' % (cp['_feuille'][0], _('Feuille d’exercices')))
+            if extras:
+                out.append('<p class="ps-extras">%s</p>' % ' · '.join(extras))
+            out.append('</div>')
+        out.append('</div></section>')
+    return ''.join(out).replace('href="../', 'href="')
+
+
 LOGO = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
         '<circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle>'
         '<circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle>'
@@ -1193,6 +1236,12 @@ def header_html(prefix, course=None, outil=None, chemin=''):
             '<nav class="outils" aria-label="%s">%s%s</nav></div></header>') % (
                 _('Aller au contenu'), _('Menu'), prefix, LOGO, _('Analyse de données'), _('Choix du cours'), ''.join(onglets),
                 _('Rechercher dans le site'), _('Rechercher'), _('Outils'), ''.join(outils), bascule_langue(prefix, chemin))
+
+
+def pied_html(prefix):
+    """Pied de page : mention de droits et lien vers le plan du site (seule la mention s'imprime, en bas de chaque page)."""
+    return ('<footer class="pied"><span class="pied-droits">© Thomas Hossen · %s</span>'
+            '<span class="pied-liens"> · <a href="%splan-du-site.html">%s</a></span></footer>\n') % (_('Tous droits réservés'), prefix, _('Plan du site'))
 
 
 def head_html(title, prefix, extra=''):
@@ -1955,7 +2004,7 @@ def ecrire_feuilles():
                                     k, attr, _('Corrigé de l’exercice %d') % k, ti, e['co'], k, _('Revenir à l’énoncé')))
         filtres = ''.join('<label class="feuille-filtre"><input type="checkbox" value="%s" checked>%s</label>' % (v, NV.badge(v, _)) for v in niveaux)
         corps = ('<div class="feuille-entete"><p class="fi-kicker">%s · %s</p>'
-                 '<h1 class="titre">%s</h1><p class="feuille-meta">%s</p>'
+                 '<h1 class="titre">%s</h1>'
                  '<div class="feuille-barre">%s<label class="feuille-filtre"><input type="checkbox" id="feuille-corriges" checked>%s</label>'
                  '<button type="button" class="bouton" data-action="imprimer">%s</button></div>'
                  '<p class="feuille-retour"><a href="../%s">%s</a></p></div>'
@@ -1963,7 +2012,6 @@ def ecrire_feuilles():
                  '<section class="feuille-corriges prose" id="corriges"><h2>%s</h2>%s</section>') % (
             H.escape(C.COURSES[cours]['titre']), _('Feuille d’exercices'),
             _('Chapitre %s') % ch + ' · ' + H.escape(cp['plain']),
-            (_('%d exercices corrigés, tirés de %d pages du chapitre : les énoncés, puis les corrigés.') if n > 1 else _('Un exercice corrigé : l’énoncé, puis le corrigé.')) % ((n, len(pages)) if n > 1 else ()),
             ('<span class="feuille-lib">%s</span>' % _('Niveaux') + filtres) if len(niveaux) > 1 else '', _('Imprimer les corrigés'), _('Imprimer'),
             cp['url'], _('Retour au chapitre'),
             _('Énoncés'), ''.join(enonces), _('Corrigés'), ''.join(corriges))
@@ -1972,25 +2020,91 @@ def ecrire_feuilles():
         html_out = (head_html(titre_page, '../') +
                     '<body data-root="../" data-shared="%s" data-page="%s" data-course="%s" class="page-feuille">\n' % ('../../' if LANG == 'en' else '../', nom, cours) +
                     header_html('../', cours, chemin=url) +
-                    '\n<main class="feuille" id="contenu">\n' + corps + '\n</main>\n'
-                    '<footer class="pied">© Thomas Hossen · %s</footer>\n' % _('Tous droits réservés') +
+                    '\n<main class="feuille" id="contenu">\n' + corps + '\n</main>\n' +
+                    pied_html('../') +
                     scripts_html('../') + '\n</body>\n</html>\n')
         open(os.path.join(OUT, url), 'w', encoding='utf-8').write(html_out)
         index.append(dict(cours=cours, ch=ch, t=cp['plain'], u=url, n=n))
         cp['_feuille'] = (url, n)
-    # lien vers la feuille sur la page du chapitre
+    json.dump(index, open(f'{W}/feuilles.json', 'w'), ensure_ascii=False)
+
+
+# ---------- Interrogations de chapitre ----------
+# Toutes les questions de compréhension d'un chapitre sont réunies dans une page ; site.js en tire dix au
+# hasard à chaque visite (ou, avec ?revoir=1, celles dont la dernière réponse était fausse). Chaque question
+# garde l'adresse de sa page d'origine (data-src), si bien que la réponse compte dans la progression de la page.
+INTERROS = {}
+
+
+def collecter_interro(p, e_soup):
+    sec = e_soup.select_one('section.comprehension')
+    if sec is None or not p.get('achap'):
+        return
+    lst = []
+    for i, q in enumerate(sec.select('.qcm')):
+        b = BeautifulSoup(re.sub(r'href="#', 'href="../%s#' % p['url'], str(q)), 'html.parser').div
+        b['data-src'] = '%s#%d' % (p['url'], i)
+        b.insert(0, BeautifulSoup('<p class="interro-source"><a href="../%s#comprehension">%s%s</a></p>' % (
+            p['url'], (p['aff'] + ' · ') if p['aff'] else '', H.escape(p['plain'])), 'html.parser'))
+        lst.append(str(b))
+    if lst:
+        INTERROS.setdefault((p['course'], p['achap']), []).append((p, lst))
+
+
+def ecrire_interros():
+    chapitres = {(q['course'], q['achap']): q for q in EMITTED if q['niv'] == 'chapter'}
+    index = []
+    for (cours, ch), pages in INTERROS.items():
+        cp = chapitres.get((cours, ch))
+        if cp is None:
+            continue
+        rep = os.path.dirname(cp['url'])
+        nom = 'interrogation-chapitre-%s.html' % ch.lower()
+        url = rep + '/' + nom
+        n = sum(len(l) for _p, l in pages)
+        corps = ('<div class="feuille-entete"><p class="fi-kicker">%s · %s</p><h1 class="titre">%s</h1>'
+                 '<p class="feuille-meta" id="interro-meta" data-n="%d">%s</p>'
+                 '<div class="interro-barre"><button type="button" class="bouton" data-action="nouveau-tirage">%s</button>'
+                 '<a class="bouton-lu" href="%s?revoir=1" data-action="revoir">%s</a>'
+                 '<a href="../%s">%s</a><a href="../progression.html">%s</a></div></div>'
+                 '<section class="comprehension" id="comprehension"><p class="qcm-score" aria-live="polite"></p>%s</section>'
+                 '<div class="interro-fin"><p id="interro-resultat" aria-live="polite"></p>'
+                 '<div class="interro-barre"><button type="button" class="bouton" data-action="nouveau-tirage">%s</button>'
+                 '<a class="bouton-lu" href="?revoir=1" data-action="revoir">%s</a></div></div>') % (
+            H.escape(C.COURSES[cours]['titre']), _('Interrogation'), _('Chapitre %s') % ch + ' · ' + H.escape(cp['plain']),
+            n, _('Dix questions tirées au hasard parmi celles du chapitre.'),
+            _('Nouveau tirage'), nom, _('Questions à revoir'), cp['url'], _('Retour au chapitre'), _('Ma progression'),
+            ''.join(x for _p, l in pages for x in l), _('Nouveau tirage'), nom, _('Questions à revoir'))
+        titre_page = _('Interrogation') + ' · ' + _('Chapitre %s') % ch + ' | ' + C.COURSES[cours]['titre']
+        html_out = (head_html(titre_page, '../') +
+                    '<body data-root="../" data-shared="%s" data-page="%s" data-course="%s" class="page-interro">\n' % ('../../' if LANG == 'en' else '../', nom, cours) +
+                    header_html('../', cours, chemin=url) +
+                    '\n<main class="feuille interro" id="contenu">\n' + corps + '\n</main>\n' +
+                    pied_html('../') + scripts_html('../') + '\n</body>\n</html>\n')
+        open(os.path.join(OUT, url), 'w', encoding='utf-8').write(html_out)
+        index.append(dict(cours=cours, ch=ch, u=url, n=n))
+        cp['_interro'] = (url, n)
+    json.dump(index, open(f'{W}/interros.json', 'w'), ensure_ascii=False)
+
+
+def liens_chapitres():
+    """Page de chapitre : liens vers l'interrogation et la feuille d'exercices du chapitre (marqueur <!--FEUILLE-->)."""
     for q in EMITTED:
         if q['niv'] != 'chapter':
             continue
         path = os.path.join(OUT, q['url'])
         h = open(path, encoding='utf-8').read()
-        lien = ''
+        lignes = []
+        if q.get('_interro'):
+            u, n = q['_interro']
+            lignes.append('<a href="../%s"><strong>%s</strong><span>%s</span></a>' % (
+                u, _('Interrogation sur le chapitre'), _('Dix questions tirées au hasard parmi les %d du chapitre') % n if n > 10 else _('Les %d questions du chapitre') % n))
         if q.get('_feuille'):
             u, n = q['_feuille']
-            lien = '<p class="vers-feuille"><a href="../%s">%s</a> (%s)</p>' % (
-                u, _('Feuille d’exercices imprimable du chapitre'), (_('%d exercices corrigés') % n) if n > 1 else _('un exercice corrigé'))
-        open(path, 'w', encoding='utf-8').write(h.replace('<!--FEUILLE-->', lien))
-    json.dump(index, open(f'{W}/feuilles.json', 'w'), ensure_ascii=False)
+            lignes.append('<a href="../%s"><strong>%s</strong><span>%s</span></a>' % (
+                u, _('Feuille d’exercices à imprimer'), (_('%d exercices corrigés') % n) if n > 1 else _('Un exercice corrigé')))
+        bloc = ('<div class="vers-feuille">%s</div>' % ''.join(lignes)) if lignes else ''
+        open(path, 'w', encoding='utf-8').write(h.replace('<!--FEUILLE-->', bloc))
 
 
 def write_page(p):
@@ -2048,6 +2162,7 @@ def write_page(p):
                          x=re.sub(r'\s+', ' ', b2.get_text(' ', strip=True))[:1200]))
     extras = str(_e)
     collecter_feuille(p, _e)
+    collecter_interro(p, _e)
     has_proof = bool(soup.select('details.demo'))
     som = sommaire_html(p, soup, extra_toc)
     _t = BeautifulSoup(render_math(p['title_html'], False), 'html.parser')
@@ -2087,8 +2202,8 @@ def write_page(p):
                 '\n<main class="page" id="contenu"><article class="article">\n' + fil_html(p) +
                 '<h1 class="titre">%s</h1>\n' % title_html + bascule +
                 '<div class="prose">\n' + content + intro_kids + '\n</div>\n' + extras + neighbours(p) +
-                '</article>\n' + som + '</main>\n</div>\n'
-                '<footer class="pied">© Thomas Hossen · %s</footer>\n' % _('Tous droits réservés') +
+                '</article>\n' + som + '</main>\n</div>\n' +
+                pied_html('../') +
                 katex_js + scripts_html('../', extra_js) + '\n</body>\n</html>\n')
     path = os.path.join(OUT, p['url'])
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -2108,6 +2223,8 @@ FEUILLES = {}
 for p in EMITTED:
     write_page(p)
 ecrire_feuilles()
+ecrire_interros()
+liens_chapitres()
 
 # données partagées pour les pages communes (exercices, révisions) et la recherche
 PAGES_LITE = {p['num']: dict(t=p['plain'], u=p['url'], c=p['course'], k=p['kind'], e=p['emit'], n=p['aff'], ch=p['achap'], niv=p['niv'],

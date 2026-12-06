@@ -99,6 +99,7 @@ def passe(f):
 
 
 fichiers = [f for f in glob.glob(ROOT + '/*.html') + glob.glob(ROOT + '/*/*.html')
-            if '/outils/' not in f and '/vendor/' not in f and not os.path.relpath(f, ROOT).startswith('en' + os.sep)]
+            if '/outils/' not in f and '/vendor/' not in f and not os.path.relpath(f, ROOT).startswith('en' + os.sep)
+            and os.path.basename(f) != '404.html']   # page 404 : texte et script écrits à la main (page_404.py)
 n = sum(passe(f) for f in fichiers)
 print('typographie finale :', n, 'pages retouchées sur', len(fichiers))

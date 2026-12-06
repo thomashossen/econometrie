@@ -572,22 +572,22 @@ When the variables are indeed Gaussian, with the same variance matrix in each cl
 \subsubsection{The loss function and gradient descent}
 @@ a6051bdf92
 \subsubsection{The loss function and gradient descent}
-@@ 89d9f3e18c
-Training a neural network means choosing its weights. Let ⟨1⟩ denote the vector of all the weights and all the biases of the network, and ⟨2⟩ the output it computes for an observation ⟨3⟩. As for any supervised learning model, the gap between the prediction and the observed value ⟨4⟩ is measured by a \emph{loss function} ⟨5⟩, and the weights that minimise the average loss on the training sample are sought:
-@@ a168b44830
-Training a neural network means choosing its weights. Let ⟨1⟩ denote the vector of all the weights and all the biases of the network, and ⟨2⟩ the output it computes for an observation ⟨3⟩. As for any supervised learning model, the gap between the prediction and the observed value ⟨4⟩ is measured by a \emph{loss function} ⟨5⟩, and the weights that minimise the average loss on the training sample are sought:
-@@ dfe7611ceb
-For a regression, the usual loss is the squared gap, ⟨1⟩. For a two-class classification, the output is a probability ⟨2⟩, given by a sigmoid, and the \emph{cross-entropy} is used:
-@@ 5969a19261
-For a regression, the usual loss is the squared gap, ⟨1⟩. For a two-class classification, the output is a probability ⟨2⟩, given by a sigmoid, and the \emph{cross-entropy} is used:
-@@ 22da7a39da
-For a regression, the usual loss is the squared gap, ⟨1⟩. For a two-class classification, the output is a probability ⟨2⟩, given by a sigmoid, and the \emph{cross-entropy} is used:
-@@ 8305760b86
-It equals ⟨1⟩ if ⟨2⟩ and ⟨3⟩ if ⟨4⟩: it is zero when the network assigns a probability of 1 to the right class, and it grows without bound when the network is confidently wrong. This is the opposite of the log-likelihood of the logit model: minimising the cross-entropy means maximising the likelihood.
-@@ 156f1a8c4c
-It equals ⟨1⟩ if ⟨2⟩ and ⟨3⟩ if ⟨4⟩: it is zero when the network assigns a probability of 1 to the right class, and it grows without bound when the network is confidently wrong. This is the opposite of the log-likelihood of the logit model: minimising the cross-entropy means maximising the likelihood.
-@@ b4c17b55a2
-It equals ⟨1⟩ if ⟨2⟩ and ⟨3⟩ if ⟨4⟩: it is zero when the network assigns a probability of 1 to the right class, and it grows without bound when the network is confidently wrong. This is the opposite of the log-likelihood of the logit model: minimising the cross-entropy means maximising the likelihood.
+@@ 0451645a38
+Training a neural network means choosing its weights. Let ⟨1⟩ denote the vector that gathers the coefficients ⟨2⟩ of all the neurons of the network (page~⟨3⟩), and ⟨4⟩ the prediction the network computes for the observation ⟨5⟩. The framework is that of page~⟨6⟩: the best predictor is the one that minimises the risk, that is, the expectation of a loss function. This expectation is unknown, since the distribution of the data is; its empirical counterpart, the loss computed on the training sample, is therefore minimised. As in the example of a binary variable on the same page, it is the average of the costs of the ⟨7⟩ predictions, where ⟨8⟩ denotes the cost of having predicted ⟨9⟩ instead of ⟨10⟩ for a single observation:
+@@ 83952c723c
+Training a neural network means choosing its weights. Let ⟨1⟩ denote the vector that gathers the coefficients ⟨2⟩ of all the neurons of the network (page~⟨3⟩), and ⟨4⟩ the prediction the network computes for the observation ⟨5⟩. The framework is that of page~⟨6⟩: the best predictor is the one that minimises the risk, that is, the expectation of a loss function. This expectation is unknown, since the distribution of the data is; its empirical counterpart, the loss computed on the training sample, is therefore minimised. As in the example of a binary variable on the same page, it is the average of the costs of the ⟨7⟩ predictions, where ⟨8⟩ denotes the cost of having predicted ⟨9⟩ instead of ⟨10⟩ for a single observation:
+@@ fadd5b1c55
+For a regression, the quadratic loss is used, ⟨1⟩. For a two-class classification, the loss of page~⟨2⟩, which counts the wrong predictions, does not lend itself to optimisation: it only changes by jumps when the weights change, so that its gradient is zero almost everywhere and indicates no direction. The network therefore computes instead, through a sigmoid, a probability ⟨3⟩, which estimates ⟨4⟩, and the \emph{cross-entropy}, which varies continuously with the weights, is minimised:
+@@ 55541666a6
+For a regression, the quadratic loss is used, ⟨1⟩. For a two-class classification, the loss of page~⟨2⟩, which counts the wrong predictions, does not lend itself to optimisation: it only changes by jumps when the weights change, so that its gradient is zero almost everywhere and indicates no direction. The network therefore computes instead, through a sigmoid, a probability ⟨3⟩, which estimates ⟨4⟩, and the \emph{cross-entropy}, which varies continuously with the weights, is minimised:
+@@ 06fe15157a
+For a regression, the quadratic loss is used, ⟨1⟩. For a two-class classification, the loss of page~⟨2⟩, which counts the wrong predictions, does not lend itself to optimisation: it only changes by jumps when the weights change, so that its gradient is zero almost everywhere and indicates no direction. The network therefore computes instead, through a sigmoid, a probability ⟨3⟩, which estimates ⟨4⟩, and the \emph{cross-entropy}, which varies continuously with the weights, is minimised:
+@@ d6df2ff4be
+It equals ⟨1⟩ if ⟨2⟩ and ⟨3⟩ if ⟨4⟩: it is zero when the network assigns a probability of 1 to the right class, and it grows without bound when the network is confidently wrong. This is the opposite of the log-likelihood of the logit model: minimising the cross-entropy means maximising the likelihood. The predicted class is finally obtained by comparing ⟨5⟩ with ⟨6⟩, as for the optimal predictor ⟨7⟩ of page~⟨8⟩.
+@@ 37b303aeac
+It equals ⟨1⟩ if ⟨2⟩ and ⟨3⟩ if ⟨4⟩: it is zero when the network assigns a probability of 1 to the right class, and it grows without bound when the network is confidently wrong. This is the opposite of the log-likelihood of the logit model: minimising the cross-entropy means maximising the likelihood. The predicted class is finally obtained by comparing ⟨5⟩ with ⟨6⟩, as for the optimal predictor ⟨7⟩ of page~⟨8⟩.
+@@ 8ba62de318
+It equals ⟨1⟩ if ⟨2⟩ and ⟨3⟩ if ⟨4⟩: it is zero when the network assigns a probability of 1 to the right class, and it grows without bound when the network is confidently wrong. This is the opposite of the log-likelihood of the logit model: minimising the cross-entropy means maximising the likelihood. The predicted class is finally obtained by comparing ⟨5⟩ with ⟨6⟩, as for the optimal predictor ⟨7⟩ of page~⟨8⟩.
 @@ e183f13d3e
 Unlike least squares, this programme has no explicit solution, because the loss of a network depends on the weights in a non-linear way, through the activation functions. It is solved by an iterative algorithm, \emph{gradient descent}. The gradient ⟨1⟩ indicates the direction in which the loss increases fastest; a small step is therefore taken in the opposite direction:
 @@ d6bd1217c3
@@ -648,24 +648,24 @@ The three curves start from the same loss, ⟨1⟩, since zero weights give ⟨2
 \subsubsection{Learning rate, epochs and regularisation}
 @@ 42890737bb
 \subsubsection{Learning rate, epochs and regularisation}
-@@ b3becc861d
-Training a network requires tuning several hyperparameters, which are not learned by gradient descent but chosen, most often by cross-validation.
-⟨1⟩
-\item \textsc{The learning rate.} It is chosen by trial, on a logarithmic scale (⟨2⟩, ⟨3⟩, ⟨4⟩\ldots), and it is often made to decrease as training proceeds. Modern variants of gradient descent, such as Adam, adapt a rate specific to each weight, which makes training less sensitive to this choice.
+@@ bad2d5b7de
+Training a network requires tuning several hyperparameters, which are not learned by gradient descent but chosen, most often by cross-validation (page~⟨1⟩).
+⟨2⟩
+\item \textsc{The learning rate.} It is chosen by trial, on a logarithmic scale (⟨3⟩, ⟨4⟩, ⟨5⟩\ldots), and it is often made to decrease as training proceeds. Modern variants of gradient descent, such as Adam, adapt a rate specific to each weight, which makes training less sensitive to this choice.
 \item \textsc{The number of iterations.} A large enough network can learn the training sample by heart: the training loss keeps falling, but the loss measured on a validation sample rises again. \emph{Early stopping} interrupts training at the moment when the validation loss is minimal.
-\item \textsc{Regularisation.} A penalty on the size of the weights, ⟨5⟩, is added to the loss, as in ridge regression: the weights are pulled towards 0, and the network produces a smoother function, less sensitive to the noise of the sample. \emph{Dropout}, specific to deep networks, randomly deactivates part of the neurons at each step, which prevents the network from relying on a few neurons only.
+\item \textsc{Regularisation.} A penalty on the size of the weights, ⟨6⟩, is added to the loss, as in ridge regression (page~⟨7⟩): the weights are pulled towards 0, and the network produces a smoother function, less sensitive to the noise of the sample. \emph{Dropout}, specific to deep networks, randomly deactivates part of the neurons at each step, which prevents the network from relying on a few neurons only.
 \item \textsc{Initialisation.} The starting weights are drawn at random, and not set to zero: if all the hidden neurons started from the same weights, they would receive the same gradients and would remain identical. The loss of a network not being convex, two initialisations can lead to two different minima; the seed of the random generator is therefore fixed to make the results reproducible.
-⟨6⟩
-These settings shed light on the \texttt{nnet} parameters used on the previous page: \texttt{size} sets the number of neurons of the hidden layer, \texttt{decay} the penalty ⟨7⟩ on the weights, and \texttt{maxit} the maximum number of iterations of the optimisation algorithm, which partly plays the role of early stopping.
-@@ 4f1a32493a
-Training a network requires tuning several hyperparameters, which are not learned by gradient descent but chosen, most often by cross-validation.
-⟨1⟩
-\item \textsc{The learning rate.} It is chosen by trial, on a logarithmic scale (⟨2⟩, ⟨3⟩, ⟨4⟩\ldots), and it is often made to decrease as training proceeds. Modern variants of gradient descent, such as Adam, adapt a rate specific to each weight, which makes training less sensitive to this choice.
+⟨8⟩
+These settings shed light on the \texttt{nnet} parameters used on the previous page: \texttt{size} sets the number of neurons of the hidden layer, \texttt{decay} the penalty ⟨9⟩ on the weights, and \texttt{maxit} the maximum number of iterations of the optimisation algorithm, which partly plays the role of early stopping.
+@@ cf3b899cc4
+Training a network requires tuning several hyperparameters, which are not learned by gradient descent but chosen, most often by cross-validation (page~⟨1⟩).
+⟨2⟩
+\item \textsc{The learning rate.} It is chosen by trial, on a logarithmic scale (⟨3⟩, ⟨4⟩, ⟨5⟩\ldots), and it is often made to decrease as training proceeds. Modern variants of gradient descent, such as Adam, adapt a rate specific to each weight, which makes training less sensitive to this choice.
 \item \textsc{The number of iterations.} A large enough network can learn the training sample by heart: the training loss keeps falling, but the loss measured on a validation sample rises again. \emph{Early stopping} interrupts training at the moment when the validation loss is minimal.
-\item \textsc{Regularisation.} A penalty on the size of the weights, ⟨5⟩, is added to the loss, as in ridge regression: the weights are pulled towards 0, and the network produces a smoother function, less sensitive to the noise of the sample. \emph{Dropout}, specific to deep networks, randomly deactivates part of the neurons at each step, which prevents the network from relying on a few neurons only.
+\item \textsc{Regularisation.} A penalty on the size of the weights, ⟨6⟩, is added to the loss, as in ridge regression (page~⟨7⟩): the weights are pulled towards 0, and the network produces a smoother function, less sensitive to the noise of the sample. \emph{Dropout}, specific to deep networks, randomly deactivates part of the neurons at each step, which prevents the network from relying on a few neurons only.
 \item \textsc{Initialisation.} The starting weights are drawn at random, and not set to zero: if all the hidden neurons started from the same weights, they would receive the same gradients and would remain identical. The loss of a network not being convex, two initialisations can lead to two different minima; the seed of the random generator is therefore fixed to make the results reproducible.
-⟨6⟩
-These settings shed light on the \texttt{nnet} parameters used on the previous page: \texttt{size} sets the number of neurons of the hidden layer, \texttt{decay} the penalty ⟨7⟩ on the weights, and \texttt{maxit} the maximum number of iterations of the optimisation algorithm, which partly plays the role of early stopping.
+⟨8⟩
+These settings shed light on the \texttt{nnet} parameters used on the previous page: \texttt{size} sets the number of neurons of the hidden layer, \texttt{decay} the penalty ⟨9⟩ on the weights, and \texttt{maxit} the maximum number of iterations of the optimisation algorithm, which partly plays the role of early stopping.
 ### ajout_dm_pdp.tex : 
 @@ 5e5e20612a
 \subsubsection{An average that can mislead}

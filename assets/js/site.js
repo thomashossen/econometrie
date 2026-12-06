@@ -14,6 +14,9 @@
   var SHARED = document.body.getAttribute('data-shared');
   if (SHARED === null) SHARED = ROOT;
   ECO.EN = EN; ECO.L = L; ECO.shared = SHARED;
+  /* impression : les navigateurs fondés sur Chromium (version 131 et suivantes) écrivent la mention de droits dans la
+     marge de chaque page (@page, site.css) ; les autres l'impriment une fois, à la fin */
+  (function () { var m = /Chrom(?:e|ium)\/(\d+)/.exec(navigator.userAgent); if (m && Number(m[1]) >= 131) document.documentElement.classList.add('marges-page'); })();
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -251,22 +254,60 @@
     if (imp) imp.addEventListener('click', function () { window.print(); });
   })();
 
-  /* ---------- Progression enregistrée dans le navigateur (pages lues, questions réussies) ----------
+  /* ---------- Progression enregistrée dans le navigateur ----------
      Rien ne quitte le navigateur : la progression est gardée dans localStorage, sous la clef eco-progression,
-     commune aux versions française et anglaise (même adresse relative des pages). */
-  var PROG = 'eco-progression';
+     commune aux versions française et anglaise (même adresse relative des pages) :
+     pages {page: date de lecture}, qcm {page#rang: 1 si la dernière réponse était juste, 0 sinon},
+     derniere {u: page, y: position de lecture entre 0 et 1, t: date}. La page Révisions garde ses cases dans eco-rev. */
+  var PROG = 'eco-progression', REV = 'eco-rev';
   function progLire() {
     try { var p = JSON.parse(localStorage.getItem(PROG) || '{}'); p.pages = p.pages || {}; p.qcm = p.qcm || {}; return p; }
     catch (e) { return { pages: {}, qcm: {} }; }
   }
   function progEcrire(p) { try { localStorage.setItem(PROG, JSON.stringify(p)); return true; } catch (e) { return false; } }
+  function revLire() { try { return JSON.parse(localStorage.getItem(REV) || '{}'); } catch (e) { return {}; } }
   function cleDe(url) {
     var segs = String(url).split('#')[0].split('?')[0].split('/').filter(Boolean);
     return segs.length >= 2 ? decodeURIComponent(segs.slice(-2).join('/')) : '';
   }
   var COURS_RE = /^(econometrie|data-mining|econometrie-appliquee|intelligence-artificielle)\//;
   var CLE = cleDe(location.pathname);
-  ECO.prog = { lire: progLire, ecrire: progEcrire, cle: cleDe };
+  function cleQ(q, i) { return q.getAttribute('data-src') || CLE + '#' + i; }
+  /* sauvegarde dans un fichier, reprise d'un fichier (fusion), remise à zéro */
+  function progExporter() {
+    var d = new Date(), j = d.toISOString().slice(0, 10);
+    var blob = new Blob([JSON.stringify({ site: 'analyse-de-donnees', version: 1, exporte: d.toISOString(), progression: progLire(), revisions: revLire() }, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'progression-analyse-de-donnees-' + j + '.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function progImporter(texte) {
+    var o = JSON.parse(texte);
+    var im = o && o.progression;
+    if (!im || typeof im !== 'object' || (im.pages && typeof im.pages !== 'object') || (im.qcm && typeof im.qcm !== 'object')) throw new Error('format');
+    var p = progLire();
+    Object.keys(im.pages || {}).forEach(function (k) { if (COURS_RE.test(k)) p.pages[k] = Math.max(p.pages[k] || 0, Number(im.pages[k]) || 1); });
+    Object.keys(im.qcm || {}).forEach(function (k) { if (COURS_RE.test(k)) { var v = im.qcm[k] === 1 ? 1 : 0; p.qcm[k] = (p.qcm[k] === 1 || v === 1) ? 1 : 0; } });
+    if (im.derniere && im.derniere.u && (!p.derniere || (im.derniere.t || 0) > (p.derniere.t || 0))) p.derniere = im.derniere;
+    progEcrire(p);
+    if (o.revisions && typeof o.revisions === 'object') {
+      var r = revLire();
+      Object.keys(o.revisions).forEach(function (e) {
+        var x = o.revisions[e]; if (!x || typeof x !== 'object') return;
+        r[e] = r[e] || {}; Object.keys(x).forEach(function (s) { if (x[s]) r[e][s] = true; });
+      });
+      try { localStorage.setItem(REV, JSON.stringify(r)); } catch (e) { /* stockage indisponible */ }
+    }
+    return p;
+  }
+  function progEffacer() { try { localStorage.removeItem(PROG); localStorage.removeItem(REV); } catch (e) { /* stockage indisponible */ } }
+  function progBilan(p) {
+    var ok = 0, revoir = 0;
+    Object.keys(p.qcm).forEach(function (k) { if (p.qcm[k] === 1) ok++; else revoir++; });
+    return { lues: Object.keys(p.pages).length, ok: ok, revoir: revoir };
+  }
+  ECO.prog = { lire: progLire, ecrire: progEcrire, cle: cleDe, exporter: progExporter, importer: progImporter, effacer: progEffacer, bilan: progBilan };
   (function () {
     var art = $('main.page article.article');
     if (!art || !COURS_RE.test(CLE)) return;
@@ -303,6 +344,20 @@
       });
       io.observe(bloc);
     }
+    /* dernière page ouverte et position de lecture, pour « Reprendre la lecture » (page d'accueil) */
+    function position() { var h = document.documentElement.scrollHeight - innerHeight; return h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0; }
+    function noter() { var p = progLire(); p.derniere = { u: CLE, y: Math.round(position() * 1000) / 1000, t: Date.now() }; progEcrire(p); }
+    noter();
+    var attente = null;
+    addEventListener('scroll', function () { clearTimeout(attente); attente = setTimeout(noter, 800); }, { passive: true });
+    addEventListener('pagehide', noter);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') noter(); });
+    /* arrivée par « Reprendre la lecture » : retour à la position notée */
+    if (/[?&]reprendre=([\d.]+)/.test(location.search)) {
+      var y = Number(/[?&]reprendre=([\d.]+)/.exec(location.search)[1]);
+      var aller = function () { var h = document.documentElement.scrollHeight - innerHeight; if (h > 0) scrollTo(0, y * h); };
+      if (document.readyState === 'complete') setTimeout(aller, 50); else addEventListener('load', function () { setTimeout(aller, 50); });
+    }
   })();
   /* plan du cours : une coche devant les pages lues */
   (function () {
@@ -310,27 +365,135 @@
     var lues = progLire().pages;
     $$('a[href]', pl).forEach(function (a) { if (lues[cleDe(a.href)]) a.classList.add('lu'); });
   })();
+  /* interrogation de chapitre : dix questions tirées au hasard, ou les questions à revoir (?revoir=1) */
+  (function () {
+    if (!document.body.classList.contains('page-interro')) return;
+    var sec = $('#comprehension'); if (!sec) return;
+    var qs = $$('.qcm', sec), revoir = /[?&]revoir=1/.test(location.search), P = progLire().qcm;
+    var garder;
+    if (revoir) garder = qs.filter(function (q) { return P[q.getAttribute('data-src')] === 0; });
+    else {
+      var melange = qs.slice();
+      for (var i = melange.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = melange[i]; melange[i] = melange[j]; melange[j] = t; }
+      garder = melange.slice(0, 10);
+    }
+    qs.forEach(function (q) { if (garder.indexOf(q) < 0) q.remove(); });
+    garder = $$('.qcm', sec);
+    garder.forEach(function (q, i) { var n = $('.qn', q); if (n) n.textContent = i + 1; });
+    var total = qs.length, k = garder.length, meta = $('#interro-meta');
+    if (meta) meta.textContent = revoir
+      ? (k ? L(k + (k > 1 ? ' questions à revoir : ' : ' question à revoir : ') + (k > 1 ? 'celles' : 'celle') + ' dont la dernière réponse était fausse.', k + (k > 1 ? ' questions to review: those' : ' question to review: the one') + ' whose last answer was wrong.')
+        : L('Aucune question à revoir dans ce chapitre : toutes les dernières réponses sont justes.', 'No question to review in this chapter: all the last answers are correct.'))
+      : (k < total ? L(k + ' questions tirées au hasard parmi les ' + total + ' du chapitre.', k + ' questions drawn at random from the ' + total + ' in the chapter.')
+        : L('Les ' + total + ' questions du chapitre.', 'The ' + total + ' questions of the chapter.'));
+    $$('[data-action="revoir"]').forEach(function (a) { a.hidden = revoir; });
+    $$('[data-action="nouveau-tirage"]').forEach(function (b) {
+      if (revoir) b.textContent = L('Dix questions au hasard', 'Ten random questions');
+      b.addEventListener('click', function () { location.href = location.pathname; });
+    });
+    var fin = $('.interro-fin'); if (fin && !k) fin.hidden = true;
+    var res = $('#interro-resultat'), sc = $('.qcm-score', sec);
+    sec.addEventListener('click', function () {
+      setTimeout(function () {
+        var rep = $$('.qcm.repondu', sec).length, ok = $$('.qcm.juste', sec).length;
+        if (res) res.textContent = rep < k ? (sc ? sc.textContent : '') : L('Résultat : ' + ok + ' sur ' + k + '.', 'Score: ' + ok + ' out of ' + k + '.');
+        if (res) res.classList.toggle('complet', rep === k);
+      }, 30);
+    });
+  })();
   /* questions déjà réussies lors d'une visite précédente : rappel sous le titre de la section */
   (function () {
     if (!COURS_RE.test(CLE)) return;
     var q = progLire().qcm;
     $$('.comprehension').forEach(function (sec) {
-      var n = $$('.qcm', sec).length, ok = 0, score = $('.qcm-score', sec);
-      for (var i = 0; i < n; i++) if (q[CLE + '#' + i] === 1) ok++;
-      if (ok && score && !score.textContent) score.textContent = L('Déjà réussies dans ce navigateur : ' + ok + ' sur ' + n + '.', 'Already answered correctly in this browser: ' + ok + ' out of ' + n + '.');
+      var l = $$('.qcm', sec), ok = 0, score = $('.qcm-score', sec);
+      l.forEach(function (x, i) { if (q[cleQ(x, i)] === 1) ok++; });
+      if (ok && score && !score.textContent) score.textContent = L('Déjà réussies dans ce navigateur : ' + ok + ' sur ' + l.length + '.', 'Already answered correctly in this browser: ' + ok + ' out of ' + l.length + '.');
     });
   })();
+  /* dernière réponse donnée à chaque question : 1 si juste, 0 si fausse (questions à revoir) */
   function progQcm(qs) {
     if (!COURS_RE.test(CLE)) return;
     var p = progLire(), change = false;
     qs.forEach(function (q, i) {
-      if (q.classList.contains('repondu')) {
-        var k = CLE + '#' + i, v = q.classList.contains('juste') ? 1 : 0;
-        if (p.qcm[k] !== 1 && p.qcm[k] !== v) { p.qcm[k] = v; change = true; }
+      if (q.classList.contains('repondu') && !q.hasAttribute('data-note')) {
+        q.setAttribute('data-note', '1');
+        p.qcm[cleQ(q, i)] = q.classList.contains('juste') ? 1 : 0; change = true;
       }
     });
     if (change) progEcrire(p);
   }
+  /* page d'accueil : reprendre la lecture, bilan, sauvegarde et remise à zéro de la progression */
+  (function () {
+    var rep = $('#accueil-reprendre'), box = $('#accueil-progression');
+    if (!rep && !box) return;
+    var D = window.ECO_DONNEES || {}, pages = D.pages || [], info = {};
+    pages.forEach(function (x, i) { info[x.u] = x; x.i = i; });
+    function titreDe(x) { return esc(String(x.t).replace(/\$([^$]*)\$/g, '$1')); }
+    function suivante(x, lues) {
+      for (var i = x.i + 1; i < pages.length; i++) if (pages[i].c === x.c && !lues[pages[i].u]) return pages[i];
+      return null;
+    }
+    function draw() {
+      var p = progLire(), b = progBilan(p);
+      /* reprendre : la dernière page ouverte, à la position notée ; si elle est lue, la page suivante non lue du cours */
+      if (rep) {
+        var d = p.derniere, x = d && info[d.u], cible = null, href = '';
+        if (!x) {
+          var der = Object.keys(p.pages).filter(function (u) { return info[u]; }).sort(function (a, c) { return p.pages[c] - p.pages[a]; })[0];
+          if (der) { x = info[der]; d = { u: der, y: 1 }; }
+        }
+        if (x) {
+          if (p.pages[x.u] && (d.y || 0) > 0.85) { cible = suivante(x, p.pages); href = cible ? cible.u : ''; }
+          else { cible = x; href = x.u + (d.y > 0.02 ? '?reprendre=' + d.y : ''); }
+        }
+        if (cible) {
+          rep.innerHTML = '<a class="ah-reprendre" href="' + ROOT + href + '"><span class="ar-lib">' + L('Reprendre la lecture', 'Continue reading') + '</span>' +
+            '<span class="ar-titre">' + esc(cible.n) + ' · ' + titreDe(cible) + '</span><span class="ar-cours">' + esc((D.cours || {})[cible.c] || '') + '</span></a>';
+          rep.hidden = false;
+        } else rep.hidden = true;
+      }
+      if (!box) return;
+      var vide = !b.lues && !b.ok && !b.revoir;
+      box.innerHTML = (vide
+        ? '<p class="ap-vide">' + L('Aucune progression enregistrée dans ce navigateur pour l’instant : elle commence avec la lecture d’une première page. Une sauvegarde faite sur un autre appareil peut être importée ici.', 'No progress saved in this browser yet: it starts when you read a first page. A backup made on another device can be imported here.') + '</p>'
+        : '<div class="ap-chiffres">' +
+          '<a href="' + ROOT + 'progression.html"><strong>' + b.lues + '</strong><span>' + L(b.lues > 1 ? 'pages lues' : 'page lue', b.lues > 1 ? 'pages read' : 'page read') + '</span></a>' +
+          '<a href="' + ROOT + 'progression.html"><strong>' + b.ok + '</strong><span>' + L(b.ok > 1 ? 'questions réussies' : 'question réussie', b.ok > 1 ? 'questions answered correctly' : 'question answered correctly') + '</span></a>' +
+          '<a href="' + ROOT + 'progression.html#a-revoir"><strong>' + b.revoir + '</strong><span>' + L(b.revoir > 1 ? 'questions à revoir' : 'question à revoir', b.revoir > 1 ? 'questions to review' : 'question to review') + '</span></a></div>') +
+        '<div class="ap-actions">' +
+        (vide ? '' : '<a class="bouton" href="' + ROOT + 'progression.html">' + L('Voir le détail', 'See the details') + '</a>') +
+        (vide ? '' : '<button type="button" class="ap-bouton" data-ap="exporter">' + L('Exporter', 'Export') + '</button>') +
+        '<button type="button" class="ap-bouton" data-ap="importer">' + L('Importer', 'Import') + '</button>' +
+        (vide ? '' : '<button type="button" class="ap-bouton ap-danger" data-ap="effacer">' + L('Réinitialiser', 'Reset') + '</button>') +
+        '<input type="file" accept=".json,application/json" hidden></div>' +
+        '<p class="ap-message" aria-live="polite"></p>' +
+        '<p class="ap-note">' + L('La progression reste dans ce navigateur. Pour la retrouver sur un autre appareil, exportez-la dans un fichier, puis importez ce fichier sur l’autre appareil.', 'Your progress stays in this browser. To use it on another device, export it to a file, then import that file on the other device.') + '</p>';
+    }
+    function message(t) { var m = $('.ap-message', box); if (m) m.textContent = t; }
+    draw();
+    if (!box) return;
+    var arme = false;
+    box.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-ap]'); if (!a) return;
+      var k = a.getAttribute('data-ap');
+      if (k === 'exporter') { progExporter(); message(L('Fichier de sauvegarde enregistré.', 'Backup file saved.')); }
+      else if (k === 'importer') { $('input[type=file]', box).click(); }
+      else if (k === 'effacer') {
+        if (!arme) { arme = true; a.textContent = L('Confirmer : tout effacer', 'Confirm: erase everything'); message(L('La réinitialisation efface les pages lues, les réponses aux questions et les cases cochées de la page Révisions.', 'Resetting erases the pages read, the answers to the questions and the boxes ticked on the Revision page.')); return; }
+        progEffacer(); arme = false; draw(); message(L('Progression réinitialisée.', 'Progress reset.'));
+      }
+    });
+    box.addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        try { progImporter(String(r.result)); draw(); var b = progBilan(progLire()); message(L('Progression importée : ' + b.lues + (b.lues > 1 ? ' pages lues, ' : ' page lue, ') + b.ok + (b.ok > 1 ? ' questions réussies.' : ' question réussie.'), 'Progress imported: ' + b.lues + (b.lues > 1 ? ' pages read, ' : ' page read, ') + b.ok + (b.ok > 1 ? ' questions answered correctly.' : ' question answered correctly.'))); }
+        catch (err) { message(L('Ce fichier n’est pas une sauvegarde de progression de ce site.', 'This file is not a progress backup from this site.')); }
+      };
+      r.readAsText(f);
+    });
+  })();
 
   /* ---------- Questions de compréhension ---------- */
   $$('.comprehension').forEach(function (sec) {
