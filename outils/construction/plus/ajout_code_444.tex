@@ -1,0 +1,18 @@
+% page 4.4.4
+\begin{code}
+On compare les erreurs-types usuelles et les erreurs-types robustes de deux régressions déjà étudiées : la régression du salaire horaire en niveau sur les études et l'expérience (base \texttt{CPS1985}), dont les perturbations sont hétéroscédastiques, avec l'estimateur de White ; et la fonction de consommation américaine (base \texttt{USMacroG}), dont les perturbations sont fortement autocorrélées, avec l'estimateur de Newey-West à 4 retards :
+
+\begin{lstlisting}
+library(AER) # Données, lmtest et sandwich
+data("CPS1985")
+niveau <- lm(wage ~ education + experience, data = CPS1985)
+coeftest(niveau) # Erreurs-types usuelles
+coeftest(niveau, vcov = vcovHC(niveau, type = "HC1")) # Robustes à l'hétéroscédasticité
+data("USMacroG")
+conso <- lm(log(consumption) ~ log(dpi), data = USMacroG)
+coeftest(conso)
+coeftest(conso, vcov = NeweyWest(conso, lag = 4, prewhite = FALSE)) # Newey-West
+\end{lstlisting}
+
+Pour la régression de salaire, l'estimateur de White, ici avec la correction des degrés de liberté \texttt{HC1}, augmente l'erreur-type du coefficient des études de 0,081 à 0,088, soit de 8~\% : l'hétéroscédasticité est réelle mais modérée, et toutes les conclusions sont inchangées. Pour la fonction de consommation, l'estimateur de Newey-West multiplie les erreurs-types par 2,3 : celle de l'élasticité passe de 0,0030 à 0,0070, et la statistique de Student de 338 à 144. L'élasticité reste très significative, mais l'exemple montre combien les erreurs-types usuelles peuvent être trompeuses avec des séries temporelles persistantes. Les coefficients estimés, eux, sont identiques : les erreurs-types robustes corrigent l'inférence sans modifier l'estimation.
+\end{code}

@@ -880,3 +880,40 @@ ex('EA.4.5', 'sujet de synthèse : choisir et appliquer une méthode d’évalua
 (c) The regression discontinuity assumes that the characteristics of the firms vary continuously at the threshold, with no manipulation of the workforce. The instrument assumes that the lottery only acts on the outcome through the boarding school. The synthetic control assumes that the combination of control regions reproduces what the treated region would have been without the policy. The propensity score assumes the absence of an unobserved confounding factor. Differences in differences assume parallel trends.
 
 (d) Random assignment makes the groups comparable on average on all characteristics, observed or not: the difference in means estimates the effect without further assumption. It is not always possible for ethical reasons, such as refusing an effective treatment, legal ones, such as equality before the law, or practical ones, such as a reform already adopted. Quasi-experimental methods then look for a source of variation that comes close to it.""")
+
+
+# ============================================================ intelligence artificielle, chapitre 6 : l'IA responsable
+ex('IAR.4', 'sujet de synthèse : un score de crédit face au droit',
+   r"""Une jeune entreprise de 40 salariés, qui réalise 12 millions d'euros de chiffre d'affaires, développe un modèle d'évaluation de la solvabilité des particuliers et le vend à des banques de l'Union, qui l'utilisent pour accorder ou refuser des crédits à la consommation.
+
+(a) Qualifier le système au regard du règlement sur l'IA : niveau de risque, rôle de l'entreprise et des banques, date d'application des obligations correspondantes.
+
+(b) Sur un échantillon de validation, le groupe A compte 500 demandeurs, dont 400 ont remboursé ; le modèle en accepte 300, dont 280 ont remboursé. Le groupe B compte 300 demandeurs, dont 200 ont remboursé ; le modèle en accepte 120, dont 110 ont remboursé. Calculer le ratio d'impact disparate, les taux de vrais positifs et les valeurs prédictives positives des deux groupes, et commenter.
+
+(c) Quels droits un demandeur refusé tire-t-il du RGPD et du règlement sur l'IA ? Quelle analyse la banque doit-elle conduire avant d'utiliser le système ?
+
+(d) Calculer le plafond de l'amende qu'encourrait l'entreprise pour un manquement à ses obligations de fournisseur.""",
+   r"""(a) L'évaluation de la solvabilité des personnes physiques figure à l'annexe III (accès aux services privés essentiels) : le système est à haut risque, et la dérogation de l'article 6, paragraphe 3, est exclue puisqu'il profile les demandeurs. L'entreprise, qui le développe et le commercialise sous son nom, est fournisseur : gestion des risques et de la qualité, gouvernance des données et analyse des biais, documentation, journalisation, contrôle humain, robustesse, évaluation de conformité, marquage CE et enregistrement. Les banques sont déployeurs. Ces obligations s'appliquent à compter du 2 décembre 2027.
+
+(b) Les taux d'acceptation valent \(300/500=0{,}6\) et \(120/300=0{,}4\), d'où un ratio d'impact disparate de \(0{,}4/0{,}6\approx 0{,}67\), inférieur à 0,8. Les taux de vrais positifs valent \(280/400=0{,}7\) et \(110/200=0{,}55\) ; les valeurs prédictives positives \(280/300\approx 0{,}93\) et \(110/120\approx 0{,}92\). La parité prédictive est à peu près respectée, mais un bon payeur du groupe B a nettement moins de chances d'obtenir un crédit qu'un bon payeur du groupe A : l'égalité des chances n'est pas satisfaite. Le fournisseur doit rechercher la cause (variable de substitution, sous-représentation du groupe B), corriger et documenter l'arbitrage retenu.
+
+(c) Si la banque s'appuie de manière déterminante sur le score, le refus est une décision automatisée au sens de l'article 22 du RGPD (arrêt SCHUFA) : le demandeur a droit à une intervention humaine, à exprimer son point de vue et à contester, ainsi qu'à une explication intelligible de la logique appliquée (arrêt Dun \& Bradstreet), le secret des affaires ne justifiant pas un refus pur et simple. Le règlement sur l'IA lui donne en outre le droit d'être informé et d'obtenir une explication claire du rôle du système dans la décision. Avant la première utilisation, la banque réalise une analyse d'impact sur les droits fondamentaux (article 27, qui vise expressément l'évaluation du crédit) et une analyse d'impact relative à la protection des données.
+
+(d) L'entreprise est une PME : on retient le moins élevé de 15 millions d'euros et de 3 % du chiffre d'affaires, soit \(\min(15;\,0{,}03\times 12)=0{,}36\) million d'euros. Pour une pratique interdite, le plafond serait \(\min(35;\,0{,}07\times 12)=0{,}84\) million d'euros.""",
+   'synthesis problem: a credit score and the law',
+   r"""A young company with 40 employees and a turnover of 12 million euros develops a model for assessing the creditworthiness of individuals and sells it to banks in the Union, which use it to grant or refuse consumer loans.
+
+(a) Qualify the system under the AI regulation: risk level, role of the company and of the banks, date of application of the corresponding obligations.
+
+(b) In a validation sample, group A has 500 applicants, 400 of whom repaid; the model accepts 300 of them, 280 of whom repaid. Group B has 300 applicants, 200 of whom repaid; the model accepts 120 of them, 110 of whom repaid. Compute the disparate impact ratio, the true positive rates and the positive predictive values of both groups, and comment.
+
+(c) What rights does a refused applicant derive from the GDPR and the AI regulation? What assessment must the bank carry out before using the system?
+
+(d) Compute the cap on the fine the company would face for a breach of its obligations as a provider.""",
+   r"""(a) Creditworthiness assessment of natural persons is listed in Annex III (access to essential private services): the system is high-risk, and the derogation of Article 6, paragraph 3, is excluded since it profiles applicants. The company, which develops it and markets it under its own name, is the provider: risk and quality management, data governance and bias analysis, documentation, logging, human oversight, robustness, conformity assessment, CE marking and registration. The banks are deployers. These obligations apply from 2 December 2027.
+
+(b) The acceptance rates are \(300/500=0.6\) and \(120/300=0.4\), hence a disparate impact ratio of \(0.4/0.6\approx 0.67\), below 0.8. The true positive rates are \(280/400=0.7\) and \(110/200=0.55\); the positive predictive values \(280/300\approx 0.93\) and \(110/120\approx 0.92\). Predictive parity is roughly met, but a good payer in group B has a markedly lower chance of obtaining credit than a good payer in group A: equal opportunity is not satisfied. The provider must look for the cause (proxy, under-representation of group B), correct it and document the trade-off chosen.
+
+(c) If the bank draws strongly on the score, the refusal is an automated decision within the meaning of Article 22 of the GDPR (SCHUFA judgment): the applicant is entitled to human intervention, to express their point of view and to contest, as well as to an intelligible explanation of the logic applied (Dun \& Bradstreet judgment), trade secrets not justifying an outright refusal. The AI regulation also gives them the right to be informed and to obtain a clear explanation of the role of the system in the decision. Before first use, the bank carries out a fundamental rights impact assessment (Article 27, which expressly covers credit assessment) and a data protection impact assessment.
+
+(d) The company is an SME: the lower of 15 million euros and 3% of turnover is used, that is \(\min(15;\,0.03\times 12)=0.36\) million euros. For a prohibited practice, the cap would be \(\min(35;\,0.07\times 12)=0.84\) million euros.""")

@@ -1,0 +1,16 @@
+% page 4.1.3b
+\begin{code}
+The normality of the disturbances is tested for two regressions on the \texttt{CPS1985} data: that of the hourly wage in levels on schooling and experience, and that of its logarithm on schooling, experience and its square. The \texttt{jarque.bera.test} function of the \texttt{tseries} package computes the Jarque-Bera statistic from the skewness and kurtosis coefficients of the residuals:
+
+\begin{lstlisting}
+library(AER) # Données CPS1985
+library(tseries) # Test de Jarque-Bera
+data("CPS1985")
+niveau <- lm(wage ~ education + experience, data = CPS1985)
+semilog <- lm(log(wage) ~ education + experience + I(experience^2), data = CPS1985)
+jarque.bera.test(resid(niveau))
+jarque.bera.test(resid(semilog))
+\end{lstlisting}
+
+For the model in levels, the residuals have a skewness coefficient of 1.69 and a kurtosis coefficient of 10.7, very far from the values 0 and 3 of the normal distribution: the statistic is 1,570, and normality is massively rejected. The distribution of wages is indeed very stretched to the right. Taking the logarithm corrects the skewness almost entirely (coefficient of $-0{,}04$) and strongly reduces the kurtosis (3.83): the statistic falls to 15.4. Normality is still rejected at the 5\% level, with a $p$-value of 0.0005, because the tails are still a little too thick; but, with 534 observations, the Student and Fisher tests remain asymptotically valid. The Jarque-Bera test is itself an asymptotic test.
+\end{code}

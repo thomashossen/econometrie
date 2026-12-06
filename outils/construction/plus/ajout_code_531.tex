@@ -1,0 +1,19 @@
+% page 5.3.1
+\begin{code}
+On estime par le maximum de vraisemblance un modèle probit de la participation des femmes au marché du travail (base \texttt{PSID1976}), expliquée par la durée des études, l'expérience et le nombre d'enfants de moins de 6 ans. On maximise numériquement la log-vraisemblance avec la fonction \texttt{optim}, puis on compare les résultats à ceux de la fonction \texttt{glm} :
+
+\begin{lstlisting}
+library(AER)
+data("PSID1976")
+y <- as.numeric(PSID1976$participation == "yes")
+X <- cbind(1, PSID1976$education, PSID1976$experience, PSID1976$youngkids)
+moins_logvr <- function(b) { p <- pnorm(X %*% b); -sum(y * log(p) + (1 - y) * log(1 - p)) } # Opposé de la log-vraisemblance
+opt <- optim(rep(0, 4), moins_logvr, method = "BFGS", hessian = TRUE) # Maximisation numérique
+et <- sqrt(diag(solve(opt$hessian))) # Erreurs-types : inverse de la hessienne
+probit <- glm(y ~ X[, -1], family = binomial(link = "probit"))
+round(cbind(mv = opt$par, et = et, glm = coef(probit), et_glm = sqrt(diag(vcov(probit)))), 4)
+c(logvr = -opt$value, logLik(probit))
+\end{lstlisting}
+
+La maximisation numérique et la fonction \texttt{glm} donnent les mêmes estimations, par exemple 0,122 pour les études et $-0{,}486$ pour les jeunes enfants, et la même log-vraisemblance maximale, $-442{,}8$. Les erreurs-types, racines des termes diagonaux de l'inverse de l'opposé de la hessienne, sont très proches, par exemple 0,285 contre 0,284 pour la constante et 0,099 contre 0,098 pour les jeunes enfants : \texttt{glm} les calcule à partir de l'information de Fisher espérée, \texttt{optim} à partir de la hessienne observée, et les deux sont des estimateurs convergents de la même variance asymptotique. Le maximum de vraisemblance n'a pas d'expression explicite pour le probit : c'est un algorithme d'optimisation qui le trouve, et il convient de vérifier sa convergence, en particulier quand les régresseurs sont d'échelles très différentes.
+\end{code}

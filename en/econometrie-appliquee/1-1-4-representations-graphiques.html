@@ -156,7 +156,7 @@ plt.hist(np.log1p(jo["Medals"]), bins=15)                           # After tran
 plt.xlabel("log(1 + Medals)"); plt.show()</code></pre>
 </div>
 <div class="centre">
-<p class="illustration"><img alt="" loading="lazy" src="../../assets/img/cours/00-images-ea-graph-hist.png" style="width:660px"/></p>
+<p class="illustration"><img alt="Histograms of the number of medals per country, highly skewed, and of its logarithm log(1 + medals)" loading="lazy" src="../../assets/img/cours/00-images-ea-graph-hist.png" style="width:660px"/></p>
 </div>
 <p>The histogram on the left is very skewed: 68% of the countries won no medal, the median is 0, the mean <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.5</mn></mrow><annotation encoding="application/x-tex">4.5</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4.5</span></span></span></span>,</span> and a few countries exceed 60 medals, up to the 113 of the United States. In such a case, the mean poorly describes the typical country, and the histogram crushes all the detail near 0. Taking <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\log(1+x)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span>,</span> on the right, spreads out the small values and brings the large ones closer: the shape of the distribution becomes readable. One is added before taking the logarithm, since the logarithm of 0 does not exist.</p>
 <p>The <em>box plot</em> summarises a distribution in five numbers: the box goes from the first to the third quartile, a line marks the median, the whiskers stop at the last value lying less than <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn></mrow><annotation encoding="application/x-tex">1.5</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1.5</span></span></span></span> times the interquartile range from the box, and the points beyond are shown one by one. It is used above all to compare groups. For a qualitative variable, the frequencies of the categories are represented by a <em>bar chart</em>, whose axis must start at 0; pie charts are avoided, since the eye compares angles poorly.</p>
@@ -169,7 +169,7 @@ jo["Development_tier"].value_counts().sort_index().plot.bar()       # Bar chart
 plt.ylabel("Count"); plt.show()</code></pre>
 </div>
 <div class="centre">
-<p class="illustration"><img alt="" loading="lazy" src="../../assets/img/cours/00-images-ea-graph-groupes.png" style="width:660px"/></p>
+<p class="illustration"><img alt="Box plots of the number of medals by the country's level of development" loading="lazy" src="../../assets/img/cours/00-images-ea-graph-groupes.png" style="width:660px"/></p>
 </div>
 <p>The median is zero in all four groups, from the lowest development level (L) to the highest (H): only the height of the boxes, that is the third quartile, distinguishes them. A quarter of rich countries won at least 7 medals, a quarter of upper-middle-income countries (UM) at least 4, whereas three quarters of the countries of the other two groups won none. The bar chart recalls that the groups do not have the same size: only 27 countries in group L, against 69 in group H.</p>
 <h2 id="representing-the-relationship-between-two-variables"><span class="hn">1.1.4.2</span> Representing the relationship between two variables</h2>
@@ -188,7 +188,7 @@ plt.xlabel("Competitors"); plt.ylabel("Medals"); plt.show()
 plt.scatter(np.log(jo["PIB_hab"]), np.log1p(jo["Medals"])); plt.show()  # Scatter plot after taking logarithms</code></pre>
 </div>
 <div class="centre">
-<p class="illustration"><img alt="" loading="lazy" src="../../assets/img/cours/00-images-ea-graph-nuages.png" style="width:660px"/></p>
+<p class="illustration"><img alt="Scatter plot of the number of medals against delegation size, with regression line" loading="lazy" src="../../assets/img/cours/00-images-ea-graph-nuages.png" style="width:660px"/></p>
 </div>
 <p>The number of medals grows with the size of the delegation: the estimated slope is about <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.118</mn></mrow><annotation encoding="application/x-tex">0.118</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.118</span></span></span></span>,</span> that is one medal for eight to nine athletes, and the coefficient of determination reaches <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.76</mn></mrow><annotation encoding="application/x-tex">0.76</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.76</span></span></span></span>.</span> But the scatter plot also shows that the line poorly summarises small delegations, numerous near the origin, and that three countries depart clearly from it upwards. On the right, the logarithm of gross domestic product per capita reveals a positive relationship, but a much more dispersed one. A scatter plot shows an association, not a causation: the size of a delegation itself depends on the sporting strength of a country.</p>
 <p>When several quantitative variables are available, the <em>correlation matrix</em> and the <em>scatter plot matrix</em> compare them two by two. The first summarises each relationship by a number, the second shows it; the two complement each other, since a correlation coefficient only measures the linear part of a relationship.</p>
@@ -219,7 +219,7 @@ r = np.log(p).diff()                                                # Daily log 
 plt.plot(r); plt.xlabel("t"); plt.ylabel("r"); plt.show()           # Returns curve</code></pre>
 </div>
 <div class="centre">
-<p class="illustration"><img alt="" loading="lazy" src="../../assets/img/cours/00-images-ea-graph-temps.png" style="width:660px"/></p>
+<p class="illustration"><img alt="Bitcoin closing price with its moving average in red, and daily returns around zero" loading="lazy" src="../../assets/img/cours/00-images-ea-graph-temps.png" style="width:660px"/></p>
 </div>
 <p>The price goes from about 4,300 dollars in August 2017 to nearly 68,000 dollars in November 2021, with sharp falls; the moving average, in red, follows the trend with a delay of about fifteen days. The returns, on the right, oscillate around 0, but their amplitude varies: large changes come in clusters. This is what the GARCH processes of the econometrics course model, and what the technical analysis of chapter 2 exploits.</p>
 <h2 id="checking-a-model-with-graphs"><span class="hn">1.1.4.4</span> Checking a model with graphs</h2>
@@ -235,7 +235,7 @@ plt.xlabel("Fitted values"); plt.ylabel("Residuals"); plt.show()
 stats.probplot(reg.resid, dist="norm", plot=plt); plt.show()        # Quantile-quantile plot</code></pre>
 </div>
 <div class="centre">
-<p class="illustration"><img alt="" loading="lazy" src="../../assets/img/cours/00-images-ea-graph-residus.png" style="width:660px"/></p>
+<p class="illustration"><img alt="Residual plots of the simple regression: residuals against fitted values and quantile-quantile plot" loading="lazy" src="../../assets/img/cours/00-images-ea-graph-residus.png" style="width:660px"/></p>
 </div>
 <p>Both graphs show that the simple regression is not suitable. The dispersion of the residuals increases with the fitted values, a sign of heteroskedasticity, and the quantile-quantile plot departs clearly from the straight line at both ends: the residuals have much thicker tails than those of a normal distribution. The three highest residuals, around 34 to 43 medals, are those of China, the United States and Russia: page <a href="../econometrie-appliquee/1-3-3-discussion-et-amendement-du-modele.html">1.3.3</a> will devote dummy variables to them.</p>
 <p>To insert a graph in a report, it is exported to a file, rather than taking a screenshot: the PNG format suits ordinary documents, the PDF format printed documents.</p>
@@ -261,8 +261,8 @@ plt.close()                                                         # Closing th
 <aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#representing-the-distribution-of-a-variable">1.1.4.1 Representing the distribution of a variable</a></li><li><a href="#representing-the-relationship-between-two-variables">1.1.4.2 Representing the relationship between two variables</a></li><li><a href="#representing-a-change-over-time">1.1.4.3 Representing a change over time</a></li><li><a href="#checking-a-model-with-graphs">1.1.4.4 Checking a model with graphs</a></li><li><a href="#a-retenir">Key points</a></li><li><a href="#comprehension">Comprehension questions</a></li><li><a href="#exercices">Exercises</a></li></ol></aside></main>
 </div>
 <footer class="pied"><span class="pied-droits">© Thomas Hossen · All rights reserved</span><span class="pied-liens"> · <a href="../plan-du-site.html">Site map</a></span></footer>
-<script src="../assets/js/donnees.js?v=3faa0ace"></script>
-<script src="../assets/js/glossaire-donnees.js?v=4e6fc0db"></script>
+<script src="../assets/js/donnees.js?v=b30dfd91"></script>
+<script src="../assets/js/glossaire-donnees.js?v=f4d3e25f"></script>
 <script src="../../assets/js/site.js?v=1b404e57"></script>
 </body>
 </html>

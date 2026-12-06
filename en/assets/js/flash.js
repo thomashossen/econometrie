@@ -669,6 +669,182 @@
     };
   } };
 
+  /* ---------------- Data mining : ANOVA, AFC et ACM ---------------- */
+  T['anova-simple'] = { titre: 'Testing the equality of three group means', gen: function (R) {
+    var nj = [R.int(4, 8), R.int(4, 8), R.int(4, 8)], mj = [R.int(80, 200) / 10, R.int(80, 200) / 10, R.int(80, 200) / 10], sj = [R.int(10, 120), R.int(10, 120), R.int(10, 120)];
+    var n = nj[0] + nj[1] + nj[2], y = (nj[0] * mj[0] + nj[1] * mj[1] + nj[2] * mj[2]) / n;
+    var sce = nj.reduce(function (s, v, j) { return s + v * Math.pow(mj[j] - y, 2); }, 0), scr = sj[0] + sj[1] + sj[2];
+    var F = (sce / 2) / (scr / (n - 3)), q = S.fisherQ(0.95, 2, n - 3), rej = F > q ? 0 : 1;
+    return {
+      enonce: p('Three groups of sizes \\(n_1=' + nj[0] + '\\), \\(n_2=' + nj[1] + '\\) and \\(n_3=' + nj[2] + '\\) have means \\(\\overline{Y}_1=' + tx(mj[0]) + '\\), \\(\\overline{Y}_2=' + tx(mj[1]) + '\\) and \\(\\overline{Y}_3=' + tx(mj[2]) + '\\); the sums of squared deviations from each group mean are ' + sj[0] + ', ' + sj[1] + ' and ' + sj[2] + '.') +
+        p('Compute the overall mean, the between-group sum of squares and the Fisher statistic, then test the equality of the three means at the 5% level; you are given \\(f_{0.95}(2,' + (n - 3) + ')=' + tx(q, 3) + '\\).'),
+      champs: [num(y, '\\overline{Y}', 0.01), num(sce, '\\text{SS}_{\\text{between}}', Math.max(0.05, 0.005 * sce)), num(F, '\\widehat{F}', Math.max(0.02, 0.005 * F)), choix(rej, 'Decision', DEC_REJ)],
+      corrige: '\\[\\overline{Y}=\\frac{' + nj[0] + '\\times' + tx(mj[0]) + '+' + nj[1] + '\\times' + tx(mj[1]) + '+' + nj[2] + '\\times' + tx(mj[2]) + '}{' + n + '}=' + tx(y, 4) + '\\]' +
+        '\\[\\text{SS}_{\\text{between}}=\\sum_{j=1}^{3}n_j\\left(\\overline{Y}_j-\\overline{Y}\\right)^2=' + tx(sce, 3) + '\\qquad\\text{SS}_{\\text{within}}=' + sj[0] + '+' + sj[1] + '+' + sj[2] + '=' + scr + '\\]' +
+        '\\[\\widehat{F}=\\frac{\\text{SS}_{\\text{between}}/(k-1)}{\\text{SS}_{\\text{within}}/(n-k)}=\\frac{' + tx(sce, 3) + '/2}{' + scr + '/' + (n - 3) + '}=' + tx(F, 3) + '\\]' +
+        p(rej === 0 ? 'Since \\(\\widehat{F}>' + tx(q, 3) + '\\), the equality of the means is rejected: the factor has a significant effect at the 5% level.' : 'Since \\(\\widehat{F}\\leq ' + tx(q, 3) + '\\), the equality of the means is not rejected at the 5% level.')
+    };
+  } };
+
+  T['anova-tableau'] = { titre: 'Completing an analysis of variance table', gen: function (R) {
+    var k = R.int(3, 5), n = R.int(4, 12) * k, sct = R.int(200, 900), sce = Math.round(sct * R.int(5, 45) / 100), scr = sct - sce;
+    var cmf = sce / (k - 1), cmr = scr / (n - k), F = cmf / cmr, q = S.fisherQ(0.95, k - 1, n - k), rej = F > q ? 0 : 1;
+    return {
+      enonce: p('A one-way ANOVA involves \\(k=' + k + '\\) groups and \\(n=' + n + '\\) observations. The total sum of squares is \\(\\text{TSS}=' + sct + '\\) and the between-group sum of squares is \\(\\text{SS}_{\\text{between}}=' + sce + '\\). Complete the analysis of variance table and conclude at the 5% level; you are given \\(f_{0.95}(' + (k - 1) + ',' + (n - k) + ')=' + tx(q, 3) + '\\).'),
+      champs: [num(scr, '\\text{SS}_{\\text{within}}', 0.01), num(cmf, '\\text{MS}_F', Math.max(0.01, 0.002 * cmf)), num(cmr, '\\text{MS}_R', Math.max(0.01, 0.002 * cmr)), num(F, '\\widehat{F}', Math.max(0.02, 0.005 * F)), choix(rej, 'Decision', DEC_REJ)],
+      corrige: '\\[\\begin{array}{lcccc}\\text{Source}&\\text{SS}&\\text{df}&\\text{MS}&F\\\\\\hline\\text{Between}&' + sce + '&' + (k - 1) + '&' + tx(cmf, 3) + '&' + tx(F, 3) + '\\\\\\text{Within}&' + scr + '&' + (n - k) + '&' + tx(cmr, 3) + '&\\\\\\text{Total}&' + sct + '&' + (n - 1) + '&&\\end{array}\\]' +
+        p('We have \\(\\text{SS}_{\\text{within}}=\\text{TSS}-\\text{SS}_{\\text{between}}\\), and each mean square is a sum of squares divided by its degrees of freedom. ' + (rej === 0 ? 'Since \\(\\widehat{F}>' + tx(q, 3) + '\\), the equality of the means is rejected.' : 'Since \\(\\widehat{F}\\leq ' + tx(q, 3) + '\\), the equality of the means is not rejected.') +
+          ' The ratio \\(\\text{SS}_{\\text{between}}/\\text{TSS}=' + tx(sce / sct, 3) + '\\) is the share of the total variability explained by the factor.')
+    };
+  } };
+
+  T['anova-deux-facteurs'] = { titre: 'Sums of squares of a two-way ANOVA', gen: function (R) {
+    var k2 = R.pick([2, 3]), m = R.int(3, 6), M = [[], []], i, j;
+    for (i = 0; i < 2; i++) for (j = 0; j < k2; j++) M[i].push(R.int(10, 30));
+    var scr = R.int(40, 300), g = 0, li = [0, 0], co = [];
+    for (j = 0; j < k2; j++) co.push((M[0][j] + M[1][j]) / 2);
+    for (i = 0; i < 2; i++) { for (j = 0; j < k2; j++) li[i] += M[i][j] / k2; g += li[i] / 2; }
+    var sc1 = k2 * m * (Math.pow(li[0] - g, 2) + Math.pow(li[1] - g, 2)), sc2 = 0, sci = 0;
+    for (j = 0; j < k2; j++) sc2 += 2 * m * Math.pow(co[j] - g, 2);
+    for (i = 0; i < 2; i++) for (j = 0; j < k2; j++) sci += m * Math.pow(M[i][j] - li[i] - co[j] + g, 2);
+    var dr = 2 * k2 * (m - 1), dI = k2 - 1, FI = (sci / dI) / (scr / dr), q = S.fisherQ(0.95, dI, dr), rej = FI > q ? 0 : 1;
+    var tab = '\\[\\begin{array}{c|' + 'c'.repeat(k2) + '}&' + co.map(function (v, j) { return 'B_' + (j + 1); }).join('&') + '\\\\\\hline A_1&' + M[0].join('&') + '\\\\A_2&' + M[1].join('&') + '\\end{array}\\]';
+    return {
+      enonce: p('A balanced design crosses a factor \\(A\\) with 2 levels and a factor \\(B\\) with ' + k2 + ' levels, with \\(m=' + m + '\\) observations per cell. The cell means are:') + tab +
+        p('The residual sum of squares is \\(\\text{RSS}=' + scr + '\\). Compute \\(\\text{SS}_1\\), \\(\\text{SS}_2\\) and \\(\\text{SS}_I\\), then test the interaction at the 5% level; you are given \\(f_{0.95}(' + dI + ',' + dr + ')=' + tx(q, 3) + '\\).'),
+      champs: [num(sc1, '\\text{SS}_1', Math.max(0.05, 0.003 * sc1)), num(sc2, '\\text{SS}_2', Math.max(0.05, 0.003 * sc2)), num(sci, '\\text{SS}_I', Math.max(0.05, 0.003 * sci)), num(FI, '\\widehat{F}_I', Math.max(0.02, 0.005 * FI)), choix(rej, 'Decision', DEC_REJ)],
+      corrige: p('Overall mean \\(' + tx(g, 3) + '\\); row means \\(' + tx(li[0], 3) + '\\) and \\(' + tx(li[1], 3) + '\\); column means \\(' + co.map(function (v) { return tx(v, 3); }).join(',\\ ') + '\\).') +
+        '\\[\\text{SS}_1=k_2m\\sum_{j_1}\\left(\\overline{Y}_{j_1,\\bullet}-\\overline{Y}\\right)^2=' + tx(sc1, 3) + '\\qquad\\text{SS}_2=k_1m\\sum_{j_2}\\left(\\overline{Y}_{\\bullet,j_2}-\\overline{Y}\\right)^2=' + tx(sc2, 3) + '\\]' +
+        '\\[\\text{SS}_I=m\\sum_{j_1,j_2}\\left(\\overline{Y}_{j_1,j_2}-\\overline{Y}_{j_1,\\bullet}-\\overline{Y}_{\\bullet,j_2}+\\overline{Y}\\right)^2=' + tx(sci, 3) + '\\]' +
+        '\\[\\widehat{F}_I=\\frac{\\text{SS}_I/((k_1-1)(k_2-1))}{\\text{RSS}/(k_1k_2(m-1))}=\\frac{' + tx(sci, 3) + '/' + dI + '}{' + scr + '/' + dr + '}=' + tx(FI, 3) + '\\]' +
+        p(rej === 0 ? 'Since \\(\\widehat{F}_I>' + tx(q, 3) + '\\), the interaction is significant: the effects of \\(A\\) and \\(B\\) cannot be interpreted separately.' : 'Since \\(\\widehat{F}_I\\leq ' + tx(q, 3) + '\\), the interaction is not significant: the main effects can be interpreted.')
+    };
+  } };
+
+  T['v-cramer'] = { titre: 'Strength of association: φ² and Cramér’s V', gen: function (R) {
+    var pp = R.int(2, 4), qq = R.int(2, 5), n = R.int(10, 200) * 10, d2 = R.int(20, 900) / 10, df = (pp - 1) * (qq - 1);
+    var phi = d2 / n, V = Math.sqrt(phi / (Math.min(pp, qq) - 1)), c = CHI2_95[df], rej = d2 > c ? 0 : 1;
+    return {
+      enonce: p('Crossing two qualitative variables with \\(p=' + pp + '\\) and \\(q=' + qq + '\\) categories, observed on \\(n=' + n + '\\) individuals, gives a \\(\\chi^2\\) statistic equal to \\(' + tx(d2) + '\\). Test independence at the 5% level, then measure the strength of the association; you are given \\(\\chi^2_{0.05}(' + df + ')=' + tx(c, 3) + '\\).'),
+      champs: [choix(rej, 'Decision', ['Independence is rejected', 'Independence is not rejected']), num(phi, '\\phi^2', Math.max(0.0005, 0.005 * phi)), num(V, 'V', 0.003)],
+      corrige: p('Under the independence hypothesis, the statistic follows a \\(\\chi^2\\) distribution with \\((p-1)(q-1)=' + df + '\\) degrees of freedom. ' + (rej === 0 ? 'Since \\(' + tx(d2) + '>' + tx(c, 3) + '\\), independence is rejected.' : 'Since \\(' + tx(d2) + '\\leq ' + tx(c, 3) + '\\), independence is not rejected.')) +
+        '\\[\\phi^2=\\frac{\\chi^2}{n}=\\frac{' + tx(d2) + '}{' + n + '}=' + tx(phi, 4) + '\\qquad V=\\sqrt{\\frac{\\phi^2}{\\min(p,q)-1}}=\\sqrt{\\frac{' + tx(phi, 4) + '}{' + (Math.min(pp, qq) - 1) + '}}=' + tx(V, 3) + '\\]' +
+        p('Cramér’s \\(V\\) lies between 0 and 1: it depends neither on \\(n\\) nor on the size of the table, which makes it possible to compare associations. ' + (rej === 0 && V < 0.15 ? 'Here, the association is significant but weak: the test is sensitive to the sample size.' : ''))
+    };
+  } };
+
+  function tableau(N, lig, col) {
+    return '\\[\\begin{array}{c|' + 'c'.repeat(N[0].length) + '}&' + col.join('&') + '\\\\\\hline ' + N.map(function (r, i) { return lig[i] + '&' + r.join('&'); }).join('\\\\') + '\\end{array}\\]';
+  }
+  function marges(N) {
+    var li = N.map(function (r) { return r.reduce(function (s, v) { return s + v; }, 0); });
+    var co = N[0].map(function (v, j) { return N.reduce(function (s, r) { return s + r[j]; }, 0); });
+    return { li: li, co: co, n: li.reduce(function (s, v) { return s + v; }, 0) };
+  }
+
+  T['profil-ligne'] = { titre: 'Row profile and average profile', gen: function (R) {
+    var N = [[R.int(5, 60), R.int(5, 60), R.int(5, 60)], [R.int(5, 60), R.int(5, 60), R.int(5, 60)]], M = marges(N);
+    var i = R.int(0, 1), j = R.int(0, 2), L = N[i][j] / M.li[i], c = M.co[j] / M.n;
+    return {
+      enonce: p('Contingency table:') + tableau(N, ['a_1', 'a_2'], ['b_1', 'b_2', 'b_3']) +
+        p('Compute the component with index \\(j=' + (j + 1) + '\\) of the row profile \\(\\textbf{L}_' + (i + 1) + '\\), then the same component of the average profile \\(\\textbf{c}\\), and compare.'),
+      champs: [num(L, 'L_{' + (i + 1) + ',' + (j + 1) + '}', 0.002), num(c, 'c_{' + (j + 1) + '}', 0.002)],
+      corrige: '\\[L_{' + (i + 1) + ',' + (j + 1) + '}=\\frac{f_{' + (i + 1) + ',' + (j + 1) + '}}{f_{' + (i + 1) + ',\\bullet}}=\\frac{n_{' + (i + 1) + ',' + (j + 1) + '}}{n_{' + (i + 1) + ',\\bullet}}=\\frac{' + N[i][j] + '}{' + M.li[i] + '}=' + tx(L, 4) + '\\qquad c_{' + (j + 1) + '}=f_{\\bullet,' + (j + 1) + '}=\\frac{' + M.co[j] + '}{' + M.n + '}=' + tx(c, 4) + '\\]' +
+        p('The full row profile is \\((' + N[i].map(function (v) { return tx(v / M.li[i], 3); }).join('\\,;\\,') + ')\\) and the average profile \\((' + M.co.map(function (v) { return tx(v / M.n, 3); }).join('\\,;\\,') + ')\\). ' +
+          (L > c ? 'Category \\(b_' + (j + 1) + '\\) is over-represented in row \\(a_' + (i + 1) + '\\) compared with the whole table.' : 'Category \\(b_' + (j + 1) + '\\) is under-represented in row \\(a_' + (i + 1) + '\\) compared with the whole table.'))
+    };
+  } };
+
+  T['distance-khi2'] = { titre: 'Chi-squared distance between two row profiles', gen: function (R) {
+    var N = [], i, j;
+    for (i = 0; i < 3; i++) N.push([R.int(5, 50), R.int(5, 50), R.int(5, 50)]);
+    var M = marges(N), L = N.map(function (r, i) { return r.map(function (v) { return v / M.li[i]; }); }), c = M.co.map(function (v) { return v / M.n; });
+    var d12 = 0, d1c = 0;
+    for (j = 0; j < 3; j++) { d12 += Math.pow(L[0][j] - L[1][j], 2) / c[j]; d1c += Math.pow(L[0][j] - c[j], 2) / c[j]; }
+    return {
+      enonce: p('Contingency table:') + tableau(N, ['a_1', 'a_2', 'a_3'], ['b_1', 'b_2', 'b_3']) +
+        p('Compute the squared \\(\\chi^2\\) distance between the row profiles \\(\\textbf{L}_1\\) and \\(\\textbf{L}_2\\), then between \\(\\textbf{L}_1\\) and the average profile \\(\\textbf{c}\\).'),
+      champs: [num(d12, 'd^2_{\\chi^2}(\\textbf{L}_1,\\textbf{L}_2)', Math.max(0.0005, 0.01 * d12)), num(d1c, 'd^2_{\\chi^2}(\\textbf{L}_1,\\textbf{c})', Math.max(0.0005, 0.01 * d1c))],
+      corrige: p('The profiles are \\(\\textbf{L}_1=(' + L[0].map(function (v) { return tx(v, 4); }).join('\\,;\\,') + ')\\), \\(\\textbf{L}_2=(' + L[1].map(function (v) { return tx(v, 4); }).join('\\,;\\,') + ')\\) and \\(\\textbf{c}=(' + c.map(function (v) { return tx(v, 4); }).join('\\,;\\,') + ')\\). Each squared difference is divided by the weight of the column:') +
+        '\\[d^2_{\\chi^2}(\\textbf{L}_1,\\textbf{L}_2)=\\sum_{j=1}^{3}\\frac{(L_{1,j}-L_{2,j})^2}{f_{\\bullet,j}}=' + tx(d12, 4) + '\\qquad d^2_{\\chi^2}(\\textbf{L}_1,\\textbf{c})=' + tx(d1c, 4) + '\\]' +
+        p('Weighting by \\(1/f_{\\bullet,j}\\) gives more weight to differences on rare columns.')
+    };
+  } };
+
+  T['inertie-afc'] = { titre: 'Inertia of the cloud of row profiles', gen: function (R) {
+    var N = [[R.int(5, 60), R.int(5, 60), R.int(5, 60)], [R.int(5, 60), R.int(5, 60), R.int(5, 60)]], M = marges(N), j;
+    var c = M.co.map(function (v) { return v / M.n; }), I = [0, 0];
+    for (var i = 0; i < 2; i++) for (j = 0; j < 3; j++) I[i] += M.li[i] / M.n * Math.pow(N[i][j] / M.li[i] - c[j], 2) / c[j];
+    var phi = I[0] + I[1];
+    return {
+      enonce: p('Contingency table:') + tableau(N, ['a_1', 'a_2'], ['b_1', 'b_2', 'b_3']) +
+        p('Compute the inertia \\(I(1)\\) contributed by row \\(a_1\\), the total inertia \\(\\phi^2\\) of the cloud of row profiles, and deduce the \\(\\chi^2\\) statistic.'),
+      champs: [num(I[0], 'I(1)', Math.max(0.0005, 0.01 * I[0])), num(phi, '\\phi^2', Math.max(0.0005, 0.01 * phi)), num(M.n * phi, '\\chi^2', Math.max(0.05, 0.01 * M.n * phi))],
+      corrige: p('The average profile is \\(\\textbf{c}=(' + c.map(function (v) { return tx(v, 4); }).join('\\,;\\,') + ')\\) and the row weights are \\(' + tx(M.li[0] / M.n, 4) + '\\) and \\(' + tx(M.li[1] / M.n, 4) + '\\).') +
+        '\\[I(i)=f_{i,\\bullet}\\,d^2_{\\chi^2}(\\textbf{L}_i,\\textbf{c})\\qquad I(1)=' + tx(I[0], 4) + '\\qquad I(2)=' + tx(I[1], 4) + '\\]' +
+        '\\[\\phi^2=I(1)+I(2)=' + tx(phi, 4) + '\\qquad\\chi^2=n\\,\\phi^2=' + M.n + '\\times' + tx(phi, 4) + '=' + tx(M.n * phi, 2) + '\\]' +
+        p('The total inertia of the CA is therefore the \\(\\chi^2\\) statistic divided by the sample size.')
+    };
+  } };
+
+  T['contribution-afc'] = { titre: 'Contribution and quality of representation of a category', gen: function (R) {
+    var l1, f, p1, p2, ctr;
+    do { l1 = R.int(80, 400) / 1000; f = R.int(5, 40) / 100; p1 = R.pick([-1, 1]) * R.int(2, 9) / 10; ctr = f * p1 * p1 / l1; } while (ctr > 0.9);
+    p2 = R.pick([-1, 1]) * R.int(0, 6) / 10;
+    var d2 = S.round(p1 * p1 + p2 * p2 + R.int(1, 30) / 100, 2), c1 = p1 * p1 / d2, c12 = (p1 * p1 + p2 * p2) / d2;
+    return {
+      enonce: p('In a CA, the first axis has eigenvalue \\(\\lambda_1=' + tx(l1, 3) + '\\). Row category \\(i\\) has weight \\(f_{i,\\bullet}=' + tx(f) + '\\), coordinates \\(\\psi_{i,1}=' + tx(p1) + '\\) and \\(\\psi_{i,2}=' + tx(p2) + '\\) on the first two axes, and its squared \\(\\chi^2\\) distance to the average profile is \\(' + tx(d2) + '\\).') +
+        p('Compute its contribution to the inertia of the first axis, its squared cosine on this axis and the quality of its representation on the first plane.'),
+      champs: [num(ctr, '\\text{CTR}_1(i)', 0.003), num(c1, '\\cos^2_1(i)', 0.003), num(c12, '\\cos^2_1(i)+\\cos^2_2(i)', 0.003)],
+      corrige: '\\[\\text{CTR}_1(i)=\\frac{f_{i,\\bullet}\\,\\psi_{i,1}^2}{\\lambda_1}=\\frac{' + tx(f) + '\\times' + tx(p1 * p1, 4) + '}{' + tx(l1, 3) + '}=' + tx(ctr, 4) + '\\qquad\\cos^2_1(i)=\\frac{\\psi_{i,1}^2}{d^2_{\\chi^2}(\\textbf{L}_i,\\textbf{c})}=\\frac{' + tx(p1 * p1, 4) + '}{' + tx(d2) + '}=' + tx(c1, 4) + '\\]' +
+        '\\[\\cos^2_1(i)+\\cos^2_2(i)=\\frac{' + tx(p1 * p1, 4) + '+' + tx(p2 * p2, 4) + '}{' + tx(d2) + '}=' + tx(c12, 4) + '\\]' +
+        p('The contribution tells whether the category builds the axis; the squared cosine tells whether the axis represents the category well. ' + (c12 < 0.5 ? 'Here, the category is poorly represented on the first plane: its position on the map must be read with caution.' : 'Here, more than half of the deviation of the category from the average profile is captured by the first plane.'))
+    };
+  } };
+
+  T['acm-inertie'] = { titre: 'Inertia of an MCA: variables and categories', gen: function (R) {
+    var s = R.int(3, 6), Jv = [], J = 0;
+    for (var v = 0; v < s; v++) { Jv.push(R.int(2, 5)); J += Jv[v]; }
+    var w = R.int(0, s - 1), f = R.int(5, 60) / 100, IT = J / s - 1, Iv = (Jv[w] - 1) / s, Ik = (1 - f) / s;
+    return {
+      enonce: p('An MCA involves \\(s=' + s + '\\) qualitative variables, with respectively ' + Jv.join(', ') + ' categories. Compute the total inertia of the cloud, the inertia contributed by variable \\(V_' + (w + 1) + '\\), and the inertia contributed by one of its categories, held by a proportion \\(f_k=' + tx(f) + '\\) of the individuals.'),
+      champs: [num(IT, 'I_T', 0.002), num(Iv, 'I(V_' + (w + 1) + ')', 0.002), num(Ik, 'I(k)', 0.002)],
+      corrige: p('The total number of categories is \\(J=' + J + '\\).') +
+        '\\[I_T=\\frac{J}{s}-1=\\frac{' + J + '}{' + s + '}-1=' + tx(IT, 4) + '\\qquad I(V_' + (w + 1) + ')=\\frac{J_' + (w + 1) + '-1}{s}=\\frac{' + (Jv[w] - 1) + '}{' + s + '}=' + tx(Iv, 4) + '\\qquad I(k)=\\frac{1-f_k}{s}=' + tx(Ik, 4) + '\\]' +
+        p('These inertias depend only on the coding, not on the associations between the variables: a variable weighs more the more categories it has, and a category weighs more the rarer it is.')
+    };
+  } };
+
+  T['benzecri'] = { titre: 'Benzécri correction of the eigenvalues', gen: function (R) {
+    var s = R.int(3, 6), mu = [], k;
+    var a = R.int(15, 45) / 100;
+    mu.push(S.round(1 / s + a, 3));
+    for (k = 1; k < 4; k++) mu.push(S.round(1 / s + a * R.int(5, 60) / 100 / k, 3));
+    mu.sort(function (x, y) { return y - x; });
+    var b = mu.map(function (m) { return Math.pow(s / (s - 1), 2) * Math.pow(m - 1 / s, 2); }), tot = b.reduce(function (x, y) { return x + y; }, 0);
+    return {
+      enonce: p('An MCA involves \\(s=' + s + '\\) variables. Its first four eigenvalues, which all exceed \\(1/s\\), are \\(' + mu.map(function (m) { return tx(m, 3); }).join(',\\ ') + '\\). Compute the Benzécri corrected eigenvalue of the first axis and its corrected share of inertia among these four axes.'),
+      champs: [num(b[0], '\\mu_1^{\\text{Benz}}', Math.max(0.0005, 0.01 * b[0])), num(b[0] / tot, '\\text{share}', 0.003)],
+      corrige: '\\[\\mu_k^{\\text{Benz}}=\\left(\\frac{s}{s-1}\\right)^2\\left(\\mu_k-\\frac{1}{s}\\right)^2\\qquad\\mu_1^{\\text{Benz}}=\\left(\\frac{' + s + '}{' + (s - 1) + '}\\right)^2\\left(' + tx(mu[0], 3) + '-' + tx(1 / s, 4) + '\\right)^2=' + tx(b[0], 4) + '\\]' +
+        p('The four corrected values are \\(' + b.map(function (x) { return tx(x, 4); }).join(',\\ ') + '\\), summing to \\(' + tx(tot, 4) + '\\); the corrected share of the first axis is therefore \\(' + tx(b[0] / tot, 3) + '\\), compared with \\(' + tx(mu[0] / (mu[0] + mu[1] + mu[2] + mu[3]), 3) + '\\) before correction among these four axes.') +
+        p('The correction makes the first axis appear far more dominant than the raw eigenvalues suggested; Greenacre criticises it for overstating this dominance.')
+    };
+  } };
+
+  T['acm-eta2'] = { titre: 'Eigenvalue and contributions from correlation ratios', gen: function (R) {
+    var s = R.int(3, 5), e = [];
+    for (var v = 0; v < s; v++) e.push(R.int(5, 80) / 100);
+    var mu = e.reduce(function (x, y) { return x + y; }, 0) / s, w = R.int(0, s - 1), ctr = e[w] / (s * mu);
+    return {
+      enonce: p('In an MCA on \\(s=' + s + '\\) variables, the correlation ratios of the variables with the first axis are \\(' + e.map(function (x, v) { return '\\eta^2_{' + (v + 1) + ',1}=' + tx(x); }).join(',\\ ') + '\\). Compute the first eigenvalue, then the contribution of variable \\(V_' + (w + 1) + '\\) to the inertia of the axis.'),
+      champs: [num(mu, '\\mu_1', 0.002), num(ctr, '\\text{CTR}_1(V_' + (w + 1) + ')', 0.003)],
+      corrige: '\\[\\mu_1=\\frac{1}{s}\\sum_{v=1}^{s}\\eta^2_{v,1}=\\frac{' + e.map(function (x) { return tx(x); }).join('+') + '}{' + s + '}=' + tx(mu, 4) + '\\]' +
+        p('The contribution of a variable is the sum of the contributions of its categories, that is:') +
+        '\\[\\text{CTR}_1(V_' + (w + 1) + ')=\\frac{\\eta^2_{' + (w + 1) + ',1}}{s\\,\\mu_1}=\\frac{' + tx(e[w]) + '}{' + s + '\\times' + tx(mu, 4) + '}=' + tx(ctr, 4) + '\\]' +
+        p('The contributions of the ' + s + ' variables sum to 1; a variable whose correlation ratio exceeds the mean \\(\\mu_1\\) contributes more than its share \\(1/s\\).')
+    };
+  } };
+
   /* ---------------- Économétrie, chapitre 7 ---------------- */
   T['poisson-taux'] = { titre: 'Incidence rate ratio of a Poisson model', gen: function (R) {
     var b0 = -R.int(5, 20) / 10, b = R.pick([-1, 1]) * R.int(5, 40) / 100, x = R.int(1, 5);
@@ -900,6 +1076,40 @@
       champs: [num(N, 'N\\ (\\text{billions})', Math.max(0.05, 0.01 * N)), num(2 * N, '\\text{memory (GB)}', Math.max(0.1, 0.02 * N))],
       corrige: '\\[N\\approx 12\\,L\\,d^2=12\\times ' + L + '\\times ' + tx(d) + '^2\\approx ' + tx(N, 2) + '\\times 10^9\\]' +
         p('Each block has about \\(4d^2\\) attention parameters and \\(8d^2\\) feed-forward network parameters. On 16 bits, that is 2 bytes per parameter, about ' + tx(2 * N, 1) + ' GB.')
+    };
+  } };
+
+  /* ---------------- Intelligence artificielle, chapitre 6 : l'IA responsable ---------------- */
+  T['amende-ai-act'] = { titre: 'Fine caps under the AI regulation', gen: function (R) {
+    var pme = R.pick([false, false, true]);
+    var ca = pme ? R.pick([8, 12, 20, 30, 40, 45]) : R.pick([150, 300, 800, 1200, 2500, 6000]);
+    var f1 = pme ? Math.min(35, 0.07 * ca) : Math.max(35, 0.07 * ca);
+    var f2 = pme ? Math.min(15, 0.03 * ca) : Math.max(15, 0.03 * ca);
+    var regle = pme ? 'the lower' : 'the higher';
+    var op = pme ? '\\min' : '\\max';
+    return {
+      enonce: p((pme ? 'An SME' : 'A company') + ' has a worldwide annual turnover of \\(' + tx(ca) + '\\) million euros. Compute, in million euros, the cap on the fine it faces for a prohibited practice, then for a breach of the obligations of a provider of a high-risk system.'),
+      champs: [num(f1, '\\text{prohibited practice}', 0.01), num(f2, '\\text{other infringement}', 0.01)],
+      corrige: '\\[' + op + '(35,\\ 0.07\\times ' + tx(ca) + ')=' + tx(f1, 2) + '\\qquad ' + op + '(15,\\ 0.03\\times ' + tx(ca) + ')=' + tx(f2, 2) + '\\]' +
+        p('We use ' + regle + ' of the two amounts' + (pme ? ', as for any SME or start-up.' : '.') + ' These are caps: the authority sets the amount according to gravity, duration, intent and cooperation.')
+    };
+  } };
+
+  T['equite-metriques'] = { titre: 'Measuring the fairness of a classifier', gen: function (R) {
+    var g = [], i;
+    for (i = 0; i < 2; i++) {
+      var n = R.pick([200, 400, 600]), pb = R.pick([0.4, 0.5, 0.6]), t = R.pick([0.5, 0.6, 0.7, 0.8, 0.9]), f = R.pick([0.05, 0.1, 0.15, 0.2]);
+      var P = Math.round(n * pb), TP = Math.round(P * t), FP = Math.round((n - P) * f);
+      g.push({ n: n, P: P, TP: TP, S: TP + FP, s: (TP + FP) / n, tpr: TP / P, vpp: TP / (TP + FP) });
+    }
+    var ratio = Math.min(g[0].s, g[1].s) / Math.max(g[0].s, g[1].s);
+    return {
+      enonce: p('Group A: ' + g[0].n + ' candidates, of whom ' + g[0].P + ' are qualified; the tool retains ' + g[0].S + ', of whom ' + g[0].TP + ' are qualified. Group B: ' + g[1].n + ' candidates, of whom ' + g[1].P + ' are qualified; the tool retains ' + g[1].S + ', of whom ' + g[1].TP + ' are qualified. Compute the disparate impact ratio and the true positive rate of each group.'),
+      champs: [num(ratio, '\\text{ratio}', 0.005), num(g[0].tpr, '\\text{TPR}_A', 0.005), num(g[1].tpr, '\\text{TPR}_B', 0.005)],
+      corrige: '\\[\\frac{' + g[0].S + '}{' + g[0].n + '}=' + tx(g[0].s, 3) + '\\qquad\\frac{' + g[1].S + '}{' + g[1].n + '}=' + tx(g[1].s, 3) + '\\qquad\\text{ratio}=\\frac{' + tx(Math.min(g[0].s, g[1].s), 3) + '}{' + tx(Math.max(g[0].s, g[1].s), 3) + '}\\approx ' + tx(ratio, 3) + '\\]' +
+        '\\[\\text{TPR}_A=\\frac{' + g[0].TP + '}{' + g[0].P + '}=' + tx(g[0].tpr, 3) + '\\qquad\\text{TPR}_B=\\frac{' + g[1].TP + '}{' + g[1].P + '}=' + tx(g[1].tpr, 3) + '\\]' +
+        p((ratio < 0.8 ? 'The ratio is below 0.8: according to the four-fifths rule, the selection gap calls for examination.' : 'The ratio is at least 0.8: the four-fifths rule does not flag a selection gap.') +
+          ' The positive predictive values are \\(' + tx(g[0].vpp, 3) + '\\) and \\(' + tx(g[1].vpp, 3) + '\\)' + (Math.abs(g[0].tpr - g[1].tpr) < 1e-9 ? '; the true positive rates are equal, equal opportunity is met.' : '; the true positive rates differ, equal opportunity is not met.'))
     };
   } };
 

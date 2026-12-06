@@ -1,0 +1,369 @@
+\chapter{Responsible AI: principles, law and compliance}
+
+\noindent The previous chapters taught how to choose a model, run it locally, integrate it into an application and orchestrate agents. One question remains, which every organisation must settle before going live: under what conditions can an AI system be used reliably, fairly and lawfully? This chapter answers it in three steps. The first section sets out the types of risk specific to AI and presents the tools for measuring them: fairness metrics, explanation methods, robustness tests, documentation and environmental accounting. The second studies in detail the \textbf{European regulation on artificial intelligence} (\emph{AI Act}), as amended in July 2026 by the \og digital omnibus\fg: scope, prohibited practices, high-risk systems, transparency obligations, general-purpose AI models, governance and penalties. The third places this regulation among the other regimes that apply to AI: personal data protection, copyright, civil liability, technical standards and international frameworks. The state of the law described is that of December 2026.
+
+\section{The risks of AI and the principles of responsible AI}
+
+\noindent Speaking of \og responsible\fg{} AI only makes sense if one knows what one is responsible for. This section identifies the risks created by an AI system, recalls the principles on which the major international texts have agreed, then presents the methods that make it possible to move from principles to measurement: quantifying a bias, explaining a decision, testing the robustness of a model, documenting its limits and estimating its environmental cost.
+
+\subsection{Types of risk and principles}
+
+\subsubsection{Three families of risk}
+
+The risks of an AI system stem from three distinct sources, which call for different responses.
+
+The first is \textbf{reliability}: the system can be wrong. A statistical model makes prediction errors; a generative model produces the most likely text, which is not always the true one (\lien{IAF.3.3}), and can invent a reference, a figure or a court ruling with the same confidence as an established fact. These \textbf{hallucinations} are not an accidental defect, but the counterpart of the generation process. To this is added \textbf{fragility}: an imperceptible perturbation of the input is sometimes enough to change the output of a neural network \citep{Goodfellow2015}, and the performance measured on test data deteriorates when the population served departs from that of training (\emph{data drift}).
+
+The second is \textbf{harm to individuals}. A system that sorts applications, grants credit or targets an inspection can \textbf{discriminate}, by reproducing the inequalities embedded in its training data. It can infringe \textbf{privacy}, by memorising personal data or by making it possible to infer sensitive information. It can \textbf{manipulate}, by exploiting the cognitive biases or the vulnerability of its interlocutor. Finally, it can infringe \textbf{intellectual property}, when it is trained on protected works or when it reproduces them.
+
+The third is \textbf{collective} or systemic: disinformation and deepfakes that weaken public debate, malicious uses (fraud, cyberattacks, help in designing weapons), market concentration around a few model providers, effects on employment and growing consumption of electricity and water. These risks are not measured at the level of an individual decision, but at the scale of society.
+
+\subsubsection{The security of generative systems}
+
+Language models open new attack surfaces, which the OWASP foundation ranks in its \og top 10\fg{} risks of applications built on these models \citep{OWASP2025}. The first is \textbf{prompt injection}: malicious instructions, slipped into the user's request (direct injection) or into a document, a web page or an email that the model reads (indirect injection), hijack its behaviour \citep{Greshake2023}. The risk is greatest for an agent equipped with tools (\lien{IA4.3.3}): a booby-trapped web page can make it send data or perform an action. Next come \textbf{sensitive information disclosure}, of data present in the system prompt, in the retrieved documents or in the training data, which targeted queries sometimes manage to extract verbatim \citep{Carlini2021}; \textbf{poisoning} of data or models, which introduces hidden behaviours; and \textbf{jailbreaking}, which obtains from the model what its alignment was meant to forbid (\lien{IAF.3.2}). None of these attacks has a complete defence: protection relies on limiting permissions, separating data from instructions, human validation of irreversible actions and log monitoring.
+
+\subsubsection{The reference principles}
+
+Faced with these risks, international texts have converged on a small number of principles. The guidelines of the European Commission's high-level expert group \citep{HLEG2019} define \og trustworthy\fg{} AI by seven requirements: human agency and oversight; technical robustness and safety; privacy and data governance; transparency; diversity, non-discrimination and fairness; societal and environmental well-being; accountability. The OECD AI principles, adopted in 2019 and revised in May 2024 \citep{OCDE2024}, and the UNESCO recommendation on the ethics of AI \citep{UNESCO2021} adopt similar principles: respect for human rights, transparency and explainability, robustness and safety, accountability.
+
+These principles have two limits. They are \textbf{general}: they say what to aim for, not how to measure it. They are sometimes \textbf{in tension}: a more explainable model can be less accurate, correcting biases may require processing sensitive data, transparency about a model can make it easier to circumvent. Responsible AI consists precisely in handling these trade-offs in a documented way, instead of ignoring them. The law, which first took the form of voluntary charters, now imposes some of these requirements, first and foremost through the European regulation studied in the next section (\lien{IAR.2}).
+
+\begin{synthese}
+The risks of AI fall into three families: reliability (errors, hallucinations, fragility, drift), harm to individuals (discrimination, privacy, manipulation, intellectual property) and collective risks (disinformation, malicious uses, concentration, environment). Generative systems add their own attacks, including {prompt injection}, data disclosure and jailbreaking. The reference principles (European expert group, OECD, UNESCO) converge on human agency, robustness, privacy, transparency, fairness, well-being and accountability, which must be translated into measurements and documented trade-offs.
+\end{synthese}
+
+\subsection{Measuring and correcting biases}
+
+\subsubsection{Where biases come from}
+
+A model learns the regularities of its data. When these data reflect past inequalities, it reproduces them, or even amplifies them, without any discriminatory intent being necessary. Several mechanisms can be distinguished. \textbf{Historical bias} is embedded in reality itself: a hiring model trained on ten years of recruitment in a predominantly male sector learns to favour male profiles. \textbf{Representation bias} comes from a sample that under-represents certain groups: in 2018, three commercial systems classifying gender from faces were wrong for at most 0.8\% of lighter-skinned men, but for up to 34.7\% of darker-skinned women \citep{Buolamwini2018}. \textbf{Measurement bias} arises from a poorly chosen target variable: taking past arrests as a measure of crime amounts to learning the intensity of police checks. Finally, \textbf{deployment bias} appears when the system is used outside the context for which it was designed.
+
+Removing the sensitive variable (gender, origin) from the model is not enough: other variables are correlated with it, such as first name, place of residence or career path, and act as \textbf{proxies}. The effects of the model on each group must therefore be measured, which, paradoxically, requires knowing which protected groups individuals belong to.
+
+\subsubsection{Fairness metrics}
+
+Consider a classifier that predicts $\widehat{Y}\in\{0,1\}$ (for instance, granting an interview) for an actual outcome $Y\in\{0,1\}$, and a sensitive attribute $A$ that defines two groups $a$ and $b$. Several definitions of fairness compete \citep{Barocas2023}.
+\begin{itemize}[leftmargin=*]
+\item \textsc{Demographic parity.} Both groups have the same selection rate: $\P(\widehat{Y}=1\,|\,A=a)=\P(\widehat{Y}=1\,|\,A=b)$. It is measured by the difference between the rates, or by their ratio, the \textbf{disparate impact ratio}; in the United States, the four-fifths rule of the federal Equal Employment Opportunity Commission presumes discrimination when this ratio is below 0.8.
+\item \textsc{Equal opportunity.} Among the individuals who deserve the favourable decision ($Y=1$), both groups have the same true positive rate \citep{Hardt2016}. \textbf{Equalized odds} further requires equal false positive rates.
+\item \textsc{Predictive parity.} A favourable decision has the same meaning in both groups: the positive predictive value $\P(Y=1\,|\,\widehat{Y}=1,A)$ is the same. For a score, one speaks of \textbf{calibration}: among the individuals who receive a score of 70\%, 70\% actually experience the outcome, whatever their group.
+\end{itemize}
+
+Demographic parity ignores real differences between groups; equal opportunity and predictive parity take them into account, but in two incompatible ways.
+
+\subsubsection{An impossibility theorem}
+
+As soon as the proportion of positive outcomes $p$ (the base rate) differs between groups, and the classifier is not perfect, it is impossible to satisfy both predictive parity and equal error rates \citep{Kleinberg2017,Chouldechova2017}. The reason is an accounting one. For each group, the false positive rate (FPR), the false negative rate (FNR) and the positive predictive value (PPV) are linked by the following identity:
+$$\text{FPR}=\dfrac{p}{1-p}\times\dfrac{1-\text{VPP}}{\text{VPP}}\times(1-\text{FNR})$$
+If two groups have the same PPV and the same FNR but different base rates, their false positive rates necessarily differ. With $p=0{,}5$ in group $a$ and $p=0{,}2$ in group $b$, a PPV of 0.8 and an FNR of 0.3 in both groups, one obtains a false positive rate of $1\times 0{,}25\times 0{,}7=0{,}175$ in group $a$, against $0{,}25\times 0{,}25\times 0{,}7\approx 0{,}044$ in group $b$: members of group $a$ who do not experience the outcome are wrongly classified four times as often.
+
+This is exactly the controversy raised by COMPAS, a recidivism risk score used by American courts. An investigation by the news outlet ProPublica showed that, among defendants who had not reoffended, 44.9\% of Black defendants had been classified as high risk, against 23.5\% of white defendants \citep{Angwin2016}; the vendor replied that its score was calibrated, the same score corresponding to the same risk in both groups. Both findings were accurate, and the theorem shows that they could not be reconciled. The choice of a metric is therefore not a technical one: it is a normative choice, which depends on the respective cost of errors for the people concerned and which must be justified and documented.
+
+\subsubsection{Correcting}
+
+Correction methods intervene at three points. \textbf{Before} training, the data are rebalanced or reweighted, labels are corrected or the strongest proxies are removed. \textbf{During} training, a fairness constraint is added to the loss function. \textbf{After} training, decision thresholds are adjusted by group, which is enough to equalise true positive rates \citep{Hardt2016}. Each correction has a cost in overall accuracy and may conflict with the law, which in some cases forbids treating groups differently. For generative models, biases take the form of stereotypes in the texts and images produced; they are measured with sets of contrasted queries (the same text with a female or a male first name) and corrected through alignment and the wording of prompts (\lien{IA4.1.2}).
+
+\begin{synthese}
+Biases come from history, from the representation of groups, from the measurement of the target and from the deployment context; removing the sensitive variable is not enough, because of proxies. Fairness is measured by {demographic parity} (disparate impact ratio, usual threshold of 0.8), {equal opportunity} (true positive rates) or {predictive parity} (calibration). When base rates differ, predictive parity and equal error rates are incompatible: the choice of metric is normative and must be justified.
+\end{synthese}
+
+\subsection{Explaining, testing, documenting}
+
+\subsubsection{Explaining a decision}
+
+A model is \textbf{interpretable} by design when its logic can be read directly: a linear regression, a shallow decision tree. Complex models (forests, neural networks) call for \emph{post hoc} explanation methods. \textbf{Global} explanations describe the overall behaviour of the model: variable importance, partial dependence. \textbf{Local} explanations justify a particular decision. The LIME method approximates the model, in the neighbourhood of the individual, by a simple linear model \citep{Ribeiro2016}; Shapley values (SHAP method) split the gap between the prediction and the average among the variables, according to a rule taken from cooperative game theory \citep{Lundberg2017}; \textbf{counterfactual} explanations indicate the smallest change in the input that would have changed the decision, for instance \og the loan would have been granted with an income 300 euros higher\fg{} \citep{Wachter2017}. This last form is the most useful to the person concerned, because it shows a path to redress.
+
+For a language model, explanation is harder: billions of parameters cannot be read, and the reasoning that the model sets out in natural language is not necessarily the one that produced the answer. The practical levers are then \textbf{traceability} (citing the passages of the documents used, in retrieval-augmented generation: \lien{IA3.3.1}), logging of queries and answers, and human verification of outputs that matter.
+
+\subsubsection{Testing: evaluation and red teaming}
+
+An AI system is evaluated before it goes live and throughout its life. \textbf{Evaluation} measures performance on data representative of actual use, broken down by sub-population, with confidence intervals: an average accuracy of 95\% can hide 70\% on a minority group. \textbf{Red teaming} gives internal or external teams the task of making the system fail: obtaining forbidden content, extracting data, hijacking an agent through prompt injection. \textbf{Post-deployment monitoring} tracks data drift, incidents and complaints, since a model that performs well at launch can stop doing so without a single line of code having changed.
+
+\subsubsection{Documenting}
+
+Documentation makes this information available to those who use or supervise the system. \textbf{Model cards} describe the intended use, discouraged uses, evaluation data, performance by subgroup and known limitations \citep{Mitchell2019}. \textbf{Datasheets} trace the origin of a data set, its composition, its collection method, its labelling and the uses for which it is suited \citep{Gebru2021}. These practices, born in research, have become legal obligations: the technical documentation required from providers of high-risk systems and of general-purpose AI models takes up most of them (\lien{IAR.2.2}).
+
+\subsubsection{The environmental cost}
+
+AI consumes electricity, water (to cool data centres) and metals (to manufacture processors). According to the International Energy Agency, data centres consumed about 415~TWh of electricity in 2024, that is 1.5\% of world consumption, and this volume could more than double by 2030, to about 945~TWh, mainly because of AI \citep{IEA2025}. At the scale of a single query, the orders of magnitude published by providers remain modest: Google estimates that a median text prompt sent to Gemini consumes 0.24~Wh, emits 0.03~g of CO$_2$ equivalent and consumes 0.26~ml of water \citep{Elsworth2025}; Mistral AI, in a life-cycle assessment, attributes to a 400-token answer of its Mistral Large~2 model about 1.14~g of CO$_2$ equivalent and 45~ml of water \citep{Mistral2025}. These figures, which rest on different accounting conventions, cannot be compared with each other; but multiplied by billions of queries, and added to the cost of training, they make the footprint of AI a real issue. The adequacy rule, the guiding thread of the course, therefore also has an environmental dimension: the smallest sufficient model, run only once, is also the most frugal.
+
+\begin{synthese}
+{Explanation} methods are global (variable importance) or local (LIME, Shapley values, counterfactual explanations, the most useful to the people concerned); for language models, source traceability and logging take their place. A system is tested by an evaluation broken down by sub-population, red teaming and post-deployment monitoring. {Model cards} and {datasheets} document uses, performance and limitations. The environmental footprint, of the order of 0.24 to a few Wh per query but of hundreds of TWh at the scale of data centres, argues for the smallest sufficient model.
+\end{synthese}
+
+\section{The European regulation on artificial intelligence}
+
+\noindent Regulation (EU) 2024/1689 of 13 June 2024, known as the \emph{AI Act} \citep{AIAct2024}, is the first general legal framework devoted to AI. Published in the Official Journal on 12 July 2024 and in force since 1 August 2024, it applies in stages, and its timetable was amended by Regulation (EU) 2026/1744 of 8 July 2026, known as the \og digital omnibus on AI\fg{} \citep{Omnibus2026}. Like the GDPR, it is a regulation: it applies directly in all Member States, without transposition. It does not govern a technology, but \textbf{uses}, according to an approach graded by level of risk.
+
+\subsection{Scope, actors and timetable}
+
+\subsubsection{What an AI system is}
+
+The regulation defines an \textbf{AI system} as a machine-based system designed to operate with varying levels of autonomy, that may exhibit adaptiveness after deployment and that, for explicit or implicit objectives, \textbf{infers}, from the input it receives, how to generate outputs such as predictions, content, recommendations or decisions that can influence physical or virtual environments (Article 3, point 1). The decisive criterion is the capacity for inference: software that applies rules entirely written by humans, such as a spreadsheet or a scale, is not an AI system; a model learned from data, an expert system based on logical inferences or a conversational agent are. The regulation distinguishes from these systems \textbf{general-purpose AI models}, such as large language models, which can serve as a component of a wide variety of systems and obey their own rules (\lien{IAR.2.3}).
+
+\subsubsection{Actors and territorial scope}
+
+The regulation divides obligations among several actors. The \textbf{provider} develops a system or a model and places it on the market or puts it into service under its own name; it bears most of the obligations. The \textbf{deployer} uses a system under its own authority in a professional context: a company that uses software to sort applications is one. The \textbf{importer}, the \textbf{distributor} and the \textbf{authorised representative}, representing a provider established outside the Union, complete the chain. Roles are not fixed: a deployer that substantially modifies a high-risk system, changes its intended purpose or markets it under its own brand becomes a provider (Article 25).
+
+The territorial scope is broad. The regulation applies to providers that place a system on the Union market, wherever they are established, to deployers established in the Union and to providers and deployers established outside the Union when the output of the system is used in the Union (Article 2). Excluded are systems used exclusively for military, defence or national security purposes, those developed for the sole purpose of scientific research, purely personal and non-professional use, as well as, with reservations, systems released under free and open-source licences, unless they fall under prohibited practices, high risk or transparency obligations.
+
+\subsubsection{A risk-based approach}
+
+The regulation classifies uses into four levels. At the top, \textbf{prohibited practices}, whose risk is deemed unacceptable (Article 5). Next come \textbf{high-risk systems}, which are allowed but subject to strict requirements before and after they are placed on the market (Articles 6 to 49). Systems with a \textbf{transparency risk}, such as conversational agents or content generators, only have to inform (Article 50). All other systems, by far the most numerous (spam filters, product recommendations, spell checkers), are subject to no particular obligation, except voluntary codes of conduct. General-purpose AI models form a cross-cutting category, with a stricter regime for those that present a systemic risk.
+
+\subsubsection{The timetable}
+
+The regulation applies in stages, some of which the 2026 digital omnibus has postponed \citep{Omnibus2026}.
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|}
+\hline
+Date & Applicable provisions\\
+\hline
+1 August 2024 & Entry into force of the regulation\\
+2 February 2025 & General provisions, including AI literacy (Article 4), and prohibited practices (Article 5)\\
+2 August 2025 & General-purpose AI models, governance (AI Office, Board), notified bodies, penalties\\
+2 August 2026 & Transparency obligations (Article 50) for new systems; enforcement powers of the AI Office over general-purpose models, including fines\\
+2 December 2026 & Marking of content generated by systems already on the market; ban on systems creating non-consensual intimate images and child sexual abuse material\\
+2 August 2027 & Compliance of general-purpose models placed on the market before 2 August 2025; national regulatory sandboxes operational\\
+2 December 2027 & High-risk systems of Annex III (sensitive areas)\\
+2 August 2028 & High-risk systems of Annex I (safety components of regulated products)\\
+\hline
+\end{tabular}
+\normalsize
+\end{center}
+
+The postponement of the high-risk rules, initially applicable on 2 August 2026 and 2 August 2027, is due to the delay in the harmonised standards and guidelines needed to implement them. It is neither a suspension nor a deregulation: the architecture of the regulation remains unchanged, and both the prohibited practices and the rules on general-purpose models already apply.
+
+\begin{synthese}
+The \emph{AI Act} (Regulation (EU) 2024/1689) governs uses of AI according to four levels of risk: prohibited practices, high risk, transparency risk, minimal risk, with a specific regime for general-purpose AI models. An {AI system} is recognised by its capacity for inference. The {provider} bears most of the obligations, the {deployer} part of them; the regulation applies to any system placed on the market or whose outputs are used in the Union. Since the digital omnibus (Regulation (EU) 2026/1744), high risk applies on 2 December 2027 (Annex III) and 2 August 2028 (Annex I); the prohibitions have applied since February 2025, the rules on general-purpose models since August 2025, transparency since August 2026.
+\end{synthese}
+
+\subsection{Prohibited practices and high-risk systems}
+
+\subsubsection{Prohibited practices}
+
+Article 5 has prohibited eight categories of practices since 2 February 2025, specified by Commission guidelines:
+\begin{itemize}[leftmargin=*]
+\item Subliminal, manipulative or deceptive techniques that materially distort a person's behaviour and cause, or are likely to cause, significant harm.
+\item Exploitation of vulnerabilities due to age, disability or social or economic situation.
+\item Social scoring, that is, the evaluation of people based on their social behaviour or personality traits, leading to unjustified or disproportionate detrimental treatment.
+\item Assessment of the risk that a person will commit a criminal offence, based solely on profiling or personality traits.
+\item Creation of facial recognition databases through untargeted scraping of images from the internet or CCTV footage.
+\item Emotion recognition in the workplace and in educational institutions, except for medical or safety reasons.
+\item Biometric categorisation aimed at inferring race, political opinions, trade union membership, beliefs, sex life or sexual orientation.
+\item Real-time remote biometric identification in publicly accessible spaces for law enforcement, except for strictly regulated exceptions (search for victims, prevention of an imminent terrorist threat, search for suspects of serious crimes), subject to prior authorisation.
+\end{itemize}
+The digital omnibus adds to these, from 2 December 2026, the ban on systems that generate intimate images of real people without their consent (so-called \og nudify\fg{} applications) or child sexual abuse material, where this is their intended purpose or a reasonably foreseeable result for lack of sufficient safeguards.
+
+\subsubsection{Two routes to high risk}
+
+A system is high-risk by two routes (Article 6). The first concerns systems that are \textbf{safety components of products} covered by the Union harmonisation legislation listed in Annex I (toys, lifts, radio equipment, medical devices\ldots) and subject on that basis to a third-party conformity assessment; the omnibus removed machinery from this scope, whose AI components now fall solely under Regulation (EU) 2023/1230 on machinery, amended to incorporate the corresponding requirements. The second concerns systems used in the eight areas of \textbf{Annex III}: biometrics; critical infrastructure; education and vocational training (admission, assessment, proctoring of exams); employment and workers' management (recruitment, sorting of applications, promotion, dismissal, task allocation); access to essential services (social benefits, creditworthiness assessment, pricing of life and health insurance, triage of emergency calls); law enforcement; migration, asylum and border control; administration of justice and democratic processes.
+
+An Annex III system nevertheless escapes high risk if it does not pose a significant risk of harm, because it performs a narrow procedural task, improves the result of a previously completed human activity, detects deviations from prior decisions without replacing human assessment, or performs a preparatory task (Article 6, paragraph 3). This derogation never applies to a system that profiles natural persons. A provider that relies on it must document its assessment and register the system in the EU database, under a simplified procedure maintained by the omnibus. Commission guidelines, published in draft in May 2026, detail these criteria with examples.
+
+\subsubsection{The obligations of the provider}
+
+The provider of a high-risk system must, before placing it on the market:
+\begin{itemize}[leftmargin=*]
+\item Establish a \textbf{risk management system} covering the whole life cycle (Article 9) and a \textbf{quality management system} (Article 17).
+\item Ensure \textbf{data governance}: relevant training, validation and test data, sufficiently representative and, to the best extent possible, free of errors, examined to detect biases (Article 10). Processing special categories of personal data is allowed for this sole purpose, where strictly necessary and subject to safeguards.
+\item Draw up \textbf{technical documentation} (Article 11 and Annex IV), design the system so that it automatically \textbf{logs} events (Article 12) and provide clear \textbf{instructions for use} (Article 13).
+\item Allow effective \textbf{human oversight}, by people able to understand the capabilities and limits of the system, to interpret its outputs, to depart from them and to stop it (Article 14).
+\item Achieve an appropriate level of \textbf{accuracy}, \textbf{robustness} and \textbf{cybersecurity} (Article 15).
+\item Carry out the \textbf{conformity assessment}, most often by internal control for Annex III, by a notified body for certain biometric systems and according to the sectoral procedures for Annex I products; draw up the EU declaration of conformity, affix the \textbf{CE marking} and register the system in the EU database (Articles 43 to 49).
+\end{itemize}
+After placing on the market, it ensures \textbf{post-market monitoring} (Article 72) and reports \textbf{serious incidents} to the market surveillance authority (Article 73), at the latest fifteen days after becoming aware of them, two days in the event of a widespread incident or one affecting critical infrastructure, ten days in the event of death.
+
+\subsubsection{The obligations of the deployer}
+
+The deployer of a high-risk system uses it in accordance with the instructions, assigns human oversight to competent, trained people with the necessary authority, ensures the relevance of the input data under its control, monitors the operation of the system, keeps the logs for at least six months and informs the provider of risks and incidents (Article 26). Before using such a system in the workplace, it informs workers' representatives and the employees concerned; when it makes or helps to make decisions about people, it informs them that they are subject to it. Bodies governed by public law, private entities providing public services and deployers of creditworthiness assessment or life and health insurance pricing systems must also carry out a \textbf{fundamental rights impact assessment} before first use (Article 27). Any person who is the subject of a decision based on the output of an Annex III high-risk system, producing legal effects or similarly significantly affecting them, has the right to a \textbf{clear and meaningful explanation} of the role of the system in the decision (Article 86).
+
+\begin{focus}[automated sorting of applications]
+A company buys software that ranks the applications received and shortlists those that a recruiter will read. The system falls under Annex III (employment, sorting of applications) and profiles candidates: the derogation of Article 6, paragraph 3, is excluded, and it is a high-risk system from 2 December 2027. The vendor, the provider, must have assessed the biases of its data, documented its system, affixed the CE marking and registered it. The company, the deployer, must inform staff representatives and candidates, entrust oversight to trained recruiters who can set the ranking aside, keep the logs, monitor the results, for instance the disparate impact ratio between women and men, and answer requests for explanations. If it trained the model itself on its own data, it would become a provider.
+\end{focus}
+
+\begin{synthese}
+Since February 2025, Article 5 has prohibited harmful manipulation, exploitation of vulnerabilities, social scoring, crime prediction through profiling, scraping of facial images, emotion recognition at work and at school, sensitive biometric categorisation and, with exceptions, real-time biometric identification by the police; systems creating non-consensual intimate images are added in December 2026. A system is {high-risk} as a safety component of an Annex I product or through its use in an Annex III area (employment, education, credit, essential services, justice\ldots), unless a documented derogation applies, which is excluded in the case of profiling. The provider manages risks and quality, data, documentation, logs, human oversight and robustness, then assesses conformity (CE marking); the deployer supervises, informs and, for public actors and some financial uses, assesses the impact on fundamental rights.
+\end{synthese}
+
+\subsection{Transparency and general-purpose AI models}
+
+\subsubsection{Transparency obligations}
+
+Article 50, applicable since 2 August 2026, imposes four information obligations, whatever the risk level of the system. The provider of a system intended to interact with people, such as a conversational agent, designs it so that they know they are talking to a machine, unless this is obvious. The provider of a system that generates audio, images, video or text \textbf{marks} this content in a machine-readable format that allows it to be detected as artificial, through effective, interoperable, robust and reliable technical solutions (watermarks, metadata, fingerprints). The deployer of an emotion recognition or biometric categorisation system informs the people exposed to it. Finally, the deployer that disseminates a \textbf{deepfake}, that is, an image, audio or video content that resembles real people, places or events and could be taken for authentic, must disclose that it has been generated or manipulated; the same applies to a text published to inform the public on matters of public interest, unless it has undergone human review under editorial responsibility.
+
+A code of practice on the transparency of AI-generated content, published by the Commission on 10 June 2026 and deemed adequate in July 2026, translates these obligations into concrete commitments: marking combining several techniques, detection tools made available, labelling of deepfakes \citep{CodeTransparence2026}. More than one hundred and eighty organisations had signed it when Article 50 began to apply. For systems already on the market before 2 August 2026, the omnibus postponed the marking obligation to 2 December 2026.
+
+\subsubsection{General-purpose AI models}
+
+A \textbf{general-purpose AI model} displays significant generality and can competently perform a wide range of distinct tasks; large language models are the typical example. Since 2 August 2025, their providers must (Article 53):
+\begin{itemize}[leftmargin=*]
+\item Keep up to date \textbf{technical documentation} of the model, provided on request to the AI Office and the authorities, and provide the providers of systems integrating the model with the information needed to understand its capabilities and limitations.
+\item Put in place a \textbf{copyright compliance policy}, which in particular identifies and respects the reservations of rights expressed by rightsholders against text and data mining (\lien{IAR.3.2}).
+\item Publish a \textbf{sufficiently detailed summary of the content used for training}, according to the template published by the Commission in July 2025.
+\end{itemize}
+Providers established outside the Union appoint an authorised representative (Article 54). Models released under a free and open-source licence, with their parameters, are exempt from the first two documentation obligations, but not from the copyright policy or the data summary.
+
+\subsubsection{Systemic risk}
+
+A model presents a \textbf{systemic risk} when it has high-impact capabilities, which is presumed when the cumulative amount of computation used for its training exceeds $10^{25}$ floating-point operations (Article 51), or when the Commission designates it. With the rule of about $6ND$ operations for $N$ parameters and $D$ tokens (\lien{IAF.3.1}), a 100-billion-parameter model reaches this threshold at around $1{,}7\times 10^{13}$ training tokens. The provider of such a model must also evaluate the model according to the state of the art, including through adversarial testing, assess and mitigate systemic risks, notably chemical, biological, cyber and loss-of-control risks, track and report serious incidents and ensure the cybersecurity of the model and its infrastructure (Article 55).
+
+\subsubsection{The code of practice and enforcement}
+
+A \textbf{general-purpose AI code of practice}, published on 10 July 2025 and approved on 1 August 2025, sets out these obligations in three chapters: transparency (with a model documentation form), copyright, and safety and security for systemic-risk models \citep{CodeGPAI2025}. Adherence is voluntary: it makes it possible to demonstrate compliance, and the Commission then focuses its oversight on compliance with the code. Most major providers signed it; Meta refused, and xAI signed only the safety and security chapter. Since 2 August 2026, the AI Office can request documentation, evaluate models, require corrective measures and impose fines. Models placed on the market before 2 August 2025 must comply by 2 August 2027 at the latest.
+
+\begin{synthese}
+Since August 2026, Article 50 has required informing users that they are talking to an AI, marking generated content in a machine-readable way (postponed to 2 December 2026 for systems already in service), informing people exposed to emotion recognition and disclosing deepfakes; a code of practice of June 2026 specifies how to implement it. Providers of {general-purpose AI models} document the model, inform integrators, respect copyright and publish a summary of the training data; beyond $10^{25}$ training operations, {systemic risk} requires evaluations, adversarial testing, risk management, incident reporting and cybersecurity. The July 2025 code of practice serves as the reference, and the AI Office has been able to impose penalties since August 2026.
+\end{synthese}
+
+\subsection{Governance, penalties and compliance}
+
+\subsubsection{Who enforces?}
+
+Enforcement rests on two levels. At European level, the \textbf{AI Office}, a Commission service, supervises general-purpose AI models and, since the omnibus, systems based on such a model when the model and the system come from the same provider; it is assisted by a \textbf{European AI Board}, which brings together the Member States, a \textbf{scientific panel} of independent experts, which can issue alerts on systemic risks, and an \textbf{advisory forum} of stakeholders. At national level, each State designates at least one market surveillance authority and one notifying authority. In France, the scheme presented by the Government in September 2025 entrusts coordination to the DGCCRF (the consumer protection and fraud authority) and the Directorate General for Enterprise, and divides enforcement among existing authorities by sector: the DGCCRF and Arcom for manipulative practices, the CNIL for social scoring, biometrics and emotion recognition, the prudential supervision authority for banking and insurance, the supreme courts for systems used by the judiciary, with technical support from ANSSI and PEReN. Its enactment into law was still under discussion in Parliament at the end of 2026: after a first reading in the Senate in February 2026, a new bill was tabled on 25 November 2026.
+
+\subsubsection{Penalties}
+
+Administrative fines are capped by the higher of two amounts (Article 99):
+\begin{itemize}[leftmargin=*]
+\item For a prohibited practice, 35 million euros or 7\% of total worldwide annual turnover for the previous financial year.
+\item For most other infringements (obligations of providers, deployers, importers and distributors, transparency), 15 million euros or 3\% of turnover.
+\item For supplying incorrect, incomplete or misleading information to authorities, 7.5 million euros or 1\% of turnover.
+\end{itemize}
+For small and medium-sized enterprises and start-ups, the lower of the two amounts applies; since the omnibus, small mid-cap enterprises also benefit from this rule, except for prohibited practices. Providers of general-purpose AI models face up to 15 million euros or 3\% of worldwide turnover, imposed by the Commission (Article 101). For a company with a turnover of 2 billion euros, the cap for a prohibited practice is therefore $\max(35;\ 0{,}07\times 2\,000)=140$ million euros; for an SME with a turnover of 20 million euros, it is $\min(35;\ 0{,}07\times 20)=1{,}4$ million euros. Authorities set the amount within these limits taking into account gravity, duration, intent, corrective measures and cooperation.
+
+\subsubsection{AI literacy, sandboxes and standards}
+
+Since February 2025, Article 4 had required providers and deployers to ensure a sufficient level of \textbf{AI literacy} among their staff. The omnibus reworded this obligation without removing it: providers and deployers must take measures to support the development of AI literacy among the people who operate the systems on their behalf, without being required to guarantee a given level for each of them, and the Commission and Member States help them do so; training users also remains essential to exercise human oversight and follow the instructions. \textbf{Regulatory sandboxes}, controlled environments where innovative systems are tested under the supervision of an authority, must be operational in each State by 2 August 2027 at the latest, and a European sandbox run by the AI Office gives priority access to SMEs and start-ups. The omnibus also extends to \textbf{small mid-cap companies} some documentation relief reserved for SMEs.
+
+Finally, compliance with \textbf{harmonised standards} published in the Official Journal confers a presumption of conformity with the corresponding requirements. The first, standard EN 18286:2026 on the quality management system of providers, was cited in the Official Journal on 14 October 2026 \citep{EN18286}; the standards on risk management, data quality, logging, transparency, human oversight, accuracy, robustness and cybersecurity were still being drafted in the joint technical committee JTC~21 of CEN and Cenelec.
+
+\subsubsection{A compliance approach}
+
+For an organisation, compliance follows a few steps, which also apply beyond the regulation alone. It begins with an \textbf{inventory} of the AI systems used or developed, including consumer tools used by employees. Each system is then \textbf{qualified}: is it an AI system, is the organisation its provider or its deployer, what risk level does it belong to? Prohibited practices are abandoned without delay; for high-risk systems, the documentation, the bias analysis, human oversight and, where applicable, the impact assessment are prepared; for the others, the transparency obligations are checked. An internal \textbf{use policy} sets out the authorised tools, the data that may be entrusted to them (\lien{IA2.2.2}, \lien{IA4.1.3}), the mandatory validations and the channel for reporting incidents. A register keeps these decisions up to date, and they are reviewed whenever the system or the law changes.
+
+\begin{debat}[Does the regulation hold back European innovation?]
+For its critics, the regulation imposes on European companies compliance costs that their American and Chinese competitors bear less, in a field where leads are measured in months; the postponement of high risk by the omnibus would be an admission that the text is too complex, adopted before the necessary standards existed. For its defenders, it creates a single market with predictable rules, whereas the United States juxtaposes state laws that the federal administration seeks to neutralise; it protects fundamental rights that the market alone does not protect, and the trust it creates is a condition for adoption. Both positions agree on one point: the effect of the regulation will depend less on its text than on the quality of the guidelines, the standards and the action of the authorities.
+\end{debat}
+
+\begin{synthese}
+The {AI Office} supervises general-purpose models and the systems derived from them by the same provider, with the European AI Board and a scientific panel; each State designates its market surveillance authorities (in France, coordination by the DGCCRF and the DGE, with the CNIL, Arcom and sectoral regulators, the law still under discussion at the end of 2026). Fines reach 35 million euros or 7\% of worldwide turnover for a prohibited practice, 15 million or 3\% for other infringements, the higher of the two amounts applying (the lower for SMEs). The harmonised standard EN 18286:2026 gives a presumption of conformity for quality management. Compliance involves an inventory, qualification, documentation and a use policy.
+\end{synthese}
+
+\section{Data, creations and liability: the other frameworks}
+
+\noindent The AI regulation does not settle everything. It adds to regimes that apply whatever the technology and that often remain the most binding in practice: personal data protection, copyright, civil liability. This section presents them from the angle of AI, then places European law among technical standards and international frameworks.
+
+\subsection{AI and personal data protection}
+
+\subsubsection{The GDPR throughout the life cycle}
+
+The General Data Protection Regulation \citep{RGPD2016} applies as soon as an AI system processes data relating to an identified or identifiable person, at every stage: collection of training data, training, deployment, and even storage of the model if it has memorised personal data. Its principles apply in full: a \textbf{legal basis} for each processing operation (consent, contract, legal obligation, public interest task or legitimate interest), a specified \textbf{purpose}, data \textbf{minimisation}, accuracy, a limited retention period and security. Processing special categories of data (health, origin, opinions, biometrics) is in principle prohibited, save for exceptions.
+
+The European Data Protection Board clarified these rules for AI models in an opinion of 17 December 2024 \citep{EDPB2024}. A model trained on personal data is \textbf{anonymous} only if the likelihood of extracting these data, directly or through queries, is insignificant: this is assessed case by case, and the burden of proof lies with the controller. \textbf{Legitimate interest} can be the basis for developing and using a model, provided it passes a three-step test: a real and precise legitimate interest, the necessity of the processing to achieve it, and a balancing against the rights of the people concerned that takes into account their reasonable expectations, in particular for data scraped from the internet. Finally, a model trained on unlawfully processed data can make its subsequent use unlawful, unless it has been effectively anonymised. Since 2024, the CNIL, the French data protection authority, has been publishing practical recommendations on the development of AI systems, which apply these principles: definition of the purpose, choice of legal basis, scraping, information of individuals and exercise of rights.
+
+\subsubsection{Automated decisions and the right to an explanation}
+
+Article 22 of the GDPR gives every person the right not to be subject to a decision based solely on automated processing, including profiling, which produces legal effects concerning them or similarly significantly affects them, unless it is necessary for a contract, authorised by law or based on explicit consent, and then with safeguards: human intervention, the possibility to express one's point of view and to contest the decision. The Court of Justice of the European Union has given this rule a broad scope. In the SCHUFA judgment of 7 December 2023, it held that establishing a creditworthiness score is itself such a decision when the bank draws strongly on that score to grant or refuse credit \citep{CJUE2023Schufa}. In the Dun \& Bradstreet Austria judgment of 27 February 2025, it specified that the person is entitled to an explanation of the procedure and principles actually applied to reach the result, in an intelligible form, and that trade secrets cannot justify an outright refusal: the protected information is then disclosed to the authority or the court, which decides \citep{CJUE2025Dun}. A \textbf{data protection impact assessment} (Article 35) is required for processing likely to result in a high risk, which is the case of most innovative uses of AI concerning people.
+
+\subsubsection{The rights of individuals facing a model}
+
+Exercising the rights of access, rectification and erasure runs into a difficulty specific to models: a memorised piece of data is not stored in a table row that could be corrected, but spread across billions of parameters. Practical solutions consist in filtering data upstream of training, filtering outputs downstream and, failing that, retraining the model; targeted \og machine unlearning\fg{} remains a research field. Litigation also shows the importance of procedural rules: the 15-million-euro fine imposed on OpenAI by the Italian data protection authority in December 2024 was annulled by the Rome court on 18 March 2026, mainly on the ground that the Irish authority had become the lead authority as soon as the company had established itself in Ireland, under the one-stop-shop mechanism.
+
+\begin{synthese}
+The GDPR applies at every stage of the life cycle of an AI system that processes personal data: legal basis, purpose, minimisation, security, limited retention. According to Opinion 28/2024 of the European Board, a model is anonymous only if extraction of the data is insignificant, and {legitimate interest} requires a three-step test. Article 22 regulates {automated decisions}; the Court of Justice includes in them the decisive credit score (SCHUFA, 2023) and requires an intelligible explanation of the logic applied (Dun \& Bradstreet, 2025). An impact assessment is generally required, and erasing a piece of data memorised by a model remains technically difficult.
+\end{synthese}
+
+\subsection{Copyright and training data}
+
+\subsubsection{Text and data mining}
+
+Training a model requires copying billions of texts and images, many of which are protected by copyright. In Union law, these copies fall under the \textbf{text and data mining} exceptions of Directive (EU) 2019/790 \citep{DSM2019}. Article 3 allows mining for scientific research purposes by research organisations and cultural heritage institutions, with no possibility for rightsholders to object. Article 4 allows it for any other purpose, including commercial ones, on lawfully accessible content, but only if the rightsholder has not objected; for content made available online, this \textbf{reservation of rights} (\emph{opt-out}) must be expressed in an appropriate manner, for instance by machine-readable means. In France, these exceptions are found in Article L.~122-5-3 of the Intellectual Property Code. The AI regulation explicitly ties providers of general-purpose models to this regime: their copyright policy must identify and respect reservations, and it applies to any model placed on the Union market, wherever training took place.
+
+\subsubsection{What the courts say}
+
+Case law is developing quickly and is not yet unified. In Germany, the Hamburg Regional Court held in September 2024, in Kneschke v LAION, that building an image data set for research purposes fell under the Article 3 exception. The Munich Regional Court, on the other hand, ruled on 11 November 2025 in favour of the collecting society GEMA against OpenAI: song lyrics \textbf{memorised} by the model and reproduced on request constitute reproductions, which the mining exception does not cover, since it targets the analysis of works and not their incorporation into the model \citep{GEMA2025}. In the United Kingdom, the High Court held on 4 November 2025, in Getty Images v Stability AI, that the parameters of a diffusion model that do not store the training images are not an infringing copy. In the United States, several judges have accepted that training on lawfully acquired books was fair use, while refusing this characterisation for pirated copies; in Bartz v Anthropic, a settlement of about 1.5 billion dollars was reached with the authors in September 2025. The Court of Justice of the European Union is hearing a dispute of this type for the first time, Like Company v Google (Case C-250/25): in his opinion of 3 November 2026, Advocate General Szpunar considers that training a model is in principle covered by the mining exception, but that the answers of a conversational agent which reproduce in a recognisable way the form of press articles, to the point of making it unnecessary to read them, may infringe publishers' rights \citep{Szpunar2026}. The Court has not yet ruled.
+
+\subsubsection{AI outputs}
+
+Copyright protects an \textbf{author's own intellectual creation}, reflecting their free and creative choices. Content produced by a model from a mere prompt does not meet this condition, for lack of a human author whose personality it would reflect: it is, in principle, not protected. Protection can return when the human makes sufficient creative choices in selecting, arranging or modifying the generated content. The US Copyright Office adopted the same position in January 2025, and a federal court of appeals confirmed it in March 2025. For the user, two precautions follow: checking that generated content does not reproduce an existing work, and not relying on an exclusive right for purely automatic outputs.
+
+\begin{vigilance}[Using protected content in an AI tool]
+Entrusting a document to an AI assistant is not neutral with regard to copyright: uploading it may constitute a reproduction, and the terms of use of the service may authorise its use for training. One therefore checks the terms of the account (\lien{IA2.2.2}), favours offers that exclude training on customer data or local execution (\lien{IA3.1.2}), and does not publish generated content that takes up the form of an identifiable work without authorisation.
+\end{vigilance}
+
+\begin{synthese}
+In the Union, training on works falls under the {text and data mining} exceptions: free for research (Article 3 of Directive 2019/790), allowed for any use unless there is a machine-readable {reservation of rights} (Article 4), which providers of general-purpose models must respect. Courts distinguish the analysis of works, which is covered, from their memorisation and reproduction, which can be reproductions (GEMA v OpenAI, Munich, 2025); the Court of Justice must decide Case C-250/25, where the Advocate General accepts training but targets answers that reproduce the form of articles. A purely automatic output is not protected by copyright, for lack of human creation.
+\end{synthese}
+
+\subsection{Liability, standards and international frameworks}
+
+\subsubsection{Who is liable for damage caused by AI?}
+
+The new Directive (EU) 2024/2853 on liability for defective products \citep{PLD2024} adapts the manufacturer's no-fault liability regime to the digital world. It explicitly classifies \textbf{software}, including AI systems, as products, and covers personal injury, property damage, medically recognised psychological harm and the destruction or corruption of data. It takes into account the behaviour of the product after it is placed on the market: an update, or the lack of a security update, can make a product defective, and the ability of a system to continue learning is taken into account in assessing the defect. Above all, it makes proof easier: the court can order the defendant to disclose relevant evidence, and the defect or the causal link is presumed when technical complexity makes proof excessively difficult for the victim. States had to transpose it by 9 December 2026 at the latest; it applies to products placed on the market or put into service after that date. The proposal for an AI liability directive, which was meant to facilitate fault-based claims, was on the other hand withdrawn by the Commission, which had announced it in February 2025, for lack of foreseeable agreement; such claims remain governed by national law, in France by the general law of civil liability.
+
+Contracts complete this framework. The terms of model providers generally limit their liability and leave the verification of outputs to the user; some offer an indemnity against copyright claims for business customers. The organisation that deploys a system remains liable, towards its own customers, for the decisions it makes with it.
+
+\subsubsection{Technical standards}
+
+Standards provide a common language and a method for risk management. Standard ISO/IEC 42001:2023 defines the requirements of an \textbf{AI management system}, on the model of quality or information security management standards: policy, roles, risk and impact assessment, controls, continuous improvement; it is certifiable \citep{ISO42001}. It is complemented by standard ISO/IEC 23894:2023 on risk management, standard ISO/IEC 42005:2025 on AI system impact assessment and standard ISO/IEC 22989:2022, which sets the terminology. In the United States, the NIST AI risk management framework \citep{NIST2023} organises the approach into four functions: \textbf{govern}, \textbf{map} the context and risks, \textbf{measure} and \textbf{manage}; a profile devoted to generative AI has complemented it since 2024 \citep{NIST2024}. These frameworks are voluntary, but they provide the backbone an organisation needs to demonstrate compliance with the European regulation, whose harmonised standards are close to them.
+
+\subsubsection{International frameworks}
+
+The \textbf{Council of Europe Framework Convention} on artificial intelligence and human rights, democracy and the rule of law, opened for signature on 5 September 2024, is the first binding international treaty on AI \citep{CoE2024}. It requires parties to guarantee, throughout the life cycle of systems, respect for dignity, autonomy, equality, privacy and reliability, as well as effective remedies. Signed by about twenty States, including non-European States such as the United States, Canada and Japan, it was ratified by the European Union on 15 May 2026, which implements it through the AI regulation; it will enter into force after five ratifications, including three by member States of the Council of Europe.
+
+The other major jurisdictions follow different paths. The \textbf{United States} has no general federal law: the 2023 executive order on safe AI was revoked in January 2025, and an executive order of 11 December 2025 directs the federal administration to challenge state laws deemed too burdensome, while several States have legislated, such as California on the transparency of the most powerful models or Colorado on algorithmic discrimination. \textbf{China} regulates recommendation algorithms, deepfakes and generative AI services in a targeted way, and has required the labelling of generated content since 1 September 2025. \textbf{South Korea} has applied since January 2026 a risk-based framework act, close in spirit to the European regulation. For a company operating in several countries, the European regulation, the most comprehensive, often serves as a common reference.
+
+\begin{synthese}
+Directive (EU) 2024/2853 classifies software and AI as {products} subject to no-fault liability, covers data loss, takes updates into account and eases proof through disclosure and presumptions; it applies to products placed on the market after 9 December 2026, while the AI liability directive has been withdrawn. Standards ISO/IEC 42001 (management system), 23894 (risks), 42005 (impact) and the NIST framework (govern, map, measure, manage) structure the approach. The Council of Europe Framework Convention, ratified by the Union in May 2026, is the first binding treaty; the United States, China and South Korea follow distinct paths.
+\end{synthese}
+
+\section{Conclusion: what to remember about responsible AI}
+
+Responsible AI is not risk-free AI, but AI whose risks have been identified, measured, reduced and assumed in a documented way. The principles (human agency, robustness, privacy, transparency, fairness, well-being, accountability) translate into metrics and procedures; the law has turned them into obligations, organised around the European AI regulation, the GDPR, copyright and product liability.
+
+\subsubsection{Obligations by risk level}
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|l|}
+\hline
+Category & Examples & Main obligations\\
+\hline
+Prohibited practice & social scoring, emotions at work & ban (February 2025)\\
+High risk & recruitment, credit, exams & conformity, CE, human oversight (December 2027)\\
+Transparency & conversational agent, deepfake & inform, mark (August 2026)\\
+General-purpose model & large language models & documentation, copyright (August 2025)\\
+Systemic risk & more than $10^{25}$ operations & evaluations, incidents, cybersecurity\\
+Minimal risk & spam filter & no particular obligation\\
+\hline
+\end{tabular}
+\normalsize
+\end{center}
+
+\subsubsection{Formulas to know}
+
+The disparate impact ratio is the ratio of the lowest to the highest of the groups' selection rates, to be compared with the usual threshold of 0.8. For each group, the false positive rate is $\frac{p}{1-p}\times\frac{1-\text{VPP}}{\text{VPP}}\times(1-\text{FNR})$, which makes predictive parity and equal error rates incompatible when the base rates $p$ differ. Expressed in million euros and as a function of worldwide annual turnover, the fine cap for a prohibited practice is $\max(35;\ 0{,}07\times\text{CA})$, and $\min(35;\ 0{,}07\times\text{CA})$ for an SME; a model presents a presumed systemic risk beyond $10^{25}$ training operations, that is about $6ND$.
+
+\subsubsection{Standard method}
+
+\begin{enumerate}[leftmargin=*]
+\item Inventory the AI systems used or developed, including employees' consumer tools.
+\item Qualify each system: AI system or not, role of provider or deployer, risk level, personal data processed.
+\item Abandon prohibited practices; for high risk, document, assess biases by subgroup, organise human oversight and, where applicable, the impact assessment.
+\item Check legal bases and carry out the data protection impact assessment; respect reservations of rights for training data.
+\item Inform people, mark generated content, disclose deepfakes.
+\item Monitor after deployment (performance, drift, incidents), keep the logs and review the arrangements whenever the system or the law changes.
+\end{enumerate}
+
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Believing that a system is not concerned because it is bought from a vendor: the deployer has its own obligations.
+\item Thinking that removing the sensitive variable eliminates discrimination, whereas proxies transmit it.
+\item Confusing the postponement of high risk with a suspension of the regulation: prohibitions, transparency and the rules on general-purpose models already apply.
+\item Treating a model trained on personal data as anonymous without demonstrating that extraction is insignificant.
+\item Assuming that AI-generated content is protected by copyright, or that it cannot infringe another work.
+\end{itemize}
+\end{vigilance}

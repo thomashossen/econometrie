@@ -14,6 +14,7 @@ def ex(page, titre, enonce, corrige, titre_en, enonce_en, corrige_en, niveau=Non
 import exos_denses_c2  # noqa: E402,F401
 import exos_denses_c3  # noqa: E402,F401
 import exos_denses_c4  # noqa: E402,F401
+import exos_denses_c6  # noqa: E402,F401
 import exos_denses_dm  # noqa: E402,F401
 import exos_denses_ea  # noqa: E402,F401
 import exos_fiches  # noqa: E402,F401

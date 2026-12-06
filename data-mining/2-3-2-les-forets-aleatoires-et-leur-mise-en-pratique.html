@@ -274,7 +274,7 @@ print("Taux d'erreur OOB :", 1 - iris_rf.oob_score_)</code></pre>
 </div>
 <p>Mais quelles sont les variables qui ont le plus présidé à l’établissement de cette classification ? Comme nous l’avons esquissé, l’importance d’une variable dans la classification correspond à la diminution moyenne de « l’impureté » qu’elle permet (quantifiée par l’indice de Gini en général). Pour chaque arbre, la diminution totale de l’impureté liée à une variable correspond à la diminution de l’impureté cumulée sur l’ensemble des nœuds qu’elle régit. Cette diminution est ensuite moyennée sur l’ensemble des arbres pour fournir un indice de Gini pour la RF. La figure suivante montre alors bien que les variables qui prédominent dans la classification sont celles relatives aux pétales plus que celles relatives aux sépales ; un résultat en cohérence avec les deux arbres de classification réalisés précédemment :</p>
 <div class="centre">
-<p class="illustration"><img alt="" loading="lazy" src="../assets/img/cours/02-r-gini.svg" style="width:412px"/></p>
+<p class="illustration"><img alt="Importance des variables de la forêt aléatoire, mesurée par la diminution moyenne de l'indice de Gini" loading="lazy" src="../assets/img/cours/02-r-gini.svg" style="width:412px"/></p>
 </div>
 <p>La figure ci-avant a été obtenue à l’aide du code suivant :</p>
 <pre class="lang-r" data-startfrom="19"><code>pdf("gini.pdf")
@@ -300,7 +300,7 @@ plt.savefig("error.pdf")
 plt.close()</code></pre>
 <p>Il semble alors que, dès <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>75</mn></mrow><annotation encoding="application/x-tex">n=75</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">75</span></span></span></span> arbres (on laisse une petite marge, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">n=50</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">50</span></span></span></span> semble être un peu trop juste), on ait une erreur OOB particulièrement stable aux alentours de 4 %.</p>
 <div class="centre">
-<p class="illustration"><img alt="" loading="lazy" src="../assets/img/cours/02-r-error.svg" style="width:412px"/></p>
+<p class="illustration"><img alt="Taux d'erreur de la forêt aléatoire en fonction du nombre d'arbres" loading="lazy" src="../assets/img/cours/02-r-error.svg" style="width:412px"/></p>
 </div>
 <p>Le reproche que l’on formule souvent aux RF est d’être bien moins claires que les arbres de décision : pour ces derniers, il suffit de se laisser guider par l’arbre pour déterminer la prédiction d’une nouvelle information. Avec la RF, on ne va pas s’amuser à représenter 75 arbres puis à calculer la catégorie majoritaire votée à la suite de la présentation d’une nouvelle donnée. Heureusement, le <em>package</em> <code>randomForest</code> permet d’automatiser la prédiction du <em>set</em> de test, puis de générer la matrice de confusion :</p>
 <pre class="lang-r" data-startfrom="26"><code>final.rf  &lt;- randomForest(x = train[,1:4], y = train[,5], ntree = 75)
@@ -315,8 +315,8 @@ print(pd.crosstab(iris_pred, y_test))  # Matrice de confusion</code></pre>
 <aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#les-forêts-aléatoires">2.3.2.1 Les forêts aléatoires</a></li><li><a href="#une-forêt-aléatoire-sur-les-iris">2.3.2.2 Une forêt aléatoire sur les iris</a></li><li><a href="#a-retenir">À retenir</a></li><li><a href="#comprehension">Questions de compréhension</a></li><li><a href="#exercices">Exercices</a></li></ol></aside></main>
 </div>
 <footer class="pied"><span class="pied-droits">© Thomas Hossen · Tous droits réservés</span><span class="pied-liens"> · <a href="../plan-du-site.html">Plan du site</a></span></footer>
-<script src="../assets/js/donnees.js?v=aa36f4cb"></script>
-<script src="../assets/js/glossaire-donnees.js?v=59317e9a"></script>
+<script src="../assets/js/donnees.js?v=d56f312c"></script>
+<script src="../assets/js/glossaire-donnees.js?v=4916875a"></script>
 <script src="../assets/js/site.js?v=1b404e57"></script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+% page 4.4.3
+\begin{code}
+On teste l'homoscédasticité des perturbations des deux régressions de salaire de la base \texttt{CPS1985}, en niveau et en logarithme, par le test de Breusch-Pagan, dont la statistique est $nR^2$ de la régression des carrés des résidus sur les régresseurs, puis par le test de White, qui ajoute à cette régression auxiliaire les carrés et le produit des régresseurs :
+
+\begin{lstlisting}
+library(AER) # Données CPS1985, et lmtest pour bptest
+data("CPS1985")
+niveau <- lm(wage ~ education + experience, data = CPS1985)
+semilog <- lm(log(wage) ~ education + experience + I(experience^2), data = CPS1985)
+bptest(niveau) # Breusch-Pagan
+bptest(niveau, ~ education * experience + I(education^2) + I(experience^2), data = CPS1985) # White
+bptest(semilog)
+bptest(semilog, ~ education * experience + I(education^2) + I(experience^2), data = CPS1985)
+\end{lstlisting}
+
+Pour le modèle en niveau, le test de Breusch-Pagan donne une statistique de 8,63 pour 2 degrés de liberté, soit une $p$-value de 0,013 : on rejette l'homoscédasticité au niveau de 5~\%. Le test de White, avec 5 degrés de liberté, donne une statistique de 10,58 et une $p$-value de 0,060 : il ne rejette pas au niveau de 5~\%, car il consomme davantage de degrés de liberté pour détecter des formes d'hétéroscédasticité plus générales, au prix d'une puissance plus faible contre une forme simple. Pour le modèle en logarithme, aucun des deux tests ne rejette l'homoscédasticité ($p$-values de 0,34 et de 0,36) : le passage au logarithme stabilise la variance des perturbations, ce qui est une raison supplémentaire de le préférer pour les équations de salaire.
+\end{code}

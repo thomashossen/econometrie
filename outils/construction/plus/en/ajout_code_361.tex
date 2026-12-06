@@ -1,0 +1,18 @@
+% page 3.6.1
+\begin{code}
+The \texttt{CPS1985} data give, for each employee, age, years of schooling and work experience. But experience is a \emph{potential} experience there, computed as age minus years of schooling minus 6. This is checked, then the regression of the wage on schooling and experience is compared with the one that adds age, and the variance inflation factors are computed:
+
+\begin{lstlisting}
+library(AER) # Données CPS1985, et vif
+data("CPS1985")
+table(CPS1985$age - CPS1985$education - 6 - CPS1985$experience) # Expérience potentielle
+cor(CPS1985[, c("education", "experience", "age")])
+m2 <- lm(wage ~ education + experience, data = CPS1985)
+m3 <- lm(wage ~ education + experience + age, data = CPS1985)
+summary(m2)$coefficients
+summary(m3)$coefficients
+vif(m3) # Facteurs d'inflation de la variance
+\end{lstlisting}
+
+The relation $\text{expérience}=\text{âge}-\text{études}-6$ holds for 533 employees out of 534; a single observation, probably affected by a data entry error, departs from it. The matrix $\textbf{X}^T\textbf{X}$ therefore remains invertible, but only just: the correlation between age and experience is 0.978, and the variance inflation factors reach 230 for schooling, 5,148 for experience and 4,611 for age. The consequences are spectacular: the standard error of the schooling coefficient rises from 0.081 to 1.155, and no coefficient is significant any more, while the $R^2$ is unchanged. The point estimates remain close to the previous ones, but they have become very unstable: removing or correcting the single atypical observation would make the matrix $\textbf{X}^T\textbf{X}$ non-invertible. The solution is obvious here: age brings no information that schooling and experience do not already contain, and it must be removed from the model.
+\end{code}

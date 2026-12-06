@@ -174,7 +174,7 @@ fig.savefig("Evolution BTC.pdf")                      # Save in PDF format
 plt.close(fig)</code></pre>
 <p>Plotting the graph, we see that the price series is not stationary: the mean is not constant; the Bitcoin price series is therefore not stationary in mean. Likewise, we observe periods of very high volatility, that is, periods when price fluctuations are greatest (in 2021 and 2022 for example), and periods when volatility is more contained (such as early 2019, when prices varied little): the price series is therefore not stationary in variance either.</p>
 <div class="centre">
-<p class="illustration"><img alt="" loading="lazy" src="../../assets/img/cours/00-images-evolution-btc.png" style="width:550px"/></p>
+<p class="illustration"><img alt="Evolution of the Bitcoin price, non-stationary" loading="lazy" src="../../assets/img/cours/00-images-evolution-btc.png" style="width:550px"/></p>
 </div>
 <p>Now, when time series are studied econometrically, a fundamental assumption is stationarity. The series must therefore be made stationary beforehand. In finance, it is often observed that, while prices are not stationary, returns generally are more so. Rather than focusing on the series of closing prices, we will therefore now look at the series of returns, which should therefore be added to our database:</p>
 <pre class="lang-r" data-startfrom="15"><code>library(tidyverse) # Database handling
@@ -198,7 +198,7 @@ fig.savefig("Rendements BTC.pdf")
 plt.close(fig)</code></pre>
 <p>Here, the evolution of hourly returns is much more stationary: the mean of the returns clearly seems to be zero. On the other hand, there are still a few volatility spikes, particularly in 2020. The stationarity in variance of returns therefore seems debatable.</p>
 <div class="centre">
-<p class="illustration"><img alt="" loading="lazy" src="../../assets/img/cours/00-images-rendements-btc.png" style="width:550px"/></p>
+<p class="illustration"><img alt="Daily Bitcoin returns, fluctuating around zero" loading="lazy" src="../../assets/img/cours/00-images-rendements-btc.png" style="width:550px"/></p>
 </div>
 <p>To make sure the series of returns is indeed stationary, we can rely on unit root tests, in particular the augmented Dickey-Fuller test (ADF test), which tests the null hypothesis <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>H</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(H_0)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> that the series is not stationary (presence of a unit root) against the alternative hypothesis that the series is indeed stationary (all roots have modulus strictly greater than 1):</p>
 <pre class="lang-r" data-startfrom="25"><code>library(tseries) # For time series
@@ -221,7 +221,7 @@ fig = plot_pacf(r)
 fig.savefig("PACF.pdf")
 plt.close(fig)</code></pre>
 <div class="centre">
-<p class="illustration"><img alt="" loading="lazy" src="../../assets/img/cours/00-images-acf.svg" style="width:302px"/> <img alt="" loading="lazy" src="../../assets/img/cours/00-images-pacf.svg" style="width:302px"/></p>
+<p class="illustration"><img alt="Autocorrelogram of Bitcoin returns with significance thresholds" loading="lazy" src="../../assets/img/cours/00-images-acf.svg" style="width:302px"/> <img alt="Partial autocorrelogram of Bitcoin returns with significance thresholds" loading="lazy" src="../../assets/img/cours/00-images-pacf.svg" style="width:302px"/></p>
 </div>
 <p>We then notice that the ACF is significant up to the twenty-seventh spike, while the PACF is significant up to the forty-fourth spike. We must therefore test all the ARMA<span class="colle">(<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo separator="true">,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span></span></span></span>)</span> models for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> an integer between 0 and 44 and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span></span></span></span> an integer between 0 and 27. Fortunately, <code>R</code> (like <code>Python</code>, with the <code>pmdarima</code> library) offers a function that directly determines the best model according to the AIC criterion:</p>
 <pre class="lang-r" data-startfrom="34"><code>library(forecast) # For econometric forecasts
@@ -246,8 +246,8 @@ print(r.iloc[-24:])                             # Comparison with reality</code>
 <aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#stationarity-and-differencing">1.2.5.1 Stationarity and differencing</a></li><li><a href="#application-to-bitcoin-prices">1.2.5.2 Application to Bitcoin prices</a></li><li><a href="#a-retenir">Key points</a></li><li><a href="#comprehension">Comprehension questions</a></li><li><a href="#exercices">Exercises</a></li></ol></aside></main>
 </div>
 <footer class="pied"><span class="pied-droits">© Thomas Hossen · All rights reserved</span><span class="pied-liens"> · <a href="../plan-du-site.html">Site map</a></span></footer>
-<script src="../assets/js/donnees.js?v=3faa0ace"></script>
-<script src="../assets/js/glossaire-donnees.js?v=4e6fc0db"></script>
+<script src="../assets/js/donnees.js?v=b30dfd91"></script>
+<script src="../assets/js/glossaire-donnees.js?v=f4d3e25f"></script>
 <script src="../../assets/js/site.js?v=1b404e57"></script>
 </body>
 </html>

@@ -190,6 +190,9 @@ RETOUCHES = [
     ("bâtir un projet Python autour d'un modèle, et orchestrer un agent capable d'agir, du \\emph{prompt} jusqu'au déploiement.",
      "bâtir un projet Python autour d'un modèle, orchestrer un agent capable d'agir, puis mettre en ligne un site qui se met à jour de lui-même, du \\emph{prompt} jusqu'au déploiement."),
     ("mais ne décharge jamais de la responsabilité finale", "mais ne décharge en aucun cas de la responsabilité finale"),
+    # chapitre de l'IA responsable (décembre 2026) : renvoi dans le quatrième principe
+    ("le choix du compte, la protection des secrets et des clefs. Le cinquième",
+     "le choix du compte, la protection des secrets et des clefs; le chapitre~\\lien{IAR} a montré que cette conformité se construit et se documente, de la mesure des biais à la qualification de chaque système au regard du règlement européen sur l'IA. Le cinquième"),
     ("à charge, désormais, de les mettre en \\oe uvre.", "à charge, désormais, pour chacun de les mettre en \\oe uvre."),
 ]
 
@@ -570,6 +573,9 @@ def _chapitres():
     # chapitre des fondements (tokens, plongements, Transformer, entraînement, génération), rédigé pour le site
     # (iaf/chF.tex) : chapitre 2 du cours, avant le choix des modèles
     chapitres['IAF'] = T.strip_comments(open(os.path.join(ICI, 'iaf', 'chF.tex'), encoding='utf-8').read())
+    # chapitre de l'IA responsable (principes, AI Act, RGPD, droit d'auteur, responsabilité), rédigé pour le site
+    # (iar/chR.tex) : chapitre 6 du cours, avant le déploiement (décembre 2026)
+    chapitres['IAR'] = T.strip_comments(open(os.path.join(ICI, 'iar', 'chR.tex'), encoding='utf-8').read())
     _CACHE['chapitres'], _CACHE['qcm'], _CACHE['avant'] = chapitres, qcm, av
     return chapitres, qcm
 
@@ -665,11 +671,15 @@ BIBLIO.update(_B1.ENTREES)
 BIBLIO.update(_B1.AUTRES)
 import biblio_cours as _BC  # noqa: E402
 BIBLIO.update(_BC.ENTREES)
+# Chapitre 6 (l'IA responsable) : textes juridiques, normes et articles, voir biblio_iar.py
+import biblio_iar as _BIAR  # noqa: E402
+BIBLIO.update(_BIAR.ENTREES)
 
 
 def _auteur(cle, lang):
     a = BIBLIO[cle][0]
     if lang == 'en':
+        a = _BIAR.AUTEURS_EN.get(a, a)
         a = re.sub(r' et (?=[A-Z])', ' and ', a.replace(UE_FR, UE_EN))
     return a
 

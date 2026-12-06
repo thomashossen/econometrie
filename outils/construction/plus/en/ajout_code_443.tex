@@ -1,0 +1,17 @@
+% page 4.4.3
+\begin{code}
+The homoscedasticity of the disturbances of the two wage regressions of the \texttt{CPS1985} data, in levels and in logarithms, is tested with the Breusch-Pagan test, whose statistic is $nR^2$ of the regression of the squared residuals on the regressors, then with the White test, which adds the squares and the product of the regressors to this auxiliary regression:
+
+\begin{lstlisting}
+library(AER) # Données CPS1985, et lmtest pour bptest
+data("CPS1985")
+niveau <- lm(wage ~ education + experience, data = CPS1985)
+semilog <- lm(log(wage) ~ education + experience + I(experience^2), data = CPS1985)
+bptest(niveau) # Breusch-Pagan
+bptest(niveau, ~ education * experience + I(education^2) + I(experience^2), data = CPS1985) # White
+bptest(semilog)
+bptest(semilog, ~ education * experience + I(education^2) + I(experience^2), data = CPS1985)
+\end{lstlisting}
+
+For the model in levels, the Breusch-Pagan test gives a statistic of 8.63 for 2 degrees of freedom, that is a $p$-value of 0.013: homoscedasticity is rejected at the 5\% level. The White test, with 5 degrees of freedom, gives a statistic of 10.58 and a $p$-value of 0.060: it does not reject at the 5\% level, because it uses more degrees of freedom to detect more general forms of heteroscedasticity, at the cost of lower power against a simple form. For the model in logarithms, neither test rejects homoscedasticity ($p$-values of 0.34 and 0.36): taking the logarithm stabilises the variance of the disturbances, which is an additional reason to prefer it for wage equations.
+\end{code}

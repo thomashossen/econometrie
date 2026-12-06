@@ -1,0 +1,21 @@
+% page 3.9.3
+\begin{code}
+The \texttt{PSID1976} data, studied by \citet{Mroz1987}, describe 753 married American women in 1975, 428 of whom are employed. Their labour force participation is explained by the household's other income (in thousands of dollars), years of schooling, experience and its square, age, the number of children under 6 and the number of children aged 6 to 18. A logit, a probit and a linear probability model are estimated, and the average marginal effects, sample averages of the derivatives of the participation probability, are computed:
+
+\begin{lstlisting}
+library(AER) # Données PSID1976 (Mroz, 1987)
+data("PSID1976")
+PSID1976$part <- as.numeric(PSID1976$participation == "yes") # Participation au marché du travail
+PSID1976$autres <- (PSID1976$fincome - PSID1976$hours * PSID1976$wage) / 1000 # Autres revenus du ménage
+f <- part ~ autres + education + experience + I(experience^2) + age + youngkids + oldkids
+logit <- glm(f, family = binomial(link = "logit"), data = PSID1976)
+probit <- glm(f, family = binomial(link = "probit"), data = PSID1976)
+mpl <- lm(f, data = PSID1976) # Modèle de probabilité linéaire
+X <- model.matrix(logit)
+em_logit <- mean(dlogis(X %*% coef(logit))) * coef(logit) # Effets marginaux moyens
+em_probit <- mean(dnorm(X %*% coef(probit))) * coef(probit)
+round(cbind(logit = coef(logit), probit = coef(probit), em_logit, em_probit, mpl = coef(mpl)), 4)
+\end{lstlisting}
+
+The logit coefficients are about 1.6 to 1.8 times larger than the probit ones: only their scale differs, since the logistic distribution has a standard deviation of $\pi/\sqrt{3}\approx 1{,}8$, against 1 for the normal distribution. The average marginal effects, on the other hand, are almost identical across the three models. An additional year of schooling raises the probability of participation by about 3.9 points, and a child under 6 reduces it by about 26 points, the strongest effect in the model; older children have no significant effect. The closeness of the marginal effects of the logit, the probit and the linear probability model is common: index models differ mainly for individuals whose predicted probability is close to 0 or 1, and when non-marginal effects are of interest, such as going from zero to two young children.
+\end{code}

@@ -3507,6 +3507,174 @@
     caption(fig, 'Le modèle simulé prédit, pour chaque individu, une valeur qui varie linéairement avec la variable étudiée, avec une pente égale à l’effet commun, augmentée de l’interaction pour les individus du premier groupe (en bleu) et diminuée d’autant pour ceux du second (en rouge) ; une constante propre à chaque individu résume ses autres variables. Les courbes fines sont les courbes individuelles de trente individus, la courbe noire leur moyenne, la dépendance partielle. Avec une interaction et un effet commun nul, la dépendance partielle est presque plate, alors que la variable compte beaucoup pour chacun.');
   };
 
+  /* ---- Chapitre 3 : le plan de régression en trois dimensions ---- */
+  F['plan-regression'] = function (fig) {
+    var gr = grille(fig);
+    var svg = el('svg', { viewBox: '0 0 480 330', class: 'fi-graphe', role: 'img', 'aria-label': 'Nuage de points et plan de régression en trois dimensions' }, gr);
+    var c = cotes(gr, '<div class="fi-petit">Plan estimé</div><div class="fi-grand" data-eq style="font-size:17px;line-height:1.35"></div><div class="fi-petit">R²</div><div class="fi-grand" data-r2 style="font-size:24px"></div>');
+    var cb1 = curseur(c, 'Vraie valeur de b₁', -2, 2, 1, 0.1), cb2 = curseur(c, 'Vraie valeur de b₂', -2, 2, -1, 0.1), cs = curseur(c, 'Écart-type des perturbations', 0.2, 3, 1, 0.1);
+    var etat = { theta: -0.62, phi: 0.42 };
+    var n = 40, R0 = S.rng(23), X1 = [], X2 = [], E = [], i;
+    for (i = 0; i < n; i++) { X1.push(-2 + 4 * R0.u()); X2.push(-2 + 4 * R0.u()); E.push(R0.normal()); }
+    var g = el('g', {}, svg);
+    function signe(v, d) { return (v < 0 ? ' − ' : ' + ') + fr(Math.abs(v), d); }
+    function dessine() {
+      vider(g);
+      var b1 = cb1.v(), b2 = cb2.v(), s = cs.v();
+      var Y = X1.map(function (x, k) { return 2 + b1 * x + b2 * X2[k] + s * E[k]; });
+      var m = mco(X1.map(function (x, k) { return [1, x, X2[k]]; }), Y), b = m.b;
+      var P = projection3d(etat.theta, etat.phi, 46, 240, 182);
+      var W = function (x1, x2, y) { return P([x1, Math.max(-11, Math.min(15, y - 2)) / 3.4, x2]); };
+      var bas = -8;
+      /* sol, axes */
+      el('path', { d: pts2d([W(-2, -2, bas), W(2, -2, bas), W(2, 2, bas), W(-2, 2, bas)]) + 'Z', fill: '#f6f7f9', stroke: '#e7e9ee' }, g);
+      var o = W(-2, -2, bas), a1 = W(2.5, -2, bas), a2 = W(-2, 2.5, bas), a3 = W(-2, -2, 13);
+      el('line', { x1: o[0], y1: o[1], x2: a1[0], y2: a1[1], stroke: GRIS }, g); txt(g, a1[0] + 4, a1[1] + 4, 'X₁', 'start', { fill: NOIR });
+      el('line', { x1: o[0], y1: o[1], x2: a2[0], y2: a2[1], stroke: GRIS }, g); txt(g, a2[0] + 4, a2[1] + 4, 'X₂', 'start', { fill: NOIR });
+      el('line', { x1: o[0], y1: o[1], x2: a3[0], y2: a3[1], stroke: GRIS }, g); txt(g, a3[0], a3[1] - 6, 'Y', 'middle', { fill: NOIR });
+      function f(x1, x2) { return b[0] + b[1] * x1 + b[2] * x2; }
+      /* éléments à dessiner, du plus lointain au plus proche */
+      var objets = [];
+      for (var t = -2; t <= 2.001; t += 1) {
+        objets.push({ z: (W(t, 0, f(t, 0))[2]), d: pts2d([W(t, -2, f(t, -2)), W(t, 2, f(t, 2))]), plan: true });
+        objets.push({ z: (W(0, t, f(0, t))[2]), d: pts2d([W(-2, t, f(-2, t)), W(2, t, f(2, t))]), plan: true });
+      }
+      X1.forEach(function (x, k) {
+        var p = W(x, X2[k], Y[k]), q = W(x, X2[k], f(x, X2[k])), dessus = Y[k] >= f(x, X2[k]);
+        objets.push({ z: p[2], p: p, q: q, c: dessus ? BLEU : ROUGE });
+      });
+      var coins = [W(-2, -2, f(-2, -2)), W(2, -2, f(2, -2)), W(2, 2, f(2, 2)), W(-2, 2, f(-2, 2))];
+      el('path', { d: pts2d(coins) + 'Z', fill: 'rgba(31,122,77,.10)', stroke: VERT, 'stroke-width': 1.5 }, g);
+      objets.sort(function (u, v) { return u.z - v.z; }).forEach(function (ob) {
+        if (ob.plan) { el('path', { d: ob.d, stroke: VERT, 'stroke-width': 0.8, 'stroke-opacity': 0.6, fill: 'none' }, g); return; }
+        el('line', { x1: ob.p[0], y1: ob.p[1], x2: ob.q[0], y2: ob.q[1], stroke: ob.c, 'stroke-width': 1.2, 'stroke-opacity': 0.8 }, g);
+        el('circle', { cx: ob.p[0], cy: ob.p[1], r: 3, fill: ob.c }, g);
+      });
+      c.querySelector('[data-eq]').textContent = 'Ŷ = ' + fr(b[0], 2) + signe(b[1], 2) + ' X₁' + signe(b[2], 2) + ' X₂';
+      c.querySelector('[data-r2]').textContent = fr(1 - m.scr / m.sct, 3);
+      cb1.aff(fr(b1, 1)); cb2.aff(fr(b2, 1)); cs.aff(fr(s, 1));
+    }
+    glisser(svg, etat, dessine);
+    lien([cb1.inp, cb2.inp, cs.inp], dessine); dessine();
+    caption(fig, 'Quarante observations tirées du modèle Y = 2 + b₁X₁ + b₂X₂ + u. Avec deux régresseurs, les moindres carrés ajustent un plan, en vert : b₁ est sa pente dans la direction de X₁, X₂ restant fixé, et b₂ sa pente dans la direction de X₂. Chaque segment relie une observation au plan estimé : c’est son résidu, en bleu au-dessus du plan et en rouge au-dessous ; le plan rend minimale la somme des carrés de ces segments. Faites glisser le graphique pour le faire tourner.');
+  };
+
+  /* ---- Chapitre 3 : levier et distance de Mahalanobis ---- */
+  F['levier-mahalanobis'] = function (fig) {
+    var n = 30, seed = 5, pt = [1.4, -1.2], Z1 = [], Z2 = [], drag = false, i;
+    var gr = grille(fig);
+    var R = repere(gr, { w: 360, h: 340, x: [-3.5, 3.5], y: [-3.5, 3.5], xt: [-3, -2, -1, 0, 1, 2, 3], yt: [-3, -2, -1, 0, 1, 2, 3], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 0); }, xl: 'X₁', yl: 'X₂', label: 'Nuage des régresseurs et courbes de même levier' });
+    var c = cotes(gr, '<div class="fi-petit">Levier du point rouge</div><div class="fi-grand" data-h style="color:#b3261e;font-size:26px"></div><div class="fi-petit">Seuil 2(k + 1)/n</div><div class="fi-grand" data-s style="font-size:22px"></div><div class="fi-petit">Distance euclidienne au centre du nuage</div><div class="fi-grand" data-d style="font-size:22px"></div><div class="fi-petit" data-cas style="margin-top:6px"></div>');
+    var rr = curseur(c, 'Corrélation entre X₁ et X₂', 0, 0.95, 0.8, 0.05), nouveau = bouton(c, 'Nouvel échantillon →');
+    var e1 = el('path', { fill: 'rgba(36,72,199,.06)', stroke: BLEU, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }, R.g);
+    var e0 = el('path', { fill: 'none', stroke: BLEU, 'stroke-width': 1, 'stroke-opacity': 0.55 }, R.g);
+    var nuage = []; for (i = 0; i < n; i++) nuage.push(el('circle', { r: 3, fill: NOIR, 'fill-opacity': 0.55 }, R.g));
+    var rouge = el('circle', { r: 7, fill: ROUGE, stroke: '#fff', 'stroke-width': 2 }, R.svg);
+    function tirer() { var R2 = S.rng(seed); Z1 = []; Z2 = []; for (var k = 0; k < n; k++) { Z1.push(R2.normal()); Z2.push(R2.normal()); } }
+    function ellipse(m1, m2, L, cc) {
+      if (cc <= 0) return '';
+      var r = Math.sqrt(cc), pts = [];
+      for (var a = 0; a <= 64; a++) {
+        var u = Math.cos(2 * Math.PI * a / 64), v = Math.sin(2 * Math.PI * a / 64);
+        pts.push([m1 + r * L[0][0] * u, m2 + r * (L[1][0] * u + L[1][1] * v)]);
+      }
+      return chemin(pts, R.X, R.Y) + 'Z';
+    }
+    function update() {
+      var r = rr.v(), x1 = Z1, x2 = Z2.map(function (z, k) { return r * Z1[k] + Math.sqrt(1 - r * r) * z; });
+      var m1 = moyenne(x1), m2 = moyenne(x2), s11 = 0, s12 = 0, s22 = 0;
+      x1.forEach(function (v, k) { var d1 = v - m1, d2 = x2[k] - m2; s11 += d1 * d1; s12 += d1 * d2; s22 += d2 * d2; nuage[k].setAttribute('cx', R.X(v)); nuage[k].setAttribute('cy', R.Y(x2[k])); });
+      var det = s11 * s22 - s12 * s12, i11 = s22 / det, i12 = -s12 / det, i22 = s11 / det;
+      var L = [[Math.sqrt(s11), 0], [s12 / Math.sqrt(s11), Math.sqrt(s22 - s12 * s12 / s11)]];
+      var d1 = pt[0] - m1, d2 = pt[1] - m2, q = 1 / n + d1 * d1 * i11 + 2 * d1 * d2 * i12 + d2 * d2 * i22, h = q / (1 + q);
+      var N = n + 1, seuil = 2 * 3 / N, hm = 3 / N;
+      e1.setAttribute('d', ellipse(m1, m2, L, seuil / (1 - seuil) - 1 / n));
+      e0.setAttribute('d', ellipse(m1, m2, L, hm / (1 - hm) - 1 / n));
+      rouge.setAttribute('cx', R.X(pt[0])); rouge.setAttribute('cy', R.Y(pt[1]));
+      c.querySelector('[data-h]').textContent = fr(h, 3);
+      c.querySelector('[data-s]').textContent = fr(seuil, 3);
+      c.querySelector('[data-d]').textContent = fr(Math.sqrt(d1 * d1 + d2 * d2), 2);
+      c.querySelector('[data-cas]').textContent = h > seuil ? 'Le point rouge a un fort levier : il est hors de l’ellipse en pointillés.' : 'Le point rouge n’a pas un levier élevé au sens de la règle 2(k + 1)/n.';
+      rr.aff(fr(r, 2));
+    }
+    function versDonnees(e) {
+      var p = R.svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+      var q = p.matrixTransform(R.svg.getScreenCTM().inverse());
+      return [Math.max(-3.4, Math.min(3.4, -3.5 + (q.x - R.ml) / (R.w - R.ml - R.mr) * 7)), Math.max(-3.4, Math.min(3.4, -3.5 + (R.h - R.mb - q.y) / (R.h - R.mt - R.mb) * 7))];
+    }
+    R.svg.style.touchAction = 'pan-y'; R.svg.style.cursor = 'crosshair';
+    R.svg.addEventListener('pointerdown', function (e) { drag = true; R.svg.setPointerCapture(e.pointerId); pt = versDonnees(e); update(); });
+    R.svg.addEventListener('pointermove', function (e) { if (drag) { pt = versDonnees(e); update(); } });
+    R.svg.addEventListener('pointerup', function () { drag = false; }); R.svg.addEventListener('pointercancel', function () { drag = false; });
+    lien([rr.inp], update); nouveau.addEventListener('click', function () { seed = graine(); tirer(); update(); });
+    tirer(); update();
+    caption(fig, 'Trente observations de deux régresseurs corrélés, en noir, et une observation supplémentaire, en rouge, que l’on déplace en cliquant ou en la faisant glisser. Son levier ne dépend que de la position de ses régresseurs : il croît avec sa distance au centre du nuage, mesurée par la métrique de Mahalanobis, qui tient compte des corrélations. Les courbes de même levier sont donc des ellipses allongées dans la direction du nuage : en trait fin, le levier moyen (k + 1)/n ; en pointillés, le seuil 2(k + 1)/n. Un point proche du centre, mais qui rompt la corrélation entre X₁ et X₂, peut avoir un levier bien plus élevé qu’un point plus lointain situé dans l’axe du nuage.');
+  };
+
+  /* ---- Chapitre 3 : théorème de Frisch-Waugh-Lovell et raisonnement « toutes choses égales par ailleurs » ---- */
+  F['frisch-waugh'] = function (fig) {
+    var n = 120, R0 = S.rng(41), Z1 = [], Z2 = [], E = [], partiel = true, i;
+    for (i = 0; i < n; i++) { Z1.push(R0.normal()); Z2.push(R0.normal()); E.push(R0.normal()); }
+    var gr = grille(fig);
+    var R = repere(gr, { x: [-3.5, 3.5], y: [-9, 9], xt: [-3, -2, -1, 0, 1, 2, 3], yt: [-8, -4, 0, 4, 8], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 0); }, xl: 'X₁', yl: 'Y', label: 'Nuage brut et nuage partiel de Y en fonction de X₁' });
+    var pts = []; for (i = 0; i < n; i++) pts.push(el('circle', { r: 3, 'fill-opacity': 0.55 }, R.g));
+    var ligne = el('line', { 'stroke-width': 2.5 }, R.g);
+    var c = cotes(gr, '<div class="fi-petit">Pente de la régression simple de Y sur X₁</div><div class="fi-grand" data-s style="color:#b3261e;font-size:24px"></div><div class="fi-petit">Pente du nuage partiel</div><div class="fi-grand" data-p style="color:#2448c7;font-size:24px"></div><div class="fi-petit">Coefficient de X₁ dans le modèle multiple</div><div class="fi-grand" data-m style="color:#1f7a4d;font-size:24px"></div><div class="fi-petit">Vraie valeur : 1</div>');
+    var cb2 = curseur(c, 'Effet b₂ de X₂', -2, 2, 1.5, 0.1), rho = curseur(c, 'Corrélation entre X₁ et X₂', -0.9, 0.9, 0.7, 0.05);
+    var bascule = bouton(c, 'Afficher le nuage brut');
+    function update() {
+      var r = rho.v(), bb = cb2.v();
+      var X2 = Z1.map(function (z, k) { return r * z + Math.sqrt(1 - r * r) * Z2[k]; });
+      var Y = Z1.map(function (z, k) { return z + bb * X2[k] + E[k]; });
+      var d = droiteMCO(Z1, Y), m = mco(Z1.map(function (z, k) { return [1, z, X2[k]]; }), Y);
+      var dx = droiteMCO(X2, Z1), dy = droiteMCO(X2, Y);
+      var rx = Z1.map(function (z, k) { return z - dx.a - dx.b * X2[k]; }), ry = Y.map(function (y, k) { return y - dy.a - dy.b * X2[k]; });
+      var dp = droiteMCO(rx, ry), xs = partiel ? rx : Z1, ys = partiel ? ry : Y, dd = partiel ? dp : d, col = partiel ? BLEU : ROUGE;
+      xs.forEach(function (v, k) { pts[k].setAttribute('cx', R.X(v)); pts[k].setAttribute('cy', R.Y(ys[k])); pts[k].setAttribute('fill', col); });
+      ligne.setAttribute('stroke', col);
+      ligne.setAttribute('x1', R.X(-3.5)); ligne.setAttribute('x2', R.X(3.5)); ligne.setAttribute('y1', R.Y(dd.a - 3.5 * dd.b)); ligne.setAttribute('y2', R.Y(dd.a + 3.5 * dd.b));
+      c.querySelector('[data-s]').textContent = fr(d.b, 3); c.querySelector('[data-p]').textContent = fr(dp.b, 3); c.querySelector('[data-m]').textContent = fr(m.b[1], 3);
+      cb2.aff(fr(bb, 1)); rho.aff(fr(r, 2));
+    }
+    bascule.addEventListener('click', function () { partiel = !partiel; bascule.textContent = partiel ? 'Afficher le nuage brut' : 'Afficher le nuage partiel'; update(); });
+    lien([cb2.inp, rho.inp], update); update();
+    caption(fig, 'Cent vingt observations du modèle Y = X₁ + b₂X₂ + u. Le nuage brut, en rouge, représente Y en fonction de X₁ : sa pente mélange l’effet de X₁ et celui de X₂ dès que les deux régresseurs sont corrélés. Le nuage partiel, en bleu, représente le résidu de la régression de Y sur X₂ en fonction du résidu de la régression de X₁ sur X₂ : on a retiré de chacune des deux variables ce qu’explique X₂. Sa pente est exactement le coefficient de X₁ dans le modèle multiple, quelles que soient les valeurs choisies (théorème de Frisch-Waugh-Lovell) : c’est en ce sens précis que ce coefficient mesure l’effet de X₁ toutes choses égales par ailleurs.');
+  };
+
+  /* ---- Chapitre 3 : critères d'information ---- */
+  F['criteres-information'] = function (fig) {
+    var KMAX = 10, NMAX = 400, seed = 3, X = [], E = [], i;
+    var gr = grille(fig);
+    var R = repere(gr, { x: [0.5, KMAX + 0.5], y: [0, 30], xt: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], yt: [0, 10, 20, 30], xf: function (v) { return String(v); }, yf: function (v) { return fr(v, 0); }, xl: 'nombre k de régresseurs', yl: 'écart au minimum', label: 'AIC et BIC selon le nombre de régresseurs retenus' });
+    var cA = el('path', { fill: 'none', stroke: ORANGE, 'stroke-width': 2.5 }, R.g), cB = el('path', { fill: 'none', stroke: BLEU, 'stroke-width': 2.5 }, R.g);
+    var pA = el('circle', { r: 7, fill: ORANGE }, R.svg), pB = el('circle', { r: 5, fill: BLEU }, R.svg);
+    var c = cotes(gr, '<div class="fi-petit">Nombre de régresseurs retenu par l’AIC</div><div class="fi-grand" data-a style="color:#d98e04;font-size:26px"></div><div class="fi-petit">par le BIC</div><div class="fi-grand" data-b style="color:#2448c7;font-size:26px"></div><div class="fi-petit">par le R² ajusté</div><div class="fi-grand" data-r style="font-size:26px"></div><div class="fi-petit">Régresseurs ayant un effet : X₁, X₂ et X₃</div>');
+    var cn = curseur(c, 'Nombre d’observations n', 20, NMAX, 60, 10), cb3 = curseur(c, 'Effet b₃ de X₃', 0, 1, 0.25, 0.05), nouveau = bouton(c, 'Nouvelles données →');
+    function tirer() {
+      var R2 = S.rng(seed); X = []; E = [];
+      for (var k = 0; k < NMAX; k++) { var row = []; for (var j = 0; j < KMAX; j++) row.push(R2.normal()); X.push(row); E.push(R2.normal()); }
+    }
+    function argmin(a) { var b = 0; a.forEach(function (v, k) { if (v < a[b]) b = k; }); return b; }
+    function update() {
+      var n = cn.v(), b3 = cb3.v(), Y = [], aic = [], bic = [], ra = [], k;
+      for (i = 0; i < n; i++) Y.push(1 + X[i][0] + 0.5 * X[i][1] + b3 * X[i][2] + E[i]);
+      for (k = 1; k <= KMAX; k++) {
+        var m = mco(X.slice(0, n).map(function (row) { return [1].concat(row.slice(0, k)); }), Y), K = k + 1;
+        aic.push(n * Math.log(m.scr / n) + 2 * K); bic.push(n * Math.log(m.scr / n) + K * Math.log(n));
+        ra.push(1 - (m.scr / (n - K)) / (m.sct / (n - 1)));
+      }
+      var ia = argmin(aic), ib = argmin(bic), ir = argmin(ra.map(function (v) { return -v; }));
+      cA.setAttribute('d', chemin(aic.map(function (v, k2) { return [k2 + 1, v - aic[ia]]; }), R.X, R.Y));
+      cB.setAttribute('d', chemin(bic.map(function (v, k2) { return [k2 + 1, v - bic[ib]]; }), R.X, R.Y));
+      pA.setAttribute('cx', R.X(ia + 1)); pA.setAttribute('cy', R.Y(0)); pB.setAttribute('cx', R.X(ib + 1)); pB.setAttribute('cy', R.Y(0));
+      c.querySelector('[data-a]').textContent = ia + 1; c.querySelector('[data-b]').textContent = ib + 1; c.querySelector('[data-r]').textContent = ir + 1;
+      cn.aff(n); cb3.aff(fr(b3, 2));
+    }
+    lien([cn.inp, cb3.inp], update); nouveau.addEventListener('click', function () { seed = graine(); tirer(); update(); });
+    tirer(); update();
+    caption(fig, 'Données simulées selon Y = 1 + X₁ + 0,5 X₂ + b₃X₃ + u ; les régresseurs X₄ à X₁₀ n’ont aucun effet. On compare les modèles emboîtés qui retiennent les k premiers régresseurs, et l’on trace l’écart de chaque critère à sa valeur minimale : AIC en orange, BIC en bleu. Chaque critère retient le modèle qui le minimise, marqué d’un disque. Le BIC, qui pénalise chaque coefficient de ln(n) au lieu de 2, choisit des modèles plus parcimonieux : il écarte plus souvent les régresseurs inutiles, mais aussi, quand n est petit, un effet réel mais faible comme celui de X₃.');
+  };
+
   document.querySelectorAll('.figure-int[data-figure]').forEach(function (div) {
     var fig = document.createElement('figure');
     fig.style.margin = '0'; fig.style.textAlign = 'left';

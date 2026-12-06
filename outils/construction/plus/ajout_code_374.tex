@@ -1,0 +1,17 @@
+% page 3.7.4
+\begin{code}
+On compare quatre modèles emboîtés du logarithme du salaire horaire (base \texttt{CPS1985}) : la durée des études seule ; les études et l'expérience ; les études, l'expérience et son carré ; enfin le modèle précédent augmenté du genre, de la syndicalisation, de l'origine, de la région et de la situation matrimoniale. Pour chacun, on calcule le $R^2$, le $R^2$ ajusté et les deux critères d'information :
+
+\begin{lstlisting}
+library(AER)
+data("CPS1985")
+m1 <- lm(log(wage) ~ education, data = CPS1985)
+m2 <- lm(log(wage) ~ education + experience, data = CPS1985)
+m3 <- lm(log(wage) ~ education + experience + I(experience^2), data = CPS1985)
+m4 <- lm(log(wage) ~ education + experience + I(experience^2) + gender + union + ethnicity + region + married, data = CPS1985)
+criteres <- function(m) c(R2 = summary(m)$r.squared, R2aj = summary(m)$adj.r.squared, AIC = AIC(m), BIC = BIC(m))
+round(sapply(list(m1 = m1, m2 = m2, m3 = m3, m4 = m4), criteres), 3)
+\end{lstlisting}
+
+Le $R^2$ augmente mécaniquement de 0,145 à 0,331. Le $R^2$ ajusté, l'AIC et le BIC classent ici les modèles de la même façon : chaque enrichissement améliore le modèle, et le quatrième est préféré par les trois critères, avec un AIC de 638,8 et un BIC de 685,9. L'ajout du carré de l'expérience fait baisser le BIC de 730,0 à 718,0 : l'effet de l'expérience sur le salaire est concave, ce que la suite du cours permettra de tester formellement. Les critères n'ont de sens que relativement : seules leurs différences entre modèles estimés sur les mêmes observations et pour la même variable expliquée sont interprétables. Les critères calculés par R comptent la variance des perturbations parmi les paramètres et incluent les constantes de la log-vraisemblance gaussienne : ils diffèrent de ceux de la définition par une constante, ce qui ne change aucune comparaison.
+\end{code}

@@ -1,0 +1,21 @@
+% page 3.9.3
+\begin{code}
+La base \texttt{PSID1976}, étudiée par \citet{Mroz1987}, décrit 753 femmes mariées américaines en 1975, dont 428 occupent un emploi. On explique leur participation au marché du travail par les autres revenus du ménage (en milliers de dollars), la durée des études, l'expérience et son carré, l'âge, le nombre d'enfants de moins de 6 ans et le nombre d'enfants de 6 à 18 ans. On estime un logit, un probit et un modèle de probabilité linéaire, et l'on calcule les effets marginaux moyens, moyennes sur l'échantillon des dérivées de la probabilité de participation :
+
+\begin{lstlisting}
+library(AER) # Données PSID1976 (Mroz, 1987)
+data("PSID1976")
+PSID1976$part <- as.numeric(PSID1976$participation == "yes") # Participation au marché du travail
+PSID1976$autres <- (PSID1976$fincome - PSID1976$hours * PSID1976$wage) / 1000 # Autres revenus du ménage
+f <- part ~ autres + education + experience + I(experience^2) + age + youngkids + oldkids
+logit <- glm(f, family = binomial(link = "logit"), data = PSID1976)
+probit <- glm(f, family = binomial(link = "probit"), data = PSID1976)
+mpl <- lm(f, data = PSID1976) # Modèle de probabilité linéaire
+X <- model.matrix(logit)
+em_logit <- mean(dlogis(X %*% coef(logit))) * coef(logit) # Effets marginaux moyens
+em_probit <- mean(dnorm(X %*% coef(probit))) * coef(probit)
+round(cbind(logit = coef(logit), probit = coef(probit), em_logit, em_probit, mpl = coef(mpl)), 4)
+\end{lstlisting}
+
+Les coefficients du logit sont environ 1,6 à 1,8 fois plus grands que ceux du probit : seule leur échelle diffère, car la loi logistique a un écart-type de $\pi/\sqrt{3}\approx 1{,}8$, contre 1 pour la loi normale. Les effets marginaux moyens, eux, sont presque identiques entre les trois modèles. Une année d'études supplémentaire augmente la probabilité de participation d'environ 3,9 points, et un enfant de moins de 6 ans la réduit d'environ 26 points, l'effet le plus fort du modèle ; les enfants plus âgés n'ont pas d'effet significatif. La proximité des effets marginaux du logit, du probit et du modèle de probabilité linéaire est fréquente : les modèles à indice se distinguent surtout pour les individus dont la probabilité prévue est proche de 0 ou de 1, et lorsque l'on s'intéresse à des effets non marginaux, comme le passage de zéro à deux jeunes enfants.
+\end{code}

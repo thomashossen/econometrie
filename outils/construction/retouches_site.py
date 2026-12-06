@@ -440,3 +440,42 @@ R.append(('chap98_intro_ia.tex', '(type classification ascendante hiérarchique)
           '(type classification ascendante hiérarchique), que nous étudierons au chapitre~\\lien{B.7}.\n\\end{code}\n\n\\begin{code}\nOn aimerait maintenant faire de même avec le nuage des individus.'))
 R.append(('chap98_intro_ia.tex', 'Hernu et Yu au saut à la perche',
           'Hernu et Yurkov au saut à la perche'))
+
+# Ton neutre (6 décembre 2026) : plus de première personne du singulier dans le cours (« si je réalise ma régression »,
+# « mon produit », « je short sell »…) ; on écrit « on » ou l'on fait agir un trader. Coquilles corrigées au passage
+R.append(('chap03_modele_lineaire_multiple.tex', "si je réalise ma régression exclusivement sur les femmes plutôt que sur l'échantillon complet, obtiendrai-je des estimations totalement différentes?",
+          "si l'on réalise la régression exclusivement sur les femmes plutôt que sur l'échantillon complet, obtient-on des estimations totalement différentes?"))
+R.append(('chap03_modele_lineaire_multiple.tex', "(l'agent va-t-il acheter ou pas mon produit? L'électeur va-t-il voter ou pas pour mon parti?)",
+          "(le consommateur va-t-il acheter ou non tel produit? L'électeur va-t-il voter ou non pour tel parti?)"))
+R.append(('chap05_master.tex', "compte tenu que l'échantillon que j'ai obtenu, quel est le paramètre le plus vraisemblable qui m'ait permis d'obtenir celui-ci?",
+          "compte tenu de l'échantillon obtenu, quelle valeur du paramètre rend cet échantillon le plus vraisemblable?"))
+R.append(('chap05_master.tex', "Par exemple, si je lance dix fois un dé, qu'on note $p$ la probabilité d'obtenir 6, et que j'ai obtenu les dix fois le chiffre 6,",
+          "Par exemple, si l'on lance dix fois un dé, qu'on note $p$ la probabilité d'obtenir 6 et qu'on obtient les dix fois le chiffre 6,"))
+R.append(('chap97_exercices.tex', "Par exemple, si j'écris \\texttt{M = 2.0} puis que je demande \\texttt{M + 3},",
+          "Par exemple, si l'on écrit \\texttt{M = 2.0} puis qu'on demande \\texttt{M + 3},"))
+R.append(('chap98_intro_ia.tex', "Donnons un exemple sur le Bitcoin: je \\emph{short sell} 1~BTC à 40~000~euros car j'anticipe que son cours va chuter à 30~000~euros (c'est comme si j'empruntais 1~BTC au courtier (\\emph{broker}); je suis donc endetté de 1~BTC, mais j'ai 40~000~euros en échange). Deux cas sont alors possibles: si le BTC chute à 30~000 euros (c'est le cas favorable), je n'ai besoin que de 30~000 euros pour liquider ma dette et je gagne 10~000~euros; en revanche, si le BTC remonte à 50~000~euros (cas défavorable), j'ai besoin de 50~000~euros pour liquider ma dette et je perds 10~000~euros. Et si le cours remonte trop, ma position peut même être liquidée, ce qui me fait perdre tout l'argent que j'ai engagé dans mon portefeuille.",
+          "Donnons un exemple sur le Bitcoin: un \\emph{trader} vend à découvert 1~BTC à 40~000~euros, car il anticipe que son cours va chuter à 30~000~euros (c'est comme s'il empruntait 1~BTC au courtier, ou \\emph{broker}: il doit donc 1~BTC, mais dispose de 40~000~euros en échange). Deux cas sont alors possibles: si le BTC chute à 30~000~euros (cas favorable), il n'a besoin que de 30~000~euros pour rembourser sa dette et gagne 10~000~euros; en revanche, si le BTC remonte à 50~000~euros (cas défavorable), il a besoin de 50~000~euros pour rembourser sa dette et perd 10~000~euros. Et si le cours remonte trop, sa position peut même être liquidée, ce qui lui fait perdre tout l'argent engagé dans son portefeuille."))
+R.append(('chap98_intro_ia.tex', "si l'on ne dispose que de 4~000~euros sur mon compte,", "si l'on ne dispose que de 4~000~euros sur son compte,"))
+R.append(('chap98_intro_ia.tex', "l'idée du SL est en effet de choisis en fonction", "l'idée du SL est en effet de choisir en fonction"))
+R.append(('chap98_intro_ia.tex', "Supposons que j’achète 10~BTC (on dit que je suis \\emph{long} de 10~BTC) à 30~000~euros. Je parie donc sur une hausse du titre et souhaite par ailleurs m’autoriser une perte maximum de 5~\\%.",
+          "Supposons qu'un \\emph{trader} achète 10~BTC (on dit qu'il est \\emph{long} de 10~BTC) à 30~000~euros. Il parie donc sur une hausse du titre et souhaite par ailleurs s'autoriser une perte maximale de 5~\\%."))
+R.append(('chap98_intro_ia.tex', "Inversement, supposons que je vende à découvert 10~BTC (on dit que je suis \\emph{shorte} 10~BTC) à 30~000~euros. Je parie donc sur une baisse du titre et souhaite par ailleurs m’autoriser une perte maximum de 5~\\%.",
+          "Inversement, supposons qu'il vende à découvert 10~BTC (on dit qu'il est \\emph{short} de 10~BTC) à 30~000~euros. Il parie donc sur une baisse du titre et souhaite par ailleurs s'autoriser une perte maximale de 5~\\%."))
+R.append(('chap98_intro_ia.tex', "Mon SL sera donc fixé à", "Son SL sera donc fixé à"))
+R.append(('chap98_intro_ia.tex', "après avoir initié une position à l’achat, je place dans le marché un ordre", "après avoir ouvert une position à l’achat, il place sur le marché un ordre"))
+R.append(('chap98_intro_ia.tex', "après avoir initié une position à la vente, je place dans le marché un ordre", "après avoir ouvert une position à la vente, il place sur le marché un ordre"))
+R.append(('chap98_intro_ia.tex', "j’aurais perdu $10\\times", "il perdra au plus $10\\times"))
+R.append(('chap98_intro_ia.tex', "Ce qui compte, ce n'est pas tant ce que j'accepte de perdre, c'est si la perte que je ne souhaite pas dépasser est compatible avec la structure du marché.",
+          "Ce qui compte, ce n'est pas tant la perte que l'on accepte de subir, c'est la compatibilité de ce seuil avec la structure du marché."))
+R.append(('chap98_intro_ia.tex', "Si j'ai une stratégie d'investissement (horizon supérieur à trois mois), parier", "Pour une stratégie d'investissement (horizon supérieur à trois mois), parier"))
+R.append(('chap98_intro_ia.tex', "pendant la durée de notre position relève du miracle.", "pendant toute la durée de la position relève du miracle."))
+R.append(('chap98_intro_ia.tex', "Une question se pose alors: si je repère un signal alors que je suis déjà en position (dans notre cas, si on observe quatre bougies vertes successives ou plus), dois-je renforcer ma position en achetant une nouvelle unité, ou dois-je au contraire ne rien faire tant que je ne suis pas sorti de ma position en cours? Il convient alors de noter que, si j'achète une nouvelle unité alors que j'en ai déjà acheté une, je me retrouve avec une position \\emph{long} de deux unités: j'ai donc doublé mon exposition au risque.",
+          "Une question se pose alors: si un signal apparaît alors que l'on est déjà en position (dans notre cas, si l'on observe quatre bougies vertes successives ou plus), faut-il renforcer la position en achetant une nouvelle unité, ou au contraire ne rien faire tant que la position en cours n'est pas soldée? Il convient alors de noter qu'en achetant une nouvelle unité alors qu'on en détient déjà une, on se retrouve avec une position \\emph{long} de deux unités: l'exposition au risque est donc doublée."))
+R.append(('chap98_intro_ia.tex', "Imaginons que ma VaR à 99~\\%{} vaille 1200~dollars. Dans 1~\\%{} des cas, je perdrai donc sur une journée plus que 1200~dollars.",
+          "Imaginons que la VaR à 99~\\%{} d'une stratégie vaille 1200~dollars. Dans 1~\\%{} des cas, la stratégie perdra donc plus de 1200~dollars sur une journée."))
+R.append(('chap98_intro_ia.tex', "\\og si j'étais rentré au pire moment de la stratégie et sorti au pire moment, combien aurais-je perdu?\\fg",
+          "\\og en entrant au pire moment de la stratégie et en sortant au pire moment, combien aurait-on perdu?\\fg"))
+R.append(('chap98_intro_ia.tex', "\\og si j'étais rentré au meilleur moment de la stratégie et sorti au meilleur moment, combien aurais-je gagné?\\fg",
+          "\\og en entrant au meilleur moment de la stratégie et en sortant au meilleur moment, combien aurait-on gagné?\\fg"))
+R.append(('chap98_intro_ia.tex', "(on ne le commentera pas ces lignes et vous pouvez reprendre le code comme tel; essayez seulement de comprendre ce que fait chaque ligne, cela constituera un excellent entraînement pour faire de vous un futur \\og codeur\\fg)",
+          "(on ne commentera pas ces lignes, qui peuvent être reprises telles quelles; comprendre ce que fait chacune d'elles constitue toutefois un excellent entraînement à la programmation)"))

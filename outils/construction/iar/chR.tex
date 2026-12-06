@@ -1,0 +1,369 @@
+\chapter{L'IA responsable : principes, droit et conformité}
+
+\noindent Les chapitres précédents ont appris à choisir un modèle, à l'exécuter localement, à l'intégrer dans une application et à orchestrer des agents. Reste une question que toute organisation doit trancher avant la mise en service: dans quelles conditions un système d'IA peut-il être utilisé de manière fiable, équitable et licite? Ce chapitre y répond en trois temps. La première section dresse la typologie des risques propres à l'IA et présente les outils qui permettent de les mesurer: métriques d'équité, méthodes d'explication, tests de robustesse, documentation et bilan environnemental. La deuxième étudie en détail le \textbf{règlement européen sur l'intelligence artificielle} (\emph{AI Act}), tel que modifié en juillet 2026 par le \og omnibus numérique\fg: champ d'application, pratiques interdites, systèmes à haut risque, obligations de transparence, modèles d'IA à usage général, gouvernance et sanctions. La troisième replace ce règlement parmi les autres régimes qui s'appliquent à l'IA: protection des données personnelles, droit d'auteur, responsabilité civile, normes techniques et cadres internationaux. L'état du droit décrit est celui de décembre 2026.
+
+\section{Les risques de l'IA et les principes de l'IA responsable}
+
+\noindent Parler d'IA \og responsable\fg{} n'a de sens que si l'on sait de quoi l'on est responsable. Cette section identifie les risques que crée un système d'IA, rappelle les principes sur lesquels les grands textes internationaux se sont accordés, puis présente les méthodes qui permettent de passer des principes à la mesure: quantifier un biais, expliquer une décision, éprouver la robustesse d'un modèle, documenter ses limites et estimer son coût environnemental.
+
+\subsection{Une typologie des risques et des principes}
+
+\subsubsection{Trois familles de risques}
+
+Les risques d'un système d'IA tiennent à trois sources distinctes, qui appellent des réponses différentes.
+
+La première est la \textbf{fiabilité}: le système peut se tromper. Un modèle statistique commet des erreurs de prévision; un modèle génératif produit le texte le plus vraisemblable, qui n'est pas toujours le vrai (\lien{IAF.3.3}), et peut inventer une référence, un chiffre ou une jurisprudence avec la même assurance qu'un fait établi. Ces \textbf{hallucinations} ne sont pas un défaut accidentel, mais la contrepartie du procédé de génération. S'y ajoute la \textbf{fragilité}: une perturbation imperceptible de l'entrée suffit parfois à changer la sortie d'un réseau de neurones \citep{Goodfellow2015}, et la performance mesurée sur des données de test se dégrade lorsque la population servie s'écarte de celle de l'apprentissage (\emph{dérive des données}).
+
+La deuxième est l'\textbf{atteinte aux personnes}. Un système qui trie des candidatures, attribue un crédit ou oriente un contrôle peut \textbf{discriminer}, en reproduisant les inégalités inscrites dans ses données d'apprentissage. Il peut porter atteinte à la \textbf{vie privée}, en mémorisant des données personnelles ou en permettant d'inférer des informations sensibles. Il peut \textbf{manipuler}, en exploitant les biais cognitifs ou la vulnérabilité de son interlocuteur. Il peut enfin porter atteinte à la \textbf{propriété intellectuelle}, lorsqu'il est entraîné sur des œuvres protégées ou qu'il les restitue.
+
+La troisième est \textbf{collective} ou systémique: désinformation et hypertrucages (\emph{deepfakes}) qui fragilisent le débat public, usages malveillants (fraude, cyberattaques, aide à la conception d'armes), concentration du marché autour de quelques fournisseurs de modèles, effets sur l'emploi et consommation croissante d'électricité et d'eau. Ces risques ne se mesurent pas au niveau d'une décision individuelle, mais à l'échelle de la société.
+
+\subsubsection{La sécurité des systèmes génératifs}
+
+Les modèles de langage ouvrent des surfaces d'attaque nouvelles, que la fondation OWASP classe dans son \og top 10\fg{} des risques des applications fondées sur ces modèles \citep{OWASP2025}. La première est l'\textbf{injection d'invite} (\emph{prompt injection}): des instructions malveillantes, glissées dans la requête de l'utilisateur (injection directe) ou dans un document, une page web ou un courriel que le modèle lit (injection indirecte), détournent son comportement \citep{Greshake2023}. Le risque est maximal pour un agent qui dispose d'outils (\lien{IA4.3.3}): une page web piégée peut lui faire envoyer des données ou exécuter une action. Viennent ensuite la \textbf{divulgation d'informations sensibles}, présentes dans l'invite système, les documents récupérés ou les données d'entraînement, que des requêtes ciblées permettent parfois d'extraire mot pour mot \citep{Carlini2021}; l'\textbf{empoisonnement} des données ou des modèles, qui y introduit des comportements cachés; et le \textbf{contournement des garde-fous} (\emph{jailbreak}), qui obtient du modèle ce que son alignement devait interdire (\lien{IAF.3.2}). Aucune de ces attaques n'a de parade complète: la défense repose sur la limitation des permissions, la séparation des données et des instructions, la validation humaine des actions irréversibles et la surveillance des journaux.
+
+\subsubsection{Les principes de référence}
+
+Face à ces risques, les textes internationaux ont convergé vers un petit nombre de principes. Les lignes directrices du groupe d'experts de haut niveau de la Commission européenne \citep{HLEG2019} définissent une IA \og digne de confiance\fg{} par sept exigences: action et contrôle humains; robustesse technique et sécurité; respect de la vie privée et gouvernance des données; transparence; diversité, non-discrimination et équité; bien-être sociétal et environnemental; responsabilité. Les principes de l'OCDE sur l'IA, adoptés en 2019 et révisés en mai 2024 \citep{OCDE2024}, et la recommandation de l'UNESCO sur l'éthique de l'IA \citep{UNESCO2021} retiennent des principes voisins: respect des droits humains, transparence et explicabilité, robustesse et sûreté, responsabilité.
+
+Ces principes ont deux limites. Ils sont \textbf{généraux}: ils disent quoi viser, non comment le mesurer. Ils sont parfois \textbf{en tension}: un modèle plus explicable peut être moins précis, une correction des biais peut exiger de traiter des données sensibles, la transparence sur un modèle peut faciliter son contournement. L'IA responsable consiste précisément à instruire ces arbitrages de manière documentée, au lieu de les ignorer. Le droit, qui a d'abord pris la forme de chartes volontaires, impose désormais une partie de ces exigences, au premier rang desquelles le règlement européen étudié à la section suivante (\lien{IAR.2}).
+
+\begin{synthese}
+Les risques de l'IA relèvent de trois familles: la fiabilité (erreurs, hallucinations, fragilité, dérive), l'atteinte aux personnes (discrimination, vie privée, manipulation, propriété intellectuelle) et les risques collectifs (désinformation, usages malveillants, concentration, environnement). Les systèmes génératifs ajoutent des attaques propres, dont l'{injection d'invite}, la divulgation de données et le contournement des garde-fous. Les principes de référence (groupe d'experts européen, OCDE, UNESCO) convergent vers l'action humaine, la robustesse, la vie privée, la transparence, l'équité, le bien-être et la responsabilité, qu'il faut traduire en mesures et en arbitrages documentés.
+\end{synthese}
+
+\subsection{Mesurer et corriger les biais}
+
+\subsubsection{D'où viennent les biais}
+
+Un modèle apprend les régularités de ses données. Lorsque ces données reflètent des inégalités passées, il les reproduit, voire les amplifie, sans qu'aucune intention discriminatoire soit nécessaire. On distingue plusieurs mécanismes. Le \textbf{biais historique} est inscrit dans la réalité même: un modèle de recrutement entraîné sur dix ans d'embauches dans un secteur majoritairement masculin apprend à valoriser les profils masculins. Le \textbf{biais de représentation} vient d'un échantillon qui sous-représente certains groupes: en 2018, trois systèmes commerciaux de classification du genre à partir du visage se trompaient pour 0,8~\% au plus des hommes à peau claire, mais jusqu'à 34,7~\% des femmes à peau foncée \citep{Buolamwini2018}. Le \textbf{biais de mesure} naît d'une variable cible mal choisie: prendre les arrestations passées comme mesure de la délinquance revient à apprendre l'intensité des contrôles policiers. Le \textbf{biais de déploiement}, enfin, apparaît quand le système est utilisé hors du contexte pour lequel il a été conçu.
+
+Retirer la variable sensible (genre, origine) du modèle ne suffit pas: d'autres variables lui sont corrélées, comme le prénom, le lieu de résidence ou le parcours, et servent de \textbf{variables de substitution} (\emph{proxies}). Il faut donc mesurer les effets du modèle sur chaque groupe, ce qui suppose, paradoxalement, de connaître l'appartenance des individus aux groupes protégés.
+
+\subsubsection{Les métriques d'équité}
+
+On considère un classifieur qui prédit $\widehat{Y}\in\{0,1\}$ (par exemple, accorder un entretien) pour une issue réelle $Y\in\{0,1\}$, et un attribut sensible $A$ qui définit deux groupes $a$ et $b$. Plusieurs définitions de l'équité s'affrontent \citep{Barocas2023}.
+\begin{itemize}[leftmargin=*]
+\item \textsc{Parité démographique.} Les deux groupes ont le même taux de sélection: $\P(\widehat{Y}=1\,|\,A=a)=\P(\widehat{Y}=1\,|\,A=b)$. On la mesure par la différence des taux, ou par leur rapport, le \textbf{ratio d'impact disparate}; aux États-Unis, la règle des quatre cinquièmes de l'agence fédérale pour l'égalité dans l'emploi présume une discrimination lorsque ce rapport est inférieur à 0,8.
+\item \textsc{Égalité des chances.} Parmi les individus qui méritent la décision favorable ($Y=1$), les deux groupes ont le même taux de vrais positifs \citep{Hardt2016}. L'\textbf{égalité des taux d'erreur} (\emph{equalized odds}) exige en outre l'égalité des taux de faux positifs.
+\item \textsc{Parité prédictive.} Une décision favorable a la même signification dans les deux groupes: la valeur prédictive positive $\P(Y=1\,|\,\widehat{Y}=1,A)$ est la même. Pour un score, on parle de \textbf{calibration}: parmi les individus qui reçoivent un score de 70~\%, 70~\% réalisent effectivement l'issue, quel que soit leur groupe.
+\end{itemize}
+
+La parité démographique ignore les différences réelles entre groupes; l'égalité des chances et la parité prédictive les prennent en compte, mais de deux façons incompatibles.
+
+\subsubsection{Un théorème d'impossibilité}
+
+Dès que la proportion d'issues positives $p$ (le taux de base) diffère entre les groupes, et que le classifieur n'est pas parfait, il est impossible de satisfaire à la fois la parité prédictive et l'égalité des taux d'erreur \citep{Kleinberg2017,Chouldechova2017}. La raison est comptable. Pour chaque groupe, le taux de faux positifs (FPR), le taux de faux négatifs (FNR) et la valeur prédictive positive (VPP) sont liés par l'identité suivante:
+$$\text{FPR}=\dfrac{p}{1-p}\times\dfrac{1-\text{VPP}}{\text{VPP}}\times(1-\text{FNR})$$
+Si deux groupes ont la même VPP et le même FNR mais des taux de base différents, leurs taux de faux positifs diffèrent nécessairement. Avec $p=0{,}5$ dans le groupe $a$ et $p=0{,}2$ dans le groupe $b$, une VPP de 0,8 et un FNR de 0,3 dans les deux groupes, on obtient un taux de faux positifs de $1\times 0{,}25\times 0{,}7=0{,}175$ dans le groupe $a$, contre $0{,}25\times 0{,}25\times 0{,}7\approx 0{,}044$ dans le groupe $b$: les membres du groupe $a$ qui ne réalisent pas l'issue sont quatre fois plus souvent classés à tort.
+
+C'est exactement la controverse suscitée par COMPAS, un score de risque de récidive utilisé par des tribunaux américains. Une enquête du média ProPublica a montré que, parmi les prévenus qui n'avaient pas récidivé, 44,9~\% des prévenus noirs avaient été classés à risque élevé, contre 23,5~\% des prévenus blancs \citep{Angwin2016}; l'éditeur a répondu que son score était calibré, un même score correspondant au même risque dans les deux groupes. Les deux constats étaient exacts, et le théorème montre qu'ils ne pouvaient pas être conciliés. Le choix d'une métrique n'est donc pas technique: c'est un choix normatif, qui dépend du coût respectif des erreurs pour les personnes et qui doit être justifié et documenté.
+
+\subsubsection{Corriger}
+
+Les méthodes de correction interviennent à trois moments. \textbf{Avant} l'apprentissage, on rééquilibre ou repondère les données, on corrige les étiquettes ou l'on retire les variables de substitution les plus fortes. \textbf{Pendant} l'apprentissage, on ajoute à la fonction de perte une contrainte d'équité. \textbf{Après}, on ajuste les seuils de décision par groupe, ce qui suffit à égaliser les taux de vrais positifs \citep{Hardt2016}. Chaque correction a un coût en précision globale et peut se heurter au droit, qui interdit dans certains cas de traiter différemment les groupes. Pour les modèles génératifs, les biais prennent la forme de stéréotypes dans les textes et les images produits; ils se mesurent par des jeux de requêtes contrastées (le même texte avec un prénom féminin ou masculin) et se corrigent par l'alignement et par la formulation des invites (\lien{IA4.1.2}).
+
+\begin{synthese}
+Les biais viennent de l'histoire, de la représentation des groupes, de la mesure de la cible et du contexte de déploiement; retirer la variable sensible ne suffit pas, à cause des variables de substitution. On mesure l'équité par la {parité démographique} (ratio d'impact disparate, seuil usuel de 0,8), l'{égalité des chances} (taux de vrais positifs) ou la {parité prédictive} (calibration). Lorsque les taux de base diffèrent, la parité prédictive et l'égalité des taux d'erreur sont incompatibles: le choix de la métrique est normatif et doit être justifié.
+\end{synthese}
+
+\subsection{Expliquer, éprouver, documenter}
+
+\subsubsection{Expliquer une décision}
+
+Un modèle est \textbf{interprétable} par construction lorsque sa logique se lit directement: une régression linéaire, un arbre de décision peu profond. Les modèles complexes (forêts, réseaux de neurones) appellent des méthodes d'explication \emph{a posteriori}. Les explications \textbf{globales} décrivent le comportement d'ensemble du modèle: importance des variables, dépendance partielle. Les explications \textbf{locales} justifient une décision particulière. La méthode LIME approche le modèle, au voisinage de l'individu, par un modèle linéaire simple \citep{Ribeiro2016}; les valeurs de Shapley (méthode SHAP) répartissent l'écart entre la prévision et la moyenne entre les variables, selon une règle issue de la théorie des jeux coopératifs \citep{Lundberg2017}; les explications \textbf{contrefactuelles} indiquent la plus petite modification de l'entrée qui aurait changé la décision, par exemple \og le crédit aurait été accordé avec un revenu supérieur de 300 euros\fg{} \citep{Wachter2017}. Cette dernière forme est la plus utile à la personne concernée, car elle lui indique une voie de recours.
+
+Pour un modèle de langage, l'explication est plus difficile: les milliards de paramètres ne se lisent pas, et le raisonnement que le modèle expose en langage naturel n'est pas nécessairement celui qui a produit la réponse. Les leviers pratiques sont alors la \textbf{traçabilité} (citer les passages des documents utilisés, dans une génération augmentée par récupération: \lien{IA3.3.1}), la journalisation des requêtes et des réponses, et la vérification humaine des sorties à enjeu.
+
+\subsubsection{Éprouver: évaluation et tests d'attaque}
+
+Un système d'IA s'évalue avant sa mise en service et tout au long de sa vie. L'\textbf{évaluation} mesure la performance sur des données représentatives de l'usage réel, ventilée par sous-population, avec des intervalles de confiance: une précision moyenne de 95~\% peut cacher 70~\% sur un groupe minoritaire. Les \textbf{tests d'attaque} (\emph{red teaming}) confient à des équipes, internes ou externes, la mission de faire échouer le système: obtenir un contenu interdit, extraire des données, détourner un agent par injection d'invite. La \textbf{surveillance après déploiement} suit la dérive des données, les incidents et les plaintes, car un modèle performant au lancement peut cesser de l'être sans qu'aucune ligne de code ait changé.
+
+\subsubsection{Documenter}
+
+La documentation rend ces informations accessibles à ceux qui utilisent ou contrôlent le système. Les \textbf{fiches de modèle} (\emph{model cards}) décrivent l'usage prévu, les usages déconseillés, les données d'évaluation, les performances par sous-groupe et les limites connues \citep{Mitchell2019}. Les \textbf{fiches de données} (\emph{datasheets}) retracent l'origine d'un jeu de données, sa composition, son mode de collecte, son étiquetage et les usages pour lesquels il est adapté \citep{Gebru2021}. Ces pratiques, nées dans la recherche, sont devenues des obligations juridiques: la documentation technique exigée des fournisseurs de systèmes à haut risque et de modèles d'IA à usage général en reprend l'essentiel (\lien{IAR.2.2}).
+
+\subsubsection{Le coût environnemental}
+
+L'IA consomme de l'électricité, de l'eau (pour refroidir les centres de données) et des métaux (pour fabriquer les processeurs). Selon l'Agence internationale de l'énergie, les centres de données ont consommé environ 415~TWh d'électricité en 2024, soit 1,5~\% de la consommation mondiale, et ce volume pourrait plus que doubler d'ici 2030, pour atteindre environ 945~TWh, sous l'effet principal de l'IA \citep{IEA2025}. À l'échelle d'une requête, les ordres de grandeur publiés par les fournisseurs restent modestes: Google estime qu'une requête textuelle médiane adressée à Gemini consomme 0,24~Wh, émet 0,03~g d'équivalent CO$_2$ et consomme 0,26~ml d'eau \citep{Elsworth2025}; Mistral AI, dans une analyse de cycle de vie, attribue à une réponse de 400 tokens de son modèle Mistral Large~2 environ 1,14~g d'équivalent CO$_2$ et 45~ml d'eau \citep{Mistral2025}. Ces chiffres, qui reposent sur des conventions de calcul différentes, ne sont pas comparables entre eux; mais multipliés par des milliards de requêtes, et ajoutés au coût de l'entraînement, ils font de l'empreinte de l'IA un enjeu réel. La règle d'adéquation, fil conducteur du cours, a donc aussi une dimension environnementale: le plus petit modèle suffisant, exécuté une seule fois, est aussi le plus sobre.
+
+\begin{synthese}
+Les méthodes d'{explication} sont globales (importance des variables) ou locales (LIME, valeurs de Shapley, explications contrefactuelles, les plus utiles aux personnes concernées); pour les modèles de langage, la traçabilité des sources et la journalisation en tiennent lieu. Un système s'éprouve par une évaluation ventilée par sous-population, des tests d'attaque (\emph{red teaming}) et une surveillance après déploiement. Les {fiches de modèle} et {fiches de données} documentent usages, performances et limites. L'empreinte environnementale, de l'ordre de 0,24 à quelques Wh par requête mais de centaines de TWh à l'échelle des centres de données, plaide pour le plus petit modèle suffisant.
+\end{synthese}
+
+\section{Le règlement européen sur l'intelligence artificielle}
+
+\noindent Le règlement (UE) 2024/1689 du 13 juin 2024, dit \emph{AI Act} \citep{AIAct2024}, est le premier cadre juridique général consacré à l'IA. Publié au Journal officiel le 12 juillet 2024 et entré en vigueur le 1\up{er} août 2024, il s'applique par étapes, et son calendrier a été modifié par le règlement (UE) 2026/1744 du 8 juillet 2026, dit \og omnibus numérique sur l'IA\fg{} \citep{Omnibus2026}. Comme le RGPD, c'est un règlement: il s'applique directement dans tous les États membres, sans transposition. Il ne régit pas une technologie, mais des \textbf{usages}, selon une approche graduée par le niveau de risque.
+
+\subsection{Champ d'application, acteurs et calendrier}
+
+\subsubsection{Ce qu'est un système d'IA}
+
+Le règlement définit un \textbf{système d'IA} comme un système automatisé conçu pour fonctionner à différents niveaux d'autonomie, qui peut faire preuve d'une capacité d'adaptation après son déploiement et qui, pour des objectifs explicites ou implicites, \textbf{déduit}, à partir des entrées qu'il reçoit, la manière de générer des sorties telles que des prédictions, du contenu, des recommandations ou des décisions qui peuvent influencer les environnements physiques ou virtuels (article 3, point 1). Le critère décisif est la capacité d'inférence: un logiciel qui applique des règles entièrement écrites par des humains, comme un tableur ou un barème, n'est pas un système d'IA; un modèle appris à partir de données, un système expert fondé sur des inférences logiques ou un agent conversationnel en sont. Le règlement distingue de ces systèmes les \textbf{modèles d'IA à usage général}, comme les grands modèles de langage, qui peuvent servir de composant à une grande variété de systèmes et obéissent à des règles propres (\lien{IAR.2.3}).
+
+\subsubsection{Les acteurs et le champ territorial}
+
+Le règlement répartit les obligations entre plusieurs acteurs. Le \textbf{fournisseur} développe un système ou un modèle et le met sur le marché ou en service sous son propre nom; il porte l'essentiel des obligations. Le \textbf{déployeur} utilise un système sous sa propre autorité dans un cadre professionnel: une entreprise qui utilise un logiciel de tri des candidatures en est un. L'\textbf{importateur}, le \textbf{distributeur} et le \textbf{mandataire}, représentant d'un fournisseur établi hors de l'Union, complètent la chaîne. Les rôles ne sont pas figés: un déployeur qui modifie substantiellement un système à haut risque, en change la destination ou le commercialise sous sa marque devient fournisseur (article 25).
+
+Le champ territorial est large. Le règlement s'applique aux fournisseurs qui mettent un système sur le marché de l'Union, où qu'ils soient établis, aux déployeurs établis dans l'Union et aux fournisseurs et déployeurs établis hors de l'Union lorsque les sorties du système sont utilisées dans l'Union (article 2). En sont exclus les systèmes utilisés exclusivement à des fins militaires, de défense ou de sécurité nationale, ceux développés pour la seule recherche scientifique, l'usage purement personnel et non professionnel, ainsi que, sous réserve, les systèmes publiés sous licence libre et ouverte, sauf s'ils relèvent des pratiques interdites, du haut risque ou des obligations de transparence.
+
+\subsubsection{Une approche fondée sur le risque}
+
+Le règlement classe les usages en quatre niveaux. Au sommet, les \textbf{pratiques interdites}, dont le risque est jugé inacceptable (article 5). Viennent ensuite les \textbf{systèmes à haut risque}, autorisés mais soumis à des exigences strictes avant et après leur mise sur le marché (articles 6 à 49). Les systèmes à \textbf{risque de transparence}, comme les agents conversationnels ou les générateurs de contenus, doivent seulement informer (article 50). Tous les autres systèmes, de loin les plus nombreux (filtres anti-spam, recommandations de produits, correcteurs), ne sont soumis à aucune obligation particulière, sinon à des codes de conduite volontaires. Les modèles d'IA à usage général forment une catégorie transversale, avec un régime renforcé pour ceux qui présentent un risque systémique.
+
+\subsubsection{Le calendrier}
+
+Le règlement s'applique par étapes, que l'omnibus numérique de 2026 a en partie décalées \citep{Omnibus2026}.
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|}
+\hline
+Date & Dispositions applicables\\
+\hline
+1\up{er} août 2024 & Entrée en vigueur du règlement\\
+2 février 2025 & Dispositions générales, dont la maîtrise de l'IA (article 4), et pratiques interdites (article 5)\\
+2 août 2025 & Modèles d'IA à usage général, gouvernance (Bureau de l'IA, comité), organismes notifiés, sanctions\\
+2 août 2026 & Obligations de transparence (article 50) pour les nouveaux systèmes; pouvoirs d'exécution du Bureau de l'IA sur les modèles à usage général, dont les amendes\\
+2 décembre 2026 & Marquage des contenus générés par les systèmes déjà sur le marché; interdiction des systèmes de création d'images intimes non consenties et de contenus pédopornographiques\\
+2 août 2027 & Mise en conformité des modèles à usage général mis sur le marché avant le 2 août 2025; bacs à sable réglementaires nationaux opérationnels\\
+2 décembre 2027 & Systèmes à haut risque de l'annexe III (domaines sensibles)\\
+2 août 2028 & Systèmes à haut risque de l'annexe I (composants de sécurité de produits réglementés)\\
+\hline
+\end{tabular}
+\normalsize
+\end{center}
+
+Le report des règles sur le haut risque, initialement applicables le 2 août 2026 et le 2 août 2027, tient au retard des normes harmonisées et des lignes directrices nécessaires à leur mise en œuvre. Il ne s'agit ni d'une suspension ni d'une dérégulation: l'architecture du règlement reste inchangée, et les pratiques interdites comme les règles sur les modèles à usage général s'appliquent déjà.
+
+\begin{synthese}
+L'\emph{AI Act} (règlement (UE) 2024/1689) régit les usages de l'IA selon quatre niveaux de risque: pratiques interdites, haut risque, risque de transparence, risque minimal, avec un régime propre aux modèles d'IA à usage général. Un {système d'IA} se reconnaît à sa capacité d'inférence. Le {fournisseur} porte l'essentiel des obligations, le {déployeur} une partie; le règlement s'applique à tout système mis sur le marché ou dont les sorties sont utilisées dans l'Union. Depuis l'omnibus numérique (règlement (UE) 2026/1744), le haut risque s'applique le 2 décembre 2027 (annexe III) et le 2 août 2028 (annexe I); les interdictions s'appliquent depuis février 2025, les règles sur les modèles à usage général depuis août 2025, la transparence depuis août 2026.
+\end{synthese}
+
+\subsection{Pratiques interdites et systèmes à haut risque}
+
+\subsubsection{Les pratiques interdites}
+
+L'article 5 interdit huit catégories de pratiques depuis le 2 février 2025, précisées par des lignes directrices de la Commission:
+\begin{itemize}[leftmargin=*]
+\item Les techniques subliminales, manipulatrices ou trompeuses qui altèrent substantiellement le comportement d'une personne et lui causent, ou sont susceptibles de lui causer, un préjudice important.
+\item L'exploitation des vulnérabilités liées à l'âge, au handicap ou à la situation sociale ou économique.
+\item La notation sociale, c'est-à-dire l'évaluation des personnes d'après leur comportement social ou leurs traits de personnalité, conduisant à un traitement défavorable injustifié ou disproportionné.
+\item L'évaluation du risque qu'une personne commette une infraction, fondée uniquement sur son profilage ou ses traits de personnalité.
+\item La constitution de bases de reconnaissance faciale par moissonnage non ciblé d'images sur internet ou de vidéosurveillance.
+\item La reconnaissance des émotions sur le lieu de travail et dans les établissements d'enseignement, sauf pour des raisons médicales ou de sécurité.
+\item La catégorisation biométrique visant à déduire l'origine, les opinions politiques, l'appartenance syndicale, les convictions, la vie sexuelle ou l'orientation sexuelle.
+\item L'identification biométrique à distance en temps réel dans l'espace public à des fins répressives, sauf exceptions strictement encadrées (recherche de victimes, prévention d'une menace terroriste imminente, recherche de suspects d'infractions graves), sur autorisation préalable.
+\end{itemize}
+L'omnibus numérique y ajoute, à compter du 2 décembre 2026, l'interdiction des systèmes qui génèrent des images intimes de personnes réelles sans leur consentement (applications dites de \og déshabillage\fg) ou des contenus pédopornographiques, lorsque c'est leur destination ou un résultat raisonnablement prévisible faute de garde-fous suffisants.
+
+\subsubsection{Deux voies vers le haut risque}
+
+Un système est à haut risque par deux voies (article 6). La première concerne les systèmes qui sont des \textbf{composants de sécurité de produits} couverts par la législation d'harmonisation de l'Union énumérée à l'annexe I (jouets, ascenseurs, équipements radioélectriques, dispositifs médicaux\ldots) et soumis à ce titre à une évaluation de conformité par un tiers; l'omnibus en a retiré les machines, dont les composants d'IA relèvent désormais du seul règlement (UE) 2023/1230 sur les machines, modifié pour intégrer les exigences correspondantes. La seconde concerne les systèmes utilisés dans les huit domaines de l'\textbf{annexe III}: biométrie; infrastructures critiques; éducation et formation professionnelle (admission, évaluation, surveillance des examens); emploi et gestion des travailleurs (recrutement, tri des candidatures, promotion, licenciement, répartition des tâches); accès aux services essentiels (prestations sociales, évaluation de la solvabilité, tarification de l'assurance vie et santé, tri des appels d'urgence); activités répressives; migration, asile et contrôle aux frontières; administration de la justice et processus démocratiques.
+
+Un système de l'annexe III échappe toutefois au haut risque s'il ne présente pas de risque important de préjudice, parce qu'il accomplit une tâche procédurale étroite, améliore le résultat d'une activité humaine déjà réalisée, détecte des écarts par rapport à des décisions antérieures sans remplacer l'évaluation humaine, ou accomplit une tâche préparatoire (article 6, paragraphe 3). Cette dérogation ne vaut jamais pour un système qui procède au profilage de personnes physiques. Le fournisseur qui s'en prévaut doit documenter son analyse et enregistrer le système dans la base de données de l'Union, selon une procédure simplifiée maintenue par l'omnibus. Des lignes directrices de la Commission, publiées en projet en mai 2026, détaillent ces critères à l'aide d'exemples.
+
+\subsubsection{Les obligations du fournisseur}
+
+Le fournisseur d'un système à haut risque doit, avant sa mise sur le marché:
+\begin{itemize}[leftmargin=*]
+\item Établir un \textbf{système de gestion des risques} couvrant tout le cycle de vie (article 9) et un \textbf{système de gestion de la qualité} (article 17).
+\item Assurer la \textbf{gouvernance des données}: données d'entraînement, de validation et de test pertinentes, suffisamment représentatives et, dans toute la mesure du possible, exemptes d'erreurs, examinées pour détecter les biais (article 10). Le traitement de catégories particulières de données personnelles est permis à cette seule fin, lorsqu'il est strictement nécessaire et entouré de garanties.
+\item Rédiger une \textbf{documentation technique} (article 11 et annexe IV), concevoir le système pour qu'il \textbf{journalise} automatiquement les événements (article 12) et fournir une \textbf{notice d'utilisation} claire (article 13).
+\item Permettre un \textbf{contrôle humain} effectif, par des personnes capables de comprendre les capacités et les limites du système, d'en interpréter les sorties, de s'en écarter et de l'arrêter (article 14).
+\item Atteindre un niveau approprié d'\textbf{exactitude}, de \textbf{robustesse} et de \textbf{cybersécurité} (article 15).
+\item Procéder à l'\textbf{évaluation de la conformité}, le plus souvent par contrôle interne pour l'annexe III, par un organisme notifié pour certains systèmes biométriques et selon les procédures sectorielles pour les produits de l'annexe I; établir la déclaration UE de conformité, apposer le \textbf{marquage CE} et enregistrer le système dans la base de données de l'Union (articles 43 à 49).
+\end{itemize}
+Après la mise sur le marché, il assure une \textbf{surveillance} (article 72) et signale les \textbf{incidents graves} à l'autorité de surveillance du marché (article 73), au plus tard quinze jours après en avoir eu connaissance, deux jours en cas d'incident généralisé ou touchant une infrastructure critique, dix jours en cas de décès.
+
+\subsubsection{Les obligations du déployeur}
+
+Le déployeur d'un système à haut risque l'utilise conformément à la notice, confie le contrôle humain à des personnes compétentes, formées et dotées de l'autorité nécessaire, veille à la pertinence des données d'entrée qu'il maîtrise, surveille le fonctionnement du système, conserve les journaux au moins six mois et informe le fournisseur des risques et incidents (article 26). Avant d'utiliser un tel système sur le lieu de travail, il informe les représentants des travailleurs et les salariés concernés; lorsqu'il prend ou aide à prendre des décisions concernant des personnes, il les informe qu'elles y sont soumises. Les organismes de droit public, les entités privées qui fournissent des services publics et les déployeurs de systèmes d'évaluation de la solvabilité ou de tarification de l'assurance vie et santé réalisent en outre une \textbf{analyse d'impact sur les droits fondamentaux} avant la première utilisation (article 27). Toute personne qui fait l'objet d'une décision fondée sur la sortie d'un système à haut risque de l'annexe III, produisant des effets juridiques ou l'affectant de manière significative, a droit à une \textbf{explication claire et pertinente} du rôle du système dans la décision (article 86).
+
+\begin{focus}[le tri automatisé des candidatures]
+Une entreprise achète un logiciel qui classe les candidatures reçues et présélectionne celles qui seront lues par un recruteur. Le système relève de l'annexe III (emploi, tri des candidatures) et procède au profilage des candidats: la dérogation de l'article 6, paragraphe 3, est exclue, et c'est un système à haut risque à compter du 2 décembre 2027. L'éditeur, fournisseur, doit avoir évalué les biais de ses données, documenté son système, apposé le marquage CE et l'avoir enregistré. L'entreprise, déployeur, doit informer les représentants du personnel et les candidats, confier la supervision à des recruteurs formés qui peuvent écarter le classement, conserver les journaux, surveiller les résultats, par exemple le ratio d'impact disparate entre femmes et hommes, et répondre aux demandes d'explication. Si elle entraînait elle-même le modèle sur ses propres données, elle deviendrait fournisseur.
+\end{focus}
+
+\begin{synthese}
+L'article 5 interdit depuis février 2025 la manipulation préjudiciable, l'exploitation des vulnérabilités, la notation sociale, la prédiction d'infractions par profilage, le moissonnage d'images faciales, la reconnaissance des émotions au travail et à l'école, la catégorisation biométrique sensible et, sauf exceptions, l'identification biométrique en temps réel par la police; s'y ajoutent en décembre 2026 les systèmes de création d'images intimes non consenties. Un système est à {haut risque} comme composant de sécurité d'un produit de l'annexe I ou par son usage dans un domaine de l'annexe III (emploi, éducation, crédit, services essentiels, justice\ldots), sauf dérogation documentée, exclue en cas de profilage. Le fournisseur gère les risques et la qualité, les données, la documentation, les journaux, le contrôle humain et la robustesse, puis évalue la conformité (marquage CE); le déployeur supervise, informe et, pour les acteurs publics et certains usages financiers, analyse l'impact sur les droits fondamentaux.
+\end{synthese}
+
+\subsection{Transparence et modèles d'IA à usage général}
+
+\subsubsection{Les obligations de transparence}
+
+L'article 50, applicable depuis le 2 août 2026, impose quatre obligations d'information, quel que soit le niveau de risque du système. Le fournisseur d'un système destiné à interagir avec des personnes, comme un agent conversationnel, le conçoit de sorte qu'elles sachent qu'elles dialoguent avec une machine, sauf si c'est évident. Le fournisseur d'un système qui génère du son, des images, des vidéos ou du texte \textbf{marque} ces contenus dans un format lisible par machine, qui permette de détecter qu'ils sont artificiels, par des solutions techniques efficaces, interopérables, robustes et fiables (filigranes, métadonnées, empreintes). Le déployeur d'un système de reconnaissance des émotions ou de catégorisation biométrique en informe les personnes exposées. Enfin, le déployeur qui diffuse un \textbf{hypertrucage}, c'est-à-dire une image, un son ou une vidéo qui ressemble à des personnes, des lieux ou des événements réels et pourrait être pris pour authentique, doit indiquer qu'il a été généré ou manipulé; il en va de même pour un texte publié afin d'informer le public sur des questions d'intérêt public, sauf s'il a fait l'objet d'une relecture humaine sous une responsabilité éditoriale.
+
+Un code de bonnes pratiques sur la transparence des contenus générés par l'IA, publié par la Commission le 10 juin 2026 et jugé adéquat en juillet 2026, traduit ces obligations en engagements concrets: marquage combinant plusieurs techniques, outils de détection mis à disposition, étiquetage des hypertrucages \citep{CodeTransparence2026}. Plus de cent quatre-vingts organisations l'avaient signé à l'entrée en application de l'article 50. Pour les systèmes déjà sur le marché avant le 2 août 2026, l'omnibus a reporté l'obligation de marquage au 2 décembre 2026.
+
+\subsubsection{Les modèles d'IA à usage général}
+
+Un \textbf{modèle d'IA à usage général} présente une généralité significative et peut exécuter de manière compétente un large éventail de tâches distinctes; les grands modèles de langage en sont l'exemple type. Depuis le 2 août 2025, leurs fournisseurs doivent (article 53):
+\begin{itemize}[leftmargin=*]
+\item Tenir à jour une \textbf{documentation technique} du modèle, transmise sur demande au Bureau de l'IA et aux autorités, et fournir aux fournisseurs de systèmes qui intègrent le modèle les informations nécessaires pour comprendre ses capacités et ses limites.
+\item Mettre en place une \textbf{politique de respect du droit d'auteur}, qui identifie et respecte notamment les réservations de droits exprimées par les titulaires contre la fouille de textes et de données (\lien{IAR.3.2}).
+\item Publier un \textbf{résumé suffisamment détaillé du contenu utilisé pour l'entraînement}, selon le modèle publié par la Commission en juillet 2025.
+\end{itemize}
+Les fournisseurs établis hors de l'Union désignent un mandataire (article 54). Les modèles publiés sous licence libre et ouverte, avec leurs paramètres, sont dispensés des deux premières obligations documentaires, mais pas de la politique de droit d'auteur ni du résumé des données.
+
+\subsubsection{Le risque systémique}
+
+Un modèle présente un \textbf{risque systémique} lorsqu'il dispose de capacités à fort impact, ce qui est présumé lorsque la quantité cumulée de calcul utilisée pour son entraînement dépasse $10^{25}$ opérations en virgule flottante (article 51), ou lorsque la Commission le désigne. Avec la règle d'environ $6ND$ opérations pour $N$ paramètres et $D$ tokens (\lien{IAF.3.1}), un modèle de 100 milliards de paramètres atteint ce seuil vers $1{,}7\times 10^{13}$ tokens d'entraînement. Le fournisseur d'un tel modèle doit en outre évaluer le modèle selon l'état de l'art, y compris par des tests d'attaque, évaluer et atténuer les risques systémiques, notamment chimiques, biologiques, cybernétiques et de perte de contrôle, suivre et signaler les incidents graves et assurer la cybersécurité du modèle et de son infrastructure (article 55).
+
+\subsubsection{Le code de bonnes pratiques et le contrôle}
+
+Un \textbf{code de bonnes pratiques pour l'IA à usage général}, publié le 10 juillet 2025 et approuvé le 1\up{er} août 2025, décline ces obligations en trois chapitres: transparence (avec un formulaire de documentation du modèle), droit d'auteur, et sûreté et sécurité pour les modèles à risque systémique \citep{CodeGPAI2025}. Son adhésion est volontaire: elle permet de démontrer la conformité, et la Commission concentre alors son contrôle sur le respect du code. La plupart des grands fournisseurs l'ont signé; Meta s'y est refusé, et xAI n'a signé que le chapitre sur la sûreté et la sécurité. Depuis le 2 août 2026, le Bureau de l'IA peut demander la documentation, évaluer les modèles, exiger des mesures correctrices et infliger des amendes. Les modèles mis sur le marché avant le 2 août 2025 doivent être en conformité au plus tard le 2 août 2027.
+
+\begin{synthese}
+L'article 50 impose depuis août 2026 d'informer les utilisateurs qu'ils dialoguent avec une IA, de marquer les contenus générés de manière lisible par machine (report au 2 décembre 2026 pour les systèmes déjà en service), d'informer les personnes exposées à la reconnaissance des émotions et de signaler les hypertrucages; un code de bonnes pratiques de juin 2026 en précise la mise en œuvre. Les fournisseurs de {modèles d'IA à usage général} documentent le modèle, informent les intégrateurs, respectent le droit d'auteur et publient un résumé des données d'entraînement; au-delà de $10^{25}$ opérations d'entraînement, le {risque systémique} impose évaluations, tests d'attaque, gestion des risques, signalement des incidents et cybersécurité. Le code de bonnes pratiques de juillet 2025 sert de référence, et le Bureau de l'IA peut sanctionner depuis août 2026.
+\end{synthese}
+
+\subsection{Gouvernance, sanctions et mise en conformité}
+
+\subsubsection{Qui contrôle?}
+
+Le contrôle repose sur deux niveaux. Au niveau européen, le \textbf{Bureau de l'IA}, service de la Commission, surveille les modèles d'IA à usage général et, depuis l'omnibus, les systèmes fondés sur un tel modèle lorsque le modèle et le système proviennent du même fournisseur; il est assisté d'un \textbf{comité européen de l'IA}, qui réunit les États membres, d'un \textbf{groupe scientifique} d'experts indépendants, qui peut émettre des alertes sur les risques systémiques, et d'un \textbf{forum consultatif} des parties prenantes. Au niveau national, chaque État désigne au moins une autorité de surveillance du marché et une autorité notifiante. En France, le schéma présenté par le Gouvernement en septembre 2025 confie la coordination à la DGCCRF et à la Direction générale des entreprises, et répartit le contrôle entre les autorités existantes selon les secteurs: la DGCCRF et l'Arcom pour les pratiques manipulatrices, la CNIL pour la notation sociale, la biométrie et la reconnaissance des émotions, l'Autorité de contrôle prudentiel et de résolution pour la banque et l'assurance, les juridictions suprêmes pour les systèmes utilisés par la justice, avec l'appui technique de l'ANSSI et du PEReN. Sa consécration législative restait en discussion au Parlement à la fin de 2026: après un premier examen au Sénat en février 2026, un nouveau projet de loi a été déposé le 25 novembre 2026.
+
+\subsubsection{Les sanctions}
+
+Les amendes administratives sont plafonnées par le plus élevé de deux montants (article 99):
+\begin{itemize}[leftmargin=*]
+\item Pour une pratique interdite, 35 millions d'euros ou 7~\% du chiffre d'affaires annuel mondial total de l'exercice précédent.
+\item Pour la plupart des autres manquements (obligations des fournisseurs, déployeurs, importateurs et distributeurs, transparence), 15 millions d'euros ou 3~\% du chiffre d'affaires.
+\item Pour la fourniture d'informations inexactes, incomplètes ou trompeuses aux autorités, 7,5 millions d'euros ou 1~\% du chiffre d'affaires.
+\end{itemize}
+Pour les petites et moyennes entreprises et les jeunes pousses, c'est le moins élevé des deux montants qui s'applique; depuis l'omnibus, les petites entreprises de taille intermédiaire en bénéficient aussi, sauf pour les pratiques interdites. Les fournisseurs de modèles d'IA à usage général encourent jusqu'à 15 millions d'euros ou 3~\% du chiffre d'affaires mondial, infligés par la Commission (article 101). Pour une entreprise qui réalise 2 milliards d'euros de chiffre d'affaires, le plafond pour une pratique interdite est donc de $\max(35;\ 0{,}07\times 2\,000)=140$ millions d'euros; pour une PME de 20 millions d'euros de chiffre d'affaires, il est de $\min(35;\ 0{,}07\times 20)=1{,}4$ million d'euros. Les autorités fixent le montant dans ces limites en tenant compte de la gravité, de la durée, du caractère intentionnel, des mesures correctrices et de la coopération.
+
+\subsubsection{Maîtrise de l'IA, bacs à sable et normes}
+
+L'article 4 imposait depuis février 2025 aux fournisseurs et aux déployeurs de garantir un niveau suffisant de \textbf{maîtrise de l'IA} (\emph{AI literacy}) de leur personnel. L'omnibus a reformulé cette obligation sans la supprimer: les fournisseurs et les déployeurs doivent prendre des mesures pour soutenir le développement de la maîtrise de l'IA des personnes qui utilisent les systèmes pour leur compte, sans être tenus de garantir un niveau donné à chacune, et la Commission et les États membres les y aident; former les utilisateurs reste d'ailleurs indispensable pour exercer le contrôle humain et respecter les notices. Les \textbf{bacs à sable réglementaires}, environnements contrôlés où des systèmes innovants sont testés sous la supervision d'une autorité, doivent être opérationnels dans chaque État au plus tard le 2 août 2027, et un bac à sable européen géré par le Bureau de l'IA donne un accès prioritaire aux PME et aux jeunes pousses. L'omnibus étend aussi aux \textbf{petites entreprises de taille intermédiaire} certains allègements documentaires réservés aux PME.
+
+Enfin, le respect des \textbf{normes harmonisées} publiées au Journal officiel confère une présomption de conformité aux exigences correspondantes. La première, la norme EN 18286:2026 sur le système de gestion de la qualité des fournisseurs, a été citée au Journal officiel le 14 octobre 2026 \citep{EN18286}; les normes sur la gestion des risques, la qualité des données, la journalisation, la transparence, le contrôle humain, l'exactitude, la robustesse et la cybersécurité étaient encore en cours d'élaboration au comité technique commun JTC~21 du CEN et du Cenelec.
+
+\subsubsection{Une démarche de mise en conformité}
+
+Pour une organisation, la mise en conformité suit quelques étapes, qui valent aussi au-delà du seul règlement. Elle commence par un \textbf{inventaire} des systèmes d'IA utilisés ou développés, y compris les outils grand public employés par les salariés. Chaque système est ensuite \textbf{qualifié}: s'agit-il d'un système d'IA, l'organisation en est-elle fournisseur ou déployeur, à quel niveau de risque appartient-il? Les pratiques interdites sont abandonnées sans délai; pour les systèmes à haut risque, on prépare la documentation, l'analyse des biais, le contrôle humain et, le cas échéant, l'analyse d'impact; pour les autres, on vérifie les obligations de transparence. Une \textbf{politique d'usage} interne fixe les outils autorisés, les données qu'on peut leur confier (\lien{IA2.2.2}, \lien{IA4.1.3}), les validations obligatoires et le circuit de signalement des incidents. Un registre tient à jour ces décisions, que l'on revoit à chaque évolution du système ou du droit.
+
+\begin{debat}[Le règlement freine-t-il l'innovation européenne?]
+Pour ses critiques, le règlement impose aux entreprises européennes des coûts de conformité que leurs concurrents américains et chinois supportent moins, dans un domaine où l'avance se joue en mois; le report du haut risque par l'omnibus serait l'aveu d'un texte trop complexe, adopté avant que les normes nécessaires existent. Pour ses défenseurs, il crée un marché unique avec des règles prévisibles, là où les États-Unis juxtaposent des lois d'États que l'administration fédérale cherche à neutraliser; il protège des droits fondamentaux que le marché seul ne protège pas, et la confiance qu'il instaure est une condition de l'adoption. Les deux positions s'accordent sur un point: l'effet du règlement dépendra moins de son texte que de la qualité des lignes directrices, des normes et de l'action des autorités.
+\end{debat}
+
+\begin{synthese}
+Le {Bureau de l'IA} contrôle les modèles à usage général et les systèmes qui en dérivent chez un même fournisseur, avec le comité européen de l'IA et un groupe scientifique; chaque État désigne ses autorités de surveillance du marché (en France, une coordination DGCCRF et DGE, avec la CNIL, l'Arcom et les régulateurs sectoriels, loi encore en discussion fin 2026). Les amendes atteignent 35 millions d'euros ou 7~\% du chiffre d'affaires mondial pour une pratique interdite, 15 millions ou 3~\% pour les autres manquements, le plus élevé des deux montants s'appliquant (le moins élevé pour les PME). La norme harmonisée EN 18286:2026 donne une présomption de conformité pour la gestion de la qualité. La mise en conformité passe par l'inventaire, la qualification, la documentation et une politique d'usage.
+\end{synthese}
+
+\section{Données, créations et responsabilité: les autres cadres}
+
+\noindent Le règlement sur l'IA ne règle pas tout. Il s'ajoute à des régimes qui s'appliquent quelle que soit la technologie et qui restent souvent les plus contraignants en pratique: la protection des données personnelles, le droit d'auteur, la responsabilité civile. Cette section les présente sous l'angle de l'IA, puis replace le droit européen parmi les normes techniques et les cadres internationaux.
+
+\subsection{IA et protection des données personnelles}
+
+\subsubsection{Le RGPD tout au long du cycle de vie}
+
+Le règlement général sur la protection des données \citep{RGPD2016} s'applique dès qu'un système d'IA traite des données relatives à une personne identifiée ou identifiable, à chaque étape: collecte des données d'entraînement, apprentissage, déploiement, et même stockage du modèle si celui-ci a mémorisé des données personnelles. Ses principes s'y appliquent pleinement: une \textbf{base légale} pour chaque traitement (consentement, contrat, obligation légale, mission d'intérêt public ou intérêt légitime), une \textbf{finalité} déterminée, la \textbf{minimisation} des données, leur exactitude, une durée de conservation limitée et la sécurité. Le traitement de catégories particulières de données (santé, origine, opinions, biométrie) est en principe interdit, sauf exceptions.
+
+Le comité européen de la protection des données a précisé ces règles pour les modèles d'IA dans un avis du 17 décembre 2024 \citep{EDPB2024}. Un modèle entraîné sur des données personnelles n'est \textbf{anonyme} que si la probabilité d'extraire ces données, directement ou par des requêtes, est insignifiante: cela s'apprécie au cas par cas, et la charge de la preuve pèse sur le responsable du traitement. L'\textbf{intérêt légitime} peut fonder le développement et l'utilisation d'un modèle, à condition de passer un test en trois étapes: un intérêt légitime réel et précis, la nécessité du traitement pour l'atteindre, et une mise en balance avec les droits des personnes qui tienne compte de leurs attentes raisonnables, notamment pour des données moissonnées sur internet. Enfin, un modèle entraîné sur des données traitées illicitement peut rendre illicite son utilisation ultérieure, sauf s'il a été rendu effectivement anonyme. La CNIL publie depuis 2024 des recommandations pratiques sur le développement des systèmes d'IA, qui déclinent ces principes: définition de la finalité, choix de la base légale, moissonnage, information des personnes et exercice des droits.
+
+\subsubsection{Décisions automatisées et droit à l'explication}
+
+L'article 22 du RGPD donne à toute personne le droit de ne pas faire l'objet d'une décision fondée exclusivement sur un traitement automatisé, y compris le profilage, qui produit des effets juridiques la concernant ou l'affecte de manière significative, sauf si elle est nécessaire à un contrat, autorisée par la loi ou fondée sur le consentement explicite, et alors avec des garanties: intervention humaine, possibilité d'exprimer son point de vue et de contester la décision. La Cour de justice de l'Union a donné à cette règle une portée large. Dans l'arrêt SCHUFA du 7 décembre 2023, elle a jugé que l'établissement d'un score de solvabilité constitue en lui-même une telle décision lorsque la banque s'appuie de manière déterminante sur ce score pour accorder ou refuser un crédit \citep{CJUE2023Schufa}. Dans l'arrêt Dun \& Bradstreet Austria du 27 février 2025, elle a précisé que la personne a droit à une explication de la procédure et des principes effectivement appliqués pour aboutir au résultat, sous une forme intelligible, et que le secret des affaires ne peut justifier un refus pur et simple: les informations protégées sont alors communiquées à l'autorité ou au juge, qui arbitre \citep{CJUE2025Dun}. Une \textbf{analyse d'impact relative à la protection des données} (article 35) est requise pour les traitements susceptibles d'engendrer un risque élevé, ce qui est le cas de la plupart des usages innovants de l'IA portant sur des personnes.
+
+\subsubsection{Les droits des personnes face à un modèle}
+
+L'exercice des droits d'accès, de rectification et d'effacement se heurte à une difficulté propre aux modèles: une donnée mémorisée n'est pas stockée dans une ligne de table que l'on pourrait corriger, mais diffuse dans des milliards de paramètres. Les solutions pratiques consistent à filtrer les données en amont de l'entraînement, à filtrer les sorties en aval et, à défaut, à réentraîner le modèle; le \og désapprentissage\fg{} ciblé (\emph{machine unlearning}) reste un domaine de recherche. Le contentieux montre aussi l'importance des règles de procédure: l'amende de 15 millions d'euros infligée à OpenAI par l'autorité italienne de protection des données en décembre 2024 a été annulée par le tribunal de Rome le 18 mars 2026, au motif principal que l'autorité irlandaise était devenue l'autorité chef de file dès que l'entreprise s'était établie en Irlande, en vertu du mécanisme de guichet unique.
+
+\begin{synthese}
+Le RGPD s'applique à chaque étape du cycle de vie d'un système d'IA qui traite des données personnelles: base légale, finalité, minimisation, sécurité, conservation limitée. Selon l'avis 28/2024 du comité européen, un modèle n'est anonyme que si l'extraction des données est insignifiante, et l'{intérêt légitime} suppose un test en trois étapes. L'article 22 encadre les {décisions automatisées}; la Cour de justice y inclut le score de crédit déterminant (SCHUFA, 2023) et impose une explication intelligible de la logique appliquée (Dun \& Bradstreet, 2025). Une analyse d'impact est en général requise, et l'effacement d'une donnée mémorisée par un modèle reste techniquement difficile.
+\end{synthese}
+
+\subsection{Droit d'auteur et données d'entraînement}
+
+\subsubsection{La fouille de textes et de données}
+
+Entraîner un modèle suppose de copier des milliards de textes et d'images, dont beaucoup sont protégés par le droit d'auteur. En droit de l'Union, ces copies relèvent des exceptions de \textbf{fouille de textes et de données} de la directive (UE) 2019/790 \citep{DSM2019}. L'article 3 autorise la fouille à des fins de recherche scientifique par les organismes de recherche et les institutions du patrimoine culturel, sans possibilité d'opposition des titulaires. L'article 4 l'autorise pour toute autre fin, y compris commerciale, sur des contenus licitement accessibles, mais seulement si le titulaire ne s'y est pas opposé; pour un contenu mis en ligne, cette \textbf{réservation des droits} (\emph{opt-out}) doit être exprimée de manière appropriée, par exemple par des procédés lisibles par machine. En France, ces exceptions figurent à l'article L.~122-5-3 du code de la propriété intellectuelle. Le règlement sur l'IA rattache explicitement les fournisseurs de modèles à usage général à ce régime: leur politique de droit d'auteur doit identifier et respecter les réservations, et elle s'impose à tout modèle mis sur le marché de l'Union, quel que soit le lieu de l'entraînement.
+
+\subsubsection{Ce que disent les juges}
+
+La jurisprudence se construit rapidement et n'est pas encore unifiée. En Allemagne, le tribunal régional de Hambourg a jugé en septembre 2024, dans l'affaire Kneschke contre LAION, que la constitution d'un jeu de données d'images à des fins de recherche relevait de l'exception de l'article 3. Le tribunal régional de Munich a en revanche donné raison, le 11 novembre 2025, à la société de gestion collective GEMA contre OpenAI: les paroles de chansons \textbf{mémorisées} par le modèle et restituées à la demande constituent des reproductions, que l'exception de fouille ne couvre pas, car elle vise l'analyse des œuvres et non leur incorporation dans le modèle \citep{GEMA2025}. Au Royaume-Uni, la High Court a jugé le 4 novembre 2025, dans l'affaire Getty Images contre Stability AI, que les paramètres d'un modèle de diffusion qui ne stockent pas les images d'entraînement ne constituent pas une copie contrefaisante. Aux États-Unis, plusieurs juges ont admis que l'entraînement sur des livres acquis légalement relevait de l'usage équitable (\emph{fair use}), tout en refusant cette qualification pour des copies piratées; dans l'affaire Bartz contre Anthropic, un accord transactionnel d'environ 1,5 milliard de dollars a été conclu en septembre 2025 avec les auteurs. La Cour de justice de l'Union est saisie pour la première fois d'un litige de ce type, Like Company contre Google (affaire C-250/25): dans ses conclusions du 3 novembre 2026, l'avocat général Szpunar estime que l'entraînement d'un modèle relève en principe de l'exception de fouille, mais que les réponses d'un agent conversationnel qui restituent de manière reconnaissable la forme d'articles de presse, au point de dispenser de leur lecture, peuvent porter atteinte aux droits des éditeurs \citep{Szpunar2026}. La Cour ne s'est pas encore prononcée.
+
+\subsubsection{Les productions de l'IA}
+
+Le droit d'auteur protège une \textbf{création intellectuelle propre à son auteur}, qui reflète ses choix libres et créatifs. Un contenu produit par un modèle à partir d'une simple invite ne remplit pas cette condition, faute d'auteur humain dont il refléterait la personnalité: il n'est, en principe, pas protégé. La protection peut renaître lorsque l'humain exerce des choix créatifs suffisants dans la sélection, l'agencement ou la modification des contenus générés. L'office américain du droit d'auteur a adopté la même position en janvier 2025, et une cour d'appel fédérale l'a confirmée en mars 2025. Pour l'utilisateur, deux précautions en découlent: vérifier que les contenus générés ne reproduisent pas une œuvre existante, et ne pas compter sur un droit exclusif pour des productions purement automatiques.
+
+\begin{vigilance}[Utiliser des contenus protégés dans un outil d'IA]
+Confier un document à un assistant d'IA n'est pas neutre au regard du droit d'auteur: le téléverser peut constituer une reproduction, et les conditions d'utilisation du service peuvent autoriser son usage pour l'entraînement. On vérifie donc les conditions du compte (\lien{IA2.2.2}), on privilégie les offres qui excluent l'entraînement sur les données des clients ou une exécution locale (\lien{IA3.1.2}), et l'on ne publie pas un contenu généré qui reprend la forme d'une œuvre identifiable sans autorisation.
+\end{vigilance}
+
+\begin{synthese}
+L'entraînement sur des œuvres relève, dans l'Union, des exceptions de {fouille de textes et de données}: libre pour la recherche (article 3 de la directive 2019/790), permise pour tout usage sauf {réservation des droits} lisible par machine (article 4), que les fournisseurs de modèles à usage général doivent respecter. Les juges distinguent l'analyse des œuvres, couverte, de leur mémorisation et de leur restitution, qui peuvent être des reproductions (GEMA contre OpenAI, Munich, 2025); la Cour de justice doit trancher l'affaire C-250/25, où l'avocat général admet l'entraînement mais vise les réponses qui restituent la forme des articles. Une production purement automatique n'est pas protégée par le droit d'auteur, faute de création humaine.
+\end{synthese}
+
+\subsection{Responsabilité, normes et cadres internationaux}
+
+\subsubsection{Qui répond d'un dommage causé par l'IA?}
+
+La nouvelle directive (UE) 2024/2853 sur la responsabilité du fait des produits défectueux \citep{PLD2024} adapte le régime de responsabilité sans faute du fabricant au numérique. Elle range explicitement les \textbf{logiciels}, y compris les systèmes d'IA, parmi les produits, et couvre les dommages corporels, matériels, psychologiques médicalement reconnus et la destruction ou la corruption de données. Elle tient compte du comportement du produit après sa mise sur le marché: une mise à jour, ou l'absence d'une mise à jour de sécurité, peut rendre un produit défectueux, et la capacité d'un système à continuer d'apprendre est prise en compte dans l'appréciation du défaut. Elle facilite surtout la preuve: le juge peut ordonner au défendeur de divulguer les éléments de preuve pertinents, et le défaut ou le lien de causalité sont présumés lorsque la complexité technique rend la preuve excessivement difficile pour la victime. Les États devaient la transposer au plus tard le 9 décembre 2026; elle s'applique aux produits mis sur le marché ou en service après cette date. La proposition de directive sur la responsabilité en matière d'IA, qui devait faciliter les actions fondées sur la faute, a en revanche été retirée par la Commission, qui l'avait annoncé en février 2025, faute d'accord prévisible; ces actions restent régies par le droit national, en France par le droit commun de la responsabilité civile.
+
+Les contrats complètent ce cadre. Les conditions des fournisseurs de modèles limitent en général leur responsabilité et transfèrent à l'utilisateur la vérification des sorties; certains offrent une garantie contre les réclamations en droit d'auteur pour les clients professionnels. L'organisation qui déploie un système reste, vis-à-vis de ses propres clients, responsable des décisions qu'elle prend avec lui.
+
+\subsubsection{Les normes techniques}
+
+Les normes donnent un langage commun et une méthode à la gestion des risques. La norme ISO/IEC 42001:2023 définit les exigences d'un \textbf{système de management de l'IA}, sur le modèle des normes de management de la qualité ou de la sécurité de l'information: politique, rôles, évaluation des risques et des impacts, contrôles, amélioration continue; elle est certifiable \citep{ISO42001}. Elle est complétée par la norme ISO/IEC 23894:2023 sur la gestion des risques, par la norme ISO/IEC 42005:2025 sur l'analyse d'impact des systèmes d'IA et par la norme ISO/IEC 22989:2022, qui fixe la terminologie. Aux États-Unis, le cadre de gestion des risques de l'IA du NIST \citep{NIST2023} organise la démarche en quatre fonctions: \textbf{gouverner}, \textbf{cartographier} le contexte et les risques, \textbf{mesurer} et \textbf{gérer}; un profil consacré à l'IA générative le complète depuis 2024 \citep{NIST2024}. Ces référentiels sont volontaires, mais ils fournissent l'ossature dont une organisation a besoin pour démontrer sa conformité au règlement européen, dont les normes harmonisées en sont proches.
+
+\subsubsection{Les cadres internationaux}
+
+La \textbf{convention-cadre du Conseil de l'Europe} sur l'intelligence artificielle et les droits de l'homme, la démocratie et l'État de droit, ouverte à la signature le 5 septembre 2024, est le premier traité international contraignant sur l'IA \citep{CoE2024}. Elle impose aux parties de garantir, tout au long du cycle de vie des systèmes, le respect de la dignité, de l'autonomie, de l'égalité, de la vie privée et de la fiabilité, ainsi que des recours effectifs. Signée par une vingtaine d'États, dont des États non européens comme les États-Unis, le Canada et le Japon, elle a été ratifiée par l'Union européenne le 15 mai 2026, qui la met en œuvre par le règlement sur l'IA; elle entrera en vigueur après cinq ratifications, dont trois d'États membres du Conseil de l'Europe.
+
+Les autres grandes juridictions suivent des voies différentes. Les \textbf{États-Unis} n'ont pas de loi fédérale générale: le décret de 2023 sur une IA sûre a été abrogé en janvier 2025, et un décret du 11 décembre 2025 charge l'administration fédérale de contester les lois des États jugées trop contraignantes, alors que plusieurs États ont légiféré, comme la Californie sur la transparence des modèles les plus puissants ou le Colorado sur la discrimination algorithmique. La \textbf{Chine} encadre de manière ciblée les algorithmes de recommandation, les hypertrucages et les services d'IA générative, et impose depuis le 1\up{er} septembre 2025 l'étiquetage des contenus générés. La \textbf{Corée du Sud} applique depuis janvier 2026 une loi-cadre fondée sur le risque, proche dans son esprit du règlement européen. Pour une entreprise qui opère dans plusieurs pays, le règlement européen, le plus complet, sert souvent de référence commune.
+
+\begin{synthese}
+La directive (UE) 2024/2853 range les logiciels et l'IA parmi les {produits} soumis à la responsabilité sans faute, couvre la perte de données, tient compte des mises à jour et allège la preuve par la divulgation et des présomptions; elle s'applique aux produits mis sur le marché après le 9 décembre 2026, tandis que la directive sur la responsabilité en matière d'IA a été retirée. Les normes ISO/IEC 42001 (système de management), 23894 (risques), 42005 (impact) et le cadre du NIST (gouverner, cartographier, mesurer, gérer) structurent la démarche. La convention-cadre du Conseil de l'Europe, ratifiée par l'Union en mai 2026, est le premier traité contraignant; les États-Unis, la Chine et la Corée du Sud suivent des voies distinctes.
+\end{synthese}
+
+\section{Conclusion : ce qu'il faut retenir de l'IA responsable}
+
+Une IA responsable n'est pas une IA sans risque, mais une IA dont les risques ont été identifiés, mesurés, réduits et assumés de manière documentée. Les principes (action humaine, robustesse, vie privée, transparence, équité, bien-être, responsabilité) se traduisent en métriques et en procédures; le droit en a fait des obligations, organisées autour du règlement européen sur l'IA, du RGPD, du droit d'auteur et de la responsabilité du fait des produits.
+
+\subsubsection{Les obligations selon le niveau de risque}
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|l|}
+\hline
+Catégorie & Exemples & Obligations principales\\
+\hline
+Pratique interdite & notation sociale, émotions au travail & interdiction (février 2025)\\
+Haut risque & recrutement, crédit, examens & conformité, CE, contrôle humain (décembre 2027)\\
+Transparence & agent conversationnel, hypertrucage & informer, marquer (août 2026)\\
+Modèle à usage général & grands modèles de langage & documentation, droit d'auteur (août 2025)\\
+Risque systémique & plus de $10^{25}$ opérations & évaluations, incidents, cybersécurité\\
+Risque minimal & filtre anti-spam & aucune obligation particulière\\
+\hline
+\end{tabular}
+\normalsize
+\end{center}
+
+\subsubsection{Les formules à connaître}
+
+Le ratio d'impact disparate est le rapport du plus faible au plus fort des taux de sélection des groupes, à comparer au seuil usuel de 0,8. Pour chaque groupe, le taux de faux positifs vaut $\frac{p}{1-p}\times\frac{1-\text{VPP}}{\text{VPP}}\times(1-\text{FNR})$, ce qui rend incompatibles la parité prédictive et l'égalité des taux d'erreur lorsque les taux de base $p$ diffèrent. Exprimé en millions d'euros et en fonction du chiffre d'affaires annuel mondial, le plafond de l'amende pour une pratique interdite vaut $\max(35;\ 0{,}07\times\text{CA})$, et $\min(35;\ 0{,}07\times\text{CA})$ pour une PME; un modèle présente un risque systémique présumé au-delà de $10^{25}$ opérations d'entraînement, soit environ $6ND$.
+
+\subsubsection{Méthode type}
+
+\begin{enumerate}[leftmargin=*]
+\item Inventorier les systèmes d'IA utilisés ou développés, y compris les outils grand public des salariés.
+\item Qualifier chaque système: système d'IA ou non, rôle de fournisseur ou de déployeur, niveau de risque, données personnelles traitées.
+\item Abandonner les pratiques interdites; pour le haut risque, documenter, évaluer les biais par sous-groupe, organiser le contrôle humain et, le cas échéant, l'analyse d'impact.
+\item Vérifier les bases légales et réaliser l'analyse d'impact relative à la protection des données; respecter les réservations de droits pour les données d'entraînement.
+\item Informer les personnes, marquer les contenus générés, signaler les hypertrucages.
+\item Surveiller après déploiement (performances, dérive, incidents), conserver les journaux et réviser le dispositif à chaque évolution du système ou du droit.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Croire qu'un système n'est pas concerné parce qu'il est acheté à un éditeur: le déployeur a ses propres obligations.
+\item Penser que retirer la variable sensible supprime la discrimination, alors que des variables de substitution la transmettent.
+\item Confondre le report du haut risque avec une suspension du règlement: interdictions, transparence et règles sur les modèles à usage général s'appliquent déjà.
+\item Tenir un modèle entraîné sur des données personnelles pour anonyme sans démontrer que l'extraction est insignifiante.
+\item Supposer qu'un contenu généré par l'IA est protégé par le droit d'auteur, ou qu'il ne peut pas en contrefaire un autre.
+\end{itemize}
+\end{vigilance}

@@ -669,6 +669,182 @@
     };
   } };
 
+  /* ---------------- Data mining : ANOVA, AFC et ACM ---------------- */
+  T['anova-simple'] = { titre: 'Test d’égalité des moyennes de trois groupes', gen: function (R) {
+    var nj = [R.int(4, 8), R.int(4, 8), R.int(4, 8)], mj = [R.int(80, 200) / 10, R.int(80, 200) / 10, R.int(80, 200) / 10], sj = [R.int(10, 120), R.int(10, 120), R.int(10, 120)];
+    var n = nj[0] + nj[1] + nj[2], y = (nj[0] * mj[0] + nj[1] * mj[1] + nj[2] * mj[2]) / n;
+    var sce = nj.reduce(function (s, v, j) { return s + v * Math.pow(mj[j] - y, 2); }, 0), scr = sj[0] + sj[1] + sj[2];
+    var F = (sce / 2) / (scr / (n - 3)), q = S.fisherQ(0.95, 2, n - 3), rej = F > q ? 0 : 1;
+    return {
+      enonce: p('Trois groupes d’effectifs \\(n_1=' + nj[0] + '\\), \\(n_2=' + nj[1] + '\\) et \\(n_3=' + nj[2] + '\\) ont pour moyennes \\(\\overline{Y}_1=' + tx(mj[0]) + '\\), \\(\\overline{Y}_2=' + tx(mj[1]) + '\\) et \\(\\overline{Y}_3=' + tx(mj[2]) + '\\) ; les sommes des carrés des écarts à la moyenne de chaque groupe valent ' + sj[0] + ', ' + sj[1] + ' et ' + sj[2] + '.') +
+        p('Calculer la moyenne générale, la somme des carrés inter-groupes et la statistique de Fisher, puis tester l’égalité des trois moyennes au niveau 5 % ; on donne \\(f_{0{,}95}(2,' + (n - 3) + ')=' + tx(q, 3) + '\\).'),
+      champs: [num(y, '\\overline{Y}', 0.01), num(sce, '\\text{SC}_{\\text{inter}}', Math.max(0.05, 0.005 * sce)), num(F, '\\widehat{F}', Math.max(0.02, 0.005 * F)), choix(rej, 'Décision', DEC_REJ)],
+      corrige: '\\[\\overline{Y}=\\frac{' + nj[0] + '\\times' + tx(mj[0]) + '+' + nj[1] + '\\times' + tx(mj[1]) + '+' + nj[2] + '\\times' + tx(mj[2]) + '}{' + n + '}=' + tx(y, 4) + '\\]' +
+        '\\[\\text{SC}_{\\text{inter}}=\\sum_{j=1}^{3}n_j\\left(\\overline{Y}_j-\\overline{Y}\\right)^2=' + tx(sce, 3) + '\\qquad\\text{SC}_{\\text{intra}}=' + sj[0] + '+' + sj[1] + '+' + sj[2] + '=' + scr + '\\]' +
+        '\\[\\widehat{F}=\\frac{\\text{SC}_{\\text{inter}}/(k-1)}{\\text{SC}_{\\text{intra}}/(n-k)}=\\frac{' + tx(sce, 3) + '/2}{' + scr + '/' + (n - 3) + '}=' + tx(F, 3) + '\\]' +
+        p(rej === 0 ? 'Comme \\(\\widehat{F}>' + tx(q, 3) + '\\), on rejette l’égalité des moyennes : le facteur a un effet significatif au niveau 5 %.' : 'Comme \\(\\widehat{F}\\leq ' + tx(q, 3) + '\\), on ne rejette pas l’égalité des moyennes au niveau 5 %.')
+    };
+  } };
+
+  T['anova-tableau'] = { titre: 'Compléter un tableau d’analyse de la variance', gen: function (R) {
+    var k = R.int(3, 5), n = R.int(4, 12) * k, sct = R.int(200, 900), sce = Math.round(sct * R.int(5, 45) / 100), scr = sct - sce;
+    var cmf = sce / (k - 1), cmr = scr / (n - k), F = cmf / cmr, q = S.fisherQ(0.95, k - 1, n - k), rej = F > q ? 0 : 1;
+    return {
+      enonce: p('Une ANOVA à un facteur porte sur \\(k=' + k + '\\) groupes et \\(n=' + n + '\\) observations. La somme des carrés totale vaut \\(\\text{SCT}=' + sct + '\\) et la somme des carrés inter-groupes \\(\\text{SC}_{\\text{inter}}=' + sce + '\\). Compléter le tableau d’analyse de la variance et conclure au niveau 5 % ; on donne \\(f_{0{,}95}(' + (k - 1) + ',' + (n - k) + ')=' + tx(q, 3) + '\\).'),
+      champs: [num(scr, '\\text{SC}_{\\text{intra}}', 0.01), num(cmf, '\\text{CM}_F', Math.max(0.01, 0.002 * cmf)), num(cmr, '\\text{CM}_R', Math.max(0.01, 0.002 * cmr)), num(F, '\\widehat{F}', Math.max(0.02, 0.005 * F)), choix(rej, 'Décision', DEC_REJ)],
+      corrige: '\\[\\begin{array}{lcccc}\\text{Source}&\\text{SC}&\\text{ddl}&\\text{CM}&F\\\\\\hline\\text{Inter}&' + sce + '&' + (k - 1) + '&' + tx(cmf, 3) + '&' + tx(F, 3) + '\\\\\\text{Intra}&' + scr + '&' + (n - k) + '&' + tx(cmr, 3) + '&\\\\\\text{Total}&' + sct + '&' + (n - 1) + '&&\\end{array}\\]' +
+        p('On a \\(\\text{SC}_{\\text{intra}}=\\text{SCT}-\\text{SC}_{\\text{inter}}\\), et chaque carré moyen est une somme de carrés divisée par ses degrés de liberté. ' + (rej === 0 ? 'Comme \\(\\widehat{F}>' + tx(q, 3) + '\\), on rejette l’égalité des moyennes.' : 'Comme \\(\\widehat{F}\\leq ' + tx(q, 3) + '\\), on ne rejette pas l’égalité des moyennes.') +
+          ' Le rapport \\(\\text{SC}_{\\text{inter}}/\\text{SCT}=' + tx(sce / sct, 3) + '\\) est la part de la variabilité totale expliquée par le facteur.')
+    };
+  } };
+
+  T['anova-deux-facteurs'] = { titre: 'Sommes des carrés d’une ANOVA à deux facteurs', gen: function (R) {
+    var k2 = R.pick([2, 3]), m = R.int(3, 6), M = [[], []], i, j;
+    for (i = 0; i < 2; i++) for (j = 0; j < k2; j++) M[i].push(R.int(10, 30));
+    var scr = R.int(40, 300), g = 0, li = [0, 0], co = [];
+    for (j = 0; j < k2; j++) co.push((M[0][j] + M[1][j]) / 2);
+    for (i = 0; i < 2; i++) { for (j = 0; j < k2; j++) li[i] += M[i][j] / k2; g += li[i] / 2; }
+    var sc1 = k2 * m * (Math.pow(li[0] - g, 2) + Math.pow(li[1] - g, 2)), sc2 = 0, sci = 0;
+    for (j = 0; j < k2; j++) sc2 += 2 * m * Math.pow(co[j] - g, 2);
+    for (i = 0; i < 2; i++) for (j = 0; j < k2; j++) sci += m * Math.pow(M[i][j] - li[i] - co[j] + g, 2);
+    var dr = 2 * k2 * (m - 1), dI = k2 - 1, FI = (sci / dI) / (scr / dr), q = S.fisherQ(0.95, dI, dr), rej = FI > q ? 0 : 1;
+    var tab = '\\[\\begin{array}{c|' + 'c'.repeat(k2) + '}&' + co.map(function (v, j) { return 'B_' + (j + 1); }).join('&') + '\\\\\\hline A_1&' + M[0].join('&') + '\\\\A_2&' + M[1].join('&') + '\\end{array}\\]';
+    return {
+      enonce: p('Un plan équilibré croise un facteur \\(A\\) à 2 modalités et un facteur \\(B\\) à ' + k2 + ' modalités, avec \\(m=' + m + '\\) observations par case. Les moyennes des cases sont :') + tab +
+        p('La somme des carrés résiduelle vaut \\(\\text{SCR}=' + scr + '\\). Calculer \\(\\text{SC}_1\\), \\(\\text{SC}_2\\) et \\(\\text{SC}_I\\), puis tester l’interaction au niveau 5 % ; on donne \\(f_{0{,}95}(' + dI + ',' + dr + ')=' + tx(q, 3) + '\\).'),
+      champs: [num(sc1, '\\text{SC}_1', Math.max(0.05, 0.003 * sc1)), num(sc2, '\\text{SC}_2', Math.max(0.05, 0.003 * sc2)), num(sci, '\\text{SC}_I', Math.max(0.05, 0.003 * sci)), num(FI, '\\widehat{F}_I', Math.max(0.02, 0.005 * FI)), choix(rej, 'Décision', DEC_REJ)],
+      corrige: p('Moyenne générale \\(' + tx(g, 3) + '\\) ; moyennes en ligne \\(' + tx(li[0], 3) + '\\) et \\(' + tx(li[1], 3) + '\\) ; moyennes en colonne \\(' + co.map(function (v) { return tx(v, 3); }).join(',\\ ') + '\\).') +
+        '\\[\\text{SC}_1=k_2m\\sum_{j_1}\\left(\\overline{Y}_{j_1,\\bullet}-\\overline{Y}\\right)^2=' + tx(sc1, 3) + '\\qquad\\text{SC}_2=k_1m\\sum_{j_2}\\left(\\overline{Y}_{\\bullet,j_2}-\\overline{Y}\\right)^2=' + tx(sc2, 3) + '\\]' +
+        '\\[\\text{SC}_I=m\\sum_{j_1,j_2}\\left(\\overline{Y}_{j_1,j_2}-\\overline{Y}_{j_1,\\bullet}-\\overline{Y}_{\\bullet,j_2}+\\overline{Y}\\right)^2=' + tx(sci, 3) + '\\]' +
+        '\\[\\widehat{F}_I=\\frac{\\text{SC}_I/((k_1-1)(k_2-1))}{\\text{SCR}/(k_1k_2(m-1))}=\\frac{' + tx(sci, 3) + '/' + dI + '}{' + scr + '/' + dr + '}=' + tx(FI, 3) + '\\]' +
+        p(rej === 0 ? 'Comme \\(\\widehat{F}_I>' + tx(q, 3) + '\\), l’interaction est significative : les effets de \\(A\\) et de \\(B\\) ne s’interprètent pas isolément.' : 'Comme \\(\\widehat{F}_I\\leq ' + tx(q, 3) + '\\), l’interaction n’est pas significative : on peut interpréter les effets principaux.')
+    };
+  } };
+
+  T['v-cramer'] = { titre: 'Intensité de la liaison : φ² et V de Cramér', gen: function (R) {
+    var pp = R.int(2, 4), qq = R.int(2, 5), n = R.int(10, 200) * 10, d2 = R.int(20, 900) / 10, df = (pp - 1) * (qq - 1);
+    var phi = d2 / n, V = Math.sqrt(phi / (Math.min(pp, qq) - 1)), c = CHI2_95[df], rej = d2 > c ? 0 : 1;
+    return {
+      enonce: p('Le croisement de deux variables qualitatives à \\(p=' + pp + '\\) et \\(q=' + qq + '\\) modalités, observées sur \\(n=' + n + '\\) individus, donne une statistique du \\(\\chi^2\\) égale à \\(' + tx(d2) + '\\). Tester l’indépendance au niveau 5 %, puis mesurer l’intensité de la liaison ; on donne \\(\\chi^2_{0{,}05}(' + df + ')=' + tx(c, 3) + '\\).'),
+      champs: [choix(rej, 'Décision', ['On rejette l’indépendance', 'On ne rejette pas l’indépendance']), num(phi, '\\phi^2', Math.max(0.0005, 0.005 * phi)), num(V, 'V', 0.003)],
+      corrige: p('Sous l’hypothèse d’indépendance, la statistique suit une loi du \\(\\chi^2\\) à \\((p-1)(q-1)=' + df + '\\) degrés de liberté. ' + (rej === 0 ? 'Comme \\(' + tx(d2) + '>' + tx(c, 3) + '\\), on rejette l’indépendance.' : 'Comme \\(' + tx(d2) + '\\leq ' + tx(c, 3) + '\\), on ne rejette pas l’indépendance.')) +
+        '\\[\\phi^2=\\frac{\\chi^2}{n}=\\frac{' + tx(d2) + '}{' + n + '}=' + tx(phi, 4) + '\\qquad V=\\sqrt{\\frac{\\phi^2}{\\min(p,q)-1}}=\\sqrt{\\frac{' + tx(phi, 4) + '}{' + (Math.min(pp, qq) - 1) + '}}=' + tx(V, 3) + '\\]' +
+        p('Le \\(V\\) de Cramér est compris entre 0 et 1 : il ne dépend ni de \\(n\\) ni de la taille du tableau, ce qui permet de comparer des liaisons. ' + (rej === 0 && V < 0.15 ? 'Ici, la liaison est significative mais faible : le test est sensible à la taille de l’échantillon.' : ''))
+    };
+  } };
+
+  function tableau(N, lig, col) {
+    return '\\[\\begin{array}{c|' + 'c'.repeat(N[0].length) + '}&' + col.join('&') + '\\\\\\hline ' + N.map(function (r, i) { return lig[i] + '&' + r.join('&'); }).join('\\\\') + '\\end{array}\\]';
+  }
+  function marges(N) {
+    var li = N.map(function (r) { return r.reduce(function (s, v) { return s + v; }, 0); });
+    var co = N[0].map(function (v, j) { return N.reduce(function (s, r) { return s + r[j]; }, 0); });
+    return { li: li, co: co, n: li.reduce(function (s, v) { return s + v; }, 0) };
+  }
+
+  T['profil-ligne'] = { titre: 'Profil-ligne et profil moyen', gen: function (R) {
+    var N = [[R.int(5, 60), R.int(5, 60), R.int(5, 60)], [R.int(5, 60), R.int(5, 60), R.int(5, 60)]], M = marges(N);
+    var i = R.int(0, 1), j = R.int(0, 2), L = N[i][j] / M.li[i], c = M.co[j] / M.n;
+    return {
+      enonce: p('Tableau de contingence :') + tableau(N, ['a_1', 'a_2'], ['b_1', 'b_2', 'b_3']) +
+        p('Calculer la composante d’indice \\(j=' + (j + 1) + '\\) du profil-ligne \\(\\textbf{L}_' + (i + 1) + '\\), puis la même composante du profil moyen \\(\\textbf{c}\\), et comparer.'),
+      champs: [num(L, 'L_{' + (i + 1) + ',' + (j + 1) + '}', 0.002), num(c, 'c_{' + (j + 1) + '}', 0.002)],
+      corrige: '\\[L_{' + (i + 1) + ',' + (j + 1) + '}=\\frac{f_{' + (i + 1) + ',' + (j + 1) + '}}{f_{' + (i + 1) + ',\\bullet}}=\\frac{n_{' + (i + 1) + ',' + (j + 1) + '}}{n_{' + (i + 1) + ',\\bullet}}=\\frac{' + N[i][j] + '}{' + M.li[i] + '}=' + tx(L, 4) + '\\qquad c_{' + (j + 1) + '}=f_{\\bullet,' + (j + 1) + '}=\\frac{' + M.co[j] + '}{' + M.n + '}=' + tx(c, 4) + '\\]' +
+        p('Le profil-ligne complet est \\((' + N[i].map(function (v) { return tx(v / M.li[i], 3); }).join('\\,;\\,') + ')\\) et le profil moyen \\((' + M.co.map(function (v) { return tx(v / M.n, 3); }).join('\\,;\\,') + ')\\). ' +
+          (L > c ? 'La modalité \\(b_' + (j + 1) + '\\) est sur-représentée dans la ligne \\(a_' + (i + 1) + '\\) par rapport à l’ensemble.' : 'La modalité \\(b_' + (j + 1) + '\\) est sous-représentée dans la ligne \\(a_' + (i + 1) + '\\) par rapport à l’ensemble.'))
+    };
+  } };
+
+  T['distance-khi2'] = { titre: 'Distance du khi-deux entre deux profils-lignes', gen: function (R) {
+    var N = [], i, j;
+    for (i = 0; i < 3; i++) N.push([R.int(5, 50), R.int(5, 50), R.int(5, 50)]);
+    var M = marges(N), L = N.map(function (r, i) { return r.map(function (v) { return v / M.li[i]; }); }), c = M.co.map(function (v) { return v / M.n; });
+    var d12 = 0, d1c = 0;
+    for (j = 0; j < 3; j++) { d12 += Math.pow(L[0][j] - L[1][j], 2) / c[j]; d1c += Math.pow(L[0][j] - c[j], 2) / c[j]; }
+    return {
+      enonce: p('Tableau de contingence :') + tableau(N, ['a_1', 'a_2', 'a_3'], ['b_1', 'b_2', 'b_3']) +
+        p('Calculer la distance du \\(\\chi^2\\) au carré entre les profils-lignes \\(\\textbf{L}_1\\) et \\(\\textbf{L}_2\\), puis entre \\(\\textbf{L}_1\\) et le profil moyen \\(\\textbf{c}\\).'),
+      champs: [num(d12, 'd^2_{\\chi^2}(\\textbf{L}_1,\\textbf{L}_2)', Math.max(0.0005, 0.01 * d12)), num(d1c, 'd^2_{\\chi^2}(\\textbf{L}_1,\\textbf{c})', Math.max(0.0005, 0.01 * d1c))],
+      corrige: p('Les profils sont \\(\\textbf{L}_1=(' + L[0].map(function (v) { return tx(v, 4); }).join('\\,;\\,') + ')\\), \\(\\textbf{L}_2=(' + L[1].map(function (v) { return tx(v, 4); }).join('\\,;\\,') + ')\\) et \\(\\textbf{c}=(' + c.map(function (v) { return tx(v, 4); }).join('\\,;\\,') + ')\\). Chaque écart au carré est divisé par le poids de la colonne :') +
+        '\\[d^2_{\\chi^2}(\\textbf{L}_1,\\textbf{L}_2)=\\sum_{j=1}^{3}\\frac{(L_{1,j}-L_{2,j})^2}{f_{\\bullet,j}}=' + tx(d12, 4) + '\\qquad d^2_{\\chi^2}(\\textbf{L}_1,\\textbf{c})=' + tx(d1c, 4) + '\\]' +
+        p('La pondération par \\(1/f_{\\bullet,j}\\) donne plus de poids aux écarts portant sur les colonnes rares.')
+    };
+  } };
+
+  T['inertie-afc'] = { titre: 'Inertie du nuage des profils-lignes', gen: function (R) {
+    var N = [[R.int(5, 60), R.int(5, 60), R.int(5, 60)], [R.int(5, 60), R.int(5, 60), R.int(5, 60)]], M = marges(N), j;
+    var c = M.co.map(function (v) { return v / M.n; }), I = [0, 0];
+    for (var i = 0; i < 2; i++) for (j = 0; j < 3; j++) I[i] += M.li[i] / M.n * Math.pow(N[i][j] / M.li[i] - c[j], 2) / c[j];
+    var phi = I[0] + I[1];
+    return {
+      enonce: p('Tableau de contingence :') + tableau(N, ['a_1', 'a_2'], ['b_1', 'b_2', 'b_3']) +
+        p('Calculer l’inertie \\(I(1)\\) apportée par la ligne \\(a_1\\), l’inertie totale \\(\\phi^2\\) du nuage des profils-lignes, et en déduire la statistique du \\(\\chi^2\\).'),
+      champs: [num(I[0], 'I(1)', Math.max(0.0005, 0.01 * I[0])), num(phi, '\\phi^2', Math.max(0.0005, 0.01 * phi)), num(M.n * phi, '\\chi^2', Math.max(0.05, 0.01 * M.n * phi))],
+      corrige: p('Le profil moyen est \\(\\textbf{c}=(' + c.map(function (v) { return tx(v, 4); }).join('\\,;\\,') + ')\\) et les poids des lignes valent \\(' + tx(M.li[0] / M.n, 4) + '\\) et \\(' + tx(M.li[1] / M.n, 4) + '\\).') +
+        '\\[I(i)=f_{i,\\bullet}\\,d^2_{\\chi^2}(\\textbf{L}_i,\\textbf{c})\\qquad I(1)=' + tx(I[0], 4) + '\\qquad I(2)=' + tx(I[1], 4) + '\\]' +
+        '\\[\\phi^2=I(1)+I(2)=' + tx(phi, 4) + '\\qquad\\chi^2=n\\,\\phi^2=' + M.n + '\\times' + tx(phi, 4) + '=' + tx(M.n * phi, 2) + '\\]' +
+        p('L’inertie totale de l’AFC est donc la statistique du \\(\\chi^2\\) divisée par l’effectif.')
+    };
+  } };
+
+  T['contribution-afc'] = { titre: 'Contribution et qualité de représentation d’une modalité', gen: function (R) {
+    var l1, f, p1, p2, ctr;
+    do { l1 = R.int(80, 400) / 1000; f = R.int(5, 40) / 100; p1 = R.pick([-1, 1]) * R.int(2, 9) / 10; ctr = f * p1 * p1 / l1; } while (ctr > 0.9);
+    p2 = R.pick([-1, 1]) * R.int(0, 6) / 10;
+    var d2 = S.round(p1 * p1 + p2 * p2 + R.int(1, 30) / 100, 2), c1 = p1 * p1 / d2, c12 = (p1 * p1 + p2 * p2) / d2;
+    return {
+      enonce: p('Dans une AFC, le premier axe a pour valeur propre \\(\\lambda_1=' + tx(l1, 3) + '\\). La modalité-ligne \\(i\\) a pour poids \\(f_{i,\\bullet}=' + tx(f) + '\\), pour coordonnées \\(\\psi_{i,1}=' + tx(p1) + '\\) et \\(\\psi_{i,2}=' + tx(p2) + '\\) sur les deux premiers axes, et sa distance du \\(\\chi^2\\) au carré au profil moyen vaut \\(' + tx(d2) + '\\).') +
+        p('Calculer sa contribution à l’inertie du premier axe, son cosinus carré sur cet axe et la qualité de sa représentation dans le premier plan.'),
+      champs: [num(ctr, '\\text{CTR}_1(i)', 0.003), num(c1, '\\cos^2_1(i)', 0.003), num(c12, '\\cos^2_1(i)+\\cos^2_2(i)', 0.003)],
+      corrige: '\\[\\text{CTR}_1(i)=\\frac{f_{i,\\bullet}\\,\\psi_{i,1}^2}{\\lambda_1}=\\frac{' + tx(f) + '\\times' + tx(p1 * p1, 4) + '}{' + tx(l1, 3) + '}=' + tx(ctr, 4) + '\\qquad\\cos^2_1(i)=\\frac{\\psi_{i,1}^2}{d^2_{\\chi^2}(\\textbf{L}_i,\\textbf{c})}=\\frac{' + tx(p1 * p1, 4) + '}{' + tx(d2) + '}=' + tx(c1, 4) + '\\]' +
+        '\\[\\cos^2_1(i)+\\cos^2_2(i)=\\frac{' + tx(p1 * p1, 4) + '+' + tx(p2 * p2, 4) + '}{' + tx(d2) + '}=' + tx(c12, 4) + '\\]' +
+        p('La contribution dit si la modalité fait l’axe ; le cosinus carré dit si l’axe représente bien la modalité. ' + (c12 < 0.5 ? 'Ici, la modalité est mal représentée dans le premier plan : sa position sur le graphique doit être lue avec prudence.' : 'Ici, plus de la moitié de l’écart de la modalité au profil moyen est restituée par le premier plan.'))
+    };
+  } };
+
+  T['acm-inertie'] = { titre: 'Inertie d’une ACM : variables et modalités', gen: function (R) {
+    var s = R.int(3, 6), Jv = [], J = 0;
+    for (var v = 0; v < s; v++) { Jv.push(R.int(2, 5)); J += Jv[v]; }
+    var w = R.int(0, s - 1), f = R.int(5, 60) / 100, IT = J / s - 1, Iv = (Jv[w] - 1) / s, Ik = (1 - f) / s;
+    return {
+      enonce: p('Une ACM porte sur \\(s=' + s + '\\) variables qualitatives, qui comptent respectivement ' + Jv.join(', ') + ' modalités. Calculer l’inertie totale du nuage, l’inertie apportée par la variable \\(V_' + (w + 1) + '\\), et celle apportée par une de ses modalités, possédée par une proportion \\(f_k=' + tx(f) + '\\) des individus.'),
+      champs: [num(IT, 'I_T', 0.002), num(Iv, 'I(V_' + (w + 1) + ')', 0.002), num(Ik, 'I(k)', 0.002)],
+      corrige: p('Le nombre total de modalités est \\(J=' + J + '\\).') +
+        '\\[I_T=\\frac{J}{s}-1=\\frac{' + J + '}{' + s + '}-1=' + tx(IT, 4) + '\\qquad I(V_' + (w + 1) + ')=\\frac{J_' + (w + 1) + '-1}{s}=\\frac{' + (Jv[w] - 1) + '}{' + s + '}=' + tx(Iv, 4) + '\\qquad I(k)=\\frac{1-f_k}{s}=' + tx(Ik, 4) + '\\]' +
+        p('Ces inerties ne dépendent que du codage, et non des liaisons entre les variables : une variable pèse d’autant plus qu’elle a de modalités, et une modalité d’autant plus qu’elle est rare.')
+    };
+  } };
+
+  T['benzecri'] = { titre: 'Correction de Benzécri des valeurs propres', gen: function (R) {
+    var s = R.int(3, 6), mu = [], k;
+    var a = R.int(15, 45) / 100;
+    mu.push(S.round(1 / s + a, 3));
+    for (k = 1; k < 4; k++) mu.push(S.round(1 / s + a * R.int(5, 60) / 100 / k, 3));
+    mu.sort(function (x, y) { return y - x; });
+    var b = mu.map(function (m) { return Math.pow(s / (s - 1), 2) * Math.pow(m - 1 / s, 2); }), tot = b.reduce(function (x, y) { return x + y; }, 0);
+    return {
+      enonce: p('Une ACM porte sur \\(s=' + s + '\\) variables. Ses quatre premières valeurs propres, qui dépassent toutes \\(1/s\\), valent \\(' + mu.map(function (m) { return tx(m, 3); }).join(',\\ ') + '\\). Calculer la valeur propre corrigée de Benzécri du premier axe et sa part d’inertie corrigée parmi ces quatre axes.'),
+      champs: [num(b[0], '\\mu_1^{\\text{Benz}}', Math.max(0.0005, 0.01 * b[0])), num(b[0] / tot, '\\text{part}', 0.003)],
+      corrige: '\\[\\mu_k^{\\text{Benz}}=\\left(\\frac{s}{s-1}\\right)^2\\left(\\mu_k-\\frac{1}{s}\\right)^2\\qquad\\mu_1^{\\text{Benz}}=\\left(\\frac{' + s + '}{' + (s - 1) + '}\\right)^2\\left(' + tx(mu[0], 3) + '-' + tx(1 / s, 4) + '\\right)^2=' + tx(b[0], 4) + '\\]' +
+        p('Les quatre valeurs corrigées valent \\(' + b.map(function (x) { return tx(x, 4); }).join(',\\ ') + '\\), de somme \\(' + tx(tot, 4) + '\\) ; la part corrigée du premier axe est donc \\(' + tx(b[0] / tot, 3) + '\\), contre \\(' + tx(mu[0] / (mu[0] + mu[1] + mu[2] + mu[3]), 3) + '\\) avant correction parmi ces quatre axes.') +
+        p('La correction fait apparaître le premier axe comme bien plus dominant que ne le laissaient croire les valeurs propres brutes ; Greenacre lui reproche de surestimer cette domination.')
+    };
+  } };
+
+  T['acm-eta2'] = { titre: 'Valeur propre et contributions par les rapports de corrélation', gen: function (R) {
+    var s = R.int(3, 5), e = [];
+    for (var v = 0; v < s; v++) e.push(R.int(5, 80) / 100);
+    var mu = e.reduce(function (x, y) { return x + y; }, 0) / s, w = R.int(0, s - 1), ctr = e[w] / (s * mu);
+    return {
+      enonce: p('Dans une ACM sur \\(s=' + s + '\\) variables, les rapports de corrélation des variables avec le premier axe valent \\(' + e.map(function (x, v) { return '\\eta^2_{' + (v + 1) + ',1}=' + tx(x); }).join(',\\ ') + '\\). Calculer la première valeur propre, puis la contribution de la variable \\(V_' + (w + 1) + '\\) à l’inertie de l’axe.'),
+      champs: [num(mu, '\\mu_1', 0.002), num(ctr, '\\text{CTR}_1(V_' + (w + 1) + ')', 0.003)],
+      corrige: '\\[\\mu_1=\\frac{1}{s}\\sum_{v=1}^{s}\\eta^2_{v,1}=\\frac{' + e.map(function (x) { return tx(x); }).join('+') + '}{' + s + '}=' + tx(mu, 4) + '\\]' +
+        p('La contribution d’une variable est la somme des contributions de ses modalités, soit :') +
+        '\\[\\text{CTR}_1(V_' + (w + 1) + ')=\\frac{\\eta^2_{' + (w + 1) + ',1}}{s\\,\\mu_1}=\\frac{' + tx(e[w]) + '}{' + s + '\\times' + tx(mu, 4) + '}=' + tx(ctr, 4) + '\\]' +
+        p('Les contributions des ' + s + ' variables somment à 1 ; une variable dont le rapport de corrélation dépasse la moyenne \\(\\mu_1\\) contribue plus que sa part \\(1/s\\).')
+    };
+  } };
+
   /* ---------------- Économétrie, chapitre 7 ---------------- */
   T['poisson-taux'] = { titre: 'Rapport des taux d’incidence d’un modèle de Poisson', gen: function (R) {
     var b0 = -R.int(5, 20) / 10, b = R.pick([-1, 1]) * R.int(5, 40) / 100, x = R.int(1, 5);
@@ -900,6 +1076,40 @@
       champs: [num(N, 'N\\ (\\text{milliards})', Math.max(0.05, 0.01 * N)), num(2 * N, '\\text{mémoire (Go)}', Math.max(0.1, 0.02 * N))],
       corrige: '\\[N\\approx 12\\,L\\,d^2=12\\times ' + L + '\\times ' + tx(d) + '^2\\approx ' + tx(N, 2) + '\\times 10^9\\]' +
         p('Chaque bloc compte environ \\(4d^2\\) paramètres d’attention et \\(8d^2\\) de réseau à propagation directe. Sur 16 bits, soit 2 octets par paramètre, il faut environ ' + tx(2 * N, 1) + ' Go.')
+    };
+  } };
+
+  /* ---------------- Intelligence artificielle, chapitre 6 : l'IA responsable ---------------- */
+  T['amende-ai-act'] = { titre: 'Plafonds des amendes du règlement sur l’IA', gen: function (R) {
+    var pme = R.pick([false, false, true]);
+    var ca = pme ? R.pick([8, 12, 20, 30, 40, 45]) : R.pick([150, 300, 800, 1200, 2500, 6000]);
+    var f1 = pme ? Math.min(35, 0.07 * ca) : Math.max(35, 0.07 * ca);
+    var f2 = pme ? Math.min(15, 0.03 * ca) : Math.max(15, 0.03 * ca);
+    var regle = pme ? 'le moins élevé' : 'le plus élevé';
+    var op = pme ? '\\min' : '\\max';
+    return {
+      enonce: p((pme ? 'Une PME' : 'Une entreprise') + ' réalise un chiffre d’affaires annuel mondial de \\(' + tx(ca) + '\\) millions d’euros. Calculer, en millions d’euros, le plafond de l’amende qu’elle encourt pour une pratique interdite, puis pour un manquement aux obligations d’un fournisseur de système à haut risque.'),
+      champs: [num(f1, '\\text{pratique interdite}', 0.01), num(f2, '\\text{autre manquement}', 0.01)],
+      corrige: '\\[' + op + '(35;\\ 0{,}07\\times ' + tx(ca) + ')=' + tx(f1, 2) + '\\qquad ' + op + '(15;\\ 0{,}03\\times ' + tx(ca) + ')=' + tx(f2, 2) + '\\]' +
+        p('On retient ' + regle + ' des deux montants' + (pme ? ', comme pour toute PME ou jeune pousse.' : '.') + ' Ce sont des plafonds : l’autorité fixe le montant selon la gravité, la durée, le caractère intentionnel et la coopération.')
+    };
+  } };
+
+  T['equite-metriques'] = { titre: 'Mesurer l’équité d’un classifieur', gen: function (R) {
+    var g = [], i;
+    for (i = 0; i < 2; i++) {
+      var n = R.pick([200, 400, 600]), pb = R.pick([0.4, 0.5, 0.6]), t = R.pick([0.5, 0.6, 0.7, 0.8, 0.9]), f = R.pick([0.05, 0.1, 0.15, 0.2]);
+      var P = Math.round(n * pb), TP = Math.round(P * t), FP = Math.round((n - P) * f);
+      g.push({ n: n, P: P, TP: TP, S: TP + FP, s: (TP + FP) / n, tpr: TP / P, vpp: TP / (TP + FP) });
+    }
+    var ratio = Math.min(g[0].s, g[1].s) / Math.max(g[0].s, g[1].s);
+    return {
+      enonce: p('Groupe A : ' + g[0].n + ' candidats, dont ' + g[0].P + ' qualifiés ; l’outil en retient ' + g[0].S + ', dont ' + g[0].TP + ' qualifiés. Groupe B : ' + g[1].n + ' candidats, dont ' + g[1].P + ' qualifiés ; l’outil en retient ' + g[1].S + ', dont ' + g[1].TP + ' qualifiés. Calculer le ratio d’impact disparate et le taux de vrais positifs de chaque groupe.'),
+      champs: [num(ratio, '\\text{ratio}', 0.005), num(g[0].tpr, '\\text{TVP}_A', 0.005), num(g[1].tpr, '\\text{TVP}_B', 0.005)],
+      corrige: '\\[\\frac{' + g[0].S + '}{' + g[0].n + '}=' + tx(g[0].s, 3) + '\\qquad\\frac{' + g[1].S + '}{' + g[1].n + '}=' + tx(g[1].s, 3) + '\\qquad\\text{ratio}=\\frac{' + tx(Math.min(g[0].s, g[1].s), 3) + '}{' + tx(Math.max(g[0].s, g[1].s), 3) + '}\\approx ' + tx(ratio, 3) + '\\]' +
+        '\\[\\text{TVP}_A=\\frac{' + g[0].TP + '}{' + g[0].P + '}=' + tx(g[0].tpr, 3) + '\\qquad\\text{TVP}_B=\\frac{' + g[1].TP + '}{' + g[1].P + '}=' + tx(g[1].tpr, 3) + '\\]' +
+        p((ratio < 0.8 ? 'Le ratio est inférieur à 0,8 : selon la règle des quatre cinquièmes, l’écart de sélection appelle un examen.' : 'Le ratio est au moins égal à 0,8 : la règle des quatre cinquièmes ne signale pas d’écart de sélection.') +
+          ' Les valeurs prédictives positives valent \\(' + tx(g[0].vpp, 3) + '\\) et \\(' + tx(g[1].vpp, 3) + '\\)' + (Math.abs(g[0].tpr - g[1].tpr) < 1e-9 ? ' ; les taux de vrais positifs sont égaux, l’égalité des chances est respectée.' : ' ; les taux de vrais positifs diffèrent, l’égalité des chances n’est pas respectée.'))
     };
   } };
 

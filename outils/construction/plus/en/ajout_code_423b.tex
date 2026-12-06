@@ -1,0 +1,14 @@
+% page 4.2.3b
+\begin{code}
+Consider again the Mincer wage equation estimated on the \texttt{CPS1985} data, which explains the logarithm of the hourly wage by schooling, experience and its square. Its overall significance is tested, then its functional form with Ramsey's RESET test, which adds the squares and cubes of the fitted values to the model and tests whether their coefficients are zero:
+
+\begin{lstlisting}
+library(AER) # Données CPS1985, et lmtest pour resettest
+data("CPS1985")
+m <- lm(log(wage) ~ education + experience + I(experience^2), data = CPS1985)
+summary(m)$fstatistic # Test de significativité globale
+resettest(m, power = 2:3, type = "fitted") # Test RESET de Ramsey
+\end{lstlisting}
+
+The Fisher statistic of overall significance is 55.2 for $(3,530)$ degrees of freedom, with a $p$-value of the order of $10^{-31}$: the model is overall highly significant, even though its $R^2$ is only 0.24. The RESET test gives a statistic of 2.97 for $(2,528)$ degrees of freedom, that is a $p$-value of 0.052: the functional form is not rejected at the 5\% level, but only just. The test signals that non-linearities or omitted variables correlated with the fitted values could improve the model; adding the gender and union variables, which are highly significant, is one avenue.
+\end{code}

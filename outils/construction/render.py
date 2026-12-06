@@ -36,6 +36,7 @@ PAGES = d['pages']
 ENVS = {int(k): v for k, v in d['envs'].items()}
 LATEX_IMGS = d['latex_imgs']
 IMAGES = json.load(open(f'{W}/images.json'))
+from alt_images import ALT as ALT_IMAGES, ALT_LATEX
 MATH_IN = json.load(open(f'{W}/math_in.json'))
 MATH_OUT = json.load(open(f'{W}/math_out.json'))
 PROMOTE = set(json.load(open(f'{W}/promote.json')))
@@ -594,6 +595,8 @@ def tx(s):
             out.append('</p>' + _TEX.get((p[2:-2].strip(), True), H.escape(p)) + '<p>')
         else:
             t = H.escape(typo_text(p, k > 0), quote=False)
+            # noms de fichiers, de commandes et d'arguments écrits \texttt{…} dans les données : en police de code
+            t = re.sub(r'\\texttt\{([^{}]*)\}', lambda m: '<code>%s</code>' % m.group(1).replace('\\_', '_'), t)
             if k + 1 < len(parts) and parts[k + 1].startswith('\\(') and re.search(r'\s$', t) is None and t:
                 pass
             out.append(t)
@@ -747,6 +750,38 @@ TABNUM = [0]
 FIGC, TABC = {}, {}   # numérotation des figures et tableaux propre à chaque cours
 
 
+def alt_latex(kind, src):
+    """Texte alternatif d'une formule ou d'un schéma compilé depuis le LaTeX : le nom de la matrice
+    définie, ou les textes des nœuds du schéma (remplacés par la légende quand la figure en a une)."""
+    en = LANG == 'en'
+    if kind == 'math':
+        m = re.match(r'\s*(\\widehat\{)?\\textbf\{(\w+)\}(_\{?(\w+)\}?)?', src)
+        nom = (m.group(2) + (m.group(4) or '') + ((' hat' if en else ' chapeau') if m.group(1) else '')) if m else ''
+        return (('Matrix ' if en else 'Matrice ') + nom).strip()
+    for motif, fr_, en_ in ALT_LATEX:
+        if re.search(motif, src, flags=re.S):
+            return en_ if en else fr_
+    textes = []
+    for st in re.findall(r'\\node\b(.*?);', src, flags=re.S):
+        gr = re.findall(r'\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}', st)
+        if not gr:
+            continue
+        t = gr[-1]
+        t = t.replace('\\\\', ' ').replace('\\%', '%').replace('\\ ', ' ')
+        t = re.sub(r'\[\d+pt\]', ' ', t)
+        t = re.sub(r'\\(?:color|textcolor)\{[^{}]*\}', ' ', t)
+        t = re.sub(r'\\[a-zA-Z]+\*?', ' ', t)
+        t = re.sub(r'[{}$_^~]', ' ', t)
+        t = re.sub(r'\s+', ' ', t).strip(' .,;')
+        if len(t) > 1 and t not in textes and not re.fullmatch(r'[\d\s.,()+\-]+', t):
+            textes.append(t)
+    tete = 'Diagram' if en else 'Schéma'
+    corps = ('; ' if en else ' ; ').join(textes)
+    if len(corps) > 300:
+        corps = corps[:300].rsplit(' ', 1)[0] + '…'
+    return tete + (': ' if en else ' : ') + corps if corps else tete
+
+
 def img_tag(src, style):
     if src.startswith('ZZLATEXIMG'):
         k = int(src[len('ZZLATEXIMG'):])
@@ -761,7 +796,8 @@ def img_tag(src, style):
             st = ' style="width:%dpx"' % round(w * (1.9 if kind == 'math' else 1.45))
         except (OSError, AttributeError, ValueError):
             pass
-        img = '<img class="%s" src="../assets/img/latex/latex-%d.svg" alt="" loading="lazy"%s>' % (cls, k, st)
+        img = '<img class="%s" src="../assets/img/latex/latex-%d.svg" alt="%s" loading="lazy"%s>' % (
+            cls, k, H.escape(alt_latex(kind, LATEX_IMGS[k][1])), st)
         # formule compilée en image : jamais réduite (même taille que les formules KaTeX) ; trop large, elle défile
         return '<span class="math-svg-defile">%s</span>' % img if kind == 'math' else img
     out = IMAGES.get(src)
@@ -771,7 +807,8 @@ def img_tag(src, style):
     m = re.search(r'width:\s*([\d.]+)\s*cm', style or '')
     if m:
         st = ' style="width:%dpx"' % round(float(m.group(1)) * 55)
-    return '<img src="../assets/img/cours/%s" alt="" loading="lazy"%s>' % (out, st)
+    alt = ALT_IMAGES.get(out, ('', ''))[LANG == 'en']
+    return '<img src="../assets/img/cours/%s" alt="%s" loading="lazy"%s>' % (out, H.escape(alt), st)
 
 
 def numeroter_titres(soup, p):
@@ -988,6 +1025,16 @@ def process_page(p):
             FIGNUM[0] += 1
             FIGC[p['course']] = FIGC.get(p['course'], 0) + 1
             f['data-num'] = str(FIGC[p['course']])
+            # schéma compilé depuis le LaTeX : sa légende lui sert de texte alternatif
+            im = f.find('img', class_='figure-latex')
+            if im is not None:
+                cc = BeautifulSoup(str(cap), 'html.parser')
+                for x in cc.select('.katex-html'):
+                    x.decompose()
+                for x in cc.select('.katex-mathml'):
+                    an = x.find('annotation')
+                    x.replace_with(' %s ' % (an.get_text() if an else ''))
+                im['alt'] = re.sub(r'\s+', ' ', cc.get_text(' ', strip=True)).strip()
             b = soup.new_tag('b')
             b.string = _('Figure') + ' %d. ' % FIGC[p['course']]
             cap.insert(0, b)
@@ -1382,7 +1429,11 @@ FIG_TITRES = {'mco-carres': 'Somme des carrés des résidus selon la pente',
               'triangle-ar2': 'AR(2) : triangle de stationnarité et autocorrélations',
               'irf-var': 'Fonctions de réponse d’un VAR(1)',
               'cointegration': 'Cointégration et force de rappel',
-              'arch-queues': 'ARCH(1) : des queues plus épaisses que la loi normale'}
+              'arch-queues': 'ARCH(1) : des queues plus épaisses que la loi normale',
+              'plan-regression': 'Le plan de régression en trois dimensions',
+              'levier-mahalanobis': 'Le levier, une distance au centre du nuage des régresseurs',
+              'frisch-waugh': 'Toutes choses égales par ailleurs : le nuage partiel de Frisch-Waugh-Lovell',
+              'criteres-information': 'Choisir le nombre de régresseurs avec l’AIC et le BIC'}
 FIG_TITRES = {k: _(v) for k, v in FIG_TITRES.items()}
 
 # Emplacement des figures interactives dans le fil du texte : (page, figure) -> (balise, rang), la figure
@@ -1431,6 +1482,10 @@ FIG_PLACE = {
     ('2.4.3', 'gauss-markov'): ('details', 1),
     ('2.6.4', 'logistique'): ('p', 2),
     ('3.1.1', 'biais-omission'): ('p', 3),
+    ('3.1.2', 'plan-regression'): ('p', 1),
+    ('3.2.3', 'levier-mahalanobis'): ('apres-texte', 'il s’agit là d’une règle arbitraire et empirique'),
+    ('3.7.2', 'frisch-waugh'): ('p', 2),
+    ('3.7.4', 'criteres-information'): ('p', 2),
     ('2.1.3', 'hetero-3d'): ('apres-texte', 'est homogène sur tout le spectre'),
     ('3.5.2', 'mcp'): ('p', 4),
     ('3.5.3', 'autocorrelation'): ('p', 2),

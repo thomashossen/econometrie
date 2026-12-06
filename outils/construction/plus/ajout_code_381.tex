@@ -1,0 +1,16 @@
+% page 3.8.1
+\begin{code}
+On estime, sur la base \texttt{CPS1985}, une équation de salaire de Mincer, qui explique le logarithme du salaire horaire par la durée des études, l'expérience et son carré, et l'on y ajoute une variable dichotomique de genre. Dans un second modèle, on laisse le rendement des études différer entre les femmes et les hommes, en ajoutant le produit de la variable de genre et de la durée des études :
+
+\begin{lstlisting}
+library(AER)
+data("CPS1985")
+m <- lm(log(wage) ~ education + experience + I(experience^2) + gender, data = CPS1985)
+summary(m)$coefficients
+100 * (exp(coef(m)["genderfemale"]) - 1) # Écart de salaire femmes-hommes, en %
+mi <- lm(log(wage) ~ education + experience + I(experience^2) + gender + gender:education, data = CPS1985)
+summary(mi)$coefficients # Interaction : rendement de l'éducation selon le genre
+\end{lstlisting}
+
+À études et expérience égales, les femmes gagnent en moyenne 25,7 points de logarithme de moins que les hommes, soit un salaire inférieur de $100\left(1-\exp(-0{,}257)\right)\approx 22{,}7~\%$ ; l'effet est très significatif, avec une statistique de Student de $-6{,}64$. Dans le modèle avec interaction, le rendement d'une année d'études vaut 7,6~\% pour les hommes et $7{,}6+3{,}8=11{,}4~\%$ pour les femmes, et l'interaction est significative au niveau de 5~\%. L'écart de salaire dépend alors de la durée des études : il vaut $-0{,}754+0{,}038\times 12\approx -0{,}30$ pour 12 ans d'études et $-0{,}754+0{,}038\times 16\approx -0{,}14$ pour 16 ans. Le coefficient de la variable de genre seule, $-0{,}754$, correspond à un salarié qui n'aurait pas étudié du tout : comme pour la constante, il ne s'interprète pas isolément.
+\end{code}

@@ -1,0 +1,18 @@
+% page 4.3.2
+\begin{code}
+La base \texttt{USMacroG} rassemble des séries macroéconomiques trimestrielles américaines de 1950 à 2000. On estime une fonction de consommation, qui explique le logarithme de la consommation réelle par celui du revenu disponible réel, puis l'on teste l'autocorrélation des perturbations par les tests de Durbin-Watson, de Breusch-Godfrey à l'ordre 4 et de Ljung-Box à l'ordre 8 :
+
+\begin{lstlisting}
+library(AER) # Données USMacroG, et lmtest
+data("USMacroG")
+conso <- lm(log(consumption) ~ log(dpi), data = USMacroG) # Fonction de consommation, 1950-2000
+summary(conso)$coefficients
+r <- resid(conso)
+cor(r[-1], r[-length(r)]) # Autocorrélation d'ordre 1 des résidus
+dwtest(conso) # Test de Durbin-Watson
+bgtest(conso, order = 4) # Test de Breusch-Godfrey à l'ordre 4
+Box.test(r, lag = 8, type = "Ljung-Box") # Test de Ljung-Box
+\end{lstlisting}
+
+L'élasticité de la consommation au revenu est estimée à 1,003, avec une statistique de Student de 338 ; mais ces résultats sont trompeurs. Le coefficient d'autocorrélation d'ordre 1 des résidus vaut 0,905, et la statistique de Durbin-Watson, 0,186, est très inférieure à la borne inférieure tabulée, voisine de 1,76 pour 204 observations et un régresseur : l'absence d'autocorrélation est nettement rejetée. Le test de Breusch-Godfrey, valable même en présence de variables retardées, donne une statistique de 171 pour 4 degrés de liberté, et celui de Ljung-Box une statistique de 799 pour 8 degrés de liberté. Avec des perturbations aussi persistantes, les erreurs-types usuelles sous-estiment fortement l'incertitude, comme le montre la page~\lien{4.4.4} ; la régression de deux séries en niveau, toutes deux tendancielles, doit en outre faire craindre une régression fallacieuse, que l'étude de la cointégration (page~\lien{6.4.2}) permet de trancher.
+\end{code}

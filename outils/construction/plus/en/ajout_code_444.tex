@@ -1,0 +1,18 @@
+% page 4.4.4
+\begin{code}
+The usual and robust standard errors of two regressions already studied are compared: the regression of the hourly wage in levels on schooling and experience (\texttt{CPS1985} data), whose disturbances are heteroscedastic, with the White estimator; and the American consumption function (\texttt{USMacroG} data), whose disturbances are strongly autocorrelated, with the Newey-West estimator with 4 lags:
+
+\begin{lstlisting}
+library(AER) # Données, lmtest et sandwich
+data("CPS1985")
+niveau <- lm(wage ~ education + experience, data = CPS1985)
+coeftest(niveau) # Erreurs-types usuelles
+coeftest(niveau, vcov = vcovHC(niveau, type = "HC1")) # Robustes à l'hétéroscédasticité
+data("USMacroG")
+conso <- lm(log(consumption) ~ log(dpi), data = USMacroG)
+coeftest(conso)
+coeftest(conso, vcov = NeweyWest(conso, lag = 4, prewhite = FALSE)) # Newey-West
+\end{lstlisting}
+
+For the wage regression, the White estimator, here with the \texttt{HC1} degrees of freedom correction, raises the standard error of the schooling coefficient from 0.081 to 0.088, that is by 8\%: heteroscedasticity is real but moderate, and all conclusions are unchanged. For the consumption function, the Newey-West estimator multiplies the standard errors by 2.3: that of the elasticity rises from 0.0030 to 0.0070, and the Student statistic falls from 338 to 144. The elasticity remains highly significant, but the example shows how misleading the usual standard errors can be with persistent time series. The estimated coefficients themselves are identical: robust standard errors correct inference without changing estimation.
+\end{code}

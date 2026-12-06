@@ -1,0 +1,18 @@
+% page 3.6.1
+\begin{code}
+La base \texttt{CPS1985} donne, pour chaque salarié, l'âge, la durée des études et l'expérience professionnelle. Or l'expérience y est une expérience \emph{potentielle}, calculée comme l'âge diminué de la durée des études et de 6 ans. On le vérifie, puis l'on compare la régression du salaire sur les études et l'expérience à celle qui ajoute l'âge, et l'on calcule les facteurs d'inflation de la variance :
+
+\begin{lstlisting}
+library(AER) # Données CPS1985, et vif
+data("CPS1985")
+table(CPS1985$age - CPS1985$education - 6 - CPS1985$experience) # Expérience potentielle
+cor(CPS1985[, c("education", "experience", "age")])
+m2 <- lm(wage ~ education + experience, data = CPS1985)
+m3 <- lm(wage ~ education + experience + age, data = CPS1985)
+summary(m2)$coefficients
+summary(m3)$coefficients
+vif(m3) # Facteurs d'inflation de la variance
+\end{lstlisting}
+
+La relation $\text{expérience}=\text{âge}-\text{études}-6$ est vérifiée pour 533 salariés sur 534 ; une seule observation, probablement entachée d'une erreur de saisie, s'en écarte. La matrice $\textbf{X}^T\textbf{X}$ reste donc inversible, mais de justesse : la corrélation entre l'âge et l'expérience vaut 0,978, et les facteurs d'inflation de la variance atteignent 230 pour les études, 5~148 pour l'expérience et 4~611 pour l'âge. Les conséquences sont spectaculaires : l'erreur-type du coefficient des études passe de 0,081 à 1,155, et plus aucun coefficient n'est significatif, alors que le $R^2$ est inchangé. Les estimations ponctuelles restent proches des précédentes, mais elles sont devenues très instables : retirer ou corriger la seule observation atypique ferait de la matrice $\textbf{X}^T\textbf{X}$ une matrice non inversible. La solution est ici évidente : l'âge n'apporte aucune information que les études et l'expérience ne contiennent déjà, et il faut le retirer du modèle.
+\end{code}

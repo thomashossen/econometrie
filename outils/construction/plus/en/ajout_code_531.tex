@@ -1,0 +1,19 @@
+% page 5.3.1
+\begin{code}
+A probit model of women's labour force participation (\texttt{PSID1976} data), explained by years of schooling, experience and the number of children under 6, is estimated by maximum likelihood. The log-likelihood is maximised numerically with the \texttt{optim} function, then the results are compared with those of the \texttt{glm} function:
+
+\begin{lstlisting}
+library(AER)
+data("PSID1976")
+y <- as.numeric(PSID1976$participation == "yes")
+X <- cbind(1, PSID1976$education, PSID1976$experience, PSID1976$youngkids)
+moins_logvr <- function(b) { p <- pnorm(X %*% b); -sum(y * log(p) + (1 - y) * log(1 - p)) } # Opposé de la log-vraisemblance
+opt <- optim(rep(0, 4), moins_logvr, method = "BFGS", hessian = TRUE) # Maximisation numérique
+et <- sqrt(diag(solve(opt$hessian))) # Erreurs-types : inverse de la hessienne
+probit <- glm(y ~ X[, -1], family = binomial(link = "probit"))
+round(cbind(mv = opt$par, et = et, glm = coef(probit), et_glm = sqrt(diag(vcov(probit)))), 4)
+c(logvr = -opt$value, logLik(probit))
+\end{lstlisting}
+
+Numerical maximisation and the \texttt{glm} function give the same estimates, for instance 0.122 for schooling and $-0{,}486$ for young children, and the same maximum log-likelihood, $-442{,}8$. The standard errors, square roots of the diagonal terms of the inverse of the negative Hessian, are very close, for instance 0.285 against 0.284 for the constant and 0.099 against 0.098 for young children: \texttt{glm} computes them from the expected Fisher information, \texttt{optim} from the observed Hessian, and both are consistent estimators of the same asymptotic variance. Maximum likelihood has no explicit expression for the probit: an optimisation algorithm finds it, and its convergence should be checked, in particular when the regressors have very different scales.
+\end{code}

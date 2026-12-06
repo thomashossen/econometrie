@@ -1,0 +1,17 @@
+% page 5.2.2c
+\begin{code}
+Using the \texttt{PSID1976} data of \citet{Mroz1987} again, the return to education is estimated for the 428 women whose wage is observed. Years of schooling are suspected of endogeneity, since they are correlated with unobserved abilities that also influence wages. They are instrumented by the years of schooling of the mother and of the father, and two-stage least squares, computed with the \texttt{ivreg} function, are compared with ordinary least squares:
+
+\begin{lstlisting}
+library(AER) # Données PSID1976 et ivreg
+data("PSID1976")
+actives <- subset(PSID1976, participation == "yes") # Femmes dont le salaire est observé
+mco <- lm(log(wage) ~ education + experience + I(experience^2), data = actives)
+dmc <- ivreg(log(wage) ~ education + experience + I(experience^2) |
+  experience + I(experience^2) + meducation + feducation, data = actives)
+coef(summary(mco))["education", ]
+summary(dmc, diagnostics = TRUE)
+\end{lstlisting}
+
+Ordinary least squares estimate the return to a year of schooling at 10.7\%, with a standard error of 1.4 points; two-stage least squares estimate it at 6.1\%, with a standard error of 3.1 points, more than twice as large, and the effect is only significant at the 10\% level. The fall is consistent with ability bias, which inflates the ordinary least squares estimator. The diagnostics shed light on this result. The first-stage Fisher statistic is 55.4: the instruments are relevant, well above the usual threshold of 10. The Wu-Hausman test gives a $p$-value of 0.095: the gap between the two estimators is only significant at the 10\% level, and ordinary least squares, which are more precise, are not clearly disqualified. The Sargan test ($p$-value of 0.54) does not reject the validity of the instruments; it assumes, however, that at least one of the two is valid, which is debatable, since parents' education may directly influence wages through social background.
+\end{code}

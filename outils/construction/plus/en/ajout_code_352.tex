@@ -1,0 +1,17 @@
+% page 3.5.2
+\begin{code}
+Consider again the regression of the hourly wage on schooling and experience (\texttt{CPS1985} data), whose disturbances are probably heteroscedastic: the dispersion of wages increases with their level. Feasible generalised least squares are implemented by modelling the variance of the disturbances as an exponential function of the regressors: the logarithm of the squared residuals is regressed on the regressors, then each observation is weighted by the inverse of its estimated variance:
+
+\begin{lstlisting}
+library(AER) # Données CPS1985, et lmtest pour coeftest
+data("CPS1985")
+mco <- lm(wage ~ education + experience, data = CPS1985)
+aux <- lm(log(resid(mco)^2) ~ education + experience, data = CPS1985) # Modèle de la variance
+poids <- 1 / exp(fitted(aux)) # Inverses des variances estimées
+mcqg <- lm(wage ~ education + experience, data = CPS1985, weights = poids) # MCQG
+coeftest(mco)
+coeftest(mcqg)
+\end{lstlisting}
+
+Feasible generalised least squares reduce the standard errors by about 10\% (from 0.081 to 0.072 for schooling), in line with their greater efficiency. The schooling coefficient falls noticeably, from 0.93 to 0.74: high-variance observations, highly educated employees with high and dispersed wages, weigh less in the estimation. Under the assumptions of the model, both estimators are unbiased and the gap should remain within the margins of error; such a marked gap is a sign of misspecification of the functional form, which taking the logarithm of the wage partly corrects. In the auxiliary regression, both regressors are highly significant: the variance of the disturbances increases with schooling and with experience.
+\end{code}

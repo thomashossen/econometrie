@@ -1,0 +1,228 @@
+\chapter{Les fondements de l'IA générative}
+
+\noindent Un modèle de langage génératif ne fait qu'une chose: à partir d'un texte, il calcule la probabilité de chaque suite possible, choisit un mot, l'ajoute au texte et recommence. Cette mécanique, simple dans son principe, repose sur quatre idées que ce chapitre présente dans l'ordre où le modèle les met en œuvre. La première section montre comment un texte devient une suite de nombres: les \textbf{tokens}, puis les \textbf{plongements}, des vecteurs qui représentent le sens. La deuxième décrit l'architecture qui transforme ces vecteurs, le \textbf{Transformer}, et son ingrédient central, le \textbf{mécanisme d'attention}. La troisième explique comment le modèle apprend, par la prédiction du mot suivant sur d'immenses corpus, comment on en fait un assistant utile, et comment il produit un texte, ce qui éclaire au passage ses erreurs. Les chapitres suivants, consacrés à l'usage des modèles, s'appuient sur ces notions.
+
+\section{Du texte aux nombres}
+
+\noindent Un réseau de neurones ne calcule que sur des nombres. Avant tout traitement, le texte est donc découpé en unités élémentaires, les tokens, puis chaque token est remplacé par un vecteur de nombres réels, son plongement. Ces deux étapes déterminent ce que le modèle peut voir du texte, et expliquent plusieurs de ses comportements.
+
+\subsection{Les tokens}
+
+\subsubsection{Découper le texte}
+
+Un \textbf{token} est une unité de texte: un mot courant, un morceau de mot, un signe de ponctuation ou une espace suivie de quelques lettres. Le modèle dispose d'un \textbf{vocabulaire} fixé une fois pour toutes, une liste de tokens numérotés, dont la taille varie de quelques dizaines de milliers à environ deux cent mille entrées selon les modèles. Le découpage d'un texte en tokens, la \textbf{tokenisation}, transforme la phrase en une suite d'entiers, les numéros de ses tokens dans le vocabulaire. C'est sur cette suite que le modèle travaille, et c'est elle qui est facturée par les fournisseurs (\lien{IA2.2.1}).
+
+Pourquoi ne pas découper simplement en mots? Parce qu'une langue compte des millions de formes: conjugaisons, accords, noms propres, fautes de frappe, mots composés. Un vocabulaire de mots serait gigantesque, et tout mot absent serait illisible. Pourquoi ne pas découper en caractères? Parce que les textes deviendraient très longs, alors que le coût de calcul d'un modèle croît avec la longueur du texte (\lien{IAF.2.1}). Les tokens sont un compromis: les mots fréquents forment un seul token, les mots rares se décomposent en morceaux plus courts, et n'importe quel texte reste représentable, au besoin lettre par lettre. En anglais, un token correspond en moyenne à trois ou quatre caractères, soit environ trois quarts de mot; le français, moins présent dans les corpus qui servent à construire les vocabulaires, demande en général un peu plus de tokens pour le même contenu.
+
+\subsubsection{L'algorithme de fusion des paires}
+
+Le vocabulaire est construit automatiquement à partir d'un grand corpus, le plus souvent par l'algorithme de \textbf{fusion des paires d'octets} (\emph{byte pair encoding}, BPE), adapté au traitement du langage par \citet{Sennrich2016}. On part d'un vocabulaire réduit aux caractères, puis on répète la même opération: compter, dans tout le corpus, les paires de symboles adjacents, et fusionner la paire la plus fréquente en un nouveau symbole, ajouté au vocabulaire. On s'arrête lorsque le vocabulaire atteint la taille voulue.
+
+Considérons un corpus réduit à trois mots, avec leur nombre d'occurrences: \og bas\fg{} (4 fois), \og basse\fg{} (2 fois) et \og as\fg{} (3 fois). Au départ, chaque mot est une suite de caractères. Les paires adjacentes sont \og b a\fg{}, présente $4+2=6$ fois, \og a s\fg{}, présente $4+2+3=9$ fois, \og s s\fg{} et \og s e\fg{}, présentes 2 fois chacune. La paire la plus fréquente, \og a s\fg, est fusionnée: les mots deviennent \og b as\fg, \og b as s e\fg{} et \og as\fg. On recompte: la paire \og b as\fg{} apparaît $4+2=6$ fois, plus que toutes les autres, et devient le symbole \og bas\fg. Après deux fusions, le vocabulaire contient donc les tokens \og as\fg{} et \og bas\fg, et le mot \og basse\fg{} se découpe en \og bas\fg, \og s\fg, \og e\fg. Sur un vrai corpus, des dizaines de milliers de fusions produisent des tokens pour les mots et les morceaux de mots les plus fréquents.
+
+\subsubsection{Conséquences pratiques}
+
+La tokenisation explique plusieurs comportements surprenants des modèles. Un modèle ne voit pas les lettres d'un mot formé d'un seul token: compter les lettres d'un mot, l'écrire à l'envers ou trouver une rime lui est plus difficile qu'il n'y paraît. Les nombres sont découpés en morceaux de quelques chiffres, ce qui complique le calcul exact sur de grands nombres; c'est pourquoi les assistants confient de plus en plus les calculs à un outil (\lien{IA4.3.3}). Enfin, la longueur d'un texte en tokens, et non en mots, détermine à la fois son coût et son encombrement de la fenêtre de contexte (\lien{IA2.1.2}): un texte truffé de termes techniques, de chiffres ou de code compte plus de tokens qu'un texte courant de même longueur.
+
+\begin{synthese}
+Le texte est découpé en {tokens}, des mots ou morceaux de mots pris dans un vocabulaire de quelques dizaines à quelques centaines de milliers d'entrées, construit par fusion des paires les plus fréquentes (BPE). Un token vaut en moyenne trois ou quatre caractères en anglais, un peu moins en français. Le découpage explique que les modèles peinent à compter des lettres ou à calculer sur de grands nombres, et que le coût d'un texte se mesure en tokens.
+\end{synthese}
+
+\subsection{Les plongements}
+
+\subsubsection{Un vecteur pour chaque token}
+
+Une fois le texte découpé, chaque token est remplacé par un \textbf{plongement} (\emph{embedding}): un vecteur de $d$ nombres réels, avec $d$ de l'ordre de quelques milliers dans les grands modèles. Ces vecteurs sont rangés dans une matrice $\textbf{E}$ à $|V|$ lignes et $d$ colonnes, où $|V|$ est la taille du vocabulaire: le plongement du token numéro $i$ est la $i$-ème ligne de $\textbf{E}$. Avec $|V|=100\,000$ et $d=4\,096$, cette seule matrice compte $409{,}6$ millions de paramètres. Ses coefficients ne sont pas choisis à la main: ils sont appris pendant l'entraînement, comme tous les autres paramètres du modèle.
+
+L'apprentissage donne une géométrie à cet espace: deux tokens employés dans des contextes semblables reçoivent des vecteurs proches. C'est l'\textbf{hypothèse distributionnelle} de la linguistique, selon laquelle le sens d'un mot se déduit des mots qui l'entourent. On mesure la proximité de deux plongements $\textbf{u}$ et $\textbf{v}$ par leur \textbf{similarité cosinus}, le cosinus de l'angle qu'ils forment:
+$$\cos(\textbf{u},\textbf{v})=\dfrac{\textbf{u}^T\textbf{v}}{\Vert\textbf{u}\Vert\,\Vert\textbf{v}\Vert}$$
+Elle vaut 1 pour deux vecteurs de même direction, 0 pour deux vecteurs orthogonaux et $-1$ pour deux vecteurs opposés. La même mesure sert à retrouver les passages pertinents d'un document dans la génération augmentée par récupération (\lien{IA3.3.1}).
+
+\subsubsection{Des directions qui ont un sens}
+
+\citet{Mikolov2013} ont montré que, dans un espace de plongements bien entraîné, certaines directions correspondent à des relations de sens. La différence entre les vecteurs de \og roi\fg{} et de \og homme\fg{} est proche de la différence entre ceux de \og reine\fg{} et de \og femme\fg, si bien que le vecteur le plus proche de $\textbf{v}_{\text{roi}}-\textbf{v}_{\text{homme}}+\textbf{v}_{\text{femme}}$ est souvent celui de \og reine\fg. De même, la différence entre un pays et sa capitale se retrouve, à peu près, d'un couple à l'autre. Ces régularités ne sont qu'approximatives, mais elles montrent que l'espace des plongements encode une part de la structure du langage sans qu'aucune règle n'ait été écrite.
+
+\subsubsection{Le contexte et la position}
+
+Le plongement initial d'un token est le même dans toutes les phrases: \og avocat\fg{} reçoit le même vecteur au tribunal et au marché. Ce sont les couches du Transformer, présentées à la section suivante, qui modifient ces vecteurs en fonction des tokens voisins: à la sortie du modèle, chaque position porte un \textbf{plongement contextuel}, qui distingue l'avocat de la plaidoirie de celui de la salade.
+
+Il reste une information à fournir: l'ordre des tokens. Le mécanisme d'attention, on le verra, traite les tokens comme un ensemble et ignore leur ordre; or \og le chat mange la souris\fg{} et \og la souris mange le chat\fg{} n'ont pas le même sens. On ajoute donc à chaque plongement une information de \textbf{position}: un vecteur qui dépend du rang du token dans le texte, défini par des fonctions sinusoïdales dans l'article fondateur de \citet{Vaswani2017}, appris ou encore appliqué sous forme de rotation dans les modèles plus récents.
+
+\begin{synthese}
+Chaque token est représenté par un {plongement}, un vecteur de quelques milliers de nombres appris pendant l'entraînement, de sorte que les tokens employés dans des contextes semblables aient des vecteurs proches au sens de la similarité cosinus. Certaines directions de cet espace correspondent à des relations de sens. Les couches du modèle rendent ces vecteurs dépendants du contexte, et une information de position indique l'ordre des tokens.
+\end{synthese}
+
+\section{L'architecture Transformer}
+
+\noindent Les modèles de langage actuels reposent presque tous sur l'architecture \textbf{Transformer}, introduite par \citet{Vaswani2017} pour la traduction automatique. Elle transforme la suite des plongements par une succession de couches identiques, dont l'ingrédient essentiel permet à chaque token de puiser de l'information dans tous les autres: le mécanisme d'attention.
+
+\subsection{Le mécanisme d'attention}
+
+\subsubsection{Requêtes, clefs et valeurs}
+
+Considérons un texte de $n$ tokens, dont les vecteurs, de dimension $d$, forment les lignes d'une matrice $\textbf{X}$ à $n$ lignes et $d$ colonnes. Pour comprendre le mot \og il\fg{} dans \og Le chat a mangé la souris, puis il s'est endormi\fg, il faut savoir à quel nom il renvoie: le vecteur de \og il\fg{} doit aller chercher de l'information dans celui de \og chat\fg. L'attention organise cette recherche comme une consultation de base de données. Chaque token formule une \textbf{requête} (\emph{query}), chaque token expose une \textbf{clef} (\emph{key}) qui indique ce qu'il contient, et chaque token fournit une \textbf{valeur} (\emph{value}), l'information transmise s'il est retenu. Requêtes, clefs et valeurs s'obtiennent en multipliant $\textbf{X}$ par trois matrices de paramètres appris, $\textbf{W}_Q$, $\textbf{W}_K$ et $\textbf{W}_V$, à $d$ lignes et $d_k$ colonnes:
+$$\textbf{Q}=\textbf{X}\textbf{W}_Q\qquad\textbf{K}=\textbf{X}\textbf{W}_K\qquad\textbf{V}=\textbf{X}\textbf{W}_V$$
+
+\begin{defi}[Attention par produit scalaire normalisé]
+Soit $n$ et $d_k$ deux entiers naturels non nuls, et $\textbf{Q}$, $\textbf{K}$, $\textbf{V}$ trois matrices réelles à $n$ lignes et $d_k$ colonnes, dont on note $\textbf{q}_i$, $\textbf{k}_j$ et $\textbf{v}_j$ les lignes. Pour tous entiers $i$ et $j$ compris entre 1 et $n$, on appelle \emph{score} de $j$ pour $i$ le réel $s_{i,j}:=\textbf{q}_i^T\textbf{k}_j/\sqrt{d_k}$ et \emph{poids d'attention} le réel:
+$$a_{i,j}:=\dfrac{\exp(s_{i,j})}{\sum_{\ell=1}^n\exp(s_{i,\ell})}$$
+La sortie de l'attention pour le token $i$ est le vecteur $\textbf{z}_i:=\sum_{j=1}^n a_{i,j}\textbf{v}_j$. Sous forme matricielle, la matrice des sorties s'écrit $\textbf{Z}=\text{softmax}\left(\textbf{Q}\textbf{K}^T/\sqrt{d_k}\right)\textbf{V}$, la fonction softmax s'appliquant à chaque ligne.
+\end{defi}
+
+\begin{prop}[Propriétés des poids d'attention]
+Avec les notations de la définition précédente, pour tout entier $i$ compris entre 1 et $n$, les poids $a_{i,1},\ldots,a_{i,n}$ sont strictement positifs et de somme 1: la sortie $\textbf{z}_i$ est une moyenne pondérée des valeurs $\textbf{v}_1,\ldots,\textbf{v}_n$. Si de plus les coordonnées de $\textbf{q}_i$ et de $\textbf{k}_j$ sont des variables aléatoires indépendantes, centrées et de variance 1, alors le score $s_{i,j}$ est centré et de variance 1.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Positivité.} Pour tout $j$, $\exp(s_{i,j})>0$, et le dénominateur est une somme de termes strictement positifs: $a_{i,j}>0$.
+\item \textsc{Somme.} Les poids $a_{i,1},\ldots,a_{i,n}$ ont le même dénominateur, égal à la somme de leurs numérateurs: leur somme vaut 1, et $\textbf{z}_i$ est une combinaison convexe des $\textbf{v}_j$.
+\item \textsc{Variance du score.} On note $q_\ell$ et $k_\ell$ les coordonnées de $\textbf{q}_i$ et de $\textbf{k}_j$. Par indépendance, $\E{q_\ell k_\ell}=\E{q_\ell}\,\E{k_\ell}=0$ et $\text{\textbf{Var}}(q_\ell k_\ell)=\E{q_\ell^2}\,\E{k_\ell^2}=1$. Les $d_k$ produits $q_\ell k_\ell$ sont indépendants, donc $\textbf{q}_i^T\textbf{k}_j$ est centré de variance $d_k$, et $s_{i,j}$, divisé par $\sqrt{d_k}$, est centré de variance 1.
+\end{itemize}
+\end{proof}
+
+La division par $\sqrt{d_k}$ n'est donc pas un détail: sans elle, les scores auraient un écart-type de l'ordre de $\sqrt{d_k}$, soit 8 pour $d_k=64$, la fonction softmax donnerait un poids presque égal à 1 au plus grand score et presque nul aux autres, et l'apprentissage, qui ajuste les poids par petites touches, serait paralysé.
+
+\subsubsection{Un exemple chiffré}
+
+Prenons trois tokens et supposons que les scores du premier soient $s_{1,1}=2$, $s_{1,2}=1$ et $s_{1,3}=0$. Les exponentielles valent $\mathrm{e}^2\approx 7{,}389$, $\mathrm{e}^1\approx 2{,}718$ et $\mathrm{e}^0=1$, de somme $11{,}107$. Les poids d'attention sont donc $a_{1,1}\approx 0{,}665$, $a_{1,2}\approx 0{,}245$ et $a_{1,3}\approx 0{,}090$: le premier token retient surtout sa propre valeur, un quart de celle du deuxième et un dixième de celle du troisième. Si les valeurs sont les vecteurs à deux coordonnées $\textbf{v}_1=(1,0)$, $\textbf{v}_2=(0,1)$ et $\textbf{v}_3=(1,1)$, la sortie vaut $\textbf{z}_1\approx(0{,}665+0{,}090,\ 0{,}245+0{,}090)=(0{,}755,\ 0{,}335)$. Ajouter 1 à tous les scores ne change rien: les exponentielles sont toutes multipliées par $\mathrm{e}$, et leur rapport est inchangé. Seuls comptent les écarts entre scores.
+
+\subsubsection{Masque causal et têtes multiples}
+
+Un modèle qui génère du texte ne doit pas regarder l'avenir: pour prédire le token $i+1$, le token $i$ ne peut consulter que les tokens $1,\ldots,i$. On impose donc un \textbf{masque causal}: on remplace les scores $s_{i,j}$ par $-\infty$ pour $j>i$, de sorte que les poids correspondants sont nuls. La matrice des poids d'attention est alors triangulaire inférieure.
+
+Une seule attention ne capte qu'un type de relation à la fois. Le Transformer en calcule plusieurs en parallèle, les \textbf{têtes} (\emph{heads}): chacune a ses propres matrices $\textbf{W}_Q$, $\textbf{W}_K$ et $\textbf{W}_V$, et peut se spécialiser, l'une dans le lien entre un pronom et son antécédent, une autre dans l'accord du verbe avec son sujet, une troisième dans la position relative des tokens. Avec $h$ têtes de dimension $d_k=d/h$, les sorties sont mises bout à bout puis multipliées par une dernière matrice $\textbf{W}_O$, carrée d'ordre $d$. Le coût de l'attention croît comme le carré de la longueur du texte, puisque chaque token calcule un score avec tous les autres: doubler la longueur du contexte multiplie ce coût par quatre, ce qui explique que la fenêtre de contexte soit limitée et que les longs contextes soient facturés plus cher.
+
+\begin{synthese}
+L'attention permet à chaque token de puiser de l'information dans les autres: il compare sa {requête} aux {clefs} de tous les tokens par des produits scalaires divisés par $\sqrt{d_k}$, transforme ces scores en poids positifs de somme 1 par la fonction softmax, et reçoit la moyenne pondérée des {valeurs}. Un masque causal interdit de regarder les tokens suivants, et plusieurs têtes captent plusieurs relations à la fois. Le coût de l'attention croît comme le carré de la longueur du texte.
+\end{synthese}
+
+\subsection{Le bloc Transformer}
+
+\subsubsection{Une couche du modèle}
+
+Un Transformer empile $L$ couches identiques dans leur forme, de quelques dizaines à plus d'une centaine selon la taille du modèle. Chaque couche, ou \textbf{bloc}, applique successivement deux traitements à la suite des vecteurs. Le premier est l'attention multi-têtes: chaque token y recueille de l'information auprès des autres. Le second est un petit réseau de neurones, le \textbf{réseau à propagation directe} (\emph{feed-forward}), appliqué à chaque token séparément: il projette le vecteur dans un espace de dimension plus grande, en général $4d$, applique une fonction non linéaire, puis revient en dimension $d$. On considère souvent que l'attention fait circuler l'information entre les tokens, et que le réseau à propagation directe la traite et y stocke une grande partie des connaissances apprises.
+
+Deux dispositifs rendent l'empilement possible. Les \textbf{connexions résiduelles} ajoutent à la sortie de chaque traitement le vecteur qui y est entré: si $\textbf{x}$ est le vecteur d'un token, la couche calcule $\textbf{x}+\text{Attention}(\textbf{x})$, puis ajoute de même la sortie du réseau à propagation directe. Chaque couche n'apporte ainsi qu'une correction au vecteur, et l'information circule sans se perdre à travers des dizaines de couches. La \textbf{normalisation} recentre et réduit chaque vecteur avant chaque traitement, ce qui stabilise l'apprentissage.
+
+\subsubsection{De la dernière couche à la probabilité du token suivant}
+
+À la sortie de la dernière couche, le vecteur de la dernière position résume tout le texte qui précède. Il est multiplié par une matrice à $d$ lignes et $|V|$ colonnes, ce qui donne un score, ou \textbf{logit}, pour chaque token du vocabulaire. La fonction softmax transforme ces $|V|$ logits en une loi de probabilité: c'est la prédiction du modèle pour le token suivant. Un modèle de langage génératif n'est donc rien d'autre qu'une fonction qui, à tout début de texte, associe une loi de probabilité sur son vocabulaire.
+
+\subsubsection{Compter les paramètres}
+
+La taille d'un modèle se mesure par son nombre de paramètres, qui détermine sa mémoire et son coût de calcul (\lien{IA3.1.3}). Dans un bloc, les quatre matrices $\textbf{W}_Q$, $\textbf{W}_K$, $\textbf{W}_V$ et $\textbf{W}_O$ de l'attention, mises bout à bout sur toutes les têtes, comptent chacune $d^2$ coefficients, soit $4d^2$; le réseau à propagation directe compte deux matrices de $d\times 4d$ coefficients, soit $8d^2$. Un bloc compte donc environ $12d^2$ paramètres, et le modèle environ:
+$$N\approx 12\,L\,d^2$$
+à quoi s'ajoutent les plongements. Avec $L=96$ couches et $d=12\,288$, on obtient $12\times 96\times 12\,288^2\approx 1{,}74\times 10^{11}$, soit environ 174 milliards de paramètres: c'est l'ordre de grandeur du modèle GPT-3 de 2020, qui en comptait 175 milliards. Un modèle de 7 milliards de paramètres correspond par exemple à $L=32$ et $d=4\,096$, puisque $12\times 32\times 4\,096^2\approx 6{,}4\times 10^9$.
+
+\begin{synthese}
+Un Transformer empile des {blocs}, chacun formé d'une attention multi-têtes et d'un réseau à propagation directe, reliés par des connexions résiduelles et précédés d'une normalisation. La dernière couche donne un score par token du vocabulaire, transformé en probabilité par la fonction softmax. Un bloc compte environ $12d^2$ paramètres, d'où environ $12Ld^2$ paramètres pour $L$ blocs.
+\end{synthese}
+
+\section{Apprendre à prédire le mot suivant}
+
+\noindent Un Transformer qui vient d'être créé a des paramètres tirés au hasard et produit un texte sans aucun sens. Il devient un modèle de langage en apprenant, sur un immense corpus, à prédire le token suivant; il devient un assistant utile par un second apprentissage, plus court, sur des exemples de dialogues et des préférences humaines. Reste à transformer ses prédictions en texte, ce qui demande quelques choix.
+
+\subsection{Le pré-entraînement}
+
+\subsubsection{La perte d'entropie croisée}
+
+On note $\theta$ l'ensemble des paramètres du modèle et $P_\theta(w_t\,|\,w_1,\ldots,w_{t-1})$ la probabilité qu'il attribue au token $w_t$ sachant les tokens qui le précèdent. Sur un texte de $T$ tokens, l'apprentissage cherche les paramètres qui rendent le texte observé le plus probable possible: c'est le principe du maximum de vraisemblance. Maximiser la probabilité du texte revient à minimiser la \textbf{perte d'entropie croisée}, la moyenne des opposés des logarithmes des probabilités attribuées aux bons tokens:
+$$\mathcal L(\theta)=-\dfrac{1}{T}\sum_{t=1}^T\ln P_\theta(w_t\,|\,w_1,\ldots,w_{t-1})$$
+Si le modèle attribue la probabilité 1 au bon token à chaque position, la perte est nulle; s'il lui attribue une probabilité proche de 0, la perte est très grande. On résume souvent la perte par la \textbf{perplexité} $\exp(\mathcal L)$: c'est l'inverse de la moyenne géométrique des probabilités des bons tokens. Une perplexité de 4 signifie que le modèle hésite, en moyenne, comme s'il choisissait au hasard entre quatre tokens équiprobables.
+
+La perte se minimise par \textbf{descente de gradient}: on calcule la dérivée de $\mathcal L$ par rapport à chaque paramètre, par l'algorithme de rétropropagation, puis on déplace chaque paramètre d'un petit pas dans le sens qui fait baisser la perte, et l'on recommence sur un nouveau lot de textes. Le texte se suffit à lui-même: chaque token sert de bonne réponse pour la prédiction faite à partir des précédents, sans qu'aucun humain ait à annoter quoi que ce soit. C'est ce qui permet d'entraîner les modèles sur des milliers de milliards de tokens tirés du web, de livres, d'articles et de code.
+
+\subsubsection{Le coût de l'entraînement}
+
+Le calcul d'un pré-entraînement se mesure en opérations sur des nombres réels, ou FLOP. Pour un modèle de $N$ paramètres entraîné sur $D$ tokens, il vaut approximativement:
+$$C\approx 6\,N\,D$$
+deux opérations par paramètre et par token pour le calcul des prédictions, quatre pour celui des gradients. Pour $N=7\times 10^9$ paramètres et $D=2\times 10^{12}$ tokens, on obtient $C\approx 8{,}4\times 10^{22}$ opérations. Une carte graphique de centre de données qui en exécute effectivement $4\times 10^{14}$ par seconde mettrait $2{,}1\times 10^8$ secondes, soit plus de six ans; un millier de cartes y parviennent en un peu plus de deux jours. Cet ordre de grandeur explique que seuls quelques acteurs entraînent des modèles de pointe, et que la plupart des organisations utilisent des modèles déjà entraînés.
+
+\subsubsection{Les lois d'échelle}
+
+\citet{Kaplan2020} ont observé que la perte d'un modèle de langage baisse de façon régulière, selon une loi puissance, lorsque l'on augmente le nombre de paramètres, la quantité de données ou le calcul: chaque multiplication par dix du calcul fait baisser la perte d'une quantité à peu près constante. Ces \textbf{lois d'échelle} ont guidé la course à la taille des modèles. \citet{Hoffmann2022} ont ensuite montré qu'à calcul donné, beaucoup de modèles étaient trop grands et entraînés sur trop peu de données: l'optimum se situe vers une vingtaine de tokens d'entraînement par paramètre. Les modèles récents dépassent largement ce rapport, car un modèle plus petit et plus longuement entraîné coûte moins cher à utiliser, ce qui compte dès qu'il sert des millions de requêtes.
+
+\begin{synthese}
+Le pré-entraînement ajuste les paramètres pour maximiser la probabilité des textes du corpus, c'est-à-dire minimiser la {perte d'entropie croisée}, dont l'exponentielle est la {perplexité}. Il ne demande aucune annotation, chaque token servant de réponse à la prédiction faite à partir des précédents. Son calcul vaut environ $6ND$ opérations pour $N$ paramètres et $D$ tokens; la perte baisse selon des lois d'échelle quand on augmente la taille du modèle, les données et le calcul.
+\end{synthese}
+
+\subsection{Ajustement et alignement}
+
+\subsubsection{Du modèle de langage à l'assistant}
+
+Un modèle seulement pré-entraîné prolonge les textes de manière vraisemblable, mais ne répond pas aux questions: à \og Quelle est la capitale de l'Australie?\fg, il peut répondre par trois autres questions de quiz, car c'est une suite fréquente dans son corpus. Pour en faire un assistant, on poursuit l'entraînement sur des exemples de dialogues rédigés par des humains, une instruction suivie de la réponse attendue: c'est l'\textbf{ajustement supervisé} (\emph{supervised fine-tuning}). La perte est la même entropie croisée, calculée sur les seuls tokens de la réponse. Quelques dizaines de milliers d'exemples suffisent, car le modèle sait déjà presque tout: il apprend surtout un format et un comportement.
+
+\subsubsection{L'apprentissage par les préférences humaines}
+
+Il est plus facile de juger une réponse que d'en écrire une parfaite. L'\textbf{apprentissage par renforcement à partir de retours humains} (RLHF), dont \citet{Ouyang2022} ont décrit la mise en œuvre pour les assistants, exploite cette asymétrie en trois temps. Des annotateurs comparent d'abord, pour une même question, deux réponses du modèle et indiquent leur préférée. On entraîne ensuite un \textbf{modèle de récompense} $r$ qui note une réponse, de sorte que la probabilité de préférer la réponse $a$ à la réponse $b$ soit $\Lambda(r(a)-r(b))$, où $\Lambda(x)=1/(1+\mathrm{e}^{-x})$ est la fonction logistique déjà rencontrée avec le modèle logit. On ajuste enfin le modèle pour produire des réponses de forte récompense, en le pénalisant s'il s'éloigne trop du modèle de départ, ce qui évite qu'il exploite les défauts du modèle de récompense. La méthode d'optimisation directe des préférences (DPO) de \citet{Rafailov2023} obtient un résultat comparable sans modèle de récompense explicite, en ajustant directement le modèle sur les paires comparées.
+
+Cette étape d'\textbf{alignement} rend le modèle utile, honnête dans la mesure du possible, et prudent sur les demandes dangereuses. Elle façonne aussi son style: longueur des réponses, politesse, propension à poser des questions. Les modèles de raisonnement récents ajoutent une étape d'apprentissage par renforcement sur des problèmes dont la réponse se vérifie automatiquement, en mathématiques ou en programmation: le modèle y apprend à produire une longue chaîne de raisonnement avant de répondre, ce qui consomme davantage de tokens mais améliore nettement les résultats sur les tâches difficiles (\lien{IA2.2.3}).
+
+\begin{synthese}
+Un modèle pré-entraîné prolonge les textes sans répondre aux questions. L'{ajustement supervisé} sur des dialogues rédigés par des humains lui apprend le format d'un assistant; l'{apprentissage par renforcement à partir de retours humains} l'ajuste ensuite pour produire les réponses que préfèrent des annotateurs, au moyen d'un modèle de récompense. Cet alignement façonne l'utilité, la prudence et le style du modèle; les modèles de raisonnement y ajoutent un apprentissage sur des problèmes vérifiables.
+\end{synthese}
+
+\subsection{Générer du texte}
+
+\subsubsection{La boucle de génération}
+
+Générer un texte, c'est répéter la même opération: calculer la loi de probabilité du token suivant, choisir un token selon cette loi, l'ajouter au texte, et recommencer avec le texte allongé, jusqu'à ce que le modèle produise un token spécial de fin ou que la longueur maximale soit atteinte. Chaque token produit demande un passage complet dans le réseau, d'où la vitesse de génération, de l'ordre de quelques dizaines à quelques centaines de tokens par seconde, et le coût plus élevé des tokens de sortie. Le modèle conserve en mémoire les clefs et les valeurs déjà calculées pour les tokens précédents, ce qui évite de tout recalculer à chaque pas.
+
+\subsubsection{Choisir le token suivant}
+
+À partir des logits $z_1,\ldots,z_{|V|}$, la probabilité du token $i$ à la \textbf{température} $\tau>0$ est:
+$$p_i=\dfrac{\exp(z_i/\tau)}{\sum_{j=1}^{|V|}\exp(z_j/\tau)}$$
+À la température 1, on retrouve la loi du modèle. Une température basse accentue les écarts et concentre la probabilité sur les tokens les plus probables; une température élevée les aplatit et rend les choix plus variés. Le \textbf{décodage glouton} choisit toujours le token le plus probable, ce qui revient à faire tendre la température vers 0: le texte est stable, mais tend à se répéter. On préfère en général tirer au hasard selon la loi $p$, en se limitant aux $k$ tokens les plus probables (\emph{top-k}) ou au plus petit ensemble de tokens dont la probabilité cumulée atteint un seuil $p$ (\emph{top-p}, ou échantillonnage du noyau, proposé par \citet{Holtzman2020}). Ces paramètres de génération, que l'on règle dans les interfaces de programmation, sont présentés en pratique en \lien{IA2.3.1}.
+
+Par exemple, si trois tokens ont des logits 2, 1 et 0, leurs probabilités à la température 1 sont $0{,}665$, $0{,}245$ et $0{,}090$, comme dans l'exemple de l'attention. À la température $0{,}5$, les logits divisés par $0{,}5$ valent 4, 2 et 0, et les probabilités deviennent $0{,}867$, $0{,}117$ et $0{,}016$: le token le plus probable l'emporte presque toujours. À la température 2, elles deviennent $0{,}506$, $0{,}307$ et $0{,}186$.
+
+\subsubsection{Pourquoi un modèle se trompe}
+
+Le modèle produit le texte le plus vraisemblable compte tenu de son entraînement, et non le texte vrai. La plupart du temps, les deux coïncident, car les textes du corpus disent le plus souvent des choses exactes. Mais lorsqu'une information est rare dans le corpus, absente, postérieure à l'entraînement, ou lorsque la question appelle une précision que le modèle n'a pas, la suite la plus vraisemblable peut être fausse tout en ayant l'allure d'une réponse exacte: une référence bibliographique plausible mais inexistante, un chiffre au bon ordre de grandeur mais inexact. Ces \textbf{hallucinations} ne sont pas des pannes occasionnelles: elles découlent du principe même de la génération, qui ne consulte aucune base de faits. Elles se réduisent en fournissant au modèle les documents pertinents (\lien{IA3.3.1}), en lui donnant accès à des outils de recherche ou de calcul, et en vérifiant les affirmations qui comptent.
+
+\begin{synthese}
+Un modèle génère un texte token par token: il calcule la loi du token suivant, en choisit un, l'ajoute et recommence. La {température} règle la dispersion de cette loi; le décodage glouton prend toujours le token le plus probable, l'échantillonnage {top-k} ou {top-p} tire au hasard parmi les plus probables. Le modèle produit le vraisemblable et non le vrai: les {hallucinations} découlent de ce principe, et se combattent en fournissant des sources, des outils et une vérification.
+\end{synthese}
+
+\section{Conclusion : ce qu'il faut retenir des fondements de l'IA générative}
+
+Un modèle de langage génératif découpe le texte en tokens, représente chaque token par un vecteur, transforme ces vecteurs par une pile de blocs Transformer où l'attention fait circuler l'information entre les tokens, et calcule la loi de probabilité du token suivant. Il apprend en prédisant le token suivant sur un immense corpus, devient un assistant par l'ajustement supervisé et l'apprentissage par les préférences humaines, et génère un texte en tirant un token après l'autre. Il produit ainsi le vraisemblable, qui n'est pas toujours le vrai.
+
+\subsubsection{Les étapes du calcul}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Étape & Ce qui est calculé & Ordre de grandeur\\
+\hline
+Tokenisation & suite d'entiers & 3 à 4 caractères par token en anglais\\
+Plongements & un vecteur par token & $d$ de 1~000 à 16~000\\
+Attention & moyenne pondérée des valeurs & coût en $n^2$\\
+Bloc Transformer & attention, réseau, résidus & environ $12d^2$ paramètres\\
+Sortie & loi du token suivant & $|V|$ de 30~000 à 200~000\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{Les formules à connaître}
+
+L'attention s'écrit $\text{softmax}(\textbf{Q}\textbf{K}^T/\sqrt{d_k})\textbf{V}$; un modèle de $L$ blocs de dimension $d$ compte environ $12Ld^2$ paramètres; son pré-entraînement sur $D$ tokens demande environ $6ND$ opérations; la perte d'entropie croisée est la moyenne des $-\ln P_\theta(w_t\,|\,w_1,\ldots,w_{t-1})$ et la perplexité son exponentielle; la température $\tau$ divise les logits avant la fonction softmax.
+
+\subsubsection{Méthode type}
+
+\begin{enumerate}[leftmargin=*]
+\item Estimer la longueur d'un texte en tokens avant de l'envoyer à un modèle, pour en prévoir le coût et vérifier qu'il tient dans la fenêtre de contexte.
+\item Choisir une température basse pour les tâches qui demandent de la constance, plus élevée pour les tâches créatives.
+\item Fournir au modèle les documents dont il a besoin plutôt que de compter sur sa mémoire.
+\item Vérifier les faits, les chiffres et les références, que le modèle peut produire de manière plausible mais fausse.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Confondre mots et tokens dans l'estimation d'un coût ou d'une fenêtre de contexte.
+\item Croire qu'un modèle consulte une base de connaissances: il calcule des probabilités à partir de ses paramètres.
+\item Penser qu'une température nulle garantit l'exactitude: elle garantit seulement la constance.
+\item Attribuer à l'alignement la connaissance du modèle, qui vient pour l'essentiel du pré-entraînement.
+\end{itemize}
+\end{vigilance}

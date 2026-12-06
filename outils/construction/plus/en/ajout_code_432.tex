@@ -1,0 +1,18 @@
+% page 4.3.2
+\begin{code}
+The \texttt{USMacroG} data set gathers quarterly American macroeconomic series from 1950 to 2000. A consumption function is estimated, explaining the logarithm of real consumption by that of real disposable income, then the autocorrelation of the disturbances is tested with the Durbin-Watson test, the Breusch-Godfrey test of order 4 and the Ljung-Box test of order 8:
+
+\begin{lstlisting}
+library(AER) # Données USMacroG, et lmtest
+data("USMacroG")
+conso <- lm(log(consumption) ~ log(dpi), data = USMacroG) # Fonction de consommation, 1950-2000
+summary(conso)$coefficients
+r <- resid(conso)
+cor(r[-1], r[-length(r)]) # Autocorrélation d'ordre 1 des résidus
+dwtest(conso) # Test de Durbin-Watson
+bgtest(conso, order = 4) # Test de Breusch-Godfrey à l'ordre 4
+Box.test(r, lag = 8, type = "Ljung-Box") # Test de Ljung-Box
+\end{lstlisting}
+
+The elasticity of consumption with respect to income is estimated at 1.003, with a Student statistic of 338; but these results are misleading. The first-order autocorrelation coefficient of the residuals is 0.905, and the Durbin-Watson statistic, 0.186, is far below the tabulated lower bound, close to 1.76 for 204 observations and one regressor: the absence of autocorrelation is clearly rejected. The Breusch-Godfrey test, valid even with lagged variables, gives a statistic of 171 for 4 degrees of freedom, and the Ljung-Box test a statistic of 799 for 8 degrees of freedom. With such persistent disturbances, the usual standard errors strongly underestimate the uncertainty, as page~\lien{4.4.4} shows; the regression of two series in levels, both trending, should moreover raise fears of a spurious regression, which the study of cointegration (page~\lien{6.4.2}) makes it possible to settle.
+\end{code}

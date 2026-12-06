@@ -1,0 +1,17 @@
+% page 3.7.4
+\begin{code}
+Four nested models of the logarithm of the hourly wage (\texttt{CPS1985} data) are compared: years of schooling alone; schooling and experience; schooling, experience and its square; finally the previous model augmented with gender, union membership, ethnicity, region and marital status. For each, the $R^2$, the adjusted $R^2$ and the two information criteria are computed:
+
+\begin{lstlisting}
+library(AER)
+data("CPS1985")
+m1 <- lm(log(wage) ~ education, data = CPS1985)
+m2 <- lm(log(wage) ~ education + experience, data = CPS1985)
+m3 <- lm(log(wage) ~ education + experience + I(experience^2), data = CPS1985)
+m4 <- lm(log(wage) ~ education + experience + I(experience^2) + gender + union + ethnicity + region + married, data = CPS1985)
+criteres <- function(m) c(R2 = summary(m)$r.squared, R2aj = summary(m)$adj.r.squared, AIC = AIC(m), BIC = BIC(m))
+round(sapply(list(m1 = m1, m2 = m2, m3 = m3, m4 = m4), criteres), 3)
+\end{lstlisting}
+
+The $R^2$ mechanically increases from 0.145 to 0.331. The adjusted $R^2$, the AIC and the BIC rank the models in the same way here: each enrichment improves the model, and the fourth is preferred by all three criteria, with an AIC of 638.8 and a BIC of 685.9. Adding the square of experience lowers the BIC from 730.0 to 718.0: the effect of experience on wages is concave, which the rest of the course will make it possible to test formally. The criteria only make sense relatively: only their differences between models estimated on the same observations and for the same explained variable can be interpreted. The criteria computed by R count the variance of the disturbances among the parameters and include the constants of the Gaussian log-likelihood: they differ from those of the definition by a constant, which changes no comparison.
+\end{code}

@@ -32,6 +32,7 @@ FILES = [
     ('ia:IA2', 'IA2'),
     ('ia:IA3', 'IA3'),
     ('ia:IA4', 'IA4'),
+    ('ia:IAR', 'IAR'),
     ('ia:IA5', 'IA5'),
     ('chap99_annexes.tex', 'C'),
 ]
@@ -579,7 +580,7 @@ def exercice_trading(pages):
 
 
 # numéros affichés des chapitres du cours d'intelligence artificielle (le chapitre 1 est l'ancien B.1)
-CHAPITRES_IA = {'F': '2', '2': '3', '3': '4', '4': '5', '5': '6'}
+CHAPITRES_IA = {'F': '2', '2': '3', '3': '4', '4': '5', 'R': '6', '5': '7'}
 
 
 def renumeroter(pages):
@@ -642,7 +643,7 @@ def renumeroter(pages):
                 p['achap'] = '1'
                 p['niv'] = 'chapter' if p['kind'] == 'section' else 'section'
             else:
-                # chapitres 2 à 6 : les fondements (IAF) puis IA2 à IA5 (IA2.1.1 -> 3.1.1)
+                # chapitres 2 à 7 : les fondements (IAF), IA2 à IA4, l'IA responsable (IAR), IA5 (IA2.1.1 -> 3.1.1)
                 m = re.match(r'IA([A-Z0-9])(.*)$', n)
                 p['achap'] = CHAPITRES_IA[m.group(1)]
                 p['aff'] = p['achap'] + m.group(2)

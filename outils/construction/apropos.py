@@ -73,6 +73,7 @@ Ce cours part d'une question simple -- que recouvre au juste l'intelligence arti
 \item Rédiger des invites structurées, les enchaîner et les améliorer, en adaptant le contenu à son public.
 \item Mettre en place un projet Python (environnement virtuel, gestion des secrets, Git), appeler un modèle par API et construire un système de génération augmentée par récupération.
 \item Concevoir un agent qui utilise des outils, en évaluer le coût et en organiser la supervision.
+\item Identifier les risques d'un système d'IA, en mesurer les biais et qualifier les obligations qui s'y attachent au regard du règlement européen sur l'IA, du RGPD, du droit d'auteur et du droit de la responsabilité.
 \item Mettre un site en ligne gratuitement avec GitHub, GitHub Actions et Render, en protéger les secrets et l'entretenir.
 \end{itemize}
 
@@ -84,6 +85,7 @@ Ce cours part d'une question simple -- que recouvre au juste l'intelligence arti
 \item \textbf{Choisir et exploiter les grands modèles d'IA générative.} Panorama des modèles et de leurs usages, économie de l'usage et gouvernance, paramètres de génération et accès par API (chapitre \lien{IA2}).
 \item \textbf{L'IA générative locale.} Fondements et enjeux, mise en œuvre avec Ollama, génération augmentée par récupération, ajustement fin et gouvernance (chapitre \lien{IA3}).
 \item \textbf{De l'invite au déploiement.} Ingénierie de l'invite, création d'un projet Python qui appelle un modèle, IA agentique et évaluation des coûts (chapitre \lien{IA4}).
+\item \textbf{L'IA responsable : principes, droit et conformité.} Risques et principes, mesure et correction des biais, explicabilité et documentation, règlement européen sur l'IA (pratiques interdites, haut risque, transparence, modèles à usage général, sanctions), RGPD, droit d'auteur, responsabilité, normes et cadres internationaux (chapitre \lien{IAR}).
 \item \textbf{Déployer un site via GitHub et Render.} Git et GitHub, automatisation par GitHub Actions, hébergement gratuit sur Render, configuration et secrets, déploiement pas à pas, entretien et diagnostic d'un site en ligne (chapitre \lien{IA5}).
 \end{enumerate}
 
@@ -198,7 +200,7 @@ import biblio_ia1 as _B1  # noqa: E402
 for _p in PAGES:
     if _p['course'] == 'intelligence-artificielle':
         _p['tex'] = _re.sub(r'(\\subsection\*\{Références\}\s*)\\begin\{itemize\}.*?\\end\{itemize\}',
-                            lambda m: m.group(1) + _B1.liste([k for k in _IA.BIBLIO if k not in _B1.AUTRES and k not in _IA._BC.ENTREES], _IA.BIBLIO), _p['tex'], flags=_re.S)
+                            lambda m: m.group(1) + _B1.liste([k for k in _IA.BIBLIO if (k not in _B1.AUTRES and k not in _IA._BC.ENTREES) or k in _IA._BIAR.PARTAGEES], _IA.BIBLIO), _p['tex'], flags=_re.S)
 
 # Cours d'économétrie, de data mining et d'économétrie appliquée : même traitement, la page de
 # présentation se termine par la liste des références citées dans le cours (biblio_cours.COURS)

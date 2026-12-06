@@ -1,0 +1,16 @@
+% page 3.8.1
+\begin{code}
+A Mincer wage equation is estimated on the \texttt{CPS1985} data, explaining the logarithm of the hourly wage by years of schooling, experience and its square, and a gender dummy variable is added. In a second model, the return to schooling is allowed to differ between women and men, by adding the product of the gender variable and years of schooling:
+
+\begin{lstlisting}
+library(AER)
+data("CPS1985")
+m <- lm(log(wage) ~ education + experience + I(experience^2) + gender, data = CPS1985)
+summary(m)$coefficients
+100 * (exp(coef(m)["genderfemale"]) - 1) # Écart de salaire femmes-hommes, en %
+mi <- lm(log(wage) ~ education + experience + I(experience^2) + gender + gender:education, data = CPS1985)
+summary(mi)$coefficients # Interaction : rendement de l'éducation selon le genre
+\end{lstlisting}
+
+For the same schooling and experience, women earn on average 25.7 log points less than men, that is a wage lower by $100\left(1-\exp(-0{,}257)\right)\approx 22{,}7~\%$; the effect is highly significant, with a Student statistic of $-6{,}64$. In the model with interaction, the return to a year of schooling is 7.6\% for men and $7{,}6+3{,}8=11{,}4~\%$ for women, and the interaction is significant at the 5\% level. The wage gap then depends on years of schooling: it is $-0{,}754+0{,}038\times 12\approx -0{,}30$ for 12 years of schooling and $-0{,}754+0{,}038\times 16\approx -0{,}14$ for 16 years. The coefficient of the gender variable alone, $-0{,}754$, corresponds to an employee with no schooling at all: like the constant, it cannot be interpreted on its own.
+\end{code}

@@ -249,6 +249,12 @@ D.update({
 })
 
 
+# ---------------------------------------------------------------- intelligence artificielle, chapitre 6 (l'IA responsable)
+D.update({
+    'ai-act': r"Règlement (UE) 2024/1689, entré en vigueur le 1er août 2024 et modifié en juillet 2026 par l’omnibus numérique (règlement (UE) 2026/1744). Il encadre les usages de l’IA selon le niveau de risque : pratiques interdites depuis février 2025, systèmes à haut risque soumis à des exigences à compter du 2 décembre 2027 (annexe III) ou du 2 août 2028 (annexe I), obligations de transparence depuis août 2026, règles propres aux modèles d’IA à usage général depuis août 2025. L’essentiel des obligations pèse sur le fournisseur du système, le déployeur qui l’utilise ayant ses propres obligations (contrôle humain, information des personnes, conservation des journaux). Les amendes atteignent 35 millions d’euros ou 7 % du chiffre d’affaires mondial.",
+})
+
+
 def _plat(s):
     """Les définitions sont du texte simple : pas de commande de mise en forme hors des formules."""
     import re

@@ -1,0 +1,14 @@
+% page 4.2.3b
+\begin{code}
+On reprend l'équation de salaire de Mincer estimée sur la base \texttt{CPS1985}, qui explique le logarithme du salaire horaire par les études, l'expérience et son carré. On teste sa significativité globale, puis sa forme fonctionnelle par le test RESET de Ramsey, qui ajoute au modèle les carrés et les cubes des valeurs ajustées et teste la nullité de leurs coefficients :
+
+\begin{lstlisting}
+library(AER) # Données CPS1985, et lmtest pour resettest
+data("CPS1985")
+m <- lm(log(wage) ~ education + experience + I(experience^2), data = CPS1985)
+summary(m)$fstatistic # Test de significativité globale
+resettest(m, power = 2:3, type = "fitted") # Test RESET de Ramsey
+\end{lstlisting}
+
+La statistique de Fisher de significativité globale vaut 55,2 pour $(3,530)$ degrés de liberté, avec une $p$-value de l'ordre de $10^{-31}$ : le modèle est globalement très significatif, même si son $R^2$ n'est que de 0,24. Le test RESET donne une statistique de 2,97 pour $(2,528)$ degrés de liberté, soit une $p$-value de 0,052 : on ne rejette pas la forme fonctionnelle au niveau de 5~\%, mais de justesse. Le test signale que des non-linéarités ou des variables omises corrélées aux valeurs ajustées pourraient améliorer le modèle ; l'ajout des variables de genre et de syndicalisation, très significatives, en est une piste.
+\end{code}

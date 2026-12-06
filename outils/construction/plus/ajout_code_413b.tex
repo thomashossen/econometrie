@@ -1,0 +1,16 @@
+% page 4.1.3b
+\begin{code}
+On teste la normalité des perturbations de deux régressions de la base \texttt{CPS1985} : celle du salaire horaire en niveau sur les études et l'expérience, et celle de son logarithme sur les études, l'expérience et son carré. La fonction \texttt{jarque.bera.test} du package \texttt{tseries} calcule la statistique de Jarque-Bera à partir des coefficients d'asymétrie et d'aplatissement des résidus :
+
+\begin{lstlisting}
+library(AER) # Données CPS1985
+library(tseries) # Test de Jarque-Bera
+data("CPS1985")
+niveau <- lm(wage ~ education + experience, data = CPS1985)
+semilog <- lm(log(wage) ~ education + experience + I(experience^2), data = CPS1985)
+jarque.bera.test(resid(niveau))
+jarque.bera.test(resid(semilog))
+\end{lstlisting}
+
+Pour le modèle en niveau, les résidus ont un coefficient d'asymétrie de 1,69 et un coefficient d'aplatissement de 10,7, très loin des valeurs 0 et 3 de la loi normale : la statistique vaut 1~570, et la normalité est massivement rejetée. La distribution des salaires est en effet très étirée vers la droite. Le passage au logarithme corrige presque entièrement l'asymétrie (coefficient de $-0{,}04$) et réduit fortement l'aplatissement (3,83) : la statistique tombe à 15,4. La normalité reste rejetée au niveau de 5~\%, avec une $p$-value de 0,0005, car les queues sont encore un peu trop épaisses ; mais, avec 534 observations, les tests de Student et de Fisher restent valables asymptotiquement. Le test de Jarque-Bera est d'ailleurs lui-même un test asymptotique.
+\end{code}

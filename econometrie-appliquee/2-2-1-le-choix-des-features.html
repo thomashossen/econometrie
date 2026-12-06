@@ -142,19 +142,19 @@
 <p>Dans la partie précédente, nous avons esquissé quelques indicateurs techniques. Toutefois, l’utilisation que nous avons étudiée du MACD et du RSI (repérage de divergences) correspond à de l’analyse chartiste : une divergence <em>se voit</em> ; elle s’encode avec beaucoup de difficultés (et souvent bien imparfaitement). Aussi, en <em>trading</em> algorithmique, il faudra privilégier des signaux plus simples à encoder (par exemple, le RSI dépasse un certain seuil, comme 70 %) : il s’agira là de signaux faibles, moins efficaces qu’en analyse chartiste. C’est pourquoi il ne faut pas hésiter à multiplier les indicateurs techniques : la multiplication de signaux faible peut former un signal fort (on pourrait ainsi imaginer un signal composite comme : (i) un RSI qui dépasse 70 % et (ii) un MACD qui chute depuis trois bougies, par exemple). Mais attention à ne pas multiplier les signaux : si la stratégie est formalisée comme « je n’achète que si tous mes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> indicateurs techniques me disent d’acheter », le risque est d’avoir une stratégie quasi-parfaite en théorie… mais qui ne prend qu’une position tous les dix ans en pratique. Aucun intérêt donc : en effet, le but du <em>trading</em> algorithmique est de pouvoir prendre plus de positions, de surveiller plus d’actifs que ne pourrait le faire un œil humain ; si c’est pour prendre une position par an, faire une analyse fondamentale des actions du marché américain « à la main » permettra de repérer de bien meilleures opportunités. Le modélisateur doit donc faire un choix entre multiplication des indicateurs techniques d’une part, et nombres de signaux d’achat et de vente offerts par chacun d’entre eux d’autre part.</p>
 <p>Naturellement, si nous avons mentionné trois indicateurs techniques dans ce cours (bandes de Bollinger, MACD et RSI), c’est parce qu’il s’agit des trois indicateurs les plus connus dans l’univers de la bourse. Mais il en existe des milliers : vous trouverez une liste des indicateurs techniques les plus populaires sur <a class="uri" href="https://www.zonebourse.com/formation/espace_pedagogique/Les-indicateurs-techniques-117/">https://www.zonebourse.com/formation/espace_pedagogique/Les-indicateurs-techniques-117/</a>. À cette liste, on pourrait ajouter les retracements de Fibonacci, les points pivot, l’<em>on-balance volume</em> (OBV), l’indicateur Ichimoku… Charge à vous de vous renseigner et de choisir les indicateurs qui <em>vous</em> parlent. Tracez-les sur un graphique : à ce titre, la version gratuite de TradingView permet d’ajouter sur un graphique jusqu’à trois indicateurs techniques. Testez-les, regardez leur évolution « à l’œil », combinez-les et conjecturez des <em>patterns</em> (si vous en voyez) qui pourraient constituer un signal d’achat ou de vente. Parfois, vous utiliserez des indicateurs techniques « usuels », et ceux-ci seront déjà pré-encodés sur le <em>package</em> <code>quantmod</code> (indicateurs disponibles sur <a class="uri" href="https://cran.r-project.org/web/packages/TTR/TTR.pdf">https://cran.r-project.org/web/packages/TTR/TTR.pdf</a>) ; d’autres fois, vous utiliserez des indicateurs disponibles sur TradingView mais pas sur <code>quantmod</code> : à vous de les ré-encoder à la main. Sachez par ailleurs que TradingView met à disposition des utilisateurs le code source des indicateurs utilisés (dans un langage propre mais proche du langage naturel) ; charge à vous d’en convertir le code en <code>R</code> ou en <code>Python</code>. N’hésitez pas enfin à concevoir et encoder vos propres indicateurs techniques.</p>
 <figure data-num="10">
-<img alt="" loading="lazy" src="../assets/img/cours/00-images-tw1.png" style="width:880px"/>
+<img alt="Capture d'écran de TradingView : recherche d'un actif et accès à son graphique" loading="lazy" src="../assets/img/cours/00-images-tw1.png" style="width:880px"/>
 <figcaption><b>Figure 10. </b>Présentation de la plateforme TradingView – 1. Accéder au graphique d’un actif</figcaption>
 </figure>
 <figure data-num="11">
-<img alt="" loading="lazy" src="../assets/img/cours/00-images-tw2.png" style="width:880px"/>
+<img alt="Capture d'écran de TradingView : les options du graphique" loading="lazy" src="../assets/img/cours/00-images-tw2.png" style="width:880px"/>
 <figcaption><b>Figure 11. </b>Présentation de la plateforme TradingView – 2. Les options du graphique </figcaption>
 </figure>
 <figure data-num="12">
-<img alt="" loading="lazy" src="../assets/img/cours/00-images-tw3.png" style="width:880px"/>
+<img alt="Capture d'écran de TradingView : ajout d'un indicateur technique" loading="lazy" src="../assets/img/cours/00-images-tw3.png" style="width:880px"/>
 <figcaption><b>Figure 12. </b>Indicateurs techniques sur TradingView – 1. Ajout d’un indicateur</figcaption>
 </figure>
 <figure data-num="13">
-<img alt="" loading="lazy" src="../assets/img/cours/00-images-tw4.png" style="width:880px"/>
+<img alt="Capture d'écran de TradingView : code source d'un indicateur" loading="lazy" src="../assets/img/cours/00-images-tw4.png" style="width:880px"/>
 <figcaption><b>Figure 13. </b>Indicateurs techniques sur TradingView – 2. Affichage du code source</figcaption>
 </figure>
 <div class="bloc appli"><p class="etiquette">Exemple d’application</p>
@@ -166,8 +166,8 @@
 <aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#a-retenir">À retenir</a></li><li><a href="#comprehension">Questions de compréhension</a></li><li><a href="#exercices">Exercices</a></li></ol></aside></main>
 </div>
 <footer class="pied"><span class="pied-droits">© Thomas Hossen · Tous droits réservés</span><span class="pied-liens"> · <a href="../plan-du-site.html">Plan du site</a></span></footer>
-<script src="../assets/js/donnees.js?v=aa36f4cb"></script>
-<script src="../assets/js/glossaire-donnees.js?v=59317e9a"></script>
+<script src="../assets/js/donnees.js?v=d56f312c"></script>
+<script src="../assets/js/glossaire-donnees.js?v=4916875a"></script>
 <script src="../assets/js/site.js?v=1b404e57"></script>
 </body>
 </html>

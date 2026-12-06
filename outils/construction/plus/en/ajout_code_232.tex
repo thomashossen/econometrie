@@ -1,0 +1,19 @@
+% page 2.3.2
+\begin{code}
+On the same regression of the hourly wage on years of schooling (\texttt{CPS1985} data), the analysis of variance equation, the link between the coefficient of determination and the linear correlation coefficient, and the orthogonality of the residuals to the constant and to the regressor are checked numerically:
+
+\begin{lstlisting}
+library(AER)
+data("CPS1985")
+modele <- lm(wage ~ education, data = CPS1985)
+y <- CPS1985$wage
+SCT <- sum((y - mean(y))^2) # Somme des carrés totale
+SCE <- sum((fitted(modele) - mean(y))^2) # Somme des carrés expliquée
+SCR <- sum(resid(modele)^2) # Somme des carrés des résidus
+c(SCT = SCT, SCE = SCE, SCR = SCR, SCE_SCR = SCE + SCR)
+c(R2 = SCE / SCT, R2_lm = summary(modele)$r.squared, cor2 = cor(CPS1985$education, y)^2)
+c(somme_residus = sum(resid(modele)), produit_x = sum(resid(modele) * CPS1985$education)) # Orthogonalité
+\end{lstlisting}
+
+The total sum of squares, 14,076.7, splits exactly into an explained sum of squares of 2,053.3 and a residual sum of squares of 12,023.4. The coefficient of determination is therefore 0.146: years of schooling explain only 15\% of the dispersion of wages, the rest being due to experience, sector, gender and many other factors. It coincides with the square of the linear correlation coefficient, as the next page shows. The last two quantities, of the order of $10^{-12}$, are zero up to rounding errors: the sum of the residuals and their scalar product with the regressor vanish, which reflects the orthogonality of the residual vector to the plane spanned by the constant and the regressor.
+\end{code}

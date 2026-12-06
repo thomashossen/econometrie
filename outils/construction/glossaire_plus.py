@@ -202,6 +202,8 @@ EXEMPLES = {
 }
 
 PAGES = {'logit': '3.9.1', 'logistique': '2.6.4', 'chow': '4.2.4', 'erreurs-robustes': '4.4.4'}
+# AI Act : page de référence dans le chapitre de l'IA responsable (décembre 2026)
+PAGES['ai-act'] = 'IAR.2.1'
 
 VOIR = {
     'logit': ['probit', 'odds-ratio', 'mpl', 'vraisemblance'],

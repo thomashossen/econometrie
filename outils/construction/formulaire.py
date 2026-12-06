@@ -139,6 +139,16 @@ IA = [
         ('Mémoire d’un modèle quantifié', 'Memory of a quantised model',
          (r'\text{mémoire (octets)}\approx N\times\dfrac{b}{8}', r'\text{memory (bytes)}\approx N\times\dfrac{b}{8}'), 'N paramètres codés sur b bits, plus le cache de contexte.', 'N parameters coded on b bits, plus the context cache.'),
     ]),
+    ('IAR', [
+        ('Ratio d’impact disparate', 'Disparate impact ratio',
+         (r'\text{ratio}=\dfrac{\min\left(s_a,s_b\right)}{\max\left(s_a,s_b\right)}\qquad s_g=\P\left(\widehat{Y}=1\,|\,A=g\right)', r'\text{ratio}=\dfrac{\min\left(s_a,s_b\right)}{\max\left(s_a,s_b\right)}\qquad s_g=\P\left(\widehat{Y}=1\,|\,A=g\right)'), 'Taux de sélection des groupes ; seuil usuel de 0,8 (règle des quatre cinquièmes).', 'Selection rates of the groups; usual threshold of 0.8 (four-fifths rule).'),
+        ('Taux de faux positifs et taux de base', 'False positive rate and base rate',
+         (r'\text{FPR}=\dfrac{p}{1-p}\times\dfrac{1-\text{VPP}}{\text{VPP}}\times\left(1-\text{FNR}\right)', r'\text{FPR}=\dfrac{p}{1-p}\times\dfrac{1-\text{PPV}}{\text{PPV}}\times\left(1-\text{FNR}\right)'), 'p : taux de base du groupe ; à VPP et FNR égales, des taux de base différents imposent des FPR différents.', 'p: base rate of the group; with equal PPV and FNR, different base rates force different FPR.'),
+        ('Plafonds des amendes du règlement sur l’IA', 'Fine caps under the AI regulation',
+         (r'\max\left(35;\ 0{,}07\times\text{CA}\right)\qquad\max\left(15;\ 0{,}03\times\text{CA}\right)', r'\max\left(35,\ 0.07\times\text{turnover}\right)\qquad\max\left(15,\ 0.03\times\text{turnover}\right)'), 'En millions d’euros : pratique interdite, puis autres manquements ; le minimum pour une PME.', 'In million euros: prohibited practice, then other infringements; the minimum for an SME.'),
+        ('Seuil du risque systémique', 'Systemic risk threshold',
+         r'C\approx 6\,N\,D>10^{25}', 'N paramètres, D tokens d’entraînement : risque systémique présumé d’un modèle à usage général.', 'N parameters, D training tokens: presumed systemic risk of a general-purpose model.'),
+    ]),
 ]
 
 DM = [

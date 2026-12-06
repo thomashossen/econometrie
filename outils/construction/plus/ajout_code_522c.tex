@@ -1,0 +1,17 @@
+% page 5.2.2c
+\begin{code}
+On reprend la base \texttt{PSID1976} de \citet{Mroz1987} et l'on estime le rendement de l'éducation pour les 428 femmes dont le salaire est observé. La durée des études est suspecte d'endogénéité, car elle est corrélée à des aptitudes inobservées qui influencent aussi le salaire. On l'instrumente par les durées d'études de la mère et du père, et l'on compare les doubles moindres carrés, calculés par la fonction \texttt{ivreg}, aux moindres carrés ordinaires :
+
+\begin{lstlisting}
+library(AER) # Données PSID1976 et ivreg
+data("PSID1976")
+actives <- subset(PSID1976, participation == "yes") # Femmes dont le salaire est observé
+mco <- lm(log(wage) ~ education + experience + I(experience^2), data = actives)
+dmc <- ivreg(log(wage) ~ education + experience + I(experience^2) |
+  experience + I(experience^2) + meducation + feducation, data = actives)
+coef(summary(mco))["education", ]
+summary(dmc, diagnostics = TRUE)
+\end{lstlisting}
+
+Les moindres carrés ordinaires estiment le rendement d'une année d'études à 10,7~\%, avec une erreur-type de 1,4 point ; les doubles moindres carrés l'estiment à 6,1~\%, avec une erreur-type de 3,1 points, plus de deux fois plus grande, et l'effet n'est plus significatif qu'au niveau de 10~\%. La baisse est conforme au biais d'aptitude, qui gonfle l'estimateur des moindres carrés ordinaires. Les diagnostics éclairent ce résultat. La statistique de Fisher de la première étape vaut 55,4 : les instruments sont pertinents, bien au-dessus du seuil usuel de 10. Le test de Wu-Hausman donne une $p$-value de 0,095 : l'écart entre les deux estimateurs n'est significatif qu'au niveau de 10~\%, et les moindres carrés ordinaires, plus précis, ne sont pas clairement disqualifiés. Le test de Sargan ($p$-value de 0,54) ne rejette pas la validité des instruments ; il suppose toutefois que l'un des deux au moins est valide, ce que l'on peut discuter, les études des parents influençant peut-être directement le salaire par le milieu social.
+\end{code}

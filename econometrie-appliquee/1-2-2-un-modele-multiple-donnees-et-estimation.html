@@ -196,7 +196,7 @@ plt.close(fig)
 print(farrar_glauber(Xa))          # Test de multicolinéarité des régresseurs</code></pre>
 <p>Le graphe produit est représenté ci-dessous. Si celui-ci montre une très forte corrélation entre les régresseurs et la variable à expliquer – la corrélation entre la concentration en ozone et la température à midi (resp. la température à quinze heures et la vitesse du vent) est de 0.53 (resp. 0.58 et 0.53) – il apparaît une très forte corrélation (logique) de 0.96 entre la température à midi et celle à quinze heures, ce qui laisse entrevoir un problème de quasi-multicolinéarité.</p>
 <div class="centre">
-<p class="illustration"><img alt="" loading="lazy" src="../assets/img/cours/02-r-corplot.svg" style="width:385px"/></p>
+<p class="illustration"><img alt="Matrice des corrélations entre les variables explicatives" loading="lazy" src="../assets/img/cours/02-r-corplot.svg" style="width:385px"/></p>
 </div>
 <p>Et pour cause, le test de Farrar-Glauber, dont la statistique s’élève à 123.595, détecte bien un problème de multicolinéarité. Il faut donc supprimer un des deux régresseurs : supprimons par exemple la température à midi (moins corrélée à la concentration en polluant que ne l’est la température à quinze heures). On vérifie alors avec un nouveau test de Farrar-Glauber que l’utilisation des seules deux variables (température à quinze heures et vitesse du vent) supprime bien le problème de multicolinéarité, la statistique de Farrar-Glauber s’établissant en effet à 1.1552 et ne détectant ainsi plus de multicolinéarité entre les régresseurs :</p>
 <pre class="lang-r" data-startfrom="17"><code>Xb &lt;- ozone[, c(4,11)] # Sélection des nouvelles variables explicatives
@@ -312,8 +312,8 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"></path><
 <aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#les-données-et-la-multicolinéarité">1.2.2.1 Les données et la multicolinéarité</a></li><li><a href="#lestimation-et-la-table-de-régression">1.2.2.2 L’estimation et la table de régression</a></li><li><a href="#a-retenir">À retenir</a></li><li><a href="#comprehension">Questions de compréhension</a></li><li><a href="#exercices">Exercices</a></li></ol></aside></main>
 </div>
 <footer class="pied"><span class="pied-droits">© Thomas Hossen · Tous droits réservés</span><span class="pied-liens"> · <a href="../plan-du-site.html">Plan du site</a></span></footer>
-<script src="../assets/js/donnees.js?v=aa36f4cb"></script>
-<script src="../assets/js/glossaire-donnees.js?v=59317e9a"></script>
+<script src="../assets/js/donnees.js?v=d56f312c"></script>
+<script src="../assets/js/glossaire-donnees.js?v=4916875a"></script>
 <script src="../assets/js/site.js?v=1b404e57"></script>
 </body>
 </html>

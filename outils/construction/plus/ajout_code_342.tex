@@ -1,0 +1,20 @@
+% page 3.4.2
+\begin{code}
+On reprend la base \texttt{CPS1985} et l'on régresse le salaire horaire sur la durée des études et l'expérience professionnelle. On calcule l'estimateur des moindres carrés ordinaires $\widehat{\textbf{b}}=\left(\textbf{X}^T\textbf{X}\right)^{-1}\textbf{X}^T\textbf{Y}$, l'estimateur sans biais de la variance des perturbations et les erreurs-types, racines des termes diagonaux de $\widehat{\sigma^2}\left(\textbf{X}^T\textbf{X}\right)^{-1}$, directement par le calcul matriciel :
+
+\begin{lstlisting}
+library(AER)
+data("CPS1985")
+X <- cbind(1, CPS1985$education, CPS1985$experience) # Matrice des régresseurs, avec la constante
+Y <- CPS1985$wage
+n <- nrow(X); K <- ncol(X)
+b <- solve(t(X) %*% X) %*% t(X) %*% Y # Estimateur des MCO
+u <- Y - X %*% b # Résidus
+s2 <- sum(u^2) / (n - K) # Estimateur sans biais de la variance des perturbations
+et <- sqrt(diag(s2 * solve(t(X) %*% X))) # Erreurs-types
+cbind(b = b, et = et)
+summary(lm(wage ~ education + experience, data = CPS1985))$coefficients[, 1:2] # Vérification
+\end{lstlisting}
+
+Le calcul matriciel redonne exactement les résultats de \texttt{lm} : $\widehat{b}_1\approx 0{,}926$ pour les études et $\widehat{b}_2\approx 0{,}105$ pour l'expérience, avec des erreurs-types de 0,081 et 0,017 ; la variance des perturbations est estimée à 21,15, avec $n-K=531$ degrés de liberté. À expérience égale, une année d'études est associée à un salaire plus élevé de 93 cents, contre 75 cents dans la régression simple : en moyenne, les salariés les plus diplômés ont moins d'expérience (la corrélation entre les deux variables vaut $-0{,}35$), si bien que la régression simple attribuait aux études une partie de l'effet négatif du déficit d'expérience. C'est le biais de variable omise, qui disparaît dès que l'on raisonne toutes choses égales par ailleurs.
+\end{code}

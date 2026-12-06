@@ -1,0 +1,19 @@
+% page 2.3.2
+\begin{code}
+Sur la même régression du salaire horaire sur la durée des études (base \texttt{CPS1985}), on vérifie numériquement l'équation d'analyse de la variance, le lien entre le coefficient de détermination et le coefficient de corrélation linéaire, et l'orthogonalité des résidus à la constante et au régresseur :
+
+\begin{lstlisting}
+library(AER)
+data("CPS1985")
+modele <- lm(wage ~ education, data = CPS1985)
+y <- CPS1985$wage
+SCT <- sum((y - mean(y))^2) # Somme des carrés totale
+SCE <- sum((fitted(modele) - mean(y))^2) # Somme des carrés expliquée
+SCR <- sum(resid(modele)^2) # Somme des carrés des résidus
+c(SCT = SCT, SCE = SCE, SCR = SCR, SCE_SCR = SCE + SCR)
+c(R2 = SCE / SCT, R2_lm = summary(modele)$r.squared, cor2 = cor(CPS1985$education, y)^2)
+c(somme_residus = sum(resid(modele)), produit_x = sum(resid(modele) * CPS1985$education)) # Orthogonalité
+\end{lstlisting}
+
+La somme des carrés totale, 14~076,7, se décompose exactement en une somme des carrés expliquée de 2~053,3 et une somme des carrés des résidus de 12~023,4. Le coefficient de détermination vaut donc 0,146 : la durée des études n'explique que 15~\% de la dispersion des salaires, le reste tenant à l'expérience, au secteur, au genre et à bien d'autres facteurs. Il coïncide avec le carré du coefficient de corrélation linéaire, comme le veut la page suivante. Les deux dernières quantités, de l'ordre de $10^{-12}$, sont nulles aux erreurs d'arrondi près : la somme des résidus et leur produit scalaire avec le régresseur s'annulent, ce qui traduit l'orthogonalité du vecteur des résidus au plan engendré par la constante et le régresseur.
+\end{code}

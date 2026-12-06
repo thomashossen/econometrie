@@ -1,0 +1,20 @@
+% page 3.4.2
+\begin{code}
+Using the \texttt{CPS1985} data again, the hourly wage is regressed on years of schooling and work experience. The ordinary least squares estimator $\widehat{\textbf{b}}=\left(\textbf{X}^T\textbf{X}\right)^{-1}\textbf{X}^T\textbf{Y}$, the unbiased estimator of the variance of the disturbances and the standard errors, square roots of the diagonal terms of $\widehat{\sigma^2}\left(\textbf{X}^T\textbf{X}\right)^{-1}$, are computed directly with matrix algebra:
+
+\begin{lstlisting}
+library(AER)
+data("CPS1985")
+X <- cbind(1, CPS1985$education, CPS1985$experience) # Matrice des régresseurs, avec la constante
+Y <- CPS1985$wage
+n <- nrow(X); K <- ncol(X)
+b <- solve(t(X) %*% X) %*% t(X) %*% Y # Estimateur des MCO
+u <- Y - X %*% b # Résidus
+s2 <- sum(u^2) / (n - K) # Estimateur sans biais de la variance des perturbations
+et <- sqrt(diag(s2 * solve(t(X) %*% X))) # Erreurs-types
+cbind(b = b, et = et)
+summary(lm(wage ~ education + experience, data = CPS1985))$coefficients[, 1:2] # Vérification
+\end{lstlisting}
+
+The matrix computation gives exactly the results of \texttt{lm}: $\widehat{b}_1\approx 0{,}926$ for schooling and $\widehat{b}_2\approx 0{,}105$ for experience, with standard errors of 0.081 and 0.017; the variance of the disturbances is estimated at 21.15, with $n-K=531$ degrees of freedom. For the same experience, a year of schooling is associated with a wage 93 cents higher, against 75 cents in the simple regression: on average, the most educated employees have less experience (the correlation between the two variables is $-0{,}35$), so that the simple regression attributed to schooling part of the negative effect of the experience gap. This is omitted variable bias, which disappears as soon as one reasons all else being equal.
+\end{code}

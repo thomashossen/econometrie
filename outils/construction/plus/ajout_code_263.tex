@@ -1,0 +1,19 @@
+% page 2.6.3
+\begin{code}
+On compare, sur la base \texttt{CPS1985}, trois spécifications de la relation entre le salaire horaire et la durée des études : niveau-niveau, log-niveau et log-log. Pour la deuxième, on calcule la variation du salaire associée à une année d'études supplémentaire, d'abord par l'approximation $100\,\widehat{b}$, puis exactement par $100\left(\exp(\widehat{b})-1\right)$ :
+
+\begin{lstlisting}
+library(AER)
+data("CPS1985")
+niveau <- lm(wage ~ education, data = CPS1985) # Modèle niveau-niveau
+semilog <- lm(log(wage) ~ education, data = CPS1985) # Modèle log-niveau
+coef(niveau)
+coef(semilog)
+100 * coef(semilog)["education"] # Variation approchée du salaire, en %
+100 * (exp(coef(semilog)["education"]) - 1) # Variation exacte, en %
+loglog <- lm(log(wage) ~ log(education), data = CPS1985) # Modèle log-log : une élasticité
+coef(loglog)
+\end{lstlisting}
+
+Dans le modèle niveau-niveau, une année d'études supplémentaire augmente le salaire horaire de 0,75 dollar, quel que soit le niveau d'études initial. Dans le modèle log-niveau, elle l'augmente d'environ 7,7~\% selon l'approximation, de 8,0~\% exactement : l'effet est proportionnel, donc plus important en dollars pour les salaires élevés, ce qui correspond mieux à l'idée d'un rendement de l'éducation. L'écart entre les deux calculs reste faible tant que le coefficient est petit. Dans le modèle log-log, le coefficient 0,78 est une élasticité : une hausse de 10~\% de la durée des études, par exemple de 12 à 13,2 ans, est associée à une hausse d'environ 7,8~\% du salaire. Les coefficients de détermination ne sont pas comparables entre un modèle en $Y$ et un modèle en $\ln Y$, qui n'expliquent pas la même variable : le choix de la spécification relève de l'interprétation et de l'examen des résidus.
+\end{code}

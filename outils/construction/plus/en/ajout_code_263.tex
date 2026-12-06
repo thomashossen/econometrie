@@ -1,0 +1,19 @@
+% page 2.6.3
+\begin{code}
+Three specifications of the relationship between the hourly wage and years of schooling are compared on the \texttt{CPS1985} data: level-level, log-level and log-log. For the second one, the wage change associated with an additional year of schooling is computed, first with the approximation $100\,\widehat{b}$, then exactly with $100\left(\exp(\widehat{b})-1\right)$:
+
+\begin{lstlisting}
+library(AER)
+data("CPS1985")
+niveau <- lm(wage ~ education, data = CPS1985) # Modèle niveau-niveau
+semilog <- lm(log(wage) ~ education, data = CPS1985) # Modèle log-niveau
+coef(niveau)
+coef(semilog)
+100 * coef(semilog)["education"] # Variation approchée du salaire, en %
+100 * (exp(coef(semilog)["education"]) - 1) # Variation exacte, en %
+loglog <- lm(log(wage) ~ log(education), data = CPS1985) # Modèle log-log : une élasticité
+coef(loglog)
+\end{lstlisting}
+
+In the level-level model, an additional year of schooling raises the hourly wage by 0.75 dollar, whatever the initial level of schooling. In the log-level model, it raises it by about 7.7\% according to the approximation, 8.0\% exactly: the effect is proportional, hence larger in dollars for high wages, which better matches the idea of a return to education. The gap between the two computations remains small as long as the coefficient is small. In the log-log model, the coefficient 0.78 is an elasticity: a 10\% increase in years of schooling, for instance from 12 to 13.2 years, is associated with a wage increase of about 7.8\%. The coefficients of determination cannot be compared between a model in $Y$ and a model in $\ln Y$, which do not explain the same variable: the choice of specification is a matter of interpretation and of examining the residuals.
+\end{code}

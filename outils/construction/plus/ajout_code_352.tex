@@ -1,0 +1,17 @@
+% page 3.5.2
+\begin{code}
+On reprend la régression du salaire horaire sur les études et l'expérience (base \texttt{CPS1985}), dont les perturbations sont vraisemblablement hétéroscédastiques : la dispersion des salaires croît avec leur niveau. On met en œuvre les moindres carrés quasi généralisés en modélisant la variance des perturbations par une fonction exponentielle des régresseurs : on régresse le logarithme des carrés des résidus sur les régresseurs, puis on pondère chaque observation par l'inverse de sa variance estimée :
+
+\begin{lstlisting}
+library(AER) # Données CPS1985, et lmtest pour coeftest
+data("CPS1985")
+mco <- lm(wage ~ education + experience, data = CPS1985)
+aux <- lm(log(resid(mco)^2) ~ education + experience, data = CPS1985) # Modèle de la variance
+poids <- 1 / exp(fitted(aux)) # Inverses des variances estimées
+mcqg <- lm(wage ~ education + experience, data = CPS1985, weights = poids) # MCQG
+coeftest(mco)
+coeftest(mcqg)
+\end{lstlisting}
+
+Les moindres carrés quasi généralisés réduisent les erreurs-types d'environ 10~\% (de 0,081 à 0,072 pour les études), conformément à leur meilleure efficacité. Le coefficient des études baisse sensiblement, de 0,93 à 0,74 : les observations à forte variance, des salariés très diplômés aux salaires élevés et dispersés, pèsent moins dans l'estimation. Sous les hypothèses du modèle, les deux estimateurs sont sans biais et l'écart devrait rester dans les marges d'erreur ; un écart aussi net est un indice de mauvaise spécification de la forme fonctionnelle, que corrige en partie le passage au logarithme du salaire. Dans la régression auxiliaire, les deux régresseurs sont très significatifs : la variance des perturbations augmente avec les études et avec l'expérience.
+\end{code}

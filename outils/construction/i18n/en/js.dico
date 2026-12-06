@@ -1310,3 +1310,183 @@ Les courbes individuelles ne sont pas parallèles : la dépendance partielle n�
 Le modèle simulé prédit, pour chaque individu, une valeur qui varie linéairement avec la variable étudiée, avec une pente égale à l’effet commun, augmentée de l’interaction pour les individus du premier groupe (en bleu) et diminuée d’autant pour ceux du second (en rouge) ; une constante propre à chaque individu résume ses autres variables. Les courbes fines sont les courbes individuelles de trente individus, la courbe noire leur moyenne, la dépendance partielle. Avec une interaction et un effet commun nul, la dépendance partielle est presque plate, alors que la variable compte beaucoup pour chacun. ⟶ For each individual, the simulated model predicts a value that varies linearly with the variable studied, with a slope equal to the common effect, increased by the interaction for the individuals of the first group (in blue) and decreased by as much for those of the second (in red); a constant specific to each individual sums up their other variables. The thin curves are the individual curves of thirty individuals, the black curve their mean, the partial dependence. With an interaction and a zero common effect, the partial dependence is almost flat, whereas the variable matters a great deal for each individual.
 On a \\(\\overline{\\textbf{X}}= ⟶ We have \\(\\overline{\\textbf{X}}=
 On a \\(\\overline{\\textbf{x}}= ⟶ We have \\(\\overline{\\textbf{x}}=
+
+## data mining : entraînements ANOVA, AFC, ACM (décembre 2026)
+Test d’égalité des moyennes de trois groupes ⟶ Testing the equality of three group means
+Trois groupes d’effectifs \\(n_1= ⟶ Three groups of sizes \\(n_1=
+\\) ont pour moyennes \\(\\overline{Y}_1= ⟶ \\) have means \\(\\overline{Y}_1=
+\\) ; les sommes des carrés des écarts à la moyenne de chaque groupe valent  ⟶ \\); the sums of squared deviations from each group mean are 
+Calculer la moyenne générale, la somme des carrés inter-groupes et la statistique de Fisher, puis tester l’égalité des trois moyennes au niveau 5 % ; on donne \\(f_{0{,}95}(2, ⟶ Compute the overall mean, the between-group sum of squares and the Fisher statistic, then test the equality of the three means at the 5% level; you are given \\(f_{0.95}(2,
+\\text{SC}_{\\text{inter}} ⟶ \\text{SS}_{\\text{between}}
+\\[\\text{SC}_{\\text{inter}}=\\sum_{j=1}^{3}n_j\\left(\\overline{Y}_j-\\overline{Y}\\right)^2= ⟶ \\[\\text{SS}_{\\text{between}}=\\sum_{j=1}^{3}n_j\\left(\\overline{Y}_j-\\overline{Y}\\right)^2=
+\\qquad\\text{SC}_{\\text{intra}}= ⟶ \\qquad\\text{SS}_{\\text{within}}=
+\\[\\widehat{F}=\\frac{\\text{SC}_{\\text{inter}}/(k-1)}{\\text{SC}_{\\text{intra}}/(n-k)}=\\frac{ ⟶ \\[\\widehat{F}=\\frac{\\text{SS}_{\\text{between}}/(k-1)}{\\text{SS}_{\\text{within}}/(n-k)}=\\frac{
+Comme \\(\\widehat{F}> ⟶ Since \\(\\widehat{F}>
+\\), on rejette l’égalité des moyennes : le facteur a un effet significatif au niveau 5 %. ⟶ \\), the equality of the means is rejected: the factor has a significant effect at the 5% level.
+Comme \\(\\widehat{F}\\leq  ⟶ Since \\(\\widehat{F}\\leq 
+\\), on ne rejette pas l’égalité des moyennes au niveau 5 %. ⟶ \\), the equality of the means is not rejected at the 5% level.
+Compléter un tableau d’analyse de la variance ⟶ Completing an analysis of variance table
+Une ANOVA à un facteur porte sur \\(k= ⟶ A one-way ANOVA involves \\(k=
+\\) groupes et \\(n= ⟶ \\) groups and \\(n=
+\\) observations. La somme des carrés totale vaut \\(\\text{SCT}= ⟶ \\) observations. The total sum of squares is \\(\\text{TSS}=
+\\) et la somme des carrés inter-groupes \\(\\text{SC}_{\\text{inter}}= ⟶ \\) and the between-group sum of squares is \\(\\text{SS}_{\\text{between}}=
+\\). Compléter le tableau d’analyse de la variance et conclure au niveau 5 % ; on donne \\(f_{0{,}95}( ⟶ \\). Complete the analysis of variance table and conclude at the 5% level; you are given \\(f_{0.95}(
+\\text{SC}_{\\text{intra}} ⟶ \\text{SS}_{\\text{within}}
+\\text{CM}_F ⟶ \\text{MS}_F
+\\text{CM}_R ⟶ \\text{MS}_R
+\\[\\begin{array}{lcccc}\\text{Source}&\\text{SC}&\\text{ddl}&\\text{CM}&F\\\\\\hline\\text{Inter}& ⟶ \\[\\begin{array}{lcccc}\\text{Source}&\\text{SS}&\\text{df}&\\text{MS}&F\\\\\\hline\\text{Between}&
+\\\\\\text{Intra}& ⟶ \\\\\\text{Within}&
+On a \\(\\text{SC}_{\\text{intra}}=\\text{SCT}-\\text{SC}_{\\text{inter}}\\), et chaque carré moyen est une somme de carrés divisée par ses degrés de liberté.  ⟶ We have \\(\\text{SS}_{\\text{within}}=\\text{TSS}-\\text{SS}_{\\text{between}}\\), and each mean square is a sum of squares divided by its degrees of freedom. 
+\\), on rejette l’égalité des moyennes. ⟶ \\), the equality of the means is rejected.
+\\), on ne rejette pas l’égalité des moyennes. ⟶ \\), the equality of the means is not rejected.
+ Le rapport \\(\\text{SC}_{\\text{inter}}/\\text{SCT}= ⟶  The ratio \\(\\text{SS}_{\\text{between}}/\\text{TSS}=
+\\) est la part de la variabilité totale expliquée par le facteur. ⟶ \\) is the share of the total variability explained by the factor.
+Sommes des carrés d’une ANOVA à deux facteurs ⟶ Sums of squares of a two-way ANOVA
+Un plan équilibré croise un facteur \\(A\\) à 2 modalités et un facteur \\(B\\) à  ⟶ A balanced design crosses a factor \\(A\\) with 2 levels and a factor \\(B\\) with 
+ modalités, avec \\(m= ⟶  levels, with \\(m=
+\\) observations par case. Les moyennes des cases sont : ⟶ \\) observations per cell. The cell means are:
+La somme des carrés résiduelle vaut \\(\\text{SCR}= ⟶ The residual sum of squares is \\(\\text{RSS}=
+\\). Calculer \\(\\text{SC}_1\\), \\(\\text{SC}_2\\) et \\(\\text{SC}_I\\), puis tester l’interaction au niveau 5 % ; on donne \\(f_{0{,}95}( ⟶ \\). Compute \\(\\text{SS}_1\\), \\(\\text{SS}_2\\) and \\(\\text{SS}_I\\), then test the interaction at the 5% level; you are given \\(f_{0.95}(
+\\text{SC}_1 ⟶ \\text{SS}_1
+\\text{SC}_2 ⟶ \\text{SS}_2
+\\text{SC}_I ⟶ \\text{SS}_I
+Moyenne générale \\( ⟶ Overall mean \\(
+\\) ; moyennes en ligne \\( ⟶ \\); row means \\(
+\\) ; moyennes en colonne \\( ⟶ \\); column means \\(
+\\[\\text{SC}_1=k_2m\\sum_{j_1}\\left(\\overline{Y}_{j_1,\\bullet}-\\overline{Y}\\right)^2= ⟶ \\[\\text{SS}_1=k_2m\\sum_{j_1}\\left(\\overline{Y}_{j_1,\\bullet}-\\overline{Y}\\right)^2=
+\\qquad\\text{SC}_2=k_1m\\sum_{j_2}\\left(\\overline{Y}_{\\bullet,j_2}-\\overline{Y}\\right)^2= ⟶ \\qquad\\text{SS}_2=k_1m\\sum_{j_2}\\left(\\overline{Y}_{\\bullet,j_2}-\\overline{Y}\\right)^2=
+\\[\\text{SC}_I=m\\sum_{j_1,j_2}\\left(\\overline{Y}_{j_1,j_2}-\\overline{Y}_{j_1,\\bullet}-\\overline{Y}_{\\bullet,j_2}+\\overline{Y}\\right)^2= ⟶ \\[\\text{SS}_I=m\\sum_{j_1,j_2}\\left(\\overline{Y}_{j_1,j_2}-\\overline{Y}_{j_1,\\bullet}-\\overline{Y}_{\\bullet,j_2}+\\overline{Y}\\right)^2=
+\\[\\widehat{F}_I=\\frac{\\text{SC}_I/((k_1-1)(k_2-1))}{\\text{SCR}/(k_1k_2(m-1))}=\\frac{ ⟶ \\[\\widehat{F}_I=\\frac{\\text{SS}_I/((k_1-1)(k_2-1))}{\\text{RSS}/(k_1k_2(m-1))}=\\frac{
+Comme \\(\\widehat{F}_I> ⟶ Since \\(\\widehat{F}_I>
+\\), l’interaction est significative : les effets de \\(A\\) et de \\(B\\) ne s’interprètent pas isolément. ⟶ \\), the interaction is significant: the effects of \\(A\\) and \\(B\\) cannot be interpreted separately.
+Comme \\(\\widehat{F}_I\\leq  ⟶ Since \\(\\widehat{F}_I\\leq 
+\\), l’interaction n’est pas significative : on peut interpréter les effets principaux. ⟶ \\), the interaction is not significant: the main effects can be interpreted.
+Intensité de la liaison : φ² et V de Cramér ⟶ Strength of association: φ² and Cramér’s V
+Le croisement de deux variables qualitatives à \\(p= ⟶ Crossing two qualitative variables with \\(p=
+\\) modalités, observées sur \\(n= ⟶ \\) categories, observed on \\(n=
+\\) individus, donne une statistique du \\(\\chi^2\\) égale à \\( ⟶ \\) individuals, gives a \\(\\chi^2\\) statistic equal to \\(
+\\). Tester l’indépendance au niveau 5 %, puis mesurer l’intensité de la liaison ; on donne \\(\\chi^2_{0{,}05}( ⟶ \\). Test independence at the 5% level, then measure the strength of the association; you are given \\(\\chi^2_{0.05}(
+On rejette l’indépendance ⟶ Independence is rejected
+On ne rejette pas l’indépendance ⟶ Independence is not rejected
+Sous l’hypothèse d’indépendance, la statistique suit une loi du \\(\\chi^2\\) à \\((p-1)(q-1)= ⟶ Under the independence hypothesis, the statistic follows a \\(\\chi^2\\) distribution with \\((p-1)(q-1)=
+\\) degrés de liberté.  ⟶ \\) degrees of freedom. 
+\\), on rejette l’indépendance. ⟶ \\), independence is rejected.
+\\), on ne rejette pas l’indépendance. ⟶ \\), independence is not rejected.
+Le \\(V\\) de Cramér est compris entre 0 et 1 : il ne dépend ni de \\(n\\) ni de la taille du tableau, ce qui permet de comparer des liaisons.  ⟶ Cramér’s \\(V\\) lies between 0 and 1: it depends neither on \\(n\\) nor on the size of the table, which makes it possible to compare associations. 
+Ici, la liaison est significative mais faible : le test est sensible à la taille de l’échantillon. ⟶ Here, the association is significant but weak: the test is sensitive to the sample size.
+Profil-ligne et profil moyen ⟶ Row profile and average profile
+Calculer la composante d’indice \\(j= ⟶ Compute the component with index \\(j=
+\\) du profil-ligne \\(\\textbf{L}_ ⟶ \\) of the row profile \\(\\textbf{L}_
+\\), puis la même composante du profil moyen \\(\\textbf{c}\\), et comparer. ⟶ \\), then the same component of the average profile \\(\\textbf{c}\\), and compare.
+Le profil-ligne complet est \\(( ⟶ The full row profile is \\((
+)\\) et le profil moyen \\(( ⟶ )\\) and the average profile \\((
+La modalité \\(b_ ⟶ Category \\(b_
+\\) est sur-représentée dans la ligne \\(a_ ⟶ \\) is over-represented in row \\(a_
+\\) par rapport à l’ensemble. ⟶ \\) compared with the whole table.
+\\) est sous-représentée dans la ligne \\(a_ ⟶ \\) is under-represented in row \\(a_
+Distance du khi-deux entre deux profils-lignes ⟶ Chi-squared distance between two row profiles
+Calculer la distance du \\(\\chi^2\\) au carré entre les profils-lignes \\(\\textbf{L}_1\\) et \\(\\textbf{L}_2\\), puis entre \\(\\textbf{L}_1\\) et le profil moyen \\(\\textbf{c}\\). ⟶ Compute the squared \\(\\chi^2\\) distance between the row profiles \\(\\textbf{L}_1\\) and \\(\\textbf{L}_2\\), then between \\(\\textbf{L}_1\\) and the average profile \\(\\textbf{c}\\).
+Les profils sont \\(\\textbf{L}_1=( ⟶ The profiles are \\(\\textbf{L}_1=(
+)\\) et \\(\\textbf{c}=( ⟶ )\\) and \\(\\textbf{c}=(
+)\\). Chaque écart au carré est divisé par le poids de la colonne : ⟶ )\\). Each squared difference is divided by the weight of the column:
+La pondération par \\(1/f_{\\bullet,j}\\) donne plus de poids aux écarts portant sur les colonnes rares. ⟶ Weighting by \\(1/f_{\\bullet,j}\\) gives more weight to differences on rare columns.
+Inertie du nuage des profils-lignes ⟶ Inertia of the cloud of row profiles
+Calculer l’inertie \\(I(1)\\) apportée par la ligne \\(a_1\\), l’inertie totale \\(\\phi^2\\) du nuage des profils-lignes, et en déduire la statistique du \\(\\chi^2\\). ⟶ Compute the inertia \\(I(1)\\) contributed by row \\(a_1\\), the total inertia \\(\\phi^2\\) of the cloud of row profiles, and deduce the \\(\\chi^2\\) statistic.
+Le profil moyen est \\(\\textbf{c}=( ⟶ The average profile is \\(\\textbf{c}=(
+)\\) et les poids des lignes valent \\( ⟶ )\\) and the row weights are \\(
+L’inertie totale de l’AFC est donc la statistique du \\(\\chi^2\\) divisée par l’effectif. ⟶ The total inertia of the CA is therefore the \\(\\chi^2\\) statistic divided by the sample size.
+Contribution et qualité de représentation d’une modalité ⟶ Contribution and quality of representation of a category
+Dans une AFC, le premier axe a pour valeur propre \\(\\lambda_1= ⟶ In a CA, the first axis has eigenvalue \\(\\lambda_1=
+\\). La modalité-ligne \\(i\\) a pour poids \\(f_{i,\\bullet}= ⟶ \\). Row category \\(i\\) has weight \\(f_{i,\\bullet}=
+\\), pour coordonnées \\(\\psi_{i,1}= ⟶ \\), coordinates \\(\\psi_{i,1}=
+\\) sur les deux premiers axes, et sa distance du \\(\\chi^2\\) au carré au profil moyen vaut \\( ⟶ \\) on the first two axes, and its squared \\(\\chi^2\\) distance to the average profile is \\(
+Calculer sa contribution à l’inertie du premier axe, son cosinus carré sur cet axe et la qualité de sa représentation dans le premier plan. ⟶ Compute its contribution to the inertia of the first axis, its squared cosine on this axis and the quality of its representation on the first plane.
+La contribution dit si la modalité fait l’axe ; le cosinus carré dit si l’axe représente bien la modalité.  ⟶ The contribution tells whether the category builds the axis; the squared cosine tells whether the axis represents the category well. 
+Ici, la modalité est mal représentée dans le premier plan : sa position sur le graphique doit être lue avec prudence. ⟶ Here, the category is poorly represented on the first plane: its position on the map must be read with caution.
+Ici, plus de la moitié de l’écart de la modalité au profil moyen est restituée par le premier plan. ⟶ Here, more than half of the deviation of the category from the average profile is captured by the first plane.
+Inertie d’une ACM : variables et modalités ⟶ Inertia of an MCA: variables and categories
+Une ACM porte sur \\(s= ⟶ An MCA involves \\(s=
+\\) variables qualitatives, qui comptent respectivement  ⟶ \\) qualitative variables, with respectively 
+ modalités. Calculer l’inertie totale du nuage, l’inertie apportée par la variable \\(V_ ⟶  categories. Compute the total inertia of the cloud, the inertia contributed by variable \\(V_
+\\), et celle apportée par une de ses modalités, possédée par une proportion \\(f_k= ⟶ \\), and the inertia contributed by one of its categories, held by a proportion \\(f_k=
+\\) des individus. ⟶ \\) of the individuals.
+Le nombre total de modalités est \\(J= ⟶ The total number of categories is \\(J=
+Ces inerties ne dépendent que du codage, et non des liaisons entre les variables : une variable pèse d’autant plus qu’elle a de modalités, et une modalité d’autant plus qu’elle est rare. ⟶ These inertias depend only on the coding, not on the associations between the variables: a variable weighs more the more categories it has, and a category weighs more the rarer it is.
+Correction de Benzécri des valeurs propres ⟶ Benzécri correction of the eigenvalues
+\\) variables. Ses quatre premières valeurs propres, qui dépassent toutes \\(1/s\\), valent \\( ⟶ \\) variables. Its first four eigenvalues, which all exceed \\(1/s\\), are \\(
+\\). Calculer la valeur propre corrigée de Benzécri du premier axe et sa part d’inertie corrigée parmi ces quatre axes. ⟶ \\). Compute the Benzécri corrected eigenvalue of the first axis and its corrected share of inertia among these four axes.
+Les quatre valeurs corrigées valent \\( ⟶ The four corrected values are \\(
+\\), de somme \\( ⟶ \\), summing to \\(
+\\) ; la part corrigée du premier axe est donc \\( ⟶ \\); the corrected share of the first axis is therefore \\(
+\\), contre \\( ⟶ \\), compared with \\(
+\\) avant correction parmi ces quatre axes. ⟶ \\) before correction among these four axes.
+La correction fait apparaître le premier axe comme bien plus dominant que ne le laissaient croire les valeurs propres brutes ; Greenacre lui reproche de surestimer cette domination. ⟶ The correction makes the first axis appear far more dominant than the raw eigenvalues suggested; Greenacre criticises it for overstating this dominance.
+Valeur propre et contributions par les rapports de corrélation ⟶ Eigenvalue and contributions from correlation ratios
+Dans une ACM sur \\(s= ⟶ In an MCA on \\(s=
+\\) variables, les rapports de corrélation des variables avec le premier axe valent \\( ⟶ \\) variables, the correlation ratios of the variables with the first axis are \\(
+\\). Calculer la première valeur propre, puis la contribution de la variable \\(V_ ⟶ \\). Compute the first eigenvalue, then the contribution of variable \\(V_
+\\) à l’inertie de l’axe. ⟶ \\) to the inertia of the axis.
+La contribution d’une variable est la somme des contributions de ses modalités, soit : ⟶ The contribution of a variable is the sum of the contributions of its categories, that is:
+Les contributions des  ⟶ The contributions of the 
+ variables somment à 1 ; une variable dont le rapport de corrélation dépasse la moyenne \\(\\mu_1\\) contribue plus que sa part \\(1/s\\). ⟶  variables sum to 1; a variable whose correlation ratio exceeds the mean \\(\\mu_1\\) contributes more than its share \\(1/s\\).
+Comme \\( ⟶ Since \\(
+\\) et \\(n_3= ⟶ \\) and \\(n_3=
+\\) et \\(\\overline{Y}_3= ⟶ \\) and \\(\\overline{Y}_3=
+\\) et \\(q= ⟶ \\) and \\(q=
+\\) et \\(\\psi_{i,2}= ⟶ \\) and \\(\\psi_{i,2}=
+## économétrie, chapitre 3 : figures (décembre 2026)
+Nuage de points et plan de régression en trois dimensions ⟶ Scatter plot and regression plane in three dimensions
+<div class="fi-petit">Plan estimé</div><div class="fi-grand" data-eq style="font-size:17px;line-height:1.35"></div><div class="fi-petit">R²</div><div class="fi-grand" data-r2 style="font-size:24px"></div> ⟶ <div class="fi-petit">Estimated plane</div><div class="fi-grand" data-eq style="font-size:17px;line-height:1.35"></div><div class="fi-petit">R²</div><div class="fi-grand" data-r2 style="font-size:24px"></div>
+Vraie valeur de b₁ ⟶ True value of b₁
+Vraie valeur de b₂ ⟶ True value of b₂
+Écart-type des perturbations ⟶ Standard deviation of the disturbances
+Quarante observations tirées du modèle Y = 2 + b₁X₁ + b₂X₂ + u. Avec deux régresseurs, les moindres carrés ajustent un plan, en vert : b₁ est sa pente dans la direction de X₁, X₂ restant fixé, et b₂ sa pente dans la direction de X₂. Chaque segment relie une observation au plan estimé : c’est son résidu, en bleu au-dessus du plan et en rouge au-dessous ; le plan rend minimale la somme des carrés de ces segments. Faites glisser le graphique pour le faire tourner. ⟶ Forty observations drawn from the model Y = 2 + b₁X₁ + b₂X₂ + u. With two regressors, least squares fit a plane, in green: b₁ is its slope in the direction of X₁, with X₂ held fixed, and b₂ its slope in the direction of X₂. Each segment joins an observation to the estimated plane: it is its residual, in blue above the plane and in red below; the plane minimises the sum of the squares of these segments. Drag the chart to rotate it.
+Nuage des régresseurs et courbes de même levier ⟶ Cloud of regressors and curves of equal leverage
+<div class="fi-petit">Levier du point rouge</div><div class="fi-grand" data-h style="color:#b3261e;font-size:26px"></div><div class="fi-petit">Seuil 2(k + 1)/n</div><div class="fi-grand" data-s style="font-size:22px"></div><div class="fi-petit">Distance euclidienne au centre du nuage</div><div class="fi-grand" data-d style="font-size:22px"></div><div class="fi-petit" data-cas style="margin-top:6px"></div> ⟶ <div class="fi-petit">Leverage of the red point</div><div class="fi-grand" data-h style="color:#b3261e;font-size:26px"></div><div class="fi-petit">Threshold 2(k + 1)/n</div><div class="fi-grand" data-s style="font-size:22px"></div><div class="fi-petit">Euclidean distance to the centre of the cloud</div><div class="fi-grand" data-d style="font-size:22px"></div><div class="fi-petit" data-cas style="margin-top:6px"></div>
+Le point rouge a un fort levier : il est hors de l’ellipse en pointillés. ⟶ The red point has high leverage: it lies outside the dashed ellipse.
+Le point rouge n’a pas un levier élevé au sens de la règle 2(k + 1)/n. ⟶ The red point does not have high leverage according to the 2(k + 1)/n rule.
+Trente observations de deux régresseurs corrélés, en noir, et une observation supplémentaire, en rouge, que l’on déplace en cliquant ou en la faisant glisser. Son levier ne dépend que de la position de ses régresseurs : il croît avec sa distance au centre du nuage, mesurée par la métrique de Mahalanobis, qui tient compte des corrélations. Les courbes de même levier sont donc des ellipses allongées dans la direction du nuage : en trait fin, le levier moyen (k + 1)/n ; en pointillés, le seuil 2(k + 1)/n. Un point proche du centre, mais qui rompt la corrélation entre X₁ et X₂, peut avoir un levier bien plus élevé qu’un point plus lointain situé dans l’axe du nuage. ⟶ Thirty observations of two correlated regressors, in black, and one additional observation, in red, which can be moved by clicking or dragging it. Its leverage depends only on the position of its regressors: it increases with its distance to the centre of the cloud, measured by the Mahalanobis metric, which takes the correlations into account. Curves of equal leverage are therefore ellipses stretched along the direction of the cloud: in a thin line, the mean leverage (k + 1)/n; dashed, the threshold 2(k + 1)/n. A point close to the centre that breaks the correlation between X₁ and X₂ can have a much higher leverage than a more distant point lying along the axis of the cloud.
+Nuage brut et nuage partiel de Y en fonction de X₁ ⟶ Raw and partial scatter plots of Y against X₁
+<div class="fi-petit">Pente de la régression simple de Y sur X₁</div><div class="fi-grand" data-s style="color:#b3261e;font-size:24px"></div><div class="fi-petit">Pente du nuage partiel</div><div class="fi-grand" data-p style="color:#2448c7;font-size:24px"></div><div class="fi-petit">Coefficient de X₁ dans le modèle multiple</div><div class="fi-grand" data-m style="color:#1f7a4d;font-size:24px"></div><div class="fi-petit">Vraie valeur : 1</div> ⟶ <div class="fi-petit">Slope of the simple regression of Y on X₁</div><div class="fi-grand" data-s style="color:#b3261e;font-size:24px"></div><div class="fi-petit">Slope of the partial scatter plot</div><div class="fi-grand" data-p style="color:#2448c7;font-size:24px"></div><div class="fi-petit">Coefficient of X₁ in the multiple model</div><div class="fi-grand" data-m style="color:#1f7a4d;font-size:24px"></div><div class="fi-petit">True value: 1</div>
+Effet b₂ de X₂ ⟶ Effect b₂ of X₂
+Afficher le nuage brut ⟶ Show the raw scatter plot
+Afficher le nuage partiel ⟶ Show the partial scatter plot
+Cent vingt observations du modèle Y = X₁ + b₂X₂ + u. Le nuage brut, en rouge, représente Y en fonction de X₁ : sa pente mélange l’effet de X₁ et celui de X₂ dès que les deux régresseurs sont corrélés. Le nuage partiel, en bleu, représente le résidu de la régression de Y sur X₂ en fonction du résidu de la régression de X₁ sur X₂ : on a retiré de chacune des deux variables ce qu’explique X₂. Sa pente est exactement le coefficient de X₁ dans le modèle multiple, quelles que soient les valeurs choisies (théorème de Frisch-Waugh-Lovell) : c’est en ce sens précis que ce coefficient mesure l’effet de X₁ toutes choses égales par ailleurs. ⟶ One hundred and twenty observations of the model Y = X₁ + b₂X₂ + u. The raw scatter plot, in red, shows Y against X₁: its slope mixes the effect of X₁ with that of X₂ as soon as the two regressors are correlated. The partial scatter plot, in blue, shows the residual of the regression of Y on X₂ against the residual of the regression of X₁ on X₂: what X₂ explains has been removed from both variables. Its slope is exactly the coefficient of X₁ in the multiple model, whatever the values chosen (Frisch-Waugh-Lovell theorem): this is the precise sense in which this coefficient measures the effect of X₁ all else being equal.
+nombre k de régresseurs ⟶ number k of regressors
+écart au minimum ⟶ gap to the minimum
+AIC et BIC selon le nombre de régresseurs retenus ⟶ AIC and BIC against the number of regressors retained
+<div class="fi-petit">Nombre de régresseurs retenu par l’AIC</div><div class="fi-grand" data-a style="color:#d98e04;font-size:26px"></div><div class="fi-petit">par le BIC</div><div class="fi-grand" data-b style="color:#2448c7;font-size:26px"></div><div class="fi-petit">par le R² ajusté</div><div class="fi-grand" data-r style="font-size:26px"></div><div class="fi-petit">Régresseurs ayant un effet : X₁, X₂ et X₃</div> ⟶ <div class="fi-petit">Number of regressors retained by the AIC</div><div class="fi-grand" data-a style="color:#d98e04;font-size:26px"></div><div class="fi-petit">by the BIC</div><div class="fi-grand" data-b style="color:#2448c7;font-size:26px"></div><div class="fi-petit">by the adjusted R²</div><div class="fi-grand" data-r style="font-size:26px"></div><div class="fi-petit">Regressors with an effect: X₁, X₂ and X₃</div>
+Effet b₃ de X₃ ⟶ Effect b₃ of X₃
+Données simulées selon Y = 1 + X₁ + 0,5 X₂ + b₃X₃ + u ; les régresseurs X₄ à X₁₀ n’ont aucun effet. On compare les modèles emboîtés qui retiennent les k premiers régresseurs, et l’on trace l’écart de chaque critère à sa valeur minimale : AIC en orange, BIC en bleu. Chaque critère retient le modèle qui le minimise, marqué d’un disque. Le BIC, qui pénalise chaque coefficient de ln(n) au lieu de 2, choisit des modèles plus parcimonieux : il écarte plus souvent les régresseurs inutiles, mais aussi, quand n est petit, un effet réel mais faible comme celui de X₃. ⟶ Data simulated from Y = 1 + X₁ + 0.5 X₂ + b₃X₃ + u; regressors X₄ to X₁₀ have no effect. Nested models retaining the first k regressors are compared, and the gap of each criterion to its minimum value is plotted: AIC in orange, BIC in blue. Each criterion retains the model that minimises it, marked by a disc. The BIC, which penalises each coefficient by ln(n) instead of 2, chooses more parsimonious models: it more often discards useless regressors, but also, when n is small, a real but weak effect such as that of X₃.
+## intelligence artificielle, chapitre 6 : l'IA responsable
+Plafonds des amendes du règlement sur l’IA ⟶ Fine caps under the AI regulation
+le moins élevé ⟶ the lower
+le plus élevé ⟶ the higher
+Une PME ⟶ An SME
+Une entreprise ⟶ A company
+ réalise un chiffre d’affaires annuel mondial de \\( ⟶  has a worldwide annual turnover of \\(
+\\) millions d’euros. Calculer, en millions d’euros, le plafond de l’amende qu’elle encourt pour une pratique interdite, puis pour un manquement aux obligations d’un fournisseur de système à haut risque. ⟶ \\) million euros. Compute, in million euros, the cap on the fine it faces for a prohibited practice, then for a breach of the obligations of a provider of a high-risk system.
+\\text{pratique interdite} ⟶ \\text{prohibited practice}
+\\text{autre manquement} ⟶ \\text{other infringement}
+(35;\\ 0{,}07\\times  ⟶ (35,\\ 0.07\\times 
+(15;\\ 0{,}03\\times  ⟶ (15,\\ 0.03\\times 
+On retient  ⟶ We use 
+ des deux montants ⟶  of the two amounts
+, comme pour toute PME ou jeune pousse. ⟶ , as for any SME or start-up.
+ Ce sont des plafonds : l’autorité fixe le montant selon la gravité, la durée, le caractère intentionnel et la coopération. ⟶  These are caps: the authority sets the amount according to gravity, duration, intent and cooperation.
+Mesurer l’équité d’un classifieur ⟶ Measuring the fairness of a classifier
+Groupe A :  ⟶ Group A: 
+ candidats, dont  ⟶  candidates, of whom 
+ qualifiés ; l’outil en retient  ⟶  are qualified; the tool retains 
+, dont  ⟶ , of whom 
+ qualifiés. Groupe B :  ⟶  are qualified. Group B: 
+ qualifiés. Calculer le ratio d’impact disparate et le taux de vrais positifs de chaque groupe. ⟶  are qualified. Compute the disparate impact ratio and the true positive rate of each group.
+\\text{TVP}_A ⟶ \\text{TPR}_A
+\\text{TVP}_B ⟶ \\text{TPR}_B
+\\[\\text{TVP}_A=\\frac{ ⟶ \\[\\text{TPR}_A=\\frac{
+\\qquad\\text{TVP}_B=\\frac{ ⟶ \\qquad\\text{TPR}_B=\\frac{
+Le ratio est inférieur à 0,8 : selon la règle des quatre cinquièmes, l’écart de sélection appelle un examen. ⟶ The ratio is below 0.8: according to the four-fifths rule, the selection gap calls for examination.
+Le ratio est au moins égal à 0,8 : la règle des quatre cinquièmes ne signale pas d’écart de sélection. ⟶ The ratio is at least 0.8: the four-fifths rule does not flag a selection gap.
+ Les valeurs prédictives positives valent \\( ⟶  The positive predictive values are \\(
+ ; les taux de vrais positifs sont égaux, l’égalité des chances est respectée. ⟶ ; the true positive rates are equal, equal opportunity is met.
+ ; les taux de vrais positifs diffèrent, l’égalité des chances n’est pas respectée. ⟶ ; the true positive rates differ, equal opportunity is not met.

@@ -1,0 +1,18 @@
+% page 2.2.2
+\begin{code}
+The \texttt{CPS1985} data set of the \texttt{AER} package covers 534 American employees from the May 1985 \emph{Current Population Survey}: hourly wage in dollars, years of schooling and of work experience, age, gender, sector, union membership. The ordinary least squares estimators of the regression of the hourly wage on years of schooling are computed, first with the formulas of the previous proposition, then with the \texttt{lm} function:
+
+\begin{lstlisting}
+library(AER) # Données CPS1985
+data("CPS1985")
+x <- CPS1985$education # Années d'études
+y <- CPS1985$wage # Salaire horaire, en dollars de 1985
+b <- sum((x - mean(x)) * (y - mean(y))) / sum((x - mean(x))^2) # Pente des MCO
+a <- mean(y) - b * mean(x) # Constante des MCO
+c(a = a, b = b)
+modele <- lm(wage ~ education, data = CPS1985) # Même régression avec lm
+coef(modele)
+\end{lstlisting}
+
+Both computations give the same line: $\widehat{a}\approx -0{,}746$ and $\widehat{b}\approx 0{,}750$. An additional year of schooling is associated, on average, with an hourly wage 75 cents higher, for an average wage of 9.02 dollars. The constant, which is negative, has no economic interpretation: it corresponds to an employee who never attended school, whereas the shortest schooling in the sample is 2 years. It is a parameter that fits the line to the cloud, not a prediction to be taken seriously outside the observed range.
+\end{code}
