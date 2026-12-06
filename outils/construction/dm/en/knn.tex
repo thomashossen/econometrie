@@ -2,28 +2,162 @@
 
 \subsubsection{The principle}
 
-The $k$ nearest neighbours method, introduced by Fix and Hodges in 1951 and studied by \citet{CoverHart1967}, is probably the simplest of supervised learning methods: to predict the class of a new individual, one looks for the $k$ individuals of the training set that most resemble it, and assigns to it the most frequent class among them. It estimates no parameter: the model is the training set itself.
+The $k$ nearest neighbours method, introduced by Fix and Hodges in 1951 and studied by \citet{CoverHart1967}, is probably the simplest of the supervised learning methods: to predict the class of a new individual, one looks for the $k$ individuals of the training set that resemble it most, and assigns to it the most frequent class among them. It estimates no parameter: the model is the training set itself.
+
+This is the reasoning of an estate agent who values a flat from the recent sales of comparable properties: same neighbourhood, similar floor area, same number of rooms. Nobody writes an equation linking the price to the characteristics of the property; one only assumes that similar properties sell at similar prices. This assumption of local regularity is the only one the method makes: the function to be predicted must vary little when the explanatory variables vary little. No shape is imposed on the boundary between the classes, which may be as tortuous as the data require: the method is said to be non-parametric.
 
 \begin{defi}[$k$ nearest neighbours rule]
-We have a training set of $n$ pairs $(\textbf{x}_i,y_i)$ and a distance $d$ between vectors of explanatory variables, generally the Euclidean distance. For a point $\textbf{x}$, we write $V_k(\textbf{x})$ for the set of indices of the $k$ observations closest to $\textbf{x}$. In classification, the prediction is the majority class among the $y_i$, $i\in V_k(\textbf{x})$; in regression, it is their mean:
+We have a training set of $n$ pairs $(\textbf{x}_i,y_i)$ and a distance $d$ between vectors of explanatory variables, usually the Euclidean distance. For a point $\textbf{x}$, $V_k(\textbf{x})$ denotes the set of indices of the $k$ observations closest to $\textbf{x}$. In classification, the prediction is the majority class among the $y_i$, $i\in V_k(\textbf{x})$; in regression, it is their mean:
 $$\widehat{f}(\textbf{x})=\dfrac{1}{k}\dsum{i\in V_k(\textbf{x})}{}y_i$$
 \end{defi}
 
-The Euclidean distance adds up squared gaps: a variable expressed in large units, such as an income in euros, would crush a variable expressed in small units, such as a number of children. The variables are therefore scaled before computing distances, with the means and standard deviations of the training set; qualitative variables are encoded as indicators (page \lien{B.2.0}). The method has no training phase, but each prediction requires computing the $n$ distances to the point to be classified, which becomes costly on large databases.
+This is called \emph{lazy} learning: nothing is computed before a prediction is requested, whereas a logistic regression or a decision tree summarises the training set once and for all by a few parameters or a few rules. The counterpart is twofold. The whole training set must be stored, and each prediction requires computing the $n$ distances to the point to be classified, which becomes costly on large databases (page \lien{B.2.1kp2}). Above all, everything rests on the distance $d$: it is the distance that says what “being alike” means, and it must be chosen with care.
 
-\subsubsection{The choice of $k$ and the curse of dimensionality}
+\subsubsection{Measuring resemblance: distances and preparation of the variables}
 
-The number of neighbours $k$ governs the bias-variance trade-off (page \lien{B.2.1a}). With $k=1$, the decision boundary follows every observation: bias is low, but variance is high, because a single mislabelled observation creates an island around it. With $k=n$, all individuals receive the majority class: variance is zero, but bias is maximal.
+\begin{defi}[Minkowski distances]
+For two vectors $\textbf{x}$ and $\textbf{x}'$ of $\mathbb{R}^p$ and a real number $q\geq 1$, the Minkowski distance of order $q$ is:
+$$d_q(\textbf{x},\textbf{x}')=\left(\dsum{j=1}{p}\left\vert x_j-x'_j\right\vert^q\right)^{1/q}$$
+The case $q=2$ gives the Euclidean distance, the case $q=1$ the Manhattan distance, the sum of the absolute differences, and the limit as $q$ tends to infinity the Chebyshev distance, $d_\infty(\textbf{x},\textbf{x}')=\max_j|x_j-x'_j|$, which keeps only the largest difference.
+\end{defi}
+
+The choice of the distance can change the nearest neighbour, as the following example shows.
+
+\begin{appli}
+The point $\textbf{x}=(0,0)$ is classified using two observations, $A=(3,0)$ and $B=(2,2)$. With the Euclidean distance, we have $d_2(\textbf{x},A)=3$ and $d_2(\textbf{x},B)=\sqrt{8}\approx 2{,}83$: the nearest neighbour is $B$. With the Manhattan distance, we have $d_1(\textbf{x},A)=3$ and $d_1(\textbf{x},B)=4$: it is $A$. With the Chebyshev distance, we have $d_\infty(\textbf{x},A)=3$ and $d_\infty(\textbf{x},B)=2$: it is $B$ again. The Manhattan distance penalises a difference spread over several variables more than the Euclidean distance does, the Chebyshev distance much less.
+\end{appli}
+
+The Euclidean distance adds up squared differences: a variable expressed in large units, such as an income in euros, would crush a variable expressed in small units, such as a number of children. The variables are therefore scaled before computing the distances, by dividing each difference by the standard deviation $s_j$ of the variable: the distance becomes $\sqrt{\sum_j(x_j-x'_j)^2/s_j^2}$, and each variable counts as much as the others. The means and standard deviations used are those of the training set, applied as they are to the test set: computing them on all the data would bring into the learning information about the individuals to be predicted. Qualitative variables are encoded as indicators (page \lien{B.2.0}); two individuals that differ on a single qualitative variable are then at a squared distance of 2, whatever the two categories, since one has a 1 where the other has a 0, and conversely. When the variables are of various kinds, a distance that treats each type in its own way may be preferred.
+
+\begin{defi}[Gower distance]
+For mixed quantitative and qualitative variables, the Gower distance is the mean of the differences variable by variable, each brought between 0 and 1:
+$$d_G(\textbf{x},\textbf{x}')=\dfrac{1}{p}\dsum{j=1}{p}\delta_j\left(x_j,x'_j\right)$$
+where $\delta_j(x_j,x'_j)=|x_j-x'_j|/e_j$ for a quantitative variable with range $e_j$, and where, for a qualitative variable, $\delta_j(x_j,x'_j)$ equals 0 if the two categories are equal and 1 otherwise.
+\end{defi}
+
+Scaling puts all the variables on an equal footing, including those that have nothing to do with the variable to be predicted. Yet such a variable only adds noise to the distance.
+
+\begin{prop}[Effect of a variable unrelated to the target]
+If $X_j$ and $X'_j$ are the values of a scaled variable for two individuals drawn independently, we have:
+$$\E{\left(X_j-X'_j\right)^2}=2$$
+\end{prop}
+
+\begin{proof}
+We have $\E{X_j-X'_j}=0$ and, by independence, $\Var{X_j-X'_j}=\Var{X_j}+\Var{X'_j}=2$. The expectation of the square of a centred variable is its variance, hence the result.
+\end{proof}
+
+Each variable unrelated to the target therefore adds on average 2 to the squared distance between two individuals, whether or not they resemble each other on the useful variables. Two flats very close on the three variables that determine the price, at a squared distance of 0.5, and a very different flat, at a squared distance of 6, are in a ratio of 1 to 12. With ten useless variables more, these squared distances become on average 20.5 and 26: the ratio falls to 1.3, and the true neighbours can hardly be told apart from the others any more. Unlike decision trees (page \lien{B.2.2}), which choose the variables on which to split, the $k$ nearest neighbours use all the variables with the same weight: the useless variables must be discarded before applying them.
+
+\subsubsection{Combining the neighbours: vote, probabilities and regression}
+
+In classification, the share of the neighbours that belong to each class $c$ provides an estimate of the probability of that class:
+$$\widehat{p}_c(\textbf{x})=\dfrac{1}{k}\dsum{i\in V_k(\textbf{x})}{}\mathds{1}\{y_i=c\}$$
+The $k$ nearest neighbours rule predicts the class for which this estimate is largest. The optimal predictor for the 0-1 loss assigns to $\textbf{x}$ the class that maximises $\P(Y=c\,|\,X=\textbf{x})$ (page \lien{B.2.1p1}): the method reproduces it by replacing this unknown probability with a frequency observed in the neighbourhood of $\textbf{x}$. These estimated probabilities are multiples of $1/k$: with $k=5$, they take only the six values 0, 0.2, 0.4, 0.6, 0.8 and 1, and the ROC curve (page \lien{B.2.1ap2}) has only six points. With two classes, an odd $k$ avoids tied votes; with more classes, ties remain possible, and the \texttt{knn} function of R breaks them at random. If several observations are tied for the $k$-th place, this function lets all of them vote.
+
+The $k$ neighbours vote with the same weight, whereas the nearest one is probably more informative than the $k$-th. Their votes can be weighted by their proximity.
+
+\begin{defi}[Distance-weighted vote]
+Neighbour $i$ is given a weight $w_i$ that decreases with its distance to the point to be classified, for example $w_i=1/d(\textbf{x},\textbf{x}_i)$, and one estimates:
+$$\widehat{p}_c(\textbf{x})=\dfrac{\dsum{i\in V_k(\textbf{x})}{}w_i\mathds{1}\{y_i=c\}}{\dsum{i\in V_k(\textbf{x})}{}w_i}$$
+\end{defi}
+
+Since distant neighbours weigh little, the prediction becomes less sensitive to the choice of $k$, and the estimated probabilities take more varied values. In regression, the prediction is the mean, simple or weighted, of the values of the variable to be predicted among the neighbours: it is a local average. The resulting prediction function is piecewise constant, since it changes only when the set of neighbours changes; it is all the smoother as $k$ is large.
+
+\begin{appli}
+The price of a flat, in thousands of euros, is estimated from its five nearest neighbours, located at distances 0.5, 0.8, 1, 1.5 and 2 and sold for 210, 195, 230, 180 and 250. With $k=5$, the prediction is the mean of the five prices, $1\,065/5=213$; with $k=3$, it equals $635/3\approx 211{,}7$. With $k=5$ and the weights $w_i=1/d_i$, equal to 2, 1.25, 1, 0.67 and 0.5, summing to 5.42, it equals $1\,138{,}75/5{,}42\approx 210{,}2$: the property sold for 250, the most distant, weighs four times less than the nearest one.
+\end{appli}
+
+\begin{code}
+The \texttt{mcycle} dataset of the \texttt{MASS} package gathers 133 measurements of head acceleration, expressed in multiples of the acceleration due to gravity, during a simulated motorcycle accident used to test crash helmets, as a function of the time elapsed since impact, in milliseconds. The relationship, flat, then plunging, then oscillating, has no simple form: the $k$ nearest neighbours estimate it without specifying it. With a single explanatory variable, scaling is unnecessary. The number $k$ is chosen by leave-one-out cross-validation, which the \texttt{knn.reg} function of the \texttt{FNN} package performs when it is given no test set:
+
+\begin{lstlisting}
+library(MASS) # Données mcycle
+library(FNN) # Fonction knn.reg
+data(mcycle)
+x <- as.matrix(mcycle$times); y <- mcycle$accel
+press <- sapply(1:40, function(k) knn.reg(x, y = y, k = k)$PRESS) # Validation croisée « un contre tous »
+k <- which.min(press); k
+round(sqrt(press[c(1, 5, k, 40)] / nrow(mcycle)), 1) # Racine de l'erreur quadratique moyenne de prévision
+round(sd(y), 1)
+grille <- seq(2.4, 57.6, by = 0.2) # Instants auxquels on prédit l'accélération
+ajust <- knn.reg(x, test = as.matrix(grille), y = y, k = k)
+plot(mcycle, col = "grey", xlab = "Temps (ms)", ylab = "Accélération (g)")
+lines(grille, ajust$pred, type = "s") # Fonction en escalier
+range(ajust$pred)
+\end{lstlisting}
+
+Cross-validation selects $k=7$. The root mean squared prediction error is 29.7 for $k=1$, 23.7 for $k=5$, 23.0 for $k=7$ and 31.5 for $k=40$, to be compared with the standard deviation of the acceleration, 48.3: with $k=7$, the method explains about 77\% of the variance, since $1-(23{,}0/48{,}3)^2\approx 0{,}77$. With a single neighbour, the prediction copies the noise of each measurement; with forty, it smooths out the sharp fall in acceleration, which reaches $-119{,}6$ in the curve fitted with $k=7$, before rising back to 42.1.
+\end{code}
+
+\subsubsection{Choosing $k$ and the bias-variance trade-off}
+
+The number of neighbours $k$ governs the bias-variance trade-off (page \lien{B.2.1a}). With $k=1$, the decision boundary follows every observation: the bias is low, but the variance high, since a single mislabelled observation creates an island around it. With $k=n$, all individuals receive the majority class: the variance is zero, but the bias maximal.
 
 \begin{prop}[Training error of the nearest neighbour]
 If the $\textbf{x}_i$ of the training set are pairwise distinct, the nearest neighbour rule ($k=1$) makes no error on the training set.
 \end{prop}
 
 \begin{proof}
-For an observation $\textbf{x}_i$ of the training set, $d(\textbf{x}_i,\textbf{x}_i)=0$, whereas $d(\textbf{x}_i,\textbf{x}_j)>0$ for every $j\neq i$: its nearest neighbour is itself, and the rule assigns to it its own class $y_i$.
+For an observation $\textbf{x}_i$ of the training set, we have $d(\textbf{x}_i,\textbf{x}_i)=0$, whereas $d(\textbf{x}_i,\textbf{x}_j)>0$ for all $j\neq i$: its nearest neighbour is itself, and the rule assigns to it its own class $y_i$.
 \end{proof}
 
-The training error therefore says nothing about the value of $k$ to retain: $k$ is chosen by cross-validation. \citet{CoverHart1967} nevertheless show that, as $n$ tends to infinity, the error of the nearest neighbour rule does not exceed twice the Bayes error, the smallest achievable error: a remarkable result for such a simple rule. This guarantee assumes, however, that the neighbours are really close, which becomes false as the number of variables increases.
+The training error therefore says nothing about the value of $k$ to retain. In regression, the trade-off can be read from an exact formula, when the training points are regarded as fixed.
+
+\begin{prop}[Prediction error of the $k$ nearest neighbours]
+Assume $Y=f(\textbf{x})+u$, where the disturbance $u$ has zero expectation and variance $\sigma^2$, the disturbances of the different observations being independent, and regard the points $\textbf{x}_i$ of the training set as fixed. Let $\textbf{x}_{(1)},\ldots,\textbf{x}_{(k)}$ denote the $k$ nearest neighbours of a point $\textbf{x}_0$. For a new observation $Y_0=f(\textbf{x}_0)+u_0$, we have:
+$$\E{\left(Y_0-\widehat{f}(\textbf{x}_0)\right)^2}=\sigma^2+\left(f(\textbf{x}_0)-\dfrac{1}{k}\dsum{l=1}{k}f\left(\textbf{x}_{(l)}\right)\right)^2+\dfrac{\sigma^2}{k}$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Decomposition of the error.} We have $\widehat{f}(\textbf{x}_0)=\frac{1}{k}\sum_lY_{(l)}$, with $Y_{(l)}=f(\textbf{x}_{(l)})+u_{(l)}$. Let $B:=f(\textbf{x}_0)-\frac{1}{k}\sum_lf(\textbf{x}_{(l)})$, which is a number, and $\overline{u}:=\frac{1}{k}\sum_lu_{(l)}$. We obtain $Y_0-\widehat{f}(\textbf{x}_0)=u_0+B-\overline{u}$.
+\item \textsc{Expectation of the square.} The variables $u_0$ and $\overline{u}$ are independent with zero expectation: the cross products have zero expectation, and the expectation of the square equals $\E{u_0^2}+B^2+\E{\overline{u}^2}=\sigma^2+B^2+\Var{\overline{u}}$.
+\item \textsc{Variance of the mean.} Since the $k$ disturbances $u_{(l)}$ are independent, we have $\Var{\overline{u}}=k\sigma^2/k^2=\sigma^2/k$.
+\end{itemize}
+\end{proof}
+
+The first term, $\sigma^2$, is the irreducible error. The second, the squared bias, generally increases with $k$, since the neighbours move away from $\textbf{x}_0$ and their values of $f$ differ more and more from $f(\textbf{x}_0)$. The third, the variance, decreases as $1/k$.
+
+\begin{appli}
+Take $f(x)=x^2$, training points spaced 0.1 apart between $-1$ and 1, $\sigma^2=0{,}01$ and $x_0=0$. With $k=3$, the neighbours are $-0{,}1$, 0 and 0.1, the mean of their values of $f$ is $0{,}02/3$, and the squared bias $0{,}00004$. With $k=5$, the mean is $0{,}1/5=0{,}02$, and the squared bias $0{,}0004$. We obtain:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$k$ & Squared bias & Variance $\sigma^2/k$ & Prediction error\\
+\hline
+1 & 0 & 0,0100 & 0,0200\\
+3 & 0,00004 & 0,0033 & 0,0134\\
+5 & 0,0004 & 0,0020 & 0,0124\\
+7 & 0,0016 & 0,0014 & 0,0130\\
+11 & 0,0100 & 0,0009 & 0,0209\\
+\hline
+\end{tabular}
+\end{center}
+
+The error is smallest for $k=5$: there it equals 0.0124, against 0.0200 for the nearest neighbour. Beyond, the bias prevails: with $k=11$, the neighbours range from $-0{,}5$ to 0.5, and the error exceeds that of $k=1$.
+\end{appli}
+
+In practice, the function $f$ is unknown, and $k$ is chosen by cross-validation (page \lien{B.2.1ap1}). Leave-one-out cross-validation costs almost nothing here: there is no model to re-estimate, and it suffices, for each observation, to look for its neighbours among the $n-1$ others. The rule of thumb $k\approx\sqrt{n}$ only provides a starting point for the grid of values to try.
+
+\subsubsection{An asymptotic guarantee and the curse of dimensionality}
+
+\citet{CoverHart1967} show that, as $n$ tends to infinity, the error of the nearest neighbour rule does not exceed twice the Bayes error, the smallest attainable error: a remarkable result for such a simple rule.
+
+\begin{prop}[Cover and Hart]
+In two-class classification, let $R^\star$ denote the Bayes error. Under regularity conditions, the error $R$ of the nearest neighbour rule satisfies, as $n$ tends to infinity:
+$$R^\star\leq R\leq 2R^\star\left(1-R^\star\right)$$
+\end{prop}
+
+\begin{proof}
+We give the idea of the proof.
+\begin{itemize}[leftmargin=*]
+\item \textsc{Error at a point.} Let $\eta(\textbf{x})=\P(Y=1\,|\,X=\textbf{x})$. As $n$ tends to infinity, the nearest neighbour of $\textbf{x}$ gets closer to it, and its class is drawn, independently of that of $\textbf{x}$, with the same probability $\eta(\textbf{x})$. The rule errs if the two classes differ, with probability $2\eta(\textbf{x})(1-\eta(\textbf{x}))$. Bayes’ rule errs with probability $r(\textbf{x})=\min(\eta(\textbf{x}),1-\eta(\textbf{x}))$, and we have $2\eta(\textbf{x})(1-\eta(\textbf{x}))=2r(\textbf{x})(1-r(\textbf{x}))$.
+\item \textsc{Mean error.} We have $R^\star=\E{r(X)}$ and $R=\E{2r(X)(1-r(X))}=2R^\star-2\E{r(X)^2}$. Since $\E{r(X)^2}\geq\E{r(X)}^2=(R^\star)^2$, we obtain $R\leq 2R^\star(1-R^\star)$. Finally, $r(\textbf{x})\leq 1/2$ implies $2r(\textbf{x})(1-r(\textbf{x}))\geq r(\textbf{x})$, hence $R\geq R^\star$.
+\end{itemize}
+\end{proof}
+
+If the Bayes error is 5\%, the error of the nearest neighbour therefore does not exceed, with a lot of data, $2\times 0{,}05\times 0{,}95=0{,}095$, that is 9.5\%. This guarantee assumes, however, that the neighbours are really close, which becomes false as the number of variables increases.
 
 \begin{prop}[Curse of dimensionality]
 Assume the observations are uniformly distributed in the hypercube $[0,1]^p$. For a hypercube of side $c$ to contain on average a proportion $r$ of the observations, we need:
@@ -31,15 +165,31 @@ $$c=r^{1/p}$$
 \end{prop}
 
 \begin{proof}
-The mean proportion of observations contained in a hypercube included in $[0,1]^p$ is equal to its volume, $c^p$. The equality $c^p=r$ gives the result.
+The mean proportion of observations contained in a hypercube included in $[0,1]^p$ equals its volume, $c^p$. The equality $c^p=r$ gives the result.
 \end{proof}
 
-To gather 1\% of the observations, an interval of length 0.01 is enough with one variable, but a hypercube of side $0{,}01^{1/10}\approx 0{,}63$ is needed with ten variables: the “nearest” neighbours then cover nearly two thirds of the range of each variable, and are no longer close at all. In high dimension, the distances between points become almost all equal, and the method loses its meaning. The dimension is then reduced beforehand, for example by a principal component analysis (chapter \lien{B.4}), or models that select the useful variables, such as trees, are preferred.
+To gather 1\% of the observations, an interval of length 0.01 is enough with one variable, but a hypercube of side $0{,}01^{1/10}\approx 0{,}63$ is needed with ten variables: the “nearest” neighbours then cover nearly two thirds of the range of each variable, and are no longer close at all. Worse, the distances between points become almost all equal, as \citet{Beyer1999} pointed out.
 
-\subsubsection{Practice on the iris data}
+\begin{prop}[Concentration of distances]
+Two points $\textbf{U}$ and $\textbf{U}'$ are drawn independently and uniformly in $[0,1]^p$. The square of their Euclidean distance, $S=\Vert\textbf{U}-\textbf{U}'\Vert^2$, has expectation $p/6$ and variance $7p/180$, and its coefficient of variation is:
+$$\dfrac{\sqrt{\Var{S}}}{\E{S}}=\sqrt{\dfrac{1{,}4}{p}}$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{One coordinate.} The difference $D=U_j-U'_j$ of two independent uniform variables on $[0,1]$ has density $t\mapsto 1-|t|$ on $[-1,1]$. We have $\E{D^2}=2\int_0^1t^2(1-t)\,\mathrm{d}t=2\left(\frac{1}{3}-\frac{1}{4}\right)=\frac{1}{6}$ and $\E{D^4}=2\int_0^1t^4(1-t)\,\mathrm{d}t=2\left(\frac{1}{5}-\frac{1}{6}\right)=\frac{1}{15}$, hence $\Var{D^2}=\frac{1}{15}-\frac{1}{36}=\frac{7}{180}$.
+\item \textsc{Sum of the coordinates.} The squared distance is the sum of the $p$ variables $D^2$ of the coordinates, which are independent: its expectation is $p/6$ and its variance $7p/180$. The ratio $\sqrt{7p/180}/(p/6)$ simplifies to $\sqrt{1{,}4/p}$.
+\end{itemize}
+\end{proof}
+
+The coefficient of variation is 0.84 for $p=2$, 0.12 for $p=100$ and 0.037 for $p=1\,000$: in dimension 1,000, the standard deviation of the squared distances represents only 3.7\% of their mean, and the nearest neighbour is hardly closer than the farthest one. The method then loses its meaning. The dimension is reduced beforehand, for example by a principal component analysis (chapter \lien{B.4}), the useful variables are selected, or models that choose them themselves, such as trees, are preferred. Real data often partly escape the curse, because they concentrate near a space of much smaller dimension than the number of variables: the pixels of an image of a face do not take independent values.
+
+\subsubsection{Computational cost and practice}
+
+To classify a point, exhaustive search computes its $n$ distances to the training observations, each in $p$ operations: with a million individuals and a hundred variables, this makes a hundred million operations per prediction. Search trees, such as the $k$-d trees of \citet{FriedmanBentley1977}, cut the space into nested cells, in the manner of a decision tree, and discard without examining them the cells too far from the point to be classified: the search time becomes of the order of $\ln n$ in low dimension. The curse of dimensionality makes them lose this advantage beyond about ten variables. Approximate search methods are then used, which give up finding the true nearest neighbours for certain in order to go much faster: they are what allow search engines and recommendation systems to find, among millions of documents represented by vectors, those that most resemble a query.
 
 \begin{code}
-We use the split of the iris data used for decision trees and neural networks: 120 flowers for training, 30 for testing. The four measurements are scaled with the means and standard deviations of the training set, then $k$ is chosen by leave-one-out cross-validation:
+We use again the split of the iris data used for decision trees and neural networks: 120 flowers for training, 30 for testing. The four measurements are scaled with the means and standard deviations of the training set, then $k$ is chosen by leave-one-out cross-validation:
 
 \begin{lstlisting}
 library(class) # Fonctions knn et knn.cv
@@ -61,5 +211,5 @@ mean(pred == test$Species)
 mean(knn(Xtrain, Xtrain, train$Species, k = 1) == train$Species) # 1 plus proche voisin : aucune erreur d'entraînement
 \end{lstlisting}
 
-The cross-validation error is 5\% for $k=1$, falls to 2.5\% between $k=8$ and $k=11$, then rises to 7.5\% for $k=25$: this is the U-shaped curve of the bias-variance trade-off. With $k=8$, the smallest value that minimises the error, 27 of the 30 flowers of the test set are correctly classified, that is 90\%; all the errors concern the versicolor and virginica species, which overlap, the setosa all being recognised. The nearest neighbour, for its part, correctly classifies the 120 training flowers, in line with the proposition, without being better in cross-validation.
+The cross-validation error is 5\% for $k=1$, falls to 2.5\% between $k=8$ and $k=11$, then rises to 7.5\% for $k=25$: this is the U-shaped curve of the bias-variance trade-off. With $k=8$, the smallest value that minimises the error, 27 of the 30 flowers of the test set are correctly classified, that is 90\%; all the errors concern the versicolor and virginica species, which overlap, the setosa all being recognised. The nearest neighbour, for its part, correctly classifies the 120 training flowers, in line with the proposition of the first part, without being better in cross-validation.
 \end{code}

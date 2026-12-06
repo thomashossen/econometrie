@@ -1,36 +1,182 @@
 \subsection{Regularisation: \emph{ridge}, \emph{lasso} and \emph{elastic net}}
 
-The previous page showed that a model that is too complex learns the noise of the training sample: its training error is low, but its test error is high. When the explanatory variables are numerous, for example because all their interactions are added, linear regression estimated by least squares falls into this trap. \emph{Regularisation} limits the complexity of the model by penalising the size of the coefficients: it accepts a little bias to reduce the variance substantially.
+\subsubsection{Why regularise}
+
+Page \lien{B.2.1ap1} showed that an overly complex model learns the noise of the training sample: its training error is low, but its test error is high. When the explanatory variables are numerous, for example because all their interactions are added, the linear regression estimated by least squares falls into this trap. \emph{Regularisation} limits the complexity of the model by penalising the size of the coefficients: it accepts a little bias in order to reduce the variance sharply.
+
+The flaw of least squares can be measured exactly. Consider the model $\textbf{Y}=\textbf{X}\textbf{b}+\textbf{u}$, where the matrix $\textbf{X}$, of size $n\times p$ and rank $p$, is fixed, and where the disturbances are independent, with zero expectation and variance $\sigma^2$. Let $\widehat{\textbf{Y}}=\textbf{X}\widehat{\textbf{b}}$ denote the values fitted by least squares, and $\textbf{Y}^\star=\textbf{X}\textbf{b}+\textbf{u}^\star$ new observations taken at the same points, whose disturbances are independent of the first ones.
+
+\begin{prop}[Optimism of least squares]
+The mean squared training error of least squares equals, in expectation:
+$$\dfrac{1}{n}\E{\left\Vert\textbf{Y}-\widehat{\textbf{Y}}\right\Vert^2}=\sigma^2\left(1-\dfrac{p}{n}\right)$$
+whereas their mean squared error on the new observations equals:
+$$\dfrac{1}{n}\E{\left\Vert\textbf{Y}^\star-\widehat{\textbf{Y}}\right\Vert^2}=\sigma^2\left(1+\dfrac{p}{n}\right)$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Projection matrix.} We have $\widehat{\textbf{Y}}=\textbf{H}\textbf{Y}$, where $\textbf{H}=\textbf{X}(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T$ is the matrix of the orthogonal projection onto the columns of $\textbf{X}$: it is symmetric, satisfies $\textbf{H}\textbf{X}=\textbf{X}$, and its trace equals $\text{tr}((\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{X})=\text{tr}(\textbf{I}_p)=p$. For a vector $\textbf{v}$ of independent, centred disturbances with variance $\sigma^2$, and a matrix $\textbf{A}$, we have $\E{\textbf{v}^T\textbf{A}\textbf{v}}=\sigma^2\,\text{tr}(\textbf{A})$.
+\item \textsc{Training error.} We have $\textbf{Y}-\widehat{\textbf{Y}}=(\textbf{I}_n-\textbf{H})\textbf{u}$, since $(\textbf{I}_n-\textbf{H})\textbf{X}=\textbf{0}$. The matrix $\textbf{I}_n-\textbf{H}$ is symmetric and idempotent, so $\Vert\textbf{Y}-\widehat{\textbf{Y}}\Vert^2=\textbf{u}^T(\textbf{I}_n-\textbf{H})\textbf{u}$, with expectation $\sigma^2(n-p)$.
+\item \textsc{Error on the new observations.} We have $\textbf{Y}^\star-\widehat{\textbf{Y}}=\textbf{u}^\star-\textbf{H}\textbf{u}$. Since the vectors $\textbf{u}^\star$ and $\textbf{u}$ are independent and centred, the cross product has zero expectation, and the expectation of the squared norm equals $\E{\Vert\textbf{u}^\star\Vert^2}+\E{\textbf{u}^T\textbf{H}\textbf{u}}=n\sigma^2+p\sigma^2$.
+\end{itemize}
+\end{proof}
+
+The gap between the two errors, $2\sigma^2p/n$, increases with the number of variables. With $n=100$ observations and $p=50$ variables, the training error is $0{,}5\,\sigma^2$, and the error on new observations $1{,}5\,\sigma^2$, three times more: the training error gives a very optimistic picture of the model. When $p$ approaches $n$, the training error tends to 0, whereas the prediction error approaches $2\sigma^2$. When $p$ exceeds $n$, the matrix $\textbf{X}^T\textbf{X}$ is no longer invertible: infinitely many coefficient vectors fit the training data perfectly, and least squares cannot tell which one to choose. Even with few variables, highly correlated variables make $\textbf{X}^T\textbf{X}$ almost singular, and the variance of the coefficients, $\sigma^2(\textbf{X}^T\textbf{X})^{-1}$, becomes very large: this is multicollinearity, studied in section~\lien{3.6} of the econometrics course.
 
 \subsubsection{Penalising the size of the coefficients}
 
-We have $n$ observations of a variable to predict $Y_i$ and of $p$ explanatory variables $x_{i,1},\ldots,x_{i,p}$. The explanatory variables are centred and scaled, so that the penalty treats all variables in the same way, and the intercept, equal to the mean of $Y$, is not penalised. For a non-negative real number $\lambda$, the coefficients are estimated by minimising the residual sum of squares plus a penalty:
+We have $n$ observations of a variable to predict $Y_i$ and of $p$ explanatory variables $x_{i,1},\ldots,x_{i,p}$. The explanatory variables are centred and scaled, so that the penalty treats all variables in the same way, and the intercept, equal to the mean of $Y$, is not penalised. For a positive real number $\lambda$, the coefficients are estimated by minimising the residual sum of squares plus a penalty:
 $$\dsum{i=1}{n}\left(Y_i-b_0-\dsum{j=1}{p}b_jx_{i,j}\right)^2+\lambda\,\text{pen}(\textbf{b})$$
-\emph{Ridge} regression penalises the sum of the squares of the coefficients, $\text{pen}(\textbf{b})=\sum_jb_j^2$; the \emph{lasso} of \citet{Tibshirani1996} penalises the sum of their absolute values, $\text{pen}(\textbf{b})=\sum_j|b_j|$; the \emph{elastic net} of \citet{ZouHastie2005} combines the two. The real number $\lambda$ sets the complexity: for $\lambda=0$, least squares is recovered; as $\lambda$ increases, the coefficients are pulled towards 0. Like the number of neighbours of the $k$ nearest neighbours, it is a hyperparameter, chosen by cross-validation.
+\emph{Ridge} regression, proposed by \citet{HoerlKennard1970}, penalises the sum of the squares of the coefficients, $\text{pen}(\textbf{b})=\sum_jb_j^2$; the \emph{lasso} of \citet{Tibshirani1996} penalises the sum of their absolute values, $\text{pen}(\textbf{b})=\sum_j|b_j|$; the \emph{elastic net} of \citet{ZouHastie2005} combines the two. The real number $\lambda$ governs the complexity: for $\lambda=0$, least squares are recovered; as $\lambda$ increases, the coefficients are pulled towards 0. Like the number of neighbours of the $k$ nearest neighbours, it is a hyperparameter, chosen by cross-validation.
 
-The two penalties do not have the same effect. When the explanatory variables are orthonormal, \emph{ridge} regression divides each least squares coefficient by $1+\lambda$, without setting any to zero, while the \emph{lasso} moves them all towards 0 by the same amount $\lambda/2$ and sets to zero those that are smaller than this threshold (proof in subsection~\lien{3.6.3} of the econometrics course). The \emph{lasso} therefore selects variables: the larger $\lambda$, the fewer variables the model keeps. Graphically, minimising the residual sum of squares under the constraint $\sum_j|b_j|\leq t$ amounts to looking for the first point of contact between the level curves of this sum, which are ellipses, and a diamond whose vertices lie on the axes; this contact often occurs at a vertex, where some coefficients are zero. The constraint of \emph{ridge} regression, a disc, has no vertex.
+The penalised problem is equivalent to a constrained problem: for each $\lambda\geq 0$, there exists a budget $t$ such that the solution minimises the residual sum of squares under the constraint $\text{pen}(\textbf{b})\leq t$, and conversely. The smaller the budget, the more constrained the coefficients, which corresponds to a larger value of $\lambda$. Scaling the variables beforehand is essential, because the penalty is not invariant to a change of unit: if a distance goes from metres to kilometres, its coefficient is multiplied by 1,000, and its contribution to the \emph{ridge} penalty by a million. Without scaling, variables measured in small units would hardly be penalised, and the others crushed.
+
+\subsubsection{The solution of \emph{ridge} regression}
+
+With the explanatory variables centred and scaled, and the variable to predict centred, the intercept disappears, and the criterion of \emph{ridge} regression reads $\Vert\textbf{Y}-\textbf{X}\textbf{b}\Vert^2+\lambda\Vert\textbf{b}\Vert^2$.
+
+\begin{prop}[\emph{Ridge} estimator]
+For all $\lambda>0$, the criterion of \emph{ridge} regression has a unique minimum:
+$$\widehat{\textbf{b}}_\lambda=\left(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p\right)^{-1}\textbf{X}^T\textbf{Y}$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Invertibility.} For every non-zero vector $\textbf{v}$, we have $\textbf{v}^T(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p)\textbf{v}=\Vert\textbf{X}\textbf{v}\Vert^2+\lambda\Vert\textbf{v}\Vert^2>0$: the matrix is positive definite, hence invertible, even if $p>n$ or if $\textbf{X}^T\textbf{X}$ is singular.
+\item \textsc{First-order condition.} The gradient of the criterion is $-2\textbf{X}^T(\textbf{Y}-\textbf{X}\textbf{b})+2\lambda\textbf{b}$. It vanishes if, and only if, $(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p)\textbf{b}=\textbf{X}^T\textbf{Y}$, that is at $\widehat{\textbf{b}}_\lambda$.
+\item \textsc{Minimum.} The Hessian matrix of the criterion, $2(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p)$, is positive definite: the criterion is strictly convex, and its unique critical point is its unique minimum.
+\end{itemize}
+\end{proof}
+
+When the explanatory variables are orthonormal, we have $\textbf{X}^T\textbf{X}=\textbf{I}_p$, and \emph{ridge} regression divides each least squares coefficient by $1+\lambda$, without setting any to zero. This shrinkage biases the coefficients towards 0, but reduces their variance, and the balance can be favourable.
+
+\begin{prop}[The gain of \emph{ridge} regression]
+Assume the columns of $\textbf{X}$ orthonormal and $\textbf{Y}=\textbf{X}\textbf{b}+\textbf{u}$, with independent, centred disturbances of variance $\sigma^2$. The mean squared error of the $j$-th coefficient of \emph{ridge} regression equals:
+$$\E{\left(\widehat{b}_{\lambda,j}-b_j\right)^2}=\dfrac{\lambda^2b_j^2+\sigma^2}{(1+\lambda)^2}$$
+It is smallest for $\lambda=\sigma^2/b_j^2$, where it equals $\sigma^2b_j^2/(b_j^2+\sigma^2)$, strictly less than the error $\sigma^2$ of least squares.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Bias and variance.} The least squares coefficient $\widehat{b}_j$ has expectation $b_j$ and variance $\sigma^2$, since $\sigma^2(\textbf{X}^T\textbf{X})^{-1}=\sigma^2\textbf{I}_p$. The \emph{ridge} coefficient $\widehat{b}_{\lambda,j}=\widehat{b}_j/(1+\lambda)$ therefore has bias $-\lambda b_j/(1+\lambda)$ and variance $\sigma^2/(1+\lambda)^2$; its mean squared error is the sum of the squared bias and the variance.
+\item \textsc{Optimal value of $\lambda$.} The derivative of the error with respect to $\lambda$ equals $2(\lambda b_j^2-\sigma^2)/(1+\lambda)^3$: it is negative, then positive, and vanishes at $\lambda=\sigma^2/b_j^2$.
+\item \textsc{Minimal error.} At this point, the numerator equals $\sigma^4/b_j^2+\sigma^2=\sigma^2(1+\sigma^2/b_j^2)$, and the error $\sigma^2/(1+\sigma^2/b_j^2)=\sigma^2b_j^2/(b_j^2+\sigma^2)$.
+\end{itemize}
+\end{proof}
+
+With $b_j=1$ and $\sigma^2=0{,}25$, the best value is $\lambda=0{,}25$, and the error goes from 0.25 to 0.2; with $b_j=0{,}5$, it is $\lambda=1$, and the error is halved, from 0.25 to 0.125. Shrinkage is all the more useful as the true coefficient is small compared with the noise. The optimal value depends on $b_j$ and $\sigma^2$, which are unknown: in practice, $\lambda$ is chosen by cross-validation. \citet{HoerlKennard1970} showed more generally that there always exists a $\lambda>0$ for which \emph{ridge} regression has a smaller mean squared error than least squares.
+
+When the variables are not orthonormal, the shrinkage can be read in the basis of the principal directions. We diagonalise $\textbf{X}^T\textbf{X}=\textbf{P}\textbf{D}\textbf{P}^T$, where $\textbf{P}$ is orthogonal and $\textbf{D}$ diagonal, with terms $d_1\geq\ldots\geq d_p\geq 0$: up to a factor, these are the eigenvalues of the principal component analysis (chapter \lien{B.4}). We have $\textbf{P}^T\widehat{\textbf{b}}_\lambda=(\textbf{D}+\lambda\textbf{I}_p)^{-1}\textbf{P}^T\textbf{X}^T\textbf{Y}$: the coordinate of the least squares coefficient on the $j$-th principal direction is multiplied by $d_j/(d_j+\lambda)$. The directions of low variance, where least squares are unstable, since the variance of this coordinate is $\sigma^2/d_j$, are the most shrunk.
+
+\begin{defi}[Effective degrees of freedom]
+The effective degrees of freedom of \emph{ridge} regression are the trace of the matrix that turns $\textbf{Y}$ into fitted values:
+$$\text{ddl}(\lambda)=\text{tr}\left(\textbf{X}\left(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p\right)^{-1}\textbf{X}^T\right)=\dsum{j=1}{p}\dfrac{d_j}{d_j+\lambda}$$
+\end{defi}
+
+We have $\text{tr}(\textbf{X}\textbf{A}\textbf{X}^T)=\text{tr}(\textbf{A}\textbf{X}^T\textbf{X})$, and the matrix $(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p)^{-1}\textbf{X}^T\textbf{X}$ has eigenvalues $d_j/(d_j+\lambda)$, hence the second expression. For $\lambda=0$ and $\textbf{X}$ of rank $p$, the $p$ parameters of least squares are recovered; as $\lambda$ increases, the effective degrees of freedom decrease towards 0: this is the number of parameters the model actually uses.
+
+\begin{appli}
+Two explanatory variables, centred and of norm 1, have a correlation of 0.9:
+$$\textbf{X}^T\textbf{X}=\begin{pmatrix}1&0{,}9\\0{,}9&1\end{pmatrix}$$
+This matrix has eigenvalues 1.9, for the direction $(1,1)/\sqrt{2}$, and 0.1, for the direction $(1,-1)/\sqrt{2}$. Least squares estimate the sum of the two effects well, with a variance $\sigma^2/1{,}9\approx 0{,}53\,\sigma^2$, but their difference very badly, with a variance $\sigma^2/0{,}1=10\,\sigma^2$. With $\lambda=0{,}5$, \emph{ridge} regression multiplies the first coordinate by $1{,}9/2{,}4\approx 0{,}79$ and the second by $0{,}1/0{,}6\approx 0{,}17$; the variances become $d_j\sigma^2/(d_j+\lambda)^2$, that is $0{,}33\,\sigma^2$ and $0{,}28\,\sigma^2$. The effective degrees of freedom equal $0{,}79+0{,}17=0{,}96$: the regression keeps the common effect of the two variables and almost entirely gives up their difference, which the data do not make it possible to estimate.
+\end{appli}
+
+\begin{code}
+The \texttt{HousePrices} dataset of the \texttt{AER} package describes 546 houses sold in Windsor, Canada, in 1987: price, lot size, number of bedrooms, bathrooms and storeys, presence of a driveway, a recreation room, a basement, gas heating, air conditioning, number of garage places and location in a preferred neighbourhood. The \emph{ridge} regression of the logarithm of the price on the eleven scaled variables is computed, by the explicit formula, for several values of $\lambda$:
+
+\begin{lstlisting}
+library(AER) # Données HousePrices
+data("HousePrices")
+y <- log(HousePrices$price)
+X <- scale(model.matrix(~ ., data = HousePrices[, -1])[, -1]) # Onze variables explicatives réduites
+yc <- y - mean(y) # La constante, égale à la moyenne, n'est pas pénalisée
+ridge <- function(l) solve(crossprod(X) + l * diag(ncol(X)), crossprod(X, yc)) # Solution explicite
+b <- sapply(c(0, 100, 1000, 10000), ridge)
+dimnames(b) <- list(colnames(X), c("mco", "l=100", "l=1000", "l=10000"))
+round(b, 3)
+d <- eigen(crossprod(X))$values # Valeurs propres de X'X
+round(d, 1)
+ddl <- function(l) sum(d / (d + l)) # Degrés de liberté effectifs
+round(sapply(c(0, 100, 1000, 10000), ddl), 2)
+round(sqrt(colSums(b^2)), 3) # Norme du vecteur des coefficients
+\end{lstlisting}
+
+For $\lambda=0$, least squares are recovered. The eigenvalues of $\textbf{X}^T\textbf{X}$ range from 226 to 1,279. As $\lambda$ takes the values 100, 1,000 then 10,000, the norm of the coefficient vector goes from 0.211 to 0.191, 0.112 and 0.022, and the effective degrees of freedom from 11 to 9.01, 3.67 and 0.56. The coefficients do not all decrease: for $\lambda=100$, that of the number of bedrooms goes from 0.025 to 0.031, and that of the recreation room from 0.028 to 0.030. The number of bedrooms is correlated with the numbers of bathrooms and storeys, at 0.37 and 0.41: when their coefficients are shrunk, it takes over part of their effect. \emph{Ridge} regression contracts the vector of coefficients, not each coefficient separately.
+\end{code}
+
+\subsubsection{The \emph{lasso} and variable selection}
+
+\emph{Ridge} regression shrinks all the coefficients without setting any to zero: it keeps all the variables. The \emph{lasso}, for its part, eliminates some. Its criterion has no explicit solution in general, but it has one when the variables are orthonormal.
+
+\begin{prop}[Soft thresholding of the \emph{lasso}]
+Assume the explanatory variables orthonormal and the variable to predict centred, and let $z_j=\textbf{X}_j^T\textbf{Y}$ denote the $j$-th least squares coefficient, where $\textbf{X}_j$ is the $j$-th column of $\textbf{X}$. The \emph{lasso} coefficient equals:
+$$\widehat{b}_j=\text{signe}(z_j)\max\left(|z_j|-\dfrac{\lambda}{2},0\right)$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Separation of the coefficients.} Since $\textbf{X}^T\textbf{X}=\textbf{I}_p$, we have $\Vert\textbf{Y}-\textbf{X}\textbf{b}\Vert^2=\Vert\textbf{Y}\Vert^2-2\sum_jb_jz_j+\sum_jb_j^2$: the criterion is, up to a constant, a sum of functions $g_j(b)=b^2-2bz_j+\lambda|b|$, which are minimised separately.
+\item \textsc{Non-zero solutions.} On $]0,+\infty[$, the derivative $2b-2z_j+\lambda$ vanishes at $b=z_j-\lambda/2$, which is positive if, and only if, $z_j>\lambda/2$. Likewise, on $]-\infty,0[$, the derivative $2b-2z_j-\lambda$ vanishes at $b=z_j+\lambda/2$, negative if, and only if, $z_j<-\lambda/2$.
+\item \textsc{Zero solution.} If $|z_j|\leq\lambda/2$, the convex function $g_j$ is decreasing on $]-\infty,0]$ and increasing on $[0,+\infty[$, since its left and right derivatives at 0, $-2z_j-\lambda$ and $-2z_j+\lambda$, are respectively negative and positive: its minimum is reached at 0.
+\end{itemize}
+\end{proof}
+
+The \emph{lasso} therefore moves all the coefficients towards 0 by the same amount $\lambda/2$ and sets to zero those smaller than this threshold, whereas \emph{ridge} regression divides them by $1+\lambda$; subsection~\lien{3.6.3} of the econometrics course comes back to these two formulas. The \emph{lasso} thus selects variables: the larger $\lambda$, the fewer the model keeps. Graphically, minimising the residual sum of squares under the constraint $\sum_j|b_j|\leq t$ amounts to looking for the first point of contact between the level curves of this sum, ellipses, and a diamond whose vertices lie on the axes; this contact often occurs at a vertex, where some coefficients are zero. The constraint of \emph{ridge} regression, a disc, has no vertex.
 
 \begin{prop}[Value of $\lambda$ that sets all the \emph{lasso} coefficients to zero]
-Assume $Y$ and the explanatory variables centred, and let $\textbf{X}_j$ be the $j$-th column of the matrix $\textbf{X}$. The zero vector minimises the \emph{lasso} criterion $\Vert\textbf{Y}-\textbf{X}\textbf{b}\Vert^2+\lambda\sum_j|b_j|$ if, and only if, we have:
+Assume $Y$ and the explanatory variables centred, and let $\textbf{X}_j$ denote the $j$-th column of the matrix $\textbf{X}$. The zero vector minimises the \emph{lasso} criterion $\Vert\textbf{Y}-\textbf{X}\textbf{b}\Vert^2+\lambda\sum_j|b_j|$ if, and only if, we have:
 $$\lambda\geq\lambda_{\max}:=2\max_{1\leq j\leq p}\left\vert\textbf{X}_j^T\textbf{Y}\right\vert$$
 \end{prop}
 
 \begin{proof}
 \begin{itemize}[leftmargin=*]
-\item \textsc{Variation near 0.} For every vector $\textbf{v}$ and every real number $t>0$, the criterion at $t\textbf{v}$ equals: $\Vert\textbf{Y}\Vert^2-2t\,\textbf{v}^T\textbf{X}^T\textbf{Y}+t^2\Vert\textbf{X}\textbf{v}\Vert^2+\lambda t\sum_j|v_j|$. Since the criterion is convex, 0 is a minimum if, and only if, for every $\textbf{v}$, the first-order term in $t$ is non-negative: $\lambda\sum_j|v_j|\geq 2\,\textbf{v}^T\textbf{X}^T\textbf{Y}$.
-\item \textsc{Necessary condition.} Taking for $\textbf{v}$ the $j$-th basis vector, or its opposite, we obtain $\lambda\geq 2\left\vert\textbf{X}_j^T\textbf{Y}\right\vert$ for every $j$, hence $\lambda\geq\lambda_{\max}$.
+\item \textsc{Variation near 0.} For every vector $\textbf{v}$ and every real number $t>0$, the criterion at $t\textbf{v}$ equals: $\Vert\textbf{Y}\Vert^2-2t\,\textbf{v}^T\textbf{X}^T\textbf{Y}+t^2\Vert\textbf{X}\textbf{v}\Vert^2+\lambda t\sum_j|v_j|$. Since the criterion is convex, 0 is a minimum of it if, and only if, for every $\textbf{v}$, the first-order term in $t$ is non-negative: $\lambda\sum_j|v_j|\geq 2\,\textbf{v}^T\textbf{X}^T\textbf{Y}$.
+\item \textsc{Necessary condition.} Taking for $\textbf{v}$ the $j$-th basis vector, or its opposite, gives $\lambda\geq 2\left\vert\textbf{X}_j^T\textbf{Y}\right\vert$ for all $j$, hence $\lambda\geq\lambda_{\max}$.
 \item \textsc{Sufficient condition.} If $\lambda\geq\lambda_{\max}$, we have, for every $\textbf{v}$, $2\,\textbf{v}^T\textbf{X}^T\textbf{Y}=2\sum_jv_j\textbf{X}_j^T\textbf{Y}\leq\lambda_{\max}\sum_j|v_j|\leq\lambda\sum_j|v_j|$.
 \end{itemize}
 \end{proof}
 
-Software therefore computes the solutions for a grid of values of $\lambda$ decreasing from $\lambda_{\max}$, where no variable is kept: this is the \emph{regularisation path}, along which the variables enter the model one by one.
+Software therefore computes the solutions for a grid of values of $\lambda$ decreasing from $\lambda_{\max}$, where no variable is kept: this is the \emph{regularisation path}, along which the variables enter the model one by one. The \emph{lasso} has two limitations. When $p>n$, it keeps at most $n$ variables, even if more of them matter. When variables are highly correlated, it keeps one of them, almost at random, and discards the others, and a small perturbation of the data can change the one it chooses.
+
+\subsubsection{The \emph{elastic net}}
+
+\begin{defi}[\emph{Elastic net}]
+For a real number $\alpha$ between 0 and 1, the \emph{elastic net} penalises the residual sum of squares by:
+$$\text{pen}(\textbf{b})=\alpha\dsum{j=1}{p}|b_j|+(1-\alpha)\dsum{j=1}{p}b_j^2$$
+The case $\alpha=1$ is the \emph{lasso}, the case $\alpha=0$ \emph{ridge} regression.
+\end{defi}
+
+\begin{prop}[\emph{Elastic net} with orthonormal variables]
+With the notation of soft thresholding, the \emph{elastic net} coefficient equals:
+$$\widehat{b}_j=\dfrac{\text{signe}(z_j)\max\left(|z_j|-\lambda\alpha/2,0\right)}{1+\lambda(1-\alpha)}$$
+\end{prop}
+
+\begin{proof}
+The criterion again separates into functions $g_j(b)=(1+\lambda(1-\alpha))b^2-2bz_j+\lambda\alpha|b|$. Writing $c=1+\lambda(1-\alpha)$, we have $g_j(b)=c\left(b^2-2b\,z_j/c+(\lambda\alpha/c)|b|\right)$: up to the factor $c$, this is the \emph{lasso} criterion for the coefficient $z_j/c$ and the parameter $\lambda\alpha/c$. Its minimum is therefore $\text{signe}(z_j)\max(|z_j|/c-\lambda\alpha/(2c),0)$, which is the stated formula.
+\end{proof}
+
+The \emph{elastic net} thus thresholds like a \emph{lasso} with parameter $\lambda\alpha$, then shrinks like a \emph{ridge} regression. Its \emph{ridge} part makes the criterion strictly convex, which gives it a property that the \emph{lasso} lacks.
+
+\begin{prop}[Grouping effect]
+If two explanatory variables are identical, $\textbf{X}_1=\textbf{X}_2$, and if $\alpha<1$, the \emph{elastic net} gives them the same coefficient.
+\end{prop}
+
+\begin{proof}
+For $\alpha<1$ and $\lambda>0$, the criterion is strictly convex, since the penalty $(1-\alpha)\sum_jb_j^2$ is: it has a unique minimum $\widehat{\textbf{b}}$. Swapping $b_1$ and $b_2$ changes neither $\textbf{X}\textbf{b}$, since the two columns are equal, nor the penalty: the vector obtained by swapping $\widehat{b}_1$ and $\widehat{b}_2$ is therefore also a minimum. By uniqueness, we have $\widehat{b}_1=\widehat{b}_2$.
+\end{proof}
+
+For the \emph{lasso}, on the contrary, the criterion depends only on $b_1+b_2$ and on $|b_1|+|b_2|$: all the ways of splitting the same total between two coefficients of the same sign give the same value, and the software keeps one of them arbitrarily, often by putting everything on a single variable. More generally, the \emph{elastic net} gives close coefficients to highly correlated variables, and keeps or discards them together.
+
+\begin{appli}
+Three orthonormal variables have least squares coefficients $z=(3\,;\,1\,;\,-0{,}5)$, and we take $\lambda=1$. \emph{Ridge} regression divides by 2: $(1{,}5\,;\,0{,}5\,;\,-0{,}25)$. The \emph{lasso} subtracts 0.5 from the absolute values: $(2{,}5\,;\,0{,}5\,;\,0)$. The \emph{elastic net} with $\alpha=1/2$ subtracts 0.25, then divides by 1.5: $(1{,}83\,;\,0{,}5\,;\,-0{,}17)$. The \emph{lasso} eliminates the third variable; the \emph{elastic net} keeps it, with a lower threshold, but shrinks the first coefficient more.
+\end{appli}
 
 \subsubsection{Choosing $\lambda$ and interpreting the result}
 
-For each value of $\lambda$ in the grid, $K$-fold cross-validation (page~\lien{B.2.1a}) estimates the prediction error. The value that minimises it is kept, or, more cautiously, the largest value whose error remains within one standard error of this minimum: the model obtained is simpler, for a barely higher error. The \emph{lasso} is suitable when one thinks that few variables really matter; \emph{ridge} regression, when many variables each have a small effect. When some variables are highly correlated, the \emph{lasso} keeps one of them almost at random and discards the others, hence the interest of the \emph{elastic net}, which tends to keep them together. Finally, regularised coefficients are biased towards 0: they serve to predict, and their usual standard errors are meaningless. To interpret the variables kept, one must return to the methods of econometrics.
+For each value of $\lambda$ in the grid, $K$-fold cross-validation (page~\lien{B.2.1a}) estimates the prediction error. The value that minimises it is kept, or, more cautiously, the largest value whose error remains within one standard error of this minimum, the standard error being estimated from the dispersion of the errors of the $K$ folds: this is the one-standard-error rule. The model obtained is simpler, for a barely higher error, which cross-validation cannot distinguish from the minimal error. The \emph{lasso} suits cases where only a few variables are thought to really matter; \emph{ridge} regression, cases where many variables each have a small effect; the \emph{elastic net}, cases where the variables form correlated groups. The same penalty can be added to the negative log-likelihood of a logistic regression, which gives a regularised logistic regression for classification. Finally, regularised coefficients are biased towards 0: they serve to predict, and their usual standard errors are meaningless. To interpret the selected variables, one must return to the methods of econometrics.
 
 \begin{code}
-The \texttt{HousePrices} dataset of the \texttt{AER} package describes 546 houses sold in Windsor, Canada, in 1987: price, lot size, number of bedrooms, bathrooms and storeys, presence of a driveway, a recreation room, a basement, gas heating, air conditioning, number of garage places and location in a preferred neighbourhood. The logarithm of the price is predicted from these eleven variables and all their pairwise interactions, that is 66 explanatory variables, learning on 400 houses and testing on the other 146.
+We use again the 546 houses of page \lien{B.2.1rp1}. The logarithm of the price is predicted from the eleven variables and all their pairwise interactions, i.e. 66 explanatory variables, learning on 400 houses and testing on the other 146. The \texttt{cv.glmnet} function chooses $\lambda$ by 10-fold cross-validation. The \texttt{glmnet} package divides the residual sum of squares by $2n$ and writes the penalty $\lambda\left(\alpha\sum_j|b_j|+(1-\alpha)\sum_jb_j^2/2\right)$: its values of $\lambda$ cannot be compared directly with those of this page, but \texttt{alpha = 0} does give \emph{ridge} regression and \texttt{alpha = 1} the \emph{lasso}.
 
 \begin{lstlisting}
 library(AER) # Données HousePrices
@@ -45,13 +191,17 @@ mco <- lm(y[app] ~ X[app, ])
 pred_mco <- cbind(1, X[-app, ]) %*% ifelse(is.na(coef(mco)), 0, coef(mco))
 rid <- cv.glmnet(X[app, ], y[app], alpha = 0) # Ridge, lambda choisi par validation croisée à 10 blocs
 las <- cv.glmnet(X[app, ], y[app], alpha = 1) # Lasso
+ela <- cv.glmnet(X[app, ], y[app], alpha = 0.5) # Elastic net, moitié lasso, moitié ridge
 eqm <- function(p) mean((y[-app] - p)^2) # Erreur quadratique moyenne sur le jeu de test
 round(c(mco = eqm(pred_mco), ridge = eqm(predict(rid, X[-app, ], s = "lambda.min")),
-        lasso = eqm(predict(las, X[-app, ], s = "lambda.min"))), 4)
+        lasso = eqm(predict(las, X[-app, ], s = "lambda.min")),
+        elastic = eqm(predict(ela, X[-app, ], s = "lambda.min"))), 4)
 sum(coef(las, s = "lambda.min")[-1] != 0) # Nombre de variables retenues par le lasso
 sum(coef(las, s = "lambda.1se")[-1] != 0) # Avec la règle d'un écart-type
+round(eqm(predict(las, X[-app, ], s = "lambda.1se")), 4)
+sum(coef(ela, s = "lambda.min")[-1] != 0) # Nombre de variables retenues par l'elastic net
 plot(las$glmnet.fit, xvar = "lambda") # Chemin de régularisation
 \end{lstlisting}
 
-On the test set, the mean squared error is 0.046 for least squares, 0.037 for \emph{ridge} regression and 0.038 for the \emph{lasso}: regularisation reduces the error by nearly 20~\%. The \emph{lasso} keeps only 30 of the 66 variables, and 24 with the one-standard-error rule, for an error of 0.039. The \texttt{glmnet} functions scale the explanatory variables themselves and express the coefficients in the original units.
+On the test set, the mean squared error is 0.046 for least squares, 0.037 for \emph{ridge} regression and 0.038 for the \emph{lasso} as for the \emph{elastic net}: regularisation reduces the error by nearly 20\%. The \emph{lasso} keeps only 30 of the 66 variables, and 24 with the one-standard-error rule, for an error of 0.039; the \emph{elastic net} keeps 31. The \texttt{glmnet} functions scale the explanatory variables themselves and express the coefficients in the original units.
 \end{code}

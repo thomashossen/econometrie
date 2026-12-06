@@ -4,14 +4,92 @@
 
 La méthode des $k$ plus proches voisins, introduite par Fix et Hodges en 1951 et étudiée par \citet{CoverHart1967}, est sans doute la plus simple des méthodes d'apprentissage supervisé : pour prédire la classe d'un nouvel individu, on cherche les $k$ individus du jeu d'entraînement qui lui ressemblent le plus, et on lui attribue la classe la plus fréquente parmi eux. Elle n'estime aucun paramètre : le modèle, c'est le jeu d'entraînement lui-même.
 
+C'est le raisonnement d'un agent immobilier qui estime un appartement d'après les ventes récentes de biens comparables : même quartier, surface voisine, même nombre de pièces. Personne n'écrit d'équation reliant le prix aux caractéristiques du bien ; on suppose seulement que des biens semblables se vendent à des prix semblables. Cette hypothèse de régularité locale est la seule que fait la méthode : la fonction à prédire doit peu varier lorsque les variables explicatives varient peu. Aucune forme n'est imposée à la frontière entre les classes, qui peut être aussi tortueuse que les données l'exigent : la méthode est dite non paramétrique.
+
 \begin{defi}[Règle des $k$ plus proches voisins]
 On dispose d'un jeu d'entraînement de $n$ couples $(\textbf{x}_i,y_i)$ et d'une distance $d$ entre vecteurs de variables explicatives, en général la distance euclidienne. Pour un point $\textbf{x}$, on note $V_k(\textbf{x})$ l'ensemble des indices des $k$ observations les plus proches de $\textbf{x}$. En classification, la prédiction est la classe majoritaire parmi les $y_i$, $i\in V_k(\textbf{x})$ ; en régression, c'est leur moyenne :
 $$\widehat{f}(\textbf{x})=\dfrac{1}{k}\dsum{i\in V_k(\textbf{x})}{}y_i$$
 \end{defi}
 
-La distance euclidienne additionne des écarts au carré : une variable exprimée en grandes unités, comme un revenu en euros, écraserait une variable exprimée en petites unités, comme un nombre d'enfants. On réduit donc les variables avant de calculer les distances, avec les moyennes et les écarts-types du jeu d'entraînement ; les variables qualitatives sont encodées en indicatrices (page \lien{B.2.0}). La méthode n'a pas de phase d'entraînement, mais chaque prédiction demande de calculer les $n$ distances au point à classer, ce qui devient coûteux sur de grandes bases.
+On parle d'apprentissage \emph{paresseux} : rien n'est calculé avant qu'une prédiction soit demandée, alors qu'une régression logistique ou un arbre de décision résument une fois pour toutes le jeu d'entraînement par quelques paramètres ou quelques règles. La contrepartie est double. Il faut conserver tout le jeu d'entraînement, et chaque prédiction demande de calculer les $n$ distances au point à classer, ce qui devient coûteux sur de grandes bases (page \lien{B.2.1kp2}). Surtout, tout repose sur la distance $d$ : c'est elle qui dit ce que « se ressembler » veut dire, et c'est elle qu'il faut choisir avec soin.
 
-\subsubsection{Le choix de $k$ et le fléau de la dimension}
+\subsubsection{Mesurer la ressemblance : distances et préparation des variables}
+
+\begin{defi}[Distances de Minkowski]
+Pour deux vecteurs $\textbf{x}$ et $\textbf{x}'$ de $\mathbb{R}^p$ et un réel $q\geq 1$, la distance de Minkowski d'ordre $q$ vaut :
+$$d_q(\textbf{x},\textbf{x}')=\left(\dsum{j=1}{p}\left\vert x_j-x'_j\right\vert^q\right)^{1/q}$$
+Le cas $q=2$ donne la distance euclidienne, le cas $q=1$ la distance de Manhattan, somme des écarts absolus, et la limite lorsque $q$ tend vers l'infini la distance de Tchebychev, $d_\infty(\textbf{x},\textbf{x}')=\max_j|x_j-x'_j|$, qui ne retient que le plus grand écart.
+\end{defi}
+
+Le choix de la distance peut changer le plus proche voisin, comme le montre l'exemple suivant.
+
+\begin{appli}
+On classe le point $\textbf{x}=(0,0)$ à l'aide de deux observations, $A=(3,0)$ et $B=(2,2)$. En distance euclidienne, on a $d_2(\textbf{x},A)=3$ et $d_2(\textbf{x},B)=\sqrt{8}\approx 2{,}83$ : le plus proche voisin est $B$. En distance de Manhattan, on a $d_1(\textbf{x},A)=3$ et $d_1(\textbf{x},B)=4$ : c'est $A$. En distance de Tchebychev, on a $d_\infty(\textbf{x},A)=3$ et $d_\infty(\textbf{x},B)=2$ : c'est de nouveau $B$. La distance de Manhattan pénalise un écart réparti sur plusieurs variables davantage que la distance euclidienne, la distance de Tchebychev beaucoup moins.
+\end{appli}
+
+La distance euclidienne additionne des écarts au carré : une variable exprimée en grandes unités, comme un revenu en euros, écraserait une variable exprimée en petites unités, comme un nombre d'enfants. On réduit donc les variables avant de calculer les distances, en divisant chaque écart par l'écart-type $s_j$ de la variable : la distance devient $\sqrt{\sum_j(x_j-x'_j)^2/s_j^2}$, et chaque variable compte autant que les autres. Les moyennes et les écarts-types utilisés sont ceux du jeu d'entraînement, appliqués tels quels au jeu de test : les calculer sur toutes les données ferait entrer dans l'apprentissage une information sur les individus à prédire. Les variables qualitatives sont encodées en indicatrices (page \lien{B.2.0}) ; deux individus qui diffèrent sur une seule variable qualitative sont alors à une distance au carré de 2, quelles que soient les deux modalités, puisque l'un a un 1 là où l'autre a un 0, et inversement. Lorsque les variables sont de natures diverses, on peut préférer une distance qui traite chaque type à sa façon.
+
+\begin{defi}[Distance de Gower]
+Pour des variables quantitatives et qualitatives mêlées, la distance de Gower est la moyenne des écarts variable par variable, chacun ramené entre 0 et 1 :
+$$d_G(\textbf{x},\textbf{x}')=\dfrac{1}{p}\dsum{j=1}{p}\delta_j\left(x_j,x'_j\right)$$
+où $\delta_j(x_j,x'_j)=|x_j-x'_j|/e_j$ pour une variable quantitative d'étendue $e_j$, et où, pour une variable qualitative, $\delta_j(x_j,x'_j)$ vaut 0 si les deux modalités sont égales et 1 sinon.
+\end{defi}
+
+Réduire les variables met toutes les variables sur un pied d'égalité, y compris celles qui n'ont aucun rapport avec la variable à prédire. Or une telle variable n'ajoute que du bruit à la distance.
+
+\begin{prop}[Effet d'une variable sans rapport avec la cible]
+Si $X_j$ et $X'_j$ sont les valeurs d'une variable réduite pour deux individus tirés indépendamment, on a :
+$$\E{\left(X_j-X'_j\right)^2}=2$$
+\end{prop}
+
+\begin{proof}
+On a $\E{X_j-X'_j}=0$ et, par indépendance, $\Var{X_j-X'_j}=\Var{X_j}+\Var{X'_j}=2$. L'espérance du carré d'une variable centrée est sa variance, d'où le résultat.
+\end{proof}
+
+Chaque variable sans rapport avec la cible ajoute donc en moyenne 2 au carré de la distance entre deux individus, qu'ils se ressemblent ou non sur les variables utiles. Deux appartements très proches sur les trois variables qui déterminent le prix, à une distance au carré de 0,5, et un appartement très différent, à une distance au carré de 6, sont dans un rapport de 1 à 12. Avec dix variables inutiles en plus, ces distances au carré deviennent en moyenne 20,5 et 26 : le rapport tombe à 1,3, et les vrais voisins ne se distinguent presque plus des autres. Contrairement aux arbres de décision (page \lien{B.2.2}), qui choisissent les variables sur lesquelles découper, les $k$ plus proches voisins utilisent toutes les variables avec le même poids : il faut écarter les variables inutiles avant de les appliquer.
+
+\subsubsection{Combiner les voisins : vote, probabilités et régression}
+
+En classification, la part des voisins qui appartiennent à chaque classe $c$ fournit une estimation de la probabilité de cette classe :
+$$\widehat{p}_c(\textbf{x})=\dfrac{1}{k}\dsum{i\in V_k(\textbf{x})}{}\mathds{1}\{y_i=c\}$$
+La règle des $k$ plus proches voisins prédit la classe dont cette estimation est la plus grande. Le prédicteur optimal pour la perte 0-1 attribue à $\textbf{x}$ la classe qui maximise $\P(Y=c\,|\,X=\textbf{x})$ (page \lien{B.2.1p1}) : la méthode le reproduit en remplaçant cette probabilité inconnue par une fréquence observée au voisinage de $\textbf{x}$. Ces probabilités estimées sont des multiples de $1/k$ : avec $k=5$, elles ne prennent que les six valeurs 0, 0,2, 0,4, 0,6, 0,8 et 1, et la courbe ROC (page \lien{B.2.1ap2}) n'a que six points. Avec deux classes, un $k$ impair évite les égalités de votes ; avec davantage de classes, elles restent possibles, et la fonction \texttt{knn} de R les départage au hasard. Si plusieurs observations sont à égalité pour la $k$-ème place, cette fonction les fait toutes voter.
+
+Les $k$ voisins votent avec le même poids, alors que le plus proche est sans doute plus informatif que le $k$-ème. On peut pondérer leurs votes par leur proximité.
+
+\begin{defi}[Vote pondéré par la distance]
+On attribue au voisin $i$ un poids $w_i$ qui décroît avec sa distance au point à classer, par exemple $w_i=1/d(\textbf{x},\textbf{x}_i)$, et l'on estime :
+$$\widehat{p}_c(\textbf{x})=\dfrac{\dsum{i\in V_k(\textbf{x})}{}w_i\mathds{1}\{y_i=c\}}{\dsum{i\in V_k(\textbf{x})}{}w_i}$$
+\end{defi}
+
+Les voisins éloignés pesant peu, la prédiction devient moins sensible au choix de $k$, et les probabilités estimées prennent des valeurs plus variées. En régression, la prédiction est la moyenne, simple ou pondérée, des valeurs de la variable à prédire chez les voisins : c'est une moyenne locale. La fonction de prédiction obtenue est constante par morceaux, puisqu'elle ne change que lorsque l'ensemble des voisins change ; elle est d'autant plus lisse que $k$ est grand.
+
+\begin{appli}
+On estime le prix d'un appartement, en milliers d'euros, d'après ses cinq plus proches voisins, situés aux distances 0,5, 0,8, 1, 1,5 et 2 et vendus 210, 195, 230, 180 et 250. Avec $k=5$, la prédiction est la moyenne des cinq prix, $1\,065/5=213$ ; avec $k=3$, elle vaut $635/3\approx 211{,}7$. Avec $k=5$ et les poids $w_i=1/d_i$, égaux à 2, 1,25, 1, 0,67 et 0,5, de somme 5,42, elle vaut $1\,138{,}75/5{,}42\approx 210{,}2$ : le bien vendu 250, le plus éloigné, pèse quatre fois moins que le plus proche.
+\end{appli}
+
+\begin{code}
+La base \texttt{mcycle} du package \texttt{MASS} réunit 133 mesures de l'accélération de la tête, exprimée en multiples de l'accélération de la pesanteur, au cours d'un accident de moto simulé destiné à tester des casques, en fonction du temps écoulé depuis l'impact, en millisecondes. La relation, plate, puis plongeante, puis oscillante, n'a aucune forme simple : les $k$ plus proches voisins l'estiment sans la spécifier. Avec une seule variable explicative, la réduction est inutile. On choisit $k$ par validation croisée « un contre tous », que la fonction \texttt{knn.reg} du package \texttt{FNN} effectue lorsqu'on ne lui donne pas de jeu de test :
+
+\begin{lstlisting}
+library(MASS) # Données mcycle
+library(FNN) # Fonction knn.reg
+data(mcycle)
+x <- as.matrix(mcycle$times); y <- mcycle$accel
+press <- sapply(1:40, function(k) knn.reg(x, y = y, k = k)$PRESS) # Validation croisée « un contre tous »
+k <- which.min(press); k
+round(sqrt(press[c(1, 5, k, 40)] / nrow(mcycle)), 1) # Racine de l'erreur quadratique moyenne de prévision
+round(sd(y), 1)
+grille <- seq(2.4, 57.6, by = 0.2) # Instants auxquels on prédit l'accélération
+ajust <- knn.reg(x, test = as.matrix(grille), y = y, k = k)
+plot(mcycle, col = "grey", xlab = "Temps (ms)", ylab = "Accélération (g)")
+lines(grille, ajust$pred, type = "s") # Fonction en escalier
+range(ajust$pred)
+\end{lstlisting}
+
+La validation croisée retient $k=7$. La racine de l'erreur quadratique moyenne de prévision vaut 29,7 pour $k=1$, 23,7 pour $k=5$, 23,0 pour $k=7$ et 31,5 pour $k=40$, à comparer à l'écart-type de l'accélération, 48,3 : avec $k=7$, la méthode explique environ 77~\% de la variance, puisque $1-(23{,}0/48{,}3)^2\approx 0{,}77$. Avec un seul voisin, la prédiction recopie le bruit de chaque mesure ; avec quarante, elle lisse la chute brutale de l'accélération, qui atteint $-119{,}6$ dans la courbe ajustée avec $k=7$, avant de remonter jusqu'à 42,1.
+\end{code}
+
+\subsubsection{Le choix de $k$ et le compromis biais-variance}
 
 Le nombre de voisins $k$ règle le compromis biais-variance (page \lien{B.2.1a}). Avec $k=1$, la frontière de décision épouse chaque observation : le biais est faible, mais la variance élevée, car une seule observation mal étiquetée crée un îlot autour d'elle. Avec $k=n$, tous les individus reçoivent la classe majoritaire : la variance est nulle, mais le biais maximal.
 
@@ -23,7 +101,63 @@ Si les $\textbf{x}_i$ du jeu d'entraînement sont deux à deux distincts, la rè
 Pour une observation $\textbf{x}_i$ du jeu d'entraînement, on a $d(\textbf{x}_i,\textbf{x}_i)=0$, alors que $d(\textbf{x}_i,\textbf{x}_j)>0$ pour tout $j\neq i$ : son plus proche voisin est elle-même, et la règle lui attribue sa propre classe $y_i$.
 \end{proof}
 
-L'erreur d'entraînement ne dit donc rien de la valeur de $k$ à retenir : on choisit $k$ par validation croisée. \citet{CoverHart1967} montrent néanmoins que, lorsque $n$ tend vers l'infini, l'erreur de la règle du plus proche voisin ne dépasse pas le double de l'erreur de Bayes, la plus petite erreur atteignable : un résultat remarquable pour une règle aussi simple. Cette garantie suppose toutefois que les voisins soient vraiment proches, ce qui devient faux quand le nombre de variables augmente.
+L'erreur d'entraînement ne dit donc rien de la valeur de $k$ à retenir. En régression, le compromis se lit sur une formule exacte, lorsque les points d'entraînement sont considérés comme fixés.
+
+\begin{prop}[Erreur de prévision des $k$ plus proches voisins]
+On suppose $Y=f(\textbf{x})+u$, où la perturbation $u$ est d'espérance nulle et de variance $\sigma^2$, les perturbations des différentes observations étant indépendantes, et l'on considère les points $\textbf{x}_i$ du jeu d'entraînement comme fixés. On note $\textbf{x}_{(1)},\ldots,\textbf{x}_{(k)}$ les $k$ plus proches voisins d'un point $\textbf{x}_0$. Pour une nouvelle observation $Y_0=f(\textbf{x}_0)+u_0$, on a :
+$$\E{\left(Y_0-\widehat{f}(\textbf{x}_0)\right)^2}=\sigma^2+\left(f(\textbf{x}_0)-\dfrac{1}{k}\dsum{l=1}{k}f\left(\textbf{x}_{(l)}\right)\right)^2+\dfrac{\sigma^2}{k}$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Décomposition de l'erreur.} On a $\widehat{f}(\textbf{x}_0)=\frac{1}{k}\sum_lY_{(l)}$, avec $Y_{(l)}=f(\textbf{x}_{(l)})+u_{(l)}$. On pose $B:=f(\textbf{x}_0)-\frac{1}{k}\sum_lf(\textbf{x}_{(l)})$, qui est un nombre, et $\overline{u}:=\frac{1}{k}\sum_lu_{(l)}$. On obtient $Y_0-\widehat{f}(\textbf{x}_0)=u_0+B-\overline{u}$.
+\item \textsc{Espérance du carré.} Les variables $u_0$ et $\overline{u}$ sont indépendantes et d'espérance nulle : les doubles produits ont une espérance nulle, et l'espérance du carré vaut $\E{u_0^2}+B^2+\E{\overline{u}^2}=\sigma^2+B^2+\Var{\overline{u}}$.
+\item \textsc{Variance de la moyenne.} Les $k$ perturbations $u_{(l)}$ étant indépendantes, on a $\Var{\overline{u}}=k\sigma^2/k^2=\sigma^2/k$.
+\end{itemize}
+\end{proof}
+
+Le premier terme, $\sigma^2$, est l'erreur irréductible. Le deuxième, le carré du biais, croît en général avec $k$, car les voisins s'éloignent de $\textbf{x}_0$ et leurs valeurs de $f$ diffèrent de plus en plus de $f(\textbf{x}_0)$. Le troisième, la variance, décroît comme $1/k$.
+
+\begin{appli}
+On prend $f(x)=x^2$, des points d'entraînement espacés de 0,1 entre $-1$ et 1, $\sigma^2=0{,}01$ et $x_0=0$. Avec $k=3$, les voisins sont $-0{,}1$, 0 et 0,1, la moyenne de leurs valeurs de $f$ vaut $0{,}02/3$, et le carré du biais $0{,}00004$. Avec $k=5$, la moyenne vaut $0{,}1/5=0{,}02$, et le carré du biais $0{,}0004$. On obtient :
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$k$ & Carré du biais & Variance $\sigma^2/k$ & Erreur de prévision\\
+\hline
+1 & 0 & 0,0100 & 0,0200\\
+3 & 0,00004 & 0,0033 & 0,0134\\
+5 & 0,0004 & 0,0020 & 0,0124\\
+7 & 0,0016 & 0,0014 & 0,0130\\
+11 & 0,0100 & 0,0009 & 0,0209\\
+\hline
+\end{tabular}
+\end{center}
+
+L'erreur est minimale pour $k=5$ : elle y vaut 0,0124, contre 0,0200 pour le plus proche voisin. Au-delà, le biais l'emporte : avec $k=11$, les voisins vont de $-0{,}5$ à 0,5, et l'erreur dépasse celle de $k=1$.
+\end{appli}
+
+En pratique, la fonction $f$ est inconnue, et l'on choisit $k$ par validation croisée (page \lien{B.2.1ap1}). La validation croisée « un contre tous » ne coûte presque rien ici : il n'y a pas de modèle à réestimer, et il suffit, pour chaque observation, de chercher ses voisins parmi les $n-1$ autres. La règle empirique $k\approx\sqrt{n}$ ne fournit qu'un point de départ pour la grille des valeurs à essayer.
+
+\subsubsection{Une garantie asymptotique et le fléau de la dimension}
+
+\citet{CoverHart1967} montrent que, lorsque $n$ tend vers l'infini, l'erreur de la règle du plus proche voisin ne dépasse pas le double de l'erreur de Bayes, la plus petite erreur atteignable : un résultat remarquable pour une règle aussi simple.
+
+\begin{prop}[Cover et Hart]
+En classification à deux classes, on note $R^\star$ l'erreur de Bayes. Sous des conditions de régularité, l'erreur $R$ de la règle du plus proche voisin vérifie, lorsque $n$ tend vers l'infini :
+$$R^\star\leq R\leq 2R^\star\left(1-R^\star\right)$$
+\end{prop}
+
+\begin{proof}
+On donne l'idée de la démonstration.
+\begin{itemize}[leftmargin=*]
+\item \textsc{Erreur en un point.} On note $\eta(\textbf{x})=\P(Y=1\,|\,X=\textbf{x})$. Lorsque $n$ tend vers l'infini, le plus proche voisin de $\textbf{x}$ s'en rapproche, et sa classe est tirée, indépendamment de celle de $\textbf{x}$, avec la même probabilité $\eta(\textbf{x})$. La règle se trompe si les deux classes diffèrent, avec la probabilité $2\eta(\textbf{x})(1-\eta(\textbf{x}))$. La règle de Bayes se trompe avec la probabilité $r(\textbf{x})=\min(\eta(\textbf{x}),1-\eta(\textbf{x}))$, et l'on a $2\eta(\textbf{x})(1-\eta(\textbf{x}))=2r(\textbf{x})(1-r(\textbf{x}))$.
+\item \textsc{Erreur moyenne.} On a $R^\star=\E{r(X)}$ et $R=\E{2r(X)(1-r(X))}=2R^\star-2\E{r(X)^2}$. Comme $\E{r(X)^2}\geq\E{r(X)}^2=(R^\star)^2$, on obtient $R\leq 2R^\star(1-R^\star)$. Enfin, $r(\textbf{x})\leq 1/2$ entraîne $2r(\textbf{x})(1-r(\textbf{x}))\geq r(\textbf{x})$, d'où $R\geq R^\star$.
+\end{itemize}
+\end{proof}
+
+Si l'erreur de Bayes vaut 5~\%, l'erreur du plus proche voisin ne dépasse donc pas, avec beaucoup de données, $2\times 0{,}05\times 0{,}95=0{,}095$, soit 9,5~\%. Cette garantie suppose toutefois que les voisins soient vraiment proches, ce qui devient faux quand le nombre de variables augmente.
 
 \begin{prop}[Fléau de la dimension]
 On suppose les observations uniformément réparties dans l'hypercube $[0,1]^p$. Pour qu'un hypercube de côté $c$ contienne en moyenne une proportion $r$ des observations, il faut :
@@ -34,9 +168,25 @@ $$c=r^{1/p}$$
 La proportion moyenne d'observations contenues dans un hypercube inclus dans $[0,1]^p$ est égale à son volume, $c^p$. L'égalité $c^p=r$ donne le résultat.
 \end{proof}
 
-Pour réunir 1~\% des observations, il suffit d'un intervalle de longueur 0,01 avec une variable, mais il faut un hypercube de côté $0{,}01^{1/10}\approx 0{,}63$ avec dix variables : les « plus proches » voisins couvrent alors près des deux tiers de l'étendue de chaque variable, et ne sont plus proches du tout. En grande dimension, les distances entre points deviennent presque toutes égales, et la méthode perd son sens. On réduit alors la dimension au préalable, par exemple par une analyse en composantes principales (chapitre \lien{B.4}), ou l'on préfère des modèles qui sélectionnent les variables utiles, comme les arbres.
+Pour réunir 1~\% des observations, il suffit d'un intervalle de longueur 0,01 avec une variable, mais il faut un hypercube de côté $0{,}01^{1/10}\approx 0{,}63$ avec dix variables : les « plus proches » voisins couvrent alors près des deux tiers de l'étendue de chaque variable, et ne sont plus proches du tout. Pire, les distances entre points deviennent presque toutes égales, comme l'ont souligné \citet{Beyer1999}.
 
-\subsubsection{Mise en pratique sur les iris}
+\begin{prop}[Concentration des distances]
+On tire indépendamment deux points $\textbf{U}$ et $\textbf{U}'$ uniformément dans $[0,1]^p$. Le carré de leur distance euclidienne, $S=\Vert\textbf{U}-\textbf{U}'\Vert^2$, a pour espérance $p/6$ et pour variance $7p/180$, et son coefficient de variation vaut :
+$$\dfrac{\sqrt{\Var{S}}}{\E{S}}=\sqrt{\dfrac{1{,}4}{p}}$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Une coordonnée.} La différence $D=U_j-U'_j$ de deux variables uniformes indépendantes sur $[0,1]$ a pour densité $t\mapsto 1-|t|$ sur $[-1,1]$. On a $\E{D^2}=2\int_0^1t^2(1-t)\,\mathrm{d}t=2\left(\frac{1}{3}-\frac{1}{4}\right)=\frac{1}{6}$ et $\E{D^4}=2\int_0^1t^4(1-t)\,\mathrm{d}t=2\left(\frac{1}{5}-\frac{1}{6}\right)=\frac{1}{15}$, d'où $\Var{D^2}=\frac{1}{15}-\frac{1}{36}=\frac{7}{180}$.
+\item \textsc{Somme des coordonnées.} Le carré de la distance est la somme des $p$ variables $D^2$ des coordonnées, indépendantes : son espérance vaut $p/6$ et sa variance $7p/180$. Le rapport $\sqrt{7p/180}/(p/6)$ se simplifie en $\sqrt{1{,}4/p}$.
+\end{itemize}
+\end{proof}
+
+Le coefficient de variation vaut 0,84 pour $p=2$, 0,12 pour $p=100$ et 0,037 pour $p=1\,000$ : en dimension 1~000, l'écart-type des distances au carré ne représente plus que 3,7~\% de leur moyenne, et le plus proche voisin est à peine plus proche que le plus lointain. La méthode perd alors son sens. On réduit la dimension au préalable, par exemple par une analyse en composantes principales (chapitre \lien{B.4}), on sélectionne les variables utiles, ou l'on préfère des modèles qui les choisissent eux-mêmes, comme les arbres. Les données réelles échappent souvent en partie au fléau, car elles se concentrent près d'un espace de dimension bien plus petite que le nombre de variables : les pixels d'une image de visage ne prennent pas des valeurs indépendantes.
+
+\subsubsection{Coût de calcul et mise en pratique}
+
+Pour classer un point, la recherche exhaustive calcule ses $n$ distances aux observations d'entraînement, chacune en $p$ opérations : avec un million d'individus et cent variables, cela fait cent millions d'opérations par prédiction. Les arbres de recherche, comme les arbres $k$-d de \citet{FriedmanBentley1977}, découpent l'espace en cellules emboîtées, à la façon d'un arbre de décision, et écartent sans les examiner les cellules trop éloignées du point à classer : le temps de recherche devient de l'ordre de $\ln n$ en petite dimension. Le fléau de la dimension leur fait perdre cet avantage au-delà d'une dizaine de variables. On recourt alors à des méthodes de recherche approchée, qui renoncent à trouver à coup sûr les vrais plus proches voisins pour aller beaucoup plus vite : ce sont elles qui permettent aux moteurs de recherche et aux systèmes de recommandation de trouver, parmi des millions de documents représentés par des vecteurs, ceux qui ressemblent le plus à une requête.
 
 \begin{code}
 On reprend le partage des iris utilisé pour les arbres de décision et les réseaux de neurones : 120 fleurs pour l'entraînement, 30 pour le test. Les quatre mesures sont réduites avec les moyennes et les écarts-types du jeu d'entraînement, puis $k$ est choisi par validation croisée « un contre tous » :
@@ -61,5 +211,5 @@ mean(pred == test$Species)
 mean(knn(Xtrain, Xtrain, train$Species, k = 1) == train$Species) # 1 plus proche voisin : aucune erreur d'entraînement
 \end{lstlisting}
 
-L'erreur de validation croisée vaut 5~\% pour $k=1$, descend à 2,5~\% entre $k=8$ et $k=11$, puis remonte jusqu'à 7,5~\% pour $k=25$ : c'est la courbe en U du compromis biais-variance. Avec $k=8$, la plus petite valeur qui minimise l'erreur, 27 des 30 fleurs du jeu de test sont bien classées, soit 90~\% ; toutes les erreurs portent sur les espèces versicolor et virginica, qui se chevauchent, les setosa étant toutes reconnues. Le plus proche voisin, lui, classe correctement les 120 fleurs d'entraînement, conformément à la proposition, sans être meilleur en validation croisée.
+L'erreur de validation croisée vaut 5~\% pour $k=1$, descend à 2,5~\% entre $k=8$ et $k=11$, puis remonte jusqu'à 7,5~\% pour $k=25$ : c'est la courbe en U du compromis biais-variance. Avec $k=8$, la plus petite valeur qui minimise l'erreur, 27 des 30 fleurs du jeu de test sont bien classées, soit 90~\% ; toutes les erreurs portent sur les espèces versicolor et virginica, qui se chevauchent, les setosa étant toutes reconnues. Le plus proche voisin, lui, classe correctement les 120 fleurs d'entraînement, conformément à la proposition de la première partie, sans être meilleur en validation croisée.
 \end{code}

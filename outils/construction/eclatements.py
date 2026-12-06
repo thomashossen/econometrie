@@ -27,6 +27,15 @@ from dm_parties import ouverts  # noqa: E402
 
 # page -> [(partie qui ouvre la page, titre français ou None, titre anglais ou None)]
 ENFANTS = {
+    # data mining 2.1 et 1.4 (décembre 2026) : pages étoffées, devenues des sections de deux pages ; l'introduction de
+    # la section est un ajout (plus/ajout_intro_B21k.tex, ajout_intro_B21r.tex)
+    'B.2.1k': [('Le principe', 'La règle des $k$ plus proches voisins', 'The $k$ nearest neighbours rule'),
+               ('Le choix de $k$ et le compromis biais-variance', 'Le choix de $k$ et les limites de la méthode',
+                'Choosing $k$ and the limits of the method')],
+    'B.2.1r': [('Pourquoi régulariser', 'Pénaliser la taille des coefficients : la régression \\emph{ridge}',
+                'Penalising the size of the coefficients: \\emph{ridge} regression'),
+               ('Le \\emph{lasso} et la sélection de variables', 'Le \\emph{lasso}, l\'\\emph{elastic net} et le choix de $\\lambda$',
+                'The \\emph{lasso}, the \\emph{elastic net} and the choice of $\\lambda$')],
     # data mining 2.5 (décembre 2026) : la page devient une section ; son contenu forme la sous-page 2.5.1, et la
     # sous-page 2.5.2 sur l'apprentissage des réseaux est une page nouvelle (NOUVELLES)
     'B.2.4': [("L'architecture d'un réseau de neurones", "Architecture et fonctionnement d'un réseau de neurones",
@@ -322,6 +331,19 @@ def eclater(pages):
             base = aff_de.get(q.get('sec')) if q['niv'] == 'sub' else None
             q['aff'] = '%s.%d' % (base or q['aff'].rsplit('.', 1)[0], compte[cle])
             aff_de[q['num']] = q['aff']
+    # data mining : sections et sous-sections renumérotées dans l'ordre (sections créées par REGROUPEMENTS)
+    compte, aff_de = {}, {}
+    for q in out:
+        if q['course'] != 'data-mining' or not q.get('achap') or not q.get('aff'):
+            continue
+        if q.get('niv') == 'section':
+            compte[q['achap']] = compte.get(q['achap'], 0) + 1
+            q['aff'] = '%s.%d' % (q['achap'], compte[q['achap']])
+            aff_de[q['num']] = q['aff']
+        elif q.get('niv') == 'sub' and q.get('sec') in aff_de:
+            cle = ('sub', q['sec'])
+            compte[cle] = compte.get(cle, 0) + 1
+            q['aff'] = '%s.%d' % (aff_de[q['sec']], compte[cle])
     return out, resume
 
 
@@ -373,7 +395,7 @@ def traductions():
     lignes = ['### Titres des pages créées par eclatements.py']
     manquants = []
     info = json.load(open(os.path.join(ICI, 'work', 'eclatements.json'), encoding='utf-8'))
-    paires = [tuple(t) for d in info.values() for t in d['titres']] + [(v[1], v[2]) for v in NOUVELLES.values()]
+    paires = [tuple(t) for d in info.values() for t in d['titres']] + [(v[1], v[2]) for v in NOUVELLES.values()] + list(RETITRES.values())
     for fr, en in paires:
         en = en or en_partie(fr) or MANUELS.get(fr)
         if not en:
@@ -606,7 +628,17 @@ APRES_PARTIES = {
 REGROUPEMENTS = [
     ('B.1.1s', ('Le langage et la conversation', 'Language and conversation'), ['B.1.1', 'B.1.1b']),
     ('B.1.2s', ('Intelligence, conscience et émotions', 'Intelligence, consciousness and emotions'), ['B.1.2', 'B.1.2b', 'B.1.2c']),
+    # data mining (décembre 2026, à la demande de l'auteur) : 6.2 et 6.3 deviennent 6.2.1 et 6.2.2 ; au chapitre 7, la CAH
+    # et sa mise en pratique forment la section 7.1, les autres méthodes la section 7.2
+    ('B.6.2s', ('Les fondements de l\'ACM', 'The foundations of MCA'), ['B.6.2', 'B.6.3']),
+    ('B.7.1s', ('La classification ascendante hiérarchique', 'Hierarchical agglomerative clustering'), ['B.7.1', 'B.7.3']),
+    ('B.7.4s', ('Autres techniques de classification non supervisée', 'Other clustering techniques'), ['B.7.4', 'B.7.4a', 'B.7.4b']),
 ]
+
+# pages regroupées qui changent de titre (le titre de la section les reprendrait sinon) : identifiant -> (français, anglais)
+RETITRES = {
+    'B.7.1': ('Principe et algorithme de la CAH', 'Principle and algorithm of HAC'),
+}
 
 
 # pages nouvelles, rédigées pour le site et insérées après une page existante de la même section : identifiant ->
@@ -641,6 +673,10 @@ def regrouper(pages, resume):
                 q['sec'] = gid
         pages.insert(idx, g)
         resume[gid] = dict(pages=list(membres), premier=membres[0], dernier=membres[-1], titres=[(tfr, ten)])
+    for q in pages:
+        if q.get('num') in RETITRES:
+            q['title'] = RETITRES[q['num']][0]
+            q['short'] = None
     return pages
 
 

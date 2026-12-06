@@ -1,14 +1,127 @@
 \subsection{La régularisation : \emph{ridge}, \emph{lasso} et \emph{elastic net}}
 
-La page précédente a montré qu'un modèle trop complexe apprend le bruit de l'échantillon d'apprentissage : son erreur d'entraînement est faible, mais son erreur de test est élevée. Lorsque les variables explicatives sont nombreuses, par exemple parce que l'on ajoute toutes leurs interactions, la régression linéaire estimée par les moindres carrés tombe dans ce travers. La \emph{régularisation} limite la complexité du modèle en pénalisant la taille des coefficients : elle accepte un peu de biais pour réduire fortement la variance.
+\subsubsection{Pourquoi régulariser}
+
+La page \lien{B.2.1ap1} a montré qu'un modèle trop complexe apprend le bruit de l'échantillon d'apprentissage : son erreur d'entraînement est faible, mais son erreur de test est élevée. Lorsque les variables explicatives sont nombreuses, par exemple parce que l'on ajoute toutes leurs interactions, la régression linéaire estimée par les moindres carrés tombe dans ce travers. La \emph{régularisation} limite la complexité du modèle en pénalisant la taille des coefficients : elle accepte un peu de biais pour réduire fortement la variance.
+
+Le travers des moindres carrés se mesure exactement. On considère le modèle $\textbf{Y}=\textbf{X}\textbf{b}+\textbf{u}$, où la matrice $\textbf{X}$, de taille $n\times p$ et de rang $p$, est fixée, et où les perturbations sont indépendantes, d'espérance nulle et de variance $\sigma^2$. On note $\widehat{\textbf{Y}}=\textbf{X}\widehat{\textbf{b}}$ les valeurs ajustées par les moindres carrés, et $\textbf{Y}^\star=\textbf{X}\textbf{b}+\textbf{u}^\star$ de nouvelles observations prises aux mêmes points, dont les perturbations sont indépendantes des premières.
+
+\begin{prop}[Optimisme des moindres carrés]
+L'erreur quadratique moyenne d'entraînement des moindres carrés vaut, en espérance :
+$$\dfrac{1}{n}\E{\left\Vert\textbf{Y}-\widehat{\textbf{Y}}\right\Vert^2}=\sigma^2\left(1-\dfrac{p}{n}\right)$$
+alors que leur erreur quadratique moyenne sur les nouvelles observations vaut :
+$$\dfrac{1}{n}\E{\left\Vert\textbf{Y}^\star-\widehat{\textbf{Y}}\right\Vert^2}=\sigma^2\left(1+\dfrac{p}{n}\right)$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Matrice de projection.} On a $\widehat{\textbf{Y}}=\textbf{H}\textbf{Y}$, où $\textbf{H}=\textbf{X}(\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T$ est la matrice de projection orthogonale sur les colonnes de $\textbf{X}$ : elle est symétrique, vérifie $\textbf{H}\textbf{X}=\textbf{X}$, et sa trace vaut $\text{tr}((\textbf{X}^T\textbf{X})^{-1}\textbf{X}^T\textbf{X})=\text{tr}(\textbf{I}_p)=p$. Pour un vecteur $\textbf{v}$ de perturbations indépendantes, centrées et de variance $\sigma^2$, et une matrice $\textbf{A}$, on a $\E{\textbf{v}^T\textbf{A}\textbf{v}}=\sigma^2\,\text{tr}(\textbf{A})$.
+\item \textsc{Erreur d'entraînement.} On a $\textbf{Y}-\widehat{\textbf{Y}}=(\textbf{I}_n-\textbf{H})\textbf{u}$, puisque $(\textbf{I}_n-\textbf{H})\textbf{X}=\textbf{0}$. La matrice $\textbf{I}_n-\textbf{H}$ est symétrique et idempotente, donc $\Vert\textbf{Y}-\widehat{\textbf{Y}}\Vert^2=\textbf{u}^T(\textbf{I}_n-\textbf{H})\textbf{u}$, d'espérance $\sigma^2(n-p)$.
+\item \textsc{Erreur sur les nouvelles observations.} On a $\textbf{Y}^\star-\widehat{\textbf{Y}}=\textbf{u}^\star-\textbf{H}\textbf{u}$. Les vecteurs $\textbf{u}^\star$ et $\textbf{u}$ étant indépendants et centrés, le double produit a une espérance nulle, et l'espérance du carré de la norme vaut $\E{\Vert\textbf{u}^\star\Vert^2}+\E{\textbf{u}^T\textbf{H}\textbf{u}}=n\sigma^2+p\sigma^2$.
+\end{itemize}
+\end{proof}
+
+L'écart entre les deux erreurs, $2\sigma^2p/n$, croît avec le nombre de variables. Avec $n=100$ observations et $p=50$ variables, l'erreur d'entraînement vaut $0{,}5\,\sigma^2$, et l'erreur sur de nouvelles observations $1{,}5\,\sigma^2$, trois fois plus : l'erreur d'entraînement donne une image très optimiste du modèle. Lorsque $p$ approche $n$, l'erreur d'entraînement tend vers 0, alors que l'erreur de prévision approche $2\sigma^2$. Lorsque $p$ dépasse $n$, la matrice $\textbf{X}^T\textbf{X}$ n'est plus inversible : une infinité de vecteurs de coefficients ajustent parfaitement les données d'entraînement, et les moindres carrés ne savent pas lequel choisir. Même avec peu de variables, des variables très corrélées rendent $\textbf{X}^T\textbf{X}$ presque singulière, et la variance des coefficients, $\sigma^2(\textbf{X}^T\textbf{X})^{-1}$, devient très grande : c'est la multicolinéarité, étudiée à la section~\lien{3.6} du cours d'économétrie.
 
 \subsubsection{Pénaliser la taille des coefficients}
 
 On dispose de $n$ observations d'une variable à prédire $Y_i$ et de $p$ variables explicatives $x_{i,1},\ldots,x_{i,p}$. Les variables explicatives sont centrées et réduites, pour que la pénalité traite toutes les variables de la même façon, et la constante, égale à la moyenne de $Y$, n'est pas pénalisée. Pour un réel $\lambda$ positif, on estime les coefficients en minimisant la somme des carrés des résidus augmentée d'une pénalité :
 $$\dsum{i=1}{n}\left(Y_i-b_0-\dsum{j=1}{p}b_jx_{i,j}\right)^2+\lambda\,\text{pen}(\textbf{b})$$
-La régression \emph{ridge} pénalise la somme des carrés des coefficients, $\text{pen}(\textbf{b})=\sum_jb_j^2$ ; le \emph{lasso} de \citet{Tibshirani1996} pénalise la somme de leurs valeurs absolues, $\text{pen}(\textbf{b})=\sum_j|b_j|$ ; l'\emph{elastic net} de \citet{ZouHastie2005} combine les deux. Le réel $\lambda$ règle la complexité : pour $\lambda=0$, on retrouve les moindres carrés ; lorsque $\lambda$ croît, les coefficients sont tirés vers 0. Comme le nombre de voisins des $k$ plus proches voisins, c'est un hyperparamètre, que l'on choisit par validation croisée.
+La régression \emph{ridge}, proposée par \citet{HoerlKennard1970}, pénalise la somme des carrés des coefficients, $\text{pen}(\textbf{b})=\sum_jb_j^2$ ; le \emph{lasso} de \citet{Tibshirani1996} pénalise la somme de leurs valeurs absolues, $\text{pen}(\textbf{b})=\sum_j|b_j|$ ; l'\emph{elastic net} de \citet{ZouHastie2005} combine les deux. Le réel $\lambda$ règle la complexité : pour $\lambda=0$, on retrouve les moindres carrés ; lorsque $\lambda$ croît, les coefficients sont tirés vers 0. Comme le nombre de voisins des $k$ plus proches voisins, c'est un hyperparamètre, que l'on choisit par validation croisée.
 
-Les deux pénalités n'ont pas le même effet. Lorsque les variables explicatives sont orthonormées, la régression \emph{ridge} divise chaque coefficient des moindres carrés par $1+\lambda$, sans en annuler aucun, tandis que le \emph{lasso} les rapproche tous de 0 d'une même quantité $\lambda/2$ et annule ceux qui sont plus petits que ce seuil (démonstration à la sous-section~\lien{3.6.3} du cours d'économétrie). Le \emph{lasso} sélectionne donc les variables : plus $\lambda$ est grand, moins le modèle en retient. Graphiquement, minimiser la somme des carrés des résidus sous la contrainte $\sum_j|b_j|\leq t$ revient à chercher le premier point de contact entre les courbes de niveau de cette somme, des ellipses, et un losange dont les sommets sont sur les axes ; ce contact a souvent lieu en un sommet, où certains coefficients sont nuls. La contrainte de la régression \emph{ridge}, un disque, n'a pas de sommet.
+Le problème pénalisé équivaut à un problème sous contrainte : pour chaque $\lambda\geq 0$, il existe un budget $t$ tel que la solution minimise la somme des carrés des résidus sous la contrainte $\text{pen}(\textbf{b})\leq t$, et inversement. Plus le budget est petit, plus les coefficients sont contraints, ce qui correspond à une valeur de $\lambda$ plus grande. La réduction préalable des variables est indispensable, car la pénalité n'est pas invariante par changement d'unité : si une distance passe des mètres aux kilomètres, son coefficient est multiplié par 1~000, et sa contribution à la pénalité \emph{ridge} par un million. Sans réduction, les variables mesurées dans de petites unités seraient à peine pénalisées, et les autres écrasées.
+
+\subsubsection{La solution de la régression \emph{ridge}}
+
+Les variables explicatives étant centrées et réduites, et la variable à prédire centrée, la constante disparaît, et le critère de la régression \emph{ridge} s'écrit $\Vert\textbf{Y}-\textbf{X}\textbf{b}\Vert^2+\lambda\Vert\textbf{b}\Vert^2$.
+
+\begin{prop}[Estimateur \emph{ridge}]
+Pour tout $\lambda>0$, le critère de la régression \emph{ridge} admet un unique minimum :
+$$\widehat{\textbf{b}}_\lambda=\left(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p\right)^{-1}\textbf{X}^T\textbf{Y}$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Inversibilité.} Pour tout vecteur $\textbf{v}$ non nul, on a $\textbf{v}^T(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p)\textbf{v}=\Vert\textbf{X}\textbf{v}\Vert^2+\lambda\Vert\textbf{v}\Vert^2>0$ : la matrice est définie positive, donc inversible, même si $p>n$ ou si $\textbf{X}^T\textbf{X}$ est singulière.
+\item \textsc{Condition du premier ordre.} Le gradient du critère vaut $-2\textbf{X}^T(\textbf{Y}-\textbf{X}\textbf{b})+2\lambda\textbf{b}$. Il s'annule si, et seulement si, $(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p)\textbf{b}=\textbf{X}^T\textbf{Y}$, c'est-à-dire en $\widehat{\textbf{b}}_\lambda$.
+\item \textsc{Minimum.} La matrice hessienne du critère, $2(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p)$, est définie positive : le critère est strictement convexe, et son unique point critique est son unique minimum.
+\end{itemize}
+\end{proof}
+
+Lorsque les variables explicatives sont orthonormées, on a $\textbf{X}^T\textbf{X}=\textbf{I}_p$, et la régression \emph{ridge} divise chaque coefficient des moindres carrés par $1+\lambda$, sans en annuler aucun. Ce rétrécissement biaise les coefficients vers 0, mais réduit leur variance, et le bilan peut être favorable.
+
+\begin{prop}[Le gain de la régression \emph{ridge}]
+On suppose les colonnes de $\textbf{X}$ orthonormées et $\textbf{Y}=\textbf{X}\textbf{b}+\textbf{u}$, avec des perturbations indépendantes, centrées et de variance $\sigma^2$. L'erreur quadratique moyenne du $j$-ème coefficient de la régression \emph{ridge} vaut :
+$$\E{\left(\widehat{b}_{\lambda,j}-b_j\right)^2}=\dfrac{\lambda^2b_j^2+\sigma^2}{(1+\lambda)^2}$$
+Elle est minimale pour $\lambda=\sigma^2/b_j^2$, où elle vaut $\sigma^2b_j^2/(b_j^2+\sigma^2)$, strictement moins que l'erreur $\sigma^2$ des moindres carrés.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Biais et variance.} Le coefficient des moindres carrés $\widehat{b}_j$ a pour espérance $b_j$ et pour variance $\sigma^2$, puisque $\sigma^2(\textbf{X}^T\textbf{X})^{-1}=\sigma^2\textbf{I}_p$. Le coefficient \emph{ridge} $\widehat{b}_{\lambda,j}=\widehat{b}_j/(1+\lambda)$ a donc pour biais $-\lambda b_j/(1+\lambda)$ et pour variance $\sigma^2/(1+\lambda)^2$ ; son erreur quadratique moyenne est la somme du carré du biais et de la variance.
+\item \textsc{Valeur optimale de $\lambda$.} La dérivée de l'erreur par rapport à $\lambda$ vaut $2(\lambda b_j^2-\sigma^2)/(1+\lambda)^3$ : elle est négative, puis positive, et s'annule en $\lambda=\sigma^2/b_j^2$.
+\item \textsc{Erreur minimale.} En ce point, le numérateur vaut $\sigma^4/b_j^2+\sigma^2=\sigma^2(1+\sigma^2/b_j^2)$, et l'erreur $\sigma^2/(1+\sigma^2/b_j^2)=\sigma^2b_j^2/(b_j^2+\sigma^2)$.
+\end{itemize}
+\end{proof}
+
+Avec $b_j=1$ et $\sigma^2=0{,}25$, la meilleure valeur est $\lambda=0{,}25$, et l'erreur passe de 0,25 à 0,2 ; avec $b_j=0{,}5$, elle est $\lambda=1$, et l'erreur est divisée par deux, de 0,25 à 0,125. Le rétrécissement est d'autant plus utile que le vrai coefficient est petit devant le bruit. La valeur optimale dépend de $b_j$ et de $\sigma^2$, inconnus : en pratique, on choisit $\lambda$ par validation croisée. \citet{HoerlKennard1970} ont montré plus généralement qu'il existe toujours un $\lambda>0$ pour lequel la régression \emph{ridge} a une erreur quadratique moyenne plus faible que les moindres carrés.
+
+Lorsque les variables ne sont pas orthonormées, le rétrécissement se lit dans la base des directions principales. On diagonalise $\textbf{X}^T\textbf{X}=\textbf{P}\textbf{D}\textbf{P}^T$, où $\textbf{P}$ est orthogonale et $\textbf{D}$ diagonale, de termes $d_1\geq\ldots\geq d_p\geq 0$ : ce sont, à un facteur près, les valeurs propres de l'analyse en composantes principales (chapitre \lien{B.4}). On a $\textbf{P}^T\widehat{\textbf{b}}_\lambda=(\textbf{D}+\lambda\textbf{I}_p)^{-1}\textbf{P}^T\textbf{X}^T\textbf{Y}$ : la coordonnée du coefficient des moindres carrés sur la $j$-ème direction principale est multipliée par $d_j/(d_j+\lambda)$. Les directions de faible variance, où les moindres carrés sont instables, puisque la variance de cette coordonnée vaut $\sigma^2/d_j$, sont les plus réduites.
+
+\begin{defi}[Degrés de liberté effectifs]
+Les degrés de liberté effectifs de la régression \emph{ridge} sont la trace de la matrice qui transforme $\textbf{Y}$ en valeurs ajustées :
+$$\text{ddl}(\lambda)=\text{tr}\left(\textbf{X}\left(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p\right)^{-1}\textbf{X}^T\right)=\dsum{j=1}{p}\dfrac{d_j}{d_j+\lambda}$$
+\end{defi}
+
+On a $\text{tr}(\textbf{X}\textbf{A}\textbf{X}^T)=\text{tr}(\textbf{A}\textbf{X}^T\textbf{X})$, et la matrice $(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p)^{-1}\textbf{X}^T\textbf{X}$ a pour valeurs propres les $d_j/(d_j+\lambda)$, d'où la seconde expression. Pour $\lambda=0$ et $\textbf{X}$ de rang $p$, on retrouve les $p$ paramètres des moindres carrés ; lorsque $\lambda$ croît, les degrés de liberté effectifs décroissent vers 0 : c'est le nombre de paramètres que le modèle utilise réellement.
+
+\begin{appli}
+Deux variables explicatives, centrées et de norme 1, ont une corrélation de 0,9 :
+$$\textbf{X}^T\textbf{X}=\begin{pmatrix}1&0{,}9\\0{,}9&1\end{pmatrix}$$
+Cette matrice a pour valeurs propres 1,9, pour la direction $(1,1)/\sqrt{2}$, et 0,1, pour la direction $(1,-1)/\sqrt{2}$. Les moindres carrés estiment bien la somme des deux effets, avec une variance $\sigma^2/1{,}9\approx 0{,}53\,\sigma^2$, mais très mal leur différence, avec une variance $\sigma^2/0{,}1=10\,\sigma^2$. Avec $\lambda=0{,}5$, la régression \emph{ridge} multiplie la première coordonnée par $1{,}9/2{,}4\approx 0{,}79$ et la seconde par $0{,}1/0{,}6\approx 0{,}17$ ; les variances deviennent $d_j\sigma^2/(d_j+\lambda)^2$, soit $0{,}33\,\sigma^2$ et $0{,}28\,\sigma^2$. Les degrés de liberté effectifs valent $0{,}79+0{,}17=0{,}96$ : la régression garde l'effet commun des deux variables et renonce presque entièrement à leur différence, que les données ne permettent pas d'estimer.
+\end{appli}
+
+\begin{code}
+La base \texttt{HousePrices} du package \texttt{AER} décrit 546 maisons vendues à Windsor, au Canada, en 1987 : prix, surface du terrain, nombre de chambres, de salles de bains et d'étages, présence d'une allée, d'une salle de jeux, d'un sous-sol, du chauffage au gaz, de la climatisation, nombre de places de garage et situation dans un quartier recherché. On calcule la régression \emph{ridge} du logarithme du prix sur les onze variables réduites, par la formule explicite, pour plusieurs valeurs de $\lambda$ :
+
+\begin{lstlisting}
+library(AER) # Données HousePrices
+data("HousePrices")
+y <- log(HousePrices$price)
+X <- scale(model.matrix(~ ., data = HousePrices[, -1])[, -1]) # Onze variables explicatives réduites
+yc <- y - mean(y) # La constante, égale à la moyenne, n'est pas pénalisée
+ridge <- function(l) solve(crossprod(X) + l * diag(ncol(X)), crossprod(X, yc)) # Solution explicite
+b <- sapply(c(0, 100, 1000, 10000), ridge)
+dimnames(b) <- list(colnames(X), c("mco", "l=100", "l=1000", "l=10000"))
+round(b, 3)
+d <- eigen(crossprod(X))$values # Valeurs propres de X'X
+round(d, 1)
+ddl <- function(l) sum(d / (d + l)) # Degrés de liberté effectifs
+round(sapply(c(0, 100, 1000, 10000), ddl), 2)
+round(sqrt(colSums(b^2)), 3) # Norme du vecteur des coefficients
+\end{lstlisting}
+
+Pour $\lambda=0$, on retrouve les moindres carrés. Les valeurs propres de $\textbf{X}^T\textbf{X}$ vont de 226 à 1~279. Lorsque $\lambda$ vaut 100, 1~000 puis 10~000, la norme du vecteur des coefficients passe de 0,211 à 0,191, 0,112 et 0,022, et les degrés de liberté effectifs de 11 à 9,01, 3,67 et 0,56. Les coefficients ne diminuent pas tous : pour $\lambda=100$, celui du nombre de chambres passe de 0,025 à 0,031, et celui de la salle de jeux de 0,028 à 0,030. Le nombre de chambres est corrélé au nombre de salles de bains et d'étages, à 0,37 et 0,41 : lorsque leurs coefficients sont réduits, il récupère une partie de leur effet. La régression \emph{ridge} contracte le vecteur des coefficients, pas chaque coefficient séparément.
+\end{code}
+
+\subsubsection{Le \emph{lasso} et la sélection de variables}
+
+La régression \emph{ridge} réduit tous les coefficients sans en annuler aucun : elle garde toutes les variables. Le \emph{lasso}, lui, en élimine. Son critère n'a pas de solution explicite en général, mais il en a une lorsque les variables sont orthonormées.
+
+\begin{prop}[Seuillage doux du \emph{lasso}]
+On suppose les variables explicatives orthonormées et la variable à prédire centrée, et l'on note $z_j=\textbf{X}_j^T\textbf{Y}$ le $j$-ème coefficient des moindres carrés, où $\textbf{X}_j$ est la $j$-ème colonne de $\textbf{X}$. Le coefficient du \emph{lasso} vaut :
+$$\widehat{b}_j=\text{signe}(z_j)\max\left(|z_j|-\dfrac{\lambda}{2},0\right)$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Séparation des coefficients.} Comme $\textbf{X}^T\textbf{X}=\textbf{I}_p$, on a $\Vert\textbf{Y}-\textbf{X}\textbf{b}\Vert^2=\Vert\textbf{Y}\Vert^2-2\sum_jb_jz_j+\sum_jb_j^2$ : le critère est, à une constante près, une somme de fonctions $g_j(b)=b^2-2bz_j+\lambda|b|$, que l'on minimise séparément.
+\item \textsc{Solutions non nulles.} Sur $]0,+\infty[$, la dérivée $2b-2z_j+\lambda$ s'annule en $b=z_j-\lambda/2$, qui est positif si, et seulement si, $z_j>\lambda/2$. De même, sur $]-\infty,0[$, la dérivée $2b-2z_j-\lambda$ s'annule en $b=z_j+\lambda/2$, négatif si, et seulement si, $z_j<-\lambda/2$.
+\item \textsc{Solution nulle.} Si $|z_j|\leq\lambda/2$, la fonction convexe $g_j$ est décroissante sur $]-\infty,0]$ et croissante sur $[0,+\infty[$, puisque ses dérivées à gauche et à droite en 0, $-2z_j-\lambda$ et $-2z_j+\lambda$, sont respectivement négative et positive : son minimum est atteint en 0.
+\end{itemize}
+\end{proof}
+
+Le \emph{lasso} rapproche donc tous les coefficients de 0 d'une même quantité $\lambda/2$ et annule ceux qui sont plus petits que ce seuil, alors que la régression \emph{ridge} les divise par $1+\lambda$ ; la sous-section~\lien{3.6.3} du cours d'économétrie revient sur ces deux formules. Le \emph{lasso} sélectionne donc les variables : plus $\lambda$ est grand, moins le modèle en retient. Graphiquement, minimiser la somme des carrés des résidus sous la contrainte $\sum_j|b_j|\leq t$ revient à chercher le premier point de contact entre les courbes de niveau de cette somme, des ellipses, et un losange dont les sommets sont sur les axes ; ce contact a souvent lieu en un sommet, où certains coefficients sont nuls. La contrainte de la régression \emph{ridge}, un disque, n'a pas de sommet.
 
 \begin{prop}[Valeur de $\lambda$ qui annule tous les coefficients du \emph{lasso}]
 On suppose $Y$ et les variables explicatives centrées, et l'on note $\textbf{X}_j$ la $j$-ème colonne de la matrice $\textbf{X}$. Le vecteur nul minimise le critère du \emph{lasso} $\Vert\textbf{Y}-\textbf{X}\textbf{b}\Vert^2+\lambda\sum_j|b_j|$ si, et seulement si, on a :
@@ -23,14 +136,47 @@ $$\lambda\geq\lambda_{\max}:=2\max_{1\leq j\leq p}\left\vert\textbf{X}_j^T\textb
 \end{itemize}
 \end{proof}
 
-Les logiciels calculent donc les solutions pour une grille de valeurs de $\lambda$ décroissant à partir de $\lambda_{\max}$, où aucune variable n'est retenue : c'est le \emph{chemin de régularisation}, le long duquel les variables entrent une à une dans le modèle.
+Les logiciels calculent donc les solutions pour une grille de valeurs de $\lambda$ décroissant à partir de $\lambda_{\max}$, où aucune variable n'est retenue : c'est le \emph{chemin de régularisation}, le long duquel les variables entrent une à une dans le modèle. Le \emph{lasso} a deux limites. Lorsque $p>n$, il retient au plus $n$ variables, même si davantage comptent. Lorsque des variables sont très corrélées, il en retient une, presque au hasard, et écarte les autres, et une petite perturbation des données peut changer celle qu'il choisit.
+
+\subsubsection{L'\emph{elastic net}}
+
+\begin{defi}[\emph{Elastic net}]
+Pour un réel $\alpha$ compris entre 0 et 1, l'\emph{elastic net} pénalise la somme des carrés des résidus par :
+$$\text{pen}(\textbf{b})=\alpha\dsum{j=1}{p}|b_j|+(1-\alpha)\dsum{j=1}{p}b_j^2$$
+Le cas $\alpha=1$ est le \emph{lasso}, le cas $\alpha=0$ la régression \emph{ridge}.
+\end{defi}
+
+\begin{prop}[\emph{Elastic net} avec des variables orthonormées]
+Avec les notations du seuillage doux, le coefficient de l'\emph{elastic net} vaut :
+$$\widehat{b}_j=\dfrac{\text{signe}(z_j)\max\left(|z_j|-\lambda\alpha/2,0\right)}{1+\lambda(1-\alpha)}$$
+\end{prop}
+
+\begin{proof}
+Le critère se sépare encore en fonctions $g_j(b)=(1+\lambda(1-\alpha))b^2-2bz_j+\lambda\alpha|b|$. En notant $c=1+\lambda(1-\alpha)$, on a $g_j(b)=c\left(b^2-2b\,z_j/c+(\lambda\alpha/c)|b|\right)$ : c'est, au facteur $c$ près, le critère du \emph{lasso} pour le coefficient $z_j/c$ et le paramètre $\lambda\alpha/c$. Son minimum est donc $\text{signe}(z_j)\max(|z_j|/c-\lambda\alpha/(2c),0)$, qui est la formule annoncée.
+\end{proof}
+
+L'\emph{elastic net} seuille donc comme un \emph{lasso} de paramètre $\lambda\alpha$, puis rétrécit comme une régression \emph{ridge}. Sa part \emph{ridge} rend le critère strictement convexe, ce qui lui donne une propriété que le \emph{lasso} n'a pas.
+
+\begin{prop}[Effet de groupe]
+Si deux variables explicatives sont identiques, $\textbf{X}_1=\textbf{X}_2$, et si $\alpha<1$, l'\emph{elastic net} leur attribue le même coefficient.
+\end{prop}
+
+\begin{proof}
+Pour $\alpha<1$ et $\lambda>0$, le critère est strictement convexe, puisque la pénalité $(1-\alpha)\sum_jb_j^2$ l'est : il a un unique minimum $\widehat{\textbf{b}}$. Échanger $b_1$ et $b_2$ ne change ni $\textbf{X}\textbf{b}$, puisque les deux colonnes sont égales, ni la pénalité : le vecteur obtenu en échangeant $\widehat{b}_1$ et $\widehat{b}_2$ est donc aussi un minimum. Par unicité, on a $\widehat{b}_1=\widehat{b}_2$.
+\end{proof}
+
+Pour le \emph{lasso}, au contraire, le critère ne dépend que de $b_1+b_2$ et de $|b_1|+|b_2|$ : toutes les répartitions d'un même total entre deux coefficients de même signe donnent la même valeur, et le logiciel en retient une arbitrairement, souvent en mettant tout sur une seule variable. Plus généralement, l'\emph{elastic net} attribue des coefficients voisins à des variables très corrélées, et les garde ou les écarte ensemble.
+
+\begin{appli}
+Trois variables orthonormées ont pour coefficients des moindres carrés $z=(3\,;\,1\,;\,-0{,}5)$, et l'on prend $\lambda=1$. La régression \emph{ridge} divise par 2 : $(1{,}5\,;\,0{,}5\,;\,-0{,}25)$. Le \emph{lasso} retranche 0,5 aux valeurs absolues : $(2{,}5\,;\,0{,}5\,;\,0)$. L'\emph{elastic net} avec $\alpha=1/2$ retranche 0,25, puis divise par 1,5 : $(1{,}83\,;\,0{,}5\,;\,-0{,}17)$. Le \emph{lasso} élimine la troisième variable ; l'\emph{elastic net} la garde, avec un seuil plus faible, mais rétrécit davantage le premier coefficient.
+\end{appli}
 
 \subsubsection{Choisir $\lambda$ et interpréter le résultat}
 
-Pour chaque valeur de $\lambda$ de la grille, la validation croisée à $K$ blocs (page~\lien{B.2.1a}) estime l'erreur de prévision. On retient la valeur qui la minimise, ou, de façon plus prudente, la plus grande valeur dont l'erreur reste à moins d'un écart-type de ce minimum : le modèle obtenu est plus simple, pour une erreur à peine supérieure. Le \emph{lasso} convient lorsque l'on pense que peu de variables comptent vraiment ; la régression \emph{ridge}, lorsque beaucoup de variables ont chacune un petit effet. Lorsque des variables sont très corrélées, le \emph{lasso} en retient une presque au hasard et écarte les autres, d'où l'intérêt de l'\emph{elastic net}, qui tend à les garder ensemble. Enfin, les coefficients régularisés sont biaisés vers 0 : ils servent à prévoir, et leurs écarts-types usuels n'ont pas de sens. Pour interpréter les variables retenues, il faut revenir aux méthodes de l'économétrie.
+Pour chaque valeur de $\lambda$ de la grille, la validation croisée à $K$ blocs (page~\lien{B.2.1a}) estime l'erreur de prévision. On retient la valeur qui la minimise, ou, de façon plus prudente, la plus grande valeur dont l'erreur reste à moins d'un écart-type de ce minimum, l'écart-type étant estimé par la dispersion des erreurs des $K$ blocs : c'est la règle d'un écart-type. Le modèle obtenu est plus simple, pour une erreur à peine supérieure, que la validation croisée ne permet pas de distinguer de l'erreur minimale. Le \emph{lasso} convient lorsque l'on pense que peu de variables comptent vraiment ; la régression \emph{ridge}, lorsque beaucoup de variables ont chacune un petit effet ; l'\emph{elastic net}, lorsque les variables forment des groupes corrélés. La même pénalité s'ajoute à l'opposé de la log-vraisemblance d'une régression logistique, ce qui donne une régression logistique régularisée pour la classification. Enfin, les coefficients régularisés sont biaisés vers 0 : ils servent à prévoir, et leurs écarts-types usuels n'ont pas de sens. Pour interpréter les variables retenues, il faut revenir aux méthodes de l'économétrie.
 
 \begin{code}
-La base \texttt{HousePrices} du package \texttt{AER} décrit 546 maisons vendues à Windsor, au Canada, en 1987 : prix, surface du terrain, nombre de chambres, de salles de bains et d'étages, présence d'une allée, d'une salle de jeux, d'un sous-sol, du chauffage au gaz, de la climatisation, nombre de places de garage et situation dans un quartier recherché. On prédit le logarithme du prix à partir de ces onze variables et de toutes leurs interactions deux à deux, soit 66 variables explicatives, en apprenant sur 400 maisons et en testant sur les 146 autres.
+On reprend les 546 maisons de la page \lien{B.2.1rp1}. On prédit le logarithme du prix à partir des onze variables et de toutes leurs interactions deux à deux, soit 66 variables explicatives, en apprenant sur 400 maisons et en testant sur les 146 autres. La fonction \texttt{cv.glmnet} choisit $\lambda$ par validation croisée à 10 blocs. Le package \texttt{glmnet} divise la somme des carrés des résidus par $2n$ et écrit la pénalité $\lambda\left(\alpha\sum_j|b_j|+(1-\alpha)\sum_jb_j^2/2\right)$ : ses valeurs de $\lambda$ ne se comparent pas directement à celles de cette page, mais \texttt{alpha = 0} donne bien la régression \emph{ridge} et \texttt{alpha = 1} le \emph{lasso}.
 
 \begin{lstlisting}
 library(AER) # Données HousePrices
@@ -45,13 +191,17 @@ mco <- lm(y[app] ~ X[app, ])
 pred_mco <- cbind(1, X[-app, ]) %*% ifelse(is.na(coef(mco)), 0, coef(mco))
 rid <- cv.glmnet(X[app, ], y[app], alpha = 0) # Ridge, lambda choisi par validation croisée à 10 blocs
 las <- cv.glmnet(X[app, ], y[app], alpha = 1) # Lasso
+ela <- cv.glmnet(X[app, ], y[app], alpha = 0.5) # Elastic net, moitié lasso, moitié ridge
 eqm <- function(p) mean((y[-app] - p)^2) # Erreur quadratique moyenne sur le jeu de test
 round(c(mco = eqm(pred_mco), ridge = eqm(predict(rid, X[-app, ], s = "lambda.min")),
-        lasso = eqm(predict(las, X[-app, ], s = "lambda.min"))), 4)
+        lasso = eqm(predict(las, X[-app, ], s = "lambda.min")),
+        elastic = eqm(predict(ela, X[-app, ], s = "lambda.min"))), 4)
 sum(coef(las, s = "lambda.min")[-1] != 0) # Nombre de variables retenues par le lasso
 sum(coef(las, s = "lambda.1se")[-1] != 0) # Avec la règle d'un écart-type
+round(eqm(predict(las, X[-app, ], s = "lambda.1se")), 4)
+sum(coef(ela, s = "lambda.min")[-1] != 0) # Nombre de variables retenues par l'elastic net
 plot(las$glmnet.fit, xvar = "lambda") # Chemin de régularisation
 \end{lstlisting}
 
-Sur le jeu de test, l'erreur quadratique moyenne vaut 0,046 pour les moindres carrés, 0,037 pour la régression \emph{ridge} et 0,038 pour le \emph{lasso} : la régularisation réduit l'erreur de près de 20~\%. Le \emph{lasso} ne retient que 30 des 66 variables, et 24 avec la règle d'un écart-type, pour une erreur de 0,039. Les fonctions de \texttt{glmnet} réduisent elles-mêmes les variables explicatives et expriment les coefficients dans les unités d'origine.
+Sur le jeu de test, l'erreur quadratique moyenne vaut 0,046 pour les moindres carrés, 0,037 pour la régression \emph{ridge} et 0,038 pour le \emph{lasso} comme pour l'\emph{elastic net} : la régularisation réduit l'erreur de près de 20~\%. Le \emph{lasso} ne retient que 30 des 66 variables, et 24 avec la règle d'un écart-type, pour une erreur de 0,039 ; l'\emph{elastic net} en retient 31. Les fonctions de \texttt{glmnet} réduisent elles-mêmes les variables explicatives et expriment les coefficients dans les unités d'origine.
 \end{code}

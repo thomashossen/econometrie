@@ -335,33 +335,7 @@ TITRES['B.2.1b'] = ['deux étapes d’AdaBoost à la main']
 TITRES_EN['B.2.1b'] = ['two steps of AdaBoost by hand']
 
 # ------------------------------------------------------------------ 2.1 k plus proches voisins
-P['B.2.1k'] = dict(
-    retenir=['Les \\(k\\) plus proches voisins prédisent la classe majoritaire, ou la moyenne, des \\(k\\) observations d’entraînement les plus proches ; la méthode n’estime aucun paramètre.',
-             'Les variables doivent être réduites, avec les moyennes et écarts-types du jeu d’entraînement, pour qu’aucune n’écrase les autres dans la distance.',
-             'Un petit \\(k\\) donne un faible biais et une forte variance, un grand \\(k\\) l’inverse ; on choisit \\(k\\) par validation croisée, l’erreur d’entraînement de \\(k=1\\) étant toujours nulle.',
-             'En grande dimension, les voisins ne sont plus proches : un hypercube qui contient une proportion \\(r\\) des observations a un côté \\(r^{1/p}\\).'],
-    qcm=[('Avec \\(k=1\\) et des observations distinctes, l’erreur d’entraînement des plus proches voisins vaut :', ['0', '1/2', 'l’erreur de Bayes', 'l’erreur de validation croisée'], 0,
-          'Chaque observation d’entraînement est sa propre plus proche voisine.'),
-         ('Quand \\(k\\) augmente, la règle des \\(k\\) plus proches voisins :', ['voit sa variance augmenter', 'voit son biais augmenter et sa variance diminuer', 'surapprend davantage', 'ne change pas'], 1,
-          'La prédiction devient plus lisse : à la limite \\(k=n\\), elle est constante.'),
-         ('Avec dix variables uniformes, le côté d’un hypercube qui contient en moyenne 1 % des observations vaut environ :', ['0,01', '0,1', '0,63', '0,99'], 2,
-          '\\(0{,}01^{1/10}=10^{-0{,}2}\\approx 0{,}63\\).'),
-         ('Il est inutile de réduire les variables avant d’appliquer les plus proches voisins, puisque la méthode n’estime aucun paramètre.', VF, 1,
-          'La distance euclidienne est dominée par les variables de grande variance : sans réduction, elles décident seules des voisins.')])
-P_EN['B.2.1k'] = dict(
-    retenir=['The \\(k\\) nearest neighbours predict the majority class, or the mean, of the \\(k\\) closest training observations; the method estimates no parameter.',
-             'The variables must be scaled, with the means and standard deviations of the training set, so that none crushes the others in the distance.',
-             'A small \\(k\\) gives low bias and high variance, a large \\(k\\) the opposite; \\(k\\) is chosen by cross-validation, the training error of \\(k=1\\) being always zero.',
-             'In high dimension, the neighbours are no longer close: a hypercube containing a proportion \\(r\\) of the observations has side \\(r^{1/p}\\).'],
-    qcm=[('With \\(k=1\\) and distinct observations, the training error of the nearest neighbours is:', ['0', '1/2', 'the Bayes error', 'the cross-validation error'], 0,
-          'Each training observation is its own nearest neighbour.'),
-         ('As \\(k\\) increases, the \\(k\\) nearest neighbours rule:', ['sees its variance increase', 'sees its bias increase and its variance decrease', 'overfits more', 'does not change'], 1,
-          'The prediction becomes smoother: in the limit \\(k=n\\), it is constant.'),
-         ('With ten uniform variables, the side of a hypercube containing on average 1% of the observations is about:', ['0.01', '0.1', '0.63', '0.99'], 2,
-          '\\(0.01^{1/10}=10^{-0.2}\\approx 0.63\\).'),
-         ('There is no need to scale the variables before applying nearest neighbours, since the method estimates no parameter.', VF_EN, 1,
-          'The Euclidean distance is dominated by the variables with large variance: without scaling, they alone decide the neighbours.')])
-FIN['B.2.1k'] = [(r"""Le jeu d'entraînement contient six points du plan, avec leur classe : \(A=(1,1)\) et \(B=(2,1)\) de classe 0, \(C=(1,3)\) de classe 1, \(D=(4,4)\) et \(E=(5,3)\) de classe 1, \(F=(3,1)\) de classe 0. On classe le point \(\textbf{x}=(3,3)\) avec la distance euclidienne.
+FIN['B.2.1kp1'] = [(r"""Le jeu d'entraînement contient six points du plan, avec leur classe : \(A=(1,1)\) et \(B=(2,1)\) de classe 0, \(C=(1,3)\) de classe 1, \(D=(4,4)\) et \(E=(5,3)\) de classe 1, \(F=(3,1)\) de classe 0. On classe le point \(\textbf{x}=(3,3)\) avec la distance euclidienne.
 
 (a) Calculer les distances de \(\textbf{x}\) aux six points et les ranger par ordre croissant.
 
@@ -373,7 +347,7 @@ FIN['B.2.1k'] = [(r"""Le jeu d'entraînement contient six points du plan, avec l
 (b) Pour \(k=1\), le plus proche voisin est \(D\), de classe 1. Pour \(k=3\), il faut départager trois points à la distance 2 ; quels que soient les deux retenus avec \(D\), au moins un est de classe 1 (\(C\) ou \(E\)), donc au moins deux voisins sur trois sont de classe 1 : \(\textbf{x}\) est classé 1. Pour \(k=5\), les voisins sont \(D, C, E, F, B\) : trois de classe 1, deux de classe 0, et \(\textbf{x}\) est classé 1.
 
 (c) Les points deviennent \(A=(1,10)\), \(B=(2,10)\), \(C=(1,30)\), \(D=(4,40)\), \(E=(5,30)\), \(F=(3,10)\). Le plus proche voisin de \((3,30)\) est maintenant \(C\) ou \(E\), à la distance 2, alors que \(D\) est à la distance \(\sqrt{1+100}\approx 10{,}05\) : la seconde coordonnée domine la distance. Le résultat dépend des unités : il faut réduire les variables avant d'appliquer la méthode.""")]
-FIN_EN['B.2.1k'] = [(r"""The training set contains six points of the plane, with their class: \(A=(1,1)\) and \(B=(2,1)\) of class 0, \(C=(1,3)\) of class 1, \(D=(4,4)\) and \(E=(5,3)\) of class 1, \(F=(3,1)\) of class 0. The point \(\textbf{x}=(3,3)\) is classified with the Euclidean distance.
+FIN_EN['B.2.1kp1'] = [(r"""The training set contains six points of the plane, with their class: \(A=(1,1)\) and \(B=(2,1)\) of class 0, \(C=(1,3)\) of class 1, \(D=(4,4)\) and \(E=(5,3)\) of class 1, \(F=(3,1)\) of class 0. The point \(\textbf{x}=(3,3)\) is classified with the Euclidean distance.
 
 (a) Compute the distances from \(\textbf{x}\) to the six points and sort them in increasing order.
 
@@ -385,8 +359,87 @@ FIN_EN['B.2.1k'] = [(r"""The training set contains six points of the plane, with
 (b) For \(k=1\), the nearest neighbour is \(D\), of class 1. For \(k=3\), three points at distance 2 must be separated; whichever two are kept with \(D\), at least one is of class 1 (\(C\) or \(E\)), so at least two neighbours out of three are of class 1: \(\textbf{x}\) is classified 1. For \(k=5\), the neighbours are \(D, C, E, F, B\): three of class 1, two of class 0, and \(\textbf{x}\) is classified 1.
 
 (c) The points become \(A=(1,10)\), \(B=(2,10)\), \(C=(1,30)\), \(D=(4,40)\), \(E=(5,30)\), \(F=(3,10)\). The nearest neighbour of \((3,30)\) is now \(C\) or \(E\), at distance 2, whereas \(D\) is at distance \(\sqrt{1+100}\approx 10.05\): the second coordinate dominates the distance. The result depends on the units: the variables must be scaled before applying the method.""")]
-TITRES['B.2.1k'] = ['classer un point à la main et effet des unités']
-TITRES_EN['B.2.1k'] = ['classifying a point by hand and the effect of units']
+TITRES['B.2.1kp1'] = ['classer un point à la main et effet des unités']
+TITRES_EN['B.2.1kp1'] = ['classifying a point by hand and the effect of units']
+P['B.2.1kp1'] = dict(
+    retenir=['Les \\(k\\) plus proches voisins prédisent la classe majoritaire, ou la moyenne, des \\(k\\) observations d’entraînement les plus proches ; la méthode n’estime aucun paramètre et ne suppose qu’une régularité locale de la fonction à prédire.',
+             'Les voisins dépendent de la distance et des unités : on réduit les variables avec les moyennes et écarts-types du jeu d’entraînement, et chaque variable sans rapport avec la cible ajoute en moyenne 2 au carré de la distance, ce qui noie les vrais voisins.',
+             'La part des voisins de la classe \\(c\\) estime la probabilité \\(\\mathbb{P}(Y=c\\,|\\,X=\\textbf{x})\\), par un multiple de \\(1/k\\) ; un vote pondéré par l’inverse des distances donne plus de poids aux voisins proches et rend la prédiction moins sensible à \\(k\\).'],
+    qcm=[('Pour \\(\\textbf{x}=(0,0)\\), \\(A=(3,0)\\) et \\(B=(2,2)\\), le plus proche voisin de \\(\\textbf{x}\\) en distance de Manhattan est :', ['\\(A\\)', '\\(B\\)', '\\(A\\) et \\(B\\), à égalité', 'aucun des deux'], 0,
+          'On a \\(d_1(\\textbf{x},A)=3\\) et \\(d_1(\\textbf{x},B)=2+2=4\\) ; en distance euclidienne, ce serait \\(B\\), à la distance \\(\\sqrt{8}\\approx 2{,}83\\).'),
+         ('Avec \\(k=5\\), les probabilités estimées par les plus proches voisins peuvent prendre :', ['toutes les valeurs de \\([0,1]\\)', 'six valeurs : 0, 0,2, 0,4, 0,6, 0,8 et 1', 'deux valeurs : 0 et 1', 'cinq valeurs'], 1,
+          'La probabilité estimée est le nombre de voisins de la classe, de 0 à 5, divisé par 5.'),
+         ('Il est inutile de réduire les variables avant d’appliquer les plus proches voisins, puisque la méthode n’estime aucun paramètre.', VF, 1,
+          'La distance euclidienne est dominée par les variables de grande variance : sans réduction, elles décident seules des voisins.')])
+P_EN['B.2.1kp1'] = dict(
+    retenir=['The \\(k\\) nearest neighbours predict the majority class, or the mean, of the \\(k\\) closest training observations; the method estimates no parameter and only assumes a local regularity of the function to be predicted.',
+             'The neighbours depend on the distance and on the units: the variables are scaled with the means and standard deviations of the training set, and each variable unrelated to the target adds on average 2 to the squared distance, which drowns the true neighbours.',
+             'The share of the neighbours of class \\(c\\) estimates the probability \\(\\mathbb{P}(Y=c\\,|\\,X=\\textbf{x})\\), by a multiple of \\(1/k\\); a vote weighted by the inverse of the distances gives more weight to close neighbours and makes the prediction less sensitive to \\(k\\).'],
+    qcm=[('For \\(\\textbf{x}=(0,0)\\), \\(A=(3,0)\\) and \\(B=(2,2)\\), the nearest neighbour of \\(\\textbf{x}\\) with the Manhattan distance is:', ['\\(A\\)', '\\(B\\)', '\\(A\\) and \\(B\\), tied', 'neither of them'], 0,
+          'We have \\(d_1(\\textbf{x},A)=3\\) and \\(d_1(\\textbf{x},B)=2+2=4\\); with the Euclidean distance, it would be \\(B\\), at distance \\(\\sqrt{8}\\approx 2.83\\).'),
+         ('With \\(k=5\\), the probabilities estimated by the nearest neighbours can take:', ['all the values of \\([0,1]\\)', 'six values: 0, 0.2, 0.4, 0.6, 0.8 and 1', 'two values: 0 and 1', 'five values'], 1,
+          'The estimated probability is the number of neighbours of the class, from 0 to 5, divided by 5.'),
+         ('There is no need to scale the variables before applying nearest neighbours, since the method estimates no parameter.', VF_EN, 1,
+          'The Euclidean distance is dominated by the variables with large variance: without scaling, they alone decide the neighbours.')])
+P['B.2.1kp2'] = dict(
+    retenir=['Un petit \\(k\\) donne un faible biais et une forte variance, un grand \\(k\\) l’inverse : en régression, la variance de la prédiction vaut \\(\\sigma^2/k\\). On choisit \\(k\\) par validation croisée, l’erreur d’entraînement de \\(k=1\\) étant toujours nulle.',
+             'Avec beaucoup de données, l’erreur du plus proche voisin ne dépasse pas \\(2R^\\star(1-R^\\star)\\), où \\(R^\\star\\) est l’erreur de Bayes, à condition que les voisins soient vraiment proches.',
+             'En grande dimension, les voisins ne sont plus proches : un hypercube qui contient une proportion \\(r\\) des observations a un côté \\(r^{1/p}\\), et les distances entre points deviennent presque toutes égales.'],
+    qcm=[('Avec \\(k=1\\) et des observations distinctes, l’erreur d’entraînement des plus proches voisins vaut :', ['0', '1/2', 'l’erreur de Bayes', 'l’erreur de validation croisée'], 0,
+          'Chaque observation d’entraînement est sa propre plus proche voisine.'),
+         ('Quand \\(k\\) augmente, la règle des \\(k\\) plus proches voisins :', ['voit sa variance augmenter', 'voit son biais augmenter et sa variance diminuer', 'surapprend davantage', 'ne change pas'], 1,
+          'La prédiction devient plus lisse : à la limite \\(k=n\\), elle est constante.'),
+         ('Avec dix variables uniformes, le côté d’un hypercube qui contient en moyenne 1 % des observations vaut environ :', ['0,01', '0,1', '0,63', '0,99'], 2,
+          'On a \\(0{,}01^{1/10}=10^{-0{,}2}\\approx 0{,}63\\).'),
+         ('Si l’erreur de Bayes vaut 10 %, l’erreur asymptotique du plus proche voisin est au plus :', ['10 %', '18 %', '20 %', '50 %'], 1,
+          'La borne de Cover et Hart donne \\(2\\times 0{,}1\\times 0{,}9=0{,}18\\).')])
+P_EN['B.2.1kp2'] = dict(
+    retenir=['A small \\(k\\) gives low bias and high variance, a large \\(k\\) the opposite: in regression, the variance of the prediction is \\(\\sigma^2/k\\). The value of \\(k\\) is chosen by cross-validation, the training error of \\(k=1\\) being always zero.',
+             'With a lot of data, the error of the nearest neighbour does not exceed \\(2R^\\star(1-R^\\star)\\), where \\(R^\\star\\) is the Bayes error, provided the neighbours are really close.',
+             'In high dimension, the neighbours are no longer close: a hypercube containing a proportion \\(r\\) of the observations has side \\(r^{1/p}\\), and the distances between points become almost all equal.'],
+    qcm=[('With \\(k=1\\) and distinct observations, the training error of the nearest neighbours is:', ['0', '1/2', 'the Bayes error', 'the cross-validation error'], 0,
+          'Each training observation is its own nearest neighbour.'),
+         ('As \\(k\\) increases, the \\(k\\) nearest neighbours rule:', ['sees its variance increase', 'sees its bias increase and its variance decrease', 'overfits more', 'does not change'], 1,
+          'The prediction becomes smoother: in the limit \\(k=n\\), it is constant.'),
+         ('With ten uniform variables, the side of a hypercube containing on average 1% of the observations is about:', ['0.01', '0.1', '0.63', '0.99'], 2,
+          'We have \\(0.01^{1/10}=10^{-0.2}\\approx 0.63\\).'),
+         ('If the Bayes error is 10%, the asymptotic error of the nearest neighbour is at most:', ['10%', '18%', '20%', '50%'], 1,
+          'The Cover and Hart bound gives \\(2\\times 0.1\\times 0.9=0.18\\).')])
+FIN['B.2.1kp2'] = [(r"""Huit individus sont décrits par une seule variable \(x\) et une classe \(y\) : \((1\,;\,0)\), \((2\,;\,0)\), \((3{,}4\,;\,1)\), \((4{,}2\,;\,0)\), \((5{,}9\,;\,0)\), \((7{,}3\,;\,1)\), \((8\,;\,1)\) et \((9{,}7\,;\,1)\).
+
+(a) Calculer l'erreur de validation croisée « un contre tous » de la règle du plus proche voisin (\(k=1\)).
+
+(b) Même question pour \(k=3\).
+
+(c) Quelle valeur de \(k\) retenir ? Pourquoi l'erreur d'entraînement de la règle du plus proche voisin n'aide-t-elle pas à choisir ?
+
+(d) Les individus sont maintenant décrits par vingt variables uniformes sur \([0,1]\). Quel est le côté d'un hypercube qui contient en moyenne 1 % des observations ? Commenter.""",
+r"""(a) On cherche, pour chaque individu, son plus proche voisin parmi les sept autres. L'individu en 1 a pour voisin celui en 2, de classe 0 : bien classé. Celui en 2 a pour voisin celui en 1 : bien classé. Celui en 3,4, de classe 1, a pour voisin celui en 4,2, de classe 0 : mal classé. Celui en 4,2, de classe 0, a pour voisin celui en 3,4, de classe 1 : mal classé. Celui en 5,9, de classe 0, a pour voisin celui en 7,3, de classe 1 : mal classé. Les individus en 7,3, 8 et 9,7 ont des voisins de classe 1 : bien classés. On compte trois erreurs sur huit, soit une erreur de validation croisée de 37,5 %.
+
+(b) Avec trois voisins : l'individu en 1 a pour voisins ceux en 2, 3,4 et 4,2, de classes 0, 1 et 0, et reçoit la classe 0 ; celui en 2, les mêmes, classe 0 ; celui en 3,4, ceux en 4,2, 2 et 1, tous de classe 0, et est mal classé ; celui en 4,2, ceux en 3,4, 5,9 et 2, de classes 1, 0 et 0, classe 0 ; celui en 5,9, ceux en 7,3, 4,2 et 8, de classes 1, 0 et 1, et est mal classé ; ceux en 7,3, 8 et 9,7 ont au moins deux voisins de classe 1 et sont bien classés. On compte deux erreurs sur huit, soit 25 %.
+
+(c) On retient \(k=3\), dont l'erreur de validation croisée est la plus faible. L'erreur d'entraînement de la règle du plus proche voisin est nulle, puisque chaque individu, dont les coordonnées sont distinctes de celles des autres, est son propre plus proche voisin : elle ne mesure rien de la qualité des prévisions.
+
+(d) Le côté vaut \(0{,}01^{1/20}=10^{-0{,}1}\approx 0{,}79\). Pour réunir seulement 1 % des individus, il faut couvrir près de 80 % de l'étendue de chaque variable : les « plus proches » voisins ne sont plus proches, et la méthode perd son sens sans réduction préalable de la dimension.""")]
+FIN_EN['B.2.1kp2'] = [(r"""Eight individuals are described by a single variable \(x\) and a class \(y\): \((1;\,0)\), \((2;\,0)\), \((3.4;\,1)\), \((4.2;\,0)\), \((5.9;\,0)\), \((7.3;\,1)\), \((8;\,1)\) and \((9.7;\,1)\).
+
+(a) Compute the leave-one-out cross-validation error of the nearest neighbour rule (\(k=1\)).
+
+(b) Same question for \(k=3\).
+
+(c) Which value of \(k\) should be kept? Why does the training error of the nearest neighbour rule not help to choose?
+
+(d) The individuals are now described by twenty uniform variables on \([0,1]\). What is the side of a hypercube containing on average 1% of the observations? Comment.""",
+r"""(a) For each individual, its nearest neighbour among the seven others is sought. The individual at 1 has as neighbour the one at 2, of class 0: correctly classified. The one at 2 has as neighbour the one at 1: correctly classified. The one at 3.4, of class 1, has as neighbour the one at 4.2, of class 0: misclassified. The one at 4.2, of class 0, has as neighbour the one at 3.4, of class 1: misclassified. The one at 5.9, of class 0, has as neighbour the one at 7.3, of class 1: misclassified. The individuals at 7.3, 8 and 9.7 have neighbours of class 1: correctly classified. There are three errors out of eight, a cross-validation error of 37.5%.
+
+(b) With three neighbours: the individual at 1 has as neighbours those at 2, 3.4 and 4.2, of classes 0, 1 and 0, and receives class 0; the one at 2, the same ones, class 0; the one at 3.4, those at 4.2, 2 and 1, all of class 0, and is misclassified; the one at 4.2, those at 3.4, 5.9 and 2, of classes 1, 0 and 0, class 0; the one at 5.9, those at 7.3, 4.2 and 8, of classes 1, 0 and 1, and is misclassified; those at 7.3, 8 and 9.7 have at least two neighbours of class 1 and are correctly classified. There are two errors out of eight, that is 25%.
+
+(c) We keep \(k=3\), whose cross-validation error is the lowest. The training error of the nearest neighbour rule is zero, since each individual, whose coordinates differ from those of the others, is its own nearest neighbour: it measures nothing of the quality of the predictions.
+
+(d) The side is \(0.01^{1/20}=10^{-0.1}\approx 0.79\). To gather only 1% of the individuals, nearly 80% of the range of each variable must be covered: the “nearest” neighbours are no longer close, and the method loses its meaning without first reducing the dimension.""")]
+TITRES['B.2.1kp2'] = ['choisir \\(k\\) par validation croisée à la main']
+TITRES_EN['B.2.1kp2'] = ['choosing \\(k\\) by cross-validation by hand']
+
 
 GL += [
     ('donnees-manquantes', 'Données manquantes', 'missing data', ['valeurs manquantes', 'valeur manquante', 'données manquantes'], 'B.2.0',
@@ -397,9 +450,9 @@ GL += [
      'Transformation d’une variable qualitative à \\(m\\) modalités en \\(m\\) indicatrices. Dans un modèle avec constante, on retire celle de la modalité de référence.'),
     ('boosting', 'Boosting', 'boosting', ['boosting', 'gradient boosting'], 'B.2.1b',
      'Méthode d’ensemble qui construit des apprenants faibles l’un après l’autre, chacun se concentrant sur les erreurs des précédents : AdaBoost repondère les observations, le gradient boosting ajuste chaque arbre aux pseudo-résidus.'),
-    ('k-plus-proches-voisins', '\\(k\\) plus proches voisins', 'k nearest neighbours', ['plus proches voisins'], 'B.2.1k',
+    ('k-plus-proches-voisins', '\\(k\\) plus proches voisins', 'k nearest neighbours', ['plus proches voisins'], 'B.2.1kp1',
      'Méthode qui prédit la classe majoritaire, ou la moyenne, des \\(k\\) observations d’entraînement les plus proches du point à classer, après réduction des variables.'),
-    ('fleau-dimension', 'Fléau de la dimension', 'curse of dimensionality', ['fléau de la dimension'], 'B.2.1k',
+    ('fleau-dimension', 'Fléau de la dimension', 'curse of dimensionality', ['fléau de la dimension'], 'B.2.1kp2',
      'Ensemble des difficultés qui apparaissent quand le nombre de variables augmente : les observations deviennent rares dans l’espace, et les distances entre points deviennent presque toutes égales.'),
 ]
 GL_EN += [
@@ -411,44 +464,20 @@ GL_EN += [
      'Transformation of a qualitative variable with \\(m\\) categories into \\(m\\) indicators. In a model with an intercept, that of the reference category is removed.'),
     ('boosting', 'Boosting', 'boosting', ['boosting', 'gradient boosting'], 'B.2.1b',
      'Ensemble method that builds weak learners one after the other, each focusing on the errors of the previous ones: AdaBoost reweights the observations, gradient boosting fits each tree to the pseudo-residuals.'),
-    ('k-plus-proches-voisins', '\\(k\\) nearest neighbours', 'k nearest neighbours', ['nearest neighbours'], 'B.2.1k',
+    ('k-plus-proches-voisins', '\\(k\\) nearest neighbours', 'k nearest neighbours', ['nearest neighbours'], 'B.2.1kp1',
      'Method that predicts the majority class, or the mean, of the \\(k\\) training observations closest to the point to be classified, after scaling the variables.'),
-    ('fleau-dimension', 'Curse of dimensionality', 'curse of dimensionality', ['curse of dimensionality'], 'B.2.1k',
+    ('fleau-dimension', 'Curse of dimensionality', 'curse of dimensionality', ['curse of dimensionality'], 'B.2.1kp2',
      'Set of difficulties that appear as the number of variables increases: observations become sparse in space, and the distances between points become almost all equal.'),
 ]
 
 PY['B.2.0'] = ['import numpy as np\nimport statsmodels.api as sm\naq = sm.datasets.get_rdataset("airquality").data  # Qualité de l\'air à New York, de mai à septembre 1973 (153 jours)\nprint(aq.isna().sum())  # Nombre de valeurs manquantes par variable\nprint(aq.notna().all(axis=1).mean())  # Part des jours sans valeur manquante\nrng = np.random.default_rng(1)\ntrain = rng.choice(len(aq), 115, replace=False)  # Jeu d\'entraînement : 75 % des jours (tirage différent de celui de R)\noz = aq["Ozone"]\nmed = oz.iloc[train].median()  # Médiane calculée sur le seul jeu d\'entraînement\noz_imp = oz.fillna(med)  # Imputation par la médiane\nprint(med, oz.std(), oz_imp.std())  # L\'imputation réduit la dispersion\nq1, q3 = oz.iloc[train].quantile([0.25, 0.75])\nbornes = (q1 - 1.5 * (q3 - q1), q3 + 1.5 * (q3 - q1))  # Règle de Tukey\nprint(bornes)\nprint(oz[(oz < bornes[0]) | (oz > bornes[1])])  # Valeurs aberrantes au sens de cette règle', 'import pandas as pd\nimport statsmodels.formula.api as smf\nmois = ["mai", "juin", "juillet", "août", "septembre"]\naq["Mois"] = pd.Categorical(aq["Month"].map(dict(zip(range(5, 10), mois))), categories=mois)\nprint(pd.get_dummies(aq["Mois"], prefix="Mois", drop_first=True, dtype=int).head(3))  # Quatre indicatrices : mai est la référence\nonehot = pd.get_dummies(aq["Mois"], prefix="Mois", dtype=int)  # Cinq indicatrices (encodage one-hot)\nprint(onehot.sum())\nm = smf.ols("Ozone ~ Temp + Mois", data=aq).fit()  # Les jours où l\'ozone manque sont écartés\nprint(m.params.round(2))']
 PY['B.2.1b'] = ['import numpy as np\nimport statsmodels.api as sm\nfrom sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import GridSearchCV\nfrom sklearn.metrics import roc_auc_score\ntrain = sm.datasets.get_rdataset("Pima.tr", "MASS").data\ntest = sm.datasets.get_rdataset("Pima.te", "MASS").data\nx = ["npreg", "glu", "bp", "skin", "bmi", "ped", "age"]\ny_train, y_test = (train["type"] == "Yes").astype(int), (test["type"] == "Yes").astype(int)\ngrille = GridSearchCV(GradientBoostingClassifier(learning_rate=0.01, max_depth=2, random_state=1),\n                      {"n_estimators": [100, 200, 300, 500, 1000, 2000]}, cv=5, scoring="neg_log_loss")\ngrille.fit(train[x], y_train)  # Nombre d\'arbres choisi par validation croisée\nprint(grille.best_params_)\np_gb = grille.predict_proba(test[x])[:, 1]\np_rf = RandomForestClassifier(n_estimators=500, random_state=1).fit(train[x], y_train).predict_proba(test[x])[:, 1]\np_lg = LogisticRegression(C=np.inf, max_iter=1000).fit(train[x], y_train).predict_proba(test[x])[:, 1]\nprint([round(roc_auc_score(y_test, p), 3) for p in (p_gb, p_rf, p_lg)])  # AUC sur le jeu de test\nprint(dict(zip(x, grille.best_estimator_.feature_importances_.round(3))))  # Importance des variables']
-PY['B.2.1k'] = ["import numpy as np\nfrom sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split, cross_val_score, LeaveOneOut\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.metrics import confusion_matrix\niris = load_iris(as_frame=True)\nX_app, X_test, y_app, y_test = train_test_split(iris.data, iris.target, test_size=30, random_state=1,\n                                                stratify=iris.target)  # Partage différent de celui de R\nreduc = StandardScaler().fit(X_app)  # Moyennes et écarts-types du seul jeu d'entraînement\nZ_app, Z_test = reduc.transform(X_app), reduc.transform(X_test)\nerreur = [1 - cross_val_score(KNeighborsClassifier(n_neighbors=k), Z_app, y_app, cv=LeaveOneOut()).mean()\n          for k in range(1, 26)]\nprint(np.round(erreur, 3))  # Erreur de validation croisée « un contre tous » pour k = 1, ..., 25\nk = int(np.argmin(erreur)) + 1\nknn = KNeighborsClassifier(n_neighbors=k).fit(Z_app, y_app)\nprint(k, confusion_matrix(y_test, knn.predict(Z_test)), knn.score(Z_test, y_test))\nprint(KNeighborsClassifier(n_neighbors=1).fit(Z_app, y_app).score(Z_app, y_app))  # 1 plus proche voisin : aucune erreur"]
+PY['B.2.1k'] = ['import numpy as np\nimport statsmodels.api as sm\nfrom sklearn.neighbors import KNeighborsRegressor\nfrom sklearn.model_selection import cross_val_predict, LeaveOneOut\nmc = sm.datasets.get_rdataset("mcycle", "MASS").data  # Données mcycle\nx, y = mc[["times"]].to_numpy(), mc["accel"].to_numpy()\neqm = [np.mean((y - cross_val_predict(KNeighborsRegressor(n_neighbors=k), x, y, cv=LeaveOneOut())) ** 2)\n       for k in range(1, 41)]  # Validation croisée « un contre tous » (égalités de distances départagées autrement qu\'en R)\nk = int(np.argmin(eqm)) + 1\nprint(k, np.sqrt(np.array(eqm)[[0, 4, k - 1, 39]]).round(1))  # Racine de l\'erreur quadratique moyenne de prévision\nprint(round(y.std(ddof=1), 1))\ngrille = np.arange(2.4, 57.61, 0.2).reshape(-1, 1)  # Instants auxquels on prédit l\'accélération\najust = KNeighborsRegressor(n_neighbors=k).fit(x, y).predict(grille)\nprint(ajust.min().round(1), ajust.max().round(1))  # Fonction en escalier', "import numpy as np\nfrom sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split, cross_val_score, LeaveOneOut\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.metrics import confusion_matrix\niris = load_iris(as_frame=True)\nX_app, X_test, y_app, y_test = train_test_split(iris.data, iris.target, test_size=30, random_state=1,\n                                                stratify=iris.target)  # Partage différent de celui de R\nreduc = StandardScaler().fit(X_app)  # Moyennes et écarts-types du seul jeu d'entraînement\nZ_app, Z_test = reduc.transform(X_app), reduc.transform(X_test)\nerreur = [1 - cross_val_score(KNeighborsClassifier(n_neighbors=k), Z_app, y_app, cv=LeaveOneOut()).mean()\n          for k in range(1, 26)]\nprint(np.round(erreur, 3))  # Erreur de validation croisée « un contre tous » pour k = 1, ..., 25\nk = int(np.argmin(erreur)) + 1\nknn = KNeighborsClassifier(n_neighbors=k).fit(Z_app, y_app)\nprint(k, confusion_matrix(y_test, knn.predict(Z_test)), knn.score(Z_test, y_test))\nprint(KNeighborsClassifier(n_neighbors=1).fit(Z_app, y_app).score(Z_app, y_app))  # 1 plus proche voisin : aucune erreur"]
 
 
 # ---------------------------------------------------------------------------- décembre 2026 : régularisation (B.2.1r),
 # analyse discriminante et classifieur bayésien naïf (B.2.1l), DBSCAN (B.7.4b)
-P['B.2.1r'] = dict(
-    retenir=['La régularisation ajoute à la somme des carrés des résidus une pénalité \\(\\lambda\\sum_jb_j^2\\) (ridge) ou \\(\\lambda\\sum_j|b_j|\\) (lasso), sur des variables réduites ; \\(\\lambda\\) se choisit par validation croisée.',
-             'Le lasso annule les plus petits coefficients et sélectionne ainsi les variables ; il n’en retient aucune dès que \\(\\lambda\\geq 2\\max_j|\\textbf{X}_j^T\\textbf{Y}|\\).',
-             'L’elastic net combine les deux pénalités et garde ensemble des variables très corrélées ; les coefficients régularisés sont biaisés et servent à prévoir, non à interpréter.'],
-    qcm=[('Quand \\(\\lambda\\) augmente, les coefficients d’un lasso :', ['augmentent', 'se rapprochent de 0, certains devenant exactement nuls', 'ne changent pas', 'deviennent tous égaux'], 1,
-          'La pénalité tire les coefficients vers 0 ; la valeur absolue, non dérivable en 0, en annule certains exactement.'),
-         ('Avant d’estimer une régression ridge ou un lasso, on réduit les variables explicatives :', ['pour que la pénalité traite toutes les variables de la même façon', 'pour que les résidus soient normaux', 'pour supprimer la constante', 'pour réduire le nombre de variables'], 0,
-          'Sans réduction, la pénalité dépendrait des unités : un coefficient exprimé dans une petite unité serait davantage pénalisé.'),
-         ('Avec des variables très corrélées, il vaut mieux utiliser :', ['le lasso seul, qui garde toutes ces variables', 'l’elastic net, qui tend à garder ensemble les variables corrélées', 'les moindres carrés sans pénalité', 'une valeur de \\(\\lambda\\) nulle'], 1,
-          'Le lasso en retient une presque au hasard ; l’elastic net, grâce à sa part de pénalité ridge, les garde ensemble.'),
-         ('Les écarts-types usuels des coefficients d’un lasso permettent de tester leur significativité.', VF, 1,
-          'Les coefficients régularisés sont biaisés vers 0 et choisis par les données : les tests usuels ne s’appliquent pas.')])
-P_EN['B.2.1r'] = dict(
-    retenir=['Regularisation adds to the residual sum of squares a penalty \\(\\lambda\\sum_jb_j^2\\) (ridge) or \\(\\lambda\\sum_j|b_j|\\) (lasso), on scaled variables; \\(\\lambda\\) is chosen by cross-validation.',
-             'The lasso sets the smallest coefficients to zero and thus selects variables; it keeps none as soon as \\(\\lambda\\geq 2\\max_j|\\textbf{X}_j^T\\textbf{Y}|\\).',
-             'The elastic net combines the two penalties and keeps highly correlated variables together; regularised coefficients are biased and serve to predict, not to interpret.'],
-    qcm=[('As \\(\\lambda\\) increases, the coefficients of a lasso:', ['increase', 'move towards 0, some becoming exactly zero', 'do not change', 'all become equal'], 1,
-          'The penalty pulls the coefficients towards 0; the absolute value, not differentiable at 0, sets some of them exactly to zero.'),
-         ('Before estimating a ridge regression or a lasso, the explanatory variables are scaled:', ['so that the penalty treats all variables in the same way', 'so that the residuals are normal', 'to remove the intercept', 'to reduce the number of variables'], 0,
-          'Without scaling, the penalty would depend on the units: a coefficient expressed in a small unit would be penalised more.'),
-         ('With highly correlated variables, it is better to use:', ['the lasso alone, which keeps all these variables', 'the elastic net, which tends to keep correlated variables together', 'least squares without a penalty', 'a zero value of \\(\\lambda\\)'], 1,
-          'The lasso keeps one of them almost at random; the elastic net, thanks to its ridge part, keeps them together.'),
-         ('The usual standard errors of the coefficients of a lasso make it possible to test their significance.', VF_EN, 1,
-          'Regularised coefficients are biased towards 0 and chosen by the data: the usual tests do not apply.')])
-FIN['B.2.1r'] = [(r"""On dispose de trois variables explicatives centrées et réduites, orthonormées, et d'une variable à prédire centrée. On a calculé \(\textbf{X}_1^T\textbf{Y}=4\), \(\textbf{X}_2^T\textbf{Y}=-1{,}5\) et \(\textbf{X}_3^T\textbf{Y}=0{,}6\) ; ce sont aussi les coefficients des moindres carrés.
+FIN['B.2.1rp2'] = [(r"""On dispose de trois variables explicatives centrées et réduites, orthonormées, et d'une variable à prédire centrée. On a calculé \(\textbf{X}_1^T\textbf{Y}=4\), \(\textbf{X}_2^T\textbf{Y}=-1{,}5\) et \(\textbf{X}_3^T\textbf{Y}=0{,}6\) ; ce sont aussi les coefficients des moindres carrés.
 
 (a) Calculer \(\lambda_{\max}\), la plus petite valeur de \(\lambda\) pour laquelle le lasso n'en retient aucune.
 
@@ -464,7 +493,7 @@ r"""(a) On a \(\lambda_{\max}=2\max_j|\textbf{X}_j^T\textbf{Y}|=2\times 4=8\).
 (c) La régression ridge divise par \(1+\lambda=3\) : \((1{,}33\,;\,-0{,}5\,;\,0{,}2)\). Elle réduit tous les coefficients sans en annuler aucun, alors que le lasso annule les plus petits et sélectionne les variables.
 
 (d) Par validation croisée à \(K\) blocs sur le jeu d'entraînement : on retient la valeur qui minimise l'erreur de validation croisée, ou la plus grande valeur dont l'erreur reste à moins d'un écart-type de ce minimum.""")]
-FIN_EN['B.2.1r'] = [(r"""We have three centred, scaled and orthonormal explanatory variables, and a centred variable to predict. We have computed \(\textbf{X}_1^T\textbf{Y}=4\), \(\textbf{X}_2^T\textbf{Y}=-1.5\) and \(\textbf{X}_3^T\textbf{Y}=0.6\); these are also the least squares coefficients.
+FIN_EN['B.2.1rp2'] = [(r"""We have three centred, scaled and orthonormal explanatory variables, and a centred variable to predict. We have computed \(\textbf{X}_1^T\textbf{Y}=4\), \(\textbf{X}_2^T\textbf{Y}=-1.5\) and \(\textbf{X}_3^T\textbf{Y}=0.6\); these are also the least squares coefficients.
 
 (a) Compute \(\lambda_{\max}\), the smallest value of \(\lambda\) for which the lasso keeps none of them.
 
@@ -480,8 +509,95 @@ r"""(a) We have \(\lambda_{\max}=2\max_j|\textbf{X}_j^T\textbf{Y}|=2\times 4=8\)
 (c) Ridge regression divides by \(1+\lambda=3\): \((1.33,\,-0.5,\,0.2)\). It shrinks all the coefficients without setting any to zero, whereas the lasso sets the smallest to zero and selects variables.
 
 (d) By \(K\)-fold cross-validation on the training set: the value that minimises the cross-validation error is kept, or the largest value whose error remains within one standard error of this minimum.""")]
-TITRES['B.2.1r'] = ['lasso et ridge à la main']
-TITRES_EN['B.2.1r'] = ['lasso and ridge by hand']
+TITRES['B.2.1rp2'] = ['lasso et ridge à la main']
+TITRES_EN['B.2.1rp2'] = ['lasso and ridge by hand']
+# ------------------------------------------------------------------ 1.4 régularisation (deux pages depuis le 6 décembre 2026)
+P['B.2.1rp1'] = dict(
+    retenir=['La régularisation ajoute à la somme des carrés des résidus une pénalité \\(\\lambda\\,\\text{pen}(\\textbf{b})\\), sur des variables réduites, la constante n’étant pas pénalisée ; elle corrige l’optimisme des moindres carrés, dont l’erreur sur de nouvelles observations dépasse l’erreur d’entraînement de \\(2\\sigma^2p/n\\).',
+             'La régression ridge a pour solution \\(\\left(\\textbf{X}^T\\textbf{X}+\\lambda\\textbf{I}_p\\right)^{-1}\\textbf{X}^T\\textbf{Y}\\), définie même si \\(p>n\\) ; avec des variables orthonormées, elle divise chaque coefficient des moindres carrés par \\(1+\\lambda\\), et une valeur bien choisie de \\(\\lambda\\) réduit l’erreur quadratique moyenne.',
+             'La régression ridge réduit surtout les directions principales de faible variance, où les moindres carrés sont instables ; ses degrés de liberté effectifs \\(\\sum_jd_j/(d_j+\\lambda)\\) décroissent de \\(p\\) à 0.'],
+    qcm=[('Avant d’estimer une régression ridge ou un lasso, on réduit les variables explicatives :', ['pour que la pénalité traite toutes les variables de la même façon', 'pour que les résidus soient normaux', 'pour supprimer la constante', 'pour réduire le nombre de variables'], 0,
+          'Sans réduction, la pénalité dépendrait des unités : un coefficient exprimé dans une petite unité serait davantage pénalisé.'),
+         ('Avec \\(n=100\\) observations et \\(p=50\\) variables, l’erreur quadratique moyenne des moindres carrés sur de nouvelles observations prises aux mêmes points vaut, en espérance :', ['\\(0{,}5\\,\\sigma^2\\)', '\\(\\sigma^2\\)', '\\(1{,}5\\,\\sigma^2\\)', '\\(2\\,\\sigma^2\\)'], 2,
+          'Elle vaut \\(\\sigma^2(1+p/n)=1{,}5\\,\\sigma^2\\), trois fois l’erreur d’entraînement, \\(\\sigma^2(1-p/n)=0{,}5\\,\\sigma^2\\).'),
+         ('Pour \\(\\lambda>0\\), la matrice \\(\\textbf{X}^T\\textbf{X}+\\lambda\\textbf{I}_p\\) de la régression ridge :', ['peut ne pas être inversible si \\(p>n\\)', 'est toujours inversible', 'n’est inversible que si les variables sont orthonormées', 'est la matrice de variance des coefficients'], 1,
+          'Elle est définie positive : \\(\\textbf{v}^T(\\textbf{X}^T\\textbf{X}+\\lambda\\textbf{I}_p)\\textbf{v}=\\Vert\\textbf{X}\\textbf{v}\\Vert^2+\\lambda\\Vert\\textbf{v}\\Vert^2>0\\) pour tout \\(\\textbf{v}\\) non nul.')])
+P_EN['B.2.1rp1'] = dict(
+    retenir=['Regularisation adds to the residual sum of squares a penalty \\(\\lambda\\,\\text{pen}(\\textbf{b})\\), on scaled variables, the intercept not being penalised; it corrects the optimism of least squares, whose error on new observations exceeds the training error by \\(2\\sigma^2p/n\\).',
+             'Ridge regression has solution \\(\\left(\\textbf{X}^T\\textbf{X}+\\lambda\\textbf{I}_p\\right)^{-1}\\textbf{X}^T\\textbf{Y}\\), defined even if \\(p>n\\); with orthonormal variables, it divides each least squares coefficient by \\(1+\\lambda\\), and a well-chosen value of \\(\\lambda\\) reduces the mean squared error.',
+             'Ridge regression mostly shrinks the principal directions of low variance, where least squares are unstable; its effective degrees of freedom \\(\\sum_jd_j/(d_j+\\lambda)\\) decrease from \\(p\\) to 0.'],
+    qcm=[('Before estimating a ridge regression or a lasso, the explanatory variables are scaled:', ['so that the penalty treats all variables in the same way', 'so that the residuals are normal', 'to remove the intercept', 'to reduce the number of variables'], 0,
+          'Without scaling, the penalty would depend on the units: a coefficient expressed in a small unit would be penalised more.'),
+         ('With \\(n=100\\) observations and \\(p=50\\) variables, the mean squared error of least squares on new observations taken at the same points equals, in expectation:', ['\\(0.5\\,\\sigma^2\\)', '\\(\\sigma^2\\)', '\\(1.5\\,\\sigma^2\\)', '\\(2\\,\\sigma^2\\)'], 2,
+          'It equals \\(\\sigma^2(1+p/n)=1.5\\,\\sigma^2\\), three times the training error, \\(\\sigma^2(1-p/n)=0.5\\,\\sigma^2\\).'),
+         ('For \\(\\lambda>0\\), the matrix \\(\\textbf{X}^T\\textbf{X}+\\lambda\\textbf{I}_p\\) of ridge regression:', ['may not be invertible if \\(p>n\\)', 'is always invertible', 'is invertible only if the variables are orthonormal', 'is the variance matrix of the coefficients'], 1,
+          'It is positive definite: \\(\\textbf{v}^T(\\textbf{X}^T\\textbf{X}+\\lambda\\textbf{I}_p)\\textbf{v}=\\Vert\\textbf{X}\\textbf{v}\\Vert^2+\\lambda\\Vert\\textbf{v}\\Vert^2>0\\) for every non-zero \\(\\textbf{v}\\).')])
+FIN['B.2.1rp1'] = [(r"""Deux variables explicatives centrées et de norme 1 ont une corrélation de 0,8, et la variable à prédire est centrée. On a calculé \(\textbf{X}^T\textbf{Y}=(0{,}9\,;\,0{,}7)^T\) et :
+\[\textbf{X}^T\textbf{X}=\begin{pmatrix}1&0{,}8\\0{,}8&1\end{pmatrix}\]
+
+(a) Calculer les coefficients des moindres carrés.
+
+(b) Calculer les coefficients de la régression ridge pour \(\lambda=0{,}2\). Que remarque-t-on sur le second coefficient ?
+
+(c) Les valeurs propres de \(\textbf{X}^T\textbf{X}\) valent 1,8, pour la direction \((1,1)/\sqrt{2}\), et 0,2, pour la direction \((1,-1)/\sqrt{2}\). Par quel facteur la régression ridge multiplie-t-elle la coordonnée des coefficients sur chacune de ces directions ? Le vérifier sur les résultats de (a) et (b), puis calculer les degrés de liberté effectifs.
+
+(d) Comparer, sur chacune des deux directions, la variance de la coordonnée des moindres carrés et celle de la régression ridge, en fonction de \(\sigma^2\).""",
+r"""(a) Le déterminant de \(\textbf{X}^T\textbf{X}\) vaut \(1-0{,}64=0{,}36\), d'où :
+\[\widehat{\textbf{b}}=\dfrac{1}{0{,}36}\begin{pmatrix}1&-0{,}8\\-0{,}8&1\end{pmatrix}\begin{pmatrix}0{,}9\\0{,}7\end{pmatrix}=\dfrac{1}{0{,}36}\begin{pmatrix}0{,}34\\-0{,}02\end{pmatrix}\approx\begin{pmatrix}0{,}944\\-0{,}056\end{pmatrix}\]
+
+(b) La matrice \(\textbf{X}^T\textbf{X}+0{,}2\,\textbf{I}_2\) a pour diagonale 1,2 et pour déterminant \(1{,}44-0{,}64=0{,}8\), d'où :
+\[\widehat{\textbf{b}}_{0{,}2}=\dfrac{1}{0{,}8}\begin{pmatrix}1{,}2&-0{,}8\\-0{,}8&1{,}2\end{pmatrix}\begin{pmatrix}0{,}9\\0{,}7\end{pmatrix}=\dfrac{1}{0{,}8}\begin{pmatrix}0{,}52\\0{,}12\end{pmatrix}=\begin{pmatrix}0{,}65\\0{,}15\end{pmatrix}\]
+Le second coefficient, légèrement négatif pour les moindres carrés, devient positif : les deux variables, très corrélées, se partagent l'effet commun, au lieu que la première le prenne presque entièrement.
+
+(c) Les facteurs valent \(d_j/(d_j+\lambda)\), soit \(1{,}8/2=0{,}9\) et \(0{,}2/0{,}4=0{,}5\). Sur la direction \((1,1)/\sqrt{2}\), la coordonnée est proportionnelle à la somme des coefficients : elle passe de \(0{,}944-0{,}056=0{,}889\) à \(0{,}65+0{,}15=0{,}8\), et l'on a bien \(0{,}9\times 0{,}889=0{,}8\). Sur la direction \((1,-1)/\sqrt{2}\), elle est proportionnelle à leur différence, qui passe de \(0{,}944+0{,}056=1\) à \(0{,}65-0{,}15=0{,}5\), soit un facteur 0,5. Les degrés de liberté effectifs valent \(0{,}9+0{,}5=1{,}4\).
+
+(d) La variance de la coordonnée des moindres carrés vaut \(\sigma^2/d_j\), soit \(\sigma^2/1{,}8\approx 0{,}56\,\sigma^2\) et \(\sigma^2/0{,}2=5\,\sigma^2\). Celle de la régression ridge vaut \(d_j\sigma^2/(d_j+\lambda)^2\), soit \(1{,}8\,\sigma^2/4=0{,}45\,\sigma^2\) et \(0{,}2\,\sigma^2/0{,}16=1{,}25\,\sigma^2\). La variance de la différence est divisée par 4, au prix d'un biais : c'est dans cette direction, mal estimée par les moindres carrés, que la régularisation est la plus utile.""")]
+FIN_EN['B.2.1rp1'] = [(r"""Two centred explanatory variables of norm 1 have a correlation of 0.8, and the variable to predict is centred. We have computed \(\textbf{X}^T\textbf{Y}=(0.9;\,0.7)^T\) and:
+\[\textbf{X}^T\textbf{X}=\begin{pmatrix}1&0.8\\0.8&1\end{pmatrix}\]
+
+(a) Compute the least squares coefficients.
+
+(b) Compute the ridge regression coefficients for \(\lambda=0.2\). What can be noticed about the second coefficient?
+
+(c) The eigenvalues of \(\textbf{X}^T\textbf{X}\) are 1.8, for the direction \((1,1)/\sqrt{2}\), and 0.2, for the direction \((1,-1)/\sqrt{2}\). By what factor does ridge regression multiply the coordinate of the coefficients on each of these directions? Check it on the results of (a) and (b), then compute the effective degrees of freedom.
+
+(d) Compare, on each of the two directions, the variance of the least squares coordinate and that of ridge regression, as a function of \(\sigma^2\).""",
+r"""(a) The determinant of \(\textbf{X}^T\textbf{X}\) is \(1-0.64=0.36\), hence:
+\[\widehat{\textbf{b}}=\dfrac{1}{0.36}\begin{pmatrix}1&-0.8\\-0.8&1\end{pmatrix}\begin{pmatrix}0.9\\0.7\end{pmatrix}=\dfrac{1}{0.36}\begin{pmatrix}0.34\\-0.02\end{pmatrix}\approx\begin{pmatrix}0.944\\-0.056\end{pmatrix}\]
+
+(b) The matrix \(\textbf{X}^T\textbf{X}+0.2\,\textbf{I}_2\) has diagonal 1.2 and determinant \(1.44-0.64=0.8\), hence:
+\[\widehat{\textbf{b}}_{0.2}=\dfrac{1}{0.8}\begin{pmatrix}1.2&-0.8\\-0.8&1.2\end{pmatrix}\begin{pmatrix}0.9\\0.7\end{pmatrix}=\dfrac{1}{0.8}\begin{pmatrix}0.52\\0.12\end{pmatrix}=\begin{pmatrix}0.65\\0.15\end{pmatrix}\]
+The second coefficient, slightly negative for least squares, becomes positive: the two highly correlated variables share the common effect, instead of the first one taking almost all of it.
+
+(c) The factors are \(d_j/(d_j+\lambda)\), that is \(1.8/2=0.9\) and \(0.2/0.4=0.5\). On the direction \((1,1)/\sqrt{2}\), the coordinate is proportional to the sum of the coefficients: it goes from \(0.944-0.056=0.889\) to \(0.65+0.15=0.8\), and indeed \(0.9\times 0.889=0.8\). On the direction \((1,-1)/\sqrt{2}\), it is proportional to their difference, which goes from \(0.944+0.056=1\) to \(0.65-0.15=0.5\), a factor of 0.5. The effective degrees of freedom are \(0.9+0.5=1.4\).
+
+(d) The variance of the least squares coordinate is \(\sigma^2/d_j\), that is \(\sigma^2/1.8\approx 0.56\,\sigma^2\) and \(\sigma^2/0.2=5\,\sigma^2\). That of ridge regression is \(d_j\sigma^2/(d_j+\lambda)^2\), that is \(1.8\,\sigma^2/4=0.45\,\sigma^2\) and \(0.2\,\sigma^2/0.16=1.25\,\sigma^2\). The variance of the difference is divided by 4, at the cost of a bias: it is in this direction, poorly estimated by least squares, that regularisation is most useful.""")]
+TITRES['B.2.1rp1'] = ['régression ridge à la main avec deux variables corrélées']
+TITRES_EN['B.2.1rp1'] = ['ridge regression by hand with two correlated variables']
+P['B.2.1rp2'] = dict(
+    retenir=['Avec des variables orthonormées, le lasso retranche \\(\\lambda/2\\) aux valeurs absolues des coefficients des moindres carrés et annule ceux qui deviendraient négatifs : il sélectionne les variables, et n’en retient aucune dès que \\(\\lambda\\geq 2\\max_j|\\textbf{X}_j^T\\textbf{Y}|\\).',
+             'L’elastic net seuille comme un lasso, puis rétrécit comme une régression ridge ; sa part ridge, strictement convexe, attribue des coefficients voisins à des variables très corrélées, que le lasso départage arbitrairement.',
+             'On choisit \\(\\lambda\\) par validation croisée, en retenant le minimum de l’erreur ou la règle d’un écart-type ; les coefficients régularisés sont biaisés et servent à prévoir, non à interpréter.'],
+    qcm=[('Quand \\(\\lambda\\) augmente, les coefficients d’un lasso :', ['augmentent', 'se rapprochent de 0, certains devenant exactement nuls', 'ne changent pas', 'deviennent tous égaux'], 1,
+          'La pénalité tire les coefficients vers 0 ; la valeur absolue, non dérivable en 0, en annule certains exactement.'),
+         ('Avec des variables orthonormées, un coefficient des moindres carrés égal à 0,8 et \\(\\lambda=2\\), le coefficient du lasso vaut :', ['0', '0,4', '0,8', '\\(-0{,}2\\)'], 0,
+          'Le seuil vaut \\(\\lambda/2=1\\), supérieur à 0,8 : le coefficient est annulé.'),
+         ('Avec des variables très corrélées, il vaut mieux utiliser :', ['le lasso seul, qui garde toutes ces variables', 'l’elastic net, qui tend à garder ensemble les variables corrélées', 'les moindres carrés sans pénalité', 'une valeur de \\(\\lambda\\) nulle'], 1,
+          'Le lasso en retient une presque au hasard ; l’elastic net, grâce à sa part de pénalité ridge, les garde ensemble.'),
+         ('Les écarts-types usuels des coefficients d’un lasso permettent de tester leur significativité.', VF, 1,
+          'Les coefficients régularisés sont biaisés vers 0 et choisis par les données : les tests usuels ne s’appliquent pas.')])
+P_EN['B.2.1rp2'] = dict(
+    retenir=['With orthonormal variables, the lasso subtracts \\(\\lambda/2\\) from the absolute values of the least squares coefficients and sets to zero those that would become negative: it selects variables, and keeps none as soon as \\(\\lambda\\geq 2\\max_j|\\textbf{X}_j^T\\textbf{Y}|\\).',
+             'The elastic net thresholds like a lasso, then shrinks like a ridge regression; its strictly convex ridge part gives close coefficients to highly correlated variables, which the lasso separates arbitrarily.',
+             'The value of \\(\\lambda\\) is chosen by cross-validation, keeping the minimum of the error or the one-standard-error rule; regularised coefficients are biased and serve to predict, not to interpret.'],
+    qcm=[('As \\(\\lambda\\) increases, the coefficients of a lasso:', ['increase', 'move towards 0, some becoming exactly zero', 'do not change', 'all become equal'], 1,
+          'The penalty pulls the coefficients towards 0; the absolute value, not differentiable at 0, sets some of them exactly to zero.'),
+         ('With orthonormal variables, a least squares coefficient equal to 0.8 and \\(\\lambda=2\\), the lasso coefficient equals:', ['0', '0.4', '0.8', '\\(-0.2\\)'], 0,
+          'The threshold is \\(\\lambda/2=1\\), greater than 0.8: the coefficient is set to zero.'),
+         ('With highly correlated variables, it is better to use:', ['the lasso alone, which keeps all these variables', 'the elastic net, which tends to keep correlated variables together', 'least squares without a penalty', 'a zero value of \\(\\lambda\\)'], 1,
+          'The lasso keeps one of them almost at random; the elastic net, thanks to its ridge part, keeps them together.'),
+         ('The usual standard errors of the coefficients of a lasso make it possible to test their significance.', VF_EN, 1,
+          'Regularised coefficients are biased towards 0 and chosen by the data: the usual tests do not apply.')])
 
 P['B.2.1l'] = dict(
     retenir=['La règle de Bayes affecte un individu à la classe qui maximise \\(\\pi_kf_k(\\textbf{x})\\) : c’est la règle de plus petite probabilité d’erreur.',
@@ -586,9 +702,9 @@ TITRES['B.7.4b'] = ['DBSCAN à la main sur huit points']
 TITRES_EN['B.7.4b'] = ['DBSCAN by hand on eight points']
 
 GL += [
-    ('regularisation', 'Régularisation', 'regularisation', ['régularisation'], 'B.2.1r',
+    ('regularisation', 'Régularisation', 'regularisation', ['régularisation'], 'B.2.1rp1',
      'Technique qui limite la complexité d’un modèle en pénalisant la taille de ses coefficients, comme la régression ridge, le lasso ou l’elastic net ; le poids de la pénalité se choisit par validation croisée.'),
-    ('elastic-net', 'Elastic net', 'elastic net', ['elastic net'], 'B.2.1r',
+    ('elastic-net', 'Elastic net', 'elastic net', ['elastic net'], 'B.2.1rp2',
      'Régression pénalisée par une combinaison des pénalités ridge et lasso : elle sélectionne des variables tout en gardant ensemble les variables très corrélées.'),
     ('analyse-discriminante', 'Analyse discriminante linéaire', 'linear discriminant analysis', ['analyse discriminante linéaire', 'analyse discriminante'], 'B.2.1l',
      'Méthode de classement qui suppose, dans chaque classe, une loi normale de même matrice de variance et applique la règle de Bayes ; les frontières entre classes sont des hyperplans.'),
@@ -598,9 +714,9 @@ GL += [
      'Méthode de classification qui définit une classe comme une région dense, réunissant des points centraux, dont le \\(\\varepsilon\\)-voisinage compte au moins \\(m\\) points, et leurs points de bord ; les points isolés forment le bruit.'),
 ]
 GL_EN += [
-    ('regularisation', 'Regularisation', 'regularisation', ['regularisation'], 'B.2.1r',
+    ('regularisation', 'Regularisation', 'regularisation', ['regularisation'], 'B.2.1rp1',
      'Technique that limits the complexity of a model by penalising the size of its coefficients, like ridge regression, the lasso or the elastic net; the weight of the penalty is chosen by cross-validation.'),
-    ('elastic-net', 'Elastic net', 'elastic net', ['elastic net'], 'B.2.1r',
+    ('elastic-net', 'Elastic net', 'elastic net', ['elastic net'], 'B.2.1rp2',
      'Regression penalised by a combination of the ridge and lasso penalties: it selects variables while keeping highly correlated variables together.'),
     ('analyse-discriminante', 'Linear discriminant analysis', 'linear discriminant analysis', ['linear discriminant analysis', 'discriminant analysis'], 'B.2.1l',
      'Classification method that assumes, in each class, a normal distribution with the same variance matrix and applies Bayes’ rule; the boundaries between classes are hyperplanes.'),
@@ -610,7 +726,7 @@ GL_EN += [
      'Clustering method that defines a cluster as a dense region, gathering core points, whose \\(\\varepsilon\\)-neighbourhood contains at least \\(m\\) points, and their border points; isolated points form the noise.'),
 ]
 
-PY['B.2.1r'] = ['import numpy as np\nimport pandas as pd\nfrom sklearn.preprocessing import PolynomialFeatures, StandardScaler\nfrom sklearn.linear_model import LinearRegression, RidgeCV, LassoCV\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nimport statsmodels.api as sm\nhp = sm.datasets.get_rdataset("HousePrices", "AER").data\ny = np.log(hp["price"])\nbase = pd.get_dummies(hp.drop(columns="price"), drop_first=True).astype(float)\nX = PolynomialFeatures(degree=2, interaction_only=True, include_bias=False).fit_transform(base)  # Variables et interactions deux à deux\nprint(X.shape)\nX_app, X_test, y_app, y_test = train_test_split(X, y, train_size=400, random_state=1)  # Partage différent de celui de R\neqm = lambda m: np.mean((y_test - m.fit(X_app, y_app).predict(X_test)) ** 2)  # Erreur quadratique moyenne sur le jeu de test\nmco = LinearRegression()\nridge = make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(-3, 4, 100)))  # Ridge, lambda choisi par validation croisée\nlasso = make_pipeline(StandardScaler(), LassoCV(cv=10, random_state=1, max_iter=50000))  # Lasso, lambda choisi par validation croisée à 10 blocs\nprint(round(eqm(mco), 4), round(eqm(ridge), 4), round(eqm(lasso), 4))\nprint((lasso[-1].coef_ != 0).sum())  # Nombre de variables retenues par le lasso']
+PY['B.2.1r'] = ['import numpy as np\nimport pandas as pd\nimport statsmodels.api as sm\nhp = sm.datasets.get_rdataset("HousePrices", "AER").data\ny = np.log(hp["price"]).to_numpy()\nbase = pd.get_dummies(hp.drop(columns="price"), drop_first=True).astype(float)\nX = ((base - base.mean()) / base.std()).to_numpy()  # Onze variables explicatives réduites\nyc = y - y.mean()  # La constante, égale à la moyenne, n\'est pas pénalisée\nridge = lambda l: np.linalg.solve(X.T @ X + l * np.eye(X.shape[1]), X.T @ yc)  # Solution explicite\nb = pd.DataFrame({f"l={l}": ridge(l) for l in [0, 100, 1000, 10000]}, index=base.columns)\nprint(b.round(3))\nd = np.linalg.eigvalsh(X.T @ X)[::-1]  # Valeurs propres de X\'X\nprint(d.round(1))\nprint([round(float(np.sum(d / (d + l))), 2) for l in [0, 100, 1000, 10000]])  # Degrés de liberté effectifs\nprint(np.sqrt((b ** 2).sum()).round(3))  # Norme du vecteur des coefficients', 'import numpy as np\nimport pandas as pd\nfrom sklearn.preprocessing import PolynomialFeatures, StandardScaler\nfrom sklearn.linear_model import LinearRegression, RidgeCV, LassoCV, ElasticNetCV\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nimport statsmodels.api as sm\nhp = sm.datasets.get_rdataset("HousePrices", "AER").data\ny = np.log(hp["price"])\nbase = pd.get_dummies(hp.drop(columns="price"), drop_first=True).astype(float)\nX = PolynomialFeatures(degree=2, interaction_only=True, include_bias=False).fit_transform(base)  # Variables et interactions deux à deux\nprint(X.shape)\nX_app, X_test, y_app, y_test = train_test_split(X, y, train_size=400, random_state=1)  # Partage différent de celui de R\neqm = lambda m: np.mean((y_test - m.fit(X_app, y_app).predict(X_test)) ** 2)  # Erreur quadratique moyenne sur le jeu de test\nmco = LinearRegression()\nridge = make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(-3, 4, 100)))  # Ridge, lambda choisi par validation croisée\nlasso = make_pipeline(StandardScaler(), LassoCV(cv=10, random_state=1, max_iter=50000))  # Lasso, lambda choisi par validation croisée à 10 blocs\nelastic = make_pipeline(StandardScaler(), ElasticNetCV(l1_ratio=0.5, cv=10, random_state=1, max_iter=50000))  # Elastic net, moitié lasso, moitié ridge\nprint(round(eqm(mco), 4), round(eqm(ridge), 4), round(eqm(lasso), 4), round(eqm(elastic), 4))\nprint((lasso[-1].coef_ != 0).sum(), (elastic[-1].coef_ != 0).sum())  # Nombre de variables retenues par le lasso et l\'elastic net']
 PY['B.2.1l'] = ['import numpy as np\nfrom sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split, cross_val_score, LeaveOneOut\nfrom sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nfrom sklearn.naive_bayes import GaussianNB\nfrom sklearn.metrics import confusion_matrix\niris = load_iris(as_frame=True)\nX_app, X_test, y_app, y_test = train_test_split(iris.data, iris.target, test_size=30, random_state=1,\n                                                stratify=iris.target)  # Partage différent de celui de R\nadl = LinearDiscriminantAnalysis().fit(X_app, y_app)\nprint(adl.means_.round(2))  # Moyennes des variables dans chaque classe\nprint(confusion_matrix(y_test, adl.predict(X_test)), adl.score(X_test, y_test))\nprint(adl.explained_variance_ratio_.round(3))  # Part de la séparation portée par chaque axe discriminant\nnb = GaussianNB().fit(X_app, y_app)\nprint(confusion_matrix(y_test, nb.predict(X_test)), nb.score(X_test, y_test))\nprint(cross_val_score(LinearDiscriminantAnalysis(), iris.data, iris.target, cv=LeaveOneOut()).mean())  # Validation croisée « un contre tous »']
 PY['B.7.4b'] = ['import numpy as np\nimport pandas as pd\nfrom sklearn.cluster import DBSCAN, KMeans\nfrom sklearn.neighbors import NearestNeighbors\nt = np.linspace(0, np.pi, 100)\nbruit = lambda u, a: 0.06 * np.sin(a * u)  # Perturbation déterministe : mêmes données en R et en Python\nlune1 = np.column_stack([np.cos(t) + bruit(t, 37), np.sin(t) + bruit(t, 53)])\nlune2 = np.column_stack([1 - np.cos(t) + bruit(t, 41), 0.5 - np.sin(t) + bruit(t, 29)])\nisoles = np.column_stack([[-1.2, 2.3, 0.5, 1.6, -0.6, 2.4], [-0.8, 1.1, 1.6, -0.9, 0.6, -0.2]])\nx = np.vstack([lune1, lune2, isoles])  # 206 points : deux demi-lunes et six points isolés\ngroupe = np.repeat(["lune 1", "lune 2", "isolé"], [100, 100, 6])\ndist, _ = NearestNeighbors(n_neighbors=5).fit(x).kneighbors(x)\nd4 = np.sort(dist[:, 4])  # Distance au 4e plus proche voisin (la colonne 0 est le point lui-même)\nprint(np.quantile(d4, [0.5, 0.9, 0.97, 0.99]).round(3))\ndb = DBSCAN(eps=0.2, min_samples=5).fit(x)  # min_samples compte le point lui-même, comme minPts\nprint(pd.crosstab(db.labels_, groupe))  # Classe -1 : bruit\nkm = KMeans(n_clusters=2, n_init=25, random_state=1).fit(x)\nprint(pd.crosstab(km.labels_, groupe))']
 

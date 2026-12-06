@@ -169,14 +169,46 @@ The opposite of the derivative of \(\frac{1}{2}(y-F)^2\) with respect to \(F\) i
 Like a random forest, boosting does not overfit when the number of trees increases.
 @@ Dec413461ae
 Each tree corrects the remaining errors, noise included: beyond a certain number of trees, the validation error rises again.
-@@ D67615c4816
-The \(k\) nearest neighbours predict the majority class, or the mean, of the \(k\) closest training observations; the method estimates no parameter.
-@@ D7cdaf88be7
-The variables must be scaled, with the means and standard deviations of the training set, so that none crushes the others in the distance.
-@@ Dd04c3b7581
-A small \(k\) gives low bias and high variance, a large \(k\) the opposite; \(k\) is chosen by cross-validation, the training error of \(k=1\) being always zero.
-@@ Dc2aa06fc5f
-In high dimension, the neighbours are no longer close: a hypercube containing a proportion \(r\) of the observations has side \(r^{1/p}\).
+@@ D0a34ca5281
+The \(k\) nearest neighbours predict the majority class, or the mean, of the \(k\) closest training observations; the method estimates no parameter and only assumes a local regularity of the function to be predicted.
+@@ Dcee9b08865
+The neighbours depend on the distance and on the units: the variables are scaled with the means and standard deviations of the training set, and each variable unrelated to the target adds on average 2 to the squared distance, which drowns the true neighbours.
+@@ D576e457660
+The share of the neighbours of class \(c\) estimates the probability \(\mathbb{P}(Y=c\,|\,X=\textbf{x})\), by a multiple of \(1/k\); a vote weighted by the inverse of the distances gives more weight to close neighbours and makes the prediction less sensitive to \(k\).
+@@ Dc7de61266a
+For \(\textbf{x}=(0,0)\), \(A=(3,0)\) and \(B=(2,2)\), the nearest neighbour of \(\textbf{x}\) with the Manhattan distance is:
+@@ Dfbc82d5aaf
+\(A\)
+@@ D4876997787
+\(B\)
+@@ D0cff6819c2
+\(A\) and \(B\), tied
+@@ Ddec6ef16c9
+neither of them
+@@ D2003ec485f
+We have \(d_1(\textbf{x},A)=3\) and \(d_1(\textbf{x},B)=2+2=4\); with the Euclidean distance, it would be \(B\), at distance \(\sqrt{8}\approx 2.83\).
+@@ D66552111a7
+With \(k=5\), the probabilities estimated by the nearest neighbours can take:
+@@ D0d245c6550
+all the values of \([0,1]\)
+@@ Dd68acf28af
+six values: 0, 0.2, 0.4, 0.6, 0.8 and 1
+@@ Dc3e5e09a1c
+two values: 0 and 1
+@@ D483fbe2eaf
+five values
+@@ D6eabdaf001
+The estimated probability is the number of neighbours of the class, from 0 to 5, divided by 5.
+@@ Dc30e699b18
+There is no need to scale the variables before applying nearest neighbours, since the method estimates no parameter.
+@@ D1fa1fc3653
+The Euclidean distance is dominated by the variables with large variance: without scaling, they alone decide the neighbours.
+@@ Da190d283c8
+A small \(k\) gives low bias and high variance, a large \(k\) the opposite: in regression, the variance of the prediction is \(\sigma^2/k\). The value of \(k\) is chosen by cross-validation, the training error of \(k=1\) being always zero.
+@@ Df61e4e53af
+With a lot of data, the error of the nearest neighbour does not exceed \(2R^\star(1-R^\star)\), where \(R^\star\) is the Bayes error, provided the neighbours are really close.
+@@ D2a8e9c9f2a
+In high dimension, the neighbours are no longer close: a hypercube containing a proportion \(r\) of the observations has side \(r^{1/p}\), and the distances between points become almost all equal.
 @@ D43b06733a5
 With \(k=1\) and distinct observations, the training error of the nearest neighbours is:
 @@ De4877b2fe0
@@ -199,28 +231,18 @@ does not change
 The prediction becomes smoother: in the limit \(k=n\), it is constant.
 @@ D6ca130ccaa
 With ten uniform variables, the side of a hypercube containing on average 1% of the observations is about:
-@@ D338ba9d79b
-\(0.01^{1/10}=10^{-0.2}\approx 0.63\).
-@@ Dc30e699b18
-There is no need to scale the variables before applying nearest neighbours, since the method estimates no parameter.
-@@ D1fa1fc3653
-The Euclidean distance is dominated by the variables with large variance: without scaling, they alone decide the neighbours.
-@@ De52a4b4f9d
-Regularisation adds to the residual sum of squares a penalty \(\lambda\sum_jb_j^2\) (ridge) or \(\lambda\sum_j|b_j|\) (lasso), on scaled variables; \(\lambda\) is chosen by cross-validation.
-@@ D25473067aa
-The lasso sets the smallest coefficients to zero and thus selects variables; it keeps none as soon as \(\lambda\geq 2\max_j|\textbf{X}_j^T\textbf{Y}|\).
-@@ Dc37ddb09d9
-The elastic net combines the two penalties and keeps highly correlated variables together; regularised coefficients are biased and serve to predict, not to interpret.
-@@ D7edb9f169b
-As \(\lambda\) increases, the coefficients of a lasso:
-@@ Dc8d4cca35c
-move towards 0, some becoming exactly zero
-@@ D95a5b541b2
-do not change
-@@ Dfa0b52cee6
-all become equal
-@@ D1a99554620
-The penalty pulls the coefficients towards 0; the absolute value, not differentiable at 0, sets some of them exactly to zero.
+@@ D91a0042b24
+We have \(0.01^{1/10}=10^{-0.2}\approx 0.63\).
+@@ D1b5da83b66
+If the Bayes error is 10%, the asymptotic error of the nearest neighbour is at most:
+@@ D402eac06c3
+The Cover and Hart bound gives \(2\times 0.1\times 0.9=0.18\).
+@@ Da3e1078278
+Regularisation adds to the residual sum of squares a penalty \(\lambda\,\text{pen}(\textbf{b})\), on scaled variables, the intercept not being penalised; it corrects the optimism of least squares, whose error on new observations exceeds the training error by \(2\sigma^2p/n\).
+@@ D30682c2aab
+Ridge regression has solution \(\left(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p\right)^{-1}\textbf{X}^T\textbf{Y}\), defined even if \(p>n\); with orthonormal variables, it divides each least squares coefficient by \(1+\lambda\), and a well-chosen value of \(\lambda\) reduces the mean squared error.
+@@ Db56dbeea88
+Ridge regression mostly shrinks the principal directions of low variance, where least squares are unstable; its effective degrees of freedom \(\sum_jd_j/(d_j+\lambda)\) decrease from \(p\) to 0.
 @@ D941aa0adcf
 Before estimating a ridge regression or a lasso, the explanatory variables are scaled:
 @@ Db84b26a943
@@ -233,6 +255,50 @@ to remove the intercept
 to reduce the number of variables
 @@ D9a81b5afd9
 Without scaling, the penalty would depend on the units: a coefficient expressed in a small unit would be penalised more.
+@@ D240a383f74
+With \(n=100\) observations and \(p=50\) variables, the mean squared error of least squares on new observations taken at the same points equals, in expectation:
+@@ Da7fabe852d
+\(0.5\,\sigma^2\)
+@@ D6d9a35156f
+\(\sigma^2\)
+@@ Dbd44a3a7e1
+\(1.5\,\sigma^2\)
+@@ D3070b6d63a
+\(2\,\sigma^2\)
+@@ D56f5ecd443
+It equals \(\sigma^2(1+p/n)=1.5\,\sigma^2\), three times the training error, \(\sigma^2(1-p/n)=0.5\,\sigma^2\).
+@@ D33b2e8cb28
+For \(\lambda>0\), the matrix \(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p\) of ridge regression:
+@@ D7e89a1ab24
+may not be invertible if \(p>n\)
+@@ Dec1388b1d7
+is always invertible
+@@ D12f0c03df3
+is invertible only if the variables are orthonormal
+@@ D88007ba7fe
+is the variance matrix of the coefficients
+@@ D4d4d3f8475
+It is positive definite: \(\textbf{v}^T(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_p)\textbf{v}=\Vert\textbf{X}\textbf{v}\Vert^2+\lambda\Vert\textbf{v}\Vert^2>0\) for every non-zero \(\textbf{v}\).
+@@ Da71b07beed
+With orthonormal variables, the lasso subtracts \(\lambda/2\) from the absolute values of the least squares coefficients and sets to zero those that would become negative: it selects variables, and keeps none as soon as \(\lambda\geq 2\max_j|\textbf{X}_j^T\textbf{Y}|\).
+@@ D091aaa154f
+The elastic net thresholds like a lasso, then shrinks like a ridge regression; its strictly convex ridge part gives close coefficients to highly correlated variables, which the lasso separates arbitrarily.
+@@ D47489aab5f
+The value of \(\lambda\) is chosen by cross-validation, keeping the minimum of the error or the one-standard-error rule; regularised coefficients are biased and serve to predict, not to interpret.
+@@ D7edb9f169b
+As \(\lambda\) increases, the coefficients of a lasso:
+@@ Dc8d4cca35c
+move towards 0, some becoming exactly zero
+@@ D95a5b541b2
+do not change
+@@ Dfa0b52cee6
+all become equal
+@@ D1a99554620
+The penalty pulls the coefficients towards 0; the absolute value, not differentiable at 0, sets some of them exactly to zero.
+@@ Ddd07b1b8d5
+With orthonormal variables, a least squares coefficient equal to 0.8 and \(\lambda=2\), the lasso coefficient equals:
+@@ D99264ab9f2
+The threshold is \(\lambda/2=1\), greater than 0.8: the coefficient is set to zero.
 @@ D1329b2b356
 With highly correlated variables, it is better to use:
 @@ Dc0e52f8eb8
@@ -487,6 +553,24 @@ The training set contains six points of the plane, with their class: \(A=(1,1)\)
 (b) For \(k=1\), the nearest neighbour is \(D\), of class 1. For \(k=3\), three points at distance 2 must be separated; whichever two are kept with \(D\), at least one is of class 1 (\(C\) or \(E\)), so at least two neighbours out of three are of class 1: \(\textbf{x}\) is classified 1. For \(k=5\), the neighbours are \(D, C, E, F, B\): three of class 1, two of class 0, and \(\textbf{x}\) is classified 1.
 
 (c) The points become \(A=(1,10)\), \(B=(2,10)\), \(C=(1,30)\), \(D=(4,40)\), \(E=(5,30)\), \(F=(3,10)\). The nearest neighbour of \((3,30)\) is now \(C\) or \(E\), at distance 2, whereas \(D\) is at distance \(\sqrt{1+100}\approx 10.05\): the second coordinate dominates the distance. The result depends on the units: the variables must be scaled before applying the method.
+@@ D70296bcd4a
+Eight individuals are described by a single variable \(x\) and a class \(y\): \((1;\,0)\), \((2;\,0)\), \((3.4;\,1)\), \((4.2;\,0)\), \((5.9;\,0)\), \((7.3;\,1)\), \((8;\,1)\) and \((9.7;\,1)\).
+
+(a) Compute the leave-one-out cross-validation error of the nearest neighbour rule (\(k=1\)).
+
+(b) Same question for \(k=3\).
+
+(c) Which value of \(k\) should be kept? Why does the training error of the nearest neighbour rule not help to choose?
+
+(d) The individuals are now described by twenty uniform variables on \([0,1]\). What is the side of a hypercube containing on average 1% of the observations? Comment.
+@@ D9607a835c3
+(a) For each individual, its nearest neighbour among the seven others is sought. The individual at 1 has as neighbour the one at 2, of class 0: correctly classified. The one at 2 has as neighbour the one at 1: correctly classified. The one at 3.4, of class 1, has as neighbour the one at 4.2, of class 0: misclassified. The one at 4.2, of class 0, has as neighbour the one at 3.4, of class 1: misclassified. The one at 5.9, of class 0, has as neighbour the one at 7.3, of class 1: misclassified. The individuals at 7.3, 8 and 9.7 have neighbours of class 1: correctly classified. There are three errors out of eight, a cross-validation error of 37.5%.
+
+(b) With three neighbours: the individual at 1 has as neighbours those at 2, 3.4 and 4.2, of classes 0, 1 and 0, and receives class 0; the one at 2, the same ones, class 0; the one at 3.4, those at 4.2, 2 and 1, all of class 0, and is misclassified; the one at 4.2, those at 3.4, 5.9 and 2, of classes 1, 0 and 0, class 0; the one at 5.9, those at 7.3, 4.2 and 8, of classes 1, 0 and 1, and is misclassified; those at 7.3, 8 and 9.7 have at least two neighbours of class 1 and are correctly classified. There are two errors out of eight, that is 25%.
+
+(c) We keep \(k=3\), whose cross-validation error is the lowest. The training error of the nearest neighbour rule is zero, since each individual, whose coordinates differ from those of the others, is its own nearest neighbour: it measures nothing of the quality of the predictions.
+
+(d) The side is \(0.01^{1/20}=10^{-0.1}\approx 0.79\). To gather only 1% of the individuals, nearly 80% of the range of each variable must be covered: the “nearest” neighbours are no longer close, and the method loses its meaning without first reducing the dimension.
 @@ Dc8b2c1b8de
 We have three centred, scaled and orthonormal explanatory variables, and a centred variable to predict. We have computed \(\textbf{X}_1^T\textbf{Y}=4\), \(\textbf{X}_2^T\textbf{Y}=-1.5\) and \(\textbf{X}_3^T\textbf{Y}=0.6\); these are also the least squares coefficients.
 
@@ -505,6 +589,28 @@ We have three centred, scaled and orthonormal explanatory variables, and a centr
 (c) Ridge regression divides by \(1+\lambda=3\): \((1.33,\,-0.5,\,0.2)\). It shrinks all the coefficients without setting any to zero, whereas the lasso sets the smallest to zero and selects variables.
 
 (d) By \(K\)-fold cross-validation on the training set: the value that minimises the cross-validation error is kept, or the largest value whose error remains within one standard error of this minimum.
+@@ D61222ccf98
+Two centred explanatory variables of norm 1 have a correlation of 0.8, and the variable to predict is centred. We have computed \(\textbf{X}^T\textbf{Y}=(0.9;\,0.7)^T\) and:
+\[\textbf{X}^T\textbf{X}=\begin{pmatrix}1&0.8\\0.8&1\end{pmatrix}\]
+
+(a) Compute the least squares coefficients.
+
+(b) Compute the ridge regression coefficients for \(\lambda=0.2\). What can be noticed about the second coefficient?
+
+(c) The eigenvalues of \(\textbf{X}^T\textbf{X}\) are 1.8, for the direction \((1,1)/\sqrt{2}\), and 0.2, for the direction \((1,-1)/\sqrt{2}\). By what factor does ridge regression multiply the coordinate of the coefficients on each of these directions? Check it on the results of (a) and (b), then compute the effective degrees of freedom.
+
+(d) Compare, on each of the two directions, the variance of the least squares coordinate and that of ridge regression, as a function of \(\sigma^2\).
+@@ D0dddd6c687
+(a) The determinant of \(\textbf{X}^T\textbf{X}\) is \(1-0.64=0.36\), hence:
+\[\widehat{\textbf{b}}=\dfrac{1}{0.36}\begin{pmatrix}1&-0.8\\-0.8&1\end{pmatrix}\begin{pmatrix}0.9\\0.7\end{pmatrix}=\dfrac{1}{0.36}\begin{pmatrix}0.34\\-0.02\end{pmatrix}\approx\begin{pmatrix}0.944\\-0.056\end{pmatrix}\]
+
+(b) The matrix \(\textbf{X}^T\textbf{X}+0.2\,\textbf{I}_2\) has diagonal 1.2 and determinant \(1.44-0.64=0.8\), hence:
+\[\widehat{\textbf{b}}_{0.2}=\dfrac{1}{0.8}\begin{pmatrix}1.2&-0.8\\-0.8&1.2\end{pmatrix}\begin{pmatrix}0.9\\0.7\end{pmatrix}=\dfrac{1}{0.8}\begin{pmatrix}0.52\\0.12\end{pmatrix}=\begin{pmatrix}0.65\\0.15\end{pmatrix}\]
+The second coefficient, slightly negative for least squares, becomes positive: the two highly correlated variables share the common effect, instead of the first one taking almost all of it.
+
+(c) The factors are \(d_j/(d_j+\lambda)\), that is \(1.8/2=0.9\) and \(0.2/0.4=0.5\). On the direction \((1,1)/\sqrt{2}\), the coordinate is proportional to the sum of the coefficients: it goes from \(0.944-0.056=0.889\) to \(0.65+0.15=0.8\), and indeed \(0.9\times 0.889=0.8\). On the direction \((1,-1)/\sqrt{2}\), it is proportional to their difference, which goes from \(0.944+0.056=1\) to \(0.65-0.15=0.5\), a factor of 0.5. The effective degrees of freedom are \(0.9+0.5=1.4\).
+
+(d) The variance of the least squares coordinate is \(\sigma^2/d_j\), that is \(\sigma^2/1.8\approx 0.56\,\sigma^2\) and \(\sigma^2/0.2=5\,\sigma^2\). That of ridge regression is \(d_j\sigma^2/(d_j+\lambda)^2\), that is \(1.8\,\sigma^2/4=0.45\,\sigma^2\) and \(0.2\,\sigma^2/0.16=1.25\,\sigma^2\). The variance of the difference is divided by 4, at the cost of a bias: it is in this direction, poorly estimated by least squares, that regularisation is most useful.
 @@ De0bd3f2165
 A bank classifies credit applications into two classes, default (D) and repayment (R), from a single variable, the debt ratio \(x\), in percent. In each class, \(x\) follows a normal distribution with standard deviation 10: with mean 50 for class D and mean 30 for class R. The proportion of defaults is 10%.
 
@@ -557,8 +663,12 @@ imputation, variance and Tukey’s rule
 two steps of AdaBoost by hand
 @@ D616d045730
 classifying a point by hand and the effect of units
+@@ Dd18b9b9133
+choosing \(k\) by cross-validation by hand
 @@ D2ee1c49a75
 lasso and ridge by hand
+@@ D7c164f89ac
+ridge regression by hand with two correlated variables
 @@ D857e751771
 Bayes threshold with unbalanced classes
 @@ Df8ca3a7a59
@@ -665,6 +775,8 @@ Ensemble method that builds weak learners one after the other, each focusing on 
 k nearest neighbours
 @@ Db842354ee7
 nearest neighbours
+@@ D18bdc1b76a
+B.2.1kp1
 @@ D3553d9e8fe
 Method that predicts the majority class, or the mean, of the \(k\) training observations closest to the point to be classified, after scaling the variables.
 @@ D610db359fc
@@ -673,18 +785,24 @@ Curse of dimensionality
 curse of dimensionality
 @@ Df1f8f0ec75
 curse of dimensionality
+@@ D50700a732e
+B.2.1kp2
 @@ D98ae4d9ca6
 Set of difficulties that appear as the number of variables increases: observations become sparse in space, and the distances between points become almost all equal.
 @@ Dcaae85eedc
 Regularisation
 @@ D304094d0ec
 regularisation
+@@ D3e724a48fd
+B.2.1rp1
 @@ Dcf9bffa446
 Technique that limits the complexity of a model by penalising the size of its coefficients, like ridge regression, the lasso or the elastic net; the weight of the penalty is chosen by cross-validation.
 @@ D26c76cd62b
 Elastic net
 @@ Deac676b4e1
 elastic net
+@@ D5b76bd894e
+B.2.1rp2
 @@ D1aaaf3e707
 Regression penalised by a combination of the ridge and lasso penalties: it selects variables while keeping highly correlated variables together.
 @@ Db51458bffd

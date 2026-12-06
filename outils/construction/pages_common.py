@@ -336,8 +336,6 @@ common_page('exercices.html', _('Exercices'), 'exercices', '''
 ''' % (_('Exercices'), _('Feuilles d’exercices à imprimer'), _('Énoncés puis corrigés, chapitre par chapitre, à imprimer ou à enregistrer en PDF.'),
        _('Cours'), ''.join(_onglets), ''.join(_grilles)),
             scripts=('page-exercices.js',))
-_gens_plan = ''.join('<li><a href="generateurs/%s.html%s">%s</a></li>' % (k, '?lang=en' if LANG == 'en' else '', H.escape(g['titre']))
-                     for k, g in C.GENERATEURS.items())
 common_page('plan-du-site.html', _('Plan du site'), None, '''
 <h1 class="titre" style="margin-bottom:12px">%s</h1>
 <p class="ps-intro">%s</p>
@@ -346,11 +344,9 @@ common_page('plan-du-site.html', _('Plan du site'), None, '''
 <div class="ps-chap"><h3>%s</h3><ul>
 <li><a href="index.html">%s</a></li><li><a href="exercices.html">%s</a></li><li><a href="revisions.html">%s</a></li>
 <li><a href="glossaire.html">%s</a></li><li><a href="formulaire.html">%s</a></li><li><a href="progression.html">%s</a></li></ul></div>
-<div class="ps-chap"><h3>%s</h3><ul>%s</ul></div>
 </div></section>
 ''' % (_('Plan du site'), _('Toutes les pages des quatre cours, chapitre par chapitre, avec la feuille d’exercices et l’interrogation de chaque chapitre.'),
-       R.plan_site_html(), _('Outils'), _('Pages communes'), _('Accueil'), _('Exercices'), _('Révisions'), _('Glossaire'), _('Formulaire'), _('Ma progression'),
-       _('Problèmes (générateurs d’énoncés)'), _gens_plan))
+       R.plan_site_html(), _('Outils'), _('Pages communes'), _('Accueil'), _('Exercices'), _('Révisions'), _('Glossaire'), _('Formulaire'), _('Ma progression')))
 common_page('progression.html', _('Ma progression'), 'progression', '''
 <h1 class="titre" style="margin-bottom:20px">%s</h1>
 <div id="progression-app"></div>
