@@ -1,0 +1,12 @@
+% page 3.9.2
+The variance of the latent variable is set to 1 by convention, not by an assumption about the data. If the disturbance $u_i$ followed a normal distribution with standard deviation $\sigma$, we would have $\P(Y_i=1)=\Phi(\textbf{x}_i^T\textbf{b}/\sigma)$: multiplying $\textbf{b}$ and $\sigma$ by the same number would change no probability, so that only the ratio $\textbf{b}/\sigma$ can be identified from the observations. Setting $\sigma=1$ chooses a unit of measurement for the latent variable; this is why probit coefficients can only be compared with one another, or through the probabilities they produce.
+
+The model is estimated by maximum likelihood. Since the observations are independent, the log-likelihood is:
+$$\ell(\textbf{b})=\dsum{i=1}{n}\left[Y_i\ln\Phi(\textbf{x}_i^T\textbf{b})+(1-Y_i)\ln\left(1-\Phi(\textbf{x}_i^T\textbf{b})\right)\right]$$
+This function is concave, and the Newton-Raphson algorithm maximises it in a few iterations, as for the logit (page \lien{3.9.4}). The resulting estimators are consistent and asymptotically normal, and their standard errors can be read in the software output.
+
+The marginal effect of a continuous variable is the derivative of the probability, $\dfrac{\partial\P(Y_i=1)}{\partial x_{i,j}}=\varphi(\textbf{x}_i^T\textbf{b})\,b_j$, where $\varphi$ denotes the density of the standard normal distribution. It is largest when the index is zero, where it equals $\varphi(0)\,b_j\approx 0{,}399\,b_j$, that is about $b_j/2{,}5$; for the logit, the maximum is $\Lambda'(0)\,b_j=b_j/4$. The ratio $0{,}399/0{,}25\approx 1{,}6$ explains the ratio between the coefficients of the two models: to produce the same maximum effect, a logit coefficient must be about 1.6 times larger than a probit coefficient.
+
+\begin{appli}
+With $b_j=0{,}25$, the marginal effect for an individual with index $0{,}5$ is $\varphi(0{,}5)\times 0{,}25\approx 0{,}352\times 0{,}25\approx 0{,}088$, that is 8.8 points of probability per unit of $X_j$; the actual increase computed above, 8.2 points, is close to it, since the derivative only holds for small changes. For three individuals with indices $-1$, $0{,}5$ and $2$, the densities are $0{,}242$, $0{,}352$ and $0{,}054$: the average marginal effect is $0{,}216\times 0{,}25\approx 0{,}054$, whereas the effect computed at the mean index, $0{,}5$, is $0{,}088$. The two measures differ markedly as soon as individuals are spread in the tails of the distribution, and one always states which one is reported (page \lien{3.9.3}).
+\end{appli}

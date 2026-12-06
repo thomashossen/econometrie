@@ -1079,7 +1079,170 @@
     };
   } };
 
-  /* ---------------- Intelligence artificielle, chapitre 6 : l'IA responsable ---------------- */
+  /* ---------------- Économétrie, chapitre 6 : endogénéité et inférence asymptotique ---------------- */
+  /* entiers à cinq chiffres ou plus : séparateur de milliers (espace fine en français, virgule en anglais ; \, en formule) */
+  function mil(v, m) {
+    var t = String(Math.round(v));
+    if (t.replace('-', '').length < 5) return t;
+    return t.replace(/\B(?=(\d{3})+(?!\d))/g, m ? '\\,' : (document.documentElement.lang === 'en' ? ',' : '\u202f'));
+  }
+
+  T['erreur-mesure'] = { titre: 'Biais d’atténuation dû à une erreur de mesure', gen: function (R) {
+    var b = R.pick([0.5, 0.8, 1.2, 1.5, 2, 2.5]), vx = R.pick([1, 2, 4, 5, 9]), ve = R.pick([0.25, 0.5, 1, 2, 3]);
+    var lam = vx / (vx + ve), pl = b * lam;
+    return {
+      enonce: p('Dans le modèle \\(Y_i=a+bX_i^*+u_i\\), avec \\(b=' + tx(b) + '\\), la variable \\(X_i^*\\) est observée avec une erreur : on dispose de \\(X_i=X_i^*+e_i\\), où \\(e_i\\) est indépendante de \\(X_i^*\\) et de \\(u_i\\). On a \\(\\text{\\textbf{Var}}(X_i^*)=' + tx(vx) + '\\) et \\(\\text{\\textbf{Var}}(e_i)=' + tx(ve) + '\\). Calculer le facteur d’atténuation et la limite en probabilité de l’estimateur des moindres carrés de la régression de \\(Y\\) sur \\(X\\).'),
+      champs: [num(lam, '\\lambda', 0.005), num(pl, '\\text{plim}\\,\\widehat{b}', 0.01)],
+      corrige: '\\[\\lambda=\\frac{\\text{\\textbf{Var}}(X^*)}{\\text{\\textbf{Var}}(X^*)+\\text{\\textbf{Var}}(e)}=\\frac{' + tx(vx) + '}{' + tx(vx) + '+' + tx(ve) + '}\\approx ' + tx(lam, 3) + '\\qquad\\text{plim}\\,\\widehat{b}=\\lambda b\\approx ' + tx(pl, 3) + '\\]' +
+        p('L’erreur de mesure rend le régresseur endogène, car \\(X_i\\) est corrélé avec la perturbation \\(u_i-be_i\\) du modèle écrit en fonction de \\(X_i\\). L’estimateur est biaisé vers zéro, même avec un très grand échantillon.')
+    };
+  } };
+
+  T['biais-omission'] = { titre: 'Biais de variable omise', gen: function (R) {
+    var b1 = R.pick([0.5, 1, 1.5, 2]), b2 = R.pick([-2, -1, -0.5, 0.5, 1, 2, 3]), v1 = R.pick([1, 2, 4]), c12 = R.pick([-1, -0.5, 0.5, 1, 1.5]);
+    var pl = b1 + b2 * c12 / v1;
+    return {
+      enonce: p('Le vrai modèle est \\(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\\), avec \\(b_1=' + tx(b1) + '\\) et \\(b_2=' + tx(b2) + '\\), et les perturbations sont exogènes. On régresse pourtant \\(Y\\) sur \\(X_1\\) seule. Sachant que \\(\\text{\\textbf{Var}}(X_1)=' + tx(v1) + '\\) et \\(\\text{\\textbf{Cov}}(X_1,X_2)=' + tx(c12) + '\\), calculer la limite en probabilité de l’estimateur de \\(b_1\\).'),
+      champs: [num(pl, '\\text{plim}\\,\\widehat{b}_1', 0.01)],
+      corrige: '\\[\\text{plim}\\,\\widehat{b}_1=b_1+b_2\\,\\frac{\\text{\\textbf{Cov}}(X_1,X_2)}{\\text{\\textbf{Var}}(X_1)}=' + tx(b1) + (b2 < 0 ? '' : '+') + tx(b2) + '\\times\\frac{' + tx(c12) + '}{' + tx(v1) + '}=' + tx(pl, 3) + '\\]' +
+        p('La variable omise passe dans la perturbation, qui devient corrélée avec \\(X_1\\) : le biais a le signe du produit de \\(b_2\\) et de la covariance entre les deux régresseurs, ici ' + (b2 * c12 > 0 ? 'positif' : 'négatif') + '.')
+    };
+  } };
+
+  T['estimateur-vi'] = { titre: 'Estimateur des variables instrumentales', gen: function (R) {
+    var czx = R.pick([0.4, 0.5, 0.8, 1, 1.2, 1.5]), b = R.pick([0.5, 0.8, 1, 1.5, 2]), czy = S.round(b * czx, 3), vx = R.pick([2, 2.5, 3, 4]), cxy = S.round(b * vx + R.pick([0.5, 0.8, 1, 1.5]), 3);
+    var biv = czy / czx, bmco = cxy / vx;
+    return {
+      enonce: p('Sur un échantillon, on obtient les covariances empiriques \\(\\widetilde{\\textbf{Cov}}(\\textbf{Z},\\textbf{Y})=' + tx(czy) + '\\), \\(\\widetilde{\\textbf{Cov}}(\\textbf{Z},\\textbf{X})=' + tx(czx) + '\\), \\(\\widetilde{\\textbf{Cov}}(\\textbf{X},\\textbf{Y})=' + tx(cxy) + '\\) et la variance \\(\\widetilde{\\textbf{Var}}(\\textbf{X})=' + tx(vx) + '\\). Calculer l’estimateur des moindres carrés et l’estimateur des variables instrumentales de la pente, avec l’instrument \\(Z\\).'),
+      champs: [num(bmco, '\\widehat{b}_{\\text{MCO}}', 0.01), num(biv, '\\widehat{b}_{\\text{VI}}', 0.01)],
+      corrige: '\\[\\widehat{b}_{\\text{MCO}}=\\frac{' + tx(cxy) + '}{' + tx(vx) + '}\\approx ' + tx(bmco, 3) + '\\qquad\\widehat{b}_{\\text{VI}}=\\frac{\\widetilde{\\textbf{Cov}}(\\textbf{Z},\\textbf{Y})}{\\widetilde{\\textbf{Cov}}(\\textbf{Z},\\textbf{X})}=\\frac{' + tx(czy) + '}{' + tx(czx) + '}\\approx ' + tx(biv, 3) + '\\]' +
+        p('L’écart entre les deux estimateurs suggère que \\(X\\) est endogène : l’estimateur des moindres carrés est alors biaisé, tandis que l’estimateur des variables instrumentales reste convergent si l’instrument est exogène et corrélé avec \\(X\\).')
+    };
+  } };
+
+  T['premier-etage'] = { titre: 'Premier étage des doubles moindres carrés', gen: function (R) {
+    var pi = R.pick([0.2, 0.3, 0.4, 0.5, 0.6, 0.8]), se = R.pick([0.05, 0.08, 0.1, 0.12, 0.15, 0.2]), b = R.pick([0.5, 1, 1.5, 2]), g = S.round(b * pi, 3);
+    var t = pi / se, F0 = t * t, b2 = g / pi, faible = F0 < 10 ? 0 : 1;
+    return {
+      enonce: p('Avec un seul instrument \\(Z\\) et un seul régresseur endogène \\(X\\), la régression de \\(X\\) sur \\(Z\\) (premier étage) donne un coefficient \\(\\widehat{\\pi}=' + tx(pi) + '\\), d’écart-type \\(' + tx(se) + '\\), et la régression de \\(Y\\) sur \\(Z\\) (forme réduite) un coefficient \\(\\widehat{\\gamma}=' + tx(g) + '\\). Calculer la statistique de Fisher du premier étage et l’estimateur des doubles moindres carrés, et dire si l’instrument est faible.'),
+      champs: [num(F0, 'F', Math.max(0.05, F0 * 0.01)), num(b2, '\\widehat{b}_{\\text{2SLS}}', 0.01), choix(faible, 'Instrument', ['faible (F < 10)', 'non faible (F ≥ 10)'])],
+      corrige: '\\[F=\\left(\\frac{' + tx(pi) + '}{' + tx(se) + '}\\right)^2\\approx ' + tx(F0, 2) + '\\qquad\\widehat{b}_{\\text{2SLS}}=\\frac{\\widehat{\\gamma}}{\\widehat{\\pi}}=\\frac{' + tx(g) + '}{' + tx(pi) + '}\\approx ' + tx(b2, 3) + '\\]' +
+        p('Avec un seul instrument, la statistique de Fisher du premier étage est le carré de la statistique de Student de \\(\\widehat{\\pi}\\). ' + (F0 < 10 ? 'Elle est inférieure à la règle empirique de 10 : l’instrument est faible, et l’estimateur des doubles moindres carrés risque d’être biaisé vers celui des moindres carrés, avec une inférence peu fiable.' : 'Elle dépasse la règle empirique de 10 : l’instrument n’est pas faible.') + ' L’estimateur des doubles moindres carrés est ici le rapport de la forme réduite au premier étage.')
+    };
+  } };
+
+  T['mv-bernoulli'] = { titre: 'Maximum de vraisemblance et test du rapport de vraisemblance', gen: function (R) {
+    var n = R.pick([50, 80, 100, 120, 200]), k = R.int(Math.round(0.2 * n), Math.round(0.7 * n)), p0 = R.pick([0.3, 0.4, 0.5]);
+    var ph = k / n, se = Math.sqrt(ph * (1 - ph) / n);
+    var l1 = k * Math.log(ph) + (n - k) * Math.log(1 - ph), l0 = k * Math.log(p0) + (n - k) * Math.log(1 - p0), LR = 2 * (l1 - l0), rej = LR > 3.841 ? 0 : 1;
+    return {
+      enonce: p('Sur \\(n=' + n + '\\) clients, \\(' + k + '\\) ont répondu favorablement à une offre ; on modélise chaque réponse par une loi de Bernoulli de paramètre \\(p\\). Calculer l’estimateur du maximum de vraisemblance de \\(p\\), son écart-type estimé, et la statistique du rapport de vraisemblance pour tester \\(H_0\\colon p=' + tx(p0) + '\\) au niveau de 5 %.'),
+      champs: [num(ph, '\\widehat{p}', 0.002), num(se, '\\text{écart-type estimé}', 0.002), num(LR, 'LR', 0.05), choix(rej, 'Décision', DEC_REJ)],
+      corrige: '\\[\\widehat{p}=\\frac{' + k + '}{' + n + '}\\approx ' + tx(ph, 4) + '\\qquad\\sqrt{\\frac{\\widehat{p}(1-\\widehat{p})}{n}}\\approx ' + tx(se, 4) + '\\]' +
+        '\\[LR=2\\left[\\ell(\\widehat{p})-\\ell(' + tx(p0) + ')\\right]\\approx 2\\left[(' + tx(l1, 3) + ')-(' + tx(l0, 3) + ')\\right]\\approx ' + tx(LR, 3) + '\\]' +
+        p('Sous \\(H_0\\), la statistique suit asymptotiquement une loi du \\(\\chi^2\\) à un degré de liberté, de quantile d’ordre 95 % égal à 3,841 : ' + (rej === 0 ? 'on rejette \\(H_0\\).' : 'on ne rejette pas \\(H_0\\).'))
+    };
+  } };
+
+  T['wald-egalite'] = { titre: 'Test de Wald d’égalité de deux coefficients', gen: function (R) {
+    var b1 = R.int(40, 160) / 100, b2 = R.int(20, 140) / 100, v1 = R.pick([0.01, 0.0144, 0.0225, 0.04]), v2 = R.pick([0.01, 0.0144, 0.0225, 0.04]), c = R.pick([-0.005, 0, 0.002, 0.005]);
+    var vd = v1 + v2 - 2 * c, W = Math.pow(b1 - b2, 2) / vd, rej = W > 3.841 ? 0 : 1;
+    return {
+      enonce: p('Une régression estimée sur un grand échantillon donne \\(\\widehat{b}_1=' + tx(b1) + '\\) et \\(\\widehat{b}_2=' + tx(b2) + '\\), avec des variances estimées \\(' + tx(v1, 4) + '\\) et \\(' + tx(v2, 4) + '\\) et une covariance estimée \\(' + tx(c, 3) + '\\). Calculer la statistique de Wald du test de \\(H_0\\colon b_1=b_2\\) et conclure au niveau de 5 %.'),
+      champs: [num(W, 'W', Math.max(0.02, W * 0.01)), choix(rej, 'Décision', DEC_REJ)],
+      corrige: '\\[W=\\frac{(\\widehat{b}_1-\\widehat{b}_2)^2}{\\widehat{\\text{\\textbf{Var}}}(\\widehat{b}_1)+\\widehat{\\text{\\textbf{Var}}}(\\widehat{b}_2)-2\\,\\widehat{\\text{\\textbf{Cov}}}(\\widehat{b}_1,\\widehat{b}_2)}=\\frac{' + tx(Math.pow(b1 - b2, 2), 4) + '}{' + tx(vd, 4) + '}\\approx ' + tx(W, 3) + '\\]' +
+        p('Sous \\(H_0\\), \\(W\\) suit asymptotiquement une loi du \\(\\chi^2\\) à un degré de liberté (une seule contrainte) : ' + (rej === 0 ? 'avec \\(W>3{,}841\\), on rejette l’égalité des deux coefficients.' : 'avec \\(W\\leq 3{,}841\\), on ne rejette pas l’égalité des deux coefficients.'))
+    };
+  } };
+
+  /* ---------------- Économétrie appliquée, chapitre 1 : programmation pour l'économétrie ---------------- */
+  T['stats-descriptives'] = { titre: 'Moyenne, médiane et écart-type d’une série', gen: function (R) {
+    var x = [], i;
+    for (i = 0; i < 7; i++) x.push(R.int(-15, 25) / 10);
+    var m = x.reduce(function (a, b) { return a + b; }, 0) / 7, tri = x.slice().sort(function (a, b) { return a - b; }), med = tri[3];
+    var v = x.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / 6, sd = Math.sqrt(v);
+    return {
+      enonce: p('Sept rendements horaires valent, en pourcents, \\(' + x.map(function (v2) { return tx(v2, 1); }).join(';\\ ') + '\\). Calculer leur moyenne, leur médiane et leur écart-type, tel que le calculent les fonctions \\(\\texttt{sd}\\) de R et \\(\\texttt{std}\\) de pandas (avec le diviseur \\(n-1\\)).'),
+      champs: [num(m, '\\overline{\\textbf{X}}', 0.005), num(med, '\\text{médiane}', 0.001), num(sd, '\\text{écart-type}', 0.005)],
+      corrige: p('Rangées par ordre croissant, les valeurs sont \\(' + tri.map(function (v2) { return tx(v2, 1); }).join(';\\ ') + '\\) : la médiane est la quatrième, ' + tx(med, 1) + '.') +
+        '\\[\\overline{\\textbf{X}}=\\frac{' + tx(m * 7, 1) + '}{7}\\approx ' + tx(m, 3) + '\\qquad s=\\sqrt{\\frac{1}{6}\\dsum{i=1}{7}\\left(X_i-\\overline{\\textbf{X}}\\right)^2}\\approx\\sqrt{' + tx(v, 3) + '}\\approx ' + tx(sd, 3) + '\\]' +
+        p((Math.abs(m - med) > 0.3 ? 'La moyenne et la médiane diffèrent nettement : une valeur extrême tire la moyenne, ce qui justifie de toujours regarder les deux.' : 'La moyenne et la médiane sont proches : la série ne comporte pas de valeur extrême marquée.'))
+    };
+  } };
+
+  T['lecture-sortie'] = { titre: 'Lire une ligne de la sortie d’une régression', gen: function (R) {
+    var b = R.int(-250, 250) / 100, se = R.int(20, 120) / 100, n = R.pick([60, 100, 150, 250]), k = R.pick([2, 3, 4]);
+    if (Math.abs(b) < 0.05) b = 0.4;
+    var t = b / se, q = S.studentQ(0.975, n - k - 1), rej = Math.abs(t) > q ? 0 : 1;
+    return {
+      enonce: p('La sortie de la fonction \\(\\texttt{lm}\\) d’une régression à \\(k=' + k + '\\) variables explicatives estimée sur \\(n=' + n + '\\) observations indique, pour le coefficient d’une variable, l’estimation ' + tx(b, 2) + ' et l’erreur-type ' + tx(se, 2) + '. Calculer la statistique de Student et la borne inférieure de l’intervalle de confiance à 95 %, puis conclure sur la significativité au niveau de 5 %.'),
+      champs: [num(t, 't', 0.01), num(b - q * se, '\\text{borne inférieure}', 0.01), choix(rej, 'Décision', DEC_REJ)],
+      corrige: '\\[t=\\frac{' + tx(b, 2) + '}{' + tx(se, 2) + '}\\approx ' + tx(t, 3) + '\\qquad t_{0{,}025}(' + (n - k - 1) + ')\\approx ' + tx(q, 3) + '\\]' +
+        '\\[' + tx(b, 2) + '\\pm ' + tx(q, 3) + '\\times ' + tx(se, 2) + '=[' + tx(b - q * se, 3) + ';\\ ' + tx(b + q * se, 3) + ']\\]' +
+        p((rej === 0 ? 'On a \\(|t|>t_{0{,}025}\\) : le coefficient est significativement différent de zéro, et l’intervalle de confiance ne contient pas 0.' : 'On a \\(|t|\\leq t_{0{,}025}\\) : le coefficient n’est pas significativement différent de zéro, et l’intervalle de confiance contient 0.') + ' La colonne \\(\\texttt{Pr(>|t|)}\\) de la sortie donne directement la probabilité critique correspondante.')
+    };
+  } };
+
+  T['rendements-log'] = { titre: 'Rendements logarithmiques d’une série de cours', gen: function (R) {
+    var P = [R.int(250, 450) * 100], i;
+    for (i = 0; i < 3; i++) P.push(Math.round(P[i] * (1 + R.int(-60, 60) / 1000)));
+    var r = [1, 2, 3].map(function (t) { return 100 * Math.log(P[t] / P[t - 1]); }), tot = 100 * Math.log(P[3] / P[0]);
+    return {
+      enonce: p('Le cours de clôture d’une cryptomonnaie vaut successivement ' + P.map(function (v) { return mil(v); }).join(', ') + ' dollars. Calculer, en pourcents, les trois rendements logarithmiques \\(r_t=100\\ln(P_t/P_{t-1})\\), puis le rendement logarithmique sur l’ensemble de la période.'),
+      champs: [num(r[0], 'r_1', 0.005), num(r[1], 'r_2', 0.005), num(r[2], 'r_3', 0.005), num(tot, '\\text{total}', 0.005)],
+      corrige: '\\[r_1=100\\ln\\frac{' + mil(P[1], 1) + '}{' + mil(P[0], 1) + '}\\approx ' + tx(r[0], 3) + '\\qquad r_2\\approx ' + tx(r[1], 3) + '\\qquad r_3\\approx ' + tx(r[2], 3) + '\\]' +
+        p('Les rendements logarithmiques s’additionnent : \\(' + tx(r[0], 3) + (r[1] < 0 ? '' : '+') + tx(r[1], 3) + (r[2] < 0 ? '' : '+') + tx(r[2], 3) + '\\approx ' + tx(tot, 3) + '\\), qui est bien \\(100\\ln(' + mil(P[3], 1) + '/' + mil(P[0], 1) + ')\\). C’est l’une des raisons pour lesquelles on étudie les rendements plutôt que les cours, qui ne sont en général pas stationnaires.')
+    };
+  } };
+
+  /* ---------------- Économétrie appliquée, chapitre 2 : trading algorithmique ---------------- */
+  T['bandes-bollinger'] = { titre: 'Bandes de Bollinger', gen: function (R) {
+    var c = [], i, base = R.int(200, 400) * 10;
+    for (i = 0; i < 5; i++) c.push(base + R.int(-40, 40) * 5);
+    var m = c.reduce(function (a, b) { return a + b; }, 0) / 5, v = c.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / 5, s = Math.sqrt(v);
+    return {
+      enonce: p('Les cinq derniers cours de clôture valent ' + c.map(function (v2) { return tx(v2); }).join(', ') + ' dollars. Calculer la moyenne mobile sur ces cinq périodes, puis les bandes de Bollinger supérieure et inférieure, à deux écarts-types, l’écart-type étant calculé avec le diviseur 5.'),
+      champs: [num(m, '\\text{moyenne}', 0.01), num(m + 2 * s, '\\text{bande supérieure}', 0.05), num(m - 2 * s, '\\text{bande inférieure}', 0.05)],
+      corrige: '\\[\\overline{c}=' + tx(m, 2) + '\\qquad \\sigma=\\sqrt{\\frac{1}{5}\\dsum{t=1}{5}(c_t-\\overline{c})^2}\\approx ' + tx(s, 3) + '\\qquad \\overline{c}\\pm 2\\sigma=[' + tx(m - 2 * s, 2) + ';\\ ' + tx(m + 2 * s, 2) + ']\\]' +
+        p('Le dernier cours, ' + tx(c[4]) + ', ' + (c[4] > m + 2 * s ? 'dépasse la bande supérieure' : c[4] < m - 2 * s ? 'passe sous la bande inférieure' : 'reste entre les deux bandes') + '. Les bandes s’écartent quand la volatilité augmente et se resserrent quand elle diminue.')
+    };
+  } };
+
+  T['rsi'] = { titre: 'Indice de force relative (RSI)', gen: function (R) {
+    var T0 = R.pick([5, 7, 10, 13, 14, 21]), H = R.int(15, 120) / 10, B = R.int(15, 120) / 10;
+    var rsi = 100 - 100 / (1 + H / B);
+    var hi = T0 < 7 ? 80 : T0 === 7 ? 70 : T0 <= 13 ? 75 : T0 === 14 ? 72 : 70, lo = 100 - hi;
+    var zone = rsi > hi ? 0 : rsi < lo ? 2 : 1;
+    return {
+      enonce: p('Sur les ' + T0 + ' dernières périodes, la moyenne mobile exponentielle des hausses de prix vaut ' + tx(H, 1) + ' dollars, celle des baisses ' + tx(B, 1) + ' dollars. Calculer le RSI d’ordre ' + T0 + ' et dire dans quelle zone se trouve le marché, avec les bornes du cours.'),
+      champs: [num(rsi, '\\text{RSI}', 0.05), choix(zone, 'Zone', ['sur-achat', 'neutre', 'sur-vente'])],
+      corrige: '\\[\\text{RSI}=100-\\frac{100}{1+' + tx(H, 1) + '/' + tx(B, 1) + '}\\approx ' + tx(rsi, 2) + '\\]' +
+        p('Pour \\(T=' + T0 + '\\), les bornes de sur-achat et de sur-vente valent ' + hi + ' % et ' + lo + ' % : ' + (zone === 0 ? 'le marché est en zone de sur-achat.' : zone === 2 ? 'le marché est en zone de sur-vente.' : 'le marché est en zone neutre.'))
+    };
+  } };
+
+  T['break-even-frais'] = { titre: 'Seuil de rentabilité d’une position, frais compris', gen: function (R) {
+    var F0 = R.pick([0.1, 0.15, 0.2, 0.26, 0.4, 0.5, 0.75, 1]) / 100, r = F0 * (2 - F0) / Math.pow(1 - F0, 2);
+    return {
+      enonce: p('Une plateforme prélève une commission de ' + tx(100 * F0, 2) + ' % sur chaque ordre, à l’achat comme à la revente. Calculer, en pourcents, la hausse du cours nécessaire pour qu’un aller-retour ne fasse pas perdre d’argent.'),
+      champs: [num(100 * r, 'r\\ (\\%)', 0.002)],
+      corrige: '\\[r=\\frac{F(2-F)}{(1-F)^2}=\\frac{' + tx(F0, 4) + '\\times(2-' + tx(F0, 4) + ')}{(1-' + tx(F0, 4) + ')^2}\\approx ' + tx(r, 5) + '\\]' +
+        p('Il faut une hausse d’environ ' + tx(100 * r, 3) + ' % du cours, un peu plus que le double de la commission : une stratégie qui vise des gains de cet ordre à chaque opération ne couvre même pas ses frais.')
+    };
+  } };
+
+  T['var-gaussienne'] = { titre: 'VaR et expected shortfall sous hypothèse gaussienne', gen: function (R) {
+    var mu = R.int(-5, 15) / 100, sg = R.int(80, 400) / 100, V = R.pick([10000, 20000, 50000, 100000]);
+    var q = mu - 1.645 * sg, es = mu - 2.063 * sg;
+    return {
+      enonce: p('La performance journalière d’une stratégie suit approximativement une loi normale de moyenne ' + tx(mu, 2) + ' % et d’écart-type ' + tx(sg, 2) + ' %. Calculer, en pourcents, la VaR à 95 %, c’est-à-dire le quantile d’ordre 5 % de la performance, et l’expected shortfall associée, sachant que \\(z_{0{,}05}=1{,}645\\) et que la moyenne d’une loi normale centrée réduite au-delà de ce quantile vaut 2,063 en valeur absolue. Traduire la VaR en euros pour un capital de ' + mil(V) + ' euros.'),
+      champs: [num(q, '\\text{VaR}\\ (\\%)', 0.005), num(es, '\\text{ES}\\ (\\%)', 0.005), num(q / 100 * V, '\\text{VaR (euros)}', Math.max(1, V * 0.0002))],
+      corrige: '\\[\\text{VaR}_{95\\,\\%}=\\mu-1{,}645\\,\\sigma=' + tx(mu, 2) + '-1{,}645\\times ' + tx(sg, 2) + '\\approx ' + tx(q, 3) + '\\,\\%\\qquad\\text{ES}=\\mu-2{,}063\\,\\sigma\\approx ' + tx(es, 3) + '\\,\\%\\]' +
+        p('Sur un capital de ' + mil(V) + ' euros, la stratégie ne devrait pas perdre plus de ' + mil(-q / 100 * V) + ' euros en une journée dans 95 % des cas ; les jours où ce seuil est franchi, la perte moyenne atteint ' + mil(-es / 100 * V) + ' euros. Les performances réelles ayant souvent des queues plus épaisses que la loi normale, la VaR historique du cours est en général plus prudente.')
+    };
+  } };
+
+  /* ---------------- Intelligence artificielle, chapitre 5 : l'IA responsable ---------------- */
   T['amende-ai-act'] = { titre: 'Plafonds des amendes du règlement sur l’IA', gen: function (R) {
     var pme = R.pick([false, false, true]);
     var ca = pme ? R.pick([8, 12, 20, 30, 40, 45]) : R.pick([150, 300, 800, 1200, 2500, 6000]);

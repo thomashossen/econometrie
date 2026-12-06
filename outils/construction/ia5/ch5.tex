@@ -178,6 +178,26 @@ pytest>=8.0
 \end{lstlisting}
 \end{codeia}
 
+\subsubsection{Vérifier qu'un dépôt se reconstruit}
+
+Un dépôt est complet lorsqu'on peut le reconstruire à partir de rien, comme le fera l'hébergeur. Le test le plus sûr consiste à le cloner dans un dossier vide, à créer un environnement virtuel neuf, à installer les dépendances à partir du seul \texttt{requirements.txt}, puis à lancer les tests et le site. Une bibliothèque installée depuis longtemps sur la machine du développeur, mais absente du fichier, se révèle alors par une erreur \texttt{ModuleNotFoundError}, la même que celle qui ferait échouer le déploiement. Ce contrôle prend quelques minutes et évite l'essentiel des échecs de première mise en ligne.
+
+La commande \texttt{pip freeze} offre un autre moyen d'établir la liste des dépendances: elle écrit toutes les bibliothèques installées, avec leur version exacte. Sa sortie permet de figer un environnement qui fonctionne, mais elle mélange les bibliothèques que l'on utilise directement et celles qu'elles ont entraînées; un fichier écrit à la main, limité aux dépendances directes et à leurs bornes, reste plus lisible et plus facile à mettre à jour.
+
+Il faut enfin surveiller le poids du dépôt. GitHub refuse tout fichier de plus de 100~Mo et avertit au-delà de 50~Mo; surtout, un fichier lourd reste dans l'historique même après sa suppression, et chaque clonage le télécharge à nouveau. Les données volumineuses n'ont donc pas leur place dans le dépôt: on les télécharge au démarrage depuis une source publique, ou on les publie comme fichier joint d'une release, ce que fait le robot du fil rouge (\lien{IA5.3.2}).
+
+\begin{codeia}[Vérifier qu'un dépôt se reconstruit dans un dossier vide]
+\begin{lstlisting}
+git clone https://github.com/pseudo/mon-site.git essai
+cd essai
+python -m venv .venv
+source .venv/bin/activate        # sous Windows : .venv\Scripts\activate
+pip install -r requirements.txt  # seules les dépendances déclarées
+python -m pytest                 # les tests passent-ils ?
+uvicorn app.main:app             # le site démarre-t-il ?
+\end{lstlisting}
+\end{codeia}
+
 \begin{synthese}
 Un dépôt déployable sépare le code (\texttt{app/}), les modèles de pages (\texttt{templates/}), les fichiers statiques (\texttt{static/}) et les tests (\texttt{tests/}). À la racine, le \texttt{README.md} présente le projet, le \texttt{.gitignore} protège les secrets, le \texttt{requirements.txt} décrit les dépendances avec leurs bornes de version, le \texttt{render.yaml} décrit le déploiement et \texttt{.github/workflows/} les tâches du robot. La version de Python doit être fixée, en développement comme en production.
 \end{synthese}
@@ -226,6 +246,35 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
 L'hébergeur a besoin de savoir si le site fonctionne. On lui fournit pour cela une \textbf{page de santé}, par exemple \texttt{/healthz}, qui renvoie une réponse très courte quand l'application est opérationnelle. Render l'interroge régulièrement s'il en connaît l'adresse: un nouveau déploiement n'est mis en service que lorsqu'elle répond, et l'ancienne version reste en ligne en attendant. Cette page doit rester légère, sans calcul ni accès à un service extérieur, pour ne pas faire échouer la vérification sans raison.
 
 Dans l'architecture du chapitre, l'application déployée sur Render est par ailleurs un site en \textbf{lecture seule}: elle télécharge la base publiée par le robot, la lit et affiche les pages, mais n'y écrit jamais rien de durable, puisque ses fichiers peuvent disparaître à tout moment. Cette discipline simplifie considérablement le service: un redémarrage, une mise en veille ou un redéploiement ne font rien perdre, puisque le site retrouve au démarrage suivant tout ce dont il a besoin.
+
+\subsubsection{Charger les données une fois et tenir un journal}
+
+Un site en lecture seule gagne à lire ses données une seule fois, au démarrage, plutôt qu'à chaque visite. Sur une instance gratuite, qui dispose de peu de mémoire et d'une fraction de processeur, relire et décompresser une base de plusieurs mégaoctets pour chaque page ralentirait toutes les réponses. On la charge donc à la première demande, on la garde en mémoire, et l'on ne la recharge que lorsqu'elle a vieilli au-delà d'un délai choisi, par exemple dix minutes, pour récupérer la version que le robot a publiée entre-temps.
+
+Deux précautions rendent l'application robuste. La première consiste à fixer un \textbf{délai d'attente} (\emph{timeout}) à toute requête vers un autre site, par exemple le téléchargement de la base publiée: sans délai, une source qui ne répond pas bloquerait l'application jusqu'à ce que l'hébergeur la juge défaillante. La seconde consiste à \textbf{journaliser}: tout ce que l'application écrit sur la sortie standard apparaît dans l'onglet \emph{Logs} de Render, si bien qu'une ligne datée au démarrage, à chaque rechargement des données et à chaque erreur suffit à reconstituer après coup ce qui s'est passé.
+
+\begin{appli}
+La base publiée par le robot pèse 6~Mo une fois décompressée, et sa lecture prend 0,8 seconde sur l'instance gratuite. Si chaque visite la relisait, un pic de 30 visites en une minute représenterait $30\times 0{,}8=24$ secondes de calcul, soit près de la moitié de la minute: les visiteurs attendraient les uns derrière les autres. Chargée une fois et rechargée au plus toutes les dix minutes, elle ne coûte plus que 0,8 seconde toutes les dix minutes, et chaque page se construit en quelques millisecondes à partir de la mémoire.
+\end{appli}
+
+\begin{codeia}[Charger la base une fois, avec un délai d'attente et un journal]
+\begin{lstlisting}
+import logging, time
+import httpx
+
+logging.basicConfig(level=logging.INFO)   # les journaux vont dans l'onglet Logs
+journal = logging.getLogger("site")
+cache = {"base": None, "date": 0.0}
+
+def base(url, duree=600):
+    if cache["base"] is None or time.time() - cache["date"] > duree:
+        r = httpx.get(url, timeout=20, follow_redirects=True)  # jamais sans délai
+        r.raise_for_status()
+        cache["base"], cache["date"] = r.content, time.time()
+        journal.info("Base rechargée : %d octets", len(r.content))
+    return cache["base"]
+\end{lstlisting}
+\end{codeia}
 
 \begin{synthese}
 FastAPI associe chaque adresse du site à une fonction Python; Uvicorn exécute l'application. Chez l'hébergeur, le serveur doit écouter à l'adresse \texttt{0.0.0.0} et sur le port fourni par la variable \texttt{PORT}, faute de quoi le déploiement échoue. Une {page de santé} légère, comme \texttt{/healthz}, permet à l'hébergeur de vérifier que le site répond. Un site en {lecture seule}, qui ne conserve rien de durable sur son disque, traverse sans dommage redémarrages et mises en veille.
@@ -341,6 +390,26 @@ Une précision évite une erreur fréquente: pour envoyer une modification d'un 
 Le message \og Invalid username or token. Password authentication is not supported\fg{} signale que le mot de passe du compte a été saisi au lieu d'un jeton, ou qu'un ancien identifiant est mémorisé par le système. Il faut alors effacer l'identifiant mémorisé, puis relancer l'envoi en collant le jeton. Comme tout secret, ce jeton ne se copie dans aucun fichier du projet.
 \end{vigilance}
 
+\subsubsection{Contrôler chaque envoi}
+
+Une fois le dépôt relié, chaque envoi suit le même rituel de contrôle, car ce qui est publié sur un dépôt public est lisible par tous et conservé dans l'historique. La commande \texttt{git status} liste les fichiers modifiés et ceux que Git ne suit pas encore; \texttt{git diff --staged} montre, ligne par ligne, ce que contiendra le prochain commit; \texttt{git log --oneline origin/main..} récapitule les commits qui partiront au prochain envoi. Ces trois commandes suffisent à repérer un fichier de configuration local, une base de données ou un fichier \texttt{.env} ajouté par erreur.
+
+Si un fichier a été ajouté par mégarde (\texttt{git add}) sans être encore enregistré, \texttt{git restore --staged} le retire de ce qui sera enregistré, sans le supprimer du disque; on l'inscrit ensuite dans le \texttt{.gitignore}. S'il figure dans le dernier commit, pas encore envoyé, on le retire du suivi par \texttt{git rm --cached} et l'on corrige ce commit par \texttt{git commit --amend}. S'il a déjà été envoyé, le supprimer dans un nouveau commit ne suffit pas, puisque l'ancienne version reste dans l'historique: pour un simple fichier encombrant, on peut s'en accommoder; pour un secret, la seule réponse sûre consiste à le révoquer et à en créer un nouveau, comme l'explique la page \lien{IA5.4.3}.
+
+\begin{appli}
+Un étudiant prépare son premier envoi et lance \texttt{git add -A}, puis \texttt{git status}, qui affiche cinq fichiers prêts à être enregistrés: \texttt{app/main.py}, \texttt{requirements.txt}, \texttt{render.yaml}, \texttt{README.md} et \texttt{.env}. Les quatre premiers doivent partir; le cinquième contient sa clef d'API et ne doit jamais quitter la machine. Il le retire par \texttt{git restore --staged .env}, ajoute la ligne \texttt{.env} au fichier \texttt{.gitignore}, relance \texttt{git status}, qui n'affiche plus que le \texttt{.gitignore} modifié et les quatre fichiers attendus, et seulement alors enregistre le commit. Dix secondes de vérification lui évitent de devoir révoquer sa clef.
+\end{appli}
+
+\begin{codeia}[Vérifier un envoi et retirer un fichier ajouté par erreur]
+\begin{lstlisting}
+git status                         # que va-t-on enregistrer ?
+git diff --staged                  # le détail, ligne par ligne
+git restore --staged .env          # retirer un fichier ajouté par erreur
+echo ".env" >> .gitignore          # et ne plus jamais le proposer
+git log --oneline origin/main..    # les commits qui partiront au prochain envoi
+\end{lstlisting}
+\end{codeia}
+
 \begin{synthese}
 On crée sur GitHub un dépôt {public}, pour bénéficier gratuitement d'Actions, ou {privé}, avec un quota de minutes; une {bifurcation} remplace cette étape quand on reprend un projet existant. Le premier envoi relie le dépôt local au dépôt distant \texttt{origin} et publie la branche \texttt{main}. GitHub exige un {jeton} ou une clef SSH à la place du mot de passe; modifier un workflow requiert en outre la permission \emph{Workflows}.
 \end{synthese}
@@ -405,6 +474,16 @@ Une fois le fichier envoyé sur la branche \texttt{main}, le workflow apparaît 
 
 Deux réglages sont à vérifier sur une copie obtenue par bifurcation: les workflows y sont désactivés jusqu'à ce que l'on accepte de les activer dans l'onglet \emph{Actions}, et le jeton automatique peut n'y disposer que de droits de lecture. Dans ce dernier cas, l'étape de publication échoue avec un message de permission; on accorde les droits d'écriture dans \emph{Settings}, \emph{Actions}, \emph{General}, \emph{Workflow permissions}.
 
+\subsubsection{Lire le journal d'une exécution et maîtriser la consommation}
+
+Chaque exécution d'un workflow laisse un journal détaillé, consultable dans l'onglet \emph{Actions}: une coche verte ou une croix rouge par exécution, et, pour chacune, le déroulé de chaque étape avec sa durée et ses messages. En cas d'échec, l'étape fautive est signalée et ses dernières lignes donnent presque toujours la cause: une erreur de syntaxe dans le fichier YAML, où une indentation décalée suffit, une dépendance absente de \texttt{requirements.txt}, un secret non défini, ou un refus de permission lors de la publication. GitHub envoie par ailleurs une notification à la personne qui a modifié en dernier l'horaire du workflow lorsqu'une exécution programmée échoue, ce qui permet de réagir sans surveiller l'onglet en permanence.
+
+La consommation se calcule simplement: chaque tâche compte sa durée, arrondie à la minute supérieure. Pour un dépôt public, elle n'a pas de conséquence; pour un dépôt privé, elle doit tenir dans le quota mensuel du compte, de 2~000 minutes pour un compte gratuit à la date de rédaction. Le paramètre \texttt{timeout-minutes} borne le coût d'une exécution qui se bloquerait: sans lui, une tâche figée pourrait consommer jusqu'à six heures, la durée maximale d'une tâche sur un runner hébergé par GitHub.
+
+\begin{appli}
+Le robot du fil rouge s'exécute toutes les quinze minutes, soit 96 fois par jour, et chaque passage dure en moyenne 2 minutes 20 secondes, comptées 3 minutes. Sur un mois de 30 jours, la consommation atteint $96\times 30\times 3=8\,640$ minutes: c'est sans conséquence pour un dépôt public, mais plus de quatre fois le quota d'un dépôt privé gratuit. Pour tenir dans 2~000 minutes avec des passages de 3 minutes, il faudrait se limiter à $2\,000/(30\times 3)\approx 22$ passages par jour, soit un toutes les 65 minutes environ. Le choix de la visibilité du dépôt est donc aussi un choix de fréquence de collecte.
+\end{appli}
+
 \begin{synthese}
 Un workflow déclare ses {déclencheurs} (\texttt{on}), ses {permissions}, une règle de {concurrence} et ses {tâches}, composées d'étapes. Comme le runner est éphémère, il télécharge au début la base publiée au passage précédent et la republie à la fin dans une {release}, avec l'outil \texttt{gh} et le jeton automatique; une release, contrairement à un commit, ne redéploie pas le site et n'alourdit pas l'historique. Le bouton \emph{Run workflow} lance la première exécution; sur une bifurcation, il faut activer les workflows et accorder les droits d'écriture.
 \end{synthese}
@@ -457,6 +536,16 @@ Reste à vérifier, comme le ferait un visiteur, que le site fonctionne de bout 
 \item Après quinze minutes sans visite, le site se réveille en une minute environ, puis répond normalement.
 \end{itemize}
 
+\subsubsection{Lire les journaux de Render}
+
+Les journaux de Render distinguent deux moments, et savoir dans lequel survient une erreur oriente aussitôt le diagnostic. Pendant la \textbf{construction}, Render récupère le code et exécute la commande \texttt{pip install}: une erreur à ce stade tient presque toujours aux dépendances, une bibliothèque mal orthographiée ou une version introuvable pour la version de Python choisie. Au \textbf{démarrage}, Render lance la commande de démarrage et attend que l'application ouvre un port: une erreur \texttt{ModuleNotFoundError} signale une dépendance oubliée dans \texttt{requirements.txt}, une erreur \texttt{KeyError} sur une variable d'environnement signale un secret non renseigné, et le message indiquant qu'aucun port ouvert n'a été détecté renvoie à la commande de démarrage (\lien{IA5.2.2}).
+
+Une fois le service en ligne, les mêmes journaux affichent les requêtes reçues et tout ce que l'application écrit. Un réveil après une mise en veille y apparaît comme un nouveau démarrage, ce qui permet de distinguer une lenteur normale, celle du premier visiteur après quinze minutes de silence, d'une lenteur anormale, qui toucherait toutes les pages.
+
+\begin{appli}
+Le plafond de 750 heures d'instance gratuites par mois suffit à un service, même s'il ne dormait jamais: un mois de 31 jours compte $24\times 31=744$ heures. Deux services gratuits du même espace de travail ne pourraient pas, en revanche, rester éveillés en permanence: ils consommeraient jusqu'à $2\times 744=1\,488$ heures. Grâce à la mise en veille, un site de cours visité surtout en journée, par exemple dix heures par jour ouvré, n'en consomme qu'environ $10\times 22=220$ heures par mois, ce qui laisse de la place pour un second service.
+\end{appli}
+
 \begin{synthese}
 Le {Blueprint} \texttt{render.yaml} décrit le service: offre, région, branche, commandes, page de santé et variables d'environnement; les secrets y sont marqués \texttt{sync: false} et saisis à la création. On crée le service par \emph{New}, \emph{Blueprint}, en n'autorisant l'accès qu'au dépôt du site. Le déploiement est réussi quand le service est \emph{Live} et que le site répond à son adresse en \texttt{onrender.com}; on vérifie alors la page de santé, les données affichées et l'avancement des collectes.
 \end{synthese}
@@ -490,6 +579,24 @@ git push                     # Render redéploie la version corrigée
 Travailler directement sur \texttt{main} convient à un projet mené seul. À plusieurs, chaque modification envoyée sur \texttt{main} étant aussitôt déployée, on préfère créer une \textbf{branche} par modification (\texttt{git switch -c nouvelle-page}), la publier, puis proposer de la fusionner dans \texttt{main} par une \textbf{demande de fusion} (\emph{pull request}) sur GitHub. La demande permet de relire et de discuter la modification avant qu'elle n'atteigne les visiteurs, et un workflow peut y lancer les tests automatiquement. La fusion acceptée, le déploiement suit comme à l'ordinaire.
 
 Pour une copie obtenue par bifurcation, la même logique permet de récupérer les améliorations du projet d'origine: GitHub propose de synchroniser la copie depuis sa page (\emph{Sync fork}), et l'on peut aussi, en local, déclarer le dépôt d'origine sous le nom \texttt{upstream} et fusionner ses nouveautés. Si les deux versions ont modifié les mêmes lignes, Git signale un \textbf{conflit}, qu'il faut résoudre à la main avant d'enregistrer la fusion.
+
+\subsubsection{Numéroter les versions}
+
+Quand un site est utilisé par d'autres, par exemple par des étudiants pendant un semestre, il devient utile de repérer les versions publiées. Git le permet par les \textbf{étiquettes} (\emph{tags}), qui donnent un nom durable à un commit, et GitHub par les releases, qui y associent une description des changements. La convention la plus répandue, le \textbf{versionnage sémantique}, numérote les versions par trois nombres, majeur, mineur et correctif: on augmente le correctif pour une correction qui ne change rien à l'usage, le mineur pour un ajout compatible avec l'existant, le majeur pour un changement qui oblige les utilisateurs à s'adapter, les nombres suivants repartant de zéro.
+
+Ces numéros servent à dater un incident (\og le problème apparaît depuis la version 1.5.0\fg), à revenir précisément à un état antérieur et à tenir un journal des modifications (\texttt{CHANGELOG.md}) qui explique aux utilisateurs ce qui a changé. Dans le fil rouge, la release \texttt{data} sert à stocker la base; les releases de versions s'en distinguent par leur nom, de la forme \texttt{v1.5.0}, et ne contiennent que le code.
+
+\begin{appli}
+Le site de veille est en version 1.4.2. On corrige une faute dans un titre de page: la version devient 1.4.3. On ajoute une nouvelle source de presse, sans rien changer au reste: 1.5.0. On modifie le format de la base publiée, si bien que les copies obtenues par bifurcation doivent adapter leur code: 2.0.0. Un utilisateur qui lit \og 2.0.0\fg{} sait, sans ouvrir le journal des modifications, qu'il doit lire les notes de version avant de synchroniser sa copie.
+\end{appli}
+
+\begin{codeia}[Étiqueter et publier une version]
+\begin{lstlisting}
+git tag -a v1.5.0 -m "Ajout d'une source de presse"   # étiquette annotée
+git push origin v1.5.0                                # publier l'étiquette
+gh release create v1.5.0 --generate-notes             # notes tirées des commits
+\end{lstlisting}
+\end{codeia}
 
 \begin{synthese}
 La boucle de travail est: modifier, tester, vérifier, enregistrer un commit, publier; Render redéploie et le robot utilise le nouveau code, sans toucher aux données. Pour revenir en arrière, \texttt{git revert} annule un commit sans réécrire l'historique, et Render permet de remettre en service un déploiement antérieur. À plusieurs, on travaille sur des {branches} fusionnées par des {demandes de fusion}, relues et testées avant d'atteindre \texttt{main}.

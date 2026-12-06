@@ -182,6 +182,16 @@ The two autocorrelograms are therefore read in this order:
 \item If both decrease without a clear cut-off, low-order ARMA$(p,q)$ models are tried, starting with the ARMA(1,1).
 \end{enumerate}
 
+\subsubsection{Parsimony and its limits}
+
+The appeal of an ARMA lies in its \textbf{parsimony}: two parameters are sometimes enough where a pure autoregressive model would require many more. An invertible ARMA(1,1) indeed admits the infinite autoregressive representation $X_t-\mu=\dsum{j\geq 1}{}\pi_j(X_{t-j}-\mu)+v_t$, with $\pi_j=(\phi+\theta)(-\theta)^{j-1}$, whose coefficients decrease only at the rate of $|\theta|$. Approximating this process by an AR$(p)$ requires more lags the closer $|\theta|$ is to 1, and each added lag is one more parameter to estimate, with the loss of precision that comes with it.
+
+\begin{appli}
+For the ARMA(1,1) $X_t=0{,}5X_{t-1}+v_t+0{,}4\,v_{t-1}$ studied above, the autoregressive coefficients are $\pi_1=0{,}9$, $\pi_2=-0{,}36$, $\pi_3=0{,}144$, $\pi_4\approx-0{,}058$ and $\pi_5\approx 0{,}023$. An AR(2) would neglect terms that are still clearly non-zero; one has to go up to an AR(4) for the neglected coefficients to fall below 0.03 in absolute value. The ARMA model describes the same dynamics with two parameters instead of four.
+\end{appli}
+
+Parsimony nevertheless has a limit: when the roots of the two polynomials are almost equal, the autoregressive and moving average parts almost cancel out. The process $X_t=0{,}5X_{t-1}+v_t-0{,}45\,v_{t-1}$, whose roots are 2 and about 2.22, has a first-order autocorrelation equal to $0{,}05\times 0{,}775/0{,}7525\approx 0{,}05$ and a variance barely larger than that of the white noise: it is almost indistinguishable from a white noise. Estimating such a model is unstable, since many pairs $(\phi,\theta)$ close to the line $\phi=-\theta$ describe almost the same series. When the estimates of $\phi$ and $\theta$ have opposite signs and similar absolute values, with large standard errors, a model of lower orders is tried, which information criteria often select (page \lien{6.2.4}).
+
 \subsection{The Box-Jenkins method}
 
 \subsubsection{The four steps}

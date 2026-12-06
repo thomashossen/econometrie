@@ -1,0 +1,12 @@
+% page 3.9.2
+La variance de la variable latente est fixée à 1 par convention, et non par hypothèse sur les données. Si la perturbation $u_i$ suivait une loi normale d'écart-type $\sigma$, on aurait $\P(Y_i=1)=\Phi(\textbf{x}_i^T\textbf{b}/\sigma)$: multiplier $\textbf{b}$ et $\sigma$ par un même nombre ne changerait aucune probabilité, si bien que seul le rapport $\textbf{b}/\sigma$ est identifiable à partir des observations. Fixer $\sigma=1$ choisit une unité de mesure pour la variable latente; c'est pourquoi les coefficients d'un probit ne se comparent qu'entre eux, ou à travers les probabilités qu'ils produisent.
+
+Le modèle s'estime par le maximum de vraisemblance. Les observations étant indépendantes, la log-vraisemblance s'écrit:
+$$\ell(\textbf{b})=\dsum{i=1}{n}\left[Y_i\ln\Phi(\textbf{x}_i^T\textbf{b})+(1-Y_i)\ln\left(1-\Phi(\textbf{x}_i^T\textbf{b})\right)\right]$$
+Cette fonction est concave, et l'algorithme de Newton-Raphson la maximise en quelques itérations, comme pour le logit (page \lien{3.9.4}). Les estimateurs obtenus sont convergents et asymptotiquement normaux, et leurs écarts-types se lisent dans la sortie du logiciel.
+
+L'effet marginal d'une variable continue est la dérivée de la probabilité, $\dfrac{\partial\P(Y_i=1)}{\partial x_{i,j}}=\varphi(\textbf{x}_i^T\textbf{b})\,b_j$, où $\varphi$ désigne la densité de la loi normale centrée réduite. Il est le plus fort lorsque l'indice est nul, où il vaut $\varphi(0)\,b_j\approx 0{,}399\,b_j$, soit environ $b_j/2{,}5$; pour le logit, le maximum vaut $\Lambda'(0)\,b_j=b_j/4$. Le rapport $0{,}399/0{,}25\approx 1{,}6$ explique celui des coefficients des deux modèles: pour produire le même effet maximal, un coefficient de logit doit être environ 1,6 fois plus grand qu'un coefficient de probit.
+
+\begin{appli}
+Avec $b_j=0{,}25$, l'effet marginal d'un individu d'indice $0{,}5$ vaut $\varphi(0{,}5)\times 0{,}25\approx 0{,}352\times 0{,}25\approx 0{,}088$, soit 8,8 points de probabilité par unité de $X_j$; la hausse effective calculée plus haut, 8,2 points, en est proche, la dérivée ne valant que pour de petites variations. Pour trois individus d'indices $-1$, $0{,}5$ et $2$, les densités valent $0{,}242$, $0{,}352$ et $0{,}054$: l'effet marginal moyen vaut $0{,}216\times 0{,}25\approx 0{,}054$, alors que l'effet calculé à l'indice moyen, $0{,}5$, vaut $0{,}088$. Les deux mesures diffèrent nettement dès que les individus se répartissent dans les queues de la distribution, et l'on précise toujours celle que l'on rapporte (page \lien{3.9.3}).
+\end{appli}

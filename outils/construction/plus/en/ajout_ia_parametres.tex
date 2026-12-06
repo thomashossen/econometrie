@@ -1,0 +1,43 @@
+% page IA2.3.1c
+Repetition penalties act on the scores of the \emph{tokens} before the draw. The score (\emph{logit}) $z_i$ of each candidate \emph{token} is reduced according to the number $c_i$ of its occurrences in the text already produced, following the rule below, used in particular by the OpenAI API:
+$$z_i'=z_i-\alpha_{\text{fréq}}\,c_i-\alpha_{\text{prés}}\,\mathds{1}_{\{c_i>0\}}$$
+The frequency penalty $\alpha_{\text{fréq}}$ grows with the number of repetitions, while the presence penalty $\alpha_{\text{prés}}$ applies only once, from the first occurrence. The probabilities are then recomputed by the softmax function (\lien{IA2.3.1b}), so that a small drop in score is enough to rebalance the draw.
+
+\begin{appli}
+A model is writing a report and has already used the word “important” three times, whose score is 2.0 when choosing the next word; its competitor “essential”, never used, has a score of 1.5. Without a penalty, “important” is $\mathrm{e}^{2{,}0-1{,}5}=\mathrm{e}^{0{,}5}\approx 1{,}65$ times more likely than “essential”. With a frequency penalty of 0.3 and a presence penalty of 0.5, its score falls to $2{,}0-0{,}3\times 3-0{,}5=0{,}6$, and the ratio is reversed: $\mathrm{e}^{0{,}6-1{,}5}=\mathrm{e}^{-0{,}9}\approx 0{,}41$. The model will now choose “essential” more often, and the text gains in variety. With penalties of 1 or 2, on the other hand, the technical term of the subject or the most common function words would become almost forbidden after a few uses, and the text would lose its coherence.
+\end{appli}
+
+The maximum length is sized from the expected answers. One measures the length of the answers obtained on about twenty representative trials, then sets the cap a little above the longest, for instance at one and a half times. When an answer is cut off by this cap, the API reports it: the stop reason (\texttt{finish\_reason} in the OpenAI API) is \texttt{length} instead of \texttt{stop}. A program must test this reason, otherwise it would treat a truncated answer as complete, for instance an unfinished JSON document that it could not read.
+
+\begin{appli}
+A service handles 20~000 requests per day; answers have 250 \emph{tokens} on average, at a price of 10 dollars per million \emph{tokens} produced. The output costs $20\,000\times 250\times 10/10^6=50$ dollars per day. Suppose that a badly written instruction sends 1~\% of the answers into a repetition loop up to the technical limit of the model, 8~000 \emph{tokens}: without a cap, these 200 answers alone cost $200\times 8\,000\times 10/10^6=16$ dollars per day, nearly a quarter of a bill that rises to 65,5 dollars. With a cap of 400 \emph{tokens}, they cost only $200\times 400\times 10/10^6=0{,}8$ dollar, and the stop reason \texttt{length} flags the anomaly in the logs.
+\end{appli}
+
+Other parameters complete this set of settings. \textbf{Stop sequences} (\emph{stop}) give one or more character strings whose appearance ends the generation, for instance an empty line after a short answer. The \textbf{response format} imposes a JSON output that conforms to a schema, which avoids having to repair a malformed output. The \textbf{number of answers} requested in a single call makes it possible to compare several proposals, but multiplies the \emph{tokens} produced, and therefore the cost, accordingly. Finally, \textbf{reasoning models} impose their own rules: several of them ignore or reject temperature and \emph{top-p}, and offer instead a \textbf{reasoning effort} setting, which sets the amount of internal reasoning, also billed, produced before the answer. One always checks in the model's documentation which parameters it accepts.
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|l|}
+\hline
+Parameter & What it controls & Starting point\\
+\hline
+Temperature & the randomness of the draw & 0 to 0.3 to extract, 0.7 to 1 to write\\
+\emph{Top-p} & the size of the nucleus of candidates & 1, or 0.9 if the temperature stays at 1\\
+Maximum length & the cap on output and cost & one and a half times the longest useful answer\\
+Penalties & repetitions & 0, then 0.1 to 0.5 for long texts\\
+Stop sequences & the end of the answer & according to the expected format\\
+Seed & reproducibility & fixed for tests and audits\\
+\hline
+\end{tabular}
+\normalsize
+\end{center}
+
+\begin{codeia}[Detecting an answer truncated by the length cap]
+\begin{lstlisting}
+choix = reponse.choices[0]
+if choix.finish_reason == "length":   # coupée par max_tokens
+    print("Réponse tronquée : relever le plafond ou raccourcir la demande")
+else:
+    texte = choix.message.content     # réponse complète
+\end{lstlisting}
+\end{codeia}

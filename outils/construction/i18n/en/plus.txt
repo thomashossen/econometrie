@@ -1254,6 +1254,81 @@ A few rules apply to all graphs:
 \item A logarithmic scale suits highly dispersed quantities, such as populations, incomes or prices.
 \item Pie charts, perspective effects and dual axes are avoided, as they distort reading.
 ⟨2⟩
+### ajout_ia_parametres.tex : 
+@@ 3d2b2ae9d3
+Repetition penalties act on the scores of the \emph{tokens} before the draw. The score (\emph{logit}) ⟨1⟩ of each candidate \emph{token} is reduced according to the number ⟨2⟩ of its occurrences in the text already produced, following the rule below, used in particular by the OpenAI API:
+@@ 14cf5756d2
+Repetition penalties act on the scores of the \emph{tokens} before the draw. The score (\emph{logit}) ⟨1⟩ of each candidate \emph{token} is reduced according to the number ⟨2⟩ of its occurrences in the text already produced, following the rule below, used in particular by the OpenAI API:
+@@ e3478704ee
+Repetition penalties act on the scores of the \emph{tokens} before the draw. The score (\emph{logit}) ⟨1⟩ of each candidate \emph{token} is reduced according to the number ⟨2⟩ of its occurrences in the text already produced, following the rule below, used in particular by the OpenAI API:
+@@ d260da23dc
+The frequency penalty ⟨1⟩ grows with the number of repetitions, while the presence penalty ⟨2⟩ applies only once, from the first occurrence. The probabilities are then recomputed by the softmax function (⟨3⟩), so that a small drop in score is enough to rebalance the draw.
+@@ 914ed13b10
+The frequency penalty ⟨1⟩ grows with the number of repetitions, while the presence penalty ⟨2⟩ applies only once, from the first occurrence. The probabilities are then recomputed by the softmax function (⟨3⟩), so that a small drop in score is enough to rebalance the draw.
+@@ cd85e9b4ea
+The frequency penalty ⟨1⟩ grows with the number of repetitions, while the presence penalty ⟨2⟩ applies only once, from the first occurrence. The probabilities are then recomputed by the softmax function (⟨3⟩), so that a small drop in score is enough to rebalance the draw.
+@@ 4b3f64b937
+⟨1⟩
+A model is writing a report and has already used the word “important” three times, whose score is 2.0 when choosing the next word; its competitor “essential”, never used, has a score of 1.5. Without a penalty, “important” is ⟨2⟩ times more likely than “essential”. With a frequency penalty of 0.3 and a presence penalty of 0.5, its score falls to ⟨3⟩, and the ratio is reversed: ⟨4⟩. The model will now choose “essential” more often, and the text gains in variety. With penalties of 1 or 2, on the other hand, the technical term of the subject or the most common function words would become almost forbidden after a few uses, and the text would lose its coherence.
+⟨5⟩
+@@ e80c9ee2df
+⟨1⟩
+A model is writing a report and has already used the word “important” three times, whose score is 2.0 when choosing the next word; its competitor “essential”, never used, has a score of 1.5. Without a penalty, “important” is ⟨2⟩ times more likely than “essential”. With a frequency penalty of 0.3 and a presence penalty of 0.5, its score falls to ⟨3⟩, and the ratio is reversed: ⟨4⟩. The model will now choose “essential” more often, and the text gains in variety. With penalties of 1 or 2, on the other hand, the technical term of the subject or the most common function words would become almost forbidden after a few uses, and the text would lose its coherence.
+⟨5⟩
+@@ 54317d9dec
+The maximum length is sized from the expected answers. One measures the length of the answers obtained on about twenty representative trials, then sets the cap a little above the longest, for instance at one and a half times. When an answer is cut off by this cap, the API reports it: the stop reason (\texttt{finish\_reason} in the OpenAI API) is \texttt{length} instead of \texttt{stop}. A program must test this reason, otherwise it would treat a truncated answer as complete, for instance an unfinished JSON document that it could not read.
+@@ aa611aa193
+The maximum length is sized from the expected answers. One measures the length of the answers obtained on about twenty representative trials, then sets the cap a little above the longest, for instance at one and a half times. When an answer is cut off by this cap, the API reports it: the stop reason (\texttt{finish\_reason} in the OpenAI API) is \texttt{length} instead of \texttt{stop}. A program must test this reason, otherwise it would treat a truncated answer as complete, for instance an unfinished JSON document that it could not read.
+@@ c78b8ba516
+⟨1⟩
+A service handles 20~000 requests per day; answers have 250 \emph{tokens} on average, at a price of 10 dollars per million \emph{tokens} produced. The output costs ⟨2⟩ dollars per day. Suppose that a badly written instruction sends 1~\% of the answers into a repetition loop up to the technical limit of the model, 8~000 \emph{tokens}: without a cap, these 200 answers alone cost ⟨3⟩ dollars per day, nearly a quarter of a bill that rises to 65,5 dollars. With a cap of 400 \emph{tokens}, they cost only ⟨4⟩ dollar, and the stop reason \texttt{length} flags the anomaly in the logs.
+⟨5⟩
+@@ 408c688dac
+⟨1⟩
+A service handles 20~000 requests per day; answers have 250 \emph{tokens} on average, at a price of 10 dollars per million \emph{tokens} produced. The output costs ⟨2⟩ dollars per day. Suppose that a badly written instruction sends 1~\% of the answers into a repetition loop up to the technical limit of the model, 8~000 \emph{tokens}: without a cap, these 200 answers alone cost ⟨3⟩ dollars per day, nearly a quarter of a bill that rises to 65,5 dollars. With a cap of 400 \emph{tokens}, they cost only ⟨4⟩ dollar, and the stop reason \texttt{length} flags the anomaly in the logs.
+⟨5⟩
+@@ 8c2c09a3a5
+Other parameters complete this set of settings. \textbf{Stop sequences} (\emph{stop}) give one or more character strings whose appearance ends the generation, for instance an empty line after a short answer. The \textbf{response format} imposes a JSON output that conforms to a schema, which avoids having to repair a malformed output. The \textbf{number of answers} requested in a single call makes it possible to compare several proposals, but multiplies the \emph{tokens} produced, and therefore the cost, accordingly. Finally, \textbf{reasoning models} impose their own rules: several of them ignore or reject temperature and \emph{top-p}, and offer instead a \textbf{reasoning effort} setting, which sets the amount of internal reasoning, also billed, produced before the answer. One always checks in the model's documentation which parameters it accepts.
+@@ 969c07d859
+Other parameters complete this set of settings. \textbf{Stop sequences} (\emph{stop}) give one or more character strings whose appearance ends the generation, for instance an empty line after a short answer. The \textbf{response format} imposes a JSON output that conforms to a schema, which avoids having to repair a malformed output. The \textbf{number of answers} requested in a single call makes it possible to compare several proposals, but multiplies the \emph{tokens} produced, and therefore the cost, accordingly. Finally, \textbf{reasoning models} impose their own rules: several of them ignore or reject temperature and \emph{top-p}, and offer instead a \textbf{reasoning effort} setting, which sets the amount of internal reasoning, also billed, produced before the answer. One always checks in the model's documentation which parameters it accepts.
+@@ eb9685c32a
+⟨1⟩
+⟨2⟩
+⟨3⟩
+⟨4⟩
+Parameter & What it controls & Starting point\\
+⟨5⟩
+Temperature & the randomness of the draw & 0 to 0.3 to extract, 0.7 to 1 to write\\
+\emph{Top-p} & the size of the nucleus of candidates & 1, or 0.9 if the temperature stays at 1\\
+Maximum length & the cap on output and cost & one and a half times the longest useful answer\\
+Penalties & repetitions & 0, then 0.1 to 0.5 for long texts\\
+Stop sequences & the end of the answer & according to the expected format\\
+Seed & reproducibility & fixed for tests and audits\\
+⟨6⟩
+⟨7⟩
+⟨8⟩
+⟨9⟩
+@@ 98469342ae
+⟨1⟩
+⟨2⟩
+⟨3⟩
+⟨4⟩
+Parameter & What it controls & Starting point\\
+⟨5⟩
+Temperature & the randomness of the draw & 0 to 0.3 to extract, 0.7 to 1 to write\\
+\emph{Top-p} & the size of the nucleus of candidates & 1, or 0.9 if the temperature stays at 1\\
+Maximum length & the cap on output and cost & one and a half times the longest useful answer\\
+Penalties & repetitions & 0, then 0.1 to 0.5 for long texts\\
+Stop sequences & the end of the answer & according to the expected format\\
+Seed & reproducibility & fixed for tests and audits\\
+⟨6⟩
+⟨7⟩
+⟨8⟩
+⟨9⟩
+@@ 44cf728d08
+⟨1⟩[Detecting an answer truncated by the length cap]
+@@ 9861915341
+⟨1⟩[Detecting an answer truncated by the length cap]
 ### ajout_ill_111.tex : 
 @@ 3b23705d7a
 ⟨1⟩
@@ -1589,6 +1664,29 @@ The covariance is positive: hot days are also the days with high sales. The corr
 @@ 381bcaebce
 The covariance is positive: hot days are also the days with high sales. The correlation coefficient is ⟨1⟩: the relation is almost linear.
 ⟨2⟩
+### ajout_ill_231.tex : 
+@@ 01007ad055
+The geometric point of view can be visualised in ⟨1⟩. The vector of observations ⟨2⟩ decomposes into its orthogonal projection ⟨3⟩ onto the plane ⟨4⟩ spanned by ⟨5⟩ and ⟨6⟩, and a vector of residuals ⟨7⟩, perpendicular to this plane, as the following diagram shows.
+@@ 913348dc7d
+The geometric point of view can be visualised in ⟨1⟩. The vector of observations ⟨2⟩ decomposes into its orthogonal projection ⟨3⟩ onto the plane ⟨4⟩ spanned by ⟨5⟩ and ⟨6⟩, and a vector of residuals ⟨7⟩, perpendicular to this plane, as the following diagram shows.
+@@ 2ccffe8526
+The geometric point of view can be visualised in ⟨1⟩. The vector of observations ⟨2⟩ decomposes into its orthogonal projection ⟨3⟩ onto the plane ⟨4⟩ spanned by ⟨5⟩ and ⟨6⟩, and a vector of residuals ⟨7⟩, perpendicular to this plane, as the following diagram shows.
+@@ c8355b0549
+Solving the system ⟨1⟩ amounts to looking for the foot of the perpendicular dropped from ⟨2⟩ onto the plane ⟨3⟩: it is the only point of the plane whose difference with ⟨4⟩ is orthogonal to both ⟨5⟩ and ⟨6⟩. The properties that follow, orthogonality of the residuals to ⟨7⟩ and decomposition of the variance by Pythagoras' theorem, are developed on page ⟨8⟩, and the interpretation of the coefficient of determination as the square of a cosine on page ⟨9⟩.
+@@ 1e6136c8eb
+Solving the system ⟨1⟩ amounts to looking for the foot of the perpendicular dropped from ⟨2⟩ onto the plane ⟨3⟩: it is the only point of the plane whose difference with ⟨4⟩ is orthogonal to both ⟨5⟩ and ⟨6⟩. The properties that follow, orthogonality of the residuals to ⟨7⟩ and decomposition of the variance by Pythagoras' theorem, are developed on page ⟨8⟩, and the interpretation of the coefficient of determination as the square of a cosine on page ⟨9⟩.
+@@ d841171e3c
+⟨1⟩
+On the data set (D), where ⟨2⟩ and ⟨3⟩, we have ⟨4⟩, ⟨5⟩, ⟨6⟩ and ⟨7⟩. The system obtained from the geometric point of view is therefore ⟨8⟩ and ⟨9⟩. The first equation gives ⟨10⟩; substituting into the second, ⟨11⟩, hence ⟨12⟩ and ⟨13⟩: these are exactly the least squares estimators ⟨14⟩ and ⟨15⟩. We deduce ⟨16⟩ and ⟨17⟩, and we check the two orthogonality conditions: ⟨18⟩ and ⟨19⟩.
+⟨20⟩
+@@ 7f6312b834
+⟨1⟩
+On the data set (D), where ⟨2⟩ and ⟨3⟩, we have ⟨4⟩, ⟨5⟩, ⟨6⟩ and ⟨7⟩. The system obtained from the geometric point of view is therefore ⟨8⟩ and ⟨9⟩. The first equation gives ⟨10⟩; substituting into the second, ⟨11⟩, hence ⟨12⟩ and ⟨13⟩: these are exactly the least squares estimators ⟨14⟩ and ⟨15⟩. We deduce ⟨16⟩ and ⟨17⟩, and we check the two orthogonality conditions: ⟨18⟩ and ⟨19⟩.
+⟨20⟩
+@@ 32136cbdc8
+The geometric point of view has a decisive advantage: nothing in the reasoning depends on the number of vectors that span the plane. With ⟨1⟩ explanatory variables, ⟨2⟩ is the orthogonal projection of ⟨3⟩ onto the subspace spanned by ⟨4⟩, and the normal equations still express the orthogonality of the residuals to each of these vectors. This is why the multiple linear model is presented in this form from the outset in chapter~⟨5⟩, where the projection is written with a projection matrix (page ⟨6⟩).
+@@ 5001fab712
+The geometric point of view has a decisive advantage: nothing in the reasoning depends on the number of vectors that span the plane. With ⟨1⟩ explanatory variables, ⟨2⟩ is the orthogonal projection of ⟨3⟩ onto the subspace spanned by ⟨4⟩, and the normal equations still express the orthogonality of the residuals to each of these vectors. This is why the multiple linear model is presented in this form from the outset in chapter~⟨5⟩, where the projection is written with a projection matrix (page ⟨6⟩).
 ### ajout_ill_232.tex : 
 @@ c7db9352c5
 \subsubsection{Analysis of variance on an example}
@@ -1898,6 +1996,35 @@ The quarterly sales of a shop are estimated by ⟨2⟩, where ⟨3⟩ is time an
 ⟨1⟩
 The quarterly sales of a shop are estimated by ⟨2⟩, where ⟨3⟩ is time and ⟨4⟩, ⟨5⟩ and ⟨6⟩ the indicators of quarters 2 to 4; the first quarter serves as reference, and therefore has no indicator. At equal trend, sales exceed those of the first quarter by 15 in the second and by 30 in the third, and fall short of them by 10 in the fourth. The gap between two quarters other than the reference is read by difference: the third exceeds the second by ⟨7⟩.
 ⟨8⟩
+### ajout_ill_392.tex : 
+@@ 0e3ad13602
+The variance of the latent variable is set to 1 by convention, not by an assumption about the data. If the disturbance ⟨1⟩ followed a normal distribution with standard deviation ⟨2⟩, we would have ⟨3⟩: multiplying ⟨4⟩ and ⟨5⟩ by the same number would change no probability, so that only the ratio ⟨6⟩ can be identified from the observations. Setting ⟨7⟩ chooses a unit of measurement for the latent variable; this is why probit coefficients can only be compared with one another, or through the probabilities they produce.
+@@ 7899c1f464
+The variance of the latent variable is set to 1 by convention, not by an assumption about the data. If the disturbance ⟨1⟩ followed a normal distribution with standard deviation ⟨2⟩, we would have ⟨3⟩: multiplying ⟨4⟩ and ⟨5⟩ by the same number would change no probability, so that only the ratio ⟨6⟩ can be identified from the observations. Setting ⟨7⟩ chooses a unit of measurement for the latent variable; this is why probit coefficients can only be compared with one another, or through the probabilities they produce.
+@@ 2db57860a0
+The variance of the latent variable is set to 1 by convention, not by an assumption about the data. If the disturbance ⟨1⟩ followed a normal distribution with standard deviation ⟨2⟩, we would have ⟨3⟩: multiplying ⟨4⟩ and ⟨5⟩ by the same number would change no probability, so that only the ratio ⟨6⟩ can be identified from the observations. Setting ⟨7⟩ chooses a unit of measurement for the latent variable; this is why probit coefficients can only be compared with one another, or through the probabilities they produce.
+@@ a87686eadc
+The model is estimated by maximum likelihood. Since the observations are independent, the log-likelihood is:
+@@ 0aab88c855
+The model is estimated by maximum likelihood. Since the observations are independent, the log-likelihood is:
+@@ de1cb37bde
+This function is concave, and the Newton-Raphson algorithm maximises it in a few iterations, as for the logit (page ⟨1⟩). The resulting estimators are consistent and asymptotically normal, and their standard errors can be read in the software output.
+@@ 4d0232b795
+This function is concave, and the Newton-Raphson algorithm maximises it in a few iterations, as for the logit (page ⟨1⟩). The resulting estimators are consistent and asymptotically normal, and their standard errors can be read in the software output.
+@@ 16df062e48
+This function is concave, and the Newton-Raphson algorithm maximises it in a few iterations, as for the logit (page ⟨1⟩). The resulting estimators are consistent and asymptotically normal, and their standard errors can be read in the software output.
+@@ 4e55a90c03
+The marginal effect of a continuous variable is the derivative of the probability, ⟨1⟩, where ⟨2⟩ denotes the density of the standard normal distribution. It is largest when the index is zero, where it equals ⟨3⟩, that is about ⟨4⟩; for the logit, the maximum is ⟨5⟩. The ratio ⟨6⟩ explains the ratio between the coefficients of the two models: to produce the same maximum effect, a logit coefficient must be about 1.6 times larger than a probit coefficient.
+@@ ab3757f4bf
+The marginal effect of a continuous variable is the derivative of the probability, ⟨1⟩, where ⟨2⟩ denotes the density of the standard normal distribution. It is largest when the index is zero, where it equals ⟨3⟩, that is about ⟨4⟩; for the logit, the maximum is ⟨5⟩. The ratio ⟨6⟩ explains the ratio between the coefficients of the two models: to produce the same maximum effect, a logit coefficient must be about 1.6 times larger than a probit coefficient.
+@@ 2c50648783
+⟨1⟩
+With ⟨2⟩, the marginal effect for an individual with index ⟨3⟩ is ⟨4⟩, that is 8.8 points of probability per unit of ⟨5⟩; the actual increase computed above, 8.2 points, is close to it, since the derivative only holds for small changes. For three individuals with indices ⟨6⟩, ⟨7⟩ and ⟨8⟩, the densities are ⟨9⟩, ⟨10⟩ and ⟨11⟩: the average marginal effect is ⟨12⟩, whereas the effect computed at the mean index, ⟨13⟩, is ⟨14⟩. The two measures differ markedly as soon as individuals are spread in the tails of the distribution, and one always states which one is reported (page ⟨15⟩).
+⟨16⟩
+@@ 12f9c9e2f9
+⟨1⟩
+With ⟨2⟩, the marginal effect for an individual with index ⟨3⟩ is ⟨4⟩, that is 8.8 points of probability per unit of ⟨5⟩; the actual increase computed above, 8.2 points, is close to it, since the derivative only holds for small changes. For three individuals with indices ⟨6⟩, ⟨7⟩ and ⟨8⟩, the densities are ⟨9⟩, ⟨10⟩ and ⟨11⟩: the average marginal effect is ⟨12⟩, whereas the effect computed at the mean index, ⟨13⟩, is ⟨14⟩. The two measures differ markedly as soon as individuals are spread in the tails of the distribution, and one always states which one is reported (page ⟨15⟩).
+⟨16⟩
 ### ajout_ill_413.tex : 
 @@ 163bbbd9c9
 \subsubsection{A test on a mean}

@@ -1,0 +1,25 @@
+% page 2.3.1
+The geometric point of view can be visualised in $\R^n$. The vector of observations $\textbf{Y}$ decomposes into its orthogonal projection $\widehat{\textbf{Y}}$ onto the plane $\mathcal P$ spanned by $\textbf{1}$ and $\textbf{X}$, and a vector of residuals $\widehat{\textbf{u}}=\textbf{Y}-\widehat{\textbf{Y}}$, perpendicular to this plane, as the following diagram shows.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm, y=1cm]
+\fill[chapa!12] (-0.6,-0.7) -- (4.6,-0.7) -- (5.9,1.7) -- (0.7,1.7) -- cycle;
+\node[chapa, font=\small] at (5.3,-0.35) {$\mathcal P$};
+\draw[->, >=stealth, thick] (0.6,0.2) -- (2.4,0.2) node[below] {$\textbf{1}$};
+\draw[->, >=stealth, thick] (0.6,0.2) -- (1.5,1.25) node[above left] {$\textbf{X}$};
+\draw[->, >=stealth, very thick, chapa] (0.6,0.2) -- (4,0.9) node[below right] {$\widehat{\textbf{Y}}$};
+\draw[->, >=stealth, very thick] (0.6,0.2) -- (4,3.4) node[above] {$\textbf{Y}$};
+\draw[->, >=stealth, thick, chapc] (4,0.9) -- (4,3.4);
+\node[chapc, right] at (4,2.15) {$\widehat{\textbf{u}}$};
+\draw (4,1.15) -- (3.755,1.1) -- (3.755,0.85);
+\node[below left] at (0.6,0.2) {$\textbf{0}$};
+\end{tikzpicture}
+\end{center}
+
+Solving the system $(S)$ amounts to looking for the foot of the perpendicular dropped from $\textbf{Y}$ onto the plane $\mathcal P$: it is the only point of the plane whose difference with $\textbf{Y}$ is orthogonal to both $\textbf{1}$ and $\textbf{X}$. The properties that follow, orthogonality of the residuals to $\widehat{\textbf{Y}}$ and decomposition of the variance by Pythagoras' theorem, are developed on page \lien{2.3.2}, and the interpretation of the coefficient of determination as the square of a cosine on page \lien{2.3.3}.
+
+\begin{appli}
+On the data set (D), where $\textbf{X}=(1,2,3,4,5)$ and $\textbf{Y}=(3,5,4,7,6)$, we have $\dsum{i=1}{5}X_i=15$, $\dsum{i=1}{5}X_i^2=55$, $\dsum{i=1}{5}Y_i=25$ and $\dsum{i=1}{5}X_iY_i=83$. The system obtained from the geometric point of view is therefore $5\alpha+15\beta=25$ and $15\alpha+55\beta=83$. The first equation gives $\alpha=5-3\beta$; substituting into the second, $75+10\beta=83$, hence $\beta=0{,}8$ and $\alpha=2{,}6$: these are exactly the least squares estimators $\widehat{b}$ and $\widehat{a}$. We deduce $\widehat{\textbf{Y}}=(3{,}4;\,4{,}2;\,5;\,5{,}8;\,6{,}6)$ and $\widehat{\textbf{u}}=(-0{,}4;\,0{,}8;\,-1;\,1{,}2;\,-0{,}6)$, and we check the two orthogonality conditions: $\left<\widehat{\textbf{u}},\textbf{1}\right>=-0{,}4+0{,}8-1+1{,}2-0{,}6=0$ and $\left<\widehat{\textbf{u}},\textbf{X}\right>=-0{,}4+1{,}6-3+4{,}8-3=0$.
+\end{appli}
+
+The geometric point of view has a decisive advantage: nothing in the reasoning depends on the number of vectors that span the plane. With $k$ explanatory variables, $\widehat{\textbf{Y}}$ is the orthogonal projection of $\textbf{Y}$ onto the subspace spanned by $\textbf{1},\textbf{X}_1,\ldots,\textbf{X}_k$, and the normal equations still express the orthogonality of the residuals to each of these vectors. This is why the multiple linear model is presented in this form from the outset in chapter~\lien{3}, where the projection is written with a projection matrix (page \lien{3.2.3}).

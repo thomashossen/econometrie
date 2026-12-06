@@ -1490,3 +1490,230 @@ Le ratio est au moins égal à 0,8 : la règle des quatre cinquièmes ne signale
  Les valeurs prédictives positives valent \\( ⟶  The positive predictive values are \\(
  ; les taux de vrais positifs sont égaux, l’égalité des chances est respectée. ⟶ ; the true positive rates are equal, equal opportunity is met.
  ; les taux de vrais positifs diffèrent, l’égalité des chances n’est pas respectée. ⟶ ; the true positive rates differ, equal opportunity is not met.
+## décembre 2026 (6 c) : entraînements d’économétrie 6 et d’économétrie appliquée, figures d’IA responsable et d’analyse factorielle
+Biais d’atténuation dû à une erreur de mesure ⟶ Attenuation bias due to measurement error
+Dans le modèle \\(Y_i=a+bX_i^*+u_i\\), avec \\(b= ⟶ In the model \\(Y_i=a+bX_i^*+u_i\\), with \\(b=
+\\), la variable \\(X_i^*\\) est observée avec une erreur : on dispose de \\(X_i=X_i^*+e_i\\), où \\(e_i\\) est indépendante de \\(X_i^*\\) et de \\(u_i\\). On a \\(\\text{\\textbf{Var}}(X_i^*)= ⟶ \\), the variable \\(X_i^*\\) is observed with an error: one observes \\(X_i=X_i^*+e_i\\), where \\(e_i\\) is independent of \\(X_i^*\\) and of \\(u_i\\). We have \\(\\text{\\textbf{Var}}(X_i^*)=
+\\) et \\(\\text{\\textbf{Var}}(e_i)= ⟶ \\) and \\(\\text{\\textbf{Var}}(e_i)=
+\\). Calculer le facteur d’atténuation et la limite en probabilité de l’estimateur des moindres carrés de la régression de \\(Y\\) sur \\(X\\). ⟶ \\). Compute the attenuation factor and the probability limit of the least squares estimator of the regression of \\(Y\\) on \\(X\\).
+L’erreur de mesure rend le régresseur endogène, car \\(X_i\\) est corrélé avec la perturbation \\(u_i-be_i\\) du modèle écrit en fonction de \\(X_i\\). L’estimateur est biaisé vers zéro, même avec un très grand échantillon. ⟶ The measurement error makes the regressor endogenous, since \\(X_i\\) is correlated with the disturbance \\(u_i-be_i\\) of the model written in terms of \\(X_i\\). The estimator is biased towards zero, even with a very large sample.
+Biais de variable omise ⟶ Omitted variable bias
+Le vrai modèle est \\(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\\), avec \\(b_1= ⟶ The true model is \\(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\\), with \\(b_1=
+\\) et \\(b_2= ⟶ \\) and \\(b_2=
+\\), et les perturbations sont exogènes. On régresse pourtant \\(Y\\) sur \\(X_1\\) seule. Sachant que \\(\\text{\\textbf{Var}}(X_1)= ⟶ \\), and the disturbances are exogenous. Yet \\(Y\\) is regressed on \\(X_1\\) alone. Given that \\(\\text{\\textbf{Var}}(X_1)=
+\\) et \\(\\text{\\textbf{Cov}}(X_1,X_2)= ⟶ \\) and \\(\\text{\\textbf{Cov}}(X_1,X_2)=
+\\), calculer la limite en probabilité de l’estimateur de \\(b_1\\). ⟶ \\), compute the probability limit of the estimator of \\(b_1\\).
+La variable omise passe dans la perturbation, qui devient corrélée avec \\(X_1\\) : le biais a le signe du produit de \\(b_2\\) et de la covariance entre les deux régresseurs, ici  ⟶ The omitted variable moves into the disturbance, which becomes correlated with \\(X_1\\): the bias has the sign of the product of \\(b_2\\) and of the covariance between the two regressors, here 
+positif ⟶ positive
+négatif ⟶ negative
+Estimateur des variables instrumentales ⟶ Instrumental variables estimator
+Sur un échantillon, on obtient les covariances empiriques \\(\\widetilde{\\textbf{Cov}}(\\textbf{Z},\\textbf{Y})= ⟶ On a sample, the following empirical covariances are obtained: \\(\\widetilde{\\textbf{Cov}}(\\textbf{Z},\\textbf{Y})=
+\\) et la variance \\(\\widetilde{\\textbf{Var}}(\\textbf{X})= ⟶ \\), and the variance \\(\\widetilde{\\textbf{Var}}(\\textbf{X})=
+\\). Calculer l’estimateur des moindres carrés et l’estimateur des variables instrumentales de la pente, avec l’instrument \\(Z\\). ⟶ \\). Compute the least squares estimator and the instrumental variables estimator of the slope, with the instrument \\(Z\\).
+\\widehat{b}_{\\text{MCO}} ⟶ \\widehat{b}_{\\text{OLS}}
+\\widehat{b}_{\\text{VI}} ⟶ \\widehat{b}_{\\text{IV}}
+\\[\\widehat{b}_{\\text{MCO}}=\\frac{ ⟶ \\[\\widehat{b}_{\\text{OLS}}=\\frac{
+\\qquad\\widehat{b}_{\\text{VI}}=\\frac{\\widetilde{\\textbf{Cov}}(\\textbf{Z},\\textbf{Y})}{\\widetilde{\\textbf{Cov}}(\\textbf{Z},\\textbf{X})}=\\frac{ ⟶ \\qquad\\widehat{b}_{\\text{IV}}=\\frac{\\widetilde{\\textbf{Cov}}(\\textbf{Z},\\textbf{Y})}{\\widetilde{\\textbf{Cov}}(\\textbf{Z},\\textbf{X})}=\\frac{
+L’écart entre les deux estimateurs suggère que \\(X\\) est endogène : l’estimateur des moindres carrés est alors biaisé, tandis que l’estimateur des variables instrumentales reste convergent si l’instrument est exogène et corrélé avec \\(X\\). ⟶ The gap between the two estimators suggests that \\(X\\) is endogenous: the least squares estimator is then biased, whereas the instrumental variables estimator remains consistent if the instrument is exogenous and correlated with \\(X\\).
+Premier étage des doubles moindres carrés ⟶ First stage of two-stage least squares
+Avec un seul instrument \\(Z\\) et un seul régresseur endogène \\(X\\), la régression de \\(X\\) sur \\(Z\\) (premier étage) donne un coefficient \\(\\widehat{\\pi}= ⟶ With a single instrument \\(Z\\) and a single endogenous regressor \\(X\\), the regression of \\(X\\) on \\(Z\\) (first stage) gives a coefficient \\(\\widehat{\\pi}=
+\\), d’écart-type \\( ⟶ \\), with standard error \\(
+\\), et la régression de \\(Y\\) sur \\(Z\\) (forme réduite) un coefficient \\(\\widehat{\\gamma}= ⟶ \\), and the regression of \\(Y\\) on \\(Z\\) (reduced form) a coefficient \\(\\widehat{\\gamma}=
+\\). Calculer la statistique de Fisher du premier étage et l’estimateur des doubles moindres carrés, et dire si l’instrument est faible. ⟶ \\). Compute the first-stage Fisher statistic and the two-stage least squares estimator, and state whether the instrument is weak.
+Instrument ⟶ Instrument
+faible (F < 10) ⟶ weak (F < 10)
+non faible (F ≥ 10) ⟶ not weak (F ≥ 10)
+Avec un seul instrument, la statistique de Fisher du premier étage est le carré de la statistique de Student de \\(\\widehat{\\pi}\\).  ⟶ With a single instrument, the first-stage Fisher statistic is the square of the Student statistic of \\(\\widehat{\\pi}\\). 
+Elle est inférieure à la règle empirique de 10 : l’instrument est faible, et l’estimateur des doubles moindres carrés risque d’être biaisé vers celui des moindres carrés, avec une inférence peu fiable. ⟶ It is below the rule of thumb of 10: the instrument is weak, and the two-stage least squares estimator may be biased towards the least squares estimator, with unreliable inference.
+Elle dépasse la règle empirique de 10 : l’instrument n’est pas faible. ⟶ It exceeds the rule of thumb of 10: the instrument is not weak.
+ L’estimateur des doubles moindres carrés est ici le rapport de la forme réduite au premier étage. ⟶  The two-stage least squares estimator is here the ratio of the reduced form to the first stage.
+Maximum de vraisemblance et test du rapport de vraisemblance ⟶ Maximum likelihood and likelihood ratio test
+\\) clients, \\( ⟶ \\) customers, \\(
+\\) ont répondu favorablement à une offre ; on modélise chaque réponse par une loi de Bernoulli de paramètre \\(p\\). Calculer l’estimateur du maximum de vraisemblance de \\(p\\), son écart-type estimé, et la statistique du rapport de vraisemblance pour tester \\(H_0\\colon p= ⟶ \\) responded favourably to an offer; each answer is modelled by a Bernoulli distribution with parameter \\(p\\). Compute the maximum likelihood estimator of \\(p\\), its estimated standard error, and the likelihood ratio statistic to test \\(H_0\\colon p=
+\\) au niveau de 5 %. ⟶ \\) at the 5% level.
+\\text{écart-type} ⟶ \\text{standard deviation}
+\\text{écart-type estimé} ⟶ \\text{standard error}
+Sous \\(H_0\\), la statistique suit asymptotiquement une loi du \\(\\chi^2\\) à un degré de liberté, de quantile d’ordre 95 % égal à 3,841 :  ⟶ Under \\(H_0\\), the statistic asymptotically follows a \\(\\chi^2\\) distribution with one degree of freedom, whose 95% quantile is 3.841: 
+on rejette \\(H_0\\). ⟶ \\(H_0\\) is rejected.
+on ne rejette pas \\(H_0\\). ⟶ \\(H_0\\) is not rejected.
+Test de Wald d’égalité de deux coefficients ⟶ Wald test of equality of two coefficients
+Une régression estimée sur un grand échantillon donne \\(\\widehat{b}_1= ⟶ A regression estimated on a large sample gives \\(\\widehat{b}_1=
+\\) et \\(\\widehat{b}_2= ⟶ \\) and \\(\\widehat{b}_2=
+\\), avec des variances estimées \\( ⟶ \\), with estimated variances \\(
+\\) et une covariance estimée \\( ⟶ \\) and an estimated covariance \\(
+\\). Calculer la statistique de Wald du test de \\(H_0\\colon b_1=b_2\\) et conclure au niveau de 5 %. ⟶ \\). Compute the Wald statistic of the test of \\(H_0\\colon b_1=b_2\\) and conclude at the 5% level.
+Sous \\(H_0\\), \\(W\\) suit asymptotiquement une loi du \\(\\chi^2\\) à un degré de liberté (une seule contrainte) :  ⟶ Under \\(H_0\\), \\(W\\) asymptotically follows a \\(\\chi^2\\) distribution with one degree of freedom (a single constraint): 
+avec \\(W>3{,}841\\), on rejette l’égalité des deux coefficients. ⟶ with \\(W>3.841\\), the equality of the two coefficients is rejected.
+avec \\(W\\leq 3{,}841\\), on ne rejette pas l’égalité des deux coefficients. ⟶ with \\(W\\leq 3.841\\), the equality of the two coefficients is not rejected.
+Moyenne, médiane et écart-type d’une série ⟶ Mean, median and standard deviation of a series
+Sept rendements horaires valent, en pourcents, \\( ⟶ Seven hourly returns are, in percent, \\(
+\\). Calculer leur moyenne, leur médiane et leur écart-type, tel que le calculent les fonctions \\(\\texttt{sd}\\) de R et \\(\\texttt{std}\\) de pandas (avec le diviseur \\(n-1\\)). ⟶ \\). Compute their mean, their median and their standard deviation, as computed by the functions \\(\\texttt{sd}\\) in R and \\(\\texttt{std}\\) in pandas (with divisor \\(n-1\\)).
+\\text{médiane} ⟶ \\text{median}
+\\text{moyenne} ⟶ \\text{mean}
+Rangées par ordre croissant, les valeurs sont \\( ⟶ In increasing order, the values are \\(
+\\) : la médiane est la quatrième,  ⟶ \\): the median is the fourth, 
+La moyenne et la médiane diffèrent nettement : une valeur extrême tire la moyenne, ce qui justifie de toujours regarder les deux. ⟶ The mean and the median differ markedly: an extreme value pulls the mean, which is why both should always be examined.
+La moyenne et la médiane sont proches : la série ne comporte pas de valeur extrême marquée. ⟶ The mean and the median are close: the series has no marked extreme value.
+Lire une ligne de la sortie d’une régression ⟶ Reading one line of a regression output
+La sortie de la fonction \\(\\texttt{lm}\\) d’une régression à \\(k= ⟶ The output of the \\(\\texttt{lm}\\) function for a regression with \\(k=
+\\) variables explicatives estimée sur \\(n= ⟶ \\) explanatory variables estimated on \\(n=
+\\) observations indique, pour le coefficient d’une variable, l’estimation  ⟶ \\) observations shows, for the coefficient of one variable, the estimate 
+ et l’erreur-type  ⟶  and the standard error 
+. Calculer la statistique de Student et la borne inférieure de l’intervalle de confiance à 95 %, puis conclure sur la significativité au niveau de 5 %. ⟶ . Compute the Student statistic and the lower bound of the 95% confidence interval, then conclude on significance at the 5% level.
+On a \\(|t|>t_{0{,}025}\\) : le coefficient est significativement différent de zéro, et l’intervalle de confiance ne contient pas 0. ⟶ We have \\(|t|>t_{0.025}\\): the coefficient is significantly different from zero, and the confidence interval does not contain 0.
+On a \\(|t|\\leq t_{0{,}025}\\) : le coefficient n’est pas significativement différent de zéro, et l’intervalle de confiance contient 0. ⟶ We have \\(|t|\\leq t_{0.025}\\): the coefficient is not significantly different from zero, and the confidence interval contains 0.
+ La colonne \\(\\texttt{Pr(>|t|)}\\) de la sortie donne directement la probabilité critique correspondante. ⟶  The \\(\\texttt{Pr(>|t|)}\\) column of the output gives the corresponding p-value directly.
+\\qquad t_{0{,}025}( ⟶ \\qquad t_{0.025}(
+Rendements logarithmiques d’une série de cours ⟶ Log returns of a price series
+Le cours de clôture d’une cryptomonnaie vaut successivement  ⟶ The closing price of a cryptocurrency is successively 
+ dollars. Calculer, en pourcents, les trois rendements logarithmiques \\(r_t=100\\ln(P_t/P_{t-1})\\), puis le rendement logarithmique sur l’ensemble de la période. ⟶  dollars. Compute, in percent, the three log returns \\(r_t=100\\ln(P_t/P_{t-1})\\), then the log return over the whole period.
+\\text{total} ⟶ \\text{total}
+Les rendements logarithmiques s’additionnent : \\( ⟶ Log returns add up: \\(
+\\), qui est bien \\(100\\ln( ⟶ \\), which is indeed \\(100\\ln(
+)\\). C’est l’une des raisons pour lesquelles on étudie les rendements plutôt que les cours, qui ne sont en général pas stationnaires. ⟶ )\\). This is one of the reasons why returns rather than prices, which are generally not stationary, are studied.
+Bandes de Bollinger ⟶ Bollinger bands
+Les cinq derniers cours de clôture valent  ⟶ The last five closing prices are 
+ dollars. Calculer la moyenne mobile sur ces cinq périodes, puis les bandes de Bollinger supérieure et inférieure, à deux écarts-types, l’écart-type étant calculé avec le diviseur 5. ⟶  dollars. Compute the moving average over these five periods, then the upper and lower Bollinger bands, at two standard deviations, the standard deviation being computed with divisor 5.
+\\text{bande supérieure} ⟶ \\text{upper band}
+\\text{bande inférieure} ⟶ \\text{lower band}
+Le dernier cours,  ⟶ The last price, 
+dépasse la bande supérieure ⟶ exceeds the upper band
+passe sous la bande inférieure ⟶ falls below the lower band
+reste entre les deux bandes ⟶ stays between the two bands
+. Les bandes s’écartent quand la volatilité augmente et se resserrent quand elle diminue. ⟶ . The bands widen when volatility increases and narrow when it decreases.
+Indice de force relative (RSI) ⟶ Relative strength index (RSI)
+Sur les  ⟶ Over the last 
+ dernières périodes, la moyenne mobile exponentielle des hausses de prix vaut  ⟶  periods, the exponential moving average of price rises is 
+ dollars, celle des baisses  ⟶  dollars, and that of price falls 
+ dollars. Calculer le RSI d’ordre  ⟶  dollars. Compute the RSI of order 
+ et dire dans quelle zone se trouve le marché, avec les bornes du cours. ⟶  and say which zone the market is in, using the bounds of the course.
+Zone ⟶ Zone
+sur-achat ⟶ overbought
+neutre ⟶ neutral
+sur-vente ⟶ oversold
+Pour \\(T= ⟶ For \\(T=
+\\), les bornes de sur-achat et de sur-vente valent  ⟶ \\), the overbought and oversold bounds are 
+ % et  ⟶ % and 
+le marché est en zone de sur-achat. ⟶ the market is in the overbought zone.
+le marché est en zone de sur-vente. ⟶ the market is in the oversold zone.
+le marché est en zone neutre. ⟶ the market is in the neutral zone.
+Seuil de rentabilité d’une position, frais compris ⟶ Break-even of a position, fees included
+Une plateforme prélève une commission de  ⟶ A platform charges a fee of 
+ % sur chaque ordre, à l’achat comme à la revente. Calculer, en pourcents, la hausse du cours nécessaire pour qu’un aller-retour ne fasse pas perdre d’argent. ⟶ % on each order, both when buying and when selling. Compute, in percent, the price rise needed for a round trip not to lose money.
+Il faut une hausse d’environ  ⟶ A rise of about 
+ % du cours, un peu plus que le double de la commission : une stratégie qui vise des gains de cet ordre à chaque opération ne couvre même pas ses frais. ⟶ % in the price is needed, slightly more than twice the fee: a strategy that aims for gains of this order on each trade does not even cover its fees.
+VaR et expected shortfall sous hypothèse gaussienne ⟶ VaR and expected shortfall under a Gaussian assumption
+La performance journalière d’une stratégie suit approximativement une loi normale de moyenne  ⟶ The daily performance of a strategy approximately follows a normal distribution with mean 
+ % et d’écart-type  ⟶ % and standard deviation 
+ %. Calculer, en pourcents, la VaR à 95 %, c’est-à-dire le quantile d’ordre 5 % de la performance, et l’expected shortfall associée, sachant que \\(z_{0{,}05}=1{,}645\\) et que la moyenne d’une loi normale centrée réduite au-delà de ce quantile vaut 2,063 en valeur absolue. Traduire la VaR en euros pour un capital de  ⟶ %. Compute, in percent, the 95% VaR, that is the 5% quantile of the performance, and the associated expected shortfall, given that \\(z_{0.05}=1.645\\) and that the mean of a standard normal distribution beyond this quantile is 2.063 in absolute value. Express the VaR in euros for a capital of 
+ euros. ⟶  euros.
+\\text{VaR (euros)} ⟶ \\text{VaR (euros)}
+\\[\\text{VaR}_{95\\,\\%}=\\mu-1{,}645\\,\\sigma= ⟶ \\[\\text{VaR}_{95\\,\\%}=\\mu-1.645\\,\\sigma=
+-1{,}645\\times  ⟶ -1.645\\times 
+\\,\\%\\qquad\\text{ES}=\\mu-2{,}063\\,\\sigma\\approx  ⟶ \\,\\%\\qquad\\text{ES}=\\mu-2.063\\,\\sigma\\approx 
+Sur un capital de  ⟶ On a capital of 
+ euros, la stratégie ne devrait pas perdre plus de  ⟶  euros, the strategy should not lose more than 
+ euros en une journée dans 95 % des cas ; les jours où ce seuil est franchi, la perte moyenne atteint  ⟶  euros in one day in 95% of cases; on the days when this threshold is crossed, the average loss reaches 
+ euros. Les performances réelles ayant souvent des queues plus épaisses que la loi normale, la VaR historique du cours est en général plus prudente. ⟶  euros. Since actual performances often have fatter tails than the normal distribution, the historical VaR of the course is generally more prudent.
+Groupe A ⟶ Group A
+Groupe B ⟶ Group B
+<div data-tab></div><div class="fi-petit" style="margin-top:8px">Ratio d’impact disparate</div><div class="fi-grand" data-r style="font-size:24px"></div><div class="fi-petit" data-m style="margin-top:6px"></div> ⟶ <div data-tab></div><div class="fi-petit" style="margin-top:8px">Disparate impact ratio</div><div class="fi-grand" data-r style="font-size:24px"></div><div class="fi-petit" data-m style="margin-top:6px"></div>
+Seuil du groupe A ⟶ Threshold of group A
+Seuil du groupe B ⟶ Threshold of group B
+Même seuil pour les deux groupes → ⟶ Same threshold for both groups →
+Même valeur prédictive positive → ⟶ Same positive predictive value →
+Même taux de sélection → ⟶ Same selection rate →
+Distributions des scores des deux groupes et seuils de décision ⟶ Score distributions of the two groups and decision thresholds
+ % de positifs) ⟶ % positives)
+retenus → ⟶ selected →
+méritent la décision ⟶ deserve the decision
+ne la méritent pas ⟶ do not deserve it
+Taux de sélection ⟶ Selection rate
+Taux de vrais positifs ⟶ True positive rate
+Taux de faux positifs ⟶ False positive rate
+Valeur prédictive positive ⟶ Positive predictive value
+Égalité des chances : oui. ⟶ Equal opportunity: yes.
+Égalité des chances : non. ⟶ Equal opportunity: no.
+Parité prédictive : oui. ⟶ Predictive parity: yes.
+Parité prédictive : non. ⟶ Predictive parity: no.
+Règle des quatre cinquièmes : respectée. ⟶ Four-fifths rule: met.
+Règle des quatre cinquièmes : non respectée. ⟶ Four-fifths rule: not met.
+Deux groupes reçoivent les scores d’un même classifieur, de même qualité pour tous : chez les individus qui méritent la décision favorable (bleu), le score suit une loi normale de moyenne 1, chez les autres (orange) une loi normale de moyenne −1. Seule la proportion de positifs diffère, 50 % dans le groupe A et 30 % dans le groupe B. Les boutons ajustent le seuil du groupe B : un seuil commun égalise les taux de vrais et de faux positifs, mais pas les valeurs prédictives ; égaliser les valeurs prédictives ou les taux de sélection défait l’égalité des taux d’erreur. Aucun réglage ne satisfait tous les critères à la fois. ⟶ Two groups receive the scores of the same classifier, of the same quality for everyone: among the individuals who deserve the favourable decision (blue), the score follows a normal distribution with mean 1, among the others (orange) a normal distribution with mean −1. Only the proportion of positives differs, 50% in group A and 30% in group B. The buttons adjust the threshold of group B: a common threshold equalises the true and false positive rates, but not the predictive values; equalising the predictive values or the selection rates breaks the equality of error rates. No setting satisfies all the criteria at once.
+janvier ⟶ January
+février ⟶ February
+mars ⟶ March
+avril ⟶ April
+mai ⟶ May
+juin ⟶ June
+juillet ⟶ July
+août ⟶ August
+septembre ⟶ September
+octobre ⟶ October
+novembre ⟶ November
+décembre ⟶ December
+Entrée en vigueur du règlement ⟶ Entry into force of the regulation
+Pratiques interdites, maîtrise de l’IA ⟶ Prohibited practices, AI literacy
+Modèles d’IA à usage général, gouvernance, sanctions ⟶ General-purpose AI models, governance, penalties
+Transparence (article 50), sanctions du Bureau de l’IA ⟶ Transparency (Article 50), AI Office penalties
+Marquage des contenus des systèmes existants, interdiction des applications de dénudage ⟶ Marking of content from existing systems, ban on nudify apps
+Modèles à usage général antérieurs à août 2025, bacs à sable nationaux ⟶ General-purpose models placed before August 2025, national sandboxes
+Haut risque de l’annexe III ⟶ Annex III high risk
+Haut risque de l’annexe I ⟶ Annex I high risk
+Mois ⟶ Month
+Frise chronologique de l’application du règlement sur l’IA ⟶ Timeline of the application of the AI regulation
+ étapes sur 8 sont franchies.  ⟶  of 8 milestones have been reached. 
+Prochaine étape :  ⟶ Next milestone: 
+Toutes les dispositions s’appliquent. ⟶ All provisions apply.
+Le curseur choisit un mois entre août 2024 et décembre 2028. Les étapes déjà franchies sont en bleu : chacune ajoute des obligations à celles qui s’appliquaient déjà. Les dates sont celles du règlement (UE) 2024/1689 tel que modifié par l’omnibus numérique de juillet 2026, qui a reporté le haut risque à décembre 2027 et août 2028. ⟶ The slider chooses a month between August 2024 and December 2028. Milestones already reached are in blue: each one adds obligations to those that already applied. The dates are those of Regulation (EU) 2024/1689 as amended by the digital omnibus of July 2026, which postponed high risk to December 2027 and August 2028.
+paramètres N ⟶ parameters N
+tokens d’entraînement D ⟶ training tokens D
+Plan des paramètres et des tokens, avec la frontière de 10²⁵ opérations ⟶ Plane of parameters and tokens, with the 10²⁵ operations boundary
+risque systémique présumé ⟶ presumed systemic risk
+<div class="fi-petit">Calcul d’entraînement C ≈ 6ND, en opérations</div><div class="fi-grand" data-c style="font-size:24px"></div><div class="fi-petit" data-v style="margin-top:6px"></div> ⟶ <div class="fi-petit">Training compute C ≈ 6ND, in operations</div><div class="fi-grand" data-c style="font-size:24px"></div><div class="fi-petit" data-v style="margin-top:6px"></div>
+Paramètres (en milliards) ⟶ Parameters (billions)
+Tokens (en milliers de milliards) ⟶ Tokens (trillions)
+Les curseurs fixent le nombre de paramètres N et le nombre de tokens d’entraînement D, sur des échelles logarithmiques. Le calcul d’entraînement d’un Transformer vaut environ 6ND opérations ; la droite rouge sépare les modèles qui restent sous le seuil de 10²⁵ opérations de ceux qui le franchissent. Doubler N ou doubler D double le calcul : la frontière est une droite de pente −1 dans ce plan. ⟶ The sliders set the number of parameters N and the number of training tokens D, on logarithmic scales. The training compute of a Transformer is about 6ND operations; the red line separates models that stay below the threshold of 10²⁵ operations from those that cross it. Doubling N or doubling D doubles the compute: the boundary is a line of slope −1 in this plane.
+Effet du facteur A ⟶ Effect of factor A
+Effet du facteur B ⟶ Effect of factor B
+Moyennes par cellule selon les modalités des deux facteurs ⟶ Cell means by levels of the two factors
+<table class="fi-table"><tr><th>Source</th><th>SC</th><th>ddl</th><th>F</th><th>F 5 %</th></tr> ⟶ <table class="fi-table"><tr><th>Source</th><th>SS</th><th>df</th><th>F</th><th>F 5%</th></tr>
+<tr><td>Résidus</td><td> ⟶ <tr><td>Residuals</td><td>
+Un plan équilibré croise un facteur A à deux modalités et un facteur B à trois modalités, avec six observations par cellule et des perturbations normales d’écart-type 1. Le graphique relie les moyennes des cellules : sans interaction, les deux profils sont à peu près parallèles ; avec une interaction, l’effet de B dépend de la modalité de A et les profils se croisent. Le tableau donne la statistique de Fisher de chaque source, en rouge quand elle dépasse le quantile d’ordre 95 %. ⟶ A balanced design crosses a factor A with two levels and a factor B with three levels, with six observations per cell and normal disturbances with standard deviation 1. The graph connects the cell means: without interaction, the two profiles are roughly parallel; with an interaction, the effect of B depends on the level of A and the profiles cross. The table gives the Fisher statistic of each source, in red when it exceeds the 95% quantile.
+<div class="fi-petit">Axes retenus par la règle de Kaiser</div><div class="fi-grand" data-k style="font-size:24px"></div><div class="fi-petit">Axes nécessaires pour 80 % de l’inertie</div><div class="fi-grand" data-q style="font-size:24px"></div> ⟶ <div class="fi-petit">Axes retained by the Kaiser rule</div><div class="fi-grand" data-k style="font-size:24px"></div><div class="fi-petit">Axes needed for 80% of the inertia</div><div class="fi-grand" data-q style="font-size:24px"></div>
+Force du premier facteur ⟶ Strength of the first factor
+Force du second facteur ⟶ Strength of the second factor
+Corrélation entre les facteurs ⟶ Correlation between the factors
+axe ⟶ axis
+valeur propre ⟶ eigenvalue
+Éboulis des valeurs propres de la matrice des corrélations ⟶ Scree plot of the eigenvalues of the correlation matrix
+seuil de Kaiser : 1 ⟶ Kaiser threshold: 1
+Six variables réduites dépendent de deux facteurs latents : les trois premières du premier, les trois dernières du second, avec la force choisie, plus un bruit propre à chaque variable. Les barres donnent les valeurs propres de la matrice des corrélations, et les étiquettes la part cumulée de l’inertie. Deux facteurs nets produisent deux valeurs propres au-dessus de 1, et un coude après le deuxième axe ; quand les facteurs sont corrélés, le premier axe absorbe une partie du second, et la règle de Kaiser peut n’en retenir qu’un. ⟶ Six standardised variables depend on two latent factors: the first three on the first, the last three on the second, with the chosen strength, plus a noise specific to each variable. The bars give the eigenvalues of the correlation matrix, and the labels the cumulative share of the inertia. Two clear factors produce two eigenvalues above 1, and an elbow after the second axis; when the factors are correlated, the first axis absorbs part of the second, and the Kaiser rule may retain only one.
+Étudiants ⟶ Students
+Actifs ⟶ Workers
+Retraités ⟶ Retirees
+Autres ⟶ Others
+Presse ⟶ Press
+Télévision ⟶ Television
+<div class="fi-petit">Distance du khi-deux des étudiants au profil moyen</div><div class="fi-grand" data-d style="font-size:24px"></div><div class="fi-petit">Inertie totale Φ²</div><div class="fi-grand" data-i style="font-size:24px"></div><div class="fi-petit" data-p></div> ⟶ <div class="fi-petit">Chi-squared distance from students to the mean profile</div><div class="fi-grand" data-d style="font-size:24px"></div><div class="fi-petit">Total inertia Φ²</div><div class="fi-grand" data-i style="font-size:24px"></div><div class="fi-petit" data-p></div>
+Étudiants, presse ⟶ Students, press
+Étudiants, télévision ⟶ Students, television
+Étudiants, internet ⟶ Students, internet
+Profils-lignes placés dans le triangle des profils possibles ⟶ Row profiles placed in the triangle of possible profiles
+Part des étudiants dans l’inertie :  ⟶ Share of students in the inertia: 
+Un tableau de contingence croise quatre catégories de personnes et leur source principale d’information ; les curseurs modifient la ligne des étudiants. Chaque profil-ligne, qui somme à 1, est un point du triangle dont les sommets sont les trois modalités ; le carré noir G est le profil moyen, et la taille des disques est proportionnelle au poids des lignes. Un profil éloigné de G au sens de la distance du khi-deux, qui pondère chaque écart par l’inverse de la fréquence de la colonne, contribue d’autant plus à l’inertie totale que sa ligne pèse lourd. ⟶ A contingency table crosses four categories of people and their main source of information; the sliders modify the row of students. Each row profile, which sums to 1, is a point of the triangle whose vertices are the three categories; the black square G is the mean profile, and the size of the discs is proportional to the weight of the rows. A profile far from G in the sense of the chi-squared distance, which weights each gap by the inverse of the column frequency, contributes all the more to the total inertia as its row weighs heavily.
+<div class="fi-petit">Part brute du premier axe</div><div class="fi-grand" data-a style="font-size:24px"></div><div class="fi-petit">Part corrigée du premier axe</div><div class="fi-grand" data-b style="font-size:24px"></div><div class="fi-petit" data-s></div> ⟶ <div class="fi-petit">Raw share of the first axis</div><div class="fi-grand" data-a style="font-size:24px"></div><div class="fi-petit">Corrected share of the first axis</div><div class="fi-grand" data-b style="font-size:24px"></div><div class="fi-petit" data-s></div>
+Nombre de variables s ⟶ Number of variables s
+Lien avec le facteur commun ⟶ Link with the common factor
+Nouvelle enquête → ⟶ New survey →
+part de l’inertie ⟶ share of inertia
+Parts d’inertie brutes et corrigées des premiers axes de l’ACM ⟶ Raw and corrected shares of inertia of the first MCA axes
+brute ⟶ raw
+corrigée ⟶ corrected
+Valeurs propres supérieures à 1/s =  ⟶ Eigenvalues above 1/s = 
+Quatre cents personnes répondent à s questions à trois modalités, toutes liées à un même facteur latent. L’ACM du tableau disjonctif complet produit 2s valeurs propres non nulles, de moyenne 1/s : leurs parts brutes (en gris) sont faibles et décroissent lentement, même quand la structure est forte. La correction de Benzécri ne garde que les valeurs propres supérieures à 1/s et les transforme en (s/(s − 1))²(λ − 1/s)² : les parts corrigées (en bleu) révèlent que le premier axe résume l’essentiel du lien entre les questions. ⟶ Four hundred people answer s questions with three categories each, all linked to the same latent factor. The MCA of the complete disjunctive table produces 2s non-zero eigenvalues, with mean 1/s: their raw shares (grey) are small and decrease slowly, even when the structure is strong. The Benzécri correction keeps only the eigenvalues above 1/s and transforms them into (s/(s − 1))²(λ − 1/s)²: the corrected shares (blue) reveal that the first axis sums up most of the link between the questions.
+Au-delà de 10²⁵ opérations : le modèle présente un risque systémique présumé (article 51). ⟶ Above 10²⁵ operations: the model presents a presumed systemic risk (Article 51).
+En dessous de 10²⁵ opérations : pas de présomption de risque systémique, sauf désignation par la Commission. ⟶ Below 10²⁵ operations: no presumption of systemic risk, unless designated by the Commission.
+\\qquad t_{0{,}025}( ⟶ \\qquad t_{0.025}(
+-1{,}645\\times  ⟶ -1.645\\times 
+¤' % : ' ⟶ '%: '
+;\\  ⟶ ,\\ 

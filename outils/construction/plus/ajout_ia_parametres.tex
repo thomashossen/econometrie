@@ -1,0 +1,43 @@
+% page IA2.3.1c
+Les pénalités de répétition agissent sur les scores des \emph{tokens} avant le tirage. Le score (\emph{logit}) $z_i$ de chaque \emph{token} candidat est diminué en fonction du nombre $c_i$ de ses apparitions dans le texte déjà produit, selon la règle suivante, utilisée notamment par l'API d'OpenAI:
+$$z_i'=z_i-\alpha_{\text{fréq}}\,c_i-\alpha_{\text{prés}}\,\mathds{1}_{\{c_i>0\}}$$
+La pénalité de fréquence $\alpha_{\text{fréq}}$ croît avec le nombre de répétitions, tandis que la pénalité de présence $\alpha_{\text{prés}}$ ne s'applique qu'une fois, dès la première apparition. Les probabilités sont ensuite recalculées par la fonction softmax (\lien{IA2.3.1b}), si bien qu'une petite baisse de score suffit à rééquilibrer le tirage.
+
+\begin{appli}
+Un modèle rédige un compte rendu et a déjà employé trois fois le mot \og important\fg, dont le score vaut 2,0 au moment de choisir le mot suivant; son concurrent \og essentiel\fg, jamais employé, a un score de 1,5. Sans pénalité, \og important\fg{} est $\mathrm{e}^{2{,}0-1{,}5}=\mathrm{e}^{0{,}5}\approx 1{,}65$ fois plus probable qu'\og essentiel\fg. Avec une pénalité de fréquence de 0,3 et une pénalité de présence de 0,5, son score tombe à $2{,}0-0{,}3\times 3-0{,}5=0{,}6$, et le rapport s'inverse: $\mathrm{e}^{0{,}6-1{,}5}=\mathrm{e}^{-0{,}9}\approx 0{,}41$. Le modèle choisira désormais plus souvent \og essentiel\fg, et le texte gagne en variété. Avec des pénalités de 1 ou 2, en revanche, le terme technique du sujet ou les mots grammaticaux les plus courants deviendraient presque interdits après quelques emplois, et le texte perdrait sa cohérence.
+\end{appli}
+
+La longueur maximale se dimensionne à partir des réponses attendues. On mesure la longueur des réponses obtenues sur une vingtaine d'essais représentatifs, puis on fixe le plafond un peu au-dessus de la plus longue, par exemple à une fois et demie. Lorsqu'une réponse est coupée par ce plafond, l'API le signale: le motif d'arrêt (\texttt{finish\_reason} dans l'API d'OpenAI) vaut \texttt{length} au lieu de \texttt{stop}. Un programme doit tester ce motif, faute de quoi il traiterait comme complète une réponse tronquée, par exemple un document JSON inachevé qu'il ne pourrait pas lire.
+
+\begin{appli}
+Un service traite 20~000 requêtes par jour; les réponses comptent en moyenne 250 \emph{tokens}, au prix de 10 dollars par million de \emph{tokens} produits. La sortie coûte $20\,000\times 250\times 10/10^6=50$ dollars par jour. Supposons qu'une consigne mal rédigée fasse partir 1~\% des réponses dans une boucle de répétitions jusqu'à la limite technique du modèle, 8~000 \emph{tokens}: sans plafond, ces 200 réponses coûtent à elles seules $200\times 8\,000\times 10/10^6=16$ dollars par jour, soit près d'un quart d'une facture qui passe à 65,5 dollars. Avec un plafond de 400 \emph{tokens}, elles ne coûtent plus que $200\times 400\times 10/10^6=0{,}8$ dollar, et le motif d'arrêt \texttt{length} signale l'anomalie dans les journaux.
+\end{appli}
+
+D'autres paramètres complètent ce jeu de réglages. Les \textbf{séquences d'arrêt} (\emph{stop}) indiquent une ou plusieurs chaînes de caractères dont l'apparition met fin à la génération, par exemple une ligne vide après une réponse courte. Le \textbf{format de réponse} impose une sortie JSON conforme à un schéma, ce qui évite d'avoir à réparer une sortie mal formée. Le \textbf{nombre de réponses} demandées en un seul appel permet de comparer plusieurs propositions, mais multiplie d'autant les \emph{tokens} produits et donc le coût. Les \textbf{modèles de raisonnement}, enfin, imposent leurs propres règles: plusieurs d'entre eux ignorent ou refusent la température et le \emph{top-p}, et proposent à la place un réglage de l'\textbf{effort de raisonnement}, qui fixe la quantité de réflexion interne, facturée elle aussi, produite avant la réponse. On vérifie toujours dans la documentation du modèle les paramètres qu'il accepte.
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|l|}
+\hline
+Paramètre & Ce qu'il règle & Point de départ\\
+\hline
+Température & l'aléa du tirage & 0 à 0,3 pour extraire, 0,7 à 1 pour rédiger\\
+\emph{Top-p} & la taille du noyau de candidats & 1, ou 0,9 si la température reste à 1\\
+Longueur maximale & le plafond de la sortie et du coût & une fois et demie la plus longue réponse utile\\
+Pénalités & les répétitions & 0, puis 0,1 à 0,5 pour les textes longs\\
+Séquences d'arrêt & la fin de la réponse & selon le format attendu\\
+Graine & la reproductibilité & fixée pour les tests et les audits\\
+\hline
+\end{tabular}
+\normalsize
+\end{center}
+
+\begin{codeia}[Détecter une réponse tronquée par le plafond de longueur]
+\begin{lstlisting}
+choix = reponse.choices[0]
+if choix.finish_reason == "length":   # coupée par max_tokens
+    print("Réponse tronquée : relever le plafond ou raccourcir la demande")
+else:
+    texte = choix.message.content     # réponse complète
+\end{lstlisting}
+\end{codeia}

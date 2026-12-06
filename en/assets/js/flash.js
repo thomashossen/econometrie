@@ -1079,7 +1079,170 @@
     };
   } };
 
-  /* ---------------- Intelligence artificielle, chapitre 6 : l'IA responsable ---------------- */
+  /* ---------------- Économétrie, chapitre 6 : endogénéité et inférence asymptotique ---------------- */
+  /* entiers à cinq chiffres ou plus : séparateur de milliers (espace fine en français, virgule en anglais ; \, en formule) */
+  function mil(v, m) {
+    var t = String(Math.round(v));
+    if (t.replace('-', '').length < 5) return t;
+    return t.replace(/\B(?=(\d{3})+(?!\d))/g, m ? '\\,' : (document.documentElement.lang === 'en' ? ',' : '\u202f'));
+  }
+
+  T['erreur-mesure'] = { titre: 'Attenuation bias due to measurement error', gen: function (R) {
+    var b = R.pick([0.5, 0.8, 1.2, 1.5, 2, 2.5]), vx = R.pick([1, 2, 4, 5, 9]), ve = R.pick([0.25, 0.5, 1, 2, 3]);
+    var lam = vx / (vx + ve), pl = b * lam;
+    return {
+      enonce: p('In the model \\(Y_i=a+bX_i^*+u_i\\), with \\(b=' + tx(b) + '\\), the variable \\(X_i^*\\) is observed with an error: one observes \\(X_i=X_i^*+e_i\\), where \\(e_i\\) is independent of \\(X_i^*\\) and of \\(u_i\\). We have \\(\\text{\\textbf{Var}}(X_i^*)=' + tx(vx) + '\\) and \\(\\text{\\textbf{Var}}(e_i)=' + tx(ve) + '\\). Compute the attenuation factor and the probability limit of the least squares estimator of the regression of \\(Y\\) on \\(X\\).'),
+      champs: [num(lam, '\\lambda', 0.005), num(pl, '\\text{plim}\\,\\widehat{b}', 0.01)],
+      corrige: '\\[\\lambda=\\frac{\\text{\\textbf{Var}}(X^*)}{\\text{\\textbf{Var}}(X^*)+\\text{\\textbf{Var}}(e)}=\\frac{' + tx(vx) + '}{' + tx(vx) + '+' + tx(ve) + '}\\approx ' + tx(lam, 3) + '\\qquad\\text{plim}\\,\\widehat{b}=\\lambda b\\approx ' + tx(pl, 3) + '\\]' +
+        p('The measurement error makes the regressor endogenous, since \\(X_i\\) is correlated with the disturbance \\(u_i-be_i\\) of the model written in terms of \\(X_i\\). The estimator is biased towards zero, even with a very large sample.')
+    };
+  } };
+
+  T['biais-omission'] = { titre: 'Omitted variable bias', gen: function (R) {
+    var b1 = R.pick([0.5, 1, 1.5, 2]), b2 = R.pick([-2, -1, -0.5, 0.5, 1, 2, 3]), v1 = R.pick([1, 2, 4]), c12 = R.pick([-1, -0.5, 0.5, 1, 1.5]);
+    var pl = b1 + b2 * c12 / v1;
+    return {
+      enonce: p('The true model is \\(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\\), with \\(b_1=' + tx(b1) + '\\) and \\(b_2=' + tx(b2) + '\\), and the disturbances are exogenous. Yet \\(Y\\) is regressed on \\(X_1\\) alone. Given that \\(\\text{\\textbf{Var}}(X_1)=' + tx(v1) + '\\) and \\(\\text{\\textbf{Cov}}(X_1,X_2)=' + tx(c12) + '\\), compute the probability limit of the estimator of \\(b_1\\).'),
+      champs: [num(pl, '\\text{plim}\\,\\widehat{b}_1', 0.01)],
+      corrige: '\\[\\text{plim}\\,\\widehat{b}_1=b_1+b_2\\,\\frac{\\text{\\textbf{Cov}}(X_1,X_2)}{\\text{\\textbf{Var}}(X_1)}=' + tx(b1) + (b2 < 0 ? '' : '+') + tx(b2) + '\\times\\frac{' + tx(c12) + '}{' + tx(v1) + '}=' + tx(pl, 3) + '\\]' +
+        p('The omitted variable moves into the disturbance, which becomes correlated with \\(X_1\\): the bias has the sign of the product of \\(b_2\\) and of the covariance between the two regressors, here ' + (b2 * c12 > 0 ? 'positive' : 'negative') + '.')
+    };
+  } };
+
+  T['estimateur-vi'] = { titre: 'Instrumental variables estimator', gen: function (R) {
+    var czx = R.pick([0.4, 0.5, 0.8, 1, 1.2, 1.5]), b = R.pick([0.5, 0.8, 1, 1.5, 2]), czy = S.round(b * czx, 3), vx = R.pick([2, 2.5, 3, 4]), cxy = S.round(b * vx + R.pick([0.5, 0.8, 1, 1.5]), 3);
+    var biv = czy / czx, bmco = cxy / vx;
+    return {
+      enonce: p('On a sample, the following empirical covariances are obtained: \\(\\widetilde{\\textbf{Cov}}(\\textbf{Z},\\textbf{Y})=' + tx(czy) + '\\), \\(\\widetilde{\\textbf{Cov}}(\\textbf{Z},\\textbf{X})=' + tx(czx) + '\\), \\(\\widetilde{\\textbf{Cov}}(\\textbf{X},\\textbf{Y})=' + tx(cxy) + '\\), and the variance \\(\\widetilde{\\textbf{Var}}(\\textbf{X})=' + tx(vx) + '\\). Compute the least squares estimator and the instrumental variables estimator of the slope, with the instrument \\(Z\\).'),
+      champs: [num(bmco, '\\widehat{b}_{\\text{OLS}}', 0.01), num(biv, '\\widehat{b}_{\\text{IV}}', 0.01)],
+      corrige: '\\[\\widehat{b}_{\\text{OLS}}=\\frac{' + tx(cxy) + '}{' + tx(vx) + '}\\approx ' + tx(bmco, 3) + '\\qquad\\widehat{b}_{\\text{IV}}=\\frac{\\widetilde{\\textbf{Cov}}(\\textbf{Z},\\textbf{Y})}{\\widetilde{\\textbf{Cov}}(\\textbf{Z},\\textbf{X})}=\\frac{' + tx(czy) + '}{' + tx(czx) + '}\\approx ' + tx(biv, 3) + '\\]' +
+        p('The gap between the two estimators suggests that \\(X\\) is endogenous: the least squares estimator is then biased, whereas the instrumental variables estimator remains consistent if the instrument is exogenous and correlated with \\(X\\).')
+    };
+  } };
+
+  T['premier-etage'] = { titre: 'First stage of two-stage least squares', gen: function (R) {
+    var pi = R.pick([0.2, 0.3, 0.4, 0.5, 0.6, 0.8]), se = R.pick([0.05, 0.08, 0.1, 0.12, 0.15, 0.2]), b = R.pick([0.5, 1, 1.5, 2]), g = S.round(b * pi, 3);
+    var t = pi / se, F0 = t * t, b2 = g / pi, faible = F0 < 10 ? 0 : 1;
+    return {
+      enonce: p('With a single instrument \\(Z\\) and a single endogenous regressor \\(X\\), the regression of \\(X\\) on \\(Z\\) (first stage) gives a coefficient \\(\\widehat{\\pi}=' + tx(pi) + '\\), with standard error \\(' + tx(se) + '\\), and the regression of \\(Y\\) on \\(Z\\) (reduced form) a coefficient \\(\\widehat{\\gamma}=' + tx(g) + '\\). Compute the first-stage Fisher statistic and the two-stage least squares estimator, and state whether the instrument is weak.'),
+      champs: [num(F0, 'F', Math.max(0.05, F0 * 0.01)), num(b2, '\\widehat{b}_{\\text{2SLS}}', 0.01), choix(faible, 'Instrument', ['weak (F < 10)', 'not weak (F ≥ 10)'])],
+      corrige: '\\[F=\\left(\\frac{' + tx(pi) + '}{' + tx(se) + '}\\right)^2\\approx ' + tx(F0, 2) + '\\qquad\\widehat{b}_{\\text{2SLS}}=\\frac{\\widehat{\\gamma}}{\\widehat{\\pi}}=\\frac{' + tx(g) + '}{' + tx(pi) + '}\\approx ' + tx(b2, 3) + '\\]' +
+        p('With a single instrument, the first-stage Fisher statistic is the square of the Student statistic of \\(\\widehat{\\pi}\\). ' + (F0 < 10 ? 'It is below the rule of thumb of 10: the instrument is weak, and the two-stage least squares estimator may be biased towards the least squares estimator, with unreliable inference.' : 'It exceeds the rule of thumb of 10: the instrument is not weak.') + ' The two-stage least squares estimator is here the ratio of the reduced form to the first stage.')
+    };
+  } };
+
+  T['mv-bernoulli'] = { titre: 'Maximum likelihood and likelihood ratio test', gen: function (R) {
+    var n = R.pick([50, 80, 100, 120, 200]), k = R.int(Math.round(0.2 * n), Math.round(0.7 * n)), p0 = R.pick([0.3, 0.4, 0.5]);
+    var ph = k / n, se = Math.sqrt(ph * (1 - ph) / n);
+    var l1 = k * Math.log(ph) + (n - k) * Math.log(1 - ph), l0 = k * Math.log(p0) + (n - k) * Math.log(1 - p0), LR = 2 * (l1 - l0), rej = LR > 3.841 ? 0 : 1;
+    return {
+      enonce: p('On \\(n=' + n + '\\) customers, \\(' + k + '\\) responded favourably to an offer; each answer is modelled by a Bernoulli distribution with parameter \\(p\\). Compute the maximum likelihood estimator of \\(p\\), its estimated standard error, and the likelihood ratio statistic to test \\(H_0\\colon p=' + tx(p0) + '\\) at the 5% level.'),
+      champs: [num(ph, '\\widehat{p}', 0.002), num(se, '\\text{standard error}', 0.002), num(LR, 'LR', 0.05), choix(rej, 'Decision', DEC_REJ)],
+      corrige: '\\[\\widehat{p}=\\frac{' + k + '}{' + n + '}\\approx ' + tx(ph, 4) + '\\qquad\\sqrt{\\frac{\\widehat{p}(1-\\widehat{p})}{n}}\\approx ' + tx(se, 4) + '\\]' +
+        '\\[LR=2\\left[\\ell(\\widehat{p})-\\ell(' + tx(p0) + ')\\right]\\approx 2\\left[(' + tx(l1, 3) + ')-(' + tx(l0, 3) + ')\\right]\\approx ' + tx(LR, 3) + '\\]' +
+        p('Under \\(H_0\\), the statistic asymptotically follows a \\(\\chi^2\\) distribution with one degree of freedom, whose 95% quantile is 3.841: ' + (rej === 0 ? '\\(H_0\\) is rejected.' : '\\(H_0\\) is not rejected.'))
+    };
+  } };
+
+  T['wald-egalite'] = { titre: 'Wald test of equality of two coefficients', gen: function (R) {
+    var b1 = R.int(40, 160) / 100, b2 = R.int(20, 140) / 100, v1 = R.pick([0.01, 0.0144, 0.0225, 0.04]), v2 = R.pick([0.01, 0.0144, 0.0225, 0.04]), c = R.pick([-0.005, 0, 0.002, 0.005]);
+    var vd = v1 + v2 - 2 * c, W = Math.pow(b1 - b2, 2) / vd, rej = W > 3.841 ? 0 : 1;
+    return {
+      enonce: p('A regression estimated on a large sample gives \\(\\widehat{b}_1=' + tx(b1) + '\\) and \\(\\widehat{b}_2=' + tx(b2) + '\\), with estimated variances \\(' + tx(v1, 4) + '\\) and \\(' + tx(v2, 4) + '\\) and an estimated covariance \\(' + tx(c, 3) + '\\). Compute the Wald statistic of the test of \\(H_0\\colon b_1=b_2\\) and conclude at the 5% level.'),
+      champs: [num(W, 'W', Math.max(0.02, W * 0.01)), choix(rej, 'Decision', DEC_REJ)],
+      corrige: '\\[W=\\frac{(\\widehat{b}_1-\\widehat{b}_2)^2}{\\widehat{\\text{\\textbf{Var}}}(\\widehat{b}_1)+\\widehat{\\text{\\textbf{Var}}}(\\widehat{b}_2)-2\\,\\widehat{\\text{\\textbf{Cov}}}(\\widehat{b}_1,\\widehat{b}_2)}=\\frac{' + tx(Math.pow(b1 - b2, 2), 4) + '}{' + tx(vd, 4) + '}\\approx ' + tx(W, 3) + '\\]' +
+        p('Under \\(H_0\\), \\(W\\) asymptotically follows a \\(\\chi^2\\) distribution with one degree of freedom (a single constraint): ' + (rej === 0 ? 'with \\(W>3.841\\), the equality of the two coefficients is rejected.' : 'with \\(W\\leq 3.841\\), the equality of the two coefficients is not rejected.'))
+    };
+  } };
+
+  /* ---------------- Économétrie appliquée, chapitre 1 : programmation pour l'économétrie ---------------- */
+  T['stats-descriptives'] = { titre: 'Mean, median and standard deviation of a series', gen: function (R) {
+    var x = [], i;
+    for (i = 0; i < 7; i++) x.push(R.int(-15, 25) / 10);
+    var m = x.reduce(function (a, b) { return a + b; }, 0) / 7, tri = x.slice().sort(function (a, b) { return a - b; }), med = tri[3];
+    var v = x.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / 6, sd = Math.sqrt(v);
+    return {
+      enonce: p('Seven hourly returns are, in percent, \\(' + x.map(function (v2) { return tx(v2, 1); }).join(',\\ ') + '\\). Compute their mean, their median and their standard deviation, as computed by the functions \\(\\texttt{sd}\\) in R and \\(\\texttt{std}\\) in pandas (with divisor \\(n-1\\)).'),
+      champs: [num(m, '\\overline{\\textbf{X}}', 0.005), num(med, '\\text{median}', 0.001), num(sd, '\\text{standard deviation}', 0.005)],
+      corrige: p('In increasing order, the values are \\(' + tri.map(function (v2) { return tx(v2, 1); }).join(',\\ ') + '\\): the median is the fourth, ' + tx(med, 1) + '.') +
+        '\\[\\overline{\\textbf{X}}=\\frac{' + tx(m * 7, 1) + '}{7}\\approx ' + tx(m, 3) + '\\qquad s=\\sqrt{\\frac{1}{6}\\dsum{i=1}{7}\\left(X_i-\\overline{\\textbf{X}}\\right)^2}\\approx\\sqrt{' + tx(v, 3) + '}\\approx ' + tx(sd, 3) + '\\]' +
+        p((Math.abs(m - med) > 0.3 ? 'The mean and the median differ markedly: an extreme value pulls the mean, which is why both should always be examined.' : 'The mean and the median are close: the series has no marked extreme value.'))
+    };
+  } };
+
+  T['lecture-sortie'] = { titre: 'Reading one line of a regression output', gen: function (R) {
+    var b = R.int(-250, 250) / 100, se = R.int(20, 120) / 100, n = R.pick([60, 100, 150, 250]), k = R.pick([2, 3, 4]);
+    if (Math.abs(b) < 0.05) b = 0.4;
+    var t = b / se, q = S.studentQ(0.975, n - k - 1), rej = Math.abs(t) > q ? 0 : 1;
+    return {
+      enonce: p('The output of the \\(\\texttt{lm}\\) function for a regression with \\(k=' + k + '\\) explanatory variables estimated on \\(n=' + n + '\\) observations shows, for the coefficient of one variable, the estimate ' + tx(b, 2) + ' and the standard error ' + tx(se, 2) + '. Compute the Student statistic and the lower bound of the 95% confidence interval, then conclude on significance at the 5% level.'),
+      champs: [num(t, 't', 0.01), num(b - q * se, '\\text{lower bound}', 0.01), choix(rej, 'Decision', DEC_REJ)],
+      corrige: '\\[t=\\frac{' + tx(b, 2) + '}{' + tx(se, 2) + '}\\approx ' + tx(t, 3) + '\\qquad t_{0.025}(' + (n - k - 1) + ')\\approx ' + tx(q, 3) + '\\]' +
+        '\\[' + tx(b, 2) + '\\pm ' + tx(q, 3) + '\\times ' + tx(se, 2) + '=[' + tx(b - q * se, 3) + ',\\ ' + tx(b + q * se, 3) + ']\\]' +
+        p((rej === 0 ? 'We have \\(|t|>t_{0.025}\\): the coefficient is significantly different from zero, and the confidence interval does not contain 0.' : 'We have \\(|t|\\leq t_{0.025}\\): the coefficient is not significantly different from zero, and the confidence interval contains 0.') + ' The \\(\\texttt{Pr(>|t|)}\\) column of the output gives the corresponding p-value directly.')
+    };
+  } };
+
+  T['rendements-log'] = { titre: 'Log returns of a price series', gen: function (R) {
+    var P = [R.int(250, 450) * 100], i;
+    for (i = 0; i < 3; i++) P.push(Math.round(P[i] * (1 + R.int(-60, 60) / 1000)));
+    var r = [1, 2, 3].map(function (t) { return 100 * Math.log(P[t] / P[t - 1]); }), tot = 100 * Math.log(P[3] / P[0]);
+    return {
+      enonce: p('The closing price of a cryptocurrency is successively ' + P.map(function (v) { return mil(v); }).join(', ') + ' dollars. Compute, in percent, the three log returns \\(r_t=100\\ln(P_t/P_{t-1})\\), then the log return over the whole period.'),
+      champs: [num(r[0], 'r_1', 0.005), num(r[1], 'r_2', 0.005), num(r[2], 'r_3', 0.005), num(tot, '\\text{total}', 0.005)],
+      corrige: '\\[r_1=100\\ln\\frac{' + mil(P[1], 1) + '}{' + mil(P[0], 1) + '}\\approx ' + tx(r[0], 3) + '\\qquad r_2\\approx ' + tx(r[1], 3) + '\\qquad r_3\\approx ' + tx(r[2], 3) + '\\]' +
+        p('Log returns add up: \\(' + tx(r[0], 3) + (r[1] < 0 ? '' : '+') + tx(r[1], 3) + (r[2] < 0 ? '' : '+') + tx(r[2], 3) + '\\approx ' + tx(tot, 3) + '\\), which is indeed \\(100\\ln(' + mil(P[3], 1) + '/' + mil(P[0], 1) + ')\\). This is one of the reasons why returns rather than prices, which are generally not stationary, are studied.')
+    };
+  } };
+
+  /* ---------------- Économétrie appliquée, chapitre 2 : trading algorithmique ---------------- */
+  T['bandes-bollinger'] = { titre: 'Bollinger bands', gen: function (R) {
+    var c = [], i, base = R.int(200, 400) * 10;
+    for (i = 0; i < 5; i++) c.push(base + R.int(-40, 40) * 5);
+    var m = c.reduce(function (a, b) { return a + b; }, 0) / 5, v = c.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / 5, s = Math.sqrt(v);
+    return {
+      enonce: p('The last five closing prices are ' + c.map(function (v2) { return tx(v2); }).join(', ') + ' dollars. Compute the moving average over these five periods, then the upper and lower Bollinger bands, at two standard deviations, the standard deviation being computed with divisor 5.'),
+      champs: [num(m, '\\text{mean}', 0.01), num(m + 2 * s, '\\text{upper band}', 0.05), num(m - 2 * s, '\\text{lower band}', 0.05)],
+      corrige: '\\[\\overline{c}=' + tx(m, 2) + '\\qquad \\sigma=\\sqrt{\\frac{1}{5}\\dsum{t=1}{5}(c_t-\\overline{c})^2}\\approx ' + tx(s, 3) + '\\qquad \\overline{c}\\pm 2\\sigma=[' + tx(m - 2 * s, 2) + ',\\ ' + tx(m + 2 * s, 2) + ']\\]' +
+        p('The last price, ' + tx(c[4]) + ', ' + (c[4] > m + 2 * s ? 'exceeds the upper band' : c[4] < m - 2 * s ? 'falls below the lower band' : 'stays between the two bands') + '. The bands widen when volatility increases and narrow when it decreases.')
+    };
+  } };
+
+  T['rsi'] = { titre: 'Relative strength index (RSI)', gen: function (R) {
+    var T0 = R.pick([5, 7, 10, 13, 14, 21]), H = R.int(15, 120) / 10, B = R.int(15, 120) / 10;
+    var rsi = 100 - 100 / (1 + H / B);
+    var hi = T0 < 7 ? 80 : T0 === 7 ? 70 : T0 <= 13 ? 75 : T0 === 14 ? 72 : 70, lo = 100 - hi;
+    var zone = rsi > hi ? 0 : rsi < lo ? 2 : 1;
+    return {
+      enonce: p('Over the last ' + T0 + ' periods, the exponential moving average of price rises is ' + tx(H, 1) + ' dollars, and that of price falls ' + tx(B, 1) + ' dollars. Compute the RSI of order ' + T0 + ' and say which zone the market is in, using the bounds of the course.'),
+      champs: [num(rsi, '\\text{RSI}', 0.05), choix(zone, 'Zone', ['overbought', 'neutral', 'oversold'])],
+      corrige: '\\[\\text{RSI}=100-\\frac{100}{1+' + tx(H, 1) + '/' + tx(B, 1) + '}\\approx ' + tx(rsi, 2) + '\\]' +
+        p('For \\(T=' + T0 + '\\), the overbought and oversold bounds are ' + hi + '% and ' + lo + '%: ' + (zone === 0 ? 'the market is in the overbought zone.' : zone === 2 ? 'the market is in the oversold zone.' : 'the market is in the neutral zone.'))
+    };
+  } };
+
+  T['break-even-frais'] = { titre: 'Break-even of a position, fees included', gen: function (R) {
+    var F0 = R.pick([0.1, 0.15, 0.2, 0.26, 0.4, 0.5, 0.75, 1]) / 100, r = F0 * (2 - F0) / Math.pow(1 - F0, 2);
+    return {
+      enonce: p('A platform charges a fee of ' + tx(100 * F0, 2) + '% on each order, both when buying and when selling. Compute, in percent, the price rise needed for a round trip not to lose money.'),
+      champs: [num(100 * r, 'r\\ (\\%)', 0.002)],
+      corrige: '\\[r=\\frac{F(2-F)}{(1-F)^2}=\\frac{' + tx(F0, 4) + '\\times(2-' + tx(F0, 4) + ')}{(1-' + tx(F0, 4) + ')^2}\\approx ' + tx(r, 5) + '\\]' +
+        p('A rise of about ' + tx(100 * r, 3) + '% in the price is needed, slightly more than twice the fee: a strategy that aims for gains of this order on each trade does not even cover its fees.')
+    };
+  } };
+
+  T['var-gaussienne'] = { titre: 'VaR and expected shortfall under a Gaussian assumption', gen: function (R) {
+    var mu = R.int(-5, 15) / 100, sg = R.int(80, 400) / 100, V = R.pick([10000, 20000, 50000, 100000]);
+    var q = mu - 1.645 * sg, es = mu - 2.063 * sg;
+    return {
+      enonce: p('The daily performance of a strategy approximately follows a normal distribution with mean ' + tx(mu, 2) + '% and standard deviation ' + tx(sg, 2) + '%. Compute, in percent, the 95% VaR, that is the 5% quantile of the performance, and the associated expected shortfall, given that \\(z_{0.05}=1.645\\) and that the mean of a standard normal distribution beyond this quantile is 2.063 in absolute value. Express the VaR in euros for a capital of ' + mil(V) + ' euros.'),
+      champs: [num(q, '\\text{VaR}\\ (\\%)', 0.005), num(es, '\\text{ES}\\ (\\%)', 0.005), num(q / 100 * V, '\\text{VaR (euros)}', Math.max(1, V * 0.0002))],
+      corrige: '\\[\\text{VaR}_{95\\,\\%}=\\mu-1.645\\,\\sigma=' + tx(mu, 2) + '-1.645\\times ' + tx(sg, 2) + '\\approx ' + tx(q, 3) + '\\,\\%\\qquad\\text{ES}=\\mu-2.063\\,\\sigma\\approx ' + tx(es, 3) + '\\,\\%\\]' +
+        p('On a capital of ' + mil(V) + ' euros, the strategy should not lose more than ' + mil(-q / 100 * V) + ' euros in one day in 95% of cases; on the days when this threshold is crossed, the average loss reaches ' + mil(-es / 100 * V) + ' euros. Since actual performances often have fatter tails than the normal distribution, the historical VaR of the course is generally more prudent.')
+    };
+  } };
+
+  /* ---------------- Intelligence artificielle, chapitre 5 : l'IA responsable ---------------- */
   T['amende-ai-act'] = { titre: 'Fine caps under the AI regulation', gen: function (R) {
     var pme = R.pick([false, false, true]);
     var ca = pme ? R.pick([8, 12, 20, 30, 40, 45]) : R.pick([150, 300, 800, 1200, 2500, 6000]);

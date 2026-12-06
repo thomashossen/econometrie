@@ -3675,6 +3675,297 @@
     caption(fig, 'Data simulated from Y = 1 + X₁ + 0.5 X₂ + b₃X₃ + u; regressors X₄ to X₁₀ have no effect. Nested models retaining the first k regressors are compared, and the gap of each criterion to its minimum value is plotted: AIC in orange, BIC in blue. Each criterion retains the model that minimises it, marked by a disc. The BIC, which penalises each coefficient by ln(n) instead of 2, chooses more parsimonious models: it more often discards useless regressors, but also, when n is small, a real but weak effect such as that of X₃.');
   };
 
+  /* =====================================================================
+     Décembre 2026 : IA responsable et analyse factorielle
+     ===================================================================== */
+  /* valeurs propres d'une matrice symétrique (méthode de Jacobi), par ordre décroissant */
+  function valeursPropres(M) {
+    var n = M.length, A = M.map(function (r) { return r.slice(); }), it, p, q, i;
+    for (it = 0; it < 100; it++) {
+      var off = 0;
+      for (p = 0; p < n; p++) for (q = p + 1; q < n; q++) off += A[p][q] * A[p][q];
+      if (off < 1e-20) break;
+      for (p = 0; p < n; p++) for (q = p + 1; q < n; q++) {
+        if (Math.abs(A[p][q]) < 1e-15) continue;
+        var th = (A[q][q] - A[p][p]) / (2 * A[p][q]);
+        var t = (th >= 0 ? 1 : -1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+        for (i = 0; i < n; i++) { var aip = A[i][p], aiq = A[i][q]; A[i][p] = c * aip - s * aiq; A[i][q] = s * aip + c * aiq; }
+        for (i = 0; i < n; i++) { var api = A[p][i], aqi = A[q][i]; A[p][i] = c * api - s * aqi; A[q][i] = s * api + c * aqi; }
+      }
+    }
+    return A.map(function (r, k) { return r[k]; }).sort(function (a, b) { return b - a; });
+  }
+
+  /* ---- IA responsable : seuils de décision et critères d'équité ---- */
+  F['equite-seuils'] = function (fig) {
+    var P = [0.5, 0.3], NOMS = ['Group A', 'Group B'];
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div data-tab></div><div class="fi-petit" style="margin-top:8px">Disparate impact ratio</div><div class="fi-grand" data-r style="font-size:24px"></div><div class="fi-petit" data-m style="margin-top:6px"></div>');
+    var sA = curseur(c, 'Threshold of group A', -2, 2, 0, 0.05), sB = curseur(c, 'Threshold of group B', -2, 2, 0, 0.05);
+    var b1 = bouton(c, 'Same threshold for both groups →'), b2 = bouton(c, 'Same positive predictive value →'), b3 = bouton(c, 'Same selection rate →');
+    function m(t, p) { var tvp = 1 - Phi(t - 1), tfp = 1 - Phi(t + 1), sel = p * tvp + (1 - p) * tfp; return { tvp: tvp, tfp: tfp, sel: sel, vpp: sel > 0 ? p * tvp / sel : 0 }; }
+    function cherche(f, cible) { var lo = -4, hi = 4; for (var k = 0; k < 60; k++) { var mid = (lo + hi) / 2; if ((f(mid) - cible) * (f(lo) - cible) > 0) lo = mid; else hi = mid; } return (lo + hi) / 2; }
+    function update() {
+      var T = [sA.v(), sB.v()], Mq = [m(T[0], P[0]), m(T[1], P[1])];
+      sA.aff(fr(T[0], 2)); sB.aff(fr(T[1], 2));
+      vider(z);
+      var W = 460, H = 340, svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'fi-graphe', role: 'img', 'aria-label': 'Score distributions of the two groups and decision thresholds' }, z);
+      svg.style.width = '100%';
+      var X = function (x) { return 30 + (x + 4) / 8 * (W - 50); };
+      [0, 1].forEach(function (g) {
+        var y0 = 150 + 170 * g, hh = 120, Y = function (v) { return y0 - v / 0.45 * hh; };
+        el('line', { x1: 30, x2: W - 20, y1: y0, y2: y0, stroke: '#c9ccd4' }, svg);
+        txt(svg, 30, y0 - hh - 6, NOMS[g] + ' (' + fr(100 * P[g], 0) + '% positives)', 'start', { fill: NOIR, 'font-size': 13 });
+        var pp = [], pn = [];
+        for (var x = -4; x <= 4.001; x += 0.1) { pp.push([x, P[g] * phi(x - 1)]); pn.push([x, (1 - P[g]) * phi(x + 1)]); }
+        el('path', { d: chemin(pn, X, Y), fill: 'none', stroke: ORANGE, 'stroke-width': 2.2 }, svg);
+        el('path', { d: chemin(pp, X, Y), fill: 'none', stroke: BLEU, 'stroke-width': 2.2 }, svg);
+        el('line', { x1: X(T[g]), x2: X(T[g]), y1: y0, y2: y0 - hh, stroke: ROUGE, 'stroke-width': 2 }, svg);
+        txt(svg, X(T[g]) + 4, y0 - hh + 12, 'selected →', 'start', { fill: ROUGE });
+      });
+      txt(svg, 30, H - 4, 'score', 'start');
+      el('rect', { x: 150, y: H - 14, width: 12, height: 3, fill: BLEU }, svg); txt(svg, 166, H - 9, 'deserve the decision', 'start');
+      el('rect', { x: 300, y: H - 14, width: 12, height: 3, fill: ORANGE }, svg); txt(svg, 316, H - 9, 'do not deserve it', 'start');
+      var lig = function (lab, k, d) { return '<tr><td>' + lab + '</td><td>' + fr(Mq[0][k], d) + '</td><td>' + fr(Mq[1][k], d) + '</td></tr>'; };
+      c.querySelector('[data-tab]').innerHTML = '<table class="fi-table"><tr><th></th><th>A</th><th>B</th></tr>' +
+        lig('Selection rate', 'sel', 3) + lig('True positive rate', 'tvp', 3) + lig('False positive rate', 'tfp', 3) + lig('Positive predictive value', 'vpp', 3) + '</table>';
+      var r = Math.min(Mq[0].sel, Mq[1].sel) / Math.max(Mq[0].sel, Mq[1].sel);
+      c.querySelector('[data-r]').textContent = fr(r, 2);
+      var ok1 = Math.abs(Mq[0].tvp - Mq[1].tvp) < 0.02, ok2 = Math.abs(Mq[0].vpp - Mq[1].vpp) < 0.02;
+      c.querySelector('[data-m]').textContent = (ok1 ? 'Equal opportunity: yes.' : 'Equal opportunity: no.') + ' ' + (ok2 ? 'Predictive parity: yes.' : 'Predictive parity: no.') + ' ' + (r >= 0.8 ? 'Four-fifths rule: met.' : 'Four-fifths rule: not met.');
+    }
+    b1.addEventListener('click', function () { sB.inp.value = sA.v(); update(); });
+    b2.addEventListener('click', function () { var cible = m(sA.v(), P[0]).vpp; sB.inp.value = Math.round(cherche(function (t) { return m(t, P[1]).vpp; }, cible) * 20) / 20; update(); });
+    b3.addEventListener('click', function () { var cible = m(sA.v(), P[0]).sel; sB.inp.value = Math.round(cherche(function (t) { return m(t, P[1]).sel; }, cible) * 20) / 20; update(); });
+    lien([sA.inp, sB.inp], update);
+    update();
+    caption(fig, 'Two groups receive the scores of the same classifier, of the same quality for everyone: among the individuals who deserve the favourable decision (blue), the score follows a normal distribution with mean 1, among the others (orange) a normal distribution with mean −1. Only the proportion of positives differs, 50% in group A and 30% in group B. The buttons adjust the threshold of group B: a common threshold equalises the true and false positive rates, but not the predictive values; equalising the predictive values or the selection rates breaks the equality of error rates. No setting satisfies all the criteria at once.');
+  };
+
+  /* ---- IA responsable : calendrier d'application du règlement sur l'IA ---- */
+  F['calendrier-ai-act'] = function (fig) {
+    var MOIS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var J = [[2024, 8, 'Entry into force of the regulation'], [2025, 2, 'Prohibited practices, AI literacy'], [2025, 8, 'General-purpose AI models, governance, penalties'],
+      [2026, 8, 'Transparency (Article 50), AI Office penalties'], [2026, 12, 'Marking of content from existing systems, ban on nudify apps'],
+      [2027, 8, 'General-purpose models placed before August 2025, national sandboxes'], [2027, 12, 'Annex III high risk'], [2028, 8, 'Annex I high risk']];
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Date</div><div class="fi-grand" data-d style="font-size:24px"></div><div data-l style="margin-top:6px;font-size:14px;line-height:1.5"></div>');
+    var s = curseur(c, 'Month', 0, 52, 28, 1);
+    function idx(a, mo) { return (a - 2024) * 12 + mo - 8; }
+    function update() {
+      var k = s.v(), a = 2024 + Math.floor((k + 7) / 12), mo = (k + 7) % 12 + 1;
+      s.aff(MOIS[mo - 1] + ' ' + a);
+      c.querySelector('[data-d]').textContent = MOIS[mo - 1] + ' ' + a;
+      vider(z);
+      var W = 460, H = 330, svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'fi-graphe', role: 'img', 'aria-label': 'Timeline of the application of the AI regulation' }, z);
+      svg.style.width = '100%';
+      var X = function (i) { return 30 + i / 52 * (W - 60); };
+      var largeur = function (t, lab) { var L = 0; try { L = t.getComputedTextLength(); } catch (e) { L = 0; } return L || 5.8 * lab.length; };
+      // étiquette placée à côté de son repère, décalée ou coupée en deux lignes si elle déborde du cadre
+      var etiquette = function (xi, y, lab, att) {
+        var t = txt(svg, xi + 4, y, lab, 'start', att), L = largeur(t, lab);
+        if (xi + 4 + L <= W - 4) return;
+        if (xi - 4 - L >= 4) { t.setAttribute('x', xi - 4); t.setAttribute('text-anchor', 'end'); return; }
+        if (L <= W - 8) { t.setAttribute('x', Math.max(4, Math.min(xi - L / 2, W - 4 - L))); return; }
+        svg.removeChild(t);
+        var m = lab.length / 2, cut = -1;
+        for (var q = 0; q < lab.length; q++) if ((lab[q] === ',' || lab[q] === ' ') && (cut < 0 || Math.abs(q - m) < Math.abs(cut - m) || (lab[q] === ',' && lab[cut] !== ',' && Math.abs(q - m) < lab.length / 4))) cut = q;
+        var l1 = lab.slice(0, lab[cut] === ',' ? cut + 1 : cut), l2 = lab.slice(cut + 1).trim();
+        var t1 = txt(svg, 0, y, l1, 'start', att), t2 = txt(svg, 0, y + 13, l2, 'start', att);
+        var LL = Math.max(largeur(t1, l1), largeur(t2, l2)), x0 = Math.max(4, Math.min(xi - LL / 2, W - 4 - LL));
+        t1.setAttribute('x', x0); t2.setAttribute('x', x0);
+      };
+      el('line', { x1: X(0), x2: X(52), y1: 40, y2: 40, stroke: '#c9ccd4', 'stroke-width': 3 }, svg);
+      el('line', { x1: X(0), x2: X(k), y1: 40, y2: 40, stroke: BLEU, 'stroke-width': 3 }, svg);
+      [2025, 2026, 2027, 2028].forEach(function (an) { var x = X(idx(an, 1)); el('line', { x1: x, x2: x, y1: 34, y2: 46, stroke: GRIS }, svg); txt(svg, x, 24, String(an)); });
+      J.forEach(function (j, n) {
+        var i = idx(j[0], j[1]), actif = i <= k, y = 74 + 31 * n;
+        el('circle', { cx: X(i), cy: 40, r: 6, fill: actif ? BLEU : '#fff', stroke: actif ? BLEU : GRIS, 'stroke-width': 2 }, svg);
+        el('line', { x1: X(i), x2: X(i), y1: 46, y2: y - 12, stroke: actif ? BLEU : '#e3e5ea' }, svg);
+        etiquette(X(i), y, (actif ? '✓ ' : '') + j[2], { fill: actif ? NOIR : GRIS, 'font-size': 11, stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' });
+      });
+      el('line', { x1: X(k), x2: X(k), y1: 26, y2: 54, stroke: ROUGE, 'stroke-width': 2.5 }, svg);
+      var n = J.filter(function (j) { return idx(j[0], j[1]) <= k; }).length;
+      c.querySelector('[data-l]').textContent = n + ' of 8 milestones have been reached. ' + (n < 8 ? 'Next milestone: ' + J[n][2].charAt(0).toLowerCase() + J[n][2].slice(1) + ', ' + MOIS[J[n][1] - 1] + ' ' + J[n][0] + '.' : 'All provisions apply.');
+    }
+    lien([s.inp], update);
+    update();
+    caption(fig, 'The slider chooses a month between August 2024 and December 2028. Milestones already reached are in blue: each one adds obligations to those that already applied. The dates are those of Regulation (EU) 2024/1689 as amended by the digital omnibus of July 2026, which postponed high risk to December 2027 and August 2028.');
+  };
+
+  /* ---- IA responsable : calcul d'entraînement et seuil du risque systémique ---- */
+  F['seuil-calcul'] = function (fig) {
+    var exposant = function (e) { return String(e).replace(/\d/g, function (d) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]; }).replace('-', '⁻'); };
+    var gr = grille(fig), z = zone(gr);
+    var R = repere(z, { x: [9, 12.5], y: [11, 14.5], xt: [9, 10, 11, 12], yt: [11, 12, 13, 14], xf: function (v) { return '10' + exposant(v); }, yf: function (v) { return '10' + exposant(v); },
+      xl: 'parameters N', yl: 'training tokens D', label: 'Plane of parameters and tokens, with the 10²⁵ operations boundary', h: 330 });
+    var lim = function (x) { return 25 - Math.log10(6) - x; };
+    el('path', { d: chemin([[9, lim(9)], [12.5, lim(12.5)], [12.5, 14.5], [9, 14.5]], R.X, R.Y), fill: 'rgba(179,38,30,.10)' }, R.g);
+    el('path', { d: chemin([[9, lim(9)], [12.5, lim(12.5)]], R.X, R.Y), stroke: ROUGE, 'stroke-width': 2, fill: 'none' }, R.g);
+    txt(R.svg, R.X(12.4), R.Y(14.3), 'presumed systemic risk', 'end', { fill: ROUGE });
+    var pt = el('circle', { r: 7, fill: BLEU }, R.g);
+    var c = cotes(gr, '<div class="fi-petit">Training compute C ≈ 6ND, in operations</div><div class="fi-grand" data-c style="font-size:24px"></div><div class="fi-petit" data-v style="margin-top:6px"></div>');
+    var sN = curseur(c, 'Parameters (billions)', 0, 70, 37, 1), sD = curseur(c, 'Tokens (trillions)', 0, 70, 46, 1);
+    function vN() { return Math.pow(10, 9 + sN.v() / 20); }
+    function vD() { return Math.pow(10, 11 + sD.v() / 20); }
+    function sci(x) { var e = Math.floor(Math.log10(x)), m = x / Math.pow(10, e); return fr(m, 1) + ' × 10' + exposant(e); }
+    function update() {
+      var N = vN(), D = vD(), C = 6 * N * D;
+      sN.aff(fr(N / 1e9, N < 1e10 ? 1 : 0)); sD.aff(fr(D / 1e12, D < 1e12 ? 2 : 1));
+      pt.setAttribute('cx', R.X(Math.log10(N))); pt.setAttribute('cy', R.Y(Math.log10(D)));
+      c.querySelector('[data-c]').textContent = sci(C);
+      c.querySelector('[data-v]').textContent = C > 1e25 ? 'Above 10²⁵ operations: the model presents a presumed systemic risk (Article 51).' : 'Below 10²⁵ operations: no presumption of systemic risk, unless designated by the Commission.';
+    }
+    lien([sN.inp, sD.inp], update);
+    update();
+    caption(fig, 'The sliders set the number of parameters N and the number of training tokens D, on logarithmic scales. The training compute of a Transformer is about 6ND operations; the red line separates models that stay below the threshold of 10²⁵ operations from those that cross it. Doubling N or doubling D doubles the compute: the boundary is a line of slope −1 in this plane.');
+  };
+
+  /* ---- Data mining : ANOVA à deux facteurs et interaction ---- */
+  F['anova-interaction'] = function (fig) {
+    var gr = grille(fig), z = zone(gr), seed = 11;
+    var c = cotes(gr, '<div data-tab></div>');
+    var sa = curseur(c, 'Effect of factor A', 0, 2, 1, 0.1), sb = curseur(c, 'Effect of factor B', 0, 2, 1, 0.1), sg = curseur(c, 'Interaction', 0, 2, 0, 0.1);
+    var nouveau = bouton(c, 'New sample →');
+    var I = 2, J = 3, n = 6, ALPHA = [-0.5, 0.5], BETA = [-1, 0, 1];
+    function update() {
+      var a = sa.v(), b = sb.v(), g = sg.v(); sa.aff(fr(a, 1)); sb.aff(fr(b, 1)); sg.aff(fr(g, 1));
+      var R2 = S.rng(seed), y = [], i, j, k, tot = 0;
+      for (i = 0; i < I; i++) { y.push([]); for (j = 0; j < J; j++) { y[i].push([]); for (k = 0; k < n; k++) { var v = 10 + a * ALPHA[i] + b * BETA[j] + 2 * g * ALPHA[i] * BETA[j] + R2.normal(); y[i][j].push(v); tot += v; } } }
+      var N = I * J * n, mg = tot / N, mi = [], mj = [], mij = [];
+      for (i = 0; i < I; i++) { mij.push([]); for (j = 0; j < J; j++) mij[i].push(moyenne(y[i][j])); mi.push(moyenne(mij[i])); }
+      for (j = 0; j < J; j++) mj.push((mij[0][j] + mij[1][j]) / 2);
+      var sca = 0, scb = 0, scab = 0, scr = 0;
+      for (i = 0; i < I; i++) sca += J * n * Math.pow(mi[i] - mg, 2);
+      for (j = 0; j < J; j++) scb += I * n * Math.pow(mj[j] - mg, 2);
+      for (i = 0; i < I; i++) for (j = 0; j < J; j++) { scab += n * Math.pow(mij[i][j] - mi[i] - mj[j] + mg, 2); y[i][j].forEach(function (v) { scr += Math.pow(v - mij[i][j], 2); }); }
+      var dr = N - I * J, cmr = scr / dr, L = [['A', sca, I - 1], ['B', scb, J - 1], ['A × B', scab, (I - 1) * (J - 1)]];
+      vider(z);
+      var R = repere(z, { x: [0.6, 3.4], y: [6, 14], xt: [1, 2, 3], yt: [6, 8, 10, 12, 14], xf: function (v) { return 'B' + v; }, yf: function (v) { return fr(v, 0); }, label: 'Cell means by levels of the two factors', h: 320 });
+      [BLEU, ORANGE].forEach(function (col, i2) {
+        el('path', { d: chemin(mij[i2].map(function (v, j2) { return [j2 + 1, v]; }), R.X, R.Y), stroke: col, 'stroke-width': 2.5, fill: 'none' }, R.g);
+        mij[i2].forEach(function (v, j2) { el('circle', { cx: R.X(j2 + 1), cy: R.Y(v), r: 5, fill: col }, R.g); });
+        txt(R.svg, R.X(3.3), R.Y(mij[i2][2]) + 4, 'A' + (i2 + 1), 'end', { fill: col, 'font-size': 13 });
+      });
+      c.querySelector('[data-tab]').innerHTML = '<table class="fi-table"><tr><th>Source</th><th>SS</th><th>df</th><th>F</th><th>F 5%</th></tr>' +
+        L.map(function (l) { var F0 = (l[1] / l[2]) / cmr, q = S.fisherQ(0.95, l[2], dr); return '<tr><td>' + l[0] + '</td><td>' + fr(l[1], 1) + '</td><td>' + l[2] + '</td><td' + (F0 > q ? ' style="color:#b3261e;font-weight:600"' : '') + '>' + fr(F0, 2) + '</td><td>' + fr(q, 2) + '</td></tr>'; }).join('') +
+        '<tr><td>Residuals</td><td>' + fr(scr, 1) + '</td><td>' + dr + '</td><td></td><td></td></tr></table>';
+    }
+    lien([sa.inp, sb.inp, sg.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); });
+    update();
+    caption(fig, 'A balanced design crosses a factor A with two levels and a factor B with three levels, with six observations per cell and normal disturbances with standard deviation 1. The graph connects the cell means: without interaction, the two profiles are roughly parallel; with an interaction, the effect of B depends on the level of A and the profiles cross. The table gives the Fisher statistic of each source, in red when it exceeds the 95% quantile.');
+  };
+
+  /* ---- Data mining : l'éboulis des valeurs propres de l'ACP ---- */
+  F['acp-eboulis'] = function (fig) {
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Axes retained by the Kaiser rule</div><div class="fi-grand" data-k style="font-size:24px"></div><div class="fi-petit">Axes needed for 80% of the inertia</div><div class="fi-grand" data-q style="font-size:24px"></div>');
+    var s1 = curseur(c, 'Strength of the first factor', 0, 3, 1.5, 0.1), s2 = curseur(c, 'Strength of the second factor', 0, 3, 1, 0.1), sr = curseur(c, 'Correlation between the factors', 0, 0.9, 0, 0.05);
+    function update() {
+      var f1 = s1.v(), f2 = s2.v(), rho = sr.v(); s1.aff(fr(f1, 1)); s2.aff(fr(f2, 1)); sr.aff(fr(rho, 2));
+      var L = [[f1, 0], [f1, 0], [f1, 0], [0, f2], [0, f2], [0, f2]], Rm = [], j, k;
+      for (j = 0; j < 6; j++) { Rm.push([]); for (k = 0; k < 6; k++) {
+        if (j === k) { Rm[j].push(1); continue; }
+        var cjk = L[j][0] * L[k][0] + L[j][1] * L[k][1] + rho * (L[j][0] * L[k][1] + L[j][1] * L[k][0]);
+        var vj = L[j][0] * L[j][0] + L[j][1] * L[j][1] + 2 * rho * L[j][0] * L[j][1] + 1, vk = L[k][0] * L[k][0] + L[k][1] * L[k][1] + 2 * rho * L[k][0] * L[k][1] + 1;
+        Rm[j].push(cjk / Math.sqrt(vj * vk)); } }
+      var vp = valeursPropres(Rm), cum = 0, q80 = 0;
+      vp.forEach(function (v, i) { cum += v; if (!q80 && cum / 6 >= 0.8 - 1e-9) q80 = i + 1; });
+      vider(z);
+      var R = repere(z, { x: [0.4, 6.6], y: [0, 4], xt: [1, 2, 3, 4, 5, 6], yt: [0, 1, 2, 3, 4], xf: function (v) { return fr(v, 0); }, yf: function (v) { return fr(v, 0); }, xl: 'axis', yl: 'eigenvalue', label: 'Scree plot of the eigenvalues of the correlation matrix', h: 320 });
+      barres(R.g, R, vp, BLEU, 0, 0.55);
+      el('line', { x1: R.X(0.4), x2: R.X(6.6), y1: R.Y(1), y2: R.Y(1), stroke: ROUGE, 'stroke-dasharray': '6 4', 'stroke-width': 1.5 }, R.g);
+      txt(R.svg, R.X(6.5), R.Y(1) - 6, 'Kaiser threshold: 1', 'end', { fill: ROUGE });
+      cum = 0;
+      vp.forEach(function (v, i) { cum += v; txt(R.svg, R.X(i + 1), R.Y(Math.min(v, 3.8)) - 6, fr(100 * cum / 6, 0) + '%', 'middle', { fill: NOIR, 'font-size': 11 }); });
+      c.querySelector('[data-k]').textContent = vp.filter(function (v) { return v > 1; }).length;
+      c.querySelector('[data-q]').textContent = q80;
+    }
+    lien([s1.inp, s2.inp, sr.inp], update);
+    update();
+    caption(fig, 'Six standardised variables depend on two latent factors: the first three on the first, the last three on the second, with the chosen strength, plus a noise specific to each variable. The bars give the eigenvalues of the correlation matrix, and the labels the cumulative share of the inertia. Two clear factors produce two eigenvalues above 1, and an elbow after the second axis; when the factors are correlated, the first axis absorbs part of the second, and the Kaiser rule may retain only one.');
+  };
+
+  /* ---- Data mining : profils-lignes dans le triangle des profils ---- */
+  F['afc-triangle'] = function (fig) {
+    var LIG = ['Students', 'Workers', 'Retirees', 'Others'], COL = ['Press', 'Television', 'Internet'];
+    var FIX = [[0, 0, 0], [60, 90, 90], [70, 110, 20], [50, 15, 25]];
+    var gr = grille(fig), z = zone(gr);
+    var c = cotes(gr, '<div class="fi-petit">Chi-squared distance from students to the mean profile</div><div class="fi-grand" data-d style="font-size:24px"></div><div class="fi-petit">Total inertia Φ²</div><div class="fi-grand" data-i style="font-size:24px"></div><div class="fi-petit" data-p></div>');
+    var s = [curseur(c, 'Students, press', 0, 120, 10, 5), curseur(c, 'Students, television', 0, 120, 20, 5), curseur(c, 'Students, internet', 0, 120, 90, 5)];
+    var V = [[80, 296], [380, 296], [230, 36]];
+    function pos(pr) { return [pr[0] * V[0][0] + pr[1] * V[1][0] + pr[2] * V[2][0], pr[0] * V[0][1] + pr[1] * V[1][1] + pr[2] * V[2][1]]; }
+    function update() {
+      var N = FIX.map(function (r) { return r.slice(); }); N[0] = s.map(function (q) { q.aff(q.v()); return q.v(); });
+      if (N[0][0] + N[0][1] + N[0][2] === 0) N[0] = [1, 1, 1];
+      var n = 0, li = [], co = [0, 0, 0];
+      N.forEach(function (r) { var t = r[0] + r[1] + r[2]; li.push(t); n += t; r.forEach(function (v, j) { co[j] += v; }); });
+      var G = co.map(function (v) { return v / n; }), Pr = N.map(function (r, i) { return r.map(function (v) { return v / li[i]; }); });
+      var d2 = Pr.map(function (p) { return p.reduce(function (a, v, j) { return a + Math.pow(v - G[j], 2) / G[j]; }, 0); });
+      var phi2 = d2.reduce(function (a, d, i) { return a + li[i] / n * d; }, 0);
+      vider(z);
+      var svg = el('svg', { viewBox: '0 0 460 340', class: 'fi-graphe', role: 'img', 'aria-label': 'Row profiles placed in the triangle of possible profiles' }, z);
+      svg.style.width = '100%';
+      el('path', { d: pts2d([V[0], V[1], V[2], V[0]]), fill: '#f7f8fa', stroke: '#c9ccd4' }, svg);
+      COL.forEach(function (m, j) { txt(svg, V[j][0], V[j][1] + (j === 2 ? -12 : 24), m, 'middle', { fill: NOIR, 'font-size': 13 }); });
+      var g = pos(G);
+      Pr.forEach(function (p, i) {
+        var q = pos(p);
+        el('line', { x1: g[0], y1: g[1], x2: q[0], y2: q[1], stroke: i === 0 ? ROUGE : '#d5d8de', 'stroke-dasharray': '4 3' }, svg);
+        el('circle', { cx: q[0], cy: q[1], r: 4 + 10 * Math.sqrt(li[i] / n), fill: i === 0 ? ROUGE : BLEU, 'fill-opacity': 0.75 }, svg);
+        txt(svg, q[0] + 10, q[1] - 8, LIG[i], 'start', { fill: NOIR });
+      });
+      el('rect', { x: g[0] - 5, y: g[1] - 5, width: 10, height: 10, fill: NOIR }, svg);
+      txt(svg, g[0] - 8, g[1] + 17, 'G', 'end', { fill: NOIR, 'font-size': 13, stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' });
+      c.querySelector('[data-d]').textContent = fr(d2[0], 3);
+      c.querySelector('[data-i]').textContent = fr(phi2, 3);
+      c.querySelector('[data-p]').textContent = 'Share of students in the inertia: ' + fr(100 * li[0] / n * d2[0] / phi2, 1) + '%';
+    }
+    lien(s.map(function (q) { return q.inp; }), update);
+    update();
+    caption(fig, 'A contingency table crosses four categories of people and their main source of information; the sliders modify the row of students. Each row profile, which sums to 1, is a point of the triangle whose vertices are the three categories; the black square G is the mean profile, and the size of the discs is proportional to the weight of the rows. A profile far from G in the sense of the chi-squared distance, which weights each gap by the inverse of the column frequency, contributes all the more to the total inertia as its row weighs heavily.');
+  };
+
+  /* ---- Data mining : valeurs propres de l'ACM et correction de Benzécri ---- */
+  F['acm-valeurs-propres'] = function (fig) {
+    var gr = grille(fig), z = zone(gr), seed = 5;
+    var c = cotes(gr, '<div class="fi-petit">Raw share of the first axis</div><div class="fi-grand" data-a style="font-size:24px"></div><div class="fi-petit">Corrected share of the first axis</div><div class="fi-grand" data-b style="font-size:24px"></div><div class="fi-petit" data-s></div>');
+    var sp = curseur(c, 'Number of variables s', 3, 6, 4, 1), sl = curseur(c, 'Link with the common factor', 0, 2, 1, 0.1), nouveau = bouton(c, 'New survey →');
+    function update() {
+      var p = sp.v(), lam = sl.v(); sp.aff(p); sl.aff(fr(lam, 1));
+      var R2 = S.rng(seed), n = 400, K = 3 * p, cnt = [], Z = [], i, j, k;
+      for (k = 0; k < K; k++) cnt.push(0);
+      for (i = 0; i < n; i++) {
+        var f = R2.normal(), row = [];
+        for (j = 0; j < p; j++) { var x = lam * f + R2.normal(), m = x < -0.6 ? 0 : x < 0.6 ? 1 : 2; row.push(3 * j + m); cnt[3 * j + m]++; }
+        Z.push(row);
+      }
+      var M = [], a, b2;
+      for (a = 0; a < K; a++) { M.push([]); for (b2 = 0; b2 < K; b2++) M[a].push(0); }
+      Z.forEach(function (row) { row.forEach(function (ka) { row.forEach(function (kb) { M[ka][kb] += 1; }); }); });
+      for (a = 0; a < K; a++) for (b2 = 0; b2 < K; b2++) {
+        var ca = cnt[a] / (n * p), cb = cnt[b2] / (n * p);
+        M[a][b2] = ca > 0 && cb > 0 ? (M[a][b2] / (n * p * p) - ca * cb) / Math.sqrt(ca * cb) : 0;
+      }
+      var vp = valeursPropres(M).slice(0, 2 * p).map(function (v) { return Math.max(v, 0); });
+      var tot = vp.reduce(function (s2, v) { return s2 + v; }, 0) || 1;
+      var cor = vp.map(function (v) { return v > 1 / p ? Math.pow(p / (p - 1) * (v - 1 / p), 2) : 0; }), totc = cor.reduce(function (s2, v) { return s2 + v; }, 0) || 1;
+      vider(z);
+      var nb = Math.min(6, vp.length), ymax = 100;
+      var R = repere(z, { x: [0.4, nb + 0.6], y: [0, ymax], xt: vp.slice(0, nb).map(function (v, i2) { return i2 + 1; }), yt: [0, 25, 50, 75, 100], xf: function (v) { return fr(v, 0); }, yf: function (v) { return v + '%'; }, xl: 'axis', yl: 'share of inertia', label: 'Raw and corrected shares of inertia of the first MCA axes', h: 320 });
+      barres(R.g, R, vp.slice(0, nb).map(function (v) { return 100 * v / tot; }), GRIS, -9, 0.32);
+      barres(R.g, R, cor.slice(0, nb).map(function (v) { return 100 * v / totc; }), BLEU, 9, 0.32);
+      el('rect', { x: R.X(nb + 0.5) - 150, y: 18, width: 12, height: 12, fill: GRIS }, R.svg); txt(R.svg, R.X(nb + 0.5) - 134, 28, 'raw', 'start');
+      el('rect', { x: R.X(nb + 0.5) - 80, y: 18, width: 12, height: 12, fill: BLEU }, R.svg); txt(R.svg, R.X(nb + 0.5) - 64, 28, 'corrected', 'start');
+      c.querySelector('[data-a]').textContent = fr(100 * vp[0] / tot, 1) + '%';
+      c.querySelector('[data-b]').textContent = fr(100 * cor[0] / totc, 1) + '%';
+      c.querySelector('[data-s]').textContent = 'Eigenvalues above 1/s = ' + fr(1 / p, 3) + ' : ' + vp.filter(function (v) { return v > 1 / p; }).length + ' out of ' + vp.length + '.';
+    }
+    lien([sp.inp, sl.inp], update); nouveau.addEventListener('click', function () { seed = graine(); update(); });
+    update();
+    caption(fig, 'Four hundred people answer s questions with three categories each, all linked to the same latent factor. The MCA of the complete disjunctive table produces 2s non-zero eigenvalues, with mean 1/s: their raw shares (grey) are small and decrease slowly, even when the structure is strong. The Benzécri correction keeps only the eigenvalues above 1/s and transforms them into (s/(s − 1))²(λ − 1/s)²: the corrected shares (blue) reveal that the first axis sums up most of the link between the questions.');
+  };
+
   document.querySelectorAll('.figure-int[data-figure]').forEach(function (div) {
     var fig = document.createElement('figure');
     fig.style.margin = '0'; fig.style.textAlign = 'left';

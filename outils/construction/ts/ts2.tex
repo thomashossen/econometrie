@@ -182,6 +182,16 @@ On lit donc les deux autocorrélogrammes dans cet ordre :
 \item Si les deux décroissent sans coupure nette, on essaie des ARMA$(p,q)$ d'ordres faibles, en commençant par l'ARMA(1,1).
 \end{enumerate}
 
+\subsubsection{La parcimonie et ses limites}
+
+L'intérêt d'un ARMA tient à sa \textbf{parcimonie}: deux paramètres suffisent parfois là où un modèle autorégressif pur en demanderait beaucoup plus. Un ARMA(1,1) inversible admet en effet la représentation autorégressive infinie $X_t-\mu=\dsum{j\geq 1}{}\pi_j(X_{t-j}-\mu)+v_t$, avec $\pi_j=(\phi+\theta)(-\theta)^{j-1}$, dont les coefficients ne décroissent qu'au rythme de $|\theta|$. Approcher ce processus par un AR$(p)$ exige d'autant plus de retards que $|\theta|$ est proche de 1, et chaque retard ajouté est un paramètre de plus à estimer, avec la perte de précision qui l'accompagne.
+
+\begin{appli}
+Pour l'ARMA(1,1) $X_t=0{,}5X_{t-1}+v_t+0{,}4\,v_{t-1}$ étudié plus haut, les coefficients autorégressifs valent $\pi_1=0{,}9$, $\pi_2=-0{,}36$, $\pi_3=0{,}144$, $\pi_4\approx-0{,}058$ et $\pi_5\approx 0{,}023$. Un AR(2) en négligerait des termes encore nettement non nuls; il faut aller jusqu'à un AR(4) pour que les coefficients négligés deviennent inférieurs à 0,03 en valeur absolue. Le modèle ARMA décrit la même dynamique avec deux paramètres au lieu de quatre.
+\end{appli}
+
+La parcimonie a pourtant une limite: lorsque les racines des deux polynômes sont presque égales, les parties autorégressive et moyenne mobile se compensent presque. Le processus $X_t=0{,}5X_{t-1}+v_t-0{,}45\,v_{t-1}$, dont les racines valent 2 et environ 2,22, a une autocorrélation d'ordre 1 égale à $0{,}05\times 0{,}775/0{,}7525\approx 0{,}05$ et une variance à peine supérieure à celle du bruit blanc: il est presque indiscernable d'un bruit blanc. L'estimation d'un tel modèle est instable, car de nombreux couples $(\phi,\theta)$ proches de la droite $\phi=-\theta$ décrivent presque la même série. Lorsque les estimations de $\phi$ et de $\theta$ sont de signes opposés et de valeurs absolues voisines, avec de forts écarts-types, on essaie un modèle d'ordres plus faibles, que les critères d'information retiennent souvent (page \lien{6.2.4}).
+
 \subsection{La méthode de Box et Jenkins}
 
 \subsubsection{Les quatre étapes}
