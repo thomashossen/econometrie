@@ -230,6 +230,53 @@ ax.axvline(0, lw=0.5)
 ax.set_title("ACP")
 plt.savefig("corrind.pdf")  # Export du biplot
 plt.close()''',
+        '''import numpy as np
+import pandas as pd
+# Base decathlon2 (package factoextra de R) : 11 athlètes du Décastar, puis 12 athlètes des Jeux olympiques
+epreuves = ["X100M", "LONG.JUMP", "SHOT.PUT", "HIGH.JUMP", "X400M", "X110M.HURDLE", "DISCUS", "POLE.VAULT", "JAVELINE", "X1500M"]
+db = pd.DataFrame(
+    [[11.04, 7.58, 14.83, 2.07, 49.81, 14.69, 43.75, 5.02, 63.19, 291.7, 1, 8217],
+     [10.76, 7.40, 14.26, 1.86, 49.37, 14.05, 50.72, 4.92, 60.15, 301.5, 2, 8122],
+     [11.02, 7.23, 14.25, 1.92, 48.93, 14.99, 40.87, 5.32, 62.77, 280.1, 4, 8067],
+     [11.34, 7.09, 15.19, 2.10, 50.42, 15.31, 46.26, 4.72, 63.44, 276.4, 5, 8036],
+     [11.13, 7.30, 13.48, 2.01, 48.62, 14.17, 45.67, 4.42, 55.37, 268.0, 7, 8004],
+     [10.83, 7.31, 13.76, 2.13, 49.91, 14.38, 44.41, 4.42, 56.37, 285.1, 8, 7995],
+     [11.64, 6.81, 14.57, 1.95, 50.14, 14.93, 47.60, 4.92, 52.33, 262.1, 9, 7802],
+     [11.37, 7.56, 14.41, 1.86, 51.10, 15.06, 44.99, 4.82, 57.19, 285.1, 10, 7733],
+     [11.33, 6.97, 14.09, 1.95, 49.48, 14.48, 42.10, 4.72, 55.40, 282.0, 11, 7708],
+     [11.33, 7.27, 12.68, 1.98, 49.20, 15.29, 37.92, 4.62, 57.44, 266.6, 12, 7651],
+     [11.36, 6.80, 13.46, 1.86, 51.16, 15.67, 40.49, 5.02, 54.68, 291.7, 13, 7313],
+     [10.85, 7.84, 16.36, 2.12, 48.36, 14.05, 48.72, 5.00, 70.52, 280.01, 1, 8893],
+     [10.44, 7.96, 15.23, 2.06, 49.19, 14.13, 50.11, 4.90, 69.71, 282.00, 2, 8820],
+     [10.50, 7.81, 15.93, 2.09, 46.81, 13.97, 51.65, 4.60, 55.54, 278.11, 3, 8725],
+     [10.89, 7.47, 15.73, 2.15, 48.97, 14.56, 48.34, 4.40, 58.46, 265.42, 4, 8414],
+     [10.62, 7.74, 14.48, 1.97, 47.97, 14.01, 43.73, 4.90, 55.39, 278.05, 5, 8343],
+     [10.91, 7.14, 15.31, 2.12, 49.40, 14.95, 45.62, 4.70, 63.45, 269.54, 6, 8287],
+     [10.97, 7.19, 14.65, 2.03, 48.73, 14.25, 44.72, 4.80, 57.76, 264.35, 7, 8237],
+     [10.69, 7.48, 14.80, 2.12, 49.13, 14.17, 44.75, 4.40, 55.27, 276.31, 9, 8225],
+     [10.98, 7.49, 14.01, 1.94, 49.76, 14.25, 42.43, 5.10, 56.32, 273.56, 10, 8102],
+     [10.95, 7.31, 15.10, 2.06, 50.79, 14.21, 44.60, 5.00, 53.45, 287.63, 11, 8084],
+     [10.90, 7.30, 14.77, 1.88, 50.30, 14.34, 44.41, 5.00, 60.89, 278.82, 12, 8077],
+     [11.14, 6.99, 14.91, 1.94, 49.41, 14.37, 44.83, 4.60, 64.55, 267.09, 13, 8067]],
+    index=["SEBRLE", "CLAY", "BERNARD", "YURKOV", "ZSIVOCZKY", "McMULLEN", "MARTINEAU", "HERNU", "BARRAS", "NOOL",
+           "BOURGUIGNON", "Sebrle", "Clay", "Karpov", "Macey", "Warners", "Zsivoczky", "Hernu", "Bernard", "Schwarzl",
+           "Pogorelov", "Schoenbeck", "Barras"],
+    columns=epreuves + ["RANK", "POINTS"])
+act, sup = db.iloc[:11], db.iloc[11:]  # Individus actifs et supplémentaires
+moy, et = act[epreuves].mean(), act[epreuves].std(ddof=0)
+Z = (act[epreuves] - moy) / et  # Centrage et réduction (comme FactoMineR)
+vp, F = np.linalg.eigh(Z.T @ Z / len(Z))  # Valeurs et vecteurs propres de la matrice des corrélations
+ordre = np.argsort(vp)[::-1]
+vp, F = vp[ordre][:2], F[:, ordre][:, :2]  # Deux premiers axes (signes éventuellement inversés par rapport à R)
+psi = Z.values @ F  # Coordonnées des individus
+axes = ["Axe 1", "Axe 2"]
+print(pd.DataFrame(100 * F ** 2, index=epreuves, columns=axes).round(1))  # Contributions des variables (en %)
+print(pd.DataFrame(100 * psi ** 2 / (len(Z) * vp), index=act.index, columns=axes).round(1))  # Contributions des individus (en %)
+print(pd.DataFrame(psi ** 2 / (Z ** 2).sum(axis=1).values[:, None], index=act.index, columns=axes).round(2))  # Cosinus carrés
+psi_s = ((sup[epreuves] - moy) / et).values @ F  # Individus supplémentaires, réduits avec les moyennes des actifs
+print(pd.DataFrame(psi_s, index=sup.index, columns=axes).round(2))  # Coordonnées des individus supplémentaires
+for v in ["RANK", "POINTS"]:  # Variables supplémentaires : corrélations avec les composantes
+    print(v, [round(float(np.corrcoef(act[v], psi[:, s])[0, 1]), 2) for s in range(2)])'''
     ]),
     ('B.5.4', [
         '''import numpy as np

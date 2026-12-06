@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le cercle des corrélations et le plan des individus | Data mining</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../assets/css/site.css?v=43cdc9e3">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../" data-page="B.4.4p2" data-course="data-mining">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Analyse de données</span></a><nav class="cours-onglets" aria-label="Choix du cours"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Économétrie</a><a href="../intelligence-artificielle/chapitre-1.html">Intelligence artificielle</a><a href="../data-mining/chapitre-1.html" aria-current="page">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html">Économétrie appliquée</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Rechercher dans le site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Outils"><a href="../exercices.html">Exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a><a class="langue" href="../en/data-mining/4-4-2-le-cercle-des-correlations-et-le-plan-des-individu.html" hreflang="en" lang="en" title="English version">EN</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Plan du cours"><div class="titre-cours">Data mining</div>
+<div class="chap"><a href="../data-mining/a-propos-du-cours.html"><span class="n"></span><span>Présentation du cours</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-1.html"><span class="n">1</span><span>Fondements du machine learning supervisé</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/1-1-1-les-valeurs-manquantes.html">Préparation des données</a>
+<div class="subs">
+<a href="../data-mining/1-1-1-les-valeurs-manquantes.html">Les valeurs manquantes</a>
+<a href="../data-mining/1-1-2-les-valeurs-aberrantes.html">Les valeurs aberrantes</a>
+<a href="../data-mining/1-1-3-lencodage-des-variables-qualitatives.html">L’encodage des variables qualitatives</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-2-1-predicteur-risque-et-choix-des-variables.html">Principes de base du ML appliqué à l’apprentissage supervisé</a>
+<div class="subs">
+<a href="../data-mining/1-2-1-predicteur-risque-et-choix-des-variables.html">Prédicteur, risque et choix des variables</a>
+<a href="../data-mining/1-2-2-donnees-de-test-et-mesure-de-la-performance.html">Données de test et mesure de la performance</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-3-evaluer-un-modele-compromis-biais-variance-validat.html">Évaluer un modèle : compromis biais-variance, validation croisée et courbe ROC</a>
+<div class="subs">
+<a href="../data-mining/1-3-1-biais-variance-et-validation-croisee.html">Biais, variance et validation croisée</a>
+<a href="../data-mining/1-3-2-la-courbe-roc-et-sa-mise-en-pratique.html">La courbe ROC et sa mise en pratique</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-4-la-regularisation-ridge-lasso-et-elastic-net.html">La régularisation : ridge, lasso et elastic net</a>
+<div class="subs">
+<a href="../data-mining/1-4-1-penaliser-la-taille-des-coefficients-la-regression.html">Pénaliser la taille des coefficients : la régression ridge</a>
+<a href="../data-mining/1-4-2-le-lasso-lelastic-net-et-le-choix-de.html">Le lasso, l’elastic net et le choix de λ</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-5-1-le-principe-du-boosting-et-lalgorithme-adaboost.html">Le boosting</a>
+<div class="subs">
+<a href="../data-mining/1-5-1-le-principe-du-boosting-et-lalgorithme-adaboost.html">Le principe du boosting et l’algorithme AdaBoost</a>
+<a href="../data-mining/1-5-2-le-gradient-boosting-et-sa-mise-en-pratique.html">Le gradient boosting et sa mise en pratique</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/1-6-conclusion-sur-les-fondements-de-lapprentissage-su.html">Conclusion sur les fondements de l’apprentissage supervisé</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-2.html"><span class="n">2</span><span>Les principaux modèles de machine learning supervisés</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/2-1-les-k-plus-proches-voisins.html">Les k plus proches voisins</a>
+<div class="subs">
+<a href="../data-mining/2-1-1-la-regle-des-k-plus-proches-voisins.html">La règle des k plus proches voisins</a>
+<a href="../data-mining/2-1-2-le-choix-de-k-et-les-limites-de-la-methode.html">Le choix de k et les limites de la méthode</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-2-analyse-discriminante-et-classifieur-bayesien-naif.html">Analyse discriminante et classifieur bayésien naïf</a>
+<div class="subs">
+<a href="../data-mining/2-2-1-la-regle-de-bayes-et-lanalyse-discriminante-lineai.html">La règle de Bayes et l’analyse discriminante linéaire</a>
+<a href="../data-mining/2-2-2-le-classifieur-bayesien-naif.html">Le classifieur bayésien naïf</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-3-1-le-principe-et-la-construction-dun-arbre.html">Des arbres de décision aux forêts aléatoires</a>
+<div class="subs">
+<a href="../data-mining/2-3-1-le-principe-et-la-construction-dun-arbre.html">Le principe et la construction d’un arbre</a>
+<a href="../data-mining/2-3-2-les-forets-aleatoires-et-leur-mise-en-pratique.html">Les forêts aléatoires et leur mise en pratique</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-4-1-hyperplan-separateur-et-marge.html">Première approche des machines à support vectoriel</a>
+<div class="subs">
+<a href="../data-mining/2-4-1-hyperplan-separateur-et-marge.html">Hyperplan séparateur et marge</a>
+<a href="../data-mining/2-4-2-lastuce-du-noyau-et-une-application.html">L’astuce du noyau et une application</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-5-introduction-aux-reseaux-de-neurones.html">Introduction aux réseaux de neurones</a>
+<div class="subs">
+<a href="../data-mining/2-5-1-architecture-et-fonctionnement-dun-reseau-de-neuro.html">Architecture et fonctionnement d’un réseau de neurones</a>
+<a href="../data-mining/2-5-2-lapprentissage-dun-reseau-de-neurones.html">L’apprentissage d’un réseau de neurones</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-6-interpreter-un-modele-dapprentissage.html">Interpréter un modèle d’apprentissage</a>
+<div class="subs">
+<a href="../data-mining/2-6-1-pourquoi-interpreter-et-limportance-des-variables.html">Pourquoi interpréter et l’importance des variables</a>
+<a href="../data-mining/2-6-2-dependance-partielle-et-courbes-individuelles.html">Dépendance partielle et courbes individuelles</a>
+<a href="../data-mining/2-6-3-expliquer-une-prediction-les-valeurs-de-shapley.html">Expliquer une prédiction : les valeurs de Shapley</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/2-7-conclusion-sur-les-principaux-modeles-dapprentissa.html">Conclusion sur les principaux modèles d’apprentissage supervisé</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-3.html"><span class="n">3</span><span>Des data warehouses au data mining : repérer des interactions grâce à l’ANOVA</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/3-1-analyse-de-variance-a-un-facteur.html">Analyse de variance à un facteur</a>
+<div class="subs">
+<a href="../data-mining/3-1-1-cadre-axiomatique-de-lanova-et-test-de-levene-dhom.html">Cadre axiomatique de l’ANOVA et test de Levene d’homogénéité des variances</a>
+<a href="../data-mining/3-1-2-test-degalite-des-moyennes-et-tableau-anova.html">Test d’égalité des moyennes et tableau ANOVA</a>
+<a href="../data-mining/3-1-3-exemple-dutilisation-dune-anova-a-un-facteur-la-co.html">Exemple d’utilisation d’une ANOVA à un facteur : la congestion routière</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/3-2-quelques-mots-sur-lanalyse-de-variance-a-deux-fact.html">Quelques mots sur l’analyse de variance à deux facteurs</a>
+<div class="subs">
+<a href="../data-mining/3-2-1-cadre-axiomatique-de-lanova-a-deux-facteurs.html">Cadre axiomatique de l’ANOVA à deux facteurs</a>
+<a href="../data-mining/3-2-2-test-degalite-des-moyennes-et-tableau-anova.html">Test d’égalité des moyennes et tableau ANOVA</a>
+<a href="../data-mining/3-2-3-application-de-lanova-a-la-psychologie-cognitive.html">Application de l’ANOVA à la psychologie cognitive</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/3-3-conclusion-sur-les-apports-et-les-limites-de-lanov.html">Conclusion sur les apports et les limites de l’ANOVA</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../data-mining/chapitre-4.html"><span class="n">4</span><span>Introduction à l’analyse en composantes principales (ACP)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/4-1-la-question-du-centrage-et-de-la-reduction-des-don.html">La question du centrage et de la réduction des données</a>
+</div>
+<div class="sec"><a href="../data-mining/4-2-1-le-premier-axe-principal.html">Réduction des dimensions du nuage des individus</a>
+<div class="subs">
+<a href="../data-mining/4-2-1-le-premier-axe-principal.html">Le premier axe principal</a>
+<a href="../data-mining/4-2-2-le-deuxieme-axe-principal.html">Le deuxième axe principal</a>
+<a href="../data-mining/4-2-3-les-axes-suivants-et-linertie-expliquee.html">Les axes suivants et l’inertie expliquée</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/4-3-reduction-des-dimensions-du-nuage-des-variables.html">Réduction des dimensions du nuage des variables</a>
+<div class="subs">
+<a href="../data-mining/4-3-1-le-premier-axe-du-nuage-des-variables.html">Le premier axe du nuage des variables</a>
+<a href="../data-mining/4-3-2-les-axes-suivants.html">Les axes suivants</a>
+<a href="../data-mining/4-3-3-les-relations-entre-les-deux-nuages.html">Les relations entre les deux nuages</a>
+</div>
+</div>
+<div class="sec ouvert"><a href="../data-mining/4-4-mise-en-pratique-de-lacp.html">Mise en pratique de l’ACP</a>
+<div class="subs">
+<a href="../data-mining/4-4-1-les-donnees-du-decathlon-et-le-choix-du-nombre-dax.html">Les données du décathlon et le choix du nombre d’axes</a>
+<a href="../data-mining/4-4-2-le-cercle-des-correlations-et-le-plan-des-individu.html" aria-current="page">Le cercle des corrélations et le plan des individus</a>
+<a href="../data-mining/4-4-3-contributions-qualite-de-representation-et-element.html">Contributions, qualité de représentation et éléments supplémentaires</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/4-5-conclusion-sur-lanalyse-en-composantes-principales.html">Conclusion sur l’analyse en composantes principales</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-5.html"><span class="n">5</span><span>Analyse factorielle des correspondances (AFC)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/5-1-1-le-tableau-de-contingence-et-ses-marges.html">Du tableau de contingence à l’écart à l’indépendance</a>
+<div class="subs">
+<a href="../data-mining/5-1-1-le-tableau-de-contingence-et-ses-marges.html">Le tableau de contingence et ses marges</a>
+<a href="../data-mining/5-1-2-le-test-dindependance-du-khi2.html">Le test d’indépendance du χ²</a>
+<a href="../data-mining/5-1-3-portee-du-test-et-intensite-de-la-liaison.html">Portée du test et intensité de la liaison</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-2-1-profils-lignes-et-profils-colonnes.html">Transformation du tableau de contingence</a>
+<div class="subs">
+<a href="../data-mining/5-2-1-profils-lignes-et-profils-colonnes.html">Profils-lignes et profils-colonnes</a>
+<a href="../data-mining/5-2-2-la-distance-du-khi2.html">La distance du χ²</a>
+<a href="../data-mining/5-2-3-le-principe-dequivalence-distributionnelle.html">Le principe d’équivalence distributionnelle</a>
+<a href="../data-mining/5-2-4-inertie-du-nuage-des-profils-et-lien-avec-le-khi-d.html">Inertie du nuage des profils et lien avec le khi-deux</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-3-1-reduction-des-dimensions-du-nuage-des-profils-lign.html">Réalisation de l’AFC</a>
+<div class="subs">
+<a href="../data-mining/5-3-1-reduction-des-dimensions-du-nuage-des-profils-lign.html">Réduction des dimensions du nuage des profils-lignes</a>
+<a href="../data-mining/5-3-2-dualite-entre-le-nuage-des-lignes-et-le-nuage-des.html">Dualité entre le nuage des lignes et le nuage des colonnes</a>
+<a href="../data-mining/5-3-3-la-valeur-propre-triviale-et-les-bornes-de-linerti.html">La valeur propre triviale et les bornes de l’inertie</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-4-1-contributions-qualites-de-representation-et-nombre.html">Interprétation et mise en œuvre d’une AFC</a>
+<div class="subs">
+<a href="../data-mining/5-4-1-contributions-qualites-de-representation-et-nombre.html">Contributions, qualités de représentation et nombre d’axes</a>
+<a href="../data-mining/5-4-2-les-pieges-de-linterpretation-et-les-modalites-sup.html">Les pièges de l’interprétation et les modalités supplémentaires</a>
+<a href="../data-mining/5-4-3-un-exemple-et-lapport-de-lafc.html">Un exemple et l’apport de l’AFC</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/5-5-conclusion-sur-lanalyse-factorielle-des-correspond.html">Conclusion sur l’analyse factorielle des correspondances</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-6.html"><span class="n">6</span><span>Quelques mots sur l’analyse des correspondances multiples (ACM)</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html">Du tableau disjonctif complet au tableau de Burt</a>
+<div class="subs">
+<a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html">Le tableau disjonctif complet</a>
+<a href="../data-mining/6-1-2-le-tableau-de-burt-et-le-cas-de-deux-variables.html">Le tableau de Burt et le cas de deux variables</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/6-2-les-fondements-de-lacm.html">Les fondements de l’ACM</a>
+<div class="subs">
+<a href="../data-mining/6-2-1-lacm-comme-afc-du-tableau-disjonctif-complet.html">L’ACM comme AFC du tableau disjonctif complet</a>
+<a href="../data-mining/6-2-2-le-probleme-des-valeurs-propres-et-les-corrections.html">Le problème des valeurs propres et les corrections de Benzécri</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/6-3-interpretation-et-mise-en-pratique-de-lacm.html">Interprétation et mise en pratique de l’ACM</a>
+<div class="subs">
+<a href="../data-mining/6-3-1-lire-une-acm-graphiques-valeurs-propres-et-rapport.html">Lire une ACM : graphiques, valeurs propres et rapports de corrélation</a>
+<a href="../data-mining/6-3-2-un-exemple-une-enquete-aupres-de-menages.html">Un exemple : une enquête auprès de ménages</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/6-4-conclusion-sur-lanalyse-des-correspondances-multip.html">Conclusion sur l’analyse des correspondances multiples</a>
+</div>
+</div></div>
+<div class="chap"><a href="../data-mining/chapitre-7.html"><span class="n">7</span><span>Introduction à la classification non supervisée</span></a>
+<div class="secs">
+<div class="sec"><a href="../data-mining/7-1-la-classification-ascendante-hierarchique.html">La classification ascendante hiérarchique</a>
+<div class="subs">
+<a href="../data-mining/7-1-1-principe-et-algorithme-de-la-cah.html">Principe et algorithme de la CAH</a>
+<a href="../data-mining/7-1-2-infinite-dendrogram-mise-en-pratique-de-la-cah.html">Infinite Dendrogram : mise en pratique de la CAH</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/7-2-autres-techniques-de-classification-non-supervisee.html">Autres techniques de classification non supervisée</a>
+<div class="subs">
+<a href="../data-mining/7-2-1-quelques-mots-sur-les-k-means.html">Quelques mots sur les k-means</a>
+<a href="../data-mining/7-2-2-indice-de-silhouette-et-regles-dassociation.html">Indice de silhouette et règles d’association</a>
+<a href="../data-mining/7-2-3-classification-par-densite-dbscan.html">Classification par densité : DBSCAN</a>
+</div>
+</div>
+<div class="sec"><a href="../data-mining/7-3-conclusion-sur-la-classification-non-supervisee.html">Conclusion sur la classification non supervisée</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a><a href="../progression.html">Ma progression</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../data-mining/chapitre-4.html">Chapitre 4 · Introduction à l’analyse en composantes principales (ACP)</a> · 4.4.2</div><h1 class="titre">Le cercle des corrélations et le plan des individus</h1>
+<div class="prose">
+<h2 id="le-cercle-des-corrélations"><span class="hn">4.4.2.1</span> Le cercle des corrélations</h2>
+<div class="bloc code"><p class="etiquette"><span class="lab-r">Application informatique</span><span class="lab-py" hidden="">Application informatique</span><span aria-label="Langage du code" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
+<p>Le problème est qu’on aimerait bien voir les dimensions de ces deux variables abstraites. Pour cela, projetons le nuage des variables sur les deux axes principaux. Comme nos axes sont normées et que nos données sont centrées réduites, la projection des variables dans le plan formé par les deux axes principaux du nuage des variables est située dans un disque de rayon 1 appelé <em>cercle des corrélations</em> : plus les points-variables projetés sont proches du bord (les points au bord sont situés à distance 1 de l’origine), plus la part d’inertie expliquée pour chaque point-variable par les deux composantes principales est forte, donc plus la variable est « bien retranscrite » par les composantes principales. De plus, le cercle des corrélations met en évidence des proximités entre les variables : les variables positivement corrélés sont retranscrites à peu près de la même façon par les composantes principales, donc sont relativement proches sur le cercle des corrélations, tandis que les variables négativement corrélées sont situées presque à l’opposé l’une de l’autre sur le cercle ; les variables très peu corrélées entre elles, quant à elles, sont orthogonales sur le cercle des corrélations :</p>
+<div class="centre">
+<p class="illustration"><img alt="" loading="lazy" src="../assets/img/cours/02-r-corrvar.svg" style="width:385px"/></p>
+</div>
+<p>Ce cercle des corrélations est obtenu avec le code ci-dessous. Il montre essentiellement trois groupes de variables. D’un côté, le 100 mètres, le 110 mètres haies, le 400 mètres et le saut à la perche sont situés dans le cadrant en haut à gauche : ce sont des sports anaérobiques qui sollicitent un effort soutenu durant un court laps de temps ; il s’agit d’optimiser la position de son corps pour le porter le plus vite ou le plus haut possible. D’un autre côté, le lancer de poids, le lancer de javelot, le lancer de disque, le 1500 mètres et le saut en longueur font partie du cadrant en haut à droite : ce sont des sports aérobiques durant lesquels il faut bien gérer sa respiration pour produire la meilleure performance. Il semble donc que les deux composantes principales distinguent ces deux blocs de variables. Plus précisément, dans le « bloc anaérobie », le saut à la perche et le 100 mètres sont très décorrélés (pas étonnant : dans le dernier, on pousse son corps vers l’avant ; dans le premier, on le projette vers le haut), alors que le 100 mètres et le 110 mètres haies sont des épreuves finalement assez proches (et c’est logique). Quant au « bloc aérobie », le saut en longueur et le lancer de poids sont les plus décorrélés entre eux (ce qui peut se comprendre aisément) ; il est en revanche étonnant que le 1500 mètres soit si proche du lancer de javelot par exemple. C’est sûrement parce que les deux sports supposent une maîtrise parfaite de la respiration pour ne pas faillir. Par ailleurs, le troisième cadrant (en bas à droite) ne comporte en effet que le saut en hauteur : avec une projection éloignée des bords du cercle des corrélations, il est de toute façon mal modélisé par les deux composantes principales ; aussi, on n’insistera pas trop sur cette dimension.</p>
+<pre class="lang-r" data-startfrom="13"><code>pdf("corrvar.pdf") # Export du cercle des corrélations des variables
+fviz_pca_var(pca, title = "Cercle des corrélations entre les variables")
+dev.off()          # Fin de l'exportation</code></pre><pre class="lang-py" hidden=""><code class="language-python">coord_var = vecp[:, :2] * np.sqrt(vp[:2])  # Corrélations des variables avec les deux premières composantes
+fig, ax = plt.subplots(figsize=(6, 6))
+ax.add_patch(plt.Circle((0, 0), 1, fill=False))
+for j, nom in enumerate(db_active.columns):
+    ax.arrow(0, 0, *coord_var[j], head_width=0.03, length_includes_head=True)
+    ax.text(*(1.1 * coord_var[j]), nom, ha="center", va="center")
+ax.axhline(0, lw=0.5)
+ax.axvline(0, lw=0.5)
+ax.set_xlim(-1.2, 1.2)
+ax.set_ylim(-1.2, 1.2)
+ax.set_title("Cercle des corrélations entre les variables")
+plt.savefig("corrvar.pdf")  # Export du cercle des corrélations des variables
+plt.close()</code></pre>
+<p>On a donc pu identifier deux dimensions principales des variables : aérobie <em>versus</em> anaérobie. Noter que cette analyse doit être produite par le modélisateur lui-même : il est donc nécessaire d’avoir de bonnes capacités de recul sur le problème pour interpréter les ressemblances et différences entre les variables de façon pertinente. Si en revanche les regroupements ne nous semblent pas intuitifs, on pourra envisager des méthodes de <span>clusterisation</span> (type classification ascendante hiérarchique), que nous étudierons au chapitre <a href="../data-mining/chapitre-7.html">7</a>.</p>
+</div>
+<h2 id="les-individus-et-le-biplot"><span class="hn">4.4.2.2</span> Les individus et le biplot</h2>
+<div class="bloc code"><p class="etiquette"><span class="lab-r">Application informatique</span><span class="lab-py" hidden="">Application informatique</span><span aria-label="Langage du code" class="langages" role="group"><button aria-pressed="true" data-lang="r" type="button">R</button><button aria-pressed="false" data-lang="py" type="button">Python</button></span></p>
+<p>On aimerait maintenant faire de même avec le nuage des individus. On obtiendrait alors, de même, un cercle des corrélations pour les individus issus de la projection des individus sur les deux axes principaux du nuage des individus. Mais essayons d’aller plus loin : comme les axes des deux nuages sont liés, on peut aussi projeter les individus sur le précédent nuage pour cerner les liens entre individus et variables :</p>
+<pre class="lang-r" data-startfrom="16"><code>pdf("corrind.pdf") # Export du cercle des corrélations avec les individus
+fviz_pca_biplot(pca, repel = TRUE, title = "ACP")
+dev.off()          # Fin de l'exportation</code></pre><pre class="lang-py" hidden=""><code class="language-python">coord_ind = Z.values @ vecp  # Coordonnées des individus sur les axes principaux
+fig, ax = plt.subplots(figsize=(7, 7))
+ax.scatter(coord_ind[:, 0], coord_ind[:, 1])
+for i, nom in enumerate(db_active.index):
+    ax.annotate(nom, coord_ind[i, :2])
+for j, nom in enumerate(db_active.columns):  # Les variables, sur le même graphique
+    ax.arrow(0, 0, *(3 * coord_var[j]), color="tab:blue", head_width=0.06)
+    ax.text(*(3.2 * coord_var[j]), nom, color="tab:blue")
+ax.axhline(0, lw=0.5)
+ax.axvline(0, lw=0.5)
+ax.set_title("ACP")
+plt.savefig("corrind.pdf")  # Export du biplot
+plt.close()</code></pre>
+<p>On repère alors les domaines d’expertise de chaque athlète : Hernu et Yurkov au saut à la perche, Bernard au lancer de poids, Sebrle au javelot, Martineau au 100 mètres, Bourguignon au 110 mètres haie. Les autres athlètes, en particulier Barras, Nool et Zsivoczky, sont plus éloignés des variables : cela signifie qu’ils n’ont pas vraiment de domaines de spécialité, qu’ils sont plus « multitâches ». Les proximités entre les individus, elles aussi, sont intéressantes. Par exemple, Hernu et Yurkov sont proches : ils ont donc même profil. On peut alors comparer leur progression à tous les deux pour identifier lequel des deux a le plus de potentiel. Une information qui peut éventuellement être utile pour un sponsor qui doit choisir entre deux individus à financer : les deux sont-ils si proches que ça ? Auquel cas, si l’un peut devenir une star, l’autre sera en retrait et il ne sert à rien de le financer. À l’inverse, deux individus très éloignés l’un de l’autre qui ont du potentiel pourront être financés tous les deux car ils ne risquent pas de se faire de l’ombre l’un l’autre.</p>
+<div class="centre">
+<p class="illustration"><img alt="" loading="lazy" src="../assets/img/cours/02-r-corrind.svg" style="width:385px"/></p>
+</div>
+</div>
+
+</div>
+<section aria-labelledby="t-retenir" class="bloc retenir" id="a-retenir"><h2 id="t-retenir">À retenir</h2><ul class="prose liste-retenir"><li><p>Sur le cercle des corrélations, une variable a pour coordonnées ses corrélations avec les deux axes : proche du cercle, elle est bien représentée, et l’angle entre deux variables bien représentées traduit leur corrélation.</p></li><li><p>Sur le biplot, un individu se place du côté des variables pour lesquelles il prend de fortes valeurs ; pour une épreuve chronométrée, une forte valeur est une mauvaise performance.</p></li><li><p>On interprète un axe grâce aux variables et aux individus qui y contribuent le plus.</p></li></ul></section><section class="comprehension" id="comprehension"><h2>Questions de compréhension</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="0"><p class="qq"><span class="qn">1</span>Dans l’ACP du décathlon, le temps au 100 m a une corrélation de <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>88</mn></mrow><annotation encoding="application/x-tex">-0{,}88</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">88</span></span></span></span> avec le premier axe, et la longueur du saut en longueur de <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>74</mn></mrow><annotation encoding="application/x-tex">0{,}74</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">74</span></span></span></span>.</span> Un athlète situé très à droite sur le premier axe :</p><div class="qopts"><button class="qopt" data-i="0" type="button">court vite et saute loin</button><button class="qopt" data-i="1" type="button">court lentement et saute loin</button><button class="qopt" data-i="2" type="button">court vite et saute court</button><button class="qopt" data-i="3" type="button">est forcément mal représenté</button></div><div class="qexp" hidden=""><p>À droite, le temps au 100 m est faible et la longueur du saut élevée : les deux performances sont bonnes.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">2</span>Sur le cercle des corrélations, le saut en hauteur a pour coordonnées <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>28</mn><mtext> </mtext><mo separator="true">;</mo><mtext> </mtext><mo>−</mo><mn>0</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>41</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0{,}28\,;\,-0{,}41)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">28</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">;</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">41</span><span class="mclose">)</span></span></span></span>.</span> Il est :</p><div class="qopts"><button class="qopt" data-i="0" type="button">bien représenté sur le premier plan</button><button class="qopt" data-i="1" type="button">mal représenté sur le premier plan</button><button class="qopt" data-i="2" type="button">non corrélé aux autres variables</button><button class="qopt" data-i="3" type="button">la variable qui contribue le plus aux axes</button></div><div class="qexp" hidden=""><p>Le carré de la longueur de sa flèche vaut <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>2</mn><msup><mn>8</mn><mn>2</mn></msup><mo>+</mo><mn>0</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>4</mn><msup><mn>1</mn><mn>2</mn></msup><mo>≈</mo><mn>0</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">0{,}28^2+0{,}41^2\approx 0{,}25</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">2</span><span class="mord"><span class="mord">8</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">4</span><span class="mord"><span class="mord">1</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">25</span></span></span></span> :</span> l’essentiel de son information est sur d’autres axes.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Recommencer les questions</button></p></section><section class="exercices-fin" id="exercices"><h2>Exercices</h2><div class="prose"><div class="bloc exo" data-niveau="1" id="exercice-1"><p class="etiquette">Lire l’ACP du décathlon<span class="niveau niveau-1" title="Niveau : Facile"><span aria-hidden="true" class="niveau-pts">●○○</span>Facile</span></p><p>Dans l’ACP du décathlon, le temps au 100 m et la longueur du saut en longueur sont opposés sur le premier axe.</p><ol class="sousq"><li data-l="a"><p>Pourquoi ces deux variables sont-elles corrélées négativement, alors qu’elles mesurent toutes deux la vitesse ?</p></li><li data-l="b"><p>Un athlète a une coordonnée très positive sur l’axe 1, du côté du saut en longueur. Que peut-on dire de lui ? À quelle condition cette lecture est-elle fiable ?</p></li></ol><details class="repli corrige"><summary><svg aria-hidden="true" fill="none" height="14" stroke="#2448c7" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M9 6l6 6-6 6"></path></svg>Corrigé</summary><div class="contenu"><ol class="sousq"><li data-l="a"><p>Un bon sprinteur a un temps faible, alors qu’un bon sauteur a une longueur élevée : les deux performances vont dans le même sens, mais leurs mesures varient en sens contraire.</p></li><li data-l="b"><p>Il est plutôt rapide : il saute loin et court vite (temps faible au 100 m). La lecture n’est fiable que si l’athlète est bien représenté sur l’axe (cosinus carré élevé) ; on regarde aussi sa contribution à la construction de l’axe.</p></li></ol></div></details></div></div></section><nav class="voisins" aria-label="Pages voisines"><a class="prec" href="../data-mining/4-4-1-les-donnees-du-decathlon-et-le-choix-du-nombre-dax.html">← Les données du décathlon et le choix du nombre d’axes</a><a class="suiv" href="../data-mining/4-4-3-contributions-qualite-de-representation-et-element.html">Contributions, qualité de représentation et éléments supplémentaires →</a></nav></article>
+<aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#le-cercle-des-corrélations">4.4.2.1 Le cercle des corrélations</a></li><li><a href="#les-individus-et-le-biplot">4.4.2.2 Les individus et le biplot</a></li><li><a href="#a-retenir">À retenir</a></li><li><a href="#comprehension">Questions de compréhension</a></li><li><a href="#exercices">Exercices</a></li></ol><h2>Dans les exercices d’examen</h2><ol class="examen"><li><a href="../generateurs/dm2.html" target="_blank" rel="noopener">Analyse en composantes principales (ACP)</a> <span>· Data mining (années paires)</span></li></ol></aside></main>
+</div>
+<footer class="pied"><span class="pied-droits">© Thomas Hossen · Tous droits réservés</span><span class="pied-liens"> · <a href="../plan-du-site.html">Plan du site</a></span></footer>
+<script src="../assets/js/donnees.js?v=aa36f4cb"></script>
+<script src="../assets/js/glossaire-donnees.js?v=59317e9a"></script>
+<script src="../assets/js/site.js?v=1b404e57"></script>
+</body>
+</html>

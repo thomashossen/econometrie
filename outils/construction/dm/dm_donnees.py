@@ -798,3 +798,108 @@ GL_EN += [
      'Sharing of the gap between a prediction and the average prediction among the variables of a model, taken from cooperative game theory: the value of each variable is its average marginal contribution over all the orders in which the variables can be revealed. Their sum is exactly this gap; for a linear model, the value of variable \\(j\\) equals \\(b_j(x_j-\\overline{\\textbf{x}}_j)\\). They explain the model, not the phenomenon.'),
 ]
 PY['B.2.4i'] = ['import itertools, math\nimport numpy as np\nimport statsmodels.api as sm\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.inspection import permutation_importance\ntrain = sm.datasets.get_rdataset("Pima.tr", "MASS").data\ntest = sm.datasets.get_rdataset("Pima.te", "MASS").data\nx = ["npreg", "glu", "bp", "skin", "bmi", "ped", "age"]\ny_train, y_test = (train["type"] == "Yes").astype(int), (test["type"] == "Yes").astype(int)\nrf = RandomForestClassifier(n_estimators=500, random_state=1).fit(train[x], y_train)  # Modèle de forêt aléatoire, comme en R (résultats différents)\nimp = permutation_importance(rf, test[x], y_test, scoring="neg_brier_score", n_repeats=20, random_state=2)\nprint(dict(zip(x, imp.importances_mean.round(4))))  # Importance par permutation (moyenne de 20 permutations)\nprint(dict(zip(x, rf.feature_importances_.round(3))))  # Importance fondée sur l\'impureté (indice de Gini)\ndef dp(v, z):\n    return [rf.predict_proba(train[x].assign(**{v: a}))[:, 1].mean() for a in z]\nprint(np.round(dp("glu", [80, 100, 120, 140, 160, 180]), 3))  # Dépendance partielle à la glycémie\nprint(np.round(dp("age", [25, 35, 45, 55]), 3))  # Dépendance partielle à l\'âge\nx1 = test[x].iloc[0]  # Femme dont on explique la prédiction\ndef v(S):\n    d = train[x].copy()\n    for j in S:\n        d[j] = x1[j]\n    return rf.predict_proba(d)[:, 1].mean()\np = len(x); phi = dict.fromkeys(x, 0.0)\nfor m in range(p):\n    for S in itertools.combinations(x, m):  # Toutes les parties S de taille m\n        w = math.factorial(m) * math.factorial(p - m - 1) / math.factorial(p); vS = v(S)\n        for j in set(x) - set(S):\n            phi[j] += w * (v(S + (j,)) - vS)\nprint({j: round(f, 3) for j, f in phi.items()})  # Valeurs de Shapley\nprint(v(()), rf.predict_proba(test[x].iloc[[0]])[0, 1], sum(phi.values()))']
+
+# ------------------------------------------------------------------ 4.4 mise en pratique de l'ACP (trois pages depuis le 6 décembre 2026)
+# les points, questions et exercices de l'ancienne page B.4.4 sont répartis par eclatements.REPARTITION_FORCEE
+P['B.4.4p1'] = dict(
+    retenir=['Avec des variables centrées et réduites, l’inertie totale vaut le nombre de variables et la valeur propre moyenne vaut 1 : la règle de Kaiser retient les axes de valeur propre supérieure à 1, et l’on regarde aussi la part d’inertie cumulée.'],
+    qcm=[('Dans l’ACP normée du décathlon, à dix variables, les deux premières valeurs propres valent 3,10 et 2,29. Ensemble, les deux premiers axes expliquent environ :', ['5,4 %', '31 %', '54 %', '100 %'], 2,
+          'L’inertie totale vaut 10 : \\((3{,}10+2{,}29)/10\\approx 0{,}54\\).')])
+P_EN['B.4.4p1'] = dict(
+    retenir=['With centred and scaled variables, the total inertia equals the number of variables and the mean eigenvalue is 1: the Kaiser criterion keeps the axes with an eigenvalue greater than 1, and the cumulative share of inertia is also examined.'],
+    qcm=[('In the normed PCA of the decathlon, with ten variables, the first two eigenvalues are 3.10 and 2.29. Together, the first two axes explain about:', ['5.4%', '31%', '54%', '100%'], 2,
+          'The total inertia is 10: \\((3.10+2.29)/10\\approx 0.54\\).')])
+FIN['B.4.4p1'] = [(r"""Une ACP normée porte sur dix variables. Ses valeurs propres valent 3,099 ; 2,292 ; 1,484 ; 1,352 ; 0,917 ; 0,530 ; 0,185 ; 0,115 ; 0,026 et 0,000 : ce sont celles de l'ACP du décathlon.
+
+(a) Vérifier que l'inertie totale vaut 10. Calculer la part d'inertie expliquée par chacun des quatre premiers axes, puis la part cumulée.
+
+(b) Combien d'axes la règle de Kaiser retient-elle ? Justifier cette règle.
+
+(c) On représente les données sur le premier plan factoriel. Quelle part de l'inertie perd-on ? Que faut-il vérifier avant d'interpréter la position d'un individu sur ce plan ?""",
+r"""(a) La somme des valeurs propres vaut 10, le nombre de variables : la matrice des corrélations a des 1 sur sa diagonale, et sa trace, égale à 10, est la somme de ses valeurs propres. Les quatre premiers axes expliquent 31,0 %, 22,9 %, 14,8 % et 13,5 % de l'inertie, soit, en cumulé, 31,0 %, 53,9 %, 68,7 % et 82,3 %.
+
+(b) La valeur propre moyenne vaut \(10/10=1\) : un axe dont la valeur propre dépasse 1 résume plus d'inertie qu'une variable initiale réduite, dont la variance vaut 1. La règle retient donc les quatre premiers axes, puisque \(1{,}352>1>0{,}917\).
+
+(c) Le premier plan explique 53,9 % de l'inertie : on en perd 46,1 %, dont 28,4 % sur les axes 3 et 4. Avant d'interpréter la position d'un individu, on vérifie qu'il est bien représenté sur le plan, c'est-à-dire que la somme de ses cosinus carrés sur les deux premiers axes est élevée ; sinon, sa position tient surtout aux axes suivants.""")]
+FIN_EN['B.4.4p1'] = [(r"""A normed PCA deals with ten variables. Its eigenvalues are 3.099; 2.292; 1.484; 1.352; 0.917; 0.530; 0.185; 0.115; 0.026 and 0.000: they are those of the decathlon PCA.
+
+(a) Check that the total inertia is 10. Compute the share of inertia explained by each of the first four axes, then the cumulative share.
+
+(b) How many axes does the Kaiser criterion keep? Justify this criterion.
+
+(c) The data are represented on the first factorial plane. Which share of the inertia is lost? What must be checked before interpreting the position of an individual on this plane?""",
+r"""(a) The sum of the eigenvalues is 10, the number of variables: the correlation matrix has 1s on its diagonal, and its trace, equal to 10, is the sum of its eigenvalues. The first four axes explain 31.0%, 22.9%, 14.8% and 13.5% of the inertia, that is, cumulatively, 31.0%, 53.9%, 68.7% and 82.3%.
+
+(b) The mean eigenvalue is \(10/10=1\): an axis whose eigenvalue exceeds 1 summarises more inertia than an initial scaled variable, whose variance is 1. The criterion therefore keeps the first four axes, since \(1.352>1>0.917\).
+
+(c) The first plane explains 53.9% of the inertia: 46.1% of it is lost, of which 28.4% on axes 3 and 4. Before interpreting the position of an individual, one checks that it is well represented on the plane, that is, that the sum of its squared cosines on the first two axes is high; otherwise, its position mainly reflects the following axes.""")]
+TITRES['B.4.4p1'] = ['choisir le nombre d’axes d’une ACP']
+TITRES_EN['B.4.4p1'] = ['choosing the number of axes of a PCA']
+P['B.4.4p2'] = dict(
+    retenir=['Sur le cercle des corrélations, une variable a pour coordonnées ses corrélations avec les deux axes : proche du cercle, elle est bien représentée, et l’angle entre deux variables bien représentées traduit leur corrélation.',
+             'Sur le biplot, un individu se place du côté des variables pour lesquelles il prend de fortes valeurs ; pour une épreuve chronométrée, une forte valeur est une mauvaise performance.'],
+    qcm=[('Dans l’ACP du décathlon, le temps au 100 m a une corrélation de \\(-0{,}88\\) avec le premier axe, et la longueur du saut en longueur de \\(0{,}74\\). Un athlète situé très à droite sur le premier axe :', ['court vite et saute loin', 'court lentement et saute loin', 'court vite et saute court', 'est forcément mal représenté'], 0,
+          'À droite, le temps au 100 m est faible et la longueur du saut élevée : les deux performances sont bonnes.'),
+         ('Sur le cercle des corrélations, le saut en hauteur a pour coordonnées \\((0{,}28\\,;\\,-0{,}41)\\). Il est :', ['bien représenté sur le premier plan', 'mal représenté sur le premier plan', 'non corrélé aux autres variables', 'la variable qui contribue le plus aux axes'], 1,
+          'Le carré de la longueur de sa flèche vaut \\(0{,}28^2+0{,}41^2\\approx 0{,}25\\) : l’essentiel de son information est sur d’autres axes.')])
+P_EN['B.4.4p2'] = dict(
+    retenir=['On the correlation circle, a variable has as coordinates its correlations with the two axes: close to the circle, it is well represented, and the angle between two well-represented variables reflects their correlation.',
+             'On the biplot, an individual lies on the side of the variables for which it takes high values; for a timed event, a high value is a poor performance.'],
+    qcm=[('In the decathlon PCA, the 100 m time has a correlation of \\(-0.88\\) with the first axis, and the long jump length of \\(0.74\\). An athlete located far to the right on the first axis:', ['runs fast and jumps far', 'runs slowly and jumps far', 'runs fast and jumps short', 'is necessarily poorly represented'], 0,
+          'On the right, the 100 m time is low and the jump length high: both performances are good.'),
+         ('On the correlation circle, the high jump has coordinates \\((0.28;\\,-0.41)\\). It is:', ['well represented on the first plane', 'poorly represented on the first plane', 'uncorrelated with the other variables', 'the variable that contributes most to the axes'], 1,
+          'The squared length of its arrow is \\(0.28^2+0.41^2\\approx 0.25\\): most of its information lies on other axes.')])
+P['B.4.4p3'] = dict(
+    retenir=['La contribution d’un individu à un axe vaut \\(\\psi_{i,s}^2/(n\\lambda_s)\\), celle d’une variable \\(r_{j,s}^2/\\lambda_s=F_{j,s}^2\\) en ACP normée : on interprète un axe par les éléments dont la contribution dépasse la moyenne, \\(1/n\\) ou \\(1/k\\), en se méfiant d’un individu qui le construit à lui seul.',
+             'Le cosinus carré mesure la qualité de représentation d’un point sur un axe, et ses valeurs sur tous les axes ont pour somme 1 ; on ne lit la proximité de deux individus sur un plan que s’ils y sont bien représentés.',
+             'Les individus et les variables supplémentaires sont projetés sur les axes sans participer à leur calcul : une variable supplémentaire très corrélée à un axe en confirme l’interprétation.'],
+    qcm=[('Dans une ACP normée à dix variables, la contribution moyenne d’une variable à un axe vaut :', ['1 %', '10 %', '\\(1/\\lambda_s\\)', '50 %'], 1,
+          'Les contributions des dix variables à un axe ont pour somme 100 % : leur moyenne vaut 10 %.'),
+         ('Deux individus proches sur le premier plan, de cosinus carrés 0,32 et 0,12 dans ce plan :', ['ont nécessairement le même profil', 'peuvent être éloignés dans l’espace de toutes les variables', 'contribuent fortement aux deux axes', 'sont des individus supplémentaires'], 1,
+          'Le plan ne montre qu’une petite part de leurs écarts à l’individu moyen : leur proximité peut n’être qu’un effet de projection.'),
+         ('Un individu supplémentaire :', ['modifie les valeurs propres', 'est projeté sur les axes sans participer à leur calcul', 'a une contribution égale à la moyenne', 'a un cosinus carré nul'], 1,
+          'Ses données sont centrées et réduites avec les moyennes et les écarts-types des individus actifs, puis projetées sur les axes.')])
+P_EN['B.4.4p3'] = dict(
+    retenir=['The contribution of an individual to an axis is \\(\\psi_{i,s}^2/(n\\lambda_s)\\), that of a variable \\(r_{j,s}^2/\\lambda_s=F_{j,s}^2\\) in normed PCA: an axis is interpreted through the elements whose contribution exceeds the mean, \\(1/n\\) or \\(1/k\\), being wary of an individual that builds it on its own.',
+             'The squared cosine measures the quality of representation of a point on an axis, and its values on all the axes add up to 1; the proximity of two individuals on a plane is read only if they are well represented on it.',
+             'Supplementary individuals and variables are projected onto the axes without taking part in their computation: a supplementary variable highly correlated with an axis confirms its interpretation.'],
+    qcm=[('In a normed PCA with ten variables, the mean contribution of a variable to an axis is:', ['1%', '10%', '\\(1/\\lambda_s\\)', '50%'], 1,
+          'The contributions of the ten variables to an axis add up to 100%: their mean is 10%.'),
+         ('Two individuals close on the first plane, with squared cosines 0.32 and 0.12 in this plane:', ['necessarily have the same profile', 'may be far apart in the space of all the variables', 'contribute strongly to both axes', 'are supplementary individuals'], 1,
+          'The plane shows only a small part of their deviations from the mean individual: their proximity may be only an effect of projection.'),
+         ('A supplementary individual:', ['changes the eigenvalues', 'is projected onto the axes without taking part in their computation', 'has a contribution equal to the mean', 'has a zero squared cosine'], 1,
+          'Its data are centred and scaled with the means and standard deviations of the active individuals, then projected onto the axes.')])
+FIN['B.4.4p3'] = [(r"""Une ACP normée porte sur trois variables mesurées sur cinq individus. La première valeur propre vaut \(\lambda_1=2\), et le vecteur propre normé correspondant vaut \(\textbf{F}_1=(0{,}6\,;\,0{,}48\,;\,0{,}64)\). Les coordonnées des cinq individus sur le premier axe valent 2, 1, 0, \(-1\) et \(-2\), et les carrés des normes de leurs vecteurs de données centrées réduites valent 5, 1,25, 2, 1,5 et 5,25.
+
+(a) Vérifier que \(\lambda_1\) est la variance de la première composante principale, et que la somme des carrés des normes vaut \(n\) fois l'inertie totale.
+
+(b) Calculer la contribution de chaque individu au premier axe. Quels individus font l'axe ?
+
+(c) Calculer les cosinus carrés des individus 1, 2 et 3 sur le premier axe. Commenter.
+
+(d) Calculer les corrélations des trois variables avec la première composante principale et leurs contributions. Vérifier que la somme des carrés des corrélations vaut \(\lambda_1\).""",
+r"""(a) Les coordonnées sont centrées, et leur variance vaut \((4+1+0+1+4)/5=2=\lambda_1\). La somme des carrés des normes vaut \(5+1{,}25+2+1{,}5+5{,}25=15\), soit \(n=5\) fois l'inertie totale, égale au nombre de variables, 3.
+
+(b) La contribution vaut \(\psi_{i,1}^2/(n\lambda_1)=\psi_{i,1}^2/10\) : 40 %, 10 %, 0 %, 10 % et 40 %. La contribution moyenne vaut \(1/5\), soit 20 % : les individus 1 et 5 font l'axe, et en fournissent à eux deux 80 % de l'inertie.
+
+(c) On a \(\cos^2_1(1)=4/5=0{,}8\), \(\cos^2_1(2)=1/1{,}25=0{,}8\) et \(\cos^2_1(3)=0/2=0\). Les individus 1 et 2 sont aussi bien représentés l'un que l'autre, alors que le premier contribue quatre fois plus : la contribution dépend de la distance au centre le long de l'axe, le cosinus carré seulement de l'angle avec l'axe. L'individu 3, au centre sur cet axe, ne contribue pas et n'est pas représenté : son écart à l'individu moyen se trouve entièrement sur les autres axes.
+
+(d) Les corrélations valent \(r_{j,1}=\sqrt{2}\,F_{j,1}\), soit environ 0,849, 0,679 et 0,905. Les contributions valent \(F_{j,1}^2\), soit 36 %, 23 % et 41 %. La somme des carrés des corrélations vaut \(2\times(0{,}36+0{,}2304+0{,}4096)=2=\lambda_1\).""")]
+FIN_EN['B.4.4p3'] = [(r"""A normed PCA deals with three variables measured on five individuals. The first eigenvalue is \(\lambda_1=2\), and the corresponding normed eigenvector is \(\textbf{F}_1=(0.6;\,0.48;\,0.64)\). The coordinates of the five individuals on the first axis are 2, 1, 0, \(-1\) and \(-2\), and the squared norms of their vectors of centred and scaled data are 5, 1.25, 2, 1.5 and 5.25.
+
+(a) Check that \(\lambda_1\) is the variance of the first principal component, and that the sum of the squared norms is \(n\) times the total inertia.
+
+(b) Compute the contribution of each individual to the first axis. Which individuals make the axis?
+
+(c) Compute the squared cosines of individuals 1, 2 and 3 on the first axis. Comment.
+
+(d) Compute the correlations of the three variables with the first principal component and their contributions. Check that the sum of the squared correlations is \(\lambda_1\).""",
+r"""(a) The coordinates are centred, and their variance is \((4+1+0+1+4)/5=2=\lambda_1\). The sum of the squared norms is \(5+1.25+2+1.5+5.25=15\), that is \(n=5\) times the total inertia, equal to the number of variables, 3.
+
+(b) The contribution is \(\psi_{i,1}^2/(n\lambda_1)=\psi_{i,1}^2/10\): 40%, 10%, 0%, 10% and 40%. The mean contribution is \(1/5\), that is 20%: individuals 1 and 5 make the axis, and together they provide 80% of its inertia.
+
+(c) We have \(\cos^2_1(1)=4/5=0.8\), \(\cos^2_1(2)=1/1.25=0.8\) and \(\cos^2_1(3)=0/2=0\). Individuals 1 and 2 are equally well represented, although the first contributes four times more: the contribution depends on the distance from the centre along the axis, the squared cosine only on the angle with the axis. Individual 3, at the centre on this axis, does not contribute and is not represented: its deviation from the mean individual lies entirely on the other axes.
+
+(d) The correlations are \(r_{j,1}=\sqrt{2}\,F_{j,1}\), that is about 0.849, 0.679 and 0.905. The contributions are \(F_{j,1}^2\), that is 36%, 23% and 41%. The sum of the squared correlations is \(2\times(0.36+0.2304+0.4096)=2=\lambda_1\).""")]
+TITRES['B.4.4p3'] = ['contributions et cosinus carrés à la main']
+TITRES_EN['B.4.4p3'] = ['contributions and squared cosines by hand']

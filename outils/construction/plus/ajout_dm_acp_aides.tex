@@ -1,0 +1,92 @@
+% page B.4.4p3 avant
+\subsubsection{Les contributions : qui construit les axes ?}
+
+Les plans factoriels des pages précédentes montrent où se placent les variables et les individus ; deux indicateurs disent dans quelle mesure on peut s'y fier. La contribution d'un élément à un axe mesure la part qu'il a prise à sa construction ; le cosinus carré mesure la fidélité avec laquelle l'axe le représente. On reprend les notations de la section~\lien{B.4.2} : ACP normée de $n$ individus de même poids $1/n$, décrits par $k$ variables, matrice $\textbf{Z}$ des données centrées réduites, de lignes $\textbf{L}'_1,\ldots,\textbf{L}'_n$, vecteurs propres normés $\textbf{F}_1,\ldots,\textbf{F}_k$ de la matrice des corrélations $\textbf{R}$, valeurs propres $\lambda_1\geq\cdots\geq\lambda_k$, et coordonnées $\psi_{i,s}$ de l'individu $i$ sur l'axe $s$, termes de la matrice $\bm\Psi=\textbf{ZF}$. La valeur propre $\lambda_s$ est la variance de la $s$-ème composante principale, soit $\lambda_s=\frac{1}{n}\sum_i\psi_{i,s}^2$.
+
+\begin{defi}[Contribution d'un individu à un axe]
+La contribution de l'individu $i$ à l'axe $s$ est la part de l'inertie de l'axe qui lui est due :
+$$\text{ctr}_s(i)=\dfrac{\psi_{i,s}^2}{n\lambda_s}$$
+Les contributions des $n$ individus à un même axe ont pour somme 1, soit 100~\%.
+\end{defi}
+
+La contribution moyenne vaut $1/n$. Les individus dont la contribution la dépasse nettement sont ceux qui « font » l'axe : ce sont eux que l'on nomme pour l'interpréter. À l'inverse, un individu dont la contribution est écrasante, au-delà d'un quart ou d'un tiers de l'inertie, tire l'axe à lui seul : l'axe décrit alors un individu atypique plutôt qu'une structure des données, et l'on peut refaire l'analyse en le plaçant en individu supplémentaire, comme on le verra plus bas.
+
+\begin{prop}[Contribution d'une variable à un axe]
+En ACP normée, la coordonnée de la variable $j$ sur l'axe $s$ est sa corrélation $r_{j,s}$ avec la $s$-ème composante principale, et l'on a :
+$$r_{j,s}=\sqrt{\lambda_s}\,F_{j,s}$$
+où $F_{j,s}$ est la $j$-ème coordonnée du vecteur propre $\textbf{F}_s$. La contribution de la variable $j$ à l'axe $s$, égale à $r_{j,s}^2/\lambda_s$, vaut donc $F_{j,s}^2$, et les contributions des $k$ variables à un même axe ont pour somme 1.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Covariance.} La $j$-ème colonne $\textbf{z}_j$ de $\textbf{Z}$ et la composante $\bm\Psi_s=\textbf{Z}\textbf{F}_s$ sont centrées. Leur covariance vaut $\frac{1}{n}\textbf{z}_j^T\textbf{Z}\textbf{F}_s$, la $j$-ème coordonnée du vecteur $\textbf{R}\textbf{F}_s=\lambda_s\textbf{F}_s$, puisque $\textbf{R}=\textbf{Z}^T\textbf{Z}/n$ : elle vaut $\lambda_sF_{j,s}$.
+\item \textsc{Corrélation.} La variable $\textbf{z}_j$ est réduite, de variance 1, et la composante a pour variance $\lambda_s$ : la corrélation vaut $\lambda_sF_{j,s}/\sqrt{\lambda_s}=\sqrt{\lambda_s}\,F_{j,s}$.
+\item \textsc{Contributions.} On en déduit $r_{j,s}^2/\lambda_s=F_{j,s}^2$, et la somme des contributions vaut $\Vert\textbf{F}_s\Vert^2=1$. Il s'ensuit que $\sum_jr_{j,s}^2=\lambda_s$ : la valeur propre est la somme des carrés des corrélations des variables avec l'axe.
+\end{itemize}
+\end{proof}
+
+\begin{appli}
+Dans l'ACP du décathlon, la première valeur propre vaut $\lambda_1\approx 3{,}10$, et le 100~mètres a une corrélation de $-0{,}88$ avec le premier axe : sa contribution vaut $0{,}88^2/3{,}10\approx 0{,}25$, soit 25~\% (24,7~\% avec les valeurs non arrondies). Avec dix variables, la contribution moyenne vaut 10~\%. Le premier axe est construit par le 100~mètres, le saut en longueur (17,5~\%), le 110~mètres haies (17,2~\%) et le javelot (11,9~\%) ; le deuxième par le saut à la perche (28,4~\%), le lancer de poids et le 400~mètres (16,2~\% chacun) et le 1~500~mètres (13,3~\%). Du côté des individus, la contribution moyenne vaut $1/11$, soit 9,1~\% : Clay (28,3~\%), Bourguignon (23,2~\%), Martineau (17,0~\%) et Sebrle (13,3~\%) font le premier axe, tandis que Zsivoczky fournit à lui seul 33,6~\% de l'inertie du deuxième, un tiers. Avec onze athlètes seulement, le deuxième axe doit donc beaucoup à un seul profil.
+\end{appli}
+
+\subsubsection{La qualité de représentation : le cosinus carré}
+
+Deux points proches sur un plan factoriel ne le sont pas forcément dans l'espace de toutes les variables : la projection peut rapprocher des points éloignés, comme deux étoiles qui paraissent voisines dans le ciel alors qu'elles sont à des distances très différentes de la Terre. Le cosinus carré dit si un point est bien vu sur un axe ou sur un plan.
+
+\begin{defi}[Cosinus carré]
+La qualité de représentation de l'individu $i$ sur l'axe $s$ est le carré du cosinus de l'angle entre le vecteur $\textbf{L}'^T_i$ de ses données centrées réduites et l'axe :
+$$\cos^2_s(i)=\dfrac{\psi_{i,s}^2}{\Vert\textbf{L}'_i\Vert^2}$$
+Sur un plan, la qualité de représentation est la somme des cosinus carrés sur les deux axes.
+\end{defi}
+
+\begin{prop}[Somme des cosinus carrés]
+Pour tout individu $i$, on a :
+$$\dsum{s=1}{k}\cos^2_s(i)=1$$
+\end{prop}
+
+\begin{proof}
+Les vecteurs propres $\textbf{F}_1,\ldots,\textbf{F}_k$ forment une base orthonormée de $\mathbb{R}^k$, et $\psi_{i,s}=\textbf{L}'_i\textbf{F}_s$ est la coordonnée de $\textbf{L}'^T_i$ sur $\textbf{F}_s$. D'après le théorème de Pythagore, on a $\Vert\textbf{L}'_i\Vert^2=\sum_s\psi_{i,s}^2$, d'où le résultat en divisant par $\Vert\textbf{L}'_i\Vert^2$.
+\end{proof}
+
+Le cosinus carré d'un individu sur un axe est donc la part de son écart à l'individu moyen que l'axe restitue. Pour une variable d'une ACP normée, de norme 1, c'est le carré de sa corrélation avec l'axe, et la qualité de représentation sur un plan est le carré de la longueur de sa flèche dans le cercle des corrélations : une variable est d'autant mieux représentée que sa flèche approche du cercle. Le saut en hauteur, de corrélations 0,28 et $-0{,}41$ avec les deux premiers axes, a une qualité de représentation de $0{,}28^2+0{,}41^2\approx 0{,}25$ : c'est pourquoi la page \lien{B.4.4p2} n'insistait pas sur lui.
+
+Contribution et cosinus carré répondent à deux questions différentes. La contribution concerne l'axe : quels éléments l'ont construit ? Le cosinus carré concerne le point : l'axe le montre-t-il fidèlement ? Un individu éloigné du centre dans la direction d'un axe a une forte contribution et un cosinus carré élevé ; un individu proche du centre contribue peu, et son cosinus carré peut être élevé ou faible. On ne commente la position d'un individu, et sa proximité avec d'autres, que s'il est bien représenté sur le plan, par exemple avec un cosinus carré supérieur à 0,5.
+
+\begin{appli}
+Hernu et Yurkov ont pour coordonnées $(-0{,}35\,;\,1{,}46)$ et $(0{,}02\,;\,1{,}07)$ sur le premier plan, à une distance de 0,54 l'un de l'autre : la page \lien{B.4.4p2} les a jugés proches. Leurs cosinus carrés dans ce plan ne valent pourtant que 0,32 et 0,12 : le plan ne montre qu'une petite part de leurs écarts à l'athlète moyen. Dans l'espace des dix épreuves, ils sont à une distance de 4,04, plus éloignés l'un de l'autre que Hernu ne l'est de Barras (3,65), de Sebrle (3,79) ou de Bourguignon (3,94) : leur ressemblance n'est qu'un effet de projection. À l'inverse, Zsivoczky, de cosinus carré 0,92, est fidèlement placé, et Sebrle (0,71) et Bourguignon (0,72) sont correctement représentés.
+\end{appli}
+
+\subsubsection{Éléments supplémentaires et description des axes}
+
+Des individus ou des variables peuvent être projetés sur les axes sans participer à leur calcul : ce sont des éléments \emph{supplémentaires}. Ils ne modifient ni les valeurs propres ni les axes, mais aident à les interpréter. Un individu supplémentaire, par exemple un nouvel individu ou le même individu à une autre date, est centré et réduit avec les moyennes et les écarts-types des individus actifs, puis projeté : sa coordonnée sur l'axe $s$ vaut $\textbf{L}'_{\text{sup}}\textbf{F}_s$. Une variable quantitative supplémentaire est placée dans le cercle des corrélations par ses corrélations avec les composantes principales. Une variable qualitative supplémentaire est représentée, sur le plan des individus, par le barycentre des individus de chacune de ses modalités. Une variable supplémentaire fortement corrélée à un axe en confirme l'interprétation, d'autant plus solidement qu'elle n'a pas servi à le construire.
+
+\begin{code}
+La base \texttt{decathlon2} contient aussi le rang et le nombre total de points de chaque athlète, ainsi que les performances de douze athlètes aux Jeux olympiques, dont plusieurs avaient participé au Décastar. On garde les onze athlètes du Décastar et les dix épreuves comme éléments actifs, ce qui redonne les axes des pages précédentes ; le rang et les points sont des variables supplémentaires, les performances olympiques des individus supplémentaires :
+
+\begin{lstlisting}
+library(FactoMineR) # ACP, éléments supplémentaires et description des axes
+library(factoextra) # Données decathlon2 et graphiques
+data(decathlon2)
+names(decathlon2) <- toupper(names(decathlon2))
+db <- decathlon2[1:23, 1:12] # 11 athlètes du Décastar, puis 12 athlètes des Jeux olympiques
+pca <- PCA(db, ind.sup = 12:23, quanti.sup = 11:12, graph = FALSE) # Mêmes axes qu'avec les 11 athlètes seuls
+round(pca$var$contrib[, 1:2], 1) # Contributions des variables aux deux premiers axes (en %)
+round(pca$ind$contrib[, 1:2], 1) # Contributions des individus (en %)
+round(pca$ind$cos2[, 1:2], 2) # Cosinus carrés des individus sur les deux premiers axes
+round(pca$quanti.sup$coord[, 1:2], 2) # Variables supplémentaires : rang et nombre de points
+round(pca$ind.sup$coord[, 1:2], 2) # Individus supplémentaires : performances aux Jeux olympiques
+dimdesc(pca, axes = 1)$Dim.1 # Description automatique du premier axe
+fviz_pca_ind(pca, col.ind = "cos2", repel = TRUE) # Individus colorés selon leur qualité de représentation
+\end{lstlisting}
+
+Le nombre total de points a une corrélation de 0,86 avec le premier axe, et le rang de $-0{,}84$ : le premier axe, tiré par le 100~mètres et le saut en longueur, est un axe de performance d'ensemble, ce que confirment deux variables qui n'ont pas servi à le construire. La fonction \texttt{dimdesc} le dit d'elle-même : elle range les variables, actives ou supplémentaires, significativement corrélées au premier axe au seuil de 5~\%, avec les points (0,86), le saut en longueur (0,74) et le javelot (0,61) d'un côté, le 100~mètres ($-0{,}88$), le rang ($-0{,}84$) et le 110~mètres haies ($-0{,}73$) de l'autre. Les douze performances olympiques, projetées en individus supplémentaires, ont toutes une coordonnée positive sur le premier axe : Sebrle passe de 2,13 au Décastar à 5,20 aux Jeux olympiques, et Clay de 3,11 à 5,58, en accord avec leurs totaux de points, 8~893 et 8~820 aux Jeux contre 8~217 et 8~122 au Décastar. La compétition la plus relevée a tiré tous les athlètes vers le côté des bonnes performances.
+\end{code}
+
+Ces outils s'assemblent en une démarche de lecture d'une ACP :
+\begin{enumerate}
+\item Choisir le nombre d'axes avec l'éboulis des valeurs propres, la règle de Kaiser et la part d'inertie cumulée (page \lien{B.4.4p1}).
+\item Interpréter chaque axe par les variables dont la contribution dépasse la moyenne $1/k$, en tenant compte du signe de leur corrélation avec l'axe.
+\item Repérer les individus qui font l'axe, de contribution supérieure à $1/n$, et vérifier qu'aucun ne le détermine à lui seul.
+\item Ne commenter la proximité de deux points que s'ils sont bien représentés, avec un cosinus carré élevé dans le plan.
+\item Confirmer l'interprétation par des variables et des individus supplémentaires.
+\end{enumerate}

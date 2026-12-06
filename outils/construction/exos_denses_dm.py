@@ -453,7 +453,7 @@ ex('B.4.3p3', 'des variables aux individus',
 
 (c) The two clouds are linked: an individual lies on the side of the variables for which it takes high values. The first individual, on the right on the first axis and at the bottom on the second, has high values of \(X_1\) and \(X_2\), on the right on the circle, and a low value of \(X_3\), at the top of the circle. This reading only holds for the individuals and variables well represented in the plane, as the second individual illustrates.""", 2)
 
-ex('B.4.4', 'lire une ACP sur des indicateurs de pays',
+ex('B.4.4p3', 'lire une ACP sur des indicateurs de pays',
    r"""Une ACP normée porte sur cinq indicateurs de 100 pays : PIB par habitant, espérance de vie, mortalité infantile, taux de chômage et inflation. La première valeur propre vaut \(2{,}44\). Les corrélations des variables avec la première composante valent \(0{,}90\), \(0{,}85\), \(-0{,}88\), \(-0{,}20\) et \(-0{,}30\).
 
 (a) Quelle part de l'inertie le premier axe explique-t-il ? Vérifier que la somme des carrés des corrélations vaut la valeur propre.

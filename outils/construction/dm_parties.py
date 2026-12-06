@@ -42,7 +42,12 @@ TITRES = {
     'B.4.3': [('Comment trouver la meilleure droite de', 'Le premier axe du nuage des variables', 'The first axis of the cloud of variables'),
               ('Reste à savoir si un seul axe individuel suffit', 'Les axes suivants', 'The following axes'),
               ("Le choix d'avoir noté les valeurs propres du", 'Les relations entre les deux nuages', 'The relationships between the two clouds')],
-    'B.4.4': [('Aux Jeux olympiques, le décathlon consiste en', "L'exemple du décathlon", 'The decathlon example'),
+    # B.4.4 : section de trois pages depuis le 6 décembre 2026 (eclatements.ENFANTS) ; les parties 2 à 4 commencent un nouvel
+    # encadré « Application informatique » (retouches_site.py)
+    'B.4.4': [('Aux Jeux olympiques, le décathlon consiste en', 'Les données du décathlon', 'The decathlon data'),
+              ('code Dans ce jeu de données, les variables n', "Réduire les variables et choisir le nombre d'axes", 'Scaling the variables and choosing the number of axes'),
+              ("code Le problème est qu'on aimerait bien voir", 'Le cercle des corrélations', 'The correlation circle'),
+              ('code On aimerait maintenant faire de même avec le nuage', 'Les individus et le biplot', 'The individuals and the biplot'),
               ('Résumons notre capacité à analyser des données', 'Quelle méthode pour quelles données ?', 'Which method for which data?')],
     'B.5.1': [('Soit $p$ et $q$ deux entiers naturels', 'Le tableau de contingence et ses marges', 'The contingency table and its margins'),
               ('Muni de ces notations, on peut poser proprement', "Le test d'indépendance du $\\chi^2$", 'The $\\chi^2$ test of independence'),

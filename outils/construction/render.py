@@ -761,7 +761,9 @@ def img_tag(src, style):
             st = ' style="width:%dpx"' % round(w * (1.9 if kind == 'math' else 1.45))
         except (OSError, AttributeError, ValueError):
             pass
-        return '<img class="%s" src="../assets/img/latex/latex-%d.svg" alt="" loading="lazy"%s>' % (cls, k, st)
+        img = '<img class="%s" src="../assets/img/latex/latex-%d.svg" alt="" loading="lazy"%s>' % (cls, k, st)
+        # formule compilée en image : jamais réduite (même taille que les formules KaTeX) ; trop large, elle défile
+        return '<span class="math-svg-defile">%s</span>' % img if kind == 'math' else img
     out = IMAGES.get(src)
     if not out:
         return '<span class="manque">[%s : %%s]</span>' % _('figure absente de l’archive') % H.escape(src.split('/')[-1])
@@ -1819,7 +1821,8 @@ def colle_ponctuation(soup):
         nxt = k.next_sibling
         if not isinstance(nxt, NavigableString):
             continue
-        m = re.match(r'[\u00a0\u202f]?[%,.;:!?)»\]]+', str(nxt))
+        # ponctuation, ou suffixe accolé par un tiret (« $j$-ème », « $k$-means », « $j$-th »), suivi de sa ponctuation
+        m = re.match(r'[\u00a0\u202f]?[%,.;:!?)»\]]+|-[^\W\d_]+[%,.;:!?)»\]]*', str(nxt))
         if not m:
             continue
         if len(k.select('.base')) <= 3 or 'math-tasse' in (k.get('class') or []):

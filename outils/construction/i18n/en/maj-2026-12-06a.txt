@@ -111,3 +111,25 @@ It remains to check that we are indeed dealing with a generalization, that is, t
 @@ b4c05e6b3b
 ⟨1⟩
 As we have seen, HAC makes it possible to form \emph{clusters} of individual data. It groups individuals when the resemblances between them are not striking. Carrying out HAC is therefore entirely appropriate after a PCA: PCA “purges the data of their noise” by concentrating on one, two or three essential dimensions. HAC can then draw relevant \emph{clusters} on the data thus cleaned. In other words, HAC is much more robust after a PCA. This is why we will continue our decathlon example to check whether HAC gives us the same groupings as those we had determined “by eye” from the PCA \emph{biplot}. In fact, the \texttt{FactoMineR} \emph{package} implements the HAC method but combines it at the same time with a faster clustering method called “⟨2⟩-\emph{means}” or the moving-centres method (presented in the next section), which greatly reduces the computing time of the classification.
+@@ e629e8c358
+Let ⟨1⟩ denote the diagonal matrix of the inverses of the standard deviations:
+@@ a74e4f4620
+We therefore have ⟨1⟩, where ⟨2⟩ is the matrix of centred data.
+⟨3⟩
+@@ 635052476b
+The entry in row ⟨1⟩ and column ⟨2⟩ of the matrix ⟨3⟩ is the inner product of columns ⟨4⟩ and ⟨5⟩ of ⟨6⟩, divided by ⟨7⟩:
+@@ 1f813b95d2
+⟨1⟩
+In this data set, the variables do not have the same units: 100 hundredths of a metre in the javelin throw would not have at all the same value as 100 hundredths of a second in the hundred-metre race. To avoid such scale effects, we must therefore consider centred and scaled variables, which the \texttt{FactoMineR} \emph{package} does automatically, for that matter. The task now is to diagonalize the correlation matrix. For readability, we will consider only the first eleven athletes of the data set (representing 27~individual-points would be rather unreadable).
+@@ 63f7cecda3
+⟨1⟩
+The problem is that we would like to see what these two abstract variables stand for. To do so, let us project the cloud of variables onto the two principal axes. Since our axes have norm 1 and our data are standardized, the projection of the variables onto the plane formed by the two principal axes of the cloud of variables lies within a disc of radius 1 called the \emph{correlation circle}: the closer the projected variable-points are to the edge (points on the edge are at distance 1 from the origin), the larger the share of inertia explained for each variable-point by the two principal components, and hence the “better rendered” the variable is by the principal components. Moreover, the correlation circle brings out proximities between the variables: positively correlated variables are rendered in roughly the same way by the principal components, and are therefore relatively close on the correlation circle, while negatively correlated variables are located almost opposite each other on the circle; variables that are only very weakly correlated with each other, for their part, are orthogonal on the correlation circle:
+@@ c62f427d2e
+We have thus been able to identify two main dimensions of the variables: aerobic \emph{versus} anaerobic. Note that this analysis must be produced by the modeller himself: good perspective on the problem is therefore needed to interpret the similarities and differences between the variables in a relevant way. If, on the other hand, the groupings do not seem intuitive to us, we can consider {clustering} methods (such as hierarchical agglomerative clustering), which we will study in chapter~⟨1⟩.
+⟨2⟩
+@@ dfe1a07b5a
+⟨1⟩
+We would now like to do the same with the cloud of individuals. We would then likewise obtain a correlation circle for the individuals, resulting from the projection of the individuals onto the two principal axes of the cloud of individuals. But let us try to go further: since the axes of the two clouds are linked, we can also project the individuals onto the previous cloud to identify the links between individuals and variables:
+@@ 21463ebd84
+⟨1⟩
+We then spot each athlete's areas of expertise: Hernu and Yurkov in the pole vault, Bernard in the shot put, Sebrle in the javelin, Martineau in the 100~metres, Bourguignon in the 110~metres hurdles. The other athletes, in particular Barras, Nool and Zsivoczky, are further from the variables: this means that they have no real speciality, that they are more “all-round”. The proximities between individuals are also interesting. For example, Hernu and Yurkov are close: they therefore have the same profile. We can then compare the progress of both to identify which of the two has more potential. Information that may be useful for a sponsor who has to choose between two individuals to finance: are the two really so close? If so, if one can become a star, the other will be in the background and there is no point in financing him. Conversely, two individuals very far apart who have potential can both be financed, since they are unlikely to overshadow each other⟨2⟩.

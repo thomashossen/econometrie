@@ -1,0 +1,92 @@
+% page B.4.4p3 avant
+\subsubsection{Contributions: who builds the axes?}
+
+The factorial planes of the previous pages show where the variables and the individuals lie; two indicators say how far they can be trusted. The contribution of an element to an axis measures the share it took in building it; the squared cosine measures how faithfully the axis represents it. We use again the notation of section~\lien{B.4.2}: normed PCA of $n$ individuals with the same weight $1/n$, described by $k$ variables, matrix $\textbf{Z}$ of centred and scaled data, with rows $\textbf{L}'_1,\ldots,\textbf{L}'_n$, normed eigenvectors $\textbf{F}_1,\ldots,\textbf{F}_k$ of the correlation matrix $\textbf{R}$, eigenvalues $\lambda_1\geq\cdots\geq\lambda_k$, and coordinates $\psi_{i,s}$ of individual $i$ on axis $s$, entries of the matrix $\bm\Psi=\textbf{ZF}$. The eigenvalue $\lambda_s$ is the variance of the $s$-th principal component, that is $\lambda_s=\frac{1}{n}\sum_i\psi_{i,s}^2$.
+
+\begin{defi}[Contribution of an individual to an axis]
+The contribution of individual $i$ to axis $s$ is the share of the inertia of the axis that is due to it:
+$$\text{ctr}_s(i)=\dfrac{\psi_{i,s}^2}{n\lambda_s}$$
+The contributions of the $n$ individuals to the same axis add up to 1, that is 100\%.
+\end{defi}
+
+The mean contribution is $1/n$. The individuals whose contribution clearly exceeds it are those that “make” the axis: they are the ones named to interpret it. Conversely, an individual whose contribution is overwhelming, beyond a quarter or a third of the inertia, pulls the axis on its own: the axis then describes an atypical individual rather than a structure of the data, and the analysis can be redone with this individual placed as a supplementary individual, as will be seen below.
+
+\begin{prop}[Contribution of a variable to an axis]
+In normed PCA, the coordinate of variable $j$ on axis $s$ is its correlation $r_{j,s}$ with the $s$-th principal component, and we have:
+$$r_{j,s}=\sqrt{\lambda_s}\,F_{j,s}$$
+where $F_{j,s}$ is the $j$-th coordinate of the eigenvector $\textbf{F}_s$. The contribution of variable $j$ to axis $s$, equal to $r_{j,s}^2/\lambda_s$, is therefore $F_{j,s}^2$, and the contributions of the $k$ variables to the same axis add up to 1.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Covariance.} The $j$-th column $\textbf{z}_j$ of $\textbf{Z}$ and the component $\bm\Psi_s=\textbf{Z}\textbf{F}_s$ are centred. Their covariance is $\frac{1}{n}\textbf{z}_j^T\textbf{Z}\textbf{F}_s$, the $j$-th coordinate of the vector $\textbf{R}\textbf{F}_s=\lambda_s\textbf{F}_s$, since $\textbf{R}=\textbf{Z}^T\textbf{Z}/n$: it equals $\lambda_sF_{j,s}$.
+\item \textsc{Correlation.} The variable $\textbf{z}_j$ is scaled, with variance 1, and the component has variance $\lambda_s$: the correlation equals $\lambda_sF_{j,s}/\sqrt{\lambda_s}=\sqrt{\lambda_s}\,F_{j,s}$.
+\item \textsc{Contributions.} We deduce $r_{j,s}^2/\lambda_s=F_{j,s}^2$, and the sum of the contributions is $\Vert\textbf{F}_s\Vert^2=1$. It follows that $\sum_jr_{j,s}^2=\lambda_s$: the eigenvalue is the sum of the squared correlations of the variables with the axis.
+\end{itemize}
+\end{proof}
+
+\begin{appli}
+In the decathlon PCA, the first eigenvalue is $\lambda_1\approx 3{,}10$, and the 100 metres has a correlation of $-0{,}88$ with the first axis: its contribution is $0{,}88^2/3{,}10\approx 0{,}25$, that is 25\% (24.7\% with the unrounded values). With ten variables, the mean contribution is 10\%. The first axis is built by the 100 metres, the long jump (17.5\%), the 110 metres hurdles (17.2\%) and the javelin (11.9\%); the second by the pole vault (28.4\%), the shot put and the 400 metres (16.2\% each) and the 1,500 metres (13.3\%). On the side of the individuals, the mean contribution is $1/11$, that is 9.1\%: Clay (28.3\%), Bourguignon (23.2\%), Martineau (17.0\%) and Sebrle (13.3\%) make the first axis, while Zsivoczky alone provides 33.6\% of the inertia of the second, a third. With only eleven athletes, the second axis therefore owes much to a single profile.
+\end{appli}
+
+\subsubsection{Quality of representation: the squared cosine}
+
+Two points close on a factorial plane are not necessarily close in the space of all the variables: projection can bring distant points together, like two stars that appear neighbours in the sky while lying at very different distances from the Earth. The squared cosine says whether a point is well seen on an axis or on a plane.
+
+\begin{defi}[Squared cosine]
+The quality of representation of individual $i$ on axis $s$ is the square of the cosine of the angle between the vector $\textbf{L}'^T_i$ of its centred and scaled data and the axis:
+$$\cos^2_s(i)=\dfrac{\psi_{i,s}^2}{\Vert\textbf{L}'_i\Vert^2}$$
+On a plane, the quality of representation is the sum of the squared cosines on the two axes.
+\end{defi}
+
+\begin{prop}[Sum of the squared cosines]
+For every individual $i$, we have:
+$$\dsum{s=1}{k}\cos^2_s(i)=1$$
+\end{prop}
+
+\begin{proof}
+The eigenvectors $\textbf{F}_1,\ldots,\textbf{F}_k$ form an orthonormal basis of $\mathbb{R}^k$, and $\psi_{i,s}=\textbf{L}'_i\textbf{F}_s$ is the coordinate of $\textbf{L}'^T_i$ on $\textbf{F}_s$. By Pythagoras' theorem, we have $\Vert\textbf{L}'_i\Vert^2=\sum_s\psi_{i,s}^2$, hence the result after dividing by $\Vert\textbf{L}'_i\Vert^2$.
+\end{proof}
+
+The squared cosine of an individual on an axis is therefore the share of its deviation from the mean individual that the axis restores. For a variable of a normed PCA, of norm 1, it is the square of its correlation with the axis, and the quality of representation on a plane is the squared length of its arrow in the correlation circle: a variable is all the better represented as its arrow approaches the circle. The high jump, with correlations 0.28 and $-0{,}41$ with the first two axes, has a quality of representation of $0{,}28^2+0{,}41^2\approx 0{,}25$: this is why page \lien{B.4.4p2} did not dwell on it.
+
+Contribution and squared cosine answer two different questions. The contribution concerns the axis: which elements built it? The squared cosine concerns the point: does the axis show it faithfully? An individual far from the centre in the direction of an axis has a strong contribution and a high squared cosine; an individual close to the centre contributes little, and its squared cosine may be high or low. The position of an individual, and its proximity to others, are commented on only if it is well represented on the plane, for example with a squared cosine above 0.5.
+
+\begin{appli}
+Hernu and Yurkov have coordinates $(-0{,}35\,;\,1{,}46)$ and $(0{,}02\,;\,1{,}07)$ on the first plane, at a distance of 0.54 from each other: page \lien{B.4.4p2} judged them close. Yet their squared cosines in this plane are only 0.32 and 0.12: the plane shows only a small part of their deviations from the mean athlete. In the space of the ten events, they are at a distance of 4.04, further from each other than Hernu is from Barras (3.65), Sebrle (3.79) or Bourguignon (3.94): their resemblance is only an effect of projection. Conversely, Zsivoczky, with a squared cosine of 0.92, is faithfully placed, and Sebrle (0.71) and Bourguignon (0.72) are correctly represented.
+\end{appli}
+
+\subsubsection{Supplementary elements and description of the axes}
+
+Individuals or variables can be projected onto the axes without taking part in their computation: they are \emph{supplementary} elements. They change neither the eigenvalues nor the axes, but help to interpret them. A supplementary individual, for example a new individual or the same individual at another date, is centred and scaled with the means and standard deviations of the active individuals, then projected: its coordinate on axis $s$ is $\textbf{L}'_{\text{sup}}\textbf{F}_s$. A supplementary quantitative variable is placed in the correlation circle by its correlations with the principal components. A supplementary qualitative variable is represented, on the plane of individuals, by the barycentre of the individuals of each of its categories. A supplementary variable strongly correlated with an axis confirms its interpretation, all the more solidly as it was not used to build it.
+
+\begin{code}
+The \texttt{decathlon2} dataset also contains the rank and the total number of points of each athlete, as well as the performances of twelve athletes at the Olympic Games, several of whom had taken part in the Décastar. The eleven Décastar athletes and the ten events are kept as active elements, which gives back the axes of the previous pages; rank and points are supplementary variables, the Olympic performances supplementary individuals:
+
+\begin{lstlisting}
+library(FactoMineR) # ACP, éléments supplémentaires et description des axes
+library(factoextra) # Données decathlon2 et graphiques
+data(decathlon2)
+names(decathlon2) <- toupper(names(decathlon2))
+db <- decathlon2[1:23, 1:12] # 11 athlètes du Décastar, puis 12 athlètes des Jeux olympiques
+pca <- PCA(db, ind.sup = 12:23, quanti.sup = 11:12, graph = FALSE) # Mêmes axes qu'avec les 11 athlètes seuls
+round(pca$var$contrib[, 1:2], 1) # Contributions des variables aux deux premiers axes (en %)
+round(pca$ind$contrib[, 1:2], 1) # Contributions des individus (en %)
+round(pca$ind$cos2[, 1:2], 2) # Cosinus carrés des individus sur les deux premiers axes
+round(pca$quanti.sup$coord[, 1:2], 2) # Variables supplémentaires : rang et nombre de points
+round(pca$ind.sup$coord[, 1:2], 2) # Individus supplémentaires : performances aux Jeux olympiques
+dimdesc(pca, axes = 1)$Dim.1 # Description automatique du premier axe
+fviz_pca_ind(pca, col.ind = "cos2", repel = TRUE) # Individus colorés selon leur qualité de représentation
+\end{lstlisting}
+
+The total number of points has a correlation of 0.86 with the first axis, and the rank of $-0{,}84$: the first axis, driven by the 100 metres and the long jump, is an axis of overall performance, which is confirmed by two variables that were not used to build it. The \texttt{dimdesc} function says so by itself: it ranks the variables, active or supplementary, significantly correlated with the first axis at the 5\% level, with the points (0.86), the long jump (0.74) and the javelin (0.61) on one side, the 100 metres ($-0{,}88$), the rank ($-0{,}84$) and the 110 metres hurdles ($-0{,}73$) on the other. The twelve Olympic performances, projected as supplementary individuals, all have a positive coordinate on the first axis: Sebrle goes from 2.13 at the Décastar to 5.20 at the Olympic Games, and Clay from 3.11 to 5.58, in line with their point totals, 8,893 and 8,820 at the Games against 8,217 and 8,122 at the Décastar. The higher-level competition pulled all the athletes towards the side of good performances.
+\end{code}
+
+These tools combine into a procedure for reading a PCA:
+\begin{enumerate}
+\item Choose the number of axes with the scree plot, the Kaiser criterion and the cumulative share of inertia (page \lien{B.4.4p1}).
+\item Interpret each axis by the variables whose contribution exceeds the mean $1/k$, taking into account the sign of their correlation with the axis.
+\item Identify the individuals that make the axis, with a contribution above $1/n$, and check that none determines it on its own.
+\item Comment on the proximity of two points only if they are well represented, with a high squared cosine in the plane.
+\item Confirm the interpretation with supplementary variables and individuals.
+\end{enumerate}

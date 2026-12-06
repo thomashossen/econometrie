@@ -453,6 +453,76 @@ The marginal contribution of the variable is the same for every subset \(S\), an
 A large Shapley value of glucose for a patient shows that lowering her glucose would reduce her risk.
 @@ D844234dfb6
 It only shows that the model relies on glucose to predict this patient’s risk: it is an explanation of the model, not a causal effect.
+@@ Da0dc36a9af
+With centred and scaled variables, the total inertia equals the number of variables and the mean eigenvalue is 1: the Kaiser criterion keeps the axes with an eigenvalue greater than 1, and the cumulative share of inertia is also examined.
+@@ D07b5852a9a
+In the normed PCA of the decathlon, with ten variables, the first two eigenvalues are 3.10 and 2.29. Together, the first two axes explain about:
+@@ D09bbe789d2
+The total inertia is 10: \((3.10+2.29)/10\approx 0.54\).
+@@ D1cf9b21874
+On the correlation circle, a variable has as coordinates its correlations with the two axes: close to the circle, it is well represented, and the angle between two well-represented variables reflects their correlation.
+@@ Dcb4aadc3b1
+On the biplot, an individual lies on the side of the variables for which it takes high values; for a timed event, a high value is a poor performance.
+@@ D39f2aad42c
+In the decathlon PCA, the 100 m time has a correlation of \(-0.88\) with the first axis, and the long jump length of \(0.74\). An athlete located far to the right on the first axis:
+@@ Da2efc9d64e
+runs fast and jumps far
+@@ D6885b92c78
+runs slowly and jumps far
+@@ D4bdc3ecc24
+runs fast and jumps short
+@@ Db8fc427f21
+is necessarily poorly represented
+@@ Deee76dc16f
+On the right, the 100 m time is low and the jump length high: both performances are good.
+@@ D909e929aa0
+On the correlation circle, the high jump has coordinates \((0.28;\,-0.41)\). It is:
+@@ De5e9b743d8
+well represented on the first plane
+@@ Dcd5fc3aca7
+poorly represented on the first plane
+@@ D60ae87adfa
+uncorrelated with the other variables
+@@ D7638939ef1
+the variable that contributes most to the axes
+@@ Dd7380c6385
+The squared length of its arrow is \(0.28^2+0.41^2\approx 0.25\): most of its information lies on other axes.
+@@ Df6c903b79e
+The contribution of an individual to an axis is \(\psi_{i,s}^2/(n\lambda_s)\), that of a variable \(r_{j,s}^2/\lambda_s=F_{j,s}^2\) in normed PCA: an axis is interpreted through the elements whose contribution exceeds the mean, \(1/n\) or \(1/k\), being wary of an individual that builds it on its own.
+@@ D51ee67c581
+The squared cosine measures the quality of representation of a point on an axis, and its values on all the axes add up to 1; the proximity of two individuals on a plane is read only if they are well represented on it.
+@@ D9df573eba4
+Supplementary individuals and variables are projected onto the axes without taking part in their computation: a supplementary variable highly correlated with an axis confirms its interpretation.
+@@ Da04f823234
+In a normed PCA with ten variables, the mean contribution of a variable to an axis is:
+@@ Dda49065d69
+\(1/\lambda_s\)
+@@ De19b5166de
+The contributions of the ten variables to an axis add up to 100%: their mean is 10%.
+@@ D99ce05d8a6
+Two individuals close on the first plane, with squared cosines 0.32 and 0.12 in this plane:
+@@ D6eefe9c9f4
+necessarily have the same profile
+@@ D2430ce0664
+may be far apart in the space of all the variables
+@@ D9b88142a12
+contribute strongly to both axes
+@@ Db737aea0ea
+are supplementary individuals
+@@ D133bcff13b
+The plane shows only a small part of their deviations from the mean individual: their proximity may be only an effect of projection.
+@@ D16a64273af
+A supplementary individual:
+@@ D78503bf488
+changes the eigenvalues
+@@ D28a710eb05
+is projected onto the axes without taking part in their computation
+@@ Dbad60de3f2
+has a contribution equal to the mean
+@@ D78206c6c3c
+has a zero squared cosine
+@@ Defe0cfcf8a
+Its data are centred and scaled with the means and standard deviations of the active individuals, then projected onto the axes.
 @@ De26ab0707f
 The AUC does not depend on any threshold: it measures how well the score ranks the individuals; the choice of the threshold, which fixes the confusion matrix, is made afterwards according to the relative cost of the two errors.
 @@ D8fcfdc0c82
@@ -653,6 +723,38 @@ A scoring model predicts the probability of default of a borrower from two varia
 (b) Without interaction, the contribution of a variable would not depend on the order. Here, it increases by 0.06 when the other variable is already revealed: the interaction equals \(0.34-0.16-0.22+0.10=0.06\), and it is shared equally, 0.03 for each variable.
 
 (c) The permutation importances are 0.001 for income and 0.032 for debt: the model relies mainly on debt, and hardly at all on income over the whole test set. This does not prevent income from contributing for this borrower; permutation importance is global, the Shapley value local. Neither of these measures says that lowering debt would reduce the risk of default.
+@@ Db8a96e3c3c
+A normed PCA deals with ten variables. Its eigenvalues are 3.099; 2.292; 1.484; 1.352; 0.917; 0.530; 0.185; 0.115; 0.026 and 0.000: they are those of the decathlon PCA.
+
+(a) Check that the total inertia is 10. Compute the share of inertia explained by each of the first four axes, then the cumulative share.
+
+(b) How many axes does the Kaiser criterion keep? Justify this criterion.
+
+(c) The data are represented on the first factorial plane. Which share of the inertia is lost? What must be checked before interpreting the position of an individual on this plane?
+@@ D0e4b7d1b90
+(a) The sum of the eigenvalues is 10, the number of variables: the correlation matrix has 1s on its diagonal, and its trace, equal to 10, is the sum of its eigenvalues. The first four axes explain 31.0%, 22.9%, 14.8% and 13.5% of the inertia, that is, cumulatively, 31.0%, 53.9%, 68.7% and 82.3%.
+
+(b) The mean eigenvalue is \(10/10=1\): an axis whose eigenvalue exceeds 1 summarises more inertia than an initial scaled variable, whose variance is 1. The criterion therefore keeps the first four axes, since \(1.352>1>0.917\).
+
+(c) The first plane explains 53.9% of the inertia: 46.1% of it is lost, of which 28.4% on axes 3 and 4. Before interpreting the position of an individual, one checks that it is well represented on the plane, that is, that the sum of its squared cosines on the first two axes is high; otherwise, its position mainly reflects the following axes.
+@@ D65769dbdb1
+A normed PCA deals with three variables measured on five individuals. The first eigenvalue is \(\lambda_1=2\), and the corresponding normed eigenvector is \(\textbf{F}_1=(0.6;\,0.48;\,0.64)\). The coordinates of the five individuals on the first axis are 2, 1, 0, \(-1\) and \(-2\), and the squared norms of their vectors of centred and scaled data are 5, 1.25, 2, 1.5 and 5.25.
+
+(a) Check that \(\lambda_1\) is the variance of the first principal component, and that the sum of the squared norms is \(n\) times the total inertia.
+
+(b) Compute the contribution of each individual to the first axis. Which individuals make the axis?
+
+(c) Compute the squared cosines of individuals 1, 2 and 3 on the first axis. Comment.
+
+(d) Compute the correlations of the three variables with the first principal component and their contributions. Check that the sum of the squared correlations is \(\lambda_1\).
+@@ D31fd4dcee4
+(a) The coordinates are centred, and their variance is \((4+1+0+1+4)/5=2=\lambda_1\). The sum of the squared norms is \(5+1.25+2+1.5+5.25=15\), that is \(n=5\) times the total inertia, equal to the number of variables, 3.
+
+(b) The contribution is \(\psi_{i,1}^2/(n\lambda_1)=\psi_{i,1}^2/10\): 40%, 10%, 0%, 10% and 40%. The mean contribution is \(1/5\), that is 20%: individuals 1 and 5 make the axis, and together they provide 80% of its inertia.
+
+(c) We have \(\cos^2_1(1)=4/5=0.8\), \(\cos^2_1(2)=1/1.25=0.8\) and \(\cos^2_1(3)=0/2=0\). Individuals 1 and 2 are equally well represented, although the first contributes four times more: the contribution depends on the distance from the centre along the axis, the squared cosine only on the angle with the axis. Individual 3, at the centre on this axis, does not contribute and is not represented: its deviation from the mean individual lies entirely on the other axes.
+
+(d) The correlations are \(r_{j,1}=\sqrt{2}\,F_{j,1}\), that is about 0.849, 0.679 and 0.905. The contributions are \(F_{j,1}^2\), that is 36%, 23% and 41%. The sum of the squared correlations is \(2\times(0.36+0.2304+0.4096)=2=\lambda_1\).
 @@ De9e6c2ec18
 confusion matrix, ROC curve and AUC by hand
 @@ D87cff55970
@@ -675,6 +777,10 @@ Bayes threshold with unbalanced classes
 DBSCAN by hand on eight points
 @@ Dd235288c5e
 Shapley values by hand
+@@ D2ec89db97e
+choosing the number of axes of a PCA
+@@ D17fba624f8
+contributions and squared cosines by hand
 @@ Da513946785
 Bias-variance trade-off
 @@ Df5663b875e

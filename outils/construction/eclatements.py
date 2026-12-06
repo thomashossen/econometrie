@@ -27,6 +27,14 @@ from dm_parties import ouverts  # noqa: E402
 
 # page -> [(partie qui ouvre la page, titre français ou None, titre anglais ou None)]
 ENFANTS = {
+    # data mining 4.4 (6 décembre 2026) : la mise en pratique de l'ACP en trois pages ; la troisième commence par des parties
+    # rédigées pour le site (plus/ajout_dm_acp_aides.tex, « % page B.4.4p3 avant ») et se termine par « Quelle méthode… »
+    'B.4.4': [('Les données du décathlon', "Les données du décathlon et le choix du nombre d'axes",
+               'The decathlon data and the choice of the number of axes'),
+              ('Le cercle des corrélations', 'Le cercle des corrélations et le plan des individus',
+               'The correlation circle and the plane of individuals'),
+              ('Quelle méthode pour quelles données', 'Contributions, qualité de représentation et éléments supplémentaires',
+               'Contributions, quality of representation and supplementary elements')],
     # data mining 2.1 et 1.4 (décembre 2026) : pages étoffées, devenues des sections de deux pages ; l'introduction de
     # la section est un ajout (plus/ajout_intro_B21k.tex, ajout_intro_B21r.tex)
     'B.2.1k': [('Le principe', 'La règle des $k$ plus proches voisins', 'The $k$ nearest neighbours rule'),
@@ -777,6 +785,9 @@ def _choix(textes_items, corps, minimum):
 SOUS_PAGE_UNIQUE = {'B.2.4'}
 
 REPARTITION_FORCEE = {
+    # mise en pratique de l'ACP : éboulis et règle de Kaiser à la première page, contributions à la troisième
+    'B.4.4': {'retenir': {0: 'B.4.4p1', 1: 'B.4.4p1', 2: 'B.4.4p2'}, 'qcm': {0: 'B.4.4p1', 1: 'B.4.4p1', 2: 'B.4.4p3'},
+              'fin': {0: 'B.4.4p2', 1: 'B.4.4p3'}},
     'A.5.2': {'retenir': {0: 'A.5.2p2'}, 'qcm': {1: 'A.5.2p2b', 2: 'A.5.2p2b', 3: 'A.5.2p1'}, 'fin': {0: 'A.5.2p2'}},
     'IA2.3.1': {'qcm': {0: 'IA2.3.1', 1: 'IA2.3.1'}},
     '4.2.3': {'fin': {1: '4.2.3b'}},
