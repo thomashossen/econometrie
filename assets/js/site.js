@@ -227,6 +227,111 @@
     } else go();
   });
 
+  /* ---------- Feuille d'exercices imprimable : filtre par niveau, corrigés, impression ---------- */
+  (function () {
+    if (!document.body.classList.contains('page-feuille')) return;
+    var cases = $$('.feuille-barre input[value]');
+    function filtrer() {
+      var garder = {};
+      cases.forEach(function (c) { garder[c.value] = c.checked; });
+      $$('.feuille-exo').forEach(function (e) {
+        var v = e.getAttribute('data-niveau');
+        e.classList.toggle('masque', !!(v && garder[v] === false));
+      });
+      $$('.feuille-page').forEach(function (h) {
+        var vu = false, n = h.nextElementSibling;
+        while (n && n.classList.contains('feuille-exo')) { if (!n.classList.contains('masque')) vu = true; n = n.nextElementSibling; }
+        h.classList.toggle('masque', !vu);
+      });
+    }
+    cases.forEach(function (c) { c.addEventListener('change', filtrer); });
+    var co = $('#feuille-corriges');
+    if (co) co.addEventListener('change', function () { document.body.classList.toggle('sans-corriges', !co.checked); });
+    var imp = $('[data-action="imprimer"]');
+    if (imp) imp.addEventListener('click', function () { window.print(); });
+  })();
+
+  /* ---------- Progression enregistrée dans le navigateur (pages lues, questions réussies) ----------
+     Rien ne quitte le navigateur : la progression est gardée dans localStorage, sous la clef eco-progression,
+     commune aux versions française et anglaise (même adresse relative des pages). */
+  var PROG = 'eco-progression';
+  function progLire() {
+    try { var p = JSON.parse(localStorage.getItem(PROG) || '{}'); p.pages = p.pages || {}; p.qcm = p.qcm || {}; return p; }
+    catch (e) { return { pages: {}, qcm: {} }; }
+  }
+  function progEcrire(p) { try { localStorage.setItem(PROG, JSON.stringify(p)); return true; } catch (e) { return false; } }
+  function cleDe(url) {
+    var segs = String(url).split('#')[0].split('?')[0].split('/').filter(Boolean);
+    return segs.length >= 2 ? decodeURIComponent(segs.slice(-2).join('/')) : '';
+  }
+  var COURS_RE = /^(econometrie|data-mining|econometrie-appliquee|intelligence-artificielle)\//;
+  var CLE = cleDe(location.pathname);
+  ECO.prog = { lire: progLire, ecrire: progEcrire, cle: cleDe };
+  (function () {
+    var art = $('main.page article.article');
+    if (!art || !COURS_RE.test(CLE)) return;
+    var voisins = $('nav.voisins', art);
+    var bloc = document.createElement('div');
+    bloc.className = 'progression-page';
+    bloc.innerHTML = '<button type="button" class="bouton-lu" aria-pressed="false"></button>' +
+      '<a href="' + ROOT + 'progression.html">' + L('Voir ma progression', 'See my progress') + '</a>';
+    if (voisins) art.insertBefore(bloc, voisins); else art.appendChild(bloc);
+    var bouton = $('.bouton-lu', bloc), retire = false;
+    function etat() {
+      var lu = !!progLire().pages[CLE];
+      bouton.setAttribute('aria-pressed', String(lu));
+      bouton.textContent = lu ? L('Page lue ✓', 'Page read ✓') : L('Marquer comme lue', 'Mark as read');
+      bloc.classList.toggle('lue', lu);
+    }
+    function marquer(lu) {
+      var p = progLire();
+      if (lu) p.pages[CLE] = Date.now(); else delete p.pages[CLE];
+      progEcrire(p); etat();
+      var pl = $('#plan');
+      if (pl) $$('a[href]', pl).forEach(function (a) { if (cleDe(a.href) === CLE) a.classList.toggle('lu', lu); });
+    }
+    bouton.addEventListener('click', function () { var lu = bouton.getAttribute('aria-pressed') !== 'true'; retire = !lu; marquer(lu); });
+    etat();
+    /* page lue : la fin de l'article reste visible deux secondes */
+    if ('IntersectionObserver' in window) {
+      var minuterie = null;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && !retire && !progLire().pages[CLE]) minuterie = setTimeout(function () { marquer(true); io.disconnect(); }, 2000);
+          else if (!e.isIntersecting && minuterie) { clearTimeout(minuterie); minuterie = null; }
+        });
+      });
+      io.observe(bloc);
+    }
+  })();
+  /* plan du cours : une coche devant les pages lues */
+  (function () {
+    var pl = $('#plan'); if (!pl) return;
+    var lues = progLire().pages;
+    $$('a[href]', pl).forEach(function (a) { if (lues[cleDe(a.href)]) a.classList.add('lu'); });
+  })();
+  /* questions déjà réussies lors d'une visite précédente : rappel sous le titre de la section */
+  (function () {
+    if (!COURS_RE.test(CLE)) return;
+    var q = progLire().qcm;
+    $$('.comprehension').forEach(function (sec) {
+      var n = $$('.qcm', sec).length, ok = 0, score = $('.qcm-score', sec);
+      for (var i = 0; i < n; i++) if (q[CLE + '#' + i] === 1) ok++;
+      if (ok && score && !score.textContent) score.textContent = L('Déjà réussies dans ce navigateur : ' + ok + ' sur ' + n + '.', 'Already answered correctly in this browser: ' + ok + ' out of ' + n + '.');
+    });
+  })();
+  function progQcm(qs) {
+    if (!COURS_RE.test(CLE)) return;
+    var p = progLire(), change = false;
+    qs.forEach(function (q, i) {
+      if (q.classList.contains('repondu')) {
+        var k = CLE + '#' + i, v = q.classList.contains('juste') ? 1 : 0;
+        if (p.qcm[k] !== 1 && p.qcm[k] !== v) { p.qcm[k] = v; change = true; }
+      }
+    });
+    if (change) progEcrire(p);
+  }
+
   /* ---------- Questions de compréhension ---------- */
   $$('.comprehension').forEach(function (sec) {
     var qs = $$('.qcm', sec), score = $('.qcm-score', sec);
@@ -234,6 +339,7 @@
       var rep = qs.filter(function (q) { return q.classList.contains('repondu'); });
       var ok = rep.filter(function (q) { return q.classList.contains('juste'); }).length;
       var reste = qs.length - rep.length;
+      progQcm(qs);
       score.textContent = !rep.length ? '' : EN
         ? ok + ' correct answer' + (ok > 1 ? 's' : '') + ' out of ' + rep.length + (reste ? ' (' + reste + ' left)' : '')
         : ok + ' bonne' + (ok > 1 ? 's' : '') + ' réponse' + (ok > 1 ? 's' : '') + ' sur ' + rep.length + (reste ? ' (' + reste + ' restante' + (reste > 1 ? 's' : '') + ')' : '');

@@ -27,6 +27,14 @@ from dm_parties import ouverts  # noqa: E402
 
 # page -> [(partie qui ouvre la page, titre français ou None, titre anglais ou None)]
 ENFANTS = {
+    # data mining 2.5 (décembre 2026) : la page devient une section ; son contenu forme la sous-page 2.5.1, et la
+    # sous-page 2.5.2 sur l'apprentissage des réseaux est une page nouvelle (NOUVELLES)
+    'B.2.4': [("L'architecture d'un réseau de neurones", "Architecture et fonctionnement d'un réseau de neurones",
+               'Architecture and functioning of a neural network')],
+    # data mining 6.4 (décembre 2026) : la lecture d'une ACM, puis l'exemple, chacun sur sa page
+    'B.6.4': [("Lire les graphiques d'une ACM", 'Lire une ACM : graphiques, valeurs propres et rapports de corrélation',
+               'Reading an MCA: graphs, eigenvalues and correlation ratios'),
+              ('Un exemple : une enquête', None, None)],
     # intelligence artificielle, chapitre 1 (décembre 2026) : la page « De l'intelligence artificielle à l'IA générative »
     # devient une section de deux pages
     'B.1.3': [("L'intelligence artificielle, un champ de recherche", 'Intelligence artificielle et apprentissage automatique',
@@ -454,6 +462,9 @@ PARTIES = {
     'IA2.2.3b': [('Pour rendre ces principes directement opérationnels', 'Construire et utiliser la grille', 'Building and using the grid'),
                  ('Au-delà du choix ponctuel effectué par un humain', 'Du choix ponctuel au routage automatique',
                   'From one-off choice to automatic routing')],
+    'B.6.4p2': [('code Considérons une enquête fictive', 'Les données', 'The data'),
+                ('On obtient dix valeurs propres', 'Valeurs propres et inerties corrigées', 'Eigenvalues and corrected inertia'),
+                ('Interprétons. Le seuil de contribution', 'Interprétation des axes et des nuages', 'Interpreting the axes and the clouds')],
     'A.5.2p2': [('En cliquant sur le lien', 'Les données et la multicolinéarité', 'The data and multicollinearity'),
                 ('On peut alors régresser le modèle linéaire', "L'estimation et la table de régression", 'Estimation and the regression table'),
                 ('Ainsi, les résultats de la régression comportent', 'Les tests de significativité', 'Significance tests'),
@@ -474,7 +485,7 @@ PARTIES = {
 
 # pages dont tout le texte tient dans un seul encadré (« Application informatique ») : à chaque partie, l'encadré est
 # fermé avant l'intertitre et rouvert après lui
-BOITES = {'A.5.2p2': 'code'}
+BOITES = {'A.5.2p2': 'code', 'B.6.4p2': 'code'}
 
 
 def restructurer_boite(num, corps, env):
@@ -602,6 +613,7 @@ REGROUPEMENTS = [
 # (page qui précède, titre français, titre anglais) ; leur contenu est un ajout (plus/ajout_*.tex, « % page <identifiant> »)
 NOUVELLES = {
     'A.5.1p4': ('A.5.1p3', 'Représentations graphiques', 'Graphical representations'),
+    'B.2.4p2': ('B.2.4p1', 'L’apprentissage d’un réseau de neurones', 'Training a neural network'),
 }
 
 
@@ -725,6 +737,9 @@ def _choix(textes_items, corps, minimum):
 
 
 # page d'origine -> {'retenir' | 'qcm' | 'fin' : {rang de l'élément : page imposée}}
+# pages devenues sections dont le contenu forme une seule sous-page (les autres sous-pages sont nouvelles)
+SOUS_PAGE_UNIQUE = {'B.2.4'}
+
 REPARTITION_FORCEE = {
     'A.5.2': {'retenir': {0: 'A.5.2p2'}, 'qcm': {1: 'A.5.2p2b', 2: 'A.5.2p2b', 3: 'A.5.2p1'}, 'fin': {0: 'A.5.2p2'}},
     'IA2.3.1': {'qcm': {0: 'IA2.3.1', 1: 'IA2.3.1'}},
@@ -750,6 +765,10 @@ def repartition(info, CP, EXC, ET, work):
     out = {}
     for old, d in info.items():
         cibles = [x for x in d['pages'] if x in pages]
+        if len(cibles) == 1 and old in SOUS_PAGE_UNIQUE:
+            # page devenue section avec une seule sous-page issue d'elle : toutes ses données y passent
+            out[old] = {'pages': cibles}
+            continue
         if len(cibles) < 2:
             continue
         corps = [pages[x].get('corps', '') + ' ' + pages[x].get('title', '') for x in cibles]

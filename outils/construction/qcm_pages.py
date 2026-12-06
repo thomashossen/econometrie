@@ -844,3 +844,42 @@ B('B.1.3p1', r"L’intelligence artificielle étudiée dans ce cours est une int
   r"Le cours traite d’une IA étroite, spécialisée dans des tâches délimitées ; l’intelligence artificielle générale reste un horizon spéculatif.",
   r"The artificial intelligence studied in this course is an artificial general intelligence, comparable to humans on all subjects.",
   r"The course deals with narrow AI, specialised in delimited tasks; artificial general intelligence remains a speculative horizon.")
+
+# ---------------------------------------------------------------------------- data mining 6.4 (découpage en deux pages) et fiche 6.5
+Q('B.6.4p1', r"Dans le nuage des modalités d’une ACM, une modalité choisie par très peu d’individus se trouve en général :",
+  [r"loin de l’origine, à la périphérie", r"près de l’origine", r"sur le premier axe uniquement", r"au barycentre de toutes les modalités"], 0,
+  r"Une modalité est, à une dilatation près, au barycentre des individus qui l’ont choisie : avec peu d’individus, ce barycentre peut être très excentré. Sa distance au centre vaut d’ailleurs \((1-f_k)/f_k\), d’autant plus grande que sa fréquence \(f_k\) est faible.",
+  r"In the cloud of categories of an MCA, a category chosen by very few individuals generally lies:",
+  [r"far from the origin, at the periphery", r"close to the origin", r"on the first axis only", r"at the barycentre of all the categories"],
+  r"A category lies, up to a dilation, at the barycentre of the individuals who chose it: with few individuals, this barycentre can be very off-centre. Its distance to the centre is moreover \((1-f_k)/f_k\), all the larger as its frequency \(f_k\) is small.")
+Q('B.6.4p2', r"Une ACM sur \(s=5\) variables donne les valeurs propres \(0{,}68\), \(0{,}35\), \(0{,}21\), \(0{,}19\)… Les axes retenus pour le calcul des inerties corrigées sont :",
+  [r"les trois premiers", r"les deux premiers", r"le premier seulement", r"tous les axes"], 0,
+  r"On retient les axes dont la valeur propre dépasse la moyenne \(1/s=0{,}2\) : \(0{,}68\), \(0{,}35\) et \(0{,}21\). Le troisième passe de justesse, et son inertie corrigée sera presque nulle.",
+  r"An MCA on \(s=5\) variables gives the eigenvalues \(0{,}68\), \(0{,}35\), \(0{,}21\), \(0{,}19\)… The axes kept for the computation of the corrected inertias are:",
+  [r"the first three", r"the first two", r"the first one only", r"all the axes"],
+  r"The axes whose eigenvalue exceeds the mean \(1/s=0{,}2\) are kept: \(0{,}68\), \(0{,}35\) and \(0{,}21\). The third passes narrowly, and its corrected inertia will be almost zero.")
+Q('B.6.5', r"Pour décrire les liaisons entre les réponses à un questionnaire de dix questions à choix multiple, la méthode adaptée est :",
+  [r"l’analyse des correspondances multiples", r"l’analyse en composantes principales", r"l’analyse de la variance", r"le test du \(\chi^2\) d’indépendance"], 0,
+  r"Les variables sont qualitatives et plus de deux : l’ACM est alors l’outil principal, faute de test global simple de l’indépendance de toutes ces variables. Le test du \(\chi^2\) ne porte que sur deux variables à la fois.",
+  r"To describe the links between the answers to a questionnaire of ten multiple-choice questions, the suitable method is:",
+  [r"multiple correspondence analysis", r"principal component analysis", r"analysis of variance", r"the \(\chi^2\) test of independence"],
+  r"The variables are qualitative and more than two: MCA is then the main tool, for lack of a simple global test of the independence of all these variables. The \(\chi^2\) test only deals with two variables at a time.")
+
+# ---------------------------------------------------------------------------- data mining 2.5.2 : apprentissage d'un réseau
+Q('B.2.4p2', r"Dans la descente de gradient \(\textbf{w}\leftarrow\textbf{w}-\eta\nabla L(\textbf{w})\), le taux d’apprentissage \(\eta\) :",
+  [r"fixe la longueur du pas fait dans la direction opposée au gradient", r"est appris par la rétropropagation", r"fixe le nombre de neurones cachés", r"est la valeur minimale de la perte"], 0,
+  r"Il n’est pas appris mais choisi : trop faible, il rend l’apprentissage interminable ; trop fort, il fait sauter le minimum et diverger les poids.",
+  r"In gradient descent \(\textbf{w}\leftarrow\textbf{w}-\eta\nabla L(\textbf{w})\), the learning rate \(\eta\):",
+  [r"sets the length of the step taken in the direction opposite to the gradient", r"is learned by backpropagation", r"sets the number of hidden neurons", r"is the minimum value of the loss"],
+  r"It is not learned but chosen: too low, it makes training endless; too high, it makes the weights jump over the minimum and diverge.")
+Q('B.2.4p2', r"Pour un neurone de sortie sigmoïde et la perte d’entropie croisée, l’erreur de sortie \(\delta\), dérivée de la perte par rapport à l’entrée du neurone, vaut :",
+  [r"\(p-y\)", r"\(y/p\)", r"\((p-y)^2\)", r"\(\ln(p)\)"], 0,
+  r"La dérivée de la sigmoïde, \(p(1-p)\), se simplifie avec celle de l’entropie croisée : il reste l’écart entre la probabilité prédite et la classe observée.",
+  r"For a sigmoid output neuron and the cross-entropy loss, the output error \(\delta\), the derivative of the loss with respect to the input of the neuron, equals:",
+  [r"\(p-y\)", r"\(y/p\)", r"\((p-y)^2\)", r"\(\ln(p)\)"],
+  r"The derivative of the sigmoid, \(p(1-p)\), cancels out with that of the cross-entropy: what remains is the gap between the predicted probability and the observed class.")
+B('B.2.4p2', r"Un neurone unique d’activation sigmoïde, entraîné à minimiser l’entropie croisée, estime le même modèle qu’une régression logit.", True,
+  r"Sa sortie est \(\Lambda(\textbf{x}^T\textbf{w})\) et l’entropie croisée est l’opposé de la log-vraisemblance du logit : seuls diffèrent les algorithmes de calcul, descente de gradient d’un côté, algorithme de Newton de l’autre.",
+  r"A single neuron with sigmoid activation, trained to minimise the cross-entropy, estimates the same model as a logit regression.",
+  r"Its output is \(\Lambda(\textbf{x}^T\textbf{w})\) and the cross-entropy is the opposite of the logit log-likelihood: only the computing algorithms differ, gradient descent on one side, Newton's algorithm on the other.")
+

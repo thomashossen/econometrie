@@ -243,6 +243,134 @@ It has \(k+J=5+2=7\) parameters: one coefficient per variable and two thresholds
 In the multinomial logit, adding a new category does not change the ratio of the probabilities of two existing categories.
 @@ Dce742205a3
 This is the independence of irrelevant alternatives: the ratio equals \(\exp(\textbf{x}_i^T(\textbf{b}_j-\textbf{b}_l))\).
+@@ D6aad6d8fb4
+The survival function \(S(t)=\mathbb{P}(T>t)\) and the hazard rate \(h(t)=f(t)/S(t)\) describe a duration; they are linked by \(S(t)=\exp\left(-\int_0^th(s)\,\mathrm{d}s\right)\).
+@@ D32f80828ff
+A duration is right-censored when the spell has not ended at the end of observation: one only knows that it exceeds the observed duration.
+@@ Df23983cc55
+The Kaplan-Meier estimator, \(\widehat{S}(t)=\prod_{t_j\leq t}(1-d_j/n_j)\), uses each censored individual as long as it is observed; the log-rank test compares two survival curves.
+@@ Dcfbc905196
+A constant hazard rate, equal to 0.2 per month, corresponds to a mean duration of:
+@@ D82d699a89d
+0.2 months
+@@ D1fce07a752
+2 months
+@@ Daf60f69e5e
+5 months
+@@ Dfbb91e8a73
+20 months
+@@ D9d9e8035c8
+With a constant hazard \(\lambda\), the duration follows an exponential distribution, with mean \(1/\lambda=5\) months.
+@@ D851db00cd1
+In the Kaplan-Meier estimator, an individual censored at date \(c\):
+@@ De56c08af67
+is removed from the sample from the start
+@@ Defc3cc10e4
+counts as an exit at date \(c\)
+@@ D391bdb876d
+belongs to the risk set at all exit dates before \(c\)
+@@ D7051116c7e
+belongs to the risk set at all dates
+@@ Dc32ebce98a
+It brings the information that it did not exit before \(c\), then disappears from the numbers at risk, with no assumption about what follows.
+@@ Df0c572c077
+In the absence of censoring, the Kaplan-Meier estimator is the share of individuals whose duration exceeds \(t\).
+@@ D7d819866a9
+The factors \(1-d_j/n_j\) then cancel out in a cascade, and the product equals the number of individuals still present divided by the initial number.
+@@ Df4d1dfaf68
+The Cox model assumes \(h(t\,|\,\textbf{x}_i)=h_0(t)\exp(\textbf{x}_i^T\textbf{b})\): the baseline hazard \(h_0\) is arbitrary, and the variables multiply the hazard by a factor constant over time.
+@@ Dc701289f30
+\(\exp(b_j)\) is the hazard ratio: a one-unit rise in \(x_j\) multiplies the hazard rate by \(\exp(b_j)\) at all dates, which is not an effect on the duration itself.
+@@ D67293bb390
+The partial likelihood estimates \(\textbf{b}\) without specifying \(h_0\); the proportional hazards assumption is checked with the Schoenfeld residuals.
+@@ D6f74ce9cde
+In a Cox model of the hazard of death, the coefficient of a treatment indicator is \(-0.3\). The treatment:
+@@ D3fd991bde8
+multiplies the hazard of death by \(e^{-0.3}\approx 0.74\) at all dates
+@@ D0712788158
+reduces the survival time by 30%
+@@ Dd23aa7dfe7
+reduces the probability of survival by 0.3
+@@ D19a5d4530d
+multiplies the survival time by 0.74
+@@ D1ee5356e0e
+The coefficient bears on the hazard rate: the treatment reduces it by 26% at all dates, which lengthens survival without multiplying it by a simple factor.
+@@ Dbac2c71b3b
+The proportional hazards assumption means that:
+@@ Dbbe237d5c2
+the baseline hazard is constant
+@@ Db3ba90ec44
+the hazard ratio of two individuals does not depend on time
+@@ Ddaef1c6731
+survival decreases linearly
+@@ D525e430f6b
+durations follow an exponential distribution
+@@ D448c3569df
+The baseline hazard can vary freely over time; only the ratio \(\exp((\textbf{x}_i-\textbf{x}_k)^T\textbf{b})\) must remain constant.
+@@ D0291a2838a
+The Cox model imposes a precise form on the baseline hazard.
+@@ D19f8b5481f
+The baseline hazard is left unspecified: the model is semi-parametric, and the partial likelihood eliminates it.
+@@ Daef953968d
+Simple exponential smoothing, \(\ell_t=\alpha y_t+(1-\alpha)\ell_{t-1}\), forecasts through a weighted mean of past observations, with geometrically decreasing weights.
+@@ Df9793cd703
+The Holt-Winters method smooths a level, a slope and seasonal coefficients, with three parameters \(\alpha\), \(\beta\) and \(\gamma\) chosen by minimising the one-step forecast errors.
+@@ D0cac2248a8
+When the seasonal amplitude grows with the level of the series, the multiplicative version is used, or the additive version on the logarithm of the series.
+@@ D6cb9927c97
+In simple exponential smoothing with parameter \(\alpha=0.3\), the weight of the second-to-last observation in the smoothed level is:
+@@ D7e7f943806
+The weights are \(\alpha(1-\alpha)^k\): \(0.3\) for the last observation, \(0.3\times 0.7=0.21\) for the second-to-last.
+@@ Db191c285db
+A smoothing parameter \(\alpha\) close to 1:
+@@ D9a36b311e5
+strongly smooths the series
+@@ Dace993f6e3
+closely follows the latest observations
+@@ D325d53499c
+removes the trend
+@@ D11a269cf03
+makes the forecast zero
+@@ Df7ab5c3429
+The smoothed level is then almost equal to the last observation: the forecast reacts quickly, at the risk of taking noise for a signal.
+@@ D44aedc3637
+The forecast of simple exponential smoothing is the same at all horizons.
+@@ D273dde3326
+It equals the last smoothed level: the method extends a level, with no trend or seasonality.
+@@ Db2f20da773
+The seasonal difference \(\Delta_my_t=y_t-y_{t-m}\) removes a seasonality of period \(m\), as the first difference removes a stochastic trend.
+@@ D65371c6934
+A SARIMA\((p,d,q)(P,D,Q)_m\) model combines terms from one month to the next and from one year to the next; the airline model, SARIMA\((0,1,1)(0,1,1)_{12}\), is the standard example.
+@@ D8353161df9
+Forecasting methods are chosen by comparing their errors on a validation period that was not used to estimate them.
+@@ Dcb62c8f6ad
+For a monthly series, \(\Delta_{12}\ln y_t\) approximately measures:
+@@ D31f68a6062
+month-on-month growth
+@@ Dc7f5e33fba
+growth over a year
+@@ D049fd17d97
+the seasonal coefficient
+@@ Db3e5815e5c
+the deterministic trend
+@@ D0b890db596
+A difference of logarithms is approximately a growth rate; here, between a month and the same month of the previous year.
+@@ Dfea04b3484
+In the airline model, the autocorrelations of the twice-differenced series are non-zero at lags:
+@@ D4f3858d664
+1 only
+@@ D33c93968eb
+12 only
+@@ D2dd7b8a4fa
+1, 11, 12 and 13
+@@ Dc5273400c4
+all lags
+@@ D6a5168f21a
+The series is the moving average \(v_t+\theta v_{t-1}+\Theta v_{t-12}+\theta\Theta v_{t-13}\): two values only share shocks if they are 1, 11, 12 or 13 months apart.
+@@ Ddab01f932e
+A model with a better fit on the estimation sample necessarily forecasts better.
+@@ Dcde475d47a
+A model can fit the peculiarities of the sample: only a validation period measures forecasting quality.
 @@ Dab57dfcd1d
 An insurer models the annual number of claims \(Y_i\) of a policyholder with a Poisson model, with an intercept, the driver's age in decades \(A_i\) and an indicator \(U_i\) of urban driving. The estimation gives \(\widehat{b}_0=-1.2\), \(\widehat{b}_A=-0.15\) and \(\widehat{b}_U=0.4\).
 
@@ -339,6 +467,65 @@ We study customer satisfaction, coded 0 (dissatisfied), 1 (neutral) and 2 (satis
 (b) For \(D_i=1\), \(\textbf{x}_i^T\widehat{\textbf{b}}=-1.2\): \(\mathbb{P}(Y_i\leq 0)=\Lambda(-1+1.2)=\Lambda(0.2)\approx 0.550\) and \(\mathbb{P}(Y_i\leq 1)=\Lambda(2.2)\approx 0.900\). Hence \(\mathbb{P}(Y_i=0)\approx 0.550\), \(\mathbb{P}(Y_i=1)\approx 0.350\) and \(\mathbb{P}(Y_i=2)\approx 0.100\).
 
 (c) A late delivery multiplies by 0.30 the odds of being above any threshold: the odds of being satisfied rather than neutral or dissatisfied, like those of being at least neutral rather than dissatisfied, are divided by more than three. The probability of being neutral falls here, from 0.462 to 0.350: the effect on an intermediate category is not read from the sign of the coefficient, it must be computed.
+@@ D0eb427d73c
+Eight unemployed people are followed. Their unemployment durations, in months, are 1, 2, 2, 3, 4, 4, 5 and 7, but one of the two durations equal to 2 and the duration 5 are censored: these people left the survey while still unemployed.
+
+(a) Compute the Kaplan-Meier estimator of the survival function, counting an individual censored at an exit date among those at risk at that date. Deduce the estimated median duration.
+
+(b) What would the computation give if the two censored durations were treated as exits from unemployment? In which direction would the estimate be biased?
+
+(c) A constant exit hazard \(\lambda\) is now assumed. Its maximum likelihood estimator is the number of observed exits divided by the total exposure time. Compute it, then the mean unemployment duration it implies.
+@@ Da144307aab
+(a) At 1 month, 8 people are at risk and one exits: \(\widehat{S}(1)=7/8=0.875\). At 2 months, 7 people are at risk, including the one censored at that date, and one exits: \(\widehat{S}(2)=0.875\times 6/7=0.75\). At 3 months, 5 people are at risk and one exits: \(\widehat{S}(3)=0.75\times 4/5=0.6\). At 4 months, 4 people are at risk and two exit: \(\widehat{S}(4)=0.6\times 2/4=0.3\). The person censored at 5 months leaves the risk set; at 7 months, the only person at risk exits: \(\widehat{S}(7)=0\). The estimated survival falls below \(0.5\) at 4 months: the estimated median duration is 4 months.
+
+(b) There would be 8 exits, and the empirical survival function: \(7/8\), \(5/8\), \(4/8\), \(2/8\), \(1/8\) and 0 at dates 1, 2, 3, 4, 5 and 7. It is everywhere lower than or equal to the Kaplan-Meier estimate, for instance \(0.25\) against \(0.3\) at 4 months: treating censorings as exits underestimates survival, hence the length of unemployment, since these people remained unemployed for at least 2 and 5 months.
+
+(c) Six exits are observed, and the total exposure time is \(1+2+2+3+4+4+5+7=28\) months, censored durations counting for their observed length. This gives \(\widehat{\lambda}=6/28\approx 0.214\) per month, and a mean duration of \(1/\widehat{\lambda}\approx 4.7\) months. Censored individuals contribute to the denominator, which accounts for their exposure without counting an exit.
+@@ Daee4cf7f9f
+The hazard of exit from unemployment, that is the intensity of return to work, is modelled by a Cox model. The variables are age, in decades, and an indicator of participation in a training programme. The estimates are \(\widehat{b}_{\text{age}}=-0.2\) and \(\widehat{b}_{\text{training}}=0.3\).
+
+(a) Interpret the hazard ratio of training. Does training lengthen or shorten unemployment?
+
+(b) Compare the exit hazard of a 50-year-old unemployed person with that of a 30-year-old, for given training.
+
+(c) For a reference unemployed person, the baseline survival in unemployment at 6 months is \(S_0(6)=0.5\). Compute the probability of still being unemployed at 6 months for an unemployed person with the same characteristics who follows the training.
+@@ Ddc59e2a289
+(a) The hazard ratio is \(e^{0.3}\approx 1.35\): for given age, training multiplies the hazard of exit from unemployment by \(1.35\) at all dates, an intensity of return to work 35% higher. The hazard here bearing on exit, a higher hazard means shorter unemployment: training shortens it.
+
+(b) Twenty years of difference represent 2 decades, hence a hazard ratio of \(e^{-0.2\times 2}=e^{-0.4}\approx 0.67\): the 50-year-old has, at all dates, an exit hazard a third lower than the 30-year-old.
+
+(c) We have \(S(t\,|\,\textbf{x})=S_0(t)^{\exp(\textbf{x}^T\textbf{b})}\). With training, the exponent is \(e^{0.3}\approx 1.35\), hence:
+\[S(6)=0.5^{1.35}=\exp\left(1.35\times\ln 0.5\right)\approx\exp(-0.936)\approx 0.39\]
+The probability of still being unemployed at 6 months goes from 50% to 39%. This reading is causal only if the participants in the training do not differ from the others by unobserved characteristics, such as motivation.
+@@ D644812e0cd
+The monthly sales of a shop are forecast by the additive Holt-Winters method. At the end of December, the level is \(\ell_t=200\), the slope \(b_t=2\), and the seasonal coefficients are \(-30\) for January and \(+45\) for July.
+
+(a) Compute the forecasts of the sales of the following January, at horizon 1, and of the following July, at horizon 7.
+
+(b) January sales finally amount to 180. With \(\alpha=0.3\), compute the new level \(\ell_{t+1}=\alpha(y_{t+1}-s_{t+1-12})+(1-\alpha)(\ell_t+b_t)\). Comment.
+
+(c) Why are the parameters \(\alpha\), \(\beta\) and \(\gamma\) chosen by minimising the one-step forecast errors, and not the gap between the series and its smoothed version at the same date?
+@@ Db85ab3094d
+(a) The forecast extends the level and the slope, and adds the seasonal coefficient of the target month. For January, \(200+1\times 2-30=172\); for July, \(200+7\times 2+45=259\).
+
+(b) The seasonally corrected observation is \(180-(-30)=210\), and the forecast of the level \(200+2=202\). The new level is \(0.3\times 210+0.7\times 202=63+141.4=204.4\). January sales exceed the forecast by 8: once seasonally corrected, they signal a level slightly higher than expected, and the smoothed level takes in 30% of it.
+
+(c) The smoothed version at date \(t\) already uses the observation \(y_t\): with \(\alpha=1\), it would reproduce it exactly, and the gap would be zero without the method forecasting anything. The one-step error, on the contrary, compares \(y_t\) with the forecast made before observing it: this is the forecasting quality to be optimised.
+@@ D0cbd54d0fb
+The airline model \(\Delta\Delta_{12}\ln y_t=(1+\theta L)(1+\Theta L^{12})v_t\) is estimated on a monthly series, giving \(\widehat{\theta}=-0.4\) and \(\widehat{\Theta}=-0.6\).
+
+(a) Expand the right-hand side, then compute the autocorrelations of orders 1 and 12 of the twice-differenced series.
+
+(b) Compute the autocorrelation of order 13, \(\theta\Theta/\left((1+\theta^2)(1+\Theta^2)\right)\). What is the autocorrelation of order 2?
+
+(c) Over four validation months, the forecast errors of a method A are \(10\), \(-5\), \(8\) and \(-3\), those of a method B \(2\), \(12\), \(-10\) and \(6\). Compute the root mean squared error of each method and conclude.
+@@ Dbc89bac805
+(a) The expansion gives \(v_t+\theta v_{t-1}+\Theta v_{t-12}+\theta\Theta v_{t-13}\), that is \(v_t-0.4v_{t-1}-0.6v_{t-12}+0.24v_{t-13}\). The autocorrelations are:
+\[\rho(1)=\dfrac{\theta}{1+\theta^2}=\dfrac{-0.4}{1.16}\approx -0.34\qquad\rho(12)=\dfrac{\Theta}{1+\Theta^2}=\dfrac{-0.6}{1.36}\approx -0.44\]
+
+(b) This gives \(0.24/(1.16\times 1.36)\approx 0.15\), and likewise at order 11. The autocorrelation of order 2 is zero: \(w_t\) and \(w_{t-2}\) share no shock.
+
+(c) For method A, \(\sqrt{(100+25+64+9)/4}=\sqrt{49.5}\approx 7.0\); for method B, \(\sqrt{(4+144+100+36)/4}=\sqrt{71}\approx 8.4\). Method A forecasts better over this period, although its largest error is close to that of B: the squared error mainly penalises large errors, here the 12 and the \(-10\) of B. Four months are, however, a fragile basis, and the comparison is preferably made over a longer period.
 @@ D09ebf26605
 number of claims and Poisson model
 @@ D901e2ba0e3
@@ -351,6 +538,14 @@ median, quantile and asymmetric loss
 bootstrap of a sample of three values
 @@ D7cd0f56b02
 probabilities predicted by an ordered logit
+@@ D20934ce9fc
+Kaplan-Meier estimator and censoring
+@@ D27a1ee464c
+hazard ratios and survival in a Cox model
+@@ D19aa31180f
+forecasting and updating with Holt-Winters
+@@ D4fc336828f
+autocorrelations of the airline model and validation
 @@ Dbbf76ef4b0
 Poisson regression
 @@ D0ad80c8fde
@@ -439,3 +634,103 @@ independence of irrelevant alternatives
 independence of irrelevant alternatives
 @@ D5a92e916ef
 Property of the multinomial logit according to which the ratio of the probabilities of two categories does not depend on the other categories offered.
+@@ D3c688b5041
+Survival function
+@@ D9d97fbac6c
+survival function
+@@ D279ac4c6cc
+survival function
+@@ D6e2f5db8dc
+survival curves
+@@ Ddcefe12c92
+survival curve
+@@ D77c142e39c
+Function \(S(t)=\mathbb{P}(T>t)\), the probability that a duration exceeds \(t\).
+@@ Daf3071ce82
+Hazard rate
+@@ Dc2759b66cc
+hazard rate
+@@ D1520071929
+hazard rate
+@@ D51c97457eb
+hazard rates
+@@ D6d5ab7a80c
+Intensity of exit at date \(t\) for those who have not yet exited: \(h(t)=f(t)/S(t)\), where \(f\) is the density of the duration.
+@@ D635999256c
+Right censoring
+@@ D250cb03169
+right censoring
+@@ D49af693b4f
+right censoring
+@@ Dc49f1032c1
+censored durations
+@@ D3185ff4793
+censored duration
+@@ D76a1401b6e
+Situation in which a spell has not ended at the end of observation: one only knows that its duration exceeds the observed duration.
+@@ D7e72faa6e8
+Kaplan-Meier estimator
+@@ D220a9cfa40
+Kaplan-Meier estimator
+@@ Df8b3a544fa
+Kaplan-Meier estimator
+@@ D4ce6436d93
+Kaplan-Meier
+@@ D53ac3c40fa
+Estimator of the survival function in the presence of censoring: \(\widehat{S}(t)=\prod_{t_j\leq t}(1-d_j/n_j)\), where \(d_j\) is the number of exits and \(n_j\) the number of individuals at risk at date \(t_j\).
+@@ Dc12ece6c87
+Cox model
+@@ Df8d8c6a567
+Cox model
+@@ D76789a3aea
+Cox model
+@@ De7dc2f35a0
+proportional hazards model
+@@ D12bafbb782
+Semi-parametric model of a duration, in which the hazard rate is \(h_0(t)\exp(\textbf{x}_i^T\textbf{b})\), the baseline hazard \(h_0\) being unspecified.
+@@ Df0ba391a20
+Hazard ratio
+@@ D72c8d081d2
+hazard ratio
+@@ Df9d1838a7d
+hazard ratio
+@@ Da54763ab3d
+hazard ratios
+@@ Deaea40a480
+Factor \(\exp(b_j)\) by which a one-unit rise in \(x_j\) multiplies the hazard rate in a Cox model, at all dates.
+@@ Da49bd5f5fe
+Exponential smoothing
+@@ D906c8f7c89
+exponential smoothing
+@@ D0943e96270
+exponential smoothing
+@@ D00907e2b9b
+Forecasting method that smooths a series through the recursion \(\ell_t=\alpha y_t+(1-\alpha)\ell_{t-1}\), a weighted mean of past observations with geometrically decreasing weights.
+@@ Dfcf1a00d80
+Holt-Winters method
+@@ D16dd8b5020
+Holt-Winters method
+@@ D82f7f2a198
+Holt-Winters method
+@@ Db2a02365ef
+Holt-Winters
+@@ D1249480a68
+Extension of exponential smoothing that smooths a level, a slope and seasonal coefficients, to forecast a seasonal series.
+@@ D592e86a78d
+SARIMA model
+@@ Df71e7931fc
+SARIMA model
+@@ Db5a5a94d97
+SARIMA model
+@@ D2cffdf8f53
+SARIMA models
+@@ D2ca17529f8
+ARIMA model augmented with seasonal terms, autoregressive and moving average in \(L^m\), after a possible seasonal difference.
+@@ D0961539211
+Seasonal difference
+@@ D3f9c0d0115
+seasonal difference
+@@ D729eca45a7
+seasonal difference
+@@ Dac84ee2a64
+Transformation \(\Delta_my_t=y_t-y_{t-m}\), which compares each observation with that of the same season of the previous year.

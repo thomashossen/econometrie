@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Correspondence analysis (CA) | Data mining</title>
 <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=3f94e1b7">
-<link rel="stylesheet" href="../../assets/css/site.css?v=cd2a802a">
+<link rel="stylesheet" href="../../assets/css/site.css?v=3b3b767f">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="../" data-shared="../../" data-page="B.5" data-course="data-mining">
@@ -71,6 +71,10 @@
 </div>
 </div>
 <div class="sec"><a href="../data-mining/2-5-introduction-aux-reseaux-de-neurones.html">Introduction to neural networks</a>
+<div class="subs">
+<a href="../data-mining/2-5-1-architecture-et-fonctionnement-dun-reseau-de-neuro.html">Architecture and functioning of a neural network</a>
+<a href="../data-mining/2-5-2-lapprentissage-dun-reseau-de-neurones.html">Training a neural network</a>
+</div>
 </div>
 <div class="sec"><a href="../data-mining/2-6-interpreter-un-modele-dapprentissage.html">Interpreting a machine learning model</a>
 <div class="subs">
@@ -171,6 +175,10 @@
 <div class="sec"><a href="../data-mining/6-3-le-probleme-des-valeurs-propres-et-les-corrections.html">The eigenvalue problem and Benzécri’s corrections</a>
 </div>
 <div class="sec"><a href="../data-mining/6-4-interpretation-et-mise-en-pratique-de-lacm.html">Interpreting and applying MCA</a>
+<div class="subs">
+<a href="../data-mining/6-4-1-lire-une-acm-graphiques-valeurs-propres-et-rapport.html">Reading an MCA: graphs, eigenvalues and correlation ratios</a>
+<a href="../data-mining/6-4-2-un-exemple-une-enquete-aupres-de-menages.html">An example: a household survey</a>
+</div>
 </div>
 <div class="sec"><a href="../data-mining/6-5-conclusion-sur-lanalyse-des-correspondances-multip.html">Conclusion on multiple correspondence analysis</a>
 </div>
@@ -190,7 +198,7 @@
 <div class="sec"><a href="../data-mining/7-6-conclusion-sur-la-classification-non-supervisee.html">Conclusion on unsupervised clustering</a>
 </div>
 </div></div>
-<div class="sep"></div><a href="../exercices.html">All exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a href="../formulaire.html">Formula sheet</a>
+<div class="sep"></div><a href="../exercices.html">All exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a href="../formulaire.html">Formula sheet</a><a href="../progression.html">My progress</a>
 </nav>
 <main class="page" id="contenu"><article class="article">
 <div class="fil">Chapter 5</div><h1 class="titre">Correspondence analysis (CA)</h1>
@@ -204,14 +212,14 @@
 <li id="fn1"><p>In the English-language literature the method is simply called <em>correspondence analysis</em>; it was rediscovered independently several times, in particular by Hill in 1974 under the name <em>reciprocal averaging</em> in ecology. The most accessible reference remains Greenacre, M. (2017). <em>Correspondence Analysis in Practice</em> (3rd edition). Chapman &amp; Hall.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>
-<ul class="liste-sections"><li><a href="../data-mining/5-1-1-le-tableau-de-contingence-et-ses-marges.html"><span class="n">5.1</span>From the contingency table to the departure from independence</a><ul><li><a href="../data-mining/5-1-1-le-tableau-de-contingence-et-ses-marges.html"><span class="n">5.1.1</span>The contingency table and its margins</a></li><li><a href="../data-mining/5-1-2-le-test-dindependance-du-khi2.html"><span class="n">5.1.2</span>The χ² test of independence</a></li><li><a href="../data-mining/5-1-3-portee-du-test-et-intensite-de-la-liaison.html"><span class="n">5.1.3</span>Scope of the test and strength of the association</a></li></ul></li><li><a href="../data-mining/5-2-1-profils-lignes-et-profils-colonnes.html"><span class="n">5.2</span>Transforming the contingency table</a><ul><li><a href="../data-mining/5-2-1-profils-lignes-et-profils-colonnes.html"><span class="n">5.2.1</span>Row profiles and column profiles</a></li><li><a href="../data-mining/5-2-2-la-distance-du-khi2.html"><span class="n">5.2.2</span>The χ² distance</a></li><li><a href="../data-mining/5-2-3-le-principe-dequivalence-distributionnelle.html"><span class="n">5.2.3</span>The principle of distributional equivalence</a></li><li><a href="../data-mining/5-2-4-inertie-du-nuage-des-profils-et-lien-avec-le-khi-d.html"><span class="n">5.2.4</span>Inertia of the cloud of profiles and link with the chi-squared</a></li></ul></li><li><a href="../data-mining/5-3-1-reduction-des-dimensions-du-nuage-des-profils-lign.html"><span class="n">5.3</span>Carrying out the CA</a><ul><li><a href="../data-mining/5-3-1-reduction-des-dimensions-du-nuage-des-profils-lign.html"><span class="n">5.3.1</span>Reducing the dimensions of the cloud of row profiles</a></li><li><a href="../data-mining/5-3-2-dualite-entre-le-nuage-des-lignes-et-le-nuage-des.html"><span class="n">5.3.2</span>Duality between the cloud of rows and the cloud of columns</a></li><li><a href="../data-mining/5-3-3-la-valeur-propre-triviale-et-les-bornes-de-linerti.html"><span class="n">5.3.3</span>The trivial eigenvalue and the bounds on inertia</a></li></ul></li><li><a href="../data-mining/5-4-1-contributions-qualites-de-representation-et-nombre.html"><span class="n">5.4</span>Interpreting and carrying out a CA</a><ul><li><a href="../data-mining/5-4-1-contributions-qualites-de-representation-et-nombre.html"><span class="n">5.4.1</span>Contributions, quality of representation and number of axes</a></li><li><a href="../data-mining/5-4-2-les-pieges-de-linterpretation-et-les-modalites-sup.html"><span class="n">5.4.2</span>The pitfalls of interpretation and supplementary categories</a></li><li><a href="../data-mining/5-4-3-un-exemple-et-lapport-de-lafc.html"><span class="n">5.4.3</span>An example and what CA brings</a></li></ul></li><li><a href="../data-mining/5-5-conclusion-sur-lanalyse-factorielle-des-correspond.html"><span class="n">5.5</span>Conclusion on correspondence analysis</a></li></ul>
+<ul class="liste-sections"><li><a href="../data-mining/5-1-1-le-tableau-de-contingence-et-ses-marges.html"><span class="n">5.1</span>From the contingency table to the departure from independence</a><ul><li><a href="../data-mining/5-1-1-le-tableau-de-contingence-et-ses-marges.html"><span class="n">5.1.1</span>The contingency table and its margins</a></li><li><a href="../data-mining/5-1-2-le-test-dindependance-du-khi2.html"><span class="n">5.1.2</span>The χ² test of independence</a></li><li><a href="../data-mining/5-1-3-portee-du-test-et-intensite-de-la-liaison.html"><span class="n">5.1.3</span>Scope of the test and strength of the association</a></li></ul></li><li><a href="../data-mining/5-2-1-profils-lignes-et-profils-colonnes.html"><span class="n">5.2</span>Transforming the contingency table</a><ul><li><a href="../data-mining/5-2-1-profils-lignes-et-profils-colonnes.html"><span class="n">5.2.1</span>Row profiles and column profiles</a></li><li><a href="../data-mining/5-2-2-la-distance-du-khi2.html"><span class="n">5.2.2</span>The χ² distance</a></li><li><a href="../data-mining/5-2-3-le-principe-dequivalence-distributionnelle.html"><span class="n">5.2.3</span>The principle of distributional equivalence</a></li><li><a href="../data-mining/5-2-4-inertie-du-nuage-des-profils-et-lien-avec-le-khi-d.html"><span class="n">5.2.4</span>Inertia of the cloud of profiles and link with the chi-squared</a></li></ul></li><li><a href="../data-mining/5-3-1-reduction-des-dimensions-du-nuage-des-profils-lign.html"><span class="n">5.3</span>Carrying out the CA</a><ul><li><a href="../data-mining/5-3-1-reduction-des-dimensions-du-nuage-des-profils-lign.html"><span class="n">5.3.1</span>Reducing the dimensions of the cloud of row profiles</a></li><li><a href="../data-mining/5-3-2-dualite-entre-le-nuage-des-lignes-et-le-nuage-des.html"><span class="n">5.3.2</span>Duality between the cloud of rows and the cloud of columns</a></li><li><a href="../data-mining/5-3-3-la-valeur-propre-triviale-et-les-bornes-de-linerti.html"><span class="n">5.3.3</span>The trivial eigenvalue and the bounds on inertia</a></li></ul></li><li><a href="../data-mining/5-4-1-contributions-qualites-de-representation-et-nombre.html"><span class="n">5.4</span>Interpreting and carrying out a CA</a><ul><li><a href="../data-mining/5-4-1-contributions-qualites-de-representation-et-nombre.html"><span class="n">5.4.1</span>Contributions, quality of representation and number of axes</a></li><li><a href="../data-mining/5-4-2-les-pieges-de-linterpretation-et-les-modalites-sup.html"><span class="n">5.4.2</span>The pitfalls of interpretation and supplementary categories</a></li><li><a href="../data-mining/5-4-3-un-exemple-et-lapport-de-lafc.html"><span class="n">5.4.3</span>An example and what CA brings</a></li></ul></li><li><a href="../data-mining/5-5-conclusion-sur-lanalyse-factorielle-des-correspond.html"><span class="n">5.5</span>Conclusion on correspondence analysis</a></li></ul><p class="vers-feuille"><a href="../data-mining/feuille-exercices-chapitre-5.html">Printable exercise sheet for the chapter</a> (27 exercises with solutions)</p>
 </div>
 <nav class="voisins" aria-label="Neighbouring pages"><a class="prec" href="../data-mining/4-5-conclusion-sur-lanalyse-en-composantes-principales.html">← Conclusion on principal component analysis</a><a class="suiv" href="../data-mining/5-1-1-le-tableau-de-contingence-et-ses-marges.html">The contingency table and its margins →</a></nav></article>
 <aside class="sommaire" aria-label="On this page"></aside></main>
 </div>
 <footer class="pied">© Thomas Hossen · All rights reserved</footer>
-<script src="../assets/js/donnees.js?v=c025b807"></script>
-<script src="../assets/js/glossaire-donnees.js?v=db77d4c8"></script>
-<script src="../../assets/js/site.js?v=226d5d47"></script>
+<script src="../assets/js/donnees.js?v=69b477a8"></script>
+<script src="../assets/js/glossaire-donnees.js?v=01252561"></script>
+<script src="../../assets/js/site.js?v=e7baa05f"></script>
 </body>
 </html>

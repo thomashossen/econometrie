@@ -565,6 +565,107 @@ The previous example shows that, in linear discriminant analysis, the logarithm 
 When the variables are indeed Gaussian, with the same variance matrix in each class, discriminant analysis exploits this information and gives more precise estimates, especially on small samples. When this assumption is false, for instance with indicator variables or very skewed distributions, logistic regression, which assumes less, is more robust.
 @@ defcbe3d09
 When the variables are indeed Gaussian, with the same variance matrix in each class, discriminant analysis exploits this information and gives more precise estimates, especially on small samples. When this assumption is false, for instance with indicator variables or very skewed distributions, logistic regression, which assumes less, is more robust.
+### ajout_dm_nn_apprentissage.tex : 
+@@ 1fea5823bb
+\subsubsection{The loss function and gradient descent}
+@@ 42d00bbb3d
+\subsubsection{The loss function and gradient descent}
+@@ a6051bdf92
+\subsubsection{The loss function and gradient descent}
+@@ 89d9f3e18c
+Training a neural network means choosing its weights. Let ⟨1⟩ denote the vector of all the weights and all the biases of the network, and ⟨2⟩ the output it computes for an observation ⟨3⟩. As for any supervised learning model, the gap between the prediction and the observed value ⟨4⟩ is measured by a \emph{loss function} ⟨5⟩, and the weights that minimise the average loss on the training sample are sought:
+@@ a168b44830
+Training a neural network means choosing its weights. Let ⟨1⟩ denote the vector of all the weights and all the biases of the network, and ⟨2⟩ the output it computes for an observation ⟨3⟩. As for any supervised learning model, the gap between the prediction and the observed value ⟨4⟩ is measured by a \emph{loss function} ⟨5⟩, and the weights that minimise the average loss on the training sample are sought:
+@@ dfe7611ceb
+For a regression, the usual loss is the squared gap, ⟨1⟩. For a two-class classification, the output is a probability ⟨2⟩, given by a sigmoid, and the \emph{cross-entropy} is used:
+@@ 5969a19261
+For a regression, the usual loss is the squared gap, ⟨1⟩. For a two-class classification, the output is a probability ⟨2⟩, given by a sigmoid, and the \emph{cross-entropy} is used:
+@@ 22da7a39da
+For a regression, the usual loss is the squared gap, ⟨1⟩. For a two-class classification, the output is a probability ⟨2⟩, given by a sigmoid, and the \emph{cross-entropy} is used:
+@@ 8305760b86
+It equals ⟨1⟩ if ⟨2⟩ and ⟨3⟩ if ⟨4⟩: it is zero when the network assigns a probability of 1 to the right class, and it grows without bound when the network is confidently wrong. This is the opposite of the log-likelihood of the logit model: minimising the cross-entropy means maximising the likelihood.
+@@ 156f1a8c4c
+It equals ⟨1⟩ if ⟨2⟩ and ⟨3⟩ if ⟨4⟩: it is zero when the network assigns a probability of 1 to the right class, and it grows without bound when the network is confidently wrong. This is the opposite of the log-likelihood of the logit model: minimising the cross-entropy means maximising the likelihood.
+@@ b4c17b55a2
+It equals ⟨1⟩ if ⟨2⟩ and ⟨3⟩ if ⟨4⟩: it is zero when the network assigns a probability of 1 to the right class, and it grows without bound when the network is confidently wrong. This is the opposite of the log-likelihood of the logit model: minimising the cross-entropy means maximising the likelihood.
+@@ e183f13d3e
+Unlike least squares, this programme has no explicit solution, because the loss of a network depends on the weights in a non-linear way, through the activation functions. It is solved by an iterative algorithm, \emph{gradient descent}. The gradient ⟨1⟩ indicates the direction in which the loss increases fastest; a small step is therefore taken in the opposite direction:
+@@ d6bd1217c3
+Unlike least squares, this programme has no explicit solution, because the loss of a network depends on the weights in a non-linear way, through the activation functions. It is solved by an iterative algorithm, \emph{gradient descent}. The gradient ⟨1⟩ indicates the direction in which the loss increases fastest; a small step is therefore taken in the opposite direction:
+@@ 828d7b6668
+The real number ⟨1⟩ is the \emph{learning rate}, and this step is repeated until the loss no longer decreases. Its choice is delicate, as the simplest case shows, that of the loss ⟨2⟩, with gradient ⟨3⟩, for which a step gives ⟨4⟩. With ⟨5⟩, the weight is multiplied by ⟨6⟩ at each iteration and slowly converges to the minimum 0; with ⟨7⟩, it reaches it in one step; with ⟨8⟩, it is multiplied by ⟨9⟩ and diverges while oscillating. A rate that is too low makes training endless, a rate that is too high makes it diverge.
+@@ 84947ca6f7
+The real number ⟨1⟩ is the \emph{learning rate}, and this step is repeated until the loss no longer decreases. Its choice is delicate, as the simplest case shows, that of the loss ⟨2⟩, with gradient ⟨3⟩, for which a step gives ⟨4⟩. With ⟨5⟩, the weight is multiplied by ⟨6⟩ at each iteration and slowly converges to the minimum 0; with ⟨7⟩, it reaches it in one step; with ⟨8⟩, it is multiplied by ⟨9⟩ and diverges while oscillating. A rate that is too low makes training endless, a rate that is too high makes it diverge.
+@@ b61a4ad693
+The real number ⟨1⟩ is the \emph{learning rate}, and this step is repeated until the loss no longer decreases. Its choice is delicate, as the simplest case shows, that of the loss ⟨2⟩, with gradient ⟨3⟩, for which a step gives ⟨4⟩. With ⟨5⟩, the weight is multiplied by ⟨6⟩ at each iteration and slowly converges to the minimum 0; with ⟨7⟩, it reaches it in one step; with ⟨8⟩, it is multiplied by ⟨9⟩ and diverges while oscillating. A rate that is too low makes training endless, a rate that is too high makes it diverge.
+@@ 586cd74a96
+In practice, computing the gradient on the whole sample at each step is costly when ⟨1⟩ runs into millions. \emph{Stochastic gradient descent} (SGD) replaces it by the gradient computed on a small batch of observations drawn at random, from a few dozen to a few hundred: each step is less precise, but much faster, and the noise thus introduced even helps to leave the regions where the loss is almost flat. A complete pass over the sample is called an \emph{epoch}.
+@@ c104f4280f
+In practice, computing the gradient on the whole sample at each step is costly when ⟨1⟩ runs into millions. \emph{Stochastic gradient descent} (SGD) replaces it by the gradient computed on a small batch of observations drawn at random, from a few dozen to a few hundred: each step is less precise, but much faster, and the noise thus introduced even helps to leave the regions where the loss is almost flat. A complete pass over the sample is called an \emph{epoch}.
+@@ 9507e03611
+\subsubsection{Backpropagation of the gradient}
+@@ a2c21108e9
+\subsubsection{Backpropagation of the gradient}
+@@ 29f6abf890
+The gradient remains to be computed, that is the derivative of the loss with respect to each of the weights, which number in the thousands or the billions. \emph{Backpropagation} does it by applying the chain rule of differentiation, layer by layer, from the output to the input. The computation takes place in two stages. The \emph{forward pass} computes, for an observation, the outputs of all the layers up to the prediction and the loss. The \emph{backward pass} then computes, for each neuron, an error ⟨1⟩, which measures the sensitivity of the loss to the input of this neuron. At the output, for a sigmoid combined with the cross-entropy, this error is simply ⟨2⟩; for a hidden neuron, it is obtained by multiplying the errors of the neurons of the next layer by the weights that connect them, then by the derivative of the activation function. The derivative of the loss with respect to a weight is then the product of the error of the arrival neuron by the activation of the departure neuron.
+@@ 7b7353c8e0
+The gradient remains to be computed, that is the derivative of the loss with respect to each of the weights, which number in the thousands or the billions. \emph{Backpropagation} does it by applying the chain rule of differentiation, layer by layer, from the output to the input. The computation takes place in two stages. The \emph{forward pass} computes, for an observation, the outputs of all the layers up to the prediction and the loss. The \emph{backward pass} then computes, for each neuron, an error ⟨1⟩, which measures the sensitivity of the loss to the input of this neuron. At the output, for a sigmoid combined with the cross-entropy, this error is simply ⟨2⟩; for a hidden neuron, it is obtained by multiplying the errors of the neurons of the next layer by the weights that connect them, then by the derivative of the activation function. The derivative of the loss with respect to a weight is then the product of the error of the arrival neuron by the activation of the departure neuron.
+@@ 8a01064701
+A minimal example shows the mechanism. The network receives an input ⟨1⟩; it has one hidden neuron with ReLU activation, ⟨2⟩, and a sigmoid output, ⟨3⟩, with ⟨4⟩. The weights are initially ⟨5⟩, ⟨6⟩ and ⟨7⟩, and the observation ⟨8⟩, of class ⟨9⟩, is presented.
+⟨10⟩
+\item \textsc{Forward pass.} We have ⟨11⟩, then ⟨12⟩, hence a loss ⟨13⟩.
+\item \textsc{Backward pass.} The output error is ⟨14⟩, hence the derivatives ⟨15⟩ and ⟨16⟩. The error of the hidden neuron is ⟨17⟩, multiplied by the derivative of ReLU, equal to 1 since ⟨18⟩: this gives ⟨19⟩, hence ⟨20⟩.
+\item \textsc{Update.} With ⟨21⟩, the weights become ⟨22⟩, ⟨23⟩ and ⟨24⟩. The new forward pass gives ⟨25⟩ and ⟨26⟩: the loss falls to ⟨27⟩.
+⟨28⟩
+A single step has brought the prediction closer to the right class, by increasing the three weights. All the weights of a deep network are updated in the same way, the backward pass reusing at each layer the errors already computed at the next layer: the complete gradient costs little more than a forward pass. This economy is what makes it possible to train networks with millions of weights. It has a limit: with the sigmoid, whose derivative does not exceed ⟨29⟩, the errors are multiplied by small numbers from one layer to the next and vanish in the first layers. This is one of the reasons for the success of ReLU, whose derivative equals 1 on positive values.
+@@ 81fe285284
+A minimal example shows the mechanism. The network receives an input ⟨1⟩; it has one hidden neuron with ReLU activation, ⟨2⟩, and a sigmoid output, ⟨3⟩, with ⟨4⟩. The weights are initially ⟨5⟩, ⟨6⟩ and ⟨7⟩, and the observation ⟨8⟩, of class ⟨9⟩, is presented.
+⟨10⟩
+\item \textsc{Forward pass.} We have ⟨11⟩, then ⟨12⟩, hence a loss ⟨13⟩.
+\item \textsc{Backward pass.} The output error is ⟨14⟩, hence the derivatives ⟨15⟩ and ⟨16⟩. The error of the hidden neuron is ⟨17⟩, multiplied by the derivative of ReLU, equal to 1 since ⟨18⟩: this gives ⟨19⟩, hence ⟨20⟩.
+\item \textsc{Update.} With ⟨21⟩, the weights become ⟨22⟩, ⟨23⟩ and ⟨24⟩. The new forward pass gives ⟨25⟩ and ⟨26⟩: the loss falls to ⟨27⟩.
+⟨28⟩
+A single step has brought the prediction closer to the right class, by increasing the three weights. All the weights of a deep network are updated in the same way, the backward pass reusing at each layer the errors already computed at the next layer: the complete gradient costs little more than a forward pass. This economy is what makes it possible to train networks with millions of weights. It has a limit: with the sigmoid, whose derivative does not exceed ⟨29⟩, the errors are multiplied by small numbers from one layer to the next and vanish in the first layers. This is one of the reasons for the success of ReLU, whose derivative equals 1 on positive values.
+@@ bc5c7ec2be
+\subsubsection{A neuron trained step by step}
+@@ 0bf0eb9dcf
+\subsubsection{A neuron trained step by step}
+@@ 131d7d3148
+⟨1⟩
+Let us program gradient descent for the simplest possible network: a single neuron, with sigmoid activation, which distinguishes versicolor irises from virginica irises according to the length and width of their petals. The two variables are standardised, which speeds up convergence, and a column of 1 carries the bias.
+@@ cc23666a63
+⟨1⟩
+Let us program gradient descent for the simplest possible network: a single neuron, with sigmoid activation, which distinguishes versicolor irises from virginica irises according to the length and width of their petals. The two variables are standardised, which speeds up convergence, and a column of 1 carries the bias.
+@@ 875a70a812
+For a sigmoid neuron and the cross-entropy, the gradient of the average loss is ⟨1⟩: this is line 11. The neuron is trained with three learning rates, then the weights obtained are compared with the estimates of a logit model.
+@@ e0794e7de7
+For a sigmoid neuron and the cross-entropy, the gradient of the average loss is ⟨1⟩: this is line 11. The neuron is trained with three learning rates, then the weights obtained are compared with the estimates of a logit model.
+@@ 7e7f7153f2
+The three curves start from the same loss, ⟨1⟩, since zero weights give ⟨2⟩ for all the flowers. With ⟨3⟩, the loss decreases slowly and is still ⟨4⟩ after 300 iterations; with ⟨5⟩, it reaches ⟨6⟩; with ⟨7⟩, it settles in a few dozen iterations at ⟨8⟩. The learned weights, ⟨9⟩, ⟨10⟩ and ⟨11⟩, are almost those of the logit, ⟨12⟩, ⟨13⟩ and ⟨14⟩: a sigmoid neuron trained to minimise the cross-entropy is nothing but a logit model, estimated by gradient descent rather than by Newton's algorithm. Its decision boundary, where ⟨15⟩, is the line drawn on the right; it correctly classifies 94~\% of the 100 flowers. A network with hidden layers is trained in exactly the same way, backpropagation providing the gradient that line 11 computes directly here.
+@@ f8b1af2c5b
+The three curves start from the same loss, ⟨1⟩, since zero weights give ⟨2⟩ for all the flowers. With ⟨3⟩, the loss decreases slowly and is still ⟨4⟩ after 300 iterations; with ⟨5⟩, it reaches ⟨6⟩; with ⟨7⟩, it settles in a few dozen iterations at ⟨8⟩. The learned weights, ⟨9⟩, ⟨10⟩ and ⟨11⟩, are almost those of the logit, ⟨12⟩, ⟨13⟩ and ⟨14⟩: a sigmoid neuron trained to minimise the cross-entropy is nothing but a logit model, estimated by gradient descent rather than by Newton's algorithm. Its decision boundary, where ⟨15⟩, is the line drawn on the right; it correctly classifies 94~\% of the 100 flowers. A network with hidden layers is trained in exactly the same way, backpropagation providing the gradient that line 11 computes directly here.
+@@ 36f8903400
+\subsubsection{Learning rate, epochs and regularisation}
+@@ 42890737bb
+\subsubsection{Learning rate, epochs and regularisation}
+@@ b3becc861d
+Training a network requires tuning several hyperparameters, which are not learned by gradient descent but chosen, most often by cross-validation.
+⟨1⟩
+\item \textsc{The learning rate.} It is chosen by trial, on a logarithmic scale (⟨2⟩, ⟨3⟩, ⟨4⟩\ldots), and it is often made to decrease as training proceeds. Modern variants of gradient descent, such as Adam, adapt a rate specific to each weight, which makes training less sensitive to this choice.
+\item \textsc{The number of iterations.} A large enough network can learn the training sample by heart: the training loss keeps falling, but the loss measured on a validation sample rises again. \emph{Early stopping} interrupts training at the moment when the validation loss is minimal.
+\item \textsc{Regularisation.} A penalty on the size of the weights, ⟨5⟩, is added to the loss, as in ridge regression: the weights are pulled towards 0, and the network produces a smoother function, less sensitive to the noise of the sample. \emph{Dropout}, specific to deep networks, randomly deactivates part of the neurons at each step, which prevents the network from relying on a few neurons only.
+\item \textsc{Initialisation.} The starting weights are drawn at random, and not set to zero: if all the hidden neurons started from the same weights, they would receive the same gradients and would remain identical. The loss of a network not being convex, two initialisations can lead to two different minima; the seed of the random generator is therefore fixed to make the results reproducible.
+⟨6⟩
+These settings shed light on the \texttt{nnet} parameters used on the previous page: \texttt{size} sets the number of neurons of the hidden layer, \texttt{decay} the penalty ⟨7⟩ on the weights, and \texttt{maxit} the maximum number of iterations of the optimisation algorithm, which partly plays the role of early stopping.
+@@ 4f1a32493a
+Training a network requires tuning several hyperparameters, which are not learned by gradient descent but chosen, most often by cross-validation.
+⟨1⟩
+\item \textsc{The learning rate.} It is chosen by trial, on a logarithmic scale (⟨2⟩, ⟨3⟩, ⟨4⟩\ldots), and it is often made to decrease as training proceeds. Modern variants of gradient descent, such as Adam, adapt a rate specific to each weight, which makes training less sensitive to this choice.
+\item \textsc{The number of iterations.} A large enough network can learn the training sample by heart: the training loss keeps falling, but the loss measured on a validation sample rises again. \emph{Early stopping} interrupts training at the moment when the validation loss is minimal.
+\item \textsc{Regularisation.} A penalty on the size of the weights, ⟨5⟩, is added to the loss, as in ridge regression: the weights are pulled towards 0, and the network produces a smoother function, less sensitive to the noise of the sample. \emph{Dropout}, specific to deep networks, randomly deactivates part of the neurons at each step, which prevents the network from relying on a few neurons only.
+\item \textsc{Initialisation.} The starting weights are drawn at random, and not set to zero: if all the hidden neurons started from the same weights, they would receive the same gradients and would remain identical. The loss of a network not being convex, two initialisations can lead to two different minima; the seed of the random generator is therefore fixed to make the results reproducible.
+⟨6⟩
+These settings shed light on the \texttt{nnet} parameters used on the previous page: \texttt{size} sets the number of neurons of the hidden layer, \texttt{decay} the penalty ⟨7⟩ on the weights, and \texttt{maxit} the maximum number of iterations of the optimisation algorithm, which partly plays the role of early stopping.
 ### ajout_dm_pdp.tex : 
 @@ 5e5e20612a
 \subsubsection{An average that can mislead}
@@ -2853,9 +2954,9 @@ The first three pages each deal with one situation: page ⟨1⟩ with count data
 The first three pages each deal with one situation: page ⟨1⟩ with count data, with Poisson regression and the problem of overdispersion; page ⟨2⟩ with censored data, with the Tobit model; page ⟨3⟩ with selection bias, with Heckman's two-step method. Page ⟨4⟩ extends logit models to the case of more than two categories, unordered, with the multinomial logit, or ordered, with the ordered logit.
 @@ 6c3104c9ae
 The first three pages each deal with one situation: page ⟨1⟩ with count data, with Poisson regression and the problem of overdispersion; page ⟨2⟩ with censored data, with the Tobit model; page ⟨3⟩ with selection bias, with Heckman's two-step method. Page ⟨4⟩ extends logit models to the case of more than two categories, unordered, with the multinomial logit, or ordered, with the ordered logit.
-@@ 21a50f1650
+@@ 237e720435
 Each page starts from a real data set, available in an R package, and gives the R and Python code. Section ⟨1⟩ sums up, in the form of a diagram, the model to choose according to the nature of the dependent variable.
-@@ c576122ea8
+@@ 779eefd70b
 Each page starts from a real data set, available in an R package, and gives the R and Python code. Section ⟨1⟩ sums up, in the form of a diagram, the model to choose according to the nature of the dependent variable.
 ### ajout_intro_72.tex : 
 @@ c3f40738e1
@@ -2918,6 +3019,17 @@ Page ⟨1⟩ presents the Bayes rule, which assigns an individual to the most pr
 Page ⟨1⟩ presents the Bayes rule, which assigns an individual to the most probable class, and linear discriminant analysis, which assumes normal distributions with the same variance-covariance matrix in each class and leads to linear boundaries. Page ⟨2⟩ presents the naive Bayes classifier, which assumes the variables independent within each class: an assumption that is rarely true, but which makes the method very simple and often effective, in particular for spam filtering.
 @@ b9382c7eb2
 Page ⟨1⟩ presents the Bayes rule, which assigns an individual to the most probable class, and linear discriminant analysis, which assumes normal distributions with the same variance-covariance matrix in each class and leads to linear boundaries. Page ⟨2⟩ presents the naive Bayes classifier, which assumes the variables independent within each class: an assumption that is rarely true, but which makes the method very simple and often effective, in particular for spam filtering.
+### ajout_intro_B24.tex : 
+@@ 0a3c39b2e3
+Neural networks are the most flexible models of this chapter: by stacking neurons, each a linear combination of its inputs followed by an activation function, they can approximate very complex relationships between the variables and the target. This flexibility has two counterparts: thousands of weights to estimate, and a model that is hard to interpret.
+@@ 1493ec9a1f
+Neural networks are the most flexible models of this chapter: by stacking neurons, each a linear combination of its inputs followed by an activation function, they can approximate very complex relationships between the variables and the target. This flexibility has two counterparts: thousands of weights to estimate, and a model that is hard to interpret.
+@@ 3d71c1d80c
+Neural networks are the most flexible models of this chapter: by stacking neurons, each a linear combination of its inputs followed by an activation function, they can approximate very complex relationships between the variables and the target. This flexibility has two counterparts: thousands of weights to estimate, and a model that is hard to interpret.
+@@ b81df6b30b
+Page ⟨1⟩ describes the architecture of a network, the functioning of a neuron and the main activation functions, then trains a first network on the irises. Page ⟨2⟩ explains how its weights are learned: loss function, gradient descent, backpropagation of the gradient, then the choice of the learning rate, the number of iterations and the regularisation.
+@@ c968ce2452
+Page ⟨1⟩ describes the architecture of a network, the functioning of a neuron and the main activation functions, then trains a first network on the irises. Page ⟨2⟩ explains how its weights are learned: loss function, gradient descent, backpropagation of the gradient, then the choice of the learning rate, the number of iterations and the regularisation.
 ### ajout_intro_B24i.tex : 
 @@ c9e5b0f1c7
 Page ⟨1⟩ explains why to interpret a model, to check it, justify it or learn from it, and presents permutation variable importance. Page ⟨2⟩ presents partial dependence and individual curves, which show how the prediction varies with a variable. Page ⟨3⟩ presents Shapley values, which share out a particular prediction among the variables.
@@ -2950,6 +3062,17 @@ Page ⟨1⟩ builds the first axis of the cloud of variables and shows that the 
 Page ⟨1⟩ builds the first axis of the cloud of variables and shows that the coordinates of the variables on this axis are their correlations with the first principal component, hence the correlation circle. Page ⟨2⟩ builds the following axes. Page ⟨3⟩ establishes the relations between the two clouds: they have the same non-zero eigenvalues, and the coordinates of the individuals can be deduced from those of the variables, and vice versa, which makes it possible to read the two representations together.
 @@ 8c4c3ac3c7
 Page ⟨1⟩ builds the first axis of the cloud of variables and shows that the coordinates of the variables on this axis are their correlations with the first principal component, hence the correlation circle. Page ⟨2⟩ builds the following axes. Page ⟨3⟩ establishes the relations between the two clouds: they have the same non-zero eigenvalues, and the coordinates of the individuals can be deduced from those of the variables, and vice versa, which makes it possible to read the two representations together.
+### ajout_intro_B64.tex : 
+@@ 1611379541
+An MCA is computed in a few lines of code; the whole challenge is to read it correctly. Its raw eigenvalues are small and misleading, rare categories take up excessive room, and the second axis is sometimes only the curvature of the first. This section gives the reading rules, then applies them to a complete example.
+@@ b9a605421f
+An MCA is computed in a few lines of code; the whole challenge is to read it correctly. Its raw eigenvalues are small and misleading, rare categories take up excessive room, and the second axis is sometimes only the curvature of the first. This section gives the reading rules, then applies them to a complete example.
+@@ c0cd7a4d82
+An MCA is computed in a few lines of code; the whole challenge is to read it correctly. Its raw eigenvalues are small and misleading, rare categories take up excessive room, and the second axis is sometimes only the curvature of the first. This section gives the reading rules, then applies them to a complete example.
+@@ b15fc4862b
+Page ⟨1⟩ shows how to read the graphs of an MCA, relying on the barycentric relations between individuals and categories, then relates each eigenvalue to the correlation ratios between the variables and the axis. Page ⟨2⟩ deals with a survey of 1~000 households, from the computation of the corrected inertias to the interpretation of the axes, and shows a Guttman effect.
+@@ b67cea2bc1
+Page ⟨1⟩ shows how to read the graphs of an MCA, relying on the barycentric relations between individuals and categories, then relates each eigenvalue to the correlation ratios between the variables and the axis. Page ⟨2⟩ deals with a survey of 1~000 households, from the computation of the corrected inertias to the interpretation of the axes, and shows a Guttman effect.
 ### ajout_intro_B91.tex : 
 @@ e8b8aa978c
 The section presents one indicator from each family. Page ⟨1⟩ presents Bollinger bands, which frame the price by a moving average plus or minus two standard deviations and help to manage the risk of a position. Page ⟨2⟩ presents the MACD, a trend indicator based on the difference between two exponential moving averages. Page ⟨3⟩ presents the RSI, an intensity indicator that compares recent rises and falls. For each, the formula, the usual reading and the code that computes it are given.

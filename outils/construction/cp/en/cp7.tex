@@ -1,6 +1,6 @@
 \chapter{Further topics}
 
-The previous chapters rely on the linear model, estimated by least squares, and on standard errors obtained from formulas. This chapter presents six tools that extend this framework. The first four deal with dependent variables whose nature rules out the linear model: numbers of events, censored variables, variables observed for only part of the sample and qualitative variables with more than two categories. The last two change the object or the method of inference: quantile regression describes the whole conditional distribution and not only its mean, and the bootstrap estimates the precision of an estimator when no formula is available or reliable. All the examples rely on classic datasets, distributed with R's \texttt{AER}, \texttt{MASS} and \texttt{quantreg} packages.
+The previous chapters rely on the linear model, estimated by least squares, and on standard errors obtained from formulas. This chapter presents tools that extend this framework. The first four deal with dependent variables whose nature rules out the linear model: numbers of events, censored variables, variables observed for only part of the sample and qualitative variables with more than two categories. The next two change the object or the method of inference: quantile regression describes the whole conditional distribution and not only its mean, and the bootstrap estimates the precision of an estimator when no formula is available or reliable. Duration models then deal with variables that measure a time, often censored, and exponential smoothing and SARIMA models forecast seasonal series. All the examples rely on classic datasets, distributed with R or with its \texttt{AER}, \texttt{MASS}, \texttt{quantreg} and \texttt{survival} packages.
 
 \section{Limited dependent variables and selection}
 
@@ -551,9 +551,270 @@ boot.ci(b2, type = "perc")
 The median income is 884 francs, with a bootstrap standard error of 25 and a 95\% percentile interval of $[830\,;\,927]$. For the slope, the usual standard error is 0.014, and so is that of the residual bootstrap: both assume homoscedasticity. White's standard error is 0.052, and that of the pairs bootstrap 0.051: they are more than three times larger. As quantile regression showed, the dispersion of expenditure grows with income; the usual standard errors therefore greatly underestimate the uncertainty, and the percentile interval of the pairs bootstrap, $[0{,}41\,;\,0{,}59]$, has the right order of magnitude.
 \end{code}
 
+\section{Duration models}
+
+Many economic variables are durations: the length of a spell of unemployment, the lifetime of a firm, the time before the early repayment of a loan or before a customer leaves. They raise two difficulties that the linear model cannot handle. On the one hand, they are positive and often very skewed. On the other hand, and above all, they are often \emph{censored}: at the date when observation stops, some of the spells have not ended, and one only knows that their duration exceeds the observed duration. Removing these observations, or treating them as completed durations, biases any estimate. Page \lien{7.3.1} presents the basic tools of duration analysis, the survival function and the hazard rate, then the Kaplan-Meier estimator, which takes censoring into account without any assumption on the distribution of durations. Page \lien{7.3.2} presents the proportional hazards model of \citet{Cox1972}, which measures the effect of explanatory variables on the hazard, in the manner of a regression.
+
+\subsection{Durations, censoring and the Kaplan-Meier estimator}
+
+\subsubsection{Survival function, hazard rate and censoring}
+
+Let $T\geq 0$ denote the duration studied, for instance the number of days spent unemployed. Rather than by its distribution function, its distribution is described by two more telling functions.
+
+\begin{defi}[Survival function and hazard rate]
+The \emph{survival function} of $T$ is $S(t):=\mathbb{P}(T>t)$, the probability that the spell lasts more than $t$. If $T$ has a density $f$, its \emph{hazard rate} is:
+$$h(t):=\lim_{\mathrm{d}t\to 0}\dfrac{\mathbb{P}\left(t\leq T<t+\mathrm{d}t\,|\,T\geq t\right)}{\mathrm{d}t}=\dfrac{f(t)}{S(t)}$$
+\end{defi}
+
+The hazard rate measures the intensity of exit at date $t$ for those who have not yet exited: $h(t)\,\mathrm{d}t$ is approximately the probability of finding a job between $t$ and $t+\mathrm{d}t$ for a person still unemployed at $t$. It says whether the chances of exit rise or fall with the length of the spell, which often interests the economist more than the mean duration.
+
+\begin{prop}[Link between survival and hazard]
+The hazard rate determines the survival function:
+$$S(t)=\exp\left(-\int_0^th(s)\,\mathrm{d}s\right)$$
+\end{prop}
+
+\begin{proof}
+Since $S'(t)=-f(t)$, we have $h(t)=-S'(t)/S(t)=-\left(\ln S\right)'(t)$. Integrating between 0 and $t$, and since $S(0)=1$, this gives $\ln S(t)=-\int_0^th(s)\,\mathrm{d}s$.
+\end{proof}
+
+The simplest case is that of a constant hazard, $h(t)=\lambda$: the survival function is then $S(t)=\ee^{-\lambda t}$, the duration follows an exponential distribution, and the mean duration is $1/\lambda$. With an exit hazard of 10~\% per month, the mean duration of unemployment would be 10 months. A hazard that decreases with elapsed duration expresses, on the contrary, duration dependence: the longer a person has been unemployed, the lower the chances of leaving unemployment, whether because skills depreciate or because recruiters are wary of long periods of inactivity.
+
+\emph{Right censoring} occurs when the spell has not ended at the end of observation, or when the individual leaves the sample before the end: one then observes $\min(T,C)$, where $C$ is the censoring date, and the indicator $\delta=\Ind_{\{T\leq C\}}$, which equals 1 if the end of the spell is observed. Throughout what follows, censoring is assumed to be \emph{non-informative}: conditionally on the explanatory variables, the censoring date is independent of the duration. This would be false if, for instance, the unemployed who leave the survey were those who had found a job.
+
+\subsubsection{The Kaplan-Meier estimator}
+
+The estimator of \citet{KaplanMeier1958} rests on a simple idea: surviving beyond $t$ means surviving each of the exit dates observed before $t$. Let $t_1<t_2<\cdots$ denote the distinct dates at which at least one exit is observed, $d_j$ the number of exits at date $t_j$, and $n_j$ the number of individuals still at risk just before $t_j$, that is neither exited nor censored before that date.
+
+\begin{defi}[Kaplan-Meier estimator]
+The Kaplan-Meier estimator of the survival function is:
+$$\widehat{S}(t)=\prod_{j\,:\,t_j\leq t}\left(1-\dfrac{d_j}{n_j}\right)$$
+\end{defi}
+
+Each factor $1-d_j/n_j$ estimates the probability of not exiting at date $t_j$ for those still at risk then. A censored individual contributes to the denominator $n_j$ of all the exit dates before their censoring, then disappears: all the information they bring is used, without assuming anything about what follows. In the absence of censoring, the estimator reduces to the share of individuals whose duration exceeds $t$, the empirical survival function.
+
+\begin{appli}
+Six patients have durations of 3, 5, 6, 6, 8 and 10 months, the durations 5 and 10 being censored. At 3 months, 6 patients are at risk and one dies: $\widehat{S}(3)=5/6\approx 0{,}833$. The patient censored at 5 months leaves the risk set. At 6 months, 4 patients are at risk and two die: $\widehat{S}(6)=0{,}833\times 2/4\approx 0{,}417$. At 8 months, 2 patients are at risk and one dies: $\widehat{S}(8)=0{,}417\times 1/2\approx 0{,}208$. The estimated survival falls below 0.5 at 6 months: this is the estimated median. Had the two censored durations been treated as deaths, survival would have been underestimated, since these patients lived at least 5 and 10 months.
+\end{appli}
+
+Two survival curves are compared by the \emph{log-rank test}. At each exit date, one computes the number of exits that would be expected in the first group if both groups had the same survival, given the numbers at risk; the statistic adds up the gaps between observed and expected exits, and approximately follows a $\chi^2$ distribution with one degree of freedom under the hypothesis of equal survival.
+
+\subsubsection{In practice: survival with lung cancer}
+
+\begin{code}
+The \texttt{lung} data set of the \texttt{survival} package describes 228 patients with advanced lung cancer: the survival time in days (\texttt{time}), the indicator of observed death (\texttt{status}, which equals 2 for a death and 1 for a censoring), age, sex (1 for a man, 2 for a woman) and the general condition assessed by the doctor (\texttt{ph.ecog}, from 0 to 4). The survival curves by sex are estimated and compared:
+
+\begin{lstlisting}
+library(survival) # Fonctions Surv, survfit, survdiff et coxph
+table(lung$status) # 165 décès observés, 63 durées censurées
+km <- survfit(Surv(time, status) ~ sex, data = lung) # Kaplan-Meier par sexe
+km # Effectifs, décès et durée médiane de survie
+summary(km, times = c(180, 365)) # Survie à six mois et à un an
+plot(km, lty = 1:2, xlab = "t", ylab = "S(t)") # Courbes de survie
+survdiff(Surv(time, status) ~ sex, data = lung) # Test du log-rank
+\end{lstlisting}
+\end{code}
+
+\begin{center}
+\includegraphics[width=12cm]{00_images/cp_km_lung}
+\end{center}
+
+Of the 228 patients, 165 deaths are observed and 63 durations are censored. The median survival time is 270 days for men and 426 days for women. At one year, the estimated survival reaches 33.6~\% among men and 52.6~\% among women. The log-rank test gives a statistic of 10.3, for a $p$-value of 0.001: the equality of the survival curves is rejected. This comparison, however, takes no other characteristic of the patients into account: if the women of the sample were on average in better general condition, part of the gap would be due to it. The Cox model makes it possible to reason for given characteristics.
+
+\subsection{The Cox proportional hazards model}
+
+\subsubsection{The model and the proportionality assumption}
+
+To measure the effect of explanatory variables on a duration, one could regress its logarithm on these variables. Censoring rules this out, and one prefers to model the hazard rate, which directly describes the intensity of exit.
+
+\begin{defi}[Cox model]
+The proportional hazards model assumes that the hazard rate of individual $i$, with explanatory variables $\textbf{x}_i$ without a constant, is:
+$$h(t\,|\,\textbf{x}_i)=h_0(t)\exp\left(\textbf{x}_i^T\textbf{b}\right)$$
+where $h_0$, the \emph{baseline hazard}, is an arbitrary positive function, left unspecified.
+\end{defi}
+
+The model is semi-parametric: it assumes no form for the change in the hazard over time, but it requires that the explanatory variables multiply it by a constant factor. The ratio of the hazards of two individuals, $\exp\left((\textbf{x}_i-\textbf{x}_k)^T\textbf{b}\right)$, does not depend on $t$: this is the \emph{proportional hazards} assumption.
+
+\begin{prop}[Interpretation of the coefficients]
+For given other variables, a one-unit rise in $x_j$ multiplies the hazard rate, at all dates, by $\exp(b_j)$, called the \emph{hazard ratio}. The survival function becomes $S(t\,|\,\textbf{x}_i)=S_0(t)^{\exp\left(\textbf{x}_i^T\textbf{b}\right)}$, where $S_0$ is the baseline survival.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Hazard ratio.} If $x_j$ rises by one unit, the exponent rises by $b_j$ and the hazard is multiplied by $\exp(b_j)$, whatever $t$.
+\item \textsc{Survival.} By the link between survival and hazard, $S(t\,|\,\textbf{x}_i)=\exp\left(-\exp\left(\textbf{x}_i^T\textbf{b}\right)\int_0^th_0(s)\,\mathrm{d}s\right)=S_0(t)^{\exp\left(\textbf{x}_i^T\textbf{b}\right)}$.
+\end{itemize}
+\end{proof}
+
+A hazard ratio of 0.8 means that the hazard is 20~\% lower at all dates: exit is slower, and the duration longer. The coefficient therefore does not measure an effect on the duration itself, but on the intensity of exit, which must be kept in mind when commenting on it.
+
+\subsubsection{The partial likelihood}
+
+\citet{Cox1972} shows that $\textbf{b}$ can be estimated without knowing $h_0$. At each date $t_j$ when an individual exits, this individual is compared with the set $R_j$ of individuals still at risk. Given that exactly one exit takes place at $t_j$, the probability that it is the individual $i_j$ who actually exited is:
+$$\dfrac{h_0(t_j)\exp\left(\textbf{x}_{i_j}^T\textbf{b}\right)}{\sum_{k\in R_j}h_0(t_j)\exp\left(\textbf{x}_k^T\textbf{b}\right)}=\dfrac{\exp\left(\textbf{x}_{i_j}^T\textbf{b}\right)}{\sum_{k\in R_j}\exp\left(\textbf{x}_k^T\textbf{b}\right)}$$
+The baseline hazard cancels out. The \emph{partial likelihood} is the product of these probabilities over all the exit dates; it is maximised numerically, like an ordinary likelihood, and the estimator obtained is consistent and asymptotically normal. Censored individuals enter the risk sets $R_j$ as long as they are observed, which is the correct way of taking censoring into account. When several exits take place at the same date, an approximation is used, Efron's being the most common.
+
+\begin{appli}
+Three patients are at risk at the date of the first death: a man with relative risk $\ee^{0}=1$ and two women with relative risk $\ee^{b}$, where $b$ is the coefficient of the “woman” indicator. If the man dies, the contribution to the partial likelihood is $1/(1+2\ee^{b})$. With $b=-0{,}55$, $\ee^{b}\approx 0{,}58$ and this contribution is $1/2{,}16\approx 0{,}46$: a little less than half, whereas a random draw among the three patients would give a third.
+\end{appli}
+
+As in any model estimated by maximum likelihood, the nullity of a coefficient is tested by its Wald statistic, and that of several coefficients by the likelihood ratio. The proportionality assumption is checked with the Schoenfeld residuals: if the effect of a variable varies over time, its residuals change with $t$, which the \texttt{cox.zph} function tests. In case of non-proportionality, the baseline hazard can be stratified according to the variable involved, or its effect can be allowed to depend on time.
+
+\subsubsection{In practice: age, sex and general condition}
+
+\begin{code}
+Using the patients of the \texttt{lung} data set again, the effect of age, sex and general condition on the hazard of death is estimated, before checking the proportionality assumption:
+
+\begin{lstlisting}
+library(survival)
+cox <- coxph(Surv(time, status) ~ age + sex + ph.ecog, data = lung) # Vraisemblance partielle, approximation d'Efron
+summary(cox) # Coefficients, rapports des risques et intervalles
+cox.zph(cox) # Test de proportionnalité des risques
+\end{lstlisting}
+\end{code}
+
+The estimation covers 227 patients and 164 deaths, one patient with no assessment of general condition being left out. The coefficient of sex is $-0{,}553$, with a standard error of 0.168, that is a hazard ratio of 0.575 and a 95~\% confidence interval of $[0{,}41\,;\,0{,}80]$: for given age and general condition, the hazard of death of women is 42~\% lower than that of men, at all dates. Each additional point on the general condition scale multiplies the hazard by 1.59, with an interval of $[1{,}27\,;\,1{,}99]$. Age, whose hazard ratio is 1.011 per year, is not significant ($p=0{,}23$) once general condition is taken into account. The likelihood ratio test of the joint nullity of the three coefficients is 30.5 for 3 degrees of freedom. The proportionality test does not reject the assumption for any variable, and gives a global $p$-value of 0.22: the proportional hazards model is acceptable.
+
+The gap between the sexes remains clear for given characteristics: it was not explained by a difference in general condition. The model says nothing about the form of the baseline hazard, which is its strength, since no arbitrary assumption is made about how the hazard changes over time; if durations are to be forecast, the baseline survival is also estimated, which follows from the data once $\textbf{b}$ has been estimated.
+
+\section{Seasonality and exponential smoothing}
+
+Monthly or quarterly series often show seasonality: toy sales peak in December, electricity consumption in winter, air traffic in summer. The chapter on time series presented ARIMA models for series without seasonality. This section presents two families of forecasting methods suited to seasonal series. Page \lien{7.4.1} presents exponential smoothing, which forecasts from weighted means of past observations, whose weights decrease geometrically, and its seasonal extension, the method of \citet{Winters1960}. Page \lien{7.4.2} presents SARIMA models, which add seasonal terms to ARIMA models, in the approach of \citet{BoxJenkins1970}. Both families are applied to the same series, the monthly number of international airline passengers from 1949 to 1960, then compared on their forecasts.
+
+\subsection{Exponential smoothing and the Holt-Winters method}
+
+\subsubsection{Simple exponential smoothing}
+
+To forecast a series without trend or seasonality, a natural idea is to average past observations, giving more weight to the most recent. Exponential smoothing does so through a recursion.
+
+\begin{defi}[Simple exponential smoothing]
+For a parameter $\alpha\in\,]0,1]$, the smoothed level is defined by:
+$$\ell_t=\alpha y_t+(1-\alpha)\ell_{t-1}$$
+and the forecast of $y_{t+h}$ made at $t$ is $\widehat{y}_{t+h|t}=\ell_t$ for any horizon $h$.
+\end{defi}
+
+\begin{prop}[Geometric weights]
+The smoothed level is a weighted mean of past observations:
+$$\ell_t=\alpha\dsum{k=0}{t-1}(1-\alpha)^ky_{t-k}+(1-\alpha)^t\ell_0$$
+\end{prop}
+
+\begin{proof}
+One replaces $\ell_{t-1}$ by $\alpha y_{t-1}+(1-\alpha)\ell_{t-2}$ in the definition, then $\ell_{t-2}$ in the same way, and so on down to $\ell_0$: each substitution multiplies the remaining term by $1-\alpha$.
+\end{proof}
+
+The weights decrease geometrically with the age of the observations, hence the name of the method. An $\alpha$ close to 1 closely follows the latest observations, at the risk of taking noise for a signal; an $\alpha$ close to 0 smooths strongly, at the risk of reacting too slowly to a change in level. The value of $\alpha$ is chosen by minimising the sum of squared one-step forecast errors, $y_t-\ell_{t-1}$, on the sample.
+
+\begin{appli}
+A series takes the values 10, 12 and 11 at dates 1, 2 and 3, with $\ell_0=10$ and $\alpha=0{,}5$. This gives $\ell_1=0{,}5\times 10+0{,}5\times 10=10$, $\ell_2=0{,}5\times 12+0{,}5\times 10=11$ and $\ell_3=0{,}5\times 11+0{,}5\times 11=11$. The forecast is 11 at all horizons. Simple exponential smoothing extends a level, without a trend: it suits a series that fluctuates around a slowly changing level.
+\end{appli}
+
+It can be shown that simple exponential smoothing gives the optimal forecasts of an ARIMA(0,1,1) model: $\Delta y_t=v_t-(1-\alpha)v_{t-1}$. The two approaches, smoothing and ARIMA models, are therefore less distant than they seem.
+
+\subsubsection{Trend and seasonality: the Holt-Winters method}
+
+\citet{Holt1957} adds to the level a slope, itself smoothed, and \citet{Winters1960} a seasonal term. For a seasonality of period $m$, for instance $m=12$ for monthly data, the additive version updates three components:
+\begin{itemize}[leftmargin=*]
+\item \textsc{Level.} $\ell_t=\alpha\left(y_t-s_{t-m}\right)+(1-\alpha)\left(\ell_{t-1}+b_{t-1}\right)$, a mean of the seasonally corrected observation and of the forecast of the level.
+\item \textsc{Slope.} $b_t=\beta\left(\ell_t-\ell_{t-1}\right)+(1-\beta)b_{t-1}$, a mean of the latest change in the level and of the previous slope.
+\item \textsc{Season.} $s_t=\gamma\left(y_t-\ell_t\right)+(1-\gamma)s_{t-m}$, a mean of the observed gap to the level and of the seasonal coefficient of the same month in the previous year.
+\end{itemize}
+The forecast at horizon $h$ extends the level and the slope, and adds the seasonal coefficient of the target month:
+$$\widehat{y}_{t+h|t}=\ell_t+hb_t+s_{t+h-m}\qquad\text{for }h\leq m$$
+The three parameters $\alpha$, $\beta$ and $\gamma$ set how fast the level, the slope and the seasonality adapt; they are chosen, as for simple smoothing, by minimising the one-step forecast errors.
+
+The additive version assumes a seasonality of constant amplitude. When the amplitude grows with the level of the series, the multiplicative version is used, in which the seasonal coefficients multiply the level, or, more simply, the additive version is applied to the logarithm of the series: an additive seasonal effect on the logarithm is a multiplicative effect on the series.
+
+\subsubsection{In practice: air traffic}
+
+\begin{code}
+The \texttt{AirPassengers} series, supplied with R, gives the monthly number of international airline passengers, in thousands, from January 1949 to December 1960. The amplitude of seasonal variations grows with the level of traffic: one works on the logarithm of the series, to which the additive Holt-Winters method is applied, then the year 1961 is forecast:
+
+\begin{lstlisting}
+y <- log(AirPassengers) # Logarithme : saisonnalité d'amplitude constante
+hw <- HoltWinters(y) # Paramètres choisis par minimisation des erreurs à un pas
+round(c(hw$alpha, hw$beta, hw$gamma), 3) # Paramètres de lissage
+p <- predict(hw, n.ahead = 12, prediction.interval = TRUE) # Prévisions de 1961
+round(exp(p), 0) # Retour à l'échelle des passagers
+plot(hw, p) # Série, ajustement et prévisions
+\end{lstlisting}
+\end{code}
+
+\begin{center}
+\includegraphics[width=12cm]{00_images/cp_hw_air}
+\end{center}
+
+The monthly number of passengers ranges from 104,000 to 622,000 over the period, and its mean goes from 127,000 in 1949 to 476,000 in 1960. The parameters kept are $\alpha=0{,}327$, $\beta=0{,}006$ and $\gamma=0{,}821$. The almost frozen slope ($\beta$ close to 0) reflects a steady growth in traffic; the high value of $\gamma$ signals a seasonal profile that changes from one year to the next, and that the method updates quickly. The forecasts for 1961 are 449,000 passengers in January, 591,000 in June and 482,000 in December, with a summer peak as in previous years. The parameters estimated by Python differ slightly, because the initialisation of the components and the formulation of the updates are not the same; the forecasts remain very close.
+
+\subsection{SARIMA models}
+
+\subsubsection{Seasonal differencing}
+
+A seasonal series of period $m$ is not stationary: its expectation depends on the month. Just as a stochastic trend is removed by a first difference, a seasonality is removed by a \emph{seasonal difference}, which compares each observation with that of the same month in the previous year. Let $L$ denote the lag operator, $Ly_t=y_{t-1}$, hence $L^my_t=y_{t-m}$.
+
+\begin{defi}[Seasonal difference]
+The seasonal difference of order $m$ is $\Delta_my_t:=(1-L^m)y_t=y_t-y_{t-m}$.
+\end{defi}
+
+Applied to the logarithm of a monthly series, $\Delta_{12}\ln y_t$ is the growth rate over a year, which no longer depends on the month. If the series also has a stochastic trend, both differences are applied: $\Delta\Delta_{12}\ln y_t=(1-L)(1-L^{12})\ln y_t$, which measures the acceleration of annual growth from one month to the next. The number of differences is chosen, as in the chapter on time series, by examining the graph and the autocorrelations, and by unit root tests, here seasonal.
+
+\subsubsection{The SARIMA model and the airline model}
+
+\begin{defi}[SARIMA model]
+A series follows a SARIMA$(p,d,q)(P,D,Q)_m$ model if:
+$$\phi(L)\Phi\left(L^m\right)(1-L)^d\left(1-L^m\right)^Dy_t=\theta(L)\Theta\left(L^m\right)v_t$$
+where $\phi$ and $\theta$ are polynomials of degrees $p$ and $q$, $\Phi$ and $\Theta$ polynomials of degrees $P$ and $Q$ in $L^m$, with constant term 1, and $(v_t)$ a white noise.
+\end{defi}
+
+The polynomials $\phi$ and $\theta$ describe the dependence of a month on the previous one, the polynomials $\Phi$ and $\Theta$ the dependence from one year to the next for the same month. The most famous model, estimated by \citet{BoxJenkins1970} on the air traffic series, is the SARIMA$(0,1,1)(0,1,1)_{12}$, since called the \emph{airline model}:
+$$\Delta\Delta_{12}\ln y_t=(1+\theta L)\left(1+\Theta L^{12}\right)v_t=v_t+\theta v_{t-1}+\Theta v_{t-12}+\theta\Theta v_{t-13}$$
+The twice-differenced series is a moving average, whose autocorrelations are non-zero only at lags 1, 11, 12 and 13.
+
+\begin{prop}[Autocorrelations of the airline model]
+For $w_t:=\Delta\Delta_{12}\ln y_t$, the autocorrelations of orders 1 and 12 are:
+$$\rho(1)=\dfrac{\theta}{1+\theta^2}\qquad\rho(12)=\dfrac{\Theta}{1+\Theta^2}$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Variance.} The four shocks of $w_t$ are uncorrelated: $\text{\textbf{Var}}(w_t)=\sigma^2\left(1+\theta^2+\Theta^2+\theta^2\Theta^2\right)=\sigma^2\left(1+\theta^2\right)\left(1+\Theta^2\right)$.
+\item \textsc{Lag 1.} The shocks common to $w_t$ and $w_{t-1}$ are $v_{t-1}$, with coefficients $\theta$ and 1, and $v_{t-13}$, with coefficients $\theta\Theta$ and $\Theta$: the covariance is $\sigma^2\left(\theta+\theta\Theta^2\right)=\sigma^2\theta\left(1+\Theta^2\right)$.
+\item \textsc{Lag 12.} The shocks common to $w_t$ and $w_{t-12}$ are $v_{t-12}$, with coefficients $\Theta$ and 1, and $v_{t-13}$, with coefficients $\theta\Theta$ and $\theta$: the covariance is $\sigma^2\Theta\left(1+\theta^2\right)$. Each covariance is divided by the variance.
+\end{itemize}
+\end{proof}
+
+The model is estimated by maximum likelihood, then one checks, as for any ARIMA model, that the residuals are a white noise, with the Ljung-Box test.
+
+\subsubsection{In practice: forecasting air traffic}
+
+\begin{code}
+The airline model is estimated on the logarithm of the series, its residuals are checked, then its forecasting ability is compared with that of Holt-Winters: both methods are estimated on the years 1949 to 1958, and their forecasts for 1959 and 1960 are compared with the observed values:
+
+\begin{lstlisting}
+y <- log(AirPassengers)
+acf(diff(diff(y), lag = 12)) # Autocorrélations de la série doublement différenciée
+sar <- arima(y, order = c(0, 1, 1), seasonal = list(order = c(0, 1, 1), period = 12))
+sar # Coefficients theta et Theta
+Box.test(residuals(sar), lag = 24, type = "Ljung-Box", fitdf = 2) # Résidus : bruit blanc ?
+round(exp(predict(sar, n.ahead = 12)$pred), 0) # Prévisions de 1961
+app <- window(y, end = c(1958, 12)) # Estimation sur 1949-1958
+test <- window(AirPassengers, start = c(1959, 1)) # Validation sur 1959-1960
+f_hw <- exp(predict(HoltWinters(app), n.ahead = 24))
+f_sar <- exp(predict(arima(app, order = c(0, 1, 1), seasonal = list(order = c(0, 1, 1), period = 12)), n.ahead = 24)$pred)
+rmse <- function(f) sqrt(mean((test - f)^2)) # Racine de l'erreur quadratique moyenne
+c(hw = rmse(f_hw), sarima = rmse(f_sar))
+\end{lstlisting}
+\end{code}
+
+\begin{center}
+\includegraphics[width=12cm]{00_images/cp_sarima_air}
+\end{center}
+
+The autocorrelations of the twice-differenced series are clearly negative at lags 1 and 12, where they are $-0{,}34$ and $-0{,}39$, and smaller elsewhere, which is the signature of the airline model. This gives $\widehat{\theta}=-0{,}402$, with a standard error of 0.090, and $\widehat{\Theta}=-0{,}557$, with a standard error of 0.073; the variance of the shocks is 0.0013, a standard deviation of 3.7~\% per month. The Ljung-Box test with 24 lags gives a $p$-value of 0.23: the residuals are compatible with a white noise. The forecasts for 1961 are 450,000 passengers in January, 583,000 in June and 477,000 in December, very close to those of Holt-Winters.
+
+Over the validation period, the root mean squared error is 16.9 thousand passengers for Holt-Winters and 43.2 for the SARIMA model, that is mean relative errors of 3.5~\% and 8.5~\%. Estimated on a period that ends in 1958, the SARIMA model underestimates the growth of the following two years, which the quick updating of Holt-Winters follows better. With Python, whose initialisation of Holt-Winters differs, the gap is somewhat smaller, 21 against 43, but the ranking is the same. The comparison only holds for this series and this period: no method dominates in general, and this is precisely why they are compared on data that were not used to estimate them.
+
 \section{Conclusion: choosing a model according to the dependent variable}
 
-The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model; a qualitative variable with more than two categories, a multinomial logit or, if the categories are ordered, an ordered logit. All these models are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable.
+The nature of the dependent variable guides the choice of the model. A count calls for a Poisson model, or a negative binomial one in the presence of overdispersion; a variable that is zero for part of the population, a Tobit model; a variable observed only for a self-selected subsample, a Heckman model; a qualitative variable with more than two categories, a multinomial logit or, if the categories are ordered, an ordered logit. All these models are estimated by maximum likelihood, and their coefficients are not interpreted as marginal effects on the observed variable. A duration, often censored, calls for the Kaplan-Meier estimator and the Cox model; a seasonal series, Holt-Winters smoothing or a SARIMA model.
 
 \begin{center}
 \begin{tikzpicture}[node distance=0.3cm and 0.7cm, every node/.style={draw, rounded corners, align=center, font=\small, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}, inner sep=5pt, minimum height=1cm}, q/.style={text width=6.6cm}, m/.style={text width=4.2cm, fill=chapa!8}, fleche/.style={->, >=stealth, thick}]
@@ -571,7 +832,11 @@ The nature of the dependent variable guides the choice of the model. A count cal
 \node[m, right=of f] (f2) {Régression quantile};
 \node[q, below=of f] (g) {Aucune formule fiable ne donne la précision de l'estimateur};
 \node[m, right=of g] (g2) {Bootstrap};
-\foreach \x in {a,b,c,d,e,f,g} \draw[fleche] (\x) -- (\x2);
+\node[q, below=of g] (h) {La variable est une durée, parfois censurée};
+\node[m, right=of h] (h2) {Kaplan-Meier~; modèle de Cox};
+\node[q, below=of h] (i) {La variable est une série temporelle saisonnière à prévoir};
+\node[m, right=of i] (i2) {Holt-Winters~; modèle SARIMA};
+\foreach \x in {a,b,c,d,e,f,g,h,i} \draw[fleche] (\x) -- (\x2);
 \end{tikzpicture}
 \end{center}
 
@@ -601,6 +866,14 @@ The quantile of order $\tau$ minimises the expectation of the loss $\rho_\tau(u)
 $$\widehat{\textbf{b}}(\tau)\in\underset{\textbf{b}}{\text{argmin}}\dsum{i=1}{n}\rho_\tau\left(Y_i-\textbf{x}_i^T\textbf{b}\right)$$
 If the disturbances are homoscedastic, only the intercepts depend on $\tau$; slopes that vary with $\tau$ signal a dispersion that depends on the explanatory variables. The bootstrap draws $B$ samples with replacement, re-estimates the model on each, and takes the standard deviation of the estimates; the pairs bootstrap is robust to heteroscedasticity, the residual bootstrap is not (subsection \lien{7.2.2}).
 
+\subsubsection{Durations and seasonal series}
+
+The survival function $S(t)=\mathbb{P}(T>t)$ and the hazard rate $h(t)=f(t)/S(t)$ describe a duration; they are linked by $S(t)=\exp\left(-\int_0^th(s)\,\mathrm{d}s\right)$. The Kaplan-Meier estimator, $\widehat{S}(t)=\prod_{t_j\leq t}\left(1-d_j/n_j\right)$, takes censoring into account by removing censored individuals from the numbers at risk; the log-rank test compares two survival curves (subsection \lien{7.3.1}). The Cox model assumes $h(t\,|\,\textbf{x}_i)=h_0(t)\exp\left(\textbf{x}_i^T\textbf{b}\right)$: $\exp(b_j)$ is a hazard ratio, constant over time, and the partial likelihood estimates $\textbf{b}$ without specifying $h_0$ (subsection \lien{7.3.2}).
+
+Exponential smoothing forecasts by weighted means of past observations, with geometrically decreasing weights; the Holt-Winters method smooths a level, a slope and seasonal coefficients (subsection \lien{7.4.1}). SARIMA models difference the series, seasonally if needed, then model the dependence from one month to the next and from one year to the next; the airline model is the standard example (subsection \lien{7.4.2}):
+$$\Delta\Delta_{12}\ln y_t=(1+\theta L)\left(1+\Theta L^{12}\right)v_t$$
+Forecasting methods are compared on a period that was not used to estimate them.
+
 \subsubsection{Standard method}
 
 \begin{enumerate}[leftmargin=*]
@@ -610,6 +883,8 @@ If the disturbances are homoscedastic, only the intercepts depend on $\tau$; slo
 \item For a variable observed on a selected subsample, justify an exclusion restriction, then estimate the Heckman model and test the nullity of the coefficient of the inverse Mills ratio.
 \item For a qualitative variable with more than two categories, estimate an ordered logit if the categories are ordered, a multinomial logit otherwise, and present predicted probabilities rather than the coefficients.
 \item When the dispersion or the tails of the distribution matter, supplement the regression with quantile regressions, and estimate the precision of estimators without a simple formula by the bootstrap.
+\item For a duration, identify the censored observations, estimate the survival curves by Kaplan-Meier, then a Cox model whose proportional hazards assumption is checked.
+\item For a seasonal series, work on its logarithm if needed, estimate a Holt-Winters smoothing and a SARIMA model, check the residuals, and compare the forecasts on a validation period.
 \end{enumerate}
 
 \begin{vigilance}[Common mistakes]
@@ -620,5 +895,8 @@ If the disturbances are homoscedastic, only the intercepts depend on $\tau$; slo
 \item Inferring from the sign of a coefficient of an ordered logit the direction of the effect on an intermediate category.
 \item Interpreting the coefficient of a quantile regression as the effect on the individuals located at that quantile.
 \item Resampling the residuals of a heteroscedastic model, or dependent observations without taking their dependence into account.
+\item Removing censored durations, or treating them as completed durations: both bias the estimation of survival.
+\item Reading a hazard ratio of a Cox model as an effect on the duration itself, and not on the intensity of exit.
+\item Choosing a forecasting method on its goodness of fit alone, without comparing it with the others on data that were not used to estimate it.
 \end{itemize}
 \end{vigilance}

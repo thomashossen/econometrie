@@ -6,7 +6,7 @@ export ECO_LANG=en
 W=$(python3 -c "from config import WORK; print(WORK)")
 R=$(python3 -c "from config import REPO; print(REPO)")
 mkdir -p "$W/site/assets/js" "$W/site/assets/img"
-for f in flash figures site stats page-exercices page-revisions; do cp "$R/assets/js/$f.js" "$W/site/assets/js/"; done
+for f in flash figures site stats page-exercices page-revisions page-progression; do cp "$R/assets/js/$f.js" "$W/site/assets/js/"; done
 python3 i18n/js_en.py "$W/site/assets/js/flash.js" "$W/site/assets/js/figures.js"
 python3 convert.py
 python3 mathcollect.py

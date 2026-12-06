@@ -103,6 +103,14 @@ ECO = [
          r'\P(Y_i=j\,|\,\textbf{x}_i)=\dfrac{\exp\left(\textbf{x}_i^T\textbf{b}_j\right)}{' + S + r'_{l=0}^J\exp\left(\textbf{x}_i^T\textbf{b}_l\right)}\qquad\P(Y_i\leq j\,|\,\textbf{x}_i)=\Lambda\left(c_{j+1}-\textbf{x}_i^T\textbf{b}\right)', '', ''),
         ('Régression quantile', 'Quantile regression',
          r'\rho_\tau(u)=u\left(\tau-\mathds{1}_{\{u<0\}}\right)\qquad\widehat{\textbf{b}}(\tau)\in\underset{\textbf{b}}{\text{argmin}}' + S + r'_{i=1}^n\rho_\tau\left(Y_i-\textbf{x}_i^T\textbf{b}\right)', '', ''),
+        ('Survie, risque et estimateur de Kaplan-Meier', 'Survival, hazard and Kaplan-Meier estimator',
+         r'S(t)=\P(T>t)=\exp\left(-\int_0^th(s)\,\mathrm{d}s\right)\qquad\widehat{S}(t)=\prod_{j\,:\,t_j\leq t}\left(1-\dfrac{d_j}{n_j}\right)', 'd_j : sorties à la date t_j ; n_j : individus encore exposés.', 'd_j: exits at date t_j; n_j: individuals still at risk.'),
+        ('Modèle de Cox', 'Cox model',
+         r'h(t\,|\,\textbf{x}_i)=h_0(t)\exp\left(\textbf{x}_i^T\textbf{b}\right)\qquad S(t\,|\,\textbf{x}_i)=S_0(t)^{\exp\left(\textbf{x}_i^T\textbf{b}\right)}', 'exp(b_j) : rapport des risques, constant dans le temps.', 'exp(b_j): hazard ratio, constant over time.'),
+        ('Lissage de Holt-Winters additif', 'Additive Holt-Winters smoothing',
+         r'\ell_t=\alpha(y_t-s_{t-m})+(1-\alpha)(\ell_{t-1}+b_{t-1})\qquad b_t=\beta(\ell_t-\ell_{t-1})+(1-\beta)b_{t-1}\qquad s_t=\gamma(y_t-\ell_t)+(1-\gamma)s_{t-m}\qquad\widehat{y}_{t+h|t}=\ell_t+hb_t+s_{t+h-m}', '', ''),
+        ('Modèle du transport aérien', 'Airline model',
+         r'(1-L)\left(1-L^{12}\right)\ln y_t=(1+\theta L)\left(1+\Theta L^{12}\right)v_t', 'SARIMA(0,1,1)(0,1,1) de période 12.', 'SARIMA(0,1,1)(0,1,1) with period 12.'),
     ]),
 ]
 

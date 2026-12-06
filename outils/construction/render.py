@@ -902,10 +902,13 @@ def paras(s):
     return re.sub(r'<p>\s*</p>', '', ''.join(out))
 
 
-def exo_html(etiquette, en, co, ident=''):
-    return ('<div class="bloc exo"%s><p class="etiquette">%s</p>%s'
+def exo_html(etiquette, en, co, ident='', niveau=None):
+    # niveau de difficulté (niveaux.py) : attribut data-niveau et pastille à la suite du titre
+    nv = (' data-niveau="%s"' % niveau) if niveau is not None else ''
+    pastille = NV.badge(niveau, _) if niveau is not None else ''
+    return ('<div class="bloc exo"%s%s><p class="etiquette">%s%s</p>%s'
             '<details class="repli corrige"><summary>%s%s</summary><div class="contenu">%s</div></details></div>') % (
-                (' id="%s"' % ident) if ident else '', etiquette, paras(en), CHEVRON, BOXES['meth'], paras(co))
+                (' id="%s"' % ident) if ident else '', nv, etiquette, pastille, paras(en), CHEVRON, BOXES['meth'], paras(co))
 
 
 def exercices_rappels(soup, p):
@@ -1142,7 +1145,7 @@ def nav_html(page):
                 out.append('</div>')
             out.append('</div>')
         out.append('</div></div>')
-    out.append('<div class="sep"></div><a href="../exercices.html">%s</a><a href="../revisions.html">%s</a><a href="../glossaire.html">%s</a><a href="../formulaire.html">%s</a>' % (_('Tous les exercices'), _('Révisions'), _('Glossaire'), _('Formulaire')) + '')
+    out.append('<div class="sep"></div><a href="../exercices.html">%s</a><a href="../revisions.html">%s</a><a href="../glossaire.html">%s</a><a href="../formulaire.html">%s</a><a href="../progression.html">%s</a>' % (_('Tous les exercices'), _('Révisions'), _('Glossaire'), _('Formulaire'), _('Ma progression')) + '')
     out.append('</nav>')
     return '\n'.join(out)
 
@@ -1428,6 +1431,7 @@ import eclatements as ECL  # noqa: E402
 ECL.remapper(C, CP, EXC, ET, EPR, FIG_PLACE, W)
 # exercices ajoutés lors de l'audit (exos_pages.py) : directement sur les pages obtenues
 import exos_pages as EXP  # noqa: E402
+import niveaux as NV  # noqa: E402
 EXP.ajouter(EXC, ET, LANG == 'en', CP)
 
 
@@ -1623,13 +1627,15 @@ def article_extras(p, text=''):
             # chaque exercice porte un titre descriptif : il tient lieu d'étiquette (sans « Exercice n : »)
             lab = _('Exercice') + (' %d' % (k + 1) if len(fin) > 1 else '')
             if e[0] == 'exo':
+                nv = NV.niveau(num, k, e[3], e[1], e[2])
                 if e[3]:
                     lab = H.escape(e[3][:1].upper() + e[3][1:])
-                blocs.append(exo_html(lab, e[1], e[2], 'exercice-%d' % (k + 1)))
+                blocs.append(exo_html(lab, e[1], e[2], 'exercice-%d' % (k + 1), nv))
             else:
                 t = e[2]
+                nv = NV.niveau(num, k, t, e[3], e[3])
                 lab = (t[:1].upper() + t[1:]) if t and not t.startswith('<') else (lab + ' : ' + t if t else lab)
-                blocs.append('<div class="bloc exo exo-annexe" id="%s"><p class="etiquette">%s</p>%s</div>' % (e[1], lab, e[3]))
+                blocs.append('<div class="bloc exo exo-annexe" id="%s" data-niveau="%s"><p class="etiquette">%s%s</p>%s</div>' % (e[1], nv, lab, NV.badge(nv, _), e[3]))
         parts.append('<section class="exercices-fin" id="exercices"><h2>%s</h2><div class="prose">%s</div></section>' % (_('Exercices'), ''.join(blocs)))
         toc.append(('exercices', _('Exercices')))
     gens = [k for k, g in C.GENERATEURS.items() if g['page'] == num]
@@ -1880,6 +1886,113 @@ def exercices_deplaces(p):
     return out
 
 
+# ---------- Feuilles d'exercices imprimables, une par chapitre ----------
+# Les exercices de fin de page d'un chapitre sont réunis dans une page : les énoncés, puis les corrigés
+# (numérotés de 1 à n dans le chapitre), avec la pastille de niveau ; un filtre par niveau et une case
+# « corrigés » règlent ce qui est imprimé (site.js).
+def collecter_feuille(p, e_soup):
+    blocs = e_soup.select('#exercices .bloc.exo')
+    if not blocs or not p.get('achap'):
+        return
+    lst = []
+    for bloc in blocs:
+        b = BeautifulSoup(str(bloc), 'html.parser').div
+        nv = b.get('data-niveau')
+        nv = int(nv) if nv and nv.isdigit() else nv
+        et = b.find('p', class_='etiquette', recursive=False)
+        for k in et.select('.niveau'):
+            k.decompose()
+        # titre de l'exercice, sans « Exercice n : » (les exercices sont renumérotés dans la feuille)
+        premier = next((x for x in et.contents), None)
+        if isinstance(premier, str):
+            premier.replace_with(re.sub(r'^\s*(?:Exercice|Exercise)(?:\s+[\d.]+)?\s*(?::\s*|$)', '', str(premier)))
+        titre = et.decode_contents().strip()
+        cor = []
+        for d in b.find_all('details', class_='corrige', recursive=False):
+            c = d.find('div', class_='contenu')
+            cor.append(c.decode_contents() if c else '')
+            d.decompose()
+        et.decompose()
+        en = b.decode_contents()
+        # renvois internes à la page d'origine : adresse complète
+        en, cor = [re.sub(r'href="#', 'href="../%s#' % p['url'], x) for x in [en, ''.join(cor)]]
+        lst.append(dict(titre=titre, nv=nv, en=en, co=cor))
+    FEUILLES.setdefault((p['course'], p['achap']), []).append((p, lst))
+
+
+def ecrire_feuilles():
+    chapitres = {(q['course'], q['achap']): q for q in EMITTED if q['niv'] == 'chapter'}
+    index = []
+    for (cours, ch), pages in FEUILLES.items():
+        cp = chapitres.get((cours, ch))
+        if cp is None:
+            continue
+        rep = os.path.dirname(cp['url'])
+        nom = 'feuille-exercices-chapitre-%s.html' % ch.lower()
+        url = rep + '/' + nom
+        n = sum(len(l) for _p, l in pages)
+        niveaux = []
+        for _p, l in pages:
+            for e in l:
+                if e['nv'] and e['nv'] not in niveaux:
+                    niveaux.append(e['nv'])
+        niveaux.sort(key=lambda v: 9 if v == 'S' else int(v))
+        enonces, corriges, k = [], [], 0
+        for q, l in pages:
+            entete = '<h3 class="feuille-page"><a href="../%s">%s%s</a></h3>' % (q['url'], (q['aff'] + ' · ') if q['aff'] else '', H.escape(q['plain']))
+            enonces.append(entete)
+            corriges.append(entete)
+            for e in l:
+                k += 1
+                nvh = NV.badge(e['nv'], _) if e['nv'] else ''
+                attr = ' data-niveau="%s"' % e['nv'] if e['nv'] else ''
+                ti = (' · ' + e['titre']) if e['titre'] else ''
+                enonces.append('<div class="feuille-exo" id="enonce-%d"%s><p class="feuille-etiq"><span class="feuille-num">%s %d</span>%s%s</p>%s'
+                               '<p class="feuille-renvoi"><a href="#corrige-%d">%s</a></p></div>' % (
+                                   k, attr, _('Exercice'), k, ti, nvh, e['en'], k, _('Voir le corrigé')))
+                corriges.append('<div class="feuille-exo" id="corrige-%d"%s><p class="feuille-etiq"><span class="feuille-num">%s</span>%s</p>%s'
+                                '<p class="feuille-renvoi"><a href="#enonce-%d">%s</a></p></div>' % (
+                                    k, attr, _('Corrigé de l’exercice %d') % k, ti, e['co'], k, _('Revenir à l’énoncé')))
+        filtres = ''.join('<label class="feuille-filtre"><input type="checkbox" value="%s" checked>%s</label>' % (v, NV.badge(v, _)) for v in niveaux)
+        corps = ('<div class="feuille-entete"><p class="fi-kicker">%s · %s</p>'
+                 '<h1 class="titre">%s</h1><p class="feuille-meta">%s</p>'
+                 '<div class="feuille-barre">%s<label class="feuille-filtre"><input type="checkbox" id="feuille-corriges" checked>%s</label>'
+                 '<button type="button" class="bouton" data-action="imprimer">%s</button></div>'
+                 '<p class="feuille-retour"><a href="../%s">%s</a></p></div>'
+                 '<section class="feuille-enonces prose"><h2>%s</h2>%s</section>'
+                 '<section class="feuille-corriges prose" id="corriges"><h2>%s</h2>%s</section>') % (
+            H.escape(C.COURSES[cours]['titre']), _('Feuille d’exercices'),
+            _('Chapitre %s') % ch + ' · ' + H.escape(cp['plain']),
+            (_('%d exercices corrigés, tirés de %d pages du chapitre : les énoncés, puis les corrigés.') if n > 1 else _('Un exercice corrigé : l’énoncé, puis le corrigé.')) % ((n, len(pages)) if n > 1 else ()),
+            ('<span class="feuille-lib">%s</span>' % _('Niveaux') + filtres) if len(niveaux) > 1 else '', _('Imprimer les corrigés'), _('Imprimer'),
+            cp['url'], _('Retour au chapitre'),
+            _('Énoncés'), ''.join(enonces), _('Corrigés'), ''.join(corriges))
+        corps = re.sub(r'<details(?![^>]*\bopen\b)', '<details open', corps)
+        titre_page = _('Feuille d’exercices') + ' · ' + _('Chapitre %s') % ch + ' | ' + C.COURSES[cours]['titre']
+        html_out = (head_html(titre_page, '../') +
+                    '<body data-root="../" data-shared="%s" data-page="%s" data-course="%s" class="page-feuille">\n' % ('../../' if LANG == 'en' else '../', nom, cours) +
+                    header_html('../', cours, chemin=url) +
+                    '\n<main class="feuille" id="contenu">\n' + corps + '\n</main>\n'
+                    '<footer class="pied">© Thomas Hossen · %s</footer>\n' % _('Tous droits réservés') +
+                    scripts_html('../') + '\n</body>\n</html>\n')
+        open(os.path.join(OUT, url), 'w', encoding='utf-8').write(html_out)
+        index.append(dict(cours=cours, ch=ch, t=cp['plain'], u=url, n=n))
+        cp['_feuille'] = (url, n)
+    # lien vers la feuille sur la page du chapitre
+    for q in EMITTED:
+        if q['niv'] != 'chapter':
+            continue
+        path = os.path.join(OUT, q['url'])
+        h = open(path, encoding='utf-8').read()
+        lien = ''
+        if q.get('_feuille'):
+            u, n = q['_feuille']
+            lien = '<p class="vers-feuille"><a href="../%s">%s</a> (%s)</p>' % (
+                u, _('Feuille d’exercices imprimable du chapitre'), (_('%d exercices corrigés') % n) if n > 1 else _('un exercice corrigé'))
+        open(path, 'w', encoding='utf-8').write(h.replace('<!--FEUILLE-->', lien))
+    json.dump(index, open(f'{W}/feuilles.json', 'w'), ensure_ascii=False)
+
+
 def write_page(p):
     soup = p['soup']
     body = ep_html(p['num']) + str(soup)
@@ -1923,15 +2036,18 @@ def write_page(p):
         et2 = BeautifulSoup(str(et), 'html.parser')
         for k in et2.select('.katex-mathml, annotation'):
             k.decompose()
+        for k in et2.select('.niveau'):
+            k.decompose()   # pastille de niveau : hors du titre
         lab = re.sub(r'\s+', ' ', et2.get_text(' ', strip=True))
         titre = re.sub(r'^(?:Exercice|Exercise)\s+\d+\s*:?\s*', '', lab).strip() or lab
         b2 = BeautifulSoup(str(b), 'html.parser')
         for k in b2.select('.katex-mathml, annotation, details, .etiquette'):
             k.decompose()
         EXOS.append(dict(t=titre[:1].upper() + titre[1:], n=p['aff'], c=C.COURSES[p['course']]['titre'], cours=p['course'],
-                         u=p['url'] + '#' + b['id'], id=b['id'], num=p['num'], th=p['plain'],
+                         u=p['url'] + '#' + b['id'], id=b['id'], num=p['num'], th=p['plain'], niv=b.get('data-niveau'),
                          x=re.sub(r'\s+', ' ', b2.get_text(' ', strip=True))[:1200]))
     extras = str(_e)
+    collecter_feuille(p, _e)
     has_proof = bool(soup.select('details.demo'))
     som = sommaire_html(p, soup, extra_toc)
     _t = BeautifulSoup(render_math(p['title_html'], False), 'html.parser')
@@ -1947,6 +2063,8 @@ def write_page(p):
     intro_kids = ''
     if p['niv'] in ('chapter', 'section'):
         intro_kids = children_list(p)
+    if p['niv'] == 'chapter':
+        intro_kids += '<!--FEUILLE-->'
     bascule = '<div class="bascule-demos"><button type="button" data-action="demos">%s</button></div>' % _('Déplier toutes les démonstrations') if has_proof else ''
     page_title = p['plain'] + (' | ' + C.COURSES[p['course']]['titre'])
     needs = []
@@ -1986,8 +2104,10 @@ def write_page(p):
 
 
 EXOS = []
+FEUILLES = {}
 for p in EMITTED:
     write_page(p)
+ecrire_feuilles()
 
 # données partagées pour les pages communes (exercices, révisions) et la recherche
 PAGES_LITE = {p['num']: dict(t=p['plain'], u=p['url'], c=p['course'], k=p['kind'], e=p['emit'], n=p['aff'], ch=p['achap'], niv=p['niv'],
@@ -1999,4 +2119,5 @@ with open(f'{OUT}/assets/js/recherche-index.js', 'w', encoding='utf-8') as fh:
     fh.write('window.RECHERCHE_PAGES=' + json.dumps(SEARCH, ensure_ascii=False, separators=(',', ':')) + ';\n')
     fh.write('window.RECHERCHE_EXOS=' + json.dumps([{k: e[k] for k in ('t', 'n', 'c', 'u', 'th', 'x')} for e in EXOS], ensure_ascii=False, separators=(',', ':')) + ';\n')
 json.dump(EXOS, open(f'{W}/exos.json', 'w'), ensure_ascii=False)
+NV.enregistrer()
 print('pages écrites', len(EMITTED), 'labels', len(LABELS), 'figures', FIGNUM[0], 'tableaux', TABNUM[0])

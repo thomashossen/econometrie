@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A few words on multiple correspondence analysis (MCA) | Data mining</title>
 <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=3f94e1b7">
-<link rel="stylesheet" href="../../assets/css/site.css?v=cd2a802a">
+<link rel="stylesheet" href="../../assets/css/site.css?v=3b3b767f">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="../" data-shared="../../" data-page="B.6" data-course="data-mining">
@@ -71,6 +71,10 @@
 </div>
 </div>
 <div class="sec"><a href="../data-mining/2-5-introduction-aux-reseaux-de-neurones.html">Introduction to neural networks</a>
+<div class="subs">
+<a href="../data-mining/2-5-1-architecture-et-fonctionnement-dun-reseau-de-neuro.html">Architecture and functioning of a neural network</a>
+<a href="../data-mining/2-5-2-lapprentissage-dun-reseau-de-neurones.html">Training a neural network</a>
+</div>
 </div>
 <div class="sec"><a href="../data-mining/2-6-interpreter-un-modele-dapprentissage.html">Interpreting a machine learning model</a>
 <div class="subs">
@@ -171,6 +175,10 @@
 <div class="sec"><a href="../data-mining/6-3-le-probleme-des-valeurs-propres-et-les-corrections.html">The eigenvalue problem and Benzécri’s corrections</a>
 </div>
 <div class="sec"><a href="../data-mining/6-4-interpretation-et-mise-en-pratique-de-lacm.html">Interpreting and applying MCA</a>
+<div class="subs">
+<a href="../data-mining/6-4-1-lire-une-acm-graphiques-valeurs-propres-et-rapport.html">Reading an MCA: graphs, eigenvalues and correlation ratios</a>
+<a href="../data-mining/6-4-2-un-exemple-une-enquete-aupres-de-menages.html">An example: a household survey</a>
+</div>
 </div>
 <div class="sec"><a href="../data-mining/6-5-conclusion-sur-lanalyse-des-correspondances-multip.html">Conclusion on multiple correspondence analysis</a>
 </div>
@@ -190,7 +198,7 @@
 <div class="sec"><a href="../data-mining/7-6-conclusion-sur-la-classification-non-supervisee.html">Conclusion on unsupervised clustering</a>
 </div>
 </div></div>
-<div class="sep"></div><a href="../exercices.html">All exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a href="../formulaire.html">Formula sheet</a>
+<div class="sep"></div><a href="../exercices.html">All exercises</a><a href="../revisions.html">Revision</a><a href="../glossaire.html">Glossary</a><a href="../formulaire.html">Formula sheet</a><a href="../progression.html">My progress</a>
 </nav>
 <main class="page" id="contenu"><article class="article">
 <div class="fil">Chapter 6</div><h1 class="titre">A few words on multiple correspondence analysis (MCA)</h1>
@@ -199,14 +207,14 @@
 <p>One might think of getting off lightly by chaining CAs two by two. The idea does not survive three seconds of scrutiny. First, the number of tables to produce is <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">s(s-1)/2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mord">/2</span></span></span></span>,</span> i.e. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>190</mn></mrow><annotation encoding="application/x-tex">190</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">190</span></span></span></span> tables for only twenty variables: we would have replaced an analysis problem by a reading problem, and gained nothing. Second, and more seriously, each of these CAs produces its own axes, defined from its own table: the coordinates obtained are not comparable from one analysis to another, and there is no common space in which all the levels of all the variables could be placed. Finally, a two-by-two analysis is by construction blind to genuinely multivariate structures: it cannot see that a set of levels belonging to five different variables is systematically carried by the same individuals, which is however exactly what we are looking for when we want to bring out typical profiles or customer segments. There is in fact another limitation, more discreet but essential: in a CA, the individuals have disappeared. The contingency table has aggregated them into frequencies, and the points of the graph are levels, never people. Yet, when exploiting a survey, we also want to be able to locate respondents relative to one another, build typologies, and possibly classify.</p>
 <p><em>Multiple correspondence analysis</em> (MCA) meets these requirements, and it must be clearly understood that it is not a new method: it is CA itself, applied to a table suitably built from the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> variables. Everything we proved in the previous part therefore remains valid, and it will only be a matter of drawing the consequences in this particular framework — hence the “a few words” of the title of this part. Historically, the method owes much to the British psychometrician Cyril Burt, who introduced as early as the 1950s the cross-table we are about to define, and to Louis Guttman; but here again it was the French school of data analysis that made it the systematic tool for exploiting questionnaires, notably under the impetus of Ludovic Lebart, Alain Morineau and Nicole Tabard. Its most famous use is no doubt the one Pierre Bourdieu made of it in <em>La Distinction</em> (1979), where the social spaces represented are MCA factor planes. In applied economics, MCA is today the standard tool for building household typologies, for market segmentation and, more generally, for pre-processing survey data before a classification or a regression.</p>
 <p>We will proceed in four steps. We will first build the table to work on, namely the complete disjunctive table, and its summary, the Burt table; we will then define MCA as the CA of this table and compute its inertia; we will then see that the eigenvalues obtained suffer from a structural flaw that must be corrected; we will conclude with the rules of interpretation and a practical application.</p>
-<ul class="liste-sections"><li><a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html"><span class="n">6.1</span>From the complete disjunctive table to the Burt table</a><ul><li><a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html"><span class="n">6.1.1</span>The complete disjunctive table</a></li><li><a href="../data-mining/6-1-2-le-tableau-de-burt-et-le-cas-de-deux-variables.html"><span class="n">6.1.2</span>The Burt table and the case of two variables</a></li></ul></li><li><a href="../data-mining/6-2-lacm-comme-afc-du-tableau-disjonctif-complet.html"><span class="n">6.2</span>MCA as the CA of the complete disjunctive table</a></li><li><a href="../data-mining/6-3-le-probleme-des-valeurs-propres-et-les-corrections.html"><span class="n">6.3</span>The eigenvalue problem and Benzécri’s corrections</a></li><li><a href="../data-mining/6-4-interpretation-et-mise-en-pratique-de-lacm.html"><span class="n">6.4</span>Interpreting and applying MCA</a></li><li><a href="../data-mining/6-5-conclusion-sur-lanalyse-des-correspondances-multip.html"><span class="n">6.5</span>Conclusion on multiple correspondence analysis</a></li></ul>
+<ul class="liste-sections"><li><a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html"><span class="n">6.1</span>From the complete disjunctive table to the Burt table</a><ul><li><a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html"><span class="n">6.1.1</span>The complete disjunctive table</a></li><li><a href="../data-mining/6-1-2-le-tableau-de-burt-et-le-cas-de-deux-variables.html"><span class="n">6.1.2</span>The Burt table and the case of two variables</a></li></ul></li><li><a href="../data-mining/6-2-lacm-comme-afc-du-tableau-disjonctif-complet.html"><span class="n">6.2</span>MCA as the CA of the complete disjunctive table</a></li><li><a href="../data-mining/6-3-le-probleme-des-valeurs-propres-et-les-corrections.html"><span class="n">6.3</span>The eigenvalue problem and Benzécri’s corrections</a></li><li><a href="../data-mining/6-4-interpretation-et-mise-en-pratique-de-lacm.html"><span class="n">6.4</span>Interpreting and applying MCA</a><ul><li><a href="../data-mining/6-4-1-lire-une-acm-graphiques-valeurs-propres-et-rapport.html"><span class="n">6.4.1</span>Reading an MCA: graphs, eigenvalues and correlation ratios</a></li><li><a href="../data-mining/6-4-2-un-exemple-une-enquete-aupres-de-menages.html"><span class="n">6.4.2</span>An example: a household survey</a></li></ul></li><li><a href="../data-mining/6-5-conclusion-sur-lanalyse-des-correspondances-multip.html"><span class="n">6.5</span>Conclusion on multiple correspondence analysis</a></li></ul><p class="vers-feuille"><a href="../data-mining/feuille-exercices-chapitre-6.html">Printable exercise sheet for the chapter</a> (7 exercises with solutions)</p>
 </div>
 <nav class="voisins" aria-label="Neighbouring pages"><a class="prec" href="../data-mining/5-5-conclusion-sur-lanalyse-factorielle-des-correspond.html">← Conclusion on correspondence analysis</a><a class="suiv" href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html">The complete disjunctive table →</a></nav></article>
 <aside class="sommaire" aria-label="On this page"></aside></main>
 </div>
 <footer class="pied">© Thomas Hossen · All rights reserved</footer>
-<script src="../assets/js/donnees.js?v=c025b807"></script>
-<script src="../assets/js/glossaire-donnees.js?v=db77d4c8"></script>
-<script src="../../assets/js/site.js?v=226d5d47"></script>
+<script src="../assets/js/donnees.js?v=69b477a8"></script>
+<script src="../assets/js/glossaire-donnees.js?v=01252561"></script>
+<script src="../../assets/js/site.js?v=e7baa05f"></script>
 </body>
 </html>

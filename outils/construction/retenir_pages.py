@@ -548,6 +548,36 @@ RETENIR_EN.update({
                  r"The guiding principle remains the least powerful sufficient model; the grid prepares the automation of the choice through routing."],
 })
 
+RETENIR.update({
+    'B.6.4p1': [r"À la dilatation \(1/\sqrt{\mu_k}\) près, chaque individu est au barycentre des modalités qu’il a choisies, et chaque modalité au barycentre des individus qui l’ont choisie ; les modalités rares sont rejetées à la périphérie.",
+                r"Une ACM se lit sur trois graphiques : le nuage des individus, habillé par une variable, le nuage des modalités, qui sert à interpréter les axes, et le graphe des variables.",
+                r"En ACM, une valeur propre est le rapport de corrélation moyen entre l’axe et les variables : \(\mu_k=\frac{1}{s}\sum_{v}\eta^2_{v,k}\)."],
+    'B.6.4p2': [r"On interprète les axes par les modalités qui y contribuent le plus, au-delà du seuil \(1/J\), et par les variables dont le rapport de corrélation est élevé.",
+                r"Les parts d’inertie brutes sont trompeuses : les inerties corrigées de Benzécri ou de Greenacre, calculées sur les axes dont la valeur propre dépasse \(1/s\), mesurent l’importance réelle de chaque axe.",
+                r"Une forme en U sur le premier plan factoriel (effet Guttman) indique souvent une structure à une seule dimension, le deuxième axe n’étant que la courbure du premier."],
+})
+
+RETENIR_EN.update({
+    'B.6.4p1': [r"Up to the dilation \(1/\sqrt{\mu_k}\), each individual lies at the barycentre of the categories it chose, and each category at the barycentre of the individuals who chose it; rare categories are pushed to the periphery.",
+                r"An MCA is read on three graphs: the cloud of individuals, coloured by a variable, the cloud of categories, which is used to interpret the axes, and the graph of the variables.",
+                r"In MCA, an eigenvalue is the mean correlation ratio between the axis and the variables: \(\mu_k=\frac{1}{s}\sum_{v}\eta^2_{v,k}\)."],
+    'B.6.4p2': [r"The axes are interpreted through the categories that contribute most to them, beyond the threshold \(1/J\), and through the variables whose correlation ratio is high.",
+                r"The raw shares of inertia are misleading: Benzécri’s or Greenacre’s corrected inertias, computed on the axes whose eigenvalue exceeds \(1/s\), measure the real importance of each axis.",
+                r"A U shape on the first factor plane (Guttman effect) often indicates a one-dimensional structure, the second axis being only the curvature of the first."],
+})
+
+RETENIR.update({
+    'B.2.4p2': [r"On entraîne un réseau en minimisant une perte moyenne, l’entropie croisée pour une classification, par descente de gradient : \(\textbf{w}\leftarrow\textbf{w}-\eta\nabla L(\textbf{w})\), où \(\eta\) est le taux d’apprentissage.",
+                r"La rétropropagation calcule le gradient par la règle de dérivation des fonctions composées, de la sortie vers l’entrée : la dérivée de la perte par rapport à un poids est le produit de l’erreur du neurone d’arrivée par l’activation du neurone de départ.",
+                r"Taux d’apprentissage, nombre d’itérations et pénalité sur les poids sont des hyperparamètres choisis par validation : un taux trop fort fait diverger l’apprentissage, trop d’itérations conduisent au surapprentissage."],
+})
+
+RETENIR_EN.update({
+    'B.2.4p2': [r"A network is trained by minimising an average loss, the cross-entropy for a classification, by gradient descent: \(\textbf{w}\leftarrow\textbf{w}-\eta\nabla L(\textbf{w})\), where \(\eta\) is the learning rate.",
+                r"Backpropagation computes the gradient by the chain rule of differentiation, from the output to the input: the derivative of the loss with respect to a weight is the product of the error of the arrival neuron by the activation of the departure neuron.",
+                r"Learning rate, number of iterations and penalty on the weights are hyperparameters chosen by validation: a rate that is too high makes training diverge, too many iterations lead to overfitting."],
+})
+
 from audit_en import en as _en  # noqa: E402
 # version anglaise : point décimal et notations anglaises dans les formules
 RETENIR_EN = {_k: [_en(_x) for _x in _v] for _k, _v in RETENIR_EN.items()}

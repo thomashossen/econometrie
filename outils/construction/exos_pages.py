@@ -1574,6 +1574,8 @@ QCM_EN = {
 import exos_pages_2 as _E2  # noqa: E402
 import qcm_pages as _Q2  # noqa: E402
 E.extend(_E2.E)
+import exos_denses as _E3  # noqa: E402
+E.extend(_E3.E)
 for _p, _L in _Q2.QCM.items():
     QCM.setdefault(_p, []).extend(_L)
 for _p, _L in _Q2.QCM_EN.items():

@@ -1,0 +1,76 @@
+% page B.2.4p2
+\subsubsection{The loss function and gradient descent}
+
+Training a neural network means choosing its weights. Let $\textbf{w}$ denote the vector of all the weights and all the biases of the network, and $f(\textbf{x};\textbf{w})$ the output it computes for an observation $\textbf{x}$. As for any supervised learning model, the gap between the prediction and the observed value $y$ is measured by a \emph{loss function} $\ell$, and the weights that minimise the average loss on the training sample are sought:
+$$L(\textbf{w})=\dfrac{1}{n}\sum_{i=1}^{n}\ell\left(y_i,f(\textbf{x}_i;\textbf{w})\right)$$
+For a regression, the usual loss is the squared gap, $\ell(y,\widehat{y})=(y-\widehat{y})^2$. For a two-class classification, the output is a probability $p=f(\textbf{x};\textbf{w})$, given by a sigmoid, and the \emph{cross-entropy} is used:
+$$\ell(y,p)=-\left[y\ln(p)+(1-y)\ln(1-p)\right]$$
+It equals $-\ln(p)$ if $y=1$ and $-\ln(1-p)$ if $y=0$: it is zero when the network assigns a probability of 1 to the right class, and it grows without bound when the network is confidently wrong. This is the opposite of the log-likelihood of the logit model: minimising the cross-entropy means maximising the likelihood.
+
+Unlike least squares, this programme has no explicit solution, because the loss of a network depends on the weights in a non-linear way, through the activation functions. It is solved by an iterative algorithm, \emph{gradient descent}. The gradient $\nabla L(\textbf{w})$ indicates the direction in which the loss increases fastest; a small step is therefore taken in the opposite direction:
+$$\textbf{w}\leftarrow\textbf{w}-\eta\,\nabla L(\textbf{w})$$
+The real number $\eta>0$ is the \emph{learning rate}, and this step is repeated until the loss no longer decreases. Its choice is delicate, as the simplest case shows, that of the loss $L(w)=w^2$, with gradient $2w$, for which a step gives $w\leftarrow(1-2\eta)w$. With $\eta=0{,}1$, the weight is multiplied by $0{,}8$ at each iteration and slowly converges to the minimum 0; with $\eta=0{,}5$, it reaches it in one step; with $\eta=1{,}5$, it is multiplied by $-2$ and diverges while oscillating. A rate that is too low makes training endless, a rate that is too high makes it diverge.
+
+In practice, computing the gradient on the whole sample at each step is costly when $n$ runs into millions. \emph{Stochastic gradient descent} (SGD) replaces it by the gradient computed on a small batch of observations drawn at random, from a few dozen to a few hundred: each step is less precise, but much faster, and the noise thus introduced even helps to leave the regions where the loss is almost flat. A complete pass over the sample is called an \emph{epoch}.
+
+\subsubsection{Backpropagation of the gradient}
+
+The gradient remains to be computed, that is the derivative of the loss with respect to each of the weights, which number in the thousands or the billions. \emph{Backpropagation} does it by applying the chain rule of differentiation, layer by layer, from the output to the input. The computation takes place in two stages. The \emph{forward pass} computes, for an observation, the outputs of all the layers up to the prediction and the loss. The \emph{backward pass} then computes, for each neuron, an error $\delta$, which measures the sensitivity of the loss to the input of this neuron. At the output, for a sigmoid combined with the cross-entropy, this error is simply $\delta=p-y$; for a hidden neuron, it is obtained by multiplying the errors of the neurons of the next layer by the weights that connect them, then by the derivative of the activation function. The derivative of the loss with respect to a weight is then the product of the error of the arrival neuron by the activation of the departure neuron.
+
+A minimal example shows the mechanism. The network receives an input $x$; it has one hidden neuron with ReLU activation, $h=\max(0,w_1x)$, and a sigmoid output, $p=\sigma(w_2h+b)$, with $\sigma(z)=1/(1+e^{-z})$. The weights are initially $w_1=0{,}5$, $w_2=1$ and $b=-1$, and the observation $x=2$, of class $y=1$, is presented.
+\begin{itemize}
+\item \textsc{Forward pass.} We have $h=\max(0;0{,}5\times 2)=1$, then $p=\sigma(1\times 1-1)=\sigma(0)=0{,}5$, hence a loss $-\ln(0{,}5)\approx 0{,}693$.
+\item \textsc{Backward pass.} The output error is $\delta=p-y=-0{,}5$, hence the derivatives $\partial\ell/\partial w_2=\delta h=-0{,}5$ and $\partial\ell/\partial b=\delta=-0{,}5$. The error of the hidden neuron is $\delta w_2$, multiplied by the derivative of ReLU, equal to 1 since $w_1x>0$: this gives $-0{,}5$, hence $\partial\ell/\partial w_1=-0{,}5\times x=-1$.
+\item \textsc{Update.} With $\eta=0{,}5$, the weights become $w_1=0{,}5+0{,}5=1$, $w_2=1+0{,}25=1{,}25$ and $b=-1+0{,}25=-0{,}75$. The new forward pass gives $h=2$ and $p=\sigma(1{,}75)\approx 0{,}852$: the loss falls to $-\ln(0{,}852)\approx 0{,}160$.
+\end{itemize}
+A single step has brought the prediction closer to the right class, by increasing the three weights. All the weights of a deep network are updated in the same way, the backward pass reusing at each layer the errors already computed at the next layer: the complete gradient costs little more than a forward pass. This economy is what makes it possible to train networks with millions of weights. It has a limit: with the sigmoid, whose derivative does not exceed $0{,}25$, the errors are multiplied by small numbers from one layer to the next and vanish in the first layers. This is one of the reasons for the success of ReLU, whose derivative equals 1 on positive values.
+
+\subsubsection{A neuron trained step by step}
+
+\begin{code}
+Let us program gradient descent for the simplest possible network: a single neuron, with sigmoid activation, which distinguishes versicolor irises from virginica irises according to the length and width of their petals. The two variables are standardised, which speeds up convergence, and a column of 1 carries the bias.
+
+\begin{lstlisting}[firstnumber = 1]
+data(iris)
+d <- iris[iris$Species != "setosa", ]                       # Versicolor et virginica
+X <- cbind(1, scale(d$Petal.Length), scale(d$Petal.Width))  # Constante et variables réduites
+y <- as.numeric(d$Species == "virginica")                   # 1 pour virginica
+sigmoide <- function(z) 1 / (1 + exp(-z))
+entrainer <- function(eta, iterations = 300) {
+  w <- c(0, 0, 0); perte <- numeric(iterations)
+  for (t in 1:iterations) {
+    p <- as.vector(sigmoide(X %*% w))                       # Propagation avant
+    perte[t] <- -mean(y * log(p) + (1 - y) * log(1 - p))    # Entropie croisée
+    w <- w - eta * as.vector(t(X) %*% (p - y)) / length(y)  # Pas de descente de gradient
+  }
+  list(w = w, perte = perte)
+}
+\end{lstlisting}
+
+For a sigmoid neuron and the cross-entropy, the gradient of the average loss is $\textbf{X}^T(\textbf{p}-\textbf{y})/n$: this is line 11. The neuron is trained with three learning rates, then the weights obtained are compared with the estimates of a logit model.
+
+\begin{lstlisting}[firstnumber = 15]
+lent <- entrainer(0.05); moyen <- entrainer(0.5); rapide <- entrainer(5)
+plot(lent$perte, type = "l", lty = 3, ylim = c(0, 0.7), xlab = "t", ylab = "L(w)")
+lines(moyen$perte, lty = 2); lines(rapide$perte)            # Trois taux d'apprentissage
+round(rapide$w, 3)                                          # Poids appris
+round(coef(glm(y ~ X[, 2] + X[, 3], family = binomial)), 3) # Estimations du logit
+\end{lstlisting}
+\end{code}
+
+\begin{center}
+\includegraphics[width=12cm]{00_images/dm_nn_apprentissage}
+\end{center}
+
+The three curves start from the same loss, $\ln(2)\approx 0{,}693$, since zero weights give $p=0{,}5$ for all the flowers. With $\eta=0{,}05$, the loss decreases slowly and is still $0{,}174$ after 300 iterations; with $\eta=0{,}5$, it reaches $0{,}109$; with $\eta=5$, it settles in a few dozen iterations at $0{,}103$. The learned weights, $0{,}467$, $4{,}723$ and $4{,}426$, are almost those of the logit, $0{,}468$, $4{,}751$ and $4{,}437$: a sigmoid neuron trained to minimise the cross-entropy is nothing but a logit model, estimated by gradient descent rather than by Newton's algorithm. Its decision boundary, where $p=0{,}5$, is the line drawn on the right; it correctly classifies 94~\% of the 100 flowers. A network with hidden layers is trained in exactly the same way, backpropagation providing the gradient that line 11 computes directly here.
+
+\subsubsection{Learning rate, epochs and regularisation}
+
+Training a network requires tuning several hyperparameters, which are not learned by gradient descent but chosen, most often by cross-validation.
+\begin{itemize}
+\item \textsc{The learning rate.} It is chosen by trial, on a logarithmic scale ($10^{-1}$, $10^{-2}$, $10^{-3}$\ldots), and it is often made to decrease as training proceeds. Modern variants of gradient descent, such as Adam, adapt a rate specific to each weight, which makes training less sensitive to this choice.
+\item \textsc{The number of iterations.} A large enough network can learn the training sample by heart: the training loss keeps falling, but the loss measured on a validation sample rises again. \emph{Early stopping} interrupts training at the moment when the validation loss is minimal.
+\item \textsc{Regularisation.} A penalty on the size of the weights, $\lambda\sum_jw_j^2$, is added to the loss, as in ridge regression: the weights are pulled towards 0, and the network produces a smoother function, less sensitive to the noise of the sample. \emph{Dropout}, specific to deep networks, randomly deactivates part of the neurons at each step, which prevents the network from relying on a few neurons only.
+\item \textsc{Initialisation.} The starting weights are drawn at random, and not set to zero: if all the hidden neurons started from the same weights, they would receive the same gradients and would remain identical. The loss of a network not being convex, two initialisations can lead to two different minima; the seed of the random generator is therefore fixed to make the results reproducible.
+\end{itemize}
+These settings shed light on the \texttt{nnet} parameters used on the previous page: \texttt{size} sets the number of neurons of the hidden layer, \texttt{decay} the penalty $\lambda$ on the weights, and \texttt{maxit} the maximum number of iterations of the optimisation algorithm, which partly plays the role of early stopping.

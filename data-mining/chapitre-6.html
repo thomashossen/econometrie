@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quelques mots sur l’analyse des correspondances multiples (ACM) | Data mining</title>
 <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
-<link rel="stylesheet" href="../assets/css/site.css?v=cd2a802a">
+<link rel="stylesheet" href="../assets/css/site.css?v=3b3b767f">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="../" data-shared="../" data-page="B.6" data-course="data-mining">
@@ -71,6 +71,10 @@
 </div>
 </div>
 <div class="sec"><a href="../data-mining/2-5-introduction-aux-reseaux-de-neurones.html">Introduction aux réseaux de neurones</a>
+<div class="subs">
+<a href="../data-mining/2-5-1-architecture-et-fonctionnement-dun-reseau-de-neuro.html">Architecture et fonctionnement d’un réseau de neurones</a>
+<a href="../data-mining/2-5-2-lapprentissage-dun-reseau-de-neurones.html">L’apprentissage d’un réseau de neurones</a>
+</div>
 </div>
 <div class="sec"><a href="../data-mining/2-6-interpreter-un-modele-dapprentissage.html">Interpréter un modèle d’apprentissage</a>
 <div class="subs">
@@ -171,6 +175,10 @@
 <div class="sec"><a href="../data-mining/6-3-le-probleme-des-valeurs-propres-et-les-corrections.html">Le problème des valeurs propres et les corrections de Benzécri</a>
 </div>
 <div class="sec"><a href="../data-mining/6-4-interpretation-et-mise-en-pratique-de-lacm.html">Interprétation et mise en pratique de l’ACM</a>
+<div class="subs">
+<a href="../data-mining/6-4-1-lire-une-acm-graphiques-valeurs-propres-et-rapport.html">Lire une ACM : graphiques, valeurs propres et rapports de corrélation</a>
+<a href="../data-mining/6-4-2-un-exemple-une-enquete-aupres-de-menages.html">Un exemple : une enquête auprès de ménages</a>
+</div>
 </div>
 <div class="sec"><a href="../data-mining/6-5-conclusion-sur-lanalyse-des-correspondances-multip.html">Conclusion sur l’analyse des correspondances multiples</a>
 </div>
@@ -190,7 +198,7 @@
 <div class="sec"><a href="../data-mining/7-6-conclusion-sur-la-classification-non-supervisee.html">Conclusion sur la classification non supervisée</a>
 </div>
 </div></div>
-<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a>
+<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a><a href="../progression.html">Ma progression</a>
 </nav>
 <main class="page" id="contenu"><article class="article">
 <div class="fil">Chapitre 6</div><h1 class="titre">Quelques mots sur l’analyse des correspondances multiples (ACM)</h1>
@@ -199,14 +207,14 @@
 <p>On pourrait songer à s’en tirer à bon compte en enchaînant les AFC deux à deux. L’idée ne tient pas trois secondes à l’examen. D’abord, le nombre de tableaux à produire vaut <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">s(s-1)/2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mord">/2</span></span></span></span>,</span> soit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>190</mn></mrow><annotation encoding="application/x-tex">190</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">190</span></span></span></span> tableaux pour seulement vingt variables : on aurait remplacé un problème d’analyse par un problème de lecture, et l’on n’aurait rien gagné. Ensuite, et c’est plus grave, chacune de ces AFC produit ses propres axes, définis à partir de son propre tableau : les coordonnées obtenues ne sont pas comparables d’une analyse à l’autre, et il n’existe aucun espace commun où l’on pourrait déposer toutes les modalités de toutes les variables. Enfin, une analyse deux à deux est par construction aveugle aux structures proprement multivariées : elle ne peut pas voir qu’un ensemble de modalités appartenant à cinq variables différentes se trouve systématiquement porté par les mêmes individus, ce qui est pourtant exactement ce qu’on cherche lorsqu’on veut dégager des profils-types ou des segments de clientèle. Il y a d’ailleurs une autre limite, plus discrète mais essentielle : dans une AFC, les individus ont disparu. Le tableau de contingence les a agrégés en effectifs, et les points du graphique sont des modalités, jamais des personnes. Or, dans l’exploitation d’une enquête, on veut aussi pouvoir situer les répondants les uns par rapport aux autres, construire des typologies, et éventuellement classer.</p>
 <p>L’<em>analyse des correspondances multiples</em> (ACM) répond à ces exigences, et il faut bien voir qu’elle n’est pas une méthode nouvelle : c’est l’AFC elle-même, appliquée à un tableau convenablement construit à partir des <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> variables. Tout ce que nous avons démontré dans la partie précédente restera donc valable, et il ne s’agira que d’en tirer les conséquences dans ce cadre particulier — d’où le « quelques mots » du titre de cette partie. Historiquement, la méthode doit beaucoup au psychométricien britannique Cyril Burt, qui introduisit dès les années 1950 le tableau croisé que nous allons définir, et à Louis Guttman ; mais c’est là encore l’école française d’analyse des données qui en fit l’outil systématique d’exploitation des questionnaires, notamment sous l’impulsion de Ludovic Lebart, Alain Morineau et Nicole Tabard. L’usage le plus célèbre en est sans doute celui qu’en fit Pierre Bourdieu dans <em>La Distinction</em> (1979), où les espaces sociaux représentés sont des plans factoriels d’ACM. En économie appliquée, l’ACM est aujourd’hui l’outil standard de la construction de typologies de ménages, de la segmentation de marché et, plus généralement, du prétraitement des données d’enquête avant une classification ou une régression.</p>
 <p>Nous procéderons en quatre temps. Nous construirons d’abord le tableau sur lequel travailler, à savoir le tableau disjonctif complet, et son résumé, le tableau de Burt ; nous définirons ensuite l’ACM comme l’AFC de ce tableau et en calculerons l’inertie ; nous verrons alors que les valeurs propres obtenues souffrent d’un défaut structurel qu’il faut corriger ; nous terminerons par les règles d’interprétation et par une mise en pratique.</p>
-<ul class="liste-sections"><li><a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html"><span class="n">6.1</span>Du tableau disjonctif complet au tableau de Burt</a><ul><li><a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html"><span class="n">6.1.1</span>Le tableau disjonctif complet</a></li><li><a href="../data-mining/6-1-2-le-tableau-de-burt-et-le-cas-de-deux-variables.html"><span class="n">6.1.2</span>Le tableau de Burt et le cas de deux variables</a></li></ul></li><li><a href="../data-mining/6-2-lacm-comme-afc-du-tableau-disjonctif-complet.html"><span class="n">6.2</span>L’ACM comme AFC du tableau disjonctif complet</a></li><li><a href="../data-mining/6-3-le-probleme-des-valeurs-propres-et-les-corrections.html"><span class="n">6.3</span>Le problème des valeurs propres et les corrections de Benzécri</a></li><li><a href="../data-mining/6-4-interpretation-et-mise-en-pratique-de-lacm.html"><span class="n">6.4</span>Interprétation et mise en pratique de l’ACM</a></li><li><a href="../data-mining/6-5-conclusion-sur-lanalyse-des-correspondances-multip.html"><span class="n">6.5</span>Conclusion sur l’analyse des correspondances multiples</a></li></ul>
+<ul class="liste-sections"><li><a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html"><span class="n">6.1</span>Du tableau disjonctif complet au tableau de Burt</a><ul><li><a href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html"><span class="n">6.1.1</span>Le tableau disjonctif complet</a></li><li><a href="../data-mining/6-1-2-le-tableau-de-burt-et-le-cas-de-deux-variables.html"><span class="n">6.1.2</span>Le tableau de Burt et le cas de deux variables</a></li></ul></li><li><a href="../data-mining/6-2-lacm-comme-afc-du-tableau-disjonctif-complet.html"><span class="n">6.2</span>L’ACM comme AFC du tableau disjonctif complet</a></li><li><a href="../data-mining/6-3-le-probleme-des-valeurs-propres-et-les-corrections.html"><span class="n">6.3</span>Le problème des valeurs propres et les corrections de Benzécri</a></li><li><a href="../data-mining/6-4-interpretation-et-mise-en-pratique-de-lacm.html"><span class="n">6.4</span>Interprétation et mise en pratique de l’ACM</a><ul><li><a href="../data-mining/6-4-1-lire-une-acm-graphiques-valeurs-propres-et-rapport.html"><span class="n">6.4.1</span>Lire une ACM : graphiques, valeurs propres et rapports de corrélation</a></li><li><a href="../data-mining/6-4-2-un-exemple-une-enquete-aupres-de-menages.html"><span class="n">6.4.2</span>Un exemple : une enquête auprès de ménages</a></li></ul></li><li><a href="../data-mining/6-5-conclusion-sur-lanalyse-des-correspondances-multip.html"><span class="n">6.5</span>Conclusion sur l’analyse des correspondances multiples</a></li></ul><p class="vers-feuille"><a href="../data-mining/feuille-exercices-chapitre-6.html">Feuille d’exercices imprimable du chapitre</a> (7 exercices corrigés)</p>
 </div>
 <nav class="voisins" aria-label="Pages voisines"><a class="prec" href="../data-mining/5-5-conclusion-sur-lanalyse-factorielle-des-correspond.html">← Conclusion sur l’analyse factorielle des correspondances</a><a class="suiv" href="../data-mining/6-1-1-le-tableau-disjonctif-complet.html">Le tableau disjonctif complet →</a></nav></article>
 <aside class="sommaire" aria-label="Sur cette page"></aside></main>
 </div>
 <footer class="pied">© Thomas Hossen · Tous droits réservés</footer>
-<script src="../assets/js/donnees.js?v=5a66ab24"></script>
-<script src="../assets/js/glossaire-donnees.js?v=3205577b"></script>
-<script src="../assets/js/site.js?v=226d5d47"></script>
+<script src="../assets/js/donnees.js?v=81d279b6"></script>
+<script src="../assets/js/glossaire-donnees.js?v=fb711ccc"></script>
+<script src="../assets/js/site.js?v=e7baa05f"></script>
 </body>
 </html>

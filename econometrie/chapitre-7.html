@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compléments | Économétrie</title>
 <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
-<link rel="stylesheet" href="../assets/css/site.css?v=cd2a802a">
+<link rel="stylesheet" href="../assets/css/site.css?v=3b3b767f">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="../" data-shared="../" data-page="7" data-course="econometrie">
@@ -314,7 +314,19 @@
 <a href="../econometrie/7-2-2-le-bootstrap.html">Le bootstrap</a>
 </div>
 </div>
-<div class="sec"><a href="../econometrie/7-3-conclusion-choisir-un-modele-selon-la-variable-exp.html">Conclusion : choisir un modèle selon la variable expliquée</a>
+<div class="sec"><a href="../econometrie/7-3-modeles-de-duree.html">Modèles de durée</a>
+<div class="subs">
+<a href="../econometrie/7-3-1-durees-censure-et-estimateur-de-kaplan-meier.html">Durées, censure et estimateur de Kaplan-Meier</a>
+<a href="../econometrie/7-3-2-le-modele-a-risques-proportionnels-de-cox.html">Le modèle à risques proportionnels de Cox</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/7-4-saisonnalite-et-lissage-exponentiel.html">Saisonnalité et lissage exponentiel</a>
+<div class="subs">
+<a href="../econometrie/7-4-1-lissage-exponentiel-et-methode-de-holt-winters.html">Lissage exponentiel et méthode de Holt-Winters</a>
+<a href="../econometrie/7-4-2-les-modeles-sarima.html">Les modèles SARIMA</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie/7-5-conclusion-choisir-un-modele-selon-la-variable-exp.html">Conclusion : choisir un modèle selon la variable expliquée</a>
 </div>
 </div></div>
 <div class="chap"><a href="../econometrie/tables-statistiques.html"><span class="n"></span><span>Tables statistiques</span></a>
@@ -330,20 +342,20 @@
 <div class="sec"><a href="../econometrie/c-valeurs-critiques-du-test-de-durbin-watson.html">Valeurs critiques du test de Durbin-Watson</a>
 </div>
 </div></div>
-<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a>
+<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a><a href="../progression.html">Ma progression</a>
 </nav>
 <main class="page" id="contenu"><article class="article">
 <div class="fil">Chapitre 7</div><h1 class="titre">Compléments</h1>
 <div class="prose">
-<p>Les chapitres précédents reposent sur le modèle linéaire, estimé par les moindres carrés, et sur des écarts-types obtenus par des formules. Ce chapitre présente six outils qui prolongent ce cadre. Les quatre premiers traitent des variables expliquées dont la nature interdit le modèle linéaire : les nombres d’événements, les variables censurées, les variables observées seulement pour une partie de l’échantillon et les variables qualitatives à plus de deux modalités. Les deux derniers changent l’objet ou la méthode de l’inférence : la régression quantile décrit toute la distribution conditionnelle et non sa seule moyenne, et le bootstrap estime la précision d’un estimateur lorsqu’aucune formule n’est disponible ou fiable. Tous les exemples s’appuient sur des bases de données classiques, distribuées avec les packages <code>AER</code>, <code>MASS</code> et <code>quantreg</code> de R.</p>
-<ul class="liste-sections"><li><a href="../econometrie/7-1-variables-dependantes-limitees-et-selection.html"><span class="n">7.1</span>Variables dépendantes limitées et sélection</a><ul><li><a href="../econometrie/7-1-1-donnees-de-comptage-la-regression-de-poisson.html"><span class="n">7.1.1</span>Données de comptage : la régression de Poisson</a></li><li><a href="../econometrie/7-1-2-donnees-censurees-le-modele-tobit.html"><span class="n">7.1.2</span>Données censurées : le modèle Tobit</a></li><li><a href="../econometrie/7-1-3-biais-de-selection-le-modele-de-heckman.html"><span class="n">7.1.3</span>Biais de sélection : le modèle de Heckman</a></li><li><a href="../econometrie/7-1-4-variables-qualitatives-a-plusieurs-modalites-logit.html"><span class="n">7.1.4</span>Variables qualitatives à plusieurs modalités : logit multinomial et logit ordonné</a></li></ul></li><li><a href="../econometrie/7-2-regression-quantile-et-bootstrap.html"><span class="n">7.2</span>Régression quantile et bootstrap</a><ul><li><a href="../econometrie/7-2-1-la-regression-quantile.html"><span class="n">7.2.1</span>La régression quantile</a></li><li><a href="../econometrie/7-2-2-le-bootstrap.html"><span class="n">7.2.2</span>Le bootstrap</a></li></ul></li><li><a href="../econometrie/7-3-conclusion-choisir-un-modele-selon-la-variable-exp.html"><span class="n">7.3</span>Conclusion : choisir un modèle selon la variable expliquée</a></li></ul>
+<p>Les chapitres précédents reposent sur le modèle linéaire, estimé par les moindres carrés, et sur des écarts-types obtenus par des formules. Ce chapitre présente des outils qui prolongent ce cadre. Les quatre premiers traitent des variables expliquées dont la nature interdit le modèle linéaire : les nombres d’événements, les variables censurées, les variables observées seulement pour une partie de l’échantillon et les variables qualitatives à plus de deux modalités. Les deux suivants changent l’objet ou la méthode de l’inférence : la régression quantile décrit toute la distribution conditionnelle et non sa seule moyenne, et le bootstrap estime la précision d’un estimateur lorsqu’aucune formule n’est disponible ou fiable. Les modèles de durée traitent ensuite les variables qui mesurent un temps, souvent censurées, et le lissage exponentiel et les modèles SARIMA prévoient les séries saisonnières. Tous les exemples s’appuient sur des bases de données classiques, distribuées avec R ou avec ses packages <code>AER</code>, <code>MASS</code>, <code>quantreg</code> et <code>survival</code>.</p>
+<ul class="liste-sections"><li><a href="../econometrie/7-1-variables-dependantes-limitees-et-selection.html"><span class="n">7.1</span>Variables dépendantes limitées et sélection</a><ul><li><a href="../econometrie/7-1-1-donnees-de-comptage-la-regression-de-poisson.html"><span class="n">7.1.1</span>Données de comptage : la régression de Poisson</a></li><li><a href="../econometrie/7-1-2-donnees-censurees-le-modele-tobit.html"><span class="n">7.1.2</span>Données censurées : le modèle Tobit</a></li><li><a href="../econometrie/7-1-3-biais-de-selection-le-modele-de-heckman.html"><span class="n">7.1.3</span>Biais de sélection : le modèle de Heckman</a></li><li><a href="../econometrie/7-1-4-variables-qualitatives-a-plusieurs-modalites-logit.html"><span class="n">7.1.4</span>Variables qualitatives à plusieurs modalités : logit multinomial et logit ordonné</a></li></ul></li><li><a href="../econometrie/7-2-regression-quantile-et-bootstrap.html"><span class="n">7.2</span>Régression quantile et bootstrap</a><ul><li><a href="../econometrie/7-2-1-la-regression-quantile.html"><span class="n">7.2.1</span>La régression quantile</a></li><li><a href="../econometrie/7-2-2-le-bootstrap.html"><span class="n">7.2.2</span>Le bootstrap</a></li></ul></li><li><a href="../econometrie/7-3-modeles-de-duree.html"><span class="n">7.3</span>Modèles de durée</a><ul><li><a href="../econometrie/7-3-1-durees-censure-et-estimateur-de-kaplan-meier.html"><span class="n">7.3.1</span>Durées, censure et estimateur de Kaplan-Meier</a></li><li><a href="../econometrie/7-3-2-le-modele-a-risques-proportionnels-de-cox.html"><span class="n">7.3.2</span>Le modèle à risques proportionnels de Cox</a></li></ul></li><li><a href="../econometrie/7-4-saisonnalite-et-lissage-exponentiel.html"><span class="n">7.4</span>Saisonnalité et lissage exponentiel</a><ul><li><a href="../econometrie/7-4-1-lissage-exponentiel-et-methode-de-holt-winters.html"><span class="n">7.4.1</span>Lissage exponentiel et méthode de Holt-Winters</a></li><li><a href="../econometrie/7-4-2-les-modeles-sarima.html"><span class="n">7.4.2</span>Les modèles SARIMA</a></li></ul></li><li><a href="../econometrie/7-5-conclusion-choisir-un-modele-selon-la-variable-exp.html"><span class="n">7.5</span>Conclusion : choisir un modèle selon la variable expliquée</a></li></ul><p class="vers-feuille"><a href="../econometrie/feuille-exercices-chapitre-7.html">Feuille d’exercices imprimable du chapitre</a> (11 exercices corrigés)</p>
 </div>
 <nav class="voisins" aria-label="Pages voisines"><a class="prec" href="../econometrie/6-6-conclusion-demarche-danalyse-dune-serie-temporelle.html">← Conclusion : démarche d’analyse d’une série temporelle</a><a class="suiv" href="../econometrie/7-1-variables-dependantes-limitees-et-selection.html">Variables dépendantes limitées et sélection →</a></nav></article>
 <aside class="sommaire" aria-label="Sur cette page"></aside></main>
 </div>
 <footer class="pied">© Thomas Hossen · Tous droits réservés</footer>
-<script src="../assets/js/donnees.js?v=5a66ab24"></script>
-<script src="../assets/js/glossaire-donnees.js?v=3205577b"></script>
-<script src="../assets/js/site.js?v=226d5d47"></script>
+<script src="../assets/js/donnees.js?v=81d279b6"></script>
+<script src="../assets/js/glossaire-donnees.js?v=fb711ccc"></script>
+<script src="../assets/js/site.js?v=e7baa05f"></script>
 </body>
 </html>

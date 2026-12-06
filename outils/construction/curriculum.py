@@ -83,7 +83,7 @@ GENERATEURS = {
                    epreuves=[], notions='Faits stylisés, modèles ARCH et GARCH, prévision de la volatilité, valeur en risque, contrôle a posteriori'),
     'ia1': dict(titre='Coût et dimensionnement d’un service d’IA générative', cours='intelligence-artificielle', chap='3', page='IA3.1.2',
                 epreuves=[], notions='Tokens et tarification, mémoire d’un modèle quantifié, coût d’une solution locale, seuil de rentabilité, fiabilité d’une chaîne d’étapes'),
-    'econ19': dict(titre='Comptages, censure et choix discrets', cours='econometrie', chap='7', page='7.3',
+    'econ19': dict(titre='Comptages, censure et choix discrets', cours='econometrie', chap='7', page='7.5',
                    epreuves=[], notions='Régression de Poisson et surdispersion, modèle Tobit, logit ordonné, logit multinomial et indépendance des alternatives non pertinentes'),
     'ea1': dict(titre='Évaluer une politique publique', cours='econometrie-appliquee', chap='EA.4', page='EA.4.5',
                 epreuves=[], notions='Doubles différences, effets fixes et différences premières, estimateur de Wald, régression sur discontinuité floue'),

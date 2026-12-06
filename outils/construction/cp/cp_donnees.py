@@ -401,3 +401,255 @@ PY = {
     '7.2.1': ['import numpy as np\nimport matplotlib.pyplot as plt\nimport statsmodels.api as sm\nimport statsmodels.formula.api as smf\nengel = sm.datasets.engel.load_pandas().data\nmco = smf.ols("foodexp ~ income", data=engel).fit()\nprint(mco.params)\ntaus = [0.1, 0.25, 0.5, 0.75, 0.9]\ncoefs = {t: smf.quantreg("foodexp ~ income", data=engel).fit(q=t).params for t in taus}\nprint(np.round(np.column_stack([coefs[t] for t in taus]), 3))  # Une colonne par quantile\nprint(smf.quantreg("foodexp ~ income", data=engel).fit(q=0.5).summary())  # Régression médiane\nplt.scatter(engel["income"], engel["foodexp"], s=8)\nx = np.linspace(engel["income"].min(), engel["income"].max(), 50)\nfor t in taus:\n    plt.plot(x, coefs[t]["Intercept"] + coefs[t]["income"] * x, color="grey")\nplt.plot(x, mco.params["Intercept"] + mco.params["income"] * x, "r--")\nplt.xlabel("Revenu")\nplt.ylabel("Dépense alimentaire")\nplt.show()'],
     '7.2.2': ['import numpy as np\nimport statsmodels.api as sm\nimport statsmodels.formula.api as smf\nengel = sm.datasets.engel.load_pandas().data\nrng = np.random.default_rng(1)\nn, B = len(engel), 2000\nrevenu = engel["income"].to_numpy()\nmed = np.array([np.median(rng.choice(revenu, n)) for _ in range(B)])  # Médianes des échantillons tirés\nprint(np.median(revenu), med.mean() - np.median(revenu), med.std(ddof=1))  # Médiane, biais et écart-type\nprint(np.percentile(med, [2.5, 97.5]))  # Intervalle des percentiles\nmco = smf.ols("foodexp ~ income", data=engel).fit()\nX, y = sm.add_constant(revenu), engel["foodexp"].to_numpy()\ncouples, residus = [], []\nfor _ in range(B):\n    i = rng.integers(0, n, n)\n    couples.append(np.linalg.lstsq(X[i], y[i], rcond=None)[0][1])  # Bootstrap des couples\n    y_etoile = mco.fittedvalues.to_numpy() + mco.resid.to_numpy()[rng.integers(0, n, n)]\n    residus.append(np.linalg.lstsq(X, y_etoile, rcond=None)[0][1])  # Bootstrap des résidus\nprint(mco.bse["income"], smf.ols("foodexp ~ income", data=engel).fit(cov_type="HC1").bse["income"],\n      np.std(couples, ddof=1), np.std(residus, ddof=1))  # Quatre écarts-types de la pente\nprint(np.percentile(couples, [2.5, 97.5]))'],
 }
+
+# ============================================================================ décembre 2026 : modèles de durée (7.3) et
+# saisonnalité (7.4), ajoutés avant la conclusion, devenue la section 7.5
+# ---------------------------------------------------------------------------- 7.3.1 Kaplan-Meier
+P['7.3.1'] = dict(
+    retenir=['La fonction de survie \\(S(t)=\\mathbb{P}(T>t)\\) et le risque instantané \\(h(t)=f(t)/S(t)\\) décrivent une durée ; ils sont liés par \\(S(t)=\\exp\\left(-\\int_0^th(s)\\,\\mathrm{d}s\\right)\\).',
+             'Une durée est censurée à droite lorsque l’épisode n’est pas terminé à la fin de l’observation : on sait seulement qu’elle dépasse la durée observée.',
+             'L’estimateur de Kaplan-Meier, \\(\\widehat{S}(t)=\\prod_{t_j\\leq t}(1-d_j/n_j)\\), utilise chaque individu censuré tant qu’il est observé ; le test du log-rank compare deux courbes de survie.'],
+    qcm=[('Un risque instantané constant, égal à 0,2 par mois, correspond à une durée moyenne de :', ['0,2 mois', '2 mois', '5 mois', '20 mois'], 2,
+          'Avec un risque constant \\(\\lambda\\), la durée suit une loi exponentielle, de moyenne \\(1/\\lambda=5\\) mois.'),
+         ('Dans l’estimateur de Kaplan-Meier, un individu censuré à la date \\(c\\) :', ['est retiré de l’échantillon dès le départ', 'compte comme une sortie à la date \\(c\\)', 'fait partie des exposés à toutes les dates de sortie antérieures à \\(c\\)', 'fait partie des exposés à toutes les dates'], 2,
+          'Il apporte l’information qu’il n’est pas sorti avant \\(c\\), puis disparaît des effectifs exposés, sans hypothèse sur la suite.'),
+         ('En l’absence de censure, l’estimateur de Kaplan-Meier est la part des individus dont la durée dépasse \\(t\\).', VF, 0,
+          'Les facteurs \\(1-d_j/n_j\\) se simplifient alors en cascade, et le produit vaut le nombre d’individus encore présents divisé par l’effectif initial.')])
+P_EN['7.3.1'] = dict(
+    retenir=['The survival function \\(S(t)=\\mathbb{P}(T>t)\\) and the hazard rate \\(h(t)=f(t)/S(t)\\) describe a duration; they are linked by \\(S(t)=\\exp\\left(-\\int_0^th(s)\\,\\mathrm{d}s\\right)\\).',
+             'A duration is right-censored when the spell has not ended at the end of observation: one only knows that it exceeds the observed duration.',
+             'The Kaplan-Meier estimator, \\(\\widehat{S}(t)=\\prod_{t_j\\leq t}(1-d_j/n_j)\\), uses each censored individual as long as it is observed; the log-rank test compares two survival curves.'],
+    qcm=[('A constant hazard rate, equal to 0.2 per month, corresponds to a mean duration of:', ['0.2 months', '2 months', '5 months', '20 months'], 2,
+          'With a constant hazard \\(\\lambda\\), the duration follows an exponential distribution, with mean \\(1/\\lambda=5\\) months.'),
+         ('In the Kaplan-Meier estimator, an individual censored at date \\(c\\):', ['is removed from the sample from the start', 'counts as an exit at date \\(c\\)', 'belongs to the risk set at all exit dates before \\(c\\)', 'belongs to the risk set at all dates'], 2,
+          'It brings the information that it did not exit before \\(c\\), then disappears from the numbers at risk, with no assumption about what follows.'),
+         ('In the absence of censoring, the Kaplan-Meier estimator is the share of individuals whose duration exceeds \\(t\\).', VF_EN, 0,
+          'The factors \\(1-d_j/n_j\\) then cancel out in a cascade, and the product equals the number of individuals still present divided by the initial number.')])
+FIN['7.3.1'] = [(r"""On suit huit chômeurs. Leurs durées de chômage, en mois, valent 1, 2, 2, 3, 4, 4, 5 et 7, mais l'une des deux durées égales à 2 et la durée 5 sont censurées : ces personnes ont quitté l'enquête encore au chômage.
+
+(a) Calculer l'estimateur de Kaplan-Meier de la fonction de survie, en comptant un individu censuré à une date de sortie parmi les exposés de cette date. En déduire la durée médiane estimée.
+
+(b) Que donnerait le calcul si l'on traitait les deux durées censurées comme des sorties du chômage ? Dans quel sens l'estimation serait-elle biaisée ?
+
+(c) On suppose maintenant un risque de sortie constant \(\lambda\). Son estimateur du maximum de vraisemblance est le nombre de sorties observées divisé par la durée totale d'exposition. Le calculer, puis la durée moyenne de chômage qu'il implique.""",
+                 r"""(a) À 1 mois, 8 personnes sont exposées et une sort : \(\widehat{S}(1)=7/8=0{,}875\). À 2 mois, 7 personnes sont exposées, dont celle qui est censurée à cette date, et une sort : \(\widehat{S}(2)=0{,}875\times 6/7=0{,}75\). À 3 mois, 5 personnes sont exposées et une sort : \(\widehat{S}(3)=0{,}75\times 4/5=0{,}6\). À 4 mois, 4 personnes sont exposées et deux sortent : \(\widehat{S}(4)=0{,}6\times 2/4=0{,}3\). La personne censurée à 5 mois quitte les exposés ; à 7 mois, la seule personne exposée sort : \(\widehat{S}(7)=0\). La survie estimée passe sous \(0{,}5\) à 4 mois : la durée médiane estimée vaut 4 mois.
+
+(b) On aurait 8 sorties, et la fonction de survie empirique : \(7/8\), \(5/8\), \(4/8\), \(2/8\), \(1/8\) et 0 aux dates 1, 2, 3, 4, 5 et 7. Elle est partout inférieure ou égale à l'estimation de Kaplan-Meier, par exemple \(0{,}25\) contre \(0{,}3\) à 4 mois : traiter les censures comme des sorties sous-estime la survie, donc la durée du chômage, puisque ces personnes sont restées au chômage au moins 2 et 5 mois.
+
+(c) On observe 6 sorties, et la durée totale d'exposition vaut \(1+2+2+3+4+4+5+7=28\) mois, les durées censurées comptant pour leur durée observée. On obtient \(\widehat{\lambda}=6/28\approx 0{,}214\) par mois, et une durée moyenne de \(1/\widehat{\lambda}\approx 4{,}7\) mois. Les individus censurés contribuent au dénominateur, ce qui tient compte de leur exposition sans compter de sortie.""")]
+FIN_EN['7.3.1'] = [(r"""Eight unemployed people are followed. Their unemployment durations, in months, are 1, 2, 2, 3, 4, 4, 5 and 7, but one of the two durations equal to 2 and the duration 5 are censored: these people left the survey while still unemployed.
+
+(a) Compute the Kaplan-Meier estimator of the survival function, counting an individual censored at an exit date among those at risk at that date. Deduce the estimated median duration.
+
+(b) What would the computation give if the two censored durations were treated as exits from unemployment? In which direction would the estimate be biased?
+
+(c) A constant exit hazard \(\lambda\) is now assumed. Its maximum likelihood estimator is the number of observed exits divided by the total exposure time. Compute it, then the mean unemployment duration it implies.""",
+                    r"""(a) At 1 month, 8 people are at risk and one exits: \(\widehat{S}(1)=7/8=0.875\). At 2 months, 7 people are at risk, including the one censored at that date, and one exits: \(\widehat{S}(2)=0.875\times 6/7=0.75\). At 3 months, 5 people are at risk and one exits: \(\widehat{S}(3)=0.75\times 4/5=0.6\). At 4 months, 4 people are at risk and two exit: \(\widehat{S}(4)=0.6\times 2/4=0.3\). The person censored at 5 months leaves the risk set; at 7 months, the only person at risk exits: \(\widehat{S}(7)=0\). The estimated survival falls below \(0.5\) at 4 months: the estimated median duration is 4 months.
+
+(b) There would be 8 exits, and the empirical survival function: \(7/8\), \(5/8\), \(4/8\), \(2/8\), \(1/8\) and 0 at dates 1, 2, 3, 4, 5 and 7. It is everywhere lower than or equal to the Kaplan-Meier estimate, for instance \(0.25\) against \(0.3\) at 4 months: treating censorings as exits underestimates survival, hence the length of unemployment, since these people remained unemployed for at least 2 and 5 months.
+
+(c) Six exits are observed, and the total exposure time is \(1+2+2+3+4+4+5+7=28\) months, censored durations counting for their observed length. This gives \(\widehat{\lambda}=6/28\approx 0.214\) per month, and a mean duration of \(1/\widehat{\lambda}\approx 4.7\) months. Censored individuals contribute to the denominator, which accounts for their exposure without counting an exit.""")]
+TITRES['7.3.1'] = ['estimateur de Kaplan-Meier et censure']
+TITRES_EN['7.3.1'] = ['Kaplan-Meier estimator and censoring']
+
+# ---------------------------------------------------------------------------- 7.3.2 Cox
+P['7.3.2'] = dict(
+    retenir=['Le modèle de Cox suppose \\(h(t\\,|\\,\\textbf{x}_i)=h_0(t)\\exp(\\textbf{x}_i^T\\textbf{b})\\) : le risque de base \\(h_0\\) est quelconque, et les variables multiplient le risque par un facteur constant dans le temps.',
+             '\\(\\exp(b_j)\\) est le rapport des risques : une hausse d’une unité de \\(x_j\\) multiplie le risque instantané par \\(\\exp(b_j)\\) à toute date, ce qui n’est pas un effet sur la durée elle-même.',
+             'La vraisemblance partielle estime \\(\\textbf{b}\\) sans spécifier \\(h_0\\) ; on vérifie l’hypothèse de proportionnalité des risques par les résidus de Schoenfeld.'],
+    qcm=[('Dans un modèle de Cox du risque de décès, le coefficient d’une indicatrice de traitement vaut \\(-0{,}3\\). Le traitement :', ['multiplie le risque de décès par \\(e^{-0{,}3}\\approx 0{,}74\\) à toute date', 'réduit la durée de survie de 30 %', 'réduit la probabilité de survie de 0,3', 'multiplie la durée de survie par 0,74'], 0,
+          'Le coefficient porte sur le risque instantané : le traitement le réduit de 26 % à toute date, ce qui allonge la survie sans la multiplier par un facteur simple.'),
+         ('L’hypothèse de proportionnalité des risques signifie que :', ['le risque de base est constant', 'le rapport des risques de deux individus ne dépend pas du temps', 'la survie décroît linéairement', 'les durées suivent une loi exponentielle'], 1,
+          'Le risque de base peut varier librement avec le temps ; seul le rapport \\(\\exp((\\textbf{x}_i-\\textbf{x}_k)^T\\textbf{b})\\) doit rester constant.'),
+         ('Le modèle de Cox impose une forme précise au risque de base.', VF, 1,
+          'Le risque de base est laissé non spécifié : le modèle est semi-paramétrique, et la vraisemblance partielle l’élimine.')])
+P_EN['7.3.2'] = dict(
+    retenir=['The Cox model assumes \\(h(t\\,|\\,\\textbf{x}_i)=h_0(t)\\exp(\\textbf{x}_i^T\\textbf{b})\\): the baseline hazard \\(h_0\\) is arbitrary, and the variables multiply the hazard by a factor constant over time.',
+             '\\(\\exp(b_j)\\) is the hazard ratio: a one-unit rise in \\(x_j\\) multiplies the hazard rate by \\(\\exp(b_j)\\) at all dates, which is not an effect on the duration itself.',
+             'The partial likelihood estimates \\(\\textbf{b}\\) without specifying \\(h_0\\); the proportional hazards assumption is checked with the Schoenfeld residuals.'],
+    qcm=[('In a Cox model of the hazard of death, the coefficient of a treatment indicator is \\(-0.3\\). The treatment:', ['multiplies the hazard of death by \\(e^{-0.3}\\approx 0.74\\) at all dates', 'reduces the survival time by 30%', 'reduces the probability of survival by 0.3', 'multiplies the survival time by 0.74'], 0,
+          'The coefficient bears on the hazard rate: the treatment reduces it by 26% at all dates, which lengthens survival without multiplying it by a simple factor.'),
+         ('The proportional hazards assumption means that:', ['the baseline hazard is constant', 'the hazard ratio of two individuals does not depend on time', 'survival decreases linearly', 'durations follow an exponential distribution'], 1,
+          'The baseline hazard can vary freely over time; only the ratio \\(\\exp((\\textbf{x}_i-\\textbf{x}_k)^T\\textbf{b})\\) must remain constant.'),
+         ('The Cox model imposes a precise form on the baseline hazard.', VF_EN, 1,
+          'The baseline hazard is left unspecified: the model is semi-parametric, and the partial likelihood eliminates it.')])
+FIN['7.3.2'] = [(r"""On modélise le risque de sortie du chômage, c'est-à-dire l'intensité du retour à l'emploi, par un modèle de Cox. Les variables sont l'âge, en dizaines d'années, et une indicatrice de participation à une formation. On obtient \(\widehat{b}_{\text{âge}}=-0{,}2\) et \(\widehat{b}_{\text{formation}}=0{,}3\).
+
+(a) Interpréter le rapport des risques de la formation. La formation allonge-t-elle ou raccourcit-elle le chômage ?
+
+(b) Comparer le risque de sortie d'un chômeur de 50 ans à celui d'un chômeur de 30 ans, à formation donnée.
+
+(c) Pour un chômeur de référence, la survie de base au chômage à 6 mois vaut \(S_0(6)=0{,}5\). Calculer la probabilité d'être encore au chômage à 6 mois pour un chômeur de mêmes caractéristiques qui suit la formation.""",
+                 r"""(a) Le rapport des risques vaut \(e^{0{,}3}\approx 1{,}35\) : à âge donné, la formation multiplie le risque de sortie du chômage par \(1{,}35\) à toute date, soit une intensité de retour à l'emploi supérieure de 35 %. Le risque portant ici sur la sortie, un risque plus élevé signifie un chômage plus court : la formation le raccourcit.
+
+(b) Vingt ans d'écart représentent 2 dizaines d'années, d'où un rapport des risques de \(e^{-0{,}2\times 2}=e^{-0{,}4}\approx 0{,}67\) : le chômeur de 50 ans a, à toute date, un risque de sortie inférieur d'un tiers à celui du chômeur de 30 ans.
+
+(c) On a \(S(t\,|\,\textbf{x})=S_0(t)^{\exp(\textbf{x}^T\textbf{b})}\). Avec la formation, l'exposant vaut \(e^{0{,}3}\approx 1{,}35\), d'où :
+\[S(6)=0{,}5^{1{,}35}=\exp\left(1{,}35\times\ln 0{,}5\right)\approx\exp(-0{,}936)\approx 0{,}39\]
+La probabilité d'être encore au chômage à 6 mois passe de 50 % à 39 %. Cette lecture est causale seulement si les participants à la formation ne diffèrent pas des autres par des caractéristiques inobservées, comme la motivation.""")]
+FIN_EN['7.3.2'] = [(r"""The hazard of exit from unemployment, that is the intensity of return to work, is modelled by a Cox model. The variables are age, in decades, and an indicator of participation in a training programme. The estimates are \(\widehat{b}_{\text{age}}=-0.2\) and \(\widehat{b}_{\text{training}}=0.3\).
+
+(a) Interpret the hazard ratio of training. Does training lengthen or shorten unemployment?
+
+(b) Compare the exit hazard of a 50-year-old unemployed person with that of a 30-year-old, for given training.
+
+(c) For a reference unemployed person, the baseline survival in unemployment at 6 months is \(S_0(6)=0.5\). Compute the probability of still being unemployed at 6 months for an unemployed person with the same characteristics who follows the training.""",
+                    r"""(a) The hazard ratio is \(e^{0.3}\approx 1.35\): for given age, training multiplies the hazard of exit from unemployment by \(1.35\) at all dates, an intensity of return to work 35% higher. The hazard here bearing on exit, a higher hazard means shorter unemployment: training shortens it.
+
+(b) Twenty years of difference represent 2 decades, hence a hazard ratio of \(e^{-0.2\times 2}=e^{-0.4}\approx 0.67\): the 50-year-old has, at all dates, an exit hazard a third lower than the 30-year-old.
+
+(c) We have \(S(t\,|\,\textbf{x})=S_0(t)^{\exp(\textbf{x}^T\textbf{b})}\). With training, the exponent is \(e^{0.3}\approx 1.35\), hence:
+\[S(6)=0.5^{1.35}=\exp\left(1.35\times\ln 0.5\right)\approx\exp(-0.936)\approx 0.39\]
+The probability of still being unemployed at 6 months goes from 50% to 39%. This reading is causal only if the participants in the training do not differ from the others by unobserved characteristics, such as motivation.""")]
+TITRES['7.3.2'] = ['rapports des risques et survie dans un modèle de Cox']
+TITRES_EN['7.3.2'] = ['hazard ratios and survival in a Cox model']
+
+# ---------------------------------------------------------------------------- 7.4.1 Holt-Winters
+P['7.4.1'] = dict(
+    retenir=['Le lissage exponentiel simple, \\(\\ell_t=\\alpha y_t+(1-\\alpha)\\ell_{t-1}\\), prévoit par une moyenne pondérée des observations passées, de poids géométriquement décroissants.',
+             'La méthode de Holt-Winters lisse un niveau, une pente et des coefficients saisonniers, avec trois paramètres \\(\\alpha\\), \\(\\beta\\) et \\(\\gamma\\) choisis en minimisant les erreurs de prévision à un pas.',
+             'Lorsque l’amplitude saisonnière croît avec le niveau de la série, on utilise la version multiplicative, ou la version additive sur le logarithme de la série.'],
+    qcm=[('Dans un lissage exponentiel simple de paramètre \\(\\alpha=0{,}3\\), le poids de l’avant-dernière observation dans le niveau lissé vaut :', ['0,3', '0,21', '0,09', '0,7'], 1,
+          'Les poids valent \\(\\alpha(1-\\alpha)^k\\) : \\(0{,}3\\) pour la dernière observation, \\(0{,}3\\times 0{,}7=0{,}21\\) pour l’avant-dernière.'),
+         ('Un paramètre de lissage \\(\\alpha\\) proche de 1 :', ['lisse fortement la série', 'fait suivre de près les dernières observations', 'supprime la tendance', 'rend la prévision nulle'], 1,
+          'Le niveau lissé est alors presque égal à la dernière observation : la prévision réagit vite, au risque de prendre le bruit pour un signal.'),
+         ('La prévision d’un lissage exponentiel simple est la même à tous les horizons.', VF, 0,
+          'Elle vaut le dernier niveau lissé : la méthode prolonge un niveau, sans tendance ni saisonnalité.')])
+P_EN['7.4.1'] = dict(
+    retenir=['Simple exponential smoothing, \\(\\ell_t=\\alpha y_t+(1-\\alpha)\\ell_{t-1}\\), forecasts through a weighted mean of past observations, with geometrically decreasing weights.',
+             'The Holt-Winters method smooths a level, a slope and seasonal coefficients, with three parameters \\(\\alpha\\), \\(\\beta\\) and \\(\\gamma\\) chosen by minimising the one-step forecast errors.',
+             'When the seasonal amplitude grows with the level of the series, the multiplicative version is used, or the additive version on the logarithm of the series.'],
+    qcm=[('In simple exponential smoothing with parameter \\(\\alpha=0.3\\), the weight of the second-to-last observation in the smoothed level is:', ['0.3', '0.21', '0.09', '0.7'], 1,
+          'The weights are \\(\\alpha(1-\\alpha)^k\\): \\(0.3\\) for the last observation, \\(0.3\\times 0.7=0.21\\) for the second-to-last.'),
+         ('A smoothing parameter \\(\\alpha\\) close to 1:', ['strongly smooths the series', 'closely follows the latest observations', 'removes the trend', 'makes the forecast zero'], 1,
+          'The smoothed level is then almost equal to the last observation: the forecast reacts quickly, at the risk of taking noise for a signal.'),
+         ('The forecast of simple exponential smoothing is the same at all horizons.', VF_EN, 0,
+          'It equals the last smoothed level: the method extends a level, with no trend or seasonality.')])
+FIN['7.4.1'] = [(r"""On prévoit les ventes mensuelles d'un magasin par la méthode de Holt-Winters additive. À la fin de décembre, le niveau vaut \(\ell_t=200\), la pente \(b_t=2\), et les coefficients saisonniers valent \(-30\) pour janvier et \(+45\) pour juillet.
+
+(a) Calculer les prévisions des ventes du mois de janvier suivant, à l'horizon 1, et du mois de juillet suivant, à l'horizon 7.
+
+(b) Les ventes de janvier s'élèvent finalement à 180. Avec \(\alpha=0{,}3\), calculer le nouveau niveau \(\ell_{t+1}=\alpha(y_{t+1}-s_{t+1-12})+(1-\alpha)(\ell_t+b_t)\). Commenter.
+
+(c) Pourquoi choisit-on les paramètres \(\alpha\), \(\beta\) et \(\gamma\) en minimisant les erreurs de prévision à un pas, et non l'écart entre la série et sa version lissée à la même date ?""",
+                 r"""(a) La prévision prolonge le niveau et la pente, et ajoute le coefficient saisonnier du mois visé. Pour janvier, \(200+1\times 2-30=172\) ; pour juillet, \(200+7\times 2+45=259\).
+
+(b) L'observation corrigée de la saison vaut \(180-(-30)=210\), et la prévision du niveau \(200+2=202\). Le nouveau niveau vaut \(0{,}3\times 210+0{,}7\times 202=63+141{,}4=204{,}4\). Les ventes de janvier dépassent la prévision de 8 : une fois corrigées de la saisonnalité, elles signalent un niveau un peu plus élevé que prévu, et le niveau lissé en intègre 30 %.
+
+(c) La version lissée à la date \(t\) utilise déjà l'observation \(y_t\) : avec \(\alpha=1\), elle la reproduirait exactement, et l'écart serait nul sans que la méthode prévoie quoi que ce soit. L'erreur à un pas compare au contraire \(y_t\) à la prévision faite avant de l'observer : c'est la qualité de prévision qu'on veut optimiser.""")]
+FIN_EN['7.4.1'] = [(r"""The monthly sales of a shop are forecast by the additive Holt-Winters method. At the end of December, the level is \(\ell_t=200\), the slope \(b_t=2\), and the seasonal coefficients are \(-30\) for January and \(+45\) for July.
+
+(a) Compute the forecasts of the sales of the following January, at horizon 1, and of the following July, at horizon 7.
+
+(b) January sales finally amount to 180. With \(\alpha=0.3\), compute the new level \(\ell_{t+1}=\alpha(y_{t+1}-s_{t+1-12})+(1-\alpha)(\ell_t+b_t)\). Comment.
+
+(c) Why are the parameters \(\alpha\), \(\beta\) and \(\gamma\) chosen by minimising the one-step forecast errors, and not the gap between the series and its smoothed version at the same date?""",
+                    r"""(a) The forecast extends the level and the slope, and adds the seasonal coefficient of the target month. For January, \(200+1\times 2-30=172\); for July, \(200+7\times 2+45=259\).
+
+(b) The seasonally corrected observation is \(180-(-30)=210\), and the forecast of the level \(200+2=202\). The new level is \(0.3\times 210+0.7\times 202=63+141.4=204.4\). January sales exceed the forecast by 8: once seasonally corrected, they signal a level slightly higher than expected, and the smoothed level takes in 30% of it.
+
+(c) The smoothed version at date \(t\) already uses the observation \(y_t\): with \(\alpha=1\), it would reproduce it exactly, and the gap would be zero without the method forecasting anything. The one-step error, on the contrary, compares \(y_t\) with the forecast made before observing it: this is the forecasting quality to be optimised.""")]
+TITRES['7.4.1'] = ['prévoir et mettre à jour avec Holt-Winters']
+TITRES_EN['7.4.1'] = ['forecasting and updating with Holt-Winters']
+
+# ---------------------------------------------------------------------------- 7.4.2 SARIMA
+P['7.4.2'] = dict(
+    retenir=['La différence saisonnière \\(\\Delta_my_t=y_t-y_{t-m}\\) élimine une saisonnalité de période \\(m\\), comme la différence première élimine une tendance stochastique.',
+             'Un modèle SARIMA\\((p,d,q)(P,D,Q)_m\\) combine des termes d’un mois à l’autre et d’une année à l’autre ; le modèle du transport aérien, SARIMA\\((0,1,1)(0,1,1)_{12}\\), en est l’exemple type.',
+             'On choisit entre méthodes de prévision en comparant leurs erreurs sur une période de validation qui n’a pas servi à les estimer.'],
+    qcm=[('Pour une série mensuelle, \\(\\Delta_{12}\\ln y_t\\) mesure approximativement :', ['la croissance d’un mois sur l’autre', 'la croissance sur un an', 'le coefficient saisonnier', 'la tendance déterministe'], 1,
+          'Une différence de logarithmes est approximativement un taux de croissance ; ici, entre un mois et le même mois de l’année précédente.'),
+         ('Dans le modèle du transport aérien, les autocorrélations de la série doublement différenciée sont non nulles aux retards :', ['1 seulement', '12 seulement', '1, 11, 12 et 13', 'tous les retards'], 2,
+          'La série est la moyenne mobile \\(v_t+\\theta v_{t-1}+\\Theta v_{t-12}+\\theta\\Theta v_{t-13}\\) : deux valeurs ne partagent des chocs que si elles sont distantes de 1, 11, 12 ou 13 mois.'),
+         ('Un modèle mieux ajusté sur l’échantillon d’estimation prévoit nécessairement mieux.', VF, 1,
+          'Un modèle peut s’ajuster aux particularités de l’échantillon : seule une période de validation mesure la qualité de prévision.')])
+P_EN['7.4.2'] = dict(
+    retenir=['The seasonal difference \\(\\Delta_my_t=y_t-y_{t-m}\\) removes a seasonality of period \\(m\\), as the first difference removes a stochastic trend.',
+             'A SARIMA\\((p,d,q)(P,D,Q)_m\\) model combines terms from one month to the next and from one year to the next; the airline model, SARIMA\\((0,1,1)(0,1,1)_{12}\\), is the standard example.',
+             'Forecasting methods are chosen by comparing their errors on a validation period that was not used to estimate them.'],
+    qcm=[('For a monthly series, \\(\\Delta_{12}\\ln y_t\\) approximately measures:', ['month-on-month growth', 'growth over a year', 'the seasonal coefficient', 'the deterministic trend'], 1,
+          'A difference of logarithms is approximately a growth rate; here, between a month and the same month of the previous year.'),
+         ('In the airline model, the autocorrelations of the twice-differenced series are non-zero at lags:', ['1 only', '12 only', '1, 11, 12 and 13', 'all lags'], 2,
+          'The series is the moving average \\(v_t+\\theta v_{t-1}+\\Theta v_{t-12}+\\theta\\Theta v_{t-13}\\): two values only share shocks if they are 1, 11, 12 or 13 months apart.'),
+         ('A model with a better fit on the estimation sample necessarily forecasts better.', VF_EN, 1,
+          'A model can fit the peculiarities of the sample: only a validation period measures forecasting quality.')])
+FIN['7.4.2'] = [(r"""On estime le modèle du transport aérien \(\Delta\Delta_{12}\ln y_t=(1+\theta L)(1+\Theta L^{12})v_t\) sur une série mensuelle, et l'on obtient \(\widehat{\theta}=-0{,}4\) et \(\widehat{\Theta}=-0{,}6\).
+
+(a) Développer le membre de droite, puis calculer les autocorrélations d'ordres 1 et 12 de la série doublement différenciée.
+
+(b) Calculer l'autocorrélation d'ordre 13, \(\theta\Theta/\left((1+\theta^2)(1+\Theta^2)\right)\). Que vaut l'autocorrélation d'ordre 2 ?
+
+(c) Sur quatre mois de validation, les erreurs de prévision d'une méthode A valent \(10\), \(-5\), \(8\) et \(-3\), celles d'une méthode B \(2\), \(12\), \(-10\) et \(6\). Calculer la racine de l'erreur quadratique moyenne de chaque méthode et conclure.""",
+                 r"""(a) Le développement donne \(v_t+\theta v_{t-1}+\Theta v_{t-12}+\theta\Theta v_{t-13}\), soit \(v_t-0{,}4v_{t-1}-0{,}6v_{t-12}+0{,}24v_{t-13}\). Les autocorrélations valent :
+\[\rho(1)=\dfrac{\theta}{1+\theta^2}=\dfrac{-0{,}4}{1{,}16}\approx -0{,}34\qquad\rho(12)=\dfrac{\Theta}{1+\Theta^2}=\dfrac{-0{,}6}{1{,}36}\approx -0{,}44\]
+
+(b) On obtient \(0{,}24/(1{,}16\times 1{,}36)\approx 0{,}15\), et de même à l'ordre 11. L'autocorrélation d'ordre 2 est nulle : \(w_t\) et \(w_{t-2}\) ne partagent aucun choc.
+
+(c) Pour la méthode A, \(\sqrt{(100+25+64+9)/4}=\sqrt{49{,}5}\approx 7{,}0\) ; pour la méthode B, \(\sqrt{(4+144+100+36)/4}=\sqrt{71}\approx 8{,}4\). La méthode A prévoit mieux sur cette période, bien que sa plus grande erreur soit proche de celle de B : l'erreur quadratique pénalise surtout les grandes erreurs, ici le 12 et le \(-10\) de B. Quatre mois forment toutefois une base fragile, et l'on compare de préférence sur une période plus longue.""")]
+FIN_EN['7.4.2'] = [(r"""The airline model \(\Delta\Delta_{12}\ln y_t=(1+\theta L)(1+\Theta L^{12})v_t\) is estimated on a monthly series, giving \(\widehat{\theta}=-0.4\) and \(\widehat{\Theta}=-0.6\).
+
+(a) Expand the right-hand side, then compute the autocorrelations of orders 1 and 12 of the twice-differenced series.
+
+(b) Compute the autocorrelation of order 13, \(\theta\Theta/\left((1+\theta^2)(1+\Theta^2)\right)\). What is the autocorrelation of order 2?
+
+(c) Over four validation months, the forecast errors of a method A are \(10\), \(-5\), \(8\) and \(-3\), those of a method B \(2\), \(12\), \(-10\) and \(6\). Compute the root mean squared error of each method and conclude.""",
+                    r"""(a) The expansion gives \(v_t+\theta v_{t-1}+\Theta v_{t-12}+\theta\Theta v_{t-13}\), that is \(v_t-0.4v_{t-1}-0.6v_{t-12}+0.24v_{t-13}\). The autocorrelations are:
+\[\rho(1)=\dfrac{\theta}{1+\theta^2}=\dfrac{-0.4}{1.16}\approx -0.34\qquad\rho(12)=\dfrac{\Theta}{1+\Theta^2}=\dfrac{-0.6}{1.36}\approx -0.44\]
+
+(b) This gives \(0.24/(1.16\times 1.36)\approx 0.15\), and likewise at order 11. The autocorrelation of order 2 is zero: \(w_t\) and \(w_{t-2}\) share no shock.
+
+(c) For method A, \(\sqrt{(100+25+64+9)/4}=\sqrt{49.5}\approx 7.0\); for method B, \(\sqrt{(4+144+100+36)/4}=\sqrt{71}\approx 8.4\). Method A forecasts better over this period, although its largest error is close to that of B: the squared error mainly penalises large errors, here the 12 and the \(-10\) of B. Four months are, however, a fragile basis, and the comparison is preferably made over a longer period.""")]
+TITRES['7.4.2'] = ['autocorrélations du modèle du transport aérien et validation']
+TITRES_EN['7.4.2'] = ['autocorrelations of the airline model and validation']
+
+GL += [
+    ('fonction-survie', 'Fonction de survie', 'survival function', ['fonction de survie', 'courbes de survie', 'courbe de survie'], '7.3.1',
+     'Fonction \\(S(t)=\\mathbb{P}(T>t)\\), probabilité qu’une durée dépasse \\(t\\).'),
+    ('risque-instantane', 'Risque instantané', 'hazard rate', ['risque instantané', 'taux de hasard'], '7.3.1',
+     'Intensité de sortie à la date \\(t\\) pour ceux qui ne sont pas encore sortis : \\(h(t)=f(t)/S(t)\\), où \\(f\\) est la densité de la durée.'),
+    ('censure-droite', 'Censure à droite', 'right censoring', ['censure à droite', 'durées censurées', 'durée censurée'], '7.3.1',
+     'Situation où un épisode n’est pas terminé à la fin de l’observation : on sait seulement que sa durée dépasse la durée observée.'),
+    ('kaplan-meier', 'Estimateur de Kaplan-Meier', 'Kaplan-Meier estimator', ['estimateur de Kaplan-Meier', 'Kaplan-Meier'], '7.3.1',
+     'Estimateur de la fonction de survie en présence de censure : \\(\\widehat{S}(t)=\\prod_{t_j\\leq t}(1-d_j/n_j)\\), où \\(d_j\\) est le nombre de sorties et \\(n_j\\) le nombre d’individus exposés à la date \\(t_j\\).'),
+    ('modele-cox', 'Modèle de Cox', 'Cox model', ['modèle de Cox', 'modèle à risques proportionnels'], '7.3.2',
+     'Modèle semi-paramétrique d’une durée, dans lequel le risque instantané s’écrit \\(h_0(t)\\exp(\\textbf{x}_i^T\\textbf{b})\\), le risque de base \\(h_0\\) n’étant pas spécifié.'),
+    ('rapport-risques', 'Rapport des risques', 'hazard ratio', ['rapport des risques', 'rapports des risques'], '7.3.2',
+     'Facteur \\(\\exp(b_j)\\) par lequel une hausse d’une unité de \\(x_j\\) multiplie le risque instantané dans un modèle de Cox, à toute date.'),
+    ('lissage-exponentiel', 'Lissage exponentiel', 'exponential smoothing', ['lissage exponentiel'], '7.4.1',
+     'Méthode de prévision qui lisse une série par la récurrence \\(\\ell_t=\\alpha y_t+(1-\\alpha)\\ell_{t-1}\\), moyenne pondérée des observations passées de poids géométriquement décroissants.'),
+    ('holt-winters', 'Méthode de Holt-Winters', 'Holt-Winters method', ['méthode de Holt-Winters', 'Holt-Winters'], '7.4.1',
+     'Extension du lissage exponentiel qui lisse un niveau, une pente et des coefficients saisonniers, pour prévoir une série saisonnière.'),
+    ('modele-sarima', 'Modèle SARIMA', 'SARIMA model', ['modèle SARIMA', 'modèles SARIMA'], '7.4.2',
+     'Modèle ARIMA augmenté de termes saisonniers, autorégressifs et moyennes mobiles en \\(L^m\\), après une éventuelle différence saisonnière.'),
+    ('difference-saisonniere', 'Différence saisonnière', 'seasonal difference', ['différence saisonnière'], '7.4.2',
+     'Transformation \\(\\Delta_my_t=y_t-y_{t-m}\\), qui compare chaque observation à celle de la même saison de l’année précédente.'),
+]
+GL_EN += [
+    ('fonction-survie', 'Survival function', 'survival function', ['survival function', 'survival curves', 'survival curve'], '7.3.1',
+     'Function \\(S(t)=\\mathbb{P}(T>t)\\), the probability that a duration exceeds \\(t\\).'),
+    ('risque-instantane', 'Hazard rate', 'hazard rate', ['hazard rate', 'hazard rates'], '7.3.1',
+     'Intensity of exit at date \\(t\\) for those who have not yet exited: \\(h(t)=f(t)/S(t)\\), where \\(f\\) is the density of the duration.'),
+    ('censure-droite', 'Right censoring', 'right censoring', ['right censoring', 'censored durations', 'censored duration'], '7.3.1',
+     'Situation in which a spell has not ended at the end of observation: one only knows that its duration exceeds the observed duration.'),
+    ('kaplan-meier', 'Kaplan-Meier estimator', 'Kaplan-Meier estimator', ['Kaplan-Meier estimator', 'Kaplan-Meier'], '7.3.1',
+     'Estimator of the survival function in the presence of censoring: \\(\\widehat{S}(t)=\\prod_{t_j\\leq t}(1-d_j/n_j)\\), where \\(d_j\\) is the number of exits and \\(n_j\\) the number of individuals at risk at date \\(t_j\\).'),
+    ('modele-cox', 'Cox model', 'Cox model', ['Cox model', 'proportional hazards model'], '7.3.2',
+     'Semi-parametric model of a duration, in which the hazard rate is \\(h_0(t)\\exp(\\textbf{x}_i^T\\textbf{b})\\), the baseline hazard \\(h_0\\) being unspecified.'),
+    ('rapport-risques', 'Hazard ratio', 'hazard ratio', ['hazard ratio', 'hazard ratios'], '7.3.2',
+     'Factor \\(\\exp(b_j)\\) by which a one-unit rise in \\(x_j\\) multiplies the hazard rate in a Cox model, at all dates.'),
+    ('lissage-exponentiel', 'Exponential smoothing', 'exponential smoothing', ['exponential smoothing'], '7.4.1',
+     'Forecasting method that smooths a series through the recursion \\(\\ell_t=\\alpha y_t+(1-\\alpha)\\ell_{t-1}\\), a weighted mean of past observations with geometrically decreasing weights.'),
+    ('holt-winters', 'Holt-Winters method', 'Holt-Winters method', ['Holt-Winters method', 'Holt-Winters'], '7.4.1',
+     'Extension of exponential smoothing that smooths a level, a slope and seasonal coefficients, to forecast a seasonal series.'),
+    ('modele-sarima', 'SARIMA model', 'SARIMA model', ['SARIMA model', 'SARIMA models'], '7.4.2',
+     'ARIMA model augmented with seasonal terms, autoregressive and moving average in \\(L^m\\), after a possible seasonal difference.'),
+    ('difference-saisonniere', 'Seasonal difference', 'seasonal difference', ['seasonal difference'], '7.4.2',
+     'Transformation \\(\\Delta_my_t=y_t-y_{t-m}\\), which compares each observation with that of the same season of the previous year.'),
+]
+
+PY.update({
+    '7.3.1': ['import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport statsmodels.api as sm\nlung = sm.datasets.get_rdataset("lung", "survival").data\nprint(lung["status"].value_counts())  # 165 décès observés, 63 durées censurées\ndeces = (lung["status"] == 2).astype(int)\nfor s in (1, 2):  # Kaplan-Meier par sexe\n    km = sm.SurvfuncRight(lung.loc[lung["sex"] == s, "time"], deces[lung["sex"] == s])\n    print(s, km.quantile(0.5))  # Durée médiane de survie\n    print(km.surv_prob[np.searchsorted(km.surv_times, [180, 365], side="right") - 1])  # Survie à six mois et à un an\n    plt.step(km.surv_times, km.surv_prob, where="post")  # Courbes de survie\nplt.xlabel("t"); plt.ylabel("S(t)"); plt.show()\nprint(sm.duration.survdiff(lung["time"], deces, lung["sex"]))  # Test du log-rank'],
+    '7.3.2': ['import numpy as np\nimport statsmodels.api as sm\nlung = sm.datasets.get_rdataset("lung", "survival").data\nd = lung.dropna(subset=["ph.ecog"]).rename(columns={"ph.ecog": "ph_ecog"})\ndeces = (d["status"] == 2).astype(int)\ncox = sm.PHReg.from_formula("time ~ age + sex + ph_ecog", data=d, status=deces, ties="efron").fit()  # Vraisemblance partielle, approximation d\'Efron\nprint(cox.summary())  # Coefficients, rapports des risques et intervalles\nr = cox.schoenfeld_residuals  # Résidus de Schoenfeld, définis aux dates de décès\nok = deces.to_numpy() == 1\nfor j, v in enumerate(["age", "sex", "ph_ecog"]):  # Corrélation avec le temps : proche de 0 si les risques sont proportionnels\n    print(v, np.corrcoef(r[ok, j], d["time"].to_numpy()[ok])[0, 1])'],
+    '7.4.1': ['import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport statsmodels.api as sm\nfrom statsmodels.tsa.holtwinters import ExponentialSmoothing\nap = sm.datasets.get_rdataset("AirPassengers", "datasets").data\ny = pd.Series(np.log(ap["value"].to_numpy()), index=pd.date_range("1949-01", periods=144, freq="MS"))  # Logarithme : saisonnalité d\'amplitude constante\nhw = ExponentialSmoothing(y, trend="add", seasonal="add", seasonal_periods=12, initialization_method="heuristic").fit()  # Paramètres choisis par minimisation des erreurs à un pas\nprint(hw.params["smoothing_level"], hw.params["smoothing_trend"], hw.params["smoothing_seasonal"])  # Paramètres de lissage\np = hw.forecast(12)  # Prévisions de 1961\nprint(np.exp(p).round(0))  # Retour à l\'échelle des passagers\nplt.plot(np.exp(y)); plt.plot(np.exp(hw.fittedvalues)); plt.plot(np.exp(p)); plt.show()  # Série, ajustement et prévisions'],
+    '7.4.2': ['import numpy as np\nimport pandas as pd\nimport statsmodels.api as sm\nfrom statsmodels.graphics.tsaplots import plot_acf\nfrom statsmodels.stats.diagnostic import acorr_ljungbox\nfrom statsmodels.tsa.holtwinters import ExponentialSmoothing\nfrom statsmodels.tsa.statespace.sarimax import SARIMAX\nap = sm.datasets.get_rdataset("AirPassengers", "datasets").data\ny = pd.Series(np.log(ap["value"].to_numpy()), index=pd.date_range("1949-01", periods=144, freq="MS"))\nplot_acf(y.diff().diff(12).dropna(), lags=36)  # Autocorrélations de la série doublement différenciée\nsar = SARIMAX(y, order=(0, 1, 1), seasonal_order=(0, 1, 1, 12)).fit(disp=False)\nprint(sar.params)  # Coefficients theta et Theta\nprint(acorr_ljungbox(sar.resid[13:], lags=[24], model_df=2))  # Résidus : bruit blanc ?\nprint(np.exp(sar.forecast(12)).round(0))  # Prévisions de 1961\napp, test = y[:"1958-12"], np.exp(y["1959-01":])  # Estimation sur 1949-1958, validation sur 1959-1960\nf_hw = np.exp(ExponentialSmoothing(app, trend="add", seasonal="add", seasonal_periods=12, initialization_method="heuristic").fit().forecast(24))\nf_sar = np.exp(SARIMAX(app, order=(0, 1, 1), seasonal_order=(0, 1, 1, 12)).fit(disp=False).forecast(24))\nrmse = lambda f: np.sqrt(np.mean((test - f) ** 2))  # Racine de l\'erreur quadratique moyenne\nprint(rmse(f_hw), rmse(f_sar))'],
+})

@@ -65,8 +65,7 @@ TITRES = {
               ('Que faut-il, en pratique, faire figurer dans un', 'Ce que doit présenter un rapport', 'What a report should present')],
     'B.6.4': [("Puisque l'ACM n'est qu'une AFC, les relations", "Lire les graphiques d'une ACM", 'Reading the graphs of an MCA'),
               ('prop[La valeur propre est le rapport de', 'Valeurs propres et rapports de corrélation', 'Eigenvalues and correlation ratios'),
-              ('code Considérons une enquête fictive portant', 'Un exemple : une enquête auprès de ménages', 'An example: a household survey'),
-              ('Prenons un peu de hauteur, car nous voici', 'Une méthode pour chaque type de données', 'A method for each type of data')],
+              ('code Considérons une enquête fictive portant', 'Un exemple : une enquête auprès de ménages', 'An example: a household survey')],
     # B.7.2 est fusionnée dans B.7.1 (pages_site.FUSIONS) : trois parties pour la page « Classification ascendante hiérarchique »
     'B.7.1': [('Soit $n$ un entier naturel. On considère donc', 'Le problème de la classification', 'The clustering problem'),
               ('Parmi les méthodes de clustering, la', 'Le principe de la CAH et les distances entre classes', 'The principle of HAC and distances between clusters'),

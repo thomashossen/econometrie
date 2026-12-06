@@ -7,7 +7,12 @@
   var LIBTYPE = {}; Object.keys(T).forEach(function (k) { LIBTYPE[T[k]] = k; });
   var app = document.getElementById('exercices-app');
   var P = new URLSearchParams(location.search);
-  var state = { q: P.get('q') || '', seed: '', cours: P.get('cours') || TOUS, epreuve: P.get('epreuve') || TOUTES, type: P.get('type') || TOUS };
+  /* niveau de difficulté des exercices corrigés (niveaux.py) : 1, 2, 3 ou S (synthèse) */
+  var NIV = { '1': L('Facile', 'Easy'), '2': L('Intermédiaire', 'Intermediate'), '3': L('Approfondi', 'Advanced'), 'S': L('Synthèse', 'Synthesis') };
+  var PTS = { '1': '●○○', '2': '●●○', '3': '●●●', 'S': '●●●' };
+  var TOUSN = L('Tous les niveaux', 'All levels');
+  var LIBNIV = {}; Object.keys(NIV).forEach(function (k) { LIBNIV[NIV[k]] = k; });
+  var state = { q: P.get('q') || '', seed: '', cours: P.get('cours') || TOUS, epreuve: P.get('epreuve') || TOUTES, type: P.get('type') || TOUS, niveau: NIV[P.get('niveau')] || TOUSN };
   var COURS = D.cours;
   var DM = 'Data mining';
 
@@ -58,7 +63,7 @@
   });
   /* exercices corrigés des pages de cours (en bas de chaque page), y compris ceux de l'ancienne annexe A */
   (D.exercices || []).forEach(function (c) {
-    items.push({ type: 'corr', titre: c.t, notions: c.th, cours: c.cours, ep: epOfNum(c.num), meta: L('Exercice de cours · ', 'Course exercise · ') + c.n, id: c.id,
+    items.push({ type: 'corr', titre: c.t, notions: c.th, cours: c.cours, ep: epOfNum(c.num), meta: L('Exercice de cours · ', 'Course exercise · ') + c.n, id: c.id, niv: c.niv,
       href: function () { return c.u; }, action: L('Lire l’énoncé', 'Read the exercise') });
   });
   D.epreuves.forEach(function (e) {
@@ -91,6 +96,7 @@
       if (state.cours !== TOUS && COURS[it.cours] !== state.cours) return false;
       if (state.epreuve !== TOUTES && it.ep.indexOf(state.epreuve) < 0) return false;
       if (state.type !== TOUS && it.type !== LIBTYPE[state.type]) return false;
+      if (state.niveau !== TOUSN && it.niv !== LIBNIV[state.niveau]) return false;
       if (q && norm(it.titre + ' ' + it.notions + ' ' + it.meta).indexOf(q) < 0) return false;
       return true;
     });
@@ -98,7 +104,7 @@
     document.getElementById('ex-liste').innerHTML = list.length ? list.map(function (it) {
       var h = it.href(state.seed);
       return '<article class="ligne"><div style="flex:1 1 380px;min-width:0"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:4px">' +
-        '<span class="ltype" style="color:' + col[it.type] + '">' + T[it.type] + '</span><span class="lm">' + esc(it.meta) + '</span></div>' +
+        '<span class="ltype" style="color:' + col[it.type] + '">' + T[it.type] + '</span>' + (it.niv && NIV[it.niv] ? '<span class="niveau niveau-' + it.niv + '"><span class="niveau-pts" aria-hidden="true">' + PTS[it.niv] + '</span>' + NIV[it.niv] + '</span>' : '') + '<span class="lm">' + esc(it.meta) + '</span></div>' +
         '<div class="lt">' + esc(it.titre) + '</div><div class="ld">' + esc(it.notions) + '</div></div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:6px">' + it.ep.map(function (e) { return '<span class="etiq">' + esc(e) + '</span>'; }).join('') + '</div>' +
         '<div style="flex:0 1 230px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:14px">' +
@@ -121,7 +127,7 @@
     '<input type="search" id="ex-q" placeholder="' + L('Durbin-Watson, élasticité, Lagrange, ACP…', 'Durbin-Watson, elasticity, Lagrange, PCA…') + '" aria-label="' + L('Rechercher un exercice', 'Search for an exercise') + '" style="flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:16px"></label>' +
     '<label style="display:flex;align-items:center;gap:10px;border:1px solid #d6d9e0;border-radius:12px;padding:0 16px;min-height:52px;font-size:14px;color:#5f6573">Seed' +
     '<input type="text" id="ex-seed" inputmode="numeric" placeholder="' + L('aléatoire', 'random') + '" aria-label="' + L('Seed imposée', 'Fixed seed') + '" style="width:100px;border:0;outline:none;font:inherit;font-size:15px;color:#16181d"></label></div>' +
-    '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">' + chips('cours', [TOUS].concat(Object.keys(COURS).map(function (k) { return COURS[k]; }))) + chips('epreuve', epOptions) + chips('type', [TOUS, T.gen, T.flash, T.comp, T.corr]) + '</div>' +
+    '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">' + chips('cours', [TOUS].concat(Object.keys(COURS).map(function (k) { return COURS[k]; }))) + chips('epreuve', epOptions) + chips('type', [TOUS, T.gen, T.flash, T.comp, T.corr]) + chips('niveau', [TOUSN, NIV['1'], NIV['2'], NIV['3'], NIV['S']]) + '</div>' +
     '<div id="ex-compte" style="font-family:var(--sans);font-size:13px;color:#5f6573;margin-bottom:4px"></div><div id="ex-liste"></div>';
   var qi = document.getElementById('ex-q'); qi.value = state.q;
   qi.addEventListener('input', function () { state.q = qi.value; draw(); });

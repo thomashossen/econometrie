@@ -1,0 +1,76 @@
+% page B.2.4p2
+\subsubsection{La fonction de perte et la descente de gradient}
+
+Entraîner un réseau de neurones, c'est choisir ses poids. Notons $\textbf{w}$ le vecteur de tous les poids et de tous les biais du réseau, et $f(\textbf{x};\textbf{w})$ la sortie qu'il calcule pour une observation $\textbf{x}$. Comme pour tout modèle d'apprentissage supervisé, on mesure l'écart entre la prédiction et la valeur observée $y$ par une \emph{fonction de perte} $\ell$, et l'on cherche les poids qui minimisent la perte moyenne sur l'échantillon d'apprentissage :
+$$L(\textbf{w})=\dfrac{1}{n}\sum_{i=1}^{n}\ell\left(y_i,f(\textbf{x}_i;\textbf{w})\right)$$
+Pour une régression, la perte usuelle est le carré de l'écart, $\ell(y,\widehat{y})=(y-\widehat{y})^2$. Pour une classification à deux classes, la sortie est une probabilité $p=f(\textbf{x};\textbf{w})$, donnée par une sigmoïde, et l'on utilise l'\emph{entropie croisée} :
+$$\ell(y,p)=-\left[y\ln(p)+(1-y)\ln(1-p)\right]$$
+Elle vaut $-\ln(p)$ si $y=1$ et $-\ln(1-p)$ si $y=0$ : elle est nulle lorsque le réseau attribue une probabilité 1 à la bonne classe, et elle croît sans limite lorsqu'il se trompe avec assurance. On reconnaît l'opposé de la log-vraisemblance du modèle logit : minimiser l'entropie croisée, c'est maximiser la vraisemblance.
+
+Contrairement aux moindres carrés, ce programme n'a pas de solution explicite, car la perte d'un réseau dépend des poids de façon non linéaire, à travers les fonctions d'activation. On le résout par un algorithme itératif, la \emph{descente de gradient}. Le gradient $\nabla L(\textbf{w})$ indique la direction dans laquelle la perte augmente le plus vite ; on fait donc un petit pas dans la direction opposée :
+$$\textbf{w}\leftarrow\textbf{w}-\eta\,\nabla L(\textbf{w})$$
+Le réel $\eta>0$ est le \emph{taux d'apprentissage}, et l'on répète ce pas jusqu'à ce que la perte ne diminue plus. Son choix est délicat, comme le montre le cas le plus simple, celui de la perte $L(w)=w^2$, de gradient $2w$, pour laquelle un pas donne $w\leftarrow(1-2\eta)w$. Avec $\eta=0{,}1$, le poids est multiplié par $0{,}8$ à chaque itération et converge lentement vers le minimum 0 ; avec $\eta=0{,}5$, il l'atteint en un pas ; avec $\eta=1{,}5$, il est multiplié par $-2$ et diverge en oscillant. Un taux trop faible rend l'apprentissage interminable, un taux trop fort le fait diverger.
+
+En pratique, calculer le gradient sur tout l'échantillon à chaque pas coûte cher lorsque $n$ se compte en millions. La \emph{descente de gradient stochastique} (SGD) le remplace par le gradient calculé sur un petit lot d'observations tirées au hasard, de quelques dizaines à quelques centaines : chaque pas est moins précis, mais beaucoup plus rapide, et le bruit ainsi introduit aide même à quitter les zones où la perte est presque plate. Un passage complet sur l'échantillon s'appelle une \emph{époque}.
+
+\subsubsection{La rétropropagation du gradient}
+
+Reste à calculer le gradient, c'est-à-dire la dérivée de la perte par rapport à chacun des poids, qui se comptent par milliers ou par milliards. La \emph{rétropropagation} (\emph{backpropagation}) le fait en appliquant la règle de dérivation des fonctions composées, couche par couche, de la sortie vers l'entrée. Le calcul se déroule en deux temps. La \emph{propagation avant} calcule, pour une observation, les sorties de toutes les couches jusqu'à la prédiction et à la perte. La \emph{propagation arrière} calcule ensuite, pour chaque neurone, une erreur $\delta$, qui mesure la sensibilité de la perte à l'entrée de ce neurone. À la sortie, pour une sigmoïde associée à l'entropie croisée, cette erreur vaut simplement $\delta=p-y$ ; pour un neurone caché, elle s'obtient en multipliant les erreurs des neurones de la couche suivante par les poids qui les relient, puis par la dérivée de la fonction d'activation. La dérivée de la perte par rapport à un poids est alors le produit de l'erreur du neurone d'arrivée par l'activation du neurone de départ.
+
+Un exemple minimal montre le mécanisme. Le réseau reçoit une entrée $x$ ; il a un neurone caché d'activation ReLU, $h=\max(0,w_1x)$, et une sortie sigmoïde, $p=\sigma(w_2h+b)$, avec $\sigma(z)=1/(1+e^{-z})$. Les poids valent initialement $w_1=0{,}5$, $w_2=1$ et $b=-1$, et l'on présente l'observation $x=2$, de classe $y=1$.
+\begin{itemize}
+\item \textsc{Propagation avant.} On a $h=\max(0;0{,}5\times 2)=1$, puis $p=\sigma(1\times 1-1)=\sigma(0)=0{,}5$, d'où une perte $-\ln(0{,}5)\approx 0{,}693$.
+\item \textsc{Propagation arrière.} L'erreur de sortie vaut $\delta=p-y=-0{,}5$, d'où les dérivées $\partial\ell/\partial w_2=\delta h=-0{,}5$ et $\partial\ell/\partial b=\delta=-0{,}5$. L'erreur du neurone caché vaut $\delta w_2$, multipliée par la dérivée de ReLU, égale à 1 puisque $w_1x>0$ : on trouve $-0{,}5$, d'où $\partial\ell/\partial w_1=-0{,}5\times x=-1$.
+\item \textsc{Mise à jour.} Avec $\eta=0{,}5$, les poids deviennent $w_1=0{,}5+0{,}5=1$, $w_2=1+0{,}25=1{,}25$ et $b=-1+0{,}25=-0{,}75$. La nouvelle propagation avant donne $h=2$ et $p=\sigma(1{,}75)\approx 0{,}852$ : la perte tombe à $-\ln(0{,}852)\approx 0{,}160$.
+\end{itemize}
+Un seul pas a rapproché la prédiction de la bonne classe, en augmentant les trois poids. Tous les poids d'un réseau profond sont mis à jour de la même façon, la propagation arrière réutilisant à chaque couche les erreurs déjà calculées à la couche suivante : le gradient complet ne coûte pas beaucoup plus qu'une propagation avant. C'est cette économie qui rend possible l'entraînement de réseaux à des millions de poids. Elle a une limite : avec la sigmoïde, dont la dérivée ne dépasse pas $0{,}25$, les erreurs sont multipliées par de petits nombres d'une couche à l'autre et s'évanouissent dans les premières couches. C'est l'une des raisons du succès de ReLU, dont la dérivée vaut 1 sur les valeurs positives.
+
+\subsubsection{Un neurone entraîné pas à pas}
+
+\begin{code}
+Programmons la descente de gradient pour le réseau le plus simple qui soit : un seul neurone, d'activation sigmoïde, qui distingue les iris versicolor des iris virginica d'après la longueur et la largeur de leurs pétales. Les deux variables sont réduites, ce qui accélère la convergence, et une colonne de 1 porte le biais.
+
+\begin{lstlisting}[firstnumber = 1]
+data(iris)
+d <- iris[iris$Species != "setosa", ]                       # Versicolor et virginica
+X <- cbind(1, scale(d$Petal.Length), scale(d$Petal.Width))  # Constante et variables réduites
+y <- as.numeric(d$Species == "virginica")                   # 1 pour virginica
+sigmoide <- function(z) 1 / (1 + exp(-z))
+entrainer <- function(eta, iterations = 300) {
+  w <- c(0, 0, 0); perte <- numeric(iterations)
+  for (t in 1:iterations) {
+    p <- as.vector(sigmoide(X %*% w))                       # Propagation avant
+    perte[t] <- -mean(y * log(p) + (1 - y) * log(1 - p))    # Entropie croisée
+    w <- w - eta * as.vector(t(X) %*% (p - y)) / length(y)  # Pas de descente de gradient
+  }
+  list(w = w, perte = perte)
+}
+\end{lstlisting}
+
+Pour un neurone sigmoïde et l'entropie croisée, le gradient de la perte moyenne s'écrit $\textbf{X}^T(\textbf{p}-\textbf{y})/n$ : c'est la ligne 11. On entraîne le neurone avec trois taux d'apprentissage, puis on compare les poids obtenus aux estimations d'un modèle logit.
+
+\begin{lstlisting}[firstnumber = 15]
+lent <- entrainer(0.05); moyen <- entrainer(0.5); rapide <- entrainer(5)
+plot(lent$perte, type = "l", lty = 3, ylim = c(0, 0.7), xlab = "t", ylab = "L(w)")
+lines(moyen$perte, lty = 2); lines(rapide$perte)            # Trois taux d'apprentissage
+round(rapide$w, 3)                                          # Poids appris
+round(coef(glm(y ~ X[, 2] + X[, 3], family = binomial)), 3) # Estimations du logit
+\end{lstlisting}
+\end{code}
+
+\begin{center}
+\includegraphics[width=12cm]{00_images/dm_nn_apprentissage}
+\end{center}
+
+Les trois courbes partent de la même perte, $\ln(2)\approx 0{,}693$, puisque des poids nuls donnent $p=0{,}5$ pour toutes les fleurs. Avec $\eta=0{,}05$, la perte décroît lentement et vaut encore $0{,}174$ après 300 itérations ; avec $\eta=0{,}5$, elle atteint $0{,}109$ ; avec $\eta=5$, elle se stabilise en quelques dizaines d'itérations à $0{,}103$. Les poids appris, $0{,}467$, $4{,}723$ et $4{,}426$, sont presque ceux du logit, $0{,}468$, $4{,}751$ et $4{,}437$ : un neurone sigmoïde entraîné à minimiser l'entropie croisée n'est autre qu'un modèle logit, estimé par descente de gradient plutôt que par l'algorithme de Newton. Sa frontière de décision, où $p=0{,}5$, est la droite tracée à droite ; elle classe correctement 94~\% des 100 fleurs. Un réseau à couches cachées s'entraîne exactement de la même façon, la rétropropagation fournissant le gradient que la ligne 11 calcule ici directement.
+
+\subsubsection{Taux d'apprentissage, époques et régularisation}
+
+Entraîner un réseau demande de régler plusieurs hyperparamètres, qui ne sont pas appris par la descente de gradient mais choisis, le plus souvent par validation croisée.
+\begin{itemize}
+\item \textsc{Le taux d'apprentissage.} Il se choisit par essais, sur une échelle logarithmique ($10^{-1}$, $10^{-2}$, $10^{-3}$\ldots), et on le fait souvent décroître au fil de l'apprentissage. Les variantes modernes de la descente de gradient, comme Adam, adaptent un taux propre à chaque poids, ce qui rend l'apprentissage moins sensible à ce choix.
+\item \textsc{Le nombre d'itérations.} Un réseau assez grand peut apprendre l'échantillon d'apprentissage par cœur : la perte d'apprentissage continue de baisser, mais la perte mesurée sur un échantillon de validation remonte. L'\emph{arrêt précoce} interrompt l'apprentissage au moment où la perte de validation est minimale.
+\item \textsc{La régularisation.} On ajoute à la perte une pénalité sur la taille des poids, $\lambda\sum_jw_j^2$, comme dans la régression ridge : les poids sont rapprochés de 0, et le réseau produit une fonction plus régulière, moins sensible au bruit de l'échantillon. Le \emph{dropout}, propre aux réseaux profonds, désactive au hasard une partie des neurones à chaque pas, ce qui empêche le réseau de s'appuyer sur quelques neurones seulement.
+\item \textsc{L'initialisation.} Les poids de départ sont tirés au hasard, et non pris nuls : si tous les neurones cachés partaient des mêmes poids, ils recevraient les mêmes gradients et resteraient identiques. La perte d'un réseau n'étant pas convexe, deux initialisations peuvent conduire à deux minimums différents ; on fixe donc la graine du générateur aléatoire pour rendre les résultats reproductibles.
+\end{itemize}
+Ces réglages éclairent les paramètres de \texttt{nnet} utilisés à la page précédente : \texttt{size} fixe le nombre de neurones de la couche cachée, \texttt{decay} la pénalité $\lambda$ sur les poids, et \texttt{maxit} le nombre maximal d'itérations de l'algorithme d'optimisation, qui joue en partie le rôle d'un arrêt précoce.

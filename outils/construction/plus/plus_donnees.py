@@ -596,7 +596,7 @@ _fiche('EA.3.5',
         ('If the Hausman test rejects the null hypothesis, one keeps:', ['random effects', 'fixed effects', 'pooled least squares', 'no model'], 1,
          'Rejection signals a correlation between the individual effect and the regressors: only fixed effects remain consistent.')])
 
-_fiche('7.3',
+_fiche('7.5',
        ['Un comptage appelle un modèle de Poisson, ou binomial négatif en cas de surdispersion ; une variable nulle pour une partie de la population, un modèle Tobit ; une variable observée sur un sous-échantillon sélectionné, un modèle de Heckman.',
         'Une variable qualitative à plusieurs modalités appelle un logit multinomial, ou un logit ordonné si ses modalités sont ordonnées.',
         'La régression quantile décrit toute la distribution conditionnelle ; le bootstrap estime la précision d’un estimateur sans formule.'],
@@ -945,3 +945,34 @@ PY['A.5.1p4'] = [
     'from scipy import stats\nplt.scatter(reg.fittedvalues, reg.resid)                            # Résidus et valeurs prédites\nplt.axhline(0, linestyle="--")                                      # Droite horizontale en 0\nplt.xlabel("Valeurs prédites"); plt.ylabel("Résidus"); plt.show()\nstats.probplot(reg.resid, dist="norm", plot=plt); plt.show()        # Diagramme quantile-quantile',
     'plt.hist(jo["Medals"], bins=30); plt.xlabel("Medals")\nplt.savefig("histogramme.png", dpi=150, bbox_inches="tight")        # Export au format PNG\nplt.close()                                                         # Fermeture de la figure',
 ]
+
+
+# ---------------------------------------------------------------------------- data mining 2.5.2 (décembre 2026)
+# apprentissage d'un réseau de neurones : un neurone sigmoïde entraîné par descente de gradient (deux codes R)
+PY['B.2.4p2'] = [
+    """import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+iris = load_iris(as_frame=True).frame
+d = iris[iris["target"] != 0]                               # Versicolor et virginica
+z = d[["petal length (cm)", "petal width (cm)"]]
+z = (z - z.mean()) / z.std()                                # Variables réduites
+X = np.column_stack([np.ones(len(d)), z])                   # Constante et variables réduites
+y = (d["target"] == 2).astype(float).values                 # 1 pour virginica
+def sigmoide(v):
+    return 1 / (1 + np.exp(-v))
+def entrainer(eta, iterations=300):
+    w = np.zeros(3); perte = np.zeros(iterations)
+    for t in range(iterations):
+        p = sigmoide(X @ w)                                 # Propagation avant
+        perte[t] = -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))  # Entropie croisée
+        w = w - eta * X.T @ (p - y) / len(y)                # Pas de descente de gradient
+    return w, perte""",
+    """import statsmodels.api as sm
+(w1, p1), (w2, p2), (w3, p3) = [entrainer(eta) for eta in (0.05, 0.5, 5)]
+plt.plot(p1, ":"); plt.plot(p2, "--"); plt.plot(p3)         # Trois taux d'apprentissage
+plt.xlabel("t"); plt.ylabel("L(w)"); plt.show()
+print(w3.round(3))                                          # Poids appris
+print(sm.Logit(y, X).fit(disp=0).params.round(3))           # Estimations du logit""",
+]
+

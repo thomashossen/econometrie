@@ -1,6 +1,6 @@
 \chapter{Compléments}
 
-Les chapitres précédents reposent sur le modèle linéaire, estimé par les moindres carrés, et sur des écarts-types obtenus par des formules. Ce chapitre présente six outils qui prolongent ce cadre. Les quatre premiers traitent des variables expliquées dont la nature interdit le modèle linéaire : les nombres d'événements, les variables censurées, les variables observées seulement pour une partie de l'échantillon et les variables qualitatives à plus de deux modalités. Les deux derniers changent l'objet ou la méthode de l'inférence : la régression quantile décrit toute la distribution conditionnelle et non sa seule moyenne, et le bootstrap estime la précision d'un estimateur lorsqu'aucune formule n'est disponible ou fiable. Tous les exemples s'appuient sur des bases de données classiques, distribuées avec les packages \texttt{AER}, \texttt{MASS} et \texttt{quantreg} de R.
+Les chapitres précédents reposent sur le modèle linéaire, estimé par les moindres carrés, et sur des écarts-types obtenus par des formules. Ce chapitre présente des outils qui prolongent ce cadre. Les quatre premiers traitent des variables expliquées dont la nature interdit le modèle linéaire : les nombres d'événements, les variables censurées, les variables observées seulement pour une partie de l'échantillon et les variables qualitatives à plus de deux modalités. Les deux suivants changent l'objet ou la méthode de l'inférence : la régression quantile décrit toute la distribution conditionnelle et non sa seule moyenne, et le bootstrap estime la précision d'un estimateur lorsqu'aucune formule n'est disponible ou fiable. Les modèles de durée traitent ensuite les variables qui mesurent un temps, souvent censurées, et le lissage exponentiel et les modèles SARIMA prévoient les séries saisonnières. Tous les exemples s'appuient sur des bases de données classiques, distribuées avec R ou avec ses packages \texttt{AER}, \texttt{MASS}, \texttt{quantreg} et \texttt{survival}.
 
 \section{Variables dépendantes limitées et sélection}
 
@@ -551,9 +551,270 @@ boot.ci(b2, type = "perc")
 La médiane du revenu vaut 884 francs, avec un écart-type bootstrap de 25 et un intervalle des percentiles à 95~\% de $[830\,;\,927]$. Pour la pente, l'écart-type usuel vaut 0,014 et celui du bootstrap des résidus aussi : tous deux supposent l'homoscédasticité. L'écart-type de White vaut 0,052, et celui du bootstrap des couples 0,051 : ils sont plus de trois fois plus grands. Comme l'a montré la régression quantile, la dispersion des dépenses croît avec le revenu ; les écarts-types usuels sous-estiment donc fortement l'incertitude, et l'intervalle des percentiles du bootstrap des couples, $[0{,}41\,;\,0{,}59]$, est le bon ordre de grandeur.
 \end{code}
 
+\section{Modèles de durée}
+
+De nombreuses variables économiques sont des durées : la durée d'un épisode de chômage, la durée de vie d'une entreprise, le délai avant le remboursement anticipé d'un prêt ou avant le départ d'un client. Elles posent deux difficultés que le modèle linéaire ne sait pas traiter. D'une part, elles sont positives et souvent très asymétriques. D'autre part, et surtout, elles sont souvent \emph{censurées} : à la date où l'on arrête l'observation, une partie des épisodes n'est pas terminée, et l'on sait seulement que leur durée dépasse la durée observée. Retirer ces observations, ou les traiter comme des durées achevées, biaise toute estimation. La page \lien{7.3.1} présente les outils de base de l'analyse des durées, la fonction de survie et le risque instantané, puis l'estimateur de Kaplan-Meier, qui tient compte de la censure sans hypothèse sur la loi des durées. La page \lien{7.3.2} présente le modèle à risques proportionnels de \citet{Cox1972}, qui mesure l'effet de variables explicatives sur le risque, à la manière d'une régression.
+
+\subsection{Durées, censure et estimateur de Kaplan-Meier}
+
+\subsubsection{Fonction de survie, risque instantané et censure}
+
+On note $T\geq 0$ la durée étudiée, par exemple le nombre de jours passés au chômage. Plutôt que sa fonction de répartition, on décrit sa loi par deux fonctions plus parlantes.
+
+\begin{defi}[Fonction de survie et risque instantané]
+La \emph{fonction de survie} de $T$ est $S(t):=\mathbb{P}(T>t)$, probabilité que l'épisode dure plus de $t$. Si $T$ a une densité $f$, son \emph{risque instantané}, ou taux de hasard, est :
+$$h(t):=\lim_{\mathrm{d}t\to 0}\dfrac{\mathbb{P}\left(t\leq T<t+\mathrm{d}t\,|\,T\geq t\right)}{\mathrm{d}t}=\dfrac{f(t)}{S(t)}$$
+\end{defi}
+
+Le risque instantané mesure l'intensité de sortie à la date $t$ pour ceux qui n'en sont pas encore sortis : $h(t)\,\mathrm{d}t$ est approximativement la probabilité de retrouver un emploi entre $t$ et $t+\mathrm{d}t$ pour un chômeur qui l'est encore en $t$. Il dit si les chances de sortie augmentent ou diminuent avec l'ancienneté de l'épisode, ce qui intéresse souvent davantage l'économiste que la durée moyenne.
+
+\begin{prop}[Lien entre survie et risque]
+Le risque instantané détermine la fonction de survie :
+$$S(t)=\exp\left(-\int_0^th(s)\,\mathrm{d}s\right)$$
+\end{prop}
+
+\begin{proof}
+Comme $S'(t)=-f(t)$, on a $h(t)=-S'(t)/S(t)=-\left(\ln S\right)'(t)$. En intégrant entre 0 et $t$, et puisque $S(0)=1$, on obtient $\ln S(t)=-\int_0^th(s)\,\mathrm{d}s$.
+\end{proof}
+
+Le cas le plus simple est celui d'un risque constant, $h(t)=\lambda$ : la survie vaut alors $S(t)=\ee^{-\lambda t}$, la durée suit une loi exponentielle, et la durée moyenne vaut $1/\lambda$. Avec un risque de sortie de 10~\% par mois, la durée moyenne du chômage serait de 10 mois. Un risque décroissant avec l'ancienneté traduit au contraire une dépendance à la durée : plus un chômeur l'est depuis longtemps, moins il a de chances d'en sortir, que ce soit parce que ses compétences se déprécient ou parce que les recruteurs se méfient des longues périodes d'inactivité.
+
+La \emph{censure à droite} survient lorsque l'épisode n'est pas terminé à la fin de l'observation, ou que l'individu quitte l'échantillon avant la fin : on observe alors $\min(T,C)$, où $C$ est la date de censure, et l'indicatrice $\delta=\Ind_{\{T\leq C\}}$, qui vaut 1 si la fin de l'épisode est observée. On suppose dans toute la suite que la censure est \emph{non informative} : conditionnellement aux variables explicatives, la date de censure est indépendante de la durée. Ce serait faux si, par exemple, les chômeurs qui quittent l'enquête étaient ceux qui avaient trouvé un emploi.
+
+\subsubsection{L'estimateur de Kaplan-Meier}
+
+L'estimateur de \citet{KaplanMeier1958} repose sur une idée simple : survivre au-delà de $t$, c'est survivre à chacune des dates de sortie observées avant $t$. On note $t_1<t_2<\cdots$ les dates distinctes où au moins une sortie est observée, $d_j$ le nombre de sorties à la date $t_j$, et $n_j$ le nombre d'individus encore exposés juste avant $t_j$, c'est-à-dire ni sortis ni censurés avant cette date.
+
+\begin{defi}[Estimateur de Kaplan-Meier]
+L'estimateur de Kaplan-Meier de la fonction de survie est :
+$$\widehat{S}(t)=\prod_{j\,:\,t_j\leq t}\left(1-\dfrac{d_j}{n_j}\right)$$
+\end{defi}
+
+Chaque facteur $1-d_j/n_j$ estime la probabilité de ne pas sortir à la date $t_j$ pour ceux qui y sont encore exposés. Un individu censuré contribue au dénominateur $n_j$ de toutes les dates de sortie qui précèdent sa censure, puis disparaît : on utilise toute l'information qu'il apporte, sans rien supposer de ce qui suit. En l'absence de censure, l'estimateur se réduit à la part des individus dont la durée dépasse $t$, la fonction de survie empirique.
+
+\begin{appli}
+Six patients ont des durées de 3, 5, 6, 6, 8 et 10 mois, les durées 5 et 10 étant censurées. À 3 mois, 6 patients sont exposés et un décède : $\widehat{S}(3)=5/6\approx 0{,}833$. Le patient censuré à 5 mois quitte l'ensemble des exposés. À 6 mois, 4 patients sont exposés et deux décèdent : $\widehat{S}(6)=0{,}833\times 2/4\approx 0{,}417$. À 8 mois, 2 patients sont exposés et un décède : $\widehat{S}(8)=0{,}417\times 1/2\approx 0{,}208$. La survie estimée passe sous 0,5 à 6 mois : c'est la médiane estimée. Si l'on avait traité les deux durées censurées comme des décès, on aurait sous-estimé la survie, puisque ces patients ont vécu au moins 5 et 10 mois.
+\end{appli}
+
+On compare deux courbes de survie par le \emph{test du log-rank}. À chaque date de sortie, on calcule le nombre de sorties qu'on attendrait dans le premier groupe si les deux groupes avaient la même survie, compte tenu des effectifs exposés ; la statistique cumule les écarts entre sorties observées et attendues, et suit approximativement une loi du $\chi^2$ à un degré de liberté sous l'hypothèse d'égalité des survies.
+
+\subsubsection{Mise en pratique : la survie au cancer du poumon}
+
+\begin{code}
+Le jeu de données \texttt{lung} du package \texttt{survival} décrit 228 patients atteints d'un cancer du poumon avancé : la durée de survie en jours (\texttt{time}), l'indicatrice de décès observé (\texttt{status}, qui vaut 2 en cas de décès et 1 en cas de censure), l'âge, le sexe (1 pour un homme, 2 pour une femme) et l'état général évalué par le médecin (\texttt{ph.ecog}, de 0 à 4). On estime les courbes de survie par sexe et on les compare :
+
+\begin{lstlisting}
+library(survival) # Fonctions Surv, survfit, survdiff et coxph
+table(lung$status) # 165 décès observés, 63 durées censurées
+km <- survfit(Surv(time, status) ~ sex, data = lung) # Kaplan-Meier par sexe
+km # Effectifs, décès et durée médiane de survie
+summary(km, times = c(180, 365)) # Survie à six mois et à un an
+plot(km, lty = 1:2, xlab = "t", ylab = "S(t)") # Courbes de survie
+survdiff(Surv(time, status) ~ sex, data = lung) # Test du log-rank
+\end{lstlisting}
+\end{code}
+
+\begin{center}
+\includegraphics[width=12cm]{00_images/cp_km_lung}
+\end{center}
+
+Sur les 228 patients, 165 décès sont observés et 63 durées sont censurées. La durée médiane de survie vaut 270 jours pour les hommes et 426 jours pour les femmes. À un an, la survie estimée atteint 33,6~\% chez les hommes et 52,6~\% chez les femmes. Le test du log-rank donne une statistique de 10,3, pour une $p$-value de 0,001 : on rejette l'égalité des courbes de survie. Cette comparaison ne tient toutefois compte d'aucune autre caractéristique des patients : si les femmes de l'échantillon étaient en moyenne en meilleur état général, une partie de l'écart lui serait due. Le modèle de Cox permet de raisonner à caractéristiques données.
+
+\subsection{Le modèle à risques proportionnels de Cox}
+
+\subsubsection{Le modèle et l'hypothèse de proportionnalité}
+
+Pour mesurer l'effet de variables explicatives sur une durée, on pourrait régresser son logarithme sur ces variables. La censure l'interdit, et l'on préfère modéliser le risque instantané, qui décrit directement l'intensité de sortie.
+
+\begin{defi}[Modèle de Cox]
+Le modèle à risques proportionnels suppose que le risque instantané de l'individu $i$, de variables explicatives $\textbf{x}_i$ sans constante, s'écrit :
+$$h(t\,|\,\textbf{x}_i)=h_0(t)\exp\left(\textbf{x}_i^T\textbf{b}\right)$$
+où $h_0$, le \emph{risque de base}, est une fonction positive quelconque, laissée non spécifiée.
+\end{defi}
+
+Le modèle est semi-paramétrique : il ne suppose aucune forme pour l'évolution du risque avec le temps, mais il impose que les variables explicatives le multiplient par un facteur constant. Le rapport des risques de deux individus, $\exp\left((\textbf{x}_i-\textbf{x}_k)^T\textbf{b}\right)$, ne dépend pas de $t$ : c'est l'hypothèse de \emph{proportionnalité des risques}.
+
+\begin{prop}[Interprétation des coefficients]
+À autres variables données, une hausse d'une unité de $x_j$ multiplie le risque instantané, à toute date, par $\exp(b_j)$, appelé \emph{rapport des risques} (\emph{hazard ratio}). La fonction de survie devient $S(t\,|\,\textbf{x}_i)=S_0(t)^{\exp\left(\textbf{x}_i^T\textbf{b}\right)}$, où $S_0$ est la survie de base.
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Rapport des risques.} Si $x_j$ augmente d'une unité, l'exposant augmente de $b_j$ et le risque est multiplié par $\exp(b_j)$, quel que soit $t$.
+\item \textsc{Survie.} D'après le lien entre survie et risque, $S(t\,|\,\textbf{x}_i)=\exp\left(-\exp\left(\textbf{x}_i^T\textbf{b}\right)\int_0^th_0(s)\,\mathrm{d}s\right)=S_0(t)^{\exp\left(\textbf{x}_i^T\textbf{b}\right)}$.
+\end{itemize}
+\end{proof}
+
+Un rapport des risques de 0,8 signifie que le risque est inférieur de 20~\% à toute date : la sortie est plus lente, et la durée plus longue. Le coefficient ne mesure donc pas un effet sur la durée elle-même, mais sur l'intensité de sortie, ce qu'il faut garder à l'esprit en le commentant.
+
+\subsubsection{La vraisemblance partielle}
+
+\citet{Cox1972} montre que l'on peut estimer $\textbf{b}$ sans connaître $h_0$. À chaque date $t_j$ où un individu sort, on compare cet individu à l'ensemble $R_j$ des individus encore exposés. Sachant qu'exactement une sortie a lieu en $t_j$, la probabilité qu'il s'agisse de l'individu $i_j$ effectivement sorti vaut :
+$$\dfrac{h_0(t_j)\exp\left(\textbf{x}_{i_j}^T\textbf{b}\right)}{\sum_{k\in R_j}h_0(t_j)\exp\left(\textbf{x}_k^T\textbf{b}\right)}=\dfrac{\exp\left(\textbf{x}_{i_j}^T\textbf{b}\right)}{\sum_{k\in R_j}\exp\left(\textbf{x}_k^T\textbf{b}\right)}$$
+Le risque de base se simplifie. La \emph{vraisemblance partielle} est le produit de ces probabilités sur toutes les dates de sortie ; on la maximise numériquement, comme une vraisemblance ordinaire, et l'estimateur obtenu est convergent et asymptotiquement normal. Les individus censurés interviennent dans les ensembles d'exposés $R_j$ tant qu'ils sont observés, ce qui est la façon correcte de tenir compte de la censure. Lorsque plusieurs sorties ont lieu à la même date, on utilise une approximation, celle d'Efron étant la plus courante.
+
+\begin{appli}
+Trois patients sont exposés à la date du premier décès : un homme de risque relatif $\ee^{0}=1$ et deux femmes de risque relatif $\ee^{b}$, où $b$ est le coefficient de l'indicatrice « femme ». Si c'est l'homme qui décède, la contribution à la vraisemblance partielle vaut $1/(1+2\ee^{b})$. Avec $b=-0{,}55$, $\ee^{b}\approx 0{,}58$ et cette contribution vaut $1/2{,}16\approx 0{,}46$ : un peu moins de la moitié, alors qu'un tirage au hasard parmi les trois patients donnerait un tiers.
+\end{appli}
+
+Comme dans tout modèle estimé par le maximum de vraisemblance, on teste la nullité d'un coefficient par sa statistique de Wald, et celle de plusieurs coefficients par le rapport de vraisemblance. On vérifie l'hypothèse de proportionnalité par les résidus de Schoenfeld : si l'effet d'une variable varie avec le temps, ses résidus évoluent avec $t$, ce que teste la fonction \texttt{cox.zph}. En cas de non-proportionnalité, on peut stratifier le risque de base selon la variable en cause, ou laisser son effet dépendre du temps.
+
+\subsubsection{Mise en pratique : âge, sexe et état général}
+
+\begin{code}
+On reprend les patients du jeu \texttt{lung}, et l'on estime l'effet de l'âge, du sexe et de l'état général sur le risque de décès, avant de vérifier l'hypothèse de proportionnalité :
+
+\begin{lstlisting}
+library(survival)
+cox <- coxph(Surv(time, status) ~ age + sex + ph.ecog, data = lung) # Vraisemblance partielle, approximation d'Efron
+summary(cox) # Coefficients, rapports des risques et intervalles
+cox.zph(cox) # Test de proportionnalité des risques
+\end{lstlisting}
+\end{code}
+
+L'estimation porte sur 227 patients et 164 décès, un patient sans évaluation de son état général étant écarté. Le coefficient du sexe vaut $-0{,}553$, avec une erreur-type de 0,168, soit un rapport des risques de 0,575 et un intervalle de confiance à 95~\% de $[0{,}41\,;\,0{,}80]$ : à âge et état général donnés, le risque de décès des femmes est inférieur de 42~\% à celui des hommes, à toute date. Chaque point supplémentaire de l'échelle d'état général multiplie le risque par 1,59, avec un intervalle de $[1{,}27\,;\,1{,}99]$. L'âge, dont le rapport des risques vaut 1,011 par année, n'est pas significatif ($p=0{,}23$) une fois l'état général pris en compte. Le test de rapport de vraisemblance de nullité jointe des trois coefficients vaut 30,5 pour 3 degrés de liberté. Le test de proportionnalité ne rejette l'hypothèse pour aucune variable, et donne une $p$-value globale de 0,22 : le modèle à risques proportionnels est acceptable.
+
+L'écart entre les sexes reste net à caractéristiques données : il ne s'expliquait pas par une différence d'état général. Le modèle ne dit rien de la forme du risque de base, ce qui est sa force, car aucune hypothèse arbitraire n'est faite sur l'évolution du risque avec le temps ; si l'on veut prévoir des durées, on estime en plus la survie de base, qui se déduit des données une fois $\textbf{b}$ estimé.
+
+\section{Saisonnalité et lissage exponentiel}
+
+Les séries mensuelles ou trimestrielles présentent souvent une saisonnalité : les ventes de jouets culminent en décembre, la consommation d'électricité en hiver, le trafic aérien en été. Le chapitre sur les séries temporelles a présenté les modèles ARIMA pour des séries sans saisonnalité. Cette section présente deux familles de méthodes de prévision adaptées aux séries saisonnières. La page \lien{7.4.1} présente le lissage exponentiel, qui prévoit à partir de moyennes pondérées des observations passées, dont les poids décroissent géométriquement, et son extension saisonnière, la méthode de \citet{Winters1960}. La page \lien{7.4.2} présente les modèles SARIMA, qui ajoutent aux modèles ARIMA des termes saisonniers, dans la démarche de \citet{BoxJenkins1970}. Les deux familles sont appliquées à la même série, le nombre mensuel de passagers des lignes aériennes internationales de 1949 à 1960, puis comparées sur leurs prévisions.
+
+\subsection{Lissage exponentiel et méthode de Holt-Winters}
+
+\subsubsection{Le lissage exponentiel simple}
+
+Pour prévoir une série sans tendance ni saisonnalité, une idée naturelle est de faire la moyenne des observations passées, en donnant plus de poids aux plus récentes. Le lissage exponentiel le fait par une récurrence.
+
+\begin{defi}[Lissage exponentiel simple]
+Pour un paramètre $\alpha\in\,]0,1]$, le niveau lissé est défini par :
+$$\ell_t=\alpha y_t+(1-\alpha)\ell_{t-1}$$
+et la prévision de $y_{t+h}$ faite en $t$ vaut $\widehat{y}_{t+h|t}=\ell_t$ pour tout horizon $h$.
+\end{defi}
+
+\begin{prop}[Poids géométriques]
+Le niveau lissé est une moyenne pondérée des observations passées :
+$$\ell_t=\alpha\dsum{k=0}{t-1}(1-\alpha)^ky_{t-k}+(1-\alpha)^t\ell_0$$
+\end{prop}
+
+\begin{proof}
+On remplace $\ell_{t-1}$ par $\alpha y_{t-1}+(1-\alpha)\ell_{t-2}$ dans la définition, puis $\ell_{t-2}$ de la même façon, et ainsi de suite jusqu'à $\ell_0$ : chaque substitution multiplie le terme restant par $1-\alpha$.
+\end{proof}
+
+Les poids décroissent géométriquement avec l'ancienneté des observations, d'où le nom de la méthode. Un $\alpha$ proche de 1 suit de près les dernières observations, au risque de prendre le bruit pour un signal ; un $\alpha$ proche de 0 lisse fortement, au risque de réagir trop lentement à un changement de niveau. On choisit $\alpha$ en minimisant la somme des carrés des erreurs de prévision à un pas, $y_t-\ell_{t-1}$, sur l'échantillon.
+
+\begin{appli}
+Une série vaut 10, 12 et 11 aux dates 1, 2 et 3, avec $\ell_0=10$ et $\alpha=0{,}5$. On obtient $\ell_1=0{,}5\times 10+0{,}5\times 10=10$, $\ell_2=0{,}5\times 12+0{,}5\times 10=11$ et $\ell_3=0{,}5\times 11+0{,}5\times 11=11$. La prévision vaut 11 à tous les horizons. Le lissage exponentiel simple prolonge un niveau, sans tendance : il convient à une série qui fluctue autour d'un niveau lentement variable.
+\end{appli}
+
+On montre que le lissage exponentiel simple donne les prévisions optimales d'un modèle ARIMA(0,1,1) : $\Delta y_t=v_t-(1-\alpha)v_{t-1}$. Les deux approches, lissage et modèles ARIMA, sont donc moins éloignées qu'il n'y paraît.
+
+\subsubsection{Tendance et saisonnalité : la méthode de Holt-Winters}
+
+\citet{Holt1957} ajoute au niveau une pente, elle-même lissée, et \citet{Winters1960} un terme saisonnier. Pour une saisonnalité de période $m$, par exemple $m=12$ pour des données mensuelles, la version additive met à jour trois composantes :
+\begin{itemize}[leftmargin=*]
+\item \textsc{Niveau.} $\ell_t=\alpha\left(y_t-s_{t-m}\right)+(1-\alpha)\left(\ell_{t-1}+b_{t-1}\right)$, moyenne de l'observation corrigée de la saison et de la prévision du niveau.
+\item \textsc{Pente.} $b_t=\beta\left(\ell_t-\ell_{t-1}\right)+(1-\beta)b_{t-1}$, moyenne de la dernière variation du niveau et de la pente précédente.
+\item \textsc{Saison.} $s_t=\gamma\left(y_t-\ell_t\right)+(1-\gamma)s_{t-m}$, moyenne de l'écart observé au niveau et du coefficient saisonnier du même mois l'année précédente.
+\end{itemize}
+La prévision à l'horizon $h$ prolonge le niveau et la pente, et ajoute le coefficient saisonnier du mois visé :
+$$\widehat{y}_{t+h|t}=\ell_t+hb_t+s_{t+h-m}\qquad\text{pour }h\leq m$$
+Les trois paramètres $\alpha$, $\beta$ et $\gamma$ règlent la rapidité avec laquelle le niveau, la pente et la saisonnalité s'adaptent ; on les choisit, comme pour le lissage simple, en minimisant les erreurs de prévision à un pas.
+
+La version additive suppose une saisonnalité d'amplitude constante. Lorsque l'amplitude croît avec le niveau de la série, on utilise la version multiplicative, où les coefficients saisonniers multiplient le niveau, ou, plus simplement, on applique la version additive au logarithme de la série : un effet saisonnier additif sur le logarithme est un effet multiplicatif sur la série.
+
+\subsubsection{Mise en pratique : le trafic aérien}
+
+\begin{code}
+La série \texttt{AirPassengers}, fournie avec R, donne le nombre mensuel de passagers des lignes aériennes internationales, en milliers, de janvier 1949 à décembre 1960. L'amplitude des variations saisonnières croît avec le niveau du trafic : on travaille sur le logarithme de la série, auquel on applique la méthode de Holt-Winters additive, puis on prévoit l'année 1961 :
+
+\begin{lstlisting}
+y <- log(AirPassengers) # Logarithme : saisonnalité d'amplitude constante
+hw <- HoltWinters(y) # Paramètres choisis par minimisation des erreurs à un pas
+round(c(hw$alpha, hw$beta, hw$gamma), 3) # Paramètres de lissage
+p <- predict(hw, n.ahead = 12, prediction.interval = TRUE) # Prévisions de 1961
+round(exp(p), 0) # Retour à l'échelle des passagers
+plot(hw, p) # Série, ajustement et prévisions
+\end{lstlisting}
+\end{code}
+
+\begin{center}
+\includegraphics[width=12cm]{00_images/cp_hw_air}
+\end{center}
+
+Le nombre mensuel de passagers varie de 104~000 à 622~000 sur la période, et sa moyenne passe de 127~000 en 1949 à 476~000 en 1960. Les paramètres retenus valent $\alpha=0{,}327$, $\beta=0{,}006$ et $\gamma=0{,}821$. La pente presque figée ($\beta$ proche de 0) traduit une croissance régulière du trafic ; la valeur élevée de $\gamma$ signale un profil saisonnier qui se modifie d'une année à l'autre, et que la méthode met à jour rapidement. Les prévisions de 1961 valent 449~000 passagers en janvier, 591~000 en juin et 482~000 en décembre, avec un pic estival comme les années précédentes. Les paramètres estimés par Python diffèrent un peu, car l'initialisation des composantes et la formulation des mises à jour ne sont pas les mêmes ; les prévisions restent très proches.
+
+\subsection{Les modèles SARIMA}
+
+\subsubsection{Différenciation saisonnière}
+
+Une série saisonnière de période $m$ n'est pas stationnaire : son espérance dépend du mois. Comme une tendance stochastique s'élimine par une différence première, une saisonnalité s'élimine par une \emph{différence saisonnière}, qui compare chaque observation à celle du même mois de l'année précédente. On note $L$ l'opérateur retard, $Ly_t=y_{t-1}$, d'où $L^my_t=y_{t-m}$.
+
+\begin{defi}[Différence saisonnière]
+La différence saisonnière d'ordre $m$ est $\Delta_my_t:=(1-L^m)y_t=y_t-y_{t-m}$.
+\end{defi}
+
+Appliquée au logarithme d'une série mensuelle, $\Delta_{12}\ln y_t$ est le taux de croissance sur un an, qui ne dépend plus du mois. Si la série a aussi une tendance stochastique, on applique les deux différences : $\Delta\Delta_{12}\ln y_t=(1-L)(1-L^{12})\ln y_t$, qui mesure l'accélération de la croissance annuelle d'un mois sur l'autre. On choisit le nombre de différences, comme au chapitre sur les séries temporelles, par l'examen du graphique et des autocorrélations, et par des tests de racine unitaire, ici saisonnière.
+
+\subsubsection{Le modèle SARIMA et le modèle du transport aérien}
+
+\begin{defi}[Modèle SARIMA]
+Une série suit un modèle SARIMA$(p,d,q)(P,D,Q)_m$ si :
+$$\phi(L)\Phi\left(L^m\right)(1-L)^d\left(1-L^m\right)^Dy_t=\theta(L)\Theta\left(L^m\right)v_t$$
+où $\phi$ et $\theta$ sont des polynômes de degrés $p$ et $q$, $\Phi$ et $\Theta$ des polynômes de degrés $P$ et $Q$ en $L^m$, de terme constant 1, et $(v_t)$ un bruit blanc.
+\end{defi}
+
+Les polynômes $\phi$ et $\theta$ décrivent la dépendance d'un mois au précédent, les polynômes $\Phi$ et $\Theta$ la dépendance d'une année à l'autre pour un même mois. Le modèle le plus célèbre, estimé par \citet{BoxJenkins1970} sur la série du trafic aérien, est le SARIMA$(0,1,1)(0,1,1)_{12}$, appelé depuis \emph{modèle du transport aérien} :
+$$\Delta\Delta_{12}\ln y_t=(1+\theta L)\left(1+\Theta L^{12}\right)v_t=v_t+\theta v_{t-1}+\Theta v_{t-12}+\theta\Theta v_{t-13}$$
+La série doublement différenciée est une moyenne mobile, dont les autocorrélations ne sont non nulles qu'aux retards 1, 11, 12 et 13.
+
+\begin{prop}[Autocorrélations du modèle du transport aérien]
+Pour $w_t:=\Delta\Delta_{12}\ln y_t$, les autocorrélations d'ordres 1 et 12 valent :
+$$\rho(1)=\dfrac{\theta}{1+\theta^2}\qquad\rho(12)=\dfrac{\Theta}{1+\Theta^2}$$
+\end{prop}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \textsc{Variance.} Les quatre chocs de $w_t$ sont non corrélés : $\text{\textbf{Var}}(w_t)=\sigma^2\left(1+\theta^2+\Theta^2+\theta^2\Theta^2\right)=\sigma^2\left(1+\theta^2\right)\left(1+\Theta^2\right)$.
+\item \textsc{Retard 1.} Les chocs communs à $w_t$ et $w_{t-1}$ sont $v_{t-1}$, de coefficients $\theta$ et 1, et $v_{t-13}$, de coefficients $\theta\Theta$ et $\Theta$ : la covariance vaut $\sigma^2\left(\theta+\theta\Theta^2\right)=\sigma^2\theta\left(1+\Theta^2\right)$.
+\item \textsc{Retard 12.} Les chocs communs à $w_t$ et $w_{t-12}$ sont $v_{t-12}$, de coefficients $\Theta$ et 1, et $v_{t-13}$, de coefficients $\theta\Theta$ et $\theta$ : la covariance vaut $\sigma^2\Theta\left(1+\theta^2\right)$. On divise chaque covariance par la variance.
+\end{itemize}
+\end{proof}
+
+On estime le modèle par le maximum de vraisemblance, puis l'on vérifie, comme pour tout modèle ARIMA, que les résidus sont un bruit blanc, par le test de Ljung-Box.
+
+\subsubsection{Mise en pratique : prévoir le trafic aérien}
+
+\begin{code}
+On estime le modèle du transport aérien sur le logarithme de la série, on vérifie ses résidus, puis l'on compare sa capacité de prévision à celle de Holt-Winters : on estime les deux méthodes sur les années 1949 à 1958, et l'on compare leurs prévisions des années 1959 et 1960 aux valeurs observées :
+
+\begin{lstlisting}
+y <- log(AirPassengers)
+acf(diff(diff(y), lag = 12)) # Autocorrélations de la série doublement différenciée
+sar <- arima(y, order = c(0, 1, 1), seasonal = list(order = c(0, 1, 1), period = 12))
+sar # Coefficients theta et Theta
+Box.test(residuals(sar), lag = 24, type = "Ljung-Box", fitdf = 2) # Résidus : bruit blanc ?
+round(exp(predict(sar, n.ahead = 12)$pred), 0) # Prévisions de 1961
+app <- window(y, end = c(1958, 12)) # Estimation sur 1949-1958
+test <- window(AirPassengers, start = c(1959, 1)) # Validation sur 1959-1960
+f_hw <- exp(predict(HoltWinters(app), n.ahead = 24))
+f_sar <- exp(predict(arima(app, order = c(0, 1, 1), seasonal = list(order = c(0, 1, 1), period = 12)), n.ahead = 24)$pred)
+rmse <- function(f) sqrt(mean((test - f)^2)) # Racine de l'erreur quadratique moyenne
+c(hw = rmse(f_hw), sarima = rmse(f_sar))
+\end{lstlisting}
+\end{code}
+
+\begin{center}
+\includegraphics[width=12cm]{00_images/cp_sarima_air}
+\end{center}
+
+Les autocorrélations de la série doublement différenciée sont nettement négatives aux retards 1 et 12, où elles valent $-0{,}34$ et $-0{,}39$, et plus faibles ailleurs, ce qui est la signature du modèle du transport aérien. On obtient $\widehat{\theta}=-0{,}402$, avec une erreur-type de 0,090, et $\widehat{\Theta}=-0{,}557$, avec une erreur-type de 0,073 ; la variance des chocs vaut 0,0013, soit un écart-type de 3,7~\% par mois. Le test de Ljung-Box à 24 retards donne une $p$-value de 0,23 : les résidus sont compatibles avec un bruit blanc. Les prévisions de 1961 valent 450~000 passagers en janvier, 583~000 en juin et 477~000 en décembre, très proches de celles de Holt-Winters.
+
+Sur la période de validation, la racine de l'erreur quadratique moyenne vaut 16,9 milliers de passagers pour Holt-Winters et 43,2 pour le modèle SARIMA, soit des erreurs relatives moyennes de 3,5~\% et 8,5~\%. Estimé sur une période qui s'arrête en 1958, le modèle SARIMA sous-estime la croissance des deux années suivantes, que la mise à jour rapide de Holt-Winters suit mieux. Avec Python, dont l'initialisation de Holt-Winters diffère, l'écart est un peu moindre, 21 contre 43, mais le classement est le même. La comparaison ne vaut que pour cette série et cette période : aucune méthode ne domine en général, et c'est précisément pour cela qu'on les compare sur des données qui n'ont pas servi à les estimer.
+
 \section{Conclusion : choisir un modèle selon la variable expliquée}
 
-La nature de la variable expliquée guide le choix du modèle. Un comptage appelle un modèle de Poisson, ou binomial négatif en cas de surdispersion ; une variable nulle pour une partie de la population, un modèle Tobit ; une variable observée seulement pour un sous-échantillon qui s'est sélectionné lui-même, un modèle de Heckman ; une variable qualitative à plus de deux modalités, un logit multinomial ou, si les modalités sont ordonnées, un logit ordonné. Tous ces modèles s'estiment par le maximum de vraisemblance, et leurs coefficients ne s'interprètent pas comme des effets marginaux sur la variable observée.
+La nature de la variable expliquée guide le choix du modèle. Un comptage appelle un modèle de Poisson, ou binomial négatif en cas de surdispersion ; une variable nulle pour une partie de la population, un modèle Tobit ; une variable observée seulement pour un sous-échantillon qui s'est sélectionné lui-même, un modèle de Heckman ; une variable qualitative à plus de deux modalités, un logit multinomial ou, si les modalités sont ordonnées, un logit ordonné. Tous ces modèles s'estiment par le maximum de vraisemblance, et leurs coefficients ne s'interprètent pas comme des effets marginaux sur la variable observée. Une durée, souvent censurée, appelle l'estimateur de Kaplan-Meier et le modèle de Cox ; une série saisonnière, le lissage de Holt-Winters ou un modèle SARIMA.
 
 \begin{center}
 \begin{tikzpicture}[node distance=0.3cm and 0.7cm, every node/.style={draw, rounded corners, align=center, font=\small, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}, inner sep=5pt, minimum height=1cm}, q/.style={text width=6.6cm}, m/.style={text width=4.2cm, fill=chapa!8}, fleche/.style={->, >=stealth, thick}]
@@ -571,7 +832,11 @@ La nature de la variable expliquée guide le choix du modèle. Un comptage appel
 \node[m, right=of f] (f2) {Régression quantile};
 \node[q, below=of f] (g) {Aucune formule fiable ne donne la précision de l'estimateur};
 \node[m, right=of g] (g2) {Bootstrap};
-\foreach \x in {a,b,c,d,e,f,g} \draw[fleche] (\x) -- (\x2);
+\node[q, below=of g] (h) {La variable est une durée, parfois censurée};
+\node[m, right=of h] (h2) {Kaplan-Meier~; modèle de Cox};
+\node[q, below=of h] (i) {La variable est une série temporelle saisonnière à prévoir};
+\node[m, right=of i] (i2) {Holt-Winters~; modèle SARIMA};
+\foreach \x in {a,b,c,d,e,f,g,h,i} \draw[fleche] (\x) -- (\x2);
 \end{tikzpicture}
 \end{center}
 
@@ -601,6 +866,14 @@ Le quantile d'ordre $\tau$ minimise l'espérance de la perte $\rho_\tau(u)=u\lef
 $$\widehat{\textbf{b}}(\tau)\in\underset{\textbf{b}}{\text{argmin}}\dsum{i=1}{n}\rho_\tau\left(Y_i-\textbf{x}_i^T\textbf{b}\right)$$
 Si les perturbations sont homoscédastiques, seules les constantes dépendent de $\tau$ ; des pentes qui varient avec $\tau$ signalent une dispersion qui dépend des variables explicatives. Le bootstrap tire $B$ échantillons avec remise, réestime le modèle sur chacun, et prend l'écart-type des estimations ; le bootstrap des couples est robuste à l'hétéroscédasticité, le bootstrap des résidus ne l'est pas (sous-section \lien{7.2.2}).
 
+\subsubsection{Durées et séries saisonnières}
+
+La fonction de survie $S(t)=\mathbb{P}(T>t)$ et le risque instantané $h(t)=f(t)/S(t)$ décrivent une durée ; ils sont liés par $S(t)=\exp\left(-\int_0^th(s)\,\mathrm{d}s\right)$. L'estimateur de Kaplan-Meier, $\widehat{S}(t)=\prod_{t_j\leq t}\left(1-d_j/n_j\right)$, tient compte de la censure en retirant les individus censurés des effectifs exposés ; le test du log-rank compare deux courbes de survie (sous-section \lien{7.3.1}). Le modèle de Cox suppose $h(t\,|\,\textbf{x}_i)=h_0(t)\exp\left(\textbf{x}_i^T\textbf{b}\right)$ : $\exp(b_j)$ est un rapport des risques, constant dans le temps, et la vraisemblance partielle estime $\textbf{b}$ sans spécifier $h_0$ (sous-section \lien{7.3.2}).
+
+Le lissage exponentiel prévoit par des moyennes pondérées des observations passées, de poids géométriquement décroissants ; la méthode de Holt-Winters lisse un niveau, une pente et des coefficients saisonniers (sous-section \lien{7.4.1}). Les modèles SARIMA différencient la série, au besoin de façon saisonnière, puis modélisent les dépendances d'un mois à l'autre et d'une année à l'autre ; le modèle du transport aérien en est l'exemple type (sous-section \lien{7.4.2}) :
+$$\Delta\Delta_{12}\ln y_t=(1+\theta L)\left(1+\Theta L^{12}\right)v_t$$
+On compare les méthodes de prévision sur une période qui n'a pas servi à les estimer.
+
 \subsubsection{Méthode type}
 
 \begin{enumerate}[leftmargin=*]
@@ -610,6 +883,8 @@ Si les perturbations sont homoscédastiques, seules les constantes dépendent de
 \item Pour une variable observée sur un sous-échantillon sélectionné, justifier une restriction d'exclusion, puis estimer le modèle de Heckman et tester la nullité du coefficient de l'inverse du ratio de Mills.
 \item Pour une variable qualitative à plus de deux modalités, estimer un logit ordonné si les modalités sont ordonnées, un logit multinomial sinon, et présenter des probabilités prédites plutôt que les coefficients.
 \item Lorsque la dispersion ou les queues de la distribution importent, compléter la régression par des régressions quantiles, et estimer la précision des estimateurs sans formule simple par le bootstrap.
+\item Pour une durée, repérer les observations censurées, estimer les courbes de survie par Kaplan-Meier, puis un modèle de Cox dont on vérifie l'hypothèse de proportionnalité des risques.
+\item Pour une série saisonnière, travailler au besoin sur son logarithme, estimer un lissage de Holt-Winters et un modèle SARIMA, vérifier les résidus, et comparer les prévisions sur une période de validation.
 \end{enumerate}
 
 \begin{vigilance}[Erreurs fréquentes]
@@ -620,5 +895,8 @@ Si les perturbations sont homoscédastiques, seules les constantes dépendent de
 \item Déduire du signe d'un coefficient d'un logit ordonné le sens de l'effet sur une modalité intermédiaire.
 \item Interpréter le coefficient d'une régression quantile comme l'effet sur les individus situés à ce quantile.
 \item Rééchantillonner les résidus d'un modèle hétéroscédastique, ou des observations dépendantes sans tenir compte de leur dépendance.
+\item Retirer les durées censurées, ou les traiter comme des durées achevées : les deux biaisent l'estimation de la survie.
+\item Lire un rapport des risques d'un modèle de Cox comme un effet sur la durée elle-même, et non sur l'intensité de sortie.
+\item Choisir une méthode de prévision sur sa seule qualité d'ajustement, sans la comparer aux autres sur des données qui n'ont pas servi à l'estimer.
 \end{itemize}
 \end{vigilance}

@@ -163,8 +163,11 @@ try:
     _exos = json.load(open(f'{W}/exos.json'))
 except OSError:
     _exos = []
-exercices = [dict(t=e['t'], n=e['n'], u=e['u'], id=e['id'], num=e['num'], th=e['th'], cours=e['cours']) for e in _exos]
-DATA = dict(comprehension=comp, generateurs=gens, flash=flash, corriges=corriges, exercices=exercices, epreuves=epreuves,
+exercices = [dict(t=e['t'], n=e['n'], u=e['u'], id=e['id'], num=e['num'], th=e['th'], cours=e['cours'], niv=e.get('niv')) for e in _exos]
+# pages de cours, pour la page « Ma progression » : adresse, numéro, titre, cours et chapitre
+pages_prog = [dict(u=q['u'], n=q['n'], t=q['t'], c=q['c'], ch=q['ch'], v=q.get('niv')) for k, q in LITE.items()
+              if q.get('e') and '#' not in q['u'] and q.get('niv') in ('chapter', 'section', 'sub') and q.get('ch')]
+DATA = dict(comprehension=comp, generateurs=gens, flash=flash, corriges=corriges, exercices=exercices, pages=pages_prog, epreuves=epreuves,
             cours={k: v['titre'] for k, v in C.COURSES.items()})
 open(f'{OUT}/assets/js/donnees.js', 'w', encoding='utf-8').write('window.ECO_DONNEES=' + json.dumps(DATA, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
@@ -249,6 +252,7 @@ common_page('index.html', _('Accueil'), None, '''
 <a href="revisions.html"><strong>%s</strong><span>%s</span></a>
 <a href="glossaire.html"><strong>%s</strong><span>%s</span></a>
 <a href="formulaire.html"><strong>%s</strong><span>%s</span></a>
+<a href="progression.html"><strong>%s</strong><span>%s</span></a>
 </div>
 ''' % (_('Licence 3 · Master 1'), _('Économétrie, intelligence artificielle, data mining et économétrie appliquée'),
        _('De la théorie à la pratique : modéliser, tester et prévoir à partir des données.'),
@@ -257,7 +261,8 @@ common_page('index.html', _('Accueil'), None, '''
        _('Exercices'), _('Problèmes, exercices, questions de compréhension et entraînements, filtrés par épreuve.'),
        _('Révisions'), _('Le programme de chaque épreuve et les démonstrations à savoir refaire.'),
        _('Glossaire'), _('Les définitions du cours, en français et en anglais.'),
-       _('Formulaire'), _('Les formules essentielles de chaque cours, à imprimer.')))
+       _('Formulaire'), _('Les formules essentielles de chaque cours, à imprimer.'),
+       _('Ma progression'), _('Les pages lues et les questions réussies, gardées dans ce navigateur.')))
 
 # Glossaire
 lettres = {}
@@ -287,11 +292,25 @@ R.colle_ponctuation(_gl)  # ni ponctuation ni parenthèse ouvrante séparée de 
 common_page('glossaire.html', _('Glossaire'), 'glossaire', str(_gl))
 
 # Exercices et Révisions : pages dynamiques
+# feuilles d'exercices imprimables, une par chapitre (render.ecrire_feuilles)
+_feuilles = json.load(open(f'{W}/feuilles.json'))
+_fe = []
+for _c in C.COURSES:
+    _l = [x for x in _feuilles if x['cours'] == _c]
+    if _l:
+        _fe.append('<div><h3>%s</h3><ul>%s</ul></div>' % (H.escape(C.COURSES[_c]['titre']), ''.join(
+            '<li><a href="%s">%s</a> <span class="feuilles-n">(%d)</span></li>' % (x['u'], H.escape(_('Chapitre %s') % x['ch'] + ' · ' + x['t']), x['n']) for x in _l)))
 common_page('exercices.html', _('Exercices'), 'exercices', '''
 <h1 class="titre" style="margin-bottom:20px">%s</h1>
+<details class="feuilles-liste"><summary>%s</summary><p>%s</p><div class="feuilles-cours">%s</div></details>
 <div id="exercices-app"></div>
-''' % (_('Exercices'),),
+''' % (_('Exercices'), _('Feuilles d’exercices imprimables'),
+       _('Une feuille par chapitre : les énoncés des exercices du chapitre, puis leurs corrigés, à imprimer ou à enregistrer en PDF.'), ''.join(_fe)),
             scripts=('page-exercices.js',))
+common_page('progression.html', _('Ma progression'), 'progression', '''
+<h1 class="titre" style="margin-bottom:20px">%s</h1>
+<div id="progression-app"></div>
+''' % _('Ma progression'), scripts=('page-progression.js',))
 common_page('revisions.html', _('Révisions'), 'revisions', '''
 <h1 class="titre" style="margin-bottom:20px">%s</h1>
 <div id="revisions-app"></div>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Introduction à l’analyse en composantes principales (ACP) | Data mining</title>
 <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
-<link rel="stylesheet" href="../assets/css/site.css?v=cd2a802a">
+<link rel="stylesheet" href="../assets/css/site.css?v=3b3b767f">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="../" data-shared="../" data-page="B.4" data-course="data-mining">
@@ -71,6 +71,10 @@
 </div>
 </div>
 <div class="sec"><a href="../data-mining/2-5-introduction-aux-reseaux-de-neurones.html">Introduction aux réseaux de neurones</a>
+<div class="subs">
+<a href="../data-mining/2-5-1-architecture-et-fonctionnement-dun-reseau-de-neuro.html">Architecture et fonctionnement d’un réseau de neurones</a>
+<a href="../data-mining/2-5-2-lapprentissage-dun-reseau-de-neurones.html">L’apprentissage d’un réseau de neurones</a>
+</div>
 </div>
 <div class="sec"><a href="../data-mining/2-6-interpreter-un-modele-dapprentissage.html">Interpréter un modèle d’apprentissage</a>
 <div class="subs">
@@ -171,6 +175,10 @@
 <div class="sec"><a href="../data-mining/6-3-le-probleme-des-valeurs-propres-et-les-corrections.html">Le problème des valeurs propres et les corrections de Benzécri</a>
 </div>
 <div class="sec"><a href="../data-mining/6-4-interpretation-et-mise-en-pratique-de-lacm.html">Interprétation et mise en pratique de l’ACM</a>
+<div class="subs">
+<a href="../data-mining/6-4-1-lire-une-acm-graphiques-valeurs-propres-et-rapport.html">Lire une ACM : graphiques, valeurs propres et rapports de corrélation</a>
+<a href="../data-mining/6-4-2-un-exemple-une-enquete-aupres-de-menages.html">Un exemple : une enquête auprès de ménages</a>
+</div>
 </div>
 <div class="sec"><a href="../data-mining/6-5-conclusion-sur-lanalyse-des-correspondances-multip.html">Conclusion sur l’analyse des correspondances multiples</a>
 </div>
@@ -190,7 +198,7 @@
 <div class="sec"><a href="../data-mining/7-6-conclusion-sur-la-classification-non-supervisee.html">Conclusion sur la classification non supervisée</a>
 </div>
 </div></div>
-<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a>
+<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a><a href="../progression.html">Ma progression</a>
 </nav>
 <main class="page" id="contenu"><article class="article">
 <div class="fil">Chapitre 4</div><h1 class="titre">Introduction à l’analyse en composantes principales (ACP)</h1>
@@ -201,14 +209,14 @@
 <figcaption><b>Figure 4. </b>L’ACP propose divers points de vue sur les données : comment sélectionner le meilleur pour retranscrire au mieux l’information ?</figcaption>
 </figure>
 <p>C’est pourquoi on pourrait comparer l’objectif de l’ACP à celui de la photographie professionnelle, à savoir représenter une réalité multidimensionnelle sur un support à deux dimensions (la photo) ; ainsi, si l’on considère un chameau, sa photo et donc l’interprétation de sa forme dépendra de l’angle que l’on choisit : si l’on décide de le regarder de profil, on distinguera ses deux bosses, sa queue et ses quatre pattes. De telles informations seraient en revanche non discernables si on photographiait le chameau de face, comme en témoigne la figure ci-dessus.</p>
-<ul class="liste-sections"><li><a href="../data-mining/4-1-la-question-du-centrage-et-de-la-reduction-des-don.html"><span class="n">4.1</span>La question du centrage et de la réduction des données</a></li><li><a href="../data-mining/4-2-1-le-premier-axe-principal.html"><span class="n">4.2</span>Réduction des dimensions du nuage des individus</a><ul><li><a href="../data-mining/4-2-1-le-premier-axe-principal.html"><span class="n">4.2.1</span>Le premier axe principal</a></li><li><a href="../data-mining/4-2-2-le-deuxieme-axe-principal.html"><span class="n">4.2.2</span>Le deuxième axe principal</a></li><li><a href="../data-mining/4-2-3-les-axes-suivants-et-linertie-expliquee.html"><span class="n">4.2.3</span>Les axes suivants et l’inertie expliquée</a></li></ul></li><li><a href="../data-mining/4-3-reduction-des-dimensions-du-nuage-des-variables.html"><span class="n">4.3</span>Réduction des dimensions du nuage des variables</a><ul><li><a href="../data-mining/4-3-1-le-premier-axe-du-nuage-des-variables.html"><span class="n">4.3.1</span>Le premier axe du nuage des variables</a></li><li><a href="../data-mining/4-3-2-les-axes-suivants.html"><span class="n">4.3.2</span>Les axes suivants</a></li><li><a href="../data-mining/4-3-3-les-relations-entre-les-deux-nuages.html"><span class="n">4.3.3</span>Les relations entre les deux nuages</a></li></ul></li><li><a href="../data-mining/4-4-mise-en-pratique-de-lacp.html"><span class="n">4.4</span>Mise en pratique de l’ACP</a></li><li><a href="../data-mining/4-5-conclusion-sur-lanalyse-en-composantes-principales.html"><span class="n">4.5</span>Conclusion sur l’analyse en composantes principales</a></li></ul>
+<ul class="liste-sections"><li><a href="../data-mining/4-1-la-question-du-centrage-et-de-la-reduction-des-don.html"><span class="n">4.1</span>La question du centrage et de la réduction des données</a></li><li><a href="../data-mining/4-2-1-le-premier-axe-principal.html"><span class="n">4.2</span>Réduction des dimensions du nuage des individus</a><ul><li><a href="../data-mining/4-2-1-le-premier-axe-principal.html"><span class="n">4.2.1</span>Le premier axe principal</a></li><li><a href="../data-mining/4-2-2-le-deuxieme-axe-principal.html"><span class="n">4.2.2</span>Le deuxième axe principal</a></li><li><a href="../data-mining/4-2-3-les-axes-suivants-et-linertie-expliquee.html"><span class="n">4.2.3</span>Les axes suivants et l’inertie expliquée</a></li></ul></li><li><a href="../data-mining/4-3-reduction-des-dimensions-du-nuage-des-variables.html"><span class="n">4.3</span>Réduction des dimensions du nuage des variables</a><ul><li><a href="../data-mining/4-3-1-le-premier-axe-du-nuage-des-variables.html"><span class="n">4.3.1</span>Le premier axe du nuage des variables</a></li><li><a href="../data-mining/4-3-2-les-axes-suivants.html"><span class="n">4.3.2</span>Les axes suivants</a></li><li><a href="../data-mining/4-3-3-les-relations-entre-les-deux-nuages.html"><span class="n">4.3.3</span>Les relations entre les deux nuages</a></li></ul></li><li><a href="../data-mining/4-4-mise-en-pratique-de-lacp.html"><span class="n">4.4</span>Mise en pratique de l’ACP</a></li><li><a href="../data-mining/4-5-conclusion-sur-lanalyse-en-composantes-principales.html"><span class="n">4.5</span>Conclusion sur l’analyse en composantes principales</a></li></ul><p class="vers-feuille"><a href="../data-mining/feuille-exercices-chapitre-4.html">Feuille d’exercices imprimable du chapitre</a> (17 exercices corrigés)</p>
 </div>
 <nav class="voisins" aria-label="Pages voisines"><a class="prec" href="../data-mining/3-3-conclusion-sur-les-apports-et-les-limites-de-lanov.html">← Conclusion sur les apports et les limites de l’ANOVA</a><a class="suiv" href="../data-mining/4-1-la-question-du-centrage-et-de-la-reduction-des-don.html">La question du centrage et de la réduction des données →</a></nav></article>
 <aside class="sommaire" aria-label="Sur cette page"></aside></main>
 </div>
 <footer class="pied">© Thomas Hossen · Tous droits réservés</footer>
-<script src="../assets/js/donnees.js?v=5a66ab24"></script>
-<script src="../assets/js/glossaire-donnees.js?v=3205577b"></script>
-<script src="../assets/js/site.js?v=226d5d47"></script>
+<script src="../assets/js/donnees.js?v=81d279b6"></script>
+<script src="../assets/js/glossaire-donnees.js?v=fb711ccc"></script>
+<script src="../assets/js/site.js?v=e7baa05f"></script>
 </body>
 </html>
