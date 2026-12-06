@@ -158,7 +158,7 @@ comp = []
 for num, d in CP.P.items():
     if d.get('qcm') and num in LITE and LITE[num]['e']:
         comp.append(dict(num=num, aff=LITE[num]['n'], titre=LITE[num]['t'], url=LITE[num]['u'] + '#comprehension', n=len(d['qcm']),
-                         chap=num.split('.')[0], cours=LITE[num]['c']))
+                         chap=LITE[num]['ch'], cours=LITE[num]['c']))
 try:
     _exos = json.load(open(f'{W}/exos.json'))
 except OSError:
@@ -168,7 +168,21 @@ exercices = [dict(t=e['t'], n=e['n'], u=e['u'], id=e['id'], num=e['num'], th=e['
 pages_prog = [dict(u=q['u'], n=q['n'], t=q['t'], c=q['c'], ch=q['ch'], v=q.get('niv')) for k, q in LITE.items()
               if q.get('e') and '#' not in q['u'] and q.get('niv') in ('chapter', 'section', 'sub') and q.get('ch')]
 _interros = json.load(open(f'{W}/interros.json'))
-DATA = dict(comprehension=comp, generateurs=gens, flash=flash, corriges=corriges, exercices=exercices, pages=pages_prog, interros=_interros, epreuves=epreuves,
+# adresses renommées par une restructuration (renommages/urls-AAAA-MM-JJ.json : identifiant -> ancienne adresse) :
+# la page 404 redirige vers la nouvelle adresse, et site.js reporte la progression enregistrée sous l'ancienne
+# Une table par restructuration, de l'adresse qu'avait alors chaque page à son adresse actuelle : site.js applique, dans
+# l'ordre, celles qui sont postérieures à la dernière migration du navigateur ; la page 404 les consulte toutes.
+_renommages, _rv, _versions = {}, '', []
+for _f in sorted(__import__('glob').glob(os.path.join(HERE, 'renommages', 'urls-*.json'))):
+    _rv = os.path.basename(_f)[5:-5]
+    _table = {}
+    for _num, _ancienne in json.load(open(_f, encoding='utf-8')).items():
+        _nouvelle = LITE.get(_num, {}).get('u')
+        if _nouvelle and '#' not in _nouvelle and _nouvelle != _ancienne:
+            _table[_ancienne] = _nouvelle
+    _versions.append([_rv, _table])
+    _renommages.update(_table)
+DATA = dict(comprehension=comp, generateurs=gens, flash=flash, corriges=corriges, exercices=exercices, pages=pages_prog, interros=_interros, renommages=_renommages, renommages_v=_rv, renommages_versions=_versions, epreuves=epreuves,
             cours={k: v['titre'] for k, v in C.COURSES.items()})
 open(f'{OUT}/assets/js/donnees.js', 'w', encoding='utf-8').write('window.ECO_DONNEES=' + json.dumps(DATA, ensure_ascii=False, separators=(',', ':')) + ';\n')
 

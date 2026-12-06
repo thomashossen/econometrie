@@ -12,12 +12,12 @@ Deux régresseurs très corrélés apportent une information redondante : le mod
 Dans le jeu de données (M), on a $\widehat{\sigma^2}=1$ et $(\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3$, d'où $\widehat{\textbf{Var}}(\widehat{\textbf{b}})=\frac{1}{4}\textbf{I}_3$ et une erreur-type de $\sqrt{0{,}25}=0{,}5$ pour chacun des trois coefficients. Les régresseurs étant orthogonaux, on a $R_1^2=R_2^2=0$ : aucune variance n'est gonflée par la corrélation entre régresseurs. Avec un seul degré de liberté, l'inférence reste pourtant très fragile : le quantile de Student $t_{0{,}025}(1)$ vaut environ $12{,}71$, si bien qu'un intervalle de confiance à 95~\% pour $b_1$ s'étend de $1{,}5-12{,}71\times 0{,}5$ à $1{,}5+12{,}71\times 0{,}5$, soit de $-4{,}86$ à $7{,}86$.
 \end{appli}
 
-Une erreur-type faible ne suffit donc pas à garantir une inférence précise : le nombre de degrés de liberté compte aussi, comme on le verra au chapitre 4.
+Une erreur-type faible ne suffit donc pas à garantir une inférence précise : le nombre de degrés de liberté compte aussi, comme on le verra au chapitre 5.
 
 \subsubsection{Les erreurs-types dans une sortie de logiciel}
 
 Les logiciels présentent les résultats d'une régression multiple sous la forme d'un tableau dont chaque ligne correspond à un coefficient. On y lit, dans l'ordre, l'estimation $\widehat{b}_j$, son erreur-type $\text{se}(\widehat{b}_j)$, leur rapport, appelé statistique de Student, et la probabilité critique (\emph{p-value}) du test de nullité du coefficient. En R, la fonction \texttt{summary} appliquée au résultat de \texttt{lm} nomme ces colonnes \texttt{Estimate}, \texttt{Std. Error}, \texttt{t value} et \texttt{Pr(>|t|)} ; en Python, la méthode \texttt{summary} de statsmodels les nomme \texttt{coef}, \texttt{std err}, \texttt{t} et \texttt{P>|t|}.
 
 \begin{appli}
-Sur le jeu de données (M), les trois lignes du tableau donneraient les estimations $4$, $1{,}5$ et $2$, toutes d'erreur-type $0{,}5$, et donc les statistiques de Student $4/0{,}5=8$, $1{,}5/0{,}5=3$ et $2/0{,}5=4$. Le chapitre 4 montrera comment comparer ces statistiques aux quantiles de la loi de Student à $n-k-1=1$ degré de liberté pour décider si chaque coefficient est significativement différent de 0.
+Sur le jeu de données (M), les trois lignes du tableau donneraient les estimations $4$, $1{,}5$ et $2$, toutes d'erreur-type $0{,}5$, et donc les statistiques de Student $4/0{,}5=8$, $1{,}5/0{,}5=3$ et $2/0{,}5=4$. Le chapitre 5 montrera comment comparer ces statistiques aux quantiles de la loi de Student à $n-k-1=1$ degré de liberté pour décider si chaque coefficient est significativement différent de 0.
 \end{appli}

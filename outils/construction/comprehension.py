@@ -240,7 +240,7 @@ P['2.4.2'] = dict(
          ('Si l’on quadruple la taille de l’échantillon (même dispersion des \\(X\\)), l’écart-type de \\(\\widehat b\\) :', ['est divisé par 4', 'est divisé par 2', 'ne change pas', 'est multiplié par 2'], 1,
           'La variance est divisée par 4, donc l’écart-type par 2.'),
          ('Le calcul de \\(\\textbf{Var}(\\widehat b)\\) du cours utilise l’hypothèse d’homoscédasticité.', VF, 0,
-          'Sans elle, la variance prend une autre forme (voir les MCG au chapitre 3).')])
+          'Sans elle, la variance prend une autre forme (voir les MCG au chapitre 4).')])
 P['2.4.3'] = dict(
     retenir=['Théorème de Gauss-Markov : sous les hypothèses de Gauss-Markov, les MCO sont BLUE.',
              'BLUE : de variance minimale parmi les estimateurs linéaires et sans biais.',

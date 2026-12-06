@@ -2070,7 +2070,7 @@ def ecrire_interros():
                  '<section class="comprehension" id="comprehension"><p class="qcm-score" aria-live="polite"></p>%s</section>'
                  '<div class="interro-fin"><p id="interro-resultat" aria-live="polite"></p>'
                  '<div class="interro-barre"><button type="button" class="bouton" data-action="nouveau-tirage">%s</button>'
-                 '<a class="bouton-lu" href="?revoir=1" data-action="revoir">%s</a></div></div>') % (
+                 '<a class="bouton-lu" href="%s?revoir=1" data-action="revoir">%s</a></div></div>') % (
             H.escape(C.COURSES[cours]['titre']), _('Interrogation'), _('Chapitre %s') % ch + ' · ' + H.escape(cp['plain']),
             n, _('Dix questions tirées au hasard parmi celles du chapitre.'),
             _('Nouveau tirage'), nom, _('Questions à revoir'), cp['url'], _('Retour au chapitre'), _('Ma progression'),

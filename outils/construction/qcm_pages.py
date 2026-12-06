@@ -768,7 +768,23 @@ Q('2.7', r"Sur le jeu de données (D), la pente estimée vaut \(\widehat{b}=0{,}
   r"On the data set (D), the estimated slope is \(\widehat{b}=0.8\). This means that:",
   [r"when \(X\) increases by one unit, \(Y\) increases on average by \(0.8\) unit", r"\(80\) % of the variance of \(Y\) is explained by the model", r"the intercept of the model is \(0.8\)", r"\(Y\) is always \(0.8\) times \(X\)"],
   r"The slope is an average marginal effect. The share of explained variance is the \(R^2\), which is \(0.64\) on this data set, and the estimated intercept is \(\widehat{a}=2.6\).")
-Q('3.10', r"Le coefficient de détermination ajusté sert avant tout à :",
+Q('3.6f', r"Dans le modèle \(\textbf{Y}=\textbf{Xb}+\textbf{u}\) avec une constante et \(k\) régresseurs, l’estimateur sans biais de \(\sigma^2\) est :",
+  [r"\(\text{SCR}/(n-k-1)\)", r"\(\text{SCR}/n\)", r"\(\text{SCR}/(n-k)\)", r"\(\text{SCT}/(n-1)\)"], 0,
+  r"Le modèle estime \(K=k+1\) coefficients : la somme des carrés des résidus se divise par \(n-K=n-k-1\) degrés de liberté.",
+  r"In the model \(\textbf{Y}=\textbf{Xb}+\textbf{u}\) with a constant and \(k\) regressors, the unbiased estimator of \(\sigma^2\) is:",
+  [r"\(\text{RSS}/(n-k-1)\)", r"\(\text{RSS}/n\)", r"\(\text{RSS}/(n-k)\)", r"\(\text{TSS}/(n-1)\)"],
+  r"The model estimates \(K=k+1\) coefficients: the residual sum of squares is divided by \(n-K=n-k-1\) degrees of freedom.")
+Q('3.10', r"Une forte quasi-multicolinéarité entre deux régresseurs :",
+  [r"rend les estimateurs des MCO biaisés", r"augmente les variances des estimateurs des MCO, qui restent sans biais", r"empêche de calculer les estimateurs des MCO", r"diminue le coefficient de détermination"], 1,
+  r"La matrice \(\textbf{X}^T\textbf{X}\) reste inversible, mais elle est presque singulière : les estimateurs restent sans biais et optimaux, avec des variances élevées et des estimations instables.",
+  r"Strong near multicollinearity between two regressors:",
+  [r"makes the OLS estimators biased", r"increases the variances of the OLS estimators, which remain unbiased", r"prevents the OLS estimators from being computed", r"lowers the coefficient of determination"],
+  r"The matrix \(\textbf{X}^T\textbf{X}\) remains invertible, but it is nearly singular: the estimators remain unbiased and optimal, with high variances and unstable estimates.")
+B('3.6f', r"Sous les hypothèses de Gauss-Markov, \(\widehat{\textbf{b}}\) a la plus petite variance parmi tous les estimateurs sans biais de \(\textbf{b}\).", False,
+  r"Le théorème de Gauss-Markov compare \(\widehat{\textbf{b}}\) aux seuls estimateurs linéaires sans biais : c’est le meilleur estimateur linéaire sans biais.",
+  r"Under the Gauss-Markov assumptions, \(\widehat{\textbf{b}}\) has the smallest variance among all unbiased estimators of \(\textbf{b}\).",
+  r"The Gauss-Markov theorem compares \(\widehat{\textbf{b}}\) only with linear unbiased estimators: it is the best linear unbiased estimator.")
+Q('3.6f', r"Le coefficient de détermination ajusté sert avant tout à :",
   [r"comparer des modèles qui n’ont pas le même nombre de régresseurs", r"tester la significativité d’un coefficient", r"détecter l’autocorrélation des erreurs", r"corriger l’hétéroscédasticité"], 0,
   r"Le \(R^2\) augmente mécaniquement quand on ajoute un régresseur, même inutile ; le \(R^2\) ajusté pénalise le nombre de régresseurs et permet donc de comparer des modèles de tailles différentes.",
   r"The adjusted coefficient of determination is used above all to:",

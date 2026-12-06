@@ -1,4 +1,4 @@
-"""Aligne les fiches de révision des chapitres 2 à 5 (fiches/ficheK.tex) et leur version anglaise
+"""Aligne les fiches de révision des chapitres 2 à 6 (fiches/ficheK.tex ; fiche3a.tex : chapitre 3, fiche3.tex : chapitre 4, depuis la scission du chapitre 3) et leur version anglaise
 (fiches/en/ficheK.tex), de même structure, et écrit les traductions dans i18n/en/fiches.txt.
 La fiche du chapitre 5 est une page à part entière (pages_site.AJOUTS), qui commence par son titre.
 Usage : python3 fiches/aligner.py (depuis outils/construction)."""
@@ -16,12 +16,12 @@ from aligner import unites, renumeroter  # noqa: E402
 
 def main():
     lignes, pb = [], 0
-    for k in (2, 3, 4, 5):
+    for k in ('2', '3', '3a', '4', '5'):
         # même corps de page que convert.py
-        fr = '\n\n' + T.strip_comments(open(os.path.join(ICI, 'fiche%d.tex' % k), encoding='utf-8').read()) + '\n'
-        en = '\n\n' + T.strip_comments(open(os.path.join(ICI, 'en', 'fiche%d.tex' % k), encoding='utf-8').read()) + '\n'
-        lignes.append('### fiche du chapitre %d' % k)
-        if k == 5:
+        fr = '\n\n' + T.strip_comments(open(os.path.join(ICI, 'fiche%s.tex' % k), encoding='utf-8').read()) + '\n'
+        en = '\n\n' + T.strip_comments(open(os.path.join(ICI, 'en', 'fiche%s.tex' % k), encoding='utf-8').read()) + '\n'
+        lignes.append('### fiche %s' % k)
+        if k == '5':
             # page insérée par convert.inserer_pages_site : titre, puis corps lu après le titre
             tf, i = T.read_group(fr, fr.index('\\section{') + len('\\section'))
             te, j = T.read_group(en, en.index('\\section{') + len('\\section'))
@@ -29,7 +29,7 @@ def main():
             fr, en = fr[i:], en[j:]
         uf, ue = unites(fr), unites(en)
         if len(uf) != len(ue):
-            print('FICHE %d : %d unités en français, %d en anglais' % (k, len(uf), len(ue)))
+            print('FICHE %s : %d unités en français, %d en anglais' % (k, len(uf), len(ue)))
             for a, b in zip(uf, ue):
                 print('   FR', a[:70].replace('\n', ' '))
                 print('   EN', b[:70].replace('\n', ' '))

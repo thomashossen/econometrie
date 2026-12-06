@@ -1,78 +1,37 @@
-The multiple linear model explains $Y$ by several regressors at once, which makes it possible to reason all other things being equal and to avoid omitted variable bias. Matrix notation gives a single formula for the ordinary least squares estimators, which remain unbiased and optimal under the Gauss-Markov assumptions. When homoskedasticity or the absence of autocorrelation fails, generalised least squares take over; when the regressors are nearly collinear, the estimates become unstable. Dummy variables, quadratic terms and interactions enrich the interpretation, and logit and probit models handle the case of a binary dependent variable.
+This chapter extends the multiple linear model in three directions. When homoskedasticity or the absence of autocorrelation fails, generalised least squares take over. When the regressors are nearly collinear, the estimates become unstable: constraints are then imposed on the coefficients, or their size is penalised. Finally, dummy variables enrich the interpretation, and logit and probit models handle the case of a binary dependent variable.
 
-\subsubsection{Matrix notation and assumptions}
-
-We observe $n$ individuals and $k$ regressors $X_1,\ldots,X_k$. With a constant, we write $K:=k+1$ for the number of parameters, $\textbf{X}$ for the $n\times K$ matrix whose first column contains only 1s, $\textbf{b}:=(b_0,\ldots,b_k)^T$ and $\textbf{u}:=(u_1,\ldots,u_n)^T$. The model is written:
-$$\textbf{Y}=\textbf{Xb}+\textbf{u}$$
-The Gauss-Markov assumptions become (subsections \lien{3.1.2} and \lien{3.1.3}):
-\begin{itemize}[leftmargin=*]
-\item The disturbances have zero mean: $\E{\textbf{u}}=\textbf{0}$.
-\item Homoskedasticity and the absence of autocorrelation are summed up in a single equality: $\Var{\textbf{u}}=\sigma^2\textbf{I}_n$.
-\item No regressor is an exact linear combination of the others (no multicollinearity): $\text{rg}(\textbf{X})=K$.
-\end{itemize}
-In a model without a constant, the column of 1s is simply removed and $K:=k$ (subsection \lien{3.7.1}).
-
-\subsubsection{The ordinary least squares estimators}
-
-The estimators minimise $\|\textbf{Y}-\textbf{Xb}\|^2$ and are written (subsection \lien{3.2.1}):
-$$\widehat{\textbf{b}}=\left(\textbf{X}^T\textbf{X}\right)^{-1}\textbf{X}^T\textbf{Y}$$
-The vector of fitted values $\widehat{\textbf{Y}}=\textbf{X}\widehat{\textbf{b}}$ is the orthogonal projection of $\textbf{Y}$ onto the space spanned by the columns of $\textbf{X}$, and the residuals satisfy $\textbf{X}^T\widehat{\textbf{u}}=\textbf{0}$: they are orthogonal to each regressor and, with a constant, sum to zero (subsection \lien{3.2.3}). Under the Gauss-Markov assumptions (sections \lien{3.3} and \lien{3.4}):
-$$\E{\widehat{\textbf{b}}}=\textbf{b}\qquad\Var{\widehat{\textbf{b}}}=\sigma^2\left(\textbf{X}^T\textbf{X}\right)^{-1}\qquad\widehat{\sigma^2}=\dfrac{\text{SCR}}{n-K}$$
-The estimator $\widehat{\sigma^2}$ is unbiased, and the standard error of $\widehat{b}_j$ is the square root of the corresponding diagonal term of $\widehat{\sigma^2}\left(\textbf{X}^T\textbf{X}\right)^{-1}$. The Gauss-Markov theorem guarantees that $\widehat{\textbf{b}}$ is the best linear unbiased estimator.
-
-\subsubsection{What each assumption guarantees}
-
-The results of the chapter do not all require the same assumptions. The following table gives, for each of them, the assumptions it needs.
-
-\begin{center}
-\begin{tabular}{|l|l|}
-\hline
-Result & Assumptions needed\\
-\hline
-Existence and uniqueness of $\widehat{\textbf{b}}$, orthogonality of the residuals & $\text{rg}(\textbf{X})=K$\\
-Unbiasedness of $\widehat{\textbf{b}}$ & $\text{rg}(\textbf{X})=K$ and $\E{\textbf{u}}=\textbf{0}$\\
-$\Var{\widehat{\textbf{b}}}=\sigma^2\left(\textbf{X}^T\textbf{X}\right)^{-1}$ and $\widehat{\sigma^2}$ unbiased & the previous ones and $\Var{\textbf{u}}=\sigma^2\textbf{I}_n$\\
-Optimality (Gauss-Markov theorem) & all the Gauss-Markov assumptions\\
-Student and Fisher distributions of the test statistics & all of them, and normality of the disturbances (chapter 4)\\
-\hline
-\end{tabular}
-\end{center}
-
-\subsubsection{Goodness of fit and choosing between models}
-
-With a constant, the analysis of variance equation $\text{SCT}=\text{SCE}+\text{SCR}$ still holds and defines $R^2:=1-\text{SCR}/\text{SCT}$. This coefficient increases mechanically when a regressor is added, even one unrelated to $Y$: it can only be used to compare models with the same number of parameters. To compare models of different sizes, one uses the adjusted $R^2$, to be maximised, or the information criteria, to be minimised (subsections \lien{3.7.3} and \lien{3.7.4}):
-$$\overline{R^2}=1-\dfrac{(1-R^2)(n-1)}{n-K}\qquad\text{AIC}=n\ln\left(\dfrac{\text{SCR}}{n}\right)+2K\qquad\text{BIC}=n\ln\left(\dfrac{\text{SCR}}{n}\right)+K\ln(n)$$
-The BIC penalises additional parameters more heavily and leads to more parsimonious models.
-
-\subsubsection{When the assumptions are not satisfied}
+\subsubsection{When the Gauss-Markov assumptions are not satisfied}
 
 \begin{center}
 \begin{tabular}{|l|l|l|}
 \hline
 Problem & Consequence for OLS & Remedy\\
 \hline
-Relevant variable omitted & omitted variable bias if it is correlated with the regressors (\lien{3.1.1}) & add it to the model\\
 Heteroskedasticity & unbiased but not optimal, wrong standard errors (\lien{3.5.2}) & GLS or FGLS, robust standard errors\\
 Autocorrelation & unbiased but not optimal, wrong standard errors (\lien{3.5.3}) & GLS or FGLS, robust standard errors\\
-Near multicollinearity & high variances, unstable estimates (\lien{3.6.1}) & more data, restricted least squares, ridge regression\\
 \hline
 \end{tabular}
 \end{center}
 
-When $\Var{\textbf{u}}=\sigma^2\boldsymbol{\Omega}$ with $\boldsymbol{\Omega}$ known, the generalised least squares estimator is the best linear unbiased estimator (subsection \lien{3.5.1}); when $\boldsymbol{\Omega}$ must be estimated, one speaks of feasible generalised least squares. In the presence of near multicollinearity, one can impose constraints $\textbf{Rb}=\textbf{r}$ known a priori (restricted least squares, subsection \lien{3.6.2}) or penalise the size of the coefficients (ridge regression, subsection \lien{3.6.3}):
-$$\widehat{\textbf{b}}_{\text{MCG}}=\left(\textbf{X}^T\boldsymbol{\Omega}^{-1}\textbf{X}\right)^{-1}\textbf{X}^T\boldsymbol{\Omega}^{-1}\textbf{Y}\qquad\widehat{\textbf{b}}_{\text{ridge}}=\left(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_K\right)^{-1}\textbf{X}^T\textbf{Y}$$
-The ridge estimator is biased, but its variance is smaller: the parameter $\lambda>0$ governs this trade-off.
+When $\Var{\textbf{u}}=\sigma^2\boldsymbol{\Omega}$ with $\boldsymbol{\Omega}$ known, the generalised least squares estimator is the best linear unbiased estimator (subsection \lien{3.5.1}); when $\boldsymbol{\Omega}$ must be estimated, one speaks of feasible generalised least squares:
+$$\widehat{\textbf{b}}_{\text{MCG}}=\left(\textbf{X}^T\boldsymbol{\Omega}^{-1}\textbf{X}\right)^{-1}\textbf{X}^T\boldsymbol{\Omega}^{-1}\textbf{Y}$$
+It amounts to applying ordinary least squares to a transformed model whose disturbances are homoskedastic and uncorrelated. When only homoskedasticity fails, this transformation consists in weighting each observation by the inverse of the standard deviation of its disturbance: this is weighted least squares (subsection \lien{3.5.2}).
 
-\subsubsection{Interpreting the coefficients}
+\subsubsection{Near multicollinearity}
 
-In a multiple model, each coefficient measures the effect of one regressor all other things being equal, that is, holding the other regressors fixed (subsection \lien{3.7.2}). The readings in levels and in logarithms from chapter 2 remain valid. The following specifications come up often.
+When regressors are nearly collinear, the matrix $\textbf{X}^T\textbf{X}$ is nearly singular. The ordinary least squares estimators remain unbiased and optimal, but their variances are high, and the estimates change sharply at the slightest change in the data (subsection \lien{3.6.1}). Removing a regressor would expose the model to omitted variable bias (subsection \lien{3.1.1}). One can instead impose constraints $\textbf{Rb}=\textbf{r}$ known a priori (restricted least squares, subsection \lien{3.6.2}) or penalise the size of the coefficients (ridge and lasso regressions, subsection \lien{3.6.3}):
+$$\widehat{\textbf{b}}_{\text{ridge}}=\left(\textbf{X}^T\textbf{X}+\lambda\textbf{I}_K\right)^{-1}\textbf{X}^T\textbf{Y}$$
+The ridge estimator is biased, but its variance is smaller: the parameter $\lambda>0$ governs this trade-off. The lasso, which penalises the sum of the absolute values of the coefficients, sets some of them to zero and thus selects the variables. The tests for detecting multicollinearity are presented in chapter 5.
+
+\subsubsection{Dummy variables}
+
+A dummy variable equals 1 for the individuals of a group and 0 for the others; its coefficient is read relative to the reference group. The following specifications come up often.
 
 \begin{center}
 \begin{tabular}{|l|l|l|}
 \hline
 Specification & Term of the model & Reading\\
 \hline
-Quadratic effect & $b_1X_i+b_2X_i^2$ & marginal effect $b_1+2b_2X_i$, which vanishes at $X^*=-b_1/(2b_2)$\\
 Dummy variable & $b_jD_i$ & mean difference in $Y$ between the group $D_i=1$ and the group $D_i=0$\\
 Interaction & $b_1X_i+b_2D_i+b_3X_iD_i$ & effect of $X$ equal to $b_1$ if $D_i=0$ and to $b_1+b_3$ if $D_i=1$\\
 Difference in differences & $b_1T_i+b_2P_t+b_3T_iP_t$ & $b_3$ measures the effect of the treatment (\lien{3.8.2})\\
@@ -93,23 +52,21 @@ $$\dfrac{\partial p_i}{\partial X_{j,i}}=f(\textbf{x}_i^T\textbf{b})\,b_j$$
 where $f$ is the density associated with $F$. The sign of $b_j$ gives the direction of the effect, but not its size; in the logit model, $b_j$ is the effect on the log odds $\ln(p_i/(1-p_i))$.
 \end{itemize}
 
-\subsubsection{Standard method for a matrix computation}
+\subsubsection{Standard method for an advanced multiple model}
 
 \begin{enumerate}[leftmargin=*]
-\item Write the matrix $\textbf{X}$, without forgetting the column of 1s if the model has a constant, and the vector $\textbf{Y}$.
-\item Compute $\textbf{X}^T\textbf{X}$, a symmetric $K\times K$ matrix, then its inverse, and the vector $\textbf{X}^T\textbf{Y}$.
-\item Deduce $\widehat{\textbf{b}}=\left(\textbf{X}^T\textbf{X}\right)^{-1}\textbf{X}^T\textbf{Y}$; check the result on one observation.
-\item Compute the residuals, the RSS, then $\widehat{\sigma^2}=\text{SCR}/(n-K)$.
-\item Read the estimated variances on the diagonal of $\widehat{\sigma^2}\left(\textbf{X}^T\textbf{X}\right)^{-1}$ and deduce the standard errors.
-\item Compute the $R^2$ and the adjusted $R^2$, then interpret each coefficient all other things being equal.
+\item Check the Gauss-Markov assumptions: if the disturbances are heteroskedastic or autocorrelated, estimate the model by GLS or FGLS, or use robust standard errors.
+\item Identify nearly collinear regressors, from their high correlations and the instability of the estimates; where relevant, impose constraints known a priori or penalise the size of the coefficients.
+\item For a dummy variable, read the coefficient as a mean difference with the reference group; for an interaction, compute the effect of $X$ in each group.
+\item For a logit or probit model, read the sign of the coefficients, then compute the marginal effect $f(\textbf{x}_i^T\widehat{\textbf{b}})\,\widehat{b}_j$ for a typical individual.
 \end{enumerate}
 
 \begin{vigilance}[Common mistakes]
 \begin{itemize}[leftmargin=*]
-\item Forgetting the column of 1s in $\textbf{X}$, or dividing the RSS by $n-k$ instead of $n-(k+1)$ in a model with a constant.
-\item Comparing the $R^2$ of models that do not have the same number of regressors.
-\item Introducing as many dummy variables as categories while keeping the constant.
 \item Believing that heteroskedasticity biases the OLS estimators: it distorts their standard errors and makes them lose optimality.
+\item Believing that near multicollinearity biases the OLS estimators: it increases their variances, without making them lose unbiasedness or optimality.
+\item Confusing exact multicollinearity, which prevents $\textbf{X}^T\textbf{X}$ from being inverted, with near multicollinearity, which makes this inversion unstable.
+\item Introducing as many dummy variables as categories while keeping the constant.
 \item Reading the coefficient of a logit or probit model as a marginal effect on the probability.
 \end{itemize}
 \end{vigilance}

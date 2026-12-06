@@ -1,0 +1,69 @@
+Le modèle linéaire multiple explique $Y$ par plusieurs régresseurs à la fois, ce qui permet de raisonner toutes choses égales par ailleurs et d'éviter le biais d'omission. L'écriture matricielle donne une formule unique pour les estimateurs des moindres carrés ordinaires, qui restent sans biais et optimaux sous les hypothèses de Gauss-Markov, et la variance de l'aléa s'estime sans biais à partir des résidus. Reste à interpréter les coefficients, éventuellement dans un modèle sans constante, et à comparer des modèles concurrents.
+
+\subsubsection{L'écriture matricielle et les hypothèses}
+
+On observe $n$ individus et $k$ régresseurs $X_1,\ldots,X_k$. Avec une constante, on pose $K:=k+1$ le nombre de paramètres, $\textbf{X}$ la matrice de taille $n\times K$ dont la première colonne ne contient que des 1, $\textbf{b}:=(b_0,\ldots,b_k)^T$ et $\textbf{u}:=(u_1,\ldots,u_n)^T$. Le modèle s'écrit :
+$$\textbf{Y}=\textbf{Xb}+\textbf{u}$$
+Les hypothèses de Gauss-Markov deviennent (sous-sections \lien{3.1.2} et \lien{3.1.3}) :
+\begin{itemize}[leftmargin=*]
+\item Les perturbations sont centrées : $\E{\textbf{u}}=\textbf{0}$.
+\item L'homoscédasticité et l'absence d'autocorrélation se résument en une seule égalité : $\Var{\textbf{u}}=\sigma^2\textbf{I}_n$.
+\item Aucun régresseur n'est une combinaison linéaire exacte des autres (absence de multicolinéarité) : $\text{rg}(\textbf{X})=K$.
+\end{itemize}
+
+\subsubsection{Les estimateurs des moindres carrés ordinaires}
+
+Les estimateurs minimisent $\|\textbf{Y}-\textbf{Xb}\|^2$ et s'écrivent (sous-section \lien{3.2.1}) :
+$$\widehat{\textbf{b}}=\left(\textbf{X}^T\textbf{X}\right)^{-1}\textbf{X}^T\textbf{Y}$$
+Le vecteur des valeurs ajustées $\widehat{\textbf{Y}}=\textbf{X}\widehat{\textbf{b}}$ est la projection orthogonale de $\textbf{Y}$ sur l'espace engendré par les colonnes de $\textbf{X}$, et les résidus vérifient $\textbf{X}^T\widehat{\textbf{u}}=\textbf{0}$ : ils sont orthogonaux à chaque régresseur et, avec une constante, de somme nulle (sous-section \lien{3.2.3}). Sous les hypothèses de Gauss-Markov (sections \lien{3.3} et \lien{3.4}) :
+$$\E{\widehat{\textbf{b}}}=\textbf{b}\qquad\Var{\widehat{\textbf{b}}}=\sigma^2\left(\textbf{X}^T\textbf{X}\right)^{-1}\qquad\widehat{\sigma^2}=\dfrac{\text{SCR}}{n-K}$$
+L'estimateur $\widehat{\sigma^2}$ est sans biais, et l'erreur-type de $\widehat{b}_j$ est la racine carrée du terme diagonal correspondant de $\widehat{\sigma^2}\left(\textbf{X}^T\textbf{X}\right)^{-1}$. Le théorème de Gauss-Markov garantit que $\widehat{\textbf{b}}$ est le meilleur estimateur linéaire sans biais.
+
+\subsubsection{Ce que garantit chaque hypothèse}
+
+Les résultats du chapitre ne demandent pas tous les mêmes hypothèses. Le tableau suivant indique, pour chacun, celles dont il a besoin.
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+Résultat & Hypothèses nécessaires\\
+\hline
+Existence et unicité de $\widehat{\textbf{b}}$, orthogonalité des résidus & $\text{rg}(\textbf{X})=K$\\
+Absence de biais de $\widehat{\textbf{b}}$ & $\text{rg}(\textbf{X})=K$ et $\E{\textbf{u}}=\textbf{0}$\\
+$\Var{\widehat{\textbf{b}}}=\sigma^2\left(\textbf{X}^T\textbf{X}\right)^{-1}$ et $\widehat{\sigma^2}$ sans biais & les précédentes et $\Var{\textbf{u}}=\sigma^2\textbf{I}_n$\\
+Optimalité (théorème de Gauss-Markov) & toutes les hypothèses de Gauss-Markov\\
+Lois de Student et de Fisher des statistiques de test & toutes, et la normalité des perturbations (chapitre 5)\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{Modèles sans constante et comparaison de modèles}
+
+Dans un modèle sans constante, il suffit de retirer la colonne de 1 de $\textbf{X}$ et de prendre $K:=k$ (sous-section \lien{3.7.1}). Les résidus ne sont alors plus de somme nulle, et il n'existe pas de coefficient de détermination : le $R^2$ qu'affichent les logiciels ne doit pas être interprété. Avec une constante, le $R^2$ augmente mécaniquement quand on ajoute un régresseur ; pour comparer des modèles de tailles différentes, on utilise le $R^2$ ajusté, à maximiser, ou les critères d'information, à minimiser (sous-sections \lien{3.7.3} et \lien{3.7.4}) :
+$$\overline{R^2}=1-\dfrac{(1-R^2)(n-1)}{n-K}\qquad\text{AIC}=n\ln\left(\dfrac{\text{SCR}}{n}\right)+2K\qquad\text{BIC}=n\ln\left(\dfrac{\text{SCR}}{n}\right)+K\ln(n)$$
+Le BIC pénalise davantage les paramètres supplémentaires et conduit à des modèles plus parcimonieux.
+
+\subsubsection{L'interprétation des coefficients}
+
+Dans un modèle multiple, chaque coefficient mesure l'effet d'un régresseur toutes choses égales par ailleurs, c'est-à-dire à valeurs fixées des autres régresseurs (sous-section \lien{3.7.2}). Les lectures en niveau et en logarithme du chapitre 2 restent valables. Avec un terme quadratique, $b_1X_i+b_2X_i^2$, l'effet marginal de $X$ vaut $b_1+2b_2X_i$ : il dépend du niveau de $X$ et s'annule en $X^*=-b_1/(2b_2)$ (sous-section \lien{3.7.2b}). Multiplier un régresseur par une constante, en changeant son unité, divise son coefficient par cette constante, sans rien changer à la qualité de l'ajustement.
+
+\subsubsection{Méthode type pour un calcul matriciel}
+
+\begin{enumerate}[leftmargin=*]
+\item Écrire la matrice $\textbf{X}$, sans oublier la colonne de 1 si le modèle a une constante, et le vecteur $\textbf{Y}$.
+\item Calculer $\textbf{X}^T\textbf{X}$, matrice symétrique de taille $K\times K$, puis son inverse, et le vecteur $\textbf{X}^T\textbf{Y}$.
+\item En déduire $\widehat{\textbf{b}}=\left(\textbf{X}^T\textbf{X}\right)^{-1}\textbf{X}^T\textbf{Y}$ ; vérifier le résultat sur une observation.
+\item Calculer les résidus, la SCR, puis $\widehat{\sigma^2}=\text{SCR}/(n-K)$.
+\item Lire les variances estimées sur la diagonale de $\widehat{\sigma^2}\left(\textbf{X}^T\textbf{X}\right)^{-1}$ et en déduire les erreurs-types.
+\item Calculer le $R^2$ et le $R^2$ ajusté, puis interpréter chaque coefficient toutes choses égales par ailleurs.
+\end{enumerate}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Oublier la colonne de 1 dans $\textbf{X}$, ou diviser la SCR par $n-k$ au lieu de $n-(k+1)$ dans un modèle avec constante.
+\item Comparer les $R^2$ de modèles qui n'ont pas le même nombre de régresseurs.
+\item Interpréter le $R^2$ d'un modèle sans constante.
+\item Lire seul le coefficient d'un régresseur dont le carré figure aussi dans le modèle : l'effet marginal dépend alors du niveau de la variable.
+\item Oublier la clause « toutes choses égales par ailleurs » en interprétant un coefficient.
+\end{itemize}
+\end{vigilance}

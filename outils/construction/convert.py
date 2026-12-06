@@ -805,6 +805,9 @@ def main():
     # pages trop longues découpées en plusieurs pages (eclatements.py)
     import eclatements as ECL
     pages, _ecl = ECL.eclater(pages)
+    # économétrie : le chapitre 3 du LaTeX devient les chapitres 3 et 4 (scission_ch3.py)
+    import scission_ch3 as SC3
+    pages = SC3.appliquer(pages)
     with open(os.path.join(WORK, 'eclatements.json'), 'w', encoding='utf-8') as fh:
         json.dump(_ecl, fh, ensure_ascii=False, indent=1)
     if LANG == 'en':

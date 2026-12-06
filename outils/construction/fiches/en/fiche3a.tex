@@ -1,0 +1,69 @@
+The multiple linear model explains $Y$ by several regressors at once, which makes it possible to reason all other things being equal and to avoid omitted variable bias. Matrix notation gives a single formula for the ordinary least squares estimators, which remain unbiased and optimal under the Gauss-Markov assumptions, and the variance of the disturbance is estimated without bias from the residuals. It remains to interpret the coefficients, possibly in a model without a constant, and to compare competing models.
+
+\subsubsection{Matrix notation and assumptions}
+
+We observe $n$ individuals and $k$ regressors $X_1,\ldots,X_k$. With a constant, we write $K:=k+1$ for the number of parameters, $\textbf{X}$ for the $n\times K$ matrix whose first column contains only 1s, $\textbf{b}:=(b_0,\ldots,b_k)^T$ and $\textbf{u}:=(u_1,\ldots,u_n)^T$. The model is written:
+$$\textbf{Y}=\textbf{Xb}+\textbf{u}$$
+The Gauss-Markov assumptions become (subsections \lien{3.1.2} and \lien{3.1.3}):
+\begin{itemize}[leftmargin=*]
+\item The disturbances have zero mean: $\E{\textbf{u}}=\textbf{0}$.
+\item Homoskedasticity and the absence of autocorrelation are summed up in a single equality: $\Var{\textbf{u}}=\sigma^2\textbf{I}_n$.
+\item No regressor is an exact linear combination of the others (no multicollinearity): $\text{rg}(\textbf{X})=K$.
+\end{itemize}
+
+\subsubsection{The ordinary least squares estimators}
+
+The estimators minimise $\|\textbf{Y}-\textbf{Xb}\|^2$ and are written (subsection \lien{3.2.1}):
+$$\widehat{\textbf{b}}=\left(\textbf{X}^T\textbf{X}\right)^{-1}\textbf{X}^T\textbf{Y}$$
+The vector of fitted values $\widehat{\textbf{Y}}=\textbf{X}\widehat{\textbf{b}}$ is the orthogonal projection of $\textbf{Y}$ onto the space spanned by the columns of $\textbf{X}$, and the residuals satisfy $\textbf{X}^T\widehat{\textbf{u}}=\textbf{0}$: they are orthogonal to each regressor and, with a constant, sum to zero (subsection \lien{3.2.3}). Under the Gauss-Markov assumptions (sections \lien{3.3} and \lien{3.4}):
+$$\E{\widehat{\textbf{b}}}=\textbf{b}\qquad\Var{\widehat{\textbf{b}}}=\sigma^2\left(\textbf{X}^T\textbf{X}\right)^{-1}\qquad\widehat{\sigma^2}=\dfrac{\text{SCR}}{n-K}$$
+The estimator $\widehat{\sigma^2}$ is unbiased, and the standard error of $\widehat{b}_j$ is the square root of the corresponding diagonal term of $\widehat{\sigma^2}\left(\textbf{X}^T\textbf{X}\right)^{-1}$. The Gauss-Markov theorem guarantees that $\widehat{\textbf{b}}$ is the best linear unbiased estimator.
+
+\subsubsection{What each assumption guarantees}
+
+The results of the chapter do not all require the same assumptions. The following table gives, for each of them, the assumptions it needs.
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+Result & Assumptions needed\\
+\hline
+Existence and uniqueness of $\widehat{\textbf{b}}$, orthogonality of the residuals & $\text{rg}(\textbf{X})=K$\\
+Unbiasedness of $\widehat{\textbf{b}}$ & $\text{rg}(\textbf{X})=K$ and $\E{\textbf{u}}=\textbf{0}$\\
+$\Var{\widehat{\textbf{b}}}=\sigma^2\left(\textbf{X}^T\textbf{X}\right)^{-1}$ and $\widehat{\sigma^2}$ unbiased & the previous ones and $\Var{\textbf{u}}=\sigma^2\textbf{I}_n$\\
+Optimality (Gauss-Markov theorem) & all the Gauss-Markov assumptions\\
+Student and Fisher distributions of the test statistics & all of them, and normality of the disturbances (chapter 5)\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection{Models without a constant and model comparison}
+
+In a model without a constant, the column of 1s is simply removed from $\textbf{X}$ and $K:=k$ (subsection \lien{3.7.1}). The residuals then no longer sum to zero, and there is no coefficient of determination: the $R^2$ displayed by software must not be interpreted. With a constant, the $R^2$ increases mechanically when a regressor is added; to compare models of different sizes, one uses the adjusted $R^2$, to be maximised, or the information criteria, to be minimised (subsections \lien{3.7.3} and \lien{3.7.4}):
+$$\overline{R^2}=1-\dfrac{(1-R^2)(n-1)}{n-K}\qquad\text{AIC}=n\ln\left(\dfrac{\text{SCR}}{n}\right)+2K\qquad\text{BIC}=n\ln\left(\dfrac{\text{SCR}}{n}\right)+K\ln(n)$$
+The BIC penalises additional parameters more heavily and leads to more parsimonious models.
+
+\subsubsection{Interpreting the coefficients}
+
+In a multiple model, each coefficient measures the effect of one regressor all other things being equal, that is, holding the other regressors fixed (subsection \lien{3.7.2}). The readings in levels and in logarithms from chapter 2 remain valid. With a quadratic term, $b_1X_i+b_2X_i^2$, the marginal effect of $X$ is $b_1+2b_2X_i$: it depends on the level of $X$ and vanishes at $X^*=-b_1/(2b_2)$ (subsection \lien{3.7.2b}). Multiplying a regressor by a constant, by changing its unit, divides its coefficient by this constant, without changing the goodness of fit at all.
+
+\subsubsection{Standard method for a matrix computation}
+
+\begin{enumerate}[leftmargin=*]
+\item Write the matrix $\textbf{X}$, without forgetting the column of 1s if the model has a constant, and the vector $\textbf{Y}$.
+\item Compute $\textbf{X}^T\textbf{X}$, a symmetric $K\times K$ matrix, then its inverse, and the vector $\textbf{X}^T\textbf{Y}$.
+\item Deduce $\widehat{\textbf{b}}=\left(\textbf{X}^T\textbf{X}\right)^{-1}\textbf{X}^T\textbf{Y}$; check the result on one observation.
+\item Compute the residuals, the RSS, then $\widehat{\sigma^2}=\text{SCR}/(n-K)$.
+\item Read the estimated variances on the diagonal of $\widehat{\sigma^2}\left(\textbf{X}^T\textbf{X}\right)^{-1}$ and deduce the standard errors.
+\item Compute the $R^2$ and the adjusted $R^2$, then interpret each coefficient all other things being equal.
+\end{enumerate}
+
+\begin{vigilance}[Common mistakes]
+\begin{itemize}[leftmargin=*]
+\item Forgetting the column of 1s in $\textbf{X}$, or dividing the RSS by $n-k$ instead of $n-(k+1)$ in a model with a constant.
+\item Comparing the $R^2$ of models that do not have the same number of regressors.
+\item Interpreting the $R^2$ of a model without a constant.
+\item Reading on its own the coefficient of a regressor whose square also appears in the model: the marginal effect then depends on the level of the variable.
+\item Forgetting the clause “all other things being equal” when interpreting a coefficient.
+\end{itemize}
+\end{vigilance}

@@ -1,10 +1,11 @@
 """Page 404 du site (404.html, à la racine), servie par GitHub Pages pour toute adresse inconnue.
 
 La page est autonome : servie à n'importe quelle profondeur, elle ne peut pas compter sur des adresses relatives.
-Son script retrouve la racine du site (le premier dossier parent qui contient assets/js/site.js), charge alors les
-polices du site et la liste des pages de la langue (assets/js/donnees.js, ou en/assets/js/donnees.js), et propose
-les pages dont l'adresse ou le titre ressemblent le plus à l'adresse demandée. Elle est bilingue : la partie en/ de
-l'adresse choisit l'anglais.
+Son script retrouve la racine du site (le premier dossier parent qui contient assets/js/site.js), puis charge les
+polices du site et les données de la langue (assets/js/donnees.js, ou en/assets/js/donnees.js). Une page renommée par
+une restructuration du cours (renommages) est redirigée vers sa nouvelle adresse ; sinon, la page propose les pages
+dont l'adresse ou le titre ressemblent le plus à l'adresse demandée. Elle est bilingue : la partie en/ de l'adresse
+choisit l'anglais.
 """
 import os
 
@@ -100,6 +101,9 @@ h1 { font-size: 40px; line-height: 48px; letter-spacing: -.02em; margin: 0 0 16p
   }
   function proposer(base, reste) {
     var D = window.ECO_DONNEES || {}, pages = D.pages || [], cours = D.cours || {};
+    /* page renommée par une restructuration du cours : redirection directe vers sa nouvelle adresse */
+    var R = D.renommages || {}, cible = R[reste.split('#')[0]];
+    if (cible) { location.replace(base + cible + location.search + location.hash); return; }
     var nom = reste.split('/').pop().replace(/\.html?$/, ''), dossier = reste.split('/')[0];
     var num = (/^(\d+(?:-\d+)*)-/.exec(nom) || [])[1];
     num = num ? num.replace(/-/g, '.') : '';

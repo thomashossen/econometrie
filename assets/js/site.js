@@ -308,6 +308,25 @@
     return { lues: Object.keys(p.pages).length, ok: ok, revoir: revoir };
   }
   ECO.prog = { lire: progLire, ecrire: progEcrire, cle: cleDe, exporter: progExporter, importer: progImporter, effacer: progEffacer, bilan: progBilan };
+  /* pages renommées par une restructuration du cours (renommages, donnees.js) : la progression enregistrée sous
+     une ancienne adresse passe à la nouvelle ; chaque restructuration est appliquée une fois, dans l'ordre */
+  (function () {
+    var D = window.ECO_DONNEES || {}, V = D.renommages_versions || [];
+    if (!V.length) return;
+    var p = progLire(), rv = p.rv || '', change = false;
+    V.forEach(function (x) {
+      var v = x[0], R = x[1] || {};
+      if (rv && v <= rv) return;
+      var neuf = function (k) { return R[k] || k; };
+      var pages = {}, qcm = {};
+      Object.keys(p.pages).forEach(function (k) { pages[neuf(k)] = Math.max(pages[neuf(k)] || 0, p.pages[k]); });
+      Object.keys(p.qcm).forEach(function (k) { var i = k.indexOf('#'); qcm[neuf(k.slice(0, i)) + k.slice(i)] = p.qcm[k]; });
+      p.pages = pages; p.qcm = qcm;
+      if (p.derniere && p.derniere.u) p.derniere.u = neuf(p.derniere.u);
+      p.rv = rv = v; change = true;
+    });
+    if (change) progEcrire(p);
+  })();
   (function () {
     var art = $('main.page article.article');
     if (!art || !COURS_RE.test(CLE)) return;

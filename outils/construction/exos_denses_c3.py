@@ -323,7 +323,7 @@ ex('3.4.2', 'construire le tableau de résultats du jeu de données (N)',
 (b) La statistique \(t\) est le rapport du coefficient à son erreur-type :
 \[\begin{array}{lccc}&\text{Coefficient}&\text{Erreur-type}&t\\\text{Constante}&10&0{,}577&17{,}32\\X_1&1&0{,}730&1{,}37\\X_2&2&1{,}155&1{,}73\end{array}\]
 
-(c) La constante est très significative (\(17{,}32>3{,}182\)). En revanche, ni \(\widehat{b}_1\) ni \(\widehat{b}_2\) ne sont significativement différents de 0 au niveau de 5 %, alors que le modèle explique 88,5 % de la dispersion de \(Y\). Deux causes se cumulent : un très petit échantillon, qui donne un quantile élevé, et la forte corrélation entre les régresseurs, qui gonfle les erreurs-types des pentes. Le test de Fisher de significativité globale, étudié au chapitre 4, permet de vérifier que les deux régresseurs sont pourtant utiles ensemble.""",
+(c) La constante est très significative (\(17{,}32>3{,}182\)). En revanche, ni \(\widehat{b}_1\) ni \(\widehat{b}_2\) ne sont significativement différents de 0 au niveau de 5 %, alors que le modèle explique 88,5 % de la dispersion de \(Y\). Deux causes se cumulent : un très petit échantillon, qui donne un quantile élevé, et la forte corrélation entre les régresseurs, qui gonfle les erreurs-types des pentes. Le test de Fisher de significativité globale, étudié au chapitre 5, permet de vérifier que les deux régresseurs sont pourtant utiles ensemble.""",
    'building the results table of the data set (N)',
    N_EN + N_RES_EN + INV_EN + r""" We have \(\widehat{\sigma^2}=2\).
 
@@ -337,7 +337,7 @@ ex('3.4.2', 'construire le tableau de résultats du jeu de données (N)',
 (b) The \(t\) statistic is the ratio of the coefficient to its standard error:
 \[\begin{array}{lccc}&\text{Coefficient}&\text{Std. error}&t\\\text{Constant}&10&0.577&17.32\\X_1&1&0.730&1.37\\X_2&2&1.155&1.73\end{array}\]
 
-(c) The constant is highly significant (\(17.32>3.182\)). On the other hand, neither \(\widehat{b}_1\) nor \(\widehat{b}_2\) is significantly different from 0 at the 5 % level, although the model explains 88.5 % of the dispersion of \(Y\). Two causes add up: a very small sample, which gives a high quantile, and the strong correlation between the regressors, which inflates the standard errors of the slopes. The Fisher test of overall significance, studied in chapter 4, makes it possible to check that the two regressors are nevertheless useful together.""", 2)
+(c) The constant is highly significant (\(17.32>3.182\)). On the other hand, neither \(\widehat{b}_1\) nor \(\widehat{b}_2\) is significantly different from 0 at the 5 % level, although the model explains 88.5 % of the dispersion of \(Y\). Two causes add up: a very small sample, which gives a high quantile, and the strong correlation between the regressors, which inflates the standard errors of the slopes. The Fisher test of overall significance, studied in chapter 5, makes it possible to check that the two regressors are nevertheless useful together.""", 2)
 
 # ---------------------------------------------------------------------------------------------- 3.4.3
 ex('3.4.3', 'des résidus de variances différentes',

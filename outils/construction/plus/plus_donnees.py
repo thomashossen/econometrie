@@ -269,7 +269,7 @@ r"""(a) On a \(\text{JB}=\dfrac{120}{6}\left(0{,}25+\dfrac{1{,}2^2}{4}\right)=20
 
 (b) On a \(12{,}2>5{,}99\) : on rejette l'hypothèse de normalité des perturbations au niveau de 5 %.
 
-(c) L'asymétrie négative indique une queue de distribution étirée vers la gauche (quelques résidus très négatifs) ; un aplatissement supérieur à 3 indique des queues plus épaisses que celles de la loi normale, donc des valeurs extrêmes plus fréquentes. Sans normalité, les lois de Student et de Fisher ne sont plus exactes ; avec 120 observations, elles restent valables approximativement grâce au théorème central limite (chapitre 5), mais il est prudent d'examiner les résidus extrêmes et d'utiliser des écarts-types robustes.""")]
+(c) L'asymétrie négative indique une queue de distribution étirée vers la gauche (quelques résidus très négatifs) ; un aplatissement supérieur à 3 indique des queues plus épaisses que celles de la loi normale, donc des valeurs extrêmes plus fréquentes. Sans normalité, les lois de Student et de Fisher ne sont plus exactes ; avec 120 observations, elles restent valables approximativement grâce au théorème central limite (chapitre 6), mais il est prudent d'examiner les résidus extrêmes et d'utiliser des écarts-types robustes.""")]
 FIN_EN['4.1.3'] = [(r"""A regression has been estimated on \(n=120\) observations. The residuals have a skewness \(S=-0.5\) and a kurtosis \(K=4.2\).
 
 (a) Compute the Jarque-Bera statistic.
@@ -281,7 +281,7 @@ r"""(a) We have \(\text{JB}=\dfrac{120}{6}\left(0.25+\dfrac{1.2^2}{4}\right)=20\
 
 (b) We have \(12.2>5.99\): the normality assumption for the disturbances is rejected at the 5% level.
 
-(c) The negative skewness indicates a distribution tail stretched to the left (a few very negative residuals); a kurtosis above 3 indicates tails thicker than those of the normal distribution, hence more frequent extreme values. Without normality, the Student and Fisher distributions are no longer exact; with 120 observations, they remain approximately valid thanks to the central limit theorem (chapter 5), but it is prudent to examine the extreme residuals and to use robust standard errors.""")]
+(c) The negative skewness indicates a distribution tail stretched to the left (a few very negative residuals); a kurtosis above 3 indicates tails thicker than those of the normal distribution, hence more frequent extreme values. Without normality, the Student and Fisher distributions are no longer exact; with 120 observations, they remain approximately valid thanks to the central limit theorem (chapter 6), but it is prudent to examine the extreme residuals and to use robust standard errors.""")]
 TITRES['4.1.3'] = ['statistique de Jarque-Bera']
 TITRES_EN['4.1.3'] = ['Jarque-Bera statistic']
 

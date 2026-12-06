@@ -17,7 +17,7 @@ EP['1.3.3'] = (['Optimiser une fonction de plusieurs variables, c’est répondr
                'Pricing, marketing, finance d’entreprise')
 EP['1.4.2'] = (['Espérance et variance sont le langage du risque. Le rendement attendu d’un placement est une espérance, son risque une variance ; la covariance entre deux actifs décide de l’intérêt de les combiner. En RH, la variance des salaires d’un même poste mesure l’équité d’une grille de rémunération.'],
                'Finance, gestion des risques, RH')
-EP['1.4.3'] = (['La loi des grands nombres explique pourquoi un assureur peut prévoir le coût total de ses sinistres sans savoir qui aura un accident, et pourquoi un sondage sur mille personnes renseigne sur des millions. Le théorème central limite justifie les marges d’erreur des enquêtes et la plupart des tests du chapitre 4.'],
+EP['1.4.3'] = (['La loi des grands nombres explique pourquoi un assureur peut prévoir le coût total de ses sinistres sans savoir qui aura un accident, et pourquoi un sondage sur mille personnes renseigne sur des millions. Le théorème central limite justifie les marges d’erreur des enquêtes et la plupart des tests du chapitre 5.'],
                'Assurance, études de marché, sondages')
 
 # --- Chapitre 2 -------------------------------------------------------------
@@ -29,7 +29,7 @@ EP['2.2.3'] = (['Un seul point atypique peut faire pivoter une droite : un très
                'Contrôle de gestion, audit, data analysis')
 EP['2.3.3'] = (['Le \\(R^2\\) dit quelle part des écarts observés le modèle explique : un \\(R^2\\) de 0,6 entre dépenses publicitaires et ventes signifie que 60 % des différences de ventes entre magasins vont de pair avec les différences de budget. Il ne dit rien de la causalité, et un \\(R^2\\) faible n’empêche pas un effet réel et rentable.'],
                'Marketing, études, reporting')
-EP['2.4.3'] = (['Le théorème de Gauss-Markov explique pourquoi les moindres carrés sont la méthode par défaut de tous les logiciels : tant que ses hypothèses tiennent, aucune autre méthode linéaire sans biais ne donne d’estimations plus précises. Quand elles ne tiennent plus, le chapitre 3 dit quoi faire.'],
+EP['2.4.3'] = (['Le théorème de Gauss-Markov explique pourquoi les moindres carrés sont la méthode par défaut de tous les logiciels : tant que ses hypothèses tiennent, aucune autre méthode linéaire sans biais ne donne d’estimations plus précises. Quand elles ne tiennent plus, le chapitre 4 dit quoi faire.'],
                'Data science, études quantitatives')
 EP['2.5.2'] = (['L’erreur-type est la marge d’incertitude d’un coefficient. Annoncer qu’un euro de publicité rapporte 3 euros n’a pas le même sens si l’erreur-type vaut 0,2 ou 2,5 : dans le second cas, l’effet pourrait être nul. C’est elle qui distingue un résultat solide d’un résultat de hasard.'],
                'Tous ceux qui présentent des chiffres à une direction')

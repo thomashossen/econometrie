@@ -53,6 +53,51 @@ One more weekly hour of revision is associated with a mark higher by \(1.6\) poi
 \[\widehat{\sigma^2}\left(1+\dfrac{1}{n}+\dfrac{(7-3.5)^2}{17.5}\right)=2.8\times(1+0.167+0.7)\approx 5.23\]
 that is a standard error of \(2.29\) and an interval \(13.6\pm 2.776\times 2.29\), or \([7.3;\,19.9]\). A causal effect cannot be concluded: the students who revise more may be more motivated or more at ease, and this omitted variable, correlated with revision hours, ends up in the disturbance. The assumption \(\mathbb{E}[u_i]=0\) whatever the revision hours is then doubtful.""")
 
+ex('3.6f', 'sujet de synthèse : deux régresseurs orthogonaux',
+   r"""On observe cinq individus et l'on étudie le modèle \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\) sous les hypothèses de Gauss-Markov, avec :
+\[\textbf{X}_1=(-2,-1,0,1,2)^T\qquad\textbf{X}_2=(2,-1,-2,-1,2)^T\qquad\textbf{Y}=(1{,}5\,;\,3{,}5\,;\,4\,;\,5{,}5\,;\,10{,}5)^T\]
+
+(a) Écrire la matrice \(\textbf{X}\) et calculer \(\textbf{X}^T\textbf{X}\). Pourquoi cette matrice est-elle diagonale ?
+
+(b) En déduire les estimations des moindres carrés ordinaires, les valeurs ajustées et les résidus. Vérifier que les résidus sont orthogonaux aux trois colonnes de \(\textbf{X}\).
+
+(c) Calculer l'estimateur sans biais de la variance des perturbations et les erreurs-types des trois coefficients. Quelles hypothèses ces calculs supposent-ils ?
+
+(d) Calculer le coefficient de détermination et le coefficient de détermination ajusté. Interpréter \(\widehat{b}_1\). Montrer que retirer \(\textbf{X}_2\) du modèle ne changerait pas l'estimation de \(b_1\) ; pourquoi n'est-ce pas le cas en général ?""",
+   r"""(a) La matrice \(\textbf{X}\) a pour colonnes la constante, \(\textbf{X}_1\) et \(\textbf{X}_2\). On trouve :
+\[\textbf{X}^T\textbf{X}=\begin{pmatrix}5&0&0\\0&10&0\\0&0&14\end{pmatrix}\]
+Les deux régresseurs sont de somme nulle, et leur produit scalaire vaut \(-4+1+0-1+4=0\) : les trois colonnes de \(\textbf{X}\) sont orthogonales deux à deux, d'où une matrice diagonale, qui s'inverse terme à terme.
+
+(b) On a \(\textbf{X}^T\textbf{Y}=(25,20,7)^T\), d'où \(\widehat{b}_0=25/5=5\), \(\widehat{b}_1=20/10=2\) et \(\widehat{b}_2=7/14=0{,}5\). Les valeurs ajustées \(5+2X_{1,i}+0{,}5X_{2,i}\) valent \(2\), \(2{,}5\), \(4\), \(6{,}5\) et \(10\), et les résidus \(-0{,}5\), \(1\), \(0\), \(-1\) et \(0{,}5\). Leur somme est nulle ; leurs produits scalaires avec \(\textbf{X}_1\) et \(\textbf{X}_2\) valent \(1-1+0-1+1=0\) et \(-1-1+0+1+1=0\) : on retrouve \(\textbf{X}^T\widehat{\textbf{u}}=\textbf{0}\).
+
+(c) La somme des carrés des résidus vaut \(0{,}25+1+0+1+0{,}25=2{,}5\), avec \(n-K=5-3=2\) degrés de liberté, d'où \(\widehat{\sigma^2}=1{,}25\). Les variances estimées sont les termes diagonaux de \(\widehat{\sigma^2}\left(\textbf{X}^T\textbf{X}\right)^{-1}\), soit \(1{,}25/5=0{,}25\), \(1{,}25/10=0{,}125\) et \(1{,}25/14\approx 0{,}089\) : les erreurs-types valent \(0{,}5\), \(0{,}354\) et \(0{,}299\). Le calcul de \(\widehat{\textbf{b}}\) demande que \(\textbf{X}\) soit de rang 3 ; l'absence de biais demande en outre que les perturbations soient centrées, et la formule de la variance, comme l'absence de biais de \(\widehat{\sigma^2}\), que \(\text{\textbf{Var}}(\textbf{u})=\sigma^2\textbf{I}_n\).
+
+(d) La moyenne de \(\textbf{Y}\) vaut 5 et la somme des carrés totale \(12{,}25+2{,}25+1+0{,}25+30{,}25=46\), d'où :
+\[R^2=1-\dfrac{2{,}5}{46}\approx 0{,}946\qquad\overline{R^2}=1-\dfrac{(1-R^2)(n-1)}{n-K}=1-\dfrac{0{,}0543\times 4}{2}\approx 0{,}891\]
+À valeur donnée de \(X_2\), une unité de \(X_1\) de plus est associée à une valeur de \(Y\) plus élevée de 2 en moyenne. Sans \(\textbf{X}_2\), la pente de la régression de \(\textbf{Y}\) sur la constante et \(\textbf{X}_1\), qui est centrée, vaut \(\sum_iX_{1,i}Y_i/\sum_iX_{1,i}^2=20/10=2\) : l'estimation ne change pas, parce que \(\textbf{X}_2\) est orthogonale à \(\textbf{X}_1\). En général, les régresseurs sont corrélés, et omettre \(\textbf{X}_2\) reporte une partie de son effet sur le coefficient de \(\textbf{X}_1\) : c'est le biais d'omission.""",
+   'synthesis problem: two orthogonal regressors',
+   r"""Five individuals are observed and the model \(Y_i=b_0+b_1X_{1,i}+b_2X_{2,i}+u_i\) is studied under the Gauss-Markov assumptions, with:
+\[\textbf{X}_1=(-2,-1,0,1,2)^T\qquad\textbf{X}_2=(2,-1,-2,-1,2)^T\qquad\textbf{Y}=(1.5,3.5,4,5.5,10.5)^T\]
+
+(a) Write the matrix \(\textbf{X}\) and compute \(\textbf{X}^T\textbf{X}\). Why is this matrix diagonal?
+
+(b) Deduce the ordinary least squares estimates, the fitted values and the residuals. Check that the residuals are orthogonal to the three columns of \(\textbf{X}\).
+
+(c) Compute the unbiased estimator of the variance of the disturbances and the standard errors of the three coefficients. Which assumptions do these computations require?
+
+(d) Compute the coefficient of determination and the adjusted coefficient of determination. Interpret \(\widehat{b}_1\). Show that removing \(\textbf{X}_2\) from the model would not change the estimate of \(b_1\); why is this not the case in general?""",
+   r"""(a) The matrix \(\textbf{X}\) has as columns the constant, \(\textbf{X}_1\) and \(\textbf{X}_2\). We find:
+\[\textbf{X}^T\textbf{X}=\begin{pmatrix}5&0&0\\0&10&0\\0&0&14\end{pmatrix}\]
+The two regressors sum to zero, and their scalar product is \(-4+1+0-1+4=0\): the three columns of \(\textbf{X}\) are pairwise orthogonal, hence a diagonal matrix, which is inverted term by term.
+
+(b) We have \(\textbf{X}^T\textbf{Y}=(25,20,7)^T\), hence \(\widehat{b}_0=25/5=5\), \(\widehat{b}_1=20/10=2\) and \(\widehat{b}_2=7/14=0.5\). The fitted values \(5+2X_{1,i}+0.5X_{2,i}\) are \(2\), \(2.5\), \(4\), \(6.5\) and \(10\), and the residuals \(-0.5\), \(1\), \(0\), \(-1\) and \(0.5\). They sum to zero; their scalar products with \(\textbf{X}_1\) and \(\textbf{X}_2\) are \(1-1+0-1+1=0\) and \(-1-1+0+1+1=0\): we recover \(\textbf{X}^T\widehat{\textbf{u}}=\textbf{0}\).
+
+(c) The residual sum of squares is \(0.25+1+0+1+0.25=2.5\), with \(n-K=5-3=2\) degrees of freedom, hence \(\widehat{\sigma^2}=1.25\). The estimated variances are the diagonal terms of \(\widehat{\sigma^2}\left(\textbf{X}^T\textbf{X}\right)^{-1}\), that is \(1.25/5=0.25\), \(1.25/10=0.125\) and \(1.25/14\approx 0.089\): the standard errors are \(0.5\), \(0.354\) and \(0.299\). Computing \(\widehat{\textbf{b}}\) requires \(\textbf{X}\) to have rank 3; unbiasedness also requires the disturbances to have zero mean, and the variance formula, like the unbiasedness of \(\widehat{\sigma^2}\), requires \(\text{\textbf{Var}}(\textbf{u})=\sigma^2\textbf{I}_n\).
+
+(d) The mean of \(\textbf{Y}\) is 5 and the total sum of squares \(12.25+2.25+1+0.25+30.25=46\), hence:
+\[R^2=1-\dfrac{2.5}{46}\approx 0.946\qquad\overline{R^2}=1-\dfrac{(1-R^2)(n-1)}{n-K}=1-\dfrac{0.0543\times 4}{2}\approx 0.891\]
+For a given value of \(X_2\), one more unit of \(X_1\) is associated with a value of \(Y\) higher by 2 on average. Without \(\textbf{X}_2\), the slope of the regression of \(\textbf{Y}\) on the constant and \(\textbf{X}_1\), which is centred, is \(\sum_iX_{1,i}Y_i/\sum_iX_{1,i}^2=20/10=2\): the estimate does not change, because \(\textbf{X}_2\) is orthogonal to \(\textbf{X}_1\). In general, the regressors are correlated, and omitting \(\textbf{X}_2\) shifts part of its effect onto the coefficient of \(\textbf{X}_1\): this is omitted variable bias.""")
+
 ex('3.10', 'sujet de synthèse : une équation de salaire',
    r"""Sur \(n=500\) salariés, on estime \(\ln(W_i)=b_0+b_1E_i+b_2X_i+b_3X_i^2+b_4F_i+u_i\), où \(W_i\) est le salaire horaire, \(E_i\) le nombre d'années d'études, \(X_i\) l'expérience en années et \(F_i\) une indicatrice valant 1 pour une femme. On obtient, erreurs-types entre parenthèses :
 \[\widehat{\ln(W)}=\underset{(0{,}10)}{1{,}20}+\underset{(0{,}01)}{0{,}08}E+\underset{(0{,}008)}{0{,}04}X-\underset{(0{,}0002)}{0{,}0006}X^2-\underset{(0{,}04)}{0{,}15}F\qquad R^2=0{,}32\]
@@ -72,7 +117,7 @@ ex('3.10', 'sujet de synthèse : une équation de salaire',
 
 (d) Avec \(k=4\) régresseurs, on obtient :
 \[F=\dfrac{R^2/k}{(1-R^2)/(n-k-1)}=\dfrac{0{,}32/4}{0{,}68/495}\approx 58{,}2\qquad\overline{R}^2=1-(1-0{,}32)\dfrac{499}{495}\approx 0{,}315\]
-Le modèle est très significatif, même s'il n'explique qu'un tiers de la dispersion des salaires. Le coefficient des études ne mesure pas pour autant un rendement causal : les aptitudes et la motivation, omises, influencent à la fois les études et le salaire. Si elles sont corrélées positivement aux études, le coefficient surestime le rendement, par le biais d'omission vu au chapitre.""",
+Le modèle est très significatif, même s'il n'explique qu'un tiers de la dispersion des salaires. Le coefficient des études ne mesure pas pour autant un rendement causal : les aptitudes et la motivation, omises, influencent à la fois les études et le salaire. Si elles sont corrélées positivement aux études, le coefficient surestime le rendement, par le biais d'omission vu au chapitre 3.""",
    'synthesis problem: a wage equation',
    r"""On \(n=500\) employees, the model \(\ln(W_i)=b_0+b_1E_i+b_2X_i+b_3X_i^2+b_4F_i+u_i\) is estimated, where \(W_i\) is the hourly wage, \(E_i\) the number of years of education, \(X_i\) experience in years and \(F_i\) a dummy equal to 1 for a woman. The results are, with standard errors in brackets:
 \[\widehat{\ln(W)}=\underset{(0.10)}{1.20}+\underset{(0.01)}{0.08}E+\underset{(0.008)}{0.04}X-\underset{(0.0002)}{0.0006}X^2-\underset{(0.04)}{0.15}F\qquad R^2=0.32\]
@@ -92,7 +137,7 @@ Le modèle est très significatif, même s'il n'explique qu'un tiers de la dispe
 
 (d) With \(k=4\) regressors:
 \[F=\dfrac{R^2/k}{(1-R^2)/(n-k-1)}=\dfrac{0.32/4}{0.68/495}\approx 58.2\qquad\overline{R}^2=1-(1-0.32)\dfrac{499}{495}\approx 0.315\]
-The model is highly significant, even though it only explains a third of the dispersion of wages. The coefficient of education does not, however, measure a causal return: abilities and motivation, omitted, influence both education and the wage. If they are positively correlated with education, the coefficient overestimates the return, through the omitted variable bias seen in the chapter.""")
+The model is highly significant, even though it only explains a third of the dispersion of wages. The coefficient of education does not, however, measure a causal return: abilities and motivation, omitted, influence both education and the wage. If they are positively correlated with education, the coefficient overestimates the return, through the omitted variable bias seen in chapter 3.""")
 
 ex('4.6', 'sujet de synthèse : de l’estimation au diagnostic',
    r"""On explique la consommation \(C_i\) de \(n=40\) ménages par leur revenu \(R_i\) et leur patrimoine \(P_i\) : \(\widehat{C}=b_0+0{,}70R+0{,}05P\), avec des erreurs-types de \(0{,}10\) et \(0{,}03\) pour les deux pentes. La somme des carrés des résidus vaut 360. Le quantile d'ordre \(97{,}5\) % de la loi de Student à 37 degrés de liberté vaut \(2{,}03\).

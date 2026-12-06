@@ -121,7 +121,7 @@ Cette variance ne dépend pas de \(t\) : l'homoscédasticité est respectée.
 \[\text{\textbf{Cov}}(u_t,u_{t-1})=0{,}5\,\text{\textbf{Var}}(v_{t-1})=0{,}5\]
 En revanche, \(u_t\) fait intervenir \(v_t\) et \(v_{t-1}\), et \(u_{t-2}\) fait intervenir \(v_{t-2}\) et \(v_{t-3}\) : aucun choc n'est commun, et \(\text{\textbf{Cov}}(u_t,u_{t-2})=0\). La corrélation entre deux perturbations successives vaut \(0{,}5/1{,}25=0{,}4\).
 
-(c) L'hypothèse d'absence de corrélation entre les erreurs est violée : l'erreur d'un mois renseigne sur celle du mois suivant. Les estimateurs des moindres carrés restent sans biais, car cette propriété n'utilise que \(\mathbb{E}[u_t]=0\). En revanche, les formules usuelles de leurs variances, établies sous l'hypothèse de non-corrélation, sont fausses, et les tests qui en découlent ne sont plus fiables. Le chapitre 3 montrera comment en tenir compte.""",
+(c) L'hypothèse d'absence de corrélation entre les erreurs est violée : l'erreur d'un mois renseigne sur celle du mois suivant. Les estimateurs des moindres carrés restent sans biais, car cette propriété n'utilise que \(\mathbb{E}[u_t]=0\). En revanche, les formules usuelles de leurs variances, établies sous l'hypothèse de non-corrélation, sont fausses, et les tests qui en découlent ne sont plus fiables. Le chapitre 4 montrera comment en tenir compte.""",
    'a shock that lasts two months',
    r"""The monthly sales of a retail chain are regressed on its advertising expenditure. An unforeseen event, such as a strike or a competitor's promotion, affects the sales of the month in which it occurs and, by half, those of the following month: the disturbance is \(u_t=v_t+0.5v_{t-1}\), where the shocks \(v_t\) are centred, with variance 1 and uncorrelated with one another.
 
@@ -138,7 +138,7 @@ This variance does not depend on \(t\): homoskedasticity holds.
 \[\text{\textbf{Cov}}(u_t,u_{t-1})=0.5\,\text{\textbf{Var}}(v_{t-1})=0.5\]
 On the other hand, \(u_t\) involves \(v_t\) and \(v_{t-1}\), and \(u_{t-2}\) involves \(v_{t-2}\) and \(v_{t-3}\): no shock is common, and \(\text{\textbf{Cov}}(u_t,u_{t-2})=0\). The correlation between two successive disturbances is \(0.5/1.25=0.4\).
 
-(c) The assumption of no correlation between the errors is violated: the error of one month gives information on that of the next month. The least squares estimators remain unbiased, because this property only uses \(\mathbb{E}[u_t]=0\). However, the usual formulas for their variances, derived under the no-correlation assumption, are wrong, and the tests based on them are no longer reliable. Chapter 3 shows how to take this into account.""", 2)
+(c) The assumption of no correlation between the errors is violated: the error of one month gives information on that of the next month. The least squares estimators remain unbiased, because this property only uses \(\mathbb{E}[u_t]=0\). However, the usual formulas for their variances, derived under the no-correlation assumption, are wrong, and the tests based on them are no longer reliable. Chapter 4 shows how to take this into account.""", 2)
 
 # ---------------------------------------------------------------------------------------------- 2.1.3c
 ex('2.1.3c', 'une variance qui croît avec le revenu',
@@ -155,7 +155,7 @@ ex('2.1.3c', 'une variance qui croît avec le revenu',
 \[\dfrac{Y_i}{\sqrt{X_i}}=a\,\dfrac{1}{\sqrt{X_i}}+b\sqrt{X_i}+\dfrac{u_i}{\sqrt{X_i}}\]
 La variance de la nouvelle perturbation vaut \(\text{\textbf{Var}}(u_i)/X_i=2X_i/X_i=2\) pour tous les ménages : le modèle transformé est homoscédastique, et il a les mêmes coefficients \(a\) et \(b\).
 
-(c) Le ménage de revenu 1 est le mieux renseigné : sa perturbation a la plus petite dispersion, si bien que son observation s'écarte en moyenne le moins de la droite. Les moindres carrés ordinaires donnent pourtant le même poids aux trois ménages, et laissent le plus bruité peser autant que le plus précis. Ils restent sans biais, mais ne sont plus les plus précis, et leurs variances usuelles sont fausses. Le modèle transformé de la question (b) revient à pondérer chaque observation par l'inverse de son écart-type : c'est l'idée des moindres carrés pondérés, étudiés au chapitre 3.""",
+(c) Le ménage de revenu 1 est le mieux renseigné : sa perturbation a la plus petite dispersion, si bien que son observation s'écarte en moyenne le moins de la droite. Les moindres carrés ordinaires donnent pourtant le même poids aux trois ménages, et laissent le plus bruité peser autant que le plus précis. Ils restent sans biais, mais ne sont plus les plus précis, et leurs variances usuelles sont fausses. Le modèle transformé de la question (b) revient à pondérer chaque observation par l'inverse de son écart-type : c'est l'idée des moindres carrés pondérés, étudiés au chapitre 4.""",
    'a variance that grows with income',
    r"""The leisure expenditure \(Y_i\) of households is regressed on their income \(X_i\), in thousands of euros per month. Assume that \(\text{\textbf{Var}}(u_i)=2X_i\). The sample has three households, with incomes 1, 4 and 9.
 
@@ -170,7 +170,7 @@ La variance de la nouvelle perturbation vaut \(\text{\textbf{Var}}(u_i)/X_i=2X_i
 \[\dfrac{Y_i}{\sqrt{X_i}}=a\,\dfrac{1}{\sqrt{X_i}}+b\sqrt{X_i}+\dfrac{u_i}{\sqrt{X_i}}\]
 The variance of the new disturbance is \(\text{\textbf{Var}}(u_i)/X_i=2X_i/X_i=2\) for all households: the transformed model is homoskedastic, and it has the same coefficients \(a\) and \(b\).
 
-(c) The household with income 1 is the best informed: its disturbance has the smallest dispersion, so that its observation deviates least from the line on average. Ordinary least squares nevertheless give the same weight to the three households, and let the noisiest weigh as much as the most precise. They remain unbiased, but are no longer the most precise, and their usual variances are wrong. The transformed model of question (b) amounts to weighting each observation by the inverse of its standard deviation: this is the idea of weighted least squares, studied in chapter 3.""", 2)
+(c) The household with income 1 is the best informed: its disturbance has the smallest dispersion, so that its observation deviates least from the line on average. Ordinary least squares nevertheless give the same weight to the three households, and let the noisiest weigh as much as the most precise. They remain unbiased, but are no longer the most precise, and their usual variances are wrong. The transformed model of question (b) amounts to weighting each observation by the inverse of its standard deviation: this is the idea of weighted least squares, studied in chapter 4.""", 2)
 
 # ---------------------------------------------------------------------------------------------- 2.2.1
 ex('2.2.1', 'statistiques descriptives et changement d’unités',

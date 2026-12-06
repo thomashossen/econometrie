@@ -266,7 +266,7 @@ FIN = {
 (b) Comparer \(\widehat{b}\) à son erreur-type : l'effet de \(X\) semble-t-il nettement distinct de zéro ?""",
          r"""(a) On a \(\widehat{\textbf{Var}}(\widehat{b})=\frac{1{,}2}{10}=0{,}12\), d'où une erreur-type de \(\sqrt{0{,}12}\approx 0{,}346\). Puis \(\widehat{\textbf{Var}}(\widehat{a})=\frac{1{,}2\times 11}{10}=1{,}32\), d'où une erreur-type d'environ 1,149.
 
-(b) On remarque que \(\widehat{b}=0{,}8\) ne vaut que 2,3 fois son erreur-type : avec seulement cinq observations, l'effet est imprécis. Le chapitre 4 dira s'il est significatif, avec un test de Student."""),
+(b) On remarque que \(\widehat{b}=0{,}8\) ne vaut que 2,3 fois son erreur-type : avec seulement cinq observations, l'effet est imprécis. Le chapitre 5 dira s'il est significatif, avec un test de Student."""),
     ],
     '2.5.3': [
         (D + r""" On note \(\sigma^2\) la variance commune des perturbations.
@@ -449,7 +449,7 @@ FIN.update({
 (b) En déduire les erreurs-types des trois coefficients.""",
          r"""(a) On a \(\widehat{\textbf{Var}}(\widehat{\textbf{b}})=\widehat{\sigma^2}(\textbf{X}^T\textbf{X})^{-1}=\frac{1}{4}\textbf{I}_3\).
 
-(b) Chaque erreur-type vaut \(\sqrt{0{,}25}=0{,}5\). On rapprochera ces valeurs des estimations \(4\), \(1{,}5\) et \(2\) au chapitre 4, pour tester leur significativité."""),
+(b) Chaque erreur-type vaut \(\sqrt{0{,}25}=0{,}5\). On rapprochera ces valeurs des estimations \(4\), \(1{,}5\) et \(2\) au chapitre 5, pour tester leur significativité."""),
     ],
     '3.4.3': [
         (M + r""" On note \(\sigma^2\) la variance des perturbations et \(\textbf{H}\) la matrice de projection, dont les termes diagonaux valent tous \(\frac{3}{4}\).

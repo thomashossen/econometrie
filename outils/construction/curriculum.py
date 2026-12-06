@@ -2,7 +2,7 @@
 
 COURSES = {
     'econometrie': dict(titre='Économétrie', dossier='econometrie',
-                        desc='Régression linéaire simple et multiple, moindres carrés, tests statistiques. Rappels mathématiques au chapitre 1, cœur du programme aux chapitres 2 à 4, théorie asymptotique, séries temporelles et compléments de niveau M1 aux chapitres 5 à 7.'),
+                        desc='Régression linéaire simple et multiple, moindres carrés, tests statistiques. Rappels mathématiques au chapitre 1, cœur du programme aux chapitres 2 à 5, théorie asymptotique, séries temporelles et compléments de niveau M1 aux chapitres 6 à 8.'),
     'intelligence-artificielle': dict(titre='Intelligence artificielle', dossier='intelligence-artificielle',
                                       desc='Ce que recouvre l’IA, puis l’IA générative en pratique : choisir un modèle, en maîtriser le coût et la gouvernance, l’exécuter en local, rédiger ses invites, bâtir une application en Python et concevoir des agents.'),
     'data-mining': dict(titre='Data mining', dossier='data-mining',
@@ -302,15 +302,15 @@ EPREUVES = [
          refaire=['2.2.2', '2.2.3', '2.3.2', '2.4.1', '2.4.2', '2.5.1'],
          flash=['mco-moments', 'mco-sommes', 'r2-sce-sct', 'sigma2-chapeau', 'variance-b', 'xtx-petit']),
     dict(id='cc2', titre='CC2', cours='econometrie', sous_titre='Deux exercices tirés au sort parmi quatre',
-         format='Même principe que le CC1, sur la fin du chapitre 3 et le chapitre 4.',
+         format='Même principe que le CC1, sur la fin du chapitre 3 et les chapitres 4 et 5.',
          tirage=0, exos=['econ13', 'econ3', 'econ6', 'econ8'],
          sections=['3.3', '3.4', '3.5', '3.7', '3.8', '4.1', '4.2', '4.3', '4.4'],
          refaire=['3.3.1', '3.3.2', '3.4.1', '3.5.1', '4.1.2', '4.2.2', '4.2.3'],
          flash=['student-decision', 'intervalle-confiance', 'fisher-r2', 'fisher-scr', 'r2-ajuste', 'effet-marginal-quadratique']),
-    dict(id='final', titre='Examen final', cours='econometrie', sous_titre='Un problème complet sur les chapitres 2 à 4',
-         format='Le sujet est un problème du type « Problème d’économétrie » : écriture matricielle, propriétés des MCO, tests, autocorrélation, changement structurel, hétéroscédasticité. Les chapitres 5 à 7 sont hors programme ; le chapitre 1 est supposé acquis.',
+    dict(id='final', titre='Examen final', cours='econometrie', sous_titre='Un problème complet sur les chapitres 2 à 5',
+         format='Le sujet est un problème du type « Problème d’économétrie » : écriture matricielle, propriétés des MCO, tests, autocorrélation, changement structurel, hétéroscédasticité. Les chapitres 6 à 8 sont hors programme ; le chapitre 1 est supposé acquis.',
          tirage=0, exos=['econ7', 'econ6', 'econ3'],
-         sections=['2', '3', '4'],
+         sections=['2', '3', '3bis', '4'],
          refaire=['2.2.2', '2.4.1', '2.4.2', '2.4.3', '3.2.1', '3.3.1', '3.3.2', '3.3.3', '3.5.1', '4.2.3'],
          flash=['fisher-r2', 'durbin-watson', 'student-decision', 'xtx-petit']),
     dict(id='dm', titre='Data mining', cours='data-mining', sous_titre='', alternance=True,
@@ -344,12 +344,12 @@ INTROS = {
         "avant d'aborder les démonstrations des chapitres suivants.",
     ],
     '3': [
-        "Le modèle linéaire simple n'explique une variable que par une seule autre : dès qu'un facteur omis est corrélé "
-        "au régresseur, l'estimation de son effet est biaisée. Ce chapitre généralise donc la régression à plusieurs variables explicatives.",
-        "L'écriture matricielle donne les estimateurs des moindres carrés ordinaires et permet d'établir le théorème de Gauss-Markov. "
-        "On étudie ensuite ce qui se passe lorsque ses hypothèses sont relâchées (moindres carrés généralisés), comment imposer "
-        "des contraintes aux coefficients, comment interpréter et comparer des modèles, et comment utiliser des variables "
-        "dichotomiques, jusqu'aux modèles logit et probit.",
+        "Le modèle linéaire simple n'explique une variable que par une seule autre : dès qu'un facteur omis est corrélé au régresseur, l'estimation de son effet est biaisée. Ce chapitre généralise donc la régression à plusieurs variables explicatives.",
+        "L'écriture matricielle donne les estimateurs des moindres carrés ordinaires et permet d'établir le théorème de Gauss-Markov, puis d'estimer la variance des perturbations et les erreurs-types des coefficients. Le chapitre se termine par l'interprétation des modèles : modèles sans constante, effets marginaux, limites du coefficient de détermination, R² ajusté et critères d'information.",
+    ],
+    '3bis': [
+        "Le chapitre précédent a établi les propriétés des moindres carrés ordinaires sous les hypothèses de Gauss-Markov. Celui-ci en prolonge l'usage : que faire lorsque ces hypothèses ne tiennent pas ou que les régresseurs sont presque colinéaires, et comment introduire ou expliquer une variable qualitative.",
+        "On étudie d'abord les moindres carrés généralisés, qui traitent l'hétéroscédasticité et l'autocorrélation des perturbations, puis la quasi-multicolinéarité et les moyens d'y remédier : moindres carrés sous contrainte, régressions ridge et lasso. On passe ensuite aux variables dichotomiques, aux doubles différences et au modèle de probabilité linéaire, jusqu'aux modèles logit et probit.",
     ],
     '5': [
         "Les chapitres précédents supposaient les régresseurs exogènes et les perturbations gaussiennes. Ce chapitre lève ces deux hypothèses.",
