@@ -38,11 +38,12 @@ for lab, langue, t, genre in textes():
     m = re.search(r'[A-Za-zÀ-ÿ,;]\s*\n\\\[', t)
     if m:
         pb(lab, langue, 'formule centrée non annoncée par deux points', t[max(0, m.start() - 40):m.end()])
-    if re.search(r'\\\[[^\]]*?[.,;]\s*\\\]', t):
+    if re.search(r'\\\[[^\]]*?[.,;]\s*\\\]', re.sub(r'\\(?:right|left)\.', '', t)):
         pb(lab, langue, 'ponctuation à la fin d’une formule centrée')
     formules = re.findall(r'\\\((.*?)\\\)', t, re.S) + re.findall(r'\\\[(.*?)\\\]', t, re.S)
     for f in formules:
-        if f.count('{') != f.count('}'):
+        g = f.replace('\\{', '').replace('\\}', '')
+        if g.count('{') != g.count('}'):
             pb(lab, langue, 'accolades déséquilibrées', f)
     if langue == 'fr':
         for f in formules:
