@@ -191,6 +191,8 @@ FLASH = {
     '7.1.2': ['tobit-effet'],
     'EA.3.3': ['doubles-differences'],
     'EA.3.2': ['hausman-simple'],
+    'EA.5.2': ['glissement-annuel'],
+    'EA.5.3': ['spread-carnet'],
     'EA.4.1': ['wald-late'],
     'EA.4.4': ['synthetique-poids'],
     'IA2.2.1': ['cout-requete'],

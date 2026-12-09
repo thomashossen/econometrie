@@ -22,7 +22,8 @@ def ids(f):
 
 casses = []
 for f in pages:
-    for h in re.findall(r'href="([^"]+)"', open(f, encoding='utf-8').read()):
+    # Seuls les attributs des vraies balises comptent : un exemple de code (&lt;a href="..."&gt;) n'est pas un lien
+    for h in re.findall(r'<[^<>]*\shref="([^"]+)"', open(f, encoding='utf-8').read()):
         if h.startswith(('http', 'mailto:', 'javascript:', 'data:')):
             continue
         if h.startswith('#'):

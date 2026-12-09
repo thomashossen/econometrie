@@ -132,6 +132,22 @@ ENFANTS = {
                ('Estimer le score et apparier', 'Mise en œuvre et limites', 'Implementation and limits')],
     'EA.4.4': [("Le problème d'une unité traitée unique", 'Une unité témoin construite sur mesure', 'A tailor-made control unit'),
                ("Les placebos dans l'espace", 'Estimation et inférence par placebo', 'Estimation and placebo inference')],
+    # Économétrie appliquée, chapitre 5 : les données publiques (9 décembre 2026)
+    'EA.5.1': [("Ce qu'est une requête HTTP", 'Requêtes, formats et bonnes pratiques', 'Requests, formats and good practice'),
+               ('Les catalogues de données', "Les grandes familles d'API", 'The main families of APIs'),
+               ('Quand faut-il moissonner une page ?', "Extraire des données d'une page web", 'Extracting data from a web page')],
+    'EA.5.2': [('Ce que contient DVF', 'DVF : les ventes immobilières', 'DVF: property sales'),
+               ('La base des DPE', 'DPE et BDNB : la performance énergétique des logements',
+                'DPE and BDNB: the energy performance of housing'),
+               ("L'encadrement des loyers à Paris", 'Loyers et indices de prix', 'Rents and price indices')],
+    'EA.5.3': [('Ce que fournit Yahoo Finance', 'Yahoo Finance : des cours gratuits à manier avec précaution',
+                'Yahoo Finance: free prices to be handled with care'),
+               ("Les points d'accès publics de Binance", "Binance : l'API publique des cryptoactifs", "Binance: the public crypto-asset API"),
+               ('La Banque centrale européenne', 'Taux, change et marchés : les sources officielles',
+                'Rates, exchange and markets: the official sources')],
+    'EA.5.4': [('La Banque de données macroéconomiques', "L'Insee : séries, bases et répertoires", 'Insee: series, databases and registers'),
+               ('Eurostat', 'Les institutions internationales', 'International institutions'),
+               ('La Ville de Paris', 'Données locales et thématiques', 'Local and thematic data')],
     'B.9.3': [('\\emph{Value at risk}', 'Mesurer le risque : VaR, expected shortfall et drawdown', 'Measuring risk: VaR, expected shortfall and drawdown'),
               ("Les critères d'évaluation d'un bon \\emph{backtest}", None, None), ("Exemple d'analyse d'un \\emph{backtest}", None, None)],
 }
@@ -205,7 +221,8 @@ FLASH = {('B.5.1', 'chi2-independance'): 'B.5.1p2', ('3.7.2', 'effet-marginal-qu
          ('B.2.1l', 'bayes-naif'): 'B.2.1lp2', ('B.2.2', 'gini-decoupage'): 'B.2.2p1',
          ('EA.3.3', 'doubles-differences'): 'EA.3.3p2', ('EA.3.2', 'hausman-simple'): 'EA.3.2p3',
          ('EA.4.1', 'wald-late'): 'EA.4.1p3', ('EA.4.4', 'synthetique-poids'): 'EA.4.4p1',
-         ('IA2.3.1', 'softmax-temp'): 'IA2.3.1b', ('4.2.3', 'fisher-scr'): '4.2.3'}
+         ('IA2.3.1', 'softmax-temp'): 'IA2.3.1b', ('4.2.3', 'fisher-scr'): '4.2.3',
+         ('EA.5.2', 'glissement-annuel'): 'EA.5.2p3', ('EA.5.3', 'spread-carnet'): 'EA.5.3p2'}
 
 TITRE = re.compile(r'\\subsubsection\{((?:[^{}]|\{[^{}]*\})*)\}[ \t]*\n?')
 

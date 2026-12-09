@@ -1242,6 +1242,42 @@
     };
   } };
 
+  /* ---------------- Économétrie appliquée, chapitre 5 : les données publiques ---------------- */
+  // nombre écrit avec d décimales exactement (deux par défaut : le zéro final d'un prix ou d'un indice se garde)
+  function prix(v, m, d) {
+    var s = v.toFixed(d === undefined ? 2 : d);
+    return document.documentElement.lang === 'en' ? s : s.replace('.', m ? '{,}' : ',');
+  }
+  T['spread-carnet'] = { titre: 'Spread and cost of an order in an order book', gen: function (R) {
+    var B = R.int(150000, 400000) / 100, A1 = Math.round((B + R.pick([1, 2, 5, 10, 20, 50]) / 100) * 100) / 100;
+    var A2 = Math.round((A1 + R.pick([10, 20, 30, 50, 80]) / 100) * 100) / 100;
+    var q1 = R.pick([0.5, 1, 1.5, 2]), q2 = R.pick([3, 4, 5]), x = R.pick([0.5, 1, 1.5, 2]), Q = q1 + x;
+    var mid = (B + A1) / 2, sbp = 1e4 * (A1 - B) / mid, pm = (q1 * A1 + x * A2) / Q, ebp = 1e4 * (pm - mid) / mid;
+    return {
+      enonce: p('In the order book of a crypto-asset quoted in euros, the best bid is ' + prix(B) + ' euros. The two best sell orders offer ' + tx(q1, 1) + ' and ' + q2 + ' units, at prices of ' + prix(A1) + ' and ' + prix(A2) + ' euros respectively. Compute the spread in basis points of the mid price, then the average price paid to buy ' + tx(Q, 1) + ' units immediately and the gap between this price and the mid price, in basis points.'),
+      champs: [num(sbp, '\\text{spread (bp)}', Math.max(0.005, sbp * 0.01)), num(pm, '\\text{average price}', 0.01), num(ebp, '\\text{gap (bp)}', Math.max(0.01, ebp * 0.01))],
+      corrige: '\\[\\text{mid}=\\frac{' + prix(B, 1) + '+' + prix(A1, 1) + '}{2}=' + tx(mid, 3) + '\\qquad s=10\\,000\\times\\frac{' + prix(A1, 1) + '-' + prix(B, 1) + '}{' + tx(mid, 3) + '}\\approx ' + tx(sbp, 3) + '\\]' +
+        p('The purchase first exhausts the first sell level, then is completed at the second level with a quantity of ' + tx(x, 1) + ', smaller than the quantity offered there:') +
+        '\\[\\overline{p}=\\frac{' + tx(q1, 1) + '\\times ' + prix(A1, 1) + '+' + tx(x, 1) + '\\times ' + prix(A2, 1) + '}{' + tx(Q, 1) + '}\\approx ' + tx(pm, 3) + '\\qquad 10\\,000\\times\\frac{\\overline{p}-\\text{mid}}{\\text{mid}}\\approx ' + tx(ebp, 3) + '\\]' +
+        p('The gap to the mid price exceeds the half-spread, which is ' + tx(sbp / 2, 3) + ' in basis points: the cost of an order depends on its size and on the depth of the book, not only on the spread.')
+    };
+  } };
+
+  T['glissement-annuel'] = { titre: 'Year-on-year change of a quarterly index', gen: function (R) {
+    var I = [R.int(1150, 1350) / 10], i;
+    for (i = 0; i < 4; i++) I.push(Math.round((I[i] + R.int(-15, 15) / 10) * 10) / 10);
+    var rev = R.pick([-6, -4, -3, 3, 4, 6]) / 10, I4r = Math.round((I[4] + rev) * 10) / 10;
+    var g = 100 * (I[4] / I[0] - 1), v = 100 * (I[4] / I[3] - 1), gr = 100 * (I4r / I[0] - 1);
+    return {
+      enonce: p('A seasonally adjusted quarterly house price index is successively ' + I.slice(0, 4).map(function (y) { return prix(y, 0, 1); }).join('; ') + ' and ' + prix(I[4], 0, 1) + ' over five consecutive quarters, the last value being provisional. Compute, in percent, the year-on-year change of the last quarter and its change from the previous quarter. The provisional value is then revised to ' + prix(I4r, 0, 1) + ': compute the new year-on-year change.'),
+      champs: [num(g, '\\text{year on year (\\%)}', 0.006), num(v, '\\text{quarter on quarter (\\%)}', 0.006), num(gr, '\\text{after revision (\\%)}', 0.006)],
+      corrige: '\\[\\frac{I_t}{I_{t-4}}-1=\\frac{' + prix(I[4], 1, 1) + '}{' + prix(I[0], 1, 1) + '}-1\\approx ' + tx(g, 3) + '\\,\\%\\qquad\\frac{I_t}{I_{t-1}}-1=\\frac{' + prix(I[4], 1, 1) + '}{' + prix(I[3], 1, 1) + '}-1\\approx ' + tx(v, 3) + '\\,\\%\\]' +
+        p('After the revision, the year-on-year change becomes:') +
+        '\\[\\frac{' + prix(I4r, 1, 1) + '}{' + prix(I[0], 1, 1) + '}-1\\approx ' + tx(gr, 3) + '\\,\\%\\]' +
+        p('A revision of ' + tx(Math.abs(rev), 1) + ' index point moves the year-on-year change by ' + tx(Math.abs(gr - g), 3) + ' percentage point: a provisional value is quoted with its extraction date. The year-on-year change compares two quarters of the same rank, which neutralises any residual seasonality; the quarterly change reacts faster, but it is noisier.')
+    };
+  } };
+
   /* ---------------- Intelligence artificielle, chapitre 5 : l'IA responsable ---------------- */
   T['amende-ai-act'] = { titre: 'Fine caps under the AI regulation', gen: function (R) {
     var pme = R.pick([false, false, true]);

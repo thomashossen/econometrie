@@ -234,7 +234,7 @@
   function bouton(c, label) { var b = document.createElement('button'); b.type = 'button'; b.className = 'lien-bouton'; b.textContent = label; b.style.marginTop = '16px'; c.appendChild(b); return b; }
   function curseur(c, label, min, max, val, step) {
     var l = document.createElement('label');
-    l.innerHTML = label + (document.documentElement.lang === 'en' ? ': ' : ' : ') + '<strong></strong><input type="range" min="' + min + '" max="' + max + '" value="' + val + '" step="' + (step || 1) + '">';
+    l.innerHTML = label + (document.documentElement.lang === 'en' ? ': ' : '\u00a0: ') + '<strong></strong><input type="range" min="' + min + '" max="' + max + '" value="' + val + '" step="' + (step || 1) + '">';
     c.appendChild(l);
     var inp = l.querySelector('input');
     return { inp: inp, v: function () { return Number(inp.value); }, aff: function (s) { l.querySelector('strong').textContent = s; } };
@@ -711,7 +711,7 @@
   };
 
   /* ---- Bandes de Bollinger ---- */
-  function bornes(vals) {
+  function bornesCours(vals) {
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pas = hi - lo > 120 ? 40 : 20;
     lo = Math.floor(lo / pas) * pas; hi = Math.ceil(hi / pas) * pas;
     var t = []; for (var v = lo; v <= hi + 1e-9; v += pas) t.push(v);
@@ -726,7 +726,7 @@
     function serie() {
       var R2 = S.rng(seed), p = 100; P = []; for (var t = 0; t < T; t++) { p *= Math.exp(0.0004 + 0.018 * R2.normal()); P.push(p); }
       if (R) gr.removeChild(R.svg);
-      var bb = bornes(P);
+      var bb = bornesCours(P);
       R = repere(gr, { x: [0, T], y: bb.y, xt: [0, 40, 80, 120, 160], yt: bb.yt, xl: 'jours', label: 'Cours simulé, moyenne mobile et bandes de Bollinger', w: 520, yf: function (v) { return String(v); } });
       gr.insertBefore(R.svg, c);
       bande = el('path', { fill: 'rgba(36,72,199,.10)' }, R.g); mm = el('path', { fill: 'none', stroke: BLEU, 'stroke-width': 1.8 }, R.g); prix = el('path', { fill: 'none', stroke: NOIR, 'stroke-width': 1.6 }, R.g);
@@ -763,7 +763,7 @@
         if ((mx - v) / mx > dd) { dd = (mx - v) / mx; iPic = pic; iCreux = t; }
       }
       if (R) gr.removeChild(R.svg);
-      var bb = bornes(V.concat(M, [100]));
+      var bb = bornesCours(V.concat(M, [100]));
       R = repere(gr, { x: [0, T], y: bb.y, xt: [0, 50, 100, 150, 200, 250], yt: bb.yt, xl: 'jours', label: 'Valeur d’une stratégie, plus haut historique et drawdown maximal', w: 520, yf: function (q) { return String(q); } });
       gr.insertBefore(R.svg, c);
       var zone = el('path', { fill: 'rgba(179,38,30,.14)' }, R.g), sommet = el('path', { fill: 'none', stroke: GRIS, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, R.g), val = el('path', { fill: 'none', stroke: BLEU, 'stroke-width': 1.8 }, R.g);
@@ -1185,7 +1185,7 @@
   function acfEmp(x, H) {
     var m = moyenne(x), g0 = 0, out = [1];
     x.forEach(function (v) { g0 += (v - m) * (v - m); });
-    for (var h = 1; h <= H; h++) { var s = 0; for (var t = h; t < x.length; t++) s += (x[t] - m) * (x[t - h] - m); out.push(s / g0); }
+    for (var h = 1; h <= H; h++) { var s = 0; for (var t = h; t < x.length; t++) s += (x[t] - m) * (x[t - h] - m); out.push(g0 > 0 ? s / g0 : 1); }
     return out;
   }
   function choixListe(c, label, options) {
@@ -1402,7 +1402,7 @@
     var al = curseur(c, 'Coefficient α', 0, 0.3, 0.08, 0.01), be = curseur(c, 'Coefficient β', 0, 0.97, 0.9, 0.01), nouveau = bouton(c, 'Nouvelle trajectoire →');
     function update() {
       var a = al.v(), b = be.v();
-      if (a + b > 0.995) { b = Math.round((0.995 - a) * 100) / 100; be.inp.value = b; }
+      if (a + b > 0.995) { b = Math.floor((0.995 - a) * 100 + 1e-9) / 100; be.inp.value = b; }
       var w = 1 - a - b, eta = normales(seed, n + 200), eps = [], sig = [], s2 = 1, e = 0;
       for (var t = 0; t < n + 200; t++) {
         s2 = w + a * e * e + b * s2; e = Math.sqrt(s2) * eta[t];
@@ -1418,7 +1418,7 @@
       var m2 = moyenne(eps.map(function (v) { return v * v; })), m4 = moyenne(eps.map(function (v) { return v * v * v * v; }));
       var r1 = acfEmp(eps, 1)[1], r2 = acfEmp(eps.map(function (v) { return v * v; }), 1)[1];
       c.querySelector('[data-p]').textContent = fr(a + b, 2);
-      c.querySelector('[data-hl]').textContent = a + b > 0 ? fr(Math.log(0.5) / Math.log(a + b), 1) + ' j' : '—';
+      c.querySelector('[data-hl]').textContent = a + b > 0 && a + b < 1 ? fr(Math.log(0.5) / Math.log(a + b), 1) + ' j' : '—';
       c.querySelector('[data-k]').textContent = fr(m4 / (m2 * m2), 2);
       c.querySelector('[data-r1]').textContent = fr(r1, 2);
       c.querySelector('[data-r2]').textContent = fr(r2, 2);

@@ -155,7 +155,7 @@ Les exercices d'examen portent sur les méthodes d'analyse des données : analys
     dict(course='econometrie-appliquee', fichier='a-propos-du-cours.html',
          titre='Présentation du cours d’économétrie appliquée',
          tex=r"""
-Ce cours a une vocation pratique. Son premier chapitre apprend à programmer en partant de zéro, en \texttt{R} ou en \texttt{Python} au choix, jusqu'à une étude économétrique complète. Le second applique les outils de l'économétrie et de l'intelligence artificielle aux marchés financiers à travers le \emph{trading} algorithmique : chaque notion y est mise en œuvre en \texttt{R} ou en \texttt{Python} sur des données de cours réelles. Le troisième présente les données de panel et les méthodes d'évaluation des politiques publiques, des effets fixes aux doubles différences, appliquées à des données réelles sur la mortalité routière aux États-Unis.
+Ce cours a une vocation pratique. Son premier chapitre apprend à programmer en partant de zéro, en \texttt{R} ou en \texttt{Python} au choix, jusqu'à une étude économétrique complète. Le second applique les outils de l'économétrie et de l'intelligence artificielle aux marchés financiers à travers le \emph{trading} algorithmique : chaque notion y est mise en œuvre en \texttt{R} ou en \texttt{Python} sur des données de cours réelles. Le troisième présente les données de panel et les méthodes d'évaluation des politiques publiques, des effets fixes aux doubles différences, appliquées à des données réelles sur la mortalité routière aux États-Unis. Le quatrième présente les méthodes quasi expérimentales d'évaluation. Le cinquième apprend à trouver et à collecter avec \texttt{Python} des données publiques réelles, gratuites et accessibles sans compte : ventes immobilières, diagnostics énergétiques, cours de marché, taux officiels, statistique publique et données locales.
 
 \subsection*{Ce que vous saurez faire}
 
@@ -170,6 +170,7 @@ Ce cours a une vocation pratique. Son premier chapitre apprend à programmer en 
 \item Estimer un modèle à effets fixes ou à effets aléatoires sur des données de panel, avec des erreurs-types groupées, et choisir entre les deux par le test de Hausman.
 \item Évaluer une politique par la méthode des doubles différences et vérifier l'hypothèse des tendances parallèles par une étude d'événement.
 \item Estimer un effet par les variables instrumentales, une régression sur discontinuité, un appariement sur le score de propension ou un contrôle synthétique, en discutant les hypothèses de chaque méthode.
+\item Trouver des données publiques, les collecter avec \texttt{Python} par fichiers, API ou moissonnage, en respecter les conditions d'utilisation et en contrôler la qualité.
 \end{itemize}
 
 \subsection*{Progression conseillée}
@@ -183,6 +184,7 @@ Ce cours a une vocation pratique. Son premier chapitre apprend à programmer en 
 \item \textbf{Les données de panel.} Hétérogénéité inobservée, différences premières, effets fixes et effets aléatoires, test de Hausman (sections \lien{EA.3.1} et \lien{EA.3.2}).
 \item \textbf{Évaluer une politique.} Résultats potentiels, doubles différences, modèle à double effet fixe et étude d'événement (sections \lien{EA.3.3} et \lien{EA.3.4}).
 \item \textbf{Les méthodes quasi expérimentales.} Variables instrumentales et effet local du traitement, régression sur discontinuité, appariement sur le score de propension, contrôle synthétique (chapitre \lien{EA.4}).
+\item \textbf{Les données publiques.} Requêtes, API et moissonnage ; ventes immobilières, diagnostics énergétiques et loyers ; cours de marché et taux officiels ; statistique publique et données locales (chapitre \lien{EA.5}).
 \end{enumerate}
 
 \subsection*{Avertissement}

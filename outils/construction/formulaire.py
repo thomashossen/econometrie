@@ -231,6 +231,14 @@ EA = [
         ('Score de propension et contrôle synthétique', 'Propensity score and synthetic control',
          r'p(\textbf{x}_i)=\P\left(D_i=1\,|\,\textbf{x}_i\right)\qquad\widehat{\tau}_t=Y_{1t}-' + S + r'_{j=2}^{J+1}w_jY_{jt}', '', ''),
     ]),
+    ('EA.5', [
+        ('Glissement annuel d’un indice trimestriel', 'Year-on-year change of a quarterly index',
+         r'g_t=\dfrac{I_t}{I_{t-4}}-1', 'Sur une valeur provisoire, citer la date d’extraction.', 'On a provisional value, cite the extraction date.'),
+        ('Écart entre prix vendeur et prix acheteur', 'Bid-ask spread',
+         r's=10\,000\times\dfrac{p^{\text{vente}}-p^{\text{achat}}}{\left(p^{\text{vente}}+p^{\text{achat}}\right)/2}', 'En points de base, rapporté au cours moyen.', 'In basis points, relative to the mid price.'),
+        ('Prix au mètre carré et rendement locatif brut', 'Price per square metre and gross rental yield',
+         r'p_{m^2}=\dfrac{\text{valeur foncière}}{\text{surface}}\qquad r=\dfrac{12\times\text{loyer mensuel}}{\text{prix d’achat}}', 'Une seule ligne par vente d’un seul local principal.', 'One row per sale of a single main premises.'),
+    ]),
 ]
 
 FORMULES = {'econometrie': ECO, 'intelligence-artificielle': IA, 'data-mining': DM, 'econometrie-appliquee': EA}

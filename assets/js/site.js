@@ -730,6 +730,22 @@
   appliquer(lire());
 })();
 
+/* ---------- Codes longs dans le texte ----------
+   Une adresse ou un identifiant long en police de code (sans espace, 20 caractères ou plus) peut se couper
+   n'importe où (code.long, site.css) : sinon, le navigateur le renvoie entier à la ligne suivante et étire
+   les espaces de la ligne justifiée qu'il quitte, ce qui se voit surtout sur téléphone. */
+(function () {
+  'use strict';
+  function marquer() {
+    var els = document.querySelectorAll('.prose p code, .prose li code');
+    for (var i = 0; i < els.length; i++) {
+      var t = els[i].textContent;
+      if (t.length >= 20 && !/\s/.test(t)) els[i].classList.add('long');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marquer); else marquer();
+})();
+
 /* ---------- Formules en ligne trop larges (téléphone) ----------
    Une formule en ligne sans coupure possible et plus large que sa colonne passe sur une ligne à part,
    qui défile horizontalement ; la ponctuation qui la suit (span.colle) reste avec elle. */

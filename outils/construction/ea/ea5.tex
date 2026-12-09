@@ -1,0 +1,1000 @@
+\section{Les données publiques : trouver, collecter et analyser}
+
+Les chapitres précédents ont travaillé sur des jeux de données fournis avec les logiciels ou simulés. Le travail empirique commence pourtant le plus souvent par une autre question : où trouver les données, et comment les obtenir ? Une part considérable des données utiles à l'économiste est publique. En France, la loi pour une République numérique du 7 octobre 2016 a fait de l'ouverture la règle : les administrations d'au moins 50 agents et les collectivités de plus de 3~500 habitants doivent publier en ligne, dans un format ouvert et réutilisable, les bases de données qu'elles produisent, sauf exception prévue par la loi. Les banques centrales et les institutions internationales diffusent elles aussi leurs séries gratuitement, et certaines plateformes de marché ouvrent leurs cotations à tous.
+
+Ce chapitre présente les principales sources de données publiques, réelles et accessibles gratuitement sans créer de compte, et la manière de les collecter avec Python. La première section décrit les outils communs à toutes les sources : les requêtes au serveur, les formats de fichiers, les grandes familles d'API et l'extraction de données depuis une page web. Les trois suivantes passent en revue les données immobilières (les ventes, la performance énergétique des logements, les loyers et les indices de prix), les données financières (Yahoo Finance, l'API publique de Binance, les séries de taux et de change des banques centrales) et la statistique publique (l'Insee, les institutions internationales, les données locales et thématiques). La conclusion rassemble les sources dans un tableau et propose une méthode type.
+
+Les exemples utilisent les modules \texttt{requests} et \texttt{pandas}, ainsi que \texttt{beautifulsoup4} pour lire une page web et \texttt{yfinance} pour Yahoo Finance ; ils s'installent par \texttt{pip install requests pandas beautifulsoup4 yfinance}. Les sorties reproduites sont des réponses réelles des services interrogés, dont la date est indiquée. Les données publiques sont révisées, complétées et parfois réorganisées : une même requête peut donner un autre résultat quelques mois plus tard, et une adresse qui fonctionne aujourd'hui peut disparaître. Savoir le vérifier fait partie du travail.
+
+\subsection{Collecter des données avec Python}
+
+Collecter des données publiques revient à envoyer des requêtes à un serveur, puis à transformer ses réponses en tableaux. Trois situations se présentent. Le producteur publie un fichier complet à télécharger, comme les ventes immobilières de l'année ; il propose une API, c'est-à-dire une adresse que l'on interroge avec des paramètres pour obtenir exactement les données voulues ; ou les données ne figurent que dans une page web, qu'il faut alors lire et découper. Cette section présente les notions communes aux trois cas, les règles d'usage des données et les grandes familles d'API, puis l'extraction de données depuis une page web.
+
+\subsubsection{Ce qu'est une requête HTTP}
+
+Le navigateur comme un programme Python obtiennent une ressource en envoyant une \emph{requête} à un serveur, selon le protocole HTTP. Une adresse se décompose en plusieurs éléments. Par exemple, l'adresse \texttt{https://api.worldbank.org/v2/country/FR;DE/indicator/NY.GDP.PCAP.KD?format=json\&date=2023:2024} comprend le protocole (\texttt{https}), le domaine (\texttt{api.worldbank.org}), le chemin, qui désigne ici les pays et l'indicateur du PIB par habitant en dollars constants, puis, après le point d'interrogation, des paramètres séparés par \texttt{\&} : le format de la réponse et les années voulues. Lire la documentation d'une API, c'est d'abord apprendre à construire ces adresses.
+
+Le serveur renvoie une réponse composée d'un code d'état, d'en-têtes et d'un corps. Le code d'état indique l'issue de la requête :
+\begin{itemize}[leftmargin=*]
+\item \textsc{Les codes 200.} La requête a réussi et le corps contient les données.
+\item \textsc{Les codes 300.} La ressource a été déplacée : \texttt{requests} suit automatiquement la redirection.
+\item \textsc{Les codes 400.} La requête est en cause : 400 pour une requête mal formée, 403 pour un accès refusé, 404 pour une ressource absente, 429 lorsque le client a envoyé trop de requêtes en trop peu de temps.
+\item \textsc{Les codes 500.} Le serveur est en cause : il est en panne ou surchargé, et la même requête peut réussir un peu plus tard.
+\end{itemize}
+
+Le corps de la réponse prend plusieurs formats. Le CSV est un tableau en texte, dont il faut connaître le séparateur (virgule ou point-virgule), le séparateur décimal (point ou virgule) et l'encodage des caractères (UTF-8 le plus souvent, Latin-1 dans les fichiers anciens). Le JSON représente des listes et des dictionnaires imbriqués, que Python lit directement. Le XML, plus verbeux, sert notamment au standard SDMX des statistiques officielles. Les fichiers volumineux sont compressés (\texttt{.gz}, \texttt{.zip}) ou publiés au format Parquet, qui range les données par colonne, conserve leur type et se lit beaucoup plus vite qu'un CSV. Les données géographiques, enfin, circulent en GeoJSON.
+
+\begin{appli}
+La requête précédente adressée à la Banque mondiale renvoie une liste JSON de deux éléments. Le premier décrit la réponse : numéro de page, nombre de pages, nombre total d'observations (ici 4) et date de dernière mise à jour de l'indicateur (le 11 novembre 2026 lors de l'interrogation de décembre 2026). Le second contient une observation par pays et par année, sous la forme d'un dictionnaire qui donne notamment le code du pays, l'année et la valeur. On y lit que le PIB par habitant, en dollars constants de 2015, vaut 39~683 dollars en France et 44~028 dollars en Allemagne en 2024, contre 39~319 et 44~369 dollars en 2023. Le premier élément sert à savoir s'il faut demander d'autres pages : une API renvoie rarement tous les résultats d'un coup.
+\end{appli}
+
+\subsubsection{Licences et conditions d'utilisation}
+
+Une donnée publique n'est pas une donnée sans règles. Les administrations françaises publient le plus souvent sous la \emph{Licence Ouverte} d'Etalab, dans sa version 2.0 : la réutilisation est libre, y compris commerciale, à condition de mentionner la source et la date de dernière mise à jour. La Ville de Paris publie sous licence ODbL, qui impose en plus de diffuser sous la même licence les bases que l'on construit à partir des siennes. Les institutions internationales, comme l'OCDE ou la Banque des règlements internationaux, ont leurs propres conditions, qui demandent au minimum de citer la source.
+
+Certaines bases imposent des obligations particulières. Les demandes de valeurs foncières, qui recensent les ventes immobilières, contiennent des données à caractère personnel : le règlement général sur la protection des données s'applique à leurs réutilisations, qui ne doivent ni permettre la réidentification des personnes, ni rendre les données indexables par les moteurs de recherche. Les conditions d'utilisation de Yahoo Finance réservent ses données à un usage personnel et interdisent leur extraction massive comme leur redistribution commerciale.
+
+La plupart des services limitent aussi le nombre de requêtes. L'OCDE plafonne les téléchargements à 60 par heure, Binance attribue à chaque requête un poids et accepte 6~000 unités de poids par minute et par adresse IP, l'API ouverte de la Base de données nationale des bâtiments accorde 10~000 appels par mois, et les données d'électricité de RTE sont limitées à 50~000 appels par mois et par utilisateur. Au-delà, le serveur répond par le code 429 et peut bloquer l'adresse pendant un temps. Le fichier \texttt{robots.txt}, placé à la racine d'un site, indique enfin aux programmes automatiques les chemins qu'ils peuvent parcourir : il n'a pas valeur de loi, mais le respecter fait partie des bonnes pratiques.
+
+\begin{vigilance}[Gratuit ne veut pas dire sans conditions]
+Avant d'exploiter une source, quatre vérifications s'imposent : la licence, qui dit ce que l'on peut faire des données et ce qu'il faut citer ; les conditions particulières, notamment pour les données personnelles ; les limites de requêtes ; et la fréquence de mise à jour, qui dit si un résultat calculé aujourd'hui sera reproductible demain. Une réutilisation publiée mentionne toujours le producteur, le jeu de données et la date de téléchargement.
+\end{vigilance}
+
+\subsubsection{Une fonction de téléchargement robuste}
+
+Un programme de collecte doit résister aux incidents ordinaires : un serveur momentanément surchargé, une limite de requêtes atteinte, une coupure du réseau. Il doit aussi éviter de télécharger plusieurs fois le même fichier. La fonction suivante, réutilisée dans tout le chapitre, présente le programme au serveur par un en-tête \texttt{User-Agent}, réessaie après une pause lorsque l'erreur est passagère, s'arrête sur les autres erreurs et conserve sur le disque les fichiers déjà obtenus.
+
+\begin{codeia}[Une fonction de téléchargement réutilisée dans tout le chapitre]
+\begin{lstlisting}
+import io
+import json
+import time
+from pathlib import Path
+import pandas as pd
+import requests
+
+SESSION = requests.Session()
+SESSION.headers["User-Agent"] = "cours-econometrie-appliquee (usage pedagogique)"
+
+def telecharger(url, params=None, fichier=None, essais=5):
+    """Contenu d'une requête GET (en octets), avec reprises et cache."""
+    # Déjà téléchargé : on relit le disque
+    if fichier is not None and Path(fichier).exists():
+        return Path(fichier).read_bytes()
+    for k in range(essais):
+        r = SESSION.get(url, params=params, timeout=120)
+        # Erreur passagère : pause puis nouvel essai
+        if r.status_code in (429, 500, 502, 503, 504):
+            delai = r.headers.get("Retry-After", "")
+            time.sleep(float(delai) if delai.isdigit() else 2 ** k)
+            continue
+        # Autre erreur : arrêt avec un message
+        r.raise_for_status()
+        if fichier is not None:
+            Path(fichier).write_bytes(r.content)
+        return r.content
+    raise RuntimeError(f"Échec après {essais} essais : {url}")
+
+brut = telecharger("https://api.worldbank.org/v2/country/FR;DE/indicator/NY.GDP.PCAP.KD",
+                   params={"format": "json", "date": "2023:2024"})
+# Description de la réponse, puis données
+entete, lignes = json.loads(brut)
+pib = pd.DataFrame([(l["countryiso3code"], l["date"], round(l["value"])) for l in lignes],
+                   columns=["pays", "annee", "pib_hab"])
+print(entete["total"], entete["lastupdated"])
+print(pib)
+\end{lstlisting}
+
+La réponse obtenue en décembre 2026 est la suivante :
+
+\begin{lstlisting}
+4 2026-11-11
+  pays annee  pib_hab
+0  DEU  2024    44028
+1  DEU  2023    44369
+2  FRA  2024    39683
+3  FRA  2023    39319
+\end{lstlisting}
+\end{codeia}
+
+Le paramètre \texttt{fichier} rend les programmes reproductibles et économes : relancé, le programme relit le fichier enregistré au lieu de solliciter à nouveau le serveur. Pour une source mise à jour en continu, il suffit de supprimer le fichier pour obtenir la version courante. Le délai d'attente double à chaque échec (1, 2, 4, 8 secondes), sauf si le serveur indique lui-même, par l'en-tête \texttt{Retry-After}, le nombre de secondes à attendre.
+
+\subsubsection{Les catalogues de données}
+
+Les données publiques françaises sont référencées sur la plateforme \texttt{data.gouv.fr}, qui recense les jeux des administrations, des collectivités et de nombreux autres producteurs. Chaque jeu de données y possède une page et plusieurs ressources (fichiers, liens vers des API, documentation), et le catalogue lui-même s'interroge par une API. Celle-ci donne, pour un jeu identifié par son nom court, la liste de ses ressources avec leur titre, leur format, leur taille, leur adresse et la date de leur dernière modification. Interroger le catalogue plutôt que recopier une adresse évite qu'un programme cesse de fonctionner lorsque le producteur réorganise ses fichiers.
+
+L'exemple des demandes de valeurs foncières le montre. Pendant plusieurs années, les ventes immobilières géolocalisées se téléchargeaient département par département dans un répertoire de \texttt{files.data.gouv.fr}. À l'automne 2026, elles ont été regroupées en fichiers nationaux annuels, et l'ancien répertoire, marqué comme archive, devait être supprimé fin novembre 2026. Les programmes qui recopiaient l'ancienne adresse ont cessé de fonctionner ; ceux qui interrogeaient le catalogue ont continué.
+
+\begin{codeia}[Lister les fichiers d'un jeu de données de data.gouv.fr]
+\begin{lstlisting}
+catalogue = ("https://www.data.gouv.fr/api/1/datasets/"
+             "demandes-de-valeurs-foncieres-geolocalisees/")
+jeu = json.loads(telecharger(catalogue))
+print(jeu["license"], jeu["last_update"][:10])
+for r in jeu["resources"]:
+    taille = f'{r["filesize"] / 1e6:.1f} Mo' if r["filesize"] else ""
+    print(f'{r["title"][:45]:45} {r["format"]:7} {taille}')
+\end{lstlisting}
+
+La réponse du 6 décembre 2026 est la suivante (les deux dernières lignes sont des liens, sans taille) :
+
+\begin{lstlisting}
+lov2 2026-12-06
+DVF 2021 (2nd semestre)                       csv.gz  75.5 Mo
+DVF 2022                                      csv.gz  141.3 Mo
+DVF 2023                                      csv.gz  117.4 Mo
+DVF 2024                                      csv.gz  107.4 Mo
+DVF 2025                                      csv.gz  116.3 Mo
+DVF 2026 (1er semestre)                       csv.gz  51.7 Mo
+DVF juillet 2021 - juin 2026 - fichier unique csv.gz  609.5 Mo
+Documentation des données sources             url
+[ARCHIVE] Données au format CSV - livraison a url
+\end{lstlisting}
+\end{codeia}
+
+Le code \texttt{lov2} désigne la Licence Ouverte 2.0. D'autres portails complètent \texttt{data.gouv.fr} et sont souvent moissonnés par lui : \texttt{data.economie.gouv.fr} pour les ministères économiques et financiers, \texttt{opendata.paris.fr} pour la Ville de Paris, \texttt{data.ademe.fr} pour l'Agence de la transition écologique, \texttt{odre.opendatasoft.com} pour les réseaux d'énergie. À l'échelle européenne, \texttt{data.europa.eu} rassemble les catalogues nationaux.
+
+\subsubsection{Les API tabulaires}
+
+Télécharger un fichier de 100 mégaoctets pour en lire une ligne est un gaspillage. De nombreux portails proposent donc une API \emph{tabulaire}, qui applique des filtres à un tableau et ne renvoie que les lignes demandées. Trois familles reviennent souvent.
+\begin{itemize}[leftmargin=*]
+\item \textsc{L'API tabulaire de data.gouv.fr.} Elle interroge les fichiers CSV hébergés sur la plateforme, identifiés par le numéro de leur ressource : \texttt{tabular-api.data.gouv.fr/api/resources/\{ressource\}/data/}, suivi de filtres de la forme \texttt{colonne\_\_exact=valeur}. La réponse contient les lignes (\texttt{data}), des informations de pagination (\texttt{meta}) et les liens vers les pages suivantes (\texttt{links}).
+\item \textsc{Opendatasoft.} Les portails de la Ville de Paris, des ministères économiques ou des réseaux d'énergie reposent sur ce logiciel, dont l'API suit une même grammaire : \texttt{/api/explore/v2.1/catalog/datasets/\{jeu\}/records}, avec les paramètres \texttt{select}, \texttt{where}, \texttt{group\_by}, \texttt{order\_by} et \texttt{limit}. Une page compte au plus 100 lignes ; pour un jeu entier, le point d'accès \texttt{/exports/csv} ou \texttt{/exports/parquet} renvoie toutes les lignes en un seul fichier.
+\item \textsc{Data-fair.} L'ADEME publie ses données, dont les diagnostics de performance énergétique, avec ce logiciel : \texttt{/data-fair/api/v1/datasets/\{jeu\}/lines} renvoie des lignes filtrées, et \texttt{/values\_agg} des comptages par modalité.
+\end{itemize}
+
+\begin{codeia}[Interroger un fichier de data.gouv.fr sans le télécharger]
+\begin{lstlisting}
+# Statistiques DVF d'Etalab sur toute la période couverte : une ligne par territoire
+rid = "851d342f-9c96-41c1-924a-11a7a7aae8a6"
+url = f"https://tabular-api.data.gouv.fr/api/resources/{rid}/data/"
+# Paris, puis son 11e arrondissement
+for code in ["75", "75111"]:
+    rep = json.loads(telecharger(url, params={"code_geo__exact": code}))
+    l = rep["data"][0]
+    print(l["libelle_geo"], l["echelle_geo"], l["nb_ventes_whole_appartement"],
+          l["med_prix_m2_whole_appartement"], l["moy_prix_m2_whole_appartement"])
+\end{lstlisting}
+
+La réponse obtenue le 9 décembre 2026, sur le fichier mis à jour le 21 octobre 2026, est la suivante :
+
+\begin{lstlisting}
+Paris departement 150738 10116 10372
+Paris 11e Arrondissement commune 12481 10263 10113
+\end{lstlisting}
+\end{codeia}
+
+Sur l'ensemble de la période couverte par le fichier, 150~738 ventes d'appartements ont été retenues à Paris, avec un prix médian de 10~116 euros par mètre carré et un prix moyen de 10~372 euros. Dans le 11e arrondissement, la médiane (10~263 euros) dépasse la moyenne (10~113 euros), ce qui suggère une distribution étirée vers le bas par des ventes à prix faible, alors qu'à l'échelle de Paris les arrondissements les plus chers tirent la moyenne au-dessus de la médiane. Ces statistiques serviront de point de contrôle aux calculs faits à partir des ventes individuelles.
+
+\subsubsection{Le standard SDMX}
+
+Les instituts statistiques et les banques centrales diffusent leurs séries selon un standard commun, SDMX (\emph{Statistical Data and Metadata eXchange}). Une série y est repérée par un \emph{flux} de données, qui regroupe des séries de même structure, et par une \emph{clef} : une suite de codes séparés par des points, un code par dimension, dans un ordre fixé par la structure du flux. Ainsi, à la Banque centrale européenne, la série \texttt{EXR/D.USD.EUR.SP00.A} est le taux de change de référence quotidien (\texttt{D}) du dollar (\texttt{USD}) contre l'euro (\texttt{EUR}), au comptant (\texttt{SP00}), en moyenne (\texttt{A}). Un code laissé vide sélectionne toutes les valeurs d'une dimension, et le signe \texttt{+} en réunit plusieurs.
+
+La même grammaire, \texttt{\{base\}/data/\{flux\}/\{clef\}}, avec les paramètres \texttt{startPeriod}, \texttt{endPeriod} ou \texttt{lastNObservations}, sert pour l'Insee, la Banque centrale européenne, Eurostat, l'OCDE, la Banque des règlements internationaux et le Fonds monétaire international. Seuls changent l'adresse de base et quelques paramètres de format : une fois cette grammaire comprise, toutes ces sources s'interrogent de la même manière. À l'Insee, chaque série de la Banque de données macroéconomiques possède en outre un identifiant unique à dix chiffres, l'\emph{idbank}, qui sert directement de clef.
+
+\begin{codeia}[Lire une série de l'Insee au format SDMX]
+\begin{lstlisting}
+import xml.etree.ElementTree as ET
+
+def serie_insee(idbank, n=8):
+    """Titre et dernières observations d'une série de la BDM de l'Insee."""
+    url = f"https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/{idbank}"
+    racine = ET.fromstring(telecharger(url, params={"lastNObservations": n}))
+    serie = next(e for e in racine.iter() if e.tag.endswith("Series"))
+    obs = [(o.get("TIME_PERIOD"), float(o.get("OBS_VALUE")), o.get("OBS_STATUS"))
+           for o in serie if o.tag.endswith("Obs")]
+    tableau = pd.DataFrame(obs, columns=["periode", "valeur", "statut"])
+    return serie.get("TITLE_FR"), tableau.sort_values("periode").reset_index(drop=True)
+\end{lstlisting}
+\end{codeia}
+
+La réponse est un document XML : un élément \texttt{Series} porte les attributs de la série (identifiant, titre en français et en anglais, date de dernière mise à jour), et ses éléments \texttt{Obs} les observations, avec la période, la valeur et un statut (\texttt{A} pour une valeur définitive, \texttt{P} pour une valeur provisoire). La fonction est utilisée plus loin pour les indices de prix des logements et des prix à la consommation.
+
+\subsubsection{Quand faut-il moissonner une page ?}
+
+Moissonner une page web (\emph{web scraping}) consiste à télécharger son code HTML, puis à en extraire des informations : un tableau, une liste de liens, des prix. Une page HTML est un arbre de balises : \texttt{<table>} pour un tableau, \texttt{<tr>} pour une ligne, \texttt{<a href="...">} pour un lien. Le module \texttt{BeautifulSoup} parcourt cet arbre, et les expressions régulières du module \texttt{re} repèrent des motifs dans le texte brut.
+
+Cette méthode est un dernier recours. Une page change de présentation sans préavis, ce qui casse le programme, alors qu'une API documentée reste stable. De nombreux sites affichent par ailleurs leurs données à l'aide de programmes JavaScript exécutés par le navigateur : le code HTML téléchargé par \texttt{requests} ne les contient pas. Avant de moissonner, il faut donc chercher un fichier à télécharger ou une API ; l'onglet « Réseau » des outils de développement du navigateur révèle souvent l'adresse à laquelle la page elle-même va chercher ses données, et c'est elle qu'il faut interroger. Enfin, l'extraction d'une partie substantielle d'une base de données peut être interdite par son producteur, au titre de la protection des bases de données par le code de la propriété intellectuelle : la licence ou les conditions d'utilisation le disent. Pour les données publiques sous Licence Ouverte, la question ne se pose pas.
+
+\subsubsection{Un exemple : les fichiers des douanes}
+
+La direction générale des douanes et droits indirects met en ligne les statistiques du commerce extérieur de la France par produit et par pays, sous forme de fichiers compressés, avec des fichiers annuels disponibles depuis 2004. Les adresses de ces fichiers changent à chaque publication mensuelle, car elles contiennent la date de mise en ligne : en décembre 2026, le fichier des exportations de 2025 se trouvait à l'adresse \texttt{https://www.douane.gouv.fr/sites/default/files/2026-12/08/202610-National-2025-export.zip}, mise en ligne le 8 décembre avec les résultats d'octobre 2026. La page de téléchargement du site \texttt{lekiosque.finances.gouv.fr} recense ces liens : on la moissonne pour obtenir les adresses du moment.
+
+\begin{codeia}[Retrouver les adresses des fichiers annuels du commerce extérieur]
+\begin{lstlisting}
+import re
+
+kiosque = ("https://lekiosque.finances.gouv.fr/site_fr/"
+           "telechargement/telechargement_SGBD.asp")
+page = telecharger(kiosque)
+# Décodage sans erreur possible
+html = page.decode("latin-1")
+liens = set(re.findall(r"https://www\.douane\.gouv\.fr[^\"'\s<>]+\.zip", html))
+annuels = {}
+# Fichiers nationaux annuels seulement
+for url in liens:
+    m = re.search(r"National-(\d{4})-(import|export)\.zip", url)
+    if m:
+        annuels[(int(m.group(1)), m.group(2))] = url
+print(sorted(annuels)[-2:])
+print(annuels[(2025, "export")])
+\end{lstlisting}
+
+En décembre 2026, la sortie est la suivante :
+
+\begin{lstlisting}
+[(2025, 'export'), (2025, 'import')]
+https://www.douane.gouv.fr/sites/default/files/2026-12/08/202610-National-2025-export.zip
+\end{lstlisting}
+\end{codeia}
+
+L'expression régulière cherche dans le texte brut toutes les adresses de fichiers \texttt{.zip} du site des douanes, qu'elles figurent dans un lien ou ailleurs dans la page, puis ne garde que les fichiers nationaux annuels. Lorsque l'information utile est structurée (un tableau, un titre associé à chaque lien), on préfère \texttt{BeautifulSoup} : \texttt{BeautifulSoup(html, "html.parser").find\_all("a", href=True)} renvoie tous les liens avec leur texte, et \texttt{find\_all("tr")} les lignes d'un tableau.
+
+\subsubsection{Lire les fichiers téléchargés}
+
+Chaque fichier compressé contient un fichier texte de données, sans ligne d'en-tête, dont les champs sont séparés par des points-virgules, ainsi que des tables de libellés des produits et des pays et une notice. Les dix champs sont, dans l'ordre : le flux (\texttt{I} pour les importations, \texttt{E} pour les exportations), le mois, l'année, le code du produit dans la classification de produits française à six chiffres (CPF6), le code d'activité en 129 postes (A129), le code de la nomenclature combinée à huit chiffres (NC8), le code du pays en deux lettres, la valeur en euros, la masse en kilogrammes et la quantité en unité supplémentaire, dont la nature dépend du produit (nombre de pièces, litres, paires…). La nomenclature combinée, qui prolonge le Système harmonisé international, compte un peu moins de 10~000 positions.
+
+\begin{codeia}[Exportations de 2025 par pays de destination]
+\begin{lstlisting}
+import zipfile
+
+brut = telecharger(annuels[(2025, "export")], fichier="export2025.zip")
+z = zipfile.ZipFile(io.BytesIO(brut))
+print(z.namelist())                                        # Contenu de l'archive
+nom = next(n for n in z.namelist()
+           if n.lower().startswith("national") and n.lower().endswith(".txt"))
+cols = ["flux", "mois", "annee", "cpf6", "a129", "nc8", "pays", "valeur", "masse", "usup"]
+ce = pd.read_csv(z.open(nom), sep=";", header=None, names=cols, index_col=False,
+                 dtype={"mois": str, "cpf6": str, "a129": str, "nc8": str, "pays": str})
+# Nombre de lignes, total en milliards d'euros
+print(len(ce), ce["valeur"].sum() / 1e9)
+print((ce.groupby("pays")["valeur"].sum() / 1e9).nlargest(5).round(1))
+\end{lstlisting}
+\end{codeia}
+
+Les codes sont lus comme du texte, faute de quoi \texttt{pandas} les convertirait en nombres et supprimerait les zéros initiaux : la position \texttt{01012100} deviendrait 1012100. Un fichier annuel compte en moyenne près de deux millions de lignes, une par mois, produit, pays et flux, et dépasse la capacité d'un tableur. Les totaux obtenus en sommant les lignes ne coïncident pas toujours avec les chiffres publiés, établis selon des conventions propres (données révisées, champ, secret statistique) : il faut lire la notice avant de comparer. Pour des fichiers plus volumineux encore, la lecture par morceaux (\texttt{chunksize}) ou un moteur de requêtes comme DuckDB, qui lit directement un fichier compressé sans le charger entièrement en mémoire, évitent de saturer la mémoire.
+
+\subsection{Les données immobilières}
+
+Le marché immobilier est l'un des mieux couverts par les données publiques françaises. Les ventes sont connues une à une, avec leur prix, leur date, leur adresse et les caractéristiques des biens ; les diagnostics de performance énergétique décrivent des millions de logements ; les loyers de référence et les loyers d'annonce donnent une image du marché locatif, et les indices de prix suivent son évolution à qualité constante. Cette section présente ces sources, la manière de les télécharger, de les nettoyer et de les croiser, et les précautions qu'exige chacune.
+
+\subsubsection{Ce que contient DVF}
+
+Les \emph{demandes de valeurs foncières} (DVF) recensent les ventes immobilières enregistrées par les services de la publicité foncière de la direction générale des finances publiques, à partir des actes notariés et du cadastre. Publiées en données ouvertes depuis avril 2019, en application du décret du 28 décembre 2018, elles couvrent les cinq dernières années et sont mises à jour deux fois par an, au printemps et à l'automne. Les départements d'Alsace et de Moselle, dont la publicité foncière relève du livre foncier, et Mayotte n'y figurent pas. Chaque mise à jour peut ajouter des ventes dans tous les millésimes, selon leur date : un calcul sur une année donnée n'est donc définitif qu'après plusieurs publications.
+
+La version géolocalisée diffusée par Etalab sur \texttt{data.gouv.fr} reprend les mêmes données dans un format normalisé : un fichier CSV par année, séparé par des virgules et encodé en UTF-8, avec la position de chaque parcelle en longitude et latitude. À sa mise à jour d'octobre 2026, elle couvrait la période de juillet 2021 à juin 2026. Ses principales colonnes sont l'identifiant de la mutation (\texttt{id\_mutation}), sa date et sa nature (vente, vente en l'état futur d'achèvement, adjudication, échange, expropriation, vente de terrain à bâtir), la valeur foncière, l'adresse et le code de la commune, l'identifiant de la parcelle, les lots de copropriété avec leur surface « loi Carrez », le type de local (maison, appartement, dépendance, local industriel ou commercial), la surface réelle bâtie, le nombre de pièces principales et la surface du terrain.
+
+La difficulté principale tient à l'unité d'observation. Une \emph{mutation} est un acte de vente ; elle peut comprendre plusieurs \emph{dispositions}, plusieurs parcelles et plusieurs locaux, par exemple un appartement, une cave et une place de stationnement. Le fichier compte une ligne par combinaison de ces éléments, et la valeur foncière, qui est le prix total de la mutation, est répétée sur chacune de ses lignes. Additionner les valeurs foncières, ou diviser chacune par la surface de sa ligne, donne donc des résultats faux. La règle est de raisonner par mutation.
+
+\begin{vigilance}[Des données personnelles soumises à des conditions particulières]
+Les ventes sont connues à l'adresse, avec leur prix : ce sont des données à caractère personnel. Leur réutilisation ne doit pas permettre de réidentifier les vendeurs ou les acquéreurs, et les conditions générales d'utilisation interdisent de rendre les données indexables par les moteurs de recherche externes. Une étude publie des agrégats (médianes par quartier, indices), pas des listes de ventes nominatives.
+\end{vigilance}
+
+\subsubsection{Télécharger et nettoyer}
+
+Le programme suivant retrouve le fichier de 2025 par le catalogue de \texttt{data.gouv.fr}, ne lit que les colonnes utiles et garde les ventes situées dans les vingt arrondissements de Paris, dont les codes communes vont de 75101 à 75120. Le fichier national de 2025 pèse 116 mégaoctets compressés ; lire seulement huit colonnes, en déclarant le code commune comme du texte, réduit la mémoire nécessaire.
+
+\begin{codeia}[Les ventes d'appartements à Paris en 2025]
+\begin{lstlisting}
+catalogue = ("https://www.data.gouv.fr/api/1/datasets/"
+             "demandes-de-valeurs-foncieres-geolocalisees/")
+jeu = json.loads(telecharger(catalogue))
+url = next(r["url"] for r in jeu["resources"] if r["title"] == "DVF 2025")
+cols = ["id_mutation", "date_mutation", "nature_mutation", "valeur_fonciere", "code_commune",
+        "type_local", "surface_reelle_bati", "nombre_pieces_principales"]
+dvf = pd.read_csv(io.BytesIO(telecharger(url, fichier="dvf2025.csv.gz")), compression="gzip",
+                  usecols=cols, dtype={"code_commune": str})
+paris = dvf[dvf["code_commune"].str.startswith("751") & (dvf["nature_mutation"] == "Vente")]
+principaux = ["Appartement", "Maison", "Local industriel. commercial ou assimilé"]
+locaux = paris[paris["type_local"].isin(principaux)].drop_duplicates(
+    # Un local sur plusieurs parcelles
+    ["id_mutation", "type_local", "surface_reelle_bati", "nombre_pieces_principales"])
+# Locaux principaux par vente
+nb = locaux.groupby("id_mutation")["type_local"].transform("size")
+apt = locaux[(nb == 1) & (locaux["type_local"] == "Appartement")].copy()
+apt["prix_m2"] = apt["valeur_fonciere"] / apt["surface_reelle_bati"]
+apt = apt[(apt["surface_reelle_bati"] >= 9) & apt["prix_m2"].between(1000, 50000)]
+# Ventes à Paris, ventes retenues
+print(len(paris["id_mutation"].unique()), len(apt))
+\end{lstlisting}
+\end{codeia}
+
+Le nettoyage suit quatre règles, qu'il faut toujours expliciter dans une étude.
+\begin{itemize}[leftmargin=*]
+\item \textsc{Les ventes seulement.} Les échanges, expropriations et adjudications ont des prix qui ne reflètent pas le marché ; les ventes en l'état futur d'achèvement portent sur le neuf, qu'il vaut mieux étudier à part.
+\item \textsc{Un seul local principal par vente.} Une vente de plusieurs appartements, ou d'un immeuble entier, a un prix global que l'on ne sait pas répartir entre ses lots. Les dépendances (caves, stationnements) restent incluses dans le prix : c'est une source de biais, faible, qu'il faut signaler.
+\item \textsc{Une ligne par local.} Un appartement vendu sur plusieurs parcelles apparaît sur plusieurs lignes identiques : \texttt{drop\_duplicates} n'en garde qu'une, avant le comptage des locaux, faute de quoi la vente serait prise pour celle de deux appartements. Deux appartements distincts de même surface et de même nombre de pièces, dans une même vente, seraient confondus : le cas est rare, et la vente reste écartée si elle comprend un autre local.
+\item \textsc{Des valeurs plausibles.} Une surface de moins de 9 mètres carrés ou un prix hors de l'intervalle de 1~000 à 50~000 euros par mètre carré signale le plus souvent une erreur de saisie, une vente à prix symbolique ou une vente en bloc mal décrite. Ces bornes sont des choix : on vérifie que les résultats n'y sont pas sensibles.
+\end{itemize}
+
+\subsubsection{Des prix au mètre carré vérifiés}
+
+Les ventes retenues permettent de calculer le prix médian au mètre carré par arrondissement, en lui associant toujours le nombre de ventes sur lequel il repose. La médiane est préférée à la moyenne : elle est peu sensible aux quelques ventes atypiques qui subsistent après le nettoyage.
+
+\begin{codeia}[Prix médian au mètre carré par arrondissement]
+\begin{lstlisting}
+stat = apt.groupby("code_commune")["prix_m2"].agg(["count", "median", "mean"]).round(0)
+print(stat.sort_values("median", ascending=False))
+print(apt["prix_m2"].median().round(0), len(apt))         # Paris dans son ensemble
+apt["mois"] = pd.to_datetime(apt["date_mutation"]).dt.to_period("M")
+print(apt.groupby("mois")["prix_m2"].median().round(0))   # Évolution mensuelle
+\end{lstlisting}
+\end{codeia}
+
+Un calcul de ce type doit être confronté à une source indépendante. Les statistiques DVF publiées par Etalab, interrogées plus haut par l'API tabulaire, donnent sur toute leur période un prix médian de 10~116 euros par mètre carré pour les appartements à Paris (150~738 ventes) et de 10~263 euros dans le 11e arrondissement (12~481 ventes). Elles suivent des règles proches : ventes, ventes en l'état futur d'achèvement et adjudications, mutations d'un seul bien, prix au mètre carré inférieur à 100~000 euros. Un prix médian parisien calculé sur 2025 doit se situer dans le même ordre de grandeur ; un écart de plusieurs milliers d'euros signalerait une erreur, le plus souvent une valeur foncière divisée par la surface d'une seule des lignes d'une vente multiple. Les écarts modérés s'expliquent par la période, l'évolution des prix et les règles de nettoyage, qu'il faut décrire.
+
+Le prix au mètre carré reste une mesure grossière : il ignore l'étage, l'état du logement, la vue ou la performance énergétique, que DVF ne renseigne pas. Pour comparer des prix à qualité constante, on estime une \emph{régression hédonique}, qui explique le logarithme du prix par les caractéristiques du bien :
+$$\ln P_i=\alpha+\beta\ln S_i+\sum_k\gamma_k\,\mathds{1}_{\{\text{pièces}_i=k\}}+\sum_a\delta_a\,\mathds{1}_{\{\text{arrondissement}_i=a\}}+\sum_m\theta_m\,\mathds{1}_{\{\text{mois}_i=m\}}+u_i$$
+Les coefficients $\theta_m$ des mois donnent un indice de prix corrigé de la composition des ventes : si les petites surfaces, plus chères au mètre carré, sont plus nombreuses certains mois, le prix médian brut augmente sans que les prix aient changé, alors que l'indice hédonique ne bouge pas. C'est le principe des indices Notaires-Insee présentés plus loin. Enrichir DVF des diagnostics de performance énergétique, présentés à la page suivante, permet d'ajouter l'étiquette énergétique aux caractéristiques du bien.
+
+\subsubsection{La base des DPE}
+
+Le \emph{diagnostic de performance énergétique} (DPE) est obligatoire lors de la vente ou de la mise en location d'un logement. Il classe le logement de A à G selon sa consommation d'énergie primaire et ses émissions de gaz à effet de serre, et les logements classés F ou G sont appelés \emph{passoires énergétiques}. Depuis la réforme du 1er juillet 2021, une méthode de calcul unique (la méthode 3CL) s'applique à tous les logements, cinq usages de l'énergie sont pris en compte au lieu de trois (le chauffage, l'eau chaude sanitaire et le refroidissement, auxquels s'ajoutent l'éclairage et les auxiliaires), et l'étiquette retient la plus mauvaise des deux classes, énergie et climat. La loi Climat et résilience interdit progressivement la mise en location des logements les moins performants : ceux classés G depuis 2025, puis ceux classés F en 2028 et E en 2034.
+
+L'ADEME collecte les diagnostics et les publie en données ouvertes. Le jeu \texttt{dpe03existant} contient les DPE des logements existants établis depuis le 1er juillet 2021 ; d'autres jeux couvrent les logements neufs, le tertiaire et les diagnostics antérieurs à la réforme. Chaque ligne est un diagnostic, avec son numéro, sa date d'établissement et de fin de validité, ses étiquettes énergie et climat, l'année de construction et le type de bâtiment, la surface habitable, les consommations par usage et par énergie, et une adresse normalisée par la Base adresse nationale (BAN), assortie de son identifiant. Le producteur prévient lui-même que la base n'est pas représentative du parc : un logement n'y figure que s'il a été diagnostiqué, le plus souvent à l'occasion d'une vente ou d'une location, et les logements qui changent souvent de locataire y sont surreprésentés.
+
+\begin{vigilance}[Une base de diagnostics, pas un recensement du parc]
+Plus de treize millions de diagnostics de logements existants ont été enregistrés depuis juillet 2021. La part des étiquettes F et G parmi eux décrit les logements diagnostiqués, pas l'ensemble des logements : pour estimer la part des passoires dans le parc, la statistique publique repondère les diagnostics à l'aide d'autres sources, comme le répertoire des logements de l'Insee, Fidéli. Les champs peuvent en outre être incomplets ou erronés : des consommations manquent pour certains diagnostics, et un utilisateur a signalé sur \texttt{data.gouv.fr}, en août 2025, qu'un indicateur de ventilation valait toujours 0 dans les réponses de l'API.
+\end{vigilance}
+
+\subsubsection{Interroger l'API de l'ADEME}
+
+L'API data-fair de l'ADEME s'interroge sans compte. On lit d'abord le schéma du jeu, qui donne le nom exact de chaque champ, avant de filtrer : les noms changent parfois d'une version à l'autre, et un programme qui les suppose connus échoue sans message clair. Le point d'accès \texttt{values\_agg} compte ensuite les diagnostics par modalité d'un champ, et \texttt{lines} renvoie les diagnostics eux-mêmes, page par page. Le paramètre \texttt{qs} filtre les lignes selon une syntaxe de recherche de la forme \texttt{champ:"valeur"}. Les utilisateurs anonymes sont limités : au-delà, le serveur répond par le code 429, que la fonction de téléchargement gère.
+
+\begin{codeia}[Les étiquettes énergétiques des logements du 11e arrondissement]
+\begin{lstlisting}
+base = "https://data.ademe.fr/data-fair/api/v1/datasets/dpe03existant"
+schema = json.loads(telecharger(base))["schema"]
+champs = [c["key"] for c in schema]
+print(len(champs), [c for c in champs if "etiquette" in c or "_ban" in c])
+filtre = 'code_insee_ban:"75111"'
+agg = json.loads(telecharger(base + "/values_agg",
+                             params={"field": "etiquette_dpe", "qs": filtre}))
+rep = pd.Series({a["value"]: a["total"] for a in agg["aggs"]}).sort_index()
+# Effectifs, puis parts en pourcentage
+print(rep, (100 * rep / rep.sum()).round(1))
+lignes, page = [], base + "/lines"
+params = {"qs": filtre, "size": 1000,
+          "select": "numero_dpe,date_etablissement_dpe,etiquette_dpe,"
+                    "surface_habitable_logement"}
+# Pagination : on suit le lien « next »
+while page and len(lignes) < 5000:
+    r = json.loads(telecharger(page, params=params))
+    lignes += r["results"]
+    # Le lien « next » contient déjà les paramètres
+    page, params = r.get("next"), None
+dpe = pd.DataFrame(lignes)
+\end{lstlisting}
+\end{codeia}
+
+La boucle suit le lien \texttt{next} renvoyé avec chaque page, qui contient déjà tous les paramètres de la requête, et s'arrête à 5~000 diagnostics. Pour un département entier ou la France, l'API ne convient plus : le producteur met à disposition des fichiers complets, qu'il vaut mieux télécharger une fois et conserver. Des jeux agrégés, publiés par des réutilisateurs sur \texttt{data.gouv.fr}, donnent aussi la répartition des étiquettes par commune.
+
+\subsubsection{La BDNB et le croisement des bases}
+
+DVF décrit les ventes, la base des DPE les diagnostics, le cadastre les parcelles et les bâtiments : aucune ne porte d'identifiant commun avec les autres. La \emph{Base de données nationale des bâtiments} (BDNB), construite par le Centre scientifique et technique du bâtiment, croise une vingtaine de bases publiques (cadastre, bâtiments de l'IGN, DPE, DVF, registre des copropriétés…) par rapprochement géographique, et attribue à chaque bâtiment ou groupe de bâtiments un identifiant et plusieurs centaines d'attributs : année de construction, nombre de logements, matériaux, usage, étiquette énergétique… Elle est diffusée en trois niveaux : ouvert, réservé aux ayants droit et expert. Le niveau ouvert se télécharge en fichiers complets (près de 40 gigaoctets) ou par département, et s'interroge par une API qui accorde 10~000 appels par mois sans compte.
+
+L'API suit la syntaxe PostgREST : chaque table s'interroge à l'adresse \texttt{https://api.bdnb.io/v1/bdnb/donnees/\{table\}}, avec des filtres de la forme \texttt{colonne=eq.valeur} et les paramètres \texttt{limit}, \texttt{offset} et \texttt{select}. La liste des tables et de leurs colonnes figure dans la documentation de l'API et dans le dictionnaire des données publié sur \texttt{data.gouv.fr}.
+
+\begin{codeia}[Les bâtiments d'un arrondissement dans la BDNB]
+\begin{lstlisting}
+url = "https://api.bdnb.io/v1/bdnb/donnees/batiment_groupe_complet"
+params = {"code_commune_insee": "eq.75111", "limit": 500}   # Syntaxe PostgREST
+bat = pd.DataFrame(json.loads(telecharger(url, params=params)))
+# Nombre de bâtiments et d'attributs
+print(bat.shape)
+voulus = ["batiment_groupe_id", "annee_construction", "nb_log", "classe_bilan_dpe"]
+print(bat[[c for c in voulus if c in bat.columns]].head())
+\end{lstlisting}
+\end{codeia}
+
+Le programme vérifie que les colonnes voulues existent avant de les afficher : la BDNB change de millésime plusieurs fois par an, et son modèle de données évolue. Le croisement de DVF avec les DPE se fait de deux façons. La première passe par l'adresse : les adresses de DVF sont géocodées avec le service de la Base adresse nationale, qui leur attribue l'identifiant que portent déjà les diagnostics. La seconde passe par la BDNB, qui relie parcelles, bâtiments, ventes et diagnostics. Les deux appariements sont imparfaits : un immeuble collectif compte de nombreux logements et de nombreux diagnostics, et la vente d'un appartement ne désigne pas lequel. Une étude de la \emph{valeur verte}, c'est-à-dire de l'écart de prix entre logements selon leur étiquette énergétique, ajoute alors les indicatrices d'étiquette à la régression hédonique, en se limitant aux maisons ou aux immeubles dont l'appariement est certain.
+
+\subsubsection{L'encadrement des loyers à Paris}
+
+Depuis le 1er juillet 2019, les loyers des logements loués vides ou meublés sont encadrés à Paris, en application de l'article 140 de la loi ELAN. Chaque année, un arrêté préfectoral fixe un \emph{loyer de référence} par mètre carré pour chaque quartier, chaque nombre de pièces, chaque époque de construction et chaque type de location. Le loyer de base d'un nouveau bail ne peut dépasser le \emph{loyer de référence majoré}, supérieur de 20~\% au loyer de référence, sauf complément justifié par des caractéristiques exceptionnelles ; le \emph{loyer de référence minoré}, inférieur de 30~\%, permet au bailleur de proposer une hausse lors du renouvellement d'un bail dont le loyer lui est inférieur.
+
+La Ville de Paris publie ces montants sur son portail, sous licence ODbL, dans le jeu \texttt{logement-encadrement-des-loyers} : une ligne par année, quartier administratif (80 quartiers), nombre de pièces (de 1 à 4 et plus), époque de construction (avant 1946, de 1946 à 1970, de 1971 à 1990, après 1990) et type de location (meublée ou non), avec les colonnes \texttt{ref}, \texttt{max} et \texttt{min} en euros par mètre carré et le contour du quartier. Le jeu est mis à jour chaque année au 1er juillet et conserve l'historique ; seuls les arrêtés préfectoraux ont une valeur juridique.
+
+\begin{codeia}[Les loyers de référence parisiens]
+\begin{lstlisting}
+url = ("https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/"
+       "logement-encadrement-des-loyers/exports/csv")
+loyers = pd.read_csv(io.BytesIO(telecharger(url, fichier="loyers_paris.csv")), sep=";")
+l25 = loyers[loyers["annee"].astype(str) == "2025"]
+print(len(loyers), len(l25))
+print((l25["max"] / l25["ref"]).round(3).unique())        # Loyer majoré / loyer de référence
+print((l25["min"] / l25["ref"]).round(3).unique())        # Loyer minoré / loyer de référence
+# Loyer de référence moyen selon la taille
+print(l25.groupby("piece")["ref"].mean().round(1))
+print(l25.groupby("meuble_txt")["ref"].mean().round(1))  # Meublé et non meublé
+print(l25.groupby("nom_quartier")["max"].median().sort_values().iloc[[0, -1]])
+\end{lstlisting}
+\end{codeia}
+
+La table compte 17~920 lignes pour les millésimes 2019 à 2025, soit 2~560 par année : 80 quartiers, 4 tailles, 4 époques et 2 types de location. Les rapports \texttt{max}/\texttt{ref} et \texttt{min}/\texttt{ref} valent exactement 1,2 et 0,7, ce qui contrôle la cohérence de la table. Pour 2025, le loyer de référence moyen d'un studio, 32,2 euros par mètre carré, dépasse d'environ 27~\% celui d'un logement de quatre pièces ou plus, 25,4 euros ; la location meublée ajoute environ 14~\%, et le loyer de référence majoré médian va de 26,7 euros dans le quartier Amérique à 39,3 euros dans le quartier de l'École-Militaire. Ces résultats se retrouvent dans l'exploitation du même jeu publiée par l'économiste François Geerolf. Les loyers de référence sont fixés à partir des loyers relevés par l'observatoire local des loyers : ils décrivent des loyers de marché lissés, pas les loyers effectivement pratiqués, que l'on ne connaît qu'au travers d'enquêtes.
+
+\subsubsection{La carte des loyers}
+
+En dehors des villes où les loyers sont encadrés, la \emph{carte des loyers} du ministère chargé du logement et de l'Agence nationale pour l'information sur le logement (ANIL) donne un indicateur de loyer pour chaque commune de France, hors Mayotte. Elle repose sur les annonces de location parues sur les plateformes de leboncoin et du Groupe SeLoger : un modèle économétrique explique le loyer d'annonce par mètre carré, charges comprises, par la surface, la date de l'annonce et la localisation du bien, puis prédit le loyer de biens types non meublés mis en location au troisième trimestre de l'année. Lorsqu'une commune compte trop peu d'annonces, l'indicateur est celui d'une maille plus large regroupant des communes semblables. Publiée chaque année depuis 2022, elle comprend quatre fichiers CSV (appartements, petits et grands appartements, maisons) et une documentation méthodologique.
+
+Ces indicateurs appellent trois précautions. Ce sont des loyers d'annonce, c'est-à-dire de logements remis en location, plus élevés en moyenne que les loyers des locataires en place. Ils sont estimés par un modèle, et d'autant moins précis que les annonces sont rares. Enfin, les millésimes successifs ne sont pas comparables entre eux, car la méthode et le maillage changent : la carte ne mesure pas l'évolution des loyers. Croisée avec les prix de DVF, elle permet néanmoins de calculer un rendement locatif brut par commune, rapport du loyer annuel au prix d'achat.
+
+\subsubsection{Les indices Notaires-Insee}
+
+Les indices Notaires-Insee mesurent l'évolution des prix des logements anciens à qualité constante. Ils reposent sur les bases de transactions des notaires et sur des modèles hédoniques, qui neutralisent les changements de composition des ventes, et retiennent le prix net vendeur, hors droits de mutation, frais de notaire et commission d'agence. Ils sont publiés chaque trimestre, en version provisoire avancée environ deux mois après la fin du trimestre puis en versions révisées, pour la France, l'Île-de-France, Paris et de nombreux autres territoires. La fonction \texttt{serie\_insee} écrite plus haut les lit directement.
+
+\begin{codeia}[L'indice des prix des logements anciens]
+\begin{lstlisting}
+titre, ipla = serie_insee("010567059", n=6)
+print(titre)
+print(ipla)
+# Sur un an : quatre trimestres plus tôt
+glissement = ipla["valeur"].iloc[-1] / ipla["valeur"].iloc[-5] - 1
+print(round(100 * glissement, 1))
+\end{lstlisting}
+
+La réponse, mise à jour par l'Insee le 24 novembre 2026, est la suivante :
+
+\begin{lstlisting}
+Indice des prix des logements anciens - France métropolitaine - Ensemble - Base 100 en moyenne annuelle 2015 - Série CVS
+   periode  valeur statut
+0  2025-Q2   126.8      A
+1  2025-Q3   126.8      A
+2  2025-Q4   127.3      A
+3  2026-Q1   127.0      A
+4  2026-Q2   125.7      A
+5  2026-Q3   125.4      P
+-1.1
+\end{lstlisting}
+\end{codeia}
+
+Corrigés des variations saisonnières, les prix des logements anciens en France métropolitaine ont baissé de 1,1~\% entre le troisième trimestre de 2025 et celui de 2026, et de 1,5~\% depuis leur niveau du quatrième trimestre de 2025. La dernière valeur est provisoire (statut \texttt{P}) et sera révisée : une étude qui la cite donne la date de l'extraction. Pour comparer la France à d'autres pays, la Banque des règlements internationaux diffuse sans compte une sélection d'indices nationaux harmonisés (flux \texttt{WS\_SPP}), en valeur nominale et réelle, à l'adresse \texttt{https://stats.bis.org/api/v2/data/dataflow/BIS/WS\_SPP/1.0?format=csv}.
+
+\subsection{Les données financières}
+
+Les données de marché sont abondantes mais rarement gratuites : les bourses vendent leurs flux de cotations, et les fournisseurs professionnels facturent leurs bases historiques. Trois sources restent accessibles sans compte. Yahoo Finance, très utilisée pour sa simplicité, fournit des cours quotidiens d'actions, d'indices et de devises, avec des limites qu'il faut connaître. Les plateformes d'échange de cryptoactifs, comme Binance, ouvrent leurs données de marché à tous, jusqu'au carnet d'ordres. Les banques centrales et les institutions statistiques, enfin, publient les taux d'intérêt, les taux de change de référence et de nombreux indicateurs financiers officiels.
+
+\subsubsection{Ce que fournit Yahoo Finance}
+
+Yahoo Finance affiche gratuitement les cours de dizaines de milliers d'actions, d'indices, de devises, de fonds et de cryptoactifs. Il n'existe pas d'API officielle : le module \texttt{yfinance}, développé par des bénévoles, interroge les adresses internes qu'utilise le site lui-même. Chaque titre est désigné par un symbole, suffixé par la place de cotation : \texttt{MC.PA} pour LVMH à Paris, \texttt{EURUSD=X} pour le taux de change de l'euro en dollars, \texttt{BTC-EUR} pour le bitcoin en euros ; les symboles des indices commencent par un accent circonflexe, comme celui du CAC~40 dans le code ci-dessous.
+
+Pour chaque date, la série contient le cours d'ouverture, le plus haut, le plus bas et le cours de clôture, le volume échangé et, selon les options, le cours ajusté, les dividendes versés et les divisions d'actions. Le cours ajusté corrige rétroactivement les cours passés des dividendes et des divisions, de sorte que son taux de variation mesure la rentabilité totale de l'actionnaire. Dans ses versions récentes, \texttt{yf.download} renvoie par défaut des cours ajustés : l'option \texttt{auto\_adjust=False} conserve les cours bruts et ajoute une colonne \texttt{Adj Close}. Les intervalles inférieurs à la journée existent, mais seulement sur une profondeur limitée, de quelques semaines pour la minute à deux ans pour l'heure.
+
+\subsubsection{Les limites des données}
+
+\begin{vigilance}[Des données gratuites, agrégées, décalées et sans garantie]
+Les cours de Yahoo Finance suffisent pour illustrer un cours ou calculer des rentabilités quotidiennes, pas pour évaluer une stratégie de négociation réelle.
+\begin{itemize}[leftmargin=*]
+\item \textsc{Des données agrégées.} Chaque date est résumée par quatre prix et un volume : ni les transactions une à une, ni le carnet d'ordres, ni les prix acheteur et vendeur. L'écart entre ces deux prix (\emph{spread}), qui est le premier coût d'une transaction, est donc inconnu : une stratégie testée sur les cours de clôture ignore ce coût et surestime sa performance, d'autant plus qu'elle négocie souvent et sur des titres peu liquides.
+\item \textsc{Des cours décalés.} Les cours en séance sont souvent différés, de quinze à vingt minutes selon les places, et l'heure exacte de la dernière cotation n'est pas toujours connue. Le cours de clôture d'un titre et celui d'un indice ou d'une devise ne sont pas relevés au même instant.
+\item \textsc{Des données révisées et parfois fausses.} Les ajustements pour dividendes modifient tout l'historique à chaque nouveau versement ; des jours manquent, des lignes sont dupliquées, des divisions d'actions sont mal prises en compte. Une série téléchargée à deux dates différentes ne donne pas exactement les mêmes chiffres.
+\item \textsc{Un biais du survivant.} Les entreprises disparues, rachetées ou radiées de la cote sont souvent absentes : une étude limitée aux titres encore cotés surestime les rentabilités passées.
+\item \textsc{Un accès fragile.} Les adresses internes changent sans préavis : la refonte du site en février 2025 a cassé une partie des fonctions de \texttt{yfinance}, et le téléchargement de l'historique en fichier depuis le site est désormais réservé aux abonnés. Le site limite le nombre de requêtes sans publier de seuil, et ses conditions d'utilisation réservent les données à un usage personnel.
+\end{itemize}
+En contrepartie, l'accès est gratuit, immédiat et couvre presque toutes les places du monde : c'est un excellent outil d'apprentissage, à condition de vérifier les données et de ne jamais présenter leurs résultats comme ceux d'une stratégie négociable.
+\end{vigilance}
+
+Ces limites dictent quelques réflexes. On conserve une copie datée des données utilisées, puisque l'historique change ; on espace les requêtes et on télécharge plusieurs titres en un seul appel plutôt qu'un appel par titre ; on contrôle les jours manquants, les variations extrêmes et les volumes nuls ; on confronte enfin quelques valeurs à une source officielle, comme le site de la bourse ou les taux de change de référence de la Banque centrale européenne.
+
+\subsubsection{Télécharger et contrôler une série}
+
+\begin{codeia}[Le CAC 40 et LVMH depuis Yahoo Finance]
+\begin{lstlisting}
+import numpy as np
+import yfinance as yf
+
+px = yf.download(["^FCHI", "MC.PA"], start="2025-01-01", end="2026-12-01",
+                 # Un seul appel pour les deux symboles
+                 auto_adjust=False, progress=False)
+# Types de prix : ouverture, clôture, volume...
+print(px.columns.levels[0].tolist())
+cloture = px["Close"].dropna(how="all")
+# Rentabilités logarithmiques quotidiennes
+r = np.log(cloture).diff().dropna()
+print(r.describe().round(4))
+# Variations de plus de 5 pour cent en un jour
+print(r[(r.abs() > 0.05).any(axis=1)])
+ouvres = pd.bdate_range(cloture.index.min(), cloture.index.max())
+# Jours ouvrés absents : fériés ou trous
+print(ouvres.difference(cloture.index))
+# Part des jours sans volume pour l'indice
+print((px["Volume"]["^FCHI"] == 0).mean())
+ajust = (px["Adj Close"]["MC.PA"] / px["Close"]["MC.PA"]).dropna()
+# Facteur d'ajustement pour dividendes
+print(ajust.iloc[[0, -1]])
+# Copie datée
+cloture.to_csv("cours_yahoo_" + str(pd.Timestamp.today().date()) + ".csv")
+\end{lstlisting}
+\end{codeia}
+
+Avec plusieurs symboles, le tableau renvoyé a des colonnes à deux niveaux : le type de prix, puis le symbole. Les jours ouvrés absents sont, pour l'essentiel, les jours fériés de la place (le 1er janvier, le Vendredi saint, le lundi de Pâques, le 1er mai et les 25 et 26 décembre à Paris) ; tout autre trou est une donnée manquante, qu'il faut traiter avant de calculer des rentabilités. Le facteur d'ajustement de LVMH, inférieur à 1 au début de la période, diminue par paliers à chaque date de détachement de dividende en remontant le temps : c'est par lui que la rentabilité calculée sur le cours ajusté inclut les dividendes. La copie datée garde la trace exacte des données utilisées.
+
+\subsubsection{Les points d'accès publics de Binance}
+
+Les plateformes d'échange de cryptoactifs fonctionnent en continu et publient leurs données de marché en temps réel. Binance, la plus grande par les volumes échangés, ouvre sans clef ni compte une API dédiée aux données de marché, à l'adresse \texttt{https://data-api.binance.vision}. On y trouve notamment les bougies (\texttt{/api/v3/klines}, c'est-à-dire les cours d'ouverture, le plus haut, le plus bas, la clôture et les volumes par intervalle de temps), le carnet d'ordres (\texttt{/api/v3/depth}), les dernières transactions (\texttt{/api/v3/trades}), le meilleur prix acheteur et vendeur (\texttt{/api/v3/ticker/bookTicker}), les statistiques des dernières 24 heures et la liste des paires cotées avec leurs règles (\texttt{/api/v3/exchangeInfo}).
+
+Chaque requête consomme un poids, et l'ensemble est limité à 6~000 unités par minute et par adresse IP : une bougie coûte 2 unités, un carnet de 100 niveaux 5 unités et un carnet de 5~000 niveaux 250. Les horodatages sont donnés en millisecondes depuis le 1er janvier 1970, en temps universel. Une requête renvoie au plus 1~000 bougies : pour un long historique, on avance par fenêtres successives, ou l'on télécharge les fichiers mensuels et quotidiens complets du site \texttt{data.binance.vision}. Pour suivre le marché en continu, des flux WebSocket diffusent les cours en temps réel à l'adresse \texttt{wss://data-stream.binance.vision}.
+
+\subsubsection{Bougies, carnet d'ordres et écart de prix}
+
+\begin{codeia}[Le cours du bitcoin en euros du 1er au 8 décembre 2026]
+\begin{lstlisting}
+import numpy as np
+
+base = "https://data-api.binance.vision/api/v3"
+
+def bougies(symbole, debut, fin, intervalle="1d"):
+    """Bougies d'une paire entre deux dates (incluses), en temps universel."""
+    ms = lambda d: int(pd.Timestamp(d, tz="UTC").timestamp() * 1000)
+    params = {"symbol": symbole, "interval": intervalle,
+              "startTime": ms(debut), "endTime": ms(fin)}
+    k = json.loads(telecharger(base + "/klines", params=params))
+    cols = ["ouverture", "open", "high", "low", "close", "volume", "fermeture",
+            "volume_devise", "transactions", "achat_base", "achat_devise", "inutilise"]
+    flottants = cols[1:6] + ["volume_devise"]
+    b = pd.DataFrame(k, columns=cols).astype({c: float for c in flottants})
+    b["jour"] = pd.to_datetime(b["ouverture"], unit="ms").dt.date
+    return b.set_index("jour")
+
+eur = bougies("BTCEUR", "2026-12-01", "2026-12-08")
+print(eur[["open", "high", "low", "close", "volume", "transactions"]].round(2))
+# Rentabilité logarithmique quotidienne
+eur["rendement"] = np.log(eur["close"]).diff()
+eur["amplitude"] = (eur["high"] - eur["low"]) / eur["open"]
+print((100 * eur[["rendement", "amplitude"]]).round(1))
+\end{lstlisting}
+
+La réponse, interrogée le 9 décembre 2026, est la suivante :
+
+\begin{lstlisting}
+                open      high       low     close  volume  transactions
+jour
+2026-12-01  54704.62  56272.65  54360.20  54917.86  106.41         31286
+2026-12-02  54934.00  55861.31  54178.27  54286.25  116.91         27301
+2026-12-03  54319.02  54997.75  46877.64  48793.82  385.80         99660
+2026-12-04  48805.40  49590.82  38783.04  42061.31  361.74         89184
+2026-12-05  42086.52  42500.00  37790.16  39891.23  367.52         83207
+2026-12-06  39900.68  43860.08  39761.91  42901.66  163.84         43920
+2026-12-07  42886.41  44930.00  42347.18  43644.30  186.91         51728
+2026-12-08  43610.00  44435.51  42500.00  43555.73  143.68         41890
+            rendement  amplitude
+jour
+2026-12-01        NaN        3.5
+2026-12-02       -1.2        3.1
+2026-12-03      -10.7       14.9
+2026-12-04      -14.8       22.1
+2026-12-05       -5.3       11.2
+2026-12-06        7.3       10.3
+2026-12-07        1.7        6.0
+2026-12-08       -0.2        4.4
+\end{lstlisting}
+\end{codeia}
+
+La semaine étudiée comprend une chute brutale : de 54~918 euros à la clôture du 1er décembre, le bitcoin tombe à 39~891 euros le 5 décembre, soit une baisse de 27,4~\% en quatre jours, avec un écart de 22,1~\% entre le plus haut et le plus bas de la seule journée du 4 décembre. Le nombre de transactions triple pendant la chute. L'écart-type des sept rentabilités quotidiennes vaut 7,6~\% ; multiplié par $\sqrt{365}$, il donnerait une volatilité annuelle de 144~\%, chiffre qui n'a guère de sens sur une semaine aussi exceptionnelle. Une volatilité se mesure sur une période suffisamment longue et se commente avec sa période de calcul.
+
+Les bougies résument les prix sans dire à quel prix on aurait pu acheter ou vendre. Le carnet d'ordres le dit : il liste les ordres d'achat en attente (\texttt{bids}), du plus offrant au moins offrant, et les ordres de vente (\texttt{asks}), du moins cher au plus cher, chacun avec son prix et sa quantité. L'écart entre le meilleur prix vendeur et le meilleur prix acheteur est le \emph{spread} ; rapporté au cours moyen des deux, il s'exprime en points de base (un point de base vaut 0,01~\%).
+
+\begin{codeia}[L'écart de prix et la profondeur du carnet d'ordres]
+\begin{lstlisting}
+c = json.loads(telecharger(base + "/depth", params={"symbol": "BTCEUR", "limit": 5}))
+achats = pd.DataFrame(c["bids"], columns=["prix", "quantite"]).astype(float)
+ventes = pd.DataFrame(c["asks"], columns=["prix", "quantite"]).astype(float)
+milieu = (achats["prix"][0] + ventes["prix"][0]) / 2
+ecart = ventes["prix"][0] - achats["prix"][0]
+print(achats, ventes, sep="\n")
+# Écart en euros, puis en points de base
+print(round(ecart, 2), round(1e4 * ecart / milieu, 2))
+print(round(ventes["quantite"].sum(), 5), round((ventes["prix"] * ventes["quantite"]).sum()))
+\end{lstlisting}
+
+Un instantané relevé le 9 décembre 2026 donne :
+
+\begin{lstlisting}
+       prix  quantite
+0  44898.36   0.00035
+1  44898.35   0.00017
+2  44896.76   0.00597
+3  44896.75   0.02000
+4  44893.84   0.00017
+       prix  quantite
+0  44900.94   0.00012
+1  44903.18   0.01242
+2  44908.87   0.00017
+3  44913.38   0.00017
+4  44917.88   0.00060
+2.58 0.57
+0.01348 605
+\end{lstlisting}
+\end{codeia}
+
+Le spread vaut 2,58 euros, soit 0,57 point de base : sur ce marché, l'écart entre achat et vente est infime. Mais le carnet est peu profond : au meilleur prix vendeur, on ne peut acheter que 0,00012 bitcoin, soit environ 5 euros, et les cinq premiers niveaux de vente ne totalisent que 0,01348 bitcoin, environ 605 euros. Un achat de 0,01 bitcoin consomme les deux premiers niveaux, pour un prix moyen de 44~903,15 euros, supérieur de 0,78 point de base au cours moyen. Un ordre plus gros remonterait davantage le carnet : le coût d'une transaction dépend de sa taille, ce que les cours de clôture ne disent jamais.
+
+\subsubsection{Comparer deux marchés}
+
+Le même actif s'échange sur plusieurs paires. Sur Binance, la paire \texttt{BTCUSDT} cote le bitcoin en USDT, un jeton conçu pour valoir un dollar, et elle concentre l'essentiel des échanges. Le rapport des deux cours de clôture donne un taux de change implicite de l'euro, et le rapport des volumes mesure la différence de liquidité entre les deux marchés.
+
+\begin{codeia}[Le bitcoin en euros et en USDT]
+\begin{lstlisting}
+usd = bougies("BTCUSDT", "2026-12-01", "2026-12-08")
+comp = pd.DataFrame({"eurusd_implicite": usd["close"] / eur["close"],
+                     "rapport_volumes": usd["volume_devise"] / eur["volume_devise"],
+                     "rapport_transactions": usd["transactions"] / eur["transactions"]})
+print(comp.round(4))
+\end{lstlisting}
+\end{codeia}
+
+Du 1er au 8 décembre 2026, le taux implicite va de 1,0799 à 1,0870 USDT pour un euro : 1,0870 le 1er décembre, 1,0799 le 5 décembre au plus fort de la chute, 1,0866 le 8 décembre. Ses variations mêlent celles du taux de change, l'écart entre l'USDT et le dollar et les décalages entre les deux marchés lorsque les prix bougent vite : on le compare au taux de change de référence de la Banque centrale européenne, présenté ci-dessous. Les volumes échangés en devise sont 171 à 385 fois plus élevés sur la paire en USDT, et le nombre de transactions 105 à 171 fois plus élevé : c'est sur ce marché que se forment les prix, et la paire en euros les suit. Ces comparaisons rappellent qu'un cryptoactif n'a pas un prix unique : chaque plateforme et chaque paire ont le leur, et les volumes affichés par certaines plateformes peuvent être gonflés par des échanges fictifs.
+
+\subsubsection{La Banque centrale européenne}
+
+La Banque centrale européenne diffuse ses séries par son portail de données, sans compte, selon la grammaire SDMX décrite plus haut, à l'adresse de base \texttt{https://data-api.ecb.europa.eu/service/data}. Le paramètre \texttt{format=csvdata} renvoie un fichier CSV, avec une colonne par dimension de la clef, la période (\texttt{TIME\_PERIOD}) et la valeur (\texttt{OBS\_VALUE}) ; le paramètre \texttt{updatedAfter} ne renvoie que les observations modifiées depuis une date, ce qui allège les mises à jour. Deux familles de séries sont particulièrement utiles :
+\begin{itemize}[leftmargin=*]
+\item \textsc{Les taux de change de référence.} Le flux \texttt{EXR} donne chaque jour ouvré le cours de l'euro contre une trentaine de devises, comme \texttt{EXR/D.USD.EUR.SP00.A} pour le dollar.
+\item \textsc{Le taux à court terme de l'euro.} Le flux \texttt{EST} donne l'€STR, taux moyen auquel les banques de la zone euro empruntent au jour le jour sans garantie, publié chaque jour ouvré à 8~heures : la série \texttt{EST/B.EU000A2X2A25.WT} est le taux moyen pondéré par les volumes, les séries \texttt{.R25} et \texttt{.R75} ses quartiles et \texttt{.TT} le volume total.
+\end{itemize}
+
+\begin{codeia}[Le taux de change de référence et l'€STR]
+\begin{lstlisting}
+def serie_bce(flux, clef, debut):
+    """Série de la Banque centrale européenne à partir d'une date, au format CSV."""
+    url = f"https://data-api.ecb.europa.eu/service/data/{flux}/{clef}"
+    brut = telecharger(url, params={"format": "csvdata", "startPeriod": debut})
+    d = pd.read_csv(io.BytesIO(brut))
+    return d.set_index("TIME_PERIOD")["OBS_VALUE"]
+
+taux = pd.DataFrame({"eurusd": serie_bce("EXR", "D.USD.EUR.SP00.A", "2026-12-01"),
+                     "estr": serie_bce("EST", "B.EU000A2X2A25.WT", "2026-12-01")})
+print(taux)
+reference = taux["eurusd"].rename(lambda d: pd.Timestamp(d).date())
+print((comp["eurusd_implicite"] / reference - 1).dropna())
+\end{lstlisting}
+\end{codeia}
+
+La dernière ligne compare le taux implicite des cryptoactifs au taux de référence de la Banque centrale européenne, relevé vers 14~h~15, heure d'Europe centrale : l'écart mêle la différence entre l'USDT et le dollar, les frictions entre les marchés et le décalage entre l'heure du taux de référence et celle de la clôture des bougies, à minuit en temps universel.
+
+\subsubsection{Les sources américaines et internationales}
+
+La Réserve fédérale de Saint-Louis rassemble dans sa base FRED plusieurs centaines de milliers de séries américaines et internationales. Son API exige une clef, obtenue en créant un compte ; mais chaque série se télécharge aussi, sans compte, en CSV à l'adresse \texttt{https://fred.stlouisfed.org/graph/fredgraph.csv}, avec le code de la série (\texttt{id}) et les dates de début et de fin (\texttt{cosd} et \texttt{coed}).
+
+\begin{codeia}[Le taux des emprunts d'État américains à dix ans]
+\begin{lstlisting}
+url = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+dgs10 = pd.read_csv(io.BytesIO(telecharger(url, params={"id": "DGS10", "cosd": "2026-11-01",
+                                                         "coed": "2026-11-13"})))
+print(dgs10.to_string(index=False))
+\end{lstlisting}
+
+La réponse, consultée en décembre 2026, est la suivante :
+
+\begin{lstlisting}
+observation_date  DGS10
+      2026-11-02   4.91
+      2026-11-03   4.95
+      2026-11-04   4.90
+      2026-11-05   4.84
+      2026-11-06   4.86
+      2026-11-09   4.88
+      2026-11-10   4.98
+      2026-11-11    NaN
+      2026-11-12   5.10
+      2026-11-13   5.15
+\end{lstlisting}
+\end{codeia}
+
+Le rendement des emprunts d'État américains à dix ans passe de 4,91~\% à 5,15~\% en deux semaines, soit une hausse de 24 points de base. La valeur manquante du 11 novembre correspond au Veterans Day, jour férié où le marché obligataire américain est fermé : une valeur manquante n'est pas une erreur, mais elle doit être traitée avant tout calcul de variation. À l'échelle internationale, la Banque des règlements internationaux publie sans compte, par une API SDMX, les statistiques bancaires internationales, les prix immobiliers, les taux de change effectifs ou le crédit au secteur privé, et le Fonds monétaire international diffuse ses bases, dont les \emph{Perspectives de l'économie mondiale}, par une API SDMX accessible sans authentification à l'adresse \texttt{https://api.imf.org/external/sdmx/3.0}.
+
+\subsubsection{Ce qui demande un compte}
+
+Plusieurs sources très utilisées sortent du cadre de ce chapitre, parce qu'elles exigent une inscription, même gratuite, ou un abonnement payant. Il est utile de les connaître pour savoir ce qu'il faut chercher ailleurs.
+\begin{itemize}[leftmargin=*]
+\item \textsc{Les API à clef gratuite.} L'API de FRED, l'API Sirene de l'Insee (dont l'équivalent sans compte est l'API de recherche d'entreprises présentée plus loin), l'API de Météo-France (dont les données climatologiques se téléchargent par ailleurs sans compte sur \texttt{meteo.data.gouv.fr}) et l'API de la Banque de France, qui passe par un portail pour développeurs : on peut créer un compte, mais un programme partagé doit alors gérer une clef secrète, jamais publiée.
+\item \textsc{Les données de marché professionnelles.} Les flux de cotations en temps réel et les historiques détaillés des bourses (transactions une à une, carnets d'ordres), les bases comptables et boursières des fournisseurs spécialisés sont payants. Les universités y donnent souvent accès par des abonnements collectifs.
+\item \textsc{Les données confidentielles.} Les données individuelles de la statistique publique et de l'administration (fichiers fiscaux, données détaillées d'entreprises, fichiers fonciers nominatifs) ne sont accessibles qu'aux chercheurs habilités, par des dispositifs sécurisés comme le Centre d'accès sécurisé aux données (CASD).
+\end{itemize}
+
+\subsection{La statistique publique et les données locales}
+
+La statistique publique produit les séries de référence de l'analyse économique : prix, emploi, production, population, échanges extérieurs. En France, l'Insee et les services statistiques des ministères les diffusent gratuitement ; à l'étranger, Eurostat, l'OCDE, le Fonds monétaire international et la Banque mondiale harmonisent les statistiques nationales pour permettre les comparaisons. Les collectivités, les opérateurs de réseaux et les agences publiques publient enfin des données locales ou thématiques, souvent à haute fréquence, que les institutions statistiques ne couvrent pas.
+
+\subsubsection{La Banque de données macroéconomiques}
+
+La Banque de données macroéconomiques de l'Insee (BDM) rassemble les séries chronologiques de la statistique publique : indices de prix, de production et de chiffre d'affaires, enquêtes de conjoncture, emploi et chômage, démographie, comptes nationaux… Chaque série a un identifiant, l'idbank, que l'on trouve dans la page de la série sur \texttt{insee.fr} ; la liste des flux de données, qui regroupent les séries par thème, s'obtient à l'adresse \texttt{https://bdm.insee.fr/series/sdmx/dataflow}. La fonction \texttt{serie\_insee} écrite plus haut lit n'importe quelle série.
+
+\begin{codeia}[Une série de l'indice des prix à la consommation]
+\begin{lstlisting}
+titre, ipc = serie_insee("001763852", n=4)
+print(titre)
+print(ipc[["periode", "valeur"]])
+\end{lstlisting}
+
+La réponse obtenue en décembre 2026 est la suivante :
+
+\begin{lstlisting}
+Indice des prix à la consommation - Base 2015 - Ensemble des ménages - France - Ensemble hors tabac - Séries arrêtées
+   periode  valeur
+0  2025-09  119.81
+1  2025-10  119.89
+2  2025-11  119.67
+3  2025-12  119.76
+\end{lstlisting}
+\end{codeia}
+
+La dernière observation date de décembre 2025, alors que l'indice des prix est publié chaque mois : la série est arrêtée, comme l'indique son titre. Les indices changent périodiquement d'année de base et de nomenclature, et l'Insee remplace alors ses séries par de nouvelles, d'identifiants différents. Un programme qui suit une série doit donc vérifier la date de sa dernière observation ; lorsqu'une série s'arrête, on cherche celle qui la remplace et l'on examine, sur leur période commune lorsqu'il y en a une, comment les raccorder.
+
+\subsubsection{Melodi et les fichiers détail}
+
+L'Insee diffuse aussi des tableaux détaillés, souvent à l'échelle de la commune : populations légales et historiques, recensement, naissances et décès, revenus localisés. Son catalogue Melodi les rend accessibles par une API ouverte, à l'adresse \texttt{https://api.insee.fr/melodi}. Le point d'accès \texttt{/catalog/all} liste les jeux disponibles (163 en décembre 2026), \texttt{/data/\{jeu\}} renvoie les observations filtrées, par exemple sur une commune avec un paramètre de la forme \texttt{GEO=2025-COM-31555}, et \texttt{/file/\{jeu\}/\{jeu\}\_CSV\_FR} le jeu complet dans une archive. L'API accepte 20 appels par seconde et renvoie au plus 10~000 lignes par réponse : pour un jeu volumineux, le fichier complet est préférable.
+
+\begin{codeia}[La population de Toulouse depuis 1968]
+\begin{lstlisting}
+import zipfile
+
+url = ("https://api.insee.fr/melodi/file/"
+       "DS_POPULATIONS_HISTORIQUES/DS_POPULATIONS_HISTORIQUES_CSV_FR")
+z = zipfile.ZipFile(io.BytesIO(telecharger(url, fichier="populations_historiques.zip")))
+print(z.namelist())                                        # Données et métadonnées
+nom = next(n for n in z.namelist() if n.endswith("_data.csv"))
+# Séparateur détecté
+pop = pd.read_csv(z.open(nom), sep=None, engine="python", dtype={"GEO": str})
+print(pop.shape, pop.columns.tolist())
+# Niveaux géographiques présents
+print(pop["GEO_OBJECT"].value_counts())
+toulouse = pop[(pop["GEO_OBJECT"] == "COM") & pop["GEO"].str.endswith("31555")]
+print(toulouse.sort_values("TIME_PERIOD")[["TIME_PERIOD", "OBS_VALUE"]])
+\end{lstlisting}
+\end{codeia}
+
+Le jeu des populations historiques couvre les recensements de 1968 à 2023 et comptait 813~234 observations en décembre 2026, avec les colonnes \texttt{GEO} (le code du territoire), \texttt{GEO\_OBJECT} (son niveau : commune, département…), \texttt{TIME\_PERIOD} et \texttt{OBS\_VALUE}, complétées par d'éventuelles dimensions propres au jeu. Les codes géographiques doivent être lus comme du texte : ceux de la Corse contiennent des lettres (\texttt{2A}, \texttt{2B}), et un programme qui devine le type des colonnes à partir des premières lignes les convertit à tort en nombres. La géographie change aussi d'une année à l'autre, au gré des fusions de communes : on vérifie le millésime du code officiel géographique avant d'apparier deux sources. D'autres fichiers détail se téléchargent sur \texttt{insee.fr} ou \texttt{data.gouv.fr}, comme le fichier des personnes décédées depuis 1970, mis à jour chaque mois.
+
+\subsubsection{Les répertoires des entreprises et des communes}
+
+Le répertoire Sirene recense les entreprises et leurs établissements, avec leur numéro (Siren pour l'entreprise, Siret pour l'établissement), leur activité principale dans la nomenclature d'activités française, leur tranche d'effectif salarié, leur date de création et leur adresse. Son API officielle exige un compte, mais la base complète est publiée chaque mois sur \texttt{data.gouv.fr}, en CSV et en Parquet, et l'État propose une API de recherche d'entreprises ouverte sans compte, à l'adresse \texttt{https://recherche-entreprises.api.gouv.fr}.
+
+\begin{codeia}[Rechercher une entreprise par son nom]
+\begin{lstlisting}
+rep = json.loads(telecharger("https://recherche-entreprises.api.gouv.fr/search",
+                             params={"q": "la poste", "per_page": 2}))
+print(rep["total_results"])
+for e in rep["results"]:
+    print(e["siren"], e["nom_complet"], e["activite_principale"], e["tranche_effectif_salarie"],
+          e["date_creation"], e["nombre_etablissements"], e["siege"]["commune"])
+\end{lstlisting}
+
+La réponse obtenue début décembre 2026 est la suivante :
+
+\begin{lstlisting}
+10000
+356000000 LA POSTE 53.10Z 53 1991-01-01 13144 75115
+883262073 LA POSTE 68.20B NN 2020-04-23 1 85071
+\end{lstlisting}
+\end{codeia}
+
+La recherche est approximative : elle renvoie La Poste, société de 13~144 établissements créée en 1991, dont l'activité 53.10Z est celle des services postaux universels et la tranche 53 celle de 10~000 salariés et plus, avec son siège dans le 15e arrondissement de Paris (code commune 75115) ; mais aussi une autre entreprise de même nom, immatriculée en Vendée (commune 85071), dont l'activité est la location de biens immobiliers (68.20B) et qui n'a pas de salarié (tranche \texttt{NN}). Le nombre de résultats est plafonné à 10~000. Une recherche par nom doit donc être vérifiée, et l'on identifie une entreprise par son numéro Siren dès qu'on le connaît. Pour les communes, l'API Géo, ouverte sans compte, donne leur code officiel, leurs codes postaux, leur population, leur département, leur région et leur contour, à partir d'un nom, d'un code ou de coordonnées : \texttt{https://geo.api.gouv.fr/communes?codeDepartement=31\&fields=nom,code,population}.
+
+\subsubsection{Eurostat}
+
+Eurostat, l'office statistique de l'Union européenne, harmonise les statistiques des États membres : prix à la consommation, chômage, comptes nationaux, commerce, démographie, énergie… Son API, ouverte sans compte, renvoie un jeu filtré au format JSON-stat à l'adresse \texttt{https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/\{jeu\}}, avec un paramètre par dimension (\texttt{geo=FR}, \texttt{unit=PC\_ACT}…) et des paramètres de période (\texttt{sinceTimePeriod}, \texttt{lastTimePeriod}). Le format JSON-stat range toutes les valeurs dans une liste unique, indexée selon les dimensions : la liste \texttt{id} donne l'ordre des dimensions, \texttt{size} le nombre de modalités de chacune, et la position d'une valeur se calcule comme dans un tableau à plusieurs dimensions, la dernière variant le plus vite.
+
+\begin{codeia}[Lire un jeu d'Eurostat au format JSON-stat]
+\begin{lstlisting}
+def eurostat(jeu, **filtres):
+    """Jeu d'Eurostat filtré, en tableau long : une colonne par dimension."""
+    url = f"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{jeu}"
+    js = json.loads(telecharger(url, params=filtres))
+    dims, tailles = js["id"], js["size"]
+    index = {d: js["dimension"][d]["category"]["index"] for d in dims}
+    modalites = [sorted(index[d], key=index[d].get) for d in dims]
+    lignes = []
+    for position, valeur in js["value"].items():
+        k, codes = int(position), []
+        # Dernière dimension d'abord
+        for taille, mods in zip(reversed(tailles), reversed(modalites)):
+            codes.append(mods[k % taille])
+            k //= taille
+        lignes.append(codes[::-1] + [valeur])
+    return pd.DataFrame(lignes, columns=dims + ["valeur"])
+
+chomage = eurostat("une_rt_m", geo=["FR", "DE", "ES"], s_adj="SA", age="TOTAL", sex="T",
+                   unit="PC_ACT", sinceTimePeriod="2026-01")
+print(chomage.pivot(index="time", columns="geo", values="valeur"))
+\end{lstlisting}
+\end{codeia}
+
+Les codes des jeux et des dimensions se trouvent dans le navigateur de données d'Eurostat ; ils évoluent. Ainsi, le jeu \texttt{prc\_hicp\_manr}, qui donnait les taux de variation annuels de l'indice des prix à la consommation harmonisé depuis 1997, s'arrête en décembre 2025 : avec le passage à une nouvelle nomenclature des dépenses de consommation, il est remplacé par le jeu \texttt{prc\_hicp\_minr}, mis à jour le 1er décembre 2026 lors de la vérification. Une requête sur l'ancien jeu ne renvoie aucune erreur, seulement aucune donnée récente : c'est l'un des pièges les plus courants des programmes de collecte.
+
+\subsubsection{L'OCDE et le FMI}
+
+L'OCDE diffuse ses bases par son explorateur de données et une API SDMX, à l'adresse \texttt{https://sdmx.oecd.org/public/rest/data}, gratuitement et sans compte, sous réserve d'accepter ses conditions d'utilisation. L'explorateur affiche, pour chaque tableau, la requête correspondante : c'est le moyen le plus sûr de construire la clef. Depuis novembre 2024, l'accès est limité à 20 requêtes par minute et 60 téléchargements de données par heure, y compris les fichiers téléchargés depuis le site, et le trafic provenant de réseaux privés virtuels ou de sources anonymisées est refusé. L'ancienne plateforme OECD.Stat a fermé le 1er juillet 2024 : les programmes qui l'interrogeaient doivent être réécrits.
+
+\begin{codeia}[L'indicateur avancé de l'OCDE pour la France]
+\begin{lstlisting}
+url = "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI/FRA.M.LI...AA...H"
+cli = pd.read_csv(io.BytesIO(telecharger(url, params={"startPeriod": "2025-01",
+                                                      "format": "csvfilewithlabels"},
+                                         # Cache : 60 téléchargements par heure
+                                         fichier="ocde_cli_fra.csv")))
+print(cli[["TIME_PERIOD", "OBS_VALUE"]].tail(6))
+\end{lstlisting}
+\end{codeia}
+
+Le format \texttt{csvfilewithlabels} ajoute à chaque code son libellé, ce qui facilite la lecture. Le Fonds monétaire international a, quant à lui, remplacé son ancien portail par \texttt{data.imf.org} en 2025 : ses bases, dont les \emph{Perspectives de l'économie mondiale} et les statistiques monétaires et financières, issues de l'ancienne base des statistiques financières internationales, sont désormais servies par une API SDMX 3.0 qui ne demande pas d'authentification. Les codes des anciennes bases ont changé, et l'explorateur du nouveau portail donne, comme celui de l'OCDE, la requête correspondant à chaque tableau.
+
+\subsubsection{La Banque mondiale}
+
+La Banque mondiale publie les indicateurs du développement dans le monde pour plus de deux cents économies et plusieurs décennies : PIB et ses composantes, population, éducation, santé, pauvreté, environnement, finances publiques. Chaque indicateur a un code (\texttt{NY.GDP.PCAP.KD} pour le PIB par habitant en dollars constants de 2015, \texttt{SP.POP.TOTL} pour la population, \texttt{FP.CPI.TOTL.ZG} pour l'inflation), que l'on trouve sur le site de la Banque mondiale ou par l'API elle-même. L'API, ouverte sans compte, a été présentée en début de chapitre ; ses réponses sont paginées, cinquante observations par page par défaut, et le premier élément de chaque réponse donne le nombre de pages.
+
+\begin{codeia}[Tous les résultats d'une requête paginée]
+\begin{lstlisting}
+def banque_mondiale(pays, indicateur, dates):
+    """Toutes les pages d'un indicateur de la Banque mondiale, en tableau long."""
+    url = f"https://api.worldbank.org/v2/country/{pays}/indicator/{indicateur}"
+    lignes, page, pages = [], 1, 1
+    while page <= pages:
+        params = {"format": "json", "date": dates, "per_page": 1000, "page": page}
+        entete, donnees = json.loads(telecharger(url, params=params))
+        # Une page vide renvoie None
+        lignes += donnees or []
+        pages, page = entete["pages"], page + 1
+    return pd.DataFrame([(l["countryiso3code"], int(l["date"]), l["value"]) for l in lignes],
+                        columns=["pays", "annee", "valeur"])
+
+pib = banque_mondiale("FR;DE", "NY.GDP.PCAP.KD", "2023:2024")
+pib = pib.pivot(index="annee", columns="pays", values="valeur")
+# Croissance du PIB par habitant
+print((100 * pib.pct_change()).round(1))
+\end{lstlisting}
+
+En décembre 2026, la sortie est la suivante :
+
+\begin{lstlisting}
+pays   DEU  FRA
+annee
+2023   NaN  NaN
+2024  -0.8  0.9
+\end{lstlisting}
+\end{codeia}
+
+Le PIB par habitant en volume a augmenté de 0,9~\% en France en 2024 et diminué de 0,8~\% en Allemagne ; il reste en France inférieur d'environ 10~\% à celui de l'Allemagne (39~683 dollars contre 44~028). Les données de la Banque mondiale reprennent les comptes nationaux des pays, convertis et harmonisés : elles sont révisées à chaque mise à jour des sources nationales et peuvent différer légèrement des chiffres de l'Insee. Pour une comparaison internationale, une source harmonisée est préférable ; pour un seul pays, la source nationale est la référence.
+
+\subsubsection{La Ville de Paris}
+
+Le portail \texttt{opendata.paris.fr} publie plusieurs centaines de jeux de la Ville de Paris, sous licence ODbL, avec l'API Opendatasoft présentée plus haut. On y trouve les loyers de référence, déjà rencontrés, mais aussi les comptages de vélos, les arbres, les équipements, les chantiers, les budgets ou les signalements des habitants. Les comptages de vélos illustrent les données de capteurs : la Ville installe des compteurs permanents sur les pistes cyclables, et le jeu \texttt{comptage-velo-donnees-compteurs} donne les passages horaires de chaque compteur sur les treize derniers mois, mis à jour chaque jour ; un jeu historique, sous forme de fichiers compressés, remonte au 1er janvier 2016. Le nombre de compteurs évolue avec les aménagements, et certains sont parfois en panne ou en travaux : une série par compteur présente des trous qu'il faut repérer avant d'agréger.
+
+\begin{codeia}[Les compteurs de vélos les plus fréquentés]
+\begin{lstlisting}
+url = ("https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/"
+       "comptage-velo-donnees-compteurs/records")
+# Noms des champs
+print(json.loads(telecharger(url, params={"limit": 1}))["results"][0].keys())
+params = {"select": "nom_compteur, sum(sum_counts) as passages", "group_by": "nom_compteur",
+          "order_by": "passages desc", "limit": 10}
+rep = json.loads(telecharger(url, params=params))
+print(pd.DataFrame(rep["results"]))
+\end{lstlisting}
+\end{codeia}
+
+L'agrégation est faite par le serveur : seuls dix totaux transitent par le réseau, au lieu de plusieurs millions de comptages horaires. Pour les données en temps réel, le service Vélib' Métropole publie au format international GBFS, sans clef et chaque minute, la liste de ses quelque 1~400 stations et leur état : nombre de vélos mécaniques et électriques disponibles, nombre de bornettes libres.
+
+\begin{codeia}[L'état des stations Vélib' à un instant donné]
+\begin{lstlisting}
+racine = "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/"
+def stations(fichier):
+    return pd.DataFrame(json.loads(telecharger(racine + fichier))["data"]["stations"])
+
+info, etat = stations("station_information.json"), stations("station_status.json")
+# Description et état de chaque station
+v = info.merge(etat, on="station_id")
+print(len(v), v["capacity"].sum(), v["num_bikes_available"].sum())
+# Part des stations sans vélo
+print(round(100 * (v["num_bikes_available"] == 0).mean(), 1))
+\end{lstlisting}
+\end{codeia}
+
+Ces données n'ont pas d'historique : chaque requête donne l'état du moment. Pour étudier la disponibilité des vélos au cours de la journée, il faut interroger le service à intervalles réguliers et accumuler les réponses, par exemple chaque quart d'heure pendant plusieurs semaines, avec un programme lancé automatiquement.
+
+\subsubsection{Énergie et carburants}
+
+Les prix de vente des carburants dans toutes les stations-service de France sont publiés par les ministères économiques et financiers, à partir des déclarations des points de vente, sur \texttt{data.economie.gouv.fr} : le jeu \texttt{prix-des-carburants-en-france-flux-instantane-v2}, disponible depuis mars 2023 et mis à jour toutes les dix minutes, donne pour chaque station son adresse, sa position, ses services et le prix de chaque carburant avec sa date de mise à jour. Un flux quotidien complète le flux instantané.
+
+\begin{codeia}[Le prix du gazole par département]
+\begin{lstlisting}
+url = ("https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/"
+       "prix-des-carburants-en-france-flux-instantane-v2/exports/csv")
+brut = telecharger(url, params={"select": "id,cp,ville,gazole_prix,gazole_maj"})
+carb = pd.read_csv(io.BytesIO(brut), sep=";", dtype={"cp": str})
+carb["dep"] = carb["cp"].str[:2]
+mediane = carb.groupby("dep")["gazole_prix"].median().dropna().sort_values()
+# Départements le moins cher et le plus cher
+print(len(carb), mediane.iloc[[0, -1]])
+\end{lstlisting}
+\end{codeia}
+
+Les données d'électricité sont diffusées par la plateforme Open Data Réseaux Énergies (ODRÉ), qui réunit RTE et les gestionnaires de réseaux de gaz. Les jeux éCO2mix donnent, au pas du quart d'heure ou de la demi-heure, la consommation d'électricité, la production par filière (nucléaire, hydraulique, éolien, solaire, gaz…), les échanges aux frontières et une estimation des émissions de dioxyde de carbone, pour la France et pour chaque région. Les données « temps réel » sont remplacées par des données consolidées au milieu du mois suivant, puis définitives au deuxième trimestre de l'année suivante : une étude précise toujours le statut des données utilisées. L'API d'ODRÉ, qui suit la grammaire Opendatasoft, est limitée à 50~000 appels par mois et par utilisateur, en raison du nombre excessif de téléchargements faits par des robots.
+
+\begin{codeia}[Les dernières données de consommation d'électricité]
+\begin{lstlisting}
+url = ("https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/"
+       "eco2mix-national-tr/records")
+rep = json.loads(telecharger(url, params={"order_by": "date_heure desc", "limit": 4}))
+elec = pd.DataFrame(rep["results"])
+# Consommation, filières, échanges, émissions
+print(elec.columns.tolist())
+\end{lstlisting}
+\end{codeia}
+
+Les données climatologiques de Météo-France (observations des stations, quotidiennes et horaires) se téléchargent par département et sans compte sur \texttt{meteo.data.gouv.fr}, et le point d'accès national aux données de transport, \texttt{transport.data.gouv.fr}, rassemble les horaires théoriques et en temps réel des réseaux de transport en commun ainsi que les flux des vélos et trottinettes en libre-service.
+
+\subsubsection{Le catalogue national}
+
+Les sources présentées dans ce chapitre ne sont qu'une partie de ce qui existe. Pour un nouveau sujet, on interroge le catalogue de \texttt{data.gouv.fr}, dont l'API de recherche renvoie les jeux correspondant à des mots clefs, avec leur producteur, leur date de mise à jour et le nombre de leurs réutilisations, signe de leur intérêt et de leur qualité.
+
+\begin{codeia}[Chercher des jeux de données par mots clefs]
+\begin{lstlisting}
+rep = json.loads(telecharger("https://www.data.gouv.fr/api/1/datasets/",
+                             params={"q": "loyers", "page_size": 10, "sort": "-reuses"}))
+for j in rep["data"]:
+    producteur = j["organization"]["name"] if j["organization"] else "(particulier)"
+    print(j["title"][:60], "|", producteur, "|", j["last_update"][:10])
+\end{lstlisting}
+\end{codeia}
+
+Parmi les sources que l'on retrouve souvent en économie appliquée figurent aussi les résultats électoraux par bureau de vote, publiés par le ministère de l'Intérieur (en fichiers séparés par des points-virgules, encodés en Latin-1, avec des virgules décimales), les données des établissements scolaires et de l'enseignement supérieur, les dépenses d'assurance maladie, les effectifs salariés et la masse salariale publiés par l'Urssaf, ou les validations dans les transports d'Île-de-France. Chacune a ses particularités de format, d'encodage et de mise à jour : la méthode du chapitre s'applique à toutes.
+
+\subsection{Conclusion : bien utiliser les données publiques}
+
+Les données publiques couvrent l'immobilier, la finance, la conjoncture, la démographie et la vie locale, gratuitement et sans compte. Leur collecte suit toujours les mêmes étapes : trouver la source, vérifier ses conditions d'utilisation, l'interroger par son API ou télécharger ses fichiers, contrôler les données obtenues et documenter leur version. La qualité d'une étude empirique dépend autant de cette étape que des méthodes d'estimation.
+
+\subsubsection{Les sources en un tableau}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Source & Accès sans compte & Point d'attention\\
+\hline
+Ventes immobilières DVF (\lien{EA.5.2p1}) & fichiers annuels nationaux & une ligne par local et parcelle\\
+Diagnostics énergétiques (\lien{EA.5.2p2}) & API data-fair de l'ADEME & base non représentative du parc\\
+Bâtiments BDNB (\lien{EA.5.2p2}) & API, 10~000 appels par mois & modèle de données évolutif\\
+Loyers de référence de Paris (\lien{EA.5.2p3}) & API Opendatasoft, licence ODbL & valeur indicative\\
+Indices Notaires-Insee (\lien{EA.5.2p3}) & SDMX de l'Insee & dernière valeur provisoire\\
+Yahoo Finance (\lien{EA.5.3p1}) & module \texttt{yfinance} & agrégé, sans spread, différé\\
+Binance (\lien{EA.5.3p2}) & API de marché, 6~000 poids par minute & prix propre à chaque paire\\
+BCE et FRED (\lien{EA.5.3p3}) & SDMX, fichiers CSV & jours fériés et valeurs manquantes\\
+Insee, BDM et Melodi (\lien{EA.5.4p1}) & SDMX, API, fichiers & séries arrêtées, codes géographiques\\
+Eurostat, OCDE, FMI (\lien{EA.5.4p2}) & SDMX, JSON-stat & codes changeants, 60 téléchargements par heure à l'OCDE\\
+Banque mondiale (\lien{EA.5.4p2}) & API REST & réponses paginées\\
+Douanes (\lien{EA.5.1p3}) & fichiers à moissonner & adresses changeantes, pas d'en-tête\\
+Paris, énergie, carburants (\lien{EA.5.4p3}) & API Opendatasoft & quotas, données provisoires\\
+\hline
+\end{tabular}
+\end{center}
+
+Le taux de variation sur un an d'un indice trimestriel rapporte la dernière valeur à celle du même trimestre de l'année précédente, et l'écart relatif entre prix vendeur et prix acheteur s'exprime en points de base :
+$$g_t=\dfrac{I_t}{I_{t-4}}-1\qquad\qquad s=10\,000\times\dfrac{p^{\text{vente}}-p^{\text{achat}}}{\left(p^{\text{vente}}+p^{\text{achat}}\right)/2}$$
+Pour le prix au mètre carré d'une vente immobilière, on divise la valeur foncière d'une mutation ne comportant qu'un local principal par la surface de ce local, après avoir éliminé les lignes répétées (section \lien{EA.5.2p1}).
+
+\subsubsection{Méthode type}
+
+\begin{enumerate}[leftmargin=*]
+\item Définir précisément la donnée voulue : variable, champ, période, fréquence, territoire.
+\item Chercher la source officielle dans les catalogues (\texttt{data.gouv.fr}, portails des producteurs, institutions internationales) et lire sa documentation.
+\item Vérifier la licence, les conditions particulières, les limites de requêtes et la fréquence de mise à jour.
+\item Préférer, dans l'ordre, un fichier complet ou une API documentée ; ne moissonner une page qu'en l'absence des deux.
+\item Écrire un programme robuste : en-tête d'identification, pauses, reprise sur les erreurs passagères, pagination, cache sur le disque.
+\item Contrôler les données : nombre de lignes, valeurs manquantes, doublons, valeurs extrêmes, cohérence avec une statistique publiée.
+\item Documenter la source, la requête et la date d'extraction, et conserver une copie des données brutes.
+\end{enumerate}
+
+\subsubsection{Erreurs fréquentes}
+
+\begin{vigilance}[Erreurs fréquentes]
+\begin{itemize}[leftmargin=*]
+\item Recopier l'adresse d'un fichier au lieu d'interroger le catalogue, et voir le programme échouer à la réorganisation suivante.
+\item Additionner ou diviser les valeurs foncières de DVF ligne par ligne, alors qu'une même vente occupe plusieurs lignes.
+\item Lire des codes (communes, produits, entreprises) comme des nombres, ce qui supprime les zéros initiaux et casse les codes corses.
+\item Présenter la base des DPE comme représentative du parc de logements.
+\item Évaluer une stratégie de négociation sur les cours de clôture de Yahoo Finance, sans spread ni coûts de transaction.
+\item Interroger une série arrêtée ou un jeu remplacé sans vérifier la date de la dernière observation.
+\item Multiplier les requêtes sans pause ni cache, jusqu'au blocage de l'adresse par le serveur.
+\item Oublier de citer le producteur, le jeu et la date d'extraction, ou rediffuser des données sous ODbL sans respecter sa clause de partage.
+\end{itemize}
+\end{vigilance}

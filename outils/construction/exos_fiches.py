@@ -882,6 +882,53 @@ ex('EA.4.5', 'sujet de synthèse : choisir et appliquer une méthode d’évalua
 (d) Random assignment makes the groups comparable on average on all characteristics, observed or not: the difference in means estimates the effect without further assumption. It is not always possible for ethical reasons, such as refusing an effective treatment, legal ones, such as equality before the law, or practical ones, such as a reform already adopted. Quasi-experimental methods then look for a source of variation that comes close to it.""")
 
 
+ex('EA.5.5', 'sujet de synthèse : construire une base de prix immobiliers',
+   r"""On veut étudier le prix des appartements dans une grande ville à partir des données publiques, et le relier à leur performance énergétique.
+
+(a) Énumérer les sources à mobiliser, la manière d'y accéder sans compte et la principale précaution propre à chacune.
+
+(b) Le fichier national des ventes de 2025 compte une ligne par local et par parcelle. Écrire en quelques lignes les règles qui permettent d'obtenir une ligne par vente d'un seul appartement, et dire pourquoi on ne peut pas sommer les valeurs foncières.
+
+(c) Après nettoyage, on obtient 9 812 ventes et un prix médian de 4 150 euros par mètre carré, alors que les statistiques DVF publiées donnent 4 300 euros pour la commune sur une période plus longue. Faut-il s'inquiéter ? Quel écart aurait signalé une erreur ?
+
+(d) L'indice Notaires-Insee de la France métropolitaine passe de 126,8 au troisième trimestre de 2025 à 125,4 au troisième trimestre de 2026, valeur provisoire. Calculer le glissement annuel et dire comment le citer.
+
+(e) Quelles informations l'étude doit-elle mentionner pour être reproductible ?""",
+   r"""(a) Les ventes viennent des demandes de valeurs foncières, dont on obtient le fichier annuel par l'API du catalogue de data.gouv.fr ; une vente y occupe plusieurs lignes, et les données personnelles interdisent de publier des ventes individuelles. Les diagnostics de performance énergétique viennent de l'API de l'ADEME ; la base n'est pas représentative du parc, et l'appariement avec les ventes passe par l'adresse géocodée ou par la BDNB, interrogeable par son API ouverte dans la limite de 10 000 appels par mois. L'indice Notaires-Insee, lu par la grammaire SDMX de l'Insee, sert de référence pour l'évolution des prix ; sa dernière valeur est provisoire. Les statistiques DVF d'Etalab, interrogées par l'API tabulaire de data.gouv.fr, servent de point de contrôle.
+
+(b) On garde les mutations de nature « Vente » de la commune ; on compte par mutation les locaux principaux (appartements, maisons, locaux commerciaux) et l'on ne garde que les mutations d'un seul appartement ; on supprime les lignes répétées d'une même mutation ; on écarte les surfaces de moins de 9 mètres carrés et les prix au mètre carré hors d'un intervalle plausible. La valeur foncière est le prix total de la mutation, répété sur chacune de ses lignes : la sommer compterait une même vente plusieurs fois.
+
+(c) L'écart relatif vaut \(4\,150/4\,300-1\approx -3{,}5~\%\). Il s'explique par la différence de période, l'évolution des prix et les règles de nettoyage, qui ne sont pas exactement celles d'Etalab : il n'y a pas lieu de s'inquiéter. Un écart de plusieurs milliers d'euros par mètre carré, ou un prix médian double, aurait signalé une erreur, le plus souvent une valeur foncière divisée par la surface d'une seule ligne d'une vente multiple.
+
+(d) Le glissement annuel vaut :
+\[\dfrac{125{,}4}{126{,}8}-1\approx -1{,}1~\%\]
+On le cite comme un résultat provisoire, avec la date de l'extraction, puisque la dernière valeur sera révisée.
+
+(e) L'étude mentionne les producteurs et les jeux utilisés, leur licence, les dates d'extraction, les requêtes ou les programmes, les règles de nettoyage et le nombre d'observations à chaque étape ; elle conserve une copie des données brutes, puisque les sources sont mises à jour et parfois réorganisées.""",
+   'synthesis problem: building a database of property prices',
+   r"""One wants to study the price of flats in a large city from public data, and to relate it to their energy performance.
+
+(a) List the sources to be used, how to access them without an account and the main precaution specific to each.
+
+(b) The national file of 2025 sales has one row per premises and per plot. Write in a few lines the rules that give one row per sale of a single flat, and say why property values cannot be summed.
+
+(c) After cleaning, 9,812 sales and a median price of 4,150 euros per square metre are obtained, whereas the published DVF statistics give 4,300 euros for the municipality over a longer period. Should one worry? What gap would have signalled an error?
+
+(d) The Notaires-Insee index for metropolitan France goes from 126.8 in the third quarter of 2025 to 125.4 in the third quarter of 2026, a provisional value. Compute the year-on-year change and say how to cite it.
+
+(e) What information must the study mention to be reproducible?""",
+   r"""(a) Sales come from the property transaction records (DVF), whose annual file is obtained through the data.gouv.fr catalogue API; a sale takes several rows, and personal data rules forbid publishing individual sales. Energy performance diagnoses come from ADEME's API; the database is not representative of the stock, and matching with sales goes through the geocoded address or through the BDNB, which can be queried with its open API within a limit of 10,000 calls per month. The Notaires-Insee index, read with Insee's SDMX grammar, serves as the reference for price changes; its last value is provisional. Etalab's DVF statistics, queried with the data.gouv.fr tabular API, serve as a check point.
+
+(b) Transactions of nature “Vente” in the municipality are kept; the main premises (flats, houses, commercial premises) are counted per transaction and only transactions of a single flat are kept; repeated rows of a same transaction are removed; areas under 9 square metres and prices per square metre outside a plausible interval are excluded. The property value is the total price of the transaction, repeated on each of its rows: summing it would count the same sale several times.
+
+(c) The relative gap is \(4\,150/4\,300-1\approx -3{,}5~\%\). It is explained by the difference in period, the change in prices and the cleaning rules, which are not exactly Etalab's: there is no cause for concern. A gap of several thousand euros per square metre, or a doubled median price, would have signalled an error, most often a property value divided by the area of a single row of a multiple sale.
+
+(d) The year-on-year change is:
+\[\dfrac{125{,}4}{126{,}8}-1\approx -1{,}1~\%\]
+It is cited as a provisional result, with the extraction date, since the last value will be revised.
+
+(e) The study mentions the producers and datasets used, their licence, the extraction dates, the requests or programs, the cleaning rules and the number of observations at each step; it keeps a copy of the raw data, since the sources are updated and sometimes reorganised.""")
+
 # ============================================================ intelligence artificielle, chapitre 6 : l'IA responsable
 ex('IAR.4', 'sujet de synthèse : un score de crédit face au droit',
    r"""Une jeune entreprise de 40 salariés, qui réalise 12 millions d'euros de chiffre d'affaires, développe un modèle d'évaluation de la solvabilité des particuliers et le vend à des banques de l'Union, qui l'utilisent pour accorder ou refuser des crédits à la consommation.

@@ -65,6 +65,8 @@ CHAPITRES = [
     ('B.9', 'EA.3', 'ea/ea3.tex'),
     # économétrie appliquée, chapitre 4 : méthodes quasi expérimentales, après les données de panel
     ('EA.3', 'EA.4', 'ea/ea4.tex'),
+    # économétrie appliquée, chapitre 5 : les données publiques (décembre 2026)
+    ('EA.4', 'EA.5', 'ea/ea5.tex'),
 ]
 
 # FUSIONS : (page conservée, page absorbée, nouveau titre). Le texte de la page absorbée s'ajoute à celui de la

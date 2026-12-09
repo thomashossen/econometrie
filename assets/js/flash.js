@@ -1242,6 +1242,42 @@
     };
   } };
 
+  /* ---------------- Économétrie appliquée, chapitre 5 : les données publiques ---------------- */
+  // nombre écrit avec d décimales exactement (deux par défaut : le zéro final d'un prix ou d'un indice se garde)
+  function prix(v, m, d) {
+    var s = v.toFixed(d === undefined ? 2 : d);
+    return document.documentElement.lang === 'en' ? s : s.replace('.', m ? '{,}' : ',');
+  }
+  T['spread-carnet'] = { titre: 'Spread et coût d’un ordre dans un carnet d’ordres', gen: function (R) {
+    var B = R.int(150000, 400000) / 100, A1 = Math.round((B + R.pick([1, 2, 5, 10, 20, 50]) / 100) * 100) / 100;
+    var A2 = Math.round((A1 + R.pick([10, 20, 30, 50, 80]) / 100) * 100) / 100;
+    var q1 = R.pick([0.5, 1, 1.5, 2]), q2 = R.pick([3, 4, 5]), x = R.pick([0.5, 1, 1.5, 2]), Q = q1 + x;
+    var mid = (B + A1) / 2, sbp = 1e4 * (A1 - B) / mid, pm = (q1 * A1 + x * A2) / Q, ebp = 1e4 * (pm - mid) / mid;
+    return {
+      enonce: p('Dans le carnet d’ordres d’un cryptoactif coté en euros, le meilleur prix acheteur vaut ' + prix(B) + ' euros. Les deux meilleurs ordres de vente proposent ' + tx(q1, 1) + ' et ' + q2 + ' unités, aux prix respectifs de ' + prix(A1) + ' et ' + prix(A2) + ' euros. Calculer le spread en points de base du cours moyen, puis le prix moyen payé pour acheter immédiatement ' + tx(Q, 1) + ' unités et l’écart de ce prix au cours moyen, en points de base.'),
+      champs: [num(sbp, '\\text{spread (pb)}', Math.max(0.005, sbp * 0.01)), num(pm, '\\text{prix moyen}', 0.01), num(ebp, '\\text{écart (pb)}', Math.max(0.01, ebp * 0.01))],
+      corrige: '\\[\\text{milieu}=\\frac{' + prix(B, 1) + '+' + prix(A1, 1) + '}{2}=' + tx(mid, 3) + '\\qquad s=10\\,000\\times\\frac{' + prix(A1, 1) + '-' + prix(B, 1) + '}{' + tx(mid, 3) + '}\\approx ' + tx(sbp, 3) + '\\]' +
+        p('L’achat épuise d’abord le premier niveau de vente, puis complète au deuxième niveau avec une quantité de ' + tx(x, 1) + ', inférieure à celle qui y est proposée :') +
+        '\\[\\overline{p}=\\frac{' + tx(q1, 1) + '\\times ' + prix(A1, 1) + '+' + tx(x, 1) + '\\times ' + prix(A2, 1) + '}{' + tx(Q, 1) + '}\\approx ' + tx(pm, 3) + '\\qquad 10\\,000\\times\\frac{\\overline{p}-\\text{milieu}}{\\text{milieu}}\\approx ' + tx(ebp, 3) + '\\]' +
+        p('L’écart au cours moyen dépasse le demi-spread, qui vaut ' + tx(sbp / 2, 3) + ' en points de base : le coût d’un ordre dépend de sa taille et de la profondeur du carnet, pas seulement du spread.')
+    };
+  } };
+
+  T['glissement-annuel'] = { titre: 'Glissement annuel d’un indice trimestriel', gen: function (R) {
+    var I = [R.int(1150, 1350) / 10], i;
+    for (i = 0; i < 4; i++) I.push(Math.round((I[i] + R.int(-15, 15) / 10) * 10) / 10);
+    var rev = R.pick([-6, -4, -3, 3, 4, 6]) / 10, I4r = Math.round((I[4] + rev) * 10) / 10;
+    var g = 100 * (I[4] / I[0] - 1), v = 100 * (I[4] / I[3] - 1), gr = 100 * (I4r / I[0] - 1);
+    return {
+      enonce: p('Un indice trimestriel des prix des logements, corrigé des variations saisonnières, vaut successivement ' + I.slice(0, 4).map(function (y) { return prix(y, 0, 1); }).join('\u00a0; ') + ' et ' + prix(I[4], 0, 1) + ' sur cinq trimestres consécutifs, la dernière valeur étant provisoire. Calculer, en pourcents, le glissement annuel du dernier trimestre et sa variation par rapport au trimestre précédent. La valeur provisoire est ensuite révisée à ' + prix(I4r, 0, 1) + ' : calculer le nouveau glissement annuel.'),
+      champs: [num(g, '\\text{sur un an (\\%)}', 0.006), num(v, '\\text{sur un trimestre (\\%)}', 0.006), num(gr, '\\text{après révision (\\%)}', 0.006)],
+      corrige: '\\[\\frac{I_t}{I_{t-4}}-1=\\frac{' + prix(I[4], 1, 1) + '}{' + prix(I[0], 1, 1) + '}-1\\approx ' + tx(g, 3) + '\\,\\%\\qquad\\frac{I_t}{I_{t-1}}-1=\\frac{' + prix(I[4], 1, 1) + '}{' + prix(I[3], 1, 1) + '}-1\\approx ' + tx(v, 3) + '\\,\\%\\]' +
+        p('Après la révision, le glissement annuel devient :') +
+        '\\[\\frac{' + prix(I4r, 1, 1) + '}{' + prix(I[0], 1, 1) + '}-1\\approx ' + tx(gr, 3) + '\\,\\%\\]' +
+        p('Une révision de ' + tx(Math.abs(rev), 1) + ' point d’indice déplace le glissement annuel de ' + tx(Math.abs(gr - g), 3) + ' point de pourcentage : une valeur provisoire se cite avec sa date d’extraction. Le glissement annuel compare deux trimestres de même rang, ce qui neutralise une saisonnalité résiduelle ; la variation trimestrielle réagit plus vite, mais elle est plus bruitée.')
+    };
+  } };
+
   /* ---------------- Intelligence artificielle, chapitre 5 : l'IA responsable ---------------- */
   T['amende-ai-act'] = { titre: 'Plafonds des amendes du règlement sur l’IA', gen: function (R) {
     var pme = R.pick([false, false, true]);

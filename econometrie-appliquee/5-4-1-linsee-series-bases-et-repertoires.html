@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’Insee : séries, bases et répertoires | Économétrie appliquée</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
+<link rel="stylesheet" href="../assets/css/site.css?v=26b45521">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../" data-shared="../" data-page="EA.5.4p1" data-course="econometrie-appliquee">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre"><div class="barre-in"><button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="plan">Menu</button><a class="marque" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="17" r="2" fill="#2448c7"></circle><circle cx="10" cy="12" r="2" fill="#2448c7"></circle><circle cx="15" cy="13" r="2" fill="#2448c7"></circle><circle cx="19" cy="6" r="2" fill="#2448c7"></circle><path d="M3 20L21 4" stroke="#16181d" stroke-width="1.6"></path></svg><span>Analyse de données</span></a><nav class="cours-onglets" aria-label="Choix du cours"><a href="../econometrie/2-1-1-construire-un-bon-modele-econometrique-approche-pa.html">Économétrie</a><a href="../intelligence-artificielle/chapitre-1.html">Intelligence artificielle</a><a href="../data-mining/chapitre-1.html">Data mining</a><a href="../econometrie-appliquee/chapitre-1.html" aria-current="page">Économétrie appliquée</a></nav><div class="recherche-btn"><button type="button" id="ouvrir-recherche" aria-label="Rechercher dans le site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5f6573" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button></div><nav class="outils" aria-label="Outils"><a href="../exercices.html">Exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a><a class="langue" href="../en/econometrie-appliquee/5-4-1-linsee-series-bases-et-repertoires.html" hreflang="en" lang="en" title="English version">EN</a></nav></div></header>
+<div class="cadre">
+<nav class="plan" id="plan" aria-label="Plan du cours"><div class="titre-cours">Économétrie appliquée</div>
+<div class="chap"><a href="../econometrie-appliquee/a-propos-du-cours.html"><span class="n"></span><span>Présentation du cours</span></a>
+<div class="secs">
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-1.html"><span class="n">1</span><span>Apprendre à coder en R et en Python</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/1-1-1-les-differents-types-de-variables.html">Prise en main de R et de Python</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-1-1-les-differents-types-de-variables.html">Les différents types de variables</a>
+<a href="../econometrie-appliquee/1-1-2-introduction-a-la-gestion-des-bases-de-donnees.html">Introduction à la gestion des bases de données</a>
+<a href="../econometrie-appliquee/1-1-3-statistiques-elementaires-avec-r-et-python.html">Statistiques élémentaires avec R et Python</a>
+<a href="../econometrie-appliquee/1-1-4-representations-graphiques.html">Représentations graphiques</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Régressions linéaires et séries temporelles</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-2-1-deux-premieres-regressions.html">Deux premières régressions</a>
+<a href="../econometrie-appliquee/1-2-2-un-modele-multiple-donnees-et-estimation.html">Un modèle multiple : données et estimation</a>
+<a href="../econometrie-appliquee/1-2-3-tests-statistiques-et-verification-du-modele.html">Tests statistiques et vérification du modèle</a>
+<a href="../econometrie-appliquee/1-2-4-quelques-mots-sur-les-series-temporelles.html">Quelques mots sur les séries temporelles</a>
+<a href="../econometrie-appliquee/1-2-5-stationnarite-et-application-aux-cours-du-bitcoin.html">Stationnarité et application aux cours du Bitcoin</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-3-etude-des-jeux-olympiques-de-tokyo-de-2020.html">Étude des Jeux olympiques de Tokyo de 2020</a>
+<div class="subs">
+<a href="../econometrie-appliquee/1-3-1-quid-des-determinants-de-la-reussite-des-nations-a.html">Quid des déterminants de la réussite des nations aux Jeux olympiques ?</a>
+<a href="../econometrie-appliquee/1-3-2-conception-dun-modele-econometrique.html">Conception d’un modèle économétrique</a>
+<a href="../econometrie-appliquee/1-3-3-discussion-et-amendement-du-modele.html">Discussion et amendement du modèle</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/1-4-conclusion-sur-la-programmation-pour-leconometrie.html">Conclusion sur la programmation pour l’économétrie</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-2.html"><span class="n">2</span><span>Application de l’IA à la bourse : le trading algorithmique</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/2-1-les-principaux-indicateurs-techniques.html">Les principaux indicateurs techniques</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-1-1-les-indicateurs-daide-au-money-management-lexemple.html">Les indicateurs d’aide au money management : l’exemple des bandes de Bollinger</a>
+<a href="../econometrie-appliquee/2-1-2-les-indicateurs-de-tendance-lexemple-du-macd.html">Les indicateurs de tendance : l’exemple du MACD</a>
+<a href="../econometrie-appliquee/2-1-3-les-indicateurs-dintensite-du-marche-lexemple-du-r.html">Les indicateurs d’intensité du marché : l’exemple du RSI</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-2-1-le-choix-des-features.html">Bonnes pratiques de construction d’un algorithme de trading</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-2-1-le-choix-des-features.html">Le choix des features</a>
+<a href="../econometrie-appliquee/2-2-2-la-prise-en-compte-des-differents-frais.html">La prise en compte des différents frais</a>
+<a href="../econometrie-appliquee/2-2-3-encoder-et-backtester-la-strategie.html">Encoder et backtester la stratégie</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-3-indicateurs-de-money-management-et-criteres-devalu.html">Indicateurs de money management et critères d’évaluation des backtests</a>
+<div class="subs">
+<a href="../econometrie-appliquee/2-3-1-mesurer-le-risque-var-expected-shortfall-et-drawdo.html">Mesurer le risque : VaR, expected shortfall et drawdown</a>
+<a href="../econometrie-appliquee/2-3-2-les-criteres-devaluation-dun-bon-backtest.html">Les critères d’évaluation d’un bon backtest</a>
+<a href="../econometrie-appliquee/2-3-3-exemple-danalyse-dun-backtest.html">Exemple d’analyse d’un backtest</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/2-4-conclusion-sur-le-trading-algorithmique.html">Conclusion sur le trading algorithmique</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-3.html"><span class="n">3</span><span>Données de panel et évaluation des politiques</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/3-1-les-donnees-de-panel-et-lheterogeneite-inobservee.html">Les données de panel et l’hétérogénéité inobservée</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-1-1-la-structure-des-donnees-de-panel.html">La structure des données de panel</a>
+<a href="../econometrie-appliquee/3-1-2-le-biais-dheterogeneite-inobservee.html">Le biais d’hétérogénéité inobservée</a>
+<a href="../econometrie-appliquee/3-1-3-un-exemple-taxe-sur-la-biere-et-mortalite-routiere.html">Un exemple : taxe sur la bière et mortalité routière</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-2-effets-fixes-et-effets-aleatoires.html">Effets fixes et effets aléatoires</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-2-1-lestimateur-a-effets-fixes.html">L’estimateur à effets fixes</a>
+<a href="../econometrie-appliquee/3-2-2-le-modele-a-effets-aleatoires.html">Le modèle à effets aléatoires</a>
+<a href="../econometrie-appliquee/3-2-3-inference-et-choix-du-modele.html">Inférence et choix du modèle</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-3-evaluer-une-politique-la-methode-des-doubles-diffe.html">Évaluer une politique : la méthode des doubles différences</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-3-1-resultats-potentiels-et-effet-du-traitement.html">Résultats potentiels et effet du traitement</a>
+<a href="../econometrie-appliquee/3-3-2-lestimateur-des-doubles-differences.html">L’estimateur des doubles différences</a>
+<a href="../econometrie-appliquee/3-3-3-une-evaluation-sur-donnees-simulees.html">Une évaluation sur données simulées</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-4-doubles-differences-generalisees-et-etude-deveneme.html">Doubles différences généralisées et étude d’événement</a>
+<div class="subs">
+<a href="../econometrie-appliquee/3-4-1-le-modele-a-double-effet-fixe.html">Le modèle à double effet fixe</a>
+<a href="../econometrie-appliquee/3-4-2-letude-devenement.html">L’étude d’événement</a>
+<a href="../econometrie-appliquee/3-4-3-les-limites-du-modele-a-double-effet-fixe.html">Les limites du modèle à double effet fixe</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/3-5-conclusion-sur-les-donnees-de-panel-et-levaluation.html">Conclusion sur les données de panel et l’évaluation des politiques</a>
+</div>
+</div></div>
+<div class="chap"><a href="../econometrie-appliquee/chapitre-4.html"><span class="n">4</span><span>Méthodes quasi expérimentales d’évaluation des politiques</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/4-1-les-variables-instrumentales-en-pratique.html">Les variables instrumentales en pratique</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-1-1-endogeneite-et-instruments.html">Endogénéité et instruments</a>
+<a href="../econometrie-appliquee/4-1-2-les-doubles-moindres-carres.html">Les doubles moindres carrés</a>
+<a href="../econometrie-appliquee/4-1-3-leffet-local-du-traitement.html">L’effet local du traitement</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-2-la-regression-sur-discontinuite.html">La régression sur discontinuité</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-2-1-identification-au-voisinage-dun-seuil.html">Identification au voisinage d’un seuil</a>
+<a href="../econometrie-appliquee/4-2-2-estimation-et-validation.html">Estimation et validation</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-3-lappariement-sur-le-score-de-propension.html">L’appariement sur le score de propension</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-3-1-independance-conditionnelle-et-score-de-propension.html">Indépendance conditionnelle et score de propension</a>
+<a href="../econometrie-appliquee/4-3-2-mise-en-uvre-et-limites.html">Mise en œuvre et limites</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-4-la-methode-du-controle-synthetique.html">La méthode du contrôle synthétique</a>
+<div class="subs">
+<a href="../econometrie-appliquee/4-4-1-une-unite-temoin-construite-sur-mesure.html">Une unité témoin construite sur mesure</a>
+<a href="../econometrie-appliquee/4-4-2-estimation-et-inference-par-placebo.html">Estimation et inférence par placebo</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/4-5-conclusion-choisir-une-methode-devaluation.html">Conclusion : choisir une méthode d’évaluation</a>
+</div>
+</div></div>
+<div class="chap ouvert"><a href="../econometrie-appliquee/chapitre-5.html"><span class="n">5</span><span>Les données publiques : trouver, collecter et analyser</span></a>
+<div class="secs">
+<div class="sec"><a href="../econometrie-appliquee/5-1-collecter-des-donnees-avec-python.html">Collecter des données avec Python</a>
+<div class="subs">
+<a href="../econometrie-appliquee/5-1-1-requetes-formats-et-bonnes-pratiques.html">Requêtes, formats et bonnes pratiques</a>
+<a href="../econometrie-appliquee/5-1-2-les-grandes-familles-dapi.html">Les grandes familles d’API</a>
+<a href="../econometrie-appliquee/5-1-3-extraire-des-donnees-dune-page-web.html">Extraire des données d’une page web</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/5-2-les-donnees-immobilieres.html">Les données immobilières</a>
+<div class="subs">
+<a href="../econometrie-appliquee/5-2-1-dvf-les-ventes-immobilieres.html">DVF : les ventes immobilières</a>
+<a href="../econometrie-appliquee/5-2-2-dpe-et-bdnb-la-performance-energetique-des-logemen.html">DPE et BDNB : la performance énergétique des logements</a>
+<a href="../econometrie-appliquee/5-2-3-loyers-et-indices-de-prix.html">Loyers et indices de prix</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/5-3-les-donnees-financieres.html">Les données financières</a>
+<div class="subs">
+<a href="../econometrie-appliquee/5-3-1-yahoo-finance-des-cours-gratuits-a-manier-avec-pre.html">Yahoo Finance : des cours gratuits à manier avec précaution</a>
+<a href="../econometrie-appliquee/5-3-2-binance-lapi-publique-des-cryptoactifs.html">Binance : l’API publique des cryptoactifs</a>
+<a href="../econometrie-appliquee/5-3-3-taux-change-et-marches-les-sources-officielles.html">Taux, change et marchés : les sources officielles</a>
+</div>
+</div>
+<div class="sec ouvert"><a href="../econometrie-appliquee/5-4-la-statistique-publique-et-les-donnees-locales.html">La statistique publique et les données locales</a>
+<div class="subs">
+<a href="../econometrie-appliquee/5-4-1-linsee-series-bases-et-repertoires.html" aria-current="page">L’Insee : séries, bases et répertoires</a>
+<a href="../econometrie-appliquee/5-4-2-les-institutions-internationales.html">Les institutions internationales</a>
+<a href="../econometrie-appliquee/5-4-3-donnees-locales-et-thematiques.html">Données locales et thématiques</a>
+</div>
+</div>
+<div class="sec"><a href="../econometrie-appliquee/5-5-conclusion-bien-utiliser-les-donnees-publiques.html">Conclusion : bien utiliser les données publiques</a>
+</div>
+</div></div>
+<div class="sep"></div><a href="../exercices.html">Tous les exercices</a><a href="../revisions.html">Révisions</a><a href="../glossaire.html">Glossaire</a><a href="../formulaire.html">Formulaire</a><a href="../progression.html">Ma progression</a>
+</nav>
+<main class="page" id="contenu"><article class="article">
+<div class="fil"><a href="../econometrie-appliquee/chapitre-5.html">Chapitre 5 · Les données publiques : trouver, collecter et analyser</a> · 5.4.1</div><h1 class="titre">L’Insee : séries, bases et répertoires</h1>
+<div class="prose">
+<h2 id="la-banque-de-données-macroéconomiques"><span class="hn">5.4.1.1</span> La Banque de données macroéconomiques</h2>
+<p>La Banque de données macroéconomiques de l’Insee (BDM) rassemble les séries chronologiques de la statistique publique : indices de prix, de production et de chiffre d’affaires, enquêtes de conjoncture, emploi et chômage, démographie, comptes nationaux… Chaque série a un identifiant, l’idbank, que l’on trouve dans la page de la série sur <code>insee.fr</code> ; la liste des flux de données, qui regroupent les séries par thème, s’obtient à l’adresse <code>https://bdm.insee.fr/series/sdmx/dataflow</code>. La fonction <code>serie_insee</code> écrite plus haut lit n’importe quelle série.</p>
+<div class="bloc codeia"><p class="etiquette">Une série de l’indice des prix à la consommation</p>
+<pre><code>titre, ipc = serie_insee("001763852", n=4)
+print(titre)
+print(ipc[["periode", "valeur"]])</code></pre>
+<p>La réponse obtenue en décembre 2026 est la suivante :</p>
+<pre><code>Indice des prix à la consommation - Base 2015 - Ensemble des ménages - France - Ensemble hors tabac - Séries arrêtées
+   periode  valeur
+0  2025-09  119.81
+1  2025-10  119.89
+2  2025-11  119.67
+3  2025-12  119.76</code></pre>
+</div>
+<p>La dernière observation date de décembre 2025, alors que l’indice des prix est publié chaque mois : la série est arrêtée, comme l’indique son titre. Les indices changent périodiquement d’année de base et de nomenclature, et l’Insee remplace alors ses séries par de nouvelles, d’identifiants différents. Un programme qui suit une série doit donc vérifier la date de sa dernière observation ; lorsqu’une série s’arrête, on cherche celle qui la remplace et l’on examine, sur leur période commune lorsqu’il y en a une, comment les raccorder.</p>
+<h2 id="melodi-et-les-fichiers-détail"><span class="hn">5.4.1.2</span> Melodi et les fichiers détail</h2>
+<p>L’Insee diffuse aussi des tableaux détaillés, souvent à l’échelle de la commune : populations légales et historiques, recensement, naissances et décès, revenus localisés. Son catalogue Melodi les rend accessibles par une API ouverte, à l’adresse <code>https://api.insee.fr/melodi</code>. Le point d’accès <code>/catalog/all</code> liste les jeux disponibles (163 en décembre 2026), <code>/data/{jeu}</code> renvoie les observations filtrées, par exemple sur une commune avec un paramètre de la forme <code>GEO=2025-COM-31555</code>, et <code>/file/{jeu}/{jeu}_CSV_FR</code> le jeu complet dans une archive. L’API accepte 20 appels par seconde et renvoie au plus 10 000 lignes par réponse : pour un jeu volumineux, le fichier complet est préférable.</p>
+<div class="bloc codeia"><p class="etiquette">La population de Toulouse depuis 1968</p>
+<pre><code>import zipfile
+
+url = ("https://api.insee.fr/melodi/file/"
+       "DS_POPULATIONS_HISTORIQUES/DS_POPULATIONS_HISTORIQUES_CSV_FR")
+z = zipfile.ZipFile(io.BytesIO(telecharger(url, fichier="populations_historiques.zip")))
+print(z.namelist())                                        # Données et métadonnées
+nom = next(n for n in z.namelist() if n.endswith("_data.csv"))
+# Séparateur détecté
+pop = pd.read_csv(z.open(nom), sep=None, engine="python", dtype={"GEO": str})
+print(pop.shape, pop.columns.tolist())
+# Niveaux géographiques présents
+print(pop["GEO_OBJECT"].value_counts())
+toulouse = pop[(pop["GEO_OBJECT"] == "COM") &amp; pop["GEO"].str.endswith("31555")]
+print(toulouse.sort_values("TIME_PERIOD")[["TIME_PERIOD", "OBS_VALUE"]])</code></pre>
+</div>
+<p>Le jeu des populations historiques couvre les recensements de 1968 à 2023 et comptait 813 234 observations en décembre 2026, avec les colonnes <code>GEO</code> (le code du territoire), <code>GEO_OBJECT</code> (son niveau : commune, département…), <code>TIME_PERIOD</code> et <code>OBS_VALUE</code>, complétées par d’éventuelles dimensions propres au jeu. Les codes géographiques doivent être lus comme du texte : ceux de la Corse contiennent des lettres (<code>2A</code>, <code>2B</code>), et un programme qui devine le type des colonnes à partir des premières lignes les convertit à tort en nombres. La géographie change aussi d’une année à l’autre, au gré des fusions de communes : on vérifie le millésime du code officiel géographique avant d’apparier deux sources. D’autres fichiers détail se téléchargent sur <code>insee.fr</code> ou <code>data.gouv.fr</code>, comme le fichier des personnes décédées depuis 1970, mis à jour chaque mois.</p>
+<h2 id="les-répertoires-des-entreprises-et-des-communes"><span class="hn">5.4.1.3</span> Les répertoires des entreprises et des communes</h2>
+<p>Le répertoire Sirene recense les entreprises et leurs établissements, avec leur numéro (Siren pour l’entreprise, Siret pour l’établissement), leur activité principale dans la nomenclature d’activités française, leur tranche d’effectif salarié, leur date de création et leur adresse. Son API officielle exige un compte, mais la base complète est publiée chaque mois sur <code>data.gouv.fr</code>, en CSV et en Parquet, et l’État propose une API de recherche d’entreprises ouverte sans compte, à l’adresse <code>https://recherche-entreprises.api.gouv.fr</code>.</p>
+<div class="bloc codeia"><p class="etiquette">Rechercher une entreprise par son nom</p>
+<pre><code>rep = json.loads(telecharger("https://recherche-entreprises.api.gouv.fr/search",
+                             params={"q": "la poste", "per_page": 2}))
+print(rep["total_results"])
+for e in rep["results"]:
+    print(e["siren"], e["nom_complet"], e["activite_principale"], e["tranche_effectif_salarie"],
+          e["date_creation"], e["nombre_etablissements"], e["siege"]["commune"])</code></pre>
+<p>La réponse obtenue début décembre 2026 est la suivante :</p>
+<pre><code>10000
+356000000 LA POSTE 53.10Z 53 1991-01-01 13144 75115
+883262073 LA POSTE 68.20B NN 2020-04-23 1 85071</code></pre>
+</div>
+<p>La recherche est approximative : elle renvoie La Poste, société de 13 144 établissements créée en 1991, dont l’activité 53.10Z est celle des services postaux universels et la tranche 53 celle de 10 000 salariés et plus, avec son siège dans le 15e arrondissement de Paris (code commune 75115) ; mais aussi une autre entreprise de même nom, immatriculée en Vendée (commune 85071), dont l’activité est la location de biens immobiliers (68.20B) et qui n’a pas de salarié (tranche <code>NN</code>). Le nombre de résultats est plafonné à 10 000. Une recherche par nom doit donc être vérifiée, et l’on identifie une entreprise par son numéro Siren dès qu’on le connaît. Pour les communes, l’API Géo, ouverte sans compte, donne leur code officiel, leurs codes postaux, leur population, leur département, leur région et leur contour, à partir d’un nom, d’un code ou de coordonnées : <code>https://geo.api.gouv.fr/communes?codeDepartement=31&amp;fields=nom,code,population</code>.</p>
+
+</div>
+<section aria-labelledby="t-retenir" class="bloc retenir" id="a-retenir"><h2 id="t-retenir">À retenir</h2><ul class="prose liste-retenir"><li><p>Chaque série de la Banque de données macroéconomiques a un identifiant, l’idbank ; on vérifie la date de sa dernière observation, car les séries s’arrêtent lors des changements de base ou de nomenclature.</p></li><li><p>Melodi donne accès aux jeux détaillés de l’Insee par une API (20 appels par seconde, 10 000 lignes par réponse) ou par des fichiers complets ; les codes géographiques se lisent comme du texte.</p></li><li><p>L’API de recherche d’entreprises, ouverte sans compte, interroge le répertoire Sirene ; une recherche par nom est approximative, et l’on identifie une entreprise par son numéro Siren.</p></li></ul></section><section class="comprehension" id="comprehension"><h2>Questions de compréhension</h2><p aria-live="polite" class="qcm-score"></p><div class="qcm" data-ok="1"><p class="qq"><span class="qn">1</span>Une série de la BDM a sa dernière observation en décembre 2025, alors que l’on est en décembre 2026 et que l’indicateur est mensuel. La cause la plus probable est que :</p><div class="qopts"><button class="qopt" data-i="0" type="button">l’Insee a cessé de calculer cet indicateur</button><button class="qopt" data-i="1" type="button">la série a été arrêtée et remplacée par une nouvelle série</button><button class="qopt" data-i="2" type="button">le serveur est en panne</button><button class="qopt" data-i="3" type="button">la requête est mal formée</button></div><div class="qexp" hidden=""><p>Le titre de la série le dit souvent (« séries arrêtées ») : il faut chercher la série qui la remplace.</p></div></div><div class="qcm" data-ok="0"><p class="qq"><span class="qn">2</span>Le code de la commune 2A004, en Corse-du-Sud, est lu par un programme qui devine le type des colonnes à partir des premières lignes, toutes numériques. Il en résulte :</p><div class="qopts"><button class="qopt" data-i="0" type="button">une erreur de lecture ou une valeur manquante</button><button class="qopt" data-i="1" type="button">un code correct</button><button class="qopt" data-i="2" type="button">un code arrondi à 2004</button><button class="qopt" data-i="3" type="button">aucune conséquence</button></div><div class="qexp" hidden=""><p>D’où la règle de déclarer les colonnes de codes comme du texte.</p></div></div><div class="qcm" data-ok="1"><p class="qq"><span class="qn">3</span>La recherche « la poste » dans l’API de recherche d’entreprises ne renvoie que la société La Poste.</p><div class="qopts"><button class="qopt" data-i="0" type="button">Vrai</button><button class="qopt" data-i="1" type="button">Faux</button></div><div class="qexp" hidden=""><p>Elle renvoie aussi d’autres entreprises de même nom, et le nombre de résultats est plafonné à 10 000.</p></div></div><p class="qcm-actions"><button class="lien-bouton" data-action="qcm-reset" type="button">Recommencer les questions</button></p></section><section class="exercices-fin" id="exercices"><h2>Exercices</h2><div class="prose"><div class="bloc exo" data-niveau="3" id="exercice-1"><p class="etiquette">Raccorder une série arrêtée<span class="niveau niveau-3" title="Niveau : Approfondi"><span aria-hidden="true" class="niveau-pts">●●●</span>Approfondi</span></p><p>La série de l’indice des prix à la consommation en base 2015, ensemble hors tabac, s’arrête en décembre 2025 à 119,76 ; elle valait 119,89 en octobre 2025. On suppose qu’une nouvelle série, publiée sur une autre base, vaut 100,60 en décembre 2025 et 101,20 en octobre 2026.</p><ol class="sousq"><li data-l="a"><p>Calculer le coefficient de raccordement qui exprime la nouvelle série dans la base de l’ancienne, en décembre 2025.</p></li><li data-l="b"><p>En déduire la valeur raccordée d’octobre 2026 et le glissement annuel des prix entre octobre 2025 et octobre 2026.</p></li><li data-l="c"><p>Pourquoi ce raccordement reste-t-il une approximation lorsque la nouvelle série repose aussi sur une nouvelle nomenclature ?</p></li><li data-l="d"><p>Le jeu des populations historiques de Melodi comptait 813 234 observations. Combien de requêtes l’API, limitée à 10 000 lignes par réponse, demanderait-elle pour l’obtenir en entier, et quelle durée minimale avec 20 appels par seconde ? Quelle solution est préférable ?</p></li></ol><details class="repli corrige"><summary><svg aria-hidden="true" fill="none" height="14" stroke="#2448c7" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M9 6l6 6-6 6"></path></svg>Corrigé</summary><div class="contenu"><ol class="sousq"><li data-l="a"><p>Le coefficient de raccordement rapporte les deux séries au mois commun :
+</p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>119</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>76</mn></mrow><mrow><mn>100</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>60</mn></mrow></mfrac><mo>≈</mo><mn>1</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>1905</mn></mrow><annotation encoding="application/x-tex">\dfrac{119{,}76}{100{,}60}\approx 1{,}1905</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.2019em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">100</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">60</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">119</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">76</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">1905</span></span></span></span></span></li><li data-l="b"><p>La valeur raccordée d’octobre 2026 vaut <span class="colle"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>101</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>20</mn><mo>×</mo><mn>1</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>1905</mn><mo>≈</mo><mn>120</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>47</mn></mrow><annotation encoding="application/x-tex">101{,}20\times 1{,}1905\approx 120{,}47</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">101</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">1905</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">120</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">47</span></span></span></span>,</span> et le glissement annuel :
+</p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>120</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>47</mn></mrow><mrow><mn>119</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>89</mn></mrow></mfrac><mo>−</mo><mn>1</mn><mo>≈</mo><mn>0</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>48</mn><mtext> </mtext><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\dfrac{120{,}47}{119{,}89}-1\approx 0{,}48~\%</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:2.2019em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">119</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">89</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">120</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">47</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9444em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">48</span><span class="mspace nobreak"> </span><span class="mord">%</span></span></span></span></span></li><li data-l="c"><p>Le raccordement suppose que les deux séries auraient évolué de la même façon après décembre 2025. Une nouvelle nomenclature change la composition et la pondération des produits, si bien que les deux indices peuvent diverger même à prix inchangés. Lorsque les deux séries sont publiées sur une période commune, on vérifie leur proximité ; sinon, on signale le raccordement dans l’étude.</p></li><li data-l="d"><p>Il faudrait <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌈</mo><mn>813</mn><mtext> </mtext><mn>234</mn><mi mathvariant="normal">/</mi><mn>10</mn><mtext> </mtext><mn>000</mn><mo stretchy="false">⌉</mo><mo>=</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">\lceil 813\,234/10\,000\rceil=82</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌈</span><span class="mord">813</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">234/10</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mclose">⌉</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">82</span></span></span></span> requêtes, soit au moins <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>82</mn><mi mathvariant="normal">/</mi><mn>20</mn><mo>≈</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">82/20\approx 4</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">82/20</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> secondes avec 20 appels par seconde, sans compter les pauses imposées en cas de code 429. Le fichier complet, obtenu en une seule requête, est préférable : il évite la pagination et les risques d’interruption.</p></li></ol></div></details></div><div class="bloc exo" data-niveau="1" id="exercice-2"><p class="etiquette">Lire des codes géographiques et des identifiants d’entreprise<span class="niveau niveau-1" title="Niveau : Facile"><span aria-hidden="true" class="niveau-pts">●○○</span>Facile</span></p><ol class="sousq"><li data-l="a"><p>Dans l’API Melodi, le filtre <code>GEO=2025-COM-31555</code> sélectionne Toulouse. Décomposer ce code. Pourquoi le millésime y figure-t-il ?</p></li><li data-l="b"><p>Un fichier contient les codes communes 01053 (Bourg-en-Bresse), 2A004 (Ajaccio) et 31555 (Toulouse). Que deviennent ces codes si <code>pandas</code> cherche à les lire comme des nombres ? Quelles conséquences cela a-t-il pour un appariement avec une autre source ?</p></li><li data-l="c"><p>L’API de recherche d’entreprises renvoie pour La Poste le numéro Siren 356000000, l’activité 53.10Z, la tranche d’effectif 53 et 13 144 établissements. Combien de chiffres compte un numéro Siret, et comment se construit-il à partir du Siren ? Que signifie la valeur 10 000 du champ <code>total_results</code> pour la recherche « la poste » ?</p></li></ol><details class="repli corrige"><summary><svg aria-hidden="true" fill="none" height="14" stroke="#2448c7" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M9 6l6 6-6 6"></path></svg>Corrigé</summary><div class="contenu"><ol class="sousq"><li data-l="a"><p>Le code réunit le millésime de la géographie (2025), le niveau géographique (<code>COM</code>, la commune) et le code officiel de la commune (31555, dont les deux premiers chiffres désignent la Haute-Garonne). Les communes fusionnent ou se séparent, et leurs codes changent d’une année à l’autre : le millésime indique la géographie dans laquelle le code est valable. Deux sources ne s’apparient correctement que si elles sont exprimées dans la même géographie.</p></li><li data-l="b"><p>Lu comme un nombre, 01053 perd son zéro initial et devient 1053, qui ne correspond plus au code de l’autre source ; 31555 devient l’entier 31555 ; 2A004, qui contient une lettre, ne peut pas être converti, si bien que la colonne mêle nombres et textes ou reste du texte selon la manière dont le fichier est lu. Dans tous les cas, l’appariement avec une source où les codes sont des textes échoue pour une partie des communes, souvent sans message d’erreur : les communes des départements 01 à 09 et de la Corse disparaissent des résultats. On impose donc le type texte dès la lecture, avec <code class="cmd">dtype={"code": str}</code>.</p></li><li data-l="c"><p>Un numéro Siret compte 14 chiffres : les 9 chiffres du Siren de l’entreprise, suivis des 5 chiffres d’un numéro interne de classement propre à chaque établissement. Les 13 144 établissements de La Poste ont donc des numéros Siret qui commencent tous par 356000000. La valeur 10 000 du champ <code>total_results</code> est un plafond : la recherche, approximative, renvoie au moins 10 000 entreprises dont le nom contient l’un des mots demandés. Pour identifier une entreprise sans ambiguïté, on l’interroge par son numéro Siren.</p></li></ol></div></details></div></div></section><nav class="voisins" aria-label="Pages voisines"><a class="prec" href="../econometrie-appliquee/5-4-la-statistique-publique-et-les-donnees-locales.html">← La statistique publique et les données locales</a><a class="suiv" href="../econometrie-appliquee/5-4-2-les-institutions-internationales.html">Les institutions internationales →</a></nav></article>
+<aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#la-banque-de-données-macroéconomiques">5.4.1.1 La Banque de données macroéconomiques</a></li><li><a href="#melodi-et-les-fichiers-détail">5.4.1.2 Melodi et les fichiers détail</a></li><li><a href="#les-répertoires-des-entreprises-et-des-communes">5.4.1.3 Les répertoires des entreprises et des communes</a></li><li><a href="#a-retenir">À retenir</a></li><li><a href="#comprehension">Questions de compréhension</a></li><li><a href="#exercices">Exercices</a></li></ol></aside></main>
+</div>
+<footer class="pied"><span class="pied-droits">© Thomas Hossen · Tous droits réservés</span><span class="pied-liens"> · <a href="../plan-du-site.html">Plan du site</a></span></footer>
+<script src="../assets/js/donnees.js?v=87395ce0"></script>
+<script src="../assets/js/glossaire-donnees.js?v=31974efb"></script>
+<script src="../assets/js/site.js?v=5d98688e"></script>
+</body>
+</html>

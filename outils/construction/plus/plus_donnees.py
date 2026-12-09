@@ -641,6 +641,24 @@ _fiche('EA.4.5',
          'It is the local average treatment effect, on the individuals whose treatment the instrument changes.')])
 
 
+_fiche('EA.5.5',
+       ['Une collecte de données publiques suit toujours les mêmes étapes : trouver la source officielle, vérifier ses conditions d’utilisation, l’interroger par un fichier ou une API, contrôler les données et documenter la date d’extraction.',
+        'Les pièges les plus fréquents sont les adresses recopiées qui changent, les lignes répétées de DVF, les codes lus comme des nombres, les séries arrêtées et les données gratuites présentées comme plus précises qu’elles ne sont.'],
+       [('Le meilleur moyen de rendre un programme de collecte robuste aux réorganisations des fichiers d’un producteur est :',
+         ['recopier l’adresse exacte du fichier', 'interroger le catalogue et choisir la ressource par son titre', 'moissonner la page d’accueil du site', 'télécharger toutes les ressources du jeu'], 1,
+         'Le catalogue de data.gouv.fr donne l’adresse courante de chaque ressource : le programme continue de fonctionner quand les fichiers sont regroupés ou renommés.'),
+        ('Une étude publie un résultat calculé sur des données révisées régulièrement. Elle doit indiquer :',
+         ['seulement le nom du producteur', 'le producteur, le jeu de données et la date d’extraction', 'uniquement le code utilisé', 'rien, puisque les données sont publiques'], 1,
+         'La date d’extraction permet de retrouver la version utilisée ; la Licence Ouverte impose d’ailleurs de citer la source et sa date de mise à jour.')],
+       ['A collection of public data always follows the same steps: find the official source, check its terms of use, query it through a file or an API, check the data and document the extraction date.',
+        'The most frequent pitfalls are copied addresses that change, the repeated rows of DVF, codes read as numbers, discontinued series and free data presented as more precise than they are.'],
+       [('The best way to make a collection program robust to reorganisations of a producer’s files is:',
+         ['copying the exact address of the file', 'querying the catalogue and choosing the resource by its title', 'scraping the home page of the website', 'downloading all the resources of the dataset'], 1,
+         'The data.gouv.fr catalogue gives the current address of each resource: the program keeps working when files are grouped or renamed.'),
+        ('A study publishes a result computed on regularly revised data. It must state:',
+         ['only the name of the producer', 'the producer, the dataset and the extraction date', 'only the code used', 'nothing, since the data are public'], 1,
+         'The extraction date allows the version used to be found again; the Licence Ouverte also requires citing the source and its update date.')])
+
 # ---------------------------------------------------------------------------- intelligence artificielle, chapitre 2 :
 # les fondements de l'IA générative (iaf/chF.tex) — questions et exercices
 def _qcm(num, fr, en):

@@ -1246,3 +1246,738 @@ print(np.quantile(p[lalonde.treat == 1], [0.1, 0.5, 0.9]), np.quantile(p[lalonde
 t0 = lalonde.treat == 0
 w = p[t0] / (1 - p[t0])  # Poids des non-bénéficiaires
 print(lalonde.re78[~t0].mean() - np.average(lalonde.re78[t0], weights=w))  # Effet moyen sur les traités''')
+
+
+# ============================================================================ 9 décembre 2026
+# Chapitre 5 « Les données publiques » (ea/ea5.tex) : points à retenir, questions et exercices de chaque page,
+# glossaire. Les chiffres réels cités viennent des réponses des API reproduites dans le cours (décembre 2026).
+
+# ---------------------------------------------------------------------------- 5.1.1
+_ajouter('EA.5.1p1',
+         retenir=['Une requête HTTP renvoie un code d’état (200 succès, 404 ressource absente, 429 trop de requêtes, 500 erreur du serveur), des en-têtes et un corps au format CSV, JSON, XML ou binaire.',
+                  'La Licence Ouverte autorise toute réutilisation à condition de citer la source et la date de mise à jour ; l’ODbL impose en plus de diffuser sous la même licence les bases construites à partir des données.',
+                  'Un programme de collecte s’identifie, espace ses requêtes, réessaie après une pause en cas d’erreur passagère et conserve sur le disque les fichiers déjà téléchargés.'],
+         retenir_en=['An HTTP request returns a status code (200 success, 404 resource not found, 429 too many requests, 500 server error), headers and a body in CSV, JSON, XML or binary format.',
+                     'The Licence Ouverte allows any reuse provided the source and the date of the last update are cited; the ODbL also requires databases built from the data to be distributed under the same licence.',
+                     'A collection program identifies itself, spaces out its requests, retries after a pause on a transient error and keeps the files already downloaded on disk.'],
+         qcm=[('Un serveur répond à une requête par le code 429. Cela signifie que :',
+               ['la ressource n’existe pas', 'le client a envoyé trop de requêtes en trop peu de temps', 'le serveur est en panne', 'la requête a réussi'], 1,
+               'Le code 429 signale le dépassement d’une limite de requêtes : il faut attendre, de préférence le délai indiqué par l’en-tête Retry-After, avant de réessayer.'),
+              ('Les données de la Ville de Paris sont publiées sous licence ODbL. En plus de citer la source, cette licence impose :',
+               ['de ne pas en faire un usage commercial', 'de diffuser sous la même licence les bases construites à partir de ces données', 'de demander une autorisation écrite', 'de supprimer les données après usage'], 1,
+               'C’est la clause de partage à l’identique, qui distingue l’ODbL de la Licence Ouverte.'),
+              ('Le fichier robots.txt d’un site a valeur de loi.', VF, 1,
+               'Il indique aux programmes automatiques les chemins qu’ils peuvent parcourir ; le respecter est une bonne pratique, pas une obligation légale en soi.')],
+         qcm_en=[('A server answers a request with status code 429. This means that:',
+                  ['the resource does not exist', 'the client sent too many requests in too short a time', 'the server is down', 'the request succeeded'], 1,
+                  'Code 429 signals that a request limit has been exceeded: one must wait, preferably for the delay given by the Retry-After header, before trying again.'),
+                 ('The City of Paris data are published under the ODbL. Besides citing the source, this licence requires:',
+                  ['no commercial use', 'distributing databases built from these data under the same licence', 'asking for written permission', 'deleting the data after use'], 1,
+                  'This is the share-alike clause, which distinguishes the ODbL from the Licence Ouverte.'),
+                 ('A website’s robots.txt file has the force of law.', VF_EN, 1,
+                  'It tells automated programs which paths they may crawl; respecting it is good practice, not a legal obligation in itself.')],
+         fin=(r"""On interroge l'API de la Banque mondiale à l'adresse `https://api.worldbank.org/v2/country/FR;DE/indicator/NY.GDP.PCAP.KD?format=json&date=2023:2024`.
+
+(a) Identifier dans cette adresse le domaine, le chemin et les paramètres, et dire ce que désigne chaque élément du chemin.
+
+(b) L'en-tête d'une autre réponse indique page 1, pages 3, 50 observations par page et 120 observations au total. Combien de requêtes faut-il pour tout obtenir, et combien d'observations contient la dernière page ?
+
+(c) La fonction de téléchargement du cours attend \(2^k\) secondes après son \(k\)-ième échec, pour \(k=0,1,2,\ldots\). Quelle durée d'attente cumulée subit-elle si les quatre premiers essais échouent et que le cinquième réussit ?
+
+(d) On doit télécharger 150 tableaux de l'OCDE, dont l'API accepte 60 téléchargements par heure. Quelle durée faut-il prévoir, et pourquoi conserver chaque fichier sur le disque dès qu'il est obtenu ?""",
+              r"""(a) Le domaine est `api.worldbank.org`. Le chemin `/v2/country/FR;DE/indicator/NY.GDP.PCAP.KD` désigne la version 2 de l'API, les pays (la France et l'Allemagne, séparées par un point-virgule) et l'indicateur, ici le PIB par habitant en dollars constants de 2015. Les paramètres, après le point d'interrogation, demandent une réponse au format JSON (`format=json`) pour les années 2023 et 2024 (`date=2023:2024`).
+
+(b) Il faut trois requêtes, une par page. Les deux premières pages contiennent \(2\times 50=100\) observations, et la dernière les \(120-100=20\) restantes.
+
+(c) Après les échecs \(k=0,1,2,3\), la fonction attend :
+\[1+2+4+8=15\text{ secondes}\]
+avant le cinquième essai, qui réussit.
+
+(d) Les 60 premiers tableaux peuvent être téléchargés la première heure, les 60 suivants la deuxième et les 30 derniers au début de la troisième : il faut un peu plus de deux heures. Si le programme s'interrompt, le relancer sans cache retéléchargerait les tableaux déjà obtenus et consommerait à nouveau le quota ; avec un cache, il reprend là où il s'était arrêté."""),
+         fin_en=(r"""The World Bank API is queried at the address `https://api.worldbank.org/v2/country/FR;DE/indicator/NY.GDP.PCAP.KD?format=json&date=2023:2024`.
+
+(a) Identify in this address the domain, the path and the parameters, and say what each element of the path designates.
+
+(b) The header of another response indicates page 1, 3 pages, 50 observations per page and 120 observations in total. How many requests are needed to get everything, and how many observations does the last page contain?
+
+(c) The course's download function waits \(2^k\) seconds after its \(k\)-th failure, for \(k=0,1,2,\ldots\). What cumulative waiting time does it undergo if the first four attempts fail and the fifth succeeds?
+
+(d) 150 OECD tables must be downloaded, and its API accepts 60 downloads per hour. How long should be planned, and why keep each file on disk as soon as it is obtained?""",
+                 r"""(a) The domain is `api.worldbank.org`. The path `/v2/country/FR;DE/indicator/NY.GDP.PCAP.KD` designates version 2 of the API, the countries (France and Germany, separated by a semicolon) and the indicator, here GDP per capita in constant 2015 dollars. The parameters, after the question mark, ask for a JSON response (`format=json`) for the years 2023 and 2024 (`date=2023:2024`).
+
+(b) Three requests are needed, one per page. The first two pages contain \(2\times 50=100\) observations, and the last one the remaining \(120-100=20\).
+
+(c) After failures \(k=0,1,2,3\), the function waits:
+\[1+2+4+8=15\text{ seconds}\]
+before the fifth attempt, which succeeds.
+
+(d) The first 60 tables can be downloaded in the first hour, the next 60 in the second and the last 30 at the start of the third: a little over two hours are needed. If the program stops, restarting it without a cache would download the tables already obtained again and use up the quota once more; with a cache, it resumes where it left off."""),
+         titre='construire une requête et respecter les limites', titre_en='building a request and respecting the limits')
+
+# ---------------------------------------------------------------------------- 5.1.2
+_ajouter('EA.5.1p2',
+         retenir=['Le catalogue de data.gouv.fr s’interroge par une API : choisir une ressource par son titre plutôt que recopier son adresse rend un programme robuste aux réorganisations des fichiers.',
+                  'Les API tabulaires (data.gouv.fr, Opendatasoft, data-fair) filtrent et agrègent les données sur le serveur : on ne télécharge que les lignes utiles.',
+                  'Le standard SDMX repère une série par un flux et une clef, suite de codes séparés par des points ; la même grammaire sert à l’Insee, à la BCE, à Eurostat, à l’OCDE, à la BRI et au FMI.'],
+         retenir_en=['The data.gouv.fr catalogue can be queried through an API: choosing a resource by its title rather than copying its address makes a program robust to reorganisations of the files.',
+                     'Tabular APIs (data.gouv.fr, Opendatasoft, data-fair) filter and aggregate data on the server: only the useful rows are downloaded.',
+                     'The SDMX standard identifies a series by a dataflow and a key, a sequence of codes separated by dots; the same grammar is used by Insee, the ECB, Eurostat, the OECD, the BIS and the IMF.'],
+         qcm=[('Dans la clef SDMX `EXR/D.USD.EUR.SP00.A` de la Banque centrale européenne, la lettre D désigne :',
+               ['le dollar', 'la fréquence quotidienne', 'le taux moyen', 'la devise de référence'], 1,
+               'La première dimension du flux EXR est la fréquence : D pour quotidienne, M pour mensuelle.'),
+              ('Une page de résultats de l’API Opendatasoft compte au plus :', ['10 lignes', '100 lignes', '1 000 lignes', 'un nombre illimité de lignes'], 1,
+               'Pour un jeu entier, on utilise le point d’accès `/exports/csv` ou `/exports/parquet`, qui renvoie toutes les lignes en un fichier.'),
+              ('Dans une clef SDMX, un code laissé vide sélectionne toutes les valeurs de la dimension correspondante.', VF, 0,
+               'Ainsi la clef `.M.LI...AA...H` de l’OCDE sélectionne tous les pays, et le signe + réunit plusieurs valeurs.')],
+         qcm_en=[('In the ECB SDMX key `EXR/D.USD.EUR.SP00.A`, the letter D designates:',
+                  ['the dollar', 'the daily frequency', 'the average rate', 'the reference currency'], 1,
+                  'The first dimension of the EXR dataflow is the frequency: D for daily, M for monthly.'),
+                 ('A page of results of the Opendatasoft API contains at most:', ['10 rows', '100 rows', '1,000 rows', 'an unlimited number of rows'], 1,
+                  'For a whole dataset, the `/exports/csv` or `/exports/parquet` endpoint returns all the rows in one file.'),
+                 ('In an SDMX key, a code left empty selects all the values of the corresponding dimension.', VF_EN, 0,
+                  'Thus the OECD key `.M.LI...AA...H` selects all countries, and the + sign combines several values.')],
+         fin=(r"""(a) Décrire les séries désignées par les clefs `EST/B.EU000A2X2A25.WT` et `EXR/M.USD+GBP.EUR.SP00.A` de la Banque centrale européenne.
+
+(b) Écrire la clef des taux de change de référence quotidiens du dollar, de la livre sterling et du yen contre l'euro.
+
+(c) Les statistiques DVF d'Etalab donnent, pour les appartements, un prix médian de 10 116 euros par mètre carré et un prix moyen de 10 372 euros à Paris, contre 10 263 et 10 113 euros dans le 11e arrondissement. Que dit l'ordre de la moyenne et de la médiane sur la forme des distributions, et laquelle des deux mesures retenir pour comparer des quartiers ?""",
+              r"""(a) La première est l'€STR (flux EST), taux à court terme de l'euro, publié chaque jour ouvré (fréquence B), dans sa version principale : le taux moyen tronqué pondéré par les volumes (WT). La seconde donne les taux de change de référence mensuels (M) du dollar et de la livre sterling (USD+GBP) contre l'euro (EUR), au comptant (SP00), en moyenne sur le mois (A).
+
+(b) Il suffit de réunir les trois devises par le signe + dans la deuxième dimension et de garder la fréquence quotidienne : `EXR/D.USD+GBP+JPY.EUR.SP00.A`.
+
+(c) À Paris, la moyenne dépasse la médiane : la distribution est étirée vers le haut, les ventes les plus chères, concentrées dans quelques arrondissements, tirant la moyenne. Dans le 11e arrondissement, la médiane dépasse la moyenne : quelques ventes à prix faible étirent la distribution vers le bas. La médiane, peu sensible à ces valeurs extrêmes, convient mieux pour comparer des quartiers, à condition d'indiquer le nombre de ventes sur lequel elle repose."""),
+         fin_en=(r"""(a) Describe the series designated by the ECB keys `EST/B.EU000A2X2A25.WT` and `EXR/M.USD+GBP.EUR.SP00.A`.
+
+(b) Write the key of the daily reference exchange rates of the dollar, the pound sterling and the yen against the euro.
+
+(c) Etalab's DVF statistics give, for flats, a median price of 10,116 euros per square metre and a mean price of 10,372 euros in Paris, against 10,263 and 10,113 euros in the 11th arrondissement. What does the order of the mean and the median say about the shape of the distributions, and which of the two measures should be used to compare neighbourhoods?""",
+                 r"""(a) The first is the €STR (EST dataflow), the euro short-term rate, published every business day (frequency B), in its main version: the volume-weighted trimmed mean rate (WT). The second gives the monthly (M) reference exchange rates of the dollar and the pound sterling (USD+GBP) against the euro (EUR), spot (SP00), as an average over the month (A).
+
+(b) It suffices to combine the three currencies with the + sign in the second dimension and to keep the daily frequency: `EXR/D.USD+GBP+JPY.EUR.SP00.A`.
+
+(c) In Paris, the mean exceeds the median: the distribution is stretched upwards, the most expensive sales, concentrated in a few arrondissements, pulling the mean. In the 11th arrondissement, the median exceeds the mean: a few low-price sales stretch the distribution downwards. The median, insensitive to these extreme values, is better suited to comparing neighbourhoods, provided the number of sales on which it rests is given."""),
+         titre='lire une clef SDMX et une statistique de prix', titre_en='reading an SDMX key and a price statistic')
+
+# ---------------------------------------------------------------------------- 5.1.3
+_ajouter('EA.5.1p3',
+         retenir=['Moissonner une page n’est utile qu’en l’absence de fichier ou d’API : une page change sans préavis, et les pages construites en JavaScript ne contiennent pas leurs données dans le code HTML téléchargé.',
+                  'Une expression régulière repère des motifs dans le texte brut, comme des adresses de fichiers ; BeautifulSoup parcourt l’arbre des balises, liens et tableaux.',
+                  'Les fichiers du commerce extérieur des douanes n’ont pas d’en-tête : on nomme les dix colonnes et on lit les codes comme du texte pour conserver leurs zéros initiaux.'],
+         retenir_en=['Scraping a page is only useful when there is no file or API: a page changes without notice, and pages built with JavaScript do not contain their data in the downloaded HTML code.',
+                     'A regular expression detects patterns in raw text, such as file addresses; BeautifulSoup walks through the tree of tags, links and tables.',
+                     'The customs foreign trade files have no header: the ten columns are named and codes are read as text to keep their leading zeros.'],
+         qcm=[('Une page affiche un tableau, mais le code HTML téléchargé par requests ne le contient pas. La cause la plus probable est que :',
+               ['le serveur a refusé la requête', 'le tableau est construit par un programme JavaScript exécuté dans le navigateur', 'le fichier est compressé', 'le tableau est une image'], 1,
+               'L’onglet « Réseau » des outils de développement du navigateur montre alors l’adresse où la page va chercher ses données : c’est elle qu’il faut interroger.'),
+              ('Pourquoi lire la colonne des codes de la nomenclature combinée comme du texte ?',
+               ['pour accélérer la lecture', 'pour conserver les zéros initiaux des codes', 'parce que pandas ne lit pas les nombres de huit chiffres', 'pour trier les codes'], 1,
+               'Lu comme un nombre, le code 01012100 deviendrait 1012100 et ne correspondrait plus à aucune position de la nomenclature.'),
+              ('L’adresse du fichier annuel des exportations publié par les douanes reste la même d’une publication à l’autre.', VF, 1,
+               'Elle contient la date de mise en ligne et le mois des résultats : il faut la retrouver à chaque publication, en moissonnant la page de téléchargement.')],
+         qcm_en=[('A page displays a table, but the HTML code downloaded by requests does not contain it. The most likely cause is that:',
+                  ['the server refused the request', 'the table is built by a JavaScript program run in the browser', 'the file is compressed', 'the table is an image'], 1,
+                  'The “Network” tab of the browser’s developer tools then shows the address from which the page fetches its data: that is the one to query.'),
+                 ('Why read the column of Combined Nomenclature codes as text?',
+                  ['to speed up reading', 'to keep the leading zeros of the codes', 'because pandas cannot read eight-digit numbers', 'to sort the codes'], 1,
+                  'Read as a number, code 01012100 would become 1012100 and would no longer match any heading of the nomenclature.'),
+                 ('The address of the annual export file published by customs remains the same from one release to the next.', VF_EN, 1,
+                  'It contains the upload date and the month of the results: it must be found again at each release, by scraping the download page.')],
+         fin=(r"""Une page de téléchargement contient, entre autres, les quatre adresses suivantes :
+- `https://www.douane.gouv.fr/sites/default/files/2026-12/08/202610-National-2025-export.zip`
+- `https://www.douane.gouv.fr/sites/default/files/2026-12/08/202610-stat-national-ce-export.zip`
+- `https://www.douane.gouv.fr/sites/default/files/2026-12/08/202610-Regional-2024-import.zip`
+- `https://www.douane.gouv.fr/sites/default/files/2026-12/08/202610-National-2024-import.zip`
+
+(a) Lesquelles sont retenues par l'expression régulière `National-(\d{4})-(import|export)\.zip`, et quelles clefs du dictionnaire du cours leur correspondent ?
+
+(b) Dans un fichier national, on lit la ligne fictive `E;03;2025;101111;C10A;02013000;DE;125340;20110;` dont les champs sont, dans l'ordre, le flux, le mois, l'année, les codes CPF6, A129 et NC8, le pays, la valeur en euros, la masse en kilogrammes et l'unité supplémentaire. Décrire cette ligne et calculer la valeur unitaire en euros par kilogramme.
+
+(c) Que deviendrait le code NC8 de cette ligne s'il était lu comme un nombre, et pourquoi la ligne se termine-t-elle par un point-virgule ?""",
+              r"""(a) Seules la première et la quatrième adresse contiennent le motif : la deuxième est le fichier des treize derniers mois (`stat-national`), la troisième un fichier régional. Elles donnent les clefs (2025, 'export') et (2024, 'import').
+
+(b) La ligne décrit des exportations (E) de mars 2025 du produit de code NC8 02013000 vers l'Allemagne (DE), pour une valeur de 125 340 euros et une masse de 20 110 kilogrammes, sans unité supplémentaire renseignée. La valeur unitaire vaut :
+\[\dfrac{125\,340}{20\,110}\approx 6{,}23\text{ euros par kilogramme}\]
+
+(c) Lu comme un nombre, le code deviendrait 2013000 : il perdrait son zéro initial et ne correspondrait plus à la table des libellés. Le point-virgule final sépare le dernier champ, vide ici ; d'où l'option `index_col=False`, qui empêche pandas d'interpréter le champ vide comme une colonne supplémentaire servant d'index."""),
+         fin_en=(r"""A download page contains, among others, the following four addresses:
+- `https://www.douane.gouv.fr/sites/default/files/2026-12/08/202610-National-2025-export.zip`
+- `https://www.douane.gouv.fr/sites/default/files/2026-12/08/202610-stat-national-ce-export.zip`
+- `https://www.douane.gouv.fr/sites/default/files/2026-12/08/202610-Regional-2024-import.zip`
+- `https://www.douane.gouv.fr/sites/default/files/2026-12/08/202610-National-2024-import.zip`
+
+(a) Which ones are matched by the regular expression `National-(\d{4})-(import|export)\.zip`, and which keys of the course's dictionary correspond to them?
+
+(b) In a national file, the fictitious line `E;03;2025;101111;C10A;02013000;DE;125340;20110;` is read, whose fields are, in order, the flow, the month, the year, the CPF6, A129 and NC8 codes, the country, the value in euros, the mass in kilograms and the supplementary unit. Describe this line and compute the unit value in euros per kilogram.
+
+(c) What would the NC8 code of this line become if it were read as a number, and why does the line end with a semicolon?""",
+                 r"""(a) Only the first and fourth addresses contain the pattern: the second is the file of the last thirteen months (`stat-national`), the third a regional file. They give the keys (2025, 'export') and (2024, 'import').
+
+(b) The line describes exports (E) in March 2025 of the product with NC8 code 02013000 to Germany (DE), for a value of 125,340 euros and a mass of 20,110 kilograms, with no supplementary unit given. The unit value is:
+\[\dfrac{125\,340}{20\,110}\approx 6{,}23\text{ euros per kilogram}\]
+
+(c) Read as a number, the code would become 2013000: it would lose its leading zero and no longer match the table of labels. The final semicolon separates the last field, empty here; hence the `index_col=False` option, which prevents pandas from treating the empty field as an extra column used as the index."""),
+         titre='repérer des fichiers et lire une ligne du commerce extérieur', titre_en='finding files and reading a foreign trade line')
+
+# ---------------------------------------------------------------------------- 5.2.1
+_ajouter('EA.5.2p1',
+         retenir=['DVF recense les ventes immobilières des cinq dernières années, hors Alsace, Moselle et Mayotte, et se met à jour deux fois par an : un millésime n’est définitif qu’après plusieurs publications.',
+                  'Une vente occupe une ligne par local et par parcelle, et sa valeur foncière est répétée sur chacune : on raisonne par mutation et l’on ne garde que les ventes d’un seul local principal.',
+                  'Un prix médian au mètre carré se publie avec son nombre de ventes et se confronte à une statistique indépendante, comme les statistiques DVF d’Etalab.'],
+         retenir_en=['DVF lists property sales over the last five years, excluding Alsace, Moselle and Mayotte, and is updated twice a year: a vintage is only final after several releases.',
+                     'A sale takes one row per premises and per plot, and its property value is repeated on each: one reasons by transaction and keeps only sales of a single main premises.',
+                     'A median price per square metre is published with its number of sales and checked against an independent statistic, such as Etalab’s DVF statistics.'],
+         qcm=[('Une vente comprend un appartement de 50 mètres carrés et une cave, pour 500 000 euros, et occupe deux lignes de DVF. Le prix au mètre carré de l’appartement vaut environ :',
+               ['5 000 euros', '10 000 euros', '20 000 euros', 'il ne peut pas être calculé'], 1,
+               'La valeur foncière de 500 000 euros est le prix total, répété sur les deux lignes : on la divise une seule fois par la surface de l’appartement, la cave n’ayant pas de surface bâtie.'),
+              ('Pourquoi préférer la médiane à la moyenne des prix au mètre carré ?',
+               ['elle est plus simple à calculer', 'elle est peu sensible aux ventes atypiques', 'elle est toujours plus élevée', 'elle tient compte des surfaces'], 1,
+               'Après nettoyage subsistent des ventes à prix symbolique ou mal décrites, qui déplacent fortement la moyenne mais peu la médiane.'),
+              ('Une étude peut publier la liste des ventes d’une rue, avec leur prix et leur adresse, puisque DVF est en données ouvertes.', VF, 1,
+               'Ce sont des données personnelles : leur réutilisation ne doit pas permettre la réidentification des personnes ni l’indexation par les moteurs de recherche.')],
+         qcm_en=[('A sale includes a 50-square-metre flat and a cellar, for 500,000 euros, and takes two rows of DVF. The price per square metre of the flat is about:',
+                  ['5,000 euros', '10,000 euros', '20,000 euros', 'it cannot be computed'], 1,
+                  'The property value of 500,000 euros is the total price, repeated on both rows: it is divided once by the floor area of the flat, the cellar having no built area.'),
+                 ('Why prefer the median to the mean of prices per square metre?',
+                  ['it is easier to compute', 'it is insensitive to atypical sales', 'it is always higher', 'it takes floor areas into account'], 1,
+                  'After cleaning, sales at a token price or badly described remain, which move the mean a lot but the median little.'),
+                 ('A study may publish the list of the sales in a street, with their price and address, since DVF is open data.', VF_EN, 1,
+                  'These are personal data: their reuse must not allow people to be re-identified or the data to be indexed by search engines.')],
+         fin=(r"""Un extrait fictif de DVF, limité aux ventes, comporte les lignes suivantes (identifiant de la mutation, type de local, surface réelle bâtie en mètres carrés, valeur foncière en euros) :
+- M1, appartement, 40, 400 000 ;
+- M1, dépendance, sans surface, 400 000 ;
+- M2, appartement, 60, 540 000 ;
+- M2, appartement, 60, 540 000 (même vente, seconde parcelle) ;
+- M3, appartement, 30, 700 000 ;
+- M3, appartement, 35, 700 000 ;
+- M4, appartement, 8, 90 000.
+
+(a) Appliquer les règles de nettoyage du cours (une ligne par local, un seul local principal par vente, surface d'au moins 9 mètres carrés) et dire quelles ventes sont retenues.
+
+(b) Calculer le prix au mètre carré des ventes retenues et leur médiane.
+
+(c) Un calcul naïf divise la valeur foncière de chaque ligne d'appartement par sa surface, puis fait la moyenne. Quel résultat donne-t-il, et d'où vient l'écart ?""",
+              r"""(a) M1 est retenue : un seul local principal, l'appartement, la dépendance restant comprise dans le prix. M2 est retenue après suppression de la ligne répétée : c'est une seule vente d'un seul appartement, sur deux parcelles. M3 est écartée, car elle porte sur deux appartements dont on ne sait pas répartir le prix. M4 est écartée, car sa surface de 8 mètres carrés est inférieure au seuil.
+
+(b) Les prix au mètre carré valent :
+\[\dfrac{400\,000}{40}=10\,000\qquad\dfrac{540\,000}{60}=9\,000\]
+et leur médiane, moyenne des deux valeurs centrales d'un échantillon de taille deux, vaut 9 500 euros par mètre carré.
+
+(c) Le calcul naïf porte sur six lignes d'appartement : \(10\,000\), \(9\,000\) deux fois, \(700\,000/30\approx 23\,333\), \(700\,000/35=20\,000\) et \(90\,000/8=11\,250\). Leur moyenne vaut environ 13 764 euros par mètre carré, soit 45 % de plus que la médiane correcte. L'écart vient de la vente M3, dont le prix total de deux appartements est imputé à chacun, de la vente M2 comptée deux fois et de la minuscule surface de M4."""),
+         fin_en=(r"""A fictitious extract of DVF, limited to sales, contains the following rows (transaction identifier, type of premises, built area in square metres, property value in euros):
+- M1, flat, 40, 400,000;
+- M1, outbuilding, no area, 400,000;
+- M2, flat, 60, 540,000;
+- M2, flat, 60, 540,000 (same sale, second plot);
+- M3, flat, 30, 700,000;
+- M3, flat, 35, 700,000;
+- M4, flat, 8, 90,000.
+
+(a) Apply the course's cleaning rules (one row per premises, a single main premises per sale, an area of at least 9 square metres) and say which sales are kept.
+
+(b) Compute the price per square metre of the sales kept and their median.
+
+(c) A naive computation divides the property value of each flat row by its area, then averages. What result does it give, and where does the gap come from?""",
+                 r"""(a) M1 is kept: a single main premises, the flat, the outbuilding remaining included in the price. M2 is kept after removing the repeated row: it is a single sale of a single flat, on two plots. M3 is excluded, because it concerns two flats whose price cannot be split. M4 is excluded, because its area of 8 square metres is below the threshold.
+
+(b) The prices per square metre are:
+\[\dfrac{400\,000}{40}=10\,000\qquad\dfrac{540\,000}{60}=9\,000\]
+and their median, the average of the two central values of a sample of size two, is 9,500 euros per square metre.
+
+(c) The naive computation covers six flat rows: \(10\,000\), \(9\,000\) twice, \(700\,000/30\approx 23\,333\), \(700\,000/35=20\,000\) and \(90\,000/8=11\,250\). Their mean is about 13,764 euros per square metre, 45% more than the correct median. The gap comes from sale M3, whose total price for two flats is attributed to each, from sale M2 counted twice and from the tiny area of M4."""),
+         titre='nettoyer un extrait de DVF', titre_en='cleaning a DVF extract')
+
+# ---------------------------------------------------------------------------- 5.2.2
+_ajouter('EA.5.2p2',
+         retenir=['La base des DPE de l’ADEME recense les diagnostics réalisés depuis juillet 2021 lors des ventes et des locations : elle décrit les logements diagnostiqués, pas l’ensemble du parc.',
+                  'L’étiquette retient la plus mauvaise des classes énergie et climat ; les logements classés F et G sont des passoires énergétiques, progressivement interdites à la location.',
+                  'Aucun identifiant commun ne relie DVF et les DPE : on les apparie par l’adresse géocodée ou par la BDNB, au prix d’appariements imparfaits dans les immeubles collectifs.'],
+         retenir_en=['ADEME’s DPE database lists the diagnoses carried out since July 2021 at sales and lettings: it describes the diagnosed dwellings, not the whole housing stock.',
+                     'The label is the worse of the energy and climate classes; dwellings rated F and G are energy sieves, gradually banned from letting.',
+                     'No common identifier links DVF and the DPEs: they are matched through the geocoded address or through the BDNB, at the cost of imperfect matches in apartment buildings.'],
+         qcm=[('Dans une ville, 20 % des DPE de logements existants enregistrés depuis 2021 sont classés F ou G. On peut en conclure que :',
+               ['20 % des logements de la ville sont des passoires', '20 % des logements diagnostiqués sont classés F ou G', 'la ville compte moins de passoires que la moyenne', 'les diagnostics sont faux'], 1,
+               'La base ne contient que les logements diagnostiqués, surtout lors de ventes et de locations : pour le parc entier, il faut repondérer.'),
+              ('Le point d’accès `values_agg` de l’API data-fair de l’ADEME renvoie :',
+               ['des lignes de la base', 'des comptages par modalité d’un champ', 'le schéma du jeu', 'un fichier complet'], 1,
+               'Il compte, par exemple, les diagnostics par étiquette pour une commune, sans télécharger les diagnostics eux-mêmes.'),
+              ('Depuis la réforme de juillet 2021, l’étiquette du DPE dépend à la fois de la consommation d’énergie primaire et des émissions de gaz à effet de serre.', VF, 0,
+               'C’est le double seuil : l’étiquette retient la plus mauvaise des deux classes.')],
+         qcm_en=[('In a city, 20% of the DPEs of existing dwellings recorded since 2021 are rated F or G. One can conclude that:',
+                  ['20% of the dwellings of the city are energy sieves', '20% of the diagnosed dwellings are rated F or G', 'the city has fewer energy sieves than average', 'the diagnoses are wrong'], 1,
+                  'The database only contains diagnosed dwellings, mostly at sales and lettings: for the whole stock, reweighting is needed.'),
+                 ('The `values_agg` endpoint of ADEME’s data-fair API returns:',
+                  ['rows of the database', 'counts by category of a field', 'the schema of the dataset', 'a complete file'], 1,
+                  'It counts, for instance, diagnoses by label for a municipality, without downloading the diagnoses themselves.'),
+                 ('Since the July 2021 reform, the DPE label depends both on primary energy consumption and on greenhouse gas emissions.', VF_EN, 0,
+                  'This is the double threshold: the label is the worse of the two classes.')],
+         fin=(r"""Dans une commune fictive, le recensement indique que le parc compte 60 % d'appartements et 40 % de maisons. La base des DPE y contient 2 000 diagnostics : 1 600 d'appartements, dont 10 % classés F ou G, et 400 de maisons, dont 25 % classés F ou G.
+
+(a) Calculer la part des étiquettes F et G parmi les diagnostics.
+
+(b) Repondérer les diagnostics selon la composition du parc et calculer la part estimée des passoires dans l'ensemble des logements.
+
+(c) Quels autres biais la repondération par type de logement ne corrige-t-elle pas ?
+
+(d) Une régression hédonique du logarithme du prix de vente des maisons, appariées à leur DPE, donne un coefficient de \(-0{,}08\) pour l'indicatrice des étiquettes F et G, les autres caractéristiques étant contrôlées. Interpréter ce coefficient.""",
+              r"""(a) Parmi les diagnostics, \(0{,}10\times 1\,600+0{,}25\times 400=160+100=260\) sont classés F ou G, soit :
+\[\dfrac{260}{2\,000}=13~\%\]
+
+(b) En pondérant chaque type par sa part dans le parc :
+\[0{,}6\times 10~\%+0{,}4\times 25~\%=6~\%+10~\%=16~\%\]
+Les maisons, plus souvent des passoires, sont sous-représentées parmi les diagnostics (20 % contre 40 % du parc) : la part brute sous-estime celle du parc.
+
+(c) La repondération ne corrige que la composition par type de logement. Les logements diagnostiqués restent ceux qui ont été vendus ou loués depuis 2021 : les logements qui changent souvent de locataire, ou dont les propriétaires vendent pour éviter des travaux, peuvent différer des autres par leur performance, à type égal. Une repondération plus fine utilise d'autres variables (époque de construction, énergie de chauffage) et un répertoire des logements.
+
+(d) À caractéristiques égales, une maison classée F ou G se vend environ :
+\[\left(e^{-0{,}08}-1\right)\times 100\approx -7{,}7~\%\]
+moins cher qu'une maison mieux classée. C'est une estimation de la décote liée à la mauvaise performance énergétique, appelée valeur verte lorsqu'on la lit du point de vue des logements performants ; elle reste une corrélation, que d'autres caractéristiques inobservées peuvent expliquer en partie."""),
+         fin_en=(r"""In a fictitious municipality, the census shows that the housing stock consists of 60% flats and 40% houses. The DPE database contains 2,000 diagnoses there: 1,600 of flats, of which 10% are rated F or G, and 400 of houses, of which 25% are rated F or G.
+
+(a) Compute the share of F and G labels among the diagnoses.
+
+(b) Reweight the diagnoses according to the composition of the stock and compute the estimated share of energy sieves in all dwellings.
+
+(c) What other biases does reweighting by type of dwelling not correct?
+
+(d) A hedonic regression of the logarithm of the sale price of houses, matched to their DPE, gives a coefficient of \(-0{,}08\) for the indicator of F and G labels, the other characteristics being controlled for. Interpret this coefficient.""",
+                 r"""(a) Among the diagnoses, \(0{,}10\times 1\,600+0{,}25\times 400=160+100=260\) are rated F or G, that is:
+\[\dfrac{260}{2\,000}=13~\%\]
+
+(b) Weighting each type by its share in the stock:
+\[0{,}6\times 10~\%+0{,}4\times 25~\%=6~\%+10~\%=16~\%\]
+Houses, more often energy sieves, are under-represented among the diagnoses (20% against 40% of the stock): the raw share underestimates that of the stock.
+
+(c) Reweighting only corrects the composition by type of dwelling. The diagnosed dwellings remain those sold or let since 2021: dwellings that often change tenants, or whose owners sell to avoid works, may differ from the others in performance, for a given type. A finer reweighting uses other variables (construction period, heating energy) and a register of dwellings.
+
+(d) Other characteristics being equal, a house rated F or G sells for about:
+\[\left(e^{-0{,}08}-1\right)\times 100\approx -7{,}7~\%\]
+less than a better-rated house. This is an estimate of the discount linked to poor energy performance, called the green value when read from the point of view of efficient dwellings; it remains a correlation, which other unobserved characteristics may partly explain."""),
+         titre='repondérer des diagnostics et lire une décote', titre_en='reweighting diagnoses and reading a discount')
+
+# ---------------------------------------------------------------------------- 5.2.3
+_ajouter('EA.5.2p3',
+         retenir=['À Paris, le loyer de référence est fixé chaque année par arrêté, par quartier, taille, époque de construction et type de location ; le loyer majoré, plafond des nouveaux baux, vaut 1,2 fois le loyer de référence.',
+                  'La carte des loyers donne, pour chaque commune, des loyers d’annonce estimés pour des biens types ; ses millésimes ne sont pas comparables entre eux.',
+                  'Les indices Notaires-Insee mesurent les prix des logements anciens à qualité constante par des modèles hédoniques ; leur dernière valeur, provisoire, est révisée.'],
+         retenir_en=['In Paris, the reference rent is set each year by decree, by neighbourhood, size, construction period and type of letting; the increased rent, the ceiling for new leases, is 1.2 times the reference rent.',
+                     'The rent map gives, for each municipality, estimated advertised rents for standard properties; its vintages cannot be compared with each other.',
+                     'The Notaires-Insee indices measure the prices of existing dwellings at constant quality with hedonic models; their last value, provisional, is revised.'],
+         qcm=[('Un studio parisien de 25 mètres carrés a un loyer de référence de 32 euros par mètre carré. Sans complément de loyer, le loyer hors charges d’un nouveau bail ne peut dépasser :',
+               ['800 euros', '960 euros', '560 euros', '1 000 euros'], 1,
+               'Le plafond est le loyer de référence majoré : \\(25\\times 32\\times 1{,}2=960\\) euros par mois.'),
+              ('La carte des loyers du ministère du Logement et de l’ANIL mesure :',
+               ['les loyers payés par les locataires en place', 'des loyers d’annonce estimés pour des biens types', 'les loyers de référence de l’encadrement', 'l’évolution des loyers depuis 2018'], 1,
+               'Ce sont des prédictions d’un modèle estimé sur les annonces, charges comprises, pour des logements non meublés remis en location.'),
+              ('Selon l’Insee, l’indice des prix des logements anciens corrigé des variations saisonnières a baissé d’environ 1,1 % entre le troisième trimestre de 2025 et celui de 2026.', VF, 0,
+               'L’indice passe de 126,8 à 125,4, soit \\(125{,}4/126{,}8-1\\approx -1{,}1~\\%\\), la dernière valeur étant provisoire.')],
+         qcm_en=[('A 25-square-metre Paris studio has a reference rent of 32 euros per square metre. Without a rent supplement, the rent excluding charges of a new lease cannot exceed:',
+                  ['800 euros', '960 euros', '560 euros', '1,000 euros'], 1,
+                  'The ceiling is the increased reference rent: \\(25\\times 32\\times 1{,}2=960\\) euros per month.'),
+                 ('The rent map of the Housing ministry and ANIL measures:',
+                  ['the rents paid by sitting tenants', 'estimated advertised rents for standard properties', 'the reference rents of rent control', 'the change in rents since 2018'], 1,
+                  'They are predictions of a model estimated on advertisements, charges included, for unfurnished dwellings put back on the rental market.'),
+                 ('According to Insee, the seasonally adjusted price index of existing dwellings fell by about 1.1% between the third quarter of 2025 and that of 2026.', VF_EN, 0,
+                  'The index goes from 126.8 to 125.4, that is \\(125{,}4/126{,}8-1\\approx -1{,}1~\\%\\), the last value being provisional.')],
+         fin=(r"""L'indice Notaires-Insee des prix des logements anciens en France métropolitaine, corrigé des variations saisonnières, vaut, d'après la série lue en décembre 2026 : 126,8 aux deuxième et troisième trimestres de 2025, 127,3 au quatrième, puis 127,0, 125,7 et 125,4 aux trois premiers trimestres de 2026, la dernière valeur étant provisoire.
+
+(a) Calculer le glissement annuel des deuxième et troisième trimestres de 2026 et la variation du troisième trimestre de 2026 par rapport au précédent.
+
+(b) La valeur provisoire du troisième trimestre de 2026 est révisée à 125,8. Que devient le glissement annuel ?
+
+(c) On suppose un loyer d'annonce de 25 euros par mètre carré et par mois, charges comprises, pour un appartement parisien acheté au prix médian de 10 116 euros par mètre carré. Calculer le rendement locatif brut et citer trois raisons pour lesquelles il surestime le rendement réel.""",
+              r"""(a) Les glissements annuels valent :
+\[\dfrac{125{,}7}{126{,}8}-1\approx -0{,}87~\%\qquad\dfrac{125{,}4}{126{,}8}-1\approx -1{,}10~\%\]
+et la variation trimestrielle \(125{,}4/125{,}7-1\approx -0{,}24~\%\).
+
+(b) Le glissement devient \(125{,}8/126{,}8-1\approx -0{,}79~\%\) : une révision de 0,4 point d'indice change le glissement de près d'un tiers. D'où la règle de citer une valeur provisoire avec sa date d'extraction.
+
+(c) Le rendement brut vaut :
+\[\dfrac{25\times 12}{10\,116}\approx 2{,}97~\%\]
+Il surestime le rendement réel : le loyer d'annonce comprend les charges récupérables, que le propriétaire ne garde pas ; un loyer d'annonce est en général plus élevé que les loyers des locataires en place, et le logement connaît des périodes de vacance ; le calcul ignore les frais d'acquisition, l'entretien, la taxe foncière et l'impôt sur les revenus fonciers. Il rapproche enfin un loyer de bien type et un prix médian, qui ne portent pas sur le même logement."""),
+         fin_en=(r"""The Notaires-Insee seasonally adjusted price index of existing dwellings in metropolitan France is, according to the series read in December 2026: 126.8 in the second and third quarters of 2025, 127.3 in the fourth, then 127.0, 125.7 and 125.4 in the first three quarters of 2026, the last value being provisional.
+
+(a) Compute the year-on-year change of the second and third quarters of 2026 and the change of the third quarter of 2026 relative to the previous one.
+
+(b) The provisional value of the third quarter of 2026 is revised to 125.8. What does the year-on-year change become?
+
+(c) Assume an advertised rent of 25 euros per square metre per month, charges included, for a Paris flat bought at the median price of 10,116 euros per square metre. Compute the gross rental yield and give three reasons why it overestimates the actual yield.""",
+                 r"""(a) The year-on-year changes are:
+\[\dfrac{125{,}7}{126{,}8}-1\approx -0{,}87~\%\qquad\dfrac{125{,}4}{126{,}8}-1\approx -1{,}10~\%\]
+and the quarterly change \(125{,}4/125{,}7-1\approx -0{,}24~\%\).
+
+(b) The change becomes \(125{,}8/126{,}8-1\approx -0{,}79~\%\): a revision of 0.4 index points changes the year-on-year rate by almost a third. Hence the rule of citing a provisional value with its extraction date.
+
+(c) The gross yield is:
+\[\dfrac{25\times 12}{10\,116}\approx 2{,}97~\%\]
+It overestimates the actual yield: the advertised rent includes recoverable charges, which the owner does not keep; an advertised rent is generally higher than the rents of sitting tenants, and the dwelling goes through vacancy periods; the computation ignores purchase costs, maintenance, property tax and income tax on rents. It also compares the rent of a standard property with a median price, which do not concern the same dwelling."""),
+         titre='glissements, révisions et rendement locatif', titre_en='year-on-year changes, revisions and rental yield')
+
+# ---------------------------------------------------------------------------- 5.3.1
+_ajouter('EA.5.3p1',
+         retenir=['Yahoo Finance donne gratuitement des cours quotidiens (ouverture, extrêmes, clôture, volume) sans API officielle : l’accès passe par le module yfinance et peut se rompre sans préavis.',
+                  'Ces données sont agrégées (ni carnet d’ordres, ni prix acheteur et vendeur, donc pas de spread), souvent différées et révisées : elles ne suffisent pas pour évaluer une stratégie de négociation.',
+                  'On conserve une copie datée des données, on contrôle les jours manquants, les variations extrêmes et les volumes nuls, et l’on confronte quelques valeurs à une source officielle.'],
+         retenir_en=['Yahoo Finance provides free daily prices (open, extremes, close, volume) without an official API: access goes through the yfinance module and can break without notice.',
+                     'These data are aggregated (neither order book nor bid and ask prices, hence no spread), often delayed and revised: they are not enough to evaluate a trading strategy.',
+                     'A dated copy of the data is kept, missing days, extreme changes and zero volumes are checked, and a few values are compared with an official source.'],
+         qcm=[('Une stratégie qui achète et vend chaque jour un titre peu liquide est testée sur les cours de clôture de Yahoo Finance. Sa performance est probablement :',
+               ['sous-estimée', 'surestimée, car le spread et les frais sont ignorés', 'exacte', 'impossible à calculer'], 1,
+               'Chaque aller-retour coûte au moins le spread, que les cours de clôture ne donnent pas ; le coût est d’autant plus lourd que la stratégie négocie souvent.'),
+              ('Le cours ajusté sert à :', ['corriger les erreurs de saisie', 'mesurer la rentabilité totale, dividendes et divisions d’actions compris', 'convertir les cours en euros', 'supprimer les jours fériés'], 1,
+               'Il corrige rétroactivement les cours passés, si bien que son taux de variation inclut les dividendes versés.'),
+              ('Une étude limitée aux entreprises encore cotées aujourd’hui surestime en général les rentabilités passées.', VF, 0,
+               'C’est le biais du survivant : les entreprises disparues, souvent après de mauvaises performances, sont absentes de l’échantillon.')],
+         qcm_en=[('A strategy that buys and sells an illiquid stock every day is tested on Yahoo Finance closing prices. Its performance is probably:',
+                  ['underestimated', 'overestimated, because the spread and fees are ignored', 'exact', 'impossible to compute'], 1,
+                  'Each round trip costs at least the spread, which closing prices do not give; the cost is all the heavier as the strategy trades often.'),
+                 ('The adjusted price is used to:', ['correct input errors', 'measure the total return, dividends and stock splits included', 'convert prices into euros', 'remove public holidays'], 1,
+                  'It retroactively corrects past prices, so that its rate of change includes the dividends paid.'),
+                 ('A study limited to companies still listed today generally overestimates past returns.', VF_EN, 0,
+                  'This is survivorship bias: companies that have disappeared, often after poor performance, are missing from the sample.')],
+         fin=(r"""Une stratégie testée sur les cours de clôture d'un titre gagne 15 % par an avant coûts. Elle réalise 200 allers-retours par an ; le spread moyen du titre vaut 10 points de base, et le courtier prélève 5 points de base à chaque achat et à chaque vente.
+
+(a) Expliquer pourquoi chaque aller-retour coûte au moins le spread, et calculer le coût annuel total de la stratégie.
+
+(b) Que devient sa performance nette ?
+
+(c) Une action vaut 100 euros la veille du détachement d'un dividende de 2 euros, et 98 euros le lendemain, sans autre variation. Calculer la rentabilité de la journée sur le cours brut et sur le cours ajusté, sachant que l'ajustement multiplie les cours antérieurs au détachement par \(98/100\).""",
+              r"""(a) On achète au prix vendeur et l'on revend au prix acheteur : l'aller-retour coûte l'écart entre les deux, soit le spread, en plus des frais. Chaque aller-retour coûte donc \(10+2\times 5=20\) points de base, soit 0,20 %, et la stratégie paie chaque année :
+\[200\times 0{,}20~\%=40~\%\]
+
+(b) La performance nette vaut environ \(15~\%-40~\%=-25~\%\) par an : la stratégie, gagnante sur les cours de clôture, perd de l'argent une fois les coûts pris en compte. Plus une stratégie négocie souvent, plus ce calcul est décisif, et il exige des données de prix acheteur et vendeur que Yahoo Finance ne fournit pas.
+
+(c) Sur le cours brut, la rentabilité vaut \(98/100-1=-2~\%\), alors que l'actionnaire n'a rien perdu : il a reçu 2 euros de dividende. Sur le cours ajusté, le cours de la veille devient \(100\times 98/100=98\), et la rentabilité vaut 0 % : le cours ajusté mesure la rentabilité totale."""),
+         fin_en=(r"""A strategy tested on the closing prices of a stock earns 15% a year before costs. It makes 200 round trips a year; the average spread of the stock is 10 basis points, and the broker charges 5 basis points on each purchase and each sale.
+
+(a) Explain why each round trip costs at least the spread, and compute the total annual cost of the strategy.
+
+(b) What does its net performance become?
+
+(c) A share is worth 100 euros the day before a dividend of 2 euros goes ex, and 98 euros the next day, with no other change. Compute the return of the day on the raw price and on the adjusted price, knowing that the adjustment multiplies the prices before the ex-date by \(98/100\).""",
+                 r"""(a) One buys at the ask and sells back at the bid: the round trip costs the gap between the two, that is the spread, on top of the fees. Each round trip therefore costs \(10+2\times 5=20\) basis points, that is 0.20%, and the strategy pays each year:
+\[200\times 0{,}20~\%=40~\%\]
+
+(b) The net performance is about \(15~\%-40~\%=-25~\%\) a year: the strategy, a winner on closing prices, loses money once costs are taken into account. The more often a strategy trades, the more decisive this computation is, and it requires bid and ask price data that Yahoo Finance does not provide.
+
+(c) On the raw price, the return is \(98/100-1=-2~\%\), although the shareholder has lost nothing: they received a 2-euro dividend. On the adjusted price, the previous day's price becomes \(100\times 98/100=98\), and the return is 0%: the adjusted price measures the total return."""),
+         titre='le coût caché d’une stratégie et le cours ajusté', titre_en='the hidden cost of a strategy and the adjusted price')
+
+# ---------------------------------------------------------------------------- 5.3.2
+_ajouter('EA.5.3p2',
+         retenir=['L’API de marché de Binance, ouverte sans compte, donne les bougies, le carnet d’ordres et les transactions, dans la limite de 6 000 unités de poids par minute et par adresse IP ; les horodatages sont en millisecondes, en temps universel.',
+                  'Le spread se lit dans le carnet d’ordres ; le coût réel d’un ordre dépend aussi de la profondeur du carnet, donc de la taille de l’ordre.',
+                  'Un cryptoactif n’a pas un prix unique : chaque plateforme et chaque paire ont le leur, et la liquidité se concentre sur quelques paires.'],
+         retenir_en=['Binance’s market data API, open without an account, provides candles, the order book and trades, within a limit of 6,000 weight units per minute and per IP address; timestamps are in milliseconds, in universal time.',
+                     'The spread is read in the order book; the actual cost of an order also depends on the depth of the book, hence on the size of the order.',
+                     'A crypto-asset does not have a single price: each platform and each pair has its own, and liquidity is concentrated on a few pairs.'],
+         qcm=[('Le meilleur prix acheteur vaut 44 898,36 euros et le meilleur prix vendeur 44 900,94 euros. Le spread vaut environ :',
+               ['0,57 point de base', '5,7 points de base', '2,58 points de base', '0,057 point de base'], 0,
+               'L’écart de 2,58 euros, rapporté au cours moyen de 44 899,65 euros, vaut \\(10\\,000\\times 2{,}58/44\\,899{,}65\\approx 0{,}57\\) point de base.'),
+              ('Les horodatages renvoyés par l’API de Binance sont exprimés :',
+               ['en secondes, heure de Paris', 'en millisecondes, en temps universel', 'en jours depuis 1970', 'en minutes, heure de New York'], 1,
+               'On les convertit avec `pd.to_datetime(..., unit="ms")` ; une bougie quotidienne commence à minuit en temps universel.'),
+              ('Avec un spread de 0,57 point de base, on peut acheter n’importe quelle quantité de bitcoins à un prix supérieur d’au plus 0,29 point de base au cours moyen.', VF, 1,
+               'Le spread ne vaut que pour la quantité disponible au meilleur prix ; un ordre plus gros remonte le carnet et paie des prix moins favorables.')],
+         qcm_en=[('The best bid is 44,898.36 euros and the best ask 44,900.94 euros. The spread is about:',
+                  ['0.57 basis point', '5.7 basis points', '2.58 basis points', '0.057 basis point'], 0,
+                  'The gap of 2.58 euros, relative to the mid price of 44,899.65 euros, is \\(10\\,000\\times 2{,}58/44\\,899{,}65\\approx 0{,}57\\) basis point.'),
+                 ('The timestamps returned by the Binance API are expressed:',
+                  ['in seconds, Paris time', 'in milliseconds, in universal time', 'in days since 1970', 'in minutes, New York time'], 1,
+                  'They are converted with `pd.to_datetime(..., unit="ms")`; a daily candle starts at midnight universal time.'),
+                 ('With a spread of 0.57 basis point, any quantity of bitcoins can be bought at a price at most 0.29 basis point above the mid price.', VF_EN, 1,
+                  'The spread only holds for the quantity available at the best price; a larger order walks up the book and pays less favourable prices.')],
+         fin=(r"""Un instantané du carnet d'ordres de la paire BTCEUR, relevé le 9 décembre 2026, donne les cinq meilleurs ordres de vente suivants (prix en euros, quantité en bitcoins) : 44 900,94 et 0,00012 ; 44 903,18 et 0,01242 ; 44 908,87 et 0,00017 ; 44 913,38 et 0,00017 ; 44 917,88 et 0,00060. Le meilleur prix acheteur vaut 44 898,36 euros.
+
+(a) Calculer le coût total et le prix moyen d'un achat de 0,01 bitcoin, puis l'écart de ce prix moyen au cours moyen, en points de base.
+
+(b) Peut-on acheter 0,0135 bitcoin dans les cinq premiers niveaux du carnet ? Que faut-il faire pour connaître le coût d'un tel ordre ?
+
+(c) Les cours de clôture quotidiens du bitcoin en euros valent 54 917,86 euros le 1er décembre, 54 286,25 le 2, 48 793,82 le 3, 42 061,31 le 4 et 39 891,23 le 5. Calculer les rentabilités logarithmiques des 3 et 4 décembre, puis la rentabilité logarithmique et la rentabilité simple du 1er au 5 décembre.""",
+              r"""(a) Le premier niveau fournit 0,00012 bitcoin à 44 900,94 euros, soit 5,39 euros ; il faut prendre les 0,00988 bitcoin restants au deuxième niveau, à 44 903,18 euros, soit 443,64 euros. Le coût total vaut 449,03 euros, et le prix moyen :
+\[\dfrac{449{,}03}{0{,}01}\approx 44\,903{,}15\text{ euros}\]
+Le cours moyen valant \((44\,898{,}36+44\,900{,}94)/2=44\,899{,}65\) euros, l'écart vaut :
+\[10\,000\times\dfrac{44\,903{,}15-44\,899{,}65}{44\,899{,}65}\approx 0{,}78\text{ point de base}\]
+soit plus que le demi-spread de 0,29 point de base.
+
+(b) Les cinq premiers niveaux totalisent \(0{,}00012+0{,}01242+0{,}00017+0{,}00017+0{,}00060=0{,}01348\) bitcoin, moins que 0,0135. Il faut demander un carnet plus profond (paramètre `limit` de 100 niveaux, par exemple, pour un poids de 5) et le remonter jusqu'à la quantité voulue. Le prix du carnet change d'ailleurs à chaque instant : l'ordre réellement exécuté peut coûter davantage.
+
+(c) Les rentabilités logarithmiques valent :
+\[\ln\dfrac{48\,793{,}82}{54\,286{,}25}\approx -10{,}67~\%\qquad\ln\dfrac{42\,061{,}31}{48\,793{,}82}\approx -14{,}85~\%\]
+Du 1er au 5 décembre, la rentabilité logarithmique, somme des rentabilités logarithmiques quotidiennes, et la rentabilité simple valent :
+\[\ln\dfrac{39\,891{,}23}{54\,917{,}86}\approx -31{,}97~\%\qquad\dfrac{39\,891{,}23}{54\,917{,}86}-1\approx -27{,}36~\%\]
+Les deux mesures s'écartent nettement lorsque les variations sont fortes."""),
+         fin_en=(r"""A snapshot of the BTCEUR order book, taken on 9 December 2026, gives the following five best sell orders (price in euros, quantity in bitcoins): 44,900.94 and 0.00012; 44,903.18 and 0.01242; 44,908.87 and 0.00017; 44,913.38 and 0.00017; 44,917.88 and 0.00060. The best bid is 44,898.36 euros.
+
+(a) Compute the total cost and the average price of a purchase of 0.01 bitcoin, then the gap between this average price and the mid price, in basis points.
+
+(b) Can 0.0135 bitcoin be bought within the first five levels of the book? What must be done to know the cost of such an order?
+
+(c) The daily closing prices of bitcoin in euros are 54,917.86 euros on 1 December, 54,286.25 on the 2nd, 48,793.82 on the 3rd, 42,061.31 on the 4th and 39,891.23 on the 5th. Compute the log returns of 3 and 4 December, then the log return and the simple return from 1 to 5 December.""",
+                 r"""(a) The first level provides 0.00012 bitcoin at 44,900.94 euros, that is 5.39 euros; the remaining 0.00988 bitcoin must be taken at the second level, at 44,903.18 euros, that is 443.64 euros. The total cost is 449.03 euros, and the average price:
+\[\dfrac{449{,}03}{0{,}01}\approx 44\,903{,}15\text{ euros}\]
+The mid price being \((44\,898{,}36+44\,900{,}94)/2=44\,899{,}65\) euros, the gap is:
+\[10\,000\times\dfrac{44\,903{,}15-44\,899{,}65}{44\,899{,}65}\approx 0{,}78\text{ basis point}\]
+that is more than the half-spread of 0.29 basis point.
+
+(b) The first five levels total exactly 0.01348 bitcoin, less than 0.0135. A deeper book must be requested (`limit` parameter of 100 levels, for example, for a weight of 5) and walked up to the desired quantity. The book also changes at every moment: the order actually executed may cost more.
+
+(c) The log returns are:
+\[\ln\dfrac{48\,793{,}82}{54\,286{,}25}\approx -10{,}67~\%\qquad\ln\dfrac{42\,061{,}31}{48\,793{,}82}\approx -14{,}85~\%\]
+From 1 to 5 December, the log return, the sum of the daily log returns, and the simple return are:
+\[\ln\dfrac{39\,891{,}23}{54\,917{,}86}\approx -31{,}97~\%\qquad\dfrac{39\,891{,}23}{54\,917{,}86}-1\approx -27{,}36~\%\]
+The two measures differ markedly when changes are large."""),
+         titre='remonter un carnet d’ordres et mesurer une chute', titre_en='walking up an order book and measuring a fall')
+
+# ---------------------------------------------------------------------------- 5.3.3
+_ajouter('EA.5.3p3',
+         retenir=['La BCE diffuse sans compte ses séries au format SDMX : taux de change de référence (flux EXR), relevés vers 14 h 15, et €STR (flux EST), publié chaque jour ouvré à 8 heures.',
+                  'Les séries de FRED se téléchargent en CSV sans compte, alors que son API exige une clef ; une valeur manquante un jour férié se traite avant tout calcul de variation.',
+                  'Plusieurs sources exigent un compte (API Sirene, API de Météo-France, API de la Banque de France) ou un abonnement (données de marché professionnelles) ; les données individuelles confidentielles passent par le CASD.'],
+         retenir_en=['The ECB distributes its series without an account in SDMX format: reference exchange rates (EXR dataflow), set around 14:15, and the €STR (EST dataflow), published every business day at 8:00.',
+                     'FRED series can be downloaded as CSV without an account, whereas its API requires a key; a missing value on a public holiday is dealt with before any computation of changes.',
+                     'Several sources require an account (Sirene API, Météo-France API, Banque de France API) or a subscription (professional market data); confidential individual data go through the CASD.'],
+         qcm=[('Le rendement des emprunts d’État américains à dix ans passe de 4,91 % à 5,15 %. Il a augmenté de :',
+               ['0,24 point de base', '24 points de base', '4,9 %', '2,4 points de base'], 1,
+               'Une variation de 0,24 point de pourcentage vaut 24 points de base, un point de base valant un centième de point de pourcentage.'),
+              ('Le taux de change de référence de la BCE est relevé :',
+               ['à minuit en temps universel', 'vers 14 h 15, heure d’Europe centrale', 'à l’ouverture de la bourse de Francfort', 'en continu'], 1,
+               'Il ne coïncide donc ni avec les cours de clôture des places financières, ni avec ceux des plateformes de cryptoactifs.'),
+              ('L’€STR est le taux auquel la Banque centrale européenne prête aux banques.', VF, 1,
+               'C’est un taux de marché : le taux moyen auquel les banques de la zone euro empruntent au jour le jour sans garantie, calculé et publié par la BCE.')],
+         qcm_en=[('The yield on ten-year US Treasury bonds goes from 4.91% to 5.15%. It has risen by:',
+                  ['0.24 basis point', '24 basis points', '4.9%', '2.4 basis points'], 1,
+                  'A change of 0.24 percentage point is 24 basis points, one basis point being a hundredth of a percentage point.'),
+                 ('The ECB reference exchange rate is set:',
+                  ['at midnight universal time', 'around 14:15 Central European time', 'at the opening of the Frankfurt stock exchange', 'continuously'], 1,
+                  'It therefore coincides neither with the closing prices of financial centres nor with those of crypto-asset platforms.'),
+                 ('The €STR is the rate at which the European Central Bank lends to banks.', VF_EN, 1,
+                  'It is a market rate: the average rate at which euro area banks borrow overnight unsecured, calculated and published by the ECB.')],
+         fin=(r"""La série DGS10 de FRED, téléchargée en décembre 2026, donne le rendement des emprunts d'État américains à dix ans, en pourcentage : 4,91 le 2 novembre 2026, 4,95 le 3, 4,90 le 4, 4,84 le 5, 4,86 le 6, 4,88 le 9, 4,98 le 10, une valeur manquante le 11, 5,10 le 12 et 5,15 le 13.
+
+(a) Calculer, en points de base, les variations quotidiennes du 3 au 10 novembre.
+
+(b) Quelle variation attribuer au 12 novembre ? Comparer trois traitements de la valeur manquante : la supprimer, la remplacer par la valeur précédente, la remplacer par zéro.
+
+(c) Calculer la variation totale du 2 au 13 novembre et la variation moyenne par jour de marché.""",
+              r"""(a) Les variations valent \(+4\), \(-5\), \(-6\), \(+2\), \(+2\) et \(+10\) points de base les 3, 4, 5, 6, 9 et 10 novembre ; les 7 et 8 novembre sont un samedi et un dimanche, sans cotation.
+
+(b) Le 11 novembre, jour du Veterans Day, le marché obligataire américain est fermé. En supprimant la valeur manquante, la variation du 12 novembre se calcule par rapport au 10 : \(5{,}10-4{,}98=0{,}12\), soit \(+12\) points de base. La remplacer par la valeur précédente donne une variation nulle le 11, puis la même hausse de 12 points de base le 12 : le résultat est identique, au prix d'une journée fictive. La remplacer par zéro est absurde : le taux tomberait à 0 % le 11 novembre, avec des variations de \(-498\) puis \(+510\) points de base.
+
+(c) La variation totale vaut \(5{,}15-4{,}91=0{,}24\), soit 24 points de base, sur neuf jours de marché, donc huit variations quotidiennes : en moyenne 3 points de base par jour de marché."""),
+         fin_en=(r"""The FRED series DGS10, downloaded in December 2026, gives the yield on ten-year US Treasury bonds, in per cent: 4.91 on 2 November 2026, 4.95 on the 3rd, 4.90 on the 4th, 4.84 on the 5th, 4.86 on the 6th, 4.88 on the 9th, 4.98 on the 10th, a missing value on the 11th, 5.10 on the 12th and 5.15 on the 13th.
+
+(a) Compute, in basis points, the daily changes from 3 to 10 November.
+
+(b) What change should be attributed to 12 November? Compare three treatments of the missing value: dropping it, replacing it with the previous value, replacing it with zero.
+
+(c) Compute the total change from 2 to 13 November and the average change per market day.""",
+                 r"""(a) The changes are \(+4\), \(-5\), \(-6\), \(+2\), \(+2\) and \(+10\) basis points on 3, 4, 5, 6, 9 and 10 November; 7 and 8 November are a Saturday and a Sunday, without quotes.
+
+(b) On 11 November, Veterans Day, the US bond market is closed. Dropping the missing value, the change of 12 November is computed relative to the 10th: \(5{,}10-4{,}98=0{,}12\), that is \(+12\) basis points. Replacing it with the previous value gives a zero change on the 11th, then the same 12-basis-point rise on the 12th: the result is identical, at the cost of a fictitious day. Replacing it with zero is absurd: the rate would fall to 0% on 11 November, with changes of \(-498\) then \(+510\) basis points.
+
+(c) The total change is \(5{,}15-4{,}91=0{,}24\), that is 24 basis points, over nine market days, hence eight daily changes: on average 3 basis points per market day."""),
+         titre='variations de taux et jours fériés', titre_en='rate changes and public holidays')
+
+# ---------------------------------------------------------------------------- 5.4.1
+_ajouter('EA.5.4p1',
+         retenir=['Chaque série de la Banque de données macroéconomiques a un identifiant, l’idbank ; on vérifie la date de sa dernière observation, car les séries s’arrêtent lors des changements de base ou de nomenclature.',
+                  'Melodi donne accès aux jeux détaillés de l’Insee par une API (20 appels par seconde, 10 000 lignes par réponse) ou par des fichiers complets ; les codes géographiques se lisent comme du texte.',
+                  'L’API de recherche d’entreprises, ouverte sans compte, interroge le répertoire Sirene ; une recherche par nom est approximative, et l’on identifie une entreprise par son numéro Siren.'],
+         retenir_en=['Each series of the Macroeconomic Database has an identifier, the idbank; the date of its last observation is checked, because series stop when the base year or the classification changes.',
+                     'Melodi gives access to Insee’s detailed datasets through an API (20 calls per second, 10,000 rows per response) or through complete files; geographic codes are read as text.',
+                     'The company search API, open without an account, queries the Sirene register; a search by name is approximate, and a company is identified by its Siren number.'],
+         qcm=[('Une série de la BDM a sa dernière observation en décembre 2025, alors que l’on est en décembre 2026 et que l’indicateur est mensuel. La cause la plus probable est que :',
+               ['l’Insee a cessé de calculer cet indicateur', 'la série a été arrêtée et remplacée par une nouvelle série', 'le serveur est en panne', 'la requête est mal formée'], 1,
+               'Le titre de la série le dit souvent (« séries arrêtées ») : il faut chercher la série qui la remplace.'),
+              ('Le code de la commune 2A004, en Corse-du-Sud, est lu par un programme qui devine le type des colonnes à partir des premières lignes, toutes numériques. Il en résulte :',
+               ['une erreur de lecture ou une valeur manquante', 'un code correct', 'un code arrondi à 2004', 'aucune conséquence'], 0,
+               'D’où la règle de déclarer les colonnes de codes comme du texte.'),
+              ('La recherche « la poste » dans l’API de recherche d’entreprises ne renvoie que la société La Poste.', VF, 1,
+               'Elle renvoie aussi d’autres entreprises de même nom, et le nombre de résultats est plafonné à 10 000.')],
+         qcm_en=[('A series of the Macroeconomic Database has its last observation in December 2025, whereas it is December 2026 and the indicator is monthly. The most likely cause is that:',
+                  ['Insee has stopped computing this indicator', 'the series has been discontinued and replaced by a new series', 'the server is down', 'the request is malformed'], 1,
+                  'The title of the series often says so (“discontinued series”): the series replacing it must be found.'),
+                 ('The code of the municipality 2A004, in Corse-du-Sud, is read by a program that guesses column types from the first rows, all numeric. The result is:',
+                  ['a reading error or a missing value', 'a correct code', 'a code rounded to 2004', 'no consequence'], 0,
+                  'Hence the rule of declaring code columns as text.'),
+                 ('Searching for “la poste” in the company search API only returns the company La Poste.', VF_EN, 1,
+                  'It also returns other companies with the same name, and the number of results is capped at 10,000.')],
+         fin=(r"""La série de l'indice des prix à la consommation en base 2015, ensemble hors tabac, s'arrête en décembre 2025 à 119,76 ; elle valait 119,89 en octobre 2025. On suppose qu'une nouvelle série, publiée sur une autre base, vaut 100,60 en décembre 2025 et 101,20 en octobre 2026.
+
+(a) Calculer le coefficient de raccordement qui exprime la nouvelle série dans la base de l'ancienne, en décembre 2025.
+
+(b) En déduire la valeur raccordée d'octobre 2026 et le glissement annuel des prix entre octobre 2025 et octobre 2026.
+
+(c) Pourquoi ce raccordement reste-t-il une approximation lorsque la nouvelle série repose aussi sur une nouvelle nomenclature ?
+
+(d) Le jeu des populations historiques de Melodi comptait 813 234 observations. Combien de requêtes l'API, limitée à 10 000 lignes par réponse, demanderait-elle pour l'obtenir en entier, et quelle durée minimale avec 20 appels par seconde ? Quelle solution est préférable ?""",
+              r"""(a) Le coefficient de raccordement rapporte les deux séries au mois commun :
+\[\dfrac{119{,}76}{100{,}60}\approx 1{,}1905\]
+
+(b) La valeur raccordée d'octobre 2026 vaut \(101{,}20\times 1{,}1905\approx 120{,}47\), et le glissement annuel :
+\[\dfrac{120{,}47}{119{,}89}-1\approx 0{,}48~\%\]
+
+(c) Le raccordement suppose que les deux séries auraient évolué de la même façon après décembre 2025. Une nouvelle nomenclature change la composition et la pondération des produits, si bien que les deux indices peuvent diverger même à prix inchangés. Lorsque les deux séries sont publiées sur une période commune, on vérifie leur proximité ; sinon, on signale le raccordement dans l'étude.
+
+(d) Il faudrait \(\lceil 813\,234/10\,000\rceil=82\) requêtes, soit au moins \(82/20\approx 4\) secondes avec 20 appels par seconde, sans compter les pauses imposées en cas de code 429. Le fichier complet, obtenu en une seule requête, est préférable : il évite la pagination et les risques d'interruption."""),
+         fin_en=(r"""The consumer price index series in base 2015, all items excluding tobacco, stops in December 2025 at 119.76; it was 119.89 in October 2025. Assume that a new series, published on another base, is 100.60 in December 2025 and 101.20 in October 2026.
+
+(a) Compute the linking coefficient that expresses the new series in the base of the old one, in December 2025.
+
+(b) Deduce the linked value of October 2026 and the year-on-year change in prices between October 2025 and October 2026.
+
+(c) Why does this link remain an approximation when the new series also rests on a new classification?
+
+(d) Melodi's historical populations dataset had 813,234 observations. How many requests would the API, limited to 10,000 rows per response, need to obtain it in full, and what minimum duration with 20 calls per second? Which solution is preferable?""",
+                 r"""(a) The linking coefficient relates the two series in the common month:
+\[\dfrac{119{,}76}{100{,}60}\approx 1{,}1905\]
+
+(b) The linked value of October 2026 is \(101{,}20\times 1{,}1905\approx 120{,}47\), and the year-on-year change:
+\[\dfrac{120{,}47}{119{,}89}-1\approx 0{,}48~\%\]
+
+(c) Linking assumes that the two series would have moved in the same way after December 2025. A new classification changes the composition and weighting of products, so the two indices may diverge even with unchanged prices. When both series are published over a common period, their closeness is checked; otherwise, the link is reported in the study.
+
+(d) It would take \(\lceil 813\,234/10\,000\rceil=82\) requests, that is at least \(82/20\approx 4\) seconds with 20 calls per second, not counting the pauses imposed in case of code 429. The complete file, obtained in a single request, is preferable: it avoids pagination and the risk of interruptions."""),
+         titre='raccorder une série arrêtée', titre_en='linking a discontinued series')
+
+# ---------------------------------------------------------------------------- 5.4.2
+_ajouter('EA.5.4p2',
+         retenir=['Eurostat diffuse ses jeux au format JSON-stat : la position de chaque valeur se calcule à partir de l’ordre et de la taille des dimensions, la dernière variant le plus vite.',
+                  'Les codes des jeux changent : une requête sur un jeu arrêté ne renvoie pas d’erreur, seulement aucune donnée récente.',
+                  'L’OCDE limite son API à 60 téléchargements par heure ; la Banque mondiale pagine ses réponses ; le FMI sert ses bases par une API SDMX 3.0 sans authentification depuis 2025.'],
+         retenir_en=['Eurostat distributes its datasets in JSON-stat format: the position of each value is computed from the order and size of the dimensions, the last one varying fastest.',
+                     'Dataset codes change: a request on a discontinued dataset returns no error, only no recent data.',
+                     'The OECD limits its API to 60 downloads per hour; the World Bank paginates its responses; the IMF has served its databases through an SDMX 3.0 API without authentication since 2025.'],
+         qcm=[('Un jeu JSON-stat a deux dimensions, geo puis time, de tailles 3 et 12. La valeur de position 14 correspond à :',
+               ['la deuxième modalité de geo et la troisième de time', 'la troisième modalité de geo et la deuxième de time', 'la première modalité de geo et la quinzième de time', 'la deuxième modalité de geo et la cinquième de time'], 0,
+               'On a \\(14=1\\times 12+2\\) : la modalité d’indice 1 de geo (la deuxième) et celle d’indice 2 de time (la troisième).'),
+              ('En 2024, le PIB par habitant en dollars constants vaut 39 683 dollars en France et 44 028 dollars en Allemagne. La France se situe environ :',
+               ['10 % au-dessous de l’Allemagne', '11 % au-dessus de l’Allemagne', '4 % au-dessous de l’Allemagne', '90 % au-dessous de l’Allemagne'], 0,
+               'On a \\(39\\,683/44\\,028-1\\approx -9{,}9~\\%\\).'),
+              ('Une requête sur un jeu d’Eurostat arrêté renvoie toujours un message d’erreur.', VF, 1,
+               'Le jeu `prc_hicp_manr` répond encore, avec des données arrêtées en 2025 : seule la vérification de la dernière période révèle le problème.')],
+         qcm_en=[('A JSON-stat dataset has two dimensions, geo then time, of sizes 3 and 12. The value at position 14 corresponds to:',
+                  ['the second category of geo and the third of time', 'the third category of geo and the second of time', 'the first category of geo and the fifteenth of time', 'the second category of geo and the fifth of time'], 0,
+                  'We have \\(14=1\\times 12+2\\): the category with index 1 of geo (the second) and that with index 2 of time (the third).'),
+                 ('In 2024, GDP per capita in constant dollars is 39,683 dollars in France and 44,028 dollars in Germany. France stands about:',
+                  ['10% below Germany', '11% above Germany', '4% below Germany', '90% below Germany'], 0,
+                  'We have \\(39\\,683/44\\,028-1\\approx -9{,}9~\\%\\).'),
+                 ('A request on a discontinued Eurostat dataset always returns an error message.', VF_EN, 1,
+                  'The `prc_hicp_manr` dataset still answers, with data stopping in 2025: only checking the last period reveals the problem.')],
+         fin=(r"""Une réponse JSON-stat fictive d'Eurostat a pour dimensions, dans l'ordre, unit, geo et time, de tailles 1, 2 et 3 ; geo a pour modalités DE (indice 0) et FR (indice 1), time a pour modalités 2026-01, 2026-02 et 2026-03 (indices 0 à 2). Le dictionnaire des valeurs est \(\{0: 6{,}3;\ 1: 6{,}4;\ 2: 6{,}4;\ 3: 7{,}6;\ 5: 7{,}5\}\).
+
+(a) Attribuer chaque valeur à un pays et un mois.
+
+(b) Que signifie l'absence de la position 4 ?
+
+(c) La Banque mondiale renvoie 50 observations par page par défaut. Combien de pages faut-il pour un indicateur demandé pour 217 économies sur 10 années, avec le réglage par défaut puis avec `per_page=1000` ?""",
+              r"""(a) La position vaut \(\text{unit}\times 6+\text{geo}\times 3+\text{time}\), avec unit nul : les positions 0, 1 et 2 sont l'Allemagne en janvier, février et mars 2026 (6,3, 6,4 et 6,4) ; les positions 3 et 5 sont la France en janvier (7,6) et en mars (7,5).
+
+(b) La position 4 correspondrait à la France en février 2026 : la valeur est manquante, par exemple parce qu'elle n'est pas encore publiée ou qu'elle est confidentielle. Le format JSON-stat omet simplement les positions sans valeur, ce que le programme du cours gère en ne parcourant que les positions présentes.
+
+(c) La requête porte sur \(217\times 10=2\,170\) observations au plus : il faut \(\lceil 2\,170/50\rceil=44\) pages par défaut, et \(\lceil 2\,170/1\,000\rceil=3\) pages avec `per_page=1000`. Augmenter la taille des pages divise le nombre de requêtes par près de quinze."""),
+         fin_en=(r"""A fictitious Eurostat JSON-stat response has as dimensions, in order, unit, geo and time, of sizes 1, 2 and 3; geo has categories DE (index 0) and FR (index 1), time has categories 2026-01, 2026-02 and 2026-03 (indices 0 to 2). The dictionary of values is \(\{0: 6{,}3;\ 1: 6{,}4;\ 2: 6{,}4;\ 3: 7{,}6;\ 5: 7{,}5\}\).
+
+(a) Attribute each value to a country and a month.
+
+(b) What does the absence of position 4 mean?
+
+(c) The World Bank returns 50 observations per page by default. How many pages are needed for an indicator requested for 217 economies over 10 years, with the default setting and then with `per_page=1000`?""",
+                 r"""(a) The position is \(\text{unit}\times 6+\text{geo}\times 3+\text{time}\), with unit zero: positions 0, 1 and 2 are Germany in January, February and March 2026 (6.3, 6.4 and 6.4); positions 3 and 5 are France in January (7.6) and March (7.5).
+
+(b) Position 4 would correspond to France in February 2026: the value is missing, for example because it is not yet published or is confidential. The JSON-stat format simply omits positions without a value, which the course's program handles by going only through the positions present.
+
+(c) The request covers at most \(217\times 10=2\,170\) observations: \(\lceil 2\,170/50\rceil=44\) pages are needed by default, and \(\lceil 2\,170/1\,000\rceil=3\) pages with `per_page=1000`. Increasing the page size divides the number of requests by almost fifteen."""),
+         titre='décoder une réponse JSON-stat et paginer', titre_en='decoding a JSON-stat response and paginating')
+
+# ---------------------------------------------------------------------------- 5.4.3
+_ajouter('EA.5.4p3',
+         retenir=['Les portails Opendatasoft (Ville de Paris, ministères économiques, réseaux d’énergie) agrègent les données sur le serveur avec select et group_by, et exportent les jeux complets en CSV ou en Parquet.',
+                  'Les flux en temps réel (Vélib’, carburants, électricité) n’ont pas d’historique : pour étudier leur évolution, on les interroge à intervalles réguliers et l’on accumule les réponses.',
+                  'Les données d’électricité passent du temps réel au consolidé, puis au définitif : une étude précise le statut des données utilisées.'],
+         retenir_en=['Opendatasoft portals (City of Paris, economic ministries, energy networks) aggregate data on the server with select and group_by, and export complete datasets as CSV or Parquet.',
+                     'Real-time feeds (Vélib’, fuels, electricity) have no history: to study how they change, they are queried at regular intervals and the responses accumulated.',
+                     'Electricity data move from real time to consolidated, then to final: a study states the status of the data used.'],
+         qcm=[('Pour connaître le nombre total de passages enregistrés par chaque compteur de vélos parisien sur treize mois, le plus économe est :',
+               ['télécharger tous les comptages horaires, puis les sommer', 'demander au serveur une agrégation avec group_by', 'interroger chaque compteur heure par heure', 'utiliser le jeu historique depuis 2016'], 1,
+               'Seuls les totaux transitent alors par le réseau, au lieu de plusieurs millions de comptages horaires.'),
+              ('On veut étudier la disponibilité des vélos Vélib’ au cours de la journée. Il faut :',
+               ['télécharger l’historique du flux GBFS', 'interroger le flux à intervalles réguliers et accumuler les réponses', 'utiliser les comptages de vélos', 'utiliser les demandes de valeurs foncières'], 1,
+               'Le flux ne donne que l’état du moment : l’historique doit être construit par l’utilisateur.'),
+              ('L’API de la plateforme ODRÉ, qui diffuse les données éCO2mix, est limitée à 50 000 appels par mois et par utilisateur.', VF, 0,
+               'Ce quota a été introduit en raison du nombre excessif de téléchargements faits par des robots.')],
+         qcm_en=[('To know the total number of passages recorded by each Paris bicycle counter over thirteen months, the most economical is:',
+                  ['downloading all hourly counts, then summing them', 'asking the server for an aggregation with group_by', 'querying each counter hour by hour', 'using the historical dataset since 2016'], 1,
+                  'Only the totals then travel over the network, instead of several million hourly counts.'),
+                 ('One wants to study the availability of Vélib’ bicycles over the day. One must:',
+                  ['download the history of the GBFS feed', 'query the feed at regular intervals and accumulate the responses', 'use the bicycle counts', 'use the property transaction records'], 1,
+                  'The feed only gives the current state: the history must be built by the user.'),
+                 ('The API of the ODRÉ platform, which distributes the éCO2mix data, is limited to 50,000 calls per month and per user.', VF_EN, 0,
+                  'This quota was introduced because of the excessive number of downloads made by robots.')],
+         fin=(r"""On veut étudier pendant quatre semaines la disponibilité des vélos Vélib' en interrogeant toutes les quinze minutes les deux fichiers du flux GBFS, la description des stations et leur état.
+
+(a) Combien de requêtes faut-il en tout ?
+
+(b) Le fichier de l'état des stations pèse environ 650 kilooctets. Quel volume représente l'accumulation des réponses brutes de ce fichier, et comment le réduire ?
+
+(c) On interroge aussi les données éCO2mix nationales en temps réel, mises à jour toutes les quinze minutes, avec un quota de 50 000 appels par mois. Comparer le nombre d'appels sur un mois de 31 jours pour une interrogation toutes les heures et toutes les minutes, et proposer une fréquence raisonnable.""",
+              r"""(a) En quatre semaines, on compte \(4\times 24\times 28=2\,688\) instants d'interrogation, et deux fichiers à chaque instant : 5 376 requêtes. La description des stations change rarement : l'interroger une fois par jour suffirait, ce qui ramène le total à \(2\,688+28=2\,716\) requêtes.
+
+(b) Les réponses brutes de l'état des stations représentent environ :
+\[2\,688\times 0{,}65\approx 1\,750\text{ mégaoctets}\]
+soit près de 1,75 gigaoctet. On le réduit en ne conservant que les colonnes utiles (identifiant de la station, nombre de vélos et de bornettes libres, date de mise à jour) dans un fichier Parquet compressé, ou en n'enregistrant que les stations dont l'état a changé.
+
+(c) Une interrogation par heure fait \(24\times 31=744\) appels par mois, loin du quota. Une interrogation par minute en ferait \(60\times 24\times 31=44\,640\), juste sous le quota, mais quatorze appels sur quinze renverraient des données inchangées, puisque le jeu n'est mis à jour que toutes les quinze minutes. Une interrogation toutes les quinze minutes, soit \(4\times 24\times 31=2\,976\) appels par mois, suit chaque mise à jour sans gaspillage."""),
+         fin_en=(r"""One wants to study the availability of Vélib' bicycles for four weeks by querying every fifteen minutes the two files of the GBFS feed, the description of the stations and their status.
+
+(a) How many requests are needed in all?
+
+(b) The station status file weighs about 650 kilobytes. What volume does the accumulation of the raw responses of this file represent, and how can it be reduced?
+
+(c) The national real-time éCO2mix data, updated every fifteen minutes, are also queried, with a quota of 50,000 calls per month. Compare the number of calls over a 31-day month for querying every hour and every minute, and propose a reasonable frequency.""",
+                 r"""(a) In four weeks, there are \(4\times 24\times 28=2\,688\) query times, and two files at each time: 5,376 requests. The station description rarely changes: querying it once a day would suffice, which brings the total down to \(2\,688+28=2\,716\) requests.
+
+(b) The raw responses of the station status amount to about:
+\[2\,688\times 0{,}65\approx 1\,750\text{ megabytes}\]
+that is nearly 1.75 gigabytes. It is reduced by keeping only the useful columns (station identifier, number of bicycles and free docks, update time) in a compressed Parquet file, or by recording only the stations whose status has changed.
+
+(c) Querying once an hour makes \(24\times 31=744\) calls per month, far from the quota. Querying once a minute would make \(60\times 24\times 31=44\,640\), just under the quota, but fourteen calls out of fifteen would return unchanged data, since the dataset is only updated every fifteen minutes. Querying every fifteen minutes, that is \(4\times 24\times 31=2\,976\) calls per month, follows each update without waste."""),
+         titre='planifier une collecte en temps réel', titre_en='planning a real-time collection')
+
+# ---------------------------------------------------------------------------- glossaire du chapitre 5
+GL += [
+    ('sdmx', 'SDMX', 'SDMX', ['SDMX'], 'EA.5.1p2',
+     'Standard international d’échange des données et métadonnées statistiques (Statistical Data and Metadata eXchange), utilisé par l’Insee, la BCE, Eurostat, l’OCDE, la BRI et le FMI. Une série y est repérée par un flux de données et une clef, suite de codes séparés par des points, un par dimension.'),
+    ('moissonnage-web', 'Moissonnage d’une page web', 'web scraping', ['moissonner une page', 'web scraping'], 'EA.5.1p3',
+     'Extraction automatique d’informations d’une page web, à partir de son code HTML ou de son texte. À réserver aux cas où le producteur ne propose ni fichier ni API, car une page change sans préavis.'),
+    ('licence-ouverte', 'Licence Ouverte', 'Licence Ouverte (open licence)', ['Licence Ouverte'], 'EA.5.1p1',
+     'Licence de réutilisation des données publiques françaises, publiée par Etalab : toute réutilisation, y compris commerciale, est permise à condition de mentionner la source et la date de dernière mise à jour.'),
+    ('demandes-valeurs-foncieres', 'Demandes de valeurs foncières (DVF)', 'property transaction records (DVF)', ['demandes de valeurs foncières'], 'EA.5.2p1',
+     'Base publiée par la direction générale des finances publiques, qui recense les ventes immobilières des cinq dernières années, avec leur prix, leur date, leur adresse et les caractéristiques des biens. Une vente y occupe une ligne par local et par parcelle.'),
+    ('diagnostic-performance-energetique', 'Diagnostic de performance énergétique (DPE)', 'energy performance diagnosis (DPE)', ['diagnostic de performance énergétique', 'diagnostics de performance énergétique'], 'EA.5.2p2',
+     'Diagnostic obligatoire lors de la vente ou de la location d’un logement, qui le classe de A à G selon sa consommation d’énergie primaire et ses émissions de gaz à effet de serre. L’ADEME publie les diagnostics en données ouvertes.'),
+    ('ecart-achat-vente', 'Écart entre prix vendeur et prix acheteur (spread)', 'bid-ask spread', ['spread'], 'EA.5.3p2',
+     'Différence entre le meilleur prix auquel un vendeur accepte de vendre et le meilleur prix auquel un acheteur accepte d’acheter ; rapportée au cours moyen, elle s’exprime en points de base et mesure le coût minimal d’un aller-retour.'),
+    ('carnet-ordres', 'Carnet d’ordres', 'order book', ['carnet d’ordres', "carnet d'ordres"], 'EA.5.3p2',
+     'Liste des ordres d’achat et de vente en attente sur un marché, classés par prix, avec leurs quantités. Sa profondeur détermine le prix moyen auquel un ordre d’une taille donnée peut être exécuté.'),
+    ('idbank', 'Idbank', 'idbank', ['idbank'], 'EA.5.4p1',
+     'Identifiant à dix chiffres d’une série de la Banque de données macroéconomiques de l’Insee, qui sert directement de clef dans les requêtes SDMX.'),
+]
+GL_EN += [
+    ('sdmx', 'SDMX', 'SDMX', ['SDMX'], 'EA.5.1p2',
+     'International standard for exchanging statistical data and metadata (Statistical Data and Metadata eXchange), used by Insee, the ECB, Eurostat, the OECD, the BIS and the IMF. A series is identified by a dataflow and a key, a sequence of codes separated by dots, one per dimension.'),
+    ('moissonnage-web', 'Web scraping', 'web scraping', ['web scraping', 'scraping a page'], 'EA.5.1p3',
+     'Automatic extraction of information from a web page, from its HTML code or its text. To be kept for cases where the producer offers neither file nor API, because a page changes without notice.'),
+    ('licence-ouverte', 'Licence Ouverte (open licence)', 'Licence Ouverte (open licence)', ['Licence Ouverte'], 'EA.5.1p1',
+     'Licence for the reuse of French public data, published by Etalab: any reuse, including commercial, is allowed provided the source and the date of the last update are mentioned.'),
+    ('demandes-valeurs-foncieres', 'Property transaction records (DVF)', 'property transaction records (DVF)', ['property transaction records'], 'EA.5.2p1',
+     'Database published by the French public finance directorate, listing property sales over the last five years, with their price, date, address and the characteristics of the properties. A sale takes one row per premises and per plot.'),
+    ('diagnostic-performance-energetique', 'Energy performance diagnosis (DPE)', 'energy performance diagnosis (DPE)', ['energy performance diagnosis', 'energy performance diagnoses'], 'EA.5.2p2',
+     'Compulsory diagnosis when a dwelling is sold or let, which rates it from A to G according to its primary energy consumption and greenhouse gas emissions. ADEME publishes the diagnoses as open data.'),
+    ('ecart-achat-vente', 'Bid-ask spread', 'bid-ask spread', ['spread'], 'EA.5.3p2',
+     'Difference between the best price at which a seller is willing to sell and the best price at which a buyer is willing to buy; relative to the mid price, it is expressed in basis points and measures the minimum cost of a round trip.'),
+    ('carnet-ordres', 'Order book', 'order book', ['order book', 'order books'], 'EA.5.3p2',
+     'List of pending buy and sell orders on a market, ranked by price, with their quantities. Its depth determines the average price at which an order of a given size can be executed.'),
+    ('idbank', 'Idbank', 'idbank', ['idbank'], 'EA.5.4p1',
+     'Ten-digit identifier of a series in Insee’s Macroeconomic Database, used directly as the key in SDMX requests.'),
+]

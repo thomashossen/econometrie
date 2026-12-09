@@ -527,6 +527,406 @@ It is the rank divided by the number of units, \(1/30\approx 0.033\).
 With 9 control units, the smallest p-value of a placebo test is:
 @@ Dff45a3d471
 It is \(1/(9+1)=0.1\): no conclusion is possible at the 5% level.
+@@ D1a27c455ab
+An HTTP request returns a status code (200 success, 404 resource not found, 429 too many requests, 500 server error), headers and a body in CSV, JSON, XML or binary format.
+@@ D27800bfd53
+The Licence Ouverte allows any reuse provided the source and the date of the last update are cited; the ODbL also requires databases built from the data to be distributed under the same licence.
+@@ D1bd4932233
+A collection program identifies itself, spaces out its requests, retries after a pause on a transient error and keeps the files already downloaded on disk.
+@@ D02022e3e81
+A server answers a request with status code 429. This means that:
+@@ Dfefa364e1e
+the resource does not exist
+@@ Db7894f70f7
+the client sent too many requests in too short a time
+@@ D48149608c5
+the server is down
+@@ D82ce43a163
+the request succeeded
+@@ D16eb52068f
+Code 429 signals that a request limit has been exceeded: one must wait, preferably for the delay given by the Retry-After header, before trying again.
+@@ D185b5fc145
+The City of Paris data are published under the ODbL. Besides citing the source, this licence requires:
+@@ Dccf9d8759d
+no commercial use
+@@ Dd03618641d
+distributing databases built from these data under the same licence
+@@ D9dcb6c5325
+asking for written permission
+@@ D9fe635276d
+deleting the data after use
+@@ Dd6b900dc93
+This is the share-alike clause, which distinguishes the ODbL from the Licence Ouverte.
+@@ De6247306c3
+A website’s robots.txt file has the force of law.
+@@ Dace9b47d89
+It tells automated programs which paths they may crawl; respecting it is good practice, not a legal obligation in itself.
+@@ Dccc968738f
+The data.gouv.fr catalogue can be queried through an API: choosing a resource by its title rather than copying its address makes a program robust to reorganisations of the files.
+@@ Da6002bad5a
+Tabular APIs (data.gouv.fr, Opendatasoft, data-fair) filter and aggregate data on the server: only the useful rows are downloaded.
+@@ D3a2d9453a5
+The SDMX standard identifies a series by a dataflow and a key, a sequence of codes separated by dots; the same grammar is used by Insee, the ECB, Eurostat, the OECD, the BIS and the IMF.
+@@ Ddc1ca0b714
+In the ECB SDMX key `EXR/D.USD.EUR.SP00.A`, the letter D designates:
+@@ Dde339afd2c
+the dollar
+@@ D1e18df84dc
+the daily frequency
+@@ D71de363758
+the average rate
+@@ Db42267698e
+the reference currency
+@@ Dc32e7c7ce3
+The first dimension of the EXR dataflow is the frequency: D for daily, M for monthly.
+@@ D6916afa24d
+A page of results of the Opendatasoft API contains at most:
+@@ D2b4e3d02c2
+10 rows
+@@ D56fbd902e5
+100 rows
+@@ D41863aa6c4
+1,000 rows
+@@ D9714c1a39e
+an unlimited number of rows
+@@ De81e1dfcf1
+For a whole dataset, the `/exports/csv` or `/exports/parquet` endpoint returns all the rows in one file.
+@@ D1c6f9a38ff
+In an SDMX key, a code left empty selects all the values of the corresponding dimension.
+@@ D104528903d
+Thus the OECD key `.M.LI...AA...H` selects all countries, and the + sign combines several values.
+@@ D5c98974ef1
+Scraping a page is only useful when there is no file or API: a page changes without notice, and pages built with JavaScript do not contain their data in the downloaded HTML code.
+@@ Dcf8b569e21
+A regular expression detects patterns in raw text, such as file addresses; BeautifulSoup walks through the tree of tags, links and tables.
+@@ D7919f13e11
+The customs foreign trade files have no header: the ten columns are named and codes are read as text to keep their leading zeros.
+@@ D12ab989957
+A page displays a table, but the HTML code downloaded by requests does not contain it. The most likely cause is that:
+@@ Deb2c3dd07d
+the server refused the request
+@@ Dd9284cc8dc
+the table is built by a JavaScript program run in the browser
+@@ D7c3be14586
+the file is compressed
+@@ D7a94b6b673
+the table is an image
+@@ Db7f5997536
+The “Network” tab of the browser’s developer tools then shows the address from which the page fetches its data: that is the one to query.
+@@ D88c471a75a
+Why read the column of Combined Nomenclature codes as text?
+@@ Dd5940e4ac0
+to speed up reading
+@@ D88d5bb8b92
+to keep the leading zeros of the codes
+@@ Dafaa9d8384
+because pandas cannot read eight-digit numbers
+@@ D2dd3fe3fb4
+to sort the codes
+@@ D45fb4395de
+Read as a number, code 01012100 would become 1012100 and would no longer match any heading of the nomenclature.
+@@ D1b643fac30
+The address of the annual export file published by customs remains the same from one release to the next.
+@@ De2ea5aeac2
+It contains the upload date and the month of the results: it must be found again at each release, by scraping the download page.
+@@ Dc822f1eecd
+DVF lists property sales over the last five years, excluding Alsace, Moselle and Mayotte, and is updated twice a year: a vintage is only final after several releases.
+@@ D2f8e3e84a4
+A sale takes one row per premises and per plot, and its property value is repeated on each: one reasons by transaction and keeps only sales of a single main premises.
+@@ Df7a302e823
+A median price per square metre is published with its number of sales and checked against an independent statistic, such as Etalab’s DVF statistics.
+@@ Dd530f4f9e3
+A sale includes a 50-square-metre flat and a cellar, for 500,000 euros, and takes two rows of DVF. The price per square metre of the flat is about:
+@@ Dcaf43d142f
+5,000 euros
+@@ D5d78296943
+10,000 euros
+@@ D96de24ea99
+20,000 euros
+@@ D843819c08d
+The property value of 500,000 euros is the total price, repeated on both rows: it is divided once by the floor area of the flat, the cellar having no built area.
+@@ D0b348b37c3
+Why prefer the median to the mean of prices per square metre?
+@@ D37593cf765
+it is easier to compute
+@@ D503b868ad8
+it is insensitive to atypical sales
+@@ Dde6edca437
+it is always higher
+@@ Dbec6aceb33
+it takes floor areas into account
+@@ D11d863eaf5
+After cleaning, sales at a token price or badly described remain, which move the mean a lot but the median little.
+@@ D120b06a1c4
+A study may publish the list of the sales in a street, with their price and address, since DVF is open data.
+@@ Df7ea556e77
+These are personal data: their reuse must not allow people to be re-identified or the data to be indexed by search engines.
+@@ Da66ca5e224
+ADEME’s DPE database lists the diagnoses carried out since July 2021 at sales and lettings: it describes the diagnosed dwellings, not the whole housing stock.
+@@ Dfa26d851f5
+The label is the worse of the energy and climate classes; dwellings rated F and G are energy sieves, gradually banned from letting.
+@@ Df40912357c
+No common identifier links DVF and the DPEs: they are matched through the geocoded address or through the BDNB, at the cost of imperfect matches in apartment buildings.
+@@ D8f420050a0
+In a city, 20% of the DPEs of existing dwellings recorded since 2021 are rated F or G. One can conclude that:
+@@ Dd8d1aed598
+20% of the dwellings of the city are energy sieves
+@@ D8a101c39bc
+20% of the diagnosed dwellings are rated F or G
+@@ Ddf8798ddcf
+the city has fewer energy sieves than average
+@@ Dcbf03111ef
+the diagnoses are wrong
+@@ D77249e46e6
+The database only contains diagnosed dwellings, mostly at sales and lettings: for the whole stock, reweighting is needed.
+@@ D25c8d0c9f6
+The `values_agg` endpoint of ADEME’s data-fair API returns:
+@@ D26ac7e6b24
+rows of the database
+@@ D469dd4aa1c
+counts by category of a field
+@@ D45e2d0a743
+the schema of the dataset
+@@ D46a35c2219
+a complete file
+@@ D97f6a3ab68
+It counts, for instance, diagnoses by label for a municipality, without downloading the diagnoses themselves.
+@@ Dbf67a298f0
+Since the July 2021 reform, the DPE label depends both on primary energy consumption and on greenhouse gas emissions.
+@@ D7aa5bfb3f0
+This is the double threshold: the label is the worse of the two classes.
+@@ D493bafb1ea
+In Paris, the reference rent is set each year by decree, by neighbourhood, size, construction period and type of letting; the increased rent, the ceiling for new leases, is 1.2 times the reference rent.
+@@ D3acf94c685
+The rent map gives, for each municipality, estimated advertised rents for standard properties; its vintages cannot be compared with each other.
+@@ Dcefe26ccd0
+The Notaires-Insee indices measure the prices of existing dwellings at constant quality with hedonic models; their last value, provisional, is revised.
+@@ Dd0f9e45d8e
+A 25-square-metre Paris studio has a reference rent of 32 euros per square metre. Without a rent supplement, the rent excluding charges of a new lease cannot exceed:
+@@ D56b9384fa1
+800 euros
+@@ Db0533dc713
+960 euros
+@@ D350d3fbecc
+560 euros
+@@ D777893b1de
+1,000 euros
+@@ D033c0c3cad
+The ceiling is the increased reference rent: \(25\times 32\times 1.2=960\) euros per month.
+@@ Dd0f113f036
+The rent map of the Housing ministry and ANIL measures:
+@@ D76fc6c45ba
+the rents paid by sitting tenants
+@@ D4b48236deb
+estimated advertised rents for standard properties
+@@ D8d1d558dc0
+the reference rents of rent control
+@@ D793971c3bb
+the change in rents since 2018
+@@ D61329dac86
+They are predictions of a model estimated on advertisements, charges included, for unfurnished dwellings put back on the rental market.
+@@ Dfa0245f7e5
+According to Insee, the seasonally adjusted price index of existing dwellings fell by about 1.1% between the third quarter of 2025 and that of 2026.
+@@ Da05957c2bf
+The index goes from 126.8 to 125.4, that is \(125.4/126.8-1\approx -1.1~\%\), the last value being provisional.
+@@ D9a270b80d6
+Yahoo Finance provides free daily prices (open, extremes, close, volume) without an official API: access goes through the yfinance module and can break without notice.
+@@ D6c99f10449
+These data are aggregated (neither order book nor bid and ask prices, hence no spread), often delayed and revised: they are not enough to evaluate a trading strategy.
+@@ Dc3d8a2d527
+A dated copy of the data is kept, missing days, extreme changes and zero volumes are checked, and a few values are compared with an official source.
+@@ Dbfa188ee74
+A strategy that buys and sells an illiquid stock every day is tested on Yahoo Finance closing prices. Its performance is probably:
+@@ Dea283444b4
+underestimated
+@@ Dd9665cc01f
+overestimated, because the spread and fees are ignored
+@@ D90524a0341
+impossible to compute
+@@ D3a1f8f5373
+Each round trip costs at least the spread, which closing prices do not give; the cost is all the heavier as the strategy trades often.
+@@ Ddeaf0d7df1
+The adjusted price is used to:
+@@ D4b63123b16
+correct input errors
+@@ De35e02d7a1
+measure the total return, dividends and stock splits included
+@@ D5ad1513d1c
+convert prices into euros
+@@ D3490638555
+remove public holidays
+@@ D48b1bf083c
+It retroactively corrects past prices, so that its rate of change includes the dividends paid.
+@@ Dc936f04f08
+A study limited to companies still listed today generally overestimates past returns.
+@@ D4888b47f06
+This is survivorship bias: companies that have disappeared, often after poor performance, are missing from the sample.
+@@ D3e7e6fca19
+Binance’s market data API, open without an account, provides candles, the order book and trades, within a limit of 6,000 weight units per minute and per IP address; timestamps are in milliseconds, in universal time.
+@@ D6c86ecfa85
+The spread is read in the order book; the actual cost of an order also depends on the depth of the book, hence on the size of the order.
+@@ D403f991641
+A crypto-asset does not have a single price: each platform and each pair has its own, and liquidity is concentrated on a few pairs.
+@@ Db91c0e4e9b
+The best bid is 44,898.36 euros and the best ask 44,900.94 euros. The spread is about:
+@@ D2da4e1c7f1
+0.57 basis point
+@@ D568a7f9755
+5.7 basis points
+@@ D4e69820c77
+2.58 basis points
+@@ D29994dbc4d
+0.057 basis point
+@@ D3c94985949
+The gap of 2.58 euros, relative to the mid price of 44,899.65 euros, is \(10\,000\times 2.58/44\,899.65\approx 0.57\) basis point.
+@@ D9806d0d545
+The timestamps returned by the Binance API are expressed:
+@@ D943298bde5
+in seconds, Paris time
+@@ Df36d0f6b1b
+in milliseconds, in universal time
+@@ Db6c2e1f800
+in days since 1970
+@@ D441d1e17a7
+in minutes, New York time
+@@ D9ab9793cf7
+They are converted with `pd.to_datetime(..., unit="ms")`; a daily candle starts at midnight universal time.
+@@ D6d779646ac
+With a spread of 0.57 basis point, any quantity of bitcoins can be bought at a price at most 0.29 basis point above the mid price.
+@@ D8980738f0c
+The spread only holds for the quantity available at the best price; a larger order walks up the book and pays less favourable prices.
+@@ D7a76204e28
+The ECB distributes its series without an account in SDMX format: reference exchange rates (EXR dataflow), set around 14:15, and the €STR (EST dataflow), published every business day at 8:00.
+@@ Dcbff6435bb
+FRED series can be downloaded as CSV without an account, whereas its API requires a key; a missing value on a public holiday is dealt with before any computation of changes.
+@@ Df5e73ddddf
+Several sources require an account (Sirene API, Météo-France API, Banque de France API) or a subscription (professional market data); confidential individual data go through the CASD.
+@@ D3db6b4a6fc
+The yield on ten-year US Treasury bonds goes from 4.91% to 5.15%. It has risen by:
+@@ D72d87f62c5
+0.24 basis point
+@@ D2a02ff46cd
+24 basis points
+@@ Dbae4ae706e
+2.4 basis points
+@@ D8980810c06
+A change of 0.24 percentage point is 24 basis points, one basis point being a hundredth of a percentage point.
+@@ D855ed648a1
+The ECB reference exchange rate is set:
+@@ D111cea2772
+at midnight universal time
+@@ Db18bd1935e
+around 14:15 Central European time
+@@ D46bb5f05de
+at the opening of the Frankfurt stock exchange
+@@ D94f9d3fe05
+continuously
+@@ D0e60975d46
+It therefore coincides neither with the closing prices of financial centres nor with those of crypto-asset platforms.
+@@ De6042fe260
+The €STR is the rate at which the European Central Bank lends to banks.
+@@ Da5e8884295
+It is a market rate: the average rate at which euro area banks borrow overnight unsecured, calculated and published by the ECB.
+@@ D3c34bc91e9
+Each series of the Macroeconomic Database has an identifier, the idbank; the date of its last observation is checked, because series stop when the base year or the classification changes.
+@@ D09f7bf1fa2
+Melodi gives access to Insee’s detailed datasets through an API (20 calls per second, 10,000 rows per response) or through complete files; geographic codes are read as text.
+@@ Dd4f460115c
+The company search API, open without an account, queries the Sirene register; a search by name is approximate, and a company is identified by its Siren number.
+@@ D1e4eddb5a8
+A series of the Macroeconomic Database has its last observation in December 2025, whereas it is December 2026 and the indicator is monthly. The most likely cause is that:
+@@ Db5f0c901b1
+Insee has stopped computing this indicator
+@@ D8f830ed6dc
+the series has been discontinued and replaced by a new series
+@@ D044f844c46
+the request is malformed
+@@ Ddf350dc6da
+The title of the series often says so (“discontinued series”): the series replacing it must be found.
+@@ D18bcdf5447
+The code of the municipality 2A004, in Corse-du-Sud, is read by a program that guesses column types from the first rows, all numeric. The result is:
+@@ D6ac4980946
+a reading error or a missing value
+@@ D89b06f62e1
+a correct code
+@@ Dfd71439ba3
+a code rounded to 2004
+@@ D8c7fe83a00
+no consequence
+@@ Da016656f3f
+Hence the rule of declaring code columns as text.
+@@ D7e11259ac1
+Searching for “la poste” in the company search API only returns the company La Poste.
+@@ Db420bca96e
+It also returns other companies with the same name, and the number of results is capped at 10,000.
+@@ Dff1e9824f4
+Eurostat distributes its datasets in JSON-stat format: the position of each value is computed from the order and size of the dimensions, the last one varying fastest.
+@@ Dd17b7dad55
+Dataset codes change: a request on a discontinued dataset returns no error, only no recent data.
+@@ D8981f3ddd1
+The OECD limits its API to 60 downloads per hour; the World Bank paginates its responses; the IMF has served its databases through an SDMX 3.0 API without authentication since 2025.
+@@ D8853e9a9d6
+A JSON-stat dataset has two dimensions, geo then time, of sizes 3 and 12. The value at position 14 corresponds to:
+@@ D7acf7d2617
+the second category of geo and the third of time
+@@ D71c96249bc
+the third category of geo and the second of time
+@@ D74027ead2e
+the first category of geo and the fifteenth of time
+@@ D8f16e2d28d
+the second category of geo and the fifth of time
+@@ Dae58126313
+We have \(14=1\times 12+2\): the category with index 1 of geo (the second) and that with index 2 of time (the third).
+@@ D8f3687b125
+In 2024, GDP per capita in constant dollars is 39,683 dollars in France and 44,028 dollars in Germany. France stands about:
+@@ Dc739eefe40
+10% below Germany
+@@ Dae049452bc
+11% above Germany
+@@ Dcb785c2faf
+4% below Germany
+@@ D71da3d4577
+90% below Germany
+@@ Db756978a70
+We have \(39\,683/44\,028-1\approx -9.9~\%\).
+@@ D7ba052d9cd
+A request on a discontinued Eurostat dataset always returns an error message.
+@@ D1579bb1ec9
+The `prc_hicp_manr` dataset still answers, with data stopping in 2025: only checking the last period reveals the problem.
+@@ D765789a86a
+Opendatasoft portals (City of Paris, economic ministries, energy networks) aggregate data on the server with select and group_by, and export complete datasets as CSV or Parquet.
+@@ Db74d6cab39
+Real-time feeds (Vélib’, fuels, electricity) have no history: to study how they change, they are queried at regular intervals and the responses accumulated.
+@@ D47cb3616c8
+Electricity data move from real time to consolidated, then to final: a study states the status of the data used.
+@@ D569ebd22c4
+To know the total number of passages recorded by each Paris bicycle counter over thirteen months, the most economical is:
+@@ Daaef3f9bea
+downloading all hourly counts, then summing them
+@@ D9bcaf96346
+asking the server for an aggregation with group_by
+@@ D7508814f99
+querying each counter hour by hour
+@@ Da1ed466af1
+using the historical dataset since 2016
+@@ D13266ce163
+Only the totals then travel over the network, instead of several million hourly counts.
+@@ Dd4c91a979e
+One wants to study the availability of Vélib’ bicycles over the day. One must:
+@@ Dd2b6861090
+download the history of the GBFS feed
+@@ D56a3da5756
+query the feed at regular intervals and accumulate the responses
+@@ Dbc4c25741f
+use the bicycle counts
+@@ Df85b36bac3
+use the property transaction records
+@@ Dd6a8b5dcf2
+The feed only gives the current state: the history must be built by the user.
+@@ D1b0f5664b1
+The API of the ODRÉ platform, which distributes the éCO2mix data, is limited to 50,000 calls per month and per user.
+@@ D4594ec516b
+This quota was introduced because of the excessive number of downloads made by robots.
 @@ Dad32b4f459
 Consider the model \(Y_{it}=\alpha_i+bX_{it}+u_{it}\), observed for \(N\) individuals at two dates only, \(t=1\) and \(t=2\).
 
@@ -809,6 +1209,222 @@ A policy is evaluated by synthetic control with one treated unit and 9 control u
 (b) A unit poorly reproduced before the policy has large gaps after the policy, even without an effect. Dividing by the gap before the policy takes the quality of the fit into account: only the gaps that clearly exceed those already observed before count.
 
 (c) The minimum p-value is \(1/(J+1)\), which only falls to 0.05 if \(J+1\geq 20\): at least 19 control units are needed.
+@@ Db54e40e3fc
+The World Bank API is queried at the address `https://api.worldbank.org/v2/country/FR;DE/indicator/NY.GDP.PCAP.KD?format=json&date=2023:2024`.
+
+(a) Identify in this address the domain, the path and the parameters, and say what each element of the path designates.
+
+(b) The header of another response indicates page 1, 3 pages, 50 observations per page and 120 observations in total. How many requests are needed to get everything, and how many observations does the last page contain?
+
+(c) The course's download function waits \(2^k\) seconds after its \(k\)-th failure, for \(k=0,1,2,\ldots\). What cumulative waiting time does it undergo if the first four attempts fail and the fifth succeeds?
+
+(d) 150 OECD tables must be downloaded, and its API accepts 60 downloads per hour. How long should be planned, and why keep each file on disk as soon as it is obtained?
+@@ Da04575e2cf
+(a) The domain is `api.worldbank.org`. The path `/v2/country/FR;DE/indicator/NY.GDP.PCAP.KD` designates version 2 of the API, the countries (France and Germany, separated by a semicolon) and the indicator, here GDP per capita in constant 2015 dollars. The parameters, after the question mark, ask for a JSON response (`format=json`) for the years 2023 and 2024 (`date=2023:2024`).
+
+(b) Three requests are needed, one per page. The first two pages contain \(2\times 50=100\) observations, and the last one the remaining \(120-100=20\).
+
+(c) After failures \(k=0,1,2,3\), the function waits:
+\[1+2+4+8=15\text{ seconds}\]
+before the fifth attempt, which succeeds.
+
+(d) The first 60 tables can be downloaded in the first hour, the next 60 in the second and the last 30 at the start of the third: a little over two hours are needed. If the program stops, restarting it without a cache would download the tables already obtained again and use up the quota once more; with a cache, it resumes where it left off.
+@@ D767ac8f287
+(a) Describe the series designated by the ECB keys `EST/B.EU000A2X2A25.WT` and `EXR/M.USD+GBP.EUR.SP00.A`.
+
+(b) Write the key of the daily reference exchange rates of the dollar, the pound sterling and the yen against the euro.
+
+(c) Etalab's DVF statistics give, for flats, a median price of 10,116 euros per square metre and a mean price of 10,372 euros in Paris, against 10,263 and 10,113 euros in the 11th arrondissement. What does the order of the mean and the median say about the shape of the distributions, and which of the two measures should be used to compare neighbourhoods?
+@@ D960753aab3
+(a) The first is the €STR (EST dataflow), the euro short-term rate, published every business day (frequency B), in its main version: the volume-weighted trimmed mean rate (WT). The second gives the monthly (M) reference exchange rates of the dollar and the pound sterling (USD+GBP) against the euro (EUR), spot (SP00), as an average over the month (A).
+
+(b) It suffices to combine the three currencies with the + sign in the second dimension and to keep the daily frequency: `EXR/D.USD+GBP+JPY.EUR.SP00.A`.
+
+(c) In Paris, the mean exceeds the median: the distribution is stretched upwards, the most expensive sales, concentrated in a few arrondissements, pulling the mean. In the 11th arrondissement, the median exceeds the mean: a few low-price sales stretch the distribution downwards. The median, insensitive to these extreme values, is better suited to comparing neighbourhoods, provided the number of sales on which it rests is given.
+@@ Dce32f93001
+A download page contains, among others, the following four addresses:
+- `https://www.douane.gouv.fr/sites/default/files/2026-12/08/202610-National-2025-export.zip`
+- `https://www.douane.gouv.fr/sites/default/files/2026-12/08/202610-stat-national-ce-export.zip`
+- `https://www.douane.gouv.fr/sites/default/files/2026-12/08/202610-Regional-2024-import.zip`
+- `https://www.douane.gouv.fr/sites/default/files/2026-12/08/202610-National-2024-import.zip`
+
+(a) Which ones are matched by the regular expression `National-(\d{4})-(import|export)\.zip`, and which keys of the course's dictionary correspond to them?
+
+(b) In a national file, the fictitious line `E;03;2025;101111;C10A;02013000;DE;125340;20110;` is read, whose fields are, in order, the flow, the month, the year, the CPF6, A129 and NC8 codes, the country, the value in euros, the mass in kilograms and the supplementary unit. Describe this line and compute the unit value in euros per kilogram.
+
+(c) What would the NC8 code of this line become if it were read as a number, and why does the line end with a semicolon?
+@@ D3456aa9c5c
+(a) Only the first and fourth addresses contain the pattern: the second is the file of the last thirteen months (`stat-national`), the third a regional file. They give the keys (2025, 'export') and (2024, 'import').
+
+(b) The line describes exports (E) in March 2025 of the product with NC8 code 02013000 to Germany (DE), for a value of 125,340 euros and a mass of 20,110 kilograms, with no supplementary unit given. The unit value is:
+\[\dfrac{125\,340}{20\,110}\approx 6.23\text{ euros per kilogram}\]
+
+(c) Read as a number, the code would become 2013000: it would lose its leading zero and no longer match the table of labels. The final semicolon separates the last field, empty here; hence the `index_col=False` option, which prevents pandas from treating the empty field as an extra column used as the index.
+@@ Dbca05af2a5
+A fictitious extract of DVF, limited to sales, contains the following rows (transaction identifier, type of premises, built area in square metres, property value in euros):
+- M1, flat, 40, 400,000;
+- M1, outbuilding, no area, 400,000;
+- M2, flat, 60, 540,000;
+- M2, flat, 60, 540,000 (same sale, second plot);
+- M3, flat, 30, 700,000;
+- M3, flat, 35, 700,000;
+- M4, flat, 8, 90,000.
+
+(a) Apply the course's cleaning rules (one row per premises, a single main premises per sale, an area of at least 9 square metres) and say which sales are kept.
+
+(b) Compute the price per square metre of the sales kept and their median.
+
+(c) A naive computation divides the property value of each flat row by its area, then averages. What result does it give, and where does the gap come from?
+@@ D4e9d5acb3d
+(a) M1 is kept: a single main premises, the flat, the outbuilding remaining included in the price. M2 is kept after removing the repeated row: it is a single sale of a single flat, on two plots. M3 is excluded, because it concerns two flats whose price cannot be split. M4 is excluded, because its area of 8 square metres is below the threshold.
+
+(b) The prices per square metre are:
+\[\dfrac{400\,000}{40}=10\,000\qquad\dfrac{540\,000}{60}=9\,000\]
+and their median, the average of the two central values of a sample of size two, is 9,500 euros per square metre.
+
+(c) The naive computation covers six flat rows: \(10\,000\), \(9\,000\) twice, \(700\,000/30\approx 23\,333\), \(700\,000/35=20\,000\) and \(90\,000/8=11\,250\). Their mean is about 13,764 euros per square metre, 45% more than the correct median. The gap comes from sale M3, whose total price for two flats is attributed to each, from sale M2 counted twice and from the tiny area of M4.
+@@ D8b41cc75a3
+In a fictitious municipality, the census shows that the housing stock consists of 60% flats and 40% houses. The DPE database contains 2,000 diagnoses there: 1,600 of flats, of which 10% are rated F or G, and 400 of houses, of which 25% are rated F or G.
+
+(a) Compute the share of F and G labels among the diagnoses.
+
+(b) Reweight the diagnoses according to the composition of the stock and compute the estimated share of energy sieves in all dwellings.
+
+(c) What other biases does reweighting by type of dwelling not correct?
+
+(d) A hedonic regression of the logarithm of the sale price of houses, matched to their DPE, gives a coefficient of \(-0.08\) for the indicator of F and G labels, the other characteristics being controlled for. Interpret this coefficient.
+@@ D7a687c9c5e
+(a) Among the diagnoses, \(0.10\times 1\,600+0.25\times 400=160+100=260\) are rated F or G, that is:
+\[\dfrac{260}{2\,000}=13~\%\]
+
+(b) Weighting each type by its share in the stock:
+\[0.6\times 10~\%+0.4\times 25~\%=6~\%+10~\%=16~\%\]
+Houses, more often energy sieves, are under-represented among the diagnoses (20% against 40% of the stock): the raw share underestimates that of the stock.
+
+(c) Reweighting only corrects the composition by type of dwelling. The diagnosed dwellings remain those sold or let since 2021: dwellings that often change tenants, or whose owners sell to avoid works, may differ from the others in performance, for a given type. A finer reweighting uses other variables (construction period, heating energy) and a register of dwellings.
+
+(d) Other characteristics being equal, a house rated F or G sells for about:
+\[\left(e^{-0.08}-1\right)\times 100\approx -7.7~\%\]
+less than a better-rated house. This is an estimate of the discount linked to poor energy performance, called the green value when read from the point of view of efficient dwellings; it remains a correlation, which other unobserved characteristics may partly explain.
+@@ D0678502b56
+The Notaires-Insee seasonally adjusted price index of existing dwellings in metropolitan France is, according to the series read in December 2026: 126.8 in the second and third quarters of 2025, 127.3 in the fourth, then 127.0, 125.7 and 125.4 in the first three quarters of 2026, the last value being provisional.
+
+(a) Compute the year-on-year change of the second and third quarters of 2026 and the change of the third quarter of 2026 relative to the previous one.
+
+(b) The provisional value of the third quarter of 2026 is revised to 125.8. What does the year-on-year change become?
+
+(c) Assume an advertised rent of 25 euros per square metre per month, charges included, for a Paris flat bought at the median price of 10,116 euros per square metre. Compute the gross rental yield and give three reasons why it overestimates the actual yield.
+@@ Df0f11e68ed
+(a) The year-on-year changes are:
+\[\dfrac{125.7}{126.8}-1\approx -0.87~\%\qquad\dfrac{125.4}{126.8}-1\approx -1.10~\%\]
+and the quarterly change \(125.4/125.7-1\approx -0.24~\%\).
+
+(b) The change becomes \(125.8/126.8-1\approx -0.79~\%\): a revision of 0.4 index points changes the year-on-year rate by almost a third. Hence the rule of citing a provisional value with its extraction date.
+
+(c) The gross yield is:
+\[\dfrac{25\times 12}{10\,116}\approx 2.97~\%\]
+It overestimates the actual yield: the advertised rent includes recoverable charges, which the owner does not keep; an advertised rent is generally higher than the rents of sitting tenants, and the dwelling goes through vacancy periods; the computation ignores purchase costs, maintenance, property tax and income tax on rents. It also compares the rent of a standard property with a median price, which do not concern the same dwelling.
+@@ D949052642e
+A strategy tested on the closing prices of a stock earns 15% a year before costs. It makes 200 round trips a year; the average spread of the stock is 10 basis points, and the broker charges 5 basis points on each purchase and each sale.
+
+(a) Explain why each round trip costs at least the spread, and compute the total annual cost of the strategy.
+
+(b) What does its net performance become?
+
+(c) A share is worth 100 euros the day before a dividend of 2 euros goes ex, and 98 euros the next day, with no other change. Compute the return of the day on the raw price and on the adjusted price, knowing that the adjustment multiplies the prices before the ex-date by \(98/100\).
+@@ D4d1e79d184
+(a) One buys at the ask and sells back at the bid: the round trip costs the gap between the two, that is the spread, on top of the fees. Each round trip therefore costs \(10+2\times 5=20\) basis points, that is 0.20%, and the strategy pays each year:
+\[200\times 0.20~\%=40~\%\]
+
+(b) The net performance is about \(15~\%-40~\%=-25~\%\) a year: the strategy, a winner on closing prices, loses money once costs are taken into account. The more often a strategy trades, the more decisive this computation is, and it requires bid and ask price data that Yahoo Finance does not provide.
+
+(c) On the raw price, the return is \(98/100-1=-2~\%\), although the shareholder has lost nothing: they received a 2-euro dividend. On the adjusted price, the previous day's price becomes \(100\times 98/100=98\), and the return is 0%: the adjusted price measures the total return.
+@@ D223418c17a
+A snapshot of the BTCEUR order book, taken on 9 December 2026, gives the following five best sell orders (price in euros, quantity in bitcoins): 44,900.94 and 0.00012; 44,903.18 and 0.01242; 44,908.87 and 0.00017; 44,913.38 and 0.00017; 44,917.88 and 0.00060. The best bid is 44,898.36 euros.
+
+(a) Compute the total cost and the average price of a purchase of 0.01 bitcoin, then the gap between this average price and the mid price, in basis points.
+
+(b) Can 0.0135 bitcoin be bought within the first five levels of the book? What must be done to know the cost of such an order?
+
+(c) The daily closing prices of bitcoin in euros are 54,917.86 euros on 1 December, 54,286.25 on the 2nd, 48,793.82 on the 3rd, 42,061.31 on the 4th and 39,891.23 on the 5th. Compute the log returns of 3 and 4 December, then the log return and the simple return from 1 to 5 December.
+@@ D0d29f7c81a
+(a) The first level provides 0.00012 bitcoin at 44,900.94 euros, that is 5.39 euros; the remaining 0.00988 bitcoin must be taken at the second level, at 44,903.18 euros, that is 443.64 euros. The total cost is 449.03 euros, and the average price:
+\[\dfrac{449.03}{0.01}\approx 44\,903.15\text{ euros}\]
+The mid price being \((44\,898.36+44\,900.94)/2=44\,899.65\) euros, the gap is:
+\[10\,000\times\dfrac{44\,903.15-44\,899.65}{44\,899.65}\approx 0.78\text{ basis point}\]
+that is more than the half-spread of 0.29 basis point.
+
+(b) The first five levels total exactly 0.01348 bitcoin, less than 0.0135. A deeper book must be requested (`limit` parameter of 100 levels, for example, for a weight of 5) and walked up to the desired quantity. The book also changes at every moment: the order actually executed may cost more.
+
+(c) The log returns are:
+\[\ln\dfrac{48\,793.82}{54\,286.25}\approx -10.67~\%\qquad\ln\dfrac{42\,061.31}{48\,793.82}\approx -14.85~\%\]
+From 1 to 5 December, the log return, the sum of the daily log returns, and the simple return are:
+\[\ln\dfrac{39\,891.23}{54\,917.86}\approx -31.97~\%\qquad\dfrac{39\,891.23}{54\,917.86}-1\approx -27.36~\%\]
+The two measures differ markedly when changes are large.
+@@ D97f08e44b1
+The FRED series DGS10, downloaded in December 2026, gives the yield on ten-year US Treasury bonds, in per cent: 4.91 on 2 November 2026, 4.95 on the 3rd, 4.90 on the 4th, 4.84 on the 5th, 4.86 on the 6th, 4.88 on the 9th, 4.98 on the 10th, a missing value on the 11th, 5.10 on the 12th and 5.15 on the 13th.
+
+(a) Compute, in basis points, the daily changes from 3 to 10 November.
+
+(b) What change should be attributed to 12 November? Compare three treatments of the missing value: dropping it, replacing it with the previous value, replacing it with zero.
+
+(c) Compute the total change from 2 to 13 November and the average change per market day.
+@@ D9799253c38
+(a) The changes are \(+4\), \(-5\), \(-6\), \(+2\), \(+2\) and \(+10\) basis points on 3, 4, 5, 6, 9 and 10 November; 7 and 8 November are a Saturday and a Sunday, without quotes.
+
+(b) On 11 November, Veterans Day, the US bond market is closed. Dropping the missing value, the change of 12 November is computed relative to the 10th: \(5.10-4.98=0.12\), that is \(+12\) basis points. Replacing it with the previous value gives a zero change on the 11th, then the same 12-basis-point rise on the 12th: the result is identical, at the cost of a fictitious day. Replacing it with zero is absurd: the rate would fall to 0% on 11 November, with changes of \(-498\) then \(+510\) basis points.
+
+(c) The total change is \(5.15-4.91=0.24\), that is 24 basis points, over nine market days, hence eight daily changes: on average 3 basis points per market day.
+@@ Da5926e7d4a
+The consumer price index series in base 2015, all items excluding tobacco, stops in December 2025 at 119.76; it was 119.89 in October 2025. Assume that a new series, published on another base, is 100.60 in December 2025 and 101.20 in October 2026.
+
+(a) Compute the linking coefficient that expresses the new series in the base of the old one, in December 2025.
+
+(b) Deduce the linked value of October 2026 and the year-on-year change in prices between October 2025 and October 2026.
+
+(c) Why does this link remain an approximation when the new series also rests on a new classification?
+
+(d) Melodi's historical populations dataset had 813,234 observations. How many requests would the API, limited to 10,000 rows per response, need to obtain it in full, and what minimum duration with 20 calls per second? Which solution is preferable?
+@@ D31edcf81e9
+(a) The linking coefficient relates the two series in the common month:
+\[\dfrac{119.76}{100.60}\approx 1.1905\]
+
+(b) The linked value of October 2026 is \(101.20\times 1.1905\approx 120.47\), and the year-on-year change:
+\[\dfrac{120.47}{119.89}-1\approx 0.48~\%\]
+
+(c) Linking assumes that the two series would have moved in the same way after December 2025. A new classification changes the composition and weighting of products, so the two indices may diverge even with unchanged prices. When both series are published over a common period, their closeness is checked; otherwise, the link is reported in the study.
+
+(d) It would take \(\lceil 813\,234/10\,000\rceil=82\) requests, that is at least \(82/20\approx 4\) seconds with 20 calls per second, not counting the pauses imposed in case of code 429. The complete file, obtained in a single request, is preferable: it avoids pagination and the risk of interruptions.
+@@ D728717010c
+A fictitious Eurostat JSON-stat response has as dimensions, in order, unit, geo and time, of sizes 1, 2 and 3; geo has categories DE (index 0) and FR (index 1), time has categories 2026-01, 2026-02 and 2026-03 (indices 0 to 2). The dictionary of values is \(\{0: 6.3;\ 1: 6.4;\ 2: 6.4;\ 3: 7.6;\ 5: 7.5\}\).
+
+(a) Attribute each value to a country and a month.
+
+(b) What does the absence of position 4 mean?
+
+(c) The World Bank returns 50 observations per page by default. How many pages are needed for an indicator requested for 217 economies over 10 years, with the default setting and then with `per_page=1000`?
+@@ D6a344bed9c
+(a) The position is \(\text{unit}\times 6+\text{geo}\times 3+\text{time}\), with unit zero: positions 0, 1 and 2 are Germany in January, February and March 2026 (6.3, 6.4 and 6.4); positions 3 and 5 are France in January (7.6) and March (7.5).
+
+(b) Position 4 would correspond to France in February 2026: the value is missing, for example because it is not yet published or is confidential. The JSON-stat format simply omits positions without a value, which the course's program handles by going only through the positions present.
+
+(c) The request covers at most \(217\times 10=2\,170\) observations: \(\lceil 2\,170/50\rceil=44\) pages are needed by default, and \(\lceil 2\,170/1\,000\rceil=3\) pages with `per_page=1000`. Increasing the page size divides the number of requests by almost fifteen.
+@@ D2c9a56856b
+One wants to study the availability of Vélib' bicycles for four weeks by querying every fifteen minutes the two files of the GBFS feed, the description of the stations and their status.
+
+(a) How many requests are needed in all?
+
+(b) The station status file weighs about 650 kilobytes. What volume does the accumulation of the raw responses of this file represent, and how can it be reduced?
+
+(c) The national real-time éCO2mix data, updated every fifteen minutes, are also queried, with a quota of 50,000 calls per month. Compare the number of calls over a 31-day month for querying every hour and every minute, and propose a reasonable frequency.
+@@ Dbbb382ab73
+(a) In four weeks, there are \(4\times 24\times 28=2\,688\) query times, and two files at each time: 5,376 requests. The station description rarely changes: querying it once a day would suffice, which brings the total down to \(2\,688+28=2\,716\) requests.
+
+(b) The raw responses of the station status amount to about:
+\[2\,688\times 0.65\approx 1\,750\text{ megabytes}\]
+that is nearly 1.75 gigabytes. It is reduced by keeping only the useful columns (station identifier, number of bicycles and free docks, update time) in a compressed Parquet file, or by recording only the stations whose status has changed.
+
+(c) Querying once an hour makes \(24\times 31=744\) calls per month, far from the quota. Querying once a minute would make \(60\times 24\times 31=44\,640\), just under the quota, but fourteen calls out of fifteen would return unchanged data, since the dataset is only updated every fifteen minutes. Querying every fifteen minutes, that is \(4\times 24\times 31=2\,976\) calls per month, follows each update without waste.
 @@ D09b182e9cc
 first differences and fixed effects with two dates
 @@ D3af61c70e9
@@ -847,6 +1463,30 @@ local means and local lines
 weighting by the propensity score
 @@ D23a197247c
 placebos and p-value
+@@ D74d724209d
+building a request and respecting the limits
+@@ D36cb510eec
+reading an SDMX key and a price statistic
+@@ Dde0629ff5d
+finding files and reading a foreign trade line
+@@ Dcd280103a9
+cleaning a DVF extract
+@@ Dc263d74033
+reweighting diagnoses and reading a discount
+@@ Df7969250cd
+year-on-year changes, revisions and rental yield
+@@ D0c256fe2d5
+the hidden cost of a strategy and the adjusted price
+@@ D1cfff94141
+walking up an order book and measuring a fall
+@@ D9bd50286dd
+rate changes and public holidays
+@@ D543cbc1665
+linking a discontinued series
+@@ Dc5c1830339
+decoding a JSON-stat response and paginating
+@@ Dbb52b9e2c0
+planning a real-time collection
 @@ D071519b3e8
 Unobserved heterogeneity
 @@ D366b76909f
@@ -1035,3 +1675,73 @@ common support
 common support
 @@ D92df91d824
 Assumption that, for all the characteristics of the treated individuals, there exist untreated individuals: the propensity score of the treated remains strictly below 1.
+@@ Df0abf4cc9d
+SDMX
+@@ D8462bb8261
+EA.5.1p2
+@@ D0afc7adae8
+International standard for exchanging statistical data and metadata (Statistical Data and Metadata eXchange), used by Insee, the ECB, Eurostat, the OECD, the BIS and the IMF. A series is identified by a dataflow and a key, a sequence of codes separated by dots, one per dimension.
+@@ D1230227c5a
+Web scraping
+@@ D8eb84c74c8
+web scraping
+@@ D3be2e7bee5
+web scraping
+@@ Dd3e43dec4b
+EA.5.1p3
+@@ D13a66a6389
+Automatic extraction of information from a web page, from its HTML code or its text. To be kept for cases where the producer offers neither file nor API, because a page changes without notice.
+@@ D6318519f69
+Licence Ouverte (open licence)
+@@ D332f2ca5f4
+Licence Ouverte (open licence)
+@@ D68283af1c3
+EA.5.1p1
+@@ D7ee0302a05
+Licence for the reuse of French public data, published by Etalab: any reuse, including commercial, is allowed provided the source and the date of the last update are mentioned.
+@@ D3f7ae46aca
+Property transaction records (DVF)
+@@ Da77acd9a64
+property transaction records (DVF)
+@@ Dd7ab6eee44
+property transaction records
+@@ D674122e5ca
+EA.5.2p1
+@@ Dcca2924f25
+Database published by the French public finance directorate, listing property sales over the last five years, with their price, date, address and the characteristics of the properties. A sale takes one row per premises and per plot.
+@@ Dcdbdcc2126
+Energy performance diagnosis (DPE)
+@@ Db01dab41f2
+energy performance diagnosis (DPE)
+@@ D1debbc4247
+energy performance diagnosis
+@@ Dc9f163fefd
+energy performance diagnoses
+@@ D75103d1397
+EA.5.2p2
+@@ D73bbe3982e
+Compulsory diagnosis when a dwelling is sold or let, which rates it from A to G according to its primary energy consumption and greenhouse gas emissions. ADEME publishes the diagnoses as open data.
+@@ D6ccff319a0
+Bid-ask spread
+@@ D40489ac0dc
+bid-ask spread
+@@ Da56f83105c
+EA.5.3p2
+@@ De51f518889
+Difference between the best price at which a seller is willing to sell and the best price at which a buyer is willing to buy; relative to the mid price, it is expressed in basis points and measures the minimum cost of a round trip.
+@@ D4d251e8b79
+Order book
+@@ D375b244f69
+order book
+@@ D7da4f49bce
+order book
+@@ D141f182813
+order books
+@@ D1c3101d731
+List of pending buy and sell orders on a market, ranked by price, with their quantities. Its depth determines the average price at which an order of a given size can be executed.
+@@ D0bed085084
+Idbank
+@@ D68176c4cba
+EA.5.4p1
+@@ Dfb9e827ed6
+Ten-digit identifier of a series in Insee’s Macroeconomic Database, used directly as the key in SDMX requests.
