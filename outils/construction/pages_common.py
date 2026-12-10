@@ -289,7 +289,8 @@ for g in GLOSS:
 gl_html = ['<h1 class="titre" style="margin-bottom:12px">%s</h1>' % _('Glossaire'),
            '<label style="display:flex;align-items:center;gap:10px;border:1px solid #d6d9e0;border-radius:12px;padding:0 16px;min-height:52px;margin:28px 0 8px;max-width:520px;font-family:var(--sans)">'
            '<input type="search" id="filtre-glossaire" placeholder="' + _('Filtrer les termes…') + '" style="flex:1;border:0;outline:none;font:inherit;font-size:16px" aria-label="' + _('Filtrer le glossaire') + '"></label>',
-           '<nav aria-label="' + _('Lettres') + '" style="display:flex;flex-wrap:wrap;gap:10px;font-family:var(--sans);font-size:14px;margin:16px 0 8px">' +
+           # barre des lettres : reste en haut de l'écran pendant le défilement (site.css .glossaire-lettres, site.js)
+           '<nav class="glossaire-lettres" aria-label="' + _('Lettres') + '">' +
            ''.join('<a href="#lettre-%s">%s</a>' % (l, l) for l in sorted(lettres)) + '</nav>',
            '<dl class="glossaire">']
 for l in sorted(lettres):

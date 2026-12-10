@@ -565,8 +565,8 @@ It tells automated programs which paths they may crawl; respecting it is good pr
 The data.gouv.fr catalogue can be queried through an API: choosing a resource by its title rather than copying its address makes a program robust to reorganisations of the files.
 @@ Da6002bad5a
 Tabular APIs (data.gouv.fr, Opendatasoft, data-fair) filter and aggregate data on the server: only the useful rows are downloaded.
-@@ D3a2d9453a5
-The SDMX standard identifies a series by a dataflow and a key, a sequence of codes separated by dots; the same grammar is used by Insee, the ECB, Eurostat, the OECD, the BIS and the IMF.
+@@ D0da90a33d9
+The SDMX standard identifies a series by a dataflow and a key, a sequence of codes separated by dots; the same grammar is used by INSEE, the ECB, Eurostat, the OECD, the BIS and the IMF.
 @@ Ddc1ca0b714
 In the ECB SDMX key `EXR/D.USD.EUR.SP00.A`, the letter D designates:
 @@ Dde339afd2c
@@ -699,8 +699,8 @@ This is the double threshold: the label is the worse of the two classes.
 In Paris, the reference rent is set each year by decree, by neighbourhood, size, construction period and type of letting; the increased rent, the ceiling for new leases, is 1.2 times the reference rent.
 @@ D3acf94c685
 The rent map gives, for each municipality, estimated advertised rents for standard properties; its vintages cannot be compared with each other.
-@@ Dcefe26ccd0
-The Notaires-Insee indices measure the prices of existing dwellings at constant quality with hedonic models; their last value, provisional, is revised.
+@@ D6544c24b2b
+The Notaires-INSEE indices measure the prices of existing dwellings at constant quality with hedonic models; their last value, provisional, is revised.
 @@ Dd0f9e45d8e
 A 25-square-metre Paris studio has a reference rent of 32 euros per square metre. Without a rent supplement, the rent excluding charges of a new lease cannot exceed:
 @@ D56b9384fa1
@@ -725,8 +725,8 @@ the reference rents of rent control
 the change in rents since 2018
 @@ D61329dac86
 They are predictions of a model estimated on advertisements, charges included, for unfurnished dwellings put back on the rental market.
-@@ Dfa0245f7e5
-According to Insee, the seasonally adjusted price index of existing dwellings fell by about 1.1% between the third quarter of 2025 and that of 2026.
+@@ Dacbbe7f654
+According to INSEE, the seasonally adjusted price index of existing dwellings fell by about 1.1% between the third quarter of 2025 and that of 2026.
 @@ Da05957c2bf
 The index goes from 126.8 to 125.4, that is \(125.4/126.8-1\approx -1.1~\%\), the last value being provisional.
 @@ D9a270b80d6
@@ -829,14 +829,14 @@ The €STR is the rate at which the European Central Bank lends to banks.
 It is a market rate: the average rate at which euro area banks borrow overnight unsecured, calculated and published by the ECB.
 @@ D3c34bc91e9
 Each series of the Macroeconomic Database has an identifier, the idbank; the date of its last observation is checked, because series stop when the base year or the classification changes.
-@@ D09f7bf1fa2
-Melodi gives access to Insee’s detailed datasets through an API (20 calls per second, 10,000 rows per response) or through complete files; geographic codes are read as text.
+@@ Dcbe2d07082
+Melodi gives access to INSEE’s detailed datasets through an API (20 calls per second, 10,000 rows per response) or through complete files; geographic codes are read as text.
 @@ Dd4f460115c
 The company search API, open without an account, queries the Sirene register; a search by name is approximate, and a company is identified by its Siren number.
 @@ D1e4eddb5a8
 A series of the Macroeconomic Database has its last observation in December 2025, whereas it is December 2026 and the indicator is monthly. The most likely cause is that:
-@@ Db5f0c901b1
-Insee has stopped computing this indicator
+@@ Db4f7b94aa7
+INSEE has stopped computing this indicator
 @@ D8f830ed6dc
 the series has been discontinued and replaced by a new series
 @@ D044f844c46
@@ -927,6 +927,108 @@ The feed only gives the current state: the history must be built by the user.
 The API of the ODRÉ platform, which distributes the éCO2mix data, is limited to 50,000 calls per month and per user.
 @@ D4594ec516b
 This quota was introduced because of the excessive number of downloads made by robots.
+@@ D8f380f9974
+Geocoding associates an address with coordinates and a municipality code, through the Géoplateforme API, which queries the Base adresse nationale; only precise results, of type housenumber, with a high score are kept.
+@@ Df19aefb0a1
+The Géorisques API gives, by municipality or by coordinates, natural disaster declarations and exposure to hazards; a row corresponds to a declaration and a peril, and the publication date of the declaration does not date the event.
+@@ D7023c40c44
+The series of authorised dwellings taken from the Sitadel database are revised estimates, and an authorisation is not a construction start.
+@@ D9185be4763
+Geocoding an address returns a single result, of type street, with a score of 0.77. One must:
+@@ D7ca3d50e9c
+keep it, since the score exceeds 0.5
+@@ D125ffbf802
+handle it with care, because only the street is located
+@@ D8c593b08c2
+replace the address with the centre of the municipality
+@@ D161e36b88c
+reject it, because the street type signals a non-existent address
+@@ D8357578eca
+The street type indicates that the number was not found: the position is that of the street, which may extend over several kilometres and several municipalities or arrondissements.
+@@ D01460c300e
+A municipality has nine rows in the response of the natural disaster declarations API. It has therefore experienced nine distinct events.
+@@ D1295036d4d
+A single declaration may cover several perils, and a single episode may give rise to several declarations: duplicates are removed by declaration and by event dates.
+@@ D41f856f52e
+To measure the future supply of housing, the most relevant indicator is:
+@@ D125a6af3bc
+the number of demolition permits
+@@ Dfc23ce64f1
+the number of dwellings started
+@@ D78cf90e5cf
+the number of dwellings authorised in the year
+@@ D24f471c9f9
+the floor area of non-residential premises authorised
+@@ Df6b1d16602
+Some authorised dwellings are never built: construction starts better measure what will be delivered.
+@@ D6a5cdb26a7
+The SEC’s EDGAR database distributes without an account the XBRL-tagged accounts of companies listed in the United States; it requires a User-Agent header identifying the requester and at most ten requests per second.
+@@ D63b226e50f
+The same amount appears in several reports: facts are dated by their period and one fact is kept per period, the one carrying the frame field; the fy field is the fiscal year of the report, not that of the amount.
+@@ D483afe6ded
+The BODACC records the legal events of French companies; it counts notices, not companies, and its personal data must be deleted at the DILA’s request.
+@@ D304e341ea9
+A request to the SEC’s EDGAR API without a User-Agent header identifying the requester:
+@@ D0b9264afaf
+is accepted, but limited to one request per second
+@@ D85a18e844f
+is refused by the server
+@@ Dba55d1d8d3
+returns delayed data
+@@ D935c4fcbc9
+requires creating an account
+@@ D5ed4a537af
+The SEC asks for the requester to be identified by a name and an email address; anonymous requests are refused.
+@@ D8a36c182a9
+The SEC cross-sectional table for the Revenues concept and the year 2024 contains all listed companies that publish revenue.
+@@ Ddfa93e3eb9
+Companies report their revenue under different concepts, such as Apple with RevenueFromContractWithCustomerExcludingAssessedTax: several concepts must be combined.
+@@ Dc918fca594
+A département has 1,200 notices of insolvency proceedings in the BODACC in one year. The number of failing companies there is:
+@@ Dd971e72f84
+equal to 1,200
+@@ D0dc2b657bf
+greater than 1,200
+@@ D12a5092675
+generally less than 1,200
+@@ Dd47def09fa
+impossible to relate to the notices
+@@ Db7d5e455f0
+A single proceeding gives rise to several notices (opening, conversion, plan, closure): opening judgments are counted, with duplicates removed by Siren number.
+@@ D69b3cf2d4e
+The national file of injury accidents comprises four files each year linked by the identifier Num_Acc; its variables are coded, its formats change from year to year, and hospitalised casualties are not comparable before and after 2018.
+@@ Dc778b370db
+Global databases such as Our World in Data are convenient but secondary: aggregates are removed before comparing countries, the coverage of each variable is checked and the primary sources are cited.
+@@ Dc1327a49e2
+Wikipedia page views, published without an account since July 2015, measure public attention; bots are excluded, article renamings are tracked and the analysis is done in logarithms.
+@@ Dd58ddfe45e
+To link the victims of an accident to the characteristics of that accident in the national file of injury accidents, the files are joined by:
+@@ D21f4646a9d
+the municipality
+@@ Dca77f5818e
+the date and time
+@@ D6b32ee5484
+the identifier Num_Acc
+@@ Db9eaac4f94
+the geographical coordinates
+@@ Da5ff4359eb
+The four files of each year share the accident identifier; the municipality or the date cannot distinguish two accidents.
+@@ Db5ad1db443
+In Our World in Data’s CO2 emissions database, the sum of the emissions of all rows for a year gives world emissions for that year.
+@@ Dab7b664cf1
+The file also contains the world, continents and groups of countries: the sum would count the same emissions several times.
+@@ Da4d7f2c0dd
+In 2024, the CO2 emissions of an inhabitant of France are 3.93 tonnes on the territory and 5.99 tonnes when their consumption is counted. It follows that:
+@@ D922dd75da9
+France exports emissions
+@@ D4c4d500241
+France imports emissions contained in the goods it consumes
+@@ Dde252e3e78
+the two measures are incompatible
+@@ D6634bc780a
+an inhabitant of France emits more than an inhabitant of Germany
+@@ Df37b689d18
+Consumption-based emissions add those of imported goods and remove those of exported goods: they exceed the territorial emissions of a net importer of emissions.
 @@ Dad32b4f459
 Consider the model \(Y_{it}=\alpha_i+bX_{it}+u_{it}\), observed for \(N\) individuals at two dates only, \(t=1\) and \(t=2\).
 
@@ -1306,8 +1408,8 @@ Houses, more often energy sieves, are under-represented among the diagnoses (20%
 (d) Other characteristics being equal, a house rated F or G sells for about:
 \[\left(e^{-0.08}-1\right)\times 100\approx -7.7~\%\]
 less than a better-rated house. This is an estimate of the discount linked to poor energy performance, called the green value when read from the point of view of efficient dwellings; it remains a correlation, which other unobserved characteristics may partly explain.
-@@ D0678502b56
-The Notaires-Insee seasonally adjusted price index of existing dwellings in metropolitan France is, according to the series read in December 2026: 126.8 in the second and third quarters of 2025, 127.3 in the fourth, then 127.0, 125.7 and 125.4 in the first three quarters of 2026, the last value being provisional.
+@@ Dfdc4d89bbc
+The Notaires-INSEE seasonally adjusted price index of existing dwellings in metropolitan France is, according to the series read in December 2026: 126.8 in the second and third quarters of 2025, 127.3 in the fourth, then 127.0, 125.7 and 125.4 in the first three quarters of 2026, the last value being provisional.
 
 (a) Compute the year-on-year change of the second and third quarters of 2026 and the change of the third quarter of 2026 relative to the previous one.
 
@@ -1425,6 +1527,72 @@ One wants to study the availability of Vélib' bicycles for four weeks by queryi
 that is nearly 1.75 gigabytes. It is reduced by keeping only the useful columns (station identifier, number of bicycles and free docks, update time) in a compressed Parquet file, or by recording only the stations whose status has changed.
 
 (c) Querying once an hour makes \(24\times 31=744\) calls per month, far from the quota. Querying once a minute would make \(60\times 24\times 31=44\,640\), just under the quota, but fourteen calls out of fifteen would return unchanged data, since the dataset is only updated every fifteen minutes. Querying every fifteen minutes, that is \(4\times 24\times 31=2\,976\) calls per month, follows each update without waste.
+@@ Dc0c0463441
+Geocoding “20 avenue de Segur Paris” returns two results: the number, at coordinates \([2.308628;\ 48.850699]\) with a score of 0.972, and the street alone, at coordinates \([2.305635;\ 48.847421]\) with a score of 0.774, located in the 15th arrondissement.
+
+(a) Give the longitude and latitude of each result. What would happen if the two coordinates were swapped?
+
+(b) A degree of latitude measures about 111 kilometres, and a degree of longitude \(111\times\cos\varphi\) kilometres at latitude \(\varphi\). Compute the distance between the two points, with \(\cos 48.85^\circ\approx 0.658\).
+
+(c) A study uses the second result for a DVF sale located at 20 avenue de Ségur. What errors does this cause?
+
+(d) Propose a rule for selecting results to geocode 100,000 addresses.
+@@ D66ce0fce92
+(a) In GeoJSON format, coordinates are given in the order longitude, latitude. The number has longitude 2.308628 and latitude 48.850699; the street has longitude 2.305635 and latitude 48.847421. Swapping the coordinates would place the point at a latitude of 2.3 degrees north and a longitude of 48.8 degrees east, in the Indian Ocean, off Somalia: a map of the geocoded points immediately reveals this frequent error.
+
+(b) The gaps are 0.003278 degree in latitude and 0.002993 degree in longitude, that is, in kilometres:
+\[0.003278\times 111\approx 0.364\qquad 0.002993\times 111\times 0.658\approx 0.219\]
+The distance is therefore:
+\[\sqrt{0.364^2+0.219^2}\approx 0.425\text{ kilometre}\]
+that is about 425 metres. This approximation, which treats a small portion of the Earth's sphere as a plane, is sufficient over a few kilometres.
+
+(c) The sale would be placed 425 metres further south-west, and above all in the 15th arrondissement (code 75115) instead of the 7th (code 75107). It would be compared with the prices of another arrondissement, attached to another rent control neighbourhood, and any variable computed from its position (distance to the metro, location in a flood zone) would be wrong.
+
+(d) Results of type housenumber whose score exceeds a threshold, for example 0.8, and whose municipality code matches that of the source when it gives one, are kept. The score and type are stored in the database, a sample of the discarded results is examined by hand to correct badly written addresses, and the share of addresses geocoded is reported: if failures are concentrated in certain municipalities, the final sample is no longer representative.
+@@ D84908b2f2c
+Apple's revenue, in billions of dollars, is 394.328 for the fiscal year ended 24 September 2022, 383.285 for that ended 30 September 2023, 391.035 for that ended 28 September 2024 and 416.161 for that ended 27 September 2025. The fiscal year ended in 2023 has 53 weeks, the others 52.
+
+(a) Compute the revenue growth of each of the last three fiscal years.
+
+(b) Compute the average weekly revenue of the fiscal years ended in 2022, 2023 and 2024, then the growth of fiscal years 2023 and 2024 for a comparable number of weeks. Comment.
+
+(c) In the API response, the fy field of these four facts is 2024, 2025, 2026 and 2026. Why should it not be used to date the amounts?
+@@ D0f1a2301c9
+(a) The growth rates are:
+\[\dfrac{383.285}{394.328}-1\approx -2.80~\%\qquad\dfrac{391.035}{383.285}-1\approx 2.02~\%\qquad\dfrac{416.161}{391.035}-1\approx 6.43~\%\]
+for the fiscal years ended in 2023, 2024 and 2025.
+
+(b) Average weekly revenues are, in billions of dollars:
+\[\dfrac{394.328}{52}\approx 7.583\qquad\dfrac{383.285}{53}\approx 7.232\qquad\dfrac{391.035}{52}\approx 7.520\]
+For a comparable number of weeks, fiscal year 2023 falls by \(7.232/7.583-1\approx -4.63~\%\), and fiscal year 2024 grows by \(7.520/7.232-1\approx 3.98~\%\). The extra week of 2023 softens the fall of that year and halves the apparent growth of the following year. A series of company accounts is corrected for differences in the length of fiscal years before any growth analysis.
+
+(c) The fy field is the fiscal year of the report containing the fact, not that of the amount: the revenue of the fiscal year ended in 2024 comes from the report for fiscal year 2026, which repeats the two previous years. Dating amounts by this field would assign two different amounts to 2026 and shift the whole series; the start and end dates of the period are used, and only one fact is kept per period.
+@@ Dce49f08e2b
+The 2023 file of accident characteristics contains the following two rows, with the codes below:
+- Accident 202300000001: on 7 May 2023 at 6:00, lum 1, agg 2, atm 2, col 7, municipality 75101;
+- Accident 202300000002: on 7 May 2023 at 5:30, lum 5, agg 2, atm 3, col 6, municipality 94080.
+
+For light (lum), 1 means daylight and 5 night with street lighting on; for location (agg), 1 outside a built-up area and 2 in a built-up area; for weather (atm), 1 normal, 2 light rain and 3 heavy rain; for collision (col), 6 other collision and 7 no collision.
+
+(a) Describe the two accidents.
+
+(b) Why must the identifier Num_Acc be treated as a code and not as a quantity? How are the people killed in each accident counted?
+
+(c) The lowering of the maximum speed to 80 km/h on secondary roads, on 1 July 2018, is to be evaluated by difference in differences. Why not use the number of hospitalised casualties as the outcome variable? Which control group should be chosen?
+
+(d) Assume (fictitious values) that the average annual number of people killed goes from 1,900 before the reform to 1,700 after on the roads concerned, and from 1,000 to 980 on the roads of the control group. Compute the difference-in-differences estimator, in number of people killed and then in logarithms.
+@@ Dec6ffdf509
+(a) The first accident occurred on 7 May 2023 at 6:00, in daylight, in a built-up area, in the 1st arrondissement of Paris, in light rain, without collision between vehicles. The second occurred on the same day at 5:30, at night with street lighting on, in a built-up area, in Vincennes, in heavy rain, with a collision of a type other than those the code distinguishes.
+
+(b) Num_Acc is an identifier: its first four digits give the year, the following ones a sequence number, and no arithmetic operation makes sense on it. Read as a number, it risks being rounded or written in scientific notation, which would merge accidents; it is read as text. To count the people killed, the users file is filtered on the severity corresponding to people killed, then the rows are counted by Num_Acc, before joining this count to the characteristics file.
+
+(c) The data guide states that from 2018 onwards, hospitalised casualties are no longer comparable with previous years, following a change in data entry by the police: the break coincides with the reform, whose effect could no longer be distinguished. People killed, counted at thirty days, remain comparable. The control group must consist of roads not affected by the reform but subject to the same shocks (weather, traffic, fuel prices), for example dual carriageways that remained at 110 km/h or roads in built-up areas, checking that their trends were parallel before 2018. The year 2020, marked by lockdowns, must be treated separately.
+
+(d) The difference-in-differences estimator is:
+\[(1\,700-1\,900)-(980-1\,000)=-180\text{ killed per year}\]
+In logarithms, it is:
+\[\ln\dfrac{1\,700}{1\,900}-\ln\dfrac{980}{1\,000}\approx -0.111+0.020=-0.091\]
+that is a relative fall of about \(e^{-0.091}-1\approx -8.7~\%\) attributable to the reform, under the parallel trends assumption.
 @@ D09b182e9cc
 first differences and fixed effects with two dates
 @@ D3af61c70e9
@@ -1487,6 +1655,12 @@ linking a discontinued series
 decoding a JSON-stat response and paginating
 @@ Dbb52b9e2c0
 planning a real-time collection
+@@ D77b850adbe
+choosing a geocoding result and measuring a distance
+@@ Dd9af147709
+correcting for fiscal year length and dating accounting facts
+@@ D042b4ab1c1
+decoding accidents and preparing an evaluation
 @@ D071519b3e8
 Unobserved heterogeneity
 @@ D366b76909f
@@ -1679,8 +1853,8 @@ Assumption that, for all the characteristics of the treated individuals, there e
 SDMX
 @@ D8462bb8261
 EA.5.1p2
-@@ D0afc7adae8
-International standard for exchanging statistical data and metadata (Statistical Data and Metadata eXchange), used by Insee, the ECB, Eurostat, the OECD, the BIS and the IMF. A series is identified by a dataflow and a key, a sequence of codes separated by dots, one per dimension.
+@@ Db41355a630
+International standard for exchanging statistical data and metadata (Statistical Data and Metadata eXchange), used by INSEE, the ECB, Eurostat, the OECD, the BIS and the IMF. A series is identified by a dataflow and a key, a sequence of codes separated by dots, one per dimension.
 @@ D1230227c5a
 Web scraping
 @@ D8eb84c74c8
@@ -1743,5 +1917,31 @@ List of pending buy and sell orders on a market, ranked by price, with their qua
 Idbank
 @@ D68176c4cba
 EA.5.4p1
-@@ Dfb9e827ed6
-Ten-digit identifier of a series in Insee’s Macroeconomic Database, used directly as the key in SDMX requests.
+@@ D76db6a6535
+Nine-digit identifier of a series in INSEE’s Macroeconomic Database, used directly as the key in SDMX requests.
+@@ D789a69a009
+Geocoding
+@@ D408ddb8cc1
+geocoding
+@@ Dc66f0bf708
+geocoded
+@@ D312536ef01
+EA.5.2p4
+@@ D7f0e05dba1
+Operation that associates a written address with geographical coordinates and a municipality code, by matching it against a reference such as the Base adresse nationale. Each result has a type, which says whether it locates the number, the street or the municipality, and a confidence score.
+@@ D9e51545c89
+Natural disaster declaration
+@@ D4cd494aa38
+natural disaster declaration
+@@ D37a8a0ff44
+natural disaster declaration
+@@ Dd292cf1db8
+natural disaster declarations
+@@ D9f1c804e78
+Interministerial order, published in the Journal officiel, recognising the state of natural disaster of a municipality for a peril and a period, and entitling victims to compensation by their insurer. The GASPAR database has recorded them since 1982.
+@@ D5cc23e8ed4
+XBRL
+@@ D66cc83b750
+EA.5.3p4
+@@ D8c4c0d29f2
+Markup format for financial statements (eXtensible Business Reporting Language) that associates each amount with a standardised accounting concept, a period and a unit. The SEC requires it of companies listed in the United States, which makes it possible to read their accounts by program.

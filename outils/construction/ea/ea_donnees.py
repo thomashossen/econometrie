@@ -1318,10 +1318,10 @@ before the fifth attempt, which succeeds.
 _ajouter('EA.5.1p2',
          retenir=['Le catalogue de data.gouv.fr s’interroge par une API : choisir une ressource par son titre plutôt que recopier son adresse rend un programme robuste aux réorganisations des fichiers.',
                   'Les API tabulaires (data.gouv.fr, Opendatasoft, data-fair) filtrent et agrègent les données sur le serveur : on ne télécharge que les lignes utiles.',
-                  'Le standard SDMX repère une série par un flux et une clef, suite de codes séparés par des points ; la même grammaire sert à l’Insee, à la BCE, à Eurostat, à l’OCDE, à la BRI et au FMI.'],
+                  'Le standard SDMX repère une série par un flux et une clef, suite de codes séparés par des points ; la même grammaire sert à l’INSEE, à la BCE, à Eurostat, à l’OCDE, à la BRI et au FMI.'],
          retenir_en=['The data.gouv.fr catalogue can be queried through an API: choosing a resource by its title rather than copying its address makes a program robust to reorganisations of the files.',
                      'Tabular APIs (data.gouv.fr, Opendatasoft, data-fair) filter and aggregate data on the server: only the useful rows are downloaded.',
-                     'The SDMX standard identifies a series by a dataflow and a key, a sequence of codes separated by dots; the same grammar is used by Insee, the ECB, Eurostat, the OECD, the BIS and the IMF.'],
+                     'The SDMX standard identifies a series by a dataflow and a key, a sequence of codes separated by dots; the same grammar is used by INSEE, the ECB, Eurostat, the OECD, the BIS and the IMF.'],
          qcm=[('Dans la clef SDMX `EXR/D.USD.EUR.SP00.A` de la Banque centrale européenne, la lettre D désigne :',
                ['le dollar', 'la fréquence quotidienne', 'le taux moyen', 'la devise de référence'], 1,
                'La première dimension du flux EXR est la fréquence : D pour quotidienne, M pour mensuelle.'),
@@ -1558,17 +1558,17 @@ less than a better-rated house. This is an estimate of the discount linked to po
 _ajouter('EA.5.2p3',
          retenir=['À Paris, le loyer de référence est fixé chaque année par arrêté, par quartier, taille, époque de construction et type de location ; le loyer majoré, plafond des nouveaux baux, vaut 1,2 fois le loyer de référence.',
                   'La carte des loyers donne, pour chaque commune, des loyers d’annonce estimés pour des biens types ; ses millésimes ne sont pas comparables entre eux.',
-                  'Les indices Notaires-Insee mesurent les prix des logements anciens à qualité constante par des modèles hédoniques ; leur dernière valeur, provisoire, est révisée.'],
+                  'Les indices Notaires-INSEE mesurent les prix des logements anciens à qualité constante par des modèles hédoniques ; leur dernière valeur, provisoire, est révisée.'],
          retenir_en=['In Paris, the reference rent is set each year by decree, by neighbourhood, size, construction period and type of letting; the increased rent, the ceiling for new leases, is 1.2 times the reference rent.',
                      'The rent map gives, for each municipality, estimated advertised rents for standard properties; its vintages cannot be compared with each other.',
-                     'The Notaires-Insee indices measure the prices of existing dwellings at constant quality with hedonic models; their last value, provisional, is revised.'],
+                     'The Notaires-INSEE indices measure the prices of existing dwellings at constant quality with hedonic models; their last value, provisional, is revised.'],
          qcm=[('Un studio parisien de 25 mètres carrés a un loyer de référence de 32 euros par mètre carré. Sans complément de loyer, le loyer hors charges d’un nouveau bail ne peut dépasser :',
                ['800 euros', '960 euros', '560 euros', '1 000 euros'], 1,
                'Le plafond est le loyer de référence majoré : \\(25\\times 32\\times 1{,}2=960\\) euros par mois.'),
               ('La carte des loyers du ministère du Logement et de l’ANIL mesure :',
                ['les loyers payés par les locataires en place', 'des loyers d’annonce estimés pour des biens types', 'les loyers de référence de l’encadrement', 'l’évolution des loyers depuis 2018'], 1,
                'Ce sont des prédictions d’un modèle estimé sur les annonces, charges comprises, pour des logements non meublés remis en location.'),
-              ('Selon l’Insee, l’indice des prix des logements anciens corrigé des variations saisonnières a baissé d’environ 1,1 % entre le troisième trimestre de 2025 et celui de 2026.', VF, 0,
+              ('Selon l’INSEE, l’indice des prix des logements anciens corrigé des variations saisonnières a baissé d’environ 1,1 % entre le troisième trimestre de 2025 et celui de 2026.', VF, 0,
                'L’indice passe de 126,8 à 125,4, soit \\(125{,}4/126{,}8-1\\approx -1{,}1~\\%\\), la dernière valeur étant provisoire.')],
          qcm_en=[('A 25-square-metre Paris studio has a reference rent of 32 euros per square metre. Without a rent supplement, the rent excluding charges of a new lease cannot exceed:',
                   ['800 euros', '960 euros', '560 euros', '1,000 euros'], 1,
@@ -1576,9 +1576,9 @@ _ajouter('EA.5.2p3',
                  ('The rent map of the Housing ministry and ANIL measures:',
                   ['the rents paid by sitting tenants', 'estimated advertised rents for standard properties', 'the reference rents of rent control', 'the change in rents since 2018'], 1,
                   'They are predictions of a model estimated on advertisements, charges included, for unfurnished dwellings put back on the rental market.'),
-                 ('According to Insee, the seasonally adjusted price index of existing dwellings fell by about 1.1% between the third quarter of 2025 and that of 2026.', VF_EN, 0,
+                 ('According to INSEE, the seasonally adjusted price index of existing dwellings fell by about 1.1% between the third quarter of 2025 and that of 2026.', VF_EN, 0,
                   'The index goes from 126.8 to 125.4, that is \\(125{,}4/126{,}8-1\\approx -1{,}1~\\%\\), the last value being provisional.')],
-         fin=(r"""L'indice Notaires-Insee des prix des logements anciens en France métropolitaine, corrigé des variations saisonnières, vaut, d'après la série lue en décembre 2026 : 126,8 aux deuxième et troisième trimestres de 2025, 127,3 au quatrième, puis 127,0, 125,7 et 125,4 aux trois premiers trimestres de 2026, la dernière valeur étant provisoire.
+         fin=(r"""L'indice Notaires-INSEE des prix des logements anciens en France métropolitaine, corrigé des variations saisonnières, vaut, d'après la série lue en décembre 2026 : 126,8 aux deuxième et troisième trimestres de 2025, 127,3 au quatrième, puis 127,0, 125,7 et 125,4 aux trois premiers trimestres de 2026, la dernière valeur étant provisoire.
 
 (a) Calculer le glissement annuel des deuxième et troisième trimestres de 2026 et la variation du troisième trimestre de 2026 par rapport au précédent.
 
@@ -1594,7 +1594,7 @@ et la variation trimestrielle \(125{,}4/125{,}7-1\approx -0{,}24~\%\).
 (c) Le rendement brut vaut :
 \[\dfrac{25\times 12}{10\,116}\approx 2{,}97~\%\]
 Il surestime le rendement réel : le loyer d'annonce comprend les charges récupérables, que le propriétaire ne garde pas ; un loyer d'annonce est en général plus élevé que les loyers des locataires en place, et le logement connaît des périodes de vacance ; le calcul ignore les frais d'acquisition, l'entretien, la taxe foncière et l'impôt sur les revenus fonciers. Il rapproche enfin un loyer de bien type et un prix médian, qui ne portent pas sur le même logement."""),
-         fin_en=(r"""The Notaires-Insee seasonally adjusted price index of existing dwellings in metropolitan France is, according to the series read in December 2026: 126.8 in the second and third quarters of 2025, 127.3 in the fourth, then 127.0, 125.7 and 125.4 in the first three quarters of 2026, the last value being provisional.
+         fin_en=(r"""The Notaires-INSEE seasonally adjusted price index of existing dwellings in metropolitan France is, according to the series read in December 2026: 126.8 in the second and third quarters of 2025, 127.3 in the fourth, then 127.0, 125.7 and 125.4 in the first three quarters of 2026, the last value being provisional.
 
 (a) Compute the year-on-year change of the second and third quarters of 2026 and the change of the third quarter of 2026 relative to the previous one.
 
@@ -1781,13 +1781,13 @@ _ajouter('EA.5.3p3',
 # ---------------------------------------------------------------------------- 5.4.1
 _ajouter('EA.5.4p1',
          retenir=['Chaque série de la Banque de données macroéconomiques a un identifiant, l’idbank ; on vérifie la date de sa dernière observation, car les séries s’arrêtent lors des changements de base ou de nomenclature.',
-                  'Melodi donne accès aux jeux détaillés de l’Insee par une API (20 appels par seconde, 10 000 lignes par réponse) ou par des fichiers complets ; les codes géographiques se lisent comme du texte.',
+                  'Melodi donne accès aux jeux détaillés de l’INSEE par une API (20 appels par seconde, 10 000 lignes par réponse) ou par des fichiers complets ; les codes géographiques se lisent comme du texte.',
                   'L’API de recherche d’entreprises, ouverte sans compte, interroge le répertoire Sirene ; une recherche par nom est approximative, et l’on identifie une entreprise par son numéro Siren.'],
          retenir_en=['Each series of the Macroeconomic Database has an identifier, the idbank; the date of its last observation is checked, because series stop when the base year or the classification changes.',
-                     'Melodi gives access to Insee’s detailed datasets through an API (20 calls per second, 10,000 rows per response) or through complete files; geographic codes are read as text.',
+                     'Melodi gives access to INSEE’s detailed datasets through an API (20 calls per second, 10,000 rows per response) or through complete files; geographic codes are read as text.',
                      'The company search API, open without an account, queries the Sirene register; a search by name is approximate, and a company is identified by its Siren number.'],
          qcm=[('Une série de la BDM a sa dernière observation en décembre 2025, alors que l’on est en décembre 2026 et que l’indicateur est mensuel. La cause la plus probable est que :',
-               ['l’Insee a cessé de calculer cet indicateur', 'la série a été arrêtée et remplacée par une nouvelle série', 'le serveur est en panne', 'la requête est mal formée'], 1,
+               ['l’INSEE a cessé de calculer cet indicateur', 'la série a été arrêtée et remplacée par une nouvelle série', 'le serveur est en panne', 'la requête est mal formée'], 1,
                'Le titre de la série le dit souvent (« séries arrêtées ») : il faut chercher la série qui la remplace.'),
               ('Le code de la commune 2A004, en Corse-du-Sud, est lu par un programme qui devine le type des colonnes à partir des premières lignes, toutes numériques. Il en résulte :',
                ['une erreur de lecture ou une valeur manquante', 'un code correct', 'un code arrondi à 2004', 'aucune conséquence'], 0,
@@ -1795,7 +1795,7 @@ _ajouter('EA.5.4p1',
               ('La recherche « la poste » dans l’API de recherche d’entreprises ne renvoie que la société La Poste.', VF, 1,
                'Elle renvoie aussi d’autres entreprises de même nom, et le nombre de résultats est plafonné à 10 000.')],
          qcm_en=[('A series of the Macroeconomic Database has its last observation in December 2025, whereas it is December 2026 and the indicator is monthly. The most likely cause is that:',
-                  ['Insee has stopped computing this indicator', 'the series has been discontinued and replaced by a new series', 'the server is down', 'the request is malformed'], 1,
+                  ['INSEE has stopped computing this indicator', 'the series has been discontinued and replaced by a new series', 'the server is down', 'the request is malformed'], 1,
                   'The title of the series often says so (“discontinued series”): the series replacing it must be found.'),
                  ('The code of the municipality 2A004, in Corse-du-Sud, is read by a program that guesses column types from the first rows, all numeric. The result is:',
                   ['a reading error or a missing value', 'a correct code', 'a code rounded to 2004', 'no consequence'], 0,
@@ -1947,7 +1947,7 @@ that is nearly 1.75 gigabytes. It is reduced by keeping only the useful columns 
 # ---------------------------------------------------------------------------- glossaire du chapitre 5
 GL += [
     ('sdmx', 'SDMX', 'SDMX', ['SDMX'], 'EA.5.1p2',
-     'Standard international d’échange des données et métadonnées statistiques (Statistical Data and Metadata eXchange), utilisé par l’Insee, la BCE, Eurostat, l’OCDE, la BRI et le FMI. Une série y est repérée par un flux de données et une clef, suite de codes séparés par des points, un par dimension.'),
+     'Standard international d’échange des données et métadonnées statistiques (Statistical Data and Metadata eXchange), utilisé par l’INSEE, la BCE, Eurostat, l’OCDE, la BRI et le FMI. Une série y est repérée par un flux de données et une clef, suite de codes séparés par des points, un par dimension.'),
     ('moissonnage-web', 'Moissonnage d’une page web', 'web scraping', ['moissonner une page', 'web scraping'], 'EA.5.1p3',
      'Extraction automatique d’informations d’une page web, à partir de son code HTML ou de son texte. À réserver aux cas où le producteur ne propose ni fichier ni API, car une page change sans préavis.'),
     ('licence-ouverte', 'Licence Ouverte', 'Licence Ouverte (open licence)', ['Licence Ouverte'], 'EA.5.1p1',
@@ -1961,11 +1961,11 @@ GL += [
     ('carnet-ordres', 'Carnet d’ordres', 'order book', ['carnet d’ordres', "carnet d'ordres"], 'EA.5.3p2',
      'Liste des ordres d’achat et de vente en attente sur un marché, classés par prix, avec leurs quantités. Sa profondeur détermine le prix moyen auquel un ordre d’une taille donnée peut être exécuté.'),
     ('idbank', 'Idbank', 'idbank', ['idbank'], 'EA.5.4p1',
-     'Identifiant à dix chiffres d’une série de la Banque de données macroéconomiques de l’Insee, qui sert directement de clef dans les requêtes SDMX.'),
+     'Identifiant à neuf chiffres d’une série de la Banque de données macroéconomiques de l’INSEE, qui sert directement de clef dans les requêtes SDMX.'),
 ]
 GL_EN += [
     ('sdmx', 'SDMX', 'SDMX', ['SDMX'], 'EA.5.1p2',
-     'International standard for exchanging statistical data and metadata (Statistical Data and Metadata eXchange), used by Insee, the ECB, Eurostat, the OECD, the BIS and the IMF. A series is identified by a dataflow and a key, a sequence of codes separated by dots, one per dimension.'),
+     'International standard for exchanging statistical data and metadata (Statistical Data and Metadata eXchange), used by INSEE, the ECB, Eurostat, the OECD, the BIS and the IMF. A series is identified by a dataflow and a key, a sequence of codes separated by dots, one per dimension.'),
     ('moissonnage-web', 'Web scraping', 'web scraping', ['web scraping', 'scraping a page'], 'EA.5.1p3',
      'Automatic extraction of information from a web page, from its HTML code or its text. To be kept for cases where the producer offers neither file nor API, because a page changes without notice.'),
     ('licence-ouverte', 'Licence Ouverte (open licence)', 'Licence Ouverte (open licence)', ['Licence Ouverte'], 'EA.5.1p1',
@@ -1979,5 +1979,221 @@ GL_EN += [
     ('carnet-ordres', 'Order book', 'order book', ['order book', 'order books'], 'EA.5.3p2',
      'List of pending buy and sell orders on a market, ranked by price, with their quantities. Its depth determines the average price at which an order of a given size can be executed.'),
     ('idbank', 'Idbank', 'idbank', ['idbank'], 'EA.5.4p1',
-     'Ten-digit identifier of a series in Insee’s Macroeconomic Database, used directly as the key in SDMX requests.'),
+     'Nine-digit identifier of a series in INSEE’s Macroeconomic Database, used directly as the key in SDMX requests.'),
+]
+
+# ------------------------------------------------------------------------------------------------------------
+# Chapitre 5, sources ajoutées le 9 décembre 2026 (soir) : adresses, risques et permis ; comptes et annonces
+# légales des entreprises ; accidents, bases mondiales et attention
+
+_ajouter('EA.5.2p4',
+         retenir=['Le géocodage associe à une adresse des coordonnées et un code de commune, par l’API de la Géoplateforme, qui interroge la Base adresse nationale ; on ne retient que les résultats précis, de type housenumber, dont le score est élevé.',
+                  'L’API Géorisques donne, par commune ou par coordonnées, les arrêtés de catastrophe naturelle et l’exposition aux risques ; une ligne y correspond à un arrêté et un péril, et la date de publication de l’arrêté ne date pas l’événement.',
+                  'Les séries de logements autorisés tirées de la base Sitadel sont des estimations révisées, et une autorisation n’est pas une mise en chantier.'],
+         retenir_en=['Geocoding associates an address with coordinates and a municipality code, through the Géoplateforme API, which queries the Base adresse nationale; only precise results, of type housenumber, with a high score are kept.',
+                     'The Géorisques API gives, by municipality or by coordinates, natural disaster declarations and exposure to hazards; a row corresponds to a declaration and a peril, and the publication date of the declaration does not date the event.',
+                     'The series of authorised dwellings taken from the Sitadel database are revised estimates, and an authorisation is not a construction start.'],
+         qcm=[('Le géocodage d’une adresse renvoie un seul résultat, de type street, avec un score de 0,77. Il faut :',
+               ['le retenir, puisque le score dépasse 0,5', 'le traiter avec prudence, car seule la voie est localisée', 'remplacer l’adresse par le centre de la commune', 'le rejeter, car le type street signale une adresse inexistante'], 1,
+               'Le type street indique que le numéro n’a pas été trouvé : la position est celle de la voie, qui peut s’étendre sur plusieurs kilomètres et plusieurs communes ou arrondissements.'),
+              ('Une commune compte neuf lignes dans la réponse de l’API des arrêtés de catastrophe naturelle. Elle a donc connu neuf événements distincts.', VF, 1,
+               'Un même arrêté peut couvrir plusieurs périls, et un même épisode donner lieu à plusieurs arrêtés : on dédoublonne par arrêté et par dates d’événement.'),
+              ('Pour mesurer l’offre future de logements, l’indicateur le plus pertinent est :',
+               ['le nombre de permis de démolir', 'le nombre de logements commencés', 'le nombre de logements autorisés dans l’année', 'la surface des locaux non résidentiels autorisés'], 1,
+               'Une partie des logements autorisés n’est jamais construite : les mises en chantier mesurent mieux ce qui sera livré.')],
+         qcm_en=[('Geocoding an address returns a single result, of type street, with a score of 0.77. One must:',
+                  ['keep it, since the score exceeds 0.5', 'handle it with care, because only the street is located', 'replace the address with the centre of the municipality', 'reject it, because the street type signals a non-existent address'], 1,
+                  'The street type indicates that the number was not found: the position is that of the street, which may extend over several kilometres and several municipalities or arrondissements.'),
+                 ('A municipality has nine rows in the response of the natural disaster declarations API. It has therefore experienced nine distinct events.', VF_EN, 1,
+                  'A single declaration may cover several perils, and a single episode may give rise to several declarations: duplicates are removed by declaration and by event dates.'),
+                 ('To measure the future supply of housing, the most relevant indicator is:',
+                  ['the number of demolition permits', 'the number of dwellings started', 'the number of dwellings authorised in the year', 'the floor area of non-residential premises authorised'], 1,
+                  'Some authorised dwellings are never built: construction starts better measure what will be delivered.')],
+         fin=(r"""Le géocodage de « 20 avenue de Segur Paris » renvoie deux résultats : le numéro, aux coordonnées \([2{,}308628;\ 48{,}850699]\) avec un score de 0,972, et la voie seule, aux coordonnées \([2{,}305635;\ 48{,}847421]\) avec un score de 0,774, située dans le 15e arrondissement.
+
+(a) Donner la longitude et la latitude de chaque résultat. Que se passerait-il si l'on inversait les deux coordonnées ?
+
+(b) Un degré de latitude mesure environ 111 kilomètres, et un degré de longitude \(111\times\cos\varphi\) kilomètres à la latitude \(\varphi\). Calculer la distance entre les deux points, avec \(\cos 48{,}85^\circ\approx 0{,}658\).
+
+(c) Une étude retient le second résultat pour une vente de DVF située au 20 avenue de Ségur. Quelles erreurs cela entraîne-t-il ?
+
+(d) Proposer une règle de sélection des résultats pour géocoder 100 000 adresses.""",
+              r"""(a) Au format GeoJSON, les coordonnées sont données dans l'ordre longitude, latitude. Le numéro a pour longitude 2,308628 et pour latitude 48,850699 ; la voie a pour longitude 2,305635 et pour latitude 48,847421. Inverser les coordonnées placerait le point à une latitude de 2,3 degrés nord et une longitude de 48,8 degrés est, dans l'océan Indien, au large de la Somalie : une carte des points géocodés révèle aussitôt cette erreur fréquente.
+
+(b) Les écarts valent 0,003278 degré en latitude et 0,002993 degré en longitude, soit, en kilomètres :
+\[0{,}003278\times 111\approx 0{,}364\qquad 0{,}002993\times 111\times 0{,}658\approx 0{,}219\]
+La distance vaut donc :
+\[\sqrt{0{,}364^2+0{,}219^2}\approx 0{,}425\text{ kilomètre}\]
+soit environ 425 mètres. Cette approximation, qui traite une petite portion de la sphère terrestre comme un plan, suffit à quelques kilomètres près.
+
+(c) La vente serait placée 425 mètres plus au sud-ouest, et surtout dans le 15e arrondissement (code 75115) au lieu du 7e (code 75107). Elle serait comparée aux prix d'un autre arrondissement, rattachée à un autre quartier de l'encadrement des loyers, et toute variable calculée à partir de sa position (distance au métro, appartenance à une zone inondable) serait fausse.
+
+(d) On retient les résultats de type housenumber dont le score dépasse un seuil, par exemple 0,8, et dont le code de commune coïncide avec celui de la source quand elle en donne un. On conserve le score et le type dans la base, on examine à la main un échantillon des résultats écartés pour corriger les adresses mal écrites, et l'on reporte la part des adresses géocodées : si les échecs se concentrent dans certaines communes, l'échantillon final n'est plus représentatif."""),
+         fin_en=(r"""Geocoding “20 avenue de Segur Paris” returns two results: the number, at coordinates \([2.308628;\ 48.850699]\) with a score of 0.972, and the street alone, at coordinates \([2.305635;\ 48.847421]\) with a score of 0.774, located in the 15th arrondissement.
+
+(a) Give the longitude and latitude of each result. What would happen if the two coordinates were swapped?
+
+(b) A degree of latitude measures about 111 kilometres, and a degree of longitude \(111\times\cos\varphi\) kilometres at latitude \(\varphi\). Compute the distance between the two points, with \(\cos 48.85^\circ\approx 0.658\).
+
+(c) A study uses the second result for a DVF sale located at 20 avenue de Ségur. What errors does this cause?
+
+(d) Propose a rule for selecting results to geocode 100,000 addresses.""",
+                 r"""(a) In GeoJSON format, coordinates are given in the order longitude, latitude. The number has longitude 2.308628 and latitude 48.850699; the street has longitude 2.305635 and latitude 48.847421. Swapping the coordinates would place the point at a latitude of 2.3 degrees north and a longitude of 48.8 degrees east, in the Indian Ocean, off Somalia: a map of the geocoded points immediately reveals this frequent error.
+
+(b) The gaps are 0.003278 degree in latitude and 0.002993 degree in longitude, that is, in kilometres:
+\[0.003278\times 111\approx 0.364\qquad 0.002993\times 111\times 0.658\approx 0.219\]
+The distance is therefore:
+\[\sqrt{0.364^2+0.219^2}\approx 0.425\text{ kilometre}\]
+that is about 425 metres. This approximation, which treats a small portion of the Earth's sphere as a plane, is sufficient over a few kilometres.
+
+(c) The sale would be placed 425 metres further south-west, and above all in the 15th arrondissement (code 75115) instead of the 7th (code 75107). It would be compared with the prices of another arrondissement, attached to another rent control neighbourhood, and any variable computed from its position (distance to the metro, location in a flood zone) would be wrong.
+
+(d) Results of type housenumber whose score exceeds a threshold, for example 0.8, and whose municipality code matches that of the source when it gives one, are kept. The score and type are stored in the database, a sample of the discarded results is examined by hand to correct badly written addresses, and the share of addresses geocoded is reported: if failures are concentrated in certain municipalities, the final sample is no longer representative."""),
+         titre='choisir un résultat de géocodage et mesurer une distance', titre_en='choosing a geocoding result and measuring a distance')
+
+_ajouter('EA.5.3p4',
+         retenir=['La base EDGAR de la SEC diffuse sans compte les comptes balisés en XBRL des sociétés cotées aux États-Unis ; elle exige un en-tête User-Agent qui identifie le demandeur et au plus dix requêtes par seconde.',
+                  'Un même montant figure dans plusieurs rapports : on date les faits par leur période et l’on garde un fait par période, celui qui porte le champ frame ; le champ fy est l’exercice du rapport, pas celui du montant.',
+                  'Le BODACC recense les événements juridiques des entreprises françaises ; on y compte des annonces, pas des entreprises, et ses données personnelles doivent être supprimées à la demande de la DILA.'],
+         retenir_en=['The SEC’s EDGAR database distributes without an account the XBRL-tagged accounts of companies listed in the United States; it requires a User-Agent header identifying the requester and at most ten requests per second.',
+                     'The same amount appears in several reports: facts are dated by their period and one fact is kept per period, the one carrying the frame field; the fy field is the fiscal year of the report, not that of the amount.',
+                     'The BODACC records the legal events of French companies; it counts notices, not companies, and its personal data must be deleted at the DILA’s request.'],
+         qcm=[('Une requête à l’API EDGAR de la SEC sans en-tête User-Agent identifiant le demandeur :',
+               ['est acceptée, mais limitée à une requête par seconde', 'est refusée par le serveur', 'renvoie des données retardées', 'exige la création d’un compte'], 1,
+               'La SEC demande d’identifier le demandeur par un nom et une adresse électronique ; les requêtes anonymes sont refusées.'),
+              ('Le tableau transversal de la SEC pour le concept Revenues et l’année 2024 contient toutes les sociétés cotées qui publient un chiffre d’affaires.', VF, 1,
+               'Les sociétés déclarent leur chiffre d’affaires sous des concepts différents, comme Apple avec RevenueFromContractWithCustomerExcludingAssessedTax : il faut réunir plusieurs concepts.'),
+              ('Un département compte 1 200 annonces de procédures collectives au BODACC en un an. Le nombre d’entreprises défaillantes y est :',
+               ['égal à 1 200', 'supérieur à 1 200', 'en général inférieur à 1 200', 'impossible à relier aux annonces'], 2,
+               'Une même procédure donne lieu à plusieurs annonces (ouverture, conversion, plan, clôture) : on compte les jugements d’ouverture, dédoublonnés par numéro Siren.')],
+         qcm_en=[('A request to the SEC’s EDGAR API without a User-Agent header identifying the requester:',
+                  ['is accepted, but limited to one request per second', 'is refused by the server', 'returns delayed data', 'requires creating an account'], 1,
+                  'The SEC asks for the requester to be identified by a name and an email address; anonymous requests are refused.'),
+                 ('The SEC cross-sectional table for the Revenues concept and the year 2024 contains all listed companies that publish revenue.', VF_EN, 1,
+                  'Companies report their revenue under different concepts, such as Apple with RevenueFromContractWithCustomerExcludingAssessedTax: several concepts must be combined.'),
+                 ('A département has 1,200 notices of insolvency proceedings in the BODACC in one year. The number of failing companies there is:',
+                  ['equal to 1,200', 'greater than 1,200', 'generally less than 1,200', 'impossible to relate to the notices'], 2,
+                  'A single proceeding gives rise to several notices (opening, conversion, plan, closure): opening judgments are counted, with duplicates removed by Siren number.')],
+         fin=(r"""Le chiffre d'affaires d'Apple, en milliards de dollars, vaut 394,328 pour l'exercice clos le 24 septembre 2022, 383,285 pour celui clos le 30 septembre 2023, 391,035 pour celui clos le 28 septembre 2024 et 416,161 pour celui clos le 27 septembre 2025. L'exercice clos en 2023 compte 53 semaines, les autres 52.
+
+(a) Calculer la croissance du chiffre d'affaires de chacun des trois derniers exercices.
+
+(b) Calculer le chiffre d'affaires moyen par semaine des exercices clos en 2022, 2023 et 2024, puis la croissance des exercices 2023 et 2024 à nombre de semaines comparable. Commenter.
+
+(c) Dans la réponse de l'API, le champ fy de ces quatre faits vaut 2024, 2025, 2026 et 2026. Pourquoi ne faut-il pas l'utiliser pour dater les montants ?""",
+              r"""(a) Les croissances valent :
+\[\dfrac{383{,}285}{394{,}328}-1\approx -2{,}80~\%\qquad\dfrac{391{,}035}{383{,}285}-1\approx 2{,}02~\%\qquad\dfrac{416{,}161}{391{,}035}-1\approx 6{,}43~\%\]
+pour les exercices clos en 2023, 2024 et 2025.
+
+(b) Les chiffres d'affaires moyens par semaine valent, en milliards de dollars :
+\[\dfrac{394{,}328}{52}\approx 7{,}583\qquad\dfrac{383{,}285}{53}\approx 7{,}232\qquad\dfrac{391{,}035}{52}\approx 7{,}520\]
+À nombre de semaines comparable, l'exercice 2023 recule de \(7{,}232/7{,}583-1\approx -4{,}63~\%\), et l'exercice 2024 progresse de \(7{,}520/7{,}232-1\approx 3{,}98~\%\). La semaine supplémentaire de 2023 atténue la baisse de cet exercice et réduit de moitié la croissance apparente de l'exercice suivant. Une série de comptes d'entreprise se corrige des différences de durée des exercices avant toute analyse de croissance.
+
+(c) Le champ fy est l'exercice du rapport qui contient le fait, pas celui du montant : le chiffre d'affaires de l'exercice clos en 2024 provient du rapport de l'exercice 2026, qui reprend les deux exercices précédents. Dater les montants par ce champ attribuerait deux montants différents à 2026 et décalerait toute la série ; on utilise les dates de début et de fin de la période, et l'on ne garde qu'un fait par période."""),
+         fin_en=(r"""Apple's revenue, in billions of dollars, is 394.328 for the fiscal year ended 24 September 2022, 383.285 for that ended 30 September 2023, 391.035 for that ended 28 September 2024 and 416.161 for that ended 27 September 2025. The fiscal year ended in 2023 has 53 weeks, the others 52.
+
+(a) Compute the revenue growth of each of the last three fiscal years.
+
+(b) Compute the average weekly revenue of the fiscal years ended in 2022, 2023 and 2024, then the growth of fiscal years 2023 and 2024 for a comparable number of weeks. Comment.
+
+(c) In the API response, the fy field of these four facts is 2024, 2025, 2026 and 2026. Why should it not be used to date the amounts?""",
+                 r"""(a) The growth rates are:
+\[\dfrac{383.285}{394.328}-1\approx -2.80~\%\qquad\dfrac{391.035}{383.285}-1\approx 2.02~\%\qquad\dfrac{416.161}{391.035}-1\approx 6.43~\%\]
+for the fiscal years ended in 2023, 2024 and 2025.
+
+(b) Average weekly revenues are, in billions of dollars:
+\[\dfrac{394.328}{52}\approx 7.583\qquad\dfrac{383.285}{53}\approx 7.232\qquad\dfrac{391.035}{52}\approx 7.520\]
+For a comparable number of weeks, fiscal year 2023 falls by \(7.232/7.583-1\approx -4.63~\%\), and fiscal year 2024 grows by \(7.520/7.232-1\approx 3.98~\%\). The extra week of 2023 softens the fall of that year and halves the apparent growth of the following year. A series of company accounts is corrected for differences in the length of fiscal years before any growth analysis.
+
+(c) The fy field is the fiscal year of the report containing the fact, not that of the amount: the revenue of the fiscal year ended in 2024 comes from the report for fiscal year 2026, which repeats the two previous years. Dating amounts by this field would assign two different amounts to 2026 and shift the whole series; the start and end dates of the period are used, and only one fact is kept per period."""),
+         titre='corriger la durée des exercices et dater des faits comptables', titre_en='correcting for fiscal year length and dating accounting facts')
+
+_ajouter('EA.5.4p4',
+         retenir=['Le fichier national des accidents corporels comprend chaque année quatre fichiers reliés par l’identifiant Num_Acc ; ses variables sont codées, ses formats changent selon les années, et les blessés hospitalisés ne sont pas comparables avant et après 2018.',
+                  'Les bases mondiales comme Our World in Data sont commodes mais secondaires : on retire les agrégats avant de comparer des pays, on vérifie la couverture de chaque variable et l’on cite les sources primaires.',
+                  'Les pages vues de Wikipédia, publiées sans compte depuis juillet 2015, mesurent l’attention du public ; on écarte les robots, on suit les renommages d’articles et l’on travaille en logarithmes.'],
+         retenir_en=['The national file of injury accidents comprises four files each year linked by the identifier Num_Acc; its variables are coded, its formats change from year to year, and hospitalised casualties are not comparable before and after 2018.',
+                     'Global databases such as Our World in Data are convenient but secondary: aggregates are removed before comparing countries, the coverage of each variable is checked and the primary sources are cited.',
+                     'Wikipedia page views, published without an account since July 2015, measure public attention; bots are excluded, article renamings are tracked and the analysis is done in logarithms.'],
+         qcm=[('Pour relier les victimes d’un accident aux caractéristiques de cet accident dans le fichier national des accidents corporels, on joint les fichiers par :',
+               ['la commune', 'la date et l’heure', 'l’identifiant Num_Acc', 'les coordonnées géographiques'], 2,
+               'Les quatre fichiers de chaque année partagent l’identifiant de l’accident ; la commune ou la date ne permettent pas de distinguer deux accidents.'),
+              ('Dans la base des émissions de CO2 d’Our World in Data, la somme des émissions de toutes les lignes d’une année donne les émissions mondiales de cette année.', VF, 1,
+               'Le fichier contient aussi le monde, les continents et des groupes de pays : la somme compterait plusieurs fois les mêmes émissions.'),
+              ('En 2024, les émissions de CO2 d’un habitant de la France valent 3,93 tonnes sur le territoire et 5,99 tonnes en comptant sa consommation. On en déduit que :',
+               ['la France exporte des émissions', 'la France importe des émissions contenues dans les biens qu’elle consomme', 'les deux mesures sont incompatibles', 'un habitant de la France émet plus qu’un habitant de l’Allemagne'], 1,
+               'Les émissions liées à la consommation ajoutent celles des biens importés et retirent celles des biens exportés : elles dépassent les émissions territoriales d’un pays importateur net d’émissions.')],
+         qcm_en=[('To link the victims of an accident to the characteristics of that accident in the national file of injury accidents, the files are joined by:',
+                  ['the municipality', 'the date and time', 'the identifier Num_Acc', 'the geographical coordinates'], 2,
+                  'The four files of each year share the accident identifier; the municipality or the date cannot distinguish two accidents.'),
+                 ('In Our World in Data’s CO2 emissions database, the sum of the emissions of all rows for a year gives world emissions for that year.', VF_EN, 1,
+                  'The file also contains the world, continents and groups of countries: the sum would count the same emissions several times.'),
+                 ('In 2024, the CO2 emissions of an inhabitant of France are 3.93 tonnes on the territory and 5.99 tonnes when their consumption is counted. It follows that:',
+                  ['France exports emissions', 'France imports emissions contained in the goods it consumes', 'the two measures are incompatible', 'an inhabitant of France emits more than an inhabitant of Germany'], 1,
+                  'Consumption-based emissions add those of imported goods and remove those of exported goods: they exceed the territorial emissions of a net importer of emissions.')],
+         fin=(r"""Le fichier des caractéristiques des accidents de 2023 contient les deux lignes suivantes, avec les codes ci-dessous :
+- Accident 202300000001 : le 7 mai 2023 à 6 h, lum 1, agg 2, atm 2, col 7, commune 75101 ;
+- Accident 202300000002 : le 7 mai 2023 à 5 h 30, lum 5, agg 2, atm 3, col 6, commune 94080.
+
+Pour la luminosité (lum), 1 signifie plein jour et 5 nuit avec éclairage public allumé ; pour la localisation (agg), 1 hors agglomération et 2 en agglomération ; pour les conditions atmosphériques (atm), 1 normales, 2 pluie légère et 3 pluie forte ; pour la collision (col), 6 autre collision et 7 sans collision.
+
+(a) Décrire les deux accidents.
+
+(b) Pourquoi l'identifiant Num_Acc doit-il être traité comme un code et non comme une quantité ? Comment compter les tués de chaque accident ?
+
+(c) On veut évaluer l'abaissement de la vitesse maximale à 80 km/h sur les routes secondaires, au 1er juillet 2018, par doubles différences. Pourquoi ne pas retenir le nombre de blessés hospitalisés comme variable de résultat ? Quel groupe de contrôle choisir ?
+
+(d) On suppose (valeurs fictives) que le nombre annuel moyen de tués passe de 1 900 avant la réforme à 1 700 après sur les routes concernées, et de 1 000 à 980 sur les routes du groupe de contrôle. Calculer l'estimateur des doubles différences, en nombre de tués puis en logarithmes.""",
+              r"""(a) Le premier accident a eu lieu le 7 mai 2023 à 6 heures, en plein jour, en agglomération, dans le 1er arrondissement de Paris, par pluie légère, sans collision entre véhicules. Le second a eu lieu le même jour à 5 h 30, de nuit avec éclairage public allumé, en agglomération, à Vincennes, par forte pluie, avec une collision d'un autre type que celles que le code distingue.
+
+(b) Num_Acc est un identifiant : ses quatre premiers chiffres donnent l'année, les suivants un numéro d'ordre, et aucune opération arithmétique n'a de sens sur lui. Lu comme un nombre, il risque d'être arrondi ou écrit en notation scientifique, ce qui confondrait des accidents ; on le lit comme un texte. Pour compter les tués, on filtre le fichier des usagers sur la gravité correspondant aux personnes tuées, puis on compte les lignes par Num_Acc, avant de joindre ce compte au fichier des caractéristiques.
+
+(c) Le guide des données indique qu'à partir de 2018, les blessés hospitalisés ne sont plus comparables aux années précédentes, à la suite d'un changement de saisie par les forces de l'ordre : la rupture coïncide avec la réforme, dont on ne pourrait plus distinguer l'effet. Les personnes tuées, comptées à trente jours, restent comparables. Le groupe de contrôle doit être formé de routes non concernées par la réforme mais soumises aux mêmes chocs (météo, trafic, prix des carburants), par exemple les routes à chaussées séparées restées à 110 km/h ou les routes en agglomération, en vérifiant que leurs tendances étaient parallèles avant 2018. L'année 2020, marquée par les confinements, est à traiter à part.
+
+(d) L'estimateur des doubles différences vaut :
+\[(1\,700-1\,900)-(980-1\,000)=-180\text{ tués par an}\]
+En logarithmes, il vaut :
+\[\ln\dfrac{1\,700}{1\,900}-\ln\dfrac{980}{1\,000}\approx -0{,}111+0{,}020=-0{,}091\]
+soit une baisse relative d'environ \(e^{-0{,}091}-1\approx -8{,}7~\%\) attribuable à la réforme, sous l'hypothèse de tendances parallèles."""),
+         fin_en=(r"""The 2023 file of accident characteristics contains the following two rows, with the codes below:
+- Accident 202300000001: on 7 May 2023 at 6:00, lum 1, agg 2, atm 2, col 7, municipality 75101;
+- Accident 202300000002: on 7 May 2023 at 5:30, lum 5, agg 2, atm 3, col 6, municipality 94080.
+
+For light (lum), 1 means daylight and 5 night with street lighting on; for location (agg), 1 outside a built-up area and 2 in a built-up area; for weather (atm), 1 normal, 2 light rain and 3 heavy rain; for collision (col), 6 other collision and 7 no collision.
+
+(a) Describe the two accidents.
+
+(b) Why must the identifier Num_Acc be treated as a code and not as a quantity? How are the people killed in each accident counted?
+
+(c) The lowering of the maximum speed to 80 km/h on secondary roads, on 1 July 2018, is to be evaluated by difference in differences. Why not use the number of hospitalised casualties as the outcome variable? Which control group should be chosen?
+
+(d) Assume (fictitious values) that the average annual number of people killed goes from 1,900 before the reform to 1,700 after on the roads concerned, and from 1,000 to 980 on the roads of the control group. Compute the difference-in-differences estimator, in number of people killed and then in logarithms.""",
+                 r"""(a) The first accident occurred on 7 May 2023 at 6:00, in daylight, in a built-up area, in the 1st arrondissement of Paris, in light rain, without collision between vehicles. The second occurred on the same day at 5:30, at night with street lighting on, in a built-up area, in Vincennes, in heavy rain, with a collision of a type other than those the code distinguishes.
+
+(b) Num_Acc is an identifier: its first four digits give the year, the following ones a sequence number, and no arithmetic operation makes sense on it. Read as a number, it risks being rounded or written in scientific notation, which would merge accidents; it is read as text. To count the people killed, the users file is filtered on the severity corresponding to people killed, then the rows are counted by Num_Acc, before joining this count to the characteristics file.
+
+(c) The data guide states that from 2018 onwards, hospitalised casualties are no longer comparable with previous years, following a change in data entry by the police: the break coincides with the reform, whose effect could no longer be distinguished. People killed, counted at thirty days, remain comparable. The control group must consist of roads not affected by the reform but subject to the same shocks (weather, traffic, fuel prices), for example dual carriageways that remained at 110 km/h or roads in built-up areas, checking that their trends were parallel before 2018. The year 2020, marked by lockdowns, must be treated separately.
+
+(d) The difference-in-differences estimator is:
+\[(1\,700-1\,900)-(980-1\,000)=-180\text{ killed per year}\]
+In logarithms, it is:
+\[\ln\dfrac{1\,700}{1\,900}-\ln\dfrac{980}{1\,000}\approx -0.111+0.020=-0.091\]
+that is a relative fall of about \(e^{-0.091}-1\approx -8.7~\%\) attributable to the reform, under the parallel trends assumption."""),
+         titre='décoder des accidents et préparer une évaluation', titre_en='decoding accidents and preparing an evaluation')
+
+GL += [
+    ('geocodage', 'Géocodage', 'geocoding', ['géocodage', 'géocoder'], 'EA.5.2p4',
+     'Opération qui associe à une adresse écrite des coordonnées géographiques et un code de commune, en la rapprochant d’un référentiel comme la Base adresse nationale. Chaque résultat porte un type, qui dit s’il localise le numéro, la voie ou la commune, et un score de confiance.'),
+    ('arrete-catnat', 'Arrêté de catastrophe naturelle', 'natural disaster declaration', ['arrêté de catastrophe naturelle', 'arrêtés de catastrophe naturelle'], 'EA.5.2p4',
+     'Arrêté interministériel, publié au Journal officiel, qui reconnaît l’état de catastrophe naturelle d’une commune pour un péril et une période, et ouvre droit à l’indemnisation des sinistrés par leur assurance. La base GASPAR les recense depuis 1982.'),
+    ('xbrl', 'XBRL', 'XBRL', ['XBRL'], 'EA.5.3p4',
+     'Format de balisage des états financiers (eXtensible Business Reporting Language) qui associe chaque montant à un concept comptable normalisé, une période et une unité. La SEC l’impose aux sociétés cotées aux États-Unis, ce qui permet de lire leurs comptes par programme.'),
+]
+GL_EN += [
+    ('geocodage', 'Geocoding', 'geocoding', ['geocoding', 'geocoded'], 'EA.5.2p4',
+     'Operation that associates a written address with geographical coordinates and a municipality code, by matching it against a reference such as the Base adresse nationale. Each result has a type, which says whether it locates the number, the street or the municipality, and a confidence score.'),
+    ('arrete-catnat', 'Natural disaster declaration', 'natural disaster declaration', ['natural disaster declaration', 'natural disaster declarations'], 'EA.5.2p4',
+     'Interministerial order, published in the Journal officiel, recognising the state of natural disaster of a municipality for a peril and a period, and entitling victims to compensation by their insurer. The GASPAR database has recorded them since 1982.'),
+    ('xbrl', 'XBRL', 'XBRL', ['XBRL'], 'EA.5.3p4',
+     'Markup format for financial statements (eXtensible Business Reporting Language) that associates each amount with a standardised accounting concept, a period and a unit. The SEC requires it of companies listed in the United States, which makes it possible to read their accounts by program.'),
 ]

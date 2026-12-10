@@ -2,7 +2,7 @@
 
 Les chapitres précédents ont travaillé sur des jeux de données fournis avec les logiciels ou simulés. Le travail empirique commence pourtant le plus souvent par une autre question : où trouver les données, et comment les obtenir ? Une part considérable des données utiles à l'économiste est publique. En France, la loi pour une République numérique du 7 octobre 2016 a fait de l'ouverture la règle : les administrations d'au moins 50 agents et les collectivités de plus de 3~500 habitants doivent publier en ligne, dans un format ouvert et réutilisable, les bases de données qu'elles produisent, sauf exception prévue par la loi. Les banques centrales et les institutions internationales diffusent elles aussi leurs séries gratuitement, et certaines plateformes de marché ouvrent leurs cotations à tous.
 
-Ce chapitre présente les principales sources de données publiques, réelles et accessibles gratuitement sans créer de compte, et la manière de les collecter avec Python. La première section décrit les outils communs à toutes les sources : les requêtes au serveur, les formats de fichiers, les grandes familles d'API et l'extraction de données depuis une page web. Les trois suivantes passent en revue les données immobilières (les ventes, la performance énergétique des logements, les loyers et les indices de prix), les données financières (Yahoo Finance, l'API publique de Binance, les séries de taux et de change des banques centrales) et la statistique publique (l'Insee, les institutions internationales, les données locales et thématiques). La conclusion rassemble les sources dans un tableau et propose une méthode type.
+Ce chapitre présente les principales sources de données publiques, réelles et accessibles gratuitement sans créer de compte, et la manière de les collecter avec Python. La première section décrit les outils communs à toutes les sources : les requêtes au serveur, les formats de fichiers, les grandes familles d'API et l'extraction de données depuis une page web. Les trois suivantes passent en revue les données immobilières (les ventes, la performance énergétique des logements, les loyers et les indices de prix, les adresses, les risques naturels et les permis de construire), les données financières (Yahoo Finance, l'API publique de Binance, les séries de taux et de change des banques centrales, les comptes et les annonces légales des entreprises) et la statistique publique (l'INSEE, les institutions internationales, les données locales et thématiques, les accidents de la route, les bases mondiales et les mesures d'attention). La conclusion rassemble les sources dans un tableau et propose une méthode type.
 
 Les exemples utilisent les modules \texttt{requests} et \texttt{pandas}, ainsi que \texttt{beautifulsoup4} pour lire une page web et \texttt{yfinance} pour Yahoo Finance ; ils s'installent par \texttt{pip install requests pandas beautifulsoup4 yfinance}. Les sorties reproduites sont des réponses réelles des services interrogés, dont la date est indiquée. Les données publiques sont révisées, complétées et parfois réorganisées : une même requête peut donner un autre résultat quelques mois plus tard, et une adresse qui fonctionne aujourd'hui peut disparaître. Savoir le vérifier fait partie du travail.
 
@@ -170,14 +170,14 @@ Sur l'ensemble de la période couverte par le fichier, 150~738 ventes d'appartem
 
 Les instituts statistiques et les banques centrales diffusent leurs séries selon un standard commun, SDMX (\emph{Statistical Data and Metadata eXchange}). Une série y est repérée par un \emph{flux} de données, qui regroupe des séries de même structure, et par une \emph{clef} : une suite de codes séparés par des points, un code par dimension, dans un ordre fixé par la structure du flux. Ainsi, à la Banque centrale européenne, la série \texttt{EXR/D.USD.EUR.SP00.A} est le taux de change de référence quotidien (\texttt{D}) du dollar (\texttt{USD}) contre l'euro (\texttt{EUR}), au comptant (\texttt{SP00}), en moyenne (\texttt{A}). Un code laissé vide sélectionne toutes les valeurs d'une dimension, et le signe \texttt{+} en réunit plusieurs.
 
-La même grammaire, \texttt{\{base\}/data/\{flux\}/\{clef\}}, avec les paramètres \texttt{startPeriod}, \texttt{endPeriod} ou \texttt{lastNObservations}, sert pour l'Insee, la Banque centrale européenne, Eurostat, l'OCDE, la Banque des règlements internationaux et le Fonds monétaire international. Seuls changent l'adresse de base et quelques paramètres de format : une fois cette grammaire comprise, toutes ces sources s'interrogent de la même manière. À l'Insee, chaque série de la Banque de données macroéconomiques possède en outre un identifiant unique à dix chiffres, l'\emph{idbank}, qui sert directement de clef.
+La même grammaire, \texttt{\{base\}/data/\{flux\}/\{clef\}}, avec les paramètres \texttt{startPeriod}, \texttt{endPeriod} ou \texttt{lastNObservations}, sert pour l'INSEE, la Banque centrale européenne, Eurostat, l'OCDE, la Banque des règlements internationaux et le Fonds monétaire international. Seuls changent l'adresse de base et quelques paramètres de format : une fois cette grammaire comprise, toutes ces sources s'interrogent de la même manière. À l'INSEE, chaque série de la Banque de données macroéconomiques possède en outre un identifiant unique à neuf chiffres, l'\emph{idbank}, qui sert directement de clef.
 
-\begin{codeia}[Lire une série de l'Insee au format SDMX]
+\begin{codeia}[Lire une série de l'INSEE au format SDMX]
 \begin{lstlisting}
 import xml.etree.ElementTree as ET
 
 def serie_insee(idbank, n=8):
-    """Titre et dernières observations d'une série de la BDM de l'Insee."""
+    """Titre et dernières observations d'une série de la BDM de l'INSEE."""
     url = f"https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/{idbank}"
     racine = ET.fromstring(telecharger(url, params={"lastNObservations": n}))
     serie = next(e for e in racine.iter() if e.tag.endswith("Series"))
@@ -256,7 +256,7 @@ Les codes sont lus comme du texte, faute de quoi \texttt{pandas} les convertirai
 
 \subsection{Les données immobilières}
 
-Le marché immobilier est l'un des mieux couverts par les données publiques françaises. Les ventes sont connues une à une, avec leur prix, leur date, leur adresse et les caractéristiques des biens ; les diagnostics de performance énergétique décrivent des millions de logements ; les loyers de référence et les loyers d'annonce donnent une image du marché locatif, et les indices de prix suivent son évolution à qualité constante. Cette section présente ces sources, la manière de les télécharger, de les nettoyer et de les croiser, et les précautions qu'exige chacune.
+Le marché immobilier est l'un des mieux couverts par les données publiques françaises. Les ventes sont connues une à une, avec leur prix, leur date, leur adresse et les caractéristiques des biens ; les diagnostics de performance énergétique décrivent des millions de logements ; les loyers de référence et les loyers d'annonce donnent une image du marché locatif, et les indices de prix suivent son évolution à qualité constante. Le géocodage des adresses, les risques naturels et les permis de construire permettent enfin de situer les biens et de décrire l'offre nouvelle. Cette section présente ces sources, la manière de les télécharger, de les nettoyer et de les croiser, et les précautions qu'exige chacune.
 
 \subsubsection{Ce que contient DVF}
 
@@ -325,7 +325,7 @@ Un calcul de ce type doit être confronté à une source indépendante. Les stat
 
 Le prix au mètre carré reste une mesure grossière : il ignore l'étage, l'état du logement, la vue ou la performance énergétique, que DVF ne renseigne pas. Pour comparer des prix à qualité constante, on estime une \emph{régression hédonique}, qui explique le logarithme du prix par les caractéristiques du bien :
 $$\ln P_i=\alpha+\beta\ln S_i+\sum_k\gamma_k\,\mathds{1}_{\{\text{pièces}_i=k\}}+\sum_a\delta_a\,\mathds{1}_{\{\text{arrondissement}_i=a\}}+\sum_m\theta_m\,\mathds{1}_{\{\text{mois}_i=m\}}+u_i$$
-Les coefficients $\theta_m$ des mois donnent un indice de prix corrigé de la composition des ventes : si les petites surfaces, plus chères au mètre carré, sont plus nombreuses certains mois, le prix médian brut augmente sans que les prix aient changé, alors que l'indice hédonique ne bouge pas. C'est le principe des indices Notaires-Insee présentés plus loin. Enrichir DVF des diagnostics de performance énergétique, présentés à la page suivante, permet d'ajouter l'étiquette énergétique aux caractéristiques du bien.
+Les coefficients $\theta_m$ des mois donnent un indice de prix corrigé de la composition des ventes : si les petites surfaces, plus chères au mètre carré, sont plus nombreuses certains mois, le prix médian brut augmente sans que les prix aient changé, alors que l'indice hédonique ne bouge pas. C'est le principe des indices Notaires-INSEE présentés plus loin. Enrichir DVF des diagnostics de performance énergétique, présentés à la page suivante, permet d'ajouter l'étiquette énergétique aux caractéristiques du bien.
 
 \subsubsection{La base des DPE}
 
@@ -334,7 +334,7 @@ Le \emph{diagnostic de performance énergétique} (DPE) est obligatoire lors de 
 L'ADEME collecte les diagnostics et les publie en données ouvertes. Le jeu \texttt{dpe03existant} contient les DPE des logements existants établis depuis le 1er juillet 2021 ; d'autres jeux couvrent les logements neufs, le tertiaire et les diagnostics antérieurs à la réforme. Chaque ligne est un diagnostic, avec son numéro, sa date d'établissement et de fin de validité, ses étiquettes énergie et climat, l'année de construction et le type de bâtiment, la surface habitable, les consommations par usage et par énergie, et une adresse normalisée par la Base adresse nationale (BAN), assortie de son identifiant. Le producteur prévient lui-même que la base n'est pas représentative du parc : un logement n'y figure que s'il a été diagnostiqué, le plus souvent à l'occasion d'une vente ou d'une location, et les logements qui changent souvent de locataire y sont surreprésentés.
 
 \begin{vigilance}[Une base de diagnostics, pas un recensement du parc]
-Plus de treize millions de diagnostics de logements existants ont été enregistrés depuis juillet 2021. La part des étiquettes F et G parmi eux décrit les logements diagnostiqués, pas l'ensemble des logements : pour estimer la part des passoires dans le parc, la statistique publique repondère les diagnostics à l'aide d'autres sources, comme le répertoire des logements de l'Insee, Fidéli. Les champs peuvent en outre être incomplets ou erronés : des consommations manquent pour certains diagnostics, et un utilisateur a signalé sur \texttt{data.gouv.fr}, en août 2025, qu'un indicateur de ventilation valait toujours 0 dans les réponses de l'API.
+Plus de treize millions de diagnostics de logements existants ont été enregistrés depuis juillet 2021. La part des étiquettes F et G parmi eux décrit les logements diagnostiqués, pas l'ensemble des logements : pour estimer la part des passoires dans le parc, la statistique publique repondère les diagnostics à l'aide d'autres sources, comme le répertoire des logements de l'INSEE, Fidéli. Les champs peuvent en outre être incomplets ou erronés : des consommations manquent pour certains diagnostics, et un utilisateur a signalé sur \texttt{data.gouv.fr}, en août 2025, qu'un indicateur de ventilation valait toujours 0 dans les réponses de l'API.
 \end{vigilance}
 
 \subsubsection{Interroger l'API de l'ADEME}
@@ -419,9 +419,9 @@ En dehors des villes où les loyers sont encadrés, la \emph{carte des loyers} d
 
 Ces indicateurs appellent trois précautions. Ce sont des loyers d'annonce, c'est-à-dire de logements remis en location, plus élevés en moyenne que les loyers des locataires en place. Ils sont estimés par un modèle, et d'autant moins précis que les annonces sont rares. Enfin, les millésimes successifs ne sont pas comparables entre eux, car la méthode et le maillage changent : la carte ne mesure pas l'évolution des loyers. Croisée avec les prix de DVF, elle permet néanmoins de calculer un rendement locatif brut par commune, rapport du loyer annuel au prix d'achat.
 
-\subsubsection{Les indices Notaires-Insee}
+\subsubsection{Les indices Notaires-INSEE}
 
-Les indices Notaires-Insee mesurent l'évolution des prix des logements anciens à qualité constante. Ils reposent sur les bases de transactions des notaires et sur des modèles hédoniques, qui neutralisent les changements de composition des ventes, et retiennent le prix net vendeur, hors droits de mutation, frais de notaire et commission d'agence. Ils sont publiés chaque trimestre, en version provisoire avancée environ deux mois après la fin du trimestre puis en versions révisées, pour la France, l'Île-de-France, Paris et de nombreux autres territoires. La fonction \texttt{serie\_insee} écrite plus haut les lit directement.
+Les indices Notaires-INSEE mesurent l'évolution des prix des logements anciens à qualité constante. Ils reposent sur les bases de transactions des notaires et sur des modèles hédoniques, qui neutralisent les changements de composition des ventes, et retiennent le prix net vendeur, hors droits de mutation, frais de notaire et commission d'agence. Ils sont publiés chaque trimestre, en version provisoire avancée environ deux mois après la fin du trimestre puis en versions révisées, pour la France, l'Île-de-France, Paris et de nombreux autres territoires. La fonction \texttt{serie\_insee} écrite plus haut les lit directement.
 
 \begin{codeia}[L'indice des prix des logements anciens]
 \begin{lstlisting}
@@ -433,7 +433,7 @@ glissement = ipla["valeur"].iloc[-1] / ipla["valeur"].iloc[-5] - 1
 print(round(100 * glissement, 1))
 \end{lstlisting}
 
-La réponse, mise à jour par l'Insee le 24 novembre 2026, est la suivante :
+La réponse, mise à jour par l'INSEE le 24 novembre 2026, est la suivante :
 
 \begin{lstlisting}
 Indice des prix des logements anciens - France métropolitaine - Ensemble - Base 100 en moyenne annuelle 2015 - Série CVS
@@ -450,9 +450,105 @@ Indice des prix des logements anciens - France métropolitaine - Ensemble - Base
 
 Corrigés des variations saisonnières, les prix des logements anciens en France métropolitaine ont baissé de 1,1~\% entre le troisième trimestre de 2025 et celui de 2026, et de 1,5~\% depuis leur niveau du quatrième trimestre de 2025. La dernière valeur est provisoire (statut \texttt{P}) et sera révisée : une étude qui la cite donne la date de l'extraction. Pour comparer la France à d'autres pays, la Banque des règlements internationaux diffuse sans compte une sélection d'indices nationaux harmonisés (flux \texttt{WS\_SPP}), en valeur nominale et réelle, à l'adresse \texttt{https://stats.bis.org/api/v2/data/dataflow/BIS/WS\_SPP/1.0?format=csv}.
 
+\subsubsection{Géocoder des adresses}
+
+Beaucoup de bases ne localisent leurs observations que par une adresse écrite : les annonces immobilières, les fichiers d'établissements, les listes de permis de construire ou les déclarations d'accidents. Pour les croiser avec des données géographiques (risques naturels, quartiers, distances à une gare ou à une école), il faut d'abord les \emph{géocoder}, c'est-à-dire associer à chaque adresse des coordonnées et un code de commune. La Base adresse nationale (BAN), référentiel officiel des adresses françaises, est interrogée par l'API de géocodage de la Géoplateforme de l'IGN, à l'adresse \texttt{https://data.geopf.fr/geocodage}. Elle a remplacé l'ancienne API Adresse de \texttt{api-adresse.data.gouv.fr}, fermée en janvier 2026, avec les mêmes paramètres et les mêmes réponses. Ouverte sans compte, elle est limitée à 50 requêtes par seconde depuis une même adresse IP.
+
+\begin{codeia}[Géocoder une adresse]
+\begin{lstlisting}
+url = "https://data.geopf.fr/geocodage/search"
+rep = json.loads(telecharger(url, params={"q": "20 avenue de Segur Paris", "limit": 2}))
+for f in rep["features"]:
+    p = f["properties"]
+    print(p["label"], "|", p["type"], "|", round(p["score"], 3), "|", p["citycode"],
+          "|", f["geometry"]["coordinates"])
+\end{lstlisting}
+
+La réponse, obtenue en décembre 2026, est la suivante :
+
+\begin{lstlisting}
+20 Avenue de Ségur 75007 Paris | housenumber | 0.972 | 75107 | [2.308628, 48.850699]
+Avenue de Ségur 75015 Paris | street | 0.774 | 75115 | [2.305635, 48.847421]
+\end{lstlisting}
+\end{codeia}
+
+La réponse est au format GeoJSON : chaque résultat a une géométrie, dont les coordonnées sont données dans l'ordre longitude, latitude, et des propriétés. Le type indique la précision obtenue (\texttt{housenumber} pour un numéro dans la voie, \texttt{street} pour la voie seule, \texttt{municipality} pour la commune) et le score, compris entre 0 et 1, la qualité de la correspondance. Le premier résultat retrouve le numéro, malgré l'accent omis dans la requête ; le second ne localise que la voie, et la situe dans le 15e arrondissement, que l'avenue traverse aussi. Le code \texttt{citycode} est le code officiel de la commune ou, à Paris, Lyon et Marseille, de l'arrondissement, celui qu'utilisent DVF et la plupart des bases publiques. En pratique, on ne retient que les résultats de type \texttt{housenumber} dont le score dépasse un seuil, par exemple 0,8, et l'on contrôle à la main un échantillon des autres. Pour un grand nombre d'adresses, le point d'accès \texttt{search/csv} reçoit un fichier CSV et le renvoie complété des coordonnées, du libellé retenu et du score, en une seule requête.
+
+\subsubsection{Les risques naturels avec Géorisques}
+
+Géorisques, le portail du ministère chargé de l'environnement et du Bureau de recherches géologiques et minières (BRGM), ouvre sans compte une API sur les risques naturels et technologiques, limitée à 1~000 requêtes par minute et par adresse IP. Interrogée par code de commune ou par coordonnées, elle renvoie les arrêtés de catastrophe naturelle, les atlas des zones inondables, les plans de prévention des risques, l'exposition au retrait et gonflement des argiles, le potentiel radon ou le zonage sismique. Les arrêtés de catastrophe naturelle, issus de la base GASPAR, sont publiés au \emph{Journal officiel} depuis la création du régime d'indemnisation par la loi du 13 juillet 1982 : ils ouvrent droit à l'indemnisation des sinistrés par leur assurance et datent précisément les événements graves.
+
+\begin{codeia}[Les arrêtés de catastrophe naturelle d'une commune]
+\begin{lstlisting}
+url = "https://georisques.gouv.fr/api/v1/gaspar/catnat"
+rep = json.loads(telecharger(url, params={"code_insee": "77333", "page_size": 100}))
+catnat = pd.DataFrame(rep["data"])
+for c in ["date_debut_evt", "date_fin_evt", "date_publication_jo"]:
+    catnat[c] = pd.to_datetime(catnat[c], format="%d/%m/%Y")
+# Délai entre la fin de l'événement et la publication au Journal officiel
+catnat["delai_jours"] = (catnat["date_publication_jo"] - catnat["date_fin_evt"]).dt.days
+print(rep["results"], catnat["libelle_commune"].iloc[0], catnat["code_national_catnat"].nunique())
+print(catnat.sort_values(["date_debut_evt", "libelle_risque_jo"])
+      [["date_debut_evt", "libelle_risque_jo", "delai_jours"]].to_string(index=False))
+\end{lstlisting}
+
+La réponse, obtenue en décembre 2026, est la suivante :
+
+\begin{lstlisting}
+9 Nemours 8
+date_debut_evt                 libelle_risque_jo  delai_jours
+    1982-12-08 Inondations et/ou Coulées de Boue           13
+    1983-04-01 Inondations et/ou Coulées de Boue           20
+    1983-07-17 Inondations et/ou Coulées de Boue           80
+    1986-06-17 Inondations et/ou Coulées de Boue           81
+    1999-12-25 Inondations et/ou Coulées de Boue            1
+    1999-12-25              Mouvement de Terrain            1
+    2002-06-04 Inondations et/ou Coulées de Boue          158
+    2016-05-28 Inondations et/ou Coulées de Boue            4
+    2016-05-28              Mouvement de Terrain         1941
+\end{lstlisting}
+\end{codeia}
+
+Nemours, en Seine-et-Marne, compte neuf lignes pour huit arrêtés : l'arrêté de décembre 1999, pris après les tempêtes de la fin de l'année, couvre deux périls à la fois, et une ligne correspond à un couple formé d'un arrêté et d'un péril. Les dates des événements doivent donc être dédoublonnées avant tout comptage. La crue du Loing de juin 2016, qui a inondé le centre-ville, a été reconnue en quatre jours pour les inondations, mais en plus de cinq ans pour les mouvements de terrain survenus lors du même épisode : la date de publication de l'arrêté ne date pas l'événement, et une étude de ses effets doit retenir la date de début. Croisés avec DVF, ces arrêtés permettent d'estimer l'effet d'une catastrophe sur les prix immobiliers par doubles différences (chapitre \lien{EA.3}), en comparant les communes touchées à des communes voisines épargnées, à condition que les années de ventes disponibles encadrent l'événement.
+
+\subsubsection{Les permis de construire}
+
+Le Service des données et études statistiques (SDES) du ministère chargé du logement exploite la base Sitadel, qui enregistre les autorisations d'urbanisme (permis de construire, déclarations préalables, permis d'aménager et de démolir) transmises chaque mois par les services instructeurs. Il en publie deux types de données, sous Licence Ouverte. Les listes détaillées décrivent chaque autorisation depuis 2013, avec la commune, la date, les surfaces et le nombre de logements : le fichier des autorisations créant des logements approche le gigaoctet. Les séries statistiques, plus légères, donnent le nombre de logements autorisés et commencés par commune, département ou région. Elles sont publiées sur le catalogue DiDo du SDES et reprises sur \texttt{data.gouv.fr}, où l'API tabulaire permet de les filtrer.
+
+\begin{codeia}[Les logements autorisés à Paris]
+\begin{lstlisting}
+url = ("https://tabular-api.data.gouv.fr/api/resources/"
+       "b8c3366b-a0cf-419f-877c-d33ff54fdd1e/data/")
+params = {"geocode_departement__exact": "75", "page_size": 50, "date_mesure__sort": "asc"}
+lgt = pd.DataFrame(json.loads(telecharger(url, params=params))["data"])
+lgt["annee"] = lgt["date_mesure"].str[:4]
+tab = lgt.pivot(index="annee", columns="type_logement", values="valeur")
+tab["Total"] = tab.sum(axis=1)
+print(tab.tail(9).to_string())
+\end{lstlisting}
+
+La réponse, dans la version des données mise à jour en mars 2026, est la suivante :
+
+\begin{lstlisting}
+type_logement  Collectif  Individuel purs  Total
+annee
+2017                6422              480   6902
+2018                3908              296   4204
+2019                2582              238   2820
+2020                3200              164   3364
+2021                3346              194   3540
+2022                3348              184   3532
+2023                1650              186   1836
+2024                3796              236   4032
+2025                2636               96   2732
+\end{lstlisting}
+\end{codeia}
+
+Le nombre de logements autorisés à Paris est passé de 6~902 en 2017 à 1~836 en 2023, avant de remonter à 4~032 en 2024 puis de retomber à 2~732 en 2025. Trois précautions s'imposent. Ces séries sont des estimations : les permis remontent avec retard, si bien que les derniers mois sont complétés par un modèle puis révisés. La méthode change : depuis mars 2026, les statistiques sont produites par le dispositif Sitadel3, qui a légèrement révisé les séries publiées. Enfin, une autorisation n'est pas une construction : une partie des permis n'est jamais mise en chantier, et les logements commencés, que le SDES publie dans ses séries mensuelles, mesurent mieux l'offre future. Rapportés à la population, ces chiffres alimentent les modèles qui relient l'offre de logements aux prix et aux loyers.
+
 \subsection{Les données financières}
 
-Les données de marché sont abondantes mais rarement gratuites : les bourses vendent leurs flux de cotations, et les fournisseurs professionnels facturent leurs bases historiques. Trois sources restent accessibles sans compte. Yahoo Finance, très utilisée pour sa simplicité, fournit des cours quotidiens d'actions, d'indices et de devises, avec des limites qu'il faut connaître. Les plateformes d'échange de cryptoactifs, comme Binance, ouvrent leurs données de marché à tous, jusqu'au carnet d'ordres. Les banques centrales et les institutions statistiques, enfin, publient les taux d'intérêt, les taux de change de référence et de nombreux indicateurs financiers officiels.
+Les données de marché sont abondantes mais rarement gratuites : les bourses vendent leurs flux de cotations, et les fournisseurs professionnels facturent leurs bases historiques. Trois sources restent accessibles sans compte. Yahoo Finance, très utilisée pour sa simplicité, fournit des cours quotidiens d'actions, d'indices et de devises, avec des limites qu'il faut connaître. Les plateformes d'échange de cryptoactifs, comme Binance, ouvrent leurs données de marché à tous, jusqu'au carnet d'ordres. Les banques centrales et les institutions statistiques, enfin, publient les taux d'intérêt, les taux de change de référence et de nombreux indicateurs financiers officiels. Les comptes des sociétés cotées aux États-Unis et les annonces légales des entreprises françaises complètent ces données de marché.
 
 \subsubsection{Ce que fournit Yahoo Finance}
 
@@ -687,18 +783,98 @@ Le rendement des emprunts d'État américains à dix ans passe de 4,91~\% à 5,1
 
 Plusieurs sources très utilisées sortent du cadre de ce chapitre, parce qu'elles exigent une inscription, même gratuite, ou un abonnement payant. Il est utile de les connaître pour savoir ce qu'il faut chercher ailleurs.
 \begin{itemize}[leftmargin=*]
-\item \textsc{Les API à clef gratuite.} L'API de FRED, l'API Sirene de l'Insee (dont l'équivalent sans compte est l'API de recherche d'entreprises présentée plus loin), l'API de Météo-France (dont les données climatologiques se téléchargent par ailleurs sans compte sur \texttt{meteo.data.gouv.fr}) et l'API de la Banque de France, qui passe par un portail pour développeurs : on peut créer un compte, mais un programme partagé doit alors gérer une clef secrète, jamais publiée.
+\item \textsc{Les API à clef gratuite.} L'API de FRED, l'API Sirene de l'INSEE (dont l'équivalent sans compte est l'API de recherche d'entreprises présentée plus loin), l'API de Météo-France (dont les données climatologiques se téléchargent par ailleurs sans compte sur \texttt{meteo.data.gouv.fr}) et l'API de la Banque de France, qui passe par un portail pour développeurs : on peut créer un compte, mais un programme partagé doit alors gérer une clef secrète, jamais publiée.
 \item \textsc{Les données de marché professionnelles.} Les flux de cotations en temps réel et les historiques détaillés des bourses (transactions une à une, carnets d'ordres), les bases comptables et boursières des fournisseurs spécialisés sont payants. Les universités y donnent souvent accès par des abonnements collectifs.
 \item \textsc{Les données confidentielles.} Les données individuelles de la statistique publique et de l'administration (fichiers fiscaux, données détaillées d'entreprises, fichiers fonciers nominatifs) ne sont accessibles qu'aux chercheurs habilités, par des dispositifs sécurisés comme le Centre d'accès sécurisé aux données (CASD).
 \end{itemize}
 
+\subsubsection{Les comptes des sociétés américaines}
+
+Les comptes des entreprises cotées font partie des données financières les plus demandées, et les bases qui les rassemblent sont payantes. Il existe pourtant une source officielle gratuite pour les sociétés cotées aux États-Unis : depuis 2009, et progressivement jusqu'en 2011, la Securities and Exchange Commission (SEC) impose que leurs rapports annuels (formulaire 10-K) et trimestriels (formulaire 10-Q) soient balisés au format XBRL, qui associe chaque montant à un concept comptable normalisé, une période et une unité. La base EDGAR de la SEC diffuse ces données sans compte, par une API au format JSON à l'adresse \texttt{https://data.sec.gov}. Deux règles d'accès s'appliquent : au plus dix requêtes par seconde, et un en-tête \texttt{User-Agent} qui identifie le demandeur par un nom et une adresse électronique, faute de quoi les requêtes sont refusées. Chaque société est repérée par son numéro CIK, écrit sur dix chiffres dans les adresses.
+
+\begin{codeia}[Le chiffre d'affaires annuel d'Apple]
+\begin{lstlisting}
+# La SEC exige un en-tête qui identifie le demandeur
+SESSION.headers["User-Agent"] = "cours-econometrie-appliquee prenom.nom@exemple.fr"
+url = ("https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/"
+       "RevenueFromContractWithCustomerExcludingAssessedTax.json")
+js = json.loads(telecharger(url))
+faits = pd.DataFrame(js["units"]["USD"])
+# Rapports annuels, une période par année civile de référence
+annuels = faits[(faits["form"] == "10-K") & faits["frame"].str.fullmatch(r"CY\d{4}", na=False)]
+annuels = annuels.assign(milliards=annuels["val"] / 1e9)
+print(js["entityName"], "|", js["label"])
+print(annuels[["start", "end", "fy", "filed", "milliards"]].tail(5).round(3).to_string(index=False))
+\end{lstlisting}
+
+La réponse, obtenue en décembre 2026, est la suivante :
+
+\begin{lstlisting}
+Apple Inc. | Revenue from Contract with Customer, Excluding Assessed Tax
+     start        end   fy      filed  milliards
+2021-09-26 2022-09-24 2024 2024-11-01    394.328
+2022-09-25 2023-09-30 2025 2025-10-31    383.285
+2023-10-01 2024-09-28 2026 2026-11-03    391.035
+2024-09-29 2025-09-27 2026 2026-11-03    416.161
+2025-09-28 2026-09-26 2026 2026-11-03    478.834
+\end{lstlisting}
+\end{codeia}
+
+Chaque ligne est un \emph{fait} : un montant, sa période (\texttt{start}, \texttt{end}) et le dépôt dont il provient (\texttt{filed}). Un même montant figure dans plusieurs rapports, puisqu'un rapport annuel reprend les deux exercices précédents ; le champ \texttt{frame} n'est attribué qu'à un seul fait par période, le plus récemment déposé, ce qui élimine les doublons. Le champ \texttt{fy} est l'exercice du rapport qui contient le fait, pas celui du montant : le chiffre d'affaires de l'exercice clos en 2024 provient du rapport de l'exercice 2026. On date donc les montants par leurs périodes, jamais par ce champ. L'exercice d'Apple se termine le dernier samedi de septembre et compte 52 ou 53 semaines : celui de 2023 en compte 53, ce qui gonfle légèrement son chiffre d'affaires par rapport aux exercices voisins.
+
+\subsubsection{Comparer les entreprises avec les tableaux transversaux}
+
+Pour une étude en coupe transversale, l'API \texttt{frames} renvoie, pour un concept, une unité et une période, la valeur déclarée par chaque société. L'année civile est approchée : pour la période \texttt{CY2024}, chaque société fournit l'exercice de durée annuelle le plus proche de l'année 2024.
+
+\begin{codeia}[Le chiffre d'affaires de 2024 de toutes les sociétés]
+\begin{lstlisting}
+url = "https://data.sec.gov/api/xbrl/frames/us-gaap/Revenues/USD/CY2024.json"
+cadre = json.loads(telecharger(url))
+coupe = pd.DataFrame(cadre["data"])
+print(cadre["label"], cadre["pts"])
+print(coupe[["entityName", "end", "val"]].head(5).to_string(index=False))
+\end{lstlisting}
+
+La réponse, obtenue en novembre 2026, est la suivante :
+
+\begin{lstlisting}
+Revenues 2513
+                      entityName        end         val
+                ACME UNITED CORP 2024-12-31   194489991
+AIR PRODUCTS AND CHEMICALS, INC. 2024-09-30 12100600000
+                  ALEXANDERS INC 2024-12-31   226374000
+           CHENIERE ENERGY, INC. 2024-12-31 15703000000
+        Skyworks Solutions, Inc. 2024-09-27  4178000000
+\end{lstlisting}
+\end{codeia}
+
+Le tableau compte 2~513 sociétés, mais Apple n'y figure pas : elle déclare son chiffre d'affaires sous le concept \texttt{RevenueFromContractWithCustomerExcludingAssessedTax}, introduit par la norme comptable sur les produits des contrats clients, et non sous \texttt{Revenues}. Pour couvrir toutes les sociétés, on réunit les tableaux de plusieurs concepts équivalents, en gardant pour chaque société un seul montant. Les exercices ne coïncident pas non plus avec l'année civile : celui d'Air Products va d'octobre 2023 à septembre 2024. Ces données sont celles que les sociétés déclarent, sans correction : des erreurs de balisage (une unité mal indiquée, un signe inversé) existent, et les valeurs extrêmes doivent être vérifiées dans le rapport d'origine, que le numéro de dépôt (\texttt{accn}) permet de retrouver.
+
+\subsubsection{Les annonces légales des entreprises françaises}
+
+En France, les comptes détaillés des sociétés déposés au greffe ne sont pas tous diffusés librement, mais les événements de leur vie juridique le sont. Le Bulletin officiel des annonces civiles et commerciales (BODACC), publié par la Direction de l'information légale et administrative (DILA), recense les immatriculations, les ventes et cessions de fonds de commerce, les modifications, les radiations, les dépôts des comptes annuels et les procédures collectives (sauvegarde, redressement et liquidation judiciaires), dont le jugement d'ouverture doit être publié dans les quinze jours. La DILA en diffuse les annonces depuis 2008 par une API Opendatasoft ouverte sans compte, et l'historique complet en fichiers sur \texttt{echanges.dila.gouv.fr}.
+
+\begin{codeia}[Compter les annonces de procédures collectives]
+\begin{lstlisting}
+url = ("https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/"
+       "datasets/annonces-commerciales/records")
+params = {"select": "count(*) as annonces",
+          "where": 'familleavis_lib = "Procédures collectives"',
+          "group_by": "year(dateparution) as annee", "order_by": "annee", "limit": 50}
+rep = json.loads(telecharger(url, params=params))
+print(pd.DataFrame(rep["results"]).tail())
+\end{lstlisting}
+\end{codeia}
+
+La réponse donne une ligne par année. Elle compte des annonces, pas des entreprises : une même procédure donne lieu à plusieurs annonces (jugement d'ouverture, conversion d'un redressement en liquidation, plan, clôture), si bien que le nombre d'annonces surestime celui des défaillances. Pour compter les entreprises défaillantes, on retient les jugements d'ouverture, décrits dans le champ \texttt{jugement}, et l'on dédoublonne par numéro Siren ; pour un taux de défaillance, on rapporte ce nombre au stock d'entreprises actives, tiré du fichier Sirene, lui aussi diffusé sans compte sur \texttt{data.gouv.fr}. La Banque de France publie de son côté les séries officielles de défaillances. Les annonces contiennent enfin des données personnelles, notamment les noms des commerçants : la DILA demande aux réutilisateurs de supprimer de leurs bases les annonces qu'elle retire, et une étude n'en conserve que ce dont elle a besoin.
+
 \subsection{La statistique publique et les données locales}
 
-La statistique publique produit les séries de référence de l'analyse économique : prix, emploi, production, population, échanges extérieurs. En France, l'Insee et les services statistiques des ministères les diffusent gratuitement ; à l'étranger, Eurostat, l'OCDE, le Fonds monétaire international et la Banque mondiale harmonisent les statistiques nationales pour permettre les comparaisons. Les collectivités, les opérateurs de réseaux et les agences publiques publient enfin des données locales ou thématiques, souvent à haute fréquence, que les institutions statistiques ne couvrent pas.
+La statistique publique produit les séries de référence de l'analyse économique : prix, emploi, production, population, échanges extérieurs. En France, l'INSEE et les services statistiques des ministères les diffusent gratuitement ; à l'étranger, Eurostat, l'OCDE, le Fonds monétaire international et la Banque mondiale harmonisent les statistiques nationales pour permettre les comparaisons. Les collectivités, les opérateurs de réseaux et les agences publiques publient enfin des données locales ou thématiques, souvent à haute fréquence, que les institutions statistiques ne couvrent pas. Les bases d'événements, comme celle des accidents de la route, les bases mondiales rassemblées par des projets académiques et les mesures d'attention complètent ce panorama.
 
 \subsubsection{La Banque de données macroéconomiques}
 
-La Banque de données macroéconomiques de l'Insee (BDM) rassemble les séries chronologiques de la statistique publique : indices de prix, de production et de chiffre d'affaires, enquêtes de conjoncture, emploi et chômage, démographie, comptes nationaux… Chaque série a un identifiant, l'idbank, que l'on trouve dans la page de la série sur \texttt{insee.fr} ; la liste des flux de données, qui regroupent les séries par thème, s'obtient à l'adresse \texttt{https://bdm.insee.fr/series/sdmx/dataflow}. La fonction \texttt{serie\_insee} écrite plus haut lit n'importe quelle série.
+La Banque de données macroéconomiques de l'INSEE (BDM) rassemble les séries chronologiques de la statistique publique : indices de prix, de production et de chiffre d'affaires, enquêtes de conjoncture, emploi et chômage, démographie, comptes nationaux… Chaque série a un identifiant, l'idbank, que l'on trouve dans la page de la série sur \texttt{insee.fr} ; la liste des flux de données, qui regroupent les séries par thème, s'obtient à l'adresse \texttt{https://bdm.insee.fr/series/sdmx/dataflow}. La fonction \texttt{serie\_insee} écrite plus haut lit n'importe quelle série.
 
 \begin{codeia}[Une série de l'indice des prix à la consommation]
 \begin{lstlisting}
@@ -719,11 +895,11 @@ Indice des prix à la consommation - Base 2015 - Ensemble des ménages - France 
 \end{lstlisting}
 \end{codeia}
 
-La dernière observation date de décembre 2025, alors que l'indice des prix est publié chaque mois : la série est arrêtée, comme l'indique son titre. Les indices changent périodiquement d'année de base et de nomenclature, et l'Insee remplace alors ses séries par de nouvelles, d'identifiants différents. Un programme qui suit une série doit donc vérifier la date de sa dernière observation ; lorsqu'une série s'arrête, on cherche celle qui la remplace et l'on examine, sur leur période commune lorsqu'il y en a une, comment les raccorder.
+La dernière observation date de décembre 2025, alors que l'indice des prix est publié chaque mois : la série est arrêtée, comme l'indique son titre. Les indices changent périodiquement d'année de base et de nomenclature, et l'INSEE remplace alors ses séries par de nouvelles, d'identifiants différents. Un programme qui suit une série doit donc vérifier la date de sa dernière observation ; lorsqu'une série s'arrête, on cherche celle qui la remplace et l'on examine, sur leur période commune lorsqu'il y en a une, comment les raccorder.
 
 \subsubsection{Melodi et les fichiers détail}
 
-L'Insee diffuse aussi des tableaux détaillés, souvent à l'échelle de la commune : populations légales et historiques, recensement, naissances et décès, revenus localisés. Son catalogue Melodi les rend accessibles par une API ouverte, à l'adresse \texttt{https://api.insee.fr/melodi}. Le point d'accès \texttt{/catalog/all} liste les jeux disponibles (163 en décembre 2026), \texttt{/data/\{jeu\}} renvoie les observations filtrées, par exemple sur une commune avec un paramètre de la forme \texttt{GEO=2025-COM-31555}, et \texttt{/file/\{jeu\}/\{jeu\}\_CSV\_FR} le jeu complet dans une archive. L'API accepte 20 appels par seconde et renvoie au plus 10~000 lignes par réponse : pour un jeu volumineux, le fichier complet est préférable.
+L'INSEE diffuse aussi des tableaux détaillés, souvent à l'échelle de la commune : populations légales et historiques, recensement, naissances et décès, revenus localisés. Son catalogue Melodi les rend accessibles par une API ouverte, à l'adresse \texttt{https://api.insee.fr/melodi}. Le point d'accès \texttt{/catalog/all} liste les jeux disponibles (163 en décembre 2026), \texttt{/data/\{jeu\}} renvoie les observations filtrées, par exemple sur une commune avec un paramètre de la forme \texttt{GEO=2025-COM-31555}, et \texttt{/file/\{jeu\}/\{jeu\}\_CSV\_FR} le jeu complet dans une archive. L'API accepte 20 appels par seconde et renvoie au plus 10~000 lignes par réponse : pour un jeu volumineux, le fichier complet est préférable.
 
 \begin{codeia}[La population de Toulouse depuis 1968]
 \begin{lstlisting}
@@ -854,7 +1030,7 @@ annee
 \end{lstlisting}
 \end{codeia}
 
-Le PIB par habitant en volume a augmenté de 0,9~\% en France en 2024 et diminué de 0,8~\% en Allemagne ; il reste en France inférieur d'environ 10~\% à celui de l'Allemagne (39~683 dollars contre 44~028). Les données de la Banque mondiale reprennent les comptes nationaux des pays, convertis et harmonisés : elles sont révisées à chaque mise à jour des sources nationales et peuvent différer légèrement des chiffres de l'Insee. Pour une comparaison internationale, une source harmonisée est préférable ; pour un seul pays, la source nationale est la référence.
+Le PIB par habitant en volume a augmenté de 0,9~\% en France en 2024 et diminué de 0,8~\% en Allemagne ; il reste en France inférieur d'environ 10~\% à celui de l'Allemagne (39~683 dollars contre 44~028). Les données de la Banque mondiale reprennent les comptes nationaux des pays, convertis et harmonisés : elles sont révisées à chaque mise à jour des sources nationales et peuvent différer légèrement des chiffres de l'INSEE. Pour une comparaison internationale, une source harmonisée est préférable ; pour un seul pays, la source nationale est la référence.
 
 \subsubsection{La Ville de Paris}
 
@@ -940,6 +1116,108 @@ for j in rep["data"]:
 
 Parmi les sources que l'on retrouve souvent en économie appliquée figurent aussi les résultats électoraux par bureau de vote, publiés par le ministère de l'Intérieur (en fichiers séparés par des points-virgules, encodés en Latin-1, avec des virgules décimales), les données des établissements scolaires et de l'enseignement supérieur, les dépenses d'assurance maladie, les effectifs salariés et la masse salariale publiés par l'Urssaf, ou les validations dans les transports d'Île-de-France. Chacune a ses particularités de format, d'encodage et de mise à jour : la méthode du chapitre s'applique à toutes.
 
+\subsubsection{Les accidents de la route}
+
+L'Observatoire national interministériel de la sécurité routière (ONISR) publie chaque année, sous Licence Ouverte, la base des accidents corporels de la circulation, tirée des bulletins d'analyse que remplissent les forces de l'ordre (fichier BAAC). Un accident corporel survient sur une voie ouverte à la circulation publique, implique au moins un véhicule et fait au moins une victime ayant nécessité des soins. Depuis 2005, chaque année comprend quatre fichiers reliés par l'identifiant de l'accident, \texttt{Num\_Acc} : les caractéristiques (date, heure, luminosité, conditions atmosphériques, commune, coordonnées), les lieux (type de route, vitesse maximale autorisée, état de la chaussée), les véhicules et les usagers (place, gravité des blessures, âge). Certaines informations sont occultées pour protéger la vie privée des personnes. L'API tabulaire de \texttt{data.gouv.fr} permet de lire ces fichiers sans les télécharger.
+
+\begin{codeia}[Les accidents corporels de 2023]
+\begin{lstlisting}
+url = ("https://tabular-api.data.gouv.fr/api/resources/"
+       "104dbb32-704f-4e99-a71e-43563cb604f2/data/")
+rep = json.loads(telecharger(url, params={"page_size": 2}))
+# Le nombre total de lignes du fichier
+print(rep["meta"]["total"])
+print(pd.DataFrame(rep["data"]).drop(columns="__id").T.to_string(header=False))
+\end{lstlisting}
+
+La réponse, obtenue en septembre 2026, est la suivante :
+
+\begin{lstlisting}
+54822
+Num_Acc   202300000001     202300000002
+jour                 7                7
+mois                05               05
+an                2023             2023
+hrmn             06:00            05:30
+lum                  1                5
+dep                 75               94
+com              75101            94080
+agg                  2                2
+int                  4                1
+atm                  2                3
+col                  7                6
+adr      RUE DE RIVOLI  Avenue de Paris
+lat          48.866386        48.845478
+long          2.323471         2.428681
+\end{lstlisting}
+\end{codeia}
+
+Le fichier des caractéristiques de 2023 compte 54~822 accidents corporels, en France métropolitaine et outre-mer : le champ \texttt{total} donne ce nombre sans télécharger le fichier. Les variables sont codées, et le guide de codification fourni avec les données en donne la clef : le premier accident a eu lieu le 7 mai 2023 à 6 heures, de jour (\texttt{lum} égal à 1), en agglomération (\texttt{agg} égal à 2), rue de Rivoli, par pluie légère (\texttt{atm} égal à 2) et sans collision (\texttt{col} égal à 7) ; le second, la nuit avec éclairage public allumé, par forte pluie, à Vincennes. Les fichiers annuels, séparés par des points-virgules, ont changé de format au fil des années (noms de colonnes, encodage, séparateur décimal) : on les lit année par année avant de les réunir. Le guide signale aussi qu'à partir de 2018, les blessés hospitalisés ne sont plus comparables aux années précédentes, à la suite d'un changement de saisie ; les personnes tuées, comptées à trente jours, restent comparables. Cette base sert à évaluer les politiques de sécurité routière, par exemple l'abaissement à 80 km/h de la vitesse maximale sur les routes secondaires au 1er juillet 2018, par doubles différences entre routes concernées et routes épargnées, repérées par la vitesse maximale autorisée du fichier des lieux.
+
+\subsubsection{Les bases mondiales rassemblées}
+
+Plusieurs projets académiques rassemblent des sources internationales en un seul fichier documenté. Our World in Data, projet né à l'université d'Oxford, publie ainsi ses bases sous licence CC BY sur la plateforme GitHub : celle des émissions de CO$_2$ réunit, pour chaque pays et chaque année depuis le milieu du XVIIIe siècle, les émissions du Global Carbon Project, la population, le PIB et les émissions liées à la consommation, qui comptent les émissions des biens importés et excluent celles des biens exportés.
+
+\begin{codeia}[Les émissions de CO2 par habitant]
+\begin{lstlisting}
+url = "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv"
+co2 = pd.read_csv(io.BytesIO(telecharger(url, fichier="owid-co2.csv")))
+# Retire le monde, les continents et les groupes de pays, sans code à trois lettres
+pays = co2[co2["iso_code"].str.len() == 3]
+print(co2.shape, co2["country"].nunique(), pays["country"].nunique(), co2["year"].max())
+choix = ["France", "Germany", "United States", "China", "India"]
+d = pays[pays["country"].isin(choix) & (pays["year"] == 2024)].set_index("country")
+print(d[["co2", "co2_per_capita", "consumption_co2_per_capita"]].round(2).to_string())
+fr = pays[pays["country"] == "France"].set_index("year")
+# Dernière année renseignée de chaque variable
+print(fr["gdp"].last_valid_index(), fr["co2"].last_valid_index(), fr["consumption_co2"].last_valid_index())
+\end{lstlisting}
+
+La sortie, pour le fichier téléchargé le 9 décembre 2026, est la suivante :
+
+\begin{lstlisting}
+(56269, 79) 259 223 2025
+                    co2  co2_per_capita  consumption_co2_per_capita
+country
+China          12401.11            8.74                        7.68
+France           261.34            3.93                        5.99
+Germany          573.92            6.79                        8.94
+India           3175.55            2.19                        1.83
+United States   4911.72           14.22                       15.77
+2022 2025 2024
+\end{lstlisting}
+\end{codeia}
+
+Le fichier compte 56~269 lignes et 79 variables, pour 259 entités, dont 36 sans code de pays à trois lettres : des agrégats (le monde, les continents, les groupes de revenu, les transports internationaux), qu'il faut retirer avant toute comparaison entre pays sous peine de compter deux fois les mêmes émissions, et quelques cas particuliers, comme le Kosovo, que ce filtre écarte aussi et qu'il faut réintégrer s'ils comptent pour l'étude. Les émissions sont exprimées en millions de tonnes de CO$_2$, et par habitant en tonnes. En 2024, un habitant de la France émet 3,93 tonnes sur le territoire, mais 5,99 tonnes si l'on compte les émissions contenues dans ce qu'il consomme : la France importe des émissions, quand la Chine et l'Inde en exportent. Les variables n'ont pas toutes la même couverture : le PIB, tiré de la base historique de Maddison, s'arrête en 2022, les émissions liées à la consommation en 2024, et la valeur de 2025 des émissions territoriales est une estimation préliminaire. Ce type de base est commode, mais c'est une source secondaire : pour une étude publiée, on cite et l'on vérifie les sources primaires qu'elle documente. La base mondiale de la Food and Agriculture Organization (FAOSTAT) ou celle de l'Organisation internationale du travail (ILOSTAT) se téléchargent elles aussi sans compte.
+
+\subsubsection{Mesurer l'attention : les pages vues de Wikipédia}
+
+L'attention que le public porte à un sujet se mesure par les consultations d'encyclopédies en ligne. La fondation Wikimedia publie sans compte le nombre quotidien de pages vues de chaque article de Wikipédia depuis juillet 2015, dans toutes les langues, en distinguant les lecteurs humains des programmes automatiques. En finance, ces séries servent d'indicateurs de l'attention des investisseurs individuels ; en économie, de mesures de l'intérêt pour une politique, une marque ou une crise. Google Trends n'offre pas d'équivalent ouvert : son interface de programmation n'est accessible que sur sélection, et les modules non officiels qui imitent un navigateur cessent régulièrement de fonctionner.
+
+\begin{codeia}[Les pages vues d'un article]
+\begin{lstlisting}
+from urllib.parse import quote
+
+# Wikimedia demande un en-tête qui identifie le demandeur
+SESSION.headers["User-Agent"] = "cours-econometrie-appliquee prenom.nom@exemple.fr"
+
+def pages_vues(titre, debut, fin, langue="fr"):
+    """Pages vues quotidiennes d'un article de Wikipédia par des lecteurs humains."""
+    titre = quote(titre.replace(" ", "_"), safe="")
+    url = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
+           f"{langue}.wikipedia.org/all-access/user/{titre}/daily/{debut}/{fin}")
+    js = json.loads(telecharger(url))
+    return pd.Series({pd.to_datetime(i["timestamp"][:8]): i["views"] for i in js["items"]})
+
+vues = pages_vues("Bitcoin", "20261101", "20261208")
+print(vues.tail(10))
+\end{lstlisting}
+\end{codeia}
+
+La fonction renvoie une série quotidienne, que l'on peut rapprocher des cours de Binance étudiés plus haut, par exemple en régressant le logarithme des pages vues sur la valeur absolue de la rentabilité de la veille pour savoir si les fortes variations attirent l'attention, ou l'inverse. Les titres d'articles s'écrivent avec des tirets bas à la place des espaces et doivent être encodés dans l'adresse, ce que fait la fonction \texttt{quote}. Trois précautions s'imposent : un article renommé change de titre, et ses pages vues passent sous le nouveau ; les programmes automatiques mal identifiés gonflent parfois une journée isolée, ce qui justifie de travailler sur des médianes mobiles ou des logarithmes ; enfin, Wikipédia ne représente qu'une partie de la recherche d'information, inégale selon les pays et les sujets.
+
+D'autres sources ouvertes, non détaillées ici, méritent d'être connues. La SNCF publie sous licence ODbL la régularité mensuelle de ses trains, par axe et par liaison ; l'API Hub'Eau, sans clef, donne les mesures de qualité de l'eau, de débit des rivières et de niveau des nappes ; OpenStreetMap, base cartographique collaborative sous licence ODbL, s'interroge par l'API Overpass pour compter des commerces, des gares ou des écoles par commune ; les indices de position sociale des collèges et lycées, publiés par le ministère de l'Éducation nationale, permettent d'étudier la ségrégation scolaire. La méthode du chapitre s'applique à toutes.
+
 \subsection{Conclusion : bien utiliser les données publiques}
 
 Les données publiques couvrent l'immobilier, la finance, la conjoncture, la démographie et la vie locale, gratuitement et sans compte. Leur collecte suit toujours les mêmes étapes : trouver la source, vérifier ses conditions d'utilisation, l'interroger par son API ou télécharger ses fichiers, contrôler les données obtenues et documenter leur version. La qualité d'une étude empirique dépend autant de cette étape que des méthodes d'estimation.
@@ -955,15 +1233,23 @@ Ventes immobilières DVF (\lien{EA.5.2p1}) & fichiers annuels nationaux & une li
 Diagnostics énergétiques (\lien{EA.5.2p2}) & API data-fair de l'ADEME & base non représentative du parc\\
 Bâtiments BDNB (\lien{EA.5.2p2}) & API, 10~000 appels par mois & modèle de données évolutif\\
 Loyers de référence de Paris (\lien{EA.5.2p3}) & API Opendatasoft, licence ODbL & valeur indicative\\
-Indices Notaires-Insee (\lien{EA.5.2p3}) & SDMX de l'Insee & dernière valeur provisoire\\
+Indices Notaires-INSEE (\lien{EA.5.2p3}) & SDMX de l'INSEE & dernière valeur provisoire\\
 Yahoo Finance (\lien{EA.5.3p1}) & module \texttt{yfinance} & agrégé, sans spread, différé\\
 Binance (\lien{EA.5.3p2}) & API de marché, 6~000 poids par minute & prix propre à chaque paire\\
 BCE et FRED (\lien{EA.5.3p3}) & SDMX, fichiers CSV & jours fériés et valeurs manquantes\\
-Insee, BDM et Melodi (\lien{EA.5.4p1}) & SDMX, API, fichiers & séries arrêtées, codes géographiques\\
+INSEE, BDM et Melodi (\lien{EA.5.4p1}) & SDMX, API, fichiers & séries arrêtées, codes géographiques\\
 Eurostat, OCDE, FMI (\lien{EA.5.4p2}) & SDMX, JSON-stat & codes changeants, 60 téléchargements par heure à l'OCDE\\
 Banque mondiale (\lien{EA.5.4p2}) & API REST & réponses paginées\\
 Douanes (\lien{EA.5.1p3}) & fichiers à moissonner & adresses changeantes, pas d'en-tête\\
 Paris, énergie, carburants (\lien{EA.5.4p3}) & API Opendatasoft & quotas, données provisoires\\
+Géocodage des adresses (\lien{EA.5.2p4}) & API de la Géoplateforme & retenir les scores élevés\\
+Géorisques (\lien{EA.5.2p4}) & API, 1~000 requêtes par minute & date de l'arrêté et de l'événement\\
+Permis de construire (\lien{EA.5.2p4}) & API tabulaire, fichiers & séries estimées et révisées\\
+EDGAR de la SEC (\lien{EA.5.3p4}) & API JSON, en-tête d'identification & concepts équivalents à réunir\\
+BODACC (\lien{EA.5.3p4}) & API Opendatasoft & annonces et non entreprises\\
+Accidents de la route (\lien{EA.5.4p4}) & fichiers annuels, API tabulaire & formats changeants, rupture de 2018\\
+Our World in Data (\lien{EA.5.4p4}) & fichiers sur GitHub & agrégats à retirer, source secondaire\\
+Pages vues de Wikipédia (\lien{EA.5.4p4}) & API Wikimedia & robots, articles renommés\\
 \hline
 \end{tabular}
 \end{center}

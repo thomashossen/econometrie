@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DPE and BDNB: the energy performance of housing | Applied econometrics</title>
 <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=3f94e1b7">
-<link rel="stylesheet" href="../../assets/css/site.css?v=26b45521">
+<link rel="stylesheet" href="../../assets/css/site.css?v=6c722cb8">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="../" data-shared="../../" data-page="EA.5.2p2" data-course="econometrie-appliquee">
@@ -148,6 +148,7 @@
 <a href="../econometrie-appliquee/5-2-1-dvf-les-ventes-immobilieres.html">DVF: property sales</a>
 <a href="../econometrie-appliquee/5-2-2-dpe-et-bdnb-la-performance-energetique-des-logemen.html" aria-current="page">DPE and BDNB: the energy performance of housing</a>
 <a href="../econometrie-appliquee/5-2-3-loyers-et-indices-de-prix.html">Rents and price indices</a>
+<a href="../econometrie-appliquee/5-2-4-adresses-risques-naturels-et-permis-de-construire.html">Addresses, natural hazards and building permits</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie-appliquee/5-3-les-donnees-financieres.html">Financial data</a>
@@ -155,13 +156,15 @@
 <a href="../econometrie-appliquee/5-3-1-yahoo-finance-des-cours-gratuits-a-manier-avec-pre.html">Yahoo Finance: free prices to be handled with care</a>
 <a href="../econometrie-appliquee/5-3-2-binance-lapi-publique-des-cryptoactifs.html">Binance: the public crypto-asset API</a>
 <a href="../econometrie-appliquee/5-3-3-taux-change-et-marches-les-sources-officielles.html">Rates, exchange and markets: the official sources</a>
+<a href="../econometrie-appliquee/5-3-4-comptes-et-annonces-legales-des-entreprises.html">Company accounts and legal notices</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie-appliquee/5-4-la-statistique-publique-et-les-donnees-locales.html">Official statistics and local data</a>
 <div class="subs">
-<a href="../econometrie-appliquee/5-4-1-linsee-series-bases-et-repertoires.html">Insee: series, databases and registers</a>
+<a href="../econometrie-appliquee/5-4-1-linsee-series-bases-et-repertoires.html">INSEE: series, databases and registers</a>
 <a href="../econometrie-appliquee/5-4-2-les-institutions-internationales.html">International institutions</a>
 <a href="../econometrie-appliquee/5-4-3-donnees-locales-et-thematiques.html">Local and thematic data</a>
+<a href="../econometrie-appliquee/5-4-4-accidents-bases-mondiales-et-attention.html">Accidents, global databases and attention</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie-appliquee/5-5-conclusion-bien-utiliser-les-donnees-publiques.html">Conclusion: using public data well</a>
@@ -176,7 +179,7 @@
 <p>The <em>energy performance diagnosis</em> (DPE) is compulsory when a dwelling is sold or let. It rates the dwelling from A to G according to its primary energy consumption and its greenhouse gas emissions, and dwellings rated F or G are called <em>energy sieves</em>. Since the reform of 1 July 2021, a single calculation method (the 3CL method) applies to all dwellings, five uses of energy are taken into account instead of three (heating, domestic hot water and cooling, to which lighting and auxiliaries are added), and the label is the worse of the two classes, energy and climate. The Climate and Resilience Act gradually bans the letting of the least efficient dwellings: those rated G since 2025, then those rated F in 2028 and E in 2034.</p>
 <p>ADEME collects the diagnoses and publishes them as open data. The <code>dpe03existant</code> dataset contains the DPEs of existing dwellings drawn up since 1 July 2021; other datasets cover new dwellings, commercial buildings and diagnoses prior to the reform. Each row is a diagnosis, with its number, its date of issue and end of validity, its energy and climate labels, the construction year and the type of building, the floor area, the consumptions by use and by energy, and an address standardised by the National Address Base (BAN), together with its identifier. The producer itself warns that the database is not representative of the stock: a dwelling only appears in it if it has been diagnosed, most often at a sale or a letting, and dwellings that often change tenants are over-represented.</p>
 <div class="bloc vigilance"><p class="etiquette">A database of diagnoses, not a census of the stock</p>
-<p>More than thirteen million diagnoses of existing dwellings have been recorded since July 2021. The share of F and G labels among them describes the diagnosed dwellings, not all dwellings: to estimate the share of energy sieves in the stock, official statistics reweight the diagnoses using other sources, such as Insee’s register of dwellings, Fidéli. Fields may also be incomplete or wrong: consumptions are missing for some diagnoses, and a user reported on <code>data.gouv.fr</code>, in August 2025, that a ventilation indicator was always 0 in the API’s responses.</p>
+<p>More than thirteen million diagnoses of existing dwellings have been recorded since July 2021. The share of F and G labels among them describes the diagnosed dwellings, not all dwellings: to estimate the share of energy sieves in the stock, official statistics reweight the diagnoses using other sources, such as INSEE’s register of dwellings, Fidéli. Fields may also be incomplete or wrong: consumptions are missing for some diagnoses, and a user reported on <code>data.gouv.fr</code>, in August 2025, that a ventilation indicator was always 0 in the API’s responses.</p>
 </div>
 <h2 id="querying-ademes-api"><span class="hn">5.2.2.2</span> Querying ADEME’s API</h2>
 <p>ADEME’s data-fair API can be queried without an account. One first reads the schema of the dataset, which gives the exact name of each field, before filtering: names sometimes change from one version to another, and a program that assumes them known fails without a clear message. The <code>values_agg</code> endpoint then counts the diagnoses by category of a field, and <code>lines</code> returns the diagnoses themselves, page by page. The <code>qs</code> parameter filters the rows with a search syntax of the form <code>champ:"valeur"</code>. Anonymous users are limited: beyond that, the server answers with code 429, which the download function handles.</p>
@@ -230,8 +233,8 @@ and labels E, F and G for 8,000, that is 50%. Renting out dwellings rated G has 
 <aside class="sommaire" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#the-dpe-database">5.2.2.1 The DPE database</a></li><li><a href="#querying-ademes-api">5.2.2.2 Querying ADEME’s API</a></li><li><a href="#the-bdnb-and-matching-databases">5.2.2.3 The BDNB and matching databases</a></li><li><a href="#a-retenir">Key points</a></li><li><a href="#comprehension">Comprehension questions</a></li><li><a href="#exercices">Exercises</a></li></ol></aside></main>
 </div>
 <footer class="pied"><span class="pied-droits">© Thomas Hossen · All rights reserved</span><span class="pied-liens"> · <a href="../plan-du-site.html">Site map</a></span></footer>
-<script src="../assets/js/donnees.js?v=6fdeca14"></script>
-<script src="../assets/js/glossaire-donnees.js?v=1cfba4df"></script>
-<script src="../../assets/js/site.js?v=5d98688e"></script>
+<script src="../assets/js/donnees.js?v=dc9bef80"></script>
+<script src="../assets/js/glossaire-donnees.js?v=7d56c0f4"></script>
+<script src="../../assets/js/site.js?v=b227ac1f"></script>
 </body>
 </html>

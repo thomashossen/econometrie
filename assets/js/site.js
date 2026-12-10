@@ -730,6 +730,61 @@
   appliquer(lire());
 })();
 
+/* ---------- Glossaire : barre des lettres ----------
+   La barre (nav.glossaire-lettres, pages_common.py) reste sous l'en-tête pendant le défilement (site.css) :
+   on mesure l'en-tête et la barre pour placer la barre et les ancres, on met en évidence la lettre de la
+   partie affichée et, quand on filtre, on masque les lettres sans terme. */
+(function () {
+  'use strict';
+  function init() {
+    var nav = document.querySelector('.glossaire-lettres');
+    if (!nav) return;
+    var racine = document.documentElement, barre = document.querySelector('.barre');
+    racine.classList.add('page-glossaire');
+    var liens = {}, as = nav.querySelectorAll('a'), i;
+    for (i = 0; i < as.length; i++) liens[as[i].getAttribute('href').slice(1)] = as[i];
+    var titres = [].slice.call(document.querySelectorAll('.glossaire h2[id^="lettre-"]'));
+    function hauteurBarre() { return barre ? barre.getBoundingClientRect().height : 0; }
+    function mesurer() {
+      racine.style.setProperty('--barre-h', hauteurBarre() + 'px');
+      racine.style.setProperty('--lettres-h', nav.getBoundingClientRect().height + 'px');
+    }
+    function courante() {
+      var limite = hauteurBarre() + nav.getBoundingClientRect().height + 16, actif = null;
+      for (var j = 0; j < titres.length; j++) {
+        if (titres[j].style.display === 'none') continue;
+        if (titres[j].getBoundingClientRect().top <= limite) actif = titres[j].id; else break;
+      }
+      for (var k in liens) liens[k].classList.toggle('actif', k === actif);
+    }
+    var prevu = false;
+    function planifier() {
+      if (prevu) return;
+      prevu = true;
+      requestAnimationFrame(function () { prevu = false; courante(); });
+    }
+    mesurer();
+    courante();
+    window.addEventListener('resize', function () { mesurer(); planifier(); });
+    window.addEventListener('load', function () { mesurer(); courante(); });
+    window.addEventListener('scroll', planifier, { passive: true });
+    var champ = document.getElementById('filtre-glossaire');
+    if (champ) champ.addEventListener('input', function () {
+      titres.forEach(function (h) {
+        var el = h.nextElementSibling, visible = false;
+        while (el && el.tagName !== 'H2') {
+          if (el.classList.contains('gterme') && el.style.display !== 'none') { visible = true; break; }
+          el = el.nextElementSibling;
+        }
+        h.style.display = visible ? '' : 'none';
+        if (liens[h.id]) liens[h.id].classList.toggle('vide', !visible);
+      });
+      planifier();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
 /* ---------- Codes longs dans le texte ----------
    Une adresse ou un identifiant long en police de code (sans espace, 20 caractères ou plus) peut se couper
    n'importe où (code.long, site.css) : sinon, le navigateur le renvoie entier à la ligne suivante et étire

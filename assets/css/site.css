@@ -537,6 +537,19 @@ pre[hidden], .lab-r[hidden], .lab-py[hidden] { display: none; }
 /* commande à plusieurs mots (exercices) : son paragraphe est aligné à gauche, pour que la justification n'en étire pas les espaces */
 .prose p:has(code.cmd), .prose li:has(code.cmd) { text-align: left; }
 .prose code.long { word-break: break-all; }   /* adresses et identifiants longs (site.js) : coupés n'importe où */
+/* Glossaire : la barre des lettres reste sous l'en-tête pendant le défilement ; lettre courante en bleu plein,
+   lettres sans terme filtré estompées (site.js, bloc « Glossaire ») */
+.glossaire-lettres { position: sticky; top: var(--barre-h, 64px); z-index: 30; display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 16px 0 8px; padding: 8px 0; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: 15px; }
+.glossaire-lettres a { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 32px; border-radius: 6px; text-decoration: none; }
+.glossaire-lettres a:hover { background: var(--soft); }
+.glossaire-lettres a.actif { background: var(--accent); color: #fff; }
+.glossaire-lettres a.vide { opacity: .35; pointer-events: none; }
+html.page-glossaire { scroll-padding-top: calc(var(--barre-h, 64px) + var(--lettres-h, 50px) + 12px); }
+@media (max-width: 640px) {
+  .glossaire-lettres { flex-wrap: nowrap; gap: 0; padding: 6px 0; }
+  .glossaire-lettres a { flex: 1 1 0; min-width: 0; height: 34px; font-size: 14px; border-radius: 4px; }
+}
+@media print { .glossaire-lettres { position: static; } }
 .prose p, .prose li { overflow-wrap: break-word; }
 details.repli > summary { max-width: 100%; flex-wrap: wrap; }
 /* Formule en ligne plus large que la colonne (téléphone) : site.js la place sur une ligne qui défile */

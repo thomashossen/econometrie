@@ -50,7 +50,7 @@ ex('EA.5.1p2', 'écrire des requêtes pour trois familles d’API',
 
 (c) Le jeu des loyers de référence parisiens compte 17 920 lignes. Combien de requêtes faudrait-il au point d'accès `records` pour le lire en entier, et quelle solution est préférable ?
 
-(d) Écrire l'adresse qui renvoie les huit dernières observations de la série de l'Insee d'idbank 010567059. Que se passerait-il si un programme stockait cet idbank sous la forme d'un nombre entier ?""",
+(d) Écrire l'adresse qui renvoie les huit dernières observations de la série de l'INSEE d'idbank 010567059. Que se passerait-il si un programme stockait cet idbank sous la forme d'un nombre entier ?""",
    r"""(a) L'adresse est `https://tabular-api.data.gouv.fr/api/resources/851d342f-9c96-41c1-924a-11a7a7aae8a6/data/`, avec le paramètre `code_geo__exact=75115`, sur le modèle du code du cours. La réponse est un dictionnaire : la ligne voulue est le premier élément de la liste `data`, tandis que `meta` donne les informations de pagination et `links` les adresses des pages suivantes.
 
 (b) L'agrégation est confiée au serveur, avec la grammaire Opendatasoft :
@@ -71,7 +71,7 @@ Le serveur renvoie cinq lignes au lieu de plusieurs milliers de stations, ce qui
 
 (c) The dataset of Parisian reference rents has 17,920 rows. How many requests to the `records` endpoint would be needed to read it entirely, and which solution is preferable?
 
-(d) Write the address that returns the last eight observations of the Insee series with idbank 010567059. What would happen if a program stored this idbank as an integer?""",
+(d) Write the address that returns the last eight observations of the INSEE series with idbank 010567059. What would happen if a program stored this idbank as an integer?""",
    r"""(a) The address is `https://tabular-api.data.gouv.fr/api/resources/851d342f-9c96-41c1-924a-11a7a7aae8a6/data/`, with the parameter `code_geo__exact=75115`, following the course's code. The response is a dictionary: the desired row is the first element of the `data` list, while `meta` gives the pagination information and `links` the addresses of the following pages.
 
 (b) The aggregation is left to the server, with the Opendatasoft grammar:
@@ -137,7 +137,7 @@ ex('EA.5.2p1', 'effet de composition et prix à qualité constante',
 \[0{,}4\times 12\,000+0{,}6\times 9\,000=10\,200\text{ euros}\]
 et celle de février \(0{,}6\times 12\,000+0{,}4\times 9\,000=10\,800\) euros, soit une hausse de 5,9 %. La médiane vaut 9 000 euros en janvier, où les grands appartements sont majoritaires, et 12 000 euros en février, où les studios le sont, soit une hausse de 33,3 %. On conclurait à tort à une hausse des prix, alors qu'aucun prix n'a changé : seule la composition des ventes a varié. La médiane, robuste aux valeurs extrêmes, n'est pas protégée contre cet effet de composition.
 
-(b) À nombre de pièces donné, les prix sont identiques en janvier et en février. Les indicatrices du nombre de pièces captent l'écart entre studios et grands appartements, et l'écart entre les coefficients des deux mois est nul. C'est le principe d'un indice hédonique, et celui des indices Notaires-Insee : comparer les prix à caractéristiques égales.
+(b) À nombre de pièces donné, les prix sont identiques en janvier et en février. Les indicatrices du nombre de pièces captent l'écart entre studios et grands appartements, et l'écart entre les coefficients des deux mois est nul. C'est le principe d'un indice hédonique, et celui des indices Notaires-INSEE : comparer les prix à caractéristiques égales.
 
 (c) Le coefficient est une élasticité : une surface supérieure de 10 % s'accompagne d'un prix supérieur d'environ 9 %, exactement \(1{,}1^{0{,}9}-1\approx 8{,}96~\%\). Le prix au mètre carré, rapport du prix à la surface, est proportionnel à \(S^{0{,}9-1}=S^{-0{,}1}\). Quand la surface double, il est multiplié par :
 \[2^{-0{,}1}\approx 0{,}933\]
@@ -158,7 +158,7 @@ soit une baisse de 6,7 % : les petites surfaces sont plus chères au mètre carr
 \[0.4\times 12\,000+0.6\times 9\,000=10\,200\text{ euros}\]
 and the February mean \(0.6\times 12\,000+0.4\times 9\,000=10\,800\) euros, a rise of 5.9%. The median is 9,000 euros in January, when large flats are in the majority, and 12,000 euros in February, when studios are, a rise of 33.3%. A price increase would be wrongly concluded, whereas no price has changed: only the composition of sales has varied. The median, robust to extreme values, is not protected against this composition effect.
 
-(b) For a given number of rooms, prices are identical in January and February. The indicators of the number of rooms capture the gap between studios and large flats, and the difference between the coefficients of the two months is zero. This is the principle of a hedonic index, and that of the Notaires-Insee indices: comparing prices for equal characteristics.
+(b) For a given number of rooms, prices are identical in January and February. The indicators of the number of rooms capture the gap between studios and large flats, and the difference between the coefficients of the two months is zero. This is the principle of a hedonic index, and that of the Notaires-INSEE indices: comparing prices for equal characteristics.
 
 (c) The coefficient is an elasticity: an area 10% larger goes with a price about 9% higher, exactly \(1.1^{0.9}-1\approx 8.96~\%\). The price per square metre, the ratio of the price to the area, is proportional to \(S^{0.9-1}=S^{-0.1}\). When the area doubles, it is multiplied by:
 \[2^{-0.1}\approx 0.933\]
@@ -437,3 +437,109 @@ In pages of 100 rows, 9,480 requests would be needed. With `group_by`, the serve
 (b) The procedure is wrong for Corsica, whose postcodes begin with 20 whereas its départements have the codes 2A and 2B, and for the overseas départements, whose postcodes begin with 971 to 976: the first two characters, 97, then group different départements together. It is also wrong for the few municipalities whose postcode belongs to a neighbouring département. Read as a number, the postcode 01000 of Bourg-en-Bresse would become 1000, and its first two characters, 10, would designate Aube: the error would be silent. Hence the course's `dtype={"cp": str}` option; the official municipality code, when available, is preferable to the postcode.
 
 (c) The median is not very sensitive to outlying prices: a mistyped price, a much more expensive motorway station or a closed station displaying an old price shift the mean of a département with few stations, not its median. Before comparing, prices whose update date is too old, for example more than seven days, which no longer reflect the price charged, are discarded, and the number of stations kept in each département is reported.""", 2)
+
+# ------------------------------------------------------------------------- 5.2.4, 5.3.4, 5.4.4 (9 décembre, soir)
+ex('EA.5.2p4', 'dater des catastrophes et lire une série de permis',
+   r"""La réponse de l'API Géorisques pour Nemours (code 77333) compte neuf lignes, dont voici les dates de début d'événement, avec le péril : 8 décembre 1982, 1er avril 1983, 17 juillet 1983 et 17 juin 1986 (inondations) ; 25 décembre 1999 (inondations, et mouvement de terrain dans le même arrêté) ; 4 juin 2002 (inondations) ; 28 mai 2016 (inondations, arrêté publié au Journal officiel le 9 juin 2016, et mouvement de terrain, arrêté publié le 28 septembre 2021). Les deux événements de 2016 ont pris fin le 5 juin 2016.
+
+(a) Combien d'arrêtés distincts et combien d'épisodes distincts la commune compte-t-elle ?
+
+(b) Calculer, pour les deux arrêtés de 2016, le délai entre la fin de l'événement et la publication au Journal officiel. Quelle date retenir pour étudier l'effet de la crue de 2016 sur les prix immobiliers ?
+
+(c) Décrire une estimation par doubles différences de cet effet à partir de DVF, et la condition que doivent remplir les données.
+
+(d) Le nombre de logements autorisés à Paris vaut 4 032 en 2024, dont 3 796 en collectif, et 2 732 en 2025, dont 2 636 en collectif. Calculer la variation du total et la part du collectif en 2025. Pourquoi faut-il présenter ces chiffres avec prudence ?""",
+   r"""(a) Les neuf lignes correspondent à huit arrêtés, puisque l'arrêté de décembre 1999 couvre deux périls. Elles décrivent sept épisodes distincts, repérés par leur date de début : 1982, deux en 1983, 1986, 1999, 2002 et 2016, l'épisode de 2016 ayant donné lieu à deux arrêtés.
+
+(b) L'arrêté sur les inondations a été publié quatre jours après la fin de l'événement, du 5 au 9 juin 2016. Celui sur les mouvements de terrain l'a été 1 941 jours plus tard, soit plus de cinq ans. La date de publication dépend de la procédure administrative, pas de l'événement : pour étudier l'effet de la crue sur les prix, on retient la date de début de l'événement, le 28 mai 2016, et l'on compare les ventes antérieures et postérieures.
+
+(c) Le groupe traité est formé des communes, ou des biens situés en zone inondée, touchés par la crue ; le groupe de contrôle, de communes voisines comparables épargnées. On régresse le logarithme du prix au mètre carré sur une indicatrice de groupe, une indicatrice de période postérieure à la crue et leur produit, dont le coefficient mesure l'effet, avec des caractéristiques des biens et des effets fixes de commune et de trimestre. Les données doivent couvrir plusieurs années avant et après l'événement ; or les fichiers de DVF diffusés ne couvrent que les dernières années, si bien qu'une telle étude porte sur des événements récents ou exige des données d'archive.
+
+(d) Le total recule de :
+\[\dfrac{2\,732}{4\,032}-1\approx -32{,}2~\%\]
+et la part du collectif en 2025 vaut \(2\,636/2\,732\approx 96{,}5~\%\). Ces chiffres sont des estimations : les permis remontent avec retard, les dernières valeurs sont complétées par un modèle et révisées, et le passage au dispositif Sitadel3 en mars 2026 a modifié les séries. On les cite avec la date de la version utilisée, et l'on distingue les logements autorisés des logements commencés.""",
+   'dating disasters and reading a building permit series',
+   r"""The Géorisques API response for Nemours (code 77333) has nine rows, whose event start dates are given here with the peril: 8 December 1982, 1 April 1983, 17 July 1983 and 17 June 1986 (flooding); 25 December 1999 (flooding, and ground movement in the same declaration); 4 June 2002 (flooding); 28 May 2016 (flooding, declaration published in the Journal officiel on 9 June 2016, and ground movement, declaration published on 28 September 2021). The two 2016 events ended on 5 June 2016.
+
+(a) How many distinct declarations and how many distinct episodes does the municipality have?
+
+(b) Compute, for the two 2016 declarations, the delay between the end of the event and publication in the Journal officiel. Which date should be used to study the effect of the 2016 flood on property prices?
+
+(c) Describe a difference-in-differences estimation of this effect using DVF, and the condition the data must meet.
+
+(d) The number of dwellings authorised in Paris is 4,032 in 2024, of which 3,796 in blocks of flats, and 2,732 in 2025, of which 2,636 in blocks of flats. Compute the change in the total and the share of blocks of flats in 2025. Why should these figures be presented with caution?""",
+   r"""(a) The nine rows correspond to eight declarations, since the December 1999 declaration covers two perils. They describe seven distinct episodes, identified by their start date: 1982, two in 1983, 1986, 1999, 2002 and 2016, the 2016 episode having given rise to two declarations.
+
+(b) The flooding declaration was published four days after the end of the event, from 5 to 9 June 2016. The one on ground movements was published 1,941 days later, more than five years. The publication date depends on the administrative procedure, not on the event: to study the effect of the flood on prices, the start date of the event, 28 May 2016, is used, and sales before and after are compared.
+
+(c) The treated group consists of the municipalities, or the properties located in the flooded area, affected by the flood; the control group of comparable neighbouring municipalities that were spared. The logarithm of the price per square metre is regressed on a group indicator, an indicator of the post-flood period and their product, whose coefficient measures the effect, with property characteristics and municipality and quarter fixed effects. The data must cover several years before and after the event; yet the DVF files distributed only cover the last few years, so that such a study concerns recent events or requires archive data.
+
+(d) The total falls by:
+\[\dfrac{2\,732}{4\,032}-1\approx -32.2~\%\]
+and the share of blocks of flats in 2025 is \(2\,636/2\,732\approx 96.5~\%\). These figures are estimates: permits are reported with a delay, the last values are completed by a model and revised, and the move to the Sitadel3 system in March 2026 modified the series. They are quoted with the date of the version used, and dwellings authorised are distinguished from dwellings started.""", 2)
+
+ex('EA.5.3p4', 'construire une coupe d’entreprises et un taux de défaillance',
+   r"""(a) Le tableau transversal de la SEC pour le concept Revenues et la période CY2024 compte 2 513 sociétés, mais Apple n'y figure pas, et l'exercice d'Air Products y va d'octobre 2023 à septembre 2024. Expliquer ces deux constats et décrire la construction d'une coupe du chiffre d'affaires de 2024 couvrant toutes les sociétés.
+
+(b) Dans un département, on relève en un an 2 400 annonces de procédures collectives au BODACC, dont 900 jugements d'ouverture, qui portent sur 870 numéros Siren distincts. Le stock d'entreprises actives du département, tiré du fichier Sirene, compte 58 000 unités. Calculer le taux de défaillance, puis le taux que donnerait un calcul naïf sur toutes les annonces.
+
+(c) Les annonces du BODACC contiennent des noms de personnes. Quelles règles suivre pour constituer et conserver une base d'étude ?""",
+   r"""(a) Apple déclare son chiffre d'affaires sous le concept RevenueFromContractWithCustomerExcludingAssessedTax, et non sous Revenues : chaque tableau transversal ne contient que les sociétés qui ont utilisé ce concept précis. Le tableau approche l'année civile par l'exercice annuel le plus proche, si bien qu'une société dont l'exercice se termine en septembre y figure avec cet exercice. Pour une coupe complète, on télécharge les tableaux de plusieurs concepts équivalents (Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, SalesRevenueNet), on les réunit, puis on garde pour chaque numéro CIK un seul montant, selon un ordre de priorité fixé à l'avance ; on conserve les dates de début et de fin pour contrôler la durée, voisine d'un an, et le décalage par rapport à l'année civile.
+
+(b) Le taux de défaillance rapporte les entreprises ayant fait l'objet d'un jugement d'ouverture au stock d'entreprises actives :
+\[\dfrac{870}{58\,000}=1{,}50~\%\]
+Un calcul sur toutes les annonces donnerait \(2\,400/58\,000\approx 4{,}14~\%\), près de trois fois plus : il compte chaque procédure plusieurs fois (ouverture, conversion, plan, clôture), et certaines entreprises deux fois. Le dédoublonnage par Siren corrige aussi les entreprises qui connaissent deux ouvertures dans l'année, par exemple une sauvegarde puis un redressement.
+
+(c) On ne conserve que les variables nécessaires à l'étude (numéro Siren, date, nature du jugement, département, activité) et l'on écarte les noms et adresses des personnes physiques. On note la date d'extraction, on applique les demandes de suppression publiées par la DILA en mettant à jour la base, et l'on ne diffuse pas les données individuelles, seulement des résultats agrégés. Ces règles découlent de la protection des données personnelles, qui s'applique même à des données rendues publiques.""",
+   'building a cross-section of companies and a failure rate',
+   r"""(a) The SEC cross-sectional table for the Revenues concept and the period CY2024 contains 2,513 companies, but Apple is not among them, and Air Products' fiscal year there runs from October 2023 to September 2024. Explain these two findings and describe how to build a cross-section of 2024 revenue covering all companies.
+
+(b) In a département, 2,400 notices of insolvency proceedings are recorded in the BODACC in one year, including 900 opening judgments, concerning 870 distinct Siren numbers. The stock of active companies in the département, taken from the Sirene file, is 58,000 units. Compute the failure rate, then the rate a naive calculation on all notices would give.
+
+(c) BODACC notices contain people's names. What rules should be followed to build and keep a study database?""",
+   r"""(a) Apple reports its revenue under the concept RevenueFromContractWithCustomerExcludingAssessedTax, and not under Revenues: each cross-sectional table only contains the companies that used that precise concept. The table approximates the calendar year by the closest annual fiscal period, so that a company whose fiscal year ends in September appears with that fiscal year. For a complete cross-section, the tables of several equivalent concepts (Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, SalesRevenueNet) are downloaded and combined, then a single amount is kept for each CIK number, according to an order of priority fixed in advance; the start and end dates are kept to check the duration, close to one year, and the offset from the calendar year.
+
+(b) The failure rate relates the companies subject to an opening judgment to the stock of active companies:
+\[\dfrac{870}{58\,000}=1.50~\%\]
+A calculation on all notices would give \(2\,400/58\,000\approx 4.14~\%\), nearly three times as much: it counts each proceeding several times (opening, conversion, plan, closure), and some companies twice. Removing duplicates by Siren also corrects for companies that undergo two openings in the year, for example a safeguard then a receivership.
+
+(c) Only the variables needed for the study are kept (Siren number, date, nature of the judgment, département, activity) and the names and addresses of natural persons are discarded. The extraction date is recorded, the deletion requests published by the DILA are applied by updating the database, and individual data are not distributed, only aggregated results. These rules follow from the protection of personal data, which applies even to data that have been made public.""", 2)
+
+ex('EA.5.4p4', 'comparer des émissions et mesurer l’attention',
+   r"""La base d'Our World in Data donne, pour 2024, les émissions territoriales de CO2 (en millions de tonnes), par habitant et liées à la consommation par habitant (en tonnes) : 261,34, 3,93 et 5,99 pour la France ; 573,92, 6,79 et 8,94 pour l'Allemagne ; 12 401,11, 8,74 et 7,68 pour la Chine ; 3 175,55, 2,19 et 1,83 pour l'Inde ; 4 911,72, 14,22 et 15,77 pour les États-Unis.
+
+(a) En déduire la population de la France et celle de l'Allemagne.
+
+(b) Calculer, pour la France et pour la Chine, l'écart relatif entre les émissions liées à la consommation et les émissions territoriales. Interpréter.
+
+(c) Combien de fois les émissions territoriales par habitant des États-Unis dépassent-elles celles de l'Inde ?
+
+(d) On régresse le logarithme des pages vues quotidiennes de l'article « Bitcoin » sur la valeur absolue de la rentabilité de la veille, exprimée en fraction, et l'on obtient un coefficient de 2,5. De combien les pages vues augmentent-elles après une variation de 4 % ? Pourquoi travailler en logarithmes ?""",
+   r"""(a) La population est le rapport des émissions totales aux émissions par habitant :
+\[\dfrac{261{,}34}{3{,}93}\approx 66{,}5\qquad\dfrac{573{,}92}{6{,}79}\approx 84{,}5\]
+en millions d'habitants, pour la France et pour l'Allemagne. Ce calcul permet de contrôler la cohérence d'une base : un écart important avec la population connue signalerait une erreur d'unité ou de champ.
+
+(b) Pour la France, l'écart vaut \((5{,}99-3{,}93)/3{,}93\approx 52{,}4~\%\) : les émissions contenues dans ce que consomment les habitants dépassent de moitié celles produites sur le territoire, parce que la France importe des biens dont la production a émis du CO2 ailleurs. Pour la Chine, il vaut \((7{,}68-8{,}74)/8{,}74\approx -12{,}1~\%\) : une partie des émissions chinoises sert à produire des biens exportés. Les deux mesures répondent à des questions différentes, la responsabilité du producteur et celle du consommateur.
+
+(c) Le rapport vaut \(14{,}22/2{,}19\approx 6{,}5\) : un habitant des États-Unis émet environ six fois et demie plus qu'un habitant de l'Inde.
+
+(d) Le coefficient est une semi-élasticité : une variation de 4 %, soit 0,04, multiplie les pages vues par \(e^{2{,}5\times 0{,}04}=e^{0{,}1}\approx 1{,}105\), soit une hausse d'environ 10,5 %. Les pages vues varient sur plusieurs ordres de grandeur et connaissent des pics isolés : le logarithme atténue le poids de ces pics, rend les effets proportionnels et stabilise la variance. La relation mesurée est une corrélation : l'attention peut aussi précéder les mouvements de prix, ce que l'on teste en inversant le sens de la régression.""",
+   'comparing emissions and measuring attention',
+   r"""Our World in Data's database gives, for 2024, territorial CO2 emissions (in millions of tonnes), per capita and consumption-based per capita (in tonnes): 261.34, 3.93 and 5.99 for France; 573.92, 6.79 and 8.94 for Germany; 12,401.11, 8.74 and 7.68 for China; 3,175.55, 2.19 and 1.83 for India; 4,911.72, 14.22 and 15.77 for the United States.
+
+(a) Deduce the population of France and that of Germany.
+
+(b) Compute, for France and for China, the relative gap between consumption-based emissions and territorial emissions. Interpret.
+
+(c) How many times do the territorial emissions per capita of the United States exceed those of India?
+
+(d) The logarithm of the daily page views of the article “Bitcoin” is regressed on the absolute value of the previous day's return, expressed as a fraction, and a coefficient of 2.5 is obtained. By how much do page views increase after a 4% change? Why work in logarithms?""",
+   r"""(a) The population is the ratio of total emissions to emissions per capita:
+\[\dfrac{261.34}{3.93}\approx 66.5\qquad\dfrac{573.92}{6.79}\approx 84.5\]
+in millions of inhabitants, for France and for Germany. This computation makes it possible to check the consistency of a database: a large gap with the known population would signal an error of unit or scope.
+
+(b) For France, the gap is \((5.99-3.93)/3.93\approx 52.4~\%\): the emissions contained in what inhabitants consume exceed those produced on the territory by half, because France imports goods whose production emitted CO2 elsewhere. For China, it is \((7.68-8.74)/8.74\approx -12.1~\%\): part of Chinese emissions serves to produce exported goods. The two measures answer different questions, the responsibility of the producer and that of the consumer.
+
+(c) The ratio is \(14.22/2.19\approx 6.5\): an inhabitant of the United States emits about six and a half times as much as an inhabitant of India.
+
+(d) The coefficient is a semi-elasticity: a 4% change, that is 0.04, multiplies page views by \(e^{2.5\times 0.04}=e^{0.1}\approx 1.105\), an increase of about 10.5%. Page views vary over several orders of magnitude and show isolated peaks: the logarithm dampens the weight of these peaks, makes effects proportional and stabilises the variance. The relationship measured is a correlation: attention may also precede price movements, which is tested by reversing the direction of the regression.""", 2)

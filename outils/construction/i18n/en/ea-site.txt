@@ -57,10 +57,10 @@ B & 2023 & 50 & 9\\
 The \emph{wide} format, by contrast, puts each individual on a single row, with one column per pair formed by a variable and a date: productivity in 2021, productivity in 2022, and so on. It is convenient for computing changes by hand, but it quickly becomes unreadable when there are many dates, and most estimation functions expect the long format. In R, the \texttt{reshape} function converts from one to the other; in Python, these are the \texttt{melt} and \texttt{pivot} methods of data frames.
 @@ b77fc46238
 The \emph{wide} format, by contrast, puts each individual on a single row, with one column per pair formed by a variable and a date: productivity in 2021, productivity in 2022, and so on. It is convenient for computing changes by hand, but it quickly becomes unreadable when there are many dates, and most estimation functions expect the long format. In R, the \texttt{reshape} function converts from one to the other; in Python, these are the \texttt{melt} and \texttt{pivot} methods of data frames.
-@@ 31ce150b8c
-Panels are very widespread in economics. The French Labour Force Survey of Insee interviews each dwelling for six consecutive quarters, the \emph{Panel Study of Income Dynamics} has followed American families since 1968, and firms' tax data make it possible to follow each company from one year to the next. Aggregate data also form panels: countries, regions or states observed every year, as in the example of this chapter. Usual panels have many individuals and few dates: the asymptotic results of this chapter let ⟨1⟩ tend to infinity, with ⟨2⟩ fixed.
-@@ f925092e32
-Panels are very widespread in economics. The French Labour Force Survey of Insee interviews each dwelling for six consecutive quarters, the \emph{Panel Study of Income Dynamics} has followed American families since 1968, and firms' tax data make it possible to follow each company from one year to the next. Aggregate data also form panels: countries, regions or states observed every year, as in the example of this chapter. Usual panels have many individuals and few dates: the asymptotic results of this chapter let ⟨1⟩ tend to infinity, with ⟨2⟩ fixed.
+@@ 274ec7c8e2
+Panels are very widespread in economics. The French Labour Force Survey of INSEE interviews each dwelling for six consecutive quarters, the \emph{Panel Study of Income Dynamics} has followed American families since 1968, and firms' tax data make it possible to follow each company from one year to the next. Aggregate data also form panels: countries, regions or states observed every year, as in the example of this chapter. Usual panels have many individuals and few dates: the asymptotic results of this chapter let ⟨1⟩ tend to infinity, with ⟨2⟩ fixed.
+@@ 2d3b4dbcba
+Panels are very widespread in economics. The French Labour Force Survey of INSEE interviews each dwelling for six consecutive quarters, the \emph{Panel Study of Income Dynamics} has followed American families since 1968, and firms' tax data make it possible to follow each company from one year to the next. Aggregate data also form panels: countries, regions or states observed every year, as in the example of this chapter. Usual panels have many individuals and few dates: the asymptotic results of this chapter let ⟨1⟩ tend to infinity, with ⟨2⟩ fixed.
 @@ bcf03974d1
 An unbalanced panel raises no computational difficulty, but one must ask why observations are missing. When individuals leave the sample along the way, this is called \emph{attrition}. If those who leave are those whose situation deteriorates, for example firms that go bankrupt or households that move after a job loss, the remaining sample is no longer representative of the initial population, and estimates may be biased.
 @@ 359c33ab33
@@ -2254,10 +2254,10 @@ Public data: finding, collecting and analysing
 The previous chapters worked on datasets supplied with software packages or simulated. Empirical work, however, most often begins with another question: where can the data be found, and how can they be obtained? A considerable share of the data useful to economists is public. In France, the Digital Republic Act of 7 October 2016 made openness the rule: administrations with at least 50 agents and local authorities with more than 3~500 inhabitants must publish online, in an open and reusable format, the databases they produce, unless an exception is provided by law. Central banks and international institutions also distribute their series free of charge, and some market platforms open their quotes to everyone.
 @@ f5f1704928
 The previous chapters worked on datasets supplied with software packages or simulated. Empirical work, however, most often begins with another question: where can the data be found, and how can they be obtained? A considerable share of the data useful to economists is public. In France, the Digital Republic Act of 7 October 2016 made openness the rule: administrations with at least 50 agents and local authorities with more than 3~500 inhabitants must publish online, in an open and reusable format, the databases they produce, unless an exception is provided by law. Central banks and international institutions also distribute their series free of charge, and some market platforms open their quotes to everyone.
-@@ f131047efc
-This chapter presents the main sources of public data, real and freely accessible without creating an account, and how to collect them with Python. The first section describes the tools common to all sources: requests to the server, file formats, the main families of APIs and the extraction of data from a web page. The next three review property data (sales, the energy performance of dwellings, rents and price indices), financial data (Yahoo Finance, Binance's public API, the interest rate and exchange rate series of central banks) and official statistics (Insee, international institutions, local and thematic data). The conclusion gathers the sources in a table and proposes a standard method.
-@@ 4c087839e4
-This chapter presents the main sources of public data, real and freely accessible without creating an account, and how to collect them with Python. The first section describes the tools common to all sources: requests to the server, file formats, the main families of APIs and the extraction of data from a web page. The next three review property data (sales, the energy performance of dwellings, rents and price indices), financial data (Yahoo Finance, Binance's public API, the interest rate and exchange rate series of central banks) and official statistics (Insee, international institutions, local and thematic data). The conclusion gathers the sources in a table and proposes a standard method.
+@@ 2a57e795fa
+This chapter presents the main sources of public data, real and freely accessible without creating an account, and how to collect them with Python. The first section describes the tools common to all sources: requests to the server, file formats, the main families of APIs and the extraction of data from a web page. The next three review property data (sales, the energy performance of dwellings, rents and price indices, addresses, natural hazards and building permits), financial data (Yahoo Finance, Binance's public API, the interest rate and exchange rate series of central banks, company accounts and legal notices) and official statistics (INSEE, international institutions, local and thematic data, road accidents, global databases and measures of attention). The conclusion gathers the sources in a table and proposes a standard method.
+@@ 718e4701a4
+This chapter presents the main sources of public data, real and freely accessible without creating an account, and how to collect them with Python. The first section describes the tools common to all sources: requests to the server, file formats, the main families of APIs and the extraction of data from a web page. The next three review property data (sales, the energy performance of dwellings, rents and price indices, addresses, natural hazards and building permits), financial data (Yahoo Finance, Binance's public API, the interest rate and exchange rate series of central banks, company accounts and legal notices) and official statistics (INSEE, international institutions, local and thematic data, road accidents, global databases and measures of attention). The conclusion gathers the sources in a table and proposes a standard method.
 @@ 8e10271126
 The examples use the \texttt{requests} and \texttt{pandas} modules, as well as \texttt{beautifulsoup4} to read a web page and \texttt{yfinance} for Yahoo Finance; they are installed with \texttt{pip install requests pandas beautifulsoup4 yfinance}. The outputs reproduced are actual responses of the services queried, whose date is given. Public data are revised, completed and sometimes reorganised: the same request may give another result a few months later, and an address that works today may disappear. Knowing how to check this is part of the job.
 @@ 9e9da5ca7f
@@ -2411,14 +2411,14 @@ Over the whole period covered by the file, 150~738 sales of flats were kept in P
 Statistical institutes and central banks distribute their series according to a common standard, SDMX (\emph{Statistical Data and Metadata eXchange}). A series is identified by a data \emph{flow}, which groups series with the same structure, and by a \emph{key}: a sequence of codes separated by dots, one code per dimension, in an order fixed by the structure of the flow. Thus, at the European Central Bank, the series \texttt{EXR/D.USD.EUR.SP00.A} is the daily (\texttt{D}) reference exchange rate of the dollar (\texttt{USD}) against the euro (\texttt{EUR}), spot (\texttt{SP00}), as an average (\texttt{A}). A code left empty selects all the values of a dimension, and the \texttt{+} sign combines several.
 @@ a9b2f3c81e
 Statistical institutes and central banks distribute their series according to a common standard, SDMX (\emph{Statistical Data and Metadata eXchange}). A series is identified by a data \emph{flow}, which groups series with the same structure, and by a \emph{key}: a sequence of codes separated by dots, one code per dimension, in an order fixed by the structure of the flow. Thus, at the European Central Bank, the series \texttt{EXR/D.USD.EUR.SP00.A} is the daily (\texttt{D}) reference exchange rate of the dollar (\texttt{USD}) against the euro (\texttt{EUR}), spot (\texttt{SP00}), as an average (\texttt{A}). A code left empty selects all the values of a dimension, and the \texttt{+} sign combines several.
-@@ bbd36c3572
-The same grammar, \texttt{\{base\}/data/\{flux\}/\{clef\}}, with the parameters \texttt{startPeriod}, \texttt{endPeriod} or \texttt{lastNObservations}, is used for Insee, the European Central Bank, Eurostat, the OECD, the Bank for International Settlements and the International Monetary Fund. Only the base address and a few format parameters change: once this grammar is understood, all these sources are queried in the same way. At Insee, each series of the Macroeconomic Database also has a unique ten-digit identifier, the \emph{idbank}, which is used directly as the key.
-@@ e29aa39c9b
-The same grammar, \texttt{\{base\}/data/\{flux\}/\{clef\}}, with the parameters \texttt{startPeriod}, \texttt{endPeriod} or \texttt{lastNObservations}, is used for Insee, the European Central Bank, Eurostat, the OECD, the Bank for International Settlements and the International Monetary Fund. Only the base address and a few format parameters change: once this grammar is understood, all these sources are queried in the same way. At Insee, each series of the Macroeconomic Database also has a unique ten-digit identifier, the \emph{idbank}, which is used directly as the key.
-@@ ede741046f
-⟨1⟩[Reading an Insee series in SDMX format]
-@@ 69c3ecea98
-⟨1⟩[Reading an Insee series in SDMX format]
+@@ d52054adb6
+The same grammar, \texttt{\{base\}/data/\{flux\}/\{clef\}}, with the parameters \texttt{startPeriod}, \texttt{endPeriod} or \texttt{lastNObservations}, is used for INSEE, the European Central Bank, Eurostat, the OECD, the Bank for International Settlements and the International Monetary Fund. Only the base address and a few format parameters change: once this grammar is understood, all these sources are queried in the same way. At INSEE, each series of the Macroeconomic Database also has a unique nine-digit identifier, the \emph{idbank}, which is used directly as the key.
+@@ c3c21f74e9
+The same grammar, \texttt{\{base\}/data/\{flux\}/\{clef\}}, with the parameters \texttt{startPeriod}, \texttt{endPeriod} or \texttt{lastNObservations}, is used for INSEE, the European Central Bank, Eurostat, the OECD, the Bank for International Settlements and the International Monetary Fund. Only the base address and a few format parameters change: once this grammar is understood, all these sources are queried in the same way. At INSEE, each series of the Macroeconomic Database also has a unique nine-digit identifier, the \emph{idbank}, which is used directly as the key.
+@@ 6110c3e641
+⟨1⟩[Reading an INSEE series in SDMX format]
+@@ b1b6457bb6
+⟨1⟩[Reading an INSEE series in SDMX format]
 @@ 0de1cc083c
 The response is an XML document: a \texttt{Series} element carries the attributes of the series (identifier, title in French and English, date of last update), and its \texttt{Obs} elements the observations, with the period, the value and a status (\texttt{A} for a final value, \texttt{P} for a provisional value). The function is used further on for the price indices of dwellings and consumer prices.
 @@ 271f0649b2
@@ -2474,10 +2474,10 @@ Codes are read as text, otherwise \texttt{pandas} would convert them into number
 ### ea5.tex : Les données immobilières
 @@ T7c38e5dea2
 Property data
-@@ 8ecbf955ab
-The property market is one of the best covered by French public data. Sales are known one by one, with their price, date, address and the characteristics of the properties; energy performance diagnoses describe millions of dwellings; reference rents and advertised rents give a picture of the rental market, and price indices follow its changes at constant quality. This section presents these sources, how to download, clean and match them, and the precautions each requires.
-@@ c8161d2e14
-The property market is one of the best covered by French public data. Sales are known one by one, with their price, date, address and the characteristics of the properties; energy performance diagnoses describe millions of dwellings; reference rents and advertised rents give a picture of the rental market, and price indices follow its changes at constant quality. This section presents these sources, how to download, clean and match them, and the precautions each requires.
+@@ ae9f1238d4
+The property market is one of the best covered by French public data. Sales are known one by one, with their price, date, address and the characteristics of the properties; energy performance diagnoses describe millions of dwellings; reference rents and advertised rents give a picture of the rental market, and price indices follow its changes at constant quality. Geocoding addresses, natural hazards and building permits finally make it possible to locate properties and to describe new supply. This section presents these sources, how to download, clean and match them, and the precautions each requires.
+@@ ee2ba5ca42
+The property market is one of the best covered by French public data. Sales are known one by one, with their price, date, address and the characteristics of the properties; energy performance diagnoses describe millions of dwellings; reference rents and advertised rents give a picture of the rental market, and price indices follow its changes at constant quality. Geocoding addresses, natural hazards and building permits finally make it possible to locate properties and to describe new supply. This section presents these sources, how to download, clean and match them, and the precautions each requires.
 @@ f1f4c30dcb
 \subsubsection{What DVF contains}
 @@ 2cea926ed3
@@ -2550,12 +2550,12 @@ A computation of this kind must be checked against an independent source. The DV
 The price per square metre remains a rough measure: it ignores the floor, the condition of the dwelling, the view or the energy performance, which DVF does not provide. To compare prices at constant quality, a \emph{hedonic regression} is estimated, which explains the logarithm of the price by the characteristics of the property:
 @@ 2848f495dc
 The price per square metre remains a rough measure: it ignores the floor, the condition of the dwelling, the view or the energy performance, which DVF does not provide. To compare prices at constant quality, a \emph{hedonic regression} is estimated, which explains the logarithm of the price by the characteristics of the property:
-@@ d4b336ad59
-The month coefficients ⟨1⟩ give a price index corrected for the composition of sales: if small units, more expensive per square metre, are more numerous in some months, the raw median price rises although prices have not changed, whereas the hedonic index does not move. This is the principle of the Notaires-Insee indices presented further on. Enriching DVF with the energy performance diagnoses, presented on the next page, makes it possible to add the energy label to the characteristics of the property.
-@@ 90af8e3e1d
-The month coefficients ⟨1⟩ give a price index corrected for the composition of sales: if small units, more expensive per square metre, are more numerous in some months, the raw median price rises although prices have not changed, whereas the hedonic index does not move. This is the principle of the Notaires-Insee indices presented further on. Enriching DVF with the energy performance diagnoses, presented on the next page, makes it possible to add the energy label to the characteristics of the property.
-@@ 9147113fad
-The month coefficients ⟨1⟩ give a price index corrected for the composition of sales: if small units, more expensive per square metre, are more numerous in some months, the raw median price rises although prices have not changed, whereas the hedonic index does not move. This is the principle of the Notaires-Insee indices presented further on. Enriching DVF with the energy performance diagnoses, presented on the next page, makes it possible to add the energy label to the characteristics of the property.
+@@ 57b3c76c2a
+The month coefficients ⟨1⟩ give a price index corrected for the composition of sales: if small units, more expensive per square metre, are more numerous in some months, the raw median price rises although prices have not changed, whereas the hedonic index does not move. This is the principle of the Notaires-INSEE indices presented further on. Enriching DVF with the energy performance diagnoses, presented on the next page, makes it possible to add the energy label to the characteristics of the property.
+@@ 9e9b349bb5
+The month coefficients ⟨1⟩ give a price index corrected for the composition of sales: if small units, more expensive per square metre, are more numerous in some months, the raw median price rises although prices have not changed, whereas the hedonic index does not move. This is the principle of the Notaires-INSEE indices presented further on. Enriching DVF with the energy performance diagnoses, presented on the next page, makes it possible to add the energy label to the characteristics of the property.
+@@ 1a16356dba
+The month coefficients ⟨1⟩ give a price index corrected for the composition of sales: if small units, more expensive per square metre, are more numerous in some months, the raw median price rises although prices have not changed, whereas the hedonic index does not move. This is the principle of the Notaires-INSEE indices presented further on. Enriching DVF with the energy performance diagnoses, presented on the next page, makes it possible to add the energy label to the characteristics of the property.
 @@ 1c08f648d0
 \subsubsection{The DPE database}
 @@ 1ddfc29401
@@ -2568,13 +2568,13 @@ The \emph{energy performance diagnosis} (DPE) is compulsory when a dwelling is s
 ADEME collects the diagnoses and publishes them as open data. The \texttt{dpe03existant} dataset contains the DPEs of existing dwellings drawn up since 1 July 2021; other datasets cover new dwellings, commercial buildings and diagnoses prior to the reform. Each row is a diagnosis, with its number, its date of issue and end of validity, its energy and climate labels, the construction year and the type of building, the floor area, the consumptions by use and by energy, and an address standardised by the National Address Base (BAN), together with its identifier. The producer itself warns that the database is not representative of the stock: a dwelling only appears in it if it has been diagnosed, most often at a sale or a letting, and dwellings that often change tenants are over-represented.
 @@ 6b0b35f2e7
 ADEME collects the diagnoses and publishes them as open data. The \texttt{dpe03existant} dataset contains the DPEs of existing dwellings drawn up since 1 July 2021; other datasets cover new dwellings, commercial buildings and diagnoses prior to the reform. Each row is a diagnosis, with its number, its date of issue and end of validity, its energy and climate labels, the construction year and the type of building, the floor area, the consumptions by use and by energy, and an address standardised by the National Address Base (BAN), together with its identifier. The producer itself warns that the database is not representative of the stock: a dwelling only appears in it if it has been diagnosed, most often at a sale or a letting, and dwellings that often change tenants are over-represented.
-@@ 246cb48506
+@@ f6b2b15112
 ⟨1⟩[A database of diagnoses, not a census of the stock]
-More than thirteen million diagnoses of existing dwellings have been recorded since July 2021. The share of F and G labels among them describes the diagnosed dwellings, not all dwellings: to estimate the share of energy sieves in the stock, official statistics reweight the diagnoses using other sources, such as Insee's register of dwellings, Fidéli. Fields may also be incomplete or wrong: consumptions are missing for some diagnoses, and a user reported on \texttt{data.gouv.fr}, in August 2025, that a ventilation indicator was always 0 in the API's responses.
+More than thirteen million diagnoses of existing dwellings have been recorded since July 2021. The share of F and G labels among them describes the diagnosed dwellings, not all dwellings: to estimate the share of energy sieves in the stock, official statistics reweight the diagnoses using other sources, such as INSEE's register of dwellings, Fidéli. Fields may also be incomplete or wrong: consumptions are missing for some diagnoses, and a user reported on \texttt{data.gouv.fr}, in August 2025, that a ventilation indicator was always 0 in the API's responses.
 ⟨2⟩
-@@ d99f1f97eb
+@@ db9455e3a5
 ⟨1⟩[A database of diagnoses, not a census of the stock]
-More than thirteen million diagnoses of existing dwellings have been recorded since July 2021. The share of F and G labels among them describes the diagnosed dwellings, not all dwellings: to estimate the share of energy sieves in the stock, official statistics reweight the diagnoses using other sources, such as Insee's register of dwellings, Fidéli. Fields may also be incomplete or wrong: consumptions are missing for some diagnoses, and a user reported on \texttt{data.gouv.fr}, in August 2025, that a ventilation indicator was always 0 in the API's responses.
+More than thirteen million diagnoses of existing dwellings have been recorded since July 2021. The share of F and G labels among them describes the diagnosed dwellings, not all dwellings: to estimate the share of energy sieves in the stock, official statistics reweight the diagnoses using other sources, such as INSEE's register of dwellings, Fidéli. Fields may also be incomplete or wrong: consumptions are missing for some diagnoses, and a user reported on \texttt{data.gouv.fr}, in August 2025, that a ventilation indicator was always 0 in the API's responses.
 ⟨2⟩
 @@ 66516e80c9
 \subsubsection{Querying ADEME's API}
@@ -2644,33 +2644,93 @@ Outside the cities where rents are controlled, the \emph{rent map} of the minist
 These indicators call for three precautions. They are advertised rents, that is rents of dwellings put back on the rental market, higher on average than the rents of sitting tenants. They are estimated by a model, and all the less precise as advertisements are rare. Finally, successive vintages cannot be compared with each other, because the method and the geographic grid change: the map does not measure the change in rents. Combined with DVF prices, it nevertheless makes it possible to compute a gross rental yield by municipality, the ratio of the annual rent to the purchase price.
 @@ f3d7c0fca4
 These indicators call for three precautions. They are advertised rents, that is rents of dwellings put back on the rental market, higher on average than the rents of sitting tenants. They are estimated by a model, and all the less precise as advertisements are rare. Finally, successive vintages cannot be compared with each other, because the method and the geographic grid change: the map does not measure the change in rents. Combined with DVF prices, it nevertheless makes it possible to compute a gross rental yield by municipality, the ratio of the annual rent to the purchase price.
-@@ 86befd459d
-\subsubsection{The Notaires-Insee indices}
-@@ 3015a5e1b9
-\subsubsection{The Notaires-Insee indices}
-@@ d2ffae26c2
-The Notaires-Insee indices measure the change in the prices of existing dwellings at constant quality. They rely on the notaries' transaction databases and on hedonic models, which neutralise changes in the composition of sales, and use the net seller price, excluding transfer duties, notary fees and agency commission. They are published every quarter, in an early provisional version about two months after the end of the quarter and then in revised versions, for France, Île-de-France, Paris and many other areas. The \texttt{serie\_insee} function written above reads them directly.
-@@ 4ce3b23111
-The Notaires-Insee indices measure the change in the prices of existing dwellings at constant quality. They rely on the notaries' transaction databases and on hedonic models, which neutralise changes in the composition of sales, and use the net seller price, excluding transfer duties, notary fees and agency commission. They are published every quarter, in an early provisional version about two months after the end of the quarter and then in revised versions, for France, Île-de-France, Paris and many other areas. The \texttt{serie\_insee} function written above reads them directly.
+@@ 7b6234653e
+\subsubsection{The Notaires-INSEE indices}
+@@ 5f89e5d6f3
+\subsubsection{The Notaires-INSEE indices}
+@@ 5fbae34ef3
+The Notaires-INSEE indices measure the change in the prices of existing dwellings at constant quality. They rely on the notaries' transaction databases and on hedonic models, which neutralise changes in the composition of sales, and use the net seller price, excluding transfer duties, notary fees and agency commission. They are published every quarter, in an early provisional version about two months after the end of the quarter and then in revised versions, for France, Île-de-France, Paris and many other areas. The \texttt{serie\_insee} function written above reads them directly.
+@@ dae0cc51f4
+The Notaires-INSEE indices measure the change in the prices of existing dwellings at constant quality. They rely on the notaries' transaction databases and on hedonic models, which neutralise changes in the composition of sales, and use the net seller price, excluding transfer duties, notary fees and agency commission. They are published every quarter, in an early provisional version about two months after the end of the quarter and then in revised versions, for France, Île-de-France, Paris and many other areas. The \texttt{serie\_insee} function written above reads them directly.
 @@ 0b551de1db
 ⟨1⟩[The price index of existing dwellings]
 @@ 34efe97bbb
 ⟨1⟩[The price index of existing dwellings]
-@@ 7f38013a3d
-The response, updated by Insee on 24 November 2026, is as follows:
-@@ 8870c6b090
-The response, updated by Insee on 24 November 2026, is as follows:
+@@ 6ecc62e52d
+The response, updated by INSEE on 24 November 2026, is as follows:
+@@ 4d019d02a4
+The response, updated by INSEE on 24 November 2026, is as follows:
 @@ c9dd023cd4
 Seasonally adjusted, the prices of existing dwellings in metropolitan France fell by 1.1\% between the third quarter of 2025 and that of 2026, and by 1.5\% since their level of the fourth quarter of 2025. The last value is provisional (status \texttt{P}) and will be revised: a study citing it gives the date of extraction. To compare France with other countries, the Bank for International Settlements distributes without an account a selection of harmonised national indices (flow \texttt{WS\_SPP}), in nominal and real terms, at the address \texttt{https://stats.bis.org/api/v2/data/dataflow/BIS/WS\_SPP/1.0?format=csv}.
 @@ 819799ac4d
 Seasonally adjusted, the prices of existing dwellings in metropolitan France fell by 1.1\% between the third quarter of 2025 and that of 2026, and by 1.5\% since their level of the fourth quarter of 2025. The last value is provisional (status \texttt{P}) and will be revised: a study citing it gives the date of extraction. To compare France with other countries, the Bank for International Settlements distributes without an account a selection of harmonised national indices (flow \texttt{WS\_SPP}), in nominal and real terms, at the address \texttt{https://stats.bis.org/api/v2/data/dataflow/BIS/WS\_SPP/1.0?format=csv}.
+@@ e14dce70be
+\subsubsection{Geocoding addresses}
+@@ f27a36b7f1
+\subsubsection{Geocoding addresses}
+@@ 85b8fe6c12
+Many databases locate their observations only by a written address: property advertisements, files of establishments, lists of building permits or accident reports. To combine them with geographical data (natural hazards, neighbourhoods, distances to a station or a school), they must first be \emph{geocoded}, that is, each address must be given coordinates and a municipality code. The Base adresse nationale (BAN), the official reference of French addresses, is queried through the geocoding API of IGN's Géoplateforme, at the address \texttt{https://data.geopf.fr/geocodage}. It replaced the former API Adresse at \texttt{api-adresse.data.gouv.fr}, closed in January 2026, with the same parameters and the same responses. Open without an account, it is limited to 50 requests per second from the same IP address.
+@@ 5ac7dc5f9d
+Many databases locate their observations only by a written address: property advertisements, files of establishments, lists of building permits or accident reports. To combine them with geographical data (natural hazards, neighbourhoods, distances to a station or a school), they must first be \emph{geocoded}, that is, each address must be given coordinates and a municipality code. The Base adresse nationale (BAN), the official reference of French addresses, is queried through the geocoding API of IGN's Géoplateforme, at the address \texttt{https://data.geopf.fr/geocodage}. It replaced the former API Adresse at \texttt{api-adresse.data.gouv.fr}, closed in January 2026, with the same parameters and the same responses. Open without an account, it is limited to 50 requests per second from the same IP address.
+@@ 68f928255f
+⟨1⟩[Geocoding an address]
+@@ e7618c2f9d
+⟨1⟩[Geocoding an address]
+@@ 198631fab6
+The response, obtained in December 2026, is the following:
+@@ 2d2a2a292b
+The response, obtained in December 2026, is the following:
+@@ 436bace4e0
+The response is in GeoJSON format: each result has a geometry, whose coordinates are given in the order longitude, latitude, and properties. The type indicates the precision obtained (\texttt{housenumber} for a number in the street, \texttt{street} for the street alone, \texttt{municipality} for the municipality) and the score, between 0 and 1, the quality of the match. The first result finds the number, despite the accent omitted in the query; the second locates only the street, and places it in the 15th arrondissement, which the avenue also crosses. The \texttt{citycode} code is the official code of the municipality or, in Paris, Lyon and Marseille, of the arrondissement, the one used by DVF and most public databases. In practice, only results of type \texttt{housenumber} whose score exceeds a threshold, for example 0.8, are kept, and a sample of the others is checked by hand. For a large number of addresses, the \texttt{search/csv} endpoint receives a CSV file and returns it completed with the coordinates, the label retained and the score, in a single request.
+@@ 735d07b517
+The response is in GeoJSON format: each result has a geometry, whose coordinates are given in the order longitude, latitude, and properties. The type indicates the precision obtained (\texttt{housenumber} for a number in the street, \texttt{street} for the street alone, \texttt{municipality} for the municipality) and the score, between 0 and 1, the quality of the match. The first result finds the number, despite the accent omitted in the query; the second locates only the street, and places it in the 15th arrondissement, which the avenue also crosses. The \texttt{citycode} code is the official code of the municipality or, in Paris, Lyon and Marseille, of the arrondissement, the one used by DVF and most public databases. In practice, only results of type \texttt{housenumber} whose score exceeds a threshold, for example 0.8, are kept, and a sample of the others is checked by hand. For a large number of addresses, the \texttt{search/csv} endpoint receives a CSV file and returns it completed with the coordinates, the label retained and the score, in a single request.
+@@ 915f4d3169
+\subsubsection{Natural hazards with Géorisques}
+@@ 1b1308de54
+\subsubsection{Natural hazards with Géorisques}
+@@ b3ba342de7
+Géorisques, the portal of the ministry in charge of the environment and of the French geological survey (BRGM), opens an API on natural and technological hazards without an account, limited to 1~000 requests per minute per IP address. Queried by municipality code or by coordinates, it returns natural disaster declarations, flood zone atlases, risk prevention plans, exposure to clay shrinkage and swelling, radon potential or seismic zoning. Natural disaster declarations (\emph{arrêtés de catastrophe naturelle}), taken from the GASPAR database, have been published in the \emph{Journal officiel} since the compensation scheme was created by the law of 13 July 1982: they entitle victims to compensation by their insurer and date serious events precisely.
+@@ b8fbe1e73e
+Géorisques, the portal of the ministry in charge of the environment and of the French geological survey (BRGM), opens an API on natural and technological hazards without an account, limited to 1~000 requests per minute per IP address. Queried by municipality code or by coordinates, it returns natural disaster declarations, flood zone atlases, risk prevention plans, exposure to clay shrinkage and swelling, radon potential or seismic zoning. Natural disaster declarations (\emph{arrêtés de catastrophe naturelle}), taken from the GASPAR database, have been published in the \emph{Journal officiel} since the compensation scheme was created by the law of 13 July 1982: they entitle victims to compensation by their insurer and date serious events precisely.
+@@ cbebc83fd4
+⟨1⟩[The natural disaster declarations of a municipality]
+@@ c9ecaa9365
+⟨1⟩[The natural disaster declarations of a municipality]
+@@ 198631fab6
+The response, obtained in December 2026, is the following:
+@@ 2d2a2a292b
+The response, obtained in December 2026, is the following:
+@@ 3a428475cf
+Nemours, in Seine-et-Marne, has nine rows for eight declarations: the declaration of December 1999, taken after the storms at the end of that year, covers two perils at once, and a row corresponds to a pair formed by a declaration and a peril. The dates of events must therefore be deduplicated before any count. The flood of the Loing in June 2016, which flooded the town centre, was recognised in four days for flooding, but in more than five years for the ground movements that occurred during the same episode: the publication date of the declaration does not date the event, and a study of its effects must use the start date. Combined with DVF, these declarations make it possible to estimate the effect of a disaster on property prices by difference in differences (chapter ⟨1⟩), comparing affected municipalities with neighbouring municipalities that were spared, provided that the years of sales available surround the event.
+@@ e1055d2e2d
+Nemours, in Seine-et-Marne, has nine rows for eight declarations: the declaration of December 1999, taken after the storms at the end of that year, covers two perils at once, and a row corresponds to a pair formed by a declaration and a peril. The dates of events must therefore be deduplicated before any count. The flood of the Loing in June 2016, which flooded the town centre, was recognised in four days for flooding, but in more than five years for the ground movements that occurred during the same episode: the publication date of the declaration does not date the event, and a study of its effects must use the start date. Combined with DVF, these declarations make it possible to estimate the effect of a disaster on property prices by difference in differences (chapter ⟨1⟩), comparing affected municipalities with neighbouring municipalities that were spared, provided that the years of sales available surround the event.
+@@ f9c6d1e586
+\subsubsection{Building permits}
+@@ 71bd16dab6
+\subsubsection{Building permits}
+@@ 23b137a057
+The statistical service of the ministry in charge of housing (SDES) runs the Sitadel database, which records planning authorisations (building permits, prior declarations, development and demolition permits) transmitted each month by the authorities that process them. It publishes two types of data under the Licence Ouverte. The detailed lists describe each authorisation since 2013, with the municipality, the date, the floor areas and the number of dwellings: the file of authorisations creating dwellings approaches one gigabyte. The statistical series, lighter, give the number of dwellings authorised and started by municipality, département or region. They are published in the SDES's DiDo catalogue and taken up on \texttt{data.gouv.fr}, where the tabular API makes it possible to filter them.
+@@ 6ef8c12301
+The statistical service of the ministry in charge of housing (SDES) runs the Sitadel database, which records planning authorisations (building permits, prior declarations, development and demolition permits) transmitted each month by the authorities that process them. It publishes two types of data under the Licence Ouverte. The detailed lists describe each authorisation since 2013, with the municipality, the date, the floor areas and the number of dwellings: the file of authorisations creating dwellings approaches one gigabyte. The statistical series, lighter, give the number of dwellings authorised and started by municipality, département or region. They are published in the SDES's DiDo catalogue and taken up on \texttt{data.gouv.fr}, where the tabular API makes it possible to filter them.
+@@ 504267ea38
+⟨1⟩[Dwellings authorised in Paris]
+@@ 91058eb9fe
+⟨1⟩[Dwellings authorised in Paris]
+@@ 0627fd04d6
+The response, in the version of the data updated in March 2026, is the following:
+@@ c78e51ade0
+The response, in the version of the data updated in March 2026, is the following:
+@@ 05673fceac
+The number of dwellings authorised in Paris fell from 6~902 in 2017 to 1~836 in 2023, before rising to 4~032 in 2024 and falling back to 2~732 in 2025. Three precautions are needed. These series are estimates: permits are reported with a delay, so that the last months are completed by a model and then revised. The method changes: since March 2026, the statistics are produced by the Sitadel3 system, which slightly revised the published series. Finally, an authorisation is not a construction: some permits are never started, and dwellings started, which the SDES publishes in its monthly series, better measure future supply. Related to the population, these figures feed the models that link housing supply to prices and rents.
+@@ b8d28c7629
+The number of dwellings authorised in Paris fell from 6~902 in 2017 to 1~836 in 2023, before rising to 4~032 in 2024 and falling back to 2~732 in 2025. Three precautions are needed. These series are estimates: permits are reported with a delay, so that the last months are completed by a model and then revised. The method changes: since March 2026, the statistics are produced by the Sitadel3 system, which slightly revised the published series. Finally, an authorisation is not a construction: some permits are never started, and dwellings started, which the SDES publishes in its monthly series, better measure future supply. Related to the population, these figures feed the models that link housing supply to prices and rents.
 ### ea5.tex : Les données financières
 @@ Tda25369829
 Financial data
-@@ 8f79cc15b1
-Market data are abundant but rarely free: exchanges sell their quote feeds, and professional providers charge for their historical databases. Three sources remain accessible without an account. Yahoo Finance, widely used for its simplicity, provides daily prices of shares, indices and currencies, with limits that must be known. Crypto-asset trading platforms, such as Binance, open their market data to everyone, down to the order book. Central banks and statistical institutions, finally, publish interest rates, reference exchange rates and many official financial indicators.
-@@ b3a13c29d5
-Market data are abundant but rarely free: exchanges sell their quote feeds, and professional providers charge for their historical databases. Three sources remain accessible without an account. Yahoo Finance, widely used for its simplicity, provides daily prices of shares, indices and currencies, with limits that must be known. Crypto-asset trading platforms, such as Binance, open their market data to everyone, down to the order book. Central banks and statistical institutions, finally, publish interest rates, reference exchange rates and many official financial indicators.
+@@ 03ad8c5e78
+Market data are abundant but rarely free: exchanges sell their quote feeds, and professional providers charge for their historical databases. Three sources remain accessible without an account. Yahoo Finance, widely used for its simplicity, provides daily prices of shares, indices and currencies, with limits that must be known. Crypto-asset trading platforms, such as Binance, open their market data to everyone, down to the order book. Central banks and statistical institutions, finally, publish interest rates, reference exchange rates and many official financial indicators. The accounts of companies listed in the United States and the legal notices of French companies complement these market data.
+@@ 79425ef1ba
+Market data are abundant but rarely free: exchanges sell their quote feeds, and professional providers charge for their historical databases. Three sources remain accessible without an account. Yahoo Finance, widely used for its simplicity, provides daily prices of shares, indices and currencies, with limits that must be known. Crypto-asset trading platforms, such as Binance, open their market data to everyone, down to the order book. Central banks and statistical institutions, finally, publish interest rates, reference exchange rates and many official financial indicators. The accounts of companies listed in the United States and the legal notices of French companies complement these market data.
 @@ e52b58309b
 \subsubsection{What Yahoo Finance provides}
 @@ 56cc6f98fb
@@ -2835,35 +2895,91 @@ The yield on ten-year US Treasury bonds goes from 4.91\% to 5.15\% in two weeks,
 \subsubsection{What requires an account}
 @@ 16dc482152
 \subsubsection{What requires an account}
-@@ 02f59ba2ac
+@@ 52703997e9
 Several widely used sources fall outside the scope of this chapter, because they require registration, even free, or a paid subscription. It is useful to know them in order to know what to look for elsewhere.
 ⟨1⟩
-\item \textsc{APIs with a free key.} The FRED API, Insee's Sirene API (whose equivalent without an account is the company search API presented further on), Météo-France's API (whose climatological data can otherwise be downloaded without an account on \texttt{meteo.data.gouv.fr}) and the Banque de France API, which goes through a developer portal: an account can be created, but a shared program must then manage a secret key, never published.
+\item \textsc{APIs with a free key.} The FRED API, INSEE's Sirene API (whose equivalent without an account is the company search API presented further on), Météo-France's API (whose climatological data can otherwise be downloaded without an account on \texttt{meteo.data.gouv.fr}) and the Banque de France API, which goes through a developer portal: an account can be created, but a shared program must then manage a secret key, never published.
 \item \textsc{Professional market data.} Real-time quote feeds and detailed exchange histories (individual trades, order books), and the accounting and stock market databases of specialised providers are paid for. Universities often provide access to them through collective subscriptions.
 \item \textsc{Confidential data.} Individual data from official statistics and the administration (tax files, detailed company data, named land files) are only accessible to authorised researchers, through secure systems such as the Secure Data Access Centre (CASD).
 ⟨2⟩
-@@ 7b62d1e90f
+@@ 85c9eaf839
 Several widely used sources fall outside the scope of this chapter, because they require registration, even free, or a paid subscription. It is useful to know them in order to know what to look for elsewhere.
 ⟨1⟩
-\item \textsc{APIs with a free key.} The FRED API, Insee's Sirene API (whose equivalent without an account is the company search API presented further on), Météo-France's API (whose climatological data can otherwise be downloaded without an account on \texttt{meteo.data.gouv.fr}) and the Banque de France API, which goes through a developer portal: an account can be created, but a shared program must then manage a secret key, never published.
+\item \textsc{APIs with a free key.} The FRED API, INSEE's Sirene API (whose equivalent without an account is the company search API presented further on), Météo-France's API (whose climatological data can otherwise be downloaded without an account on \texttt{meteo.data.gouv.fr}) and the Banque de France API, which goes through a developer portal: an account can be created, but a shared program must then manage a secret key, never published.
 \item \textsc{Professional market data.} Real-time quote feeds and detailed exchange histories (individual trades, order books), and the accounting and stock market databases of specialised providers are paid for. Universities often provide access to them through collective subscriptions.
 \item \textsc{Confidential data.} Individual data from official statistics and the administration (tax files, detailed company data, named land files) are only accessible to authorised researchers, through secure systems such as the Secure Data Access Centre (CASD).
 ⟨2⟩
+@@ e0a3712b9b
+\subsubsection{The accounts of American companies}
+@@ 43fb0b0ddf
+\subsubsection{The accounts of American companies}
+@@ 79cf6d2f6d
+The accounts of listed companies are among the most sought-after financial data, and the databases that gather them are paid for. There is nevertheless a free official source for companies listed in the United States: since 2009, and gradually until 2011, the Securities and Exchange Commission (SEC) has required their annual (form 10-K) and quarterly (form 10-Q) reports to be tagged in XBRL format, which associates each amount with a standardised accounting concept, a period and a unit. The SEC's EDGAR database distributes these data without an account, through a JSON API at the address \texttt{https://data.sec.gov}. Two access rules apply: at most ten requests per second, and a \texttt{User-Agent} header identifying the requester by a name and an email address, failing which requests are refused. Each company is identified by its CIK number, written with ten digits in the addresses.
+@@ 5bb1bccffe
+The accounts of listed companies are among the most sought-after financial data, and the databases that gather them are paid for. There is nevertheless a free official source for companies listed in the United States: since 2009, and gradually until 2011, the Securities and Exchange Commission (SEC) has required their annual (form 10-K) and quarterly (form 10-Q) reports to be tagged in XBRL format, which associates each amount with a standardised accounting concept, a period and a unit. The SEC's EDGAR database distributes these data without an account, through a JSON API at the address \texttt{https://data.sec.gov}. Two access rules apply: at most ten requests per second, and a \texttt{User-Agent} header identifying the requester by a name and an email address, failing which requests are refused. Each company is identified by its CIK number, written with ten digits in the addresses.
+@@ 4ad1705d98
+⟨1⟩[Apple's annual revenue]
+@@ 9ef4e2c663
+⟨1⟩[Apple's annual revenue]
+@@ 198631fab6
+The response, obtained in December 2026, is the following:
+@@ 2d2a2a292b
+The response, obtained in December 2026, is the following:
+@@ e1a601d552
+Each row is a \emph{fact}: an amount, its period (\texttt{start}, \texttt{end}) and the filing it comes from (\texttt{filed}). The same amount appears in several reports, since an annual report repeats the two previous fiscal years; the \texttt{frame} field is assigned to only one fact per period, the most recently filed, which removes duplicates. The \texttt{fy} field is the fiscal year of the report containing the fact, not that of the amount: the revenue of the fiscal year ended in 2024 comes from the report for fiscal year 2026. Amounts are therefore dated by their periods, never by this field. Apple's fiscal year ends on the last Saturday of September and has 52 or 53 weeks: that of 2023 has 53, which slightly inflates its revenue compared with the neighbouring years.
+@@ 476a19837a
+Each row is a \emph{fact}: an amount, its period (\texttt{start}, \texttt{end}) and the filing it comes from (\texttt{filed}). The same amount appears in several reports, since an annual report repeats the two previous fiscal years; the \texttt{frame} field is assigned to only one fact per period, the most recently filed, which removes duplicates. The \texttt{fy} field is the fiscal year of the report containing the fact, not that of the amount: the revenue of the fiscal year ended in 2024 comes from the report for fiscal year 2026. Amounts are therefore dated by their periods, never by this field. Apple's fiscal year ends on the last Saturday of September and has 52 or 53 weeks: that of 2023 has 53, which slightly inflates its revenue compared with the neighbouring years.
+@@ cb331f3896
+\subsubsection{Comparing companies with cross-sectional tables}
+@@ d6da6f6d1d
+\subsubsection{Comparing companies with cross-sectional tables}
+@@ 6bf5d9e0de
+For a cross-sectional study, the \texttt{frames} API returns, for a concept, a unit and a period, the value reported by each company. The calendar year is approximated: for the period \texttt{CY2024}, each company provides the annual fiscal period closest to the year 2024.
+@@ c2fcac996f
+For a cross-sectional study, the \texttt{frames} API returns, for a concept, a unit and a period, the value reported by each company. The calendar year is approximated: for the period \texttt{CY2024}, each company provides the annual fiscal period closest to the year 2024.
+@@ 0ab8cf2923
+⟨1⟩[The 2024 revenue of all companies]
+@@ 5518142fc9
+⟨1⟩[The 2024 revenue of all companies]
+@@ 701add3033
+The response, obtained in November 2026, is the following:
+@@ 908b3fe8cd
+The response, obtained in November 2026, is the following:
+@@ 06c139a155
+The table contains 2~513 companies, but Apple is not among them: it reports its revenue under the concept \texttt{RevenueFromContractWithCustomerExcludingAssessedTax}, introduced by the accounting standard on revenue from contracts with customers, and not under \texttt{Revenues}. To cover all companies, the tables of several equivalent concepts are combined, keeping a single amount per company. Fiscal years do not coincide with the calendar year either: that of Air Products runs from October 2023 to September 2024. These data are those reported by the companies, without correction: tagging errors (a wrongly indicated unit, an inverted sign) exist, and extreme values must be checked in the original report, which the filing number (\texttt{accn}) makes it possible to find.
+@@ 192f92b523
+The table contains 2~513 companies, but Apple is not among them: it reports its revenue under the concept \texttt{RevenueFromContractWithCustomerExcludingAssessedTax}, introduced by the accounting standard on revenue from contracts with customers, and not under \texttt{Revenues}. To cover all companies, the tables of several equivalent concepts are combined, keeping a single amount per company. Fiscal years do not coincide with the calendar year either: that of Air Products runs from October 2023 to September 2024. These data are those reported by the companies, without correction: tagging errors (a wrongly indicated unit, an inverted sign) exist, and extreme values must be checked in the original report, which the filing number (\texttt{accn}) makes it possible to find.
+@@ 2ce9fbb78d
+\subsubsection{The legal notices of French companies}
+@@ ee2c812243
+\subsubsection{The legal notices of French companies}
+@@ c899d793bd
+In France, the detailed accounts filed by companies at the commercial court registry are not all freely distributed, but the events of their legal life are. The Bulletin officiel des annonces civiles et commerciales (BODACC), published by the Directorate of Legal and Administrative Information (DILA), records registrations, sales and transfers of businesses, amendments, deregistrations, filings of annual accounts and insolvency proceedings (safeguard, receivership and judicial liquidation), whose opening judgment must be published within fifteen days. The DILA distributes the notices since 2008 through an Opendatasoft API open without an account, and the complete history as files on \texttt{echanges.dila.gouv.fr}.
+@@ 663aed6da0
+In France, the detailed accounts filed by companies at the commercial court registry are not all freely distributed, but the events of their legal life are. The Bulletin officiel des annonces civiles et commerciales (BODACC), published by the Directorate of Legal and Administrative Information (DILA), records registrations, sales and transfers of businesses, amendments, deregistrations, filings of annual accounts and insolvency proceedings (safeguard, receivership and judicial liquidation), whose opening judgment must be published within fifteen days. The DILA distributes the notices since 2008 through an Opendatasoft API open without an account, and the complete history as files on \texttt{echanges.dila.gouv.fr}.
+@@ 87897b2611
+⟨1⟩[Counting notices of insolvency proceedings]
+@@ 4708734c2d
+⟨1⟩[Counting notices of insolvency proceedings]
+@@ ba7b45c145
+The response gives one row per year. It counts notices, not companies: a single proceeding gives rise to several notices (opening judgment, conversion of a receivership into a liquidation, plan, closure), so that the number of notices overestimates that of business failures. To count failing companies, the opening judgments, described in the \texttt{jugement} field, are kept and duplicates are removed by Siren number; for a failure rate, this number is related to the stock of active companies, taken from the Sirene file, also distributed without an account on \texttt{data.gouv.fr}. The Banque de France, for its part, publishes the official series of business failures. Finally, the notices contain personal data, notably the names of traders: the DILA asks reusers to delete from their databases the notices it withdraws, and a study keeps only what it needs.
+@@ b03e3b485d
+The response gives one row per year. It counts notices, not companies: a single proceeding gives rise to several notices (opening judgment, conversion of a receivership into a liquidation, plan, closure), so that the number of notices overestimates that of business failures. To count failing companies, the opening judgments, described in the \texttt{jugement} field, are kept and duplicates are removed by Siren number; for a failure rate, this number is related to the stock of active companies, taken from the Sirene file, also distributed without an account on \texttt{data.gouv.fr}. The Banque de France, for its part, publishes the official series of business failures. Finally, the notices contain personal data, notably the names of traders: the DILA asks reusers to delete from their databases the notices it withdraws, and a study keeps only what it needs.
 ### ea5.tex : La statistique publique et les données locales
 @@ Te405093f71
 Official statistics and local data
-@@ 9676008aff
-Official statistics produce the reference series of economic analysis: prices, employment, output, population, foreign trade. In France, Insee and the statistical services of the ministries distribute them free of charge; abroad, Eurostat, the OECD, the International Monetary Fund and the World Bank harmonise national statistics to allow comparisons. Local authorities, network operators and public agencies finally publish local or thematic data, often at high frequency, which statistical institutions do not cover.
-@@ 3347f470be
-Official statistics produce the reference series of economic analysis: prices, employment, output, population, foreign trade. In France, Insee and the statistical services of the ministries distribute them free of charge; abroad, Eurostat, the OECD, the International Monetary Fund and the World Bank harmonise national statistics to allow comparisons. Local authorities, network operators and public agencies finally publish local or thematic data, often at high frequency, which statistical institutions do not cover.
+@@ 8722df33a1
+Official statistics produce the reference series of economic analysis: prices, employment, output, population, foreign trade. In France, INSEE and the statistical services of the ministries distribute them free of charge; abroad, Eurostat, the OECD, the International Monetary Fund and the World Bank harmonise national statistics to allow comparisons. Local authorities, network operators and public agencies finally publish local or thematic data, often at high frequency, which statistical institutions do not cover. Event databases, such as that of road accidents, global databases brought together by academic projects and measures of attention complete this overview.
+@@ d8e56df225
+Official statistics produce the reference series of economic analysis: prices, employment, output, population, foreign trade. In France, INSEE and the statistical services of the ministries distribute them free of charge; abroad, Eurostat, the OECD, the International Monetary Fund and the World Bank harmonise national statistics to allow comparisons. Local authorities, network operators and public agencies finally publish local or thematic data, often at high frequency, which statistical institutions do not cover. Event databases, such as that of road accidents, global databases brought together by academic projects and measures of attention complete this overview.
 @@ 46f995493e
 \subsubsection{The Macroeconomic Database}
 @@ 333e34d7e5
 \subsubsection{The Macroeconomic Database}
-@@ ba29a612e4
-Insee's Macroeconomic Database (BDM) gathers the time series of official statistics: price, output and turnover indices, business surveys, employment and unemployment, demography, national accounts… Each series has an identifier, the idbank, found on the page of the series on \texttt{insee.fr}; the list of data flows, which group series by theme, is obtained at the address \texttt{https://bdm.insee.fr/series/sdmx/dataflow}. The \texttt{serie\_insee} function written above reads any series.
-@@ e88ae32dc4
-Insee's Macroeconomic Database (BDM) gathers the time series of official statistics: price, output and turnover indices, business surveys, employment and unemployment, demography, national accounts… Each series has an identifier, the idbank, found on the page of the series on \texttt{insee.fr}; the list of data flows, which group series by theme, is obtained at the address \texttt{https://bdm.insee.fr/series/sdmx/dataflow}. The \texttt{serie\_insee} function written above reads any series.
+@@ e3591cb6cd
+INSEE's Macroeconomic Database (BDM) gathers the time series of official statistics: price, output and turnover indices, business surveys, employment and unemployment, demography, national accounts… Each series has an identifier, the idbank, found on the page of the series on \texttt{insee.fr}; the list of data flows, which group series by theme, is obtained at the address \texttt{https://bdm.insee.fr/series/sdmx/dataflow}. The \texttt{serie\_insee} function written above reads any series.
+@@ 800eeb0a9f
+INSEE's Macroeconomic Database (BDM) gathers the time series of official statistics: price, output and turnover indices, business surveys, employment and unemployment, demography, national accounts… Each series has an identifier, the idbank, found on the page of the series on \texttt{insee.fr}; the list of data flows, which group series by theme, is obtained at the address \texttt{https://bdm.insee.fr/series/sdmx/dataflow}. The \texttt{serie\_insee} function written above reads any series.
 @@ 06c00e4e7c
 ⟨1⟩[A series of the consumer price index]
 @@ f6fc6d8303
@@ -2872,18 +2988,18 @@ Insee's Macroeconomic Database (BDM) gathers the time series of official statist
 The response obtained in December 2026 is as follows:
 @@ 433d568d07
 The response obtained in December 2026 is as follows:
-@@ 188f886071
-The last observation dates from December 2025, whereas the price index is published every month: the series has been discontinued, as its title indicates. Indices periodically change base year and classification, and Insee then replaces its series with new ones, with different identifiers. A program following a series must therefore check the date of its last observation; when a series stops, one looks for the one that replaces it and examines, over their common period when there is one, how to link them.
-@@ b88e93be4b
-The last observation dates from December 2025, whereas the price index is published every month: the series has been discontinued, as its title indicates. Indices periodically change base year and classification, and Insee then replaces its series with new ones, with different identifiers. A program following a series must therefore check the date of its last observation; when a series stops, one looks for the one that replaces it and examines, over their common period when there is one, how to link them.
+@@ 60b5205086
+The last observation dates from December 2025, whereas the price index is published every month: the series has been discontinued, as its title indicates. Indices periodically change base year and classification, and INSEE then replaces its series with new ones, with different identifiers. A program following a series must therefore check the date of its last observation; when a series stops, one looks for the one that replaces it and examines, over their common period when there is one, how to link them.
+@@ 2939b55397
+The last observation dates from December 2025, whereas the price index is published every month: the series has been discontinued, as its title indicates. Indices periodically change base year and classification, and INSEE then replaces its series with new ones, with different identifiers. A program following a series must therefore check the date of its last observation; when a series stops, one looks for the one that replaces it and examines, over their common period when there is one, how to link them.
 @@ d3deb1be3c
 \subsubsection{Melodi and detailed files}
 @@ 7f6f3766d0
 \subsubsection{Melodi and detailed files}
-@@ f083cc421e
-Insee also distributes detailed tables, often at the level of the municipality: legal and historical populations, census, births and deaths, local incomes. Its Melodi catalogue makes them accessible through an open API, at the address \texttt{https://api.insee.fr/melodi}. The \texttt{/catalog/all} endpoint lists the available datasets (163 in December 2026), \texttt{/data/\{jeu\}} returns filtered observations, for example on a municipality with a parameter of the form \texttt{GEO=2025-COM-31555}, and \texttt{/file/\{jeu\}/\{jeu\}\_CSV\_FR} the complete dataset in an archive. The API accepts 20 calls per second and returns at most 10~000 rows per response: for a large dataset, the complete file is preferable.
-@@ 2f283bfd31
-Insee also distributes detailed tables, often at the level of the municipality: legal and historical populations, census, births and deaths, local incomes. Its Melodi catalogue makes them accessible through an open API, at the address \texttt{https://api.insee.fr/melodi}. The \texttt{/catalog/all} endpoint lists the available datasets (163 in December 2026), \texttt{/data/\{jeu\}} returns filtered observations, for example on a municipality with a parameter of the form \texttt{GEO=2025-COM-31555}, and \texttt{/file/\{jeu\}/\{jeu\}\_CSV\_FR} the complete dataset in an archive. The API accepts 20 calls per second and returns at most 10~000 rows per response: for a large dataset, the complete file is preferable.
+@@ 8a55d2f4b0
+INSEE also distributes detailed tables, often at the level of the municipality: legal and historical populations, census, births and deaths, local incomes. Its Melodi catalogue makes them accessible through an open API, at the address \texttt{https://api.insee.fr/melodi}. The \texttt{/catalog/all} endpoint lists the available datasets (163 in December 2026), \texttt{/data/\{jeu\}} returns filtered observations, for example on a municipality with a parameter of the form \texttt{GEO=2025-COM-31555}, and \texttt{/file/\{jeu\}/\{jeu\}\_CSV\_FR} the complete dataset in an archive. The API accepts 20 calls per second and returns at most 10~000 rows per response: for a large dataset, the complete file is preferable.
+@@ 374232081b
+INSEE also distributes detailed tables, often at the level of the municipality: legal and historical populations, census, births and deaths, local incomes. Its Melodi catalogue makes them accessible through an open API, at the address \texttt{https://api.insee.fr/melodi}. The \texttt{/catalog/all} endpoint lists the available datasets (163 in December 2026), \texttt{/data/\{jeu\}} returns filtered observations, for example on a municipality with a parameter of the form \texttt{GEO=2025-COM-31555}, and \texttt{/file/\{jeu\}/\{jeu\}\_CSV\_FR} the complete dataset in an archive. The API accepts 20 calls per second and returns at most 10~000 rows per response: for a large dataset, the complete file is preferable.
 @@ a7426e9a2e
 ⟨1⟩[The population of Toulouse since 1968]
 @@ 2dbeb47857
@@ -2960,10 +3076,10 @@ The World Bank publishes the World Development Indicators for more than two hund
 In December 2026, the output is as follows:
 @@ 78c3426ed0
 In December 2026, the output is as follows:
-@@ 2e3c760aaf
-GDP per capita in volume grew by 0.9\% in France in 2024 and fell by 0.8\% in Germany; it remains in France about 10\% lower than in Germany (39~683 dollars against 44~028). World Bank data take up the national accounts of countries, converted and harmonised: they are revised at each update of the national sources and may differ slightly from Insee's figures. For an international comparison, a harmonised source is preferable; for a single country, the national source is the reference.
-@@ 98f92e642e
-GDP per capita in volume grew by 0.9\% in France in 2024 and fell by 0.8\% in Germany; it remains in France about 10\% lower than in Germany (39~683 dollars against 44~028). World Bank data take up the national accounts of countries, converted and harmonised: they are revised at each update of the national sources and may differ slightly from Insee's figures. For an international comparison, a harmonised source is preferable; for a single country, the national source is the reference.
+@@ bc451ecf3d
+GDP per capita in volume grew by 0.9\% in France in 2024 and fell by 0.8\% in Germany; it remains in France about 10\% lower than in Germany (39~683 dollars against 44~028). World Bank data take up the national accounts of countries, converted and harmonised: they are revised at each update of the national sources and may differ slightly from INSEE's figures. For an international comparison, a harmonised source is preferable; for a single country, the national source is the reference.
+@@ 478f8d07ef
+GDP per capita in volume grew by 0.9\% in France in 2024 and fell by 0.8\% in Germany; it remains in France about 10\% lower than in Germany (39~683 dollars against 44~028). World Bank data take up the national accounts of countries, converted and harmonised: they are revised at each update of the national sources and may differ slightly from INSEE's figures. For an international comparison, a harmonised source is preferable; for a single country, the national source is the reference.
 @@ fffd6a7dd3
 \subsubsection{The City of Paris}
 @@ 3010becc47
@@ -3028,6 +3144,66 @@ The sources presented in this chapter are only part of what exists. For a new to
 Among the sources often found in applied economics are also election results by polling station, published by the Ministry of the Interior (in semicolon-separated files, Latin-1 encoded, with decimal commas), data on schools and higher education, health insurance expenditure, employee numbers and payroll published by Urssaf, or validations in Île-de-France public transport. Each has its own format, encoding and update peculiarities: the method of the chapter applies to all of them.
 @@ 1949297513
 Among the sources often found in applied economics are also election results by polling station, published by the Ministry of the Interior (in semicolon-separated files, Latin-1 encoded, with decimal commas), data on schools and higher education, health insurance expenditure, employee numbers and payroll published by Urssaf, or validations in Île-de-France public transport. Each has its own format, encoding and update peculiarities: the method of the chapter applies to all of them.
+@@ cfbcc9afc2
+\subsubsection{Road accidents}
+@@ fe5eb4028f
+\subsubsection{Road accidents}
+@@ 9bf559cc5e
+The French road safety observatory (ONISR) publishes each year, under the Licence Ouverte, the database of road injury accidents, taken from the analysis reports filled in by the police (BAAC file). An injury accident occurs on a road open to public traffic, involves at least one vehicle and causes at least one victim requiring care. Since 2005, each year has comprised four files linked by the accident identifier, \texttt{Num\_Acc}: the characteristics (date, time, light, weather, municipality, coordinates), the places (type of road, maximum authorised speed, road surface), the vehicles and the road users (seat, severity of injuries, age). Some information is hidden to protect people's privacy. The tabular API of \texttt{data.gouv.fr} makes it possible to read these files without downloading them.
+@@ 79a3a3a979
+The French road safety observatory (ONISR) publishes each year, under the Licence Ouverte, the database of road injury accidents, taken from the analysis reports filled in by the police (BAAC file). An injury accident occurs on a road open to public traffic, involves at least one vehicle and causes at least one victim requiring care. Since 2005, each year has comprised four files linked by the accident identifier, \texttt{Num\_Acc}: the characteristics (date, time, light, weather, municipality, coordinates), the places (type of road, maximum authorised speed, road surface), the vehicles and the road users (seat, severity of injuries, age). Some information is hidden to protect people's privacy. The tabular API of \texttt{data.gouv.fr} makes it possible to read these files without downloading them.
+@@ 23f56ee3ea
+⟨1⟩[Injury accidents in 2023]
+@@ 8dc59f040c
+⟨1⟩[Injury accidents in 2023]
+@@ 37040c1382
+The response, obtained in September 2026, is the following:
+@@ fef9a58c8c
+The response, obtained in September 2026, is the following:
+@@ f7bbe74401
+The 2023 characteristics file contains 54~822 injury accidents, in mainland France and overseas: the \texttt{total} field gives this number without downloading the file. The variables are coded, and the coding guide supplied with the data gives the key: the first accident occurred on 7 May 2023 at 6 a.m., in daylight (\texttt{lum} equal to 1), in a built-up area (\texttt{agg} equal to 2), rue de Rivoli, in light rain (\texttt{atm} equal to 2) and without collision (\texttt{col} equal to 7); the second at night with street lighting on, in heavy rain, in Vincennes. The annual files, separated by semicolons, have changed format over the years (column names, encoding, decimal separator): they are read year by year before being combined. The guide also points out that from 2018 onwards, hospitalised casualties are no longer comparable with previous years, following a change in data entry; people killed, counted at thirty days, remain comparable. This database is used to evaluate road safety policies, for example the lowering of the maximum speed on secondary roads to 80 km/h on 1 July 2018, by difference in differences between affected and unaffected roads, identified by the maximum authorised speed in the places file.
+@@ f38ea60697
+The 2023 characteristics file contains 54~822 injury accidents, in mainland France and overseas: the \texttt{total} field gives this number without downloading the file. The variables are coded, and the coding guide supplied with the data gives the key: the first accident occurred on 7 May 2023 at 6 a.m., in daylight (\texttt{lum} equal to 1), in a built-up area (\texttt{agg} equal to 2), rue de Rivoli, in light rain (\texttt{atm} equal to 2) and without collision (\texttt{col} equal to 7); the second at night with street lighting on, in heavy rain, in Vincennes. The annual files, separated by semicolons, have changed format over the years (column names, encoding, decimal separator): they are read year by year before being combined. The guide also points out that from 2018 onwards, hospitalised casualties are no longer comparable with previous years, following a change in data entry; people killed, counted at thirty days, remain comparable. This database is used to evaluate road safety policies, for example the lowering of the maximum speed on secondary roads to 80 km/h on 1 July 2018, by difference in differences between affected and unaffected roads, identified by the maximum authorised speed in the places file.
+@@ 5b569ecc21
+\subsubsection{Global databases brought together}
+@@ c75cbf16e0
+\subsubsection{Global databases brought together}
+@@ dba3e7dc6f
+Several academic projects bring international sources together in a single documented file. Our World in Data, a project born at the University of Oxford, thus publishes its databases under the CC BY licence on the GitHub platform: the one on CO⟨1⟩ emissions brings together, for each country and each year since the middle of the eighteenth century, the emissions of the Global Carbon Project, population, GDP and consumption-based emissions, which count the emissions of imported goods and exclude those of exported goods.
+@@ 9e5d012e22
+Several academic projects bring international sources together in a single documented file. Our World in Data, a project born at the University of Oxford, thus publishes its databases under the CC BY licence on the GitHub platform: the one on CO⟨1⟩ emissions brings together, for each country and each year since the middle of the eighteenth century, the emissions of the Global Carbon Project, population, GDP and consumption-based emissions, which count the emissions of imported goods and exclude those of exported goods.
+@@ b1b7857e0e
+⟨1⟩[CO2 emissions per capita]
+@@ afd21b2f25
+⟨1⟩[CO2 emissions per capita]
+@@ 160a309b12
+The output, for the file downloaded on 9 December 2026, is the following:
+@@ 01055d599c
+The output, for the file downloaded on 9 December 2026, is the following:
+@@ 0ff476967b
+The file has 56~269 rows and 79 variables, for 259 entities, of which 36 without a three-letter country code: aggregates (the world, continents, income groups, international transport), which must be removed before any comparison between countries on pain of counting the same emissions twice, and a few special cases, such as Kosovo, which this filter also excludes and which must be reinstated if they matter for the study. Emissions are expressed in millions of tonnes of CO⟨1⟩, and per capita in tonnes. In 2024, an inhabitant of France emits 3.93 tonnes on the territory, but 5.99 tonnes when the emissions contained in what they consume are counted: France imports emissions, whereas China and India export them. The variables do not all have the same coverage: GDP, taken from the Maddison historical database, stops in 2022, consumption-based emissions in 2024, and the 2025 value of territorial emissions is a preliminary estimate. This type of database is convenient, but it is a secondary source: for a published study, the primary sources it documents are cited and checked. The global database of the Food and Agriculture Organization (FAOSTAT) or that of the International Labour Organization (ILOSTAT) can also be downloaded without an account.
+@@ 9293644361
+The file has 56~269 rows and 79 variables, for 259 entities, of which 36 without a three-letter country code: aggregates (the world, continents, income groups, international transport), which must be removed before any comparison between countries on pain of counting the same emissions twice, and a few special cases, such as Kosovo, which this filter also excludes and which must be reinstated if they matter for the study. Emissions are expressed in millions of tonnes of CO⟨1⟩, and per capita in tonnes. In 2024, an inhabitant of France emits 3.93 tonnes on the territory, but 5.99 tonnes when the emissions contained in what they consume are counted: France imports emissions, whereas China and India export them. The variables do not all have the same coverage: GDP, taken from the Maddison historical database, stops in 2022, consumption-based emissions in 2024, and the 2025 value of territorial emissions is a preliminary estimate. This type of database is convenient, but it is a secondary source: for a published study, the primary sources it documents are cited and checked. The global database of the Food and Agriculture Organization (FAOSTAT) or that of the International Labour Organization (ILOSTAT) can also be downloaded without an account.
+@@ 94595e00c4
+\subsubsection{Measuring attention: Wikipedia page views}
+@@ 9758631354
+\subsubsection{Measuring attention: Wikipedia page views}
+@@ 0ca222834b
+The attention the public pays to a subject is measured by the consultation of online encyclopaedias. The Wikimedia Foundation publishes without an account the daily number of page views of each Wikipedia article since July 2015, in all languages, distinguishing human readers from automated programs. In finance, these series serve as indicators of the attention of individual investors; in economics, as measures of interest in a policy, a brand or a crisis. Google Trends offers no open equivalent: its programming interface is only accessible by selection, and the unofficial modules that imitate a browser regularly stop working.
+@@ a37d811e8e
+The attention the public pays to a subject is measured by the consultation of online encyclopaedias. The Wikimedia Foundation publishes without an account the daily number of page views of each Wikipedia article since July 2015, in all languages, distinguishing human readers from automated programs. In finance, these series serve as indicators of the attention of individual investors; in economics, as measures of interest in a policy, a brand or a crisis. Google Trends offers no open equivalent: its programming interface is only accessible by selection, and the unofficial modules that imitate a browser regularly stop working.
+@@ 123a7ac5d4
+⟨1⟩[The page views of an article]
+@@ 81f62d4a3e
+⟨1⟩[The page views of an article]
+@@ 1cc2e04f18
+The function returns a daily series, which can be compared with the Binance prices studied above, for example by regressing the logarithm of page views on the absolute value of the previous day's return to find out whether large movements attract attention, or the reverse. Article titles are written with underscores instead of spaces and must be encoded in the address, which the \texttt{quote} function does. Three precautions are needed: a renamed article changes title, and its page views move to the new one; poorly identified automated programs sometimes inflate an isolated day, which justifies working on rolling medians or logarithms; finally, Wikipedia represents only part of information searching, unevenly across countries and subjects.
+@@ 677ba7c338
+The function returns a daily series, which can be compared with the Binance prices studied above, for example by regressing the logarithm of page views on the absolute value of the previous day's return to find out whether large movements attract attention, or the reverse. Article titles are written with underscores instead of spaces and must be encoded in the address, which the \texttt{quote} function does. Three precautions are needed: a renamed article changes title, and its page views move to the new one; poorly identified automated programs sometimes inflate an isolated day, which justifies working on rolling medians or logarithms; finally, Wikipedia represents only part of information searching, unevenly across countries and subjects.
+@@ c14a77fcb3
+Other open sources, not detailed here, are worth knowing. The SNCF publishes under the ODbL licence the monthly punctuality of its trains, by route and by connection; the Hub'Eau API, without a key, gives measurements of water quality, river flows and groundwater levels; OpenStreetMap, a collaborative map database under the ODbL licence, can be queried through the Overpass API to count shops, stations or schools by municipality; the social position indices of lower and upper secondary schools, published by the ministry of education, make it possible to study school segregation. The method of the chapter applies to all of them.
+@@ af98c9fa7c
+Other open sources, not detailed here, are worth knowing. The SNCF publishes under the ODbL licence the monthly punctuality of its trains, by route and by connection; the Hub'Eau API, without a key, gives measurements of water quality, river flows and groundwater levels; OpenStreetMap, a collaborative map database under the ODbL licence, can be queried through the Overpass API to count shops, stations or schools by municipality; the social position indices of lower and upper secondary schools, published by the ministry of education, make it possible to study school segregation. The method of the chapter applies to all of them.
 ### ea5.tex : Conclusion : bien utiliser les données publiques
 @@ T4b90718cd9
 Conclusion: using public data well
@@ -3039,7 +3215,7 @@ Public data cover property, finance, the business cycle, demography and local li
 \subsubsection{The sources in a table}
 @@ 24b390c3d4
 \subsubsection{The sources in a table}
-@@ 6500aa474a
+@@ db5a635826
 ⟨1⟩
 ⟨2⟩
 ⟨3⟩
@@ -3049,19 +3225,27 @@ DVF property sales (⟨5⟩) & annual national files & one row per premises and 
 Energy diagnoses (⟨6⟩) & ADEME's data-fair API & database not representative of the stock\\
 BDNB buildings (⟨7⟩) & API, 10~000 calls per month & evolving data model\\
 Paris reference rents (⟨8⟩) & Opendatasoft API, ODbL & indicative value\\
-Notaires-Insee indices (⟨9⟩) & Insee SDMX & last value provisional\\
+Notaires-INSEE indices (⟨9⟩) & INSEE SDMX & last value provisional\\
 Yahoo Finance (⟨10⟩) & \texttt{yfinance} module & aggregated, no spread, delayed\\
 Binance (⟨11⟩) & market API, 6~000 weight per minute & price specific to each pair\\
 ECB and FRED (⟨12⟩) & SDMX, CSV files & holidays and missing values\\
-Insee, BDM and Melodi (⟨13⟩) & SDMX, API, files & discontinued series, geographic codes\\
+INSEE, BDM and Melodi (⟨13⟩) & SDMX, API, files & discontinued series, geographic codes\\
 Eurostat, OECD, IMF (⟨14⟩) & SDMX, JSON-stat & changing codes, 60 downloads per hour at the OECD\\
 World Bank (⟨15⟩) & REST API & paginated responses\\
 Customs (⟨16⟩) & files to scrape & changing addresses, no header\\
 Paris, energy, fuels (⟨17⟩) & Opendatasoft API & quotas, provisional data\\
-⟨18⟩
-⟨19⟩
-⟨20⟩
-@@ 113a6e0ea8
+Address geocoding (⟨18⟩) & Géoplateforme API & keep high scores\\
+Géorisques (⟨19⟩) & API, 1~000 requests per minute & date of declaration and of event\\
+Building permits (⟨20⟩) & tabular API, files & estimated and revised series\\
+SEC EDGAR (⟨21⟩) & JSON API, identification header & equivalent concepts to combine\\
+BODACC (⟨22⟩) & Opendatasoft API & notices, not companies\\
+Road accidents (⟨23⟩) & annual files, tabular API & changing formats, 2018 break\\
+Our World in Data (⟨24⟩) & files on GitHub & aggregates to remove, secondary source\\
+Wikipedia page views (⟨25⟩) & Wikimedia API & bots, renamed articles\\
+⟨26⟩
+⟨27⟩
+⟨28⟩
+@@ e6bed3ed8f
 ⟨1⟩
 ⟨2⟩
 ⟨3⟩
@@ -3071,18 +3255,26 @@ DVF property sales (⟨5⟩) & annual national files & one row per premises and 
 Energy diagnoses (⟨6⟩) & ADEME's data-fair API & database not representative of the stock\\
 BDNB buildings (⟨7⟩) & API, 10~000 calls per month & evolving data model\\
 Paris reference rents (⟨8⟩) & Opendatasoft API, ODbL & indicative value\\
-Notaires-Insee indices (⟨9⟩) & Insee SDMX & last value provisional\\
+Notaires-INSEE indices (⟨9⟩) & INSEE SDMX & last value provisional\\
 Yahoo Finance (⟨10⟩) & \texttt{yfinance} module & aggregated, no spread, delayed\\
 Binance (⟨11⟩) & market API, 6~000 weight per minute & price specific to each pair\\
 ECB and FRED (⟨12⟩) & SDMX, CSV files & holidays and missing values\\
-Insee, BDM and Melodi (⟨13⟩) & SDMX, API, files & discontinued series, geographic codes\\
+INSEE, BDM and Melodi (⟨13⟩) & SDMX, API, files & discontinued series, geographic codes\\
 Eurostat, OECD, IMF (⟨14⟩) & SDMX, JSON-stat & changing codes, 60 downloads per hour at the OECD\\
 World Bank (⟨15⟩) & REST API & paginated responses\\
 Customs (⟨16⟩) & files to scrape & changing addresses, no header\\
 Paris, energy, fuels (⟨17⟩) & Opendatasoft API & quotas, provisional data\\
-⟨18⟩
-⟨19⟩
-⟨20⟩
+Address geocoding (⟨18⟩) & Géoplateforme API & keep high scores\\
+Géorisques (⟨19⟩) & API, 1~000 requests per minute & date of declaration and of event\\
+Building permits (⟨20⟩) & tabular API, files & estimated and revised series\\
+SEC EDGAR (⟨21⟩) & JSON API, identification header & equivalent concepts to combine\\
+BODACC (⟨22⟩) & Opendatasoft API & notices, not companies\\
+Road accidents (⟨23⟩) & annual files, tabular API & changing formats, 2018 break\\
+Our World in Data (⟨24⟩) & files on GitHub & aggregates to remove, secondary source\\
+Wikipedia page views (⟨25⟩) & Wikimedia API & bots, renamed articles\\
+⟨26⟩
+⟨27⟩
+⟨28⟩
 @@ 2dbc8c109a
 The year-on-year rate of change of a quarterly index relates the last value to that of the same quarter of the previous year, and the relative gap between ask and bid prices is expressed in basis points:
 @@ f5290226f0

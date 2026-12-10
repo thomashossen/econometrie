@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DPE et BDNB : la performance énergétique des logements | Économétrie appliquée</title>
 <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=3f94e1b7">
-<link rel="stylesheet" href="../assets/css/site.css?v=26b45521">
+<link rel="stylesheet" href="../assets/css/site.css?v=6c722cb8">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="../" data-shared="../" data-page="EA.5.2p2" data-course="econometrie-appliquee">
@@ -148,6 +148,7 @@
 <a href="../econometrie-appliquee/5-2-1-dvf-les-ventes-immobilieres.html">DVF : les ventes immobilières</a>
 <a href="../econometrie-appliquee/5-2-2-dpe-et-bdnb-la-performance-energetique-des-logemen.html" aria-current="page">DPE et BDNB : la performance énergétique des logements</a>
 <a href="../econometrie-appliquee/5-2-3-loyers-et-indices-de-prix.html">Loyers et indices de prix</a>
+<a href="../econometrie-appliquee/5-2-4-adresses-risques-naturels-et-permis-de-construire.html">Adresses, risques naturels et permis de construire</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie-appliquee/5-3-les-donnees-financieres.html">Les données financières</a>
@@ -155,13 +156,15 @@
 <a href="../econometrie-appliquee/5-3-1-yahoo-finance-des-cours-gratuits-a-manier-avec-pre.html">Yahoo Finance : des cours gratuits à manier avec précaution</a>
 <a href="../econometrie-appliquee/5-3-2-binance-lapi-publique-des-cryptoactifs.html">Binance : l’API publique des cryptoactifs</a>
 <a href="../econometrie-appliquee/5-3-3-taux-change-et-marches-les-sources-officielles.html">Taux, change et marchés : les sources officielles</a>
+<a href="../econometrie-appliquee/5-3-4-comptes-et-annonces-legales-des-entreprises.html">Comptes et annonces légales des entreprises</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie-appliquee/5-4-la-statistique-publique-et-les-donnees-locales.html">La statistique publique et les données locales</a>
 <div class="subs">
-<a href="../econometrie-appliquee/5-4-1-linsee-series-bases-et-repertoires.html">L’Insee : séries, bases et répertoires</a>
+<a href="../econometrie-appliquee/5-4-1-linsee-series-bases-et-repertoires.html">L’INSEE : séries, bases et répertoires</a>
 <a href="../econometrie-appliquee/5-4-2-les-institutions-internationales.html">Les institutions internationales</a>
 <a href="../econometrie-appliquee/5-4-3-donnees-locales-et-thematiques.html">Données locales et thématiques</a>
+<a href="../econometrie-appliquee/5-4-4-accidents-bases-mondiales-et-attention.html">Accidents, bases mondiales et attention</a>
 </div>
 </div>
 <div class="sec"><a href="../econometrie-appliquee/5-5-conclusion-bien-utiliser-les-donnees-publiques.html">Conclusion : bien utiliser les données publiques</a>
@@ -176,7 +179,7 @@
 <p>Le <em>diagnostic de performance énergétique</em> (DPE) est obligatoire lors de la vente ou de la mise en location d’un logement. Il classe le logement de A à G selon sa consommation d’énergie primaire et ses émissions de gaz à effet de serre, et les logements classés F ou G sont appelés <em>passoires énergétiques</em>. Depuis la réforme du 1er juillet 2021, une méthode de calcul unique (la méthode 3CL) s’applique à tous les logements, cinq usages de l’énergie sont pris en compte au lieu de trois (le chauffage, l’eau chaude sanitaire et le refroidissement, auxquels s’ajoutent l’éclairage et les auxiliaires), et l’étiquette retient la plus mauvaise des deux classes, énergie et climat. La loi Climat et résilience interdit progressivement la mise en location des logements les moins performants : ceux classés G depuis 2025, puis ceux classés F en 2028 et E en 2034.</p>
 <p>L’ADEME collecte les diagnostics et les publie en données ouvertes. Le jeu <code>dpe03existant</code> contient les DPE des logements existants établis depuis le 1er juillet 2021 ; d’autres jeux couvrent les logements neufs, le tertiaire et les diagnostics antérieurs à la réforme. Chaque ligne est un diagnostic, avec son numéro, sa date d’établissement et de fin de validité, ses étiquettes énergie et climat, l’année de construction et le type de bâtiment, la surface habitable, les consommations par usage et par énergie, et une adresse normalisée par la Base adresse nationale (BAN), assortie de son identifiant. Le producteur prévient lui-même que la base n’est pas représentative du parc : un logement n’y figure que s’il a été diagnostiqué, le plus souvent à l’occasion d’une vente ou d’une location, et les logements qui changent souvent de locataire y sont surreprésentés.</p>
 <div class="bloc vigilance"><p class="etiquette">Une base de diagnostics, pas un recensement du parc</p>
-<p>Plus de treize millions de diagnostics de logements existants ont été enregistrés depuis juillet 2021. La part des étiquettes F et G parmi eux décrit les logements diagnostiqués, pas l’ensemble des logements : pour estimer la part des passoires dans le parc, la statistique publique repondère les diagnostics à l’aide d’autres sources, comme le répertoire des logements de l’Insee, Fidéli. Les champs peuvent en outre être incomplets ou erronés : des consommations manquent pour certains diagnostics, et un utilisateur a signalé sur <code>data.gouv.fr</code>, en août 2025, qu’un indicateur de ventilation valait toujours 0 dans les réponses de l’API.</p>
+<p>Plus de treize millions de diagnostics de logements existants ont été enregistrés depuis juillet 2021. La part des étiquettes F et G parmi eux décrit les logements diagnostiqués, pas l’ensemble des logements : pour estimer la part des passoires dans le parc, la statistique publique repondère les diagnostics à l’aide d’autres sources, comme le répertoire des logements de l’INSEE, Fidéli. Les champs peuvent en outre être incomplets ou erronés : des consommations manquent pour certains diagnostics, et un utilisateur a signalé sur <code>data.gouv.fr</code>, en août 2025, qu’un indicateur de ventilation valait toujours 0 dans les réponses de l’API.</p>
 </div>
 <h2 id="interroger-lapi-de-lademe"><span class="hn">5.2.2.2</span> Interroger l’API de l’ADEME</h2>
 <p>L’API data-fair de l’ADEME s’interroge sans compte. On lit d’abord le schéma du jeu, qui donne le nom exact de chaque champ, avant de filtrer : les noms changent parfois d’une version à l’autre, et un programme qui les suppose connus échoue sans message clair. Le point d’accès <code>values_agg</code> compte ensuite les diagnostics par modalité d’un champ, et <code>lines</code> renvoie les diagnostics eux-mêmes, page par page. Le paramètre <code>qs</code> filtre les lignes selon une syntaxe de recherche de la forme <code>champ:"valeur"</code>. Les utilisateurs anonymes sont limités : au-delà, le serveur répond par le code 429, que la fonction de téléchargement gère.</p>
@@ -230,8 +233,8 @@ et les étiquettes E, F et G en regroupent 8 000, soit 50 %. La mise en location
 <aside class="sommaire" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#la-base-des-dpe">5.2.2.1 La base des DPE</a></li><li><a href="#interroger-lapi-de-lademe">5.2.2.2 Interroger l’API de l’ADEME</a></li><li><a href="#la-bdnb-et-le-croisement-des-bases">5.2.2.3 La BDNB et le croisement des bases</a></li><li><a href="#a-retenir">À retenir</a></li><li><a href="#comprehension">Questions de compréhension</a></li><li><a href="#exercices">Exercices</a></li></ol></aside></main>
 </div>
 <footer class="pied"><span class="pied-droits">© Thomas Hossen · Tous droits réservés</span><span class="pied-liens"> · <a href="../plan-du-site.html">Plan du site</a></span></footer>
-<script src="../assets/js/donnees.js?v=87395ce0"></script>
-<script src="../assets/js/glossaire-donnees.js?v=31974efb"></script>
-<script src="../assets/js/site.js?v=5d98688e"></script>
+<script src="../assets/js/donnees.js?v=3f7d8dfb"></script>
+<script src="../assets/js/glossaire-donnees.js?v=dcb75831"></script>
+<script src="../assets/js/site.js?v=b227ac1f"></script>
 </body>
 </html>
