@@ -69,7 +69,7 @@
       var p = info[u]; if (!p) return '';
       return '<li><a href="' + u + '">' + esc(p.n) + ' · ' + titre(p.t) + '</a> <span class="pg-lib">' + esc(D.cours[p.c] || '') + ' · ' + new Date(lues[u]).toLocaleDateString(ECO.EN ? 'en-GB' : 'fr-FR') + '</span></li>';
     }).join('') + '</ul>' : '<p class="pg-lib">' + L('Aucune page lue pour l’instant.', 'No page read yet.') + '</p>') + '</section>';
-    html += '<p><button type="button" class="ap-bouton ap-danger pg-effacer" style="margin-left:0">' + L('Réinitialiser ma progression', 'Reset my progress') + '</button></p>';
+    html += '<p><button type="button" class="ap-bouton ap-danger pg-effacer" style="margin-left:0">' + L('Réinitialiser', 'Reset') + '</button></p>';
     app.innerHTML = html;
     var b = app.querySelector('.pg-effacer'), arme = false;
     b.addEventListener('click', function () {
